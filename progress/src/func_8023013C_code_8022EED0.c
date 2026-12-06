@@ -1,5 +1,5 @@
 s32 func_802300D0_code_8022EED0();
-s32 func_8023021C_code_8022EED0();
+s32 collectPadRecordEntries();
 extern u8 D_80248110[];
 extern char D_80248114[];
 
@@ -14,7 +14,7 @@ s32 func_8023013C_code_8022EED0(s32 arg0, u8 arg1, s32 arg2) {
         D_80248110[arg0] = 0;
         D_80248114[arg0] = 0;
         if (arg2 != 0) {
-            func_8023021C_code_8022EED0(arg0, arg2);
+            collectPadRecordEntries(arg0, arg2);
         }
     }
     return var_v0;

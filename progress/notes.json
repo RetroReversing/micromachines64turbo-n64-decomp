@@ -4140,7 +4140,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:1b72757f17b9cb66d698355ae4121e0e56adc03fa905eab00d95dc6af6c85a94"
  },
  {
-  "function": "func_8023021C_code_8022EED0",
+  "function": "collectPadRecordEntries",
   "text": "Small-model attempt at func_8023021C_code_8022EED0: 4 tries.\n  best 680 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 700 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 725 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 745 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2657 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nNear-miss 680 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float kept as compiler trial 757b8b24ae91f0a64ad4 (not applied).\nNot matched after 4 tries. Adding the missing sp10 argument to the first func_80036250 call is faithful but worse (685 -> 725); the clean for-loop rewrites scored 2000+. Target holds the counter in $s3 and the arg in $s2; ours swaps them (the saved best's loop shape gives the 685). Next: the counter/arg priority, not spelling.",
   "by": "manual-54ce68bbe8da4bd6",
   "created_at": 1795792191.6111171,
@@ -4148,7 +4148,7 @@
   "score_after": 685
  },
  {
-  "function": "func_8023021C_code_8022EED0",
+  "function": "collectPadRecordEntries",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8023021C_code_8022EED0: 4 tries.\n  best 680 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 700 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 725 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 745 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2657 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nNear-miss 680 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float kept as compiler trial 757b8b24ae91f0a64ad4 (not applied).\nNot matched after 4 tries. Adding the missing sp10 argument to the first func_80036250 call is faithful but worse (685 -> 725); the clean for-loop rewrites scored 2000+. Target holds the counter in $s3 and the arg in $s2; ours swaps them (the saved best's loop shape gives the 685). Next: the counter/arg priority, not spelling.",
   "by": "manual-54ce68bbe8da4bd6",
   "created_at": 1795792194.9871,
@@ -6760,6 +6760,15 @@
   "score_before": 4874,
   "score_after": 4874,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:6fd81c88108874f727cebe78ea9f4029aaec1f5a6b7281675798367c643b059a"
+ },
+ {
+  "function": "initRaceHudLayout",
+  "text": "Best score 115 (4 target instructions differ) at revision cdbcfc453a3ed2e25cd6 (restored as saved_best). Remaining diff is only the top-of-loop global pointer setup: target emits `lui v0,hi(D_80096A0C); lw v0,lo; addu v1,v0,zero; lbu v0,0x6E(v0)`, candidate emits `lui v1; lw v1; lbu v0,0x6E(v1)` \u2014 i.e. candidate lacks the copy into v1 and loads the global into v1 rather than v0. All 88 frame/stack/call/copy instructions otherwise match. Tried: two separate global loads before the branch (score 290, count lands in v1 and copy in a0), q=p alias (still 115 no copy), `u8 *const` pointer (809, frame 0x50 and s1 callee-saved), compiler profiles (current sn-n64-272-0001 -O1 is best; all others >=3424), try_local_repairs families (no change). Structure that worked: Bounds8 sp[3], matched callee prototypes including void func_80044A90(void), s32 count local for blez, explicit p reload at loop bottom.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795913533.872416,
+  "score_before": 789,
+  "score_after": 115,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:ab23ac2fc3507b68a2f10e16a13379f33739af7c3c363f8bd5a23560da679a41"
  },
  {
   "function": "func_80240E80_code_8022EED0",
@@ -12236,6 +12245,15 @@
   "score_after": 710
  },
  {
+  "function": "initRaceHudLayout",
+  "text": "Best 115 (4 insns differ), saved_best revision cdbcfc453a3ed2e25cd6. Target top of function: lui v0,hi(D_80096A0C); lw v0; move v1,v0; lbu v0,0x6E(v0): loaded global pointer goes to v1 (p) via a move, but the lbu for count uses the temp v0. Tried without improvement: count=(p=D_80096A0C)[0x6E]; t=D_80096A0C;p=t;count=t[0x6E] (115); t=...;count=t[0x6E];p=t (290, worse); separate limit local after guard (115); p=t;count=p[0x6E] (115). Untested next step: find a source form that forces the first pointer into a temp and then copies it to p before the lbu, e.g. via a volatile-free helper or a block-scoped temp.",
+  "by": "claude-haiku-2",
+  "created_at": 1795921315.867242,
+  "score_before": 115,
+  "score_after": 115,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ab23ac2fc3507b68a2f10e16a13379f33739af7c3c363f8bd5a23560da679a41"
+ },
+ {
   "function": "advanceMarkerWaypoint",
   "text": "Compiles now (header fix). Best stays 654 (93%, revision 884471d06544d50072f7 ; the original candidate). Tried: sp10[3] with sp18 folded in -> 679; sp10[4] on that -> 679 (no effect). Target struct __repair_frame sits at sp+0x20 (addiu $a0,$sp,0x20) while ours lands at sp+0x10; target reads lhu 0x12($sp) x3. Next step: force the frame struct above a 16-byte s32 block (e.g. one larger local or sp10 of 4 words plus a dummy struct field) and check whether the lhu reads come from the struct itself.\nsp10[3] with sp18 folded into sp10[2]; sp10[4] variant\n679, worse than saved 654; no change for sp10[4]",
   "by": "claude-haiku-7",
@@ -12852,6 +12870,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e3a5699a681442938d4ed30967da714d286ed23a0b44c8323c0249a768aca474"
  },
  {
+  "function": "initRaceHudLayout",
+  "text": "Best 115 (rev cdbcfc453a3ed2e25cd6), no gain this session. Remaining diff: target loads D_80096A0C into $v0, then `move $v1,$v0`, then `lbu $v0,0x6E($v0)`; mine loads into $v1 and reads from $v1. Tried: `p = p;` no-op (115, no effect); declaration reorder not yet compiled. Next step: find a source form that keeps the `move` (e.g. read count via a separate `u8 *t` temp and assign `p = t` after the count read).",
+  "by": "claude-haiku-6",
+  "created_at": 1795922278.048841,
+  "score_before": 115,
+  "score_after": 115,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ab23ac2fc3507b68a2f10e16a13379f33739af7c3c363f8bd5a23560da679a41"
+ },
+ {
   "function": "updateTrackProbe",
   "text": "Best 690 (94.4%, 122 vs 124 insns) at revision 37f8e91ed0c6bf064014. Written from the m2c draft: struct Func4350Obj {s32 f0; s32 f4; s32 f8; s16 fC; s16 fE; s8 f10;}, `arg2 / 2` for the (arg2 + sign)>>1 term, and `if (var_v0<0) var_v0 += 0xFF` kept. Remaining diff is the sqrt block: target does `sqrt.s $f2,$f12; c.eq.s $f2,$f2; ...; mov.s $f2,$f0` (sqrtf result moved into $f2 before trunc), while ours trunc's $f0 directly. Also the target re-sign-extends arg2 (`sra $v1,$v1,16`) after the first mult, which ours doesn't. local_repairs (6 families) all 690/710/790/815: no gain. Next step: write the sqrt as an explicit float temp, `f32 fs = sqrtf((f32)(...)); temp_fv0 = (s32)fs;`, so the value lives in a separate register; and keep arg2 as a separate s32 local for the second use (sign-extend once more) rather than reusing one.",
   "by": "claude-haiku-7",
@@ -13045,7 +13072,7 @@
   "score_after": 595
  },
  {
-  "function": "func_8023021C_code_8022EED0",
+  "function": "collectPadRecordEntries",
   "text": "No improvement over saved best 475. Clean rewrite (char sp10[0x10], s32 sp20, do-while over i<0x16 loop, count re-read via *(u16*)(arg1+0x40)) scored 1978 with frame 0x50 vs target 0x48: it spills extra fp/s7 registers. Using a base pointer `base = D_800B01D8 + arg0*0x10` scored 2583 (worse, the table load moved). A version with `count` as a local scored 3076 (frame 0x58). Target: the frame is 0x48 with s0..s6 saved, the byte test `lbu` is on D_800B01D8 + arg0*16 + i, the loop index s3 and the copies s1=i<<5, s5=arg0<<9. Next step: start from saved_best 475 and fix the frame size first (drop one of the stack-address-taken or extra temporaries so the frame drops to 0x48), then order of the two func_80036250 calls.",
   "by": "claude-haiku-8",
   "created_at": 1795922521.9435189,
@@ -14364,7 +14391,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9d048196b989bec2e8a3f1004ed39b8603e51f9aea9705a0cce60d2caf73ae22"
  },
  {
-  "function": "func_8023021C_code_8022EED0",
+  "function": "collectPadRecordEntries",
   "text": "Stalled after 3 non-improving compiles this claim (best of this claim 2184; saved_best 475 is an unverified draft). Frame 0x50 vs target 0x48 persists: GCC also saves fp and s7 for the hoisted D_800AF8B4/D_800B01D8 bases. Untested next step: one shared `s32 off = (i << 5) + s5` for the AF8B0/AF8B4/AF8B8 accesses, and a pointer walk over D_800B01D8 instead of indexing.",
   "by": "claude-haiku-7",
   "created_at": 1795930795.235477,
@@ -16049,7 +16076,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9d048196b989bec2e8a3f1004ed39b8603e51f9aea9705a0cce60d2caf73ae22"
  },
  {
-  "function": "func_8023021C_code_8022EED0",
+  "function": "collectPadRecordEntries",
   "text": "Saved best is revision dc379a888602afed6934, score 265 (13 diff rows). Remaining differences in that best: target hoists `addiu $s4, $sp, 0x20` (&sp20) before the loop and keeps `i<<5` in $s1, then reuses $s1 for `(i<<5)+(arg0<<9)`; ours computes &sp20 inside the loop in a call delay slot into $s1, keeps `i<<5` in $s4, and recomputes the offset into $a0. Also `sll $s5, $a0, 9` is scheduled before the D_800B01D8 address construction in ours, after it in target; one beqz branch encoding differs by 1 (1040002d vs 1040002e). This session: (1) adding `sp10` as the missing second argument of the first `func_80036250` call on the saved-best shape scored 305 (worse); the diff then shows an *extra* non-delay-slot `addiu $a1, $sp, 0x10` while the target has it in the jal delay slot, so the argument fix alone does not help. (2) A clean for-loop rewrite with `void func_80036250(u8 *, s8 *)` / `void func_80059360(u8 *, u8 *)` prototypes and typed globals scored 3943: frame -0x50 with extra saved $fp/$s7 (target -0x48, 8 saved regs). Do not repeat those two approaches.\nadding sp10 as second arg to first func_80036250 call (score 305) and clean typed rewrite with callee prototypes (score 3943)\nboth approaches worsened the baseline 265; baseline retained in saved_best",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795934189.202699,
@@ -16559,7 +16586,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6433618c17104769cf6dea9a06c6aef02cf1d1acd6f0e5959b3c181843221fbe"
  },
  {
-  "function": "func_8023021C_code_8022EED0",
+  "function": "collectPadRecordEntries",
   "text": "Best verified 300 at revision 361a471431ed4b74c053 (was 475 before three target-backed edits). Those edits: (1) hoist `s32 *sp20p = &sp20;` and pass it to the two func_80036250 and two func_80059360 calls; (2) add `sp10` as the 2nd argument of the first func_80036250 call; (3) wrap `temp_s1 = var_s3 << 5;` in two extra nested do{}while(0) levels (3 total), which raised its allocation priority and took 315 -> 300. Do NOT replace the goto loop with a structured for/do-while: that lets GCC hoist D_800AF8B0/B4/B01D8 bases out of the loop and scored 2233-2553 vs 475. Do NOT mutate temp_s1 with `temp_s1 += temp_s5` (scored 510) or add a `dst` local for arg1 (combined with mutation scored 900). compiler_passes(greg) priority table at the 300 revision: pseudo73=arg1 23 refs/70 live pri 1.314 -> s1; pseudo77=temp_s1 8 refs/37 live pri 0.649 -> s2; pseudo80=var_s3 11 refs/68 live pri 0.485 -> s3; others fixed (sp20p s4, temp_s5 s5, temp_s6 s6). Target needs temp_s1 in s1, arg1 in s2, var_s3 in s3, so temp_s1 needs priority >1.314 (roughly 14 refs at 37 live, or a much shorter live range). Nesting beyond 3 wrappers is inert. All 6 compiler profiles tested; current sn-n64-272-0001 -O1 is best by far (300 vs 3995+). Remaining 21 diff rows are all register allocation plus one `addu $v0,$s6,$s3` vs `move $v1,$s6` from `var_v0 = temp_s6 + var_s3` being constant-folded.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795935893.823863,
@@ -16658,7 +16685,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:35af13f67aab7df977cd5d9257b522c0c2b7afbf62ad79548a4ab1317da7f94b"
  },
  {
-  "function": "func_8023021C_code_8022EED0",
+  "function": "collectPadRecordEntries",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 1; 30 differing rows (18 register, 8 operand, 3 reordered, 1 inserted; advisory).\nTarget: \nCandidate: sw $ra, 0x44($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $sp, $sp, -0x48\n> T:  | C: sw $ra, 0x44($sp)\ni T: sw $ra, 0x44($sp) | C: sw $s6, 0x40($sp)\ni T: sw $s6, 0x40($sp) | C: sw $s5, 0x3c($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 90 at rev 6284b622a110f7ace2bd: 88/88 insns, 18 register-only diffs. Pure $s1/$s2 swap: target arg1=$s2, (i<<5)=$s1. greg: pseudo73(arg1) 23 refs/65 live pri 1.415; pseudo77(temp_s1) 14 refs/44 live pri 0.955. Need reverse. Tried: direct indexing (300->90, recovers addu $v0,$s6,$s3); standalone temp_s1+=temp_s5 (300, hoisted); comma-RHS increment (90, correct order + sum in temp_s1 reg); struct field, char*/u8* param, dead var_v0 removal, decl order, register keyword, signedness, prototype fix, all flags and compiler variants (neutral/worse). Local repairs found nothing. Header prototype add rejected: 5 matched funcs conflict.\nDirect indexing, comma-RHS increment, struct field, decl/type/register/flags/compilers, local repair families; none flipped allocation\n300->90; 18 pure regalloc rows; greg gap 1.415 vs 0.955",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795936180.081669,
@@ -26292,7 +26319,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:42681ba4dc4090ce32b1bb1749c93795ea2d18ccd21bc0581150226fefa1ac7f"
  },
  {
-  "function": "func_8023021C_code_8022EED0",
+  "function": "collectPadRecordEntries",
   "text": "Best 90 at rev 796bf131bf20398c941b; all 18 diffs are regalloc: arg1 in $s1 (target $s2), temp_s1 in $s2 (target $s1), plus 3 diffs where temp_s1+temp_s5 sum lands in $a0 instead of reusing temp_s1 ($s1). Tried and worse: decl reorder (90, no change), arg1 u8* (90), temp_s1 reassignment (300), clean struct rewrite (2008), local repairs decl_order/signedness/sum_shape/loop_head_base_set (90/90/105), alt compilers (3665+), flags -O2 (1510), -fno-schedule-insns (90), -fno-delayed-branch (1915).",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795979787.455508,
@@ -54857,32 +54884,5 @@
   "created_at": 1796535429.769569,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "initRaceHudLayout",
-  "text": "Best score 115 (4 target instructions differ) at revision cdbcfc453a3ed2e25cd6 (restored as saved_best). Remaining diff is only the top-of-loop global pointer setup: target emits `lui v0,hi(D_80096A0C); lw v0,lo; addu v1,v0,zero; lbu v0,0x6E(v0)`, candidate emits `lui v1; lw v1; lbu v0,0x6E(v1)` \u2014 i.e. candidate lacks the copy into v1 and loads the global into v1 rather than v0. All 88 frame/stack/call/copy instructions otherwise match. Tried: two separate global loads before the branch (score 290, count lands in v1 and copy in a0), q=p alias (still 115 no copy), `u8 *const` pointer (809, frame 0x50 and s1 callee-saved), compiler profiles (current sn-n64-272-0001 -O1 is best; all others >=3424), try_local_repairs families (no change). Structure that worked: Bounds8 sp[3], matched callee prototypes including void func_80044A90(void), s32 count local for blez, explicit p reload at loop bottom.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795913533.872416,
-  "score_before": 789,
-  "score_after": 115,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:ab23ac2fc3507b68a2f10e16a13379f33739af7c3c363f8bd5a23560da679a41"
- },
- {
-  "function": "initRaceHudLayout",
-  "text": "Best 115 (4 insns differ), saved_best revision cdbcfc453a3ed2e25cd6. Target top of function: lui v0,hi(D_80096A0C); lw v0; move v1,v0; lbu v0,0x6E(v0): loaded global pointer goes to v1 (p) via a move, but the lbu for count uses the temp v0. Tried without improvement: count=(p=D_80096A0C)[0x6E]; t=D_80096A0C;p=t;count=t[0x6E] (115); t=...;count=t[0x6E];p=t (290, worse); separate limit local after guard (115); p=t;count=p[0x6E] (115). Untested next step: find a source form that forces the first pointer into a temp and then copies it to p before the lbu, e.g. via a volatile-free helper or a block-scoped temp.",
-  "by": "claude-haiku-2",
-  "created_at": 1795921315.867242,
-  "score_before": 115,
-  "score_after": 115,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ab23ac2fc3507b68a2f10e16a13379f33739af7c3c363f8bd5a23560da679a41"
- },
- {
-  "function": "initRaceHudLayout",
-  "text": "Best 115 (rev cdbcfc453a3ed2e25cd6), no gain this session. Remaining diff: target loads D_80096A0C into $v0, then `move $v1,$v0`, then `lbu $v0,0x6E($v0)`; mine loads into $v1 and reads from $v1. Tried: `p = p;` no-op (115, no effect); declaration reorder not yet compiled. Next step: find a source form that keeps the `move` (e.g. read count via a separate `u8 *t` temp and assign `p = t` after the count read).",
-  "by": "claude-haiku-6",
-  "created_at": 1795922278.048841,
-  "score_before": 115,
-  "score_after": 115,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ab23ac2fc3507b68a2f10e16a13379f33739af7c3c363f8bd5a23560da679a41"
  }
 ]
