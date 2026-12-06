@@ -13,7 +13,7 @@ extern char D_802082D4[];
 extern char D_80208308[];
 void *func_8003C528(void);
 void func_800E4640(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_800E3FB4(void *arg0, u16 arg1);
+void updateRacerTrackProbes(void *arg0, u16 arg1);
 void func_800E4B6C(void *arg0, s32 arg1, s32 arg2);
 void func_8003F7CC(void *arg0);
 
@@ -97,9 +97,9 @@ s32 __repair_phase_sel;
                     viewParam = q[7];
                 }
                 if (((((u32)(viewType - 9) < 3)) | (viewParam >= 0x32)) != 0) {
-                    func_800E3FB4(camera, viewParam);
+                    updateRacerTrackProbes(camera, viewParam);
                 } else {
-                    func_800E3FB4(camera, 0x13);
+                    updateRacerTrackProbes(camera, 0x13);
                 }
                 goto ret_f7cc;
             }
@@ -121,7 +121,7 @@ s32 __repair_phase_sel;
         }
         func_800E4640(camera, c0, c1, focusHeight);
         viewParam = *(u8 *)(*(s8 **)(D_802082B8 + currentRacerIndex * 0x270) + 7);
-        func_800E3FB4(camera, viewParam);
+        updateRacerTrackProbes(camera, viewParam);
     }
 ret_f7cc:
     func_8003F7CC(camera);

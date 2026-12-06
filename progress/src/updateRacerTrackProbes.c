@@ -20,7 +20,7 @@ extern s16 D_80125028;
 extern s16 D_8012502A;
 extern s16 D_8012502C;
 
-void func_800E3FB4(void *arg0, u16 arg1) {
+void updateRacerTrackProbes(void *arg0, u16 arg1) {
   s32 var_a0_2;
   s32 temp_s0;
 s32 __repair_phase_temp_s0;

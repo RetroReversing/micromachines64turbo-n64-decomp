@@ -6,7 +6,7 @@ s32 func_8006EE64(void *);
 s32 func_8007046C(void *);
 s32 func_80071BD0(void *);
 s32 func_800D3724(void *);
-s32 func_800E3FB4(s32 *, s32);
+s32 updateRacerTrackProbes(s32 *, s32);
 extern s32 raceMode;
 extern u8 altSoundMode;
 extern s32 D_80094190;
@@ -99,7 +99,7 @@ unsigned long setupRaceObject(void *arg0, u32 arg1)
       if ((raceMode == 1) || ((*((s16 *) (((u8 *) arg0) + 0x216))) == 0))
     {
       D_8010066B = 1;
-      func_800E3FB4(&D_80125280, 0);
+      updateRacerTrackProbes(&D_80125280, 0);
     }
       return;
 
@@ -116,7 +116,7 @@ unsigned long setupRaceObject(void *arg0, u32 arg1)
       if ((raceMode == 1) || ((*((s16 *) (((u8 *) arg0) + 0x216))) == 0))
     {
       D_8010066B = 0;
-      func_800E3FB4(&D_80125280, 0);
+      updateRacerTrackProbes(&D_80125280, 0);
     }
       return;
 

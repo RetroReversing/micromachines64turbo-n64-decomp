@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 fixedSin12(s32);                             /* extern */
 M2C_UNK func_80061320(M2C_UNK, s32, s32);           /* extern */
 M2C_UNK func_800D3EE8();                            /* extern */
-M2C_UNK func_800E3FB4(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK updateRacerTrackProbes(M2C_UNK *, M2C_UNK);          /* extern */
 extern u8 D_800B8640;
 extern s8 D_8010066B;
 extern M2C_UNK D_80125280;
@@ -38,6 +38,6 @@ void func_800D3590(void *arg0) {
     } else if (D_800B8640 == 0) {
         func_800D3EE8();
         D_8010066B = 1;
-        func_800E3FB4(&D_80125280, 0);
+        updateRacerTrackProbes(&D_80125280, 0);
     }
 }
