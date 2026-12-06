@@ -2,8 +2,8 @@ extern s32 raceObjectCount;
 extern char raceObjects[];
 extern char D_802081E4[];
 extern char D_802081E6[];
-extern char D_8020827C[];
-extern char D_80208280[];
+extern char racerPosX[];
+extern char racerPosZ[];
 
 s32 fixedSin12(s32);
 s32 fixedCos12(s32);
@@ -27,8 +27,8 @@ void updateRaceObjectSpacing(void *racer) {
     if (raceObjectCount > 0) {
         do {
             if ((raceObjects + ((objIndex * 5) * 8 - objIndex) * 16) != racer) {
-                deltaX = *(s32 *)((char *) racer + 0xD4) - *(s32 *)(D_8020827C + ((objIndex * 5) * 8 - objIndex) * 16);
-                deltaZ = *(s32 *)((char *) racer + 0xD8) - *(s32 *)(D_80208280 + ((objIndex * 5) * 8 - objIndex) * 16);
+                deltaX = *(s32 *)((char *) racer + 0xD4) - *(s32 *)(racerPosX + ((objIndex * 5) * 8 - objIndex) * 16);
+                deltaZ = *(s32 *)((char *) racer + 0xD8) - *(s32 *)(racerPosZ + ((objIndex * 5) * 8 - objIndex) * 16);
                 speed = vec2Length(deltaX, deltaZ) / 600;
                 if (speed == 0) {
                     speed = 0x3E8;

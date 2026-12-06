@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006FA40();                            /* extern */
+s32 checkNearbyRacerBearing();                            /* extern */
 s32 func_80070104();                            /* extern */
 s32 updateRacerProximity(void *, s32);                     /* extern */
 s32 func_800710C8();                            /* extern */
@@ -27,7 +27,7 @@ void func_8006ED68(void *arg0) {
         temp_v0 = (*(u16 *)((s8 *)arg0 + 0x24A));
         switch (temp_v0) {
         case 1:
-            func_8006FA40();
+            checkNearbyRacerBearing();
             return;
         case 2:
             func_80070104();

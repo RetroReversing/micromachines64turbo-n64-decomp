@@ -1,7 +1,7 @@
 extern s32 raceObjectCount;
 extern s32 racerPairDistance[][8];
-extern s32 D_8020827C[];
-extern s32 D_80208280[];
+extern s32 racerPosX[];
+extern s32 racerPosZ[];
 s32 atan2Angle(s32, s32);
 void func_80071404(void *);
 
@@ -28,8 +28,8 @@ void func_80071404(void *);
             }
             if (pairDistance < 0x2BC && *(s16 *)((u8 *)racer + 0x25A) == 0) {
                 otherOffset = otherIndex * 0x270;
-                angleDelta = atan2Angle(*(s32 *)((u8 *)D_8020827C + otherOffset) - *(s32 *)((u8 *)racer + 0xD4),
-                                     *(s32 *)((u8 *)D_80208280 + otherOffset) - *(s32 *)((u8 *)racer + 0xD8));
+                angleDelta = atan2Angle(*(s32 *)((u8 *)racerPosX + otherOffset) - *(s32 *)((u8 *)racer + 0xD4),
+                                     *(s32 *)((u8 *)racerPosZ + otherOffset) - *(s32 *)((u8 *)racer + 0xD8));
                 headingOffset = *(s16 *)((u8 *)racer + 0xCE) - 0x400;
                 angleDelta = ((angleDelta - headingOffset) & 0xFFF) - 0xE3;
                 if ((u32)angleDelta >= 0xE3B) {

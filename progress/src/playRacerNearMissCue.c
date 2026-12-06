@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
 M2C_UNK dispatchRacerEffectState(void *);              /* extern */
 
-void func_8006F740(void *arg0) {
+void playRacerNearMissCue(void *arg0) {
     s16 temp_v0;
 
     if (M2C_FIELD(arg0, s16 *, 0x25A) < 0xFA) {

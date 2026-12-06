@@ -3,7 +3,7 @@ extern s16 D_800936E0[];
 s16 func_800302A4();
 void func_80030D1C();
 void func_80030D2C();
-void func_8006F740();
+void playRacerNearMissCue();
 void updateRaceObjectSpacing();
 void func_80070280();
 void updateRacerSkidEffect();
@@ -18,7 +18,7 @@ void func_800716F8();
     if (racer[0x98] != 0 && racer[0x12E] == 0 && racer[0x9D] == 0 && racer[0x130] == 0) {
         switch (*(u16 *)(racer + 0x24A)) {
         case 1:
-            func_8006F740(racer);
+            playRacerNearMissCue(racer);
             return;
         case 2:
             updateRaceObjectSpacing(racer);

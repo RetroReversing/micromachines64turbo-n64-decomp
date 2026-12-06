@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 s32 vec2Length();
 extern s32 raceObjectCount;
 extern char raceObjects[];
-extern char D_8020827C[];
-extern char D_80208280[];
+extern char racerPosX[];
+extern char racerPosZ[];
 extern char D_80208284[];
 
 void func_8006F7A8(void *arg0) {
@@ -40,7 +40,7 @@ void func_8006F7A8(void *arg0) {
                 if (var_v0_2 < 0) {
                     var_v0_2 = -var_v0_2;
                 }
-                if ((var_v0_2 < 0x1E) && (vec2Length(temp_s4 - *(s32 *)(D_8020827C + temp_v1), temp_s3 - *(s32 *)(D_80208280 + temp_v1)) < 0x5DC)) {
+                if ((var_v0_2 < 0x1E) && (vec2Length(temp_s4 - *(s32 *)(racerPosX + temp_v1), temp_s3 - *(s32 *)(racerPosZ + temp_v1)) < 0x5DC)) {
                     do { M2C_FIELD(arg0, s16 *, 0x266) = var_s0; } while (0);
                 }
             }

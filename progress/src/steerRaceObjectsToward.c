@@ -5,8 +5,8 @@ s32 vec2Length();
 extern s32 raceObjectCount;
 extern char D_802081E4[];
 extern char D_802081E6[];
-extern char D_8020827C[];
-extern char D_80208280[];
+extern char racerPosX[];
+extern char racerPosZ[];
 extern char D_802082D6[];
 extern char D_802082D7[];
 inline static int inline_fn(s32 arg0, int arg1)
@@ -39,8 +39,8 @@ void steerRaceObjectsToward(void *targetPos)
       offset = ((((objIndex * 4) + objIndex) * 8) - objIndex) * 0x10;
       if (((*(D_802082D6 + offset)) == 0) && ((*(D_802082D7 + offset)) == 0))
       {
-        deltaX = (*((s32 *) (((char *) targetPos) + 0))) - (*((s32 *) (D_8020827C + offset)));
-        deltaZ = (*((s32 *) (((char *) targetPos) + 4))) - (*((s32 *) (D_80208280 + offset)));
+        deltaX = (*((s32 *) (((char *) targetPos) + 0))) - (*((s32 *) (racerPosX + offset)));
+        deltaZ = (*((s32 *) (((char *) targetPos) + 4))) - (*((s32 *) (racerPosZ + offset)));
         offset_1 = vec2Length(deltaX, deltaZ) / 600;
         if (offset_1 == 0)
         {

@@ -18,8 +18,8 @@ s32 vec2Length();
 s32 func_80070E78();
 extern s32 raceObjectCount;
 extern char raceObjects[];
-extern char D_8020827C[];
-extern char D_80208280[];
+extern char racerPosX[];
+extern char racerPosZ[];
 extern char D_80208284[];
 extern char D_80208308[];
 
@@ -47,7 +47,7 @@ extern char D_80208308[];
                 if (dy < 0) {
                     dy = -dy;
                 }
-                if ((dy < 0x1E) && (vec2Length(carX - *(s32 *)(D_8020827C + objOffset), carZ - *(s32 *)(D_80208280 + objOffset)) < 0x1770) && (*(u16 *)(D_80208308 + objOffset) == 0)) {
+                if ((dy < 0x1E) && (vec2Length(carX - *(s32 *)(racerPosX + objOffset), carZ - *(s32 *)(racerPosZ + objOffset)) < 0x1770) && (*(u16 *)(D_80208308 + objOffset) == 0)) {
                     do { playSfxAtPosition(0x13, 0, 0x80, car + 0xD4); } while (0);
                     respawnCarOnTrack(other, 2);
                 }

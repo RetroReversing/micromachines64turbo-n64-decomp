@@ -2,8 +2,8 @@ s32 atan2Angle();
 s32 updateRaceObjectSpacing();
 extern s32 raceObjectCount;
 extern char racerPairDistance[];
-extern char D_8020827C[];
-extern char D_80208280[];
+extern char racerPosX[];
+extern char racerPosZ[];
 inline static int inline_fn(void *arg0)
 {
   return (*((s16 *) (((char *) arg0) + 0xCE))) - 0x400;
@@ -42,7 +42,7 @@ void func_80070104(void *arg0)
         if (((*var_v0) < 0x64) && ((*((s16 *) (((char *) arg0) + 0x260))) == 0))
         {
           temp_v0 = var_s0 * 0x270;
-          if (((u32) (((atan2Angle((*((s32 *) (D_8020827C + temp_v0))) - (*((s32 *) (((char *) arg0) + 0xD4))), (*((s32 *) (D_80208280 + temp_v0))) - (*((s32 *) (((char *) arg0) + 0xD8)))) - inline_fn(arg0)) & 0xFFF) - 0x31D)) < 0x9C6U)
+          if (((u32) (((atan2Angle((*((s32 *) (racerPosX + temp_v0))) - (*((s32 *) (((char *) arg0) + 0xD4))), (*((s32 *) (racerPosZ + temp_v0))) - (*((s32 *) (((char *) arg0) + 0xD8)))) - inline_fn(arg0)) & 0xFFF) - 0x31D)) < 0x9C6U)
           {
             updateRaceObjectSpacing(arg0);
           }

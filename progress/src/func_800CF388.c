@@ -39,8 +39,8 @@ extern s32 D_80125298;
 extern s32 D_801252F4;
 extern s32 D_802028C2;
 extern s32 raceObjects;
-extern s32 D_8020827C;
-extern s32 D_80208280;
+extern s32 racerPosX;
+extern s32 racerPosZ;
 extern s32 D_80208284;
 typedef struct { u8 flag; u8 pad[0x26F]; } D_802082D7_Ent;
 extern D_802082D7_Ent D_802082D7[];
@@ -179,7 +179,7 @@ void func_800CF388(void *arg0) {
             } while (i < raceObjectCount);
         }
         func_80066C60((s16) var_s6);
-        if (vec3Length((*(s32 *)((s8 *)&D_80125298 + 0)) - D_8020827C, (*(s32 *)((s8 *)&D_80125298 + 4)) - D_80208280, (*(s32 *)((s8 *)&D_80125298 + 8)) - D_80208284, (*(s32 *)((s8 *)&D_80125298 + 0))) <= 0x1869F) {
+        if (vec3Length((*(s32 *)((s8 *)&D_80125298 + 0)) - racerPosX, (*(s32 *)((s8 *)&D_80125298 + 4)) - racerPosZ, (*(s32 *)((s8 *)&D_80125298 + 8)) - D_80208284, (*(s32 *)((s8 *)&D_80125298 + 0))) <= 0x1869F) {
             D_80100669 = 1;
             func_800E4950(1, 0x1E);
         } else {
