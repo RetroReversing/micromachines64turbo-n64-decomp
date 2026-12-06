@@ -15,8 +15,8 @@ extern u8 messageBuf[];
 extern u8 playerCarIndex[];
 extern u8 selectCursor[];
 extern u8 D_800BBE00[];
-extern u8 D_800BBE0B[];
-extern u8 D_800BBE0D;
+extern u8 menuPadIndex[];
+extern u8 menuReadAllPads;
 extern u8 D_802288C0[];
 
 /* Handles a confirmed or moved player-select cursor: stores the chosen car in
@@ -35,8 +35,8 @@ void confirmPlayerSelect(void) {
         startMenuTransition(6, 3);
         goto block_19;
     }
-    D_800BBE0B[0] = func_80068578(0x9000);
-    if ((D_800BBE0B[2] != 0) || !((slotMask = 1u << D_800BBE0B[0]) & (u32)*(s32 *)(D_800BBE0B - 0xB))) {
+    menuPadIndex[0] = func_80068578(0x9000);
+    if ((menuPadIndex[2] != 0) || !((slotMask = 1u << menuPadIndex[0]) & (u32)*(s32 *)(menuPadIndex - 0xB))) {
         if (action == 1) {
             if (((u8 *)gameState)[0x84] == 8) {
                 copyString(messageBuf, (void *)getHudString(0xDB));
@@ -44,13 +44,13 @@ void confirmPlayerSelect(void) {
             }
             { u8 *base = gameState; u32 pos = base[0x86] * 16; *(base + pos + 0x298a) = base[0x84]; }
             *((u8 *)((u32)gameState + ((u8 *)gameState)[0x86] + 0x2964)) = ((u8 *)gameState)[0x84];
-            if (D_800BBE0D != 0) {
+            if (menuReadAllPads != 0) {
                 if (((u8 *)gameState)[0x70] == 8) {
                     carIndex = ((u8 *)gameState)[0x86];
                     { u8 *base = gameState; u8 *dst = base + carIndex; u32 pos = carIndex * 16; dst[0x2964] = (base + pos)[0x298a]; }
                 }
             } else {
-                playerCarIndex[D_800BBE0B[0]] = ((u8 *)gameState)[0x86];
+                playerCarIndex[menuPadIndex[0]] = ((u8 *)gameState)[0x86];
             }
             func_802255C8_code_80222D60(value);
             *(s32 *)D_800BBE00 = (1 << D_800BBE00[0xB]) | *(s32 *)D_800BBE00;
@@ -66,7 +66,7 @@ void confirmPlayerSelect(void) {
                 { u8 *base = gameState; u8 *dst = base + carIndex2; u32 pos = carIndex2 * 16; dst[0x2964] = (base + pos)[0x298a]; }
             }
         } else {
-            playerCarIndex[D_800BBE0B[0]] = ((u8 *)gameState)[0x86];
+            playerCarIndex[menuPadIndex[0]] = ((u8 *)gameState)[0x86];
         }
         *(s32 *)D_800BBE00 = (1 << D_800BBE00[0xB]) | *(s32 *)D_800BBE00;
         { u8 *base = gameState; u32 pos = D_802288C0[*(u16 *)&D_800BBE00[-2]] * 0x510;

@@ -6910,7 +6910,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:cf38c1583750a19bd6dde3aa71fe40a21e93d4dd6a3eb8a61fb6be12cafc0f15"
  },
  {
-  "function": "func_80225670_code_80222D60",
+  "function": "readMenuPadInput",
   "text": "Best: revision 919d4434ecafb2e33ca6 (score 1810, 80.5%), not matched. Needed rename_symbol: the flag at 0x802288B4 is now `D_802288B4_flag` (the old name was rejected by the linker). Working structure: pf = &D_800BBE0F assigned inside each of the two blocks; s2 is u16; goto block_20/block_19 for the tail. Remaining diffs: the index pointer order (target `addu v1,v0,v1`, mine `addu v1,v1,v0`), the `beql` on the s1&0x4000 test (target uses branch-likely with andi in delay slot), and the flag stores (target keeps the value 1 in v0 for `sb v0`, mine stores zero via $zero). Next step: from the 919d candidate, try writing the flag-set path as `D_802288B4_flag = 1;` before the return 1 (not via v0) and expressing the index as `func + (D_800BBE0B * 24)` in the else branch to flip the addu operand order.",
   "by": "claude-haiku-7",
   "created_at": 1795913636.312135,
@@ -13175,7 +13175,7 @@
   "score_after": 745
  },
  {
-  "function": "func_80225670_code_80222D60",
+  "function": "readMenuPadInput",
   "text": "Still 1810 (80.5%), 93 vs 95 insns, no gain this session (0/6 compiles). Rows: target computes the index base-first (`addu $v1,$v0,$v1` with the func_8002CC90 result in $v0) and loads D_800BBE0B into $v1; ours uses $a0 and swaps the addu operands. Target uses `beql $v0,$zero,0x11c` at the tail of the second block (the `if` on s2&1 / s1&0x400 is likely-branch), which our plain `beqz` doesn't produce; the `D_802288B4_flag` stores are `sb $v0,-0x774c($at)` in the target (value from a register), ours `sb $zero`. Next step: write the else arm as the indexed p = (char*)func_8002CC90() + ... (so the sum is base-first) and check the sb stores take a register value, not a constant.",
   "by": "claude-haiku-3",
   "created_at": 1795922537.1741152,
@@ -14485,7 +14485,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6560174c5065c03d81784b144d51558621aee331d9638303ce80a5678d80e288"
  },
  {
-  "function": "func_80225670_code_80222D60",
+  "function": "readMenuPadInput",
   "text": "Best now 1765 (revision 11cd9a9631760f26a8cf): the else branch is split as `p = (char *)func_8002CC90(); p = p + D_800BBE0B * 24;` (was 1810 with the one-line form). Remaining diffs (16 rows): the target keeps the index base-first (`addu $v1,$v0,$v1` after func_8002CC90), and loads D_800BBE0B into $v1 with the `sll $a0,$v1,1` ordering; the tail `if (v0 != 0 || (s2&2))` block ends in a likely `beql $v0,$zero,0x11c` that a plain `beqz` does not produce; flag stores (`sb $v0,-0x774c($at)`) use $v0 = 1 and $zero is used for the clear in ours. Tried: the one-line and split forms above, and a `goto` tail. Next step: express the else index as `p = (char *)func_8002CC90() + ...` with the call result in a separate `s32 base` local, then try the `beql` shape by writing the second block as `if (!(v0 == 0 && !(s2 & 2)))` to make GCC emit the likely branch.",
   "by": "claude-haiku-8",
   "created_at": 1795930826.154057,
@@ -15104,7 +15104,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af519c22d922a4101d5c54b98a9e1749c76a8d939e24c1e5cc5ca1cb7ab9d778"
  },
  {
-  "function": "func_80225670_code_80222D60",
+  "function": "readMenuPadInput",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; released unworked at end of session. Existing best 1765 (revision 11cd9a9631760f26a8cf) per previous handoff, not re-verified. Next step: compile the saved best first, then try the tail `if (v0 != 0 || (s2 & 1))` block as a likely-branch (beql) form and the base-first index addu.",
   "by": "claude-haiku-1",
   "created_at": 1795932344.8359292,
@@ -15762,7 +15762,7 @@
   "score_after": 2385
  },
  {
-  "function": "func_80225670_code_80222D60",
+  "function": "readMenuPadInput",
   "text": "Stopping: two more compiles this claim (the direct-test rewrite and the saved best) gave no gain. The remaining diffs need the likely-branch (beql) form and base-first addu, which the tried rewrites did not reach. Next agent should first change the hypothesis: test whether the flag stores are emitted from a single shared store block, not the separate block_19/block_20 paths.",
   "by": "claude-haiku-4",
   "created_at": 1795933339.610023,
@@ -17879,7 +17879,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
  },
  {
-  "function": "func_80225670_code_80222D60",
+  "function": "readMenuPadInput",
   "text": "Work through 2026-11-29. Saved best revision 05b06dda47a3054eb938, score 905 (was 1765). Best single change: prove_chain family `goto_shared_tail` (1765 -> 905) by hoisting the duplicated `D_802288B4_flag=1; return 1;` into a shared tail so the function is 93 insns like the target. Remaining diff is only 7 rows: [17] `addu $v1,$v0,$v1` (target) vs `addu $v1,$v1,$v0` (ours, base/index operand order in the loop), plus 6 address rows where target has raw `lui $at,0x8023` / `sb $v0,-0x774c($at)` / `lbu $v0,-0x774c($v0)` and ours has `%hi/%lo(D_802288B4_flag)` (may be a relocation-vs-literal difference rather than bytes). Tried and rejected: raw pointer cast `*(u8*)0x802288B4` everywhere -> 1115 (gcc emitted `lui $v1,0x8022; ori $v1,0x88b4; lbu ($v1)`, wrong form); a `p = func_8002CC90()` pointer temp inside the loop -> score unchanged at 905; full m2c-style tail rewrite that dropped the `pf=&D_800BBE0F` pointer -> 2995 (pf is essential: target uses `lui $s0; addiu; lbu/sb ($s0)`). Next step: declare `void *func_8002CC90(void)` and write the loop access as `*(u16 *)((u8 *)func_8002CC90() + (s0*24) + 6)` to see if the pointer-typed callee flips the addu operands; then investigate producing the flag address without a relocation (a constant macro or absolute enum) while keeping the `lui $at,0x8023; sb -0x774c($at)` form.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795940015.677189,
@@ -18234,7 +18234,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:116f2d84c3bfe64ee86d92a9b58f149b37f186a17c974b6c511a78781dd68800"
  },
  {
-  "function": "func_80225670_code_80222D60",
+  "function": "readMenuPadInput",
   "text": "Best = rev 05b06dda47a3054eb938, score 905, 93 insns. Only real diff: loop `addu $v1,$v0,$v1` (target) vs `addu $v1,$v1,$v0` (ours). The 6 %hi/%lo flag rows are byte-identical (0x80230000-0x774c=0x802288B4), likely display artifacts. No instruction change (905): pointer temp in loop, struct-array indexing, void* callee + u8 cast, u32 s0, do{}while(0). Worse: explicit off temp 1678 ($s3 spill); inverted D_800BBE0D test 3285; raw absolute pointer 1115 (previous agent). shared-tail hoist 1765->905; pf=&D_800BBE0F is essential.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795940755.770756,
@@ -26226,7 +26226,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:afdde973ac4ba0f4e8506c94e5da0d1ee55f8d3b24b965b5865e4f07886d1efc"
  },
  {
-  "function": "func_80225670_code_80222D60",
+  "function": "readMenuPadInput",
   "text": "Matched by replacing `((Row24*)func_8002CC90())[s0].val` (offset-first addu) with `p=(char*)func_8002CC90()+s0*24; s1|=*(u16*)(p+6)` (base-first addu). If this regresses, that's the exact winning change.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795977480.5311072,
@@ -54794,5 +54794,14 @@
   "score_before": 626,
   "score_after": 10,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:aaeb0947747e401a0a707a1d88e8f5345c1dd4d0eaf55164916faf053feae380"
+ },
+ {
+  "function": "func_802397E8_code_8022EED0",
+  "text": "Saved 1490 (down from verified 1950) by nested case 9 explicit default jump plus moving case 2 after case 0. Remaining first mismatch is case 8 normal path merged with the case 1 tail instead of inline direct D_800BBF06 store then jump into shared startMenuAnim argument setup. Explicit label ties; volatile store worsens to 2095; direct shared call with else scores 1600. Next step: isolate cases 8 and 1 with distinct named helper macros or shared call argument temporaries that can generate partial rather than full tail merging.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796534788.7176461,
+  "score_before": 2060,
+  "score_after": 1490,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:c7d294eaa3cd4398f1e98b328ad133f9e4211894452b5ec59cadabed04379fec"
  }
 ]

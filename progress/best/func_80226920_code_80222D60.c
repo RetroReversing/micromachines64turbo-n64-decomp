@@ -32,7 +32,7 @@ M2C_UNK startMenuAnim(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* e
 s32 func_800683A0(s8 *);                            /* extern */
 M2C_UNK startMenuTransition(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK buildSelectableSlotList();              /* extern */
-s32 func_80225670_code_80222D60();                  /* extern */
+s32 readMenuPadInput();                  /* extern */
 M2C_UNK func_80225A14_code_80222D60();              /* extern */
 s32 drawRaceStandings();                  /* extern */
 M2C_UNK func_8022650C_code_80222D60(M2C_UNK);       /* extern */
@@ -52,9 +52,9 @@ extern u16 selectCursor;
 extern M2C_UNK D_800BBE04;
 extern M2C_UNK D_800BBE08;
 extern u8 D_800BBE09;
-extern u8 D_800BBE0B;
-extern u8 D_800BBE0D;
-extern M2C_UNK D_800BBE0F;
+extern u8 menuPadIndex;
+extern u8 menuReadAllPads;
+extern M2C_UNK menuToggleFlag;
 extern M2C_UNK raceEndPanelImage;
 extern s32 menuTransitionIndex;
 extern u8 D_80125590;
@@ -89,7 +89,7 @@ s32 func_80226920_code_80222D60(void) {
     temp_s6 = M2C_FIELD(gameState, u8 *, 0x85);
     var_s7 = 0;
     var_s2 = 1;
-    if (D_800BBE0D != 0) {
+    if (menuReadAllPads != 0) {
         var_s0 = getPadPressedBits();
         temp_v1 = var_s0 ^ D_802286F0_code_80222D60;
     } else {
@@ -100,7 +100,7 @@ s32 func_80226920_code_80222D60(void) {
     D_802286F0_code_80222D60 = temp_v0;
     var_s0 = temp_v1 & temp_v0;
 #define temp_s0 var_s0
-    if (D_800BBE0D != 0) {
+    if (menuReadAllPads != 0) {
         var_s1 = getPadHeldButtons();
     } else {
         var_s1 = func_800683A0(&playerCarIndex);
@@ -178,7 +178,7 @@ block_52:
         }
         goto block_76;
     case 4: {
-        u8 *p = &D_800BBE0B;
+        u8 *p = &menuPadIndex;
         if (!(updateTwoDigitEntry(p[0]) & 0xFF) /****/ && (var_v0_3 = -0xA0)) goto block_76;
         var_v0_3 = -0xA0;
         initHudPanel(p - 0x247, 3, 1, 1, var_v0_3, 8, 0x9CU, 0x20U);
@@ -194,19 +194,19 @@ block_52:
         initHudPanel(&D_800BBBC4, 3, 1, 1, var_v0_3, 8, 0x9CU, 0x20U);
         func_802248D4_code_80222D60(&D_800BBB8C, (s32) &raceEndPanelImage, 3, 0, 0U, 0xAAU, -0x52, 0x3C, 0x40, 0x14);
         func_802248D4_code_80222D60(&D_800BBB54, (s32) &raceEndPanelImage, 3, 0, 0U, 0xAAU, -0x52, 0x5C, 0x40, 0x14);
-        M2C_FIELD(&D_800BBE0F, u8 *, 0) = 0U;
-        M2C_FIELD(&D_800BBE0F, s8 *, -5) = 5;
-        M2C_FIELD(&D_800BBE0F, s8 *, -6) = 0;
+        M2C_FIELD(&menuToggleFlag, u8 *, 0) = 0U;
+        M2C_FIELD(&menuToggleFlag, s8 *, -5) = 5;
+        M2C_FIELD(&menuToggleFlag, s8 *, -6) = 0;
 block_45:
         startMenuAnim(&D_800BBE04, 2, 0xF, 0, var_v0_3, 0, 1);
         playSfx(9);
         goto block_76;
     case 5:
-        if (func_80225670_code_80222D60() & 0xFF) {
+        if (readMenuPadInput() & 0xFF) {
             if (getMenuConfirmFlag() & 0xFF) {
                 var_a0 = 3;
             } else {
-                if (M2C_FIELD(&D_800BBE0F, u8 *, 0) != 0) {
+                if (M2C_FIELD(&menuToggleFlag, u8 *, 0) != 0) {
                     startMenuTransition(6, 3);
                     var_a0 = 7;
                 } else {
@@ -246,7 +246,7 @@ block_56:
             }
             if (M2C_FIELD(gameState, u8 *, 0x86) == M2C_FIELD(gameState, u8 *, 0x6E)) {
                 var_a0_2 = 0;
-                if (D_800BBE0D == 0) {
+                if (menuReadAllPads == 0) {
                     do {
                         u8 *dst = (u8 *)gameState;
                         s32 idx = var_a0_2;
