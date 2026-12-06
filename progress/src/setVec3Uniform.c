@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800299B8(void *arg0, f32 arg1) {
-    M2C_FIELD(arg0, f32 *, 0) = arg1;
-    M2C_FIELD(arg0, f32 *, 4) = arg1;
-    M2C_FIELD(arg0, f32 *, 8) = arg1;
+/* Sets all three f32 components of the vector at vec to value. */ void setVec3Uniform(void *vec, f32 value) {
+    M2C_FIELD(vec, f32 *, 0) = value;
+    M2C_FIELD(vec, f32 *, 4) = value;
+    M2C_FIELD(vec, f32 *, 8) = value;
 }
