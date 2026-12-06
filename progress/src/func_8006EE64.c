@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80069294(void *);                      /* extern */
+M2C_UNK startMatchingTriggerEffects(void *);                      /* extern */
 M2C_UNK func_8006F380(void *);                      /* extern */
 M2C_UNK func_8006FE80(void *);                      /* extern */
 M2C_UNK func_80070278(void *);                      /* extern */
@@ -73,7 +73,7 @@ void func_8006EE64(void *arg0) {
     if ((M2C_FIELD(arg0, s16 *, 0x11C) == 0xE) & (temp_s1 != 0)) {
         M2C_FIELD(arg0, s16 *, 0x25A) = 0;
     }
-    func_80069294(arg0);
+    startMatchingTriggerEffects(arg0);
     if (((s32) temp_s1 < 7)) {
         if (((s32) temp_s1 >= 5)) {
             resolvePendingEvent(arg0);
