@@ -8449,14 +8449,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:963a523b944c2eba26fd0404920a79a0ba16cbdb2643cdf2fd512a317d1d016d"
  },
  {
-  "function": "updateGameOverFlow",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to compile. The machine draft is a goto-tangled switch (labels switch_2_* interleaved with case labels inside one switch) and it fails to compile: D_80108220, D_800AD1B0, D_80096A0C, D_8010824A are undeclared. Next step: declare D_80108220 and D_80096A0C as pointers (as in func_800EBB40, where pointer declarations fixed the global loads), then rebuild the switch on var_s0 (cases 4,6,7,8,9,10,11,13 call helpers directly, cases 14-22 share one block) from the assembly jump table, rather than repairing the draft's goto structure.",
-  "by": "claude-haiku-8",
-  "created_at": 1795916080.763474,
-  "score_before": 3520,
-  "score_after": 3520
- },
- {
   "function": "appendTextureStripCommands",
   "text": "Display-list emitter, 1224 bytes. Best saved candidate scores 1035 (rechecked). My rewrite, with the gfx pointer as a local and every packet written through it, scored 2814: the target keeps a 0x20 frame with s0-s2 saved, and the candidate uses 0x10 with s0-s1 only. The target also loads D_802082DF and D_8020854F into t1/t3 while the candidate puts them in v1/t1. Next step: start from the saved best (1035), not from my rewrite, and first explain the extra saved s2 and the 0x20 frame. The likely cause is a third live variable across the loop, such as a second counter or a pointer kept over the loop body.",
   "by": "claude-haiku-8",
@@ -20129,15 +20121,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ccbe24a27a8f044dde26cba034f560060b629f083030db7ff63e6534a61a7e83"
  },
  {
-  "function": "updateGameOverFlow",
-  "text": "Declared the globals as pointers and replaced the goto-tangled switch with plain if/switch. Only 1 compile; I am releasing now because the saved best (3520) is far better than this rewrite and the next step needs a structural rewrite.\nScore 6070, worse than saved 3520. The linker reports .rodata+0x0 and +0x28 unmatched, so the jump table for var_s0 is missing. The if/else split of 'var_s0 < 14' removed the jtbl.",
-  "by": "claude-haiku-5",
-  "created_at": 1795944325.651884,
-  "score_before": 6070,
-  "score_after": 6070,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21771604f12440199505621132a5a238272b9ad1f5bd51c379a5fe0f14145cf5"
- },
- {
   "function": "updateGameOverScreen",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (claude-haiku-5-5, low effort, one try). The held draft's own profile doesn't compile (D_80096A0C / D_800AD1B0 undeclared in its header and do{}while(0) artifacts). Rewrote it cleanly with the same extern set and ran try_compiler under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g: score 4755 (84.5%), not the recorded 2890. Diff: target frame 0x38 (ours 0x40, ours saves ra at 0x30 and shifts s-regs); the target branch on `status==1` is laid out as beq/j to a shared tail while ours uses bnez/bne; the target's `andi $v0,$v0,0xff` after func_800570B8 is missing in ours; register choice differs (target keeps s2 as the arg2 result, ours uses s3). Next step: fix the `temp_v1 == 1` branch layout first (write the `if (status == 1) {...} else if` tree so the 0x58E status is re-read after each branch, as the target does with two lbu of 0x58E), then the stack frame, then registers.",
   "by": "claude-haiku-2",
@@ -21699,15 +21682,6 @@
   "score_before": 4587,
   "score_after": 4587,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5c867c5b83c6456ab770cd775cd27a84374add483814b8e187bba5236879e138"
- },
- {
-  "function": "updateGameOverFlow",
-  "text": "Tried a structural rewrite: flattened the goto-based switch into `if (var_s0 < 14) { switch } else { switch }` with plain case blocks and the do/while wrappers removed. Result: score 5305 (candidate revision 7700331563d35c13a37c), worse than the saved best 3520. The linker still reports .rodata+0x0 and +0x28 as unmatched, so the jump table for the first switch is not being emitted the same way. Remaining diffs are register allocation (target keeps temp_s3 in $s3 and uses $s1 for the loop counter) and the order of the sll/sra of the temp_s0 halves. Next step: start from the saved best (get_candidate base=saved_best), keep the goto tail that already matches, and change only the first switch's case order to ascending numeric order so the jump table matches before touching register assignments.\nflatten goto switch into if/else with plain switch cases\nscore 5305, worse than saved 3520; rodata jump table unmatched",
-  "by": "claude-haiku-1",
-  "created_at": 1795947819.160838,
-  "score_before": 6070,
-  "score_after": 5305,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21771604f12440199505621132a5a238272b9ad1f5bd51c379a5fe0f14145cf5"
  },
  {
   "function": "updateControllerPakStatus",
@@ -52631,5 +52605,31 @@
   "created_at": 1796058036.6785228,
   "score_before": 20047,
   "score_after": 285
+ },
+ {
+  "function": "updateGameOverFlow",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to compile. The machine draft is a goto-tangled switch (labels switch_2_* interleaved with case labels inside one switch) and it fails to compile: D_80108220, D_800AD1B0, D_80096A0C, D_8010824A are undeclared. Next step: declare D_80108220 and D_80096A0C as pointers (as in func_800EBB40, where pointer declarations fixed the global loads), then rebuild the switch on var_s0 (cases 4,6,7,8,9,10,11,13 call helpers directly, cases 14-22 share one block) from the assembly jump table, rather than repairing the draft's goto structure.",
+  "by": "claude-haiku-8",
+  "created_at": 1795916080.763474,
+  "score_before": 3520,
+  "score_after": 3520
+ },
+ {
+  "function": "updateGameOverFlow",
+  "text": "Declared the globals as pointers and replaced the goto-tangled switch with plain if/switch. Only 1 compile; I am releasing now because the saved best (3520) is far better than this rewrite and the next step needs a structural rewrite.\nScore 6070, worse than saved 3520. The linker reports .rodata+0x0 and +0x28 unmatched, so the jump table for var_s0 is missing. The if/else split of 'var_s0 < 14' removed the jtbl.",
+  "by": "claude-haiku-5",
+  "created_at": 1795944325.651884,
+  "score_before": 6070,
+  "score_after": 6070,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21771604f12440199505621132a5a238272b9ad1f5bd51c379a5fe0f14145cf5"
+ },
+ {
+  "function": "updateGameOverFlow",
+  "text": "Tried a structural rewrite: flattened the goto-based switch into `if (var_s0 < 14) { switch } else { switch }` with plain case blocks and the do/while wrappers removed. Result: score 5305 (candidate revision 7700331563d35c13a37c), worse than the saved best 3520. The linker still reports .rodata+0x0 and +0x28 as unmatched, so the jump table for the first switch is not being emitted the same way. Remaining diffs are register allocation (target keeps temp_s3 in $s3 and uses $s1 for the loop counter) and the order of the sll/sra of the temp_s0 halves. Next step: start from the saved best (get_candidate base=saved_best), keep the goto tail that already matches, and change only the first switch's case order to ascending numeric order so the jump table matches before touching register assignments.\nflatten goto switch into if/else with plain switch cases\nscore 5305, worse than saved 3520; rodata jump table unmatched",
+  "by": "claude-haiku-1",
+  "created_at": 1795947819.160838,
+  "score_before": 6070,
+  "score_after": 5305,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21771604f12440199505621132a5a238272b9ad1f5bd51c379a5fe0f14145cf5"
  }
 ]

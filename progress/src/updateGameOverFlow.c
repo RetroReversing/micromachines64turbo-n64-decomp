@@ -20,7 +20,7 @@ extern void *gameState;
 extern u8 D_800AD1B0;
 extern void *D_80108220;
 extern u16 D_8010824A;
-/* Updates shared menu animations and dispatches the current game-over screen state. */ s32 updateGameOverFlow(void)
+/* Updates the game-over menu animations, dispatches the current menu state's handler, and returns the screen result. */ /* Updates shared menu animations and dispatches the current game-over screen state. */ s32 updateGameOverFlow(void)
 {
   u8 __repair_call_argument;
   s16 inputFade;
@@ -28,12 +28,12 @@ extern u16 D_8010824A;
   s32 shiftedInputFade;
   s32 inputFadeValue;
   s32 playerOffset;
-  s32 screenFinished;
+  s32 screenResult;
   s32 playerIndex;
   u16 menuTimer;
   u8 playerType;
   u8 postMenuState;
-  u8 rawMenuState;
+  u8 rawMenuKey;
   u8 playerTypeForExit;
   u32 menuState;
   playerIndex = 0;
@@ -79,8 +79,8 @@ extern u16 D_8010824A;
     playerIndex += 1;
   }
   while (playerIndex < 8);
-  rawMenuState = *((u8 *) (((s8 *) D_80108220) + 0xFF5));
-  switch (rawMenuState)
+  rawMenuKey = *((u8 *) (((s8 *) D_80108220) + 0xFF5));
+  switch (rawMenuKey)
   {
     case 1:
       menuState = *((u8 *) (((s8 *) D_80108220) + 0xFF6));
@@ -234,7 +234,7 @@ extern u16 D_8010824A;
       }
 
   }
-  screenFinished = func_800E6A94();
+  screenResult = func_800E6A94();
   func_8004DD60();
   if (menuState == 3)
   {
@@ -255,5 +255,5 @@ extern u16 D_8010824A;
       ;
     }
   }
-  return screenFinished & 0xFF;
+  return screenResult & 0xFF;
 }
