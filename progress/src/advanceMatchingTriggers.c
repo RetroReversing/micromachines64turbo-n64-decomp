@@ -14,19 +14,19 @@ typedef s32 M2C_UNK32;
 
 extern void *activeTriggerList;
 
-void advanceMatchingTriggers(void *arg0) {
-    s16 temp_v1;
-    void *var_a1;
+/* Walks the active trigger list and adds 0x64 to each trigger whose id matches the racer's 0x216 field. */ void advanceMatchingTriggers(void *racer) {
+    s16 triggerId;
+    void *trigger;
 
-    var_a1 = activeTriggerList;
-    if (var_a1 != NULL) {
+    trigger = activeTriggerList;
+    if (trigger != NULL) {
         __repair_rows: {
-            temp_v1 = M2C_FIELD(var_a1, s16 *, 8);
-            if (temp_v1 == M2C_FIELD(arg0, s16 *, 0x216)) {
-                M2C_FIELD(var_a1, s16 *, 8) = (s16) (temp_v1 + 0x64);
+            triggerId = M2C_FIELD(trigger, s16 *, 8);
+            if (triggerId == M2C_FIELD(racer, s16 *, 0x216)) {
+                M2C_FIELD(trigger, s16 *, 8) = (s16) (triggerId + 0x64);
             }
-            var_a1 = M2C_FIELD(var_a1, M2C_UNK **, 0xC);
+            trigger = M2C_FIELD(trigger, M2C_UNK **, 0xC);
         }
-if (var_a1 != NULL) goto __repair_rows;
+if (trigger != NULL) goto __repair_rows;
     }
 }
