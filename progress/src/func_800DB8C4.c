@@ -1,4 +1,4 @@
-extern u8 D_80117430;
+extern u8 gDrawListFreeHint;
 extern u8 drawListCount;
 typedef struct 
 {
@@ -39,9 +39,9 @@ void func_800DB8C4(u8 arg0)
       *((s16 *) (drawListPolyCount + temp_v1_2)) = 0;
       *((u8 *) (D_8011ACC1 + temp_v1_2)) = 0;
       drawListCount -= 1;
-      if (temp_a1 < ((u8) D_80117430))
+      if (temp_a1 < ((u8) gDrawListFreeHint))
       {
-        D_80117430 = arg0;
+        gDrawListFreeHint = arg0;
       }
     }
   }

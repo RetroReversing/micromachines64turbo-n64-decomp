@@ -5645,7 +5645,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:da9abe9d5d5f7010f44fb78a4a485582f8f7aeae3d243e426276b4f24462aaa8"
  },
  {
-  "function": "func_800DB7F0",
+  "function": "insertDrawListEntry",
   "text": "Target shape decoded from full assembly (59 insns): early `if (D_80117439 == 0x32) return 0xFD` must emit `bne $v1,$v0,body` with 0xFD materialized in the delay slot then `j epilogue`; `old` (D_80117430) stays in $a2 whole function and every `return old` is `andi $v0,$a2,0xff`; loop bottom is `addiu a0,1; andi v1,a0,0xff; sltiu v0,v1,0x32; bnez loop; sll v0,v1,3` (a do/while with index cached in a0 and byte index in v1). Tried a clean source with s32 old + explicit (u8) casts + break-on-loop-exit: fresh score 1950 (better than inherited 2105, worse than saved_best 1310). It still inverts the first branch to `beq` and puts old in a1. ~5000 prior trials exist; do not repeat them.\nClean rewrite at revision 421cb1b864def3c02285 with s32 old, (u8)old returns, u8[] table, for(;;) with break on (u8)idx >= 0x32\nscore 1950; first branch still beq not target bne, old in a1 not a2, missing move a0,v0 / move v1,v0, extra jump at loop exit",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795901735.050448,
@@ -9603,7 +9603,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b4dbd6f5f278b327802662391187b5459009190a1f5eb472816388615208ddea"
  },
  {
-  "function": "func_800DB7F0",
+  "function": "insertDrawListEntry",
   "text": "Stopping here: best score 45 (99.1%), saved; not matched. Source: typedef struct { u8 b; u8 pad[7]; } Rec8; extern u8 D_80117430, D_80117439; extern Rec8 D_8011ACC0[]; s32 func(s8 arg0) with s32 i, s32 n, u8 old: if (count==0x32) return 0xFD; old=idx; D_8011ACC0[old].b=arg0; count++; if ((u8)count<0x32){ n=idx+1; idx=n; i=n; while((u8)i<0x32){ if(D_8011ACC0[(u8)i].b==0xFE){ idx=i; return old;} i++; } } return old;. Rec8 struct indexing and the separate `i = n` copy were the key fixes (1310 -> 45). Only register allocation remains: target keeps `old` in $a2 and 0xFE in $a1; mine swaps them. Tried without gain: old as s32 with `& 0xFF` returns (45), (unsigned short) index (90), char/u32 i, volatile count, do-while wrapper (90), n = old+1 (455), u8 temp for the loop index (875, control flow changed). Next step: try a different expression for the first store/index (e.g. pointer arithmetic on a u8 base) or compiler_experiments on the -O1 register allocation of the 0xFE compare.",
   "by": "claude-haiku-2",
   "created_at": 1795917756.346793,

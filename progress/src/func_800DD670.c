@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800DB7F0(M2C_UNK);                         /* extern */
+s32 insertDrawListEntry(M2C_UNK);                         /* extern */
 
 s32 func_800DD670(void) {
-    return func_800DB7F0(3) & 0xFF;
+    return insertDrawListEntry(3) & 0xFF;
 }

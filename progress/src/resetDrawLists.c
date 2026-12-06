@@ -2,7 +2,7 @@ s32 func_8005B220(void);
 void setDrawListEntry(s32, s32);
 extern s32 raceObjectCount;
 extern u8 D_80093277;
-extern s8 D_80117430;
+extern s8 gDrawListFreeHint;
 extern s16 firstFreePolyIndex;
 extern s16 activePolyCount;
 extern s8 showTrackMapFlag;
@@ -24,7 +24,7 @@ extern char drawListPolyCount[];
 
     showTrackMapFlag = 0;
     drawListCount = 0;
-    D_80117430 = 0;
+    gDrawListFreeHint = 0;
     activePolyCount = 0;
     firstFreePolyIndex = 0;
 
