@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void transformVec3ByObjectMatrix(void *arg0, void *arg1, void *arg2) {
-    M2C_FIELD(arg2, s32 *, 0) = (s32) (((s32) ((M2C_FIELD(arg0, s16 *, 0) * M2C_FIELD(arg1, s16 *, 0)) + (M2C_FIELD(arg0, s16 *, 2) * M2C_FIELD(arg1, s16 *, 2)) + (M2C_FIELD(arg0, s16 *, 4) * M2C_FIELD(arg1, s16 *, 4))) >> 0xC) + M2C_FIELD(arg0, s32 *, 0x14));
-    M2C_FIELD(arg2, s32 *, 4) = (s32) (((s32) ((M2C_FIELD(arg0, s16 *, 6) * M2C_FIELD(arg1, s16 *, 0)) + (M2C_FIELD(arg0, s16 *, 8) * M2C_FIELD(arg1, s16 *, 2)) + (M2C_FIELD(arg0, s16 *, 0xA) * M2C_FIELD(arg1, s16 *, 4))) >> 0xC) + M2C_FIELD(arg0, s32 *, 0x18));
-    M2C_FIELD(arg2, s32 *, 8) = (s32) (((s32) ((M2C_FIELD(arg0, s16 *, 0xC) * M2C_FIELD(arg1, s16 *, 0)) + (M2C_FIELD(arg0, s16 *, 0xE) * M2C_FIELD(arg1, s16 *, 2)) + (M2C_FIELD(arg0, s16 *, 0x10) * M2C_FIELD(arg1, s16 *, 4))) >> 0xC) + M2C_FIELD(arg0, s32 *, 0x1C));
+/* Multiplies a packed s16 3x3 rotation matrix by a short vector (4.12 fixed point), adds the object's s32 translation at offset 0x14, and writes the s32 result to outVec. */ void transformVec3ByObjectMatrix(void *matrix, void *inVec, void *outVec) {
+    M2C_FIELD(outVec, s32 *, 0) = (s32) (((s32) ((M2C_FIELD(matrix, s16 *, 0) * M2C_FIELD(inVec, s16 *, 0)) + (M2C_FIELD(matrix, s16 *, 2) * M2C_FIELD(inVec, s16 *, 2)) + (M2C_FIELD(matrix, s16 *, 4) * M2C_FIELD(inVec, s16 *, 4))) >> 0xC) + M2C_FIELD(matrix, s32 *, 0x14));
+    M2C_FIELD(outVec, s32 *, 4) = (s32) (((s32) ((M2C_FIELD(matrix, s16 *, 6) * M2C_FIELD(inVec, s16 *, 0)) + (M2C_FIELD(matrix, s16 *, 8) * M2C_FIELD(inVec, s16 *, 2)) + (M2C_FIELD(matrix, s16 *, 0xA) * M2C_FIELD(inVec, s16 *, 4))) >> 0xC) + M2C_FIELD(matrix, s32 *, 0x18));
+    M2C_FIELD(outVec, s32 *, 8) = (s32) (((s32) ((M2C_FIELD(matrix, s16 *, 0xC) * M2C_FIELD(inVec, s16 *, 0)) + (M2C_FIELD(matrix, s16 *, 0xE) * M2C_FIELD(inVec, s16 *, 2)) + (M2C_FIELD(matrix, s16 *, 0x10) * M2C_FIELD(inVec, s16 *, 4))) >> 0xC) + M2C_FIELD(matrix, s32 *, 0x1C));
 }
