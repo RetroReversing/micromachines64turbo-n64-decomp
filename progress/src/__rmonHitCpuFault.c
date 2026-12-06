@@ -16,7 +16,7 @@ M2C_UNK __rmonMaskIdleThreadInts();                 /* extern */
 M2C_UNK __rmonStopUserThreads(M2C_UNK);             /* extern */
 M2C_UNK rmonFindFaultedThreads();                   /* extern */
 
-void __rmonHitCpuFault(void) {
+/* Handles a CPU fault for the remote monitor: masks idle-thread interrupts, stops user threads, and locates the faulted threads. */ void __rmonHitCpuFault(void) {
     __rmonMaskIdleThreadInts();
     __rmonStopUserThreads(0);
     rmonFindFaultedThreads();
