@@ -14,7 +14,7 @@ s32 func_800CEAB0();
 s32 updateObjectList();
 s32 runDrawList();
 s32 updateCameraAngles();
-s32 func_800E3E90();
+s32 copyStateWithDeltas();
 s32 updateCameraChannels();
 s32 func_8012DF4C();
 extern s32 D_800932A0;
@@ -51,7 +51,7 @@ char __repair_stack_padding[8];
         } while (frameIndex < D_800932A0);
     }
     updateCameraAngles(cameraState);
-    func_800E3E90(cameraState, D_800AD1B8);
+    copyStateWithDeltas(cameraState, D_800AD1B8);
     updateRaceCountdownSfx();
     if (D_800C2EB4 != 0) {
         updateWobble();

@@ -22,7 +22,7 @@ s32 func_8004BBC8(s32, s32);                    /* extern */
 s32 func_8004BBE0(s32);                     /* extern */
 s32 checkRaceFinish();                            /* extern */
 s32 func_800D041C();                            /* extern */
-s32 func_800E3E90(void *, u16 *);                       /* extern */
+s32 copyStateWithDeltas(void *, u16 *);                       /* extern */
 extern f64 D_800267C8;
 extern f64 D_800267D0;
 extern f32 D_800267D8;
@@ -116,7 +116,7 @@ s32 __repair_phase_temp_a0_2;
     sp58[0] = 0;
     sp58[1] = 0;
     sp58[2] = 0;
-    func_800E3E90(arg0, sp68);
+    copyStateWithDeltas(arg0, sp68);
     sp30[0] = 0;
     sp30[1] = 0;
     sp30[2] = -sp68[2];
