@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 vec2Length();
+s32 vec2LengthSquared();
 extern void *activeNodeList;
 
 /* Sums a distance-weighted tint from the object list around the origin, then adds it to the object's three base colour bytes, clamped to 0xFF. */ void updateObjectTintColor(void *arg0, void *arg1, void *arg2) {
@@ -34,7 +34,7 @@ extern void *activeNodeList;
     originX = M2C_FIELD(arg0, s16 *, 0) + M2C_FIELD(arg2, s16 *, 0);
     originY = M2C_FIELD(arg0, s16 *, 2) + M2C_FIELD(arg2, s16 *, 2);
     while (obj != NULL) {
-        term = vec2Length(M2C_FIELD(obj, s16 *, 4) - originX, M2C_FIELD(obj, s16 *, 6) - originY);
+        term = vec2LengthSquared(M2C_FIELD(obj, s16 *, 4) - originX, M2C_FIELD(obj, s16 *, 6) - originY);
         weight = M2C_FIELD(obj, s32 *, 0x10);
         if (term == 0) {
             term = 0x64;

@@ -1,6 +1,6 @@
 s32 fixedSin12(s32);
 s32 fixedCos12(s32);
-s32 vec2Length(s32, s32);
+s32 vec2LengthSquared(s32, s32);
 void updateSideMarkers(void *);
 f32 sqrtf(f32);
 s32 playSfxAtPosition(s32, s32, s32, void *);
@@ -21,7 +21,7 @@ s32 respawnCarOnTrack(void *, s32);
   s32 offsetZ;
   void *posPtr;
   targetAngle = atan2Angle((*((s32 *) (((char *) arg0) + 0xD4))) - (*((s32 *) (((char *) arg1) + 0))), (*((s32 *) (((char *) arg0) + 0xD8))) - (*((s32 *) (((char *) arg1) + 4))));
-  if ((((((u32) ((((*((s32 *) (((char *) arg1) + 0x10))) - targetAngle) & 0xFFF) - 0x201)) >= 0xBFFU) || ((*((s16 *) (((char *) arg0) + 0x1FC))) != 0)) && ((distF = sqrtf((f32) vec2Length((*((s32 *) (((char *) arg0) + 0xD4))) - (*((s32 *) (((char *) arg1) + 0))), (*((s32 *) (((char *) arg0) + 0xD8))) - (*((s32 *) (((char *) arg1) + 4))))), targetDist = (s32) distF, (targetDist < 0x321) != 0))) && (((u32) ((*((s32 *) (((char *) arg0) + 0xDC))) + 0x320)) < 0x641U))
+  if ((((((u32) ((((*((s32 *) (((char *) arg1) + 0x10))) - targetAngle) & 0xFFF) - 0x201)) >= 0xBFFU) || ((*((s16 *) (((char *) arg0) + 0x1FC))) != 0)) && ((distF = sqrtf((f32) vec2LengthSquared((*((s32 *) (((char *) arg0) + 0xD4))) - (*((s32 *) (((char *) arg1) + 0))), (*((s32 *) (((char *) arg0) + 0xD8))) - (*((s32 *) (((char *) arg1) + 4))))), targetDist = (s32) distF, (targetDist < 0x321) != 0))) && (((u32) ((*((s32 *) (((char *) arg0) + 0xDC))) + 0x320)) < 0x641U))
   {
     if ((*((s16 *) (((char *) arg0) + 0x120))) != 0)
     {

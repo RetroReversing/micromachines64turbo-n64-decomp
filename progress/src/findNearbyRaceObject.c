@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 vec2Length();
+s32 vec2LengthSquared();
 extern s32 raceObjectCount;
 extern char raceObjects[];
 extern char racerPosX[];
@@ -40,7 +40,7 @@ extern char racerPosY[];
                 if (heightDelta < 0) {
                     heightDelta = -heightDelta;
                 }
-                if ((heightDelta < 0x1E) && (vec2Length(posX - *(s32 *)(racerPosX + objOffset), posZ - *(s32 *)(racerPosZ + objOffset)) < 0x5DC)) {
+                if ((heightDelta < 0x1E) && (vec2LengthSquared(posX - *(s32 *)(racerPosX + objOffset), posZ - *(s32 *)(racerPosZ + objOffset)) < 0x5DC)) {
                     do { M2C_FIELD(arg0, s16 *, 0x266) = objIndex; } while (0);
                 }
             }

@@ -8,7 +8,7 @@ extern char racerPosZ[];
 s32 fixedSin12(s32);
 s32 fixedCos12(s32);
 s32 atan2Angle(s32, s32);
-s32 vec2Length(s32, s32);
+s32 vec2LengthSquared(s32, s32);
 void playSfxAtPosition(s32, s32, s32, void *);
 
 /* Nudges every other race object's position by a speed-scaled step away from this racer, then updates this racer's spacing fields and plays its sound. */
@@ -29,7 +29,7 @@ void updateRaceObjectSpacing(void *racer) {
             if ((raceObjects + ((objIndex * 5) * 8 - objIndex) * 16) != racer) {
                 deltaX = *(s32 *)((char *) racer + 0xD4) - *(s32 *)(racerPosX + ((objIndex * 5) * 8 - objIndex) * 16);
                 deltaZ = *(s32 *)((char *) racer + 0xD8) - *(s32 *)(racerPosZ + ((objIndex * 5) * 8 - objIndex) * 16);
-                speed = vec2Length(deltaX, deltaZ) / 600;
+                speed = vec2LengthSquared(deltaX, deltaZ) / 600;
                 if (speed == 0) {
                     speed = 0x3E8;
                 } else {

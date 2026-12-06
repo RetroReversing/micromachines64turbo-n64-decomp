@@ -1,7 +1,7 @@
 s32 fixedSin12();
 s32 fixedCos12();
 s32 atan2Angle();
-s32 vec2Length();
+s32 vec2LengthSquared();
 extern s32 raceObjectCount;
 extern char D_802081E4[];
 extern char D_802081E6[];
@@ -41,7 +41,7 @@ void steerRaceObjectsToward(void *targetPos)
       {
         deltaX = (*((s32 *) (((char *) targetPos) + 0))) - (*((s32 *) (racerPosX + offset)));
         deltaZ = (*((s32 *) (((char *) targetPos) + 4))) - (*((s32 *) (racerPosZ + offset)));
-        offset_1 = vec2Length(deltaX, deltaZ) / 600;
+        offset_1 = vec2LengthSquared(deltaX, deltaZ) / 600;
         if (offset_1 == 0)
         {
           offset_1 = 0x3E8;
