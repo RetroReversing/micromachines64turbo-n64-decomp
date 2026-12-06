@@ -114,7 +114,7 @@ extern u8 D_800AD20F;
 extern char D_801454E0[];
 
 typedef struct { int value; } __repair_field_0;
-void func_8002E008(void) {
+/* Main game thread loop: waits for each vsync message, runs the handler for the current game state (boot, title, race start, race, results), then builds and submits the frame's RDP display list. */ void runGameStateLoop(void) {
     s32 temp_v0;
     s32 temp_v0_2;
     

@@ -8565,7 +8565,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:cb2cb62e579413449b718779410a22f89535442fcc2ddf2592e773930481d5c8"
  },
  {
-  "function": "func_800356E8",
+  "function": "drawControllerPakNoteList",
   "text": "Under the project profile (sn-n64-272-0001 -O1) the best is 31391 (50%); target frame is 0x78 and ours is 0x48, so the -O1 framing is wrong for this C. Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g the first candidate (no __base split) scores 13246 (78.9%) with frame 0x60 vs target 0x78. Target has `move $fp,$sp` and sw $fp at 0x70, so it looks -O0 with all locals spilled. Mismatch: u16 clamp of D_80093B7C goes through andi $v1,$v0,0xffff before sltiu in the target; ours stores/reloads via $fp+0x54. Next step: under kmc -O0, make the u16 clamps use a local `u16 t = D_80093B7C; if ((u32)t >= 0x100) t = 0xFF;` form and add enough s32 locals to reach a 0x78 frame. Untested: whether the D_800B00C8 base/index split matches the target's `lw ... (D_800AF898 ...)` address forms.",
   "by": "claude-haiku-8",
   "created_at": 1795916858.111655,
@@ -8608,7 +8608,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a9b829f0d9a54d98095c2e917cd45c8b3f404b19e89410bd146722a61e53543"
  },
  {
-  "function": "func_8002E008",
+  "function": "runGameStateLoop",
   "text": "Stalled at score 3360. try_local_repairs (call_initialization, masked_value_reuse, signedness) gave no gain; variant 2 is worse (3685). Jump table jtbl_80025D50 still differs, so the switch structure is wrong.",
   "by": "claude-haiku-4",
   "created_at": 1795916925.8712971,
@@ -19701,7 +19701,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
  },
  {
-  "function": "func_8002E008",
+  "function": "runGameStateLoop",
   "text": "Session 2 (low effort): cannot get closer from this draft in this session. The stripped rewrite is a stub (146 of 617 insns, score 48584) and the saved best (3360) already has the switch structure; rebuilding the display-list builder (osVirtualToPhysical x58, D_800AD200 writes) and switch 2 needs more context than one session allows. Next step: restore saved best and rebuild the display-list builder before tuning registers.\nStripped main-loop rewrite with 3-case switch and osSendMesg tail\nscore 48584 (146 of 617 insns); worse than saved best 3360",
   "by": "claude-haiku-1",
   "created_at": 1795946292.6055,
@@ -19718,7 +19718,7 @@
   "score_after": 8316
  },
  {
-  "function": "func_800356E8",
+  "function": "drawControllerPakNoteList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Tried the candidate C under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g via try_compiler: score 13686 (78%). That is not the 13246 in the earlier note, which used a variant without the __base split. Remaining differences: the target frame is -0x78 with ra at 0x74 and fp at 0x70, while this build is -0x68. Target also keeps the clamp results in $v1 via `andi $v1,$v0,0xffff` and `sltiu $a0`, and does not spill the u16 temporaries to 0x54/0x56($fp) with sh/lhu. Next step: rewrite the two clamps of D_80093B7C as plain u16 locals with no sh/lhu round-trip, then fix the frame size (the target has more spill slots, likely the extra s32 locals for sp34/sp30) before touching the func_8004D03C argument order.",
   "by": "claude-haiku-3",
   "created_at": 1795946299.126379,
@@ -21998,7 +21998,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:89971307e7b67662ae861f486e5c060bbd25b2aa3eb830ad6c424a3f0797dca8"
  },
  {
-  "function": "func_800356E8",
+  "function": "drawControllerPakNoteList",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session; released to avoid holding the claim. Inherited candidate (rev 765acc0f1912cca69aa1) fails to compile under gcc-2.8.1-pm-sn-as -O1: D_8002622C, D_80026240 and D_80026254 are used but not declared in the candidate source. Declare them as `extern char D_xxx[];` like the others, then compile. Also the draft has the odd `do { ... } while (0)` wrappers and `__base_D_800B00C8` / `__index_D_800B00C8` artifacts; strip those before tuning. Per earlier notes, the -O0 gcc-2.7.2-kmc profile (-G0 -mips3 -mgp32 -mfp32 -O0 -g) is closer (13246) and the target frame is 0x78 with `move $fp,$sp` and sw $fp at 0x70, which suggests all locals spilled. Next step: fix the undeclared symbols, compile under the kmc -O0 profile via try_compiler, and read the first frame/prologue mismatch before changing the body.",
   "by": "claude-haiku-1",
   "created_at": 1795952588.530047,
@@ -22023,7 +22023,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:cb2cb62e579413449b718779410a22f89535442fcc2ddf2592e773930481d5c8"
  },
  {
-  "function": "func_8002E008",
+  "function": "runGameStateLoop",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released so it is not blocked. The machine draft does not build: D_800932B8/B6/B9/BA/B7 are declared unsigned char but used with other names, and D_800ACF40/D_80093240/D_80093286 are undeclared (the header lacks them). The draft also has a broken do/while around the display-list block and a stray `break`. Saved best 3360 (switch structure) is the starting point, per prior notes. Next step: restore saved best, rebuild the display-list writes (osVirtualToPhysical x58, D_800AD200 cursor) before switch 2.",
   "by": "claude-haiku-7",
   "created_at": 1795952686.174845,
@@ -23112,7 +23112,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c38f0c9d79e713ea30d95cf5a6a8abcaf7a4507603ee0f9f5a50f40859615659"
  },
  {
-  "function": "func_8002E008",
+  "function": "runGameStateLoop",
   "text": "Very large main-loop function (617 target insns, 15-case jump-table switch). Best score 3360 (94.5% match), unchanged across 100+ prior attempts/5 agents. Fresh baseline rechecked at 3360 (revision dcc454f381d0a24c6667; target 617 / ours 614 insns). Remaining diff is dominated by register allocation + code order, not missing operations: 1 opcode, 26 register, 2 branch target, 5 operand, 12 reordered, 8 inserted, 10 deleted. Target register map in prologue: $s4=0 (var_s4), $s1=0x10 (state), $s6=1, $s5=5, $s2=&D_800AD200, $s3=&D_800AD1E4, $s7=0xBC000006. Ours swaps the roles of $s3 and $s5 (constant 5 vs display-cursor pointer). Linker diagnostic persists: jtbl_80025D50[0] ours 0x8002E680 vs ROM 0x8002E698 (0x18 / 6 insns short), a downstream effect of the shorter pre-case code. Tried local-repair families (compare=true): target_call_arity -> 3560 (worse), callee_return_width -> 3360 (equal/no change), display_cursor_record -> 3495 (worse). None improved. Try restructuring C so GCC allocates $s5 to the constant 5 and $s3 to &D_800AD1E4 (e.g. reorder declarations/uses so the pointer's live range starts before the hoisted constant), then recheck jtbl_80025D50[0].\nFresh compile_and_diff baseline (score 3360); try_local_repairs compare=true families target_call_arity (3560, worse), callee_return_width (3360, equal), display_cursor_record (3495, worse)\nNo improvement over 3360; jtbl_80025D50[0] still ours +0x680 vs ROM +0x690; register swap $s3(5)/$s5(pointer) vs target $s5(5)/$s3(pointer) persists",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795966721.4096909,
@@ -24562,7 +24562,7 @@
   "score_after": 5800
  },
  {
-  "function": "func_800356E8",
+  "function": "drawControllerPakNoteList",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 6125 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 32376 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795867659.21035,
@@ -32909,7 +32909,7 @@
   "score_after": 6853
  },
  {
-  "function": "func_800356E8",
+  "function": "drawControllerPakNoteList",
   "text": "Unmatched. Target is -O0: frame 0x78, two text buffers at fp+0x38 (s8[24]) and fp+0x50 (s8[32]). Best source under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g is 4815 (trial a7eec6a2a38c794d02e2): reorder both func_80036250 arg expressions to `(D_80093B74 << 9) + D_800AF8B0 + (sp2C << 5) + 0xE/0xA`. Remaining: 8 target-only `move $v1,$v0` after D_80093B74 loads and slot-pointer evaluation order. No match under -O1 judge (best 31391).\nReordered func_80036250 args to `(D_80093B74 << 9) + D_800AF8B0 + (sp2C << 5) + 0xE/0xA` (4815); casts, *64, volatile, loop form, other compilers neutral/worse.\nkmc -O0 -g: 5645 -> 4815; frame 0x78 now matches; 96 reordered rows remain.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1796022706.901226,
@@ -33508,7 +33508,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
  },
  {
-  "function": "func_8002E008",
+  "function": "runGameStateLoop",
   "text": "Broke a 5-agent/269-attempt plateau at 3360; verified best is now 2305 (target 617 / ours 609 insns). Three cumulative wins, all in saved_best revision e68dbc24f2e3ae0ee8f1: (1) 3360->3000: replace `M2C_FIELD(temp_v1,s32*,0x11310)=0xBC000006` with `*(s32*)temp_a0=0xBC000006` where temp_a0=temp_v1+0x11310 \u2014 target stores through $a0, not recomputed base. (2) 3000->2990: for the 0x11308/0x1130C stores, re-read D_800AD200 through a `void * volatile` local each time (target reloads the global). (3) 2990->2305: introduce `void **d1e4 = &D_800AD1E4;` and use it in func_8002B030, func_8002B33C and the end-of-loop `*d1e4` load/store \u2014 target keeps &D_800AD1E4 in $s3 and emits `lw/sw ($s3)`; ours had recomputed `lui %hi(D_800AD1E4)` at every use. FAILED (do not repeat): removing the d1e4 initializer and assigning it at first use (before func_8002B030) -> 2633, frame shrinks -0x38 to -0x30; `u8 var_s4` -> neutral 2305 with same diff, already judged once. Remaining 45 diff rows: entry materialization order (ours emits d1e4's lui at [10], target at [18] after var_s4/1/5/&D_800AD200); $s4/$s5 swap between var_s4 and constant 5; target-only `lui $s2,%hi(D_800AD200)`+`lw $v1,%lo(D_800AD200)($v1)` x2; target-only `j func_8002E008+0x544` shared tail jump and `andi $v0,$s4,0xff` x2. Linker warning about jtbl_80025D50 (0x8002E678 vs 0x8002E698) is downstream of our 8-instruction shortfall, not independent.\nu8 var_s4 (neutral 2305, same diff); d1e4 assigned at first use with no initializer (2633, frame -0x30)\nvar_s4 remains in $s5 and constant 5 in $s4, and d1e4's lui is still emitted first at [10] instead of [18]",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1796026516.2018209,
@@ -33534,7 +33534,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:5abe03ea3856456ceedc06c5682a150590c78b6562f6a328cf3e09c49d00491f"
  },
  {
-  "function": "func_800356E8",
+  "function": "drawControllerPakNoteList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Hard 628-insn function; assigned profile gcc-2.8.1-pm-sn-as -O1, best 31391 there. Target is clearly -O0 code ($fp frame, repeated `lui v0,%hi(D_80093B74); lw v0,%lo(...)(v0); move v1,v0`). Same plain C under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g scores 4815 (best known under any profile). Explored: (a) flat arithmetic expressions 4815; (b) hoisting `s32 slot = D_80093B74` into a local: 7286 (worse - target reloads the global, frame grows to -0x80, do not use); (c) 2D array casts `((s32 (*)[16])D_800B00C8)[D_80093B74][sp2C]` and `((s8 (*)[16][32])D_800AF8B0)[D_80093B74][sp2C]`: 4855, slightly worse overall but it does emit the target's `move v1,v0` in 3 places. Mismatch still ~100 reordered rows plus register/operand differences; not close to exact.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1796026675.696554,
@@ -34106,7 +34106,7 @@
   "score_after": 48315
  },
  {
-  "function": "func_800356E8",
+  "function": "drawControllerPakNoteList",
   "text": "UNOPTIMIZED function: target has fp prologue, all locals spilled, 7-arg calls with stack args. Assigned -O1 profile cannot match (31391). Plain C scores 565 under gcc-2.7.2-kmc -O0 -g (also 565 under SN64 -O0 -g); 10/12 matched neighbours use KMC -O0 -g. Current candidate rev 558ba6d6e53443bbccfe holds that C (its -O1 score 39175 is irrelevant). Fixes: extern s32 D_800B00C8[][16] with D_800B00C8[D_80093B74][slot]; `if (D_80093B60 == 0) B else A` to get bnez; `D_80093B74 * 512` and `sp2C * 32` multiplications in the two func_80036250 calls. Only ~10 instruction positions remain, all in the sp30 load: target `move v1,v0; sll v0,v1,5; ... move a0,v1; sll v1,a0,9; ... lui at,hi(D_800AF8B0); addu at,at,v0; lw v1,lo(D_800AF8B0)(at)`. Ours lacks the sp2C copy and uses `lui v1; addiu v1,v1,lo; addu v0,v0,v1; lw (v0)`. Rejected: AF8B0 as char[][32] (4195), s32 array /4 indices (775), m2c parens (5645).\n6 KMC -O0 -g compiler_experiments patches on sp30 line: &arr[idx] 565, char(*)[] cast no-compile, void* 590, (u32)arr 565, ((s32*)arr)[idx/4] 775, baseline 565. Full-source variants: char[][32] 4195, m2c parens 5645, 2D cast w/o final-if fix 5165. 6 compiler profiles tested.\nBest stayed 565; target `lui at; addu at,at,v0; lw lo(D_800AF8B0)(at)` never reproduced; sp2C copy before sll 5 missing in ours.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1796029465.180406,
@@ -34715,7 +34715,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:6df5be2e5b5e55c85e78244048312c5f1a98247f0bc05ebf5ebabf8997e177e4"
  },
  {
-  "function": "func_8002E008",
+  "function": "runGameStateLoop",
   "text": "617-instruction main loop; 2305 is far from a match after 3k+ recorded trials by 5 agents. m2c draft control flow is broadly right but register allocation/branch layout diverges from the first basic block onward. Saved best revision e68dbc24f2e3ae0ee8f1; keep it, do not tune single operands.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1796032457.0107,
@@ -37552,7 +37552,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
  },
  {
-  "function": "func_8002E008",
+  "function": "runGameStateLoop",
   "text": "Reverified baseline 2305 (current source == saved best e68dbc24f2e3ae0ee8f1); 609 vs 617 insns; first differing row 10. Candidate emits jtbl_80025D50 with bytes 80 02 e6 78 but ROM has 80 02 e6 98 (0x20-byte offset difference = 8 jump-table words), so the switch-case layout itself is wrong, not just registers. First block: target starts `lui $s2,%hi(D_800AD200)` / `addiu $s5,$zero,5` / `move $s4,$zero` then `lui $s3,%hi(D_800AD1E4)` twice; candidate emits `lui/addiu $s3,D_800AD1E4` first and swaps $s4/$s5. 5 agents + 3000+ trials never beat 2305; do not spend a session on single-operand tuning here \u2014 any progress needs a whole-block rewrite that reproduces the jump-table layout and s2/s4/s5 lifetimes from the top.\n\nWhy further exploration is unproductive: 617-instruction main loop, two irregular switches; emitted jtbl_80025D50 is 8 words off (candidate 80 02 e6 78 vs ROM 80 02 e6 98) and the first divergent row is instruction 10 (prologue lifetimes s2/s4/s5, duplicate lui of D_800AD1E4). All later differences follow from source-level switch layout and liveness. Prior work: 5 agents / 3000+ trials, best stuck at 2305; 17 local repairs best 2365, 6 explicit patches best 2385; this exact source reached 2305 five times by three agents. Closing the gap requires rebuilding the original switch dispatch from scratch, not a bounded local patch. Next step (untested): rebuild case ordering/signatures and top-of-function s2/s4/s5 lifetimes as a whole-source rewrite.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1796053351.24474,
@@ -39933,7 +39933,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:29c7464287624216afbb6d650bfa7a85624800f62aaf3ac1055c3c132becb96c"
  },
  {
-  "function": "func_8002E008",
+  "function": "runGameStateLoop",
   "text": "2305\u21921135: case 8 explicit else and d1e4 init reorder. Remaining: s4/s5, prologue, distinct base reloads after func_8002B030, case 12 return masks. Two volatile reads produced second loads off s2 instead of direct symbol (1215); CSE flags much worse.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796419892.926524,
@@ -43509,7 +43509,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
  },
  {
-  "function": "func_8002E008",
+  "function": "runGameStateLoop",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 10; 28 differing rows (12 register, 4 operand, 3 inserted, 9 deleted; advisory).\nTarget: \nCandidate: lui $s3, %hi(D_800AD1E4)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x14($sp)\n  = sw $s0, 0x10($sp)\n> T:  | C: lui $s3, %hi(D_800AD1E4)\n> T:  | C: addiu $s3, $s3, %lo(D_800AD1E4)\n> T:  | C: addiu $s1, $zero, 0x10\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\n1135\u2192910 by assigning func_80032020's result/default 1 to its own u8 local in case 12, recovering the narrow branch join. Both volatile loads per post-B030 store recover two lw total but both use s2 rather than one direct symbol, score 990. Init permutations did not beat 910. Next step on 87a3f72adfe49e1432ce: test split_volatile_pointer_reloads independently (allocation init exhausted the mixed probe), or model D_800AD200 as a typed volatile pointer with local address capture for only the second load of each pair.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796483046.805873,
@@ -44318,7 +44318,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:66164dd9a98de967726f39920aab4d367e02326be86fce7966d3199cf9b558f6"
  },
  {
-  "function": "func_8002E008",
+  "function": "runGameStateLoop",
   "text": "870 \u2192 670. Splitting the func_800E183C result masks into two guarded operations reproduces the duplicate andi and keeps both comparisons byte-masked. Remaining: moved d1e4 address setup in prologue and four missing duplicate direct-symbol load instructions after func_8002B030. Two reads per store via alias/numeric address worsened to 990/995; late d1e4 setup and two reads via same symbol were also worse (permutation best 730).",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796487053.706471,
@@ -45338,7 +45338,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:3d77b8a92c682750c4d6ddcf02f9b6181ac63d586c9b49a31e62ec8cc698fa70"
  },
  {
-  "function": "func_8002E008",
+  "function": "runGameStateLoop",
   "text": "Verified score 670. Only two regions differ: early d1e4 prologue materialization, and four missing direct-symbol load instructions after func_8002B030 (target loads destination base directly, RHS via s2). Volatile lvalue plus plain RHS through same symbol scored 730; referencing destination via adjacent AD20E/AD1E4 symbol plus offset scored 880. Moving d1e4 assignment into loop before osRecvMesg unchanged; before first temp_v1 setup scored 860; right before call 1238.\nSplit volatile destination/plain RHS and used neighboring-symbol addends; shifted d1e4 initialization within loop.\nNo gain over 670; neighboring-symbol formulation adds three instructions rather than target four.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796490544.146108,
@@ -46414,7 +46414,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
  },
  {
-  "function": "func_8002E008",
+  "function": "runGameStateLoop",
   "text": "Verified 670. Target materializes AD1E4 after AD200 in prologue, and uses direct symbol for each destination-base load after 8002B030 while RHS loads through s2. Separate plain destination and volatile source statements recovered duplicate loads but scored 700; using struct view for one destination scored 725. Direct &AD1E4 macro worsened in combination.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796495578.714705,
@@ -46852,7 +46852,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  },
  {
-  "function": "func_8002E008",
+  "function": "runGameStateLoop",
   "text": "Live 670\u219240 at same sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, attempt 1236950640553, exact 617 instruction count. AD200 header has no conflicting declaration; unqualified extern void* matches 21 other byte-verified functions. For each of the two pointer stores immediately after the setup call, target loads destination base directly from symbol and independently loads RHS base via saved block pointer. Explicit two accesses retain the target ordering; volatile-qualified RHS lvalue via held address distinguishes it without qualifying the imported object. Typed direct destination and zero-trip RHS staging score 250 with entire body exact. Explicit actual shared one/five locals before d1e4 then scored 40. Only adjacent prologue two-word address pairs are reversed: target AD200/s2 then AD1E4/s3; baseline source explicit d1e4 emits RTL insn21 before loop pass inserts hoisted AD200 pseudo118. Early named AD200 aliases regressed 821+ and late first-use d1e4 scope leaves it unhoisted, scoring 430+. No profile change.",
   "by": "manual-42ba4a89b60a4562",
   "created_at": 1796499365.585908,
@@ -46904,7 +46904,7 @@
   "score_after": 250
  },
  {
-  "function": "func_8002E008",
+  "function": "runGameStateLoop",
   "text": "Live exact case 1236950581722, SN 0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, 617 instructions. Baseline40 (attempt 1236950640553) has correct body, merely two adjacent prologue address-load pairs swapped. Added actual AD200 base materialization before AD1E4 in GNU d1e4 initializer. With body addressing untouched, GCC .loop emitted both new early AD200 address and an independent later hoisted AD200 address, score836\u2013846. Local-only grouping kept40. Binding 14 of 15 affected field address-of expressions to same early local base scored250: sole remaining direct-symbol store became extra LUI plus relocated store instead of sw v0,-0x1c(s2), advancing one jump-table entry by four bytes. Bind all 15 addresses using same exact char-pointer view of true AD200 object base to get0. Two ordinary direct destination pointer loads and two volatile RHS pointer loads via the held base remain distinct, same addresses and access order. This neither changes assigned profile nor adds any memory effects.",
   "by": "manual-2ad4509a157044bc",
   "created_at": 1796499722.775254,
@@ -57932,6 +57932,77 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:66164dd9a98de967726f39920aab4d367e02326be86fce7966d3199cf9b558f6"
  },
  {
+  "function": "drawRaceHudPlayerRows",
+  "text": "Stub rebuild scored 49612 (84 of 579 insns, worse than saved best 1860). Next step: rebuild the full body from get_assembly, starting from saved-best revision 972b79a4930e. Fix the frame first (-0x40, save $ra/$fp/$s0-$s7), then the count>=5 branch at +0x6E and the 0x2A8 loop with 0x80 sentinel checks. Recompile saved best before changing anything; 1860 is historical.\nstub-first rebuild from the 2316-byte target\nscore 49612, 84 of 579 insns, worse than saved best",
+  "by": "claude-haiku-6",
+  "created_at": 1795916949.790835,
+  "score_before": 57566,
+  "score_after": 49612,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b043c9b907a0f314450751e7128bfb4b9446933527a45af7b9c119dcf760419f"
+ },
+ {
+  "function": "drawRaceHudPlayerRows",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort; no compile run by me, so no new evidence. Saved best 1860 (rev 972b79a4930e1cbe57fc); stub rebuild 49612 is worse. Next step: rebuild the full body from get_assembly on the saved-best revision: fix frame first (-0x40, save ra/fp/s0-s7), then the count>=5 branch and the 0x2A8 loop with 0x80 sentinel checks. Draft C has several do{}while(0) artifacts and a compile error (pointer-from-integer warnings at lines ~161/187); clean those first.",
+  "by": "claude-haiku-2",
+  "created_at": 1795946310.691322,
+  "score_before": 1860,
+  "score_after": 1860
+ },
+ {
+  "function": "drawRaceHudPlayerRows",
+  "text": "Releasing at saved best 1750 (rev bc45f2d48625a962531a). Not matched. Session effort is low, and the remaining diff is a structural difference in the 0x80 sentinel compares and branch layout across the four loop blocks, not a single call signature. Next step for the next agent: compile the saved best once, then hoist the 0x80 literal per loop (`if (temp_s1 != 0x80)` on a literal inside each loop body) and recheck the first 40 rows with last_diff. Earlier local-repair branch-orientation variants scored worse (2285).",
+  "by": "claude-haiku-7",
+  "created_at": 1795953138.8104398,
+  "score_before": 1860,
+  "score_after": 1750,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b043c9b907a0f314450751e7128bfb4b9446933527a45af7b9c119dcf760419f"
+ },
+ {
+  "function": "drawRaceHudPlayerRows",
+  "text": "Improved from inherited 1750 to 190 (97.6%\u2192 near match). Best revision a64c1d23838466a8eb97. Two big verified wins: (1) unify all four loop counters into a single `var_s2` (m2c had split it into var_s2/var_s2_2/var_s2_3; target reuses $s2 in all four loops) 1750\u21921340; (2) declare the three byte locals temp_s1_b1/temp_s0_4/temp_s0_6 as `s32` instead of `u8` (assignment still from a u8* dereference) which removes 6 redundant `andi $vX,$s0,0xff` masks: 1340\u2192190. Also flipped `if (temp_s0_4 != 0xFF)` to `== 0xFF` with branches swapped (1750\u21921520). Remaining 27 diff rows: 24 register, 1 branch target, 2 reordered. The dominant remaining issue is a systematic $s6/$s7 swap: target keeps temp_s7 (result of func_80057108) in $s7 and the loop-local sign-extended s16 values (temp_s0_2 in loop 2, temp_s0_5 in loop 4) in $s6; ours has them reversed. Minor: a few `addu $v0,$a0,$v0` vs `addu $v0,$v0,$a0` operand orders, and `addiu $s4,0x80` sits one row earlier than target. Tested and FAILED: declaration-order swaps of temp_s7/temp_s0_2 (no effect), `register`/`s32`/explicit-cast changes to temp_s7 (no effect or much worse 1370), all three branch-orientation flips at 190 (worse: 960/630/630), all compiler profiles (gcc-2.8.1-pm-sn-as 1910, gcc-2.7.2-kmc 6659, SN64 variants 8400-9500), all flag variants (no effect). Shared knowledge proposal #4294967648 covers the u8\u2192s32 fix.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795967185.8806558,
+  "score_before": 1750,
+  "score_after": 190,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b043c9b907a0f314450751e7128bfb4b9446933527a45af7b9c119dcf760419f"
+ },
+ {
+  "function": "drawRaceHudPlayerRows",
+  "text": "Saved best 190 (99.6%, 579 insns) restored, revision a64c1d23838466a8eb97. Remaining: systematic $s6/$s7 swap (target temp_s7 in $s7, temp_s0_2/temp_s0_5 in $s6; ours reversed), plus `addiu $s4,0x80` one row early and a few addu operand-order diffs. This session: declaration-order swaps and moving temp_s7 declaration to end = unchanged 190; s16\u2192s32 on temp_s0_2/5/7, temp_a1, temp_s3 = 420/430/505/1232/945 (worse). Prior agents tried casts/register/branches/compilers/flags, all worse.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796027453.53903,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:b043c9b907a0f314450751e7128bfb4b9446933527a45af7b9c119dcf760419f"
+ },
+ {
+  "function": "drawRaceHudPlayerRows",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nRegister-only residual (score 190, 27 diff rows) is NOT affected by s16 declaration order: moved temp_s7 to first / swapped with temp_s0_2 / moved last / swapped temp_a3_2 block \u2014 all produced byte-identical assembly (0 rows changed). try_local_repairs declaration_order on temp_a1_2/a1_3/a2_3 likewise unchanged. The residual is a straight swap of two callee-saved regs: target keeps func_80057108 result in $s7 and temp_s0_2 (0x3A8 center) in $s6; ours is the reverse (func result in $s6, temp_s0_2 in $s7). Also one schedule difference: target has bnez delay slot = `addu $s2,$zero,$zero` then `addiu $s4,$zero,0x80` at loop head; ours puts `addiu $s4` in the delay slot. Branch target differs by 4 bytes as a consequence. Likely needs a source expression/lifetime change that reorders pseudo allocation (try compiler_experiments on -O1 regalloc or a typed temporary that changes live ranges), not declaration order.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796032279.351798,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:b043c9b907a0f314450751e7128bfb4b9446933527a45af7b9c119dcf760419f"
+ },
+ {
+  "function": "drawRaceHudPlayerRows",
+  "text": "compiler_passes(lreg/greg) on rev a64c1d23838466a8eb97: pseudo 81 = temp_s7 (`reg/v:HI 81` set from func_80057108) has 17 refs across 522 insns, crosses 32 calls, priority 0.130, and is allocated hard reg 22 ($s6) \u2014 exactly the swapped register. Target needs it in hard reg 23 ($s7). pseudo 91 = var_s2 ($s2, 62 refs/365 live, priority 0.849); pseudo 88 = the 0x80 sentinel ($s4, 4 refs/31 live, 0.258). Other long-lived s16 pseudos: 163/335 (6 refs/46 live, 0.261) and 208/367 (10 refs/28 live, 1.071, $s1). Any fix must change pseudo 81's allocation priority/live range (or the competitor's), not plain declaration order (tested, no effect) or s16\u2192s32 (worse). Branch-flip and all compiler/flag profiles already tested worse.\n\nRechecked baseline 190 (579/579 insns, 27 diff rows: 24 register, 1 branch target, 2 reordered). Dominant diff = systematic $s6/$s7 swap (target temp_s7=func_80057108 result in $s7, other long-lived s16 in $s6; ours reversed), plus `addiu $s4,0x80` one row early in the bnez delay slot. This session: try_local_repairs(compare=true) branch_orientation variants scored 630/630/2210 (all worse); prior agents tested declaration-order swaps (no effect), s16\u2192s32 (worse), register/casts (no effect/worse), branch flips (worse), all compiler profiles and flags (worse). New evidence: compiler_passes lreg/greg on rev a64c1d23838466a8eb97 shows pseudo 81 (temp_s7) has 17 refs/522 live/32 calls, priority 0.130, allocated hard reg 22 ($s6); target needs 23 ($s7), so any fix must change that pseudo's allocation priority or live range, not declaration order. Next step (untested): reshape temp_s7's live range/refs (e.g. split into two non-overlapping s16 temporaries) so its weighted priority crosses the competing pseudo, then recheck rows 16/49/101/105. Move on now: no better in 4/4 compiles and every obvious source/flag/compiler axis already exhausted across 4 prior agents.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796053599.302749,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b043c9b907a0f314450751e7128bfb4b9446933527a45af7b9c119dcf760419f"
+ },
+ {
+  "function": "drawRaceHudPlayerRows",
+  "text": "Improved 190\u2192120, eliminating the misplaced 0x80 setup and branch target delta by wrapping the first guarded counter reset in do/while(0). Remaining 24 rows are register-only. Signedness/width of temp_s7, register keyword, alternate address operand order, and -g did not improve; -fno-omit-frame-pointer worsened.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796412897.815785,
+  "score_before": 190,
+  "score_after": 120,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b043c9b907a0f314450751e7128bfb4b9446933527a45af7b9c119dcf760419f"
+ },
+ {
   "function": "updateRaceHudMarkers",
   "text": "Not matched. Saved best is 7937 (the draft with the big switch on D_80093278, loop_goto_1 block and block_17/block_63/block_78 labels); a rewrite I tried that dropped the switch and the goto structure scored 35401, so start from saved_best, not the rewrite. Target is 580 insns; the saved draft is far closer in control flow. Still needs: the D_802028C4 (u16 table, stride 0x54) switch arms restored, and the call arguments checked (first differing rows were the prologue stack slots and the func_8004AD9C(sp18) call arguments). Next step: restore saved_best, then fix the func_8004ADC0 call argument order (target passes &sp38 and an sp2C local block) before touching the switch.",
   "by": "claude-haiku-2",
@@ -58069,76 +58140,5 @@
   "created_at": 1796488793.6375759,
   "score_before": 430,
   "score_after": 0
- },
- {
-  "function": "drawRaceHudPlayerRows",
-  "text": "Stub rebuild scored 49612 (84 of 579 insns, worse than saved best 1860). Next step: rebuild the full body from get_assembly, starting from saved-best revision 972b79a4930e. Fix the frame first (-0x40, save $ra/$fp/$s0-$s7), then the count>=5 branch at +0x6E and the 0x2A8 loop with 0x80 sentinel checks. Recompile saved best before changing anything; 1860 is historical.\nstub-first rebuild from the 2316-byte target\nscore 49612, 84 of 579 insns, worse than saved best",
-  "by": "claude-haiku-6",
-  "created_at": 1795916949.790835,
-  "score_before": 57566,
-  "score_after": 49612,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b043c9b907a0f314450751e7128bfb4b9446933527a45af7b9c119dcf760419f"
- },
- {
-  "function": "drawRaceHudPlayerRows",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort; no compile run by me, so no new evidence. Saved best 1860 (rev 972b79a4930e1cbe57fc); stub rebuild 49612 is worse. Next step: rebuild the full body from get_assembly on the saved-best revision: fix frame first (-0x40, save ra/fp/s0-s7), then the count>=5 branch and the 0x2A8 loop with 0x80 sentinel checks. Draft C has several do{}while(0) artifacts and a compile error (pointer-from-integer warnings at lines ~161/187); clean those first.",
-  "by": "claude-haiku-2",
-  "created_at": 1795946310.691322,
-  "score_before": 1860,
-  "score_after": 1860
- },
- {
-  "function": "drawRaceHudPlayerRows",
-  "text": "Releasing at saved best 1750 (rev bc45f2d48625a962531a). Not matched. Session effort is low, and the remaining diff is a structural difference in the 0x80 sentinel compares and branch layout across the four loop blocks, not a single call signature. Next step for the next agent: compile the saved best once, then hoist the 0x80 literal per loop (`if (temp_s1 != 0x80)` on a literal inside each loop body) and recheck the first 40 rows with last_diff. Earlier local-repair branch-orientation variants scored worse (2285).",
-  "by": "claude-haiku-7",
-  "created_at": 1795953138.8104398,
-  "score_before": 1860,
-  "score_after": 1750,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b043c9b907a0f314450751e7128bfb4b9446933527a45af7b9c119dcf760419f"
- },
- {
-  "function": "drawRaceHudPlayerRows",
-  "text": "Improved from inherited 1750 to 190 (97.6%\u2192 near match). Best revision a64c1d23838466a8eb97. Two big verified wins: (1) unify all four loop counters into a single `var_s2` (m2c had split it into var_s2/var_s2_2/var_s2_3; target reuses $s2 in all four loops) 1750\u21921340; (2) declare the three byte locals temp_s1_b1/temp_s0_4/temp_s0_6 as `s32` instead of `u8` (assignment still from a u8* dereference) which removes 6 redundant `andi $vX,$s0,0xff` masks: 1340\u2192190. Also flipped `if (temp_s0_4 != 0xFF)` to `== 0xFF` with branches swapped (1750\u21921520). Remaining 27 diff rows: 24 register, 1 branch target, 2 reordered. The dominant remaining issue is a systematic $s6/$s7 swap: target keeps temp_s7 (result of func_80057108) in $s7 and the loop-local sign-extended s16 values (temp_s0_2 in loop 2, temp_s0_5 in loop 4) in $s6; ours has them reversed. Minor: a few `addu $v0,$a0,$v0` vs `addu $v0,$v0,$a0` operand orders, and `addiu $s4,0x80` sits one row earlier than target. Tested and FAILED: declaration-order swaps of temp_s7/temp_s0_2 (no effect), `register`/`s32`/explicit-cast changes to temp_s7 (no effect or much worse 1370), all three branch-orientation flips at 190 (worse: 960/630/630), all compiler profiles (gcc-2.8.1-pm-sn-as 1910, gcc-2.7.2-kmc 6659, SN64 variants 8400-9500), all flag variants (no effect). Shared knowledge proposal #4294967648 covers the u8\u2192s32 fix.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795967185.8806558,
-  "score_before": 1750,
-  "score_after": 190,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b043c9b907a0f314450751e7128bfb4b9446933527a45af7b9c119dcf760419f"
- },
- {
-  "function": "drawRaceHudPlayerRows",
-  "text": "Saved best 190 (99.6%, 579 insns) restored, revision a64c1d23838466a8eb97. Remaining: systematic $s6/$s7 swap (target temp_s7 in $s7, temp_s0_2/temp_s0_5 in $s6; ours reversed), plus `addiu $s4,0x80` one row early and a few addu operand-order diffs. This session: declaration-order swaps and moving temp_s7 declaration to end = unchanged 190; s16\u2192s32 on temp_s0_2/5/7, temp_a1, temp_s3 = 420/430/505/1232/945 (worse). Prior agents tried casts/register/branches/compilers/flags, all worse.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796027453.53903,
-  "score_before": 190,
-  "score_after": 190,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:b043c9b907a0f314450751e7128bfb4b9446933527a45af7b9c119dcf760419f"
- },
- {
-  "function": "drawRaceHudPlayerRows",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nRegister-only residual (score 190, 27 diff rows) is NOT affected by s16 declaration order: moved temp_s7 to first / swapped with temp_s0_2 / moved last / swapped temp_a3_2 block \u2014 all produced byte-identical assembly (0 rows changed). try_local_repairs declaration_order on temp_a1_2/a1_3/a2_3 likewise unchanged. The residual is a straight swap of two callee-saved regs: target keeps func_80057108 result in $s7 and temp_s0_2 (0x3A8 center) in $s6; ours is the reverse (func result in $s6, temp_s0_2 in $s7). Also one schedule difference: target has bnez delay slot = `addu $s2,$zero,$zero` then `addiu $s4,$zero,0x80` at loop head; ours puts `addiu $s4` in the delay slot. Branch target differs by 4 bytes as a consequence. Likely needs a source expression/lifetime change that reorders pseudo allocation (try compiler_experiments on -O1 regalloc or a typed temporary that changes live ranges), not declaration order.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796032279.351798,
-  "score_before": 190,
-  "score_after": 190,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:b043c9b907a0f314450751e7128bfb4b9446933527a45af7b9c119dcf760419f"
- },
- {
-  "function": "drawRaceHudPlayerRows",
-  "text": "compiler_passes(lreg/greg) on rev a64c1d23838466a8eb97: pseudo 81 = temp_s7 (`reg/v:HI 81` set from func_80057108) has 17 refs across 522 insns, crosses 32 calls, priority 0.130, and is allocated hard reg 22 ($s6) \u2014 exactly the swapped register. Target needs it in hard reg 23 ($s7). pseudo 91 = var_s2 ($s2, 62 refs/365 live, priority 0.849); pseudo 88 = the 0x80 sentinel ($s4, 4 refs/31 live, 0.258). Other long-lived s16 pseudos: 163/335 (6 refs/46 live, 0.261) and 208/367 (10 refs/28 live, 1.071, $s1). Any fix must change pseudo 81's allocation priority/live range (or the competitor's), not plain declaration order (tested, no effect) or s16\u2192s32 (worse). Branch-flip and all compiler/flag profiles already tested worse.\n\nRechecked baseline 190 (579/579 insns, 27 diff rows: 24 register, 1 branch target, 2 reordered). Dominant diff = systematic $s6/$s7 swap (target temp_s7=func_80057108 result in $s7, other long-lived s16 in $s6; ours reversed), plus `addiu $s4,0x80` one row early in the bnez delay slot. This session: try_local_repairs(compare=true) branch_orientation variants scored 630/630/2210 (all worse); prior agents tested declaration-order swaps (no effect), s16\u2192s32 (worse), register/casts (no effect/worse), branch flips (worse), all compiler profiles and flags (worse). New evidence: compiler_passes lreg/greg on rev a64c1d23838466a8eb97 shows pseudo 81 (temp_s7) has 17 refs/522 live/32 calls, priority 0.130, allocated hard reg 22 ($s6); target needs 23 ($s7), so any fix must change that pseudo's allocation priority or live range, not declaration order. Next step (untested): reshape temp_s7's live range/refs (e.g. split into two non-overlapping s16 temporaries) so its weighted priority crosses the competing pseudo, then recheck rows 16/49/101/105. Move on now: no better in 4/4 compiles and every obvious source/flag/compiler axis already exhausted across 4 prior agents.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796053599.302749,
-  "score_before": 190,
-  "score_after": 190,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b043c9b907a0f314450751e7128bfb4b9446933527a45af7b9c119dcf760419f"
- },
- {
-  "function": "drawRaceHudPlayerRows",
-  "text": "Improved 190\u2192120, eliminating the misplaced 0x80 setup and branch target delta by wrapping the first guarded counter reset in do/while(0). Remaining 24 rows are register-only. Signedness/width of temp_s7, register keyword, alternate address operand order, and -g did not improve; -fno-omit-frame-pointer worsened.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796412897.815785,
-  "score_before": 190,
-  "score_after": 120,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b043c9b907a0f314450751e7128bfb4b9446933527a45af7b9c119dcf760419f"
  }
 ]

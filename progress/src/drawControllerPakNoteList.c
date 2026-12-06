@@ -13,7 +13,7 @@ extern u8 D_80093B7D; extern s8 D_80093B7E;
 extern s32 D_800AF898; extern s32 D_800AF89C; extern s32 D_800AF8A0;
 extern u8 D_800AF8A5; extern Word4 D_800AF8B0[][128]; extern s32 D_800B00C8[][16]; extern char menuSlotLookup[];
 
-s32 func_800356E8(void) {
+s32 drawControllerPakNoteList(void) {
     s32 sp28; s32 sp2C; u32 sp30; s32 sp34; s8 sp38[24]; s8 sp50[32];
     sp34 = -1;
     setTextDrawParams(3, 1, 0, 0, 0, 1, 0);

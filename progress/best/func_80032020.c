@@ -22,7 +22,7 @@ void setPrimColor(u8, u8, u8, u8);
 void initResourceSlotTable(void);
 M2C_UNK func_80034CAC(s32, s32);
 s32 func_800353E4();
-M2C_UNK func_800356E8(M2C_UNK *);
+M2C_UNK drawControllerPakNoteList(M2C_UNK *);
 M2C_UNK drawControllerPakPrompt(M2C_UNK *);
 M2C_UNK drawControllerPakMenu(M2C_UNK *);
 M2C_UNK addFormattedTextEntry(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32);
@@ -177,12 +177,12 @@ block_208:
         switch (D_800AF8A4) {
         case 2:
             if ((D_80093B71 == 0) && (D_80093B72 != 0)) {
-                func_800356E8(&jtbl_80026068);
+                drawControllerPakNoteList(&jtbl_80026068);
             }
             break;
         case 3:
             if (D_80093B71 == 0) {
-                func_800356E8(&jtbl_80026068);
+                drawControllerPakNoteList(&jtbl_80026068);
             }
             break;
         case 5:
