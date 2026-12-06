@@ -174,8 +174,9 @@ void func_80063F94(s32 arg0, u8 arg1, s32 arg2, u8 arg3)
   temp_v1_14 = gfxCursor[0];
   gfxCursor[0] = temp_v1_14 + 8;
   { u32 x = 0x10C000;
+    s32 y = (((temp_s0 = sp34) + 0x10) * 4) & 0xFFF;
     u32 cmd = 0xE4000000;
-    *((s32 *) (((s8 *) temp_v1_14) + 0)) = ((((sp34 + 0x10) * 4) & 0xFFF) | cmd) | x; }
+    *((s32 *) (((s8 *) temp_v1_14) + 0)) = (y | cmd) | x; }
   *((s32 *) (((s8 *) temp_v1_14) + 4)) = 0xCC0C4;
   temp_v1_15 = gfxCursor[0];
   gfxCursor[0] = temp_v1_15 + 8;
@@ -200,10 +201,9 @@ void func_80063F94(s32 arg0, u8 arg1, s32 arg2, u8 arg3)
   if (D_8009328E == 0)
   {
     gDPPipeSync(gfxCursor[0]++);
-    temp_s0 = 0;
     if (arg3 == 0)
     {
-      gRawWords(gfxCursor[0]++, packRect(0xE4000000, 0xDC000, sp34 + 0xB), (((sp34 - (s16)(arg1 - 0xB)) * 4) & 0xFFF) | 0xD4000);
+      gRawWords(gfxCursor[0]++, packRect(0xE4000000, 0xDC000, temp_s0 + 0xB), (((temp_s0 - (s16)(arg1 - 0xB)) * 4) & 0xFFF) | 0xD4000);
       gRawWords(gfxCursor[0]++, 0xB4000000, 0);
       gRawWords(gfxCursor[0]++, 0xB3000000, 0x04000400);
     }
@@ -212,6 +212,7 @@ void func_80063F94(s32 arg0, u8 arg1, s32 arg2, u8 arg3)
       u32 limit;
       s32 sp34;
       s32 left = 20;
+      temp_s0 = 0;
       if (arg1 == 0) goto finish;
       limit = arg1;
       do

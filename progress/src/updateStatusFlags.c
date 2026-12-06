@@ -1,5 +1,5 @@
 s8 func_800EB0A8();
-s32 func_800EB104();
+s32 classifyRaceStatus();
 u8 func_800EB1F4();
 s32 fillHudGroupIds();
 extern void *gameState;
@@ -95,7 +95,7 @@ __repair_literal = 0x10;
 
         *((u8 *) pendingPtr) |= *((u8 *) (((s8 *) ((gameState + (((((bit * 4) + bit) * 0x10) + bit) * __repair_literal)) + slot)) + 0x43A));
       }
-      switchResult = func_800EB104(bit, pendingPtr, slotBase, flagsPtr);
+      switchResult = classifyRaceStatus(bit, pendingPtr, slotBase, flagsPtr);
       switch (switchResult)
       {
         case 0:
