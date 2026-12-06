@@ -16,7 +16,7 @@ void *popFreeObjectNode();                              /* extern */
 extern s8 racePhysicsActive;
 extern M2C_UNK updateRaceStartTimer;
 
-void func_800CEDE0(void) {
+void spawnRaceStartTimer(void) {
     void *temp_v0;
 
     temp_v0 = popFreeObjectNode();
