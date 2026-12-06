@@ -1,4 +1,4 @@
-void func_800EA7B0(u8 *arg0, s16 *arg1) {
+void buildFieldIndex(u8 *arg0, s16 *arg1) {
     s16 k;
     u8 c;
     u8 flag;

@@ -18,7 +18,7 @@ M2C_UNK setupRomSegmentBuffers();                            /* extern */
 M2C_UNK initResourceSlotTable();                            /* extern */
 M2C_UNK resetGameStateIfNeeded(M2C_UNK);                     /* extern */
 M2C_UNK func_800E90B0();                            /* extern */
-M2C_UNK func_800EA820();                            /* extern */
+M2C_UNK buildAllFieldIndexes();                            /* extern */
 M2C_UNK initTrackObjects();              /* extern */
 extern void *gameState;
 extern u8 D_80100AC0;
@@ -36,6 +36,6 @@ void func_800E90D8(void) {
     func_800E90B0();
     func_8002C3A0();
     initTrackObjects();
-    func_800EA820();
+    buildAllFieldIndexes();
     initResourceSlotTable();
 }
