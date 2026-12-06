@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void integrateRacerPosition(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) (((s32) (arg1 * M2C_FIELD(arg0, s16 *, 0x174)) / 16) + M2C_FIELD(arg0, s32 *, 0));
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (((s32) (arg1 * M2C_FIELD(arg0, s16 *, 0x176)) / 16) + M2C_FIELD(arg0, s32 *, 4));
-    M2C_FIELD(arg0, s32 *, 8) = (s32) (((s32) (arg1 * M2C_FIELD(arg0, s16 *, 0x178)) / 16) + M2C_FIELD(arg0, s32 *, 8));
-    M2C_FIELD(arg0, s32 *, 0xD4) = (s32) ((s32) M2C_FIELD(arg0, s32 *, 0) >> 8);
-    M2C_FIELD(arg0, s32 *, 0xD8) = (s32) ((s32) M2C_FIELD(arg0, s32 *, 4) >> 8);
-    M2C_FIELD(arg0, s32 *, 0xDC) = (s32) ((s32) M2C_FIELD(arg0, s32 *, 8) >> 8);
+/* Advances the racer's world position by its velocity scaled by speedScale/16, then stores the position shifted down by 8 bits as a second, coarser copy. */ void integrateRacerPosition(void *racer, s32 speedScale) {
+    M2C_FIELD(racer, s32 *, 0) = (s32) (((s32) (speedScale * M2C_FIELD(racer, s16 *, 0x174)) / 16) + M2C_FIELD(racer, s32 *, 0));
+    M2C_FIELD(racer, s32 *, 4) = (s32) (((s32) (speedScale * M2C_FIELD(racer, s16 *, 0x176)) / 16) + M2C_FIELD(racer, s32 *, 4));
+    M2C_FIELD(racer, s32 *, 8) = (s32) (((s32) (speedScale * M2C_FIELD(racer, s16 *, 0x178)) / 16) + M2C_FIELD(racer, s32 *, 8));
+    M2C_FIELD(racer, s32 *, 0xD4) = (s32) ((s32) M2C_FIELD(racer, s32 *, 0) >> 8);
+    M2C_FIELD(racer, s32 *, 0xD8) = (s32) ((s32) M2C_FIELD(racer, s32 *, 4) >> 8);
+    M2C_FIELD(racer, s32 *, 0xDC) = (s32) ((s32) M2C_FIELD(racer, s32 *, 8) >> 8);
 }
