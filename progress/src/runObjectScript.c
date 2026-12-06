@@ -18,7 +18,7 @@ inline static s8 *inline_fn(s16 *arg0)
   return (s8 *) arg0;
 }
 
-void func_80053A48(s16 arg0, s32 arg1)
+void runObjectScript(s16 arg0, s32 arg1)
 {
   
 s32 __repair_phase___index_D_800B8594;

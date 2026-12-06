@@ -1,7 +1,7 @@
 void func_80052F2C(void *, s32);
 void func_80053248(s32);
 void func_80053270(void);
-void func_80053A48(s32,s32);
+void runObjectScript(s32,s32);
 void func_8005401C(void);
 void func_800CFDEC(void);
 void func_800D1730(void);
@@ -73,7 +73,7 @@ void func_8005271C(void) {
             if (!D_800B8584[off]) continue;
             if (SLOT(D_800B8580, off) == 0) {
                 if (!D_800B8585[off]) continue;
-                func_80053A48((s16)i, SLOT(D_800B8586, off));
+                runObjectScript((s16)i, SLOT(D_800B8586, off));
                 if (i == D_800AD1A8) {
                     func_80053248(SLOT(D_800B8586, off));
                 }

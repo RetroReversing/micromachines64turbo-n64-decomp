@@ -34,7 +34,7 @@ M2C_UNK func_800E6C9C(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_802253FC_code_80222D60();              /* extern */
 s32 func_80225670_code_80222D60();                  /* extern */
 M2C_UNK func_80225A14_code_80222D60();              /* extern */
-s32 func_80225DB4_code_80222D60();                  /* extern */
+s32 drawRaceStandings();                  /* extern */
 M2C_UNK func_8022650C_code_80222D60(M2C_UNK);       /* extern */
 M2C_UNK func_802265F8_code_80222D60();              /* extern */
 M2C_UNK func_80237BBC_code_8022EED0(u8);            /* extern */
@@ -106,7 +106,7 @@ s32 func_80226920_code_80222D60(void) {
         var_s1 = func_800683A0(&D_800BBDF4);
     }
     if ((u32) (D_800BBE09 - 6) >= 2U) {
-        var_s2 = func_80225DB4_code_80222D60();
+        var_s2 = drawRaceStandings();
     }
     temp_v1_2 = D_800BBE09;
     switch (temp_v1_2) {
