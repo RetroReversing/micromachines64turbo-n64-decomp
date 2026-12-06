@@ -18,7 +18,7 @@ s8 func_80039D4C(s32);                              /* extern */
 extern s32 D_800266FC;
 extern s8 D_80093EAC;
 extern s32 D_80093F00;
-extern s32 D_800B2824;
+extern s32 romReadPos;
 extern u8 D_800B2828;
 
 void func_80039F08(void) {
@@ -28,7 +28,7 @@ void func_80039F08(void) {
     s8 var_v1;
     s8 var_v1_2;
 
-    D_800B2824 = func_80028B4C(&D_800266FC, 0, 0);
+    romReadPos = func_80028B4C(&D_800266FC, 0, 0);
     var_s0 = &D_80093EAC;
     var_v1 = func_80039D4C(0x3B);
     do {
@@ -48,5 +48,5 @@ void func_80039F08(void) {
         var_v1_2 = func_80039D4C(held_59);
         var_s0_2 += 6;
     } while (D_800B2828 == 0);
-    func_80028BDC(D_800B2824);
+    func_80028BDC(romReadPos);
 }

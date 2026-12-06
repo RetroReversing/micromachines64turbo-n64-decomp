@@ -92,8 +92,8 @@ void func_80241A88_code_8022EED0(void) {
     s32 var_s6;
     void *temp_s0_3;
 
-    var_s2 = 0;
     var_s1 = 0;
+    var_s2 = 0;
     var_s6 = *(u8 *)&slotMenuState;
     D_80247DCA = 0;
     var_s5 = 0;
@@ -108,9 +108,9 @@ void func_80241A88_code_8022EED0(void) {
         switch (var_v1) {
         case 1:
             var_s5 = -getHudSlotValue(*(u8 *)&D_800BCFAC);
-            var_s2 = var_s5;
-            var_s6 = *(u8 *)((s8 *)&D_800BCFAC + 0xF1);
             var_s1 = var_s5;
+            var_s6 = *(u8 *)((s8 *)&D_800BCFAC + 0xF1);
+            var_s2 = var_s5;
 block_14:
             var_a2 = var_s2 << 0x10;
             break;

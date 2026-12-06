@@ -1,5 +1,5 @@
 s32 func_80028C44(s32, u8 *, s32);
-extern s32 D_800B2824;
+extern s32 romReadPos;
 inline static int inline_fn(u8 arg0)
 {
   return arg0 == 0x2F;
@@ -15,7 +15,7 @@ void func_80039B90(void)
   }
   while (0);
   loop_1:
-  func_80028C44(D_800B2824, &sp10, 1);
+  func_80028C44(romReadPos, &sp10, 1);
 
   if (!(inline_fn(sp10) & var_s0))
   {
