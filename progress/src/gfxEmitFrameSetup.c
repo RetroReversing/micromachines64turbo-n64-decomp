@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern void *gfxCursor;
 
-void func_800DE190(s32 arg0, s32 arg1) {
+/* Appends RDP state setup commands (sync, other modes, color image at framebufferAddr, combiner, texture) to the display list at gfxCursor, then branches to childDisplayList. */ void gfxEmitFrameSetup(s32 childDisplayList, s32 framebufferAddr) {
     void **__base_D_800AD1E4;
     void *temp_v0;
     void *temp_v0_2;
@@ -47,7 +47,7 @@ void func_800DE190(s32 arg0, s32 arg1) {
     temp_v1_4 = (*__base_D_800AD1E4);
     (*__base_D_800AD1E4) = temp_v1_4 + 8;
     M2C_FIELD(temp_v1_4, s32 *, 0) = 0xFF88015F;
-    M2C_FIELD(temp_v1_4, s32 *, 4) = (s32) (arg1 & 0x1FFFFFFF);
+    M2C_FIELD(temp_v1_4, s32 *, 4) = (s32) (framebufferAddr & 0x1FFFFFFF);
     temp_v1_5 = (*__base_D_800AD1E4);
     (*__base_D_800AD1E4) = temp_v1_5 + 8;
     M2C_FIELD(temp_v1_5, s32 *, 0) = 0xF7000000;
@@ -87,5 +87,5 @@ void func_800DE190(s32 arg0, s32 arg1) {
     temp_v1_10 = (*__base_D_800AD1E4);
     (*__base_D_800AD1E4) = temp_v1_10 + 8;
     M2C_FIELD(temp_v1_10, s32 *, 0) = 0x06000000;
-    M2C_FIELD(temp_v1_10, s32 *, 4) = arg0;
+    M2C_FIELD(temp_v1_10, s32 *, 4) = childDisplayList;
 }

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 buildTransformMatrix(s32 *, s16 *, s16 *, s32);    /* extern */
 s32 osVirtualToPhysical(s32);                             /* extern */
-s32 func_800DE190(s32, s32);            /* extern */
+s32 gfxEmitFrameSetup(s32, s32);            /* extern */
 extern s32 gfxCursor;
 extern void *renderState;
 extern s32 D_8011AE5C;
@@ -46,7 +46,7 @@ void func_800DEF2C(void *arg0, s32 arg1, s32 arg2) {
     (*(s32 *)((s8 *)temp_s1 + 0)) = 0x01060040;
     temp_s0 = osVirtualToPhysical(D_8011AE5C);
     (*(s32 *)((s8 *)temp_s1 + 4)) = (s32) ((temp_s0 - osVirtualToPhysical((*(s32 *)((s8 *)&gfxCursor + 0x1C)))) + 0x01000000);
-    func_800DE190(arg1, arg2);
+    gfxEmitFrameSetup(arg1, arg2);
     temp_v1 = (*(s32 **)((s8 *)&gfxCursor + 0));
     (*(s32 **)((s8 *)&gfxCursor + 0)) = (void *) (temp_v1 + 8);
     (*(s32 *)((s8 *)temp_v1 + 0)) = 0xBD000000;
