@@ -10,7 +10,7 @@ typedef struct {
 
 void formatRaceTime(s32, s32, s32);
 void appendString(s32, void *);
-void func_800E52A0(s32, void *, s32, s32 *);
+void encodeSlotLabelField(s32, void *, s32, s32 *);
 void encodeSaveCode(s32 *, s32, s32 *);
 extern u8 D_800CDEB0;
 extern u8 D_800CDEB4;
@@ -28,7 +28,7 @@ extern u8 D_800CDEB4;
         record.f0 = raceTime;
         record.f2 = (s8)(flagBit | ((charBits * 4) | (isModeThree * 2)));
         record.f3 = extraByte;
-        func_800E52A0(0, &record, 4, &record.f18);
+        encodeSlotLabelField(0, &record, 4, &record.f18);
         encodeSaveCode(&record.f18, 4, &record.f20);
         appendString(outRow, &D_800CDEB0);
         appendString(outRow, &record.f20);

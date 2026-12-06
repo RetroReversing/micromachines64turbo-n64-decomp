@@ -3,7 +3,7 @@
 #define UPDATE_BEST_TIME(timeOffset, bestOffset) do {     char *timeSource = (char *)((u32)(courseSlot * 4) + (u32)recordPtr);     char *stateBase = gameState;     char *bestEntry = stateBase + courseSlot * 64;     s32 newTime = S32(timeSource + (timeOffset));     s32 bestTime = S32(bestEntry + (bestOffset));     if (!(newTime < bestTime)) { if (bestTime != 0x7FFFFFFF) break; }     {       char *state = gameState;       s32 entryOff = courseSlot * 64;       S32(state + entryOff + (bestOffset)) = S32(recordPtr + courseSlot * 4 + (timeOffset));       copyString((void *)(((u32)entryOff - (0U - (u32)state)) + ((bestOffset) + 4U)), recordPtr + 1);     }   } while (0)
 extern u8 slotMenuCursor;
 extern s32 copyString();
-extern s32 func_800E5300();
+extern s32 decodeSlotLabelField();
 extern s32 findPakEntry();
 extern s32 finishHighScoreEntry();
 extern s32 sprintf();
@@ -72,7 +72,7 @@ s32 addHighScoreEntry(s8 courseIndex)
     {
     }
     while (!(findPakEntry(pakTempBuf, pakTempBuf + 0x1A, *((u8 *) (((char *) pakTempBuf) + (-0xD6))), D_8025A7F0, (recordSize + 0x7F) & 0xF80, 0) & 0xFF));
-    func_800E5300(0, D_8025A7F0, recordSize & 0xFFFF, recordPtr);
+    decodeSlotLabelField(0, D_8025A7F0, recordSize & 0xFFFF, recordPtr);
   }
   *((u8 *) (((char *) nameEntryPtr) + 0)) = (u8) (*((u8 *) (((char *) slotMenuIndex) + 0)));
  do { finishHighScoreEntry(*((u8 *) fieldAt(slotMenuIndex, 0)), courseIndex & 0xFFFF); *((s8 *) (((char *) slotMenuIndex) + 0xF5)) = 0x10; *((s8 *) (((char *) recordPtr) + 0xB)) = 1; D_80247DC8 += 1; courseSlot = 0; do { do { UPDATE_BEST_TIME(0xC, 0x2A00); } while (0); UPDATE_BEST_TIME(0xB8, 0x2A10); UPDATE_BEST_TIME(0x164, 0x2A20); UPDATE_BEST_TIME(0x210, 0x2A30); } while ((++courseSlot) < 0x2B); } while (0);

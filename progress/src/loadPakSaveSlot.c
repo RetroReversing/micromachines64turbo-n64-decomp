@@ -1,6 +1,6 @@
 s32 copyString();
 s32 stringsEqual();
-s32 func_800E52A0();
+s32 encodeSlotLabelField();
 s32 func_802301F0_code_8022EED0();
 s32 writeSaveSlotRecord();
 s32 func_8023059C_code_8022EED0();
@@ -70,7 +70,7 @@ u8 *__repair_phase_p;
     func_802305E4_code_8022EED0(pakTempBuf, pakTempBuf + 0x1A, fileId);
     computeSaveSlotChecksum((s8) slotIndex, slotHeader + 1, slotHeader[4]);
     sprintf(D_80247C08, D_8022E960, pakEntryTag, slotHeader[1], slotHeader[2], slotHeader[3], slotHeader[4]);
-    func_800E52A0(0, racerSave, (u16) blockSize, D_8025A7F0);
+    encodeSlotLabelField(0, racerSave, (u16) blockSize, D_8025A7F0);
     sprintf(D_800BCFB4 + 3, D_8022E978, 3, racerSave[0xA], racerSave + 1);
     while (func_802301F0_code_8022EED0(fileId) & 0xFF) {
         if (writeSaveSlotRecord(pakTempBuf, pakTempBuf + 0x1A, fileId, D_8025A7F0, (blockSize + 0x7F) & 0xF80, pakTempBuf - 0xC8, D_80247BC4) & 0xFF) {
