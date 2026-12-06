@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 
 s32 drawHudText(s32, s32, s32);
 s32 getCupRaceCount(u8);
-s32 func_800E909C(u8);
+s32 getMenuSelectionLimit(u8);
 s32 getHudString(s32);
 s32 checkPlayerRaceResult(s32 *);
 s32 setRaceHudScreen(s32, s32, s32);
@@ -48,7 +48,7 @@ extern s32 raceHudBase;
   gameModeValue = *(u8 *)((s8 *)gameState + 0x70);
   if (((gameModeValue == 6) | (gameModeValue == 4)) != 0) {
     lapTextString = getHudString(0x71);
-    sprintf(raceHudBase + 6, lapTextString, func_800E909C(*(u8 *)((s8 *)gameState + 0x2950)));
+    sprintf(raceHudBase + 6, lapTextString, getMenuSelectionLimit(*(u8 *)((s8 *)gameState + 0x2950)));
     drawHudText(raceHudBase + 6, raceHudBase + 0x1AC, 0);
   } else {
     hudStringId = 0x3C;
@@ -81,7 +81,7 @@ block_other:
     if (((*(u8 *)((s8 *)gameState + 0x70)) == 6) | ((*(u8 *)((s8 *)gameState + 0x70)) == 4)) {
       if (D_8009328E != 0) {
         storedValue = *(u16 *)((s8 *)(((*(u8 *)((s8 *)gameState + 0x298A)) & 0xFE) + (s32)gameState) + 0x295A);
-        if ((s32)storedValue < func_800E909C(*(u8 *)((s8 *)gameState + 0x2950))) {
+        if ((s32)storedValue < getMenuSelectionLimit(*(u8 *)((s8 *)gameState + 0x2950))) {
           if (D_8009328E == 0) goto block_24;
           goto block_26;
         }
@@ -93,7 +93,7 @@ block_24:
         u8 *base = gameState;
         s32 idx = base[0x298A];
         u16 storedSlotValue = *(u16 *)(base + ((idx * 81) << 4) + 0x416);
-        if ((s32)storedSlotValue >= func_800E909C(*(u8 *)((s8 *)gameState + 0x2950))) {
+        if ((s32)storedSlotValue >= getMenuSelectionLimit(*(u8 *)((s8 *)gameState + 0x2950))) {
           beginRaceResultsScreen();
           return;
         }

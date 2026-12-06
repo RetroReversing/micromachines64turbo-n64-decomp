@@ -9,7 +9,7 @@ s32 copyString(s32 *, s32 *);
 s32 drawHudSprite(s16, s16, s32, s32, s32, s32, s32);
 s32 updateMenuTransition();
 s32 getHudTableValue(u8);
-s32 *func_800E909C(u8);
+s32 *getMenuSelectionLimit(u8);
 s32 *getHudString(s32);
 s32 lookupHudGroupEntry(s32, s32);
 s32 buildRacerNameList(void *, s32);
@@ -407,7 +407,7 @@ s32 func_800EE494(void)
           }
             sprintf(sp40, getHudString(var_a0_8), (s32 *) (*((u8 *) (((char *) gameState) + 0x6E))));
             temp_s0_5 = getHudString(0x71);
-            sprintf(spA8, temp_s0_5, func_800E909C(*((u8 *) (((char *) gameState) + 0x2950))));
+            sprintf(spA8, temp_s0_5, getMenuSelectionLimit(*((u8 *) (((char *) gameState) + 0x2950))));
             sprintf(raceHudBase + 6, &D_800CE04C, sp40, spA8, getHudTableValue(*((u8 *) (((char *) gameState) + 0x2950))));
             break;
 

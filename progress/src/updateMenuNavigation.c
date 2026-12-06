@@ -5,7 +5,7 @@ void raiseMenuConfirmFlag(void);
 u8 getMenuConfirmFlag(void);
 s32 getPadHeldButtons(void);
 s32 getPadPressedBits(void);
-s32 func_800E909C(s32 a0);
+s32 getMenuSelectionLimit(s32 a0);
 s32 startMenuAnim(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 s32 startMenuTransition(s32 a0, s32 a1);
 void resetMenuScroll(void);
@@ -83,13 +83,13 @@ case1:
     if (!(isMenuAnimRunning(p[0]) & 0xFF)) {
         if (p[-5] != 0) {
             resetMenuScroll();
-            p[-6] = func_800E909C(p[-3]);
+            p[-6] = getMenuSelectionLimit(p[-3]);
             p[-5] = 0;
             startMenuAnim(p, 2, 0xF, 0, 0, 0x1666, 1);
             playSfx(9);
         } else {
             q = &D_800BBE0C; do { } while (0);
-            if (q[0] != func_800E909C(q[3])) {
+            if (q[0] != getMenuSelectionLimit(q[3])) {
                 startMenuAnim(q + 6, 3, 0xF, 0, 0x1666, 0, 1);
                 playSfx(0xA);
                 q[1] = 1;

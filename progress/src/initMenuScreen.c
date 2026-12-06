@@ -3,7 +3,7 @@ s32 startMenuAnim();
 s32 initHudPanel();
 s32 setHudText();
 s32 startMenuTransition();
-s8 func_800E909C();
+s8 getMenuSelectionLimit();
 s32 getHudString();
 s32 resetMenuScroll();
 s32 initCenteredHudPanel();
@@ -75,7 +75,7 @@ void initMenuScreen(void) {
     } while (row < 7);
     D_800BBE0E[0] = 0;
     D_800BBE0E[1] = 0;
-    D_800BBE0E[-2] = func_800E909C(0);
+    D_800BBE0E[-2] = getMenuSelectionLimit(0);
     D_800BBE0E[-1] = 0;
     startMenuAnim(D_800BBE0E + 2, 2, 0x1E, 0, -0x140, 0, 1);
     startMenuAnim(D_800BBE0E + 4, 0, 1, 0, 0, 0, 1);

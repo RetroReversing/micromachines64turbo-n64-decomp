@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 
 s8 func_8005CC8C();
 s16 allocPolySlot();
-s32 func_800DBFBC();
+s32 isPolyPoolNearlyFull();
 extern char polyVertRows[];
 
-/* Writes one poly vertex row for a slot: uses the given slot, or allocates one when slotIndex is -1. Sets its position (z pulled back by 0x1E), white opaque colour and draw flags, and sets the extra flag byte when func_800DBFBC allows it. Returns the slot index. */
+/* Writes one poly vertex row for a slot: uses the given slot, or allocates one when slotIndex is -1. Sets its position (z pulled back by 0x1E), white opaque colour and draw flags, and sets the extra flag byte when isPolyPoolNearlyFull allows it. Returns the slot index. */
 s32 emitPolyVertexEntry(s32 x, s32 y, s32 z, s16 slotIndex) {
     s16 slot;
     void *vertex;
@@ -36,7 +36,7 @@ s32 emitPolyVertexEntry(s32 x, s32 y, s32 z, s16 slotIndex) {
         M2C_FIELD(vertex, s8 *, 0x10) = 0;
         M2C_FIELD(vertex, s8 *, 0x12) = 0;
         M2C_FIELD(vertex, s8 *, 0x13) = 1;
-        if (!(func_800DBFBC() & 0xFF)) {
+        if (!(isPolyPoolNearlyFull() & 0xFF)) {
             M2C_FIELD(vertex, s8 *, 0x11) = func_8005CC8C(vertex, 1, 6, 0, 0x1E, 1, 2, 4, 0x2D);
         }
     }
