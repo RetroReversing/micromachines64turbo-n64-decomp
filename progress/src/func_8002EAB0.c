@@ -18,7 +18,7 @@ extern u8 D_80093287;
 extern u8 cameraAssistSuppressed;
 extern u8 D_80093289;
 extern u8 D_8009328A;
-extern u8 D_8009328B;
+extern u8 cameraAssistLatched;
 extern u8 D_8009328C;
 extern s32 D_800932B0;
 extern u16 D_800932BC;
@@ -36,8 +36,8 @@ extern s32 D_800AD18C;
 extern s32 D_800AD190;
 extern s8 D_800AD1A0;
 extern s8 D_800AD1B0;
-extern s16 D_800AD1D4;
-extern s16 D_800AD20C;
+extern s16 cameraAssistArmed;
+extern s16 cameraAssistTimer;
 extern s8 D_800AD20E;
 extern s16 D_80107EA8;
 
@@ -82,7 +82,7 @@ void func_8002EAB0(void) {
             D_800932B0 = 1;
         }
         setTextDrawParams(2, 1, 0, 0, 0, 0, 0);
-        if (D_8009328B != 0) {
+        if (cameraAssistLatched != 0) {
             drawCenteredText(&D_80025D8C, (s16)(D_800AD18A[0] + 0x10));
         } else {
             drawCenteredText(getHudString(0x5E), (s16)(D_800AD18A[0] + 4));
@@ -143,18 +143,18 @@ void func_8002EAB0(void) {
             }
         }
     }
-    if (D_8009328B != 0) {
+    if (cameraAssistLatched != 0) {
         s32 one;
-        D_800AD1D4 = 1;
+        cameraAssistArmed = 1;
         one = 1;
-        if (D_800AD20C == one) {
+        if (cameraAssistTimer == one) {
             cameraAssistSuppressed = 0;
             D_80093286 = 0;
             goto check_exit;
         }
     }
 check_exit:
-    if ((((pressed & 0x9000) != 0) && (D_800932B0 != 0) && (D_80093289 != 0) && (D_8009328B == 0)) || (cameraAssistSuppressed == 0)) {
+    if ((((pressed & 0x9000) != 0) && (D_800932B0 != 0) && (D_80093289 != 0) && (cameraAssistLatched == 0)) || (cameraAssistSuppressed == 0)) {
         if (cameraAssistSuppressed != 0) {
             switch (D_800AD144) {
             case 0:
@@ -174,7 +174,7 @@ check_exit:
         accumulateElapsedTime();
         D_80093289 = 0;
         D_8009328A = 0;
-        D_8009328B = 0;
+        cameraAssistLatched = 0;
         D_800AD1A0 = 1;
         if (D_80093286 != 0) {
             D_800AD20E = 1;

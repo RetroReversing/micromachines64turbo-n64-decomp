@@ -71,7 +71,7 @@ extern s8 D_80093287;
 extern s8 cameraAssistSuppressed;
 extern s8 D_80093289;
 extern s8 D_8009328A;
-extern s8 D_8009328B;
+extern s8 cameraAssistLatched;
 extern s8 D_8009328C;
 extern s8 cheatToggle0;
 extern s8 cheatToggle2;
@@ -95,7 +95,7 @@ extern void *gameState;
 extern s32 D_800AD190;
 extern s32 prevPadButtons;
 extern s32 D_800AD198;
-extern s32 D_800AD19C;
+extern s32 cameraAssistCount;
 extern s8 D_800AD1A0;
 extern s8 D_800AD1B0;
 extern s16 D_800AD1D0;
@@ -167,7 +167,7 @@ void resetGameSession(void) {
     }
     cameraAssistSuppressed = 0;
     D_80093289 = 0;
-    D_8009328B = 0;
+    cameraAssistLatched = 0;
     D_8009328A = 0;
     D_800932B0 = 0;
     D_800AD1D0 = 0;
@@ -199,5 +199,5 @@ void resetGameSession(void) {
     func_80037FC4(M2C_FIELD(gameState, u8 *, 0x70) != 9);
     D_80132840 = 0;
     D_801328C0 = 0;
-    D_800AD19C = 0;
+    cameraAssistCount = 0;
 }

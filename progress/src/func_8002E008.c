@@ -29,7 +29,7 @@ s32 drawSceneFrame();
 s32 loadRaceStateGlobals();
 s32 func_8002DD5C();
 s32 buildRdpSetupDisplayList();
-s32 func_8002DF80();
+s32 updateCameraAssistTimer();
 s32 emitClearScreenGfx();
 s32 func_8002EAB0();
 s32 updateMenuCursorInput();
@@ -425,7 +425,7 @@ else
         case 1:                                     /* switch 2 */
             if ((updateMenuCursorInput() == 0) && (D_80093285 == 0))
             {
-                func_8002DF80();
+                updateCameraAssistTimer();
                 if (cameraAssistSuppressed == 0)
                 {
                     updateRaceFrame();
