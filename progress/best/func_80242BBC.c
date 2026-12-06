@@ -32,7 +32,7 @@ void startMenuAnim(u8 *, s32, s32, s16, s16, s16, u8);
 s32 updateMenuTransition();                                /* extern */
 M2C_UNK startMenuTransition(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK refreshSlotEntryFlags();              /* extern */
-M2C_UNK func_8023E6F0_code_8022EED0(M2C_UNK);       /* extern */
+M2C_UNK findFreeMenuSlot(M2C_UNK);       /* extern */
 M2C_UNK removeSlotEntry();              /* extern */
 void loadSlotEntries(s32);            /* extern */
 s32 func_8023F3A8_code_8022EED0(M2C_UNK, M2C_UNK *); /* extern */
@@ -449,7 +449,7 @@ block_finish:
     case 16:
         if (func_8023EB80_code_8022EED0() & 0xFF) {
             refreshSlotEntryFlags();
-            func_8023E6F0_code_8022EED0(1);
+            findFreeMenuSlot(1);
             return 0;
         }
         /* Duplicate return node #154. Try simplifying control flow for better match */

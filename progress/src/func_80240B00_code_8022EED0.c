@@ -1,6 +1,6 @@
 s32 playSfx(s32);
 s32 advanceSlotSelection();
-s32 func_8023E6F0_code_8022EED0(s32);
+s32 findFreeMenuSlot(s32);
 extern u8 currentSlotIndex;
 extern struct { u8 value; } slotMenuState;
 
@@ -15,7 +15,7 @@ void func_80240B00_code_8022EED0(void)
   switch (slotMenuState.value)
   {
   case 9:
-    func_8023E6F0_code_8022EED0(0);
+    findFreeMenuSlot(0);
     var_v1 = temp_s2;
     break;
   case 10:
