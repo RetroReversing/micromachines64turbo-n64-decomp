@@ -1,4 +1,4 @@
-s32 func_80029838(f32);
+s32 atanTableAngle(f32);
 f32 cosRadians(f32);
 f32 sinRadians(f32);
 extern f32 D_80026C20;
@@ -35,7 +35,7 @@ void initMapProjection(s32 width, s32 height, s32 scale, s32 offset) {
     negOffset = -offset;
     *(f32 *)(mapProjection + 0x1C) = (f32) negOffset;
     halfHeight = height >> 1;
-    angleA = (f32) (((f64) (f32) (func_80029838((f32) halfHeight / viewScale) + 0x400) * (multiplier = D_80026C28)) / (divisor = D_80026C30));
+    angleA = (f32) (((f64) (f32) (atanTableAngle((f32) halfHeight / viewScale) + 0x400) * (multiplier = D_80026C28)) / (divisor = D_80026C30));
     sinValue = sinRadians(angleA);
     cosValue = cosRadians(angleA);
     *(s32 *)(mapProjection + 0x20) = 0;
@@ -46,7 +46,7 @@ void initMapProjection(s32 width, s32 height, s32 scale, s32 offset) {
     *(f32 *)(mapProjection + 0x34) = cosValue;
     *(f32 *)(mapProjection + 0x38) = sinValue;
     *(s32 *)(mapProjection + 0x3C) = 0;
-    angleB = (f32) (((f64) (f32) (func_80029838((f32) (width >> 1) / viewScale) + 0x400) * multiplier) / divisor);
+    angleB = (f32) (((f64) (f32) (atanTableAngle((f32) (width >> 1) / viewScale) + 0x400) * multiplier) / divisor);
     sinValue = sinRadians(angleB);
     cosValue = cosRadians(angleB);
     *(f32 *)(mapProjection + 0x40) = cosValue;

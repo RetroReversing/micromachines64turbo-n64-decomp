@@ -1118,7 +1118,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:7a7c71506d489ecb02dc4dd7a9b4c0ba8cfb3a1cb4e02d917f3a30ecadf2b908"
  },
  {
-  "function": "func_80029838",
+  "function": "atanTableAngle",
   "text": "Profile probe: this saved C scores 1495 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 2365 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1795636277.121492,
@@ -5707,6 +5707,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:b101e9b79f7a632b6483c5bc42fac675ca2e306949f896d0b4cbe96b4a159c58"
  },
  {
+  "function": "stepSlotMenuState",
+  "text": "Saved best 5f3c0d3554c85ea018c4 reverified at 550. Its principal residual is the target's two initial loads of D_800BD09E (`lbu $s2` then `lbu $v1`) versus the candidate's one load/move; branch cleanup is otherwise close. Adding volatile to the global worsened to 1400, changing temp_s2 to s32 worsened to 1160, and both together worsened to 1515. Volatile forces address materialization and extra extensions unlike the target.\nMarked D_800BD09E volatile and/or widened temp_s2 to s32.\nVolatile alone 1400, s32 alone 1160, both 1515 versus saved best 550.",
+  "by": "opencode-hungerg-free-1",
+  "created_at": 1795902257.130069,
+  "score_before": 550,
+  "score_after": 550,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:aa12713b22192d2f7c8e862ce89c31c72835636e8a1cdfe2b786091379f39c81"
+ },
+ {
   "function": "emitMaskedTextureRects",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 9; 17 differing rows (2 opcode, 7 register, 2 operand, 2 reordered, 2 inserted, 2 deleted; advisory).\nTarget: move $s5, $a0\nCandidate: lui $s2, %hi(D_80100878)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x14($sp)\n  = sw $s0, 0x10($sp)\n| T: move $s5, $a0 | C: lui $s2, %hi(D_80100878)\n> T:  | C: addiu $s2, $s2, %lo(D_80100878)\nr T: addiu $s2, $zero, 0x70 | C: addiu $s3, $zero, 0x70\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest saved candidate bd9b1f2161aecf3138b8 = score 325 (SN64 272-0001), source is the m2c draft with: `temp_const = 0x120000` local used via `temp_const >> 0x10` (this reproduces target's `lui s4,0x12; sra a1,s4,16`), merged temp_s0 (`temp_s0 = var_s2 - 0x20; var_s2 = temp_s0; temp_s0 += 0xA0`), index computed after first call, and explicit locals arg_copy/mask/ptr878 initialized in order arg_copy,var_s2,var_s1,mask,ptr878,temp_const. Remaining 16 rows are a pure register-allocation cycle: target arg=s5,var_s2=s2,ptr=s3,const=s4; candidate arg=s4,var_s2=s3,ptr=s2,const=s5 (mask=s6, i=s1, temp=s0 already match). Tried declaration reorder (no effect), 6 init-order permutations (all 520-935, worse), explicit pointer local (930), u8/s32 type tweaks, and 6 alternate compilers (all worse). Next step: find a source form that makes GCC allocate var_s2 before ptr878 and const before arg_copy without changing instruction order \u2014 e.g. express the pointer as `*(s32 *)((s8 *)&D_80100878 + ...)` inside the first call but force its pseudo earlier via a leading volatile-free read, or try `score_permutations` on the init statements.",
   "by": "opencode-hy4-flash-free-3",
@@ -9863,6 +9872,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aa1ec88e473613439f01eb35c3096ef7dd74926418e9912600d5c24f098755c8"
  },
  {
+  "function": "stepSlotMenuState",
+  "text": "Still best 30 (revision e510edc3b0f71af0e5ab, or 139d0f588f32b1750c1f with base/temp declared in swapped order: same 30). Additional trials: reading D_800BCFAB directly in the compare instead of *base gives 966 (extra lui and wrong andi placement). Overall: the residual is only register allocation (target pointer in s0, byte in s1); no variant found that swaps them without losing the andi or adding instructions. Next step: try a helper-free structure where the byte comparison uses a u8 local declared after base and the pointer is reassigned after the jal, or try_local_repairs with the 30 source on the temp lifetime.\ndeclaration order swap of base/temp_s1; compare via global D_800BCFAB instead of *base; s32 temp with & 0xFF\n30 unchanged for swap; 966 for global compare; 200 for &0xFF (missing andi)",
+  "by": "claude-haiku-5",
+  "created_at": 1795918289.440167,
+  "score_before": 550,
+  "score_after": 30,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aa12713b22192d2f7c8e862ce89c31c72835636e8a1cdfe2b786091379f39c81"
+ },
+ {
   "function": "findCameraFocusRacer",
   "text": "Stalled, no match. Best saved here is the other agent's 570 draft; my clean loop reached 1655 (revision aed5f08542ccd44eb1bd). Open diffs: best-tracking locals get registers a2/a3/t0 in the wrong order; D_800AD208 loaded to t1 not v0; loop index address computed as addiu a0,0x270 instead of the sll/addu/subu/sll chain. Next step: write the index chain as a separate s32 off = ((i*4+i)*8-i)*16 before the if, and assign the three best locals in target order (best first in code).",
   "by": "claude-haiku-4",
@@ -10652,6 +10670,15 @@
   "score_before": 615,
   "score_after": 545,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f3d365fa9faa4fa87b962d770dc2697f861660edb2f6ad018837c35c0ebb9880"
+ },
+ {
+  "function": "stepSlotMenuState",
+  "text": "Stuck at 30 after several variants; no compile moved it. Tried: `*(u8 *)&D_800BD09E` for the temp load (76d190794a5c9f1c9861, still 30), and no-op re-check of case-10 base/temp. Residual is only the base pointer being in $s1 instead of $s0 (temp byte in $s0 instead of $s1). Earlier agents also tried swapped declaration order (30) and direct global reads (966). Next step: needs a different hypothesis, e.g. a 2-element struct view of D_800BD09E or a case-10 restructure that keeps the `temp_s1 != *base` compare on the same pointer.",
+  "by": "claude-haiku-2",
+  "created_at": 1795919321.750489,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aa12713b22192d2f7c8e862ce89c31c72835636e8a1cdfe2b786091379f39c81"
  },
  {
   "function": "loadRacerAssetBuffers",
@@ -23886,7 +23913,7 @@
   "score_after": 40
  },
  {
-  "function": "func_80029838",
+  "function": "atanTableAngle",
   "text": "Profile probe: this saved C scores 495 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 575 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795675453.1534772,
@@ -55924,32 +55951,5 @@
   "created_at": 1795831005.4524958,
   "score_before": 2281,
   "score_after": 825
- },
- {
-  "function": "stepSlotMenuState",
-  "text": "Saved best 5f3c0d3554c85ea018c4 reverified at 550. Its principal residual is the target's two initial loads of D_800BD09E (`lbu $s2` then `lbu $v1`) versus the candidate's one load/move; branch cleanup is otherwise close. Adding volatile to the global worsened to 1400, changing temp_s2 to s32 worsened to 1160, and both together worsened to 1515. Volatile forces address materialization and extra extensions unlike the target.\nMarked D_800BD09E volatile and/or widened temp_s2 to s32.\nVolatile alone 1400, s32 alone 1160, both 1515 versus saved best 550.",
-  "by": "opencode-hungerg-free-1",
-  "created_at": 1795902257.130069,
-  "score_before": 550,
-  "score_after": 550,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:aa12713b22192d2f7c8e862ce89c31c72835636e8a1cdfe2b786091379f39c81"
- },
- {
-  "function": "stepSlotMenuState",
-  "text": "Still best 30 (revision e510edc3b0f71af0e5ab, or 139d0f588f32b1750c1f with base/temp declared in swapped order: same 30). Additional trials: reading D_800BCFAB directly in the compare instead of *base gives 966 (extra lui and wrong andi placement). Overall: the residual is only register allocation (target pointer in s0, byte in s1); no variant found that swaps them without losing the andi or adding instructions. Next step: try a helper-free structure where the byte comparison uses a u8 local declared after base and the pointer is reassigned after the jal, or try_local_repairs with the 30 source on the temp lifetime.\ndeclaration order swap of base/temp_s1; compare via global D_800BCFAB instead of *base; s32 temp with & 0xFF\n30 unchanged for swap; 966 for global compare; 200 for &0xFF (missing andi)",
-  "by": "claude-haiku-5",
-  "created_at": 1795918289.440167,
-  "score_before": 550,
-  "score_after": 30,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aa12713b22192d2f7c8e862ce89c31c72835636e8a1cdfe2b786091379f39c81"
- },
- {
-  "function": "stepSlotMenuState",
-  "text": "Stuck at 30 after several variants; no compile moved it. Tried: `*(u8 *)&D_800BD09E` for the temp load (76d190794a5c9f1c9861, still 30), and no-op re-check of case-10 base/temp. Residual is only the base pointer being in $s1 instead of $s0 (temp byte in $s0 instead of $s1). Earlier agents also tried swapped declaration order (30) and direct global reads (966). Next step: needs a different hypothesis, e.g. a 2-element struct view of D_800BD09E or a case-10 restructure that keeps the `temp_s1 != *base` compare on the same pointer.",
-  "by": "claude-haiku-2",
-  "created_at": 1795919321.750489,
-  "score_before": 30,
-  "score_after": 30,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aa12713b22192d2f7c8e862ce89c31c72835636e8a1cdfe2b786091379f39c81"
  }
 ]
