@@ -19,7 +19,7 @@ M2C_UNK initRaceStartGrid();                            /* extern */
 M2C_UNK func_80066444();                            /* extern */
 M2C_UNK func_80066518();                            /* extern */
 M2C_UNK func_80066548();                            /* extern */
-M2C_UNK func_800668D0(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK startFadeMessage(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_800D188C();                            /* extern */
 s32 lookupRaceTable(u8);                              /* extern */
 extern s32 raceMode;
@@ -74,7 +74,7 @@ extern s64 D_800BD2F8_S64;
     }
     gRacerCount = racerCount;
     func_80066548();
-    func_800668D0(0, 0);
+    startFadeMessage(0, 0);
     if (altSoundMode != 0) {
         sfxArmedFlag = getRaceResultValue();
         *(s64 *)&countdownSfxArmed = (s64)sfxArmedFlag;

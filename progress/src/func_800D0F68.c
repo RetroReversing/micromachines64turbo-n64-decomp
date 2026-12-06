@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_80057DF0();
 s32 getRacerName();
-s32 func_800668D0();
+s32 startFadeMessage();
 void *func_800CE9D0();
 void *func_800CEB10();
 extern u8 D_8009328E;
@@ -37,7 +37,7 @@ void func_800D0F68(s32 arg0) {
     } else {
         var_v0 = getRacerName(arg0);
     }
-    func_800668D0(1, var_v0);
+    startFadeMessage(1, var_v0);
     M2C_FIELD(temp_v0, s16 *, 0x14) = 0;
     M2C_FIELD(temp_v0, s16 *, 0x16) = arg0;
     gBannerPhase = 2;

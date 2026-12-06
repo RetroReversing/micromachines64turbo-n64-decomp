@@ -35,7 +35,7 @@ extern s32 countdownTargetTime;
 extern u8 D_800BD319;
 extern u8 fadeActive;
 extern s16 fadeLevel;
-extern s16 D_800BD33E;
+extern s16 fadeMessageX;
 extern u8 D_800BD350;
 extern u8 D_800BD351;
 extern u8 D_800BD353;
@@ -143,7 +143,7 @@ void func_80065018(void)
   var_s1 = 0x14;
   if (fadeActive == 1)
   {
-    drawHudBannerLabel(D_800BD33E, (s16) (fadeLevel * 0xE));
+    drawHudBannerLabel(fadeMessageX, (s16) (fadeLevel * 0xE));
   }
   if (raceMode != 1)
   {

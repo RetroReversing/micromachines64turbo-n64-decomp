@@ -1,4 +1,4 @@
-s32 func_800668D0(s32, s32);
+s32 startFadeMessage(s32, s32);
 s32 freeObjectNode(void);
 s32 updateRaceRankings();
 extern s8 D_80093285;
@@ -20,6 +20,6 @@ void func_800D0C38(void *arg0)
     freeObjectNode();
     D_80093285 = 1;
     updateRaceRankings();
-    func_800668D0(0, 0);
+    startFadeMessage(0, 0);
   }
 }

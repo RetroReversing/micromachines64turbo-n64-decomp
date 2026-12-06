@@ -16,7 +16,7 @@ M2C_UNK addFormattedTextEntry(M2C_UNK *, s16, s16, M2C_UNK, s32, s32, s32, s32, 
 M2C_UNK drawTextureVariant(M2C_UNK, s16, M2C_UNK);       /* extern */
 extern M2C_UNK fmtPercentS;
 extern void *gfxCursor;
-extern M2C_UNK D_800BD320;
+extern M2C_UNK fadeMessageBuf;
 
 /* Draws a HUD banner: a fixed texture at x=100 whose y is clamped to 0x8C, plus a "%s" label at the bottom position, framed by two display-list colour commands. */
 void drawHudBannerLabel(s16 x, s16 y) {
@@ -37,7 +37,7 @@ void drawHudBannerLabel(s16 x, s16 y) {
     drawTextureVariant(0x64, clampedY, 2);
     if (clampedY == 0x8C) {
         setTextDrawParams(2, 1, 0, 0, 0, 0, 0);
-        addFormattedTextEntry(&fmtPercentS, x, (s16) (clampedY + 0x2D), 0, 0, 0, 0, 0, 0, &D_800BD320);
+        addFormattedTextEntry(&fmtPercentS, x, (s16) (clampedY + 0x2D), 0, 0, 0, 0, 0, 0, &fadeMessageBuf);
     }
     {
         void **b = &gfxCursor;
