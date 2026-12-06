@@ -10,8 +10,8 @@ s32 cloneHudTemplate(u8);
 extern s32 prevPadPressedBits;
 extern void *gameState;
 extern s32 slotTable;
-extern s32 raceEndPanel;
-extern s32 D_800BBBA8;
+extern s32 raceEndPanelLeft;
+extern s32 raceEndPanelRight;
 extern u8 secondaryMenuState;
 extern s32 menuPickedIds;
 extern s32 D_800BD0A0;
@@ -29,7 +29,7 @@ extern s32 D_800BD0A0;
 
     prevPadPressedBits = 0xFFFF;
     initHudPanel(&slotTable, 3, 2, 1, -0xA0, -0x46, 0x130, 0xC);
-    func_802248D4_code_80222D60(&raceEndPanel, &D_800BD0A0, 3, 0, 0, 0xAA, 0, 0x58, 0xC0, 0x18);
+    func_802248D4_code_80222D60(&raceEndPanelLeft, &D_800BD0A0, 3, 0, 0, 0xAA, 0, 0x58, 0xC0, 0x18);
     *((s8 *)(&secondaryMenuState) + 0) = 0;
     *((s8 *)(&secondaryMenuState) + 1) = 0;
     *((s8 *)(&secondaryMenuState) + 2) = 0;
@@ -56,7 +56,7 @@ extern s32 D_800BD0A0;
         statusId = *((u8 *)gameState + 0x70);
         switch (statusId) {
         case 9:
-            sprintf(&D_800BBBA8, getHudString(0x86), *((u8 *)gameState + 0x6E));
+            sprintf(&raceEndPanelRight, getHudString(0x86), *((u8 *)gameState + 0x6E));
             countIndex = *((u8 *)gameState + 0x6E) + (9 - 9);
             switch (countIndex) {
             case 4:
@@ -69,7 +69,7 @@ extern s32 D_800BD0A0;
                 numberStyle = 0x1B;
                 break;
             }
-            setHudText(&D_800BBBA8, numberStyle, 0);
+            setHudText(&raceEndPanelRight, numberStyle, 0);
             break;
         case 3:
             text = getHudString(0x7B);

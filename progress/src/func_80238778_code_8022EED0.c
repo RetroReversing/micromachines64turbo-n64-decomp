@@ -5,7 +5,7 @@ s32 getPadHeldButtons(void);
 s32 getPadPressedBits(void);
 s32 startMenuTransition(s32, s32);
 s32 func_80238510_code_8022EED0(void);
-extern u8 D_800BBBA8;
+extern u8 raceEndPanelRight;
 extern u8 D_800BBBA9;
 extern s32 D_80247A30;
 
@@ -22,7 +22,7 @@ s32 func_80238778_code_8022EED0(void) {
     s0 = y & m;
     getPadHeldButtons();
     s1 = func_80238510_code_8022EED0();
-    switch (D_800BBBA8) {
+    switch (raceEndPanelRight) {
     case 0:
         s0 = (s32)&D_800BBBA9;
         if (isMenuAnimRunning(*(u8 *)s0) & 0xFF) {
@@ -36,7 +36,7 @@ s32 func_80238778_code_8022EED0(void) {
         u8 *q;
         if (s0 & 0x9000) {
             playSfx(6);
-            q = &D_800BBBA8;
+            q = &raceEndPanelRight;
             *q = 2;
             startMenuAnim(q + 1, 3, 0xF, 0xF, 0, 0x140, 1);
             startMenuTransition(6, 3);

@@ -23,7 +23,7 @@ extern s32 D_8009654C;
 extern u16 D_8009654E;
 extern s16 D_80096554;
 extern void *gameState;
-extern u8 D_800BBBA8;
+extern u8 raceEndPanelRight;
 typedef struct 
 {
   u8 unk0;
@@ -113,13 +113,13 @@ inline static s32 inline_fn(u8 arg0)
     switch (gameMode) {
     case 9:
       stringBufC = getHudString(0x59);
-      sprintf(&D_800BBBA8, stringBufC, func_80057DF0(unitIndex & 0xFF));
+      sprintf(&raceEndPanelRight, stringBufC, func_80057DF0(unitIndex & 0xFF));
       break;
     case 3: case 4: case 10:
-      copyString(&D_800BBBA8, (u8 *)getHudString(0x5B));
+      copyString(&raceEndPanelRight, (u8 *)getHudString(0x5B));
       break;
     default:
-      sprintf(&D_800BBBA8, getHudString(0xD7), (u8)paramB);
+      sprintf(&raceEndPanelRight, getHudString(0xD7), (u8)paramB);
       break;
     }
   }

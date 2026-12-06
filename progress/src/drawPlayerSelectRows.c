@@ -12,7 +12,7 @@ s32 drawMenuCursor(s32 *, u8 *, s32);
 s32 func_80225034_code_80222D60(u8 *, s32, s32);
 extern void *gameState;
 extern s16 D_80096B10;
-extern s32 raceEndPanel;
+extern s32 raceEndPanelLeft;
 extern s32 menuItems;
 extern s32 menuPickedIds;
 extern u8 D_800BBE30;
@@ -181,6 +181,6 @@ extern s32 D_80222C30;
   while (rowIndex < 6);
   temp3 = gameState;
   __repair_ptr1 = temp3 + (D_80096B10 * 0x10);
-  drawHudText((void *)(((u32)(*((u8 *)__repair_ptr1 + 0x298A)) * 0x510 + (u32)temp3) + 0xA9), &raceEndPanel, 1);
+  drawHudText((void *)(((u32)(*((u8 *)__repair_ptr1 + 0x298A)) * 0x510 + (u32)temp3) + 0xA9), &raceEndPanelLeft, 1);
   return menuResult;
 }

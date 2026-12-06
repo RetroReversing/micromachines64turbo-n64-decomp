@@ -6,7 +6,7 @@ s32 startMenuTransition(s32, s32, s32 *);
 extern s32 D_305A3A0;
 extern void *gameState;
 extern s32 slotTable;
-extern s32 raceEndPanel;
+extern s32 raceEndPanelLeft;
 extern s32 D_800BBB74;
 extern s32 D_800BBB78;
 extern s32 D_800BBB7C;
@@ -36,7 +36,7 @@ extern s16 D_80247A28;
     do {
         s32 entryOffset = ((((i * 2) + i) * 4) - i) * 4;
         blankTrack = &D_305A3A0;
-        *((s32 *)((s8 *)&raceEndPanel + entryOffset)) = blankTrack;
+        *((s32 *)((s8 *)&raceEndPanelLeft + entryOffset)) = blankTrack;
         *((s16 *)((s8 *)&D_800BBB84 + entryOffset)) = 0;
         *((s16 *)((s8 *)&D_800BBB86 + entryOffset)) = 0;
         *((s16 *)((s8 *)&D_800BBB88 + entryOffset)) = 0;

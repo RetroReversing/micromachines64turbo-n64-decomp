@@ -25,46 +25,47 @@ s32 getHudString();
 s32 func_802248D4_code_80222D60();
 extern void *gameState;
 extern char slotTable[];
-extern char raceEndPanel[];
-extern char D_800BBBA8[];
+extern char raceEndPanelLeft[];
+extern char raceEndPanelRight[];
 extern s8 menuFlowState;
 extern char D_800BD0A0[];
 
-void func_8023AE5C(void) {
-    s32 var_a1;
-    s32 var_a0;
-    u8 temp_v1;
-    s8 *p;
+/* Shows the race-end panels and menu slide, then the placement text for the player's race result code. */
+void showRaceEndMessage(void) {
+    s32 textSlot;
+    s32 textString;
+    u8 resultCode;
+    s8 *flowState;
 
     startMenuTransition(5, 3);
     initHudPanel(slotTable, 1, 1, 1, -0xA0, -0x30, 0x140, 0x40);
-    func_802248D4_code_80222D60(raceEndPanel, D_800BD0A0, 3, 0, 0, 0xAA, -0x24, 0x30, 0x3C, 0x18);
-    func_802248D4_code_80222D60(D_800BBBA8, D_800BD0A0, 3, 0, 0, 0xAA, 0x24, 0x30, 0x3C, 0x18);
-    p = &menuFlowState;
-    *p = 0;
-    startMenuAnim(p + 1, 2, 0xF, 0, 0x140, 0, 1);
+    func_802248D4_code_80222D60(raceEndPanelLeft, D_800BD0A0, 3, 0, 0, 0xAA, -0x24, 0x30, 0x3C, 0x18);
+    func_802248D4_code_80222D60(raceEndPanelRight, D_800BD0A0, 3, 0, 0, 0xAA, 0x24, 0x30, 0x3C, 0x18);
+    flowState = &menuFlowState;
+    *flowState = 0;
+    startMenuAnim(flowState + 1, 2, 0xF, 0, 0x140, 0, 1);
     playSfx(9);
-    temp_v1 = *(u8 *)((s8 *)gameState + 0x70);
-    switch (temp_v1) {
+    resultCode = *(u8 *)((s8 *)gameState + 0x70);
+    switch (resultCode) {
     case 3:
-        var_a0 = getHudString(0x7B);
-        var_a1 = 0x18;
-        setHudText(var_a0, var_a1, 0);
+        textString = getHudString(0x7B);
+        textSlot = 0x18;
+        setHudText(textString, textSlot, 0);
         return;
     case 4:
-        var_a0 = getHudString(0x7C);
-        var_a1 = 0x19;
-        setHudText(var_a0, var_a1, 0);
+        textString = getHudString(0x7C);
+        textSlot = 0x19;
+        setHudText(textString, textSlot, 0);
         return;
     case 2:
-        var_a0 = getHudString(0x7A);
-        var_a1 = 0x17;
-        setHudText(var_a0, var_a1, 0);
+        textString = getHudString(0x7A);
+        textSlot = 0x17;
+        setHudText(textString, textSlot, 0);
         return;
     case 0xB:
-        var_a0 = getHudString(0x8B);
-        var_a1 = 0x1E;
-        setHudText(var_a0, var_a1, 0);
+        textString = getHudString(0x8B);
+        textSlot = 0x1E;
+        setHudText(textString, textSlot, 0);
         return;
     default:
         return;
