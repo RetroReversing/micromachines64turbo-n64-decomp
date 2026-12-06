@@ -2,7 +2,7 @@ s16 func_800302A4(s16, s32, s32, s32, s32);
 s32 updateSoundChannelVolume(s16, void *, s32);
 s32 func_80040FD8();
 s32 func_800603A8(s16, s16, s16, s32);
-s32 func_800D63F4(void *);
+s32 spawnRacerDustIfFast(void *);
 extern u8 altSoundMode;
 extern s16 D_800936DA;
 
@@ -47,7 +47,7 @@ void updateRacerEngineSound(void *racer) {
     case 6:
         surfaceType = (*(u16 *)((s8 *)racer + 0x11C));
         if ((((u32) (surfaceType - 5) < 2U) || ((((s16) surfaceType == 0x11) | ((s16) surfaceType == 0xA)) != 0)) && ((*(u8 *)((s8 *)racer + 0x99)) != 0) && ((altSoundMode == 0) || ((*(s16 *)((s8 *)racer + 0x216)) <= 0)) && ((*(s16 *)((s8 *)racer + 0xB0)) == 0)) {
-            func_800D63F4(racer);
+            spawnRacerDustIfFast(racer);
 
             (*(s16 *)((s8 *)racer + 0xB0)) = 4;
             return;
