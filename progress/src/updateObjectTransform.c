@@ -5,7 +5,7 @@ s32 buildRotationMatrix(u16 *, s32 *);
 s32 loadTransformMatrix(s32 *);
 s32 setTransformOrigin(s32 *);
 s32 transformPointByMatrix(u16 *, s32 *, s32 *);
-s32 func_8004B070(s32 *, s32 *);
+s32 multiplyMatrixInPlace(s32 *, s32 *);
 
 struct TransformFrame {
     u16 rotMatrix[10];
@@ -37,8 +37,8 @@ void updateObjectTransform(void *obj) {
     f.angles[2] = *(u16 *)((s8 *)obj + 0xCE);
     buildRotationMatrix(f.angles, f.rotMatrix);
     posSlot = obj + 0x5C;
-    func_8004B070(f.rotMatrix, posSlot);
-    func_8004B070(f.rotMatrix, f.baseMatrix);
+    multiplyMatrixInPlace(f.rotMatrix, posSlot);
+    multiplyMatrixInPlace(f.rotMatrix, f.baseMatrix);
     f.objPos[0] = *(s32 *)((s8 *)obj + 0xD4);
     f.objPos[1] = *(s32 *)((s8 *)obj + 0xD8);
     f.objPos[2] = *(s32 *)((s8 *)obj + 0xDC);

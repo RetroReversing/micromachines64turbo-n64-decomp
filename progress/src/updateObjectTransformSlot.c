@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 setTransformSlotPose(s32, u16 *, u16 *);           /* extern */
-s32 func_800460A8(s32, u16 *);                  /* extern */
+s32 applyRotationToTransformSlot(s32, u16 *);                  /* extern */
 
 /* Copies the object's position and angles into its transform slot, then applies the object's second angle set to that slot. */ void updateObjectTransformSlot(void *object) {
     u16 position[3];
@@ -33,5 +33,5 @@ s32 func_800460A8(s32, u16 *);                  /* extern */
     angles[0] = (*(volatile u16 *)((s8 *)object + 0x50));
     angles[1] = (*(volatile u16 *)((s8 *)object + 0x52));
     angles[2] = 0;
-    func_800460A8(slotIndex, angles);
+    applyRotationToTransformSlot(slotIndex, angles);
 }
