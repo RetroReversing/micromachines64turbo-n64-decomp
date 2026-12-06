@@ -3,7 +3,7 @@ s32 checkPlayerRaceResult(s32 *);
 s32 tryTimeThresholdAward();
 s32 tryCourseAward();
 s32 tryFinalStageAward();
-s32 func_800F7E94_code_800F784C(void);
+s32 tryFinalStageAwardAlt(void);
 s32 func_800F7F24_code_800F784C(void);
 s32 tryStartRaceAward();
 s32 tryAwardCupCompletion(void);
@@ -70,7 +70,7 @@ body:
         }
         break;
     case 2:
-        if (func_800F7E94_code_800F784C() & 0xFF) {
+        if (tryFinalStageAwardAlt() & 0xFF) {
             awarded = 1;
         } else if (tryTimeThresholdAward() & 0xFF) {
             awarded = 1;

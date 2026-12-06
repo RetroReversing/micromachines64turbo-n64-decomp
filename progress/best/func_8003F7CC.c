@@ -61,7 +61,7 @@ void func_8003F7CC(void *arg0) {
     u16 sp68[3];
     char sp70[0x10];
     s32 sp80[2];
-    volatile s32 sp88[4];
+    volatile s32 sp88[2];
     s32 spA4;
     s32 spAC;
     u16 *spB4;
@@ -147,7 +147,7 @@ loop_16:
     setTransformOrigin(&viewCamera);
     { volatile u8 *pivot = &D_800B2814; loadTransformMatrix((s32 *)(pivot - 0x14)); (void)*pivot; }
     transformPointByMatrix(sp30, &D_800B27D4);
-    setTransformOrigin(&D_800B27D4 - 0x14);
+    { volatile u8 * volatile origin = &D_800B27D4; setTransformOrigin(origin - 0x14); }
     var_fp = 0xF4240;
     var_s6 = 0xF4240;
     var_s3 = 0xF4240;
