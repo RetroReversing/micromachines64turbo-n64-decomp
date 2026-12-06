@@ -1,4 +1,4 @@
-s32 func_8002B030();
+s32 appendRdpInitCommands();
 s32 osVirtualToPhysical();
 s32 osRecvMesg();
 extern s32 D_80093230;
@@ -54,7 +54,7 @@ void func_8002DDC4(void)
   *((s32 **) inline_fn((char *) base, -0x1C)) = (void *) inline_fn(temp_s0_4, 8);
   ((__repair_field_0 *) temp_s0_4)->value = 0xBC000C06;
   *((s32 *) inline_fn((char *) temp_s0_4, 4)) = osVirtualToPhysical(D_80094264);
-  func_8002B030(base - 0x1C);
+  appendRdpInitCommands(base - 0x1C);
   {
     *((s32 **) inline_fn((char *) ((__repair_field_0 *) (D_800ACA00 + 0x800))->value, 0x11308)) = (void *) (((__repair_field_0 *) base)->value + 8);
   }

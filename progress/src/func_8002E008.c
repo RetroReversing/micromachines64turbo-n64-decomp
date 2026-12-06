@@ -17,7 +17,7 @@ extern unsigned char D_800932B6;
 extern unsigned char D_800932B9;
 extern unsigned char D_800932BA;
 extern unsigned char D_800932B7;
-s32 func_8002B030();
+s32 appendRdpInitCommands();
 s32 setSoundCue();
 s32 func_8002B33C();
 s32 func_8002B514();
@@ -239,7 +239,7 @@ for (;;)
     M2C_FIELD(((char *)base), s32 **, -0x1C) = (void *) (temp_s0_5 + 8);
     ((__repair_field_0 *)temp_s0_5)->value = 0xBC003806;
     { M2C_FIELD(temp_s0_5, s32 *, 4) = osVirtualToPhysical(D_8009426C);
-    func_8002B030(d1e4);
+    appendRdpInitCommands(d1e4);
     {
         { void *out = renderState; void *in; for (in = (*base); 0;) {}
           *(s32 **)((s8 *)out + 0x11308) = (void *) ((s8 *)in + 8); }
