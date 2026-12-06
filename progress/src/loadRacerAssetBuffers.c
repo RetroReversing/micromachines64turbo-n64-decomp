@@ -1,5 +1,5 @@
 s32 loadAssetRecordBlock();
-s32 func_80044244();
+s32 setSoundSlotParams();
 extern u8 altSoundMode;
 extern s32 raceObjectCount;
 extern s32 racerAssetHeapCursor;
@@ -13,7 +13,7 @@ extern char D_802082C6[];
 extern char D_802082DF[];
 
 /* Loads two asset blocks per racer (from the racer record table) into its buffer slots, carving
- * them from the racer asset heap, then sends each racer's sound entry to func_80044244. */
+ * them from the racer asset heap, then sends each racer's sound entry to setSoundSlotParams. */
 void loadRacerAssetBuffers(void) {
     s16 soundParam;
     s32 nextAddr;
@@ -64,7 +64,7 @@ void loadRacerAssetBuffers(void) {
             soundParam = *(s16 *)(D_802082C6 + ((((soundOffset + soundIndex) * 8) - soundIndex) * 0x10));
             soundBufferAddr = *(s32 *)(racerBufferPtrs + (soundIndex * 0xC));
             soundIndex += 1;
-            func_80044244(soundParam, soundBufferAddr);
+            setSoundSlotParams(soundParam, soundBufferAddr);
         } if (soundIndex < loopCount) { goto loop_1; }
     }
 }

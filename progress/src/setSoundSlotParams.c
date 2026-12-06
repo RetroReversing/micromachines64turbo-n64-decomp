@@ -17,7 +17,7 @@ extern Slot_800B2868 D_800B2868[];
 extern M2C_UNK D_800B286A;
 extern M2C_UNK D_800B286C;
 
-void func_80044244(s32 arg0, void *arg1) {
+void setSoundSlotParams(s32 arg0, void *arg1) {
     s32 temp_a0;
     s32 temp;
 

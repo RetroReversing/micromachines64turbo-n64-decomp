@@ -24376,7 +24376,7 @@
    "unit": "code_8004351C_01F520",
    "mode": "rom"
   },
-  "func_80044244": {
+  "setSoundSlotParams": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -24386,12 +24386,12 @@
     "platform": "n64",
     "rom_sha1": "9672fa010a06adf01074c9720ee46031f5d9e101"
    },
-   "symbols_sha256": "620fc2c778225c88c9cc1803f5dcb4784da858c53439e8dd7d9e94191d77d113",
-   "recorded_at": 1796437773.171603,
-   "attempt_id": 1236950621483,
-   "source_sha256": "c5e4b4d5875afc7733df5ef30085ebc2fbfa45b08d6a3f62159adf293ed21d97",
-   "header_sha256": "79a72b853d8838a137aee7b3d5d12d86bcc9242b6cd200528ebfd7925a1dfdfa",
-   "context_version": 270,
+   "symbols_sha256": "d1adeb7ad4240a3f8a7ff2346b0395cce21f1f37f2823b558767fc81f09ebce1",
+   "recorded_at": 1796550558.3375318,
+   "attempt_id": 1236950659672,
+   "source_sha256": "b5bd4edc7f74d8b6594329dc697de804ec3fc54b711a1473af6c3cfd4b16e985",
+   "header_sha256": "504187d70e36a4da210d37cbf0a144e4c4647a3e4f18ef56defab1fa84341e64",
+   "context_version": 1277,
    "compiler": {
     "toolchain": "gcc-2.7.2-kmc",
     "flags": [
@@ -24429,7 +24429,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -24438,25 +24438,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O1",
-     "-g",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "fa40ffae2e724e6ce8d22706624dee1f28e99880f0398aedf57b50ebe1d4711f",
-    "context_sha256": "79a72b853d8838a137aee7b3d5d12d86bcc9242b6cd200528ebfd7925a1dfdfa"
+    "context_sha256": "504187d70e36a4da210d37cbf0a144e4c4647a3e4f18ef56defab1fa84341e64"
    },
    "target_sha256": "ff42268a3aaed2e14be1141fe4bbb15808efd8f26039cc42b40c862e78b90b87",
    "relocations_sha256": "aeeca2e8e9130f82470c5fbb9fc327c149f059d7c786a881ce208d952d8af7c5",
@@ -119046,7 +119030,7 @@
   "4ddb54b23742f854dbb87e7b0f5c04deec397fce632fe1c88fe5c79e9b34c4b8": "/* Copies one 0x20-byte block of an asset from ROM into dest. The asset's ROM offset comes from its assetInfoTable entry, rounded down to 16 bytes. */\ns32 readRom();\nextern s32 assetInfoTable;\nextern char D_B060D1E7[];\n\nvoid loadAssetRecordBlock(s32 dest, s32 assetIndex, s32 blockIndex) {\n    s32 entryIndex;\n    s32 entryWord;\n    s32 romOffset;\n    s32 romAddr;\n\n    entryIndex = ((assetIndex & 0xFF) * 2) + 1;\n    entryWord = *(s32 *)((s8 *)((entryIndex * 0xC) + assetInfoTable) + 8);\n    romOffset = entryWord & 0xFFFFFF;\n    romAddr = (s32) D_B060D1E7;\n    romAddr += romOffset;\n    romAddr = ((romAddr & ~0xF) | ~0xF) & romAddr;\n    readRom(dest, romAddr + ((blockIndex & 0xFF) << 5), 0x20);\n}\n",
   "af6f1de11e789c33abd3ea6989969afa4dd38b254dc45dc55b332b81168bedee": "extern s32 raceObjectCount;\nextern char racerBufferAddrA[];\nextern char racerBufferParamA[];\nextern char racerBufferParamB[];\nextern char racerBufferDirty[];\n\n/* Searches the racer buffer slots for the entry whose two key bytes match, and returns its buffered address (0 if none). */ s32 findObjectEntry(s32 keyA, s32 keyB) {\n    u8 __repair_frame[8];\n    char *__base_D_800B2DA8;\n    s32 entryOffset;\n    s32 slot;\n    s32 slotCopy;\n    s32 slotTriple;\n\n    slot = 0;\n    if (raceObjectCount > 0) {\n        do {\n            slotTriple = slot * 3;\n            entryOffset = slotTriple * 4;\n            slot += 1;\n            slotCopy = slotTriple;\n            if (*(racerBufferParamA + entryOffset) == (keyA & 0xFF) &&\n                *(racerBufferParamB + entryOffset) == (keyB & 0xFF)) {\n                __base_D_800B2DA8 = racerBufferAddrA;\n                return *(s32 *)(__base_D_800B2DA8 + entryOffset +\n                                *(racerBufferDirty + entryOffset) * 4);\n            }\n        } while (slot < raceObjectCount);\n    }\n    return 0;\n}\n",
   "55811238206c123e66081002f1ff09ce9971207a3d8a48da37eb605ac0fa7599": "s32 func_8002FAD4(s32, s32);\ns16 func_8002FC9C(s32);\ns16 func_800411B0(s32);\ns32 loadAssetPairToSlot(s16, s32);\nextern s32 slotAltIds;\nextern s32 slotAssetIdCopies;\nextern void *gameState;\nextern s32 D_800AD44C;\nextern s32 D_800AD450;\nextern s32 slotAssetIds;\n\n/* Loads the asset pair for each active slot (2 slots, or gameState's count when state is 7) and records its id; if reload is set, the first four slots also fill the alt-id tables. */ void loadSlotAssetTable(u8 reload) {\n    s16 *idEntry;\n    s16 assetId;\n    s32 byteOffset;\n    s32 slot;\n    s32 slotCount;\n    s32 wantAlt;\n    u8 *altIds;\n    u8 *idCopies;\n    u8 *idBase;\n\n    if (reload & 0xFF) {\n        func_8002FAD4(D_800AD450, D_800AD44C);\n    }\n    slotCount = 2;\n    if ((*(u8 *)((s8 *)gameState + 0x70)) == 7) {\n        slotCount = (*(u8 *)((s8 *)gameState + 0x6E));\n    }\n    { slot = 0; if (slotCount > slot) {\n        do {\n            idBase = (u8 *)&slotAssetIds;\n            wantAlt = (reload & 0xFF) != 0;\n            assetId = func_800411B0(slot);\n            byteOffset = slot * 2;\n            idEntry = (s16 *)((u8 *)(byteOffset + (int) idBase));\n            *idEntry = assetId;\n            loadAssetPairToSlot(assetId, slot);\n            if (wantAlt && (slot < 4)) {\n                altIds = (u8 *)&slotAltIds;\n                idCopies = (u8 *)&slotAssetIdCopies;\n                *(s16 *)((u8 *)(byteOffset + (int) altIds)) = func_8002FC9C(D_800AD44C);\n                *(s16 *)((u8 *)(byteOffset + (int) idCopies)) = *idEntry;\n            }\n            slot += 1;\n        } while (slot < slotCount);\n    } }\n}\n",
-  "c5e4b4d5875afc7733df5ef30085ebc2fbfa45b08d6a3f62159adf293ed21d97": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ntypedef struct { u16 f0; u8 pad[6]; } Slot_800B2868;\nextern Slot_800B2868 D_800B2868[];\nextern M2C_UNK D_800B286A;\nextern M2C_UNK D_800B286C;\n\nvoid func_80044244(s32 arg0, void *arg1) {\n    s32 temp_a0;\n    s32 temp;\n\n    temp = arg0 * 8;\n    temp_a0 = temp;\n    do { D_800B2868[arg0].f0 = M2C_FIELD(arg1, u16 *, 0x10); } while (0);\n    *((s16 *)((s8 *)&D_800B286A + temp_a0)) = M2C_FIELD(arg1, u16 *, 0x12);\n    *((s16 *)((s8 *)&D_800B286C + temp_a0)) = M2C_FIELD(arg1, u16 *, 0x14);\n}\n",
+  "b5bd4edc7f74d8b6594329dc697de804ec3fc54b711a1473af6c3cfd4b16e985": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ntypedef struct { u16 f0; u8 pad[6]; } Slot_800B2868;\nextern Slot_800B2868 soundSlotTable[];\nextern M2C_UNK D_800B286A;\nextern M2C_UNK D_800B286C;\n\n/* Copies a sound entry's three u16 fields from record into the slot table at slotId. */ void setSoundSlotParams(s32 slotId, void *record) {\n    s32 slotByteOffset;\n    s32 slotOffset;\n\n    slotOffset = slotId * 8;\n    slotByteOffset = slotOffset;\n    do { soundSlotTable[slotId].f0 = M2C_FIELD(record, u16 *, 0x10); } while (0);\n    *((s16 *)((s8 *)&D_800B286A + slotByteOffset)) = M2C_FIELD(record, u16 *, 0x12);\n    *((s16 *)((s8 *)&D_800B286C + slotByteOffset)) = M2C_FIELD(record, u16 *, 0x14);\n}\n",
   "28179ebbdc680fb383a4256135d924b14e53b49cf00c5183a56c8a8e4f9d9d8d": "extern u8 racerBufferDirty[];\nextern char racerBufferPtrs[];\n\n/* Writes a racer's three s16 vector components into its active racer buffer slot. */ /* Writes a racer's three s16 vector components into the back buffer of its double buffer. */ void storeRacerBufferVec3(s32 racerIndex, u16 *vec) {\n    s32 entryOffset;\n    s32 bufferSlot;\n    char *entryBase;\n\n    entryOffset = racerIndex * 12;\n    bufferSlot = racerBufferDirty[entryOffset];\n    entryBase = racerBufferPtrs;\n    bufferSlot = bufferSlot * 4;\n    entryBase = entryBase + entryOffset;\n    *(u16 *)(*(s32 *)(bufferSlot + (s32) entryBase) + 0x10) = vec[0];\n    *(u16 *)(*(s32 *)(racerBufferDirty[entryOffset] * 4 + (s32) entryBase) + 0x12) = vec[1];\n    *(u16 *)(*(s32 *)(racerBufferDirty[entryOffset] * 4 + (s32) entryBase) + 0x14) = vec[2];\n}\n",
   "967b5d966401827b58ed212f7d0fc9c70c0b0b20f25afb2bf3626c23fe3c44b5": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nextern char D_800B2DB2[];\n\nvoid func_800442FC(s32 arg0) {\n    s32 temp_v0;\n\n    temp_v0 = arg0 * 0xC;\n    *(D_800B2DB2 + temp_v0) = 1 - *(D_800B2DB2 + temp_v0);\n}\n",
   "cd555ceb5460c7044c401f206c8154471225a8e294bf1af8060600b174c9cf9f": "/* Copies size bytes from srcBase to dstBase, moving aligned halfwords first and any odd tail byte last. */ void copyHalfwordBuffer(u16 *srcBase, u16 *dstBase, u32 size) {\n    u16 *srcPtr = srcBase;\n    u16 *dstPtr = dstBase;\n    u32 halfCount = size >> 1;\n    u32 i;\n\n    for (i = 0; i < halfCount; i++) {\n        *dstPtr = *srcPtr;\n        dstPtr++;\n        srcPtr++;\n    }\n    {\n        u32 tailBytes = size - halfCount * 2;\n        u8 *srcBytes = (u8 *)srcPtr;\n        u8 *dstBytes = (u8 *)dstPtr;\n        for (i = 0; i < tailBytes; i++) {\n            *dstBytes = *srcBytes;\n            dstBytes++;\n            srcBytes++;\n        }\n    }\n}\n",
