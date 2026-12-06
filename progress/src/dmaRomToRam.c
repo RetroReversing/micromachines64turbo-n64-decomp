@@ -2,31 +2,31 @@
 s32 osInvalDCache();
 s32 osPiStartDma();
 s32 osRecvMesg();
-extern char D_800A7F88[];
+extern char dmaMsgQueue[];
 
-void dmaRomToRam(s32 arg0, s32 arg1, s32 arg2) {
-    u8 sp20[0x18];
-    s32 sp38;
-    s32 var_s0;
-    s32 var_s1;
-    s32 var_s2;
-    s32 var_s3;
+/* Copies size bytes from ROM to RAM by DMA in chunks of at most 0x4000 bytes, waiting for each transfer to finish before the next. */ void dmaRomToRam(s32 romAddr, s32 ramAddr, s32 size) {
+    u8 ioMesg[0x18];
+    s32 recvMesg;
+    s32 chunk;
+    s32 remaining;
+    s32 ramPtr;
+    s32 romPtr;
 
-    var_s1 = arg2;
-    var_s3 = arg0;
-    var_s2 = arg1;
-    if (var_s1 != 0) {
+    remaining = size;
+    romPtr = romAddr;
+    ramPtr = ramAddr;
+    if (remaining != 0) {
         do {
-            var_s0 = var_s1;
-            if (var_s1 >= 0x4001) {
-                var_s0 = 0x4000;
+            chunk = remaining;
+            if (remaining >= 0x4001) {
+                chunk = 0x4000;
             }
-            osInvalDCache(var_s2, var_s0);
-            osPiStartDma(sp20, 0, 0, var_s3, var_s2, var_s0, D_800A7F88);
-            osRecvMesg(D_800A7F88, &sp38, 1);
-            var_s3 += var_s0;
-            var_s1 -= var_s0;
-            var_s2 += var_s0;
-        } while (var_s1 != 0);
+            osInvalDCache(ramPtr, chunk);
+            osPiStartDma(ioMesg, 0, 0, romPtr, ramPtr, chunk, dmaMsgQueue);
+            osRecvMesg(dmaMsgQueue, &recvMesg, 1);
+            romPtr += chunk;
+            remaining -= chunk;
+            ramPtr += chunk;
+        } while (remaining != 0);
     }
 }
