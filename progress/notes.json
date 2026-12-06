@@ -4692,7 +4692,7 @@
   "score_after": 320
  },
  {
-  "function": "func_80040D04",
+  "function": "updateCarEngineSound",
   "text": "Small-model attempt at func_80040D04: 0 tries.\nSkipped: saved best 1720 is above 500 (138 instructions). Released without a try.",
   "by": "manual-f0eb82d2e19c4c6a",
   "created_at": 1795810241.36587,
@@ -4700,7 +4700,7 @@
   "score_after": 1300
  },
  {
-  "function": "func_80040D04",
+  "function": "updateCarEngineSound",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80040D04: 0 tries.\nSkipped: saved best 1720 is above 500 (138 instructions). Released without a try.",
   "by": "manual-f0eb82d2e19c4c6a",
   "created_at": 1795810244.0381582,
@@ -7418,6 +7418,15 @@
   "score_before": 1895,
   "score_after": 600,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:7f082c1383a2b81cf9c04fa6d5ad84525e1a25d405b7080ccb03360924484b0f"
+ },
+ {
+  "function": "updateRaceHudSlotQueue",
+  "text": "Byte state machine on the global pointer D_80096A0C (extern u8 *). Offsets: state 0x297D, count 0x297E, arrays at 0x2973/0x2974/0x2978/0x296B/0x296C, copy source 0x298A, extra 0x297A. Three state blocks: state 0 (store S[0x2974+i]=S[0x298A], loop copying from 0x296B with check 0x296C==0x80, then count==4 -> state 1), state 1 (store 0x2978+i, loop from 0x2973 with check 0x2974, count==2 -> state 2), state 2 (store 0x297A, reset count, state 3). Clean C with plain D_80096A0C[offset] indexing matches the control flow; best rechecked is 3095 (revision 7b2a7e568911549c563a), saved best 3000 (permuter). Differences left: target computes a pointer p = S + i once (addu a0,a0,v0) and reuses it for the store; my version recomputes S each access (reload of D_80096A0C in every block). Next step: rewrite with a local u8 *p = D_80096A0C + i for the store and check that the reloads disappear.",
+  "by": "claude-haiku-8",
+  "created_at": 1795914411.243288,
+  "score_before": 3695,
+  "score_after": 3095,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
  },
  {
   "function": "initRaceHudPanels",
@@ -14831,7 +14840,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e339f051c9a57556ec7f222e5b789235ff9d5695882a73836de7a3d49bdef180"
  },
  {
-  "function": "func_80040D04",
+  "function": "updateCarEngineSound",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: the saved best (1720) is for a 138-instruction function, and the draft has an unresolved `abs`/divide-by-field expression chain plus the `m2c_bits` helpers, so it is far from the target. Not compiled. Next step: write the first block (the `0x224` clamp at +0x216/+0x228 times 3) as a separate compile to confirm the prologue and the first 20 instructions match, then extend one block at a time.",
   "by": "claude-haiku-5",
   "created_at": 1795931024.6003578,
@@ -15554,7 +15563,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:665bbfca2b4c55740bf6b06f6d1840b3a73f1979970f2fc6fab4b23389d9b52d"
  },
  {
-  "function": "func_80040D04",
+  "function": "updateCarEngineSound",
   "text": "Stalled after 3 compiles; saved best 1195 stands. The 1740 variant (prototyped external abs) was the closest this claim, and the inlined-abs plus reordered-multiply variant scored 2135. Next step: start from the saved 1195 C and only change the first block (the 0x224 clamp with `(0x216 + 4) * 0x228 * 3`), checking the mult operand order against the saved version before touching the abs or divide chain.",
   "by": "claude-haiku-2",
   "created_at": 1795932707.9068742,
@@ -15994,6 +16003,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:158e5570af2362228a4371937fbc7892c015f3c2f72c03b1aae290a4c58d514d"
  },
  {
+  "function": "updateRaceHudSlotQueue",
+  "text": "Not matched. Saved best remains 3000 (earlier candidate). Three rewrites this claim: 3195 (u8* globals, state-1 first), 3195 (if st!=1 nested structure), 4015 (early-return structure, worse). The target tests state==1 first (lbu; beq v1,v0 to the state-1 block at +0x11c), then slti 2 for the >=2 path, then state 0. The compiler keeps reloading D_80096A0C per access, and the branch layout does not follow the source order I tried. The original candidate failed to compile because the harness did not see `D_80096A0C`; declare it as `extern u8 *D_80096A0C;`. Next step: start from saved_best and try a single-statement if/else chain on st with the state-0 block as the final else, keeping the existing array offsets.",
+  "by": "claude-haiku-5",
+  "created_at": 1795933416.1427798,
+  "score_before": 3195,
+  "score_after": 3195,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
+ },
+ {
   "function": "updateCameraAngles",
   "text": "Not matched. Best candidates this session: 1320 (cond-branch form with `m = D_80125360` reloaded in else; target keeps D in $v1 and reloads D_80125360 for the else abs). Target structure confirmed from asm: `if (cond) { m=abs(D) ... } else { m = 0x800 - abs(D_80125360 reloaded) }`, both then/else merge into one store to D_80125018. Writing `v1 = D` as a block-local temp (score 2920) made it worse. Remaining diff: register allocation ($a0 used for D instead of $v1) and the else-branch reload of D.",
   "by": "claude-haiku-2",
@@ -16224,7 +16242,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:53f5b0776342cdc35ebb95589db7e4d542776c161b8188b491af1f2b7dc51482"
  },
  {
-  "function": "func_80040D04",
+  "function": "updateCarEngineSound",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released to stop early at low effort. The draft has an unresolved abs/divide chain and m2c_bits helpers, so start from the saved 1195 C and the 0x224 clamp block first, as the earlier handoff says.",
   "by": "claude-haiku-8",
   "created_at": 1795933629.393982,
@@ -17061,6 +17079,15 @@
   "score_before": 900,
   "score_after": 900,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:53026f3bcd0eb59ef4706666faff7ecaebd9e5f4fe87b394cfb219a463d38c56"
+ },
+ {
+  "function": "updateRaceHudSlotQueue",
+  "text": "Not matched. Saved best remains 3000 (revision ecfdf6e303e1da57cfc2). Current candidate c7bf37c908fc9e12d842 scores 7710 and is worse. Do not inherit it. Its u8 *p cached-pointer rewrite drops the target's per-access reloads of D_80096A0C (target has ~17 lui/lw pairs), so the diff is mostly extra instructions and wrong branch layout. The inherited candidate (ecfdf6e) also fails to compile because D_80096A0C is undeclared in the source.\n\nTarget shape: the state byte at +0x297D is tested for ==1 first (lbu; beq). Then slti 2 for the >=2 path and state 0 after that. Every field access reloads the global, so keep the `extern void *D_80096A0C` plus inline-offset style of the saved best.\n\nNext step: restore saved_best (3000) and keep the per-access reload style. Change only the branch order (state==1 first) and the fall-through shape of the state-0 loop, and leave register choices for last.\nRewrote with a cached u8 *p pointer (candidate c7bf37c908fc9e12d842), and tried a state==1-first if/else chain.\nScored 7710 (worse than saved best 3000). The cached pointer removed the per-access global reloads the target keeps, and the branch layout diverged.",
+  "by": "claude-haiku-7",
+  "created_at": 1795937766.149528,
+  "score_before": 3000,
+  "score_after": 3000,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
  },
  {
   "function": "emitTextureLoadDl",
@@ -17985,6 +18012,15 @@
   "score_before": 1295,
   "score_after": 1295,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b425df98952cbc9008bb63554d73e8c7e5c569947c09795fd03820e66314a850"
+ },
+ {
+  "function": "updateRaceHudSlotQueue",
+  "text": "Saved best 3000 (78.4%) reconfirmed by compile of saved_best source (revision 872775f19139ce1cb7e1). The current working candidate 6775dde9870c051c13f5 is the same text, not a separate attempt. Still wrong: the target tests state==1 first (lbu of D+0x297D, then slti/beq to the state-1 block), while the candidate compares against 0 first and reloads D_80096A0C into $v1 per access. The branch order and the `lui/lw` base reloads are the top diff rows. Next step: keep the inline_fn style but reorder the top-level if so that `== 1` is the first test and the else arm is the >=2 / ==0 split, changing only that one structure, then leave register choice for last.",
+  "by": "claude-haiku-4",
+  "created_at": 1795939787.601006,
+  "score_before": 3000,
+  "score_after": 3000,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
  },
  {
   "function": "updateMenuCursorInput",
@@ -20203,7 +20239,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5a76604bae334493069bf07c168c37fe3b41af0ed9b6e8d6a0abae4854a4607e"
  },
  {
-  "function": "func_80040D04",
+  "function": "updateCarEngineSound",
   "text": "Saved best 1195 (91.3%). Four compiles this session, none improved. Target abs idiom is `lw v0,0x84(s0); bgez v0,skip; move s2,v0; negu s2,s2`, while the saved `int abs(int)` draft emits `bltzl; negu`. Replacing abs with manual forms (assignment+if, if/else, ternary) all scored 1500 (worse) \u2014 keep the abs() prototype. Swapping the first multiply's operands `0x228 * (0x216+4)` scored 1410 (worse); keep the saved order. Dominant residual is a register-allocation cascade from row 6 (target `lh $v1,0x216`, candidate `lh $v0,0x216`), plus target-only `move $s2,$v0` in three places. This function has had 52 attempts; treat as hard.\nabs->manual assignment+if, if/else, ternary (all 1500); swapped first multiply operands (1410)\nAll four source edits produced worse scores than the inherited 1195; move-on budget exhausted",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795945236.85747,
@@ -22749,6 +22785,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
  },
  {
+  "function": "updateRaceHudSlotQueue",
+  "text": "Best score 1950; saved_best revision 5374ed87ab52bf87887f. Big win: replacing the nested if/else dispatch (`!=1`, then `>=2`, then `==0`) with `switch (state) { case 0: goto state0; case 1: goto state1; case 2: goto state2; default: return; }` reproduces the target's `beq state,1; slti; beql; beqz` dispatch (3000\u21922685\u21921950). Block source order state0, state1, state2 also matches the target's layout. Remaining blockers: (a) callee-saved/caller-saved allocation differs \u2014 target keeps state in $v1, the running pointer in $a0 and the base reload in $v0; ours uses $a0 for state and $v1 for the base reload (~36 regalloc rows); (b) target emits `move $a0,$v1` in each loop preheader then `addu $a0,$a0,$v` in the body, while ours emits an extra `lui/lw` reload pair in each loop (net +2 insns), shifting the two `j end` targets by 8 bytes; (c) resulting branch-offset differences. Failed: a cached `s8 *p` pointer variable initialized once per state block and used for the computed stores raised the score to 2955 (more registers spilled), so do not repeat that approach.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795951282.54778,
+  "score_before": 3000,
+  "score_after": 1950,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
+ },
+ {
   "function": "func_800D4978",
   "text": "C is exact except 11 regalloc rows. Saved_best revision 0c7438ccbcd4f699e7a1 restored. Init-statement order perturbs allocation; declaration order, pointer signedness and param signedness are neutral.",
   "by": "opencode-hy4-flash-free-4",
@@ -22940,6 +22985,15 @@
   "score_before": 3750,
   "score_after": 3750,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:163654a08879dcbc68b1154d72baf4d1596ead0545ea10a7021bde1cffda39fa"
+ },
+ {
+  "function": "updateRaceHudSlotQueue",
+  "text": "Saved best 1950 (85.9%, revision 5374ed87ab52bf87887f) re-verified this session, unchanged. Remaining diffs: the target's loop tails jump to a shared block at +0x224 (`j func_800FEED8+0x224`) and the target reloads D_80096A0C into $v0 (not $v1) in the state0 loop; my version jumps to func_800FF104 (a different tail) and loads through $v1/$a0. The first structural diff is row 10 (branch target), so the tail/join structure is the main issue, not register choice. Next step: restructure the state0 do-while so its exit falls into a single shared label that lands at +0x224 before tuning registers.",
+  "by": "claude-haiku-1",
+  "created_at": 1795952331.400664,
+  "score_before": 1950,
+  "score_after": 1950,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
  },
  {
   "function": "func_8003B0B0",
@@ -24076,7 +24130,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3681ec4bff8b7a6d4ecf8f78ae97b13e97f8eed8e7404fc5059124ba771032e3"
  },
  {
-  "function": "func_80040D04",
+  "function": "updateCarEngineSound",
   "text": "Best 905 (93.4%), 138/138 instructions, 44 diff rows: 32 register, 4 reordered, 2 opcode, 1 missing. Frame 0x20 matches; no boundary issue.\n\nFirst block: target computes `lh $v1,0x216; addiu $v1,$v1,4; lh $v0,0x228; mult $v1,$v0; mflo $v1; sll $v0,$v1,1; addu $v0,$v0,$v1; lw $v1,0x224; addu $v0,$v0,$v1; sw $v0,0x224`. Candidate has v0/v1 swapped throughout this chain. The rest is one global register-allocation cascade: target keeps the first abs in $s2 (with `bgez $v0; addu $s2,$v0,$zero` delay slot + `negu $s2,$s2`), the second abs in $s1 (`bgez $s1; move $v1,$s1`), and the multiply/divide temporaries in $v1/$s2; candidate uses $v0/$s1 for these.\n\nTried from baseline 8c1ad17af732573a5977, all judged:\n- manual abs via an if statement -> 905, changed 5 rows (fixes the bgez/move idiom but a new register diff appears elsewhere).\n- named `s32 t = field_216 + 4` intermediate before the first multiply -> 905, byte-identical.\n- both combined -> duplicate-label compile error (the combined patch repeated `block_4`; avoid spanning that label).\n- try_local_repairs (narrowed_call_argument / callee_parameter_width / goto_chain_tail_split): 1200 / 905 / 905, no improvement.\n- search_flags: all 12 flag variants score 905. compiler_experiments: gcc-2.7.2-kmc -O1 -g 1965, -O2 7125, sn-n64-272-0001-as0004 905, sn-n64-272-0001 -O2 3235. Compiler and flags are right; source shape is the problem.\n- Earlier agents tried prototyped external abs (1740) and inlined abs + reordered multiply (2135).\n\nSearch-brief warning: thousands of local_weight_ladder / run_weight_scope / temporary_hoist trials gave 0 improvements; do not repeat those families. Baseline revision 8c1ad17af732573a5977 retained (m2c draft, same source as verified 905).",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795964618.406858,
@@ -26967,7 +27021,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:05d0497e1914e77af82a6c1c05e0488f509f7e3748cfa519ab87be57310b5b5a"
  },
  {
-  "function": "func_80040D04",
+  "function": "updateCarEngineSound",
   "text": "Best remains 905 (revision 8c1ad17af732573a5977). Tried: (1) full rewrite splitting abs into explicit if and computing divisor (a+0x2000)/3 before the <<12 shift, reusing field_1F4 for the later multiply \u2014 score 1375, much worse; (2) five variants of the first abs expression \u2014 all 905 or worse, none changed the branch shape. Target's first abs is `lw v0,0x84; bgez v0,skip; addu s2,v0,zero; negu s2,s2`; every source form tried emits `bltzl v0,...; negu v0,v0`. Second abs already matches. Target computes `(field_1F4+0x2000)/3` before `sll s2,12`, unlike the m2c draft's left-to-right expression. Remaining diff is mostly register allocation cascading from these two points.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795980895.254239,
@@ -27222,6 +27276,15 @@
   "score_before": 3292,
   "score_after": 3292,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8cdbe4735795b60df3d0abf348926dc0e0d73ca736df4cee3429a6234e40f727"
+ },
+ {
+  "function": "updateRaceHudSlotQueue",
+  "text": "Near-match 390 (38 regalloc, 2 missing `move $a0,$v1`). Switch dispatch and state0/state1 first store blocks match exactly. Remaining: target's check base in $v1, index in $a1, loop pointer in $a0 (copy `move $a0,$v1` in beqz delay slot), 0x80 const in $a1; ours uses $a1/$v1/$a1/$a2. Tried: merged single pointer (590), split pointers (460), pointer+direct-D check (390), prove_chain merge_disjoint_temporaries + two address_association steps (440\u2192390), declaration_order swap (no change), m2c if/else draft (4115, much worse), single pointer per state (510, worse), try_local_repairs narrow_widening/loop_backedge/ladder (no improvement). greg pass shows first-block pointer pseudo 76 (priority 4.5) takes $a0 and loop pointer pseudo 93 (priority 0.964, 28 live) takes $a1; they conflict, so only one can use $a0. Target needs both in $a0 with disjoint live ranges.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795982275.534611,
+  "score_before": 860,
+  "score_after": 390,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
  },
  {
   "function": "updateMenuAnimState",
@@ -27532,6 +27595,15 @@
   "created_at": 1795983899.3959901,
   "score_before": 160,
   "score_after": 0
+ },
+ {
+  "function": "updateRaceHudSlotQueue",
+  "text": "Saved best revision e5b87d414a88834eb371 = 390 (97.1%, 139 insns target/137 ours). Only 20 diff rows remain: 19 register + 1 missing per state (x2). Target loop preheader: base reload in $v1, count in $a1, loop pointer in $a0 via `move $a0,$v1` in beqz delay slot, 0x80 const in $a1; loop keeps count byte in $v1 and advances pointer in $a0. Ours: base/pointer coalesced into $a1, count in $v1, const in $a2, no `move`. greg on best: pseudo 76 (first-block w) -> $a0 (12 refs, 8 live, prio 4.5), pseudo 82 (state) -> $v1, pseudo 93 (p/base, 9 refs, 28 live, prio 0.964) -> $a1 conflicts with 76; pseudo 95 (count) -> $v1; pseudo 125 (0x80 const) -> $a2. Target needs 93 in $v1 and 95 in $a1 and a separate pointer pseudo in $a0. Tried this session: (1) p initialized inside if (both states) -> 630: produced `move $a1,$a0` but base ended in $a0; (2) `extern void *volatile D_80096A0C` -> 3995, far worse (11 extra lui/lw pairs); (3) explicit `u8 *base` local copied into p -> 630, same register rotation as (1). compiler_experiments: -g / gcc-2.7.2-kmc -O1 -g / -fno-schedule-insns all 390; -O2 3085. Flags do not change allocation. Restored saved_best before release. Next: find a source shape giving the preheader base pseudo a $v1 preference (e.g. copy from the state pseudo) so greg assigns base->$v1, count->$a1, pointer->$a0.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795983979.4866052,
+  "score_before": 390,
+  "score_after": 390,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
  },
  {
   "function": "quickSortRange",
@@ -28093,7 +28165,7 @@
   "score_after": 12215
  },
  {
-  "function": "func_80040D04",
+  "function": "updateCarEngineSound",
   "text": "Best 905 (revision 8c1ad17af732573a5977, m2c draft with `int abs(int)`). Whole-function regalloc cascade: 138 insns both, 44 differing rows (37 register, 4 reordered, 2 opcode, 1 deleted). Target pins `(0x216+4)` in $v1 and `0x228` in $v0 for first mult; abs results in $s2/$a1 via `bgez ...; move $s2,$v0; negu $s2,$s2` while ours emits `bltzl $v1,...; negu $v1,$v1`; target computes the divisor `((0x1F4+0x2000)/3)` before `sll $v1,$s2,0xC`, ours shifts earlier. Tried without gain: explicit if / ternary / goto-form abs (all still `bltzl`, score 905), swapped mult operands (1120), full rewrite with separate q/numerator/divisor locals (1125), local repairs narrowed_call_argument/callee_parameter_width/goto_chain_tail_split (no improvement). search_flags not tried but struct is S_D_802081A8 (0x220 is u16). Next step: find a source form that keeps the abs result in a callee-saved reg ($s2) and delays the numerator shift until after the divisor is computed \u2014 likely by making more locals live across that point or by an explicit struct-typed expression.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1795988014.317682,
@@ -28102,7 +28174,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af66ca2e68268227a20074157f85075e77488d65dcef7d23d748a98d83bc97df"
  },
  {
-  "function": "func_80040D04",
+  "function": "updateCarEngineSound",
   "text": "Best 905 (revision 8c1ad17af732573a5977, m2c draft with `int abs(int)`). Whole-function regalloc cascade: 138 insns both, 44 differing rows (37 register, 4 reordered, 2 opcode, 1 deleted). Target pins `(0x216+4)` in $v1 and `0x228` in $v0 for first mult; abs results in $s2/$a1 via `bgez ...; move $s2,$v0; negu $s2,$s2` while ours emits `bltzl $v1,...; negu $v1,$v1`; target computes the divisor `((0x1F4+0x2000)/3)` before `sll $v1,$s2,0xC`, ours shifts earlier. Tried without gain: explicit if / ternary / goto-form abs (all still `bltzl`, score 905), swapped mult operands (1120), full rewrite with separate q/numerator/divisor locals (1125), local repairs narrowed_call_argument/callee_parameter_width/goto_chain_tail_split (no improvement). search_flags not tried but struct is S_D_802081A8 (0x220 is u16). Next step: find a source form that keeps the abs result in a callee-saved reg ($s2) and delays the numerator shift until after the divisor is computed \u2014 likely by making more locals live across that point or by an explicit struct-typed expression.\n\nSee add_note on function. Residual is a 37-register-row cascade; abs always emits bltzl regardless of source form; target uses bgez+move in $s2 and computes divisor before the <<12 shift.\nm2c draft with abs()/explicit-if/goto abs, swapped mult operands, full rewrite with q/numerator/divisor locals, three local-repair families\nbest stays 905; swapped-mult 1120; rewrite 1125; local repairs no better",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1795988014.317682,
@@ -29500,7 +29572,7 @@
   "score_after": 2005
  },
  {
-  "function": "func_80040D04",
+  "function": "updateCarEngineSound",
   "text": "Restored saved_best rev 8c1ad17af732573a5977 (score 905, 138 insns, 44 differing rows: 37 register, 2 opcode, 4 reorder, 1 deleted). Whole-function register-allocation cascade, not a semantic mismatch. This session: m2c draft with plain if-form abs and plain var_v1 assignment (no do-while) = 1500; if-form abs using -temp var and do-while kept = 1210; swapping multiplication factors (0x228 first) = 1120; first abs if-form + second abs() = 905 but that exact source had already been reached 5 times by 3 agents. try_local_repairs(compare=true) families narrowed_call_argument/callee_parameter_width/default_into_then: best 905 (equal), no improvement. Target abs blocks are `lw $v0,0x84; bgez $v0,L; addu $s2,$v0,$zero; negu $s2,$s2` while every C form tried emits `bltzl` + negu; target first multiply pins 0x216+4 in $v1 and 0x228 in $v0, ours the reverse. Draft hint untaken: temp_v0/temp_v0_2/temp_v0_3 have non-overlapping lifetimes; sharing one local may retarget regalloc.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1795995962.265465,
@@ -29605,6 +29677,15 @@
   "score_before": 6200,
   "score_after": 5910,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f339b5209f0cab37bb97fb736d6b7125207826b779f943405718dce0ea6390e1"
+ },
+ {
+  "function": "updateRaceHudSlotQueue",
+  "text": "Best 390 (139 target vs 137 ours). Only remaining diff is register allocation of the state-0 loop preheader/loop (base in $a1 vs $v1, missing `move $a0,$v1`, 0x80 in $a2 vs $a1). Source-shape and local-repair probes all failed to improve.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1795996557.7655869,
+  "score_before": 390,
+  "score_after": 390,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
  },
  {
   "function": "placeTrackObject",
@@ -30152,7 +30233,7 @@
   "score_after": 4412
  },
  {
-  "function": "func_80040D04",
+  "function": "updateCarEngineSound",
   "text": "Best: revision 8c1ad17af732573a5977, score 905, 44 diff rows (37 regalloc, 4 reorder, 2 opcode, 1 deleted) \u2014 whole-function register cascade, not semantics. Fully decoded target: clamps field(0x224) to [-0x28,0x28] and sets field(0x228)=\u00b11; first abs(field(0x84)) into $s2 via target's `bgez $v0; move $s2,$v0; negu $s2,$s2`; temp_lo = ((abs+field(0x220))*0x780 / field(0x20C) + 0x1B00 + field(0x224))<<12 / ((field(0x1F4)+0x2000)/3); var_v1 = round-up(field(0x222)*field(0x1F4), 0xFFF); second abs(field(0x84)) into $a1; var_s1 = var_v1>>12 then adjusted if abs2 < field(0x1DC)/2; two call pairs guarded by field(0x21C)>=0 and field(0x234)>=0. Target first mult: lh v1,0x216; addiu v1,+4; lh v0,0x228; mult v1,v0. Target keeps result in v0 and stores field(0x224) BEFORE the slti; ours keeps it in v1 and stores after the branch. FAILED this session: handoff's temp_v0_2\u2192temp_v0 patch 1095; sharing both abs locals 1095/1135; swapped first multiply factors 1120; local repairs: s32 third arg 1200, int callee param 905 (no change), goto-chain split 905 (no change). Earlier agents: abs/ternary/if forms, callee prototype widths all >=905.\nabs() builtin, ternary abs, if-form abs, sharing temp_v0 locals, factor swap\nabs still emits `bltzl $v0,...` with result in v0/v1 instead of $s2; score stays 905",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1796000252.388032,
@@ -31852,6 +31933,15 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:07a8ebe3d3571b3e2b9dfefe5baec248a38997b26c6c14238bacf5409847a314"
  },
  {
+  "function": "updateRaceHudSlotQueue",
+  "text": "Score 390, only regalloc left: base in a1 vs v1, count in v1 vs a1, 0x80 in a2 vs a1, missing move a0,v1 delay slot. 14 agents plateaued.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796011197.535615,
+  "score_before": 390,
+  "score_after": 390,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
+ },
+ {
   "function": "func_800F8178_code_800F784C",
   "text": "Best 1045 at revision 88f5d63234e6f8d32567. All 13 diff rows are in the `m = p[0x977]` block: target has one load then `bnel v1,zero,exit (v0=1); beqz v1,body (v0=0); beq v1,v0,store (v0=6)`; candidate has `bnez`, an extra `lbu v0,0x977($a0)`, `beqz v0`, `bne`, and shifted branch targets. Tested this session: removing the m2 reload (1290), m as u8 (1825), m2 as u8 or `(u8)m2` (both neutral 1045), alternate global expression (1395), extra `if (m2 != 0) return 0;` (7760). Baseline restored at 88f5d63234e6f8d32567. Deep Permuter exhausted 96 global_site_forms, 46 phantom_wide_local, 38 local_weight_ladder, 15 dead_scratch_reuse trials without improvement.",
   "by": "opencode-hy4-flash-free-5",
@@ -33186,6 +33276,15 @@
   "score_before": 5945,
   "score_after": 4492,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:b74c89cad64de9fbf4700e09b805d166dbc8a095f9a74160d6f957b92474af16"
+ },
+ {
+  "function": "updateRaceHudSlotQueue",
+  "text": "Saved best revision e5b87d414a88834eb371, score 390 (139 target vs 137 compiled; 40 diff rows: 38 register, 2 missing `move $a0,$v1` delay-slot copies). Target state0/state1 loop shape: preheader base $v1, index $a1, `addu $a0,$v1,$zero` in the beqz delay slot, loop store base $a0, index temp $v1, compare constant 0x80 in $a1; candidate swaps base/index ($a1/$v1) and uses $a2 for 0x80 with no delay-slot copy. greg priorities: 12 refs/8 live -> a0; 9 refs/28 live -> a1; 5 refs/8 live -> v1; const 3 refs/36 live -> a2. All flagged approaches failed to improve this session: s32 temp_a1; s8* or void* p; u8* inline_fn2; inline_fn2 for index read; direct-global loop (665); function-top `u8 *base` (405); distinct `q` pointer for preheader (390, same diff reached 9 times by 5 agents); declaration split/order and local repairs narrow_widening (390), arm_private_rename (410), local_weight_ladder (1430). search_flags: all 12 flag variants score 390, so flags are not the issue. 14 earlier agents also plateaued at 390.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796017926.889518,
+  "score_before": 390,
+  "score_after": 390,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
  },
  {
   "function": "func_80065AD8",
@@ -37590,7 +37689,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
  },
  {
-  "function": "func_80040D04",
+  "function": "updateCarEngineSound",
   "text": "Improved inherited 345 -> 70 (98.8%, 138 insns exact). Best revision 6e679b83661800526dbd restored. Win: split compound division into `add_0x1B00 = quot + 0x1B00; add_0x1B00 += field224; var_a1 = (field1F4+0x2000)/3; temp_lo = (add_0x1B00 << 0xC) / var_a1;` and kept `abs()` builtin. Remaining 14 diffs are pure regalloc: first abs/numerator in $a1 instead of $s2 (8 rows), product in $v0 instead of $s1 (4 rows), 2 follow-ons. Failed experiments: explicit-if abs (465), fresh locals num/den causing frame 0x28 + $s3 (1403), merging abs/numerator/quotient into one local (190), reusing `temp` for first abs (520) \u2014 the last two move arg0 from $s0 to $s1. try_local_repairs options 1/2/3 scored 370/80/70 (no gain).",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1796043539.555284,
@@ -38347,6 +38446,15 @@
   "score_before": 7937,
   "score_after": 7937,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:ad72f2163604780cd3c6a91d6ae25a6df1e97c5a4f267e8b4afa0ea59dfffccf"
+ },
+ {
+  "function": "updateRaceHudSlotQueue",
+  "text": "Best 390 (97.1%): 40 diff rows = 38 register-allocation + 2 missing `move $a0,$v1`. Dispatch/state0 first store block and branch structure match; from instruction 27 target uses base pointer in $v1, index in $a1, loop pointer in $a0 (`move $a0,$v1` in beqz delay slot), while ours uses $a1/$v1. Tried: merged/split pointer locals, direct typed array indexing, shared_value_inline, ladder_trim, local_weight_ladder (4002 trials, best 390), run_weight_scope (1381 trials, 0 improvement), temporary_hoist (490 trials, 0 improvement). compile_and_diff reports move on (no better in 5/4). No 50-score revision is recoverable via get_candidate bases (reported_corrected/measured_option unavailable).",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796048845.855639,
+  "score_before": 390,
+  "score_after": 390,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
  },
  {
   "function": "func_80226920_code_80222D60",
@@ -40665,7 +40773,7 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:07a8ebe3d3571b3e2b9dfefe5baec248a38997b26c6c14238bacf5409847a314"
  },
  {
-  "function": "func_80040D04",
+  "function": "updateCarEngineSound",
   "text": "Verified saved 70, 14 register-only rows. Full rewrite 1365; assigning pitch and product through final locals 190 (first abs now s2 but base s1); compound shift tie 70 with three rows changed; explicit if abs 370. Keep saved baseline.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796412390.048913,
@@ -40708,6 +40816,15 @@
   "score_before": 150,
   "score_after": 150,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:181f74de7b20930b25490070fb558a5aab56600ed9b3bbcd21a83cbf5ffb911f"
+ },
+ {
+  "function": "updateRaceHudSlotQueue",
+  "text": "Rechecked score 390. Separate entry and loop pointers with explicit loop latch reload recovered a copy in state 0 but misplaced it (490); assigning the loop base in the RHS of && moved the copy but scheduled the shift in the target delay slot instead (510). Local probes did not beat baseline.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796412765.444245,
+  "score_before": 390,
+  "score_after": 390,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:31da5c45de9e49b5f5d307f3aa6efd6824e437ae86689f9ee114b8ccd2ddbcfa"
  },
  {
   "function": "func_800E6438",
@@ -41976,6 +42093,15 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a53e1711f28af3d15b8116ad84deb0d8b7c41c85c3e8ef61750fcb242810a9fe"
  },
  {
+  "function": "updateRaceHudSlotQueue",
+  "text": "390 retained. Destructive loop-pointer increment plus latch reload scored 395 in state 0 alone; combining with a distinct entry pointer and postincrement scored 555 and folded away the final reload. Still missing both branch-delay copies.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796426296.795097,
+  "score_before": 390,
+  "score_after": 390,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:31da5c45de9e49b5f5d307f3aa6efd6824e437ae86689f9ee114b8ccd2ddbcfa"
+ },
+ {
   "function": "updateSecondaryMenuState",
   "text": "Verified 265: one extra addiu before volatile reload in case 2 and three indexed load register rows in the copy loop. Whole global volatile 1910; const volatile cast identical 265; source-byte temp with reassociated index 875, destination temp with unreassociated index plus source-byte temp 270.",
   "by": "api-gpt-6.2-sol-2",
@@ -42793,6 +42919,15 @@
   "score_before": 735,
   "score_after": 735,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:07a8ebe3d3571b3e2b9dfefe5baec248a38997b26c6c14238bacf5409847a314"
+ },
+ {
+  "function": "updateRaceHudSlotQueue",
+  "text": "390 reverified. Typed table entry tied with identical output; postincrement plus explicit pointer advance/reload scored 445 and explicit goto backedge 955. Both bound branches still lack the target delay-slot copy.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796431582.5888882,
+  "score_before": 390,
+  "score_after": 390,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:31da5c45de9e49b5f5d307f3aa6efd6824e437ae86689f9ee114b8ccd2ddbcfa"
  },
  {
   "function": "updateRacerSegment",
@@ -44171,7 +44306,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  },
  {
-  "function": "func_80040D04",
+  "function": "updateCarEngineSound",
   "text": "Low progress after 27 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 76; 7 differing rows (4 register, 2 reordered, 1 deleted; advisory).\nTarget: mflo $s1\nCandidate: mflo $v0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = nop\n  = mult $s1, $a0\nr T: mflo $s1 | C: mflo $v0\nr T: bgez $s1, 0x140 | C: bgez $v0, 0x140\nr T: move $v1, $s1 | C: move $v1, $v0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nClaim auto-released on low progress. Rechecked score 20: declaration-order probe identical, unsigned temp_a0_3 worsens to 180. Remaining four rows are mflo/bgez/move/addiu using v0 rather than s1 for the product of the 0x222 halfword and 0x1F4 field. Next step: test carrying the product in var_s1 itself through the sign correction (retaining var_v1 for the corrected copy), or use later_local_reuse if not already tried on this revision.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796477517.3218062,
@@ -44519,7 +44654,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
  },
  {
-  "function": "func_80040D04",
+  "function": "updateCarEngineSound",
   "text": "Matched (coord-j): product written into its dying operand var_s1 (20->175), then loop_goto_form on the do{if}while(0) block (->0). Scaffolding kept: do{}while(0) wrappers, if(0) goto. Family result_into_dying_operand (decomp-repair#2587).",
   "by": "manual-4eb043fddea54aba",
   "created_at": 1796480339.4207108,
@@ -53622,140 +53757,5 @@
   "score_before": 2056,
   "score_after": 2056,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:a6b5b7769faa0694cda50966121e6cb6a1c830cd883f9e032c174c007bb1d5ed"
- },
- {
-  "function": "updateRaceHudSlotQueue",
-  "text": "Byte state machine on the global pointer D_80096A0C (extern u8 *). Offsets: state 0x297D, count 0x297E, arrays at 0x2973/0x2974/0x2978/0x296B/0x296C, copy source 0x298A, extra 0x297A. Three state blocks: state 0 (store S[0x2974+i]=S[0x298A], loop copying from 0x296B with check 0x296C==0x80, then count==4 -> state 1), state 1 (store 0x2978+i, loop from 0x2973 with check 0x2974, count==2 -> state 2), state 2 (store 0x297A, reset count, state 3). Clean C with plain D_80096A0C[offset] indexing matches the control flow; best rechecked is 3095 (revision 7b2a7e568911549c563a), saved best 3000 (permuter). Differences left: target computes a pointer p = S + i once (addu a0,a0,v0) and reuses it for the store; my version recomputes S each access (reload of D_80096A0C in every block). Next step: rewrite with a local u8 *p = D_80096A0C + i for the store and check that the reloads disappear.",
-  "by": "claude-haiku-8",
-  "created_at": 1795914411.243288,
-  "score_before": 3695,
-  "score_after": 3095,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
- },
- {
-  "function": "updateRaceHudSlotQueue",
-  "text": "Not matched. Saved best remains 3000 (earlier candidate). Three rewrites this claim: 3195 (u8* globals, state-1 first), 3195 (if st!=1 nested structure), 4015 (early-return structure, worse). The target tests state==1 first (lbu; beq v1,v0 to the state-1 block at +0x11c), then slti 2 for the >=2 path, then state 0. The compiler keeps reloading D_80096A0C per access, and the branch layout does not follow the source order I tried. The original candidate failed to compile because the harness did not see `D_80096A0C`; declare it as `extern u8 *D_80096A0C;`. Next step: start from saved_best and try a single-statement if/else chain on st with the state-0 block as the final else, keeping the existing array offsets.",
-  "by": "claude-haiku-5",
-  "created_at": 1795933416.1427798,
-  "score_before": 3195,
-  "score_after": 3195,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
- },
- {
-  "function": "updateRaceHudSlotQueue",
-  "text": "Not matched. Saved best remains 3000 (revision ecfdf6e303e1da57cfc2). Current candidate c7bf37c908fc9e12d842 scores 7710 and is worse. Do not inherit it. Its u8 *p cached-pointer rewrite drops the target's per-access reloads of D_80096A0C (target has ~17 lui/lw pairs), so the diff is mostly extra instructions and wrong branch layout. The inherited candidate (ecfdf6e) also fails to compile because D_80096A0C is undeclared in the source.\n\nTarget shape: the state byte at +0x297D is tested for ==1 first (lbu; beq). Then slti 2 for the >=2 path and state 0 after that. Every field access reloads the global, so keep the `extern void *D_80096A0C` plus inline-offset style of the saved best.\n\nNext step: restore saved_best (3000) and keep the per-access reload style. Change only the branch order (state==1 first) and the fall-through shape of the state-0 loop, and leave register choices for last.\nRewrote with a cached u8 *p pointer (candidate c7bf37c908fc9e12d842), and tried a state==1-first if/else chain.\nScored 7710 (worse than saved best 3000). The cached pointer removed the per-access global reloads the target keeps, and the branch layout diverged.",
-  "by": "claude-haiku-7",
-  "created_at": 1795937766.149528,
-  "score_before": 3000,
-  "score_after": 3000,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
- },
- {
-  "function": "updateRaceHudSlotQueue",
-  "text": "Saved best 3000 (78.4%) reconfirmed by compile of saved_best source (revision 872775f19139ce1cb7e1). The current working candidate 6775dde9870c051c13f5 is the same text, not a separate attempt. Still wrong: the target tests state==1 first (lbu of D+0x297D, then slti/beq to the state-1 block), while the candidate compares against 0 first and reloads D_80096A0C into $v1 per access. The branch order and the `lui/lw` base reloads are the top diff rows. Next step: keep the inline_fn style but reorder the top-level if so that `== 1` is the first test and the else arm is the >=2 / ==0 split, changing only that one structure, then leave register choice for last.",
-  "by": "claude-haiku-4",
-  "created_at": 1795939787.601006,
-  "score_before": 3000,
-  "score_after": 3000,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
- },
- {
-  "function": "updateRaceHudSlotQueue",
-  "text": "Best score 1950; saved_best revision 5374ed87ab52bf87887f. Big win: replacing the nested if/else dispatch (`!=1`, then `>=2`, then `==0`) with `switch (state) { case 0: goto state0; case 1: goto state1; case 2: goto state2; default: return; }` reproduces the target's `beq state,1; slti; beql; beqz` dispatch (3000\u21922685\u21921950). Block source order state0, state1, state2 also matches the target's layout. Remaining blockers: (a) callee-saved/caller-saved allocation differs \u2014 target keeps state in $v1, the running pointer in $a0 and the base reload in $v0; ours uses $a0 for state and $v1 for the base reload (~36 regalloc rows); (b) target emits `move $a0,$v1` in each loop preheader then `addu $a0,$a0,$v` in the body, while ours emits an extra `lui/lw` reload pair in each loop (net +2 insns), shifting the two `j end` targets by 8 bytes; (c) resulting branch-offset differences. Failed: a cached `s8 *p` pointer variable initialized once per state block and used for the computed stores raised the score to 2955 (more registers spilled), so do not repeat that approach.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795951282.54778,
-  "score_before": 3000,
-  "score_after": 1950,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
- },
- {
-  "function": "updateRaceHudSlotQueue",
-  "text": "Saved best 1950 (85.9%, revision 5374ed87ab52bf87887f) re-verified this session, unchanged. Remaining diffs: the target's loop tails jump to a shared block at +0x224 (`j func_800FEED8+0x224`) and the target reloads D_80096A0C into $v0 (not $v1) in the state0 loop; my version jumps to func_800FF104 (a different tail) and loads through $v1/$a0. The first structural diff is row 10 (branch target), so the tail/join structure is the main issue, not register choice. Next step: restructure the state0 do-while so its exit falls into a single shared label that lands at +0x224 before tuning registers.",
-  "by": "claude-haiku-1",
-  "created_at": 1795952331.400664,
-  "score_before": 1950,
-  "score_after": 1950,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
- },
- {
-  "function": "updateRaceHudSlotQueue",
-  "text": "Near-match 390 (38 regalloc, 2 missing `move $a0,$v1`). Switch dispatch and state0/state1 first store blocks match exactly. Remaining: target's check base in $v1, index in $a1, loop pointer in $a0 (copy `move $a0,$v1` in beqz delay slot), 0x80 const in $a1; ours uses $a1/$v1/$a1/$a2. Tried: merged single pointer (590), split pointers (460), pointer+direct-D check (390), prove_chain merge_disjoint_temporaries + two address_association steps (440\u2192390), declaration_order swap (no change), m2c if/else draft (4115, much worse), single pointer per state (510, worse), try_local_repairs narrow_widening/loop_backedge/ladder (no improvement). greg pass shows first-block pointer pseudo 76 (priority 4.5) takes $a0 and loop pointer pseudo 93 (priority 0.964, 28 live) takes $a1; they conflict, so only one can use $a0. Target needs both in $a0 with disjoint live ranges.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795982275.534611,
-  "score_before": 860,
-  "score_after": 390,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
- },
- {
-  "function": "updateRaceHudSlotQueue",
-  "text": "Saved best revision e5b87d414a88834eb371 = 390 (97.1%, 139 insns target/137 ours). Only 20 diff rows remain: 19 register + 1 missing per state (x2). Target loop preheader: base reload in $v1, count in $a1, loop pointer in $a0 via `move $a0,$v1` in beqz delay slot, 0x80 const in $a1; loop keeps count byte in $v1 and advances pointer in $a0. Ours: base/pointer coalesced into $a1, count in $v1, const in $a2, no `move`. greg on best: pseudo 76 (first-block w) -> $a0 (12 refs, 8 live, prio 4.5), pseudo 82 (state) -> $v1, pseudo 93 (p/base, 9 refs, 28 live, prio 0.964) -> $a1 conflicts with 76; pseudo 95 (count) -> $v1; pseudo 125 (0x80 const) -> $a2. Target needs 93 in $v1 and 95 in $a1 and a separate pointer pseudo in $a0. Tried this session: (1) p initialized inside if (both states) -> 630: produced `move $a1,$a0` but base ended in $a0; (2) `extern void *volatile D_80096A0C` -> 3995, far worse (11 extra lui/lw pairs); (3) explicit `u8 *base` local copied into p -> 630, same register rotation as (1). compiler_experiments: -g / gcc-2.7.2-kmc -O1 -g / -fno-schedule-insns all 390; -O2 3085. Flags do not change allocation. Restored saved_best before release. Next: find a source shape giving the preheader base pseudo a $v1 preference (e.g. copy from the state pseudo) so greg assigns base->$v1, count->$a1, pointer->$a0.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795983979.4866052,
-  "score_before": 390,
-  "score_after": 390,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
- },
- {
-  "function": "updateRaceHudSlotQueue",
-  "text": "Best 390 (139 target vs 137 ours). Only remaining diff is register allocation of the state-0 loop preheader/loop (base in $a1 vs $v1, missing `move $a0,$v1`, 0x80 in $a2 vs $a1). Source-shape and local-repair probes all failed to improve.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1795996557.7655869,
-  "score_before": 390,
-  "score_after": 390,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
- },
- {
-  "function": "updateRaceHudSlotQueue",
-  "text": "Score 390, only regalloc left: base in a1 vs v1, count in v1 vs a1, 0x80 in a2 vs a1, missing move a0,v1 delay slot. 14 agents plateaued.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796011197.535615,
-  "score_before": 390,
-  "score_after": 390,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
- },
- {
-  "function": "updateRaceHudSlotQueue",
-  "text": "Saved best revision e5b87d414a88834eb371, score 390 (139 target vs 137 compiled; 40 diff rows: 38 register, 2 missing `move $a0,$v1` delay-slot copies). Target state0/state1 loop shape: preheader base $v1, index $a1, `addu $a0,$v1,$zero` in the beqz delay slot, loop store base $a0, index temp $v1, compare constant 0x80 in $a1; candidate swaps base/index ($a1/$v1) and uses $a2 for 0x80 with no delay-slot copy. greg priorities: 12 refs/8 live -> a0; 9 refs/28 live -> a1; 5 refs/8 live -> v1; const 3 refs/36 live -> a2. All flagged approaches failed to improve this session: s32 temp_a1; s8* or void* p; u8* inline_fn2; inline_fn2 for index read; direct-global loop (665); function-top `u8 *base` (405); distinct `q` pointer for preheader (390, same diff reached 9 times by 5 agents); declaration split/order and local repairs narrow_widening (390), arm_private_rename (410), local_weight_ladder (1430). search_flags: all 12 flag variants score 390, so flags are not the issue. 14 earlier agents also plateaued at 390.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796017926.889518,
-  "score_before": 390,
-  "score_after": 390,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
- },
- {
-  "function": "updateRaceHudSlotQueue",
-  "text": "Best 390 (97.1%): 40 diff rows = 38 register-allocation + 2 missing `move $a0,$v1`. Dispatch/state0 first store block and branch structure match; from instruction 27 target uses base pointer in $v1, index in $a1, loop pointer in $a0 (`move $a0,$v1` in beqz delay slot), while ours uses $a1/$v1. Tried: merged/split pointer locals, direct typed array indexing, shared_value_inline, ladder_trim, local_weight_ladder (4002 trials, best 390), run_weight_scope (1381 trials, 0 improvement), temporary_hoist (490 trials, 0 improvement). compile_and_diff reports move on (no better in 5/4). No 50-score revision is recoverable via get_candidate bases (reported_corrected/measured_option unavailable).",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796048845.855639,
-  "score_before": 390,
-  "score_after": 390,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
- },
- {
-  "function": "updateRaceHudSlotQueue",
-  "text": "Rechecked score 390. Separate entry and loop pointers with explicit loop latch reload recovered a copy in state 0 but misplaced it (490); assigning the loop base in the RHS of && moved the copy but scheduled the shift in the target delay slot instead (510). Local probes did not beat baseline.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796412765.444245,
-  "score_before": 390,
-  "score_after": 390,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:31da5c45de9e49b5f5d307f3aa6efd6824e437ae86689f9ee114b8ccd2ddbcfa"
- },
- {
-  "function": "updateRaceHudSlotQueue",
-  "text": "390 retained. Destructive loop-pointer increment plus latch reload scored 395 in state 0 alone; combining with a distinct entry pointer and postincrement scored 555 and folded away the final reload. Still missing both branch-delay copies.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796426296.795097,
-  "score_before": 390,
-  "score_after": 390,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:31da5c45de9e49b5f5d307f3aa6efd6824e437ae86689f9ee114b8ccd2ddbcfa"
- },
- {
-  "function": "updateRaceHudSlotQueue",
-  "text": "390 reverified. Typed table entry tied with identical output; postincrement plus explicit pointer advance/reload scored 445 and explicit goto backedge 955. Both bound branches still lack the target delay-slot copy.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796431582.5888882,
-  "score_before": 390,
-  "score_after": 390,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:31da5c45de9e49b5f5d307f3aa6efd6824e437ae86689f9ee114b8ccd2ddbcfa"
  }
 ]

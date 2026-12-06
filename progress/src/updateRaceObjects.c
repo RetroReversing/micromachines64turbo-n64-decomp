@@ -26,7 +26,7 @@ s32 func_8003C9E8();
 s32 findNearestObjectHit();
 s32 func_8003E29C();
 s32 updateRacerProgress();
-s32 func_80040D04();
+s32 updateCarEngineSound();
 s32 func_8004100C();
 s32 updateCarTrackCollision();
 s32 func_80054228();
@@ -124,7 +124,7 @@ extern u32 D_801E5280[][8];
                 func_8003C9B4(raceObject);
                 func_8003C9E8(raceObject);
             }
-            func_80040D04(raceObject);
+            updateCarEngineSound(raceObject);
             func_8004100C(raceObject);
             objectIndex += 1;
         }
