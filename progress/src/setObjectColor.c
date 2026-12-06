@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setObjectColor(void *arg0, s8 arg1, s8 arg2, s8 arg3) {
+void func_8006EA2C(void *arg0, s8 arg1, s8 arg2, s8 arg3) {
     if (arg0 != NULL) {
         M2C_FIELD(arg0, s8 *, 0x14) = arg1;
         M2C_FIELD(arg0, s8 *, 0x15) = arg2;
