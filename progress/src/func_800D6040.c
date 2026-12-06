@@ -18,7 +18,7 @@ s32 func_8005FE90();
 s32 stepProjectile();
 s32 func_800D5600();
 s32 func_800D610C();
-s32 func_800D9C6C();
+s32 updateRacerScreenMarker();
 
 void func_800D6040(void *arg0) {
     char sp18[0x28];
@@ -33,7 +33,7 @@ void func_800D6040(void *arg0) {
         do { func_800D5600(arg0); } while (0);
         return;
     }
-    func_800D9C6C(arg0, sp18);
+    updateRacerScreenMarker(arg0, sp18);
     M2C_FIELD(arg0, u8 *, 0x55) += 1;
     if ((u8) M2C_FIELD(arg0, u8 *, 0x55) >= 0x10U) {
         M2C_FIELD(arg0, u8 *, 0x55) = 0U;

@@ -30,7 +30,7 @@ extern f32 D_80222D20;
 extern f64 D_80222D28;
 extern f64 D_80222D30;
 extern M2C_UNK D_80228584;
-extern s32 D_802285A4;
+#define D_802285A4 (*(s32 *)0x802285A4)
 extern M2C_UNK D_802285A8;
 extern M2C_UNK D_802285C8;
 extern M2C_UNK D_802285E8;

@@ -19,7 +19,7 @@ s32 func_80060B9C();
 s32 stepProjectile();
 s32 func_800D5600();
 s32 func_800D610C();
-s32 func_800D9C6C();
+s32 updateRacerScreenMarker();
 extern s32 raceObjectCount;
 extern s16 D_800936DA;
 extern char raceObjects[];
@@ -48,7 +48,7 @@ int abs(int);
     M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x4C), u16 *, 4) = (u16) M2C_FIELD(arg0, u16 *, 0x12);
     M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x4C), u16 *, 6) = (u16) M2C_FIELD(arg0, u16 *, 0x16);
     M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x4C), u16 *, 8) = (u16) M2C_FIELD(arg0, u16 *, 0x1A);
-    func_800D9C6C(arg0, sp18);
+    updateRacerScreenMarker(arg0, sp18);
     var_a1 = 0;
     if (raceObjectCount > 0) {
         do {

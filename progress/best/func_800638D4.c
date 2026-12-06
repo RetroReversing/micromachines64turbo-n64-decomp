@@ -215,8 +215,8 @@ void func_800638D4(s32 arg0, u8 arg1, u8 arg2, u8 arg3)
   *((s32 *) (((char *) temp_v1_19) + 4)) = 0x3C03C;
   temp_v1_20 = gfxCursor[0];
   gfxCursor[0] = temp_v1_20 + 8;
-  var_a1 = 0xFA000000;
-  *((s32 *) (((char *) temp_v1_20) + 0)) = var_a1;
+  arg0 = 0xFA000000;
+  *((s32 *) (((char *) temp_v1_20) + 0)) = arg0;
   *((s32 *) (((char *) temp_v1_20) + 4)) = 0x8FF;
   temp_v0_12 = gfxCursor[0];
   gfxCursor[0] = temp_v0_12 + 8;
@@ -227,8 +227,7 @@ void func_800638D4(s32 arg0, u8 arg1, u8 arg2, u8 arg3)
   *((s32 *) (((char *) temp_v1_21) + 0)) = (  {
     u32 b = 0xAC000;
     u32 a = 0xE4000000;
-    a |= (((arg2 & 0xFF) * 0x38) + 0x74) & 0xFFF;
-    a | b;
+    (a | ((((arg2 & 0xFF) * 0x38) + 0x74) & 0xFFF)) | b;
   }
 );
   *((s32 *) (((char *) temp_v1_21) + inline_fn2())) = 0x6C094;

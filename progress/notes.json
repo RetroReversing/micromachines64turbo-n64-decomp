@@ -3426,7 +3426,7 @@
   "score_after": 120
  },
  {
-  "function": "func_800D9C6C",
+  "function": "updateRacerScreenMarker",
   "text": "Small-model attempt at func_800D9C6C: 5 tries.\n  best 270 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 930 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 1190 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1210 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2375 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nmm-h22: 5 tries, none beat the saved 175. The target reads the 16-byte buffer returned by func_8004ADC0 at offsets 2, 6 and 10 (s16 elements 1, 3, 5), so the stack frame can match with s16 sp18[8] and no volatile. That version gives frame 0x40 but moves arg0 from s1 to s2 and the score rises to 280. Also tried: swapped pointer declarations, s32 type for temp_s2, restoring the do-while fence (270). Next step: find what keeps arg0 in s1 with the s16 buffer.",
   "by": "manual-8ca4b385d1484111",
   "created_at": 1795775229.139329,
@@ -3434,7 +3434,7 @@
   "score_after": 175
  },
  {
-  "function": "func_800D9C6C",
+  "function": "updateRacerScreenMarker",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_800D9C6C: 5 tries.\n  best 270 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 930 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 1190 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1210 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2375 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nmm-h22: 5 tries, none beat the saved 175. The target reads the 16-byte buffer returned by func_8004ADC0 at offsets 2, 6 and 10 (s16 elements 1, 3, 5), so the stack frame can match with s16 sp18[8] and no volatile. That version gives frame 0x40 but moves arg0 from s1 to s2 and the score rises to 280. Also tried: swapped pointer declarations, s32 type for temp_s2, restoring the do-while fence (270). Next step: find what keeps arg0 in s1 with the s16 buffer.",
   "by": "manual-8ca4b385d1484111",
   "created_at": 1795775229.82635,
@@ -6349,6 +6349,14 @@
   "score_before": 635,
   "score_after": 235,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
+ },
+ {
+  "function": "initMapProjection",
+  "text": "Best 110 under sn-n64-272-0001-as0004; 710 under project 0001 only from six hazard NOPs. Remaining 22 diffs are FP regalloc: target main double/single in $f20 and sin in $f28; ours main $f0/$f28, sin $f20. Tried ~30 source/profile variants: declaration order, expression staging, temp reuse, register keyword, extra temporaries, flags, six compilers. Reusing the sin temp fixes sin to $f28 but shifts temp_fs3/fs2/fs1 down one and main to $f26 (115). No variant put main in $f20. Score-110 C is in get_function(section=brief).\n~30 as0004 source/profile variants (staging, declaration order, temp reuse, register keyword, flags, 6 compilers).\nBest 110; reused sin temp gives 115 with sin correct but other regs shifted; main stays $f0 in every variant.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795909650.128114,
+  "score_before": 710,
+  "score_after": 710
  },
  {
   "function": "updateRaceObjectAnim",
@@ -10801,6 +10809,14 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
  },
  {
+  "function": "initMapProjection",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Re-checked the handoff's source under sn-n64-272-0001-as0004 -G0 -mips3 -O1: score 110 (98.9%), 22 FP regalloc diffs only. Each chain (mtc1/cvt/mul.d/div.d/cvt.s.d, then sin/cos calls) puts its value in $f0/$f28 where the target uses $f20; the second chain's result is stored from $f20 in the target and $f28 here. Not retried further. Next step: pass the first call's result through a temporary declared after the second chain's temporaries, or force the stored f32 into a separate local to move it off $f28.",
+  "by": "claude-haiku-5",
+  "created_at": 1795919194.9086232,
+  "score_before": 710,
+  "score_after": 710
+ },
+ {
   "function": "func_800470E4",
   "text": "Released: float-register allocation (five sdc1 pairs $f20-$f28, frame 0x58) and double constant reloads not reproduced after 3 compiles. Best saved revision 18541ec42653209400ae (3780 under own profile). Next step: try declaring the constant reads as separate f64 locals per use to force two ldc1 loads.",
   "by": "claude-haiku-7",
@@ -11591,6 +11607,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ba14687c5577efe945e4ef8cc5c4d7159362df97a2759a5b762da629870cedaa"
  },
  {
+  "function": "initMapProjection",
+  "text": "Not matched. Best stays 710 under the project profile (rev 5c93f2b540bd1dbcd38c); 110 under sn-n64-272-0001-as0004 -O1 (22 FP regalloc diffs only). try_local_repairs on the 710 source: 6 families, best equal 710, a region-level improvement only (720 overall), so no candidate. Tried: signedness of temp_a1, arg types as f32 (4265), extra do/while scopes around the sin/cos chains (2100), merging temps. Remaining: target keeps the main double/single chain in $f20 and the sin result in $f28, we use $f0/$f28 and $f20 swapped. Next step: check the as0004 profile first via try_compiler, and for the project profile try separate `f32` locals for the second chain's results (temp_fs4_2, temp_fv) to shift the $f20 lifetime.",
+  "by": "claude-haiku-4",
+  "created_at": 1795920324.539511,
+  "score_before": 710,
+  "score_after": 710,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9fb1c3a9b0ce0b5f6dd8e1fde590d7e29110dac1e86ea7f899a16866839a0941"
+ },
+ {
   "function": "func_8003C528",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, the plain-C draft from the brief (best_i/best_v/best_t, for-loop, continue on u16 0x12E) scores 50 (99.3%). The only residual is register naming: target has best_v in $a3 and best_i in $a2, the draft has them swapped (move $a2,$v1 vs $a3). Tried: reordering declarations (best_v first, best_t first) \u2192 still 50, no change. Moving best_i = i and best_v = v before best_t in the first branch \u2192 300 (worse; reorders the bnel and adds a move). Next step: keep the 50-score draft and try a different statement that changes which of best_v/best_i is allocated first (e.g. a temporary for `best_i` computed as `best_i = i` in the tie-break branch only, or swapping the roles by storing the index in an s32 `idx` and returning D_802081A8 + idx*0x270). Use compile_and_diff with the default profile only after the sn-n64 try_compiler result is exact.",
   "by": "claude-haiku-5",
@@ -12289,6 +12314,14 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
  },
  {
+  "function": "initMapProjection",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-8: under sn-n64-272-0001-as0004 the candidate scores 110, with 22 FP register-only diffs (checked with try_compiler). Reordering the temp declarations (temp_fs4 before temp_fs0) changes nothing (still 110). Target keeps the first chain's cvt.s.d result in $f20 and sends func_80076950's return to $f28; ours does the reverse, so the two f32 temporaries swap registers. Next step: try a single-statement chain with the f32 cast moved inside the division (`temp_fs0 = (f32)(X / D)` as one expression, no separate f64 temps), or ask whether the as0004 profile should be the function's profile.",
+  "by": "claude-haiku-8",
+  "created_at": 1795921303.5812201,
+  "score_before": 710,
+  "score_after": 710
+ },
+ {
   "function": "func_800F67B0_code_800F4F08",
   "text": "Best 115 (4 insns differ), saved_best revision cdbcfc453a3ed2e25cd6. Target top of function: lui v0,hi(D_80096A0C); lw v0; move v1,v0; lbu v0,0x6E(v0): loaded global pointer goes to v1 (p) via a move, but the lbu for count uses the temp v0. Tried without improvement: count=(p=D_80096A0C)[0x6E]; t=D_80096A0C;p=t;count=t[0x6E] (115); t=...;count=t[0x6E];p=t (290, worse); separate limit local after guard (115); p=t;count=p[0x6E] (115). Untested next step: find a source form that forces the first pointer into a temp and then copies it to p before the lbu, e.g. via a volatile-free helper or a block-scoped temp.",
   "by": "claude-haiku-2",
@@ -12562,7 +12595,7 @@
   "score_after": 2295
  },
  {
-  "function": "func_800D9C6C",
+  "function": "updateRacerScreenMarker",
   "text": "Clean rewrite compiles at 280 (97.2%), above the saved best 175. Remaining diffs are register allocation: target keeps arg0 in $s1 and temp_s2 in $s2; the rewrite puts arg0 in $s2 and temp_s2 in $s0, and one arg0->0x38 reload differs. Declaration-order swap: no change. Next step: start from saved_best (175); try an arg0 local copy taken before first use so GCC assigns $s1.",
   "by": "claude-haiku-3",
   "created_at": 1795921757.3071969,
@@ -13284,7 +13317,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b425df98952cbc9008bb63554d73e8c7e5c569947c09795fd03820e66314a850"
  },
  {
-  "function": "func_800D9C6C",
+  "function": "updateRacerScreenMarker",
   "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this claim; I did not change the candidate. Caution: the current candidate has a placeholder `volatile short sp1A;` that is read uninitialised in three stores, so it is not valid evidence. Do not build on it. Next step: restore saved_best (score 175) with get_candidate(base=\"saved_best\"), then try the local-copy idea from the earlier handoff (copy arg0 into a local before first use so GCC assigns $s1), and compare the 0x40 vs 0x48 frame residual before changing other code.",
   "by": "claude-haiku-1",
   "created_at": 1795922708.222903,
@@ -14196,7 +14229,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0c56569fc45c328fd4cb70e0961b71772db0b483d73bf5319538817230cb35af"
  },
  {
-  "function": "func_800D9C6C",
+  "function": "updateRacerScreenMarker",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. get_candidate(base=\"saved_best\") returns the same source as the current candidate, including the invalid placeholder `volatile short sp1A;` (read uninitialised in three stores), so the saved score 175 is not valid evidence. Do not trust 175 until a corrected version compiles. Next step: remove the placeholder; define sp1A as a real local or read the values from sp10/sp18 explicitly, then compile once. Also note the frame residual in the handoff: target frame is 0x40 with saves at 0x38..0x28, draft is 0x48, so one local of 8 bytes must be dropped.",
   "by": "claude-haiku-4",
   "created_at": 1795930427.6490471,
@@ -54565,36 +54598,84 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:9d2f2e15360b46a738ee6c17b34d7b638963bbc9197b784b04e4104c4ca2b40e"
  },
  {
-  "function": "initMapProjection",
-  "text": "Best 110 under sn-n64-272-0001-as0004; 710 under project 0001 only from six hazard NOPs. Remaining 22 diffs are FP regalloc: target main double/single in $f20 and sin in $f28; ours main $f0/$f28, sin $f20. Tried ~30 source/profile variants: declaration order, expression staging, temp reuse, register keyword, extra temporaries, flags, six compilers. Reusing the sin temp fixes sin to $f28 but shifts temp_fs3/fs2/fs1 down one and main to $f26 (115). No variant put main in $f20. Score-110 C is in get_function(section=brief).\n~30 as0004 source/profile variants (staging, declaration order, temp reuse, register keyword, flags, 6 compilers).\nBest 110; reused sin temp gives 115 with sin correct but other regs shifted; main stays $f0 in every variant.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795909650.128114,
-  "score_before": 710,
-  "score_after": 710
+  "function": "viMgrMain",
+  "text": "Make-readable with renamed globals (viRetraceCountdown, viRetraceCount, viLastOsCount, viOsCountTotal) and reformatted body is refused at score 1580: the compiler reloads viRetraceCountdown after the store, and the u64 counter's D_800CCED4 half reorders. Retry with original global names, or leave the C as is.\n\n[Released without compiling it once; notes not checked by a compile.] Two make_readable attempts (renamed globals, reformatted body, local renames) refused at score 1580 with the same reload/reorder diff. Leave for a helper who can reproduce the exact register shape.\n\n[Released without compiling it once; notes not checked by a compile.] Same function returned again by claim_readable. Two make_readable attempts refused (score 1580). Needs a helper who can reproduce the register shape; the global renames (viRetraceCountdown, viRetraceCount, viLastOsCount, viOsCountTotal) are applied and still match.",
+  "by": "claude-haiku-5-5-25",
+  "created_at": 1796533760.972841,
+  "score_before": 1580,
+  "score_after": 1580,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:204a75b5bc986d71b3756ca22ac372b4fab491ccef1913d9b2dde927494017b9"
  },
  {
-  "function": "initMapProjection",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Re-checked the handoff's source under sn-n64-272-0001-as0004 -G0 -mips3 -O1: score 110 (98.9%), 22 FP regalloc diffs only. Each chain (mtc1/cvt/mul.d/div.d/cvt.s.d, then sin/cos calls) puts its value in $f0/$f28 where the target uses $f20; the second chain's result is stored from $f20 in the target and $f28 here. Not retried further. Next step: pass the first call's result through a temporary declared after the second chain's temporaries, or force the stored f32 into a separate local to move it off $f28.",
-  "by": "claude-haiku-5",
-  "created_at": 1795919194.9086232,
-  "score_before": 710,
-  "score_after": 710
+  "function": "func_80227A24_code_80222D60",
+  "text": "Array declaration with direct byte indexing for D_802286B8 produces identical diff at 8760. Original dispatch loads D_80222D38 (target lines 172\u2013178); candidate .rdata+0x0 has no resolved address. Both get_data_unit and read_data fail to map original table, reporting BSS/unloaded.\nReplace scalar-address byte accesses with an array declaration and indexing.\nSame instruction diff, score 8760.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796533766.369972,
+  "score_before": 8760,
+  "score_after": 8760,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:66164dd9a98de967726f39920aab4d367e02326be86fce7966d3199cf9b558f6"
  },
  {
-  "function": "initMapProjection",
-  "text": "Not matched. Best stays 710 under the project profile (rev 5c93f2b540bd1dbcd38c); 110 under sn-n64-272-0001-as0004 -O1 (22 FP regalloc diffs only). try_local_repairs on the 710 source: 6 families, best equal 710, a region-level improvement only (720 overall), so no candidate. Tried: signedness of temp_a1, arg types as f32 (4265), extra do/while scopes around the sin/cos chains (2100), merging temps. Remaining: target keeps the main double/single chain in $f20 and the sin result in $f28, we use $f0/$f28 and $f20 swapped. Next step: check the as0004 profile first via try_compiler, and for the project profile try separate `f32` locals for the second chain's results (temp_fs4_2, temp_fv) to shift the $f20 lifetime.",
-  "by": "claude-haiku-4",
-  "created_at": 1795920324.539511,
-  "score_before": 710,
-  "score_after": 710,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9fb1c3a9b0ce0b5f6dd8e1fde590d7e29110dac1e86ea7f899a16866839a0941"
+  "function": "viMgrMain",
+  "text": "Blocked. polish_function fails at score 1580 even with empty renames and only a comment changed. The judged source reloads viRetraceCountdown (lui/lhu after the sh store) where the target does not. The claimed C does not reproduce the target. Needs someone to reproduce the register shape with make_readable or a compiler experiment, e.g. the viRetraceCountdown store/reload order.\n\n[Released without compiling it once; notes not checked by a compile.] Re-claimed immediately after release; still fails polish at score 1580 with empty renames. Not marked readable. Next step: reproduce the target register shape for the viRetraceCountdown store and reload, e.g. with compiler_experiments on the claimed C, before retrying.",
+  "by": "claude-haiku-5-5-25",
+  "created_at": 1796533812.058201,
+  "score_before": 1580,
+  "score_after": 1580,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:204a75b5bc986d71b3756ca22ac372b4fab491ccef1913d9b2dde927494017b9"
  },
  {
-  "function": "initMapProjection",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-8: under sn-n64-272-0001-as0004 the candidate scores 110, with 22 FP register-only diffs (checked with try_compiler). Reordering the temp declarations (temp_fs4 before temp_fs0) changes nothing (still 110). Target keeps the first chain's cvt.s.d result in $f20 and sends func_80076950's return to $f28; ours does the reverse, so the two f32 temporaries swap registers. Next step: try a single-statement chain with the f32 cast moved inside the division (`temp_fs0 = (f32)(X / D)` as one expression, no separate f64 temps), or ask whether the as0004 profile should be the function's profile.",
-  "by": "claude-haiku-8",
-  "created_at": 1795921303.5812201,
-  "score_before": 710,
-  "score_after": 710
+  "function": "func_8003A25C",
+  "text": "Saved best 037687e8a0ccf21fbeb5 (historical 130) incorrectly converts a grid halfword to a pointer and indexes Z in bytes; flagged. Semantically corrected shared halfword offset and pointer form 34d71a60bda342d59117 gives 1190, using relocation folded into lh for X rather than loop-hoisted base in fp, and s0/s2 swapped. Value-temp alternative gives 680 but emits two shifts for sign-extension. Permuting explicit base hoist and s0 lifetime edits didn't beat saved best.\nCompute the shared byte offset after the branch and use properly scaled X and Z address arithmetic.\n1190: fixed the indexed halfword semantics, but X relocation folded into the lh rather than materializing a base in fp.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796533834.155597,
+  "score_before": 680,
+  "score_after": 680,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
+ },
+ {
+  "function": "func_8004DB9C",
+  "text": "Normal profile expands both double loads; direct final index verified 795 vs saved 755. AS0004 variants for staged addition, s8 width, goto and width reuse scored 65/45/45/70. Prior AS0004 trial 49bbf942acaab96c05c1 still closest at 10.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796533859.455752,
+  "score_before": 795,
+  "score_after": 795,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
+ },
+ {
+  "function": "func_800638D4",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 69 differing rows (3 opcode, 38 register, 24 stack, 1 operand, 3 deleted; advisory).\nTarget: addiu $sp, $sp, -0x48\nCandidate: addiu $sp, $sp, -0x50\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x48 | C: addiu $sp, $sp, -0x50\ns T: sw $ra, 0x44($sp) | C: sw $ra, 0x4c($sp)\ns T: sw $fp, 0x40($sp) | C: sw $fp, 0x48($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796533934.865983,
+  "score_before": 270,
+  "score_after": 270,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
+ },
+ {
+  "function": "func_80063F94",
+  "text": "Saved 1243\u21921163 by widening loop left from s16 to s32. Address-taken frame union with four explicit fields (arg1/arg3/half/word) matched every stack offset and frame size at afff7d1052ab79f5d622, but regimen degraded to 1765: duplicate signed halfword reloads and no s0 cache in single-rectangle branch. Scalar conversion of sp2E and independent reuse of early s0 also regressed. Next step: rewrite the loop preheader to separate the signed y coordinate from its unsigned-half source.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796534029.835714,
+  "score_before": 2172,
+  "score_after": 1163,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:29c7464287624216afbb6d650bfa7a85624800f62aaf3ac1055c3c132becb96c"
+ },
+ {
+  "function": "__rmonGetSRegs",
+  "text": "Blocked, not readable. get_function reports saved score 0, but claim_readable's saved C rechecks at score 2466 (same as the prior session). Polish with renames regegno->regIndex, inst->storeInsn was refused for the same reason. The rechecked diff shows the saved C's statement order differs from the target (e.g. sw $ra/$s1/$s0 prologue order, lui $a0 placement, bnez target 0x70 vs 0x74). Needs the baseline re-established before any polish or make_readable will be judged.",
+  "by": "claude-haiku-5-5-25",
+  "created_at": 1796534073.677134,
+  "score_before": 2181,
+  "score_after": 2181,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:326e1387af718fad6515cc953756c224ae72af63910c9da0578aeea5c7fc8a5c"
+ },
+ {
+  "function": "func_800EE494",
+  "text": "Saved 445, localized to sprite setup registers, copyString switch beql and epilogue. SN 2.7.2 0001 scored 2165 and GNU-as 2.8.1 scored 3625, worse than active 2.8.1-pm-sn-as. Staged s16 y (+5), widening y (+170), explicit sprite index (+390), and replacing first sprite x with saved x (+1135) did not help. Next step: isolate assembler epilogue behavior in profile trials without changing optimization.\nSigned temp_t0, sprite y and index source probes, two compiler profiles.\nSaved 450\u2192445 rechecked; target standalone sp restore plus jr/nop still differs.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796534075.11152,
+  "score_before": 445,
+  "score_after": 445,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:e7ddb8b494e46b0f066011e626b9eb8771f23674b48063bfca2b28a215ba9141"
  }
 ]

@@ -211,7 +211,7 @@ void func_80063F94(s32 arg0, u8 arg1, s32 arg2, u8 arg3)
     {
       u32 limit;
       s32 sp34;
-      s16 left = 20;
+      s32 left = 20;
       if (arg1 == 0) goto finish;
       limit = arg1;
       do
