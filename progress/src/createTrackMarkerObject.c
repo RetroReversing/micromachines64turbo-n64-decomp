@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 
 void *func_8004621C();                              /* extern */
 s32 buildRotationMatrix(s16 *, void *);               /* extern */
-s32 func_8004B210(void *, s32 *);               /* extern */
+s32 scaleMatrixColumns(void *, s32 *);               /* extern */
 extern f32 D_80026AD0;
 extern f32 D_80026AD4;
 extern f32 D_80026AD8;
 extern s32 D_800B2F50;
-extern s32 D_80209534;
+extern s32 trackScaleSetting;
 typedef struct { u32 f0; u8 pad[20]; } Slot_80209538;
-extern Slot_80209538 D_80209538[];
+extern Slot_80209538 lastTrackScale[];
 extern s32 D_8020953C;
 
 /* Creates a track marker object for one track node: sets its start and end positions, scales it from the node's length, and stores the owner and vertical offset. */ void *createTrackMarkerObject(s32 trackIndex, void *startPos, void *endPos, void *owner) {
@@ -56,7 +56,7 @@ extern s32 D_8020953C;
     
     markerScale = 0x1000;
     if (*(s32 *)((s8 *)&D_8020953C + recordOffset) != 0) {
-        markerScale = *(s32 *)((s8 *)&D_80209534 + recordOffset);
+        markerScale = *(s32 *)((s8 *)&trackScaleSetting + recordOffset);
     }
     markerScale = markerScale * 0x10CC / 4096;
     (*(s32 *)((s8 *)marker + 0x1C)) = markerScale;
@@ -69,12 +69,12 @@ extern s32 D_8020953C;
     scaleVec[0] = scaleComponent;
     scaleVec[1] = scaleComponent;
     scaleVec[2] = scaleComponent;
-    func_8004B210(subObj, scaleVec);
+    scaleMatrixColumns(subObj, scaleVec);
     offsetVec[0] = 0;
     offsetVec[1] = 0;
     offsetVec[2] = (*(u16 *)((s8 *)marker + 4));
     buildRotationMatrix(offsetVec, marker + 0x44);
-    D_80209538[trackIndex].f0 = markerScale;
+    lastTrackScale[trackIndex].f0 = markerScale;
     markerY = (*(s16 *)((s8 *)owner + 0xB4));
     if ((*(u16 *)((s8 *)owner + 0xB2)) != 0) {
         markerY -= 0x1E;

@@ -11,11 +11,11 @@ extern s16 D_800B8402;
 extern s32 D_800B8410;
 extern u16 D_800B8412;
 extern s16 D_800B8420;
-extern s32 D_800B8424;
+extern s32 trackScale;
 extern s16 gDampedValue;
 extern void *lastCollidedNode;
-extern s32 D_800B8458;
-extern s32 D_800B8478;
+extern s32 identityMatrix;
+extern s32 inverseScaleMatrix;
 extern s32 scratchPosX;
 extern s32 scratchPosZ;
 extern s16 trackInRangeFlag;
@@ -151,10 +151,10 @@ void func_80051E08(void *arg0)
           if (temp_a0_2 <= -hi) goto restore;
           if (hi <= temp_a0_2) goto restore;
         }
-        updateVehicleTrackPosition(0, &D_800B8478, &D_800B8458);
+        updateVehicleTrackPosition(0, &inverseScaleMatrix, &identityMatrix);
         if (trackInRangeFlag != 0)
         {
-          s32 p = D_800B8420; p *= D_800B8424; D_800B8550 = p >> 12;
+          s32 p = D_800B8420; p *= trackScale; D_800B8550 = p >> 12;
         }
       restore:
         scratchPosX += temp_s4_2;

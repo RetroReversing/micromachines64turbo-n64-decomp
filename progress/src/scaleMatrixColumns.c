@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8004B210(void *arg0, void *arg1) {
+void scaleMatrixColumns(void *arg0, void *arg1) {
     M2C_FIELD(arg0, s16 *, 0) = (s16) ((s32) (M2C_FIELD(arg0, s16 *, 0) * M2C_FIELD(arg1, s32 *, 0)) >> 0xC);
     M2C_FIELD(arg0, s16 *, 2) = (s16) ((s32) (M2C_FIELD(arg0, s16 *, 2) * M2C_FIELD(arg1, s32 *, 4)) >> 0xC);
     M2C_FIELD(arg0, s16 *, 4) = (s16) ((s32) (M2C_FIELD(arg0, s16 *, 4) * M2C_FIELD(arg1, s32 *, 8)) >> 0xC);

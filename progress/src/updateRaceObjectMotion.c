@@ -1,7 +1,7 @@
 extern u8 racePhysicsActive;
 s32 approachHeadingSpeed();
 s32 buildRotationMatrix();
-s32 func_8004B210();
+s32 scaleMatrixColumns();
 int abs(int);
 
 /* Updates the object's steering and position offsets for its current movement mode. */ /* Updates the object's steering and position offsets for its current movement mode. */ void updateRaceObjectMotion(void *object) {
@@ -152,6 +152,6 @@ block_67:
         motionValues[1] = *(s32 *)((s8 *)object + 0x1F4);
         steerDistanceMode6 = *(s32 *)((s8 *)object + 0x1F4);
         motionValues[2] = steerDistanceMode6;
-        func_8004B210((s8 *)object + 0x5C, motionValues);
+        scaleMatrixColumns((s8 *)object + 0x5C, motionValues);
     }
 }

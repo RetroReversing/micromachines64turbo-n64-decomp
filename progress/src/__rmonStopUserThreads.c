@@ -16,7 +16,7 @@ typedef struct OSThread_s {
 OSThread *func_800841C0(void);
 void osStopThread(OSThread *);
 
-/* Debugger helper: stops the user thread with threadId, or every user thread (priority 1-127) when threadId is 0. Returns the stopped id, -1 for all, or 0 if none matched. */ s32 __rmonStopUserThreads(s32 threadId) {
+/* Debugger helper: stops the user thread with threadId, or every user thread (priority 1-127) when threadId is 0. */ /* Debugger helper: stops the user thread with threadId, or every user thread (priority 1-127) when threadId is 0. Returns the stopped id, -1 for all, or 0 if none matched. */ s32 __rmonStopUserThreads(s32 threadId) {
     register s32 stopped = 0;
     register OSThread *thread = func_800841C0();
 

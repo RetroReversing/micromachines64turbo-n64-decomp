@@ -1,8 +1,8 @@
 s32 updateVehicleTrackPosition(s32, s32 *, s32 *);
 extern s16 D_800B8420;
-extern s32 D_800B8424;
-extern s32 D_800B8458;
-extern s32 D_800B8478;
+extern s32 trackScale;
+extern s32 identityMatrix;
+extern s32 inverseScaleMatrix;
 extern s32 scratchPosX;
 extern s32 scratchPosZ;
 extern s16 trackInRangeFlag;
@@ -41,10 +41,10 @@ void scanTrackObjectsInRange(void)
           {
             if (relZ < rangeMax)
             {
-              updateVehicleTrackPosition(0, &D_800B8478, &D_800B8458);
+              updateVehicleTrackPosition(0, &inverseScaleMatrix, &identityMatrix);
               if (trackInRangeFlag != 0)
               {
-                D_800B8550 = (s16) ((D_800B8420 * D_800B8424) >> 0xC);
+                D_800B8550 = (s16) ((D_800B8420 * trackScale) >> 0xC);
               }
             }
           }

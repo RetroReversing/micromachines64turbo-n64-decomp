@@ -5430,6 +5430,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:7a7c71506d489ecb02dc4dd7a9b4c0ba8cfb3a1cb4e02d917f3a30ecadf2b908"
  },
  {
+  "function": "atan2Angle",
+  "text": "Matched with this shape: one s32 index variable holds 511 at entry and is later overwritten with `(ptr-base)>>1`; the initial pointer uses `(u16)index * 2` with u16* pointer arithmetic; loop is `while (step > 0) { ptr +=/-= step; step >>= 1; }`; final y>=0 block is `if (arg0 < 0) return 0x800-(index&0xFFFF); else return index&0xFFFF;` (inverted from m2c's draft) to get plain `bgez` not `bgezl`; and the pointer difference must go through a separate u32 temporary before shifting (`u32 diff = (u32)((s32)ptr-(s32)&table); index = diff >> 1;`) so the target computes `subu $v0,...` then `srl $a3,$v0,1`. Winning revision fcfeb41fd5cb16a1db42. abs(int) prototype needed.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795899116.110486,
+  "score_before": 590,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:3d6277c1715c209176b8dfdeee3bffe89e39a058832086374ee24f15f03d69f6"
+ },
+ {
   "function": "queueActiveSlotsForSort",
   "text": "Best score 335 (60 vs 61 instructions). Remaining differences are repeated i*4 computations allocated to $a1/$a2 instead of $v0, one missing dead `sll $v0,$s0,2`, and resulting branch-displacement bytes. Local repairs did not improve. Plain struct/offset rewrite regressed to 2125. Replacing all three var_v0_2 assignments with var_v0 regressed to 760 and changed branch shape.\nCollapsed the three `var_v0_2 = var_s0 * 4` sites into `var_v0`; score 335 -> 760 with 17 differing rows.\nIntroduced beql/j control flow and moved the pointer load to $v1; did not recover target $v0 recomputations.",
   "by": "opencode-hungerg-free-2",
@@ -55866,12 +55875,21 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:c7d294eaa3cd4398f1e98b328ad133f9e4211894452b5ec59cadabed04379fec"
  },
  {
-  "function": "atan2Angle",
-  "text": "Matched with this shape: one s32 index variable holds 511 at entry and is later overwritten with `(ptr-base)>>1`; the initial pointer uses `(u16)index * 2` with u16* pointer arithmetic; loop is `while (step > 0) { ptr +=/-= step; step >>= 1; }`; final y>=0 block is `if (arg0 < 0) return 0x800-(index&0xFFFF); else return index&0xFFFF;` (inverted from m2c's draft) to get plain `bgez` not `bgezl`; and the pointer difference must go through a separate u32 temporary before shifting (`u32 diff = (u32)((s32)ptr-(s32)&table); index = diff >> 1;`) so the target computes `subu $v0,...` then `srl $a3,$v0,1`. Winning revision fcfeb41fd5cb16a1db42. abs(int) prototype needed.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795899116.110486,
-  "score_before": 590,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:3d6277c1715c209176b8dfdeee3bffe89e39a058832086374ee24f15f03d69f6"
+  "function": "func_80051E08",
+  "text": "Reproduced 160; moving hi before the first bounds compare fills its delay slot (200); reusing __repair_phase_temp_a0 also fixes bounds registers and initial X but causes vehicleMoveDelta preheader move instead of rematerialization (460). PM debug failed to compile; SN 0001/0006 on 200 source scored 665/11991; no profile established.\nScoped delta pointer at entry produced identical output; full-function hoist on 200 candidate raised to 2220.\nThe body is almost exact; bounds register allocation and return delay-slot scheduling remain.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796540314.2882528,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:88021c7d48b453cb09d7758d7cbb274998eac9289aec97d2f44c281b3bc14088"
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "75 reverified; all 15 rows are register choices. Narrow copy of row, explicit cast on increment, and swapping initial row and y assignments unchanged. Loop != scores 495; non-mutating XOR 105; moving mask into phase branch 280.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796540333.495015,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
  }
 ]

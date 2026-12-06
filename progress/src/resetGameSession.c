@@ -35,7 +35,7 @@ M2C_UNK func_80046164();                            /* extern */
 M2C_UNK func_80047674(M2C_UNK *);                   /* extern */
 M2C_UNK scanObjectGrids();                            /* extern */
 M2C_UNK initResourceSlotTable();                            /* extern */
-M2C_UNK func_8004EA90();                            /* extern */
+M2C_UNK initTrackScale();                            /* extern */
 M2C_UNK resetScriptSequence();                            /* extern */
 M2C_UNK func_8005E910();                            /* extern */
 M2C_UNK resetRaceCountdownState();                            /* extern */
@@ -147,7 +147,7 @@ void resetGameSession(void) {
     D_80093286 = 0;
     D_80093287 = 0;
     func_8002F6E0();
-    func_8004EA90();
+    initTrackScale();
     if (altSoundMode != 0) {
         raceObjectCount = 2;
     }
