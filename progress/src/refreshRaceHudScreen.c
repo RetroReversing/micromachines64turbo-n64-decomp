@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK setRaceHudScreen(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 extern void *gameState;
 
-void func_800F7BAC_code_800F784C(void) {
+/* Chooses the race HUD screen from the current game mode (screen 0xD for modes below 2, otherwise 8) and slides both side panels in. */ void refreshRaceHudScreen(void) {
     M2C_UNK var_a0;
 
     if ((u8) M2C_FIELD(gameState, u8 *, 0x70) < 2U)

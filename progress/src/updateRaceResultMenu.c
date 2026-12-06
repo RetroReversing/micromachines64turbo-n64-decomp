@@ -22,7 +22,7 @@ s32 getHudString(M2C_UNK);                         /* extern */
 s32 updateBlinkPhase();                  /* extern */
 s32 checkPlayerRaceResult(M2C_UNK *);         /* extern */
 M2C_UNK showRaceEndHudScreen();              /* extern */
-M2C_UNK func_800F7BAC_code_800F784C();              /* extern */
+M2C_UNK refreshRaceHudScreen();              /* extern */
 s32 updateRaceMenuChoice(M2C_UNK);           /* extern */
 M2C_UNK drawRaceRankPanel(M2C_UNK, s16);  /* extern */
 M2C_UNK sprintf(s32, M2C_UNK *, s32, s32);          /* extern */
@@ -50,7 +50,7 @@ extern s32 D_80108228;
                 showRaceEndHudScreen();
                 return;
             }
-            func_800F7BAC_code_800F784C();
+            refreshRaceHudScreen();
         }
     }
 }
