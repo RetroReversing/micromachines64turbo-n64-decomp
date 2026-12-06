@@ -1,4 +1,4 @@
-extern s32 func_8006D0E0();
+extern s32 updateRacerPursuit();
 extern s32 D_80093278;
 
 typedef struct { s32 v[10]; } Data40;
@@ -21,7 +21,7 @@ void func_8006D3E4(s32 arg0) {
         idx = *pa;
         for (; idx <= end; idx++) {
             if (D_80097506[idx].f0 == D_80093278) {
-                func_8006D0E0(arg0, &D_800974F0[idx]);
+                updateRacerPursuit(arg0, &D_800974F0[idx]);
             }
         }
     }
