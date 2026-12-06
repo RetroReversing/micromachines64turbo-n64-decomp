@@ -5166,14 +5166,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:f075c795e08928096bdff5b0a511e078c410200cf68a7106d2b19384f3c83fa5"
  },
  {
-  "function": "maxChildField4",
-  "text": "Matched and saved with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g via a function-specific compiler suggestion. The key source detail is writing the max update as `if (temp_v1 > (s16)var_a3)` with an s16 temporary; this operand order makes -O1 emit the target's `lh $v1` before sign-extending a3. The semantically equivalent `(s16)var_a3 < temp_v1` scored 225 under -O1 due load/register scheduling. Assigned -O2 candidates topped out at 675.",
-  "by": "opencode-hungerg-free-1",
-  "created_at": 1795896900.8116171,
-  "score_before": 680,
-  "score_after": 0
- },
- {
   "function": "func_80075320",
   "text": "Target uses two lwc1 (not ldc1) for each f64 global -> compiled with sn-n64-272-0001 -G0 -mips3 -O1 -g -mgas -meb -mhard-float (or -O2/O3, same output). Best source there is the s64-union version (score 265): `typedef union { s64 q; s32 w[2]; } U64; f64 func(s64 x){U64 u;u.q=x;a=u.w[0];b=u.w[1]; ...}` with C89 declarations. Under project's gcc-2.7.2-kmc -O1 -g that same source scores 1520 (saved best); gcc profile emits ldc1 and can never be exact. Remaining 265-profile diffs: (1) target copies a0->a2, a1->a3, sign in a1; ours uses v1/a0/v0; (2) target has dead `sra $v1,$a2,0; sra $v0,$a2,31` before cvt.d.w of a; ours lacks them; (3) target `add.d $f0,$f2,$f4`, ours reversed. Tried with no score change: declaration reorder, register/const params, struct/U64-by-value, u32 casts (adds duplicate constants), named s64 local & static-inline cvt (emits call to __floatdidf), explicit (f64)(s64)a, lo=lo+hi, -O2/-O3, -fno-schedule-insns, -fno-strength-reduce, -fomit-frame-pointer, other compilers (0004/0006/281/970404 all worse).\n\nExtensive diagnostics (try_compiler/compiler_experiments, ~30 source/flag/compiler variants) all stall at sn-n64-272-0001 -G0 -mips3 -O1 -g -mgas -meb -mhard-float score 265; gcc-2.7.2-kmc profile cannot match (ldc1 vs target lwc1 pairs). Saved best is the C89 s64-union source at revision fded7265be8c63281349 (gcc-profile score 1520, improved from 1820). Remaining: a2/a3/a1 register allocation, two dead sra before cvt.d.w, add.d operand order. See function note for the full tried list.",
   "by": "opencode-hy4-flash-free-2",
@@ -56342,5 +56334,13 @@
   "score_before": 1835,
   "score_after": 675,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:e872f8b14af59e5e7d19c42ccaa00b33ea62bbeac1a4ddfac51490b6c3df7c18"
+ },
+ {
+  "function": "maxChildField4",
+  "text": "Matched and saved with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g via a function-specific compiler suggestion. The key source detail is writing the max update as `if (temp_v1 > (s16)var_a3)` with an s16 temporary; this operand order makes -O1 emit the target's `lh $v1` before sign-extending a3. The semantically equivalent `(s16)var_a3 < temp_v1` scored 225 under -O1 due load/register scheduling. Assigned -O2 candidates topped out at 675.",
+  "by": "opencode-hungerg-free-1",
+  "created_at": 1795896900.8116171,
+  "score_before": 680,
+  "score_after": 0
  }
 ]
