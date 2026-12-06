@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8004AAC0(u16 *, void *);               /* extern */
+s32 buildRotationMatrix(u16 *, void *);               /* extern */
 void *func_800D55A4();                              /* extern */
 
 typedef struct { unsigned short field_0; unsigned short field_2; unsigned short field_4; unsigned char pad_6[2]; short field_8; short field_A; short field_C; } __repair_record_arg0;
@@ -28,7 +28,7 @@ void *func_800D88E8(void *arg0, s16 arg1, s16 arg2) {
             sp10[0] = ((__repair_record_arg0*)arg0)->field_0;
             sp10[1] = ((__repair_record_arg0*)arg0)->field_2;
             sp10[2] = ((__repair_record_arg0*)arg0)->field_4;
-            func_8004AAC0(sp10, var_s0 + 0x54);
+            buildRotationMatrix(sp10, var_s0 + 0x54);
             (*(s32 *)((s8 *)var_s0 + 0x10)) = (s32) ((__repair_record_arg0*)arg0)->field_8;
             (*(s32 *)((s8 *)var_s0 + 0x14)) = (s32) ((__repair_record_arg0*)arg0)->field_A;
             (*(s32 *)((s8 *)var_s0 + 0x18)) = (s32) ((__repair_record_arg0*)arg0)->field_C;

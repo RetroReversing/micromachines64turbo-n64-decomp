@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8004AAC0();
+void buildRotationMatrix();
 void loadTransformMatrix();
 void setTransformOrigin();
 void transformPointByMatrix();
@@ -46,7 +46,7 @@ extern f64 D_80027510;
     originPos[0] = (*(u16 *)((s8 *)racer + 0xCA));
     originPos[1] = (*(u16 *)((s8 *)racer + 0xCC));
     originPos[2] = (*(u16 *)((s8 *)racer + 0xCE));
-    func_8004AAC0(originPos, transformBlock);
+    buildRotationMatrix(originPos, transformBlock);
     (*(s32 *)((s8 *)transformBlock + 0x14)) = (*(s32 *)((s8 *)racer + 0xD4));
     (*(s32 *)((s8 *)transformBlock + 0x18)) = (*(s32 *)((s8 *)racer + 0xD8));
     (*(s32 *)((s8 *)transformBlock + 0x1C)) = (*(s32 *)((s8 *)racer + 0xDC));

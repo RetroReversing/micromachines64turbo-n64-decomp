@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_80041144();
 s32 func_80046518();
-s32 func_8004AAC0();
+s32 buildRotationMatrix();
 s32 func_8004AD28();
 s32 func_800E3E90();
 
@@ -30,7 +30,7 @@ void func_80047674(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, s32 *, 0x10) = 0x6E3;
     func_800E3E90(arg0, sp10);
-    func_8004AAC0(sp10, sp28);
+    buildRotationMatrix(sp10, sp28);
     func_8004AD28(sp28, sp18);
     func_80046518(sp28);
 }

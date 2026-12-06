@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8004AAC0();
+s32 buildRotationMatrix();
 extern s32 D_800B2FDC;
 extern s32 activeSlotHead;
 extern char D_80202898[];
@@ -36,7 +36,7 @@ s32 func_80044D48(s32 arg0, void *arg1, void *arg2, s16 arg3, u16 arg4, u8 arg5)
     M2C_FIELD(temp_s0_2, u16 *, 0x20) = (u16) M2C_FIELD(arg2, u16 *, 0);
     M2C_FIELD(temp_s0_2, u16 *, 0x22) = (u16) M2C_FIELD(arg2, u16 *, 2);
     M2C_FIELD(temp_s0_2, u16 *, 0x24) = (u16) M2C_FIELD(arg2, u16 *, 4);
-    func_8004AAC0(temp_s0_2 + 0x20, temp_s0_2);
+    buildRotationMatrix(temp_s0_2 + 0x20, temp_s0_2);
     M2C_FIELD(temp_s0_2, u16 *, 0x28) = (u16) M2C_FIELD(arg1, u16 *, 0);
     M2C_FIELD(temp_s0_2, u16 *, 0x2A) = (u16) M2C_FIELD(arg1, u16 *, 2);
     M2C_FIELD(temp_s0_2, u16 *, 0x2C) = (u16) M2C_FIELD(arg1, u16 *, 4);

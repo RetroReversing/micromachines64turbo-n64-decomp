@@ -1,4 +1,4 @@
-extern u8 D_802477F4[], D_802477F9[], D_80257B20[], D_80257B21[], D_80257E10[], D_80257E11[];
+extern u8 D_802477F4[], D_802477F9[], D_80257B20[], D_80257B21[], gAiRawPaths[], D_80257E11[];
 typedef struct { u8 code, len; } SeqPair;
 #define SEQ(k) (*(SeqPair **)(D_802477F4 + (k)*8))
 #define MODE(k) D_80257B20[(k)*60]
@@ -77,7 +77,7 @@ void func_80235918_code_8022EED0(u8 id,s32 pos) {
    s32 off=2*i;
    s32 offset=off+base;
    SeqPair *row = rows+i;
-   D_80257E10[offset]=((volatile SeqPair *)row)->code;
+   gAiRawPaths[offset]=((volatile SeqPair *)row)->code;
    D_80257E11[offset]=((volatile SeqPair *)row)->len;
  } while(++i <= count); } }
 }

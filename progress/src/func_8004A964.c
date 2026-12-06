@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 atan2Angle(s32, s32);                    /* extern */
-s32 func_8004AAC0(s16 *, s32 *);            /* extern */
+s32 buildRotationMatrix(s16 *, s32 *);            /* extern */
 s32 loadTransformMatrix(s32 *);                   /* extern */
 s32 setTransformOrigin(s32 *);                   /* extern */
 s32 transformPointByMatrix(u16 *, s32);                  /* extern */
@@ -36,7 +36,7 @@ void func_8004A964(void *arg0, s32 arg1, void *arg2) {
     sp10[0] = atan2Angle(0x100, temp_s0);
     sp10[1] = -temp_s3;
     sp10[2] = 0;
-    func_8004AAC0(sp10, sp20);
+    buildRotationMatrix(sp10, sp20);
     func_8004B0A0(sp20, arg0, arg1);
     sp18[0] = M2C_FIELD(arg0, u16 *, 0x16);
     sp18[1] = M2C_FIELD(arg0, u16 *, 0x1A);

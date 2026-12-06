@@ -20,7 +20,7 @@ s32 func_80038600();
 s32 func_80045924();
 s32 func_80046518();
 s32 func_80047250();
-s32 func_8004AAC0();
+s32 buildRotationMatrix();
 s32 func_8004AD28();
 s32 func_8004DD60();
 s32 func_8005E3C8();
@@ -54,7 +54,7 @@ void func_8002DA88(void) {
 
     setupSceneCamera(&D_80125280);
     func_800E4C68();
-    func_8004AAC0(&D_800AD1B8, sp10);
+    buildRotationMatrix(&D_800AD1B8, sp10);
     func_8004AD28(sp10, &D_800AD1C0);
     w.a += D_80100670[0];
     w.b += D_80100670[1];

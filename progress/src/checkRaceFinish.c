@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 playSfxAtPosition();
 s32 func_80040FD8();
-s32 func_8004AAC0();
+s32 buildRotationMatrix();
 s32 func_8004B210();
 s32 func_800531E8();
 s32 func_80071AD8();
@@ -88,7 +88,7 @@ void checkRaceFinish(void) {
                         M2C_FIELD(racer, s16 *, 0x7C) = 0;
                         M2C_FIELD(racer, s16 *, 0x7E) = 0;
                         subObj = racer + 0x5C;
-                        { void *__fence_temp_s0; do { __fence_temp_s0 = subObj; } while (0); func_8004AAC0(racer + 0x7C, __fence_temp_s0); }
+                        { void *__fence_temp_s0; do { __fence_temp_s0 = subObj; } while (0); buildRotationMatrix(racer + 0x7C, __fence_temp_s0); }
                         vec3[0] = M2C_FIELD(racer, s32 *, 0x1F4);
                         vec3[1] = M2C_FIELD(racer, s32 *, 0x1F4);
                         vec3[2] = M2C_FIELD(racer, s32 *, 0x1F4);

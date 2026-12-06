@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004AAC0(s16 *, M2C_UNK *);            /* extern */
+M2C_UNK buildRotationMatrix(s16 *, M2C_UNK *);            /* extern */
 M2C_UNK func_8004B210(M2C_UNK *, s32 *);            /* extern */
 extern s32 D_800B8424;
 extern M2C_UNK D_800B8458;
@@ -36,7 +36,7 @@ void func_8004EA90(void) {
     sp20[0] = 0;
     sp20[1] = 0;
     sp20[2] = 0;
-    func_8004AAC0(sp20, &D_800B8478);
+    buildRotationMatrix(sp20, &D_800B8478);
     temp_lo = 0x01000000 / temp_s0;
     sp10[0] = temp_lo;
     sp10[1] = temp_lo;
@@ -45,6 +45,6 @@ void func_8004EA90(void) {
     sp20[0] = 0;
     sp20[1] = 0;
     sp20[2] = 0;
-    func_8004AAC0(sp20, &D_800B8458);
+    buildRotationMatrix(sp20, &D_800B8458);
     D_80209538 = temp_s0;
 }

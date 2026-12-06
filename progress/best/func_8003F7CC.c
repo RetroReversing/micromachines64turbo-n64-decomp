@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8004AAC0(u16 *, s32 *);            /* extern */
+s32 buildRotationMatrix(u16 *, s32 *);            /* extern */
 s32 func_8004AD28(s32 *, s32 *);        /* extern */
 s32 loadTransformMatrix(s32 *);                   /* extern */
 s32 setTransformOrigin(s32 *);                       /* extern */
@@ -120,10 +120,10 @@ s32 __repair_phase_temp_a0_2;
     sp30[0] = 0;
     sp30[1] = 0;
     sp30[2] = -sp68[2];
-    func_8004AAC0(sp30, &D_800B27E0);
+    buildRotationMatrix(sp30, &D_800B27E0);
     sp30[0] = -sp68[0];
-    func_8004AAC0(sp30, sp10);
-    func_8004AAC0(sp68, &D_800B2800);
+    buildRotationMatrix(sp30, sp10);
+    buildRotationMatrix(sp68, &D_800B2800);
     func_8004AD28(&D_800B2800, sp70);
     if (raceStartInProgress != 0) {
         D_800B28A8 = 0.0f;

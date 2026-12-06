@@ -1,6 +1,6 @@
 extern u8 racePhysicsActive;
 s32 func_8003F6D0();
-s32 func_8004AAC0();
+s32 buildRotationMatrix();
 s32 func_8004B210();
 int abs(int);
 
@@ -85,7 +85,7 @@ int abs(int);
                 *(s16 *)((s8 *)object + 0x7E) = adjustedOffsetForMode11Alt;
             }
             *(s16 *)((s8 *)object + 0x7C) = 0;
-            func_8004AAC0((s8 *)object + 0x7C, (s8 *)object + 0x5C);
+            buildRotationMatrix((s8 *)object + 0x7C, (s8 *)object + 0x5C);
             *(s32 *)((s8 *)object + 0x28) = 0;
         } else if (motionMode == 6) {
             steeringDelta = *(s32 *)((s8 *)object + 0x88);
@@ -116,7 +116,7 @@ int abs(int);
                 }
                 *(s16 *)((s8 *)object + 0x7E) = adjustedOffsetForMode6;
             }
-            func_8004AAC0((s8 *)object + 0x7C, (s8 *)object + 0x5C);
+            buildRotationMatrix((s8 *)object + 0x7C, (s8 *)object + 0x5C);
             if ((*(s32 *)((s8 *)object + 0x1DC) * 0x11F8) / 5000 < *(s32 *)((s8 *)object + 0x88) && *(u8 *)((s8 *)object + 0x99) != 0 && *(s32 *)((s8 *)object + 0x1CC) == 6) {
                 *(s16 *)((s8 *)object + 0x40) = -0x44C;
                 *(s32 *)((s8 *)object + 0x84) = (*(s32 *)((s8 *)object + 0x1DC) * 0xF3C) / 5000;
@@ -146,7 +146,7 @@ int abs(int);
             }
             *(s16 *)((s8 *)object + 0x7C) = 0;
 block_67:
-            func_8004AAC0((s8 *)object + 0x7C, (s8 *)object + 0x5C);
+            buildRotationMatrix((s8 *)object + 0x7C, (s8 *)object + 0x5C);
         }
         motionValues[0] = *(s32 *)((s8 *)object + 0x1F4);
         motionValues[1] = *(s32 *)((s8 *)object + 0x1F4);

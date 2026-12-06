@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8004AAC0(s32, s32 *);              /* extern */
+s32 buildRotationMatrix(s32, s32 *);              /* extern */
 s32 loadTransformMatrix(s32 *);                   /* extern */
 s32 setTransformOrigin(s32 *);                   /* extern */
 s32 transformPointByMatrix(s16 *, void *);               /* extern */
@@ -23,7 +23,7 @@ void func_800D74EC(void *arg0) {
     u16 temp_v0;
     void *temp;
 
-    func_8004AAC0(arg0 + 0x4C, repair_stack_record.sp18);
+    buildRotationMatrix(arg0 + 0x4C, repair_stack_record.sp18);
     repair_stack_record.sp2C[0] = (*(s32 *)((s8 *)arg0 + 0));
     repair_stack_record.sp2C[1] = (*(s32 *)((s8 *)arg0 + 4));
     repair_stack_record.sp2C[2] = (*(s32 *)((s8 *)arg0 + 8));

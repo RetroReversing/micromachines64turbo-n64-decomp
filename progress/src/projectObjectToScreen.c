@@ -1,4 +1,4 @@
-void func_8004AAC0(void *, void *);
+void buildRotationMatrix(void *, void *);
 void loadTransformMatrix(void *);
 void setTransformOrigin(void *);
 void transformPointByMatrix(void *, void *);
@@ -26,16 +26,16 @@ s32 projectObjectToScreen(u16 *screenPos, u16 *screenOffset, s8 *visibleFlag, u8
     localPos[0] = -(*((u16 *) (objRec + 0x22)));
     localPos[1] = 0;
     localPos[2] = 0;
-    func_8004AAC0(localPos, &D_800B26B0);
+    buildRotationMatrix(localPos, &D_800B26B0);
     localPos[0] = 0;
     localPos[1] = -(*((u16 *) (objRec + 0x24)));
     localPos[2] = 0;
-    func_8004AAC0(localPos, &D_800B2690);
+    buildRotationMatrix(localPos, &D_800B2690);
     func_8004B194(&D_800B2690, &D_800B26B0);
     localPos[0] = *((u16 *) (objRec + 0x22));
     localPos[1] = *((u16 *) (objRec + 0x24));
     localPos[2] = 0;
-    func_8004AAC0(localPos, &D_800B26D0);
+    buildRotationMatrix(localPos, &D_800B26D0);
     screenOffset[1] = *((u16 *) (objRec + 0x24));
     screenOffset[0] = *((u16 *) (objRec + 0x22));
     setTransformOrigin(&viewCamera);

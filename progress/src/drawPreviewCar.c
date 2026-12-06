@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 buildTransformMatrix(s32 *, s16 *, s16 *, s32);    /* extern */
 s32 emitTextureLoadDl(s32);                         /* extern */
-s32 func_8004AAC0(s32, s32 *);          /* extern */
+s32 buildRotationMatrix(s32, s32 *);          /* extern */
 s32 func_8004AD28(s32 *, s32);              /* extern */
 s32 buildObjectMatrix(s32 *, s32);              /* extern */
 s32 osVirtualToPhysical(s32);                             /* extern */
@@ -87,7 +87,7 @@ extern u8 D_80107EC0[];
     emitTextureLoadDl(shadeLevel & 0xFF);
     matrixOffset = (*(s32 *)((s8 *)renderState + 0x11308));
     (*(s32 *)((s8 *)renderState + 0x11308)) = (s32) (matrixOffset + 0x40);
-    func_8004AAC0(carObject, objMatrixBuf);
+    buildRotationMatrix(carObject, objMatrixBuf);
     func_8004AD28(objMatrixBuf, rotation);
     buildObjectMatrix(objMatrixBuf, matrixOffset);
     dlCmdPtr = (*(s32 **)((s8 *)&gfxCursor + 0));

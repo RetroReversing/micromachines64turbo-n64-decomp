@@ -12,7 +12,7 @@ s32 buildTransformMatrix(s32 *, s16 *, s16 *, s32);
 s32 playSfxAtPosition(s32, s32, s32, s32);
 s32 emitObjectDisplayList(void *);
 s32 func_80046020(s32, void *, void *, void *);
-s32 func_8004AAC0(s16 *, s32 *);
+s32 buildRotationMatrix(s16 *, s32 *);
 s32 func_8004AD28(s32 *, s32 *);
 s32 func_8004B210(s32 *, s32 *);
 s32 buildObjectMatrix(s32 *, s32);
@@ -468,7 +468,7 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
       sp60[0] = *((const s16 *) (&sp58));
       sp60[1] = *((const s16 *) (&sp5A));
       sp60[2] = 0;
-      func_8004AAC0(sp80, &sp88);
+      buildRotationMatrix(sp80, &sp88);
       func_8004AD28(&sp88, sp60);
       sp70[0] = 0x1400;
       sp70[1] = 0x1000;

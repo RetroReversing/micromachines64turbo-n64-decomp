@@ -1,6 +1,6 @@
 typedef struct { u8 b[8]; } Blob8;
 typedef struct { s32 f[4]; } Copy4;
-void func_8004AAC0(void *, void *);
+void buildRotationMatrix(void *, void *);
 void * func_8004AD28(void *, void *);
 void loadTransformMatrix(void *);
 void setTransformOrigin(void *);
@@ -62,7 +62,7 @@ void drawCenteredGrid(u16 *viewRect)
     minX = (s16) centerX - 0x80;
     maxY = (s16) centerY + 0x80;
     maxX = (s16) centerX + 0x80;
-    func_8004AAC0(D_80108148, matrix);
+    buildRotationMatrix(D_80108148, matrix);
     func_8004AD28(matrix, transformParams);
     loadTransformMatrix(matrix);
     setTransformOrigin(matrix);

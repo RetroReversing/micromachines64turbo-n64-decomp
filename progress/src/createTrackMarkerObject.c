@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *func_8004621C();                              /* extern */
-s32 func_8004AAC0(s16 *, void *);               /* extern */
+s32 buildRotationMatrix(s16 *, void *);               /* extern */
 s32 func_8004B210(void *, s32 *);               /* extern */
 extern f32 D_80026AD0;
 extern f32 D_80026AD4;
@@ -64,7 +64,7 @@ extern s32 D_8020953C;
     offsetVec[1] = 0;
     offsetVec[2] = -(s16) (*(u16 *)((s8 *)marker + 4));
     subObj = marker + 0x24;
-    { void *__fence_temp_s0; do { __fence_temp_s0 = subObj; } while (0); func_8004AAC0(offsetVec, __fence_temp_s0); }
+    { void *__fence_temp_s0; do { __fence_temp_s0 = subObj; } while (0); buildRotationMatrix(offsetVec, __fence_temp_s0); }
     scaleComponent = 0x01000000 / markerScale;
     scaleVec[0] = scaleComponent;
     scaleVec[1] = scaleComponent;
@@ -73,7 +73,7 @@ extern s32 D_8020953C;
     offsetVec[0] = 0;
     offsetVec[1] = 0;
     offsetVec[2] = (*(u16 *)((s8 *)marker + 4));
-    func_8004AAC0(offsetVec, marker + 0x44);
+    buildRotationMatrix(offsetVec, marker + 0x44);
     D_80209538[trackIndex].f0 = markerScale;
     markerY = (*(s16 *)((s8 *)owner + 0xB4));
     if ((*(u16 *)((s8 *)owner + 0xB2)) != 0) {

@@ -4,7 +4,7 @@ s16 func_800302A4();
 s32 func_80030A40();
 s32 fixedSin12();
 s16 fixedCos12();
-s32 func_8004AAC0();
+s32 buildRotationMatrix();
 s32 loadTransformMatrix();
 s32 setTransformOrigin();
 s32 transformPointByMatrix();
@@ -148,7 +148,7 @@ void func_800D8CB0(void *arg0)
         sp20[0] = *((u16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x50)))) + 0));
         sp20[1] = *((u16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x50)))) + 2));
         sp20[2] = *((u16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x50)))) + 4));
-        func_8004AAC0(sp20, arg0 + 0x54);
+        buildRotationMatrix(sp20, arg0 + 0x54);
         sp18[0] = 0xE6;
         sp18[1] = 0xF;
         sp18[2] = -0x1CC;
@@ -174,7 +174,7 @@ void func_800D8CB0(void *arg0)
         sp20[0] = *((u16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x4C)))) + 0));
         sp20[1] = *((u16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x4C)))) + 2));
         sp20[2] = *((u16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x4C)))) + 4));
-        func_8004AAC0(sp20, arg0 + 0x54);
+        buildRotationMatrix(sp20, arg0 + 0x54);
         D_8010FB9C = func_800302A4(D_800936DA, 0x3D, -5, 0x80, 0);
         setRacerSlotData(((*((u8 *) (((char *) arg0) + 0x81))) * 0x4D0) + racerSlots, D_E0B3B50, 0);
         setRacerSlotData(((*((u8 *) (((char *) arg0) + 0x80))) * 0x4D0) + racerSlots, D_E0B3BF0, 0);

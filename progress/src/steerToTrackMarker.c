@@ -1,5 +1,5 @@
 s32 atan2Angle(s32, s32);
-void func_8004AAC0(s16 *, char *);
+void buildRotationMatrix(s16 *, char *);
 extern s16 trackMarkerTable;
 extern s16 trackMarkerY;
 extern s16 trackMarkerZ;
@@ -42,7 +42,7 @@ void steerToTrackMarker(char *racer)
     headingVec[0] = 0;
     headingVec[1] = 0;
     headingVec[2] = atan2Angle(-dy, dx);
-    func_8004AAC0(headingVec, racer + 0x58);
+    buildRotationMatrix(headingVec, racer + 0x58);
     *(s16 *)(racer + 0x78) = 0;
     markerVel[0] = dx * 4;
     markerVel[1] = dy * 4;

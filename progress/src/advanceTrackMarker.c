@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 u32 lcgRandomMod();
 s32 atan2Angle();
-s32 func_8004AAC0();
+s32 buildRotationMatrix();
 extern char trackMarkerTable[];
 extern char trackMarkerY[];
 extern char trackMarkerZ[];
@@ -51,7 +51,7 @@ u16 __repair_phase_temp2;
     angles[0] = 0;
     angles[1] = 0;
     angles[2] = (*(u16 *)((s8 *)marker + 0x82));
-    func_8004AAC0(angles, marker + 0x58);
+    buildRotationMatrix(angles, marker + 0x58);
     do { do { do { negDy = -dy; } while (0); } while (0); } while (0);
     (*(u16 *)((s8 *)marker + 0x82)) = atan2Angle(negDy, dx);
     do { do { do { __repair_phase_temp2 = (atan2Angle(negDy, dx) + 0xFFF) % 4095; } while (0); } while (0); } while (0);

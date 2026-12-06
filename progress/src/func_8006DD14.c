@@ -1,4 +1,4 @@
-void func_8004AAC0(void *, void *);
+void buildRotationMatrix(void *, void *);
 void buildObjectMatrix(void *, void *);
 s32 osVirtualToPhysical(s32);
 s32 drawRotatedSpriteQuad(s32 *, s16, s32, s32);
@@ -203,7 +203,7 @@ block_6: *g = temp_v1_19 + 8; *((s32 *) (((char *) temp_v1_19) + 0)) = 0xF590000
 #undef gfxCursor
   if ((*((u8 *) (((char *) arg0) + 0x18))) == 0)
   {
-    func_8004AAC0(arg0 + 8, &sp10);
+    buildRotationMatrix(arg0 + 8, &sp10);
     sp10.x = *((s16 *) (((char *) arg0) + 0));
     sp10.y = *((s16 *) (((char *) arg0) + 2));
     sp10.z = (*((s16 *) (((char *) arg0) + 4))) - 5;

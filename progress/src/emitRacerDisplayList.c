@@ -1,6 +1,6 @@
 s32 buildTransformMatrix(s32, s32, s16 *, s32);
 s32 emitTextureLoadDl(s32);
-s32 func_8004AAC0(s32, s32 *);
+s32 buildRotationMatrix(s32, s32 *);
 s32 func_8004AD28(s32 *, s32);
 s32 buildObjectMatrix(s32 *, s32);
 s32 osVirtualToPhysical(s32);
@@ -81,7 +81,7 @@ extern u8 D_80107EC0[];
   matrixOut = objectMatrix;
   __repair_rows:
   {
-    func_8004AAC0(racer + 0x14, matrixOut);
+    buildRotationMatrix(racer + 0x14, matrixOut);
     func_8004AD28(matrixOut, racer + 0x1c);
   }
 

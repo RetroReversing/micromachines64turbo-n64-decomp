@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 findNearestObjectHit(void *, void *);                  /* extern */
-s32 func_8004AAC0(s16 *, s32 *);       /* extern */
+s32 buildRotationMatrix(s16 *, s32 *);       /* extern */
 s32 loadTransformMatrix(s32 *);                   /* extern */
 s32 setTransformOrigin(s32 *);                   /* extern */
 s32 transformPointByMatrix(s16 *, s32 *);            /* extern */
@@ -99,7 +99,7 @@ extern s32 D_801D6020;
     sp10[0] = 0;
     sp10[1] = 0;
     sp10[2] = heightIndex << 8;
-    func_8004AAC0(sp10, &D_800B2750);
+    buildRotationMatrix(sp10, &D_800B2750);
     setTransformOrigin(&viewCamera);
     loadTransformMatrix(&D_800B2750);
     transformPointByMatrix(&sp10[4], &D_800B2770);

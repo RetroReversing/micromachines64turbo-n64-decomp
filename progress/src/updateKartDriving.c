@@ -4,7 +4,7 @@ s16 func_800302A4();
 s32 func_80030A40();
 s32 func_80030D1C();
 s32 func_80030D2C();
-s32 func_8004AAC0();
+s32 buildRotationMatrix();
 s32 func_8004AD28();
 s32 func_8004BA10();
 s32 func_800EBB40();
@@ -155,7 +155,7 @@ block_21:
         *p24 = ((s16) (*(u16 *)((s8 *)kart + 0x4C)) << 0xC) / 360;
         p2A = &D_8010812A;
         *p2A = -(s16) (*(u16 *)((s8 *)kart + 0x4E));
-        func_8004AAC0((s8 *)p24 - 4, rotMtx);
+        buildRotationMatrix((s8 *)p24 - 4, rotMtx);
         func_8004AD28(rotMtx, initialVec);
         func_8004BA10(rotMtx, (s8 *)p2A - 2, moveDelta);
     }

@@ -1,7 +1,7 @@
 s32 func_80046020(s16, u16 *, u16 *);
 s32 func_80046100(s16, s32 *);
 s32 func_8004613C(s16, s32);
-s32 func_8004AAC0(u16 *, s32 *);
+s32 buildRotationMatrix(u16 *, s32 *);
 s32 loadTransformMatrix(s32 *);
 s32 setTransformOrigin(s32 *);
 s32 transformPointByMatrix(u16 *, s32 *, s32 *);
@@ -30,11 +30,11 @@ void func_80070B10(void *arg0) {
     f.sp50[0] = *(u16 *)((s8 *)arg0 + 0x25C);
     f.sp50[1] = 0;
     f.sp50[2] = 0;
-    func_8004AAC0(f.sp50, f.sp30);
+    buildRotationMatrix(f.sp50, f.sp30);
     f.sp50[0] = *(u16 *)((s8 *)arg0 + 0xCA);
     f.sp50[1] = *(u16 *)((s8 *)arg0 + 0xCC);
     f.sp50[2] = *(u16 *)((s8 *)arg0 + 0xCE);
-    func_8004AAC0(f.sp50, f.sp10);
+    buildRotationMatrix(f.sp50, f.sp10);
     temp_s4 = arg0 + 0x5C;
     func_8004B070(f.sp10, temp_s4);
     func_8004B070(f.sp10, f.sp30);

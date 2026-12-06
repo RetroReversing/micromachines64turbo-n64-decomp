@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8004AAC0();
+s32 buildRotationMatrix();
 void *func_800D55A4();
 extern s8 D_800FFCD0;
 extern s16 D_8010045C;
@@ -65,7 +65,7 @@ extern s16 D_8010FBA2;
             spawnPos[0] = M2C_FIELD(spawnRecord, u16 *, 0);
             spawnPos[1] = M2C_FIELD(spawnRecord, u16 *, 2);
             spawnPos[2] = M2C_FIELD(spawnRecord, u16 *, 4);
-            func_8004AAC0(spawnPos, slot + 0x54);
+            buildRotationMatrix(spawnPos, slot + 0x54);
             M2C_FIELD(slot, s32 *, 0x10) = (s32) M2C_FIELD(spawnRecord, s16 *, 8);
             M2C_FIELD(slot, s32 *, 0x14) = (s32) M2C_FIELD(spawnRecord, s16 *, 0xA);
             M2C_FIELD(slot, s32 *, 0x18) = (s32) M2C_FIELD(spawnRecord, s16 *, 0xC);

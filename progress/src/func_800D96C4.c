@@ -11,7 +11,7 @@ typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 s16 atan2Angle();
-s32 func_8004AAC0();
+s32 buildRotationMatrix();
 extern char trackMarkerTable[];
 extern char trackMarkerY[];
 extern char trackMarkerZ[];
@@ -43,7 +43,7 @@ void func_800D96C4(void *arg0)
   __repair_frame.f20 = 0;
   __repair_frame.f22 = 0;
   __repair_frame.f24 = atan2Angle(-temp_s2, temp_s0);
-  func_8004AAC0(&__repair_frame, arg0 + 0x60);
+  buildRotationMatrix(&__repair_frame, arg0 + 0x60);
   *((s16 *) (((s8 *) arg0) + 0x80)) = 0;
   sp10[0] = temp_s0 * 2;
   sp10[1] = temp_s2 * 2;

@@ -1,5 +1,5 @@
 s32 playSfxAtPosition(s32, s32, s32, void *);
-s32 func_8004AAC0(u16 *, s32 *);
+s32 buildRotationMatrix(u16 *, s32 *);
 s32 loadTransformMatrix(s32 *);
 s32 setTransformOrigin(s32 *);
 s32 transformPointByMatrix(s16 *, u16 *, s32 *);
@@ -21,7 +21,7 @@ void func_800705B4(void *arg0) {
     sp38[0] = *((u16 *) (((char *) arg0) + 0xCA));
     sp38[1] = *((u16 *) (((char *) arg0) + 0xCC));
     sp38[2] = *((u16 *) (((char *) arg0) + 0xCE));
-    func_8004AAC0(sp38, sp48);
+    buildRotationMatrix(sp38, sp48);
     sp48[5] = (s32) (*((s16 *) (((char *) arg0) + 0x3C)));
     sp48[6] = (s32) (*((s16 *) (((char *) arg0) + 0x3E)));
     sp48[7] = (s32) (*((s16 *) (((char *) arg0) + 0x40)));
