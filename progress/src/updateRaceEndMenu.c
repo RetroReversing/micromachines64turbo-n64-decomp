@@ -6,7 +6,7 @@ s32 getPadPressedBits(void);
 s32 startMenuTransition(s32, s32);
 s32 updateRaceEndMenuFrame(void);
 extern u8 raceEndPanelRight;
-extern u8 D_800BBBA9;
+extern u8 raceEndMenuState;
 extern s32 raceEndChoice;
 /* Race end menu state machine: waits for the panel to slide in, lets A/Start pick an option, slides out, and returns 1 when the menu is finished. */ s32 updateRaceEndMenu(void) {
     s32 changedBits;
@@ -25,7 +25,7 @@ extern s32 raceEndChoice;
     menuDone = updateRaceEndMenuFrame();
     switch (raceEndPanelRight) {
     case 0:
-        animSlot = &D_800BBBA9;
+        animSlot = &raceEndMenuState;
         if (isMenuAnimRunning(*animSlot) & 0xFF) {
             return 0;
         }
@@ -44,7 +44,7 @@ extern s32 raceEndChoice;
         }
         return 0;
     case 2:
-        if (isMenuAnimRunning(D_800BBBA9) & 0xFF) {
+        if (isMenuAnimRunning(raceEndMenuState) & 0xFF) {
             return 0;
         }
         if ((u8)menuDone) {

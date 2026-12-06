@@ -33,7 +33,7 @@ s32 func_8002DF80();
 s32 emitClearScreenGfx();
 s32 func_8002EAB0();
 s32 updateMenuCursorInput();
-s32 func_8002F73C();
+s32 copyRacerResultsToState();
 s32 func_8002FB70();
 s32 func_8002FBA4();
 s32 func_8002FC0C();
@@ -460,7 +460,7 @@ else
                 {
                     func_8006D0BC();
                 }
-                func_8002F73C();
+                copyRacerResultsToState();
                 D_800932B6 = 8U;
                 var_s1 = (-(D_80093287 == 0) & 0xF) | 6;
                 rumbleStopAllChannels();
