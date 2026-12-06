@@ -3765,6 +3765,15 @@
   "score_after": 345
  },
  {
+  "function": "pollRaceStartGate",
+  "text": "Small-model attempt at func_800546D0: 9 tries.\n  best 330 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 330 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 590 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2782 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 3695 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved C 430 -> 330: the second loop now loads the t1 halfword (0x216) inside its if-block. Left: the and operand order (and a2,a2,v0), the first loop's nop delay slot / loop tail, and an extra andi before the second loop; operand-order and nested-if variants did not change the score.",
+  "by": "manual-f8ad5b2913054369",
+  "created_at": 1795776742.967425,
+  "score_before": 430,
+  "score_after": 330,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:2e685e393da4c6f091f54bd74e335400597dd6390f540374c7fbae1501345e58"
+ },
+ {
   "function": "func_800FE328_code_800F784C",
   "text": "Small-model attempt at func_800FE328_code_800F784C: 5 tries.\n  best 180 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 180 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 340 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 7012 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved C 425 -> 180: the loop computes var_s1 = var_s2 << 5 at the top of the body instead of before the loop and after it. Left: the first call's global load and sw zero ordering (target loads the base before the temp_s0 math; moving the base into the temp line scored 265).",
   "by": "manual-ddf81a34eb9344f5",
@@ -6593,7 +6602,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:bea2ca72b7ac7753f425182354d71e4ce7f274ecdb5f6371ea0197aecdc511c2"
  },
  {
-  "function": "func_800DBE68",
+  "function": "freeDrawListPolys",
   "text": "Best score 730 at revision bd185e729b56d813b9a6. Verified fixes 1805->730: u8 store of 0xFC to D_80117458 (sb), u16 load from D_8011745A (lhu), s16 stores of -4 to D_8011ACC2/D_8011ACC4 (addiu -4 + sh), move D_8011ACC2 load after the D_8011ACC0<5 guard, guard/loop conditions use var_v0. Remaining 18 rows are regalloc/order: target keeps a2=(s16)var_a1<<16 and uses sra v0,a2,16 at loop head and bnez delay slot; ours keeps a2=raw u16 a1 and re-shifts. Failed: s32 var_v0 with casts (2040), removing m2c scaffolding (2720), no var_v0 all casts (1750), local repairs (2040/730).",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795912988.288088,
@@ -10821,6 +10830,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ba14687c5577efe945e4ef8cc5c4d7159362df97a2759a5b762da629870cedaa"
  },
  {
+  "function": "pollRaceStartGate",
+  "text": "Score 10 (85/85 insns). Only two `and` rows differ: target `and $a2,$a2,$v0`, ours `and $a2,$v0,$a2` (at [36] and [67], both `a2 &= -(cond)` in the loops). Tried with no gain (all still 10 or worse): u16 cast on the first `if`, a separate phase variable, a1 renaming, a D_800B8650 byte-offset store, `a2 = -(c) & a2` and `a2 = a2 & -(c)` in both loops, `if (...) a2 = 0;` forms (905, worse), and `& 1` on the flag. Next step: keep the 10 source and try a temporary holding `-(cond)` (`s32 m = -(cond); a2 = a2 & m;`) or a flag computed as `(cond) ? 0xFFFFFFFF : 0` assigned before the and.",
+  "by": "claude-haiku-8",
+  "created_at": 1795919333.715161,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2e685e393da4c6f091f54bd74e335400597dd6390f540374c7fbae1501345e58"
+ },
+ {
   "function": "func_8003C528",
   "text": "Plain-C rewrite (for-loop over i, p = D_802081A8 + i*0x270, continue on u16 0x12E != 0, v = s16 0x13E (minus 0x3E8 in the D_800B8560 branch), strict best-v compare with tie-break on s16 0x142, final NULL if best_v < -0x64). Under the function's own kmc -O2 profile it scores 1700 (worse than saved 570). Under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float it scores 50 (99.3%): the only residual is register allocation. Target: best_v in $a3, best_i in $a2, best_t in $t0. The source's init order/declaration order did not reliably pick these: declaring best_v before best_i gave 50 (same output); init order best_i,best_t,best_v gave 60 (best_v still $a2, best_i $a3). The target also needs a frame of 8 bytes (addiu $sp,-8) with no saved regs, which the plain C does not produce. Next step: under sn-n64 -O1, try a local frame (u8 pad[8] or volatile local) to get the -8 frame and see whether the register assignment shifts, or swap the best_v/best_i use order in the tie-break. Do not spend compiles on declaration order alone (tested).",
   "by": "claude-haiku-3",
@@ -12131,7 +12149,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b0cd864638e4e152e65db358ceb4860ec7294e67c2f3d674270c1801ac18a1b7"
  },
  {
-  "function": "func_800DBE68",
+  "function": "freeDrawListPolys",
   "text": "Session attempt (low effort): wrote clean C without the m2c do-while/temp scaffolding (u8 arg0 or s32 idx, char-array externs, *(u16*)(D_8011745A + v*0x24) loop). Both variants scored 4040-4235, worse than saved 730. Mismatch: my build adds `addiu $sp,$sp,-0x10` (a stack frame the target does not have), and uses sltiu/lhu on a different register than target. The saved_best 730 (with the `do {...} while(0)` and temp_v1_2 scaffolding) is the one to continue from.",
   "by": "claude-haiku-1",
   "created_at": 1795921155.197302,
@@ -12762,7 +12780,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:15decf4666976162f562d37fc4c5bf94466d41e630e09ebf6389045d5fc5ef6f"
  },
  {
-  "function": "func_800DBE68",
+  "function": "freeDrawListPolys",
   "text": "Stopping at low effort. Three clean rewrites were measured worse than saved_best 730 (2170, 2560, 3720). The saved_best (rev bd185e729b56d813b9a6) is still the best starting point. I did not get to a compile of the next step in the handoff. Next step: from saved_best, run try_local_repairs on revision bd185e729b56d813b9a6 for the loop register rows (the andi/sltiu and lhu operand order around .L800DBEF0), and leave the m2c do-while scaffolding in place, since removing it added a stack frame.",
   "by": "claude-haiku-5",
   "created_at": 1795922172.573736,
@@ -25991,7 +26009,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af519c22d922a4101d5c54b98a9e1749c76a8d939e24c1e5cc5ca1cb7ab9d778"
  },
  {
-  "function": "func_800DBE68",
+  "function": "freeDrawListPolys",
   "text": "Restored saved_best revision 2c344dddc42021501fe6 at score 725 (85 target insns, 86 ours, 17 differing rows). Target keeps a shifted-u16 pseudo `$a2 = var_a1 << 16` and re-derives the sign-extended value with `sra $v0,$a2,16` (including the loop branch delay slot); ours instead copies raw `var_a1` into `$a2`, does `sll/sra` from it and puts `move $a2,$a1` in the delay slot. Target also fills the first guard's delay slot with `sll $v1,$v1,3` while ours emits a `nop` there. Tried this session (all judged worse or equal): `(s16)var_a1` in loop condition = 725 (same instructions); `(s16)var_a1` in the chain index = 730; full rewrite with `temp_v1_2 = temp_v1*8` hoisted above the guards and combined `&&` = 2760 (adds a stack frame \u2014 do not use combined && with hoisted locals); removing the `__base_D_8011745A` pointer local = 1485. The matched neighbour func_800DB8C4 shows the established global declarations (D_80117434 is s16 there, D_8011ACC0 has an 8-byte Slot struct) \u2014 worth checking against the target's `lhu D_80117434`.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795976190.9629838,
@@ -28461,7 +28479,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c91dab04b83a6f1873fb5b305b1de10731f638ef722ac52d2b6ca0180935706a"
  },
  {
-  "function": "func_800DBE68",
+  "function": "freeDrawListPolys",
   "text": "Best 725. Target keeps shifted u16 pseudo in $a2 and re-derives s16 via sra in loop/bnez delay slot; ours copies raw $a1 into $a2. First delay slot also differs (target sll $v1,$v1,3 vs ours nop + sll $a0,$v1,3). Many source-shape edits tried; all worse or neutral.",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1795992789.593977,
@@ -28748,7 +28766,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:83a640e3af436fcc5a3196593a29e1a911a3ce302581c685dd449ea84ad64163"
  },
  {
-  "function": "func_800DBE68",
+  "function": "freeDrawListPolys",
   "text": "Best verified score 140 (98.3%, 86 insns vs 85 target), saved revision d66fb216b39d5da8dde2 (source: m2c scaffolding + __repair_inline + s32 var_a1). The previous session's claim of a byte-exact match under -O2 was NOT reproduced: sn-n64-272-0001 -O2 scores 1160 with the best source, 1290 with the earlier 145 source, 5755 with the m2c draft, and a clean C rewrite scores 4315 under -O1. Do not re-test -O2 without a new source shape. Remaining diff is purely register allocation: one extra `move $a1,$t1` after the D_8011ACC2 lhu shifts $t1/$t2/$t3/$t4 by one; target keeps var_a1 in $a1 and the constants -4/-2/0xFC in $t1/$t2/$t3. Automatic repair library has ~3000 prior trials on this function; most edits are neutral or worse.\nRemoving __repair_inline (330), pointer-helper variant (140, identical diff), updating var_a1 inside the loop instead of only var_v0 (290/400), clean C rewrite (4315), -O2 and -O1+schedule flag variants (1160/1290/5755), local-repair families (2385/820; one neutral 140).\nBest remains 140 (86 insns vs 85 target). All 9 remaining diff rows stem from the single inserted `move $a1,$t1` after `lhu $t1,%lo(D_8011ACC2)($at)`: target keeps var_a1 in $a1 and uses $t1/$t2/$t3 for -4/-2/0xFC, ours shifts every register by one. No tried edit changed that register-assignment decision.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1795994255.2177138,
@@ -30922,7 +30940,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:c38f0c9d79e713ea30d95cf5a6a8abcaf7a4507603ee0f9f5a50f40859615659"
  },
  {
-  "function": "func_800DBE68",
+  "function": "freeDrawListPolys",
   "text": "Best score 140 (98.3%), revision 89aa0f81cdc6d29cccc0, 86 insns vs 85 target. The ONLY real difference is one extra `move $a1, $t1` right after `lhu $t1, %lo(D_8011ACC2)($at)`; target loads directly into $a1 (`lhu $a1, ...`). That extra live temp shifts all constant registers by one ($t3/$t2/$t1 in target become $t4/$t3/$t2 in candidate) and changes `sb $t3`\u2192`sb $t4`, `sh $a1`\u2192`sh $t1`, and the two `xor` comparisons. Everything else matches byte-for-byte. Tried and judged: all first-load cast forms (plain `*(u16*)`, `(u16)*(u16*)`, `__repair_inline` without cast, `(s32)` cast, changing `__repair_inline` to take/return s32) all stay at 140 with identical diff \u2014 the move is a register-pressure effect, not cast syntax. Removing `lit_FC` local and using literal 0xFC: neutral (140). Removing `__base_D_8011745A = 0;` or the `__base_D_8011745A`/`__index_D_8011745A` scaffolding: 595 (much worse) \u2014 those dead locals are load-bearing for register allocation. Full rewrite with explicit `s32 var_a1_shifted` and top-of-loop `var_v0` (analogous to the func_800DD890 match): 1755 (register allocation changed completely, $t0/$t5 temps). Prior agents: -O2 gives 1160, no reproduced match.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1796009293.164164,
@@ -36667,7 +36685,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
  },
  {
-  "function": "func_800DBE68",
+  "function": "freeDrawListPolys",
   "text": "Score stuck at 140 (98.3%, 86 insns vs 85 target). ONLY real diff: target does `lhu $a1, %lo(D_8011ACC2)($at)` directly; ours does `lhu $t1, ...` followed by an extra `move $a1, $t1`. That extra live pseudo shifts constants: target $t3=0xFC/$t2=-2/$t1=-4 become ours $t4/$t3/$t2 (also sb, sh, two xor rows). The initial `*(u16*)(D_8011ACC2 + index)` load is being held in TWO pseudos ($t1 raw, $a1 = var_a1 via __repair_inline) instead of one.\n\nTRIED AND FAILED this session:\n- Clean hand-written single-u16-variable rewrite (no do/while scaffolding, logical && instead of bitwise &): score 2560 \u2014 MUCH worse. m2c's `do {} while(0)` wrappers and bitwise `&` in the loop condition are essential for this function's register allocation; do not remove them.\n- try_local_repairs families [shared_value_inline, ladder_trim]: only ladder_trim applied; removing each `do {} while(0)` wrapper scored 170/290/1480/170 \u2014 all worse. shared_value_inline was not applicable.\n- compile_patch removing the `(s16)` cast on `D_80117432 = (s16) var_a1;` \u2192 `D_80117432 = var_a1;`: still exactly 140, identical instruction diff (sh stays $t1).\n- Many explicit patches and local repairs were already tried by prior agents (29 + 15 trials, all >=140).\n\nKEY INSIGHT for next agent: `__repair_inline(u16 a)` is an identity value-parameter inline; GCC 2.7.2 -O1 keeps the parameter and result as separate pseudos, producing the extra `move`. A pointer-taking inline (`return *p`) would make the load itself the return value and may collapse the two pseudos into one. Next step gives the precise helper edit; the call site must change to `__repair_inline((u16 *)(D_8011ACC2 + temp_v1_2))` at the same time.\nclean single-variable rewrite, ladder_trim wrapper removal, (s16)-cast removal on the D_80117432 store, shared_value_inline/local repairs\nClean rewrite scored 2560; wrapper removals 170-1480; cast removal and all other patches stayed at 140 with the identical lhu-$t1 + move-$a1 diff. No improvement in 6/6 compiles.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1796040368.471811,
@@ -40019,7 +40037,7 @@
   "score_after": 200
  },
  {
-  "function": "func_800DBE68",
+  "function": "freeDrawListPolys",
   "text": "Reverified score 140: lhu into $t1 plus extra move to $a1, then shifted constant registers. Mask and inline identity tie; narrowing var_a1 to u16 or s16 scores 330, volatile load 290.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796410926.830503,
@@ -54929,21 +54947,12 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
  },
  {
-  "function": "pollRaceStartGate",
-  "text": "Small-model attempt at func_800546D0: 9 tries.\n  best 330 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 330 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 590 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2782 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 3695 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved C 430 -> 330: the second loop now loads the t1 halfword (0x216) inside its if-block. Left: the and operand order (and a2,a2,v0), the first loop's nop delay slot / loop tail, and an extra andi before the second loop; operand-order and nested-if variants did not change the score.",
-  "by": "manual-f8ad5b2913054369",
-  "created_at": 1795776742.967425,
-  "score_before": 430,
-  "score_after": 330,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:2e685e393da4c6f091f54bd74e335400597dd6390f540374c7fbae1501345e58"
- },
- {
-  "function": "pollRaceStartGate",
-  "text": "Score 10 (85/85 insns). Only two `and` rows differ: target `and $a2,$a2,$v0`, ours `and $a2,$v0,$a2` (at [36] and [67], both `a2 &= -(cond)` in the loops). Tried with no gain (all still 10 or worse): u16 cast on the first `if`, a separate phase variable, a1 renaming, a D_800B8650 byte-offset store, `a2 = -(c) & a2` and `a2 = a2 & -(c)` in both loops, `if (...) a2 = 0;` forms (905, worse), and `& 1` on the flag. Next step: keep the 10 source and try a temporary holding `-(cond)` (`s32 m = -(cond); a2 = a2 & m;`) or a flag computed as `(cond) ? 0xFFFFFFFF : 0` assigned before the and.",
-  "by": "claude-haiku-8",
-  "created_at": 1795919333.715161,
-  "score_before": 0,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2e685e393da4c6f091f54bd74e335400597dd6390f540374c7fbae1501345e58"
+  "function": "func_802341DC_code_8022EED0",
+  "text": "Verified saved 125: branch delay slot should hold an index mask, not move from s1; five later register rows also differ. Direct mask in OR path 235, mask at store 235, explicit clear label 460, rebuilding full index with OR 645.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796535690.697175,
+  "score_before": 125,
+  "score_after": 125,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:9d2f2e15360b46a738ee6c17b34d7b638963bbc9197b784b04e4104c4ca2b40e"
  }
 ]

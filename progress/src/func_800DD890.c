@@ -19,7 +19,7 @@ extern u8 D_80117437;
 extern char polyRows[];
 extern char polyVertRows[];
 extern char polySlotStarts[];
-extern char D_8011ACC6[];
+extern char drawListPolyCount[];
 
 void func_800DD890(s32 arg0_in_in) {
   s32 arg0_in;
@@ -49,7 +49,7 @@ for (;;)
         } else {
             func_800DBB9C((s32) arg0_in, temp_s1);
             var_a0_2 = temp_s0 << 0x10;
-            if (*(s16 *)(D_8011ACC6 + ((temp_s1 << 3))) == 0) {
+            if (*(s16 *)(drawListPolyCount + ((temp_s1 << 3))) == 0) {
                 func_800DB8C4(temp_s1);
                 return;
             }
