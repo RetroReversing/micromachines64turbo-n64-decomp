@@ -39,7 +39,7 @@ s32 updateAiRacers();
 s32 func_80237C54_code_8022EED0();
 extern s32 raceObjectCount;
 extern void *gameState;
-extern s32 D_80096B14;
+extern s32 selectMode;
 extern s8 menuConfirmFlag;
 extern u32 D_80100AC4;
 extern s8 D_80100AC8;
@@ -323,7 +323,7 @@ void func_80234884_code_8022EED0(s32 arg0)
         var_s2_2 = 0;
         func_8002C0E4(&D_803DA800);
         (*(u8 *)&menuConfirmFlag) = 0;
-        D_80096B14 = 2;
+        selectMode = 2;
         D_8024814C = *((u8 *) (((char *) gameState) + 0x6E));
         do {
           D_80248150[var_s2_2] = ((u8 *)gameState)[0x298B + var_s2_2 * 16];
@@ -346,7 +346,7 @@ void func_80234884_code_8022EED0(s32 arg0)
         if (D_80257AE8() & 0xFF)
       {
         func_80031F38(0x40);
-        D_80096B14 = 2;
+        selectMode = 2;
         (*(u8 *)&D_80125590) = 0;
         func_80058CE4();
         func_800575DC();

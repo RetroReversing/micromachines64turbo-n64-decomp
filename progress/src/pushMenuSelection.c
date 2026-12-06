@@ -2,7 +2,7 @@ s32 playSfx(s32);
 s32 startMenuAnim(void *, s32, s32, s32, s32, s32, s32);
 s32 getMenuConfirmFlag();
 s32 startMenuTransition(s32, s32);
-extern volatile unsigned int D_80096B14;
+extern volatile unsigned int selectMode;
 extern volatile s32 gameState;
 extern u8 gMenuHistory[];
 
@@ -23,7 +23,7 @@ extern u8 gMenuHistory[];
     }
     if (selection == 3)
     {
-        transitionMode = D_80096B14; if (transitionMode) { transitionArg = gameState; transitionArg = 6; transitionMode = 3; } else { transitionArg = 6; transitionMode = 3; }
+        transitionMode = selectMode; if (transitionMode) { transitionArg = gameState; transitionArg = 6; transitionMode = 3; } else { transitionArg = 6; transitionMode = 3; }
         startMenuTransition(transitionArg,transitionMode);
         transitionArg = 10;
         playSfx(transitionArg);

@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK clearMenuPickSlots(void *);                      /* extern */
 extern void *gameState;
 extern s16 localPlayerSlot;
-extern s32 D_80096B14;
+extern s32 selectMode;
 
 void func_80059B88(void) {
     clearMenuPickSlots(gameState + 0x79);
@@ -23,5 +23,5 @@ void func_80059B88(void) {
     M2C_FIELD(gameState, s8 *, 0x70) = 7;
     M2C_FIELD(gameState, s8 *, 0x6F) = 3;
     localPlayerSlot = 0;
-    D_80096B14 = 1;
+    selectMode = 1;
 }

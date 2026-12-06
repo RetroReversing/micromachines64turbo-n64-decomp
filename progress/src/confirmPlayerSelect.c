@@ -10,7 +10,7 @@ void initSelectGridPanels();
 void playSfx(s32);
 void startMenuTransition(s32, s32);
 extern void *gameState;
-extern s32 D_80096B14;
+extern s32 selectMode;
 extern u8 messageBuf[];
 extern u8 playerCarIndex[];
 extern u8 selectCursor[];
@@ -70,7 +70,7 @@ void confirmPlayerSelect(void) {
         }
         *(s32 *)D_800BBE00 = (1 << D_800BBE00[0xB]) | *(s32 *)D_800BBE00;
         { u8 *base = gameState; u32 pos = raceEntryOrder[*(u16 *)&D_800BBE00[-2]] * 0x510;
-        if (*(base + pos + 0xB3) == 0 && D_80096B14 == 2) {
+        if (*(base + pos + 0xB3) == 0 && selectMode == 2) {
             D_800BBE00[8] = D_800BBE00[9];
             D_800BBE00[9] = 1;
             D_800BBE00[0xA] = 8;

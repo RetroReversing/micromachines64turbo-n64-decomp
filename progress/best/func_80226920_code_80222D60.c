@@ -42,7 +42,7 @@ s32 updateTwoDigitEntry(u8);                              /* extern */
 M2C_UNK func_802424D8(M2C_UNK, u8);                 /* extern */
 s32 func_80242BBC();                                /* extern */
 extern void *gameState;
-extern s32 D_80096B14;
+extern s32 selectMode;
 extern M2C_UNK D_800BBB54;
 extern M2C_UNK D_800BBB8C;
 extern M2C_UNK D_800BBBC4;
@@ -257,14 +257,14 @@ block_56:
                 }
                 cloneHudTemplate(M2C_FIELD(gameState, u8 *, 0x6E));
                 D_800BBE09 = 3;
-                if (D_80096B14 == 0) {
+                if (selectMode == 0) {
                     menuTransitionIndex = 6;
                     var_a0_3 = 6;
                     goto block_75;
                 }
                 var_v0 = 0;
                 if (D_80125590 == 0) {
-                    if (D_80096B14 == 1) {
+                    if (selectMode == 1) {
                         D_80125590 = 0;
                         var_v0_5 = 4;
                     } else if (M2C_FIELD((gameState), u8 *, 0x70) == 3) {

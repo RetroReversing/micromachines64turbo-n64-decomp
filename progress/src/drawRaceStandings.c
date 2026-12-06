@@ -12,7 +12,7 @@ s32 drawRaceStandingsEntry(s32, s16, s32, f32, f32, f32, s32);
 s32 func_80227A24_code_80222D60(s32, s16, s32, f32, f32, f32, s32, s32);
 s32 sprintf();
 extern void *gameState;
-extern s32 D_80096B14;
+extern s32 selectMode;
 extern void *gfxCursor;
 extern s8 D_800BBC04;
 extern s8 D_800BBC43;
@@ -146,7 +146,7 @@ s32 drawRaceStandings(void) {
                 break;
     }
     }
-    if ((D_80096B14 == 2) || (*((u8 *)gameState + 0x70) == 7))
+    if ((selectMode == 2) || (*((u8 *)gameState + 0x70) == 7))
     {
         sprintf(&D_800BBD2C, getHudString(0xC2), *((u8 *)gameState + 0x86) + 1, (u16) *((u8 *)gameState + 0x6E));
         drawHudText(&D_800BBD2C, (s8 *)&D_800BBD2C - 0x148, 0);
