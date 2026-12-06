@@ -1,7 +1,7 @@
 s32 atan2Angle12(f32, f32);
 s32 fixedSin12(s32);
 s32 fixedCos12(s32);
-void func_80067474(void *, void *);
+void updateCameraLodLevel(void *, void *);
 f32 cosRadians(f32);
 f32 sinRadians(f32);
 s32 osVirtualToPhysical(s32 *);
@@ -86,7 +86,7 @@ void setupSceneCamera(const void *sceneObj)
     cameraEyePos[1] = eyeCoord;
   }
   cameraEyePos[2] = (f32) (focusOffset[2] - (*(const s32 *) ((const char *) sceneObj + 0x10)));
-  func_80067474(cameraEyePos, focusOffset);
+  updateCameraLodLevel(cameraEyePos, focusOffset);
   if ((f32) (*(const s32 *) ((const char *) sceneObj + 0x20)) <= cameraEyePos[2])
   {
     f64 upScale;

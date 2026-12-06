@@ -11,7 +11,7 @@ typedef struct
   short unk16;
 } Record_D_80248130;
 extern Record_D_80248130 D_80248130;
-s32 func_80029B4C();
+s32 normalizeVec3();
 s32 initRacerSlotEntries();
 s32 setRacerSlotData();
 s32 func_8022EED0_code_8022EED0();
@@ -112,7 +112,7 @@ inline static int inline_fn(s16 arg0)
   sp20[0] = D_8022E290;
   sp20[1] = D_8022E294;
   sp20[2] = D_8022E298;
-  func_80029B4C(sp20, sp10);
+  normalizeVec3(sp20, sp10);
   D_80248130.unk0 = sp10[0];
   D_80248130.unk4 = sp10[1];
   D_80248130.unk8 = sp10[2];

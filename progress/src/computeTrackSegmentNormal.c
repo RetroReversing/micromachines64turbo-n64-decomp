@@ -21,7 +21,7 @@ typedef struct {
 } Record_D_8022E2A0;
 extern Record_D_8022E2A0 D_8022E2A0;
 
-void func_80029B4C();
+void normalizeVec3();
 void func_80029BE8();
 extern f32 D_8022E2AC;
 extern f32 D_8022E2B0;
@@ -116,7 +116,7 @@ if (0) goto __repair_rows;
     repair_stack_record.sp10[0] /= D_8022E2B4;
     repair_stack_record.sp10[1] /= D_8022E2B4;
     repair_stack_record.sp10[2] /= D_8022E2B4;
-    func_80029B4C(repair_stack_record.sp10, repair_stack_record.sp20);
+    normalizeVec3(repair_stack_record.sp10, repair_stack_record.sp20);
     do {
         f64 normalX;
         normalOffset = ((segmentIndex & 0xFFFF) * 3) + ((rowIndex & 0xFFFF) * 0xAB);

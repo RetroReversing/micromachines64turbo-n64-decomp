@@ -25,7 +25,7 @@ extern s8 D_80248162[];
 extern u8 D_8024A220[];
 extern u8 D_8024A221[];
 extern u8 D_8024A222[];
-void func_80029B4C(f32 *, u8 *);
+void normalizeVec3(f32 *, u8 *);
 f32 vec3Dot(u8 *, f32 *);
 
 void func_80230C30_code_8022EED0(void) {
@@ -66,7 +66,7 @@ void func_80230C30_code_8022EED0(void) {
             sp10[0] = trackNormalBytes[idx_1];
             sp10[1] = D_80248161[idx_1];
             sp10[2] = D_80248162[idx_1];
-            func_80029B4C(sp10, out);
+            normalizeVec3(sp10, out);
             t = vec3Dot(out, sp20);
             if (t < zero) {
                 t = zero;

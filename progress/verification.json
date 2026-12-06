@@ -3563,7 +3563,7 @@
    "unit": "room_verified_1236950581297",
    "mode": "rom"
   },
-  "func_80029B4C": {
+  "normalizeVec3": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -40783,6 +40783,76 @@
    "relocations_sha256": "3ba3c7207a023193917ae679d9b94f4bfe096a32135239c6a69a46fdb0d55e48",
    "vram": 2147906168,
    "unit": "code_80062B8C_text_4E2B0_042678",
+   "mode": "rom"
+  },
+  "updateCameraLodLevel": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "9672fa010a06adf01074c9720ee46031f5d9e101"
+   },
+   "symbols_sha256": "0025d86fd6e8e63ee3d7c2034fa7b7fbcf4f17378c481dd2472cb8fab7251da5",
+   "recorded_at": 1796541201.0954518,
+   "attempt_id": 1236950654302,
+   "source_sha256": "f5de5681ff6e244800387f1f7d998f62b136712b7663cc80d10ca153dabbcf9e",
+   "header_sha256": "423031d3de04171fcf7dc92bb0de245a53ea6323a629f1bea79c29591fc8530d",
+   "context_version": 1190,
+   "compiler": {
+    "toolchain": "sn-n64-272-0001",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O1",
+     "-mgas",
+     "-meb",
+     "-mhard-float"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-272-0001",
+    "registry_sha256": "d114c75d556c2640c501077678a2f7968eae05bfb6f60074bd764112c3808ea2",
+    "install_sha256": "60745b28c3e547b54e1c7ce9dc16282f13a56fbd1d2c77c8a110ca1625e6a5a9",
+    "executables": {
+     "cc1n64.exe": "f19bab2b617b50ab949e437284f3e2a6b19fe69e6f2e9d54b2994e801bbb5179"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-272-0001",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O1",
+      "-mgas",
+      "-meb",
+      "-mhard-float"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "9672fa010a06adf01074c9720ee46031f5d9e101",
+     "game_code": "NV3E",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "fa40ffae2e724e6ce8d22706624dee1f28e99880f0398aedf57b50ebe1d4711f",
+    "context_sha256": "423031d3de04171fcf7dc92bb0de245a53ea6323a629f1bea79c29591fc8530d"
+   },
+   "target_sha256": "4b0c457b95f54791e5b645bc0b0b31f00820d1cf264779365cefe1b3669746cc",
+   "relocations_sha256": "49998c79b445c6b67cd65b5ef0bc0926d976e57ba87ba7b0bc0b3d3aa2f85810",
+   "vram": 2147906676,
+   "unit": "code_80062B8C_text_4E2B0_042874",
    "mode": "rom"
   },
   "updatePadInput": {
@@ -97561,6 +97631,7 @@
   "a738d8c36dc9841e2b4dfe20cc135bc8f27e9ed4ce44581d7052b1af31cf200b": "extern s32 func_800750F0(u64, u64);\nextern s64 doubleToFixed64(f64);\nextern f64 func_80075320(u64);\nextern u64 osGetTime(void);\nextern f64 D_80027180;\nextern s32 gTimeBaseHi;\nextern s32 gTimeBaseLo;\nextern u8 gTimeBaseCaptured;\n\ntypedef union { u64 q; struct { u32 hi, lo; } w; } U64;\ntypedef union { s64 q; struct { s32 hi, lo; } w; } SplitTime;\n\n/* Captures the console's current time once, converting it to seconds and storing it as a 64-bit fixed-point time base in gTimeBaseHi/gTimeBaseLo. */ void captureTimeBase(void) {\n    U64 now;\n    SplitTime fixedTime;\n    f64 seconds, scaled;\n    if (gTimeBaseCaptured == 0) {\n        now.q = osGetTime();\n        if (func_800750F0(now.q, 0) > 0) {\n            seconds = func_80075320(now.q);\n        } else {\n            seconds = 2.0 * func_80075320((now.q & 1) | (now.q >> 1));\n        }\n        scaled = seconds * D_80027180;\n        fixedTime.q = doubleToFixed64(scaled);\n        gTimeBaseHi = fixedTime.w.hi;\n        gTimeBaseLo = fixedTime.w.lo;\n        gTimeBaseCaptured = 1;\n    }\n}\n",
   "eb61dd89fb577551936465cc9f749cf4f415e898a756e4c1ccd59785276c97af": "extern f64 D_80027188;\nextern u64 gAccumulatedTime[1];\nextern u64 gTimeBase;\nextern s8 gTimeFlag;\nextern u64 osGetTime(void);\nextern s32 func_800750F0(u64, u64);\nextern f64 func_80075320(u64);\nextern s64 doubleToFixed64(f64);\n\n/* Adds the time elapsed since gTimeBase to the accumulated 64-bit timer, then clears gTimeFlag. */\nvoid accumulateElapsedTime(void) {\n    u64 nowTicks;\n    u32 scratch;\n    u64 *accumTime;\n    u64 *accumTimeAlias;\n    f64 accumSecs, elapsedSecs, scaledNow, newAccum;\n\n    nowTicks = osGetTime();\n    accumTime = gAccumulatedTime;\n    accumTimeAlias = &gAccumulatedTime[0];\n\n    if (func_800750F0(accumTime[0], 0) > 0) {\n        accumSecs = func_80075320(accumTime[0]);\n    } else {\n        accumSecs = func_80075320((accumTimeAlias[0] & 1) | (accumTimeAlias[0] >> 1));\n        scratch = (u32)(accumSecs * (1.0 / 4294967296.0));\n        accumSecs += accumSecs;\n    }\n\n    if (func_800750F0(nowTicks, 0) > 0) {\n        elapsedSecs = func_80075320(nowTicks);\n    } else {\n        elapsedSecs = func_80075320((nowTicks & 1) | (nowTicks >> 1));\n        scratch = (u32)(elapsedSecs * (1.0 / 4294967296.0));\n        elapsedSecs += elapsedSecs;\n    }\n\n    scaledNow = elapsedSecs * D_80027188;\n\n    if (func_800750F0(gTimeBase, 0) > 0) {\n        elapsedSecs = scaledNow - func_80075320(gTimeBase);\n    } else {\n        elapsedSecs = func_80075320((gTimeBase & 1) | (gTimeBase >> 1));\n        elapsedSecs = scaledNow - (elapsedSecs + elapsedSecs);\n    }\n\n    newAccum = accumSecs + elapsedSecs;\n    scratch = (u32)(accumSecs * (1.0 / 18446744073709551616.0));\n    accumTime[0] = (u64)doubleToFixed64(newAccum);\n\n    scratch = 0;\n    gTimeFlag = scratch;\n}\n",
   "88195569f23db1651991270f10a1829532a4a233980d676e409d14f8e7af08c5": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern int renderState;\ns32 func_800608D0();\ns32 osVirtualToPhysical();\nextern char D_20713E0[];\nextern char D_80097450[];\nextern char D_80097451[];\nextern char D_80097452[];\nextern char gfxCursor[];\n\n/* Writes the RDP commands that draw an object's icon: sets the primitive colour from the object's colour index, selects the icon texture, and draws a 64x64 quad. */\nvoid drawObjectIcon(void *object, s32 iconIndex) {\n    s32 dlStart;\n    s32 physStart;\n    s32 physEnd;\n    void *texAddr;\n    void *cmd0;\n    void *cmd1;\n    void *cmd2;\n    void *cmd3;\n    void *cmd4;\n    void *cmd5;\n    void *cmd6;\n    void *cmd7;\n    void *cmd8;\n\n    cmd0 = (*(s32 **)((s8 *)gfxCursor + 0));\n    (*(s32 **)((s8 *)gfxCursor + 0)) = (void *) (cmd0 + 8);\n    (*(s32 *)((s8 *)cmd0 + 0)) = 0xFA000000;\n    (*(s32 *)((s8 *)cmd0 + 4)) = (s32) ((*(D_80097450 + ((*(u8 *)((s8 *)object + 0x19)) * 3)) << 0x18) | (*(D_80097451 + ((*(u8 *)((s8 *)object + 0x19)) * 3)) << 0x10) | (*(D_80097452 + ((*(u8 *)((s8 *)object + 0x19)) * 3)) << 8) | 0xFF);\n    cmd1 = (*(s32 **)((s8 *)gfxCursor + 0));\n    (*(s32 **)((s8 *)gfxCursor + 0)) = (void *) (cmd1 + 8);\n    (*(s32 *)((s8 *)cmd1 + 0)) = 0xFD100000;\n    texAddr = ((s32) (iconIndex << 0x18) >> 0x13) + D_20713E0;\n    (*(s32 **)((s8 *)cmd1 + 4)) = texAddr;\n    cmd2 = (*(s32 **)((s8 *)gfxCursor + 0));\n    (*(s32 **)((s8 *)gfxCursor + 0)) = (void *) (cmd2 + 8);\n    (*(s32 *)((s8 *)cmd2 + 0)) = 0xE8000000;\n    (*(s32 *)((s8 *)cmd2 + 4)) = 0;\n    cmd3 = (*(s32 **)((s8 *)gfxCursor + 0));\n    (*(s32 **)((s8 *)gfxCursor + 0)) = (void *) (cmd3 + 8);\n    (*(s32 *)((s8 *)cmd3 + 0)) = 0xF5000100;\n    (*(s32 *)((s8 *)cmd3 + 4)) = 0x07000000;\n    cmd4 = (*(s32 **)((s8 *)gfxCursor + 0));\n    (*(s32 **)((s8 *)gfxCursor + 0)) = (void *) (cmd4 + 8);\n    (*(s32 *)((s8 *)cmd4 + 0)) = 0xE6000000;\n    (*(s32 *)((s8 *)cmd4 + 4)) = 0;\n    cmd5 = (*(s32 **)((s8 *)gfxCursor + 0));\n    (*(s32 **)((s8 *)gfxCursor + 0)) = (void *) (cmd5 + 8);\n    (*(s32 *)((s8 *)cmd5 + 0)) = 0xF0000000;\n    (*(s32 *)((s8 *)cmd5 + 4)) = 0x0703C000;\n    cmd6 = (*(s32 **)((s8 *)gfxCursor + 0));\n    (*(s32 **)((s8 *)gfxCursor + 0)) = (void *) (cmd6 + 8);\n    (*(s32 *)((s8 *)cmd6 + 0)) = 0xE7000000;\n    (*(s32 *)((s8 *)cmd6 + 4)) = 0;\n    dlStart = (*(s32 *)((s8 *)renderState + 0x1130C));\n    (*(s32 *)((s8 *)renderState + 0x1130C)) = (s32) (dlStart + 0x40);\n    physStart = osVirtualToPhysical(dlStart, texAddr, cmd0);\n    physEnd = (physStart - osVirtualToPhysical(*(s32 *)((s8 *)gfxCursor + 0x1C))) + 0x01000000;\n    func_800608D0(dlStart, object, 0x64, 0x8000, 0x40, 0x40);\n    cmd7 = (*(s32 **)((s8 *)gfxCursor + 0));\n    (*(s32 **)((s8 *)gfxCursor + 0)) = (void *) (cmd7 + 8);\n    (*(s32 *)((s8 *)cmd7 + 0)) = 0x0400103F;\n    (*(s32 *)((s8 *)cmd7 + 4)) = physEnd;\n    cmd8 = (*(s32 **)((s8 *)gfxCursor + 0));\n    (*(s32 **)((s8 *)gfxCursor + 0)) = (void *) (cmd8 + 8);\n    (*(s32 *)((s8 *)cmd8 + 0)) = 0xB1000206;\n    (*(s32 *)((s8 *)cmd8 + 4)) = 0x60204;\n}\n",
+  "f5de5681ff6e244800387f1f7d998f62b136712b7663cc80d10ca153dabbcf9e": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK normalizeVec3(M2C_UNK *, M2C_UNK *);        /* extern */\nextern f32 D_800271A0;\nextern f32 D_800271A4;\nextern s8 cameraLodLevel;\nextern M2C_UNK gCameraDirection;\nextern f32 D_800BD3D8;\n\n// Computes the normalized direction from one position to another and sets the camera LOD level from its vertical component.\nvoid updateCameraLodLevel(void *fromPos, void *toPos) {\n    f32 var_fv0;\n    f32 temp;\n\n    M2C_FIELD(&gCameraDirection, f32 *, 0) = (f32) ((f32) M2C_FIELD(toPos, s32 *, 0) - M2C_FIELD(fromPos, f32 *, 0));\n    M2C_FIELD(&gCameraDirection, f32 *, 4) = (f32) ((f32) M2C_FIELD(toPos, s32 *, 4) - M2C_FIELD(fromPos, f32 *, 4));\n    M2C_FIELD(&gCameraDirection, f32 *, 8) = (f32) ((f32) M2C_FIELD(toPos, s32 *, 8) - M2C_FIELD(fromPos, f32 *, 8));\n    normalizeVec3(&gCameraDirection, &gCameraDirection);\n    if (M2C_FIELD(&gCameraDirection, f32 *, 8) > 0.0f) {\n      f32 var_fv0_1;\n        var_fv0_1 = D_800271A0 * M2C_FIELD(&gCameraDirection, f32 *, 8);\n      cameraLodLevel = 5 - (s32) var_fv0_1;\n    } else {\n      f32 var_fv0_2;\n        temp = -D_800BD3D8 * D_800271A4;\n        var_fv0_2 = temp;\n      cameraLodLevel = 5 - (s32) var_fv0_2;\n    }\n}",
   "2a8322079bceab897729594ab70a37198b0c17dcf2b053ce530437988b3b371b": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nu8 getActivePadMask(void);                                /* extern */\nvoid *getPadInput();                              /* extern */\nextern void *gameState;\nextern s32 gPadButtons;\nextern u8 gActivePadCount;\nextern s32 gMappedPadButtons;\nextern s32 gRawPadButtons;\n\n/* Reads all four controllers into the raw and mapped button tables, sets the pad-0 button word, and counts active pads. */ void updatePadInput(s32 useMapping) {\n    int mappingEnabled;\n    s32 slotIndex;\n    s32 slotIndexNext;\n    s32 activePadMask;\n    s32 secondaryMap;\n    s32 padIndex;\n    s32 primaryMap;\n    u8 playerSlot;\n    void *padInput;\n    void *playerState;\n    void *gameStateBase;\n\n    activePadMask = getActivePadMask();\n    gActivePadCount = 0;\n    padInput = getPadInput();\n    padIndex = 0;\n    gameStateBase = gameState;\n    do {\n        playerState = gameStateBase + padIndex;\n        playerSlot = (*(u8 *)((s8 *)playerState + 0x79));\n        if (playerSlot < 8U) {\n             mappingEnabled = useMapping & 0xFF; \n            if (mappingEnabled) {\n                do { do { do { slotIndex = (s32) (playerSlot << 0x18) >> 0x17; } while (0); } while (0); } while (0);\n                slotIndexNext = slotIndex + 1;\n                primaryMap = 0;\n                secondaryMap = 0;\n                if ((*(u16 *)((s8 *)padInput + 2)) & 0x1000) {\n                    primaryMap = 0x1000;\n                    secondaryMap = 0x1000;\n                }\n                if ((*(u16 *)((s8 *)padInput + 2)) & 0x800) {\n                    primaryMap |= 0x200;\n                }\n                if ((*(u16 *)((s8 *)padInput + 2)) & 0x400) {\n                    primaryMap |= 0x100;\n                }\n                if ((*(u16 *)((s8 *)padInput + 2)) & 0x200) {\n                    primaryMap |= 0x4000;\n                } else {\n                    primaryMap |= 0x8000;\n                }\n                if ((*(u16 *)((s8 *)padInput + 2)) & 0x20) {\n                    primaryMap |= 0x2026;\n                }\n                if ((*(u16 *)((s8 *)padInput + 2)) & 0x100) {\n                    primaryMap |= 0x10;\n                }\n                if ((*(u16 *)((s8 *)padInput + 2)) & 4) {\n                    secondaryMap |= 0x200;\n                }\n                if ((*(u16 *)((s8 *)padInput + 2)) & 8) {\n                    secondaryMap |= 0x100;\n                }\n                if ((*(u16 *)((s8 *)padInput + 2)) & 1) {\n                    secondaryMap |= 0x4000;\n                } else {\n                    secondaryMap |= 0x8000;\n                }\n                if ((*(u16 *)((s8 *)padInput + 2)) & 0x10) {\n                    secondaryMap |= 0x2026;\n                }\n                if ((*(u16 *)((s8 *)padInput + 2)) & 2) {\n                    secondaryMap |= 0x10;\n                }\n                (&gMappedPadButtons)[slotIndex] = primaryMap;\n                (&gMappedPadButtons)[slotIndexNext] = secondaryMap;\n            } else {\n                (&gMappedPadButtons)[(*(s8 *)((s8 *)(gameStateBase + padIndex) + 0x79))] = (s32) (*(u16 *)((s8 *)padInput + 2));\n            }\n        }\n        (&gRawPadButtons)[padIndex] = (s32) (*(u16 *)((s8 *)padInput + 2));\n        padInput += 0x18;\n        if (activePadMask & (1 << padIndex) & 0xFF) {\n            gActivePadCount += 1;\n        }\n        padIndex += 1;\n    } while (padIndex < 4);\n    gPadButtons = gRawPadButtons;\n}\n",
   "84c84a4ab1777b0ffe81b4d713d1f748ba92101ae6f1e0caf0673c4eee2b87da": "extern u32 D_800BD9C0[];\n\ns32 func_80068578(u16 arg0)\n{\n    s32 i;\n    u32 *table;\n    s32 mask;\n\n    i = 0;\n    table = D_800BD9C0;\n    mask = arg0;\n    do {\n        if ((mask & table[i]) != 0) {\n            return i;\n        }\n        i++;\n    } while (i < 8);\n    return -1;\n}\n",
   "951ad7325e5712ebb0d6fe97a46fd3a88cb1b391a69bbebb2573a39792425f8d": "s32 *func_8002C52C(void);\nextern s32 D_80096A0C;\nextern s8 D_800BD998;\n\ns32 func_8006862C(void) {\n    s32 count;\n    s32 zeros;\n    s32 i;\n    u8 *entries;\n    s8 *states;\n\n    count = 0;\n    zeros = 0;\n    entries = (u8 *) func_8002C52C();\n    i = 0;\n    states = (s8 *) D_80096A0C;\n    do {\n        s8 *state = states + i;\n        if (state[0x79] >= 0) {\n            u8 *entry = entries + i * 4;\n            zeros += entry[3] == 0;\n            count += 1;\n        }\n        i += 1;\n    } while (i < 4);\n    if (count == 0) {\n        return D_800BD998;\n    }\n    return zeros;\n}\n",

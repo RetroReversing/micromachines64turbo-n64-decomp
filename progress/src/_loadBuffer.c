@@ -27,7 +27,7 @@
 /* identical to _loadBuffer in RAINBOW SIX (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80075C80 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _loadBuffer in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80029B4C in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to normalizeVec3 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80072DB0 in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80019A00 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _loadBuffer in V-RALLY (local match library) (matched), with its names changed by decompdecomp */

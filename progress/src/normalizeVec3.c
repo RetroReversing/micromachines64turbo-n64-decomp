@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void func_80029AA0(f32, void *, void *); /* matched callee */
 f32 func_80029AEC();                                /* extern */
 
-void func_80029B4C(void *arg0, void *arg1) {
+void normalizeVec3(void *arg0, void *arg1) {
     f32 temp_fv0;
 
     temp_fv0 = func_80029AEC();
