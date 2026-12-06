@@ -4,7 +4,7 @@ s32 isMenuAnimRunning(u8);
 s32 startMenuAnim(u8 *, s32, s32, s32, s32, s32, s32);
 s32 copyString(void *, u8 *);
 s32 updatePadInput(s32);
-s32 func_8023A524_code_8022EED0(s32);
+s32 handleNameEntryInput(s32);
 void drawHudEntryList(s32);
 typedef struct { u8 b0; u8 b1; u8 b2; u8 b3; } BC;
 extern void *gameState;
@@ -90,7 +90,7 @@ inline static u16 inline_fn(s32 arg0, s32 arg1)
     enteredValue = tensPlace + D_800BC428.b1;
     if (pressedBits & 0x9000)
     {
-      if (func_8023A524_code_8022EED0(enteredValue) & 0xFF)
+      if (handleNameEntryInput(enteredValue) & 0xFF)
       {
         if (*((u8 *)&D_800BC428 - 1) != 0)
         {

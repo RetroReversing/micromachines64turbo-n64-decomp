@@ -5949,7 +5949,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
  },
  {
-  "function": "func_8023A524_code_8022EED0",
+  "function": "handleNameEntryInput",
   "text": "Best: revision 807ae664214dd6f2d96b, score 945, 57 insns (target 57). Same instruction multiset; 25 reordered, 3 register, 1 operand, 1 branch-target diffs.\nTarget layout: dispatch beq a1,v0,.L568@0x44, bne a1,v0,.L598@0x74; 0x27 body fall-through (addiu v0,0x8 in bne delay slot); .L568 0x26 body@0x44; .L598 default@0x74; shared store .L5DC; shared call .L5EC; epilogue .L5F8.\nSaved_best puts 0x26 body at 0x90 AFTER default because source is `if (arg0 != 0x26) {...}` then the 0x26 block. Need 0x27 body -> 0x26 body -> default order while keeping beq polarity (saved_best already has correct beq).\nOther diffs: target `nop` vs ours `addiu a0,0x27` before jal func_8023A400 (ours constant-folds); target uses $at for D_80247AE4/D_800BC418 base, ours $v1.\nRejected (do not repeat): clean if/else-if/else 2120 (bne, 0x26 inline); switch 2670 (two beqs, 59 insns); u8 n variant 2960.\nsaved_best goto structure rechecked 945; clean if/else-if/else 2120; switch 2670; 20c946ff 2960\nNo source beat 945; switch and clean-if regressed",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795903463.540305,
@@ -9783,7 +9783,7 @@
   "score_after": 4000
  },
  {
-  "function": "func_8023A524_code_8022EED0",
+  "function": "handleNameEntryInput",
   "text": "Target layout: prologue, `move a1,a0`, `beq a1,0x26 -> L568` (0x26 body placed at end of function), `bne a1,0x27 -> L598`; 0x27 path calls func_8023A400(a0), `bnez v0` returns 0, else call func_80031B14(6) return 1. L598 (else): if D_800BC427.value==8 call (7) return 0; else store D_80247AE4[a1] into D_800BC418[idx], zero terminator, call (6), return 0. L568 (0x26): if value==0 call(7) return 0; else decrement, zero D_800BC418[value], fall into call(6) return 0. Both halves end at L5EC: call func_80031B14, return 0. Tried: m2c-style nested draft (saved best 930, uses goto blocks, from another agent); held candidate (2735, 0x26 body inline as fallthrough, wrong branch layout); else-if chain (3795, worse). Main gap: the 0x26 body is emitted out-of-line at the end, and arg0 is copied into a1 early. Next step: try source with the 0x26 case as a trailing block (e.g. if (arg0 != 0x26) { 0x27 and else logic } then 0x26 logic after) or start from saved_best 807ae664214dd6f2d96b and fix the goto structure.",
   "by": "claude-haiku-4",
   "created_at": 1795918111.978868,
@@ -10752,7 +10752,7 @@
   "score_after": 150
  },
  {
-  "function": "func_8023A524_code_8022EED0",
+  "function": "handleNameEntryInput",
   "text": "Matched revision afd495f70b7f444dd7b0. Use explicit gotos to lay out blocks as 0x27 path, then case 0x26, then default. Keep `func_8023A400_code_8022EED0()` as a no-argument K&R call: passing arg0 scored 200 because GCC added `addiu $a0,$zero,0x27` in the jal delay slot instead of the target nop.",
   "by": "opencode-hungerg-free-4",
   "created_at": 1795919387.825423,
