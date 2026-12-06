@@ -29,7 +29,7 @@ s32 func_80225034_code_80222D60(void *, u8, s32); /* extern */
 extern s32 D_800CE3A0;
 extern void *raceHudBase;
 
-s32 updateRaceMenuChoice(s32 arg0) {
+/* Draws the race menu cursor and option rows for this frame, then returns 1 when a pad press selected a menu choice (routing it through the award or menu-action handlers). */ s32 updateRaceMenuChoice(s32 arg0) {
     s32 temp_s1;
     s16 temp_s0;
     u8 temp_v0;
