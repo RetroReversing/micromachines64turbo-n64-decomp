@@ -16245,7 +16245,7 @@
    "unit": "code_80037B80",
    "mode": "rom"
   },
-  "func_80038B10": {
+  "releaseRacerSounds": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -16255,12 +16255,12 @@
     "platform": "n64",
     "rom_sha1": "9672fa010a06adf01074c9720ee46031f5d9e101"
    },
-   "symbols_sha256": "620fc2c778225c88c9cc1803f5dcb4784da858c53439e8dd7d9e94191d77d113",
-   "recorded_at": 1796478176.411942,
-   "attempt_id": 1236950627717,
-   "source_sha256": "94f4e9e7866087728798d114e9d2c4e956c74b159e0acd403e9e60c4cbcf465e",
-   "header_sha256": "79a72b853d8838a137aee7b3d5d12d86bcc9242b6cd200528ebfd7925a1dfdfa",
-   "context_version": 270,
+   "symbols_sha256": "22eea3ce687707f00a91350ab92b6c71b93b49f63e51cba15ec7149b94774933",
+   "recorded_at": 1796549677.61075,
+   "attempt_id": 1236950659320,
+   "source_sha256": "34b2c6d3d6623466905c07e8fbff9f570a9b2925fb41f23a08257f647a906e71",
+   "header_sha256": "504187d70e36a4da210d37cbf0a144e4c4647a3e4f18ef56defab1fa84341e64",
+   "context_version": 1277,
    "compiler": {
     "toolchain": "gcc-2.7.2-kmc",
     "flags": [
@@ -16298,7 +16298,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -16307,25 +16307,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O1",
-     "-g",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "fa40ffae2e724e6ce8d22706624dee1f28e99880f0398aedf57b50ebe1d4711f",
-    "context_sha256": "79a72b853d8838a137aee7b3d5d12d86bcc9242b6cd200528ebfd7925a1dfdfa"
+    "context_sha256": "504187d70e36a4da210d37cbf0a144e4c4647a3e4f18ef56defab1fa84341e64"
    },
    "target_sha256": "f40414c9580f2cdf33ac38f44f3d9680a6f0a5c864f506958cdcff3aa6f8d250",
    "relocations_sha256": "93dd7152fa7db990d9837f325667c94f37df5e330e015e67006b2d9ab2434aaa",
@@ -115621,7 +115605,7 @@
   "529160bba31fb251bf5a6a3dfcc142610cd0ea79fbc1de5bbd205fb6083b14c5": "typedef s32 M2C_UNK;\nextern M2C_UNK updateRacerLabel(s32, s32);\nextern s32 raceObjectCount;\nextern s32 activeRacerCount;\ntypedef struct { u8 f0; u8 pad[15]; } Slot_80208240;\nextern Slot_80208240 racerLabelSlots[];\n\n/* Counts the active racer label slots into activeRacerCount, then updates the label for every race object. */ void updateRacerLabels(s32 flags) {\n    s32 index;\n\n    activeRacerCount = 0;\n    for (index = 0; index < raceObjectCount; index++) {\n        if (racerLabelSlots[((index * 4 + index) * 8 - index)].f0 != 0) {\n            activeRacerCount += 1;\n        }\n    }\n    for (index = 0; index < raceObjectCount; index++) {\n        updateRacerLabel(index, flags);\n    }\n}\n",
   "98786b0dbac45451058520eedc44230c47ee7cc0adf4a9d314ee63ff57ebe58f": "void updateAudioObjectSlots(void *, s32, s32);\nvoid func_80038B10(void *);\nvoid loadTransformMatrix(void *);\nvoid setTransformOrigin(void *);\nvoid transformPointByMatrix(void *, void *);\ns32 func_8004AEA4(u16 *, u16 *);\nextern char viewCamera[];\nextern s32 D_80132834;\nextern char raceObjects[];\n#define F(e,t,o) (*(t)((s8 *)(e) + (o)))\ntypedef struct { char origin[0x14]; char transformOut[0xC]; u16 transformPoint[3]; u16 gap; u16 racerPoint[3]; u16 gap2; u16 labelX; u16 labelY; } LabelState;\n\n/* Places a racer's on-screen label from its projected position; hides the label\n * when the racer is too close, too far or outside the 320x240 screen. */\nvoid updateRacerLabel(s32 racerIndex, void *transform) {\n    LabelState s; s32 boundX=0x32, boundY=0x32, limitX, limitY, dist; void *racer; s32 pad;\n    racer = (racerIndex * 0x270) + raceObjects;\n    s.transformPoint[0]=F(transform,u16*,0x16); s.transformPoint[1]=F(transform,u16*,0x1A); s.transformPoint[2]=F(transform,u16*,0x1E);\n    setTransformOrigin(viewCamera); loadTransformMatrix(transform); transformPointByMatrix(s.transformPoint,s.transformOut); setTransformOrigin(s.origin);\n    s.racerPoint[0]=F(racer,u16*,0xD6); s.racerPoint[1]=F(racer,u16*,0xDA);\n    s.racerPoint[2]=F(racer,u16*,0xDE) - F(racer,s32*,0x28)/256;\n    dist = func_8004AEA4(s.racerPoint, s.transformPoint);\n    if (dist == 0) dist = 1;\n    limitX = (boundX * 64) / dist;\n    limitY = (boundY * 64) / dist;\n    if ((dist < 0x40) || ((D_80132834 / 4) < dist) || ((s16)s.transformPoint[0] < -limitX) || ((limitX + 0x140) < (s16)s.transformPoint[0]) || ((s16)s.transformPoint[1] < -limitY) || ((limitY + 0xF0) < (s16)s.transformPoint[1]) || (F(racer,u8*,0x98) == 0)) {\n        func_80038B10(racer); F(racer,s8*,0x9B)=0; s.labelX=0x3E8; return;\n    }\n    updateAudioObjectSlots(racer, dist, (s32)s.racerPoint);\n    F(racer,s8*,0x9B)=1; s.labelX=s.transformPoint[0]-5; s.labelY=s.transformPoint[1]-0x2D;\n}",
   "02a617868b3b7b3151d657e684ae421e00a4d40e0830621c3d99b36a42b25c05": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_80044A68();\ns32 releaseSlot();\ns16 func_80044D48();\ns32 func_80046020();\ns32 func_8004B0A0();\ns32 func_8006EA90();\ns32 func_8006F098();\nextern u8 altSoundMode;\nextern s32 raceObjectCount;\nextern char secondarySlotIds[];\nextern s32 D_80094190;\nextern char D_800941A8[];\nextern s32 D_800B28AC;\nextern char D_80202898[];\nextern char D_802028D3[];\nextern char D_802028DC[];\n\n/* Keeps an audio object's primary and secondary sound slots in sync with the race state and refreshes its slot entry. */ void updateAudioObjectSlots(void *audioObj, s32 distanceThreshold, s32 param) {\n    s32 activeSlotScaled;\n    s16 currentSlot;\n    s16 oldSlot;\n    s16 primarySlot;\n    s32 activeSlot;\n    s32 slotOffset;\n    s32 var_s0;\n    u8 primaryState;\n    void *slotEntry;\n    s32 slotScaled;\n\n    if (raceObjectCount >= 2) {\n        if ((D_800B28AC == 1) || ((altSoundMode != 0) && (M2C_FIELD(audioObj, s16 *, 0x216) == 0))) {\n            if (M2C_FIELD(audioObj, s16 *, 0x92) == -1) {\n                M2C_FIELD(audioObj, s16 *, 0x92) = func_80044D48(*(u16 *)(secondarySlotIds + (M2C_FIELD(audioObj, s16 *, 0x11E) * 2)), D_800941A8, D_800941A8, M2C_FIELD(audioObj, u16 *, 0x136), 0, 1);\n            }\n        } else {\n            currentSlot = M2C_FIELD(audioObj, s16 *, 0x92);\n            if (currentSlot != -1) {\n                releaseSlot(currentSlot);\n                M2C_FIELD(audioObj, s16 *, 0x92) = -1;\n            }\n        }\n    }\n    if (M2C_FIELD(audioObj, u8 *, 0x24C) == 0) {\n        primarySlot = M2C_FIELD(audioObj, s16 *, 0x92);\n        if (primarySlot >= 0) {\n            primaryState = *(D_802028D3 + (primarySlot * 0x54));\n        } else {\n            primaryState = 0;\n        }\n        if (((((s32) (D_80094190 * 0x82) / 4096) < distanceThreshold) && (D_800B28AC >= 2)) || (primaryState == 0)) {\n          \n            func_80044A68(M2C_FIELD(audioObj, s16 *, 0x94), 1);\n            func_80044A68(M2C_FIELD(audioObj, s16 *, 0x92), 0);\n            activeSlot = M2C_FIELD(audioObj, s16 *, 0x94);\n            activeSlotScaled = activeSlot * 4;\n          slotScaled = (activeSlotScaled + activeSlot) * 4;\n        } else {\n          \n            func_80044A68(M2C_FIELD(audioObj, s16 *, 0x94), 0);\n            func_80044A68(M2C_FIELD(audioObj, s16 *, 0x92), 1);\n            activeSlot = M2C_FIELD(audioObj, s16 *, 0x92);\n            activeSlotScaled = activeSlot * 4;\n          slotScaled = (activeSlotScaled + activeSlot) * 4;\n        }\n        \n        slotOffset = (slotScaled + activeSlot) * 4;\n        *(s32 *)(D_802028DC + slotOffset) = M2C_FIELD(audioObj, s32 *, 0x138);\n        func_80046020(activeSlot, param, audioObj + 0xCA);\n        slotEntry = slotOffset + D_80202898;\n        func_8004B0A0(slotEntry, audioObj + 0x5C, slotEntry);\n    } else {\n        func_80044A68(M2C_FIELD(audioObj, s16 *, 0x94), 0);\n        oldSlot = M2C_FIELD(audioObj, s16 *, 0x92);\n        if (oldSlot >= 0) {\n            func_80044A68(oldSlot, 0);\n        }\n    }\n    if (M2C_FIELD(audioObj, u8 *, 0x254) != 0) {\n        func_8006F098(audioObj);\n    }\n    if (M2C_FIELD(audioObj, u16 *, 0x24A) != 0) {\n        func_8006EA90(audioObj);\n    }\n}\n",
-  "94f4e9e7866087728798d114e9d2c4e956c74b159e0acd403e9e60c4cbcf465e": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_80044A68(s16, M2C_UNK);                /* extern */\nM2C_UNK func_8006EFE8();                            /* extern */\n\nvoid func_80038B10(void *arg0) {\n    s16 temp_a0;\n\n    func_8006EFE8();\n    func_80044A68(M2C_FIELD(arg0, s16 *, 0x94), 0);\n    temp_a0 = M2C_FIELD(arg0, s16 *, 0x92);\n    if (temp_a0 >= 0) {\n        func_80044A68(temp_a0, 0);\n    }\n}\n",
+  "34b2c6d3d6623466905c07e8fbff9f570a9b2925fb41f23a08257f647a906e71": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_80044A68(s16, M2C_UNK);                /* extern */\nM2C_UNK serviceSoundObjectState();                            /* extern */\n\n/* Services the sound object state, then clears the racer's two sound slots (fields +0x94 and +0x92) when they are in use. */\nvoid releaseRacerSounds(void *racer) {\n    s16 slot;\n\n    serviceSoundObjectState();\n    func_80044A68(M2C_FIELD(racer, s16 *, 0x94), 0);\n    slot = M2C_FIELD(racer, s16 *, 0x92);\n    if (slot >= 0) {\n        func_80044A68(slot, 0);\n    }\n}\n",
   "addaccb0823ab4d6bb9bd21d63db5307da574624c380737cce0b5dc521c90251": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8006F098();                            /* extern */\n\nvoid func_80038B58(void *arg0) {\n    M2C_FIELD(arg0, s8 *, 0x98) = 1;\n    func_8006F098();\n}\n",
   "379853f64c3dedd7b499696e1fa97b2c91de4ebe6e2119510d79723e96593167": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8006EFE8();                            /* extern */\n\nvoid func_80038B7C(void *arg0) {\n    void *temp_v0;\n\n    M2C_FIELD(arg0, s8 *, 0x98) = 0;\n    temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0xEC);\n    if (temp_v0 != NULL) {\n        M2C_FIELD(temp_v0, s8 *, 0x19) = 0;\n    }\n    func_8006EFE8();\n}\n",
   "ca3c68407785ffc0681061af0ed7f33fee9c9cda85939980b731d39fdbcfa1ca": "extern s32 func_800589B0(s32);\nextern s32 raceMode;\nextern s32 racersFinished;\nextern s32 raceObjectCount;\nextern u8 D_8009328D;\nextern s16 D_800941B0[];\nextern s16 D_80094120[];\nextern s16 D_80094030[];\nextern s16 D_80094250;\nextern void *gameState;\n\n/* Returns the value for a racer's current rank, from the rank tables for the race mode; falls back to a time-based value in the alternate mode. */ s32 getRacerRankValue(void *racer) {\n    s32 rank;\n    s32 otherIdx;\n    s32 racerKey;\n    s32 value;\n    s32 cupIndex;\n    s32 courseIndex;\n\n    rank = 0;\n    racerKey = func_800589B0(*(s16 *)((u8 *)racer + 0x216)) & 0xFF;\n    racerKey = D_800941B0[racerKey];\n    otherIdx = racersFinished;\n    if (otherIdx < raceObjectCount) {\n        do {\n            rank += (racerKey >= D_800941B0[func_800589B0(otherIdx) & 0xFF]);\n            otherIdx++;\n        } while (otherIdx < raceObjectCount);\n    }\n    rank = rank - 1;\n    if (D_80094250 != 0) {\n        rank = D_80094250 - 1;\n    }\n    if (D_8009328D == 0) {\n        cupIndex = ((u8 *)gameState)[0x2950];\n        courseIndex = ((u8 *)gameState)[0x2951];\n        if (raceMode == 1) {\n            value = D_80094120[cupIndex * 5 + courseIndex];\n        } else {\n            value = D_80094030[((rank * 16 - rank) * 2) + (cupIndex * 5 + courseIndex)];\n        }\n    } else {\n        value = rank * 0x64 + 0xE10;\n    }\n    return (s16)value;\n}\n",

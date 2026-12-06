@@ -1,5 +1,5 @@
 void updateAudioObjectSlots(void *, s32, s32);
-void func_80038B10(void *);
+void releaseRacerSounds(void *);
 void loadTransformMatrix(void *);
 void setTransformOrigin(void *);
 void transformPointByMatrix(void *, void *);
@@ -24,7 +24,7 @@ void updateRacerLabel(s32 racerIndex, void *transform) {
     limitX = (boundX * 64) / dist;
     limitY = (boundY * 64) / dist;
     if ((dist < 0x40) || ((D_80132834 / 4) < dist) || ((s16)s.transformPoint[0] < -limitX) || ((limitX + 0x140) < (s16)s.transformPoint[0]) || ((s16)s.transformPoint[1] < -limitY) || ((limitY + 0xF0) < (s16)s.transformPoint[1]) || (F(racer,u8*,0x98) == 0)) {
-        func_80038B10(racer); F(racer,s8*,0x9B)=0; s.labelX=0x3E8; return;
+        releaseRacerSounds(racer); F(racer,s8*,0x9B)=0; s.labelX=0x3E8; return;
     }
     updateAudioObjectSlots(racer, dist, (s32)s.racerPoint);
     F(racer,s8*,0x9B)=1; s.labelX=s.transformPoint[0]-5; s.labelY=s.transformPoint[1]-0x2D;
