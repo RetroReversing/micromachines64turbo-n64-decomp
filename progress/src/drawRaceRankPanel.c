@@ -13,7 +13,8 @@ void func_80227A24_code_80222D60(s16, s16, s16, f32, f32, f32, u32, s32);
 #define CMD(w0,w1) { u32 *p = DL; DL = p+2; p[0] = (w0); p[1] = (u32)(w1); }
 #define HUDVAL(base,type,off) (*(type *)((base)+(off)))
 #define DRAW3(x,y,z,idx,sel) func_80227A24_code_80222D60(x, -78, 0, y, z, z, idx, sel)
-void drawRaceRankPanel(s32 arg0, s16 arg1) {
+/* Draws the race rank panel for the given panel mode: a rotating 3D badge in the split-screen layout, or a flat HUD strip otherwise. Shows the matching rank message when its condition holds. */
+void drawRaceRankPanel(s32 panelMode, s16 panelX) {
     HudVec16 rot[2];
     HudVec16 pos[2];
     HudVec32 trans;
@@ -26,14 +27,14 @@ void drawRaceRankPanel(s32 arg0, s16 arg1) {
     rot[1].x = 0xaaa;
     rot[1].y = 0;
     rot[1].z = (HUDVAL(raceHudBase,s16,0x520) << 12) / 360;
-    pos[0].x = arg1 - 45;
+    pos[0].x = panelX - 45;
     pos[0].y = 50;
     pos[0].z = 200;
-    pos[1].x = arg1 - 135;
+    pos[1].x = panelX - 135;
     pos[1].y = 50;
     pos[1].z = 200;
-    setHudElementPos(raceHudBase + 0x1ec, (s16)arg1, 0);
-    if ((D_8009328E != 0) & (arg0 != 9)) {
+    setHudElementPos(raceHudBase + 0x1ec, (s16)panelX, 0);
+    if ((D_8009328E != 0) & (panelMode != 9)) {
         s32 matrix, phys, i;
         u32 *p;
         matrix = HUDVAL(renderState,s32,0x11308);
@@ -65,11 +66,11 @@ void drawRaceRankPanel(s32 arg0, s16 arg1) {
         CMD(0xBD000000,0);
         HUDVAL(raceHudBase,s16,0x520) += 3;
         drawHudText(getRacerName(0), raceHudBase+0x1ec, 0);
-        if (arg0 == 3 || (arg0 == 5 && gameState[0x70] == 6 && HUDVAL(gameState,u16,0x295a+(gameState[0x298a]&0xfe)) >= func_800E909C(gameState[0x2950]))) {
+        if (panelMode == 3 || (panelMode == 5 && gameState[0x70] == 6 && HUDVAL(gameState,u16,0x295a+(gameState[0x298a]&0xfe)) >= func_800E909C(gameState[0x2950]))) {
             if (updateBlinkPhase()) { msg = 63; goto show; }
         }
     } else {
-        s32 x = (s16)arg1 - 67;
+        s32 x = (s16)panelX - 67;
         s32 height = -78;
         s32 span = x + 160;
         func_800EABB0((s16)(x+126), 84, (s16)(x+195), 198);
@@ -88,8 +89,8 @@ void drawRaceRankPanel(s32 arg0, s16 arg1) {
         drawFillRect(D_8010838C,0,(s16)(span-40),183);
         func_800EABB0(0,0,320,240);
         func_80227A24_code_80222D60((s16)x,height,0,D_800CE3E0,D_800CE3E0,D_800CE3E0,10,0);
-        if (arg0 == 8) { msg = 57; goto show; }
-        if ((arg0 == 3 || (arg0 == 5 && gameState[0x71] == 1 && *(u16 *)((u32)gameState - (0u - gameState[0x298a]*0x510u) + 0x416) >= func_800E909C(gameState[0x2950]))) && (altSoundMode == 0 || (gameState[0x71] == 1 && *(u16 *)((u32)gameState - (0u - gameState[0x298a]*0x510u) + 0x416) >= func_800E909C(gameState[0x2950])))) {
+        if (panelMode == 8) { msg = 57; goto show; }
+        if ((panelMode == 3 || (panelMode == 5 && gameState[0x71] == 1 && *(u16 *)((u32)gameState - (0u - gameState[0x298a]*0x510u) + 0x416) >= func_800E909C(gameState[0x2950]))) && (altSoundMode == 0 || (gameState[0x71] == 1 && *(u16 *)((u32)gameState - (0u - gameState[0x298a]*0x510u) + 0x416) >= func_800E909C(gameState[0x2950])))) {
             if (updateBlinkPhase()) { msg = 62; goto show; }
         }
     }
