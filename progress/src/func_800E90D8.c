@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_8002C3A0();                            /* extern */
 M2C_UNK func_8002D560();                            /* extern */
 M2C_UNK func_80041F10();                            /* extern */
-M2C_UNK func_8004CA7C();                            /* extern */
+M2C_UNK initResourceSlotTable();                            /* extern */
 M2C_UNK resetGameStateIfNeeded(M2C_UNK);                     /* extern */
 M2C_UNK func_800E90B0();                            /* extern */
 M2C_UNK func_800EA820();                            /* extern */
@@ -37,5 +37,5 @@ void func_800E90D8(void) {
     func_8002C3A0();
     initTrackObjects();
     func_800EA820();
-    func_8004CA7C();
+    initResourceSlotTable();
 }

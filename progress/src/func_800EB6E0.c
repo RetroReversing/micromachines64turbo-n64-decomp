@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8004CA7C();
+void initResourceSlotTable();
 s32 func_80058C94();
 s32 func_800E8A8C();
 s32 func_800EB0A8();
@@ -40,7 +40,7 @@ s32 func_800EB6E0(s32 arg0) {
     if ((D_8009328D == 0) && ((((u32) (M2C_FIELD(gameState, u8 *, 0x70) - 3) < 2U) && !(M2C_FIELD(gameState, s32 *, 0x296C) & 0xFFFF0000)) || (temp_a0 = M2C_FIELD(gameState, u8 *, 0x70), (((temp_a0 == 0xB) | (temp_a0 == 5)) != 0)) || (((temp_a0 == 9) | (temp_a0 == 7)) != 0) || ((M2C_FIELD(gameState, u8 *, 0x70) == 8) && ((((u8) M2C_FIELD(gameState, u8 *, 0x6E) < 5U) && ((M2C_FIELD(gameState, s32 *, 0x297C) & 0xFFFF00) == 0x10000)) || ((M2C_FIELD(gameState, u8 *, 0x70) == 8) && ((u8) M2C_FIELD(gameState, u8 *, 0x6E) >= 5U) && !(M2C_FIELD(gameState, s32 *, 0x297C) & 0xFFFF00)))))) {
         var_s1 = 1;
     }
-    func_8004CA7C();
+    initResourceSlotTable();
     if (arg0 & 0xFF) {
         updateStatusFlags();
     }

@@ -16,7 +16,7 @@ s16 func_8002FC9C(s32);                             /* extern */
 M2C_UNK func_80031DA8(M2C_UNK);                     /* extern */
 M2C_UNK func_80044A90();                            /* extern */
 s32 func_80044D48(M2C_UNK, s16 *, s16 *, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_8004CA7C();                            /* extern */
+M2C_UNK initResourceSlotTable();                            /* extern */
 M2C_UNK func_8006D630();                            /* extern */
 M2C_UNK func_800DC86C();                            /* extern */
 M2C_UNK initPlayerSlotEntries(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
@@ -116,7 +116,7 @@ block_11:
     D_8011EB6D = 0;
     D_8011EB88 = 0;
     D_8011EB74 = 0xF0;
-    func_8004CA7C();
+    initResourceSlotTable();
     func_8006D630();
     func_800DC86C();
     initPlayerSlotEntries(&D_8011EBA0, &D_20557B0, &D_E0B6178, 2);

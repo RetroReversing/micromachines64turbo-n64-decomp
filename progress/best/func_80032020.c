@@ -19,7 +19,7 @@ void func_80036738(void);
 void drawRepairStatusScreen(void);
 void func_8004C9D8(s8, s8, s8, s8, u8, u8, u8);
 void func_8004CA54(u8, u8, u8, u8);
-void func_8004CA7C(void);
+void initResourceSlotTable(void);
 M2C_UNK func_80034CAC(s32, s32);
 s32 func_800353E4();
 M2C_UNK func_800356E8(M2C_UNK *);
@@ -94,7 +94,7 @@ loop_1:
     }
     if (M2C_FIELD(&D_80093B7A, u8 *, 0) != 0) {
         D_80093B73 = 0;
-        func_8004CA7C();
+        initResourceSlotTable();
         D_80093B71 = 0;
         D_80093B62 = 0;
         D_800AF898 = 0;

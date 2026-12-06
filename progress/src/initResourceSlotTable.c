@@ -85,11 +85,11 @@ extern s32 *D_800B83C8;
 extern s8 D_800B83CC;
 s32 func_8004C970(void);
 
-void func_8004CA7C(void) {
+/* Fills the five-entry resource slot table with fixed sizes, flags and resource pointers, then calls func_8004C970 to finish setup. */ void initResourceSlotTable(void) {
     int __repair_constant;
-    InitEntry *temp_v1 = &D_800B8330;
+    InitEntry *slotEntry = &D_800B8330;
 
-    temp_v1->unk00 = 0x20;
+    slotEntry->unk00 = 0x20;
     D_800B8331 = 0x20;
     D_800B8332 = 0;
     D_800B8334 = 1;
@@ -101,8 +101,8 @@ void func_8004CA7C(void) {
     D_800B8333 = __repair_constant;
     D_800B8348 = &D_2083348;
     D_800B834C = 0x14;
-    temp_v1++;
-    temp_v1->unk00 = 0x10;
+    slotEntry++;
+    slotEntry->unk00 = 0x10;
     D_800B8351 = 0x18;
     D_800B8352 = 2;
     D_800B8354 = 2;
@@ -113,8 +113,8 @@ void func_8004CA7C(void) {
     D_800B8353 = 8;
     D_800B8368 = 0;
     D_800B836C = 0xF;
-    temp_v1++;
-    temp_v1->unk00 = 0x10;
+    slotEntry++;
+    slotEntry->unk00 = 0x10;
     D_800B8371 = 0x10;
     D_800B8372 = 0;
     D_800B8374 = 1;
@@ -125,8 +125,8 @@ void func_8004CA7C(void) {
     D_800B8373 = 9;
     D_800B8388 = &D_2058F90;
     D_800B838C = 0xE;
-    temp_v1++;
-    temp_v1->unk00 = 0x10;
+    slotEntry++;
+    slotEntry->unk00 = 0x10;
     D_800B8391 = 0x10;
     D_800B8392 = 1;
     D_800B8394 = 2;
@@ -137,8 +137,8 @@ void func_8004CA7C(void) {
     D_800B8393 = 4;
     D_800B83A8 = 0;
     D_800B83AC = 6;
-    temp_v1++;
-    temp_v1->unk00 = 0x10;
+    slotEntry++;
+    slotEntry->unk00 = 0x10;
     D_800B83B1 = 0x10;
     D_800B83B2 = 0;
     D_800B83B4 = 1;

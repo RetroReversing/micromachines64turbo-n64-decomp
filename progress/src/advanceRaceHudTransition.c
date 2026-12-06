@@ -1,4 +1,4 @@
-s32 func_8004CA7C();
+s32 initResourceSlotTable();
 s32 startMenuAnim();
 s32 func_800575DC();
 s32 func_80058CE4();
@@ -57,7 +57,7 @@ s32 slotIndex;
   D_801260F0 = 1;
   D_801260F1 = 1;
   func_802273C8_code_80222D60(0);
-  func_8004CA7C();
+  initResourceSlotTable();
   __repair_phase_var_v0 = 0xA;
   if (D_8009328D != 0)
   {
