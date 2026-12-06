@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800318CC(s8);                          /* extern */
+M2C_UNK setTrackedSlotObject(s8);                          /* extern */
 extern s8 D_80093441;
 extern s8 D_80093442;
 
@@ -23,7 +23,7 @@ void func_8003187C(void) {
         temp_v0 = D_80093442 - 1;
         D_80093442 = temp_v0;
         if ((temp_v0 << 0x18) == 0) {
-            func_800318CC(D_80093441);
+            setTrackedSlotObject(D_80093441);
         }
     }
 }

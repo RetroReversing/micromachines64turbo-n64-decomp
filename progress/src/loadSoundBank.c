@@ -5,7 +5,7 @@ s32 func_80088164();
 s32 relocateVoiceRecord();
 s32 func_800886D4();
 extern char D_801CC4A0[];
-extern char D_801CE6C0[];
+extern char slotObjectTemplate[];
 extern char D_B02D9450[];
 extern char D_B03CEB30[];
 extern char D_B03D0D10[];
@@ -20,9 +20,9 @@ extern char D_B03D1330[];
     {
         do { goto loop_goto_1; } while (0);
     }
-    dmaRomToRam(D_B03D0D10, D_801CE6C0, D_B03D1330 - (s32) &D_B03D0D10);
+    dmaRomToRam(D_B03D0D10, slotObjectTemplate, D_B03D1330 - (s32) &D_B03D0D10);
     func_80088164(D_801CC4A0, D_B02D9450);
-    relocateVoiceRecord(D_801CE6C0);
-    func_800886D4(D_801CE6C0, D_801CC4A0);
+    relocateVoiceRecord(slotObjectTemplate);
+    func_800886D4(slotObjectTemplate, D_801CC4A0);
     func_80087044(1, 0x7FFF);
 }

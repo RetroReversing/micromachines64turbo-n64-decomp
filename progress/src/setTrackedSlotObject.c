@@ -17,17 +17,17 @@ s32 countSlotsByFilter(M2C_UNK);                         /* extern */
 M2C_UNK setOwnedSlotState(s32, M2C_UNK);                /* extern */
 M2C_UNK setSlotLevelByObjectId(s32, M2C_UNK);                /* extern */
 M2C_UNK setOwnedSlotOffset(s32, f32);                /* extern */
-extern s32 D_80093998;
-extern M2C_UNK D_801CE6C0;
+extern s32 trackedSlotObject;
+extern M2C_UNK slotObjectTemplate;
 
-void func_800318CC(s8 arg0) {
+/* Replaces the tracked slot object with a new one of the given type, if there is room among the slots: releases the old object, spawns the new one, and sets its offset and level. */ void setTrackedSlotObject(s8 objectType) {
 
-    if ((countSlotsByFilter(3) < 0x18) && (arg0 != -1)) {
-        if (D_80093998 != 0) {
-            setOwnedSlotState(D_80093998, 0);
+    if ((countSlotsByFilter(3) < 0x18) && (objectType != -1)) {
+        if (trackedSlotObject != 0) {
+            setOwnedSlotState(trackedSlotObject, 0);
         }
-        D_80093998 = func_8002F9D0(&D_801CE6C0, arg0);
-        setOwnedSlotOffset(D_80093998, 5.0f);
-        setSlotLevelByObjectId(D_80093998, 0x100);
+        trackedSlotObject = func_8002F9D0(&slotObjectTemplate, objectType);
+        setOwnedSlotOffset(trackedSlotObject, 5.0f);
+        setSlotLevelByObjectId(trackedSlotObject, 0x100);
     }
 }
