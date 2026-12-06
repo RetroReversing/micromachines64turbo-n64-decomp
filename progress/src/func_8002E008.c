@@ -61,7 +61,7 @@ s32 loadBootAssets();
 s32 func_80044588();
 s32 func_80044618();
 s32 func_800446A8();
-s32 func_800448E0();
+s32 initAssetHeap();
 s32 func_8004DD60();
 s32 func_8006CBF0();
 s32 func_8006D0BC();
@@ -98,7 +98,7 @@ extern u8 D_800932B4;
 extern u8 D_800932B5;
 extern s32 segmentTable;
 extern void *D_80094254;
-extern void *D_80094260;
+extern void *gDmaRamBase;
 extern void *D_80094264;
 extern void *D_8009426C;
 extern u8 D_80094280;
@@ -226,7 +226,7 @@ for (;;)
     temp_s0_2 = M2C_FIELD(((char *)base), s32 **, -0x1C);
     M2C_FIELD(((char *)base), s32 **, -0x1C) = (void *) (temp_s0_2 + 8);
     ((__repair_field_0 *)temp_s0_2)->value = 0xBC000806;
-    M2C_FIELD(temp_s0_2, s32 *, 4) = osVirtualToPhysical(D_80094260);
+    M2C_FIELD(temp_s0_2, s32 *, 4) = osVirtualToPhysical(gDmaRamBase);
     temp_s0_3 = M2C_FIELD(((char *)base), s32 **, -0x1C);
     M2C_FIELD(((char *)base), s32 **, -0x1C) = (void *) (temp_s0_3 + 8);
     ((__repair_field_0 *)temp_s0_3)->value = (s32) ((D_80094280 << 0xA) | 0xBC000006);
@@ -263,7 +263,7 @@ for (;;)
             if (var_s4 & 0xFF)
             {
                 var_s4 = 0;
-                func_800448E0();
+                initAssetHeap();
                 func_800353A0(0x3544, 0x4E563345);
                 func_8002CF68();
                 setupRaceStart(0U);
@@ -348,7 +348,7 @@ else
             initSegmentTable();
             func_8002FC0C();
             func_80031970();
-            func_800448E0();
+            initAssetHeap();
             setupRaceStart(D_800932B7);
             break;
         case 0:                                     /* switch 2 */

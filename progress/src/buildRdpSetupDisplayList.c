@@ -3,7 +3,7 @@ s32 osVirtualToPhysical();
 s32 osRecvMesg();
 extern s32 D_80093230;
 extern void *D_80094254;
-extern void *D_80094260;
+extern void *gDmaRamBase;
 extern void *D_80094264;
 extern u8 D_80094280;
 extern char D_800AA5B0[];
@@ -46,7 +46,7 @@ void buildRdpSetupDisplayList(void)
   cmd2 = *((s32 **) inline_fn((char *) dlState, -0x1C));
   *((s32 **) inline_fn((char *) dlState, -0x1C)) = (void *) inline_fn(cmd2, 8);
   ((__repair_field_0 *) cmd2)->value = 0xBC000806;
-  *((s32 *) inline_fn((char *) cmd2, 4)) = osVirtualToPhysical(D_80094260);
+  *((s32 *) inline_fn((char *) cmd2, 4)) = osVirtualToPhysical(gDmaRamBase);
   cmd3 = *((s32 **) inline_fn((char *) dlState, -0x1C));
   *((s32 **) inline_fn((char *) dlState, -0x1C)) = (void *) inline_fn(cmd3, 8);
   ((__repair_field_0 *) cmd3)->value = (s32) ((D_80094280 << 0xA) | 0xBC000006);

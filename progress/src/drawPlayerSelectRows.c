@@ -19,7 +19,7 @@ extern u8 D_800BBE30;
 extern u8 D_800BBE31;
 extern u8 D_800BBE34;
 extern u8 D_80125592;
-extern s32 D_80222C30;
+extern s32 gHeapBase;
 /* Draws the six player-select rows for the current menu screen, including each row's entries and their status. */ u8 drawPlayerSelectRows(void)
 {
     void *__repair_ptr1;
@@ -75,7 +75,7 @@ extern s32 D_80222C30;
   drawPulsingHighlight(ptrBBE30 - 0x38, temp2, 0x1800);
   if (D_80125592 == 0)
   {
-    drawMenuCursor(&D_80222C30, (u8 *)((u32)ptrBBE30 * 2 - ((u32)ptrBBE30 + 0x38)), 1);
+    drawMenuCursor(&gHeapBase, (u8 *)((u32)ptrBBE30 * 2 - ((u32)ptrBBE30 + 0x38)), 1);
   } } while (0);
   screenMode = *((u8 *) (((char *) gameState) + 0x70));
   switch (screenMode) {

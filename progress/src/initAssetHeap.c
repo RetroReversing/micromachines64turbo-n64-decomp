@@ -1,0 +1,46 @@
+s32 dmaRomToRam();
+s32 func_8002FAD4();
+s32 func_8002FC0C();
+s32 func_80030E20();
+s32 func_80031CC0();
+s32 func_80041734();
+extern s32 gDmaRamBase;
+extern void *D_800AD440;
+extern s32 *D_800AD444;
+extern void *D_800AD44C;
+extern void *D_800AD450;
+extern s32 gHeapEnd;
+extern char gHeapBase[];
+extern char D_B03E8320[];
+inline static s32 inline_fn()
+{
+  return func_80041734(0);
+}
+
+/* Carves the asset heap out of gHeapBase into its fixed-size pools, then DMAs the code/data image from ROM into RAM at the aligned end of the pools and records the heap end. */ void initAssetHeap(void)
+{
+  char *heapPtr;
+  s32 dmaSize;
+  s32 alignMask;
+  alignMask = -8;
+  heapPtr = gHeapBase;
+  func_8002FC0C();
+  func_80031CC0();
+  D_800AD444 = (s32 *) heapPtr;
+  heapPtr += 0x47B8;
+  D_800AD440 = heapPtr;
+  heapPtr += 0xFB8;
+  func_80030E20();
+  D_800AD450 = heapPtr;
+  heapPtr += 0x1D58;
+  D_800AD44C = heapPtr;
+  heapPtr += 0x1058;
+  func_8002FAD4(D_800AD450, D_800AD44C);
+  dmaSize = inline_fn();
+  heapPtr = (char *) ((((s32) heapPtr) + 7) & alignMask);
+  gDmaRamBase = (s32) heapPtr;
+  dmaSize = dmaSize - ((s32) D_B03E8320);
+  dmaRomToRam(D_B03E8320, heapPtr, dmaSize);
+  gHeapEnd = ((dmaSize + gDmaRamBase) + 7) & alignMask;
+}
+

@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK dmaRomToRam(M2C_UNK *, M2C_UNK *, s32);   /* extern */
 s32 func_80041734(M2C_UNK);                         /* extern */
-extern M2C_UNK *D_80094260;
-extern M2C_UNK D_80222C30;
+extern M2C_UNK *gDmaRamBase;
+extern M2C_UNK gHeapBase;
 extern M2C_UNK D_B03E8320;
 
 void func_80043DD4(void) {
     s32 temp_v0;
 
     temp_v0 = func_80041734(0);
-    D_80094260 = &D_80222C30;
-    dmaRomToRam(&D_B03E8320, &D_80222C30, temp_v0 - (s32) &D_B03E8320);
+    gDmaRamBase = &gHeapBase;
+    dmaRomToRam(&D_B03E8320, &gHeapBase, temp_v0 - (s32) &D_B03E8320);
 }

@@ -8,7 +8,7 @@ typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16; typedef s32 M2C
 #define M2C_OVERFLOW(a) (0)
 #endif
 s32 osVirtualToPhysical(); s32 guLookAt(s32 *, s32, s32, s32, s32, s32, s32, s32, f32, s32); s32 guPerspective(s32 *, u16 *, f32, f32, f32, f32, f32); s32 osRecvMesg(); s32 osViSetSpecialFeatures();
-extern char D_1004C0[]; extern s32 D_80093230; extern s32 *D_80094254; extern s32 *D_80094260; extern u8 D_80094280; extern char D_800AA5B0[]; extern char D_800AC7BC[]; extern u8 * volatile renderState; extern f32 D_800CD8CC; extern f32 D_800CD8D0; extern f32 D_800CD8D4; extern char D_80100480[]; extern u16 perspectiveNorm; extern s32 *projectionMtx; extern s32 *viewMtx; extern char D_801454E0[];
+extern char D_1004C0[]; extern s32 D_80093230; extern s32 *D_80094254; extern s32 *gDmaRamBase; extern u8 D_80094280; extern char D_800AA5B0[]; extern char D_800AC7BC[]; extern u8 * volatile renderState; extern f32 D_800CD8CC; extern f32 D_800CD8D0; extern f32 D_800CD8D4; extern char D_80100480[]; extern u16 perspectiveNorm; extern s32 *projectionMtx; extern s32 *viewMtx; extern char D_801454E0[];
 typedef struct { int value; } __repair_field_0;
 /* Writes the per-frame RDP/RSP setup, perspective and look-at matrices, and camera display-list commands into renderState, then sets video features. */ /* Build the RDP setup and camera transform display-list commands, then configure video features. */ void buildCameraDisplayList(void *cameraPosition) {
   s32 *temp_a0; f32 aspectRatio; s32 projectionPhys; s32 viewPhys;
@@ -27,7 +27,7 @@ typedef struct { int value; } __repair_field_0;
   temp_s0_2 = M2C_FIELD(&renderState, s32 **, -0x1C);
   M2C_FIELD(&renderState, s32 **, -0x1C) = (void *) (temp_s0_2 + 8);
   ((__repair_field_0 *)temp_s0_2)->value = 0xBC000806;
-  M2C_FIELD(temp_s0_2, s32 *, 4) = osVirtualToPhysical(D_80094260);
+  M2C_FIELD(temp_s0_2, s32 *, 4) = osVirtualToPhysical(gDmaRamBase);
   temp_s0_3 = M2C_FIELD(&renderState, s32 **, -0x1C);
   M2C_FIELD(&renderState, s32 **, -0x1C) = (void *) (temp_s0_3 + 8);
   ((__repair_field_0 *)temp_s0_3)->value = (s32) ((D_80094280 << 0xA) | 0xBC000006);
