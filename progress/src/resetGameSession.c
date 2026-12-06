@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK setSoundCue(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK setClearColor(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK loadProjectionParams();                            /* extern */
 M2C_UNK updateRacerSlotCount();                            /* extern */
 M2C_UNK drainPendingSlots();                            /* extern */
@@ -126,7 +126,7 @@ void resetGameSession(void) {
     initTrackObjectSlots();
     splitRaceHudPage(&nextMode, &nextSub);
     func_800D1A14(raceHudPage);
-    setSoundCue(0, 0, 0);
+    setClearColor(0, 0, 0);
     enterGameMode(nextMode, nextSub);
     func_8012CA88();
     func_8012D944();

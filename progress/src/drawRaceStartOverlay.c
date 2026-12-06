@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setSoundCue(s8 arg0, s8 arg1, s8 arg2);
+void setClearColor(s8 arg0, s8 arg1, s8 arg2);
 void drawTiledTextureRegion(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 void emitTextureLoadDl(s32 arg0);
 void func_8004DD60(void);
@@ -65,7 +65,7 @@ extern u8 D_80122520;
     switch (raceStartPhase) {
     case 0:
         if (D_80122520 == 0) {
-            setSoundCue(0x6B, 0, 0x4A);
+            setClearColor(0x6B, 0, 0x4A);
             D_80122520 = 1;
         }
         drawTiledTextureRegion(0x100, 0xA0, 0x20, 0x20, D_2000000, D_2005000, 0);

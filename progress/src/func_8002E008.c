@@ -18,7 +18,7 @@ extern unsigned char D_800932B9;
 extern unsigned char D_800932BA;
 extern unsigned char D_800932B7;
 s32 appendRdpInitCommands();
-s32 setSoundCue();
+s32 setClearColor();
 s32 gfxEmitClearFrame();
 s32 updateTimedFadeLevel();
 s32 drawScreenFadeOverlay();
@@ -150,14 +150,14 @@ for (;;)
     if (D_80093218 == one)
     {
         var_s1 = 0x11;
-        setSoundCue(0, 0, 0);
+        setClearColor(0, 0, 0);
         updateSlotFades();
         drainPendingSlots();
     }
     switch (var_s1) {                               /* switch 1; irregular */
     case 16:                                        /* switch 1 */
         D_800932B8 = (u8) (D_800932B8 + 1);
-        setSoundCue(0, 0, 0);
+        setClearColor(0, 0, 0);
         if ((u8) D_800932B8 >= 0xFU)
         {
             var_s4 = 1;
@@ -208,7 +208,7 @@ for (;;)
         {
             D_800932B5 -= 1;
         }
-        setSoundCue(0, 0, 0);
+        setClearColor(0, 0, 0);
         break;
     }
     temp_v1 = (frameBufferIndex * 0x2A970) + D_801454E0;
@@ -311,7 +311,7 @@ for (;;)
                     {
                         var_s1 = 0xF;
                         D_800932B6 = five;
-                        setSoundCue(0, 0, 0);
+                        setClearColor(0, 0, 0);
                         loadRaceStateGlobals();
                         resetInputRecordState();
                     }
@@ -340,7 +340,7 @@ else
 {
                 D_800932B4 -= 1;
             }
-            setSoundCue(0, 0, 0);
+            setClearColor(0, 0, 0);
             break;
         case 14:                                    /* switch 2 */
             var_s1 = 0xC;
@@ -354,7 +354,7 @@ else
         case 0:                                     /* switch 2 */
             if (renderEnvironmentOverlay() & 0xFF)
             {
-                setSoundCue(0, 0, 0);
+                setClearColor(0, 0, 0);
                 if (D_8009328D != 0)
                 {
                     D_800932B6 = 0xEU;

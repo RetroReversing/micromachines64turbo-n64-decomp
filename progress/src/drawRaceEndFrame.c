@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK emitRdpInitCommands(void);                     /* extern */
-M2C_UNK setSoundCue(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK setClearColor(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK emitTiledRectGrid(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
 M2C_UNK func_8004DD60();                            /* extern */
 M2C_UNK updateCameraFrame();              /* extern */
@@ -44,14 +44,14 @@ extern s16 D_8024C2DC;
 
     if (D_80100AC4 == 5) {
         if (D_8024C2DC == 0) {
-            setSoundCue(0, 0, 0);
+            setClearColor(0, 0, 0);
             func_8004DD60();
             return;
         }
         goto block_4;
     }
 block_4:
-    setSoundCue(0, 0, 0x71);
+    setClearColor(0, 0, 0x71);
     updateCameraFrame();
     computeViewProjMatrix();
     __base_D_800AD1E4 = &gfxCursor;

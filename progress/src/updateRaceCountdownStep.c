@@ -4,7 +4,7 @@ extern u8 countdownStepStarted;
 extern s8 D_8011EB6E;
 extern s16 countdownFinalStep;
 
-void setSoundCue(s8 arg0, s8 arg1, s8 arg2);
+void setClearColor(s8 arg0, s8 arg1, s8 arg2);
 s32 func_8002B4BC(void);
 void setScreenFade(s8 arg0, s32 arg1, s8 arg2, s8 arg3, u8 arg4, u8 arg5);
 
@@ -30,7 +30,7 @@ void setScreenFade(s8 arg0, s32 arg1, s8 arg2, s8 arg3, u8 arg4, u8 arg5);
             countdownStep = 0;
             countdownStepStarted = 0;
             if (raceStartPhase == 0) {
-                setSoundCue(0, 0, 0);
+                setClearColor(0, 0, 0);
             }
             raceStartPhase += 1;
             D_8011EB6E = 1;
