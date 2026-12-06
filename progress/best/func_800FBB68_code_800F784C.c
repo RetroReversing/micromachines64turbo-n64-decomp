@@ -22,7 +22,7 @@ s32 updateRaceMenuChoice(s32);
 s32 func_800FEE28_code_800F784C();
 s32 func_8022489C_code_80222D60(void *, s16, s32);
 s32 drawMenuCursor(s32 *, void *, s32);
-s32 func_80225034_code_80222D60(void *, s32, s32);
+s32 drawPulsingHighlight(void *, s32, s32);
 s32 sprintf();
 extern void *gameState;
 extern s8 D_800AD1B0;
@@ -212,7 +212,7 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
     {
       temp_s0_3 = (var_s1 * 56) + 0x54C;
       func_8022489C_code_80222D60(temp_s0_3 + raceHudBase, temp_s2 >> 16, 0);
-      func_80225034_code_80222D60(temp_s0_3 + raceHudBase, var_s1 == (*((u8 *) (((s8 *) gameState) + 0x2950))), 0x1800);
+      drawPulsingHighlight(temp_s0_3 + raceHudBase, var_s1 == (*((u8 *) (((s8 *) gameState) + 0x2950))), 0x1800);
       drawMenuCursor(func_800E8B6C(var_s1), temp_s0_3 + raceHudBase, 0);
       var_s1 += 1;
       var_s0 = var_s1 * 8;

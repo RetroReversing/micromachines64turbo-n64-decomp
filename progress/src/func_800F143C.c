@@ -7,7 +7,7 @@ s32 func_800EAF64(s16, s16, s16, s16, s32);
 s32 updateHudPanelPulse(s32);
 s32 func_8022489C_code_80222D60(void *, s32, s16);
 s32 drawMenuCursor(void *, void *, s32);
-s32 func_80225034_code_80222D60(void *, s32, s32);
+s32 drawPulsingHighlight(void *, s32, s32);
 s32 sprintf(void *, void *, s32, s32);
 extern void *gameState;
 extern void *raceHudBase;
@@ -151,7 +151,7 @@ void func_800F143C(void) {
     }
     setHudElementPos(raceHudBase + 0xA8, temp_s7, 0);
     drawHudText(raceHudBase + 6, raceHudBase + 0xA8, 1);
-    func_80225034_code_80222D60(raceHudBase + 0x490, 1, 0x1800);
+    drawPulsingHighlight(raceHudBase + 0x490, 1, 0x1800);
     func_8022489C_code_80222D60(raceHudBase + 0x490, 0, temp_s7);
     drawMenuCursor(getHudString(0), raceHudBase + 0x490, 0);
 }

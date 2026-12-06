@@ -8,7 +8,7 @@ s32 getHudString(s32);
 s32 drawPreviewCar(s32 *, s32 *, f32, s32, s32);
 void func_8022489C_code_80222D60(void *, s16, s16);
 s32 drawMenuCursor(u8 *, u8 *, s32);
-s32 func_80225034_code_80222D60(void *, s32, s32);
+s32 drawPulsingHighlight(void *, s32, s32);
 s32 sprintf();
 extern f32 D_80026E00;
 extern f64 D_80026E08;
@@ -123,7 +123,7 @@ inline static s32 inline_fn(u8 arg0)
       break;
     }
   }
-  func_80225034_code_80222D60((&secondaryMenuState.unk0) - 0x108, secondaryMenuState.unk0 == 2, 0x1800);
+  drawPulsingHighlight((&secondaryMenuState.unk0) - 0x108, secondaryMenuState.unk0 == 2, 0x1800);
   drawMenuCursor((&secondaryMenuState.unk0) - 0xD0, ((&secondaryMenuState.unk0) - 0xD0) - 0x38, 1);
   drawHudText((u8 *) getHudString(0x5A), (&secondaryMenuState.unk0) - 0x128, 1);
   return updateMenuTransition() & 0xFF;

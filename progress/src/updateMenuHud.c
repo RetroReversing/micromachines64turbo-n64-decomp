@@ -15,7 +15,7 @@ s32 updateMenuTransition(void);
 void *getHudString(s32);
 s32 func_8022489C_code_80222D60(void *, s16, s32);
 s32 drawMenuCursor(void *, void *, s32);
-s32 func_80225034_code_80222D60(void *, s32, s32);
+s32 drawPulsingHighlight(void *, s32, s32);
 s32 sprintf(void *, void *, void *, s32);
 
 /* Refreshes the menu HUD: draws the header text, the six menu items with cursors, and the back item. */ s32 updateMenuHud(void) {
@@ -50,13 +50,13 @@ body:
     i = 0;
     do {
         func_8022489C_code_80222D60(menuItems + i * 56, slotValue, 0);
-        func_80225034_code_80222D60(menuItems + i * 56, *(s32 *)(menuItems + 0x254) == i, 0x1800);
+        drawPulsingHighlight(menuItems + i * 56, *(s32 *)(menuItems + 0x254) == i, 0x1800);
         drawMenuCursor(menuItemCursors + i * 40, menuItems + i * 56, 0);
         i++;
     } while (i < 6);
     func_8022489C_code_80222D60(D_800BBCE0, slotValue, 0);
     itemPtr = menuItems + 0x254;
-    func_80225034_code_80222D60(menuItems + 0x254 - 0x104, *(s32 *)itemPtr == 6, 0x1800);
+    drawPulsingHighlight(menuItems + 0x254 - 0x104, *(s32 *)itemPtr == 6, 0x1800);
     drawMenuCursor(getHudString(0), menuItems + 0x254 - 0x104, 0);
 end:
     return transitionState & 0xFF;

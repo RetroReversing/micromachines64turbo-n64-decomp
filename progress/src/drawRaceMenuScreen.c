@@ -19,7 +19,7 @@ s32 updateMenuTransition();                                /* extern */
 s32 getHudString(M2C_UNK);                         /* extern */
 M2C_UNK func_8022489C_code_80222D60(u8 *, M2C_UNK, s16); /* extern */
 M2C_UNK drawMenuCursor(s32, u8 *, M2C_UNK); /* extern */
-M2C_UNK func_80225034_code_80222D60(u8 *, s32, M2C_UNK); /* extern */
+M2C_UNK drawPulsingHighlight(u8 *, s32, M2C_UNK); /* extern */
 extern void *gameState;
 extern u8 D_800BBBE1;
 
@@ -36,8 +36,8 @@ extern u8 D_800BBBE1;
     do { do { do { func_8022489C_code_80222D60(__base_D_800BBBE1 - 0x39, 0, temp_s0);
     setHudElementPos(__base_D_800BBBE1 - 0x91, temp_v0, 0); } while (0); } while (0); } while (0); } while (0);
     drawHudText(getHudString(0xC6), __base_D_800BBBE1 - 0x91, 1);
-    { u8 *__fence___base_D_800BBBE1; do { __fence___base_D_800BBBE1 = __base_D_800BBBE1; } while (0); func_80225034_code_80222D60(__fence___base_D_800BBBE1 - 0x71, M2C_FIELD(gameState, u8 *, 0x6F) == 1, 0x1800); }
-    { u8 *__fence___base_D_800BBBE1; do { __fence___base_D_800BBBE1 = __base_D_800BBBE1; } while (0); func_80225034_code_80222D60(__fence___base_D_800BBBE1 - 0x39, M2C_FIELD(gameState, u8 *, 0x6F) == 3, 0x1800); }
+    { u8 *__fence___base_D_800BBBE1; do { __fence___base_D_800BBBE1 = __base_D_800BBBE1; } while (0); drawPulsingHighlight(__fence___base_D_800BBBE1 - 0x71, M2C_FIELD(gameState, u8 *, 0x6F) == 1, 0x1800); }
+    { u8 *__fence___base_D_800BBBE1; do { __fence___base_D_800BBBE1 = __base_D_800BBBE1; } while (0); drawPulsingHighlight(__fence___base_D_800BBBE1 - 0x39, M2C_FIELD(gameState, u8 *, 0x6F) == 3, 0x1800); }
     drawMenuCursor(getHudString(0xC7), __base_D_800BBBE1 - 0x71, 1);
     drawMenuCursor(getHudString(0xC8), __base_D_800BBBE1 - 0x39, 1);
     return updateMenuTransition() & 0xFF;

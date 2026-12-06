@@ -18,7 +18,7 @@ void drawHudText(void *, void *, s32);
 s32 updateMenuTransition(void);
 void func_8022489C_code_80222D60(void *, s32, s16);
 void drawMenuCursor(void *, void *, s32);
-void func_80225034_code_80222D60(void *, s32, s32);
+void drawPulsingHighlight(void *, s32, s32);
 void drawItemDetailHud(u16);
 void func_8023C398_code_8022EED0(void);
 void drawSceneObjectDl(void);
@@ -34,7 +34,7 @@ void drawSceneObjectDl(void);
         setHudElementPos(D_800BC126 - 0x552, hudSlotX, 0);
         func_8022489C_code_80222D60(D_800BC126 - 0x48A, 0, hudSlotX);
         drawHudText(getHudString(0x57), D_800BC126 - 0x552, 0);
-        func_80225034_code_80222D60(D_800BC126 - 0x48A, 1, 0x1800);
+        drawPulsingHighlight(D_800BC126 - 0x48A, 1, 0x1800);
         drawMenuCursor(getHudString(0), D_800BC126 - 0x48A, 0);
     } else {
         if ((u32)(D_800BC122[0] - 0xB) < 2U) {
@@ -60,9 +60,9 @@ void drawSceneObjectDl(void);
             drawItemDetailHud(*(u16 *)(D_800BC122 + D_800BC122[1] * 2 - 0x3E));
         }
         func_8023C398_code_8022EED0();
-        func_80225034_code_80222D60(D_800BC122 - 0x52E, D_800BC122[0] == 0, 0x1000);
-        func_80225034_code_80222D60(D_800BC122 - 0x4F6, D_800BC122[0] == 1, 0x1000);
-        func_80225034_code_80222D60(D_800BC122 - 0x4BE, D_800BC122[0] == 2, 0x1000);
+        drawPulsingHighlight(D_800BC122 - 0x52E, D_800BC122[0] == 0, 0x1000);
+        drawPulsingHighlight(D_800BC122 - 0x4F6, D_800BC122[0] == 1, 0x1000);
+        drawPulsingHighlight(D_800BC122 - 0x4BE, D_800BC122[0] == 2, 0x1000);
         drawMenuCursor(&D_8022E884, D_800BC122 - 0x52E, 0);
         drawMenuCursor(getHudString(0), D_800BC122 - 0x4F6, 0);
         drawMenuCursor(&D_8022E888, D_800BC122 - 0x4BE, 0);

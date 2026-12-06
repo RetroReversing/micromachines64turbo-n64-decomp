@@ -7,7 +7,7 @@ s32 drawHudSpriteById(s32, s16, s16);
 s32 drawHudTiledSpriteById(s32, s32, s32);
 s32 func_8022489C_code_80222D60(void *, s32, s16);
 s32 drawMenuCursor(s32 *, void *, s32);
-s32 func_80225034_code_80222D60(void *, s32, s32);
+s32 drawPulsingHighlight(void *, s32, s32);
 extern u8 *gameState;
 extern s32 D_800BBC1D;
 extern s32 D_800BBC1F;
@@ -43,9 +43,9 @@ s32 updateHudSlots(void)
     func_8022489C_code_80222D60((u8 *)(&D_800BBC1D) - 0xAD, 0, primaryValue);
     func_8022489C_code_80222D60((u8 *)(&D_800BBC1D) - 0x75, 0, primaryValue);
     func_8022489C_code_80222D60((u8 *)(&D_800BBC1D) - 0x3D, 0, primaryValue);
-    func_80225034_code_80222D60((u8 *)(&D_800BBC1D) - 0x5 - 0xA8, (*((u8 *) (((s8 *) (&D_800BBC1D)) + (-5)))) == 4, 0x1800);
-    func_80225034_code_80222D60((u8 *)(&D_800BBC1D) - 0x5 - 0x70, (*((u8 *) (((s8 *) (&D_800BBC1D)) + (-5)))) == 5, 0x1800);
-    func_80225034_code_80222D60((u8 *)(&D_800BBC1D) - 0x5 - 0x38, (*((u8 *) (((s8 *) (&D_800BBC1D)) + (-5)))) == 6, 0x1800);
+    drawPulsingHighlight((u8 *)(&D_800BBC1D) - 0x5 - 0xA8, (*((u8 *) (((s8 *) (&D_800BBC1D)) + (-5)))) == 4, 0x1800);
+    drawPulsingHighlight((u8 *)(&D_800BBC1D) - 0x5 - 0x70, (*((u8 *) (((s8 *) (&D_800BBC1D)) + (-5)))) == 5, 0x1800);
+    drawPulsingHighlight((u8 *)(&D_800BBC1D) - 0x5 - 0x38, (*((u8 *) (((s8 *) (&D_800BBC1D)) + (-5)))) == 6, 0x1800);
     statusCode = updateMenuTransition();
     { u8 *hudBase = (u8 *)&D_800BBC1D; s32 *label = getHudString(0xCE); drawHudText(label, hudBase - 0xCD, 0x3E8); }
     drawMenuCursor(&D_8022E800, (u8 *)(&D_800BBC1D) - 0xAD, 0x3E8);

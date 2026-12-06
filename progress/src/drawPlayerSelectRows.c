@@ -9,7 +9,7 @@ s32 getSlotTier(void *, s32, s32);
 s32 drawHudSpriteById(s32, s16, s16);
 s32 func_8022489C_code_80222D60(u8 *, s16, s16);
 s32 drawMenuCursor(s32 *, u8 *, s32);
-s32 func_80225034_code_80222D60(u8 *, s32, s32);
+s32 drawPulsingHighlight(u8 *, s32, s32);
 extern void *gameState;
 extern s16 localPlayerSlot;
 extern s32 raceEndPanelLeft;
@@ -72,7 +72,7 @@ extern s32 D_80222C30;
   while (rowIndex < 6);
   ptrBBE30 = &D_800BBE30;
   temp2 = *ptrBBE30 == 2;
-  func_80225034_code_80222D60(ptrBBE30 - 0x38, temp2, 0x1800);
+  drawPulsingHighlight(ptrBBE30 - 0x38, temp2, 0x1800);
   if (D_80125592 == 0)
   {
     drawMenuCursor(&D_80222C30, (u8 *)((u32)ptrBBE30 * 2 - ((u32)ptrBBE30 + 0x38)), 1);
@@ -106,7 +106,7 @@ extern s32 D_80222C30;
         u8 *rowBase = (u8 *)&menuPickedIds;
         rowPtr = (void *)((u32)rowBase + (u32)(rowIndex * 0x38));
         func_8022489C_code_80222D60(rowPtr, temp_fp, 0);
-        func_80225034_code_80222D60(rowPtr, (*((u8 *) (((char *) gameState) + 0x2950))) == rowIndex, 0x1800);
+        drawPulsingHighlight(rowPtr, (*((u8 *) (((char *) gameState) + 0x2950))) == rowIndex, 0x1800);
         drawMenuCursor(func_800E8B6C(rowIndex), rowPtr, 1);
         entryIndex = 0;
       }

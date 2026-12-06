@@ -25,7 +25,7 @@ s32 func_800F8394_code_800F784C();                  /* extern */
 s32 func_800FEE54_code_800F784C(void);        /* extern */
 s32 func_8022489C_code_80222D60(void *, s32, s16); /* extern */
 s32 drawMenuCursor(s32 *, void *, s32); /* extern */
-s32 func_80225034_code_80222D60(void *, u8, s32); /* extern */
+s32 drawPulsingHighlight(void *, u8, s32); /* extern */
 extern s32 D_800CE3A0;
 extern void *raceHudBase;
 
@@ -37,11 +37,11 @@ extern void *raceHudBase;
     temp_s0 = getHudSlotValue((*(u8 *)((s8 *)raceHudBase + 0xFCC)));
     temp_s1 = getPadPressedBits();
     func_8022489C_code_80222D60(raceHudBase + 0x114, -9, temp_s0);
-    func_80225034_code_80222D60(raceHudBase + 0x114, (*(u8 *)((s8 *)raceHudBase + 0xFF2)) == 0, 0x1800);
+    drawPulsingHighlight(raceHudBase + 0x114, (*(u8 *)((s8 *)raceHudBase + 0xFF2)) == 0, 0x1800);
     drawMenuCursor(&D_800CE3A0, raceHudBase + 0x114, 0);
     if (arg0 & 0xFF) {
         func_8022489C_code_80222D60(raceHudBase + 0xDC, -5, temp_s0);
-        func_80225034_code_80222D60(raceHudBase + 0xDC, (*(u8 *)((s8 *)raceHudBase + 0xFF2)), 0x1800);
+        drawPulsingHighlight(raceHudBase + 0xDC, (*(u8 *)((s8 *)raceHudBase + 0xFF2)), 0x1800);
         drawMenuCursor(getHudString(5), raceHudBase + 0xDC, 0);
     }
     if (isMenuAnimRunning((*(u8 *)((s8 *)raceHudBase + 0xFCC))) & 0xFF) {

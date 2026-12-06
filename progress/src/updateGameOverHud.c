@@ -22,7 +22,7 @@ M2C_UNK *getHudString(M2C_UNK);                    /* extern */
 s32 func_800F8394_code_800F784C(M2C_UNK);           /* extern */
 M2C_UNK func_8022489C_code_80222D60(void *, M2C_UNK, s16); /* extern */
 M2C_UNK drawMenuCursor(M2C_UNK *, void *, M2C_UNK); /* extern */
-M2C_UNK func_80225034_code_80222D60(void *, u8, M2C_UNK); /* extern */
+M2C_UNK drawPulsingHighlight(void *, u8, M2C_UNK); /* extern */
 extern void *gameState;
 extern M2C_UNK D_800CE3A4;
 extern void *raceHudBase;
@@ -80,8 +80,8 @@ extern void *raceHudBase;
     drawHudText(__repair_phase_storage.pointer, raceHudBase + 0x1CC, 0);
     func_8022489C_code_80222D60(raceHudBase + 0xDC, 0, slotValue);
     func_8022489C_code_80222D60(raceHudBase + 0x114, 0, slotValue);
-    func_80225034_code_80222D60(raceHudBase + 0xDC, M2C_FIELD(raceHudBase, u8 *, 0xFF2), 0x1800);
-    func_80225034_code_80222D60(raceHudBase + 0x114, M2C_FIELD(raceHudBase, u8 *, 0xFF2) == 0, 0x1800);
+    drawPulsingHighlight(raceHudBase + 0xDC, M2C_FIELD(raceHudBase, u8 *, 0xFF2), 0x1800);
+    drawPulsingHighlight(raceHudBase + 0x114, M2C_FIELD(raceHudBase, u8 *, 0xFF2) == 0, 0x1800);
     drawMenuCursor(getHudString(2), raceHudBase + 0xDC, 0);
     drawMenuCursor(getHudString(3), raceHudBase + 0x114, 0);
     __repair_phase_storage.value = 0;

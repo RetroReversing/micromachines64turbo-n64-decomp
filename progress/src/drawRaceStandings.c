@@ -4,7 +4,7 @@ s32 updateMenuTransition();
 s8 *getHudString(s32);
 s32 func_800EABB0(s32, s32, s32, s32);
 s32 drawMenuCursor(s8 *, void *, s32);
-s32 func_80225034_code_80222D60(void *, u8, s32);
+s32 drawPulsingHighlight(void *, u8, s32);
 s32 func_80225150_code_80222D60(u16);
 s32 func_8022517C_code_80222D60(s32);
 s32 func_80225A84_code_80222D60(void);
@@ -104,8 +104,8 @@ s32 drawRaceStandings(void) {
     tableIdx = func_8022517C_code_80222D60((s32) *((u16 *)((s8 *)&selectCursor)));
     if (raceMode == 5)
     {
-        func_80225034_code_80222D60((s8 *)&selectCursor - 0x272, *((u8 *)((s8 *)&selectCursor + 0x11)) == 0, 0x1800);
-        func_80225034_code_80222D60((s8 *)&selectCursor - 0x2AA, *((u8 *)((s8 *)&selectCursor + 0x11)), 0x1800);
+        drawPulsingHighlight((s8 *)&selectCursor - 0x272, *((u8 *)((s8 *)&selectCursor + 0x11)) == 0, 0x1800);
+        drawPulsingHighlight((s8 *)&selectCursor - 0x2AA, *((u8 *)((s8 *)&selectCursor + 0x11)), 0x1800);
         drawHudText(getHudString(0x55), (s8 *)&selectCursor - 0x23A, 0);
         drawMenuCursor(getHudString(3), (s8 *)&selectCursor - 0x272, 0);
         drawMenuCursor(getHudString(2), (s8 *)&selectCursor - 0x2AA, 0);

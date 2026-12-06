@@ -9,7 +9,7 @@ void *getHudString(s16);
 M2C_UNK emitRacerDisplayList(void *, M2C_UNK, M2C_UNK);
 void func_8022489C_code_80222D60(void *, s16, s16);
 void drawMenuCursor(s32, void *, M2C_UNK);
-void func_80225034_code_80222D60(void *, s32, s32);
+void drawPulsingHighlight(void *, s32, s32);
 extern M2C_UNK slotTable;
 extern M2C_UNK raceEndRows;
 extern M2C_UNK D_800BBD88;
@@ -97,7 +97,7 @@ static inline int repair_nonzero(int value) { return value != 0; }
             current = M2C_FIELD(&raceEndRows, u8 *, 0x20F);
             do { highlight = current == entryIndex; } while (0);
           }
-          func_80225034_code_80222D60(dst, highlight, 0x1000);
+          drawPulsingHighlight(dst, highlight, 0x1000);
         }
         drawMenuCursor(func_800E8B6C(entryIndex), (void *)((s8 *)&raceEndRows + (entryIndex * 0x38)), 0x7FF);
     }
