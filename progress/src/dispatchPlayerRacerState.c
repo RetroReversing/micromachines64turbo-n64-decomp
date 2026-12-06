@@ -5,7 +5,7 @@ void func_80030D1C();
 void func_80030D2C();
 void playRacerNearMissCue();
 void updateRaceObjectSpacing();
-void func_80070280();
+void updateRacerSkidMarks();
 void updateRacerSkidEffect();
 void spawnExhaustEffect();
 void playRacerProximityWarning();
@@ -24,7 +24,7 @@ void func_800716F8();
             updateRaceObjectSpacing(racer);
             return;
         case 3:
-            func_80070280(racer);
+            updateRacerSkidMarks(racer);
             return;
         case 4:
         case 5:

@@ -1100,6 +1100,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:c53655145335bfd57fc102c086736cc08641c4de5edb86e784759b089099ba10"
  },
  {
+  "function": "captureTimerValue",
+  "text": "Profile probe: this saved C scores 2378 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 2698 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1795636276.500167,
+  "score_before": 2698,
+  "score_after": 2378,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:70ef9fc9a5bb435e90507e4fddfd0de03d8de1ec6ae106bcc0943fcae472b7ac"
+ },
+ {
   "function": "captureTimeBase",
   "text": "Profile probe: this saved C scores 2144 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 2464 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -5377,7 +5386,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:9e7fbefac1d0516464b39b180eab5a5d92270a470c6f23a9bcc407979ce470cc"
  },
  {
-  "function": "func_80070280",
+  "function": "updateRacerSkidMarks",
   "text": "Best inherited draft scored 425; native SN compiler cannot recover the counter reload without losing its required post-branch address computation. A typed nonvolatile inline helper scoring 778 left exactly 12 rows: target frame 0x38 vs 0x30 and no lhu reload; forcing the helper volatile restored lhu but loaded via s0 instead of s1. Capturing counter advanced to 0x40 frame; direct counter decrement scored 463 but cached the branch value in s1 and eliminated the target lhu. An added dummy local record ballooned the frame to 0xe0 (934), confirming it was not a sound padding fix. KMC GCC score 825 also has the same missing lhu and extra multiplication NOPs, so no verified alternate profile match. Candidate was restored to saved_best before release.",
   "by": "opencode-hungerg-free-1",
   "created_at": 1795898604.0471969,
@@ -5392,6 +5401,15 @@
   "created_at": 1795898821.393449,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "captureTimerValue",
+  "text": "Reconstructed from scratch (m2c draft scored 1373): correct signatures are s32 func_800750F0(u64,u64), f64 func_80075320(s64), s64 func_80075130(f64); else-branch argument is `(t & 1) | (t >> 1)` (reverse operand order costs ~530 points); trailing zeroes must be two u64 stores (`*(u64*)&out->pad[0] = 0; *(u64*)&out->pad[2] = 0;`). Best score 160 (96.9%, 51 vs 52 insns). Only remaining diff: target has `lui; ldc1; mul.d $f12,$f0,$f12; jal func_80075130; nop`, ours schedules the mul.d into the jal delay slot. Tried and failed: separate f64 temp g, `f=f*D;` then call, `(f64)` cast, do{}while(0), if(1), goto label, comma expression \u2014 all gave identical 160 diff. O2/no-g flag variants were worse (630/320/790). Likely a dbr scheduling artifact of this compiler version.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795898900.222632,
+  "score_before": 910,
+  "score_after": 160,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:70ef9fc9a5bb435e90507e4fddfd0de03d8de1ec6ae106bcc0943fcae472b7ac"
  },
  {
   "function": "stringsEqualUpTo",
@@ -9344,6 +9362,15 @@
   "created_at": 1795917441.4979908,
   "score_before": 205,
   "score_after": 205
+ },
+ {
+  "function": "captureTimerValue",
+  "text": "Best 160 (96.9%, rev 0a05d0dc). Remaining diff: target computes `mul.d` (f0*D_80027170) before `jal func_80075130` and fills the jal delay slot with `nop`; our build places mul.d in the delay slot (51 vs 52 insns). Tried: storing the call result in a temp then assigning (still 160); storing f*D_80027170 in a local g before the call (still 160). Next step: try making the float product not schedulable into the delay slot, e.g. pass f * D_80027170 through a second function-scope float local set before the `if`, or reorder the trailing pad stores (they are already after the call).",
+  "by": "claude-haiku-5",
+  "created_at": 1795917441.73565,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:70ef9fc9a5bb435e90507e4fddfd0de03d8de1ec6ae106bcc0943fcae472b7ac"
  },
  {
   "function": "initAssetHeap",
@@ -55995,32 +56022,5 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
- },
- {
-  "function": "captureTimerValue",
-  "text": "Profile probe: this saved C scores 2378 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 2698 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1795636276.500167,
-  "score_before": 2698,
-  "score_after": 2378,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:70ef9fc9a5bb435e90507e4fddfd0de03d8de1ec6ae106bcc0943fcae472b7ac"
- },
- {
-  "function": "captureTimerValue",
-  "text": "Reconstructed from scratch (m2c draft scored 1373): correct signatures are s32 func_800750F0(u64,u64), f64 func_80075320(s64), s64 func_80075130(f64); else-branch argument is `(t & 1) | (t >> 1)` (reverse operand order costs ~530 points); trailing zeroes must be two u64 stores (`*(u64*)&out->pad[0] = 0; *(u64*)&out->pad[2] = 0;`). Best score 160 (96.9%, 51 vs 52 insns). Only remaining diff: target has `lui; ldc1; mul.d $f12,$f0,$f12; jal func_80075130; nop`, ours schedules the mul.d into the jal delay slot. Tried and failed: separate f64 temp g, `f=f*D;` then call, `(f64)` cast, do{}while(0), if(1), goto label, comma expression \u2014 all gave identical 160 diff. O2/no-g flag variants were worse (630/320/790). Likely a dbr scheduling artifact of this compiler version.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795898900.222632,
-  "score_before": 910,
-  "score_after": 160,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:70ef9fc9a5bb435e90507e4fddfd0de03d8de1ec6ae106bcc0943fcae472b7ac"
- },
- {
-  "function": "captureTimerValue",
-  "text": "Best 160 (96.9%, rev 0a05d0dc). Remaining diff: target computes `mul.d` (f0*D_80027170) before `jal func_80075130` and fills the jal delay slot with `nop`; our build places mul.d in the delay slot (51 vs 52 insns). Tried: storing the call result in a temp then assigning (still 160); storing f*D_80027170 in a local g before the call (still 160). Next step: try making the float product not schedulable into the delay slot, e.g. pass f * D_80027170 through a second function-scope float local set before the `if`, or reorder the trailing pad stores (they are already after the call).",
-  "by": "claude-haiku-5",
-  "created_at": 1795917441.73565,
-  "score_before": 160,
-  "score_after": 160,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:70ef9fc9a5bb435e90507e4fddfd0de03d8de1ec6ae106bcc0943fcae472b7ac"
  }
 ]
