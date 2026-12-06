@@ -7,25 +7,25 @@
 /* Sends a buffer to the debug host one 32-bit word at a time. Addresses in the
    RSP register range (0x04000000-0x04FFFFFF) need a special read, so they take a
    separate path. */
-void __rmonSendData(char *data, int length) {
-    int *p = (int *)data;
+/* Sends a buffer to the debug host one 32-bit word at a time, reading RSP-range addresses through the special path. */ void __rmonSendData(char *data, int length) {
+    int *wordPtr = (int *)data;
     unsigned int wordCount = ((unsigned int)length + 3) >> 2;
-    int word;
+    int rspWord;
     int tmpWord;
     if (!((unsigned int)data & 3)) {
         while (wordCount--) {
-            if ((unsigned int)p >= 0x04000000U && (unsigned int)p < 0x05000000U) {
-                func_800834E0(p++, &word);
-                __rmonIOputw(word);
+            if ((unsigned int)wordPtr >= 0x04000000U && (unsigned int)wordPtr < 0x05000000U) {
+                func_800834E0(wordPtr++, &rspWord);
+                __rmonIOputw(rspWord);
             } else {
-                __rmonIOputw(*p++);
+                __rmonIOputw(*wordPtr++);
             }
         }
     } else {
         while (wordCount--) {
-            __rmonMemcpy(&tmpWord, p, 4);
+            __rmonMemcpy(&tmpWord, wordPtr, 4);
             __rmonIOputw(tmpWord);
-            p++;
+            wordPtr++;
         }
     }
     __rmonIOflush();
