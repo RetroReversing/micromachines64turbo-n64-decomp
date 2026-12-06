@@ -18,8 +18,8 @@ s32 loadTransformMatrix(s32 *);                   /* extern */
 s32 setTransformOrigin(s32 *);                       /* extern */
 s32 transformPointByMatrix(u16 *, s32 *);                /* extern */
 s32 projectPointToScreen(u16 *, void *);                   /* extern */
-s32 func_8004BBC8(s32, s32);                    /* extern */
-s32 func_8004BBE0(s32);                     /* extern */
+s32 setScreenCenter(s32, s32);                    /* extern */
+s32 setProjFocalScale(s32);                     /* extern */
 s32 checkRaceFinish();                            /* extern */
 s32 func_800D041C();                            /* extern */
 s32 copyStateWithDeltas(void *, u16 *);                       /* extern */
@@ -137,8 +137,8 @@ s32 __repair_phase_temp_a0_2;
     }
     D_800B2858 = (s32) D_800B28A8;
     if ((currentRacerIndex != -1) || ((*(u8 *)((s8 *)arg0 + 0x66)) != 0) || (raceStartInProgress != 0)) goto reset_rest;
-    func_8004BBC8(0x140, 0xF0);
-    func_8004BBE0(0x200);
+    setScreenCenter(0x140, 0xF0);
+    setProjFocalScale(0x200);
     spB4 = sp40;
 loop_16:
     sp30[0] = D_800B2816 + ((u16 *) sp48)[1];
@@ -254,8 +254,8 @@ loop_16:
 block_53:
         if (sp9C >= 8) {
 block_54:
-            func_8004BBC8((s16)((u16 *)&viewportSize)[0] / 2, (s16)((u16 *)&viewportSize)[1] / 2);
-            func_8004BBE0(0x100);
+            setScreenCenter((s16)((u16 *)&viewportSize)[0] / 2, (s16)((u16 *)&viewportSize)[1] / 2);
+            setProjFocalScale(0x100);
             if (sp9C < 8) {
                 D_80094028 = 0;
             } else {

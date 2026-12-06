@@ -35,7 +35,7 @@ s32 queueMarkedSlotsForSort();
 s32 func_800E26A8();
 s32 func_800E26C0();
 s32 func_800E26F8();
-s32 func_800E4C68();
+s32 setDefaultViewport();
 s32 setupSceneCamera();
 s32 func_8012DFA0();
 s32 func_80130EA8();
@@ -55,7 +55,7 @@ void drawSceneFrame(void) {
     SceneOrigin origin;
 
     setupSceneCamera(&cameraState);
-    func_800E4C68();
+    setDefaultViewport();
     buildRotationMatrix(&D_800AD1B8, origin.rotMatrix);
     func_8004AD28(origin.rotMatrix, &D_800AD1C0);
     origin.originX += D_80100670[0];

@@ -57,7 +57,7 @@ M2C_UNK startRaceHudPageSound(s32);                         /* extern */
 M2C_UNK initObjectPoolsAndMarkers();                            /* extern */
 M2C_UNK resetDrawLists();                            /* extern */
 M2C_UNK initCameraState(M2C_UNK *);                   /* extern */
-M2C_UNK func_800E4C68();                            /* extern */
+M2C_UNK setDefaultViewport();                            /* extern */
 M2C_UNK func_800E61C0();                            /* extern */
 M2C_UNK func_8012C910();                            /* extern */
 M2C_UNK func_8012CA88();                            /* extern */
@@ -159,7 +159,7 @@ void resetGameSession(void) {
     setSessionTimers(raceHudPage);
     func_800CEDE0();
     startRaceHudPageSound(raceHudPage);
-    func_800E4C68();
+    setDefaultViewport();
     resetCameraView(&cameraState);
     initRaceStage(raceHudPage);
     if (altSoundMode != 0) {

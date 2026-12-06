@@ -2,7 +2,7 @@
 extern s32 screenCenterX;
 extern s32 screenCenterY;
 
-void func_8004BBC8(s32 arg0, s32 arg1) {
+void setScreenCenter(s32 arg0, s32 arg1) {
     screenCenterX = arg0;
     screenCenterY = arg1;
 }
