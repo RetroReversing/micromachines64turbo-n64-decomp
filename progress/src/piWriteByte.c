@@ -18,10 +18,10 @@ typedef s32 M2C_UNK32;
 M2C_UNK piWriteWord(s32, s32);                    /* extern */
 s32 piReadWord(s32);                             /* extern */
 
-void piWriteByte(s32 arg0, u8 arg1) {
-    s32 sh;
+/* Writes one byte at a PI bus address by read-modifying the containing 32-bit word, using big-endian byte lanes. */ void piWriteByte(s32 address, u8 value) {
+    s32 shift;
 
-    sh = (~arg0 & 3) * 8;
-    arg0 &= ~3;
-    piWriteWord(arg0, (piReadWord(arg0) & ~(0xFF << sh)) | (arg1 << sh));
+    shift = (~address & 3) * 8;
+    address &= ~3;
+    piWriteWord(address, (piReadWord(address) & ~(0xFF << shift)) | (value << shift));
 }
