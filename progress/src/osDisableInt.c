@@ -16,10 +16,10 @@ typedef s32 M2C_UNK32;
 s32 cpuReadStatus();                                /* extern */
 M2C_UNK cpuWriteStatus(s32);                         /* extern */
 
-s32 osDisableInt(void) {
-    s32 temp_v0;
+/* Clears the interrupt-enable bit in the CPU status register and returns whether interrupts were enabled before. */ s32 osDisableInt(void) {
+    s32 oldStatus;
 
-    temp_v0 = cpuReadStatus();
-    cpuWriteStatus(temp_v0 & ~1);
-    return temp_v0 & 1;
+    oldStatus = cpuReadStatus();
+    cpuWriteStatus(oldStatus & ~1);
+    return oldStatus & 1;
 }
