@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 loadAssetBank();
 s32 loadTrackDataTables();
 s32 loadGameDataBlocks();
-s32 func_8004362C();
+s32 applyRecordTemplate();
 s32 func_8012FE58();
 extern char D_5076EE0[];
 extern char D_6043100[];
@@ -29,7 +29,7 @@ extern char D_80094290[];
 extern char D_80094294[];
 extern char D_80094298[];
 extern char D_800942E4[];
-extern s32 D_800B2D6C;
+extern s32 gRecordCount;
 extern s32 D_800B2D7C;
 extern s8 D_800B2D94;
 extern s32 D_800B2DA0;
@@ -85,7 +85,7 @@ void enterGameMode(s32 modeId, s32 subModeId) {
     if (modeIdx == 6)
     {
         D_80094284 = 1;
-        D_8009428C = D_800B2D6C - 1;
+        D_8009428C = gRecordCount - 1;
     }
     else
     {
@@ -98,7 +98,7 @@ void enterGameMode(s32 modeId, s32 subModeId) {
         temp_v0_2 = subModeId & 0xFF;
         if (((temp_v0_2 == 2) | (temp_v0_2 == 4)) != 0)
         {
-            func_8004362C();
+            applyRecordTemplate();
         }
     }
     if (((modeId & 0xFF) == 1) & ((subModeId & 0xFF) == 4))

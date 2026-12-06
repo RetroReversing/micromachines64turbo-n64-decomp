@@ -1,5 +1,5 @@
 extern s32 sHudBufferBase;
-extern s32 D_800B2D98;
+extern s32 gRecordTable;
 extern s32 hudSlotTable;
 extern u8 D_8021FCB0[];
 extern u8 fillTable[];
@@ -21,7 +21,7 @@ extern u8 D_8021FCBF[];
     slotRecord = hudSlotTable;
     recordOffset = slotIndex * 0xC;{ s32 __repair_value; __repair_value = recordOffset + slotRecord; slotRecord = __repair_value; }
     *(s32 *)(D_8021FCB0 + entryOffset) = sHudBufferBase + *(s32 *)((u8 *)slotRecord + 0);
-    *(s32 *)(fillTable + entryOffset) = D_800B2D98 + *(s32 *)((u8 *)slotRecord + 4);
+    *(s32 *)(fillTable + entryOffset) = gRecordTable + *(s32 *)((u8 *)slotRecord + 4);
     D_8021FCB9[entryOffset] = 0;
     D_8021FCB8[entryOffset] = 0;
     D_8021FCBD[entryOffset] = *(u8 *)((u8 *)(recordOffset + hudSlotTable) + 9) - 1;

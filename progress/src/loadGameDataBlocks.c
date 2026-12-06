@@ -16,13 +16,13 @@ extern char D_B03E8320[];
 extern s32 D_80094260;
 extern s32 D_80094254;
 extern s32 D_80094258;
-extern u32 D_800B2D6C;
+extern u32 gRecordCount;
 extern s32 D_800B2D7C;
 extern s32 sHudBufferBase;
 extern u32 D_800B2D84;
 extern s32 gTrackDataEnd;
 extern u8 D_800B2D94;
-extern s32 D_800B2D98;
+extern s32 gRecordTable;
 extern u32 *hudSlotTable;
 extern s32 gTrackDataBase;
 
@@ -38,7 +38,7 @@ extern s32 gTrackDataBase;
     heapCursor = (gTrackDataEnd + 0xF) & ~0xF;
     blockSize = heapAlloc(4, 0);
     func_8004360C(heapCursor, blockSize, 4);
-    D_800B2D6C = *(u32 *)blockSize;
+    gRecordCount = *(u32 *)blockSize;
     func_800E6240(4);
     heapCursor += 4;
     blockSize = heapAlloc(4, 0);
@@ -46,7 +46,7 @@ extern s32 gTrackDataBase;
     D_800B2D84 = *(u32 *)blockSize;
     func_800E6240(4);
     heapCursor += 4;
-    blockSize = D_800B2D6C * 12;
+    blockSize = gRecordCount * 12;
     hudSlotTable = heapAlloc(blockSize, 0);
     func_80043928(hudSlotTable, heapCursor, blockSize);
     heapCursor = (heapCursor + blockSize + 0xF) & ~0xF;
@@ -56,12 +56,12 @@ extern s32 gTrackDataBase;
         func_800E6240(func_800E6270(1) - (blockPtr += sHudBufferBase));
     }
     heapCursor = (heapCursor + 0xF) & ~0xF;
-    func_8004383C(&heapCursor, &D_800B2D98);
+    func_8004383C(&heapCursor, &gRecordTable);
     if (D_800B2D94 == 5) {
         blockPtr = loadRaceHudPageAlt();
-        func_800E6240(func_800E6270(1) - (blockPtr += D_800B2D98));
+        func_800E6240(func_800E6270(1) - (blockPtr += gRecordTable));
     }
-    for (blockIndex = 0; blockIndex < D_800B2D6C; blockIndex++) {
+    for (blockIndex = 0; blockIndex < gRecordCount; blockIndex++) {
         initHudSlotEntry(blockIndex);
     }
     heapCursor = (heapCursor + 0xF) & ~0xF;
