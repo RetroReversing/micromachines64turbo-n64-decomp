@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s16 atan2Angle(s16, s16);                        /* extern */
-M2C_UNK func_80050714();                            /* extern */
+M2C_UNK updateVehicleMotion();                            /* extern */
 M2C_UNK func_80050A50(s32);                         /* extern */
 M2C_UNK func_80050AC4(s32);                         /* extern */
 s16 func_80050B44(s16, s16);                        /* extern */
@@ -63,5 +63,5 @@ void func_8005059C(void) {
         var_v0 = (u16) -(s32) D_800B8526;
     }
     D_800B852E = (s16) var_v0;
-    func_80050714();
+    updateVehicleMotion();
 }
