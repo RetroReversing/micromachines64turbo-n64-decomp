@@ -7,7 +7,7 @@ void func_80066D30(void);
 s32 func_800685BC(s32);
 void func_8006CE1C(s32, s16, s16);
 s32 func_8006CFBC(u16 *, u16 *);
-void func_8006EC00(void *);
+void dispatchPlayerRacerState(void *);
 void func_8006EE30(void *);
 void func_8006EE64(void *);
 void func_8006EFB0(void *);
@@ -250,7 +250,7 @@ void updatePlayerRacerInput(void *arg0)
       {
         do
         {
-          func_8006EC00(arg0);
+          dispatchPlayerRacerState(arg0);
         }
         while (0);
       }
