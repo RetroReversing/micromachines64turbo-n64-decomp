@@ -62,7 +62,7 @@ s32 __osContRamWrite(s32, s32, u16, u16 *, s32);
    banks[]; the first copy whose checksum matches the stored words at buf[14]/buf[15] is
    the good one, and it is then written back over the other copies. Returns 0 on success,
    10 if no copy is valid, or the error from a failed read or write. */
-/* Checks the controller pak ID block copies and rewrites the good copy over the bad ones. */ /* Checks the controller pak ID block copies and rewrites the good copy over the bad ones. */ s32 __osCheckPackId(void *pfsHandle, u16 *pakBuf)
+/* Checks the controller pak ID block copies and rewrites the good copy over the bad ones. */ /* Checks the controller pak ID block copies and rewrites the good copy over the bad ones. */ s32 __osCheckPackId(void *siEventMesgQueue, u16 *pakBuf)
 {
   u16 banks[4];
   u16 sum;
@@ -79,7 +79,7 @@ s32 __osContRamWrite(s32, s32, u16, u16 *, s32);
   int lastBank;
   int noValidCopyErr;
 
-  if (((*((u8 *) (((s8 *) pfsHandle) + 0x65))) == 0) || ((result = __osPfsSelectBank(pfsHandle, 0)) == 0))
+  if (((*((u8 *) (((s8 *) siEventMesgQueue) + 0x65))) == 0) || ((result = __osPfsSelectBank(siEventMesgQueue, 0)) == 0))
   {
     badCopyIndex = 1;
     pageCursor = &banks[1];
@@ -89,7 +89,7 @@ s32 __osContRamWrite(s32, s32, u16, u16 *, s32);
     banks[2] = 4;
     banks[3] = lastBank;
     loop_3:
-    result = __osContRamRead(*((s32 *) (((s8 *) pfsHandle) + 4)), *((s32 *) (((s8 *) pfsHandle) + 8)), *pageCursor, pakBuf);
+    result = __osContRamRead(*((s32 *) (((s8 *) siEventMesgQueue) + 4)), *((s32 *) (((s8 *) siEventMesgQueue) + 8)), *pageCursor, pakBuf);
 
     if (result == 0)
     {
@@ -128,7 +128,7 @@ s32 __osContRamWrite(s32, s32, u16, u16 *, s32);
       {
         if (i != badCopyIndex)
         {
-          writeErr = __osContRamWrite(*((s32 *) (((s8 *) pfsHandle) + 4)), *((s32 *) (((s8 *) pfsHandle) + 8)), *writeBank, pakBuf, writeFlag);
+          writeErr = __osContRamWrite(*((s32 *) (((s8 *) siEventMesgQueue) + 4)), *((s32 *) (((s8 *) siEventMesgQueue) + 8)), *writeBank, pakBuf, writeFlag);
           if (writeErr != 0)
           {
             return writeErr;

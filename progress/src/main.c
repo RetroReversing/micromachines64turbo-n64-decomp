@@ -17,12 +17,12 @@ M2C_UNK func_800841F0();                            /* extern */
 M2C_UNK osStartThread(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_8009B960;
 extern M2C_UNK D_800A5960;
-extern M2C_UNK func_8002CCA0;
+extern M2C_UNK initEventMesgQueues;
 
 void main(void) {
     func_800841F0();
     M2C_FIELD(&D_800A5960, s32 *, 0) = 0;
     M2C_FIELD(&D_800A5960, s32 *, 8) = 0;
-    osCreateThread(&D_800A5960, 1, (char *)&func_8002CCA0 + 0x14C, 0, &D_8009B960, 8);
+    osCreateThread(&D_800A5960, 1, (char *)&initEventMesgQueues + 0x14C, 0, &D_8009B960, 8);
     osStartThread(&D_800A5960);
 }

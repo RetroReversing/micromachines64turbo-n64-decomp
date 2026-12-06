@@ -3,7 +3,7 @@ extern s32 padSecondaryIndex[];
 extern s32 padTertiaryIndex[];
 extern u8 padBuffers[][0x10];
 extern s32 padPakStatus[];
-extern s32 pfsHandle;
+extern s32 siEventMesgQueue;
 
 void func_800337E0(void);
 void *getPadStatusTable(void);
@@ -30,7 +30,7 @@ s32 osPfsIsPlug(void *, u8 *);
     }
     activePadMask = getActivePadMask() & 0xFF;
     padStatus = getPadStatusTable();
-    osPfsIsPlug(&pfsHandle, &plugMask);
+    osPfsIsPlug(&siEventMesgQueue, &plugMask);
     for (i = 0; i < 4; i++) {
         if (((s32) plugMask >> i) & 1) {
             if ((padStatus[i * 2] & 1) && (padStatus[i * 2] & 4)) {

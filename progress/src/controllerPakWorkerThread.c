@@ -1,7 +1,7 @@
 void func_800338E8();
 s32 func_80034A4C(),func_80033928(),readWriteControllerPakFile(),pfsGetFileState(),osPfsFindFile(),func_8007E820(),osPfsAllocateFile(),osPfsDeleteFile(),osPfsFreeBlocks(),osPfsIsPlug(),osPfsRepairId(),osRecvMesg(),osSendMesg();
 extern s32 D_80093B5C;
-extern char pfsHandle[],D_800AD460[],D_800AF670[],D_800AF690[],D_800AF6C0[],D_800AF880[],D_800AF890[];
+extern char siEventMesgQueue[],D_800AD460[],D_800AF670[],D_800AF690[],D_800AF6C0[],D_800AF880[],D_800AF890[];
 extern s32 D_800AF860,D_800AF864,D_800AF868,D_800AF870,D_800AF894;
 extern u16 D_800AF86C;
 extern char D_800AF8B0[][16][32];
@@ -52,7 +52,7 @@ void controllerPakWorkerThread(void) {
             if (RES==0) padBuffers[port][D_800AF894]=0;
             break;
         case 3:
-            if (osPfsIsPlug(pfsHandle,&padBlockedMask)==0) {
+            if (osPfsIsPlug(siEventMesgQueue,&padBlockedMask)==0) {
                 if ((padBlockedMask >> port)&1) RES=1;
                 else RES=0;
             } else RES=0;

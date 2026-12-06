@@ -5,7 +5,7 @@ s32 func_80083EA0();
 s32 osMotorInit();
 s32 osRecvMesg();
 s32 osSendMesg();
-extern char pfsHandle[];
+extern char siEventMesgQueue[];
 extern char gRumbleRequestQueue[];
 extern char gRumbleReplyQueue[];
 extern char gRumblePaks[];
@@ -57,7 +57,7 @@ void rumbleThreadMain(void)
       motorMask &= clearMask;
       pakOffset = padIdx * 0x68;
       pakPtr = gRumblePaks + pakOffset;
-      if (osMotorInit(pfsHandle, pakPtr, padIdx) == 0)
+      if (osMotorInit(siEventMesgQueue, pakPtr, padIdx) == 0)
       {
         effectMask = keptEffect | motorBit;
         __osMotorAccess(pakPtr, 0);
@@ -79,7 +79,7 @@ void rumbleThreadMain(void)
         motorMask &= clearMask;
         pakOffset = padIdx * 0x68;
         pakPtr = gRumblePaks + pakOffset;
-        if (osMotorInit(pfsHandle, pakPtr, padIdx) == 0)
+        if (osMotorInit(siEventMesgQueue, pakPtr, padIdx) == 0)
         {
           effectMask = keptEffect | motorBitStop;
           __osMotorAccess(pakPtr, 0);

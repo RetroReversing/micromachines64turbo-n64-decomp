@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSetEventMesg(M2C_UNK, M2C_UNK *, s32);     /* extern */
 M2C_UNK osViSetEvent(M2C_UNK *, s32, M2C_UNK);      /* extern */
-extern M2C_UNK D_800A7CC8;
+extern M2C_UNK viEventMesgQueue;
 extern M2C_UNK D_800A7F68;
 extern M2C_UNK D_800A7F80;
 extern M2C_UNK D_800A7F88;
@@ -23,7 +23,7 @@ extern M2C_UNK D_800AA520;
 extern M2C_UNK D_800AA538;
 extern M2C_UNK D_800AA550;
 extern M2C_UNK D_800AA568;
-extern M2C_UNK D_800AA570;
+extern M2C_UNK spEventMesgQueue;
 extern M2C_UNK D_800AA588;
 extern M2C_UNK D_800AA58C;
 extern M2C_UNK D_800AA5B0;
@@ -35,20 +35,21 @@ extern M2C_UNK D_800AC7B0;
 extern s32 D_800AC7BC;
 extern M2C_UNK D_800AC7D8;
 extern M2C_UNK D_800ACF40;
-extern M2C_UNK pfsHandle;
+extern M2C_UNK siEventMesgQueue;
 
-void func_8002CCA0(void) {
+/* Creates the game's message queues, then subscribes the SP and SI event queues and the VI retrace queue. */
+void initEventMesgQueues(void) {
     osCreateMesgQueue(&D_800A7F88, &D_800AC7D8, 0x190);
     osCreateMesgQueue(&D_800AA550, &D_800AA5F4, 1);
-    osCreateMesgQueue(&D_800AA570, &D_800AC7A8, 1);
-    osSetEventMesg(4, &D_800AA570, D_800AC7BC);
-    osCreateMesgQueue(&D_800A7CC8, &D_800AA588, 1);
-    osViSetEvent(&D_800A7CC8, D_800AC7BC, 1);
+    osCreateMesgQueue(&spEventMesgQueue, &D_800AC7A8, 1);
+    osSetEventMesg(4, &spEventMesgQueue, D_800AC7BC);
+    osCreateMesgQueue(&viEventMesgQueue, &D_800AA588, 1);
+    osViSetEvent(&viEventMesgQueue, D_800AC7BC, 1);
     osCreateMesgQueue(&D_800AA5B0, &D_800A7F80, 1);
     osCreateMesgQueue(&D_800ACF40, &D_800AA568, 1);
     osCreateMesgQueue(&D_800AA520, &D_800AA5D0, 8);
     osCreateMesgQueue(&D_800AA538, D_800AA5F0, 1);
     osCreateMesgQueue(&D_800A7F68, &D_800AA58C, 1);
-    osCreateMesgQueue(&pfsHandle, &D_800AC7B0, 1);
-    osSetEventMesg(5, &pfsHandle, 1);
+    osCreateMesgQueue(&siEventMesgQueue, &D_800AC7B0, 1);
+    osSetEventMesg(5, &siEventMesgQueue, 1);
 }

@@ -15,7 +15,7 @@ extern char D_8009B684[];
 extern char D_8009B686[];
 extern char D_8009B688[];
 extern char contConnectedMask[];
-extern char pfsHandle[];
+extern char siEventMesgQueue[];
 
 void func_8002C54C(void) {
     s32 temp_v0;
@@ -23,7 +23,7 @@ void func_8002C54C(void) {
     s32 var_a0;
     s32 var_v0;
 
-    osContInit(pfsHandle, contConnectedMask, contConnectedMask - 0x118);
+    osContInit(siEventMesgQueue, contConnectedMask, contConnectedMask - 0x118);
     { u8 *p; do { p = (u8 *) &contPollCount; } while (0); *(s32 *) p = 0; *(s32 *) (p + 0x4) = 0; }
     var_a0 = 0;
     do {

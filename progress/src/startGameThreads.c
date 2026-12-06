@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002CCA0();                            /* extern */
+M2C_UNK initEventMesgQueues();                            /* extern */
 M2C_UNK func_80077650(M2C_UNK, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, s32, M2C_UNK *, s32); /* extern */
 M2C_UNK osSetThreadPri(M2C_UNK, M2C_UNK);            /* extern */
@@ -58,7 +58,7 @@ extern M2C_UNK func_8002E008;
     M2C_FIELD(&D_800AC5F8, s32 *, 0) = 0;
     M2C_FIELD(&D_800AC5F8, s32 *, 8) = 0;
     osCreateThread(&D_800AC5F8, 7, &D_8002C430, threadArg, &D_800ac5f8, 9);
-    func_8002CCA0();
+    initEventMesgQueues();
     osStartThread(&D_800A5B10);
     osStartThread(&D_800ACF78);
     osStartThread(&D_800AC5F8);
