@@ -46,46 +46,46 @@ void func_8008C490(void *);
 
 /* Writes one field of effect parameter slot (id - 2): id picks the slot
  * (8 fields per slot), and the field index picks what is stored. */
-s32 alFxParamHdl(AlFxBank *bank, s32 id, s32 *src) {
-    s32 n = id - 2;
-    s32 field = n % 8;
-    s32 val;
+/* Writes one field of an effect parameter slot selected by slotId, converting the raw value per field. */ s32 alFxParamHdl(AlFxBank *bank, s32 slotId, s32 *valuePtr) {
+    s32 slotField = slotId - 2;
+    s32 fieldIndex = slotField % 8;
+    s32 value;
 
-    id = n / 8;
-    val = *src;
-    switch (field) {
+    slotId = slotField / 8;
+    value = *valuePtr;
+    switch (fieldIndex) {
     case 0:
-        bank->params[id].start = val & ~7;
+        bank->params[slotId].start = value & ~7;
         break;
     case 1:
-        bank->params[id].end = val & ~7;
+        bank->params[slotId].end = value & ~7;
         break;
     case 3:
-        bank->params[id].v8 = val;
+        bank->params[slotId].v8 = value;
         break;
     case 2:
-        bank->params[id].vA = val;
+        bank->params[slotId].vA = value;
         break;
     case 4:
-        bank->params[id].vC = val;
+        bank->params[slotId].vC = value;
         break;
     case 5:
-        bank->params[id].rate = (f32)((f64)((f32)val / 1000.0f) * 2.0 / (f64)*(s32 *)(D_8009A700 + 0x44));
+        bank->params[slotId].rate = (f32)((f64)((f32)value / 1000.0f) * 2.0 / (f64)*(s32 *)(D_8009A700 + 0x44));
         break;
     case 6: {
-        f64 t = (f64)(f32)val / D_80027EC0;
-        s32 diff = bank->params[id].end - bank->params[id].start;
-        f64 d = (f64)diff;
-        if (diff < 0) {
-            d += D_80027EC8;
+        f64 scaled = (f64)(f32)value / D_80027EC0;
+        s32 loopSpan = bank->params[slotId].end - bank->params[slotId].start;
+        f64 loopSpanF = (f64)loopSpan;
+        if (loopSpan < 0) {
+            loopSpanF += D_80027EC8;
         }
-        bank->params[id].decay = (f32)(t * d);
+        bank->params[slotId].decay = (f32)(scaled * loopSpanF);
         break;
     }
     case 7:
-        if (bank->params[id].buf != NULL) {
-            *(s16 *)bank->params[id].buf = val;
-            func_8008C490(bank->params[id].buf);
+        if (bank->params[slotId].buf != NULL) {
+            *(s16 *)bank->params[slotId].buf = value;
+            func_8008C490(bank->params[slotId].buf);
         }
         break;
     }
