@@ -18,7 +18,7 @@ typedef struct { u8 bytes[8]; } Byte8;
 
 void resetSceneHeapAndLoadAssets();
 void func_80043E4C();
-void func_80044A90();
+void resetSlotsAndForward();
 s32 spawnSceneObject();
 s32 loadRacerAssetBuffers();
 
@@ -42,7 +42,7 @@ extern s16 D_8025A7D0;
     savedCourseId = courseId;
     spawnPos = D_8022E88C;
     spawnRot = D_8022E894;
-    func_80044A90();
+    resetSlotsAndForward();
     raceObjectCount = 1;
     courseId = (s16)courseId;
     resetSceneHeapAndLoadAssets(courseId, 3);

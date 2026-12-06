@@ -4,7 +4,7 @@ s32 fillRaceObjectRecords();
 s32 initAssetHeaps();
 s32 func_80043E4C();
 s32 loadRacerAssetBuffers();
-s32 func_80044A90();
+s32 resetSlotsAndForward();
 s32 startMenuAnim();
 s32 resetHudSlotStates();
 s32 initHudPanel();
@@ -77,7 +77,7 @@ char *__repair_phase___base_D_80108178;
     *((u8 *) (((char *) raceHudBase) + 0x891)) = (u8) (*((u8 *) (((char *) gameState) + 0x6E)));
   }
   resetRaceTransitionState();
-  func_80044A90();
+  resetSlotsAndForward();
   initEffectSlotPool();
   resetHudSlotStates();
   if (((((u32) ((*((u8 *) (((char *) gameState) + 0x70))) - 3)) < 2U) && ((*((u8 *) (((char *) gameState) + 0x71))) == 1)) && ((*((u8 *) (((char *) gameState) + 0x296C))) != ((*((u8 *) (((char *) gameState) + 0x6E))) - 1)))

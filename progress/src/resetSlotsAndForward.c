@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK initSlotPools();                            /* extern */
 M2C_UNK updateForwardVector();                            /* extern */
 
-void func_80044A90(void) {
+/* Resets the slot pools, then recomputes the forward vector from the current heading and elevation. */ void resetSlotsAndForward(void) {
     initSlotPools();
     updateForwardVector();
 }

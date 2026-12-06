@@ -29,7 +29,7 @@ M2C_UNK enterGameMode(u8, u8);                      /* extern */
 M2C_UNK loadRacerAssetBuffers();                            /* extern */
 M2C_UNK loadSessionOverlay();                            /* extern */
 M2C_UNK initSlotFlagBytes();                            /* extern */
-M2C_UNK func_80044A90();                            /* extern */
+M2C_UNK resetSlotsAndForward();                            /* extern */
 M2C_UNK func_80044E8C();                            /* extern */
 M2C_UNK initSlotDataPool();                            /* extern */
 M2C_UNK resetCameraView(M2C_UNK *);                   /* extern */
@@ -134,7 +134,7 @@ void resetGameSession(void) {
     scanObjectGrids();
     initObjectNodePool();
     initResourceSlotTable();
-    func_80044A90();
+    resetSlotsAndForward();
     initObjectPoolsAndMarkers();
     resetScriptSequence();
     func_80044E8C();

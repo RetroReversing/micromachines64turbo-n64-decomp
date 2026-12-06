@@ -3,7 +3,7 @@ extern Bounds8 D_800CE270;
 extern u8 *gameState;
 extern void *raceHudBase;
 
-void func_80044A90(void);
+void resetSlotsAndForward(void);
 void sortRaceEntriesByOrder(void);
 void initAssetHeaps(void);
 void fillRaceObjectRecords(void);
@@ -20,7 +20,7 @@ void initHudPanel(void *, s8, s8, s8, s32, s32, u16, u16);
 
     sp[0] = D_800CE270;
     sp[1] = D_800CE270;
-    func_80044A90();
+    resetSlotsAndForward();
     racerIdx = 0;
     sortRaceEntriesByOrder();
     racerCount = gameState[0x6E];

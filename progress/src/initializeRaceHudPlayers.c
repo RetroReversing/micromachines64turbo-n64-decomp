@@ -1,4 +1,4 @@
-s32 func_80044A90();
+s32 resetSlotsAndForward();
 s32 setHudPanelTint(void *, s32, s32, s32, s32, s32);
 s32 initHudPanel(void *, s32, s32, s32, s32, s32, s32, s32);
 s32 getRacerName(s32);
@@ -45,7 +45,7 @@ inline static void *inline_fn_r(s32 off, s32 base)
   sortRaceEntriesByByte9();
   playerIndex = 0;
   assignRacerSlots();
-  func_80044A90();
+  resetSlotsAndForward();
   initEffectSlotPool();
   __repair_literal = 0;
   if (raceObjectCount > __repair_literal)

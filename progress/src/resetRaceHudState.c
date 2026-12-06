@@ -1,7 +1,7 @@
 s32 resetDmaHeapAndLoadAssets(s8, s32);
 s32 func_80043E4C();
 s32 loadRacerAssetBuffers();
-s32 func_80044A90();
+s32 resetSlotsAndForward();
 s32 spawnSceneObject(s32, s16 *, void *, s32, s32, s32);
 s32 getRacerPlace(s32);
 extern s32 gNodeTableCount;
@@ -18,7 +18,7 @@ void *__repair_phase_p80108220;
 
     hud = raceHudBase;
     spawnFlags = (*(u8 *)((s8 *)hud + 0x976));
-    func_80044A90();
+    resetSlotsAndForward();
     hud = raceHudBase;
     resetDmaHeapAndLoadAssets((*(s8 *)((s8 *)hud + 0x974)), 3);
     (*(s16 *)((s8 *)&D_802082C6 + 0)) = 3;

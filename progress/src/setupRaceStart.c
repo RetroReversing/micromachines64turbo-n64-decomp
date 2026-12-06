@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s16 registerAssetSlot(s32);                             /* extern */
 M2C_UNK func_80031DA8(M2C_UNK);                     /* extern */
-M2C_UNK func_80044A90();                            /* extern */
+M2C_UNK resetSlotsAndForward();                            /* extern */
 s32 spawnSceneObject(M2C_UNK, s16 *, s16 *, M2C_UNK, s32, s32); /* extern */
 M2C_UNK initResourceSlotTable();                            /* extern */
 M2C_UNK initEffectSlotPool();                            /* extern */
@@ -121,7 +121,7 @@ block_11:
     resetDrawLists();
     initPlayerSlotEntries(&sRacerSlot0, &D_20557B0, &D_E0B6178, 2);
     setPlayerSlotData(&sRacerSlot0, &D_E0B6178, 0);
-    func_80044A90();
+    resetSlotsAndForward();
     startPos[0] = 0x1A0;
     startPos[1] = 0;
     startPos[2] = 0x64;

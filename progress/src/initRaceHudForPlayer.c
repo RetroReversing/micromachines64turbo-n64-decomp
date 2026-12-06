@@ -3,7 +3,7 @@ typedef struct { u8 b[8]; } Blk8;
 void initAssetHeaps(void);
 void func_80043E4C(void);
 void loadRacerAssetBuffers(void);
-void func_80044A90(void);
+void resetSlotsAndForward(void);
 s32 spawnSceneObject(s32, void *, void *, s16, u16, u8);
 
 extern Blk8 D_800CE270;
@@ -23,7 +23,7 @@ struct __rows_D_80108220_8 { char pad[0x510]; struct { s32 m0; char p4[0x4]; } e
     idx[1] = 0x52;
     a = D_800CE270;
     b = D_800CE270;
-    func_80044A90();
+    resetSlotsAndForward();
     *(s16 *)(D_802082DE + 0) = (s16)D_80096A10[playerIndex];
     *(s16 *)(D_802082DE + 0x270) = (s16)D_80096A10[playerIndex];
     *(s16 *)(D_802082DE - 0x18) = 0;
