@@ -18,7 +18,7 @@ s32 updateRacerModeHandler();
 s32 integrateRacerPosition();
 s32 spawnRacerEffectObject();
 
-/* Advances a racer's bob effect: once the position is integrated, it bobs the height along a sine wave for 50 ticks, plays a splash cue at tick 40, then spawns an effect object; afterwards it hands off to the racer mode handler while the racer is below its target height. */ void updateRacerBobEffect(void *racer) {
+/* Advances a racer's bob effect: while active it bobs the height along a sine wave for 50 ticks, plays a sound at tick 40, then spawns an effect object; otherwise it runs the racer mode handler while the racer is below its target height. */ /* Advances a racer's bob effect: once the position is integrated, it bobs the height along a sine wave for 50 ticks, plays a splash cue at tick 40, then spawns an effect object; afterwards it hands off to the racer mode handler while the racer is below its target height. */ void updateRacerBobEffect(void *racer) {
     u16 bobCount;
 
     integrateRacerPosition(racer, M2C_FIELD(racer, s16 *, 0x16C));
