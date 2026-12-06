@@ -8117,15 +8117,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7a3ea9962c2a45ad91f222ebf8b50ea47485fdcae83328736ba5d67bb1deed21"
  },
  {
-  "function": "drawEffectSprite",
-  "text": "Stopping this session at low effort. Saved best (revision 8e2f837a1c1374cc1113, historical 450) is the m2c draft with `M2C_FIELD(&D_800AD1E4, ...)` display-list writes. My hand-rewritten version with a local `void **base` scored 2255 (worse), so it is discarded. The target re-materializes the list base per word (`lui $a0,%hi(D_800AD1E4)` + `addiu`) and keeps the list pointer in $v1, while my version kept it in $s2. The `bnez $a1` encodings differ (0x14a00041 target vs 0x14a0003f), so the arm sizes or word counts differ. Next step: start from the saved draft, check the `if (!(arg1 & 0xFF))` arm sizes against the target's branch offset, then fix the per-word base reload before touching registers.",
-  "by": "claude-haiku-2",
-  "created_at": 1795915549.08205,
-  "score_before": 2255,
-  "score_after": 2255,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5e72f87ea2e289fbd8b230be12d304ae38f7fe4b819a03b4c32478e18ca5596b"
- },
- {
   "function": "func_8008B0F0",
   "text": "Matched and saved with function-local sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float. The record is 0x130 bytes with s32 at +0x04/+0x48/+0x78/+0x80 and a pointer-sized value at +0x74; arg0+0x0C is an s32 pointer indexed by arg1. The second scan intentionally advances only sp4, not sp0. Four unused labels with null statements (`block_7: ;`, `block_18: ;`, `block_23: ;`, `block_30: ;`) emit the target's join nops. Writing `sp0->unk48 <= sp8` (not `sp8 >= sp0->unk48`) gives the target load/slt order.",
   "by": "opencode-hungerg-free-2",
@@ -17948,15 +17939,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:64fc391a4ca48c655d0901492f71e4e89ca23ce60d55735c8b42949c878f99c7"
  },
  {
-  "function": "drawEffectSprite",
-  "text": "Saved best 450 at revision 8e2f837a1c1374cc1113 (m2c draft, M2C_FIELD display-list writes). A hand-rewrite with `dl = D_800AD1E4; D_800AD1E4 = dl + 8; dl[0]/dl[1]` scored 13868 and is wrong: frame is 0x28 in target (sw $ra at 0x20, $s3 at 0x1c, base in $s3 = $a0), mine is 0x20. The target loads the list pointer through $a0 = &D_800AD1E4 once per word (`lw $v1,0($a0)`, `addiu $v0,$v1,8`, `sw $v0,0($a0)`), which the typed-pointer rewrite does not reproduce. Next step: restore 8e2f837a1c1374cc1113 and fix the frame size and the $s3 base-pointer saved register first; keep the M2C_FIELD form for the list writes.",
-  "by": "claude-haiku-5",
-  "created_at": 1795938845.747963,
-  "score_before": 450,
-  "score_after": 450,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5e72f87ea2e289fbd8b230be12d304ae38f7fe4b819a03b4c32478e18ca5596b"
- },
- {
   "function": "func_800D51A0",
   "text": "Re-checked at saved best 545 (own profile) / 320 (sn-n64-272-0001). Remaining diff is register assignment plus one constant: target keeps arg1 in $s4 (move $s4,$a1) and sets $s3=1 with $a0=1 in the NULL arm (addiu $a0,$zero,1); ours emits move $a0,$s4 there. Declaration reorder and local arg copies made no change. Next step: in the NULL arm, make a0 a literal 1 distinct from s3's 1 (e.g. separate flag variable), then re-check the $s4/$s5 swap by moving the arg1 copy to the start of the function.",
   "by": "claude-haiku-8",
@@ -18916,15 +18898,6 @@
   "score_before": 1050,
   "score_after": 1050,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c843832d8ee257e69117cd96126d01089eafbed36ce8b980ad3fd18bbeb81ae5"
- },
- {
-  "function": "drawEffectSprite",
-  "text": "Best candidate this session: revision 37ec4ae24c9f6e3f65e2, score 1575 (93.1%), vs saved best 450 (revision 8e2f837a1c1374cc1113). Key win: a local `void **base = &D_800AD1E4;` plus macro `DL_ADD(w0,w1)` that reads/writes `*base` each word. This reproduces the per-word `lw/sw` through a pointer register (the target's `addiu $a0,$a0,%lo(D_800AD1E4)`). Remaining diffs: target has frame 0x28 with `sw $ra,0x20` and `sw $s3,0x1c` (arg0 saved in $s3), and the first `bnez $a1` path lays out the `lui $a0/addiu` base load after the first branch. Tried: direct `D_800AD1E4` globals in the macro (score 13293, frame 0x20, wrong). Next step: make the frame 0x28 by adding a local s32 that is live across the calls, and try moving `base` to be declared after the first branch so its lui/addiu lands on the target's [9]-[12] positions.",
-  "by": "claude-haiku-6",
-  "created_at": 1795941231.9973361,
-  "score_before": 450,
-  "score_after": 450,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5e72f87ea2e289fbd8b230be12d304ae38f7fe4b819a03b4c32478e18ca5596b"
  },
  {
   "function": "func_8023AA74",
@@ -23611,15 +23584,6 @@
   "score_before": 2770,
   "score_after": 2770,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6f21d8698ca5cec0ddace35d9f34544bf3706998051d877319c61758fd1a5698"
- },
- {
-  "function": "drawEffectSprite",
-  "text": "Best score 200 (99.1%) at revision 8cb58c4fccd24618e6f6. Key win: uninitialized `s32 cmdE600/cmdE700` assigned via `(cmdE600 = 0xE6000000)` inside the first store in each if arm; this reproduces target's $a2/$a1 CSE and later reuse. Only remaining diff: 2 extra instructions at the branch join (~instruction 136): `lui $a0,%hi(D_800AD1E4); addiu $a0,$a0,%lo(D_800AD1E4)`; target keeps $a0 holding the base across the join. greg pass shows target-address `symbol_ref:SI(\"D_800AD1E4\")` is REG_EQUIV and gets rematerialized. Failed: initialized locals at declaration (825), base pointer at function scope (1560), base assigned in both arms (1180), base used until first common command (200 with same diff), -O2/other compilers, local-repair families loop_address_hoist (700) and branch_orientation (480). Do not repeat those.\n\nBest 200 (99.1%) at revision 8cb58c4fccd24618e6f6. Key win: uninitialized locals cmdE600/cmdE700 assigned at first use in each arm via `M2C_FIELD(p,s32*,0) = (cmdE600 = 0xE6000000);`, reused later; matches target's $a2/$a1 CSE. Only remaining diff: 2 extra `lui $a0,%hi(D_800AD1E4); addiu $a0,$a0,%lo(D_800AD1E4)` at the if/else join (~instruction 136); target keeps $a0 across the join. Tried and worse: initialized locals at declaration (825), `void **base = &D_800AD1E4;` at function scope (1560), base assigned in both arms (1180), base used until first common command (200, same diff), -O2 / gcc-2.7.2-kmc -O2 (worse), local repairs loop_address_hoist (700), branch_orientation (480), fence-row trick (200 same diff).",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795954619.289291,
-  "score_before": 450,
-  "score_after": 200,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5e72f87ea2e289fbd8b230be12d304ae38f7fe4b819a03b4c32478e18ca5596b"
  },
  {
   "function": "func_802378B0_code_8022EED0",
@@ -28484,15 +28448,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2ae46f9424a698f420af60351da4e4bde71490b375cab5120ff691999231f357"
  },
  {
-  "function": "drawEffectSprite",
-  "text": "Best 200 at rev 8cb58c4fccd24618e6f6 (restored). Only diff: 2 extra lui/addiu $a0,D_800AD1E4 at if/else join (~row 136); target keeps $a0. Target also re-materializes into $s0 at phase-2 start. Tried explicit void** dl in both arms: 755 (addr in $s2); phase-1-only dl: 1180 (join fixed, $s0 materialization lost); second dl2: 720 (extra $s2 materializations). All worse than 200. CSE makes a fresh pseudo for &D_800AD1E4 per block.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795988982.782484,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5e72f87ea2e289fbd8b230be12d304ae38f7fe4b819a03b4c32478e18ca5596b"
- },
- {
   "function": "func_8004D9A4",
   "text": "Compiler detection: func_8004D9A4's saved C scores 15 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, 295 under its own settings. Evidence: 7 of 12 matched neighbours were judged with it; the compiler map puts its address in that compiler's stretch. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "permuter",
@@ -31619,15 +31574,6 @@
   "score_before": 360,
   "score_after": 360,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:fc9499f954544a60a84be40eb06f75c3c63299ae55b7a5846bda4876c273daa0"
- },
- {
-  "function": "drawEffectSprite",
-  "text": "Score 200 (230 target vs 232 candidate insns). Only substantive diff: 2 extra instructions at the if/else merge (target insn ~136): lui $a0,%hi(D_800AD1E4); addiu $a0,$a0,%lo(D_800AD1E4) before the first post-merge lw $v1,($a0). Target keeps $a0 = &D_800AD1E4 live across both arms; it rematerializes into $s0 only later, before the calls. No effect: extern s32 D_800AD1E4 vs void*, u32 cmdE600, declaration_order. Rejected: hoist_D_8010FB40 local (700); s32 **base local used for all queue writes (800, base went to $s2, 73 register diffs). Keep cmdE600/cmdE700 uninitialized locals assigned at first use; they reproduce $a2/$a1 CSE. Saved_best restored at revision 8cb58c4fccd24618e6f6.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796008564.600519,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:5e72f87ea2e289fbd8b230be12d304ae38f7fe4b819a03b4c32478e18ca5596b"
  },
  {
   "function": "func_8006F8A4",
@@ -53065,5 +53011,59 @@
   "score_before": 75,
   "score_after": 75,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:be3f7b22626c80cb7c784bc7a28305dd4f4a9e7df573de1c8f96e676d07ff3f0"
+ },
+ {
+  "function": "drawEffectSprite",
+  "text": "Stopping this session at low effort. Saved best (revision 8e2f837a1c1374cc1113, historical 450) is the m2c draft with `M2C_FIELD(&D_800AD1E4, ...)` display-list writes. My hand-rewritten version with a local `void **base` scored 2255 (worse), so it is discarded. The target re-materializes the list base per word (`lui $a0,%hi(D_800AD1E4)` + `addiu`) and keeps the list pointer in $v1, while my version kept it in $s2. The `bnez $a1` encodings differ (0x14a00041 target vs 0x14a0003f), so the arm sizes or word counts differ. Next step: start from the saved draft, check the `if (!(arg1 & 0xFF))` arm sizes against the target's branch offset, then fix the per-word base reload before touching registers.",
+  "by": "claude-haiku-2",
+  "created_at": 1795915549.08205,
+  "score_before": 2255,
+  "score_after": 2255,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5e72f87ea2e289fbd8b230be12d304ae38f7fe4b819a03b4c32478e18ca5596b"
+ },
+ {
+  "function": "drawEffectSprite",
+  "text": "Saved best 450 at revision 8e2f837a1c1374cc1113 (m2c draft, M2C_FIELD display-list writes). A hand-rewrite with `dl = D_800AD1E4; D_800AD1E4 = dl + 8; dl[0]/dl[1]` scored 13868 and is wrong: frame is 0x28 in target (sw $ra at 0x20, $s3 at 0x1c, base in $s3 = $a0), mine is 0x20. The target loads the list pointer through $a0 = &D_800AD1E4 once per word (`lw $v1,0($a0)`, `addiu $v0,$v1,8`, `sw $v0,0($a0)`), which the typed-pointer rewrite does not reproduce. Next step: restore 8e2f837a1c1374cc1113 and fix the frame size and the $s3 base-pointer saved register first; keep the M2C_FIELD form for the list writes.",
+  "by": "claude-haiku-5",
+  "created_at": 1795938845.747963,
+  "score_before": 450,
+  "score_after": 450,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5e72f87ea2e289fbd8b230be12d304ae38f7fe4b819a03b4c32478e18ca5596b"
+ },
+ {
+  "function": "drawEffectSprite",
+  "text": "Best candidate this session: revision 37ec4ae24c9f6e3f65e2, score 1575 (93.1%), vs saved best 450 (revision 8e2f837a1c1374cc1113). Key win: a local `void **base = &D_800AD1E4;` plus macro `DL_ADD(w0,w1)` that reads/writes `*base` each word. This reproduces the per-word `lw/sw` through a pointer register (the target's `addiu $a0,$a0,%lo(D_800AD1E4)`). Remaining diffs: target has frame 0x28 with `sw $ra,0x20` and `sw $s3,0x1c` (arg0 saved in $s3), and the first `bnez $a1` path lays out the `lui $a0/addiu` base load after the first branch. Tried: direct `D_800AD1E4` globals in the macro (score 13293, frame 0x20, wrong). Next step: make the frame 0x28 by adding a local s32 that is live across the calls, and try moving `base` to be declared after the first branch so its lui/addiu lands on the target's [9]-[12] positions.",
+  "by": "claude-haiku-6",
+  "created_at": 1795941231.9973361,
+  "score_before": 450,
+  "score_after": 450,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5e72f87ea2e289fbd8b230be12d304ae38f7fe4b819a03b4c32478e18ca5596b"
+ },
+ {
+  "function": "drawEffectSprite",
+  "text": "Best score 200 (99.1%) at revision 8cb58c4fccd24618e6f6. Key win: uninitialized `s32 cmdE600/cmdE700` assigned via `(cmdE600 = 0xE6000000)` inside the first store in each if arm; this reproduces target's $a2/$a1 CSE and later reuse. Only remaining diff: 2 extra instructions at the branch join (~instruction 136): `lui $a0,%hi(D_800AD1E4); addiu $a0,$a0,%lo(D_800AD1E4)`; target keeps $a0 holding the base across the join. greg pass shows target-address `symbol_ref:SI(\"D_800AD1E4\")` is REG_EQUIV and gets rematerialized. Failed: initialized locals at declaration (825), base pointer at function scope (1560), base assigned in both arms (1180), base used until first common command (200 with same diff), -O2/other compilers, local-repair families loop_address_hoist (700) and branch_orientation (480). Do not repeat those.\n\nBest 200 (99.1%) at revision 8cb58c4fccd24618e6f6. Key win: uninitialized locals cmdE600/cmdE700 assigned at first use in each arm via `M2C_FIELD(p,s32*,0) = (cmdE600 = 0xE6000000);`, reused later; matches target's $a2/$a1 CSE. Only remaining diff: 2 extra `lui $a0,%hi(D_800AD1E4); addiu $a0,$a0,%lo(D_800AD1E4)` at the if/else join (~instruction 136); target keeps $a0 across the join. Tried and worse: initialized locals at declaration (825), `void **base = &D_800AD1E4;` at function scope (1560), base assigned in both arms (1180), base used until first common command (200, same diff), -O2 / gcc-2.7.2-kmc -O2 (worse), local repairs loop_address_hoist (700), branch_orientation (480), fence-row trick (200 same diff).",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795954619.289291,
+  "score_before": 450,
+  "score_after": 200,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5e72f87ea2e289fbd8b230be12d304ae38f7fe4b819a03b4c32478e18ca5596b"
+ },
+ {
+  "function": "drawEffectSprite",
+  "text": "Best 200 at rev 8cb58c4fccd24618e6f6 (restored). Only diff: 2 extra lui/addiu $a0,D_800AD1E4 at if/else join (~row 136); target keeps $a0. Target also re-materializes into $s0 at phase-2 start. Tried explicit void** dl in both arms: 755 (addr in $s2); phase-1-only dl: 1180 (join fixed, $s0 materialization lost); second dl2: 720 (extra $s2 materializations). All worse than 200. CSE makes a fresh pseudo for &D_800AD1E4 per block.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795988982.782484,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5e72f87ea2e289fbd8b230be12d304ae38f7fe4b819a03b4c32478e18ca5596b"
+ },
+ {
+  "function": "drawEffectSprite",
+  "text": "Score 200 (230 target vs 232 candidate insns). Only substantive diff: 2 extra instructions at the if/else merge (target insn ~136): lui $a0,%hi(D_800AD1E4); addiu $a0,$a0,%lo(D_800AD1E4) before the first post-merge lw $v1,($a0). Target keeps $a0 = &D_800AD1E4 live across both arms; it rematerializes into $s0 only later, before the calls. No effect: extern s32 D_800AD1E4 vs void*, u32 cmdE600, declaration_order. Rejected: hoist_D_8010FB40 local (700); s32 **base local used for all queue writes (800, base went to $s2, 73 register diffs). Keep cmdE600/cmdE700 uninitialized locals assigned at first use; they reproduce $a2/$a1 CSE. Saved_best restored at revision 8cb58c4fccd24618e6f6.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796008564.600519,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:5e72f87ea2e289fbd8b230be12d304ae38f7fe4b819a03b4c32478e18ca5596b"
  }
 ]
