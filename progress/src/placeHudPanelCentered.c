@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK setHudPanelPosition(void *, s16, s16);            /* extern */
 
-void func_8022482C_code_80222D60(void *arg0, s16 arg1, s16 arg2) {
-    M2C_FIELD(arg0, s16 *, 0) = arg1;
-    M2C_FIELD(arg0, s16 *, 2) = arg2;
-    setHudPanelPosition(arg0 + 0x14, (s16) (arg1 - ((s16) M2C_FIELD(arg0, u16 *, 0x18) / 2)), (s16) (arg2 - ((s16) M2C_FIELD(arg0, u16 *, 0x1A) / 2)));
+/* Stores the panel's x and y, then positions its child element so it is centered on that point using the panel's width and height. */ void placeHudPanelCentered(void *panel, s16 x, s16 y) {
+    M2C_FIELD(panel, s16 *, 0) = x;
+    M2C_FIELD(panel, s16 *, 2) = y;
+    setHudPanelPosition(panel + 0x14, (s16) (x - ((s16) M2C_FIELD(panel, u16 *, 0x18) / 2)), (s16) (y - ((s16) M2C_FIELD(panel, u16 *, 0x1A) / 2)));
 }
