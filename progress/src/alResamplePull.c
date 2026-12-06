@@ -11,7 +11,7 @@
 /* identical to func_800AA960 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80016A50 in ROCKETROBOTONWHEELS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80006600 in RIDGE RACER 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8004BA10 in RUGRATSSCAVENGERHUNT (local match library) (matched), with its names changed by decompdecomp */
+/* identical to transformVec3ByObjectMatrix in RUGRATSSCAVENGERHUNT (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8027E1C8 in SCARS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80074330 in SCOOBY-DOO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800939D0 in SHADOWGATE64 (local match library) (matched), with its names changed by decompdecomp */

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 fixedSin12();
-void scaleMatrixColumns();
+void scaleThreeVec3ByAxis();
 void updateRacerModeHandler();
 void func_8006EA0C();
 void setObjectSize();
@@ -72,7 +72,7 @@ void updateRaceObjectAnim(void *arg0) {
     (*(u16 *)((s8 *)arg0 + 0x68)) = (u16) (*(u16 *)((s8 *)viewCamera + 0xC));
     (*(u16 *)((s8 *)arg0 + 0x6A)) = (u16) (*(u16 *)((s8 *)viewCamera + 0xE));
     (*(u16 *)((s8 *)arg0 + 0x6C)) = (u16) (*(u16 *)((s8 *)viewCamera + 0x10));
-    scaleMatrixColumns(arg0 + 0x5C, rotVec);
+    scaleThreeVec3ByAxis(arg0 + 0x5C, rotVec);
     { u32 rawAngle = *(volatile u32 *)((s8 *)arg0 + 0x1F4);
       u32 shifted = rawAngle << 2;
     if (shifted & 3U) { remaining = (u16) (*(s16 *)((s8 *)arg0 + 0x176)) - 1; } else { remaining = (u16) (*(s16 *)((s8 *)arg0 + 0x176)) - 1; }

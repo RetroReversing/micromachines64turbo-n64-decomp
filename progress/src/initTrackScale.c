@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK buildRotationMatrix(s16 *, M2C_UNK *);            /* extern */
-M2C_UNK scaleMatrixColumns(M2C_UNK *, s32 *);            /* extern */
+M2C_UNK scaleThreeVec3ByAxis(M2C_UNK *, s32 *);            /* extern */
 extern s32 trackScale;
 extern M2C_UNK identityMatrix;
 extern M2C_UNK inverseScaleMatrix;
@@ -41,7 +41,7 @@ extern s32 lastTrackScale;
     inverseScaleVec[0] = inverseScale;
     inverseScaleVec[1] = inverseScale;
     inverseScaleVec[2] = inverseScale;
-    scaleMatrixColumns(&inverseScaleMatrix, inverseScaleVec);
+    scaleThreeVec3ByAxis(&inverseScaleMatrix, inverseScaleVec);
     zeroAngles[0] = 0;
     zeroAngles[1] = 0;
     zeroAngles[2] = 0;

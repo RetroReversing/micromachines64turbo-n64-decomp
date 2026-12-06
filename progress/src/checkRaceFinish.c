@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 playSfxAtPosition();
 s32 func_80040FD8();
 s32 buildRotationMatrix();
-s32 scaleMatrixColumns();
+s32 scaleThreeVec3ByAxis();
 s32 func_800531E8();
 s32 func_80071AD8();
 void *func_800CE9D0();
@@ -92,7 +92,7 @@ void checkRaceFinish(void) {
                         vec3[0] = M2C_FIELD(racer, s32 *, 0x1F4);
                         vec3[1] = M2C_FIELD(racer, s32 *, 0x1F4);
                         vec3[2] = M2C_FIELD(racer, s32 *, 0x1F4);
-                        scaleMatrixColumns(subObj, vec3);
+                        scaleThreeVec3ByAxis(subObj, vec3);
                         M2C_FIELD(racer, s16 *, 0x222) = 0;
                         func_80071AD8(racer);
                         func_80040FD8(racer);

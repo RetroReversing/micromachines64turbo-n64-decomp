@@ -14,7 +14,7 @@ s32 emitObjectDisplayList(void *);
 s32 setTransformSlotPose(s32, void *, void *, void *);
 s32 buildRotationMatrix(s16 *, s32 *);
 s32 func_8004AD28(s32 *, s32 *);
-s32 scaleMatrixColumns(s32 *, s32 *);
+s32 scaleThreeVec3ByAxis(s32 *, s32 *);
 s32 buildObjectMatrix(s32 *, s32);
 s32 isMenuAnimRunning();
 s16 getHudSlotValue(u8);
@@ -418,7 +418,7 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
           sp70[0] = 0xCCC;
           sp70[1] = 0xCCC;
           sp70[2] = 0xCCC;
-          scaleMatrixColumns((s32 *)entry, sp70);
+          scaleThreeVec3ByAxis((s32 *)entry, sp70);
         }
         emitObjectDisplayList(((*((s32 *) (((char *) (((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 4) + raceHudBase)) + 0x5B0))) * 0x54) + ((char *) (&transformSlots)));
       }
@@ -473,7 +473,7 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
       sp70[0] = 0x1400;
       sp70[1] = 0x1000;
       sp70[2] = 0x1000;
-      scaleMatrixColumns(&sp88, sp70);
+      scaleThreeVec3ByAxis(&sp88, sp70);
       buildObjectMatrix(&sp88, temp_s5);
       temp_s2_3 = *((s32 **) inline_fn(0));
       *((s32 **) inline_fn(0)) = (void *) (temp_s2_3 + 8);

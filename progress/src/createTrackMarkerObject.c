@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 void *func_8004621C();                              /* extern */
 s32 buildRotationMatrix(s16 *, void *);               /* extern */
-s32 scaleMatrixColumns(void *, s32 *);               /* extern */
+s32 scaleThreeVec3ByAxis(void *, s32 *);               /* extern */
 extern f32 D_80026AD0;
 extern f32 D_80026AD4;
 extern f32 D_80026AD8;
@@ -69,7 +69,7 @@ extern s32 D_8020953C;
     scaleVec[0] = scaleComponent;
     scaleVec[1] = scaleComponent;
     scaleVec[2] = scaleComponent;
-    scaleMatrixColumns(subObj, scaleVec);
+    scaleThreeVec3ByAxis(subObj, scaleVec);
     offsetVec[0] = 0;
     offsetVec[1] = 0;
     offsetVec[2] = (*(u16 *)((s8 *)marker + 4));
