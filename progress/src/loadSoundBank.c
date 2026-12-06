@@ -1,6 +1,6 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 dmaRomToRam();
-s32 func_80087044();
+s32 setMasterVolumes();
 s32 func_80088164();
 s32 relocateVoiceRecord();
 s32 func_800886D4();
@@ -24,5 +24,5 @@ extern char D_B03D1330[];
     func_80088164(D_801CC4A0, D_B02D9450);
     relocateVoiceRecord(slotObjectTemplate);
     func_800886D4(slotObjectTemplate, D_801CC4A0);
-    func_80087044(1, 0x7FFF);
+    setMasterVolumes(1, 0x7FFF);
 }

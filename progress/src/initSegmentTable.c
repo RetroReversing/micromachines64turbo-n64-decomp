@@ -1,7 +1,7 @@
 s32 dmaRomToRam();
 s32 func_8003155C();
 s32 func_80031594();
-s32 func_80087044();
+s32 setMasterVolumes();
 s32 completePendingSlots();
 s32 countSlotsByFilter();
 s32 func_80088164();
@@ -35,7 +35,7 @@ extern char D_B02D57A0[];
     s32 prevStart;
     s32 prevSize;
 
-    func_80087044(2, 0x7FFF);
+    setMasterVolumes(2, 0x7FFF);
     completePendingSlots(2, 0);
     do {
     } while (countSlotsByFilter(2) != 0);

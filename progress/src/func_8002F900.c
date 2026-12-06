@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK initAudioHeap(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_80087044(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK setMasterVolumes(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK completePendingSlots(M2C_UNK, M2C_UNK);            /* extern */
 extern M2C_UNK D_8019B7C0;
 
 void func_8002F900(void) {
     initAudioHeap(&D_8019B7C0, 0x2CD40);
     completePendingSlots(3, 0);
-    func_80087044(3, 0);
+    setMasterVolumes(3, 0);
 }

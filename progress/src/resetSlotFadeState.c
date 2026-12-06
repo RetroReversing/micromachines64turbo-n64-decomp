@@ -2,7 +2,7 @@
 s32 func_8003155C();
 s32 func_80031594();
 s32 func_80031D70();
-s32 func_80087044();
+s32 setMasterVolumes();
 extern s16 D_800936D8;
 extern s8 slotFadeActive;
 extern s8 slotFadeReverse;
@@ -24,7 +24,7 @@ extern s32 slotFadeFrame;
     slotFadeFrame = 0;
     slotFadeActive = 0;
     slotFadeReverse = 0;
-    func_80087044(1, 0x7FFF);
+    setMasterVolumes(1, 0x7FFF);
     func_8003155C(0);
     func_80031594();
 }
