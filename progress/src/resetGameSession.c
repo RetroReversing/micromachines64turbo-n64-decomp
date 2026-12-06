@@ -39,7 +39,7 @@ M2C_UNK initTrackScale();                            /* extern */
 M2C_UNK resetScriptSequence();                            /* extern */
 M2C_UNK func_8005E910();                            /* extern */
 M2C_UNK resetRaceCountdownState();                            /* extern */
-M2C_UNK func_80067090();                            /* extern */
+M2C_UNK initTrackObjectSlots();                            /* extern */
 M2C_UNK func_80067230();                            /* extern */
 M2C_UNK func_80068150();                            /* extern */
 M2C_UNK func_80068B60();                            /* extern */
@@ -123,7 +123,7 @@ void resetGameSession(void) {
     func_80044A40();
     func_80068C80();
     func_8012C910();
-    func_80067090();
+    initTrackObjectSlots();
     splitRaceHudPage(&nextMode, &nextSub);
     func_800D1A14(raceHudPage);
     setSoundCue(0, 0, 0);

@@ -8,7 +8,7 @@ extern char D_800BD444[];
 extern s32 *D_800BD410;
 extern s32 trackObjectList;
 
-void func_80067090(void) {
+void initTrackObjectSlots(void) {
     s16 var_a0 = 0;
 
     do {
