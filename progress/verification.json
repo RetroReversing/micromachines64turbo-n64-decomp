@@ -41442,6 +41442,78 @@
    "unit": "code_80062B8C_text_4E2B0_047A68",
    "mode": "rom"
   },
+  "initRacerSlotsForType3D": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "9672fa010a06adf01074c9720ee46031f5d9e101"
+   },
+   "symbols_sha256": "a35e22b6621fc78094cda72ac50f48af5dea25fa2a1190e6f76e96804e71f8a6",
+   "recorded_at": 1796538774.689353,
+   "attempt_id": 1236950652821,
+   "source_sha256": "b41529b0c6019b7cbd7c95f678c92f2767137ad69d31dad7403dcd78f211d27c",
+   "header_sha256": "423031d3de04171fcf7dc92bb0de245a53ea6323a629f1bea79c29591fc8530d",
+   "context_version": 1190,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O1",
+     "-g"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "5ef31522f566e75a574671e7fb34b3a19469a57d7db88f64cee3d41e5a942b25",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O1",
+      "-g"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "9672fa010a06adf01074c9720ee46031f5d9e101",
+     "game_code": "NV3E",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "fa40ffae2e724e6ce8d22706624dee1f28e99880f0398aedf57b50ebe1d4711f",
+    "context_sha256": "423031d3de04171fcf7dc92bb0de245a53ea6323a629f1bea79c29591fc8530d"
+   },
+   "target_sha256": "5f0b576de183ef4f68de2b7880aa1a902f5201c230ecfd7b47f0c2f200d28c29",
+   "relocations_sha256": "d1f3c8212c60b8dce797a1d61cca8a1180a0f02ecd8aecdced4afdfe7b5e3971",
+   "vram": 2147927924,
+   "unit": "code_80062B8C_text_4E2B0_047B74",
+   "mode": "rom"
+  },
   "initRaceStage": {
    "format": 1,
    "verdict": "exact",
@@ -92527,6 +92599,7 @@
   "094196e434105e2d14b4b8f2d94c853d0898c3ca1395668e48f891fc71d39406": "extern int rightRacerNode;\ns32 func_800D88E8();\ns32 initRacerSlotEntries();\ns32 setRacerSlotData();\nextern void *nodeDataTable;\nextern void *collisionNodeList;\nextern char racerSlotUsed[];\nextern char racerSlotNodes[];\nextern s8 playerRacerFound;\nextern u8 playerSlotIndex;\nextern u8 racerSlotNext;\nextern char aiRacerSlotArray[];\nextern char racerSlots[];\nextern void *leftRacerNode;\nextern char D_E0B4530[];\nextern char D_E0B4880[];\n\n/* Walks the collision node list and fills the racer slot tables: node type 0x2C is the\n * player racer, type 0x18 are AI racers, and type 3 is the left racer node. */\nvoid initRacerSlotsFromNodes(void)\n{\n    s32 aiRacerCount;\n    void *aiSlot;\n    void *node;\n\n    racerSlotNext = 0;\n    node = collisionNodeList;\n    aiRacerCount = 0;\n    if (node != NULL) {\n        do {\n            if ((*(s32 *)((s8 *)node + 0x10)) == 3) {\n                leftRacerNode = node;\n            }\n            if ((*(s32 *)((s8 *)node + 0x10)) == 0x2C) {\n                initRacerSlotEntries((racerSlotNext * 0x4D0) + racerSlots, (*(s32 *)((s8 *)nodeDataTable + 0xB0)), 0, 2);\n                setRacerSlotData((racerSlotNext * 0x4D0) + racerSlots, D_E0B4880, 1);\n                (*(u8 *)((s8 *)node + 0x74)) = (u8) racerSlotNext;\n                playerSlotIndex = racerSlotNext;\n                playerRacerFound = 1;\n                racerSlotNext += 1;\n            }\n            if ((*(s32 *)((s8 *)node + 0x10)) == 0x18) {\n                aiSlot = (aiRacerCount * 0x4D0) + aiRacerSlotArray;\n                initRacerSlotEntries(aiSlot, (*(s32 *)((s8 *)nodeDataTable + 0x60)), 0, 2);\n                setRacerSlotData(aiSlot, D_E0B4530, 0);\n                (*(u8 *)((s8 *)node + 0x74)) = (u8) (aiRacerCount - 0x1A);\n                *(racerSlotUsed + aiRacerCount) = 1;\n                *(s32 *)(racerSlotNodes + (aiRacerCount * 4)) = node;\n                aiRacerCount += 1;\n            }\n            node = (*(s32 **)((s8 *)node + 0x20));\n        } while (node != NULL);\n    }\n    *(s32 *)&rightRacerNode = 0;\n    if ((*(s32 *)((s8 *)&rightRacerNode + (-4))) != 0) {\n        func_800D88E8((*(s32 *)((s8 *)&rightRacerNode + (-4))), 0xA, -0x64);\n    }\n}\n",
   "b34d2fbdcddd59684fc604ad38c545676063f715b2ee8826d2722ec4b3241e29": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern char D_800C2E6C[];\ns32 func_800D88E8();\ns32 func_800D8AC0();\ns32 func_800E76F4();\ns32 func_800E775C();\nextern void *D_800B2D90;\nextern void *collisionNodeList;\nextern char racerSlotUsed[];\nextern char racerSlotNodes[];\nextern s32 D_800BE264;\nextern u8 racerSlotNext;\nextern char D_800BEFD0[];\nextern char D_800BFE40[];\nextern void *D_800C2E60;\nextern char D_800C2E64[];\nextern void *D_800C2E68;\nextern char D_E0B3BF0[];\nextern char D_E0B3C90[];\nextern char D_E0B4530[];\n\n/* Walks the collision node list to find the racer nodes, fills a racer slot for each, and sets up the first and second racer pair entries. */ void collectRacerNodes(void) {\n    char *slotUsedBase;\n    s32 slotIndex;\n    void *node;\n\n    racerSlotNext = 0;\n    node = collisionNodeList;\n    do { do { do { slotIndex = 0; } while (0); } while (0); } while (0);\n    if (node != NULL) {\n        do {\n            if ((*(s32 *)((s8 *)node + 0x10)) == 3) {\n                D_800C2E60 = node;\n            }\n            if ((*(s32 *)((s8 *)node + 0x10)) == 0x21) {\n                if ((*(s32 **)((s8 *)D_800C2E64 + 0)) == NULL) {\n                    (*(s32 **)((s8 *)D_800C2E64 + 0)) = node;\n                } else {\n                    D_800C2E68 = node;\n                }\n            }\n            if ((*(s32 *)((s8 *)node + 0x10)) == 0x18) {\n                void *slotData;\n\n                slotData = D_800BEFD0 + (slotIndex * 0x4D0);\n                func_800E76F4(slotData, (*(s32 *)((s8 *)D_800B2D90 + 0x60)), 0, 2);\n                func_800E775C(slotData, D_E0B4530, 0);\n                (*(s8 *)((s8 *)node + 0x74)) = (s8) (slotIndex - 0x1A);\n                slotUsedBase = racerSlotUsed;\n                *(slotUsedBase + slotIndex) = 1;\n                *(s32 *)(racerSlotNodes + (slotIndex * 4)) = node;\n                do { do { slotIndex += 1; } while (0); } while (0);\n            }\n            node = (*(s32 **)((s8 *)node + 0x20));\n        } while (node != NULL);\n    }\n    *(s32 *)D_800C2E6C = 0;\n    if ((*(s32 *)(D_800C2E6C - 0xC)) != 0) {\n        func_800D88E8((*(s32 *)(D_800C2E6C - 0xC)), 0xA, -0x64);\n    }\n    if ((*(s32 * volatile *)((s8 *)D_800C2E64 + 0)) != NULL) {\n        D_800BE264 = func_800D8AC0((*(s32 **)((s8 *)D_800C2E64 + 0)), (*(s32 **)((s8 *)D_800C2E64 + 4)), 0x12C, 0, (s32) racerSlotNext, (unsigned char)(racerSlotNext + 1));\n        node = (*(s32 **)((s8 *)D_800C2E64 + 0));\n        func_800E76F4((racerSlotNext * 0x4D0) + D_800BFE40, *(s32 *)(((*(s32 *)((s8 *)node + 0x10)) * 4) + D_800B2D90), 0, 2);\n        func_800E775C((racerSlotNext * 0x4D0) + D_800BFE40, D_E0B3BF0, 0);\n        (*(u8 *)((s8 *)node + 0x74)) = (u8) racerSlotNext;\n        racerSlotNext += 1;\n        node = (*(s32 **)((s8 *)D_800C2E64 + 4));\n        func_800E76F4((racerSlotNext * 0x4D0) + D_800BFE40, *(s32 *)(((*(s32 *)((s8 *)node + 0x10)) * 4) + D_800B2D90), 0, 2);\n        func_800E775C((racerSlotNext * 0x4D0) + D_800BFE40, D_E0B3C90, 0);\n        (*(u8 *)((s8 *)node + 0x74)) = (u8) racerSlotNext;\n        racerSlotNext += 1;\n    }\n}\n",
   "130eb6950386863cb7f36ab2f4a280d78e253218eefb1b598c1dbe3bdbd7f570": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 initRacerSlotEntries();\ns32 setRacerSlotData();\nextern void *nodeDataTable;\nextern void *collisionNodeList;\nextern char aiRacerSlotUsed[];\nextern char aiRacerSlotNodes[];\nextern char aiRacerSlotArray[];\nextern s32 leftRacerNode;\nextern char D_E0B4530[];\n\n/* Walks the collision node list and initialises an AI racer slot for each node of type 0x18, then clears leftRacerNode. */ void initAiRacerSlotsB(void) {\n    s32 slotIndex;\n    void *slot;\n    void *node;\n\n    node = collisionNodeList;\n    slotIndex = 0;\n    if (node != NULL) {\n        do {\n            if (M2C_FIELD(node, s32 *, 0x10) == 0x18) {\n                slot = (slotIndex * 0x4D0) + aiRacerSlotArray;\n                initRacerSlotEntries(slot, M2C_FIELD(nodeDataTable, s32 *, 0x60), 0, 2);\n                setRacerSlotData(slot, D_E0B4530, 0);\n                M2C_FIELD(node, s8 *, 0x74) = (s8) (slotIndex - 0x1A);\n                *(aiRacerSlotUsed + slotIndex) = 1;\n                *(s32 *)((slotIndex * 4) + aiRacerSlotNodes) = node;\n                slotIndex += 1;\n            }\n            node = M2C_FIELD(node, s32 **, 0x20);\n        } while (node != NULL);\n    }\n    leftRacerNode = 0;\n}\n",
+  "b41529b0c6019b7cbd7c95f678c92f2767137ad69d31dad7403dcd78f211d27c": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 initRacerSlotEntries();\ns32 setRacerSlotData();\nextern void *nodeDataTable;\nextern void *collisionNodeList;\nextern s8 D_800BE258;\nextern s8 D_800BE259;\nextern void *D_800BE25C;\nextern s16 D_800BE260;\nextern char racerSlots[];\nextern s32 leftRacerNode;\nextern char D_E0B47B0[];\n\n/* Sets up a racer slot for each collision node of type 0x3D and records the state used by the left racer. */ void initRacerSlotsForType3D(void) {\n    s32 slotIndex;\n    void *slot;\n    void *node;\n\n    node = collisionNodeList;\n    do { slotIndex = 0; } while (0);\n    if (node != NULL) {\n        do {\n            if (M2C_FIELD(node, s32 *, 0x10) == 0x3D) {\n                slot = (slotIndex * 0x4D0) + racerSlots;\n                initRacerSlotEntries(slot, M2C_FIELD(nodeDataTable, s32 *, 0xF4), 0, 2);\n                setRacerSlotData(slot, D_E0B47B0, 1);\n                do { M2C_FIELD(node, s8 *, 0x74) = slotIndex; } while (0);\n                D_800BE258 = 1;\n                do { D_800BE259 = slotIndex; } while (0);\n                D_800BE25C = node;\n                D_800BE260 = 0x1E;\n                do { slotIndex += 1; } while (0);\n            }\n            node = M2C_FIELD(node, s32 **, 0x20);\n        } while (node != NULL);\n    }\n    leftRacerNode = 0;\n}\n",
   "a3d09a25934589e386e27be9af2ef775ad3ad4b54162094ee0440b2b1dad04a2": "s32 initRaceObjectSlots();\ns32 func_8006AC50();\ns32 initRacerObjectSlots();\ns32 initRaceNodes();\ns32 func_8006B2F0();\ns32 initializeTrackObjects();\ns32 spawnRacerNodes();\ns32 initRacerSlots();\ns32 func_8006BE2C();\ns32 setupRacerSlotsFromNodes();\ns32 initRacerSlotsFromNodes();\ns32 collectRacerNodes();\ns32 func_8006C668();\ns32 func_8006C774();\nextern s8 playerNodeFound;\nextern char markerActive[];\nextern char racerSlotUsed[];\nextern s8 playerRacerFound;\nextern s8 D_800BE258;\nextern char leftRacerNode[];\n\n/* Clears the race marker, slot and node state, then runs the setup routine for the requested race stage code. */ void initRaceStage(s32 stageCode) {\n    char *nodePtr;\n    s32 i;\n\n    playerNodeFound = 0;\n    i = 0;\n    do {\n        markerActive[(u8) i] = 0;\n        i++;\n    } while ((u8) i < 4);\n    i = 0;\n    do {\n        racerSlotUsed[(u8) i] = 0;\n        i++;\n    } while ((u8) i < 3);\n    i = 0;\n    nodePtr = leftRacerNode;\n    do {\n        *(s32 *) (nodePtr + (u8) i * 4) = 0;\n        i++;\n    } while ((u8) i < 0xA);\n    playerRacerFound = 0;\n    D_800BE258 = 0;\n    switch (stageCode & 0xFFFF) {\n    case 0xB:\n        initRaceObjectSlots();\n        return;\n    case 0xC:\n        func_8006AC50();\n        return;\n    case 0xD:\n        initRacerObjectSlots();\n        return;\n    case 0xE:\n        initRaceNodes();\n        return;\n    case 0xF:\n        func_8006B2F0();\n        return;\n    case 0x10:\n        initializeTrackObjects();\n        return;\n    case 0x11:\n        spawnRacerNodes();\n        return;\n    case 0x1F:\n        func_8006BE2C();\n        return;\n    case 0x20:\n        initRacerSlots();\n        return;\n    case 0x21:\n        setupRacerSlotsFromNodes();\n        return;\n    case 0x22:\n        initRacerSlotsFromNodes();\n        return;\n    case 0x23:\n        collectRacerNodes();\n        return;\n    case 0x25:\n        func_8006C668();\n        return;\n    case 0x4C:\n        func_8006C774();\n        return;\n    default:\n        return;\n    }\n}\n",
   "d6322a0fccd9dc75902f8f0e47b7bfa49faee31d160ac598b441f621d2d06236": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern void *D_800BE264;\n\nvoid func_8006CA2C(void) {\n    M2C_FIELD(D_800BE264, s16 *, 0x76) = 0x12D;\n}\n",
   "3dd17c32700716022f81296f50b894bfc5eaac344419f0b58fc119ade6633544": "u32 lcgRandomMod(u32);\ns32 fixedSin12(s32);\ns32 fixedCos12(s32);\nextern s32 wobblePhase;\nextern s32 wobblePhaseSide;\nextern s32 wobbleScale;\nextern u32 wobbleAmplitude;\nextern s32 wobbleOffsetX;\nextern s32 wobbleStep;\nextern s32 wobbleOffsetY;\nextern s32 wobbleTimer;\n\n/* Advances the wobble effect one frame: when its timer runs out, picks a new amplitude, period and step, then updates the scale and X/Y offsets from the two phases. */\nvoid updateWobble(void) {\n  s32 phase;\n  if (wobbleTimer == 0)\n  {\n    do\n    {\n      wobbleTimer = ((lcgRandomMod(0x7FFFU) * 0x3C) / 32000) + 1;\n      wobbleAmplitude = (u32) (((lcgRandomMod(0x7FFFU) * 0x96) / 32000) + 0x32) >> 1;\n      wobbleStep = 0x9C40 / (s32) wobbleAmplitude;\n    }\n    while (0);\n  }\n  wobbleTimer = (wobbleTimer - 1);\n  phase = wobblePhase + wobbleStep;\n  wobblePhase = phase;\n  wobblePhaseSide += 0x78;\n  wobbleScale = ((s32) (fixedSin12(phase) * wobbleAmplitude) / 4096) + 0x1000;\n  wobbleOffsetX = (s32) (fixedSin12(wobblePhaseSide) * 0x14) / 8192;\n  wobbleOffsetY = (s32) (fixedCos12(wobblePhaseSide) * 0x14) / 8192;\n}",
