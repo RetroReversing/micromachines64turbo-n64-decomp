@@ -1,4 +1,4 @@
-s32 func_802300D0_code_8022EED0();
+s32 getPadSlotSelection();
 s32 collectPadRecordEntries();
 extern u8 slotSelectFlags[];
 extern char slotSelectAux[];
@@ -7,7 +7,7 @@ extern char slotSelectAux[];
     s32 state;
     s32 result;
 
-    state = func_802300D0_code_8022EED0(slot);
+    state = getPadSlotSelection(slot);
     result = state;
     if ((state == 1) || ((state == 2) && ((slotSelectFlags[slot] != 0) | ((buttonFlag & 0xFF) != 0)))) {
         result = 1;

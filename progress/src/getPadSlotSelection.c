@@ -1,6 +1,6 @@
 s32 checkPadState();                                /* extern */
 
-s32 func_802300D0_code_8022EED0(void) {
+s32 getPadSlotSelection(void) {
     switch (checkPadState()) {
         case 0:
             return 2;
