@@ -16,23 +16,23 @@ s32 fixedSin12();                                /* extern */
 s16 fixedCos12(s32);                             /* extern */
 M2C_UNK multiplyMatrix3x3Fixed(s16 *, s32, s32);             /* extern */
 
-s32 func_8004AC94(s32 arg0, s32 arg1) {
-    s16 sp10[13];
-    s16 temp_s0;
-    s16 temp_v0;
+/* Builds a 2D rotation about Z in 12-bit fixed point and multiplies it into the given 3x3 matrix in place. */ s32 multiplyRotationZ(s32 angle, s32 matrix) {
+    s16 rot[13];
+    s16 sinAngle;
+    s16 cosAngle;
 
-    temp_s0 = fixedSin12();
-    temp_v0 = fixedCos12(arg0);
-    sp10[0] = temp_v0;
-    temp_v0 = sp10[0];
-    sp10[1] = -temp_s0;
-    sp10[2] = 0;
-    sp10[3] = temp_s0;
-    sp10[4] = temp_v0;
-    sp10[5] = 0;
-    sp10[6] = 0;
-    sp10[7] = 0;
-    sp10[8] = 0x1000;
-    multiplyMatrix3x3Fixed(sp10, arg1, arg1);
-    return arg1;
+    sinAngle = fixedSin12();
+    cosAngle = fixedCos12(angle);
+    rot[0] = cosAngle;
+    cosAngle = rot[0];
+    rot[1] = -sinAngle;
+    rot[2] = 0;
+    rot[3] = sinAngle;
+    rot[4] = cosAngle;
+    rot[5] = 0;
+    rot[6] = 0;
+    rot[7] = 0;
+    rot[8] = 0x1000;
+    multiplyMatrix3x3Fixed(rot, matrix, matrix);
+    return matrix;
 }
