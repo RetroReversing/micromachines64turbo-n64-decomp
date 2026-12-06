@@ -7204,15 +7204,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:95b70335b24aca39653bcde1d6ca9524c5b35c69217abe2dd7e40e4d19ad3398"
  },
  {
-  "function": "func_800E0300",
-  "text": "Best saved candidate 87731df9c5e6366ed0f6 rechecked at 750 (171 target vs 169 candidate instructions). Remaining normalized diff is chiefly register allocation: target saves arg3 in $t2 and keeps 0xE6000000 in $t1; candidate uses $t1 and $a3 respectively. Candidate also has one extra andi $v0,0xffff from u16 temp_v0_3. Tested: u16->s32 removed that andi but scored 800 and changed branch layout; rewriting only final D_800AD1E4 allocation directly scored 1240; simplifying var_a2 to -temp_v0_4*0x10000 let GCC fold the mask and scored 1150; merging temp_v0_4 lifetimes scored 820. Historical automatic search already has ~4000 trials, so avoid replaying declaration permutations.",
-  "by": "opencode-hungerg-free-4",
-  "created_at": 1795914966.573468,
-  "score_before": 820,
-  "score_after": 800,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
- },
- {
   "function": "removeSlotEntry",
   "text": "Best candidate revision 3da699642c94c58eb08f, score 4100 (74% match). Control flow and calls now match: two loops (shift-copy loop with 16-byte word copy, then the 0x298A decrement loop over 8 entries), the func_80058338 call, the 0xD/0xA store to D_800BD09E, and the D_80247DC8 decrement. Remaining diff is register allocation and ordering: the target computes `v0 = D_800BCFAB + 1; s2 = v0` and keeps s1/s0 in the opposite order from my version.\n\nTried: try_local_repairs on that revision (call_arity, signedness, declaration_order, operand_temporary, array_index_width, local_width). Variant 1 (drop the s16 args of func_8022489C) scored 4300, worse. The batch stopped early because the project state changed. Other variants were not reported.\n\nNext step: swap the declaration order of s1 and s2 (or use `u8` for the first D_800BCFAB read) and check the s0/s1 assignment in the first loop. Also try the unaligned copy as `u16 h[2]` vs `u8 b[4]` if lwl/lwr differences remain.",
   "by": "claude-haiku-6",
@@ -15129,15 +15120,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:899af04d5274e644320f171ea1ff9f82a3b59176e8dbac8903db3c11eb2f5eb6"
  },
  {
-  "function": "func_800E0300",
-  "text": "Best candidate 9186054fe5041353ee1f scores 750 (169 vs 171 insns, 95.6%). Remaining diff is register allocation plus one extra `andi $v0,$v0,0xffff` (from u16 temp_v0_3). Target starts with `move $t2,$a3` and loads D_800AD1E4's address via lui/addiu into $a0 at the start of the sequence; candidate keeps the base in $v1 and uses $t1 for arg3. Did not test a copy of arg3 into a local at function entry. Next step: try `s32 t = arg3;` at the top and use `t` for the arg3 expressions, to get the `move $t2,$a3` first and shift the register assignment.",
-  "by": "claude-haiku-8",
-  "created_at": 1795933615.7969558,
-  "score_before": 750,
-  "score_after": 750,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
- },
- {
   "function": "refreshRaceHudState",
   "text": "Claude-haiku-7 attempts (score 3390 best this claim, saved best 831 untouched). Hand-written C from assembly: structure is correct (s1 flag computed only if D_8009328D==0 using p=D_80096A0C fields 0x70/0x6E/0x296C/0x297C; func_8004CA7C; arg0&0xFF -> func_800EB344; ret stored to p->0x72 as u8; D_80093278 = D_801083B0[p->0x72] when p->0x70!=0xA; return 1 if flag or D_80108224!=D_80093278 or p->0x70==0xA). Remaining diff is register allocation and order: target keeps arg0 in $s0 and flag in $s1, mine swaps them; target reloads D_80096A0C per branch. Tried: s32 vs u8 locals for t (s32 better: 3645->3390), declaration order of flag (no effect). Next step: try compile_patch on the 3390 revision changing the first if-block to reload D_80096A0C at each test instead of caching p, to match target's lui/lw x4 pattern.",
   "by": "claude-haiku-7",
@@ -16194,15 +16176,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c5b0c158a2fcb63cf7d3ad60a8c1b91e83cf505dac384cac3a727699bff9e863"
  },
  {
-  "function": "func_800E0300",
-  "text": "Best remains 750 (saved candidate 9186054fe5041353ee1f, 95.6%). Session tests: arg3 copied to local a3c at entry = 750, no diff change. temp_v0_3 as s16 instead of u16 = 1150 (worse; the andi becomes sra/sll pair). Remaining diff: target starts with `move $t2,$a3` and `lui/addiu $a0,D_800AD1E4` before the first display-list store, while candidate keeps base in $v1 and arg3 in $t1; register rotation follows from that. Next step: restore saved_best 750 and test hoisting `void **base` declaration/assignment order so the lui of D_800AD1E4 is emitted before the first `temp_v1` load; do not repeat arg3-local or s16 temp_v0_3.",
-  "by": "claude-haiku-4",
-  "created_at": 1795938107.950012,
-  "score_before": 750,
-  "score_after": 750,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
- },
- {
   "function": "updateRaceTimeDisplay",
   "text": "Not matched. Tried a shared-tail layout for the m dispatch: `if (m==3) goto call_b;` then `temp<4` block with `if (m==2)` and `return`, then `if (m!=0xB) return; call_b: func_800F784C(0xB,1,1);`. Scored 1040 (worse than saved 630). The target's `beq m,v0` jumps forward to the shared 0xB call block placed after the `m!=0xB` test, but GCC placed the join differently (beq 0x26c vs 0x240). Also tested earlier: `if (m==3)` as outer test scored 1040. Saved best 630 (revision 4a0d9bba312d is 660 with s32 m). Next step: start from saved best, keep `s32 m` (not u8) for the slti, and try making the m==3 and m==0xB calls a single if (m==3 || m==0xB) with the m<4 block as the else arm, to see whether GCC emits the shared call block before the return.",
   "by": "claude-haiku-7",
@@ -16960,15 +16933,6 @@
   "created_at": 1795939982.901218,
   "score_before": 305,
   "score_after": 305
- },
- {
-  "function": "func_800E0300",
-  "text": "Stuck at 750 (95.6%). Tried this session: arg3 local copy `a3c` at entry = 750 (same diff: target starts `move $t2,$a3`, candidate `move $t1,$a3`, and the lui/addiu of D_800AD1E4 into $a0 is absent in candidate); direct-global writes through `p = D_800AD1E4; D_800AD1E4 = p+8` = 8990 (rejected, target keeps base in one register). Remaining diff is register allocation of the base pointer and arg3 plus a trailing `andi $v0,$v0,0xffff` from the u16 temp. Not resolved by source reordering I tried. Next step: try compile_variants on the 750 candidate varying only the base-pointer declaration (declare __base as a function-scope local vs. block-scoped inside the first statement) to shift the $a0 lui/addiu.",
-  "by": "claude-haiku-6",
-  "created_at": 1795939984.684433,
-  "score_before": 750,
-  "score_after": 750,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
  },
  {
   "function": "readMenuPadInput",
@@ -21457,15 +21421,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:52873551dab2d78f500bd98720d22f7155a04cfcac55cc4885b5798a7c989e28"
  },
  {
-  "function": "func_800E0300",
-  "text": "Best 750 (95.6%), rev 87731df9c5e6366ed0f6 restored. Pure register-allocation diff: target base=$t0, 0xE6000000 constant=$t1, arg3 copy=$t2; ours base=$t0, constant=$a3, copy=$t1. Tested: named constant local 965; inline (arg2+0x40) removes the extra u16 andi but scores 800; s16 arg3 copy 985 (swapped base->$t1 and constant->$t0, added sign-extend); search_flags/4 other compilers no gain; local repairs no gain.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795952168.2208781,
-  "score_before": 750,
-  "score_after": 750,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
- },
- {
   "function": "updatePlayerRacerInput",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: left the inherited m2c draft unchanged. Its candidate fails to compile (SN64 cc1n64 exit 33; undeclared D_8009418C, D_8009400E, D_80125284 at the draft's inline defs), and it has dead `do{}while(0)` wrappers and broken repair-phase temporaries (`__repair_phase_temp_*`, `temp_lo_2`). Structure to start from: the first block reads sp10[0..1] from func_8002CC90()+D_800BD9E0[arg0->0x216] (stride 0x18, fields 0x12/0x16) unless D_80096A0C->0x70 == 9; var_s3 = (D_800B2829==0 ? 0 : func_800685BC(arg0->0x216)); the D_80093268 branch calls func_8006CE1C or func_8006CFBC. Then flags on s3 (0x1000 / 0xC000 / 0x200 / 0x100) and the speed update on arg0 0x84/0x8C/0x1DC/0x1E0/0x1E4. Next step: delete the repair-phase temporaries, declare the three globals at file scope before the function, fix the compile error, and get a measured score before rewriting the flag branches; the dispatch order follows the source order of the flag tests.",
   "by": "claude-haiku-5",
@@ -25435,15 +25390,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7974c9563d06798f970f65b9bc5f191899fae867b72a8c45044b268d36472d87"
  },
  {
-  "function": "func_800E0300",
-  "text": "Score 750 (95.6%), 26 diff rows all regalloc/order. Target: entry `move $t2,$a3`, base in $t0, 0xE6000000 in $t1 (used at rows 26 and 60), $a3 kept for complex expr, base rematerialized into $a0 for the last entry. Candidate: base in $t0 throughout, 0xE6000000 in $a3, arg3 copy in $t1, extra `andi` after `addiu $v0,$a2,0x40` (from u16 temp_v0_3). My a3c-copy experiment (899f3a23e7573fe152ca) scored 935 \u2014 do not repeat. Need a source form that changes which register holds the shared constant; try expressing the two 0xE6000000 entries via one named s32 local declared early, or reorder the entry writes so the constant's live range changes.\nexplicit a3c copy used only in final sign-check block -> 935 (baseline pointer moved to $t1, arg3 copy moved off entry); s32 temp_v0_3 -> 800 (removes extra andi but broad regalloc churn); historical: named constant local 965, inline arg2+0x40 800, direct-global 8990, s16 copy 985, 9 local repairs best 750\nbest remains 750 (95.6%). Pure register allocation: target $t1=0xE6000000 constant, $t2=arg3 copy, $a3=arg3 for complex expr, base rematerialized into $a0 at end; candidate uses $a3=constant, $t1=arg3 copy, base stays in $t0, plus one extra `andi $v0,$v0,0xffff`.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795981705.493815,
-  "score_before": 750,
-  "score_after": 750,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
- },
- {
   "function": "updateCameraAngles",
   "text": "Best 105 (99.2%): only rows 78/79 differ. Target: subu $v1,$v0,$v1; negu $v0,$v1 (computes D_80125018-temp_v1 then negates). Ours: single subu $v0,$v1,$v0. Prior agents also tried s32/u32 extern, temp_v1 reuse, fresh block-local diff, signedness, explicit intermediate. Need a source form that keeps a separate intermediate pseudo through GCC combine.\nbaseline 105; (x*-1)=105; ~x+1=305; -D_80125018+temp_v1=105; dummy-use local=930; volatile local=218; explicit s32 casts=105\nGCC always folds -(D_80125018-temp_v1) into one subu $v0,$v1,$v0; target has subu $v1,$v0,$v1 + negu $v0,$v1.",
   "by": "opencode-hy4-flash-free-4",
@@ -27280,15 +27226,6 @@
   "score_before": 45,
   "score_after": 45,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af519c22d922a4101d5c54b98a9e1749c76a8d939e24c1e5cc5ca1cb7ab9d778"
- },
- {
-  "function": "func_800E0300",
-  "text": "Score 750 (95.6%), 26 rows, almost all register allocation: target arg3 copy in $t2, 0xE6000000 constant in $t1; ours copy in $t1, constant in $a3. Tried u32/s16 types, u16->s32 temp_v0_3, declaration order: identical or worse (800). Local repairs exhausted.\nu32 pointer decls, s32 temp_v0_3, decl order, local repairs\n750 unchanged or 800; no exact",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795993456.372482,
-  "score_before": 750,
-  "score_after": 750,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
  },
  {
   "function": "func_80230C30_code_8022EED0",
@@ -30109,15 +30046,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:5abe03ea3856456ceedc06c5682a150590c78b6562f6a328cf3e09c49d00491f"
  },
  {
-  "function": "func_800E0300",
-  "text": "Best 750 (saved_best restored). Target allocation: D_800AD1E4 base in $t0, reused 0xE6000000 in $t1, arg3 copy in $t2, complex expr uses $a3, 0xE7000000 in $a1; base rematerialized into $a0 at the B400 entry (move $a0,$v1) and final B300 entry (lui/addiu $a0). Baseline has base $t0 correct but constant in $a3 and copy in $t1, plus extra andi $v0,0xffff from u16 temp_v0_3. Explicit temp_a3 copy fixes copy->$t2 but swaps base/constant. search_flags: all 12 profiles score 750. D_800AD1E4 is void*, .bss 12 bytes.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796011726.420674,
-  "score_before": 750,
-  "score_after": 750,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
- },
- {
   "function": "func_800EAF64",
   "text": "[Released without compiling it once; notes not checked by a compile.] Score 200 is the ceiling: all 79 real instructions match byte-for-byte. Target has 2 trailing rows (jr $ra at 0x800EB0A0, nop at 0x800EB0A4) that are an unreachable duplicate return after the real `jr $ra` at 0x800EB098 with delay-slot `sw $a0,0x4($v1)`; no branch targets the duplicate. No C emits these; boundary end 0x800EB0A0 was already reported previously and awaits user approval. Do not spend compiles on C variants (do/break hack tried 4x, score stayed 200).",
   "by": "opencode-hy4-flash-free-6",
@@ -31365,15 +31293,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
-  "function": "func_800E0300",
-  "text": "Best stays 750 (95.6%) at rev 87731df9c5e6366ed0f6; 26 diff rows, nearly all regalloc. This session measured: adding `var_t2 = arg3;` as the first statement plus s32 temp_v0_3 produced target's row-0 `move $t2,$a3` and removed target-absent `andi $v0,$v0,0xffff`, but swapped base pointer to $t1 and 0xE6000000 constant to $t0 (score 925, worse). A `const_e600` local made it 1130 (extra `lui $t0,0xe600` at row 1). Moving the arg3 copy late (just before the E4 block) gave 1085 with no `move $t2,$a3`. Saved_best restored; all trials reverted. Target allocation to aim for: base $t0, 0xE6000000 constant $t1, arg3 copy $t2, 0xE7000000 in $a1, base rematerialized in $a0 at B400/B300 entries.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796018353.9846551,
-  "score_before": 750,
-  "score_after": 750,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
- },
- {
   "function": "updateRaceRankings",
   "text": "Saved best 2632 restored (rev 52b695319214729f71ba). Target: 170-insn bubble sort on two s16 arrays at sp+0 (indices) and sp+0x10 (values), p=&sp[9], then rank writes to D_80096A0C+0x2988 and D_802083F0. Remaining diffs: frame 0x138 vs 0x30; sp12 base 0x100 vs 0x12; lhu 2($v0) vs lhu 0; three sb vs sh at D_802083F0; duplicated D_80097430 reload; blez vs hoisted slt/beqz; ~48 register and 23 reorder diffs. Source is sensitive: isolated width/stack fixes scored worse, so use single minimal patches only.",
   "by": "opencode-hy4-flash-free-7",
@@ -32060,15 +31979,6 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "func_800E0300",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 1; 45 differing rows (44 register, 1 deleted; advisory).\nTarget: lui $t0, %hi(D_800AD1E4)\nCandidate: lui $t1, %hi(D_800AD1E4)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $t2, $a3\nr T: lui $t0, %hi(D_800AD1E4) | C: lui $t1, %hi(D_800AD1E4)\nr T: addiu $t0, $t0, %lo(D_800AD1E4) | C: addiu $t1, $t1, %lo(D_800AD1E4)\nr T: lw $v1, ($t0) | C: lw $v1, ($t1)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest = revision 8cac854d99a8cd8b50c3, verified score 195 (was 750 at session start). Three cumulative wins over the m2c draft: (1) `var_a2 = -((-(temp_v0_4 < 1)) & temp_v0_4) << 0x10;` instead of `... * (-0x10000)` (fixes negu/sll order, 750\u2192485); (2) declare `temp_v0_3` as `s32`, not `u16` (removes extra `andi $v0,$v0,0xffff`, 485\u2192395); (3) insert `__base_D_800AD1E4 = &D_800AD1E4;` immediately before the final 0xB3000000 block (forces the target's final base recompute, 395\u2192195). Remaining diff (19 regalloc + 1 deleted): target `move $t2,$a3` at entry is a copy used ONLY by the final s16 tests, while arithmetic uses `$a3` directly; candidate has one copy in `$t1` used for both. Target keeps base in `$t0` and 0xE6000000 constant in `$t1`; candidate base `$t0`, constant `$a3`. Target 0xB4000000 block loads ptr into `$v1` then `move $a0,$v1`; candidate loads straight into `$a0`. Target last block recomputes base in `$a0`; candidate in `$t0`. Tried and worse: s16 signatures (1335-1440), direct global access for last block (835), separate base2 local (330), var_a3 s32 copy at top (320-380; DOES get `move $t2,$a3` correct but swaps base to `$t1`/constant to `$t0`), var_a3 local before final if (295), s32 temp_a2 (705), moving temp_a1 update (610). Next step: keep the copy in `$t2` while restoring base `$t0`/constant `$t1` \u2014 try placing the `s32 var_a3` declaration at different positions in the declaration list (declaration order changes pseudo numbering) and combine with the three wins above; also investigate compiler_passes lreg/dbr for the pseudo roles.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796021843.862875,
-  "score_before": 800,
-  "score_after": 195,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
  },
  {
   "function": "updateMenuAnimState",
@@ -36036,15 +35946,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:8cdbe4735795b60df3d0abf348926dc0e0d73ca736df4cee3429a6234e40f727"
  },
  {
-  "function": "func_800E0300",
-  "text": "Pure 5-row regalloc diff at best 195: target has addu $t2,$a3,$zero at entry, CSE'd 0xE6000000 in $t1 (two stores), and later uses $a3 directly (addiu $v0,$a3,0x28). Best rev 4cb5628ba479c6521c9b puts the arg3 copy in $t1 and the constant in $a3 (195). Saved-best rev 8cac854d99a8cd8b50c3 has no copy and uses arg3 directly everywhere (195). Tested this session: keeping the arg3 copy only for the final sign test while using arg3 in both packed-word expressions (rev cb077dc5e9afa6a644a7) scored 320 \u2014 GCC then swapped base to $t1 and constant to $t0 and lost `move $a0,$v1`. So simply separating the copy's uses shifts the wrong pair of registers. Prior agents tried s16 copy, named constant local, s32/u16 widths, search_flags and 4 other compilers with no gain.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796049619.70206,
-  "score_before": 195,
-  "score_after": 195,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
- },
- {
   "function": "scanObjectGrids",
   "text": "Score-5 wall: 92/92 insns match except blez $t3 vs blez $a2. Guard/do-while forms shift node a1->a2 and frame -0x18->-0x10. prove_chain on 344 children found no improvement.",
   "by": "opencode-hy4-flash-free-7",
@@ -38177,15 +38078,6 @@
   "score_before": 2492,
   "score_after": 1277,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8cdbe4735795b60df3d0abf348926dc0e0d73ca736df4cee3429a6234e40f727"
- },
- {
-  "function": "func_800E0300",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796413192.875917,
-  "score_before": 195,
-  "score_after": 195,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
  },
  {
   "function": "updateRacerTrackTarget",
@@ -42459,14 +42351,6 @@
   "score_after": 755
  },
  {
-  "function": "func_800E0300",
-  "text": "Default SN sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float: isolated saved-best C reverified 195. Early arg3 copy plus named common E600 opcode at entry 295; delaying named literal to first emission at best 315; nested wrappers around cursor loads/stores scored 1510 or worse. Target B4 load to v1 then copy to a0 after advancing cursor is still missing, and post-branch cursor-address rematerialization uses a0 in target but t0 in saved best. Same-value alias staged after advance and per-command typed packet scopes were prepared but unjudged. Saved C and profile untouched.",
-  "by": "manual-74ee2a2d45074c3e",
-  "created_at": 1796486397.478372,
-  "score_before": 195,
-  "score_after": 195
- },
- {
   "function": "func_800FBB68_code_800F784C",
   "text": "Verified 5985. ROM narrows arg2 independently on the two arms at 800FBFE8 and after the blez before 800FC0F0, keeping a signed y and y-8 (s5/s6); s3 is then reused for the func_800E8BDC result. Narrowing at entry or via all uses worsened to 6822, and dropping the s16 first-arm callee parameter worsened to 6280. Next step: explicitly introduce y/yMinus8 only after the positive count check.",
   "by": "api-gpt-6.2-sol-2",
@@ -42851,15 +42735,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:5216683d6c8dec3a3ebb5b17d13a6aa16f6a8f22d190684f61b2d2b383439082"
  },
  {
-  "function": "func_800E0300",
-  "text": "Saved 195\u219285 by copying the original packet pointer into a new B4 alias immediately after advancing the global cursor, then using that alias in all B4 stores. It restores lw/addiu/sw/move a0,v1 without changing operations. The remaining 17 register rows involve saved coordinate t2 rather than t1, use of incoming a3 rather than that copy in packed-word arithmetic, hold E600 in t1 rather than a3, and B3 rematerialization in a0 rather than t0. Borrowed matched sibling\u2019s head/tail scopes, entry coordinate and texture copies, alternate pointer/narrow argument declarations, staged equivalent clamp masks, and shared literal forms tied or regressed. Isolated capture flags change bytes, so use RTL diagnostics cautiously. No source changes beyond saved 85.",
-  "by": "manual-528af22ad9844a19",
-  "created_at": 1796488097.1812842,
-  "score_before": 195,
-  "score_after": 85,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
- },
- {
   "function": "func_800FBB68_code_800F784C",
   "text": "Saved 5775 by narrowing y only inside positive-count guard. Joining color calls as source branches feeding one call worsened to 6867 and lost fp. Next step: keep selected/unselected calls and test inner conditional with one goto to the state-3 assignment and one common coordinate expression.\nShadow arg2 with signed halfword inside positive-count guard; separately join func_800577C0 call.\n5985 to 5775 with narrowing; call join worsened to 6867. Inner state test and register carriers diverge.",
   "by": "api-gpt-6.2-sol-2",
@@ -42989,15 +42864,6 @@
   "score_before": 4465,
   "score_after": 4465,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:9bb924261f557d7f5fe24c93bdc38df6762f7da0353086d0a15a063c57bb70d8"
- },
- {
-  "function": "func_800E0300",
-  "text": "The deliberate B4 packet alias is the tested 195\u219285 improvement. Current code is 171/171 instructions with 17 register rows and unchanged named profile. Head/tail rematerialization scopes from a matched donor, alternative raw-coordinate copies and function declarations, combined copy with live packet-word/base initialization, and typed/split packed mask spellings did not improve. Explicitly reusing the dead B4 pointer as the B3 cursor-base alias reordered earlier allocation rather than isolating the rematerialization. Targeted Rust cursor/base families offered no children. Next distinct experiment is to preserve incoming a3 for both packed fields and reserve saved-y for the post-B4 sign path without coalescing the two at first CSE; prove exact before applying a profile. Holder closed for another batch assignment.",
-  "by": "manual-528af22ad9844a19",
-  "created_at": 1796488558.865466,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
  },
  {
   "function": "func_80226920_code_80222D60",
@@ -43276,14 +43142,6 @@
   "score_before": 1415,
   "score_after": 1400,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
- },
- {
-  "function": "func_800E0300",
-  "text": "Existing SN 0001 -G0 -mips3 -O1 -mgas -meb -mhard-float score 85 reverified. Tried genuine in-place overwrite of the incoming arg3 into the word-2 sign mask after saving y for the late branch. Steps were unsigned scale/left shift, interpreted signed right shift and complement, preserving the existing mask/output. 130 bounded variants over old assignment site, scope and saved-y width found no gain. Independently tried carrying the already existing final B3 base address through the dead post-B4 signed offsets or through preceding typed pointer locals to target a0. 61 variants also no gain. No candidate or compiler profile changed.",
-  "by": "manual-2e154c15ee984d48",
-  "created_at": 1796489655.302217,
-  "score_before": 85,
-  "score_after": 85
  },
  {
   "function": "updateSlotMenuState",
@@ -43632,15 +43490,6 @@
   "score_before": 830,
   "score_after": 830,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8acb4abc941ccc3474b2217e8b7c22a0e0af95b59317e81ee421b6243098331e"
- },
- {
-  "function": "func_800E0300",
-  "text": "Reverified saved 85. Typed B3 cursor access, identical conditional rematerialization, and GNU statement-expression staging of the y endpoint all produced byte-identical candidate output. Named scratch/carrier families had no applicable children. Remaining 17 rows are register allocation; matched donor already mined. Next: inspect lreg/greg for the incoming and saved y pseudos before another lifetime edit.\nTyped or conditionally rematerialized B3 cursor; staged y endpoint in a scoped statement expression.\nEvery tested variant retained the same 171 instructions and 17 register differences.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796492012.304375,
-  "score_before": 85,
-  "score_after": 85,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
  },
  {
   "function": "setupRaceObject",
@@ -44058,15 +43907,6 @@
   "score_before": 335,
   "score_after": 335,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:6dc2018191b2fe7b26ec9a45162dcd47de7ffd716ff0f8bda8658826a6e3eca5"
- },
- {
-  "function": "func_800E0300",
-  "text": "Verified 85 (17 register rows). greg shows GCC's saved y pseudo 75 lives 148 insns and is allocated t1; target uses t2 for saved y, keeps a3 across the head, and uses t1 for the E600 word. The tail wants a0 instead of t0. A fresh tail-base local scored 225 (regional improvement), explicit x/y and sign stages 95, mixed direct tail load and old-base store 325. Next: try keeping the outgoing E600 constant as a named common packet word rather than perturbing the late y path again.\nRead lreg/greg; compiled fresh tail-base local, mixed direct/indirect tail, and staged low rectangle word.\n85 retained; fresh tail base scored 225 with a regional improvement; staged low word scored 95.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796494027.810427,
-  "score_before": 85,
-  "score_after": 85,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
  },
  {
   "function": "func_802321FC_code_8022EED0",
@@ -44996,15 +44836,6 @@
   "score_after": 124181
  },
  {
-  "function": "func_800E0300",
-  "text": "Claim budget exhausted after rechecking 85 (17 register rows). -g, unsigned y and explicit (s16)(y*4)*8 left output unchanged; fresh tail address 225, mixed bases 325, direct tail load/store 730. Y stays t1 across the head instead of t2 while a3 is reused for E600. Next step: inspect RTL after combine with an explicitly scoped graphics-packet macro to see whether preserving separate incoming and saved y pseudos is possible.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796504157.435552,
-  "score_before": 85,
-  "score_after": 85,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
- },
- {
   "function": "func_80226920_code_80222D60",
   "text": "5035\u21923120 with a linked overlay struct, loop address/short index split, and volatile reload of D_800BD0A4 as observed in target. Constant case-4 base removes local address/register errors but worsens overall 3205\u21923755. Shared case-11 pointer/call was 4595, folding stores into absolute symbols. Next step: isolate case-4 -0xA0 lifetime by keeping the constant base but moving assignment into the condition's false branch delay slot via separate arm and shared tail locals.",
   "by": "api-gpt-6.2-sol-2",
@@ -45057,15 +44888,6 @@
   "score_before": 941,
   "score_after": 941,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
- },
- {
-  "function": "func_800E0300",
-  "text": "Verified 85, 17 register rows. Short Y signature worsens to 785, both short to 1480; separate tail pointer remains 225 (locally better tail); 0x8000 mask worsens to 480; -fno-caller-saves, named register constant and explicit casted Y multiply tie. Suggested scratch families had no supported edits.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796504997.326526,
-  "score_before": 85,
-  "score_after": 85,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
  },
  {
   "function": "func_800E26F8",
@@ -45427,15 +45249,6 @@
   "score_before": 4805,
   "score_after": 4805,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e08d8f5dc390ad38451c41c8ef9e2a5159d07b655e71930f52dd1c0d77ea84b9"
- },
- {
-  "function": "func_800E0300",
-  "text": "Verified score 85 (17 register rows). Scoped separate y*4 and Y mask worsened to 1120; commuted Y masked operands to 95; unused named sync constant tied. Local repair slot reuse worsened to 140.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796507530.885154,
-  "score_before": 85,
-  "score_after": 85,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
  },
  {
   "function": "func_80234884_code_8022EED0",
@@ -45894,15 +45707,6 @@
   "score_before": 4465,
   "score_after": 4465,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:9bb924261f557d7f5fe24c93bdc38df6762f7da0353086d0a15a063c57bb70d8"
- },
- {
-  "function": "func_800E0300",
-  "text": "Reverified 85 (17 registers only). Matching donor func_8005AE60's TEXRECT/B4 do-while and cursor style scores 120, worsening X-half registers while leaving initial Y copy wrong. Scoped tail cursor scores 225 but fixes tail region, and simple Y copy or cast/multiply ties.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796510796.7759209,
-  "score_before": 85,
-  "score_after": 85,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
  },
  {
   "function": "getGlyphWidth",
@@ -46557,15 +46361,6 @@
   "score_before": 4465,
   "score_after": 4465,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:9bb924261f557d7f5fe24c93bdc38df6762f7da0353086d0a15a063c57bb70d8"
- },
- {
-  "function": "func_800E0300",
-  "text": "Reverified 85, 17 register-only differences. Scoped final cursor fixes the final four registers but rotates earlier registers (225). Naming/reusing E600 and commuting the lower-Y mask did not complement it. s16 Y signature 785 and explicit arg3 mask assignment with save/restore 1270.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796515945.467156,
-  "score_before": 85,
-  "score_after": 85,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
  },
  {
   "function": "func_8023CFC4",
@@ -49058,15 +48853,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  },
  {
-  "function": "func_800E0300",
-  "text": "Reverified 85: all 17 differences are register operands. Isolated tail pointer scoping and volatile read tied or worsened; naked global tail load/store scored 730. Explicit clipped-y in-place expression with saved full y and later restoration worsened to 225 or more.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796528728.114347,
-  "score_before": 85,
-  "score_after": 85,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
- },
- {
   "function": "func_80225A84_code_80222D60",
   "text": "Moving base assignment after block_17 fixes the uninitialized base; verified 3630 under default, 2410 with -fforce-addr (9ecdb7850aca921d8186). Default constant-folds early case-2/3/7 uses into absolute references instead of retaining the target's shared s0 base. Changing the signed mode byte to an int temporary from lbu scores 3450 alone on the inherited source.",
   "by": "api-gpt-6.2-sol-2",
@@ -50192,15 +49978,6 @@
   "score_before": 255,
   "score_after": 255,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:59f4cafd787ee9912288828d3909321725697900d1aff225555a57f3b0064fba"
- },
- {
-  "function": "func_800E0300",
-  "text": "Reverified 85 and 17 register-only differences. A fresh tail base changes the region but regresses to 225; direct global access is 730. Explicit y-mask staging is 240, a named first sync literal and equivalent late narrowing both leave 85 unchanged.\nTail address scope and direct global access; y-mask staging and syntax-only arg3 lifetime variants.\nBest remains 85. Target carries late y in t2, early y in a3, and sync in t1; candidate carries y exclusively in t1 and sync in a3.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796532745.180951,
-  "score_before": 85,
-  "score_after": 85,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
  },
  {
   "function": "func_800353E4",
@@ -51909,15 +51686,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:a53e1711f28af3d15b8116ad84deb0d8b7c41c85c3e8ef61750fcb242810a9fe"
  },
  {
-  "function": "func_800E0300",
-  "text": "Verified 85 (17 register-only rows). Separate tail base gives desired a0 rematerialization but reassigns the initial base to a3 (225); donor-like early y copy, cursor fences, named sync and B4 forms in bounded combinations did not beat 85. -g and -fno-expensive-optimizations tie exactly. Next step: compare lreg/greg pseudos for arg3 against matched emitTextureRectDl to find why the E4 and B4 uses coalesce.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796540662.564775,
-  "score_before": 85,
-  "score_after": 85,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
- },
- {
   "function": "allocateVoiceRecSlot",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 825 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (12 of its 12 nearest matched neighbours were built with it), the saved C scores 2281 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -52380,15 +52148,6 @@
   "score_before": 941,
   "score_after": 941,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
- },
- {
-  "function": "func_800E0300",
-  "text": "Verified 85; naming the word-2 scaled y and mask or scaled y and narrowed y regressed to 320/315. Parameter-carrier, dead-copy-source and scratch-role families had no untried applicable proposals.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796543449.634125,
-  "score_before": 85,
-  "score_after": 85,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
  },
  {
   "function": "startPositionalSound",
@@ -53052,15 +52811,6 @@
   "created_at": 1796546404.363175,
   "score_before": 9729,
   "score_after": 9729
- },
- {
-  "function": "func_800E0300",
-  "text": "Verified 85. The donor's operand ordering for the E4 second word worsens to 95; donor B4 do/while and postincrement combinations bottom at 85; independent tail cursor scores 225. A named late y copy optimizes away.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796546450.481314,
-  "score_before": 85,
-  "score_after": 85,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
  },
  {
   "function": "func_800DF074",
@@ -53904,15 +53654,6 @@
   "handoff_inputs": "7d6ab19fd43b588fb9bd67b9d84d10cd2a9748f024bfaf8e453c8df33558880f:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:78107ea77098683f3c462c8215a4d1ff0d5cf727a49c8ed67d1ea85874674909"
  },
  {
-  "function": "func_800E0300",
-  "text": "Retained verified 85 (17 register-only differences). Matched emitTextureRectDl is an in-game analogue. Its independent tail base fixed the four tail rows but raised the total to 225 by swapping live early base/opcode registers. Bounded transfer of its yCopy, B4 postincrement and single-iteration scope together with tail split did not beat 85.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796550680.733551,
-  "score_before": 85,
-  "score_after": 85,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
- },
- {
   "function": "func_802397E8_code_8022EED0",
   "text": "Saved 1480 retained. Direct byte indexing in case 10 scores 1490; signed high-byte form 1530. Inlining case 8 animation then jumping to sound merges identically; sharing var_a0 path worsens to 3700. -fno-thread-jumps unchanged and -fno-crossjumping rejected. Main missing instructions are two conditional-arm stores that GCC sinks into their shared goto tail.\nDirect byte indexing, alternate case 8 animation joins, thread-jump flag.\nNo improvement over 1480; alternate animation join through var_a0 significantly worse.",
   "by": "api-gpt-6.2-sol-2",
@@ -54007,15 +53748,6 @@
   "score_before": 4465,
   "score_after": 4465,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:9bb924261f557d7f5fe24c93bdc38df6762f7da0353086d0a15a063c57bb70d8"
- },
- {
-  "function": "func_800E0300",
-  "text": "Verified 85, 17 register rows. Naming E600 and wrapping x endpoint assignment neutral; late y copy worsens to 335 but improves a region. First reload alias of local base worsens to 115; direct &gfxCursor scoped alias was neutral.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796551626.743254,
-  "score_before": 85,
-  "score_after": 85,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
  },
  {
   "function": "func_8003F7CC",
@@ -58461,5 +58193,299 @@
   "score_before": 75,
   "score_after": 75,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "func_800E0300",
+  "text": "Best saved candidate 87731df9c5e6366ed0f6 rechecked at 750 (171 target vs 169 candidate instructions). Remaining normalized diff is chiefly register allocation: target saves arg3 in $t2 and keeps 0xE6000000 in $t1; candidate uses $t1 and $a3 respectively. Candidate also has one extra andi $v0,0xffff from u16 temp_v0_3. Tested: u16->s32 removed that andi but scored 800 and changed branch layout; rewriting only final D_800AD1E4 allocation directly scored 1240; simplifying var_a2 to -temp_v0_4*0x10000 let GCC fold the mask and scored 1150; merging temp_v0_4 lifetimes scored 820. Historical automatic search already has ~4000 trials, so avoid replaying declaration permutations.",
+  "by": "opencode-hungerg-free-4",
+  "created_at": 1795914966.573468,
+  "score_before": 820,
+  "score_after": 800,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "func_800E0300",
+  "text": "Best candidate 9186054fe5041353ee1f scores 750 (169 vs 171 insns, 95.6%). Remaining diff is register allocation plus one extra `andi $v0,$v0,0xffff` (from u16 temp_v0_3). Target starts with `move $t2,$a3` and loads D_800AD1E4's address via lui/addiu into $a0 at the start of the sequence; candidate keeps the base in $v1 and uses $t1 for arg3. Did not test a copy of arg3 into a local at function entry. Next step: try `s32 t = arg3;` at the top and use `t` for the arg3 expressions, to get the `move $t2,$a3` first and shift the register assignment.",
+  "by": "claude-haiku-8",
+  "created_at": 1795933615.7969558,
+  "score_before": 750,
+  "score_after": 750,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "func_800E0300",
+  "text": "Best remains 750 (saved candidate 9186054fe5041353ee1f, 95.6%). Session tests: arg3 copied to local a3c at entry = 750, no diff change. temp_v0_3 as s16 instead of u16 = 1150 (worse; the andi becomes sra/sll pair). Remaining diff: target starts with `move $t2,$a3` and `lui/addiu $a0,D_800AD1E4` before the first display-list store, while candidate keeps base in $v1 and arg3 in $t1; register rotation follows from that. Next step: restore saved_best 750 and test hoisting `void **base` declaration/assignment order so the lui of D_800AD1E4 is emitted before the first `temp_v1` load; do not repeat arg3-local or s16 temp_v0_3.",
+  "by": "claude-haiku-4",
+  "created_at": 1795938107.950012,
+  "score_before": 750,
+  "score_after": 750,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "func_800E0300",
+  "text": "Stuck at 750 (95.6%). Tried this session: arg3 local copy `a3c` at entry = 750 (same diff: target starts `move $t2,$a3`, candidate `move $t1,$a3`, and the lui/addiu of D_800AD1E4 into $a0 is absent in candidate); direct-global writes through `p = D_800AD1E4; D_800AD1E4 = p+8` = 8990 (rejected, target keeps base in one register). Remaining diff is register allocation of the base pointer and arg3 plus a trailing `andi $v0,$v0,0xffff` from the u16 temp. Not resolved by source reordering I tried. Next step: try compile_variants on the 750 candidate varying only the base-pointer declaration (declare __base as a function-scope local vs. block-scoped inside the first statement) to shift the $a0 lui/addiu.",
+  "by": "claude-haiku-6",
+  "created_at": 1795939984.684433,
+  "score_before": 750,
+  "score_after": 750,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "func_800E0300",
+  "text": "Best 750 (95.6%), rev 87731df9c5e6366ed0f6 restored. Pure register-allocation diff: target base=$t0, 0xE6000000 constant=$t1, arg3 copy=$t2; ours base=$t0, constant=$a3, copy=$t1. Tested: named constant local 965; inline (arg2+0x40) removes the extra u16 andi but scores 800; s16 arg3 copy 985 (swapped base->$t1 and constant->$t0, added sign-extend); search_flags/4 other compilers no gain; local repairs no gain.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795952168.2208781,
+  "score_before": 750,
+  "score_after": 750,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "func_800E0300",
+  "text": "Score 750 (95.6%), 26 diff rows all regalloc/order. Target: entry `move $t2,$a3`, base in $t0, 0xE6000000 in $t1 (used at rows 26 and 60), $a3 kept for complex expr, base rematerialized into $a0 for the last entry. Candidate: base in $t0 throughout, 0xE6000000 in $a3, arg3 copy in $t1, extra `andi` after `addiu $v0,$a2,0x40` (from u16 temp_v0_3). My a3c-copy experiment (899f3a23e7573fe152ca) scored 935 \u2014 do not repeat. Need a source form that changes which register holds the shared constant; try expressing the two 0xE6000000 entries via one named s32 local declared early, or reorder the entry writes so the constant's live range changes.\nexplicit a3c copy used only in final sign-check block -> 935 (baseline pointer moved to $t1, arg3 copy moved off entry); s32 temp_v0_3 -> 800 (removes extra andi but broad regalloc churn); historical: named constant local 965, inline arg2+0x40 800, direct-global 8990, s16 copy 985, 9 local repairs best 750\nbest remains 750 (95.6%). Pure register allocation: target $t1=0xE6000000 constant, $t2=arg3 copy, $a3=arg3 for complex expr, base rematerialized into $a0 at end; candidate uses $a3=constant, $t1=arg3 copy, base stays in $t0, plus one extra `andi $v0,$v0,0xffff`.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795981705.493815,
+  "score_before": 750,
+  "score_after": 750,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "func_800E0300",
+  "text": "Score 750 (95.6%), 26 rows, almost all register allocation: target arg3 copy in $t2, 0xE6000000 constant in $t1; ours copy in $t1, constant in $a3. Tried u32/s16 types, u16->s32 temp_v0_3, declaration order: identical or worse (800). Local repairs exhausted.\nu32 pointer decls, s32 temp_v0_3, decl order, local repairs\n750 unchanged or 800; no exact",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795993456.372482,
+  "score_before": 750,
+  "score_after": 750,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "func_800E0300",
+  "text": "Best 750 (saved_best restored). Target allocation: D_800AD1E4 base in $t0, reused 0xE6000000 in $t1, arg3 copy in $t2, complex expr uses $a3, 0xE7000000 in $a1; base rematerialized into $a0 at the B400 entry (move $a0,$v1) and final B300 entry (lui/addiu $a0). Baseline has base $t0 correct but constant in $a3 and copy in $t1, plus extra andi $v0,0xffff from u16 temp_v0_3. Explicit temp_a3 copy fixes copy->$t2 but swaps base/constant. search_flags: all 12 profiles score 750. D_800AD1E4 is void*, .bss 12 bytes.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796011726.420674,
+  "score_before": 750,
+  "score_after": 750,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "func_800E0300",
+  "text": "Best stays 750 (95.6%) at rev 87731df9c5e6366ed0f6; 26 diff rows, nearly all regalloc. This session measured: adding `var_t2 = arg3;` as the first statement plus s32 temp_v0_3 produced target's row-0 `move $t2,$a3` and removed target-absent `andi $v0,$v0,0xffff`, but swapped base pointer to $t1 and 0xE6000000 constant to $t0 (score 925, worse). A `const_e600` local made it 1130 (extra `lui $t0,0xe600` at row 1). Moving the arg3 copy late (just before the E4 block) gave 1085 with no `move $t2,$a3`. Saved_best restored; all trials reverted. Target allocation to aim for: base $t0, 0xE6000000 constant $t1, arg3 copy $t2, 0xE7000000 in $a1, base rematerialized in $a0 at B400/B300 entries.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796018353.9846551,
+  "score_before": 750,
+  "score_after": 750,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "func_800E0300",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 1; 45 differing rows (44 register, 1 deleted; advisory).\nTarget: lui $t0, %hi(D_800AD1E4)\nCandidate: lui $t1, %hi(D_800AD1E4)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $t2, $a3\nr T: lui $t0, %hi(D_800AD1E4) | C: lui $t1, %hi(D_800AD1E4)\nr T: addiu $t0, $t0, %lo(D_800AD1E4) | C: addiu $t1, $t1, %lo(D_800AD1E4)\nr T: lw $v1, ($t0) | C: lw $v1, ($t1)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest = revision 8cac854d99a8cd8b50c3, verified score 195 (was 750 at session start). Three cumulative wins over the m2c draft: (1) `var_a2 = -((-(temp_v0_4 < 1)) & temp_v0_4) << 0x10;` instead of `... * (-0x10000)` (fixes negu/sll order, 750\u2192485); (2) declare `temp_v0_3` as `s32`, not `u16` (removes extra `andi $v0,$v0,0xffff`, 485\u2192395); (3) insert `__base_D_800AD1E4 = &D_800AD1E4;` immediately before the final 0xB3000000 block (forces the target's final base recompute, 395\u2192195). Remaining diff (19 regalloc + 1 deleted): target `move $t2,$a3` at entry is a copy used ONLY by the final s16 tests, while arithmetic uses `$a3` directly; candidate has one copy in `$t1` used for both. Target keeps base in `$t0` and 0xE6000000 constant in `$t1`; candidate base `$t0`, constant `$a3`. Target 0xB4000000 block loads ptr into `$v1` then `move $a0,$v1`; candidate loads straight into `$a0`. Target last block recomputes base in `$a0`; candidate in `$t0`. Tried and worse: s16 signatures (1335-1440), direct global access for last block (835), separate base2 local (330), var_a3 s32 copy at top (320-380; DOES get `move $t2,$a3` correct but swaps base to `$t1`/constant to `$t0`), var_a3 local before final if (295), s32 temp_a2 (705), moving temp_a1 update (610). Next step: keep the copy in `$t2` while restoring base `$t0`/constant `$t1` \u2014 try placing the `s32 var_a3` declaration at different positions in the declaration list (declaration order changes pseudo numbering) and combine with the three wins above; also investigate compiler_passes lreg/dbr for the pseudo roles.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796021843.862875,
+  "score_before": 800,
+  "score_after": 195,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "func_800E0300",
+  "text": "Pure 5-row regalloc diff at best 195: target has addu $t2,$a3,$zero at entry, CSE'd 0xE6000000 in $t1 (two stores), and later uses $a3 directly (addiu $v0,$a3,0x28). Best rev 4cb5628ba479c6521c9b puts the arg3 copy in $t1 and the constant in $a3 (195). Saved-best rev 8cac854d99a8cd8b50c3 has no copy and uses arg3 directly everywhere (195). Tested this session: keeping the arg3 copy only for the final sign test while using arg3 in both packed-word expressions (rev cb077dc5e9afa6a644a7) scored 320 \u2014 GCC then swapped base to $t1 and constant to $t0 and lost `move $a0,$v1`. So simply separating the copy's uses shifts the wrong pair of registers. Prior agents tried s16 copy, named constant local, s32/u16 widths, search_flags and 4 other compilers with no gain.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796049619.70206,
+  "score_before": 195,
+  "score_after": 195,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "func_800E0300",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796413192.875917,
+  "score_before": 195,
+  "score_after": 195,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "func_800E0300",
+  "text": "Default SN sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float: isolated saved-best C reverified 195. Early arg3 copy plus named common E600 opcode at entry 295; delaying named literal to first emission at best 315; nested wrappers around cursor loads/stores scored 1510 or worse. Target B4 load to v1 then copy to a0 after advancing cursor is still missing, and post-branch cursor-address rematerialization uses a0 in target but t0 in saved best. Same-value alias staged after advance and per-command typed packet scopes were prepared but unjudged. Saved C and profile untouched.",
+  "by": "manual-74ee2a2d45074c3e",
+  "created_at": 1796486397.478372,
+  "score_before": 195,
+  "score_after": 195
+ },
+ {
+  "function": "func_800E0300",
+  "text": "Saved 195\u219285 by copying the original packet pointer into a new B4 alias immediately after advancing the global cursor, then using that alias in all B4 stores. It restores lw/addiu/sw/move a0,v1 without changing operations. The remaining 17 register rows involve saved coordinate t2 rather than t1, use of incoming a3 rather than that copy in packed-word arithmetic, hold E600 in t1 rather than a3, and B3 rematerialization in a0 rather than t0. Borrowed matched sibling\u2019s head/tail scopes, entry coordinate and texture copies, alternate pointer/narrow argument declarations, staged equivalent clamp masks, and shared literal forms tied or regressed. Isolated capture flags change bytes, so use RTL diagnostics cautiously. No source changes beyond saved 85.",
+  "by": "manual-528af22ad9844a19",
+  "created_at": 1796488097.1812842,
+  "score_before": 195,
+  "score_after": 85,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "func_800E0300",
+  "text": "The deliberate B4 packet alias is the tested 195\u219285 improvement. Current code is 171/171 instructions with 17 register rows and unchanged named profile. Head/tail rematerialization scopes from a matched donor, alternative raw-coordinate copies and function declarations, combined copy with live packet-word/base initialization, and typed/split packed mask spellings did not improve. Explicitly reusing the dead B4 pointer as the B3 cursor-base alias reordered earlier allocation rather than isolating the rematerialization. Targeted Rust cursor/base families offered no children. Next distinct experiment is to preserve incoming a3 for both packed fields and reserve saved-y for the post-B4 sign path without coalescing the two at first CSE; prove exact before applying a profile. Holder closed for another batch assignment.",
+  "by": "manual-528af22ad9844a19",
+  "created_at": 1796488558.865466,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "func_800E0300",
+  "text": "Existing SN 0001 -G0 -mips3 -O1 -mgas -meb -mhard-float score 85 reverified. Tried genuine in-place overwrite of the incoming arg3 into the word-2 sign mask after saving y for the late branch. Steps were unsigned scale/left shift, interpreted signed right shift and complement, preserving the existing mask/output. 130 bounded variants over old assignment site, scope and saved-y width found no gain. Independently tried carrying the already existing final B3 base address through the dead post-B4 signed offsets or through preceding typed pointer locals to target a0. 61 variants also no gain. No candidate or compiler profile changed.",
+  "by": "manual-2e154c15ee984d48",
+  "created_at": 1796489655.302217,
+  "score_before": 85,
+  "score_after": 85
+ },
+ {
+  "function": "func_800E0300",
+  "text": "Reverified saved 85. Typed B3 cursor access, identical conditional rematerialization, and GNU statement-expression staging of the y endpoint all produced byte-identical candidate output. Named scratch/carrier families had no applicable children. Remaining 17 rows are register allocation; matched donor already mined. Next: inspect lreg/greg for the incoming and saved y pseudos before another lifetime edit.\nTyped or conditionally rematerialized B3 cursor; staged y endpoint in a scoped statement expression.\nEvery tested variant retained the same 171 instructions and 17 register differences.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796492012.304375,
+  "score_before": 85,
+  "score_after": 85,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "func_800E0300",
+  "text": "Verified 85 (17 register rows). greg shows GCC's saved y pseudo 75 lives 148 insns and is allocated t1; target uses t2 for saved y, keeps a3 across the head, and uses t1 for the E600 word. The tail wants a0 instead of t0. A fresh tail-base local scored 225 (regional improvement), explicit x/y and sign stages 95, mixed direct tail load and old-base store 325. Next: try keeping the outgoing E600 constant as a named common packet word rather than perturbing the late y path again.\nRead lreg/greg; compiled fresh tail-base local, mixed direct/indirect tail, and staged low rectangle word.\n85 retained; fresh tail base scored 225 with a regional improvement; staged low word scored 95.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796494027.810427,
+  "score_before": 85,
+  "score_after": 85,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "func_800E0300",
+  "text": "Claim budget exhausted after rechecking 85 (17 register rows). -g, unsigned y and explicit (s16)(y*4)*8 left output unchanged; fresh tail address 225, mixed bases 325, direct tail load/store 730. Y stays t1 across the head instead of t2 while a3 is reused for E600. Next step: inspect RTL after combine with an explicitly scoped graphics-packet macro to see whether preserving separate incoming and saved y pseudos is possible.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796504157.435552,
+  "score_before": 85,
+  "score_after": 85,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "func_800E0300",
+  "text": "Verified 85, 17 register rows. Short Y signature worsens to 785, both short to 1480; separate tail pointer remains 225 (locally better tail); 0x8000 mask worsens to 480; -fno-caller-saves, named register constant and explicit casted Y multiply tie. Suggested scratch families had no supported edits.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796504997.326526,
+  "score_before": 85,
+  "score_after": 85,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "func_800E0300",
+  "text": "Verified score 85 (17 register rows). Scoped separate y*4 and Y mask worsened to 1120; commuted Y masked operands to 95; unused named sync constant tied. Local repair slot reuse worsened to 140.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796507530.885154,
+  "score_before": 85,
+  "score_after": 85,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "func_800E0300",
+  "text": "Reverified 85 (17 registers only). Matching donor func_8005AE60's TEXRECT/B4 do-while and cursor style scores 120, worsening X-half registers while leaving initial Y copy wrong. Scoped tail cursor scores 225 but fixes tail region, and simple Y copy or cast/multiply ties.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796510796.7759209,
+  "score_before": 85,
+  "score_after": 85,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "func_800E0300",
+  "text": "Reverified 85, 17 register-only differences. Scoped final cursor fixes the final four registers but rotates earlier registers (225). Naming/reusing E600 and commuting the lower-Y mask did not complement it. s16 Y signature 785 and explicit arg3 mask assignment with save/restore 1270.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796515945.467156,
+  "score_before": 85,
+  "score_after": 85,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "func_800E0300",
+  "text": "Reverified 85: all 17 differences are register operands. Isolated tail pointer scoping and volatile read tied or worsened; naked global tail load/store scored 730. Explicit clipped-y in-place expression with saved full y and later restoration worsened to 225 or more.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796528728.114347,
+  "score_before": 85,
+  "score_after": 85,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "func_800E0300",
+  "text": "Reverified 85 and 17 register-only differences. A fresh tail base changes the region but regresses to 225; direct global access is 730. Explicit y-mask staging is 240, a named first sync literal and equivalent late narrowing both leave 85 unchanged.\nTail address scope and direct global access; y-mask staging and syntax-only arg3 lifetime variants.\nBest remains 85. Target carries late y in t2, early y in a3, and sync in t1; candidate carries y exclusively in t1 and sync in a3.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796532745.180951,
+  "score_before": 85,
+  "score_after": 85,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "func_800E0300",
+  "text": "Verified 85 (17 register-only rows). Separate tail base gives desired a0 rematerialization but reassigns the initial base to a3 (225); donor-like early y copy, cursor fences, named sync and B4 forms in bounded combinations did not beat 85. -g and -fno-expensive-optimizations tie exactly. Next step: compare lreg/greg pseudos for arg3 against matched emitTextureRectDl to find why the E4 and B4 uses coalesce.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796540662.564775,
+  "score_before": 85,
+  "score_after": 85,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "func_800E0300",
+  "text": "Verified 85; naming the word-2 scaled y and mask or scaled y and narrowed y regressed to 320/315. Parameter-carrier, dead-copy-source and scratch-role families had no untried applicable proposals.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796543449.634125,
+  "score_before": 85,
+  "score_after": 85,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "func_800E0300",
+  "text": "Verified 85. The donor's operand ordering for the E4 second word worsens to 95; donor B4 do/while and postincrement combinations bottom at 85; independent tail cursor scores 225. A named late y copy optimizes away.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796546450.481314,
+  "score_before": 85,
+  "score_after": 85,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "func_800E0300",
+  "text": "Retained verified 85 (17 register-only differences). Matched emitTextureRectDl is an in-game analogue. Its independent tail base fixed the four tail rows but raised the total to 225 by swapping live early base/opcode registers. Bounded transfer of its yCopy, B4 postincrement and single-iteration scope together with tail split did not beat 85.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796550680.733551,
+  "score_before": 85,
+  "score_after": 85,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "func_800E0300",
+  "text": "Verified 85, 17 register rows. Naming E600 and wrapping x endpoint assignment neutral; late y copy worsens to 335 but improves a region. First reload alias of local base worsens to 115; direct &gfxCursor scoped alias was neutral.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796551626.743254,
+  "score_before": 85,
+  "score_after": 85,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "func_800E0300",
+  "text": "Verified 85 remains. greg shows long-lived y pseudo 75 in t1 and E600 short-lived pseudo 106 in a3. Explicit no-op y copy and equivalent tail arithmetic kept 85; separately named y4/signed truncation and arg3 mask mutation each scored 300. The recommended scratch families had no applicable source edits.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796553833.505162,
+  "score_before": 85,
+  "score_after": 85,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "func_800E0300",
+  "text": "Verified saved score 85 (17 regalloc-only rows). Tested early yCopy=arg3 + separate tailCursor (310/235) and early yCopy=arg3 alone (215): yCopy=arg3 matches move $t2,$a3 and E4 word-2 $a3 uses, but splitting tailCursor moves __base to lreg where it steals $a3 from arg3, while keeping __base global swaps $t0/$t1 with 0xE6000000. prove_chain (120 variants) found no gain. Releasing.",
+  "by": "manual-cb7a13d96fa34666",
+  "created_at": 1796571432.915949,
+  "score_before": 85,
+  "score_after": 85
+ },
+ {
+  "function": "func_800E0300",
+  "text": "Verified 85. Retargeted matched emitTextureRectDl idioms via a rewrite and 47 permutations (best 260), then 63 trials against saved C (best 85). The saved sequence still differs only in y lifetime, E600 constant, and final cursor address registers. Next step: try a pure inline low-coordinate packing helper scoped to build word 2, with yCopy reserved for clipping.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796572222.612164,
+  "score_before": 85,
+  "score_after": 85,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
  }
 ]
