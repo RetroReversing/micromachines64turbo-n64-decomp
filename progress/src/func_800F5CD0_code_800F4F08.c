@@ -1,4 +1,4 @@
-s32 func_8002FCDC(s32, s32, s32, s32);
+s32 playSfxAtPosition(s32, s32, s32, s32);
 extern u8 D_8009328E;
 extern void *gameState;
 inline static char *inline_fn(char *arg0, int arg1)
@@ -70,7 +70,7 @@ void func_800F5CD0_code_800F4F08(s32 arg0, s32 arg1, s32 arg2)
     var_a0 = 0x3C;
     if (arg2 & 0xFF)
     {
-      func_8002FCDC(var_a0, 0, 0x7F, 0);
+      playSfxAtPosition(var_a0, 0, 0x7F, 0);
     }
   }
   else
@@ -78,7 +78,7 @@ void func_800F5CD0_code_800F4F08(s32 arg0, s32 arg1, s32 arg2)
     var_a0 = 0x3D;
     if (arg2 & 0xFF)
     {
-      func_8002FCDC(var_a0, 0, 0x7F, 0);
+      playSfxAtPosition(var_a0, 0, 0x7F, 0);
     }
   }
 }

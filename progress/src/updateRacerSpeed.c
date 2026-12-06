@@ -18,7 +18,7 @@ M2C_UNK func_80030B88(s16, void *, M2C_UNK);        /* extern */
 s32 fixedSin12(s32);                             /* extern */
 M2C_UNK func_8006ED68(void *);                      /* extern */
 extern s32 D_80093278;
-extern u8 D_8009418C;
+extern u8 racePhysicsActive;
 extern u8 D_80108740;
 
 /* Per-frame update of a racer's forward speed, steering angle and spin/recovery timer; calls the surface effect update at the end. */ void updateRacerSpeed(void *racer) {
@@ -45,7 +45,7 @@ extern u8 D_80108740;
     u16 temp_v0_8;
     u8 surfaceType;
 
-    if (D_8009418C != 0) {
+    if (racePhysicsActive != 0) {
         angleDelta = M2C_FIELD(racer, u16 *, 0x166);
         temp_lo = (u32) ((s8 *)((char *)racer + 0xF4));
         if (M2C_FIELD(racer, u16 *, 0x162) == 0x1A) {

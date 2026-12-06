@@ -57,14 +57,14 @@ s32 func_800FEE80_code_800F784C();
 s32 func_800FEEAC_code_800F784C();
 s32 func_802257E4_code_80222D60();
 s32 func_8022596C_code_80222D60();
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern s32 D_80093270;
 extern s32 raceObjectCount;
 extern u8 D_8009328D;
 extern u8 D_8009328E;
 extern void *gameState;
 extern char gfxCursor[];
-extern char D_800BD9E0[];
+extern char engineSfxTable[];
 extern u8 D_801080D7;
 extern u8 D_801081AA;
 extern char D_801081AC[];
@@ -198,7 +198,7 @@ s32 func_800F3998(void) {
                                     }
                                 } else {
                                     var_v0_2 = getPadInput();
-                                    var_a0_3 = *(s32 *)(D_800BD9E0 + (var_s0 * 4));
+                                    var_a0_3 = *(s32 *)(engineSfxTable + (var_s0 * 4));
                                     var_v1 = var_a0_3 * 2;
 block_37:
                                     var_s3 = (void *)(var_v0_2 + ((var_v1 + var_a0_3) * 8));
@@ -336,7 +336,7 @@ switch_1_12:
                     }
                     if (M2C_FIELD(gameState, u8 *, 0x70) != 0xA) {
                         startMenuAnim(raceHudBase + 0x88C, 2, 0xF, 0, 0x140, 0, 1);
-                        if (D_80093268 == 0) {
+                        if (altSoundMode == 0) {
                             func_800FEE80_code_800F784C();
                         }
                         M2C_FIELD(raceHudBase, s32 *, 0) = 0;

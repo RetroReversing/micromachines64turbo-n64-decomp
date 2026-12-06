@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002FCDC(M2C_UNK, s16, M2C_UNK, void *); /* extern */
+M2C_UNK playSfxAtPosition(M2C_UNK, s16, M2C_UNK, void *); /* extern */
 M2C_UNK func_8003BFA0(void *, void *);              /* extern */
 M2C_UNK func_8004817C(void *);                      /* extern */
 M2C_UNK func_80054190(void *);                      /* extern */
 M2C_UNK func_80060BE8(void *, M2C_UNK, M2C_UNK);    /* extern */
 M2C_UNK func_800D0AF0(void *);                      /* extern */
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern s32 D_801252A0;
 extern s8 D_801252E6;
 
@@ -42,18 +42,18 @@ void func_80055E80(void *arg0) {
     if (temp_v0 > 0) {
         M2C_FIELD(arg0, s32 *, 0x170) = 0;
         M2C_FIELD(arg0, s16 *, 0x16C) = (s16) M2C_FIELD(arg0, u16 *, 0x16A);
-        func_8002FCDC(8, (s16) (((s16) M2C_FIELD(arg0, u16 *, 0x16A) + 0x1388) / 800), 0x80, (temp_s0 = arg0 + 0xD4));
+        playSfxAtPosition(8, (s16) (((s16) M2C_FIELD(arg0, u16 *, 0x16A) + 0x1388) / 800), 0x80, (temp_s0 = arg0 + 0xD4));
         if ((s16) M2C_FIELD(arg0, u16 *, 0x16A) < -0x1770) {
             func_800D0AF0(arg0);
-            do { func_8002FCDC(4, 0, 0x80, temp_s0); } while (0);
+            do { playSfxAtPosition(4, 0, 0x80, temp_s0); } while (0);
         }
         M2C_FIELD(arg0, u8 *, 0x99) = (u8) M2C_FIELD(arg0, u8 *, 0x178);
         func_8004817C(arg0);
-        if ((M2C_FIELD(arg0, s32 *, 0x1CC) == 6) && (M2C_FIELD(arg0, u8 *, 0x99) != 0) && ((D_80093268 == 0) || (M2C_FIELD(arg0, s16 *, 0x216) <= 0))) {
+        if ((M2C_FIELD(arg0, s32 *, 0x1CC) == 6) && (M2C_FIELD(arg0, u8 *, 0x99) != 0) && ((altSoundMode == 0) || (M2C_FIELD(arg0, s16 *, 0x216) <= 0))) {
             temp_v0_2 = M2C_FIELD(arg0, s16 *, 0x11C);
             temp_s0_2 = arg0 + 0xD4;
             if (((temp_v0_2 == 6) | (temp_v0_2 == 0xA)) != 0) {
-                do { do { func_8002FCDC(0x37, 0, 0x80, temp_s0_2);
+                do { do { playSfxAtPosition(0x37, 0, 0x80, temp_s0_2);
                 func_80060BE8(temp_s0_2, 0x1F4, 0); } while (0); } while (0);
                 func_80060BE8(temp_s0_2, 0x12C, 3);
             }

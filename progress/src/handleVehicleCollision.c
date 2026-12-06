@@ -1,8 +1,8 @@
 extern s32 func_80071AD8(void);
-extern void func_8002FCDC(s32, s32, s32, void *);
+extern void playSfxAtPosition(s32, s32, s32, void *);
 extern void func_8003C9B4(void *);
 extern void func_8003C9E8(void *);
-extern void func_80054824(void *, s32);
+extern void respawnCarOnTrack(void *, s32);
 extern void func_8005502C(void *);
 extern void func_80055340(void *);
 extern void func_80055578(void *);
@@ -40,7 +40,7 @@ void handleVehicleCollision(void *vehicle, u32 collisionType) {
     normalizedType = collisionType;
     if (D_80093264 == 1) {
         if ((sequenceState >= 2) || ((sequenceState == D_80093264) && (normalizedType != raceStage))) {
-            func_80054824(vehicle, 1);
+            respawnCarOnTrack(vehicle, 1);
             return;
         }
         collisionCount = activeScriptCount + 1;
@@ -80,7 +80,7 @@ void handleVehicleCollision(void *vehicle, u32 collisionType) {
             *(s8 *)((s8 *)vehicle + 0x98) = 0;
             *(s32 *)((s8 *)vehicle + 0x84) = 0;
             func_800D3D00(vehicle);
-            func_8002FCDC(0x32, 0, 0x80, (s8 *)vehicle + 0xD4);
+            playSfxAtPosition(0x32, 0, 0x80, (s8 *)vehicle + 0xD4);
             settleTarget += 1;
             scriptSlotTimers[playerIndex].m5 = 1;
             break;
@@ -89,7 +89,7 @@ void handleVehicleCollision(void *vehicle, u32 collisionType) {
             *(s8 *)((s8 *)vehicle + 0x98) = 0;
             *(s32 *)((s8 *)vehicle + 0x84) = 0;
             func_800D3D00(vehicle);
-            func_8002FCDC(0x35, 0, 0x80, (s8 *)vehicle + 0xD4);
+            playSfxAtPosition(0x35, 0, 0x80, (s8 *)vehicle + 0xD4);
             settleTarget += 1;
             scriptSlotTimers[playerIndex].m5 = 1;
             break;

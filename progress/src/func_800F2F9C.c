@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern s32 D_80093270;
 extern s32 raceObjectCount;
 extern void *volatile gameState;
@@ -21,7 +21,7 @@ void func_800F2F9C(void) {
     u8 temp_v1;
     s32 var_v0;
 
-    if (D_80093268 != 0) {
+    if (altSoundMode != 0) {
         var_v0 = 1;
     } else {
         temp_v1 = *(u8 *)((s8 *)gameState + 0x71);

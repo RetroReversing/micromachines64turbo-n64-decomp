@@ -10,7 +10,7 @@ inline static int inline_fn(s32 arg0)
   return arg0 == 0;
 }
 
-void func_80037FE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4)
+void queueSfxSlot(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4)
 {
   s32 temp_t0;
   s32 temp_v0;

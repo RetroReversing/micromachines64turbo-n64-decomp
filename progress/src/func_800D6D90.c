@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002FCDC();
-s32 func_80054824();
+s32 playSfxAtPosition();
+s32 respawnCarOnTrack();
 s32 func_800D5600();
 extern s32 raceObjectCount;
 extern char raceObjects[];
@@ -39,8 +39,8 @@ void func_800D6D90(void *arg0) {
                         if (var_v0_2 < 0x3200) {
                             var_v0_3 = abs(M2C_FIELD(temp_s0, s32 *, 8) - M2C_FIELD(arg0, s32 *, 8));
                             if (var_v0_3 < 0x3200) {
-                                func_80054824(temp_s0, 2);
-                                func_8002FCDC(0x13, 0, 0x80, temp_s0 + 0xD4);
+                                respawnCarOnTrack(temp_s0, 2);
+                                playSfxAtPosition(0x13, 0, 0x80, temp_s0 + 0xD4);
                             }
                         }
                     }

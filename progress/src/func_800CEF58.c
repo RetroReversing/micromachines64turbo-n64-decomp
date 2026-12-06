@@ -1,5 +1,5 @@
 s32 func_800CF12C();
-extern u8 D_8009418C;
+extern u8 racePhysicsActive;
 extern s32 D_800AD208;
 extern s8 D_80108740;
 extern u8 D_80108754;
@@ -62,7 +62,7 @@ void func_800CEF58(void *arg0, s16 arg1)
     *(s16 *) ((s8 *) temp_s1 + 0x10) = 0;
     goto block_25;
   }
-  if (D_8009418C != 0)
+  if (racePhysicsActive != 0)
   {
     temp_v0_2 = *(const s32 *) ((s8 *) arg0 + 0x30) * 0x54 + D_80202898;
     *(u16 *) ((s8 *) temp_v0_2 + 0x2A) += 3;

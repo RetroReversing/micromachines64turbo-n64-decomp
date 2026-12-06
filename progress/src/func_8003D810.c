@@ -11,11 +11,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002FCDC();
+s32 playSfxAtPosition();
 s32 func_800D07F8();
 s32 func_800D1954();
 extern s32 D_80093264;
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern s32 raceObjectCount;
 extern s32 D_80093278;
 extern char raceObjects[];
@@ -62,10 +62,10 @@ void func_8003D810(void) {
           store_it:
             (*(s32 *)((s8 *)temp_s1 + 0x84)) = var_v0_2;
             temp_s0 = temp_s1 + 0xD4;
-            func_8002FCDC(4, -3, 0x80, temp_s0);
-            func_8002FCDC(4, 0, 0x80, temp_s0);
-            func_8002FCDC(4, 3, 0x80, temp_s0);
-            if ((D_80093264 == 0) && ((D_80093268 == 0) || ((*(s16 *)((s8 *)temp_s1 + 0x216)) == 0))) {
+            playSfxAtPosition(4, -3, 0x80, temp_s0);
+            playSfxAtPosition(4, 0, 0x80, temp_s0);
+            playSfxAtPosition(4, 3, 0x80, temp_s0);
+            if ((D_80093264 == 0) && ((altSoundMode == 0) || ((*(s16 *)((s8 *)temp_s1 + 0x216)) == 0))) {
               func_800D1954(temp_s1);
               var_s2 += 1;
             } else {

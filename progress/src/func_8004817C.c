@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002FCDC(s32, s32, s32, void *); /* extern */
+s32 playSfxAtPosition(s32, s32, s32, void *); /* extern */
 s16 func_800302A4(s16, s32, s32, s32, void *); /* extern */
 s32 func_80030B88(s16, void *, s32);            /* extern */
 s32 func_8003D780(void *, s32);                 /* extern */
@@ -21,21 +21,21 @@ s32 func_8003F7B8();                                /* extern */
 s32 func_80040FD8(void *);                      /* extern */
 s32 func_800480EC(void *, s32);             /* extern */
 s32 func_80048A18(void *, s32);             /* extern */
-s32 func_80048D94(void *, s32);                 /* extern */
+s32 updateCarTrackCollision(void *, s32);                 /* extern */
 s32 func_80049148(void *, s32);                 /* extern */
 s32 fixedSin12(s16);                             /* extern */
 s32 fixedCos12();                        /* extern */
 s32 handleVehicleCollision(void *, s32);                 /* extern */
-s32 func_80054824(void *, s32);             /* extern */
+s32 respawnCarOnTrack(void *, s32);             /* extern */
 s32 func_8006EE64(void *);                      /* extern */
 s32 func_8007046C(void *);                      /* extern */
 s32 func_80070A5C(void *);                      /* extern */
 s32 func_80071BD0(void *, s32);                 /* extern */
 s32 func_800D0940(void *);                      /* extern */
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern s32 D_80093278;
 extern s16 D_800936DA;
-extern u8 D_8009418C;
+extern u8 racePhysicsActive;
 
 void func_8004817C(void *arg0) {
     s32 var_a2;
@@ -74,7 +74,7 @@ void func_8004817C(void *arg0) {
     temp_v0_3 = temp_a1 & 0xFFFF;
     switch (temp_v0_3) {
     case 1:
-        func_80048D94(arg0, temp_a1);
+        updateCarTrackCollision(arg0, temp_a1);
         break;
     case 2:
         if ((*(u8 *)((s8 *)arg0 + 0x99)) != 0) {
@@ -87,7 +87,7 @@ void func_8004817C(void *arg0) {
     case 17:
         if ((*(u8 *)((s8 *)arg0 + 0x99)) != 0) {
             if ((*(u16 *)((s8 *)arg0 + 0x164)) != (temp_a1 & 0xFFFF)) {
-                func_8002FCDC(5, 0, 0x80, arg0 + 0xD4);
+                playSfxAtPosition(5, 0, 0x80, arg0 + 0xD4);
             }
             (*(s32 *)((s8 *)arg0 + 0x1CC)) = 2;
             func_8003F6D0(arg0, arg0 + 0x3C, 0x258, 0x3E8);
@@ -143,7 +143,7 @@ block_95:
         temp_s1_2 = (*(s32 *)((s8 *)arg0 + 0x88));
         if (temp_s1_2 >= 0x7D1) {
             if ((*(u16 *)((s8 *)arg0 + 0x164)) != 0xB) {
-                func_8002FCDC(4, 0, 0x80, arg0 + 0xD4);
+                playSfxAtPosition(4, 0, 0x80, arg0 + 0xD4);
             }
             var_s1 = temp_s1_2 + 0x2BC;
             if (var_s1 >= 0x3A99) {
@@ -167,9 +167,9 @@ block_95:
         break;
     case 14:
         if (((*(u8 *)((s8 *)arg0 + 0x99)) != 0) && ((*(u8 *)((s8 *)arg0 + 0x12F)) == 0) && ((*(u16 *)((s8 *)arg0 + 0x160)) == 0)) {
-            func_80054824(arg0, 0x63);
+            respawnCarOnTrack(arg0, 0x63);
             if ((D_80093278 / 10) == 2) {
-                func_8002FCDC(0x32, 0, 0x80, arg0 + 0xD4);
+                playSfxAtPosition(0x32, 0, 0x80, arg0 + 0xD4);
             }
         }
         break;
@@ -211,7 +211,7 @@ block_95:
         }
         break;
     case 19:
-        if (((*(u8 *)((s8 *)arg0 + 0x99)) != 0) && ((D_80093268 == 0) || ((*(s16 *)((s8 *)arg0 + 0x216)) <= 0))) {
+        if (((*(u8 *)((s8 *)arg0 + 0x99)) != 0) && ((altSoundMode == 0) || ((*(s16 *)((s8 *)arg0 + 0x216)) <= 0))) {
             if ((*(u16 *)((s8 *)arg0 + 0x24A)) != 5) {
                 func_80071BD0(arg0, temp_a1);
                 func_8006EE64(arg0);
@@ -223,7 +223,7 @@ block_95:
         }
         break;
     case 20:
-        if (((*(u8 *)((s8 *)arg0 + 0x99)) != 0) && ((D_80093268 == 0) || ((*(s16 *)((s8 *)arg0 + 0x216)) <= 0))) {
+        if (((*(u8 *)((s8 *)arg0 + 0x99)) != 0) && ((altSoundMode == 0) || ((*(s16 *)((s8 *)arg0 + 0x216)) <= 0))) {
             if ((*(u16 *)((s8 *)arg0 + 0x24A)) != 6) {
                 func_80071BD0(arg0, temp_a1);
                 func_8006EE64(arg0);
@@ -244,7 +244,7 @@ block_95:
         }
             goto block_94;
     case 24:
-        if (((*(u8 *)((s8 *)arg0 + 0x99)) == 0) && ((*(s32 *)((s8 *)arg0 + 0xDC)) < -0x64) && ((*(s32 *)((s8 *)arg0 + 0x1F4)) >= 0x961) && ((*(u8 *)((s8 *)arg0 + 0x9D)) == 0) && ((*(u16 *)((s8 *)arg0 + 0x160)) == 0) && (D_8009418C != 0) && ((*(u8 *)((s8 *)arg0 + 0x12F)) == 0)) {
+        if (((*(u8 *)((s8 *)arg0 + 0x99)) == 0) && ((*(s32 *)((s8 *)arg0 + 0xDC)) < -0x64) && ((*(s32 *)((s8 *)arg0 + 0x1F4)) >= 0x961) && ((*(u8 *)((s8 *)arg0 + 0x9D)) == 0) && ((*(u16 *)((s8 *)arg0 + 0x160)) == 0) && (racePhysicsActive != 0) && ((*(u8 *)((s8 *)arg0 + 0x12F)) == 0)) {
             handleVehicleCollision(arg0, 6);
         }
         break;
@@ -276,7 +276,7 @@ block_94:
         func_8003F6D0(arg0, arg0 + 0x3C, var_a2, 0x3E8);break;}
         break;
     case 30:
-        if (((*(u8 *)((s8 *)arg0 + 0x99)) != 0) && ((*(u8 *)((s8 *)arg0 + 0x12F)) == 0) && (D_8009418C != 0)) {
+        if (((*(u8 *)((s8 *)arg0 + 0x99)) != 0) && ((*(u8 *)((s8 *)arg0 + 0x12F)) == 0) && (racePhysicsActive != 0)) {
             handleVehicleCollision(arg0, 8);
         }
         break;
@@ -350,6 +350,6 @@ block_116:
         break;
     }
     if (((*(u8 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x110)) + 6)) == 7) && ((*(u8 *)((s8 *)arg0 + 0x12F)) == 0) && ((*(u16 *)((s8 *)arg0 + 0x160)) == 0)) {
-        func_80054824(arg0, 1);
+        respawnCarOnTrack(arg0, 1);
     }
 }

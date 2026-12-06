@@ -1,4 +1,4 @@
-s32 func_8002FCDC();
+s32 playSfxAtPosition();
 s32 func_80038D1C();
 s32 func_8004077C();
 extern u8 D_8009328F;
@@ -54,7 +54,7 @@ void func_8002F16C(s32 arg0)
       D_800932A8 = temp2;
       if (temp2 == 8)
       {
-        func_8002FCDC(1, 0, 0x80, 0);
+        playSfxAtPosition(1, 0, 0x80, 0);
         switch (D_800932AC)
         {
           case 0:

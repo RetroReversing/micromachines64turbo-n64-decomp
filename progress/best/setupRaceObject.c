@@ -1,4 +1,4 @@
-s32 func_8002FCDC(s32, s32, s32, void *);
+s32 playSfxAtPosition(s32, s32, s32, void *);
 s32 func_80040F2C(void *, s32);
 s32 func_80047588(s32);
 s32 func_8006EA48(void *, s16, s16);
@@ -8,7 +8,7 @@ s32 func_80071BD0(void *);
 s32 func_800D3724(void *);
 s32 func_800E3FB4(s32 *, s32);
 extern s32 D_80093264;
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern s32 D_80094190;
 extern s8 D_8010066B;
 extern s32 D_80125280;
@@ -36,13 +36,13 @@ unsigned long setupRaceObject(void *arg0, u32 arg1)
     case 3:
 
     case 14:
-      func_8002FCDC(7, 0, 0x3C, ((u8 *) arg0) + 0xD4);
+      playSfxAtPosition(7, 0, 0x3C, ((u8 *) arg0) + 0xD4);
       *((s16 *) (((u8 *) arg0) + 0x222)) = 0x9C4;
       *((s16 *) (((u8 *) arg0) + 0x96)) = -0x32;
       return;
 
     case 4:
-      if ((D_80093268 == 0) || ((*((s16 *) (((u8 *) arg0) + 0x216))) <= 0))
+      if ((altSoundMode == 0) || ((*((s16 *) (((u8 *) arg0) + 0x216))) <= 0))
     {
       func_80071BD0(arg0);
       func_8006EE64(arg0);
@@ -50,7 +50,7 @@ unsigned long setupRaceObject(void *arg0, u32 arg1)
       *((s8 *) (((u8 *) arg0) + 0x260)) = 0;
       *((s16 *) (((u8 *) arg0) + 0x258)) = 0x41;
     }
-      func_8002FCDC(0x36, 0, 0x80, ((u8 *) arg0) + 0xD4);
+      playSfxAtPosition(0x36, 0, 0x80, ((u8 *) arg0) + 0xD4);
       func_80047588(0x708);
       *((s16 *) (((u8 *) arg0) + 0x222)) = 0x9C4;
       return;
@@ -58,7 +58,7 @@ unsigned long setupRaceObject(void *arg0, u32 arg1)
     case 5:
 
     case 15:
-      if ((D_80093268 == 0) || ((*((s16 *) (((u8 *) arg0) + 0x216))) <= 0))
+      if ((altSoundMode == 0) || ((*((s16 *) (((u8 *) arg0) + 0x216))) <= 0))
     {
       func_80071BD0(arg0);
       func_8006EE64(arg0);
@@ -84,7 +84,7 @@ unsigned long setupRaceObject(void *arg0, u32 arg1)
       *((s8 *) (((u8 *) arg0) + 0x22A)) = 1;
       *((s8 *) (((u8 *) arg0) + 0x254)) = 1;
       func_80040F2C(arg0, -1);
-      if (D_80093268 == 0)
+      if (altSoundMode == 0)
     {
       hpu = *((u16 *) (((u8 *) arg0) + 0x216));
       temp_a2_1 = hpu & 3;
@@ -121,7 +121,7 @@ unsigned long setupRaceObject(void *arg0, u32 arg1)
       return;
 
     case 13:
-      func_8002FCDC(7, 0, 0x3C, ((u8 *) arg0) + 0xD4);
+      playSfxAtPosition(7, 0, 0x3C, ((u8 *) arg0) + 0xD4);
       *((s16 *) (((u8 *) arg0) + 0x222)) = 0x9C4;
       return;
 

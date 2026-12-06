@@ -1,4 +1,4 @@
-s32 func_8002FCDC(s16, s32, s32, s32);
+s32 playSfxAtPosition(s16, s32, s32, s32);
 s32 fixedSin12(s16);
 s32 fixedCos12(s32);
 s32 func_800540C0();
@@ -13,7 +13,7 @@ s32 func_800E4120(s32 *, s16, s16, s16, s32);
 s32 func_800E428C(s32 *, s16, s16, s16);
 s32 func_800E4974();
 extern s32 D_80093264[];
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern s32 D_80093278;
 extern s32 D_80095ED0;
 extern s32 sequenceState;
@@ -267,11 +267,11 @@ void runSequenceStep(void)
         return;
 
       case 14:
-        func_8002FCDC(*((s16 *) (((char *) temp_s3) + 8)), 0, 0x80, 0);
+        playSfxAtPosition(*((s16 *) (((char *) temp_s3) + 8)), 0, 0x80, 0);
         return;
 
       case 15:
-        if (D_80093268 == 0)
+        if (altSoundMode == 0)
       {
         if ((*((s16 *) (((char *) temp_s3) + 8))) != 0)
         {

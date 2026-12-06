@@ -1,4 +1,4 @@
-s32 func_8002FCDC(s32, s32, s32, s32);
+s32 playSfxAtPosition(s32, s32, s32, s32);
 void func_800307D8(void);
 void func_8003084C(void);
 void func_8004C9D8(s8, s8, s8, s8, u8, u8, u8);
@@ -59,7 +59,7 @@ void func_8002EAB0(void) {
 
     if (D_8009328A == 0) {
         func_800307D8();
-        func_8002FCDC(0x14, 0, 0x80, 0);
+        playSfxAtPosition(0x14, 0, 0x80, 0);
         D_8009328A = 1;
         if (((u8 *)gameState)[0x70] == 3) {
             D_800AD188 = 0x83;
@@ -121,13 +121,13 @@ void func_8002EAB0(void) {
             if ((pressed & 0x800) || (buttons & 1)) {
                 if (D_800AD144 > 0) {
                     D_800AD144 -= 1;
-                    func_8002FCDC(0x16, 0, 0x80, 0);
+                    playSfxAtPosition(0x16, 0, 0x80, 0);
                 }
             }
             if ((pressed & 0x400) || (buttons & 2)) {
                 if (D_800AD144 < (D_800AD140 - 1)) {
                     D_800AD144 += 1;
-                    func_8002FCDC(0x16, 0, 0x80, 0);
+                    playSfxAtPosition(0x16, 0, 0x80, 0);
                 }
             }
             D_800AD14C = (D_800AD188 + 0x1D) + (D_800AD144 * 0x14);
@@ -187,6 +187,6 @@ check_exit:
         } else {
             func_8003084C();
         }
-        func_8002FCDC(0x15, 0, 0x80, 0);
+        playSfxAtPosition(0x15, 0, 0x80, 0);
     }
 }

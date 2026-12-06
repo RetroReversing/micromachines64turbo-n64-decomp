@@ -62,7 +62,7 @@ M2C_UNK func_800E61C0();                            /* extern */
 M2C_UNK func_8012C910();                            /* extern */
 M2C_UNK func_8012CA88();                            /* extern */
 M2C_UNK func_8012D944();                            /* extern */
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern s32 raceObjectCount;
 extern s32 D_80093278;
 extern s8 D_80093285;
@@ -147,7 +147,7 @@ void func_8002D608(void) {
     D_80093287 = 0;
     func_8002F6E0();
     func_8004EA90();
-    if (D_80093268 != 0) {
+    if (altSoundMode != 0) {
         raceObjectCount = 2;
     }
     func_8003A25C();
@@ -161,7 +161,7 @@ void func_8002D608(void) {
     func_800E4C68();
     func_80047674(&D_80125280);
     func_8006C87C(D_80093278);
-    if (D_80093268 != 0) {
+    if (altSoundMode != 0) {
         func_8006CC2C();
     }
     D_80093288 = 0;

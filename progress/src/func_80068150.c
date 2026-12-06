@@ -1,4 +1,4 @@
-extern s32 D_800BD9E0[];
+extern s32 engineSfxTable[];
 extern s32 gameState;
 
 void func_80068150(void) {
@@ -6,14 +6,14 @@ void func_80068150(void) {
     u8 *p;
 
     for (i = 0; i < 4; i++) {
-        D_800BD9E0[i] = -1;
+        engineSfxTable[i] = -1;
     }
     i = 0;
     p = (u8 *) gameState;
     for (; i < 4; i++) {
         u8 a = *(u8 *)(p + i + 0x79);
         if (a < 8) {
-            D_800BD9E0[(s8) a] = i;
+            engineSfxTable[(s8) a] = i;
         }
     }
 }

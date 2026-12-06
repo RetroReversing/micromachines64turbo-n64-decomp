@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002FCDC(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
+M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
 M2C_UNK func_8003B834(void *);                      /* extern */
-M2C_UNK func_80054824(void *, M2C_UNK);             /* extern */
+M2C_UNK respawnCarOnTrack(void *, M2C_UNK);             /* extern */
 
 void func_8003B854(void *arg0) {
     s16 temp_v0;
@@ -34,7 +34,7 @@ void func_8003B854(void *arg0) {
             return;
         }
         if (M2C_FIELD(arg0, u8 *, 0x9D) == 0) {
-            func_80054824(arg0, 1);
+            respawnCarOnTrack(arg0, 1);
         }
     } else {
         temp_v0 = (s16) M2C_FIELD(arg0, u16 *, 0x11C);
@@ -47,8 +47,8 @@ void func_8003B854(void *arg0) {
             temp_v0_2 = M2C_FIELD(arg0, u16 *, 0xA6) + 1;
             M2C_FIELD(arg0, u16 *, 0xA6) = temp_v0_2;
             if ((s16) temp_v0_2 == 0x78) {
-                func_8002FCDC(0x28, 0, 0x80, arg0 + 0xD4);
-                func_80054824(arg0, 2);
+                playSfxAtPosition(0x28, 0, 0x80, arg0 + 0xD4);
+                respawnCarOnTrack(arg0, 2);
             }
             if (M2C_FIELD(arg0, s32 *, 0x1CC) == 5) {
                 M2C_FIELD(arg0, s32 *, 0x200) = 0;

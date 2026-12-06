@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002FCDC();
+s32 playSfxAtPosition();
 s32 func_8003D810();
 s32 func_80066CE0();
 s32 func_800CEA20();
@@ -22,7 +22,7 @@ s32 func_800E4624();
 extern s32 D_80093270;
 extern s32 D_80093278;
 extern u8 D_80093284;
-extern s8 D_8009418C;
+extern s8 racePhysicsActive;
 extern s8 D_8009418D;
 extern s8 D_800941A4;
 extern s8 D_800BD39A;
@@ -58,7 +58,7 @@ void func_800CEB40(void *arg0) {
             (*(u8 *)&D_800BD39E) = 1;
             (*(u8 *)&D_800BD39A) = 1;
         }
-        (*(u8 *)&D_8009418C) = 1;
+        (*(u8 *)&racePhysicsActive) = 1;
         func_8003D810();
         (*(u8 *)&D_8009418D) = 0;
         (*(u16 *)&D_801252F4) = 0x3E8;
@@ -111,11 +111,11 @@ void func_800CEB40(void *arg0) {
         if (delta == temp_v1 * 0x28) {
             if (temp_v1 < 2)
             {
-              func_8002FCDC(0, 0, 0x80, 0);
+              playSfxAtPosition(0, 0, 0x80, 0);
             }
             else
             {
-              func_8002FCDC(1, 0, 0x80, 0);
+              playSfxAtPosition(1, 0, 0x80, 0);
             }
         }
     }

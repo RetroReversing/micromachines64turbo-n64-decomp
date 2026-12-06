@@ -37,8 +37,8 @@ s32 func_8003E70C(void *arg0, s32 arg1) {
         } else {
             var_s1 = 1;
             M2C_FIELD(arg0, s16 *, 0x13C) = -1;
-            func_8002FCDC(0x28, 0, 0x80, (s8 *) arg0 + 0xD4);
-            func_80054824(arg0, 2);
+            playSfxAtPosition(0x28, 0, 0x80, (s8 *) arg0 + 0xD4);
+            respawnCarOnTrack(arg0, 2);
         }
     }
     return var_s1 & 0xFF;

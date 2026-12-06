@@ -1,5 +1,5 @@
 extern s32 func_8006077C(s32);
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern s32 raceObjectCount;
 extern s32 D_800B2CE8;
 extern u8 D_800BD390;
@@ -45,7 +45,7 @@ loop_5:
         }
         (&D_800BD390)[raceObjectCount - D_800B2CE8] = *(u8 *)((s8 *)arg0 + 0x217);
     }
-    if (D_80093268 == 0) {
+    if (altSoundMode == 0) {
         *(s8 *)((s8 *)arg0 + 0xF0) = 1;
         func_8006077C(1);
     }

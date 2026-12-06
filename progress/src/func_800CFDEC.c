@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002FCDC();
+s32 playSfxAtPosition();
 s32 func_80040FD8();
 s32 func_8004AAC0();
 s32 func_8004B210();
@@ -28,7 +28,7 @@ s32 func_800D0F68();
 s32 func_800D1240();
 extern u8 D_8009328E;
 extern u8 D_80093295;
-extern u8 D_8009418C;
+extern u8 racePhysicsActive;
 extern u8 D_8009418D;
 extern s32 D_80097430;
 extern s32 D_800AD1A8;
@@ -48,7 +48,7 @@ void func_800CFDEC(void) {
     void *temp_s1;
     void *temp_v0;
 
-    if ((D_8009418C != 0) && (func_800CFA70(sp20, &sp20[1], 1) & 0xFF)) {
+    if ((racePhysicsActive != 0) && (func_800CFA70(sp20, &sp20[1], 1) & 0xFF)) {
         if (D_800AD1AC >= 3) {
             func_800D0308(sp20[1]);
         } else {
@@ -60,7 +60,7 @@ void func_800CFDEC(void) {
                     func_800D01F0(sp20[1]);
                 }
             }
-            D_8009418C = 0;
+            racePhysicsActive = 0;
             D_800AD1A8 = (s32) sp20[0];
             if ((func_800D01F0(sp20[0]) < D_800BD39C) && (D_8009418D == 0)) {
                 temp_v0 = func_800CE9D0();
@@ -106,7 +106,7 @@ void func_800CFDEC(void) {
                     var_s2 = var_s2 + 1;
                 } while (var_s2 < D_800AD208);
             }
-            func_8002FCDC(2, 0, 0x80, 0);
+            playSfxAtPosition(2, 0, 0x80, 0);
         }
         if (D_800AD1AC == 2) {
             if (D_8009328E != 0) {

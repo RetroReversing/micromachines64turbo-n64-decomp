@@ -3,9 +3,9 @@ s32 fixedCos12(s32);
 s32 func_800689B0(s32, s32);
 void func_8006D534(void *);
 f32 sqrtf(f32);
-s32 func_8002FCDC(s32, s32, s32, void *);
+s32 playSfxAtPosition(s32, s32, s32, void *);
 s32 func_80049630(s32, s32);
-s32 func_80054824(void *, s32);
+s32 respawnCarOnTrack(void *, s32);
 void func_8006D0E0(void *arg0, void *arg1)
 {
   f32 temp_fv1;
@@ -70,8 +70,8 @@ void func_8006D0E0(void *arg0, void *arg1)
           *((s16 *) (((char *) arg0) + 0x40)) = 0;
           *((s16 *) (((char *) arg0) + 0x1FC)) = 0x28;
           temp_s0 = arg0 + 0xD4;
-          func_8002FCDC(0x4F, -0xA, 0x80, temp_s0);
-          func_8002FCDC(0x46, 0, 0x80, temp_s0);
+          playSfxAtPosition(0x4F, -0xA, 0x80, temp_s0);
+          playSfxAtPosition(0x46, 0, 0x80, temp_s0);
           return;
         }
         goto block_16;
@@ -88,8 +88,8 @@ void func_8006D0E0(void *arg0, void *arg1)
         *((s16 *) (((char *) arg0) + 0x1FC)) = temp_v0_2;
         if ((temp_v0_2 << 0x10) == 0)
         {
-          func_80054824(arg0, 1);
-          func_8002FCDC(0x28, 0, 0x80, arg0 + 0xD4);
+          respawnCarOnTrack(arg0, 1);
+          playSfxAtPosition(0x28, 0, 0x80, arg0 + 0xD4);
           *((u8 *) (((char *) arg0) + 0x12D)) = 0U;
         }
       }

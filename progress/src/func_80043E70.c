@@ -1,6 +1,6 @@
 s32 func_8004400C();
 s32 func_80044244();
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern s32 raceObjectCount;
 extern s32 D_80094274;
 extern char D_800B2DA8[];
@@ -46,7 +46,7 @@ void func_80043E70(void) {
             *(D_800B2DB2 + temp_s0) = 0;
         } while (var_s1 < raceObjectCount);
     }
-    if (D_80093268 != 0)
+    if (altSoundMode != 0)
     {
       var_s0 = 1;
     }

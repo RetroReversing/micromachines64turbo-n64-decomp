@@ -1,4 +1,4 @@
-s32 func_8002FCDC();
+s32 playSfxAtPosition();
 extern s32 D_80093278;
 extern s16 D_80095D76;
 extern u8 D_80095D78[][0x15];
@@ -32,20 +32,20 @@ void func_800523F4(s32 arg0, s32 arg1) {
     if (var_s0 > 0) {
         temp_s1 = D_80095E20[D_80093278 / 10][D_800B84C0];
         if (temp_s1 >= 2) {
-            func_8002FCDC(temp_s1, 0, var_s0, arg0);
+            playSfxAtPosition(temp_s1, 0, var_s0, arg0);
             if ((temp_s1 == 0x54) && (D_80093278 == 0x4C)) {
-                func_8002FCDC(0x54, 0, var_s0, arg0);
-                func_8002FCDC(0x54, 0, var_s0, arg0);
-                func_8002FCDC(0x54, 0, var_s0, arg0);
+                playSfxAtPosition(0x54, 0, var_s0, arg0);
+                playSfxAtPosition(0x54, 0, var_s0, arg0);
+                playSfxAtPosition(0x54, 0, var_s0, arg0);
             }
         }
         if (temp_s1 == 1) {
-            func_8002FCDC(0x46, 0, var_s0, arg0);
+            playSfxAtPosition(0x46, 0, var_s0, arg0);
         } else {
             D_80095D76 = 0;
         }
         if (D_80095D76 == 0) {
-            func_8002FCDC(D_80095D78[D_80093278 / 10][D_800B84C0], 0, var_s0, arg0);
+            playSfxAtPosition(D_80095D78[D_80093278 / 10][D_800B84C0], 0, var_s0, arg0);
         }
         if ((D_80095D76 == 0) && (temp_s1 == 1)) {
             D_80095D76 = 5;

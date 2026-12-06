@@ -1,6 +1,6 @@
 s32 func_80044280();
 s32 func_800442FC();
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern s32 raceObjectCount;
 extern char raceObjects[];
 extern s16 D_800B2868[][4];
@@ -21,7 +21,7 @@ void func_80040AD0(void)
   s32 temp_row;
   void *temp_a0;
   var_s1 = 1;
-  if (D_80093268 == 0)
+  if (altSoundMode == 0)
   {
     var_s1 = raceObjectCount;
   }

@@ -29,15 +29,15 @@ void func_800D07F8(s32, s32, s32); /* matched callee */
 void func_800D0AF0(s32); /* matched callee */
 void func_800D0F68(s32); /* matched callee */
 void func_800D1240(s16); /* matched callee */
-M2C_UNK func_8002FCDC(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
+M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
 s16 func_8003F46C(void *);                          /* extern */
 M2C_UNK func_80040848(void *);                      /* extern */
 M2C_UNK func_800E4120(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 extern s32 D_80093264;
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern s32 D_8009326C;
 extern s32 raceObjectCount;
-extern u8 D_8009418C;
+extern u8 racePhysicsActive;
 extern s32 D_800AD208;
 extern u8 D_800B3020[];
 extern s32 D_800B31B0;
@@ -67,7 +67,7 @@ extern M2C_UNK func_800D17AC;
         checkpointIndex = 0;
     }
     checkpointIdx = (s16)checkpointIndex;
-    if ((checkpointIdx != 0) && (M2C_FIELD(arg0, u16 *, 0x160) == 0) && (M2C_FIELD(arg0, u8 *, 0x131) != 0) && (D_8009418C != 0)) {
+    if ((checkpointIdx != 0) && (M2C_FIELD(arg0, u16 *, 0x160) == 0) && (M2C_FIELD(arg0, u8 *, 0x131) != 0) && (racePhysicsActive != 0)) {
         if (prevCheckpoint == 0) {
             if (((s32) D_800B31B0 / 2) < checkpointIdx) {
                 M2C_FIELD(arg0, u16 *, 0x13E) = (u16) (M2C_FIELD(arg0, u16 *, 0x13E) - 1);
@@ -99,7 +99,7 @@ extern M2C_UNK func_800D17AC;
                     } else {
                         M2C_FIELD(arg0, s16 *, 0x13C) = 0;
                         M2C_FIELD(arg0, u16 *, 0x13E) = (u16) (M2C_FIELD(arg0, u16 *, 0x13E) + 1);
-                        func_8002FCDC(3, 0, 0x80, arg0 + 0xD4);
+                        playSfxAtPosition(3, 0, 0x80, arg0 + 0xD4);
                         if (M2C_FIELD(arg0, s16 *, 0x216) < D_800AD208) {
                             func_800405FC(arg0);
                             if ((s16) M2C_FIELD(arg0, u16 *, 0x13E) >= D_8009326C) {
@@ -115,12 +115,12 @@ extern M2C_UNK func_800D17AC;
                                     positionRank = func_8003F46C(arg0);
                                     M2C_FIELD(arg0, s16 *, 0x248) = positionRank;
                                     if (positionRank == 1) {
-                                        if (D_80093268 == 0) {
+                                        if (altSoundMode == 0) {
                                             func_800D0F68((s32) M2C_FIELD(arg0, s16 *, 0x216));
                                         }
                                         if (M2C_FIELD(arg0, u8 *, 0x99) == 0) {
                                             func_800D0AF0((s32) arg0);
-                                            func_8002FCDC(4, 0, 0x80, arg0 + 0xD4);
+                                            playSfxAtPosition(4, 0, 0x80, arg0 + 0xD4);
                                         }
                                     }
                                     func_800D1240(0);

@@ -1,9 +1,9 @@
 u32 func_800296B0(u32);
-void func_80037FE4(s32, s32, s32, s32, u8);
+void queueSfxSlot(s32, s32, s32, s32, u8);
 void func_8003F6D0(void *, void *, s32, s32);
-extern u8 D_80093268;
-extern u8 D_8009418C;
-extern s32 D_800BD9E0[];
+extern u8 altSoundMode;
+extern u8 racePhysicsActive;
+extern s32 engineSfxTable[];
 int abs(int);
 
 s32 func_800396D4(void *arg0)
@@ -19,7 +19,7 @@ s32 __repair_phase_v0;
         *(s32 *)((char *)arg0 + 0x30) = 3;
         v0 = *(s32 *)((char *)arg0 + 0x1CC);
         s4 = 0;
-        if ((((v0 == 4) | (v0 == 8)) != 0) && (D_8009418C != 0)) {
+        if ((((v0 == 4) | (v0 == 8)) != 0) && (racePhysicsActive != 0)) {
             do { s3 = abs(*(s32 *)((char *)arg0 + 0x88));
             if (s3 >= 0x1771) {
                 s3 = 0x1770;
@@ -40,13 +40,13 @@ s32 __repair_phase_v0;
                 }
             } else {
 block_15:
-                if (D_80093268 == 0) {
+                if (altSoundMode == 0) {
                     if (*(s16 *)((char *)arg0 + 0x120) == 0) {
                         goto block_19;
                     }
                 } else if (*(s16 *)((char *)arg0 + 0x216) == 0) {
 block_19:
-                    func_80037FE4(1, 1, 2, D_800BD9E0[*(s16 *)((char *)arg0 + 0x216)], 8);
+                    queueSfxSlot(1, 1, 2, engineSfxTable[*(s16 *)((char *)arg0 + 0x216)], 8);
                 }
             }
         } else {

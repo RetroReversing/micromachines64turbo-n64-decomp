@@ -19,7 +19,7 @@ s32 func_80046020();
 s32 func_8004B0A0();
 s32 func_8006EA90();
 s32 func_8006F098();
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern s32 raceObjectCount;
 extern char D_8009415C[];
 extern s32 D_80094190;
@@ -42,7 +42,7 @@ void func_800388C4(void *arg0, s32 arg1, s32 arg2) {
     s32 temp;
 
     if (raceObjectCount >= 2) {
-        if ((D_800B28AC == 1) || ((D_80093268 != 0) && (M2C_FIELD(arg0, s16 *, 0x216) == 0))) {
+        if ((D_800B28AC == 1) || ((altSoundMode != 0) && (M2C_FIELD(arg0, s16 *, 0x216) == 0))) {
             if (M2C_FIELD(arg0, s16 *, 0x92) == -1) {
                 M2C_FIELD(arg0, s16 *, 0x92) = func_80044D48(*(u16 *)(D_8009415C + (M2C_FIELD(arg0, s16 *, 0x11E) * 2)), D_800941A8, D_800941A8, M2C_FIELD(arg0, u16 *, 0x136), 0, 1);
             }

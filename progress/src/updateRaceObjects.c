@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80037FE4();
+s32 queueSfxSlot();
 s32 func_8003B0B0();
 s32 func_8003B9DC();
 s32 updateRaceObjectMotion();
@@ -28,7 +28,7 @@ s32 func_8003E29C();
 s32 updateRacerProgress();
 s32 func_80040D04();
 s32 func_8004100C();
-s32 func_80048D94();
+s32 updateCarTrackCollision();
 s32 func_80054228();
 s32 func_80054B5C();
 s32 func_80054F68();
@@ -39,9 +39,9 @@ s32 updateBobbingAnimation();
 s32 func_80055E80();
 s32 func_80068F50();
 s32 func_8006EB18();
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern s32 raceObjectCount;
-extern s32 D_800BD9E0[];
+extern s32 engineSfxTable[];
 extern char raceObjects[];
 extern char D_802081AC[];
 extern char D_802081B0[];
@@ -152,7 +152,7 @@ extern u32 D_801E5280[][8];
     if (objectCountCheck > 0) {
         do {
             func_80068F50((((((objectIndex * 4) + objectIndex) * 8) - objectIndex) * 0x10) + raceObjects);
-            if (D_80093268 == 0) {
+            if (altSoundMode == 0) {
                 otherIndex = objectIndex;
                 if (objectIndex < raceObjectCount) {
                     do {
@@ -184,9 +184,9 @@ extern u32 D_801E5280[][8];
                 (*(s32 *)((s8 *)raceObject + 0xDC)) = (s32) ((s32) (*(s32 *)((s8 *)raceObject + 8)) >> 8);
                 findNearestObjectHit(raceObject + 0xD4, raceObject + 0xF4);
                 if ((*(u16 *)((s8 *)raceObject + 0x11A)) == 1) {
-                    func_80048D94(raceObject);
+                    updateCarTrackCollision(raceObject);
                 }
-                if (D_80093268 == 0) {
+                if (altSoundMode == 0) {
                     if ((*(s16 *)((s8 *)raceObject + 0x120)) != 0) {
                         objectIndex += 1;
                     } else {
@@ -196,7 +196,7 @@ extern u32 D_801E5280[][8];
                     if ((*(s16 *)((s8 *)raceObject + 0x216)) == 0) {
 block_43:
                         if ((s16) (*(u16 *)((s8 *)raceObject + 0xC0)) >= 0xB) {
-                            func_80037FE4(2, 0, 1, D_800BD9E0[*(s16 *)((s8 *)raceObject + 0x216)], 0xB);
+                            queueSfxSlot(2, 0, 1, engineSfxTable[*(s16 *)((s8 *)raceObject + 0x216)], 0xB);
                             (*(u16 *)((s8 *)raceObject + 0xC0)) = 0U;
                         }
                     }

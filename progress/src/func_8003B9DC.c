@@ -1,5 +1,5 @@
 s32 func_800396D4();
-extern u8 D_8009418C;
+extern u8 racePhysicsActive;
 
 void func_8003B9DC(void *arg0) {
     s32 x;
@@ -9,7 +9,7 @@ void func_8003B9DC(void *arg0) {
     s32 cur;
 
     func_800396D4();
-    if (*(u8 *)((s8 *)arg0 + 0x9C) != 0 && D_8009418C != 0) {
+    if (*(u8 *)((s8 *)arg0 + 0x9C) != 0 && racePhysicsActive != 0) {
         *(u16 *)((s8 *)arg0 + 0xCA) = (u16) (*(u16 *)((s8 *)arg0 + 0xCA) + 0x50);
         *(u16 *)((s8 *)arg0 + 0xCC) = (u16) (*(u16 *)((s8 *)arg0 + 0xCC) + 0x50);
         return;

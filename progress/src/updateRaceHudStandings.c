@@ -8,7 +8,7 @@ s32 func_800E8C88(void *, u8, u8, s32);         /* extern */
 s32 func_800F5A64_code_800F4F08(s32 *);             /* extern */
 s32 func_800F5B88_code_800F4F08(s32);               /* extern */
 s32 func_800F5C2C_code_800F4F08(s32);               /* extern */
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern s32 D_80093270;
 extern s32 raceObjectCount;
 extern u8 D_8009328E;
@@ -87,7 +87,7 @@ void *__repair_phase_temp_a0;
     if ((arg0 & 0xFF) != 0) {
         __repair_phase_var_s0_3 = 0;
         if (D_8009328E == 0) {
-            if (((*(u8 *)((char *)(gameState) + 0x71)) == 0) && (D_80093268 != 0)) {
+            if (((*(u8 *)((char *)(gameState) + 0x71)) == 0) && (altSoundMode != 0)) {
                 if ((*(u8 *)((char *)(gameState) + 0x6F)) == 1) {
                     __repair_phase_var_s0_3 = (*(s32 *)((char *)(gameState) + 0x2980));
                 } else {

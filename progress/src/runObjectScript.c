@@ -1,6 +1,6 @@
 s32 func_80053EE0();
 s32 func_80055CB4();
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern char D_80095ED0[];
 extern char D_800964E8[];
 extern s32 D_800B8570;
@@ -167,7 +167,7 @@ scan_repeat:
   }
 
   *((s32 *) (scriptSlotTimers + (((s16) ((u16) sp2E)) * 0x18))) = var_s2;
-  if (((((u32) ((sp36 - 0xB) & 0xFFFF)) < 2U) & (((s16) ((u16) sp2E)) == 0)) && (D_80093268 == 0))
+  if (((((u32) ((sp36 - 0xB) & 0xFFFF)) < 2U) & (((s16) ((u16) sp2E)) == 0)) && (altSoundMode == 0))
   {
     func_80053EE0((s16) sp36);
   }

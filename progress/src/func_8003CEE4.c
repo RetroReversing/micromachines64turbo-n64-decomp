@@ -3,7 +3,7 @@ s32 func_80038FC4();
 s32 func_8003D068();
 s32 updateRacerSpeed();
 extern s32 D_80093264;
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern s32 D_80093270;
 extern s32 raceObjectCount;
 extern s32 D_800AD208;
@@ -34,7 +34,7 @@ void func_8003CEE4(void) {
             if ((*(D_802082D5 + temp_a0) == 0) && (var_v0_2 = (var_s0 + (var_s0 * 3)), (*(u16 *)(D_80208308 + temp_a0) == 0)) && (var_v0_2 = var_s0 * 4, (*(D_802082D4 + temp_a0) == 0))) {
 { __repair_temp_a0_arm = __repair_temp_a0_q; }
                 if (*(s16 *)(D_802082C8 + __repair_temp_a0_arm) != 0) {
-                    if (D_80093268 == 0) {
+                    if (altSoundMode == 0) {
                     updateRacerSpeed(__repair_temp_a0_q + raceObjects);
                     var_s0 += 1;
                 } else {

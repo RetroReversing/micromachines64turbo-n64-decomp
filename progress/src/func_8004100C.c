@@ -20,7 +20,7 @@ void func_80030B88(s16, void *, s16); /* matched callee */
 void func_80040FD8(void *); /* matched callee */
 s16 func_800302A4(s16, M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
 extern s16 D_800936DA;
-extern u8 D_8009418C;
+extern u8 racePhysicsActive;
 
 int abs(int);
 void func_8004100C(void *arg0) {
@@ -42,7 +42,7 @@ void func_8004100C(void *arg0) {
     } else if (M2C_FIELD(arg0, s16 *, 0x22E) == 3) {
         func_80040FD8(arg0);
     }
-    if ((M2C_FIELD(arg0, u8 *, 0x99) == 0) && (D_8009418C != 0)) {
+    if ((M2C_FIELD(arg0, u8 *, 0x99) == 0) && (racePhysicsActive != 0)) {
         temp_v0 = M2C_FIELD(arg0, u16 *, 0x220) + 0x64;
         M2C_FIELD(arg0, u16 *, 0x220) = temp_v0;
         if ((s16) temp_v0 >= 0xBB9) {

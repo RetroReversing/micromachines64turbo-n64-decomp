@@ -1,7 +1,7 @@
 extern s32 D_80097460[];
 extern s32 D_80097484[];
 extern void *D_800BE1EC;
-s32 func_8002FCDC(s32, s32, s32, void *);
+s32 playSfxAtPosition(s32, s32, s32, void *);
 void func_80044B70(s32);
 
 #define F(p, t, o) (*(t *)((u8 *)(p) + (o)))
@@ -41,7 +41,7 @@ void func_80069294(void *arg0)
                     F(obj, s16, 0x34) = -4000;
                     F(obj, u8, 0x44) = 1;
                     idx++;
-                    func_8002FCDC(0x1F, 0, 0x80, (u8 *) arg0 + 0xD4);
+                    playSfxAtPosition(0x1F, 0, 0x80, (u8 *) arg0 + 0xD4);
                 }
                 node = F(node, void *, 0xC);
             } while (node != NULL);

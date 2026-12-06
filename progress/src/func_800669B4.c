@@ -1,9 +1,9 @@
-s32 func_8002FCDC(s32, s32, s32, s32);
+s32 playSfxAtPosition(s32, s32, s32, s32);
 s32 func_80065D74(s32 *);
 s32 func_80065FCC();
 s32 func_80066480();
 extern s32 D_80093264;
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern s32 D_800BD2B0;
 extern s32 D_800BD2B8;
 extern u32 D_800BD2BC;
@@ -84,7 +84,7 @@ void func_800669B4(void)
         func_80065D74(&D_800BD2B0);
         D_800BD3B0 = D_800BD2BC;
       }
-      if ((((D_800BD39A != 0) && (D_800BD39E != 0)) && (D_80093268 != 0)) && ((D_800BD2F8 != 0) || (D_800BD2FC != 0x7FFFFFFF)))
+      if ((((D_800BD39A != 0) && (D_800BD39E != 0)) && (altSoundMode != 0)) && ((D_800BD2F8 != 0) || (D_800BD2FC != 0x7FFFFFFF)))
       {
         temp_a2 = D_800BD2FC;
         temp_a2 -= D_800BD2BC;
@@ -102,13 +102,13 @@ void func_800669B4(void)
             {
               var_a0 = 1;
               var_a1_2 = 0xF;
-              func_8002FCDC(var_a0, var_a1_2, 0x80, 0);
+              playSfxAtPosition(var_a0, var_a1_2, 0x80, 0);
             }
             else
             {
               var_a1_2 = var_a1 + 0xC;
               var_a0 = 0;
-              func_8002FCDC(var_a0, var_a1_2, 0x80, 0);
+              playSfxAtPosition(var_a0, var_a1_2, 0x80, 0);
             }
           }
         }

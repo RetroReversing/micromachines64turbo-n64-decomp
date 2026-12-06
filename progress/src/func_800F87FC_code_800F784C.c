@@ -4,7 +4,7 @@ extern u8 *renderState;
 extern u8 gfxCursor[];
 #define DL (*(u32 **)gfxCursor)
 extern u8 *gameState, *raceHudBase;
-extern u8 D_80093268, D_8009328E;
+extern u8 altSoundMode, D_8009328E;
 extern u8 D_80108210[], D_8010838C[], D_80202898[];
 extern f32 D_800CE3D8, D_800CE3DC, D_800CE3E0;
 extern s32 D_801081E4, D_80125FF0;
@@ -89,7 +89,7 @@ void func_800F87FC_code_800F784C(s32 arg0, s16 arg1) {
         func_800EABB0(0,0,320,240);
         func_80227A24_code_80222D60((s16)x,height,0,D_800CE3E0,D_800CE3E0,D_800CE3E0,10,0);
         if (arg0 == 8) { msg = 57; goto show; }
-        if ((arg0 == 3 || (arg0 == 5 && gameState[0x71] == 1 && *(u16 *)((u32)gameState - (0u - gameState[0x298a]*0x510u) + 0x416) >= func_800E909C(gameState[0x2950]))) && (D_80093268 == 0 || (gameState[0x71] == 1 && *(u16 *)((u32)gameState - (0u - gameState[0x298a]*0x510u) + 0x416) >= func_800E909C(gameState[0x2950])))) {
+        if ((arg0 == 3 || (arg0 == 5 && gameState[0x71] == 1 && *(u16 *)((u32)gameState - (0u - gameState[0x298a]*0x510u) + 0x416) >= func_800E909C(gameState[0x2950]))) && (altSoundMode == 0 || (gameState[0x71] == 1 && *(u16 *)((u32)gameState - (0u - gameState[0x298a]*0x510u) + 0x416) >= func_800E909C(gameState[0x2950])))) {
             if (updateBlinkPhase()) { msg = 62; goto show; }
         }
     }

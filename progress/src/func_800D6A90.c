@@ -1,4 +1,4 @@
-s32 func_8002FCDC(s32, s32, s32, void *);
+s32 playSfxAtPosition(s32, s32, s32, void *);
 s32 func_800603A8(s16, s16, s16, s32);
 s32 func_800D4FB0(void *, s32 *, s32, s32);
 s32 func_800D69B0(void *);
@@ -33,11 +33,11 @@ void func_800D6A90(void *arg0)
       if (((u16) (*((u16 *) (((char *) arg0) + 0x60)))) < 0xCU)
       {
         func_800603A8(*((s16 *) (((char *) arg0) + 0x12)), *((s16 *) (((char *) arg0) + 0x16)), *((s16 *) (((char *) arg0) + 0x1A)), 1);
-        func_8002FCDC(0x28, 0, 0x5A, arg0 + 0x10);
+        playSfxAtPosition(0x28, 0, 0x5A, arg0 + 0x10);
       }
       func_800D69B0(arg0);
       *((s8 *) (((char *) (*((s32 **) (((char *) arg0) + 0x58)))) + 0x6E)) = 1;
-      func_8002FCDC(0x30, -0xC, 0x50, arg0 + 0x10);
+      playSfxAtPosition(0x30, -0xC, 0x50, arg0 + 0x10);
       return;
     }
     if ((*((u8 *) (((char *) arg0) + 0x6C))) == 0)

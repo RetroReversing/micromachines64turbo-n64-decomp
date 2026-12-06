@@ -1,4 +1,4 @@
-s32 func_8002FCDC(s32, s32, s32, void *);
+s32 playSfxAtPosition(s32, s32, s32, void *);
 s32 func_80038B58(void *);
 s32 func_800399C4(s32, s32, s32, s32);
 s32 func_8003E7D8(void *, s32);
@@ -20,7 +20,7 @@ extern s32 D_80093278;
 extern u8 D_8009328E;
 extern s32 D_8009416C;
 extern s32 D_8009417C;
-extern s8 D_8009418C;
+extern s8 racePhysicsActive;
 extern s8 D_8009418D;
 extern s32 D_80094190;
 extern s32 viewCamera;
@@ -107,7 +107,7 @@ void func_800CF388(void *arg0) {
                     temp_s0_5 = (((((i * 4) + i) * 8) - i) * 0x10) + (u8 *)&raceObjects;
                     if ((*(u8 *)((s8 *)temp_s0_5 + 0x12F)) == 0) {
                         func_80054EBC(temp_s0_5);
-                        func_8002FCDC(0x28, 0, 0x80, temp_s0_5 + 0xD4);
+                        playSfxAtPosition(0x28, 0, 0x80, temp_s0_5 + 0xD4);
                     }
                     i += 1;
                 } while (i < raceObjectCount);
@@ -196,7 +196,7 @@ void func_800CF388(void *arg0) {
         }
     }
     if ((*(s16 *)((s8 *)var_s4 + 0xC)) == 0) {
-        D_8009418C = 1;
+        racePhysicsActive = 1;
         D_8009418D = 0;
         func_800CEA20(var_s4);
         i = 0;

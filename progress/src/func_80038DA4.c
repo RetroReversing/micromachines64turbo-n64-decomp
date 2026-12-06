@@ -14,7 +14,7 @@ extern short D_802082DC;
 s16 func_80038BAC();
 s32 func_80039244();
 s32 func_80039454();
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern char D_80093BA0[];
 extern void *gameState;
 extern s8 D_800B2820;
@@ -35,7 +35,7 @@ void func_80038DA4(void *arg0) {
     temp_v0 = (*(u8 *)((s8 *)p80096A0C + 0x70));
     if (((temp_v0 == 0xB) | (temp_v0 == 7)) != 0) {
         D_800B2820 = 1;
-        if ((D_80093268 != 0) && ((*(s16 *)((s8 *)arg0 + 0x216)) == 1)) {
+        if ((altSoundMode != 0) && ((*(s16 *)((s8 *)arg0 + 0x216)) == 1)) {
             { u32 idx=(u32)(*(s16 *)((s8 *)&D_802082DC + 0)); var_a1=(void *)(({u32 off=((((((idx<<2)+idx)<<4)+idx)<<4) + 0xA8U); off;}) + (u32)p80096A0C); }
             var_v1 = (*(s16 *)((s8 *)&D_802082DC + (-0x18)));
         } else {

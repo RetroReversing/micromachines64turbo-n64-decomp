@@ -12,7 +12,7 @@ void func_800F6230_code_800F4F08(void);
 s32 func_800F5750_code_800F4F08(s32 *, s32 *);
 void updateRaceHudStandings(s32, s32, s32, s32);
 void func_800F5810_code_800F4F08(s32);
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern u8 D_8009328E;
 extern s8 *gameState;
 extern s8 *raceHudBase;
@@ -65,7 +65,7 @@ void func_800F6594_code_800F4F08(void)
           func_800F5810_code_800F4F08(1);
         }
         else
-          if ((D_80093268 == 0) || ((func_800F5750_code_800F4F08(&sp10, &sp14) & 0xFF) != 0))
+          if ((altSoundMode == 0) || ((func_800F5750_code_800F4F08(&sp10, &sp14) & 0xFF) != 0))
         {
           func_800F5810_code_800F4F08(1);
         }

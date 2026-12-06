@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *func_800CE9D0();                              /* extern */
-extern s8 D_8009418C;
+extern s8 racePhysicsActive;
 extern M2C_UNK func_800CEB40;
 
 void func_800CEDE0(void) {
@@ -22,6 +22,6 @@ void func_800CEDE0(void) {
     temp_v0 = func_800CE9D0();
     M2C_FIELD(temp_v0, s16 *, 0) = 1;
     M2C_FIELD(temp_v0, M2C_UNK **, 4) = &func_800CEB40;
-    D_8009418C = 0;
+    racePhysicsActive = 0;
     M2C_FIELD(temp_v0, s16 *, 0xC) = 0;
 }

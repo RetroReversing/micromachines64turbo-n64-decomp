@@ -1,4 +1,4 @@
-extern u8 D_8009418C;
+extern u8 racePhysicsActive;
 s32 func_8003F6D0();
 s32 func_8004AAC0();
 s32 func_8004B210();
@@ -27,7 +27,7 @@ int abs(int);
     s32 steerDistance;
     s32 steerDistanceMode6;
 
-    if (D_8009418C != 0) {
+    if (racePhysicsActive != 0) {
         motionMode = *(s16 *)((s8 *)object + 0x11C);
         if (motionMode == 0x11) {
             if (*(s32 *)((s8 *)object + 0x1CC) == 6 && *(u8 *)((s8 *)object + 0x99) != 0) {

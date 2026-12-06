@@ -1,4 +1,4 @@
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern s32 raceObjectCount;
 extern void *gameState;
 extern char D_800B2CD8[];
@@ -25,7 +25,7 @@ void func_8003A194(void) {
     var_a0 = 0;
     if (raceObjectCount > 0) {
         recbase = raceObjects;
-        flag = D_80093268;
+        flag = altSoundMode;
         base96 = gameState;
         tab = D_800B2CD8;
         do {

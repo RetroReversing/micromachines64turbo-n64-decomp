@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 resetGameStateIfNeeded();
 extern s32 D_80093264;
-extern s8 D_80093268;
+extern s8 altSoundMode;
 extern s32 D_8009326C;
 extern s32 D_80093270;
 extern s32 D_80093278;
@@ -38,12 +38,12 @@ void func_8002DC54(void) {
     case 3:
     case 4:
     case 11:
-        D_80093268 = 1;
+        altSoundMode = 1;
         D_80093264 = 0;
         break;
     case 0:
     case 10:
-        D_80093268 = 0;
+        altSoundMode = 0;
         D_80093264 = 0;
         break;
     case 1:
@@ -52,7 +52,7 @@ void func_8002DC54(void) {
     case 7:
     case 8:
     case 9:
-        D_80093268 = 0;
+        altSoundMode = 0;
         D_80093264 = 1;
         break;
     }

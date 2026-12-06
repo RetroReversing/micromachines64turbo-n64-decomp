@@ -1,4 +1,4 @@
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern s16 D_800936E0[];
 s16 func_800302A4();
 void func_80030D1C();
@@ -45,7 +45,7 @@ void func_8006EC00(void *arg0) {
             func_800716F8(p);
             return;
         default:
-            if (*(s16 *)(p + 0x11C) == 0xE && D_80093268 == 0) {
+            if (*(s16 *)(p + 0x11C) == 0xE && altSoundMode == 0) {
                 func_80070718(p);
                 return;
             }

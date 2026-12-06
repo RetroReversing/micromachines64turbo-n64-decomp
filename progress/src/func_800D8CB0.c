@@ -1,5 +1,5 @@
 s32 func_800296B0();
-s32 func_8002FCDC();
+s32 playSfxAtPosition();
 s16 func_800302A4();
 s32 func_80030A40();
 s32 fixedSin12();
@@ -86,7 +86,7 @@ void func_800D8CB0(void *arg0)
       if ((*((s16 *) (((char *) arg0) + 0x76))) == 0xA0)
       {
         func_80030A40(D_8010FB9E);
-        func_8002FCDC(0x10, -0xC, 0x80, 0);
+        playSfxAtPosition(0x10, -0xC, 0x80, 0);
         D_8010045C = 1;
       }
       temp_v0 = *((s16 *) (((char *) arg0) + 0x76));

@@ -1,4 +1,4 @@
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern s32 raceObjectCount;
 extern void *gameState;
 extern char raceObjects[];
@@ -13,7 +13,7 @@ void func_8002F73C(void) {
     s32 dummy[2];
     (void)dummy;
 
-    if (D_80093268 != 0) {
+    if (altSoundMode != 0) {
         var_a2 = 1;
     } else {
         var_a2 = raceObjectCount;

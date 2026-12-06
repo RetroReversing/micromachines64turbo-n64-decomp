@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern s32 D_80093278;
 extern char D_800942EC[];
 extern void *gameState;
@@ -25,7 +25,7 @@ char *__repair_addr;
     u8 temp_v1;
     u8 var_v0;
 
-    if (!(((*(u8 *)((s8 *)gameState + 0x6A)) == 0) || (D_80093268 != 0) || ((*(u8 *)((s8 *)gameState + 0x71)) == 0) || (var_v0 = 0xE, ((*(u8 *)((s8 *)gameState + 0x70)) == 7)))) {
+    if (!(((*(u8 *)((s8 *)gameState + 0x6A)) == 0) || (altSoundMode != 0) || ((*(u8 *)((s8 *)gameState + 0x71)) == 0) || (var_v0 = 0xE, ((*(u8 *)((s8 *)gameState + 0x70)) == 7)))) {
         return var_v0;
     }
     if (((temp_v1 = (*(u8 *)((s8 *)gameState + 0x70))) == 7) || (temp_v1 == 0xB)) {

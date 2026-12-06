@@ -9,7 +9,7 @@ s32 fixedSin12(s32);
 s32 fixedCos12(s32);
 s32 func_80049630(s32, s32);
 s32 func_800689B0(s32, s32);
-void func_8002FCDC(s32, s32, s32, void *);
+void playSfxAtPosition(s32, s32, s32, void *);
 
 void func_8006FEBC(void *arg0) {
     s32 i;
@@ -53,6 +53,6 @@ void func_8006FEBC(void *arg0) {
     }
     *(u16 *)((char *) arg0 + 0x260) = (*(s16 *)((char *) arg0 + 0x258) * 4) / 10;
     *(u16 *)((char *) arg0 + 0x25E) = *(s16 *)((char *) arg0 + 0x258) * 2;
-    func_8002FCDC(0x27, 0, 0x80, (char *) arg0 + 0xD4);
+    playSfxAtPosition(0x27, 0, 0x80, (char *) arg0 + 0xD4);
     *(u16 *)((char *) arg0 + 0x268) = 0;
 }

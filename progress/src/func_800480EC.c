@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002FCDC(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
+M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
 
 void func_800480EC(void *arg0, s32 arg1) {
     s32 temp_a0;
@@ -21,6 +21,6 @@ void func_800480EC(void *arg0, s32 arg1) {
     if (temp_a0 >= 0x3E9) {
         M2C_FIELD(arg0, u16 *, 0x40) = (u16) (M2C_FIELD(arg0, u16 *, 0x40) + ((s32) -(arg1 * temp_a0) / (s32) (temp_a0 + 0xA00)));
         M2C_FIELD(arg0, s8 *, 0xA0) = 1;
-        func_8002FCDC(7, 0, 0x3C, arg0 + 0xD4);
+        playSfxAtPosition(7, 0, 0x3C, arg0 + 0xD4);
     }
 }

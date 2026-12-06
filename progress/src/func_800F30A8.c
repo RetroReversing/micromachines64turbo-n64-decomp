@@ -25,7 +25,7 @@ s32 func_800F2F9C();
 s32 func_800FEEAC_code_800F784C();
 s32 func_802273C8_code_80222D60();
 extern s32 D_80093264;
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern s32 D_80093270;
 extern s32 raceObjectCount;
 extern s32 D_80093278;
@@ -152,7 +152,7 @@ char *__repair_phase___base_D_80108178;
     else
     {
       func_800EB0A0();
-      if ((D_80093268 != 0) && ((*((u8 *) (((char *) gameState) + 0x296D))) != 0))
+      if ((altSoundMode != 0) && ((*((u8 *) (((char *) gameState) + 0x296D))) != 0))
       {
         startMenuAnim(raceHudBase + 0x88C, 2, 0xF, 0, 0x140, 0, 1);
         func_800E6C9C(5, 3);
@@ -271,7 +271,7 @@ char *__repair_phase___base_D_80108178;
     D_80093270 = 0;
     raceObjectCount = 4;
     D_80093264 = 0;
-    D_80093268 = 0;
+    altSoundMode = 0;
     *((s8 *) (((char *) gameState) + 0x6F)) = 1;
     loop_56:;
     { s8 *base = gameState; s32 ofs = var_s1 * 0x10; s8 *p = base + ofs; p[0x298A] = (temp_s0_3 + var_s1) % 8; }

@@ -1,13 +1,13 @@
-s32 func_8002FCDC(s32, s32, s32, void *);
-s32 func_80037FE4(s32, s32, s32, s32, s32);
-s32 func_800493F4(void *);
+s32 playSfxAtPosition(s32, s32, s32, void *);
+s32 queueSfxSlot(s32, s32, s32, s32, s32);
+s32 updateRecoveryTimer(void *);
 s32 func_8004EB70(s32, void *, void *);
 s32 func_8004EDF8(void *);
 s32 func_800523F4(void *, s32);
 s32 handleVehicleCollision(void *, s32);
-s32 func_80054824(void *, s32);
+s32 respawnCarOnTrack(void *, s32);
 s32 func_800602A8(s16, s16, s16, s16);
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern s32 D_80093278;
 extern s32 D_80095CC4;
 extern s32 D_800AD208;
@@ -25,7 +25,7 @@ extern s16 D_800B8536;
 extern u8 D_800B8537;
 extern s16 D_800B8550;
 extern void *D_800B8644;
-extern s32 D_800BD9E0[];
+extern s32 engineSfxTable[];
 
 /* Resolve vehicle collisions with nearby objects, then apply the resulting position and state updates. */ /* Resolve vehicle collisions with nearby objects, then apply the resulting position and state updates. */ void updateVehicleCollisionState(void *vehicle) {
   s32 collisionScale;
@@ -101,7 +101,7 @@ extern s32 D_800BD9E0[];
     {
       func_800523F4(vehicle + 0xD4, 0x1000);
       (*(s16 *)((s8 *)vehicle + 0xA8)) = 0x14;
-      if (D_80093268 == 0)
+      if (altSoundMode == 0)
       {
         if ((*(s16 *)((s8 *)vehicle + 0x120)) != 0)
         {
@@ -121,7 +121,7 @@ extern s32 D_800BD9E0[];
         }
         collisionScale = (s32) (*(s32 *)((s8 *)vehicle + 0x88)) / (s32) (speedMagnitude / 5);
         D_80095CC4 = collisionScale;
-        func_80037FE4(collisionScale, 0, 1, D_800BD9E0[(*(s16 *)((s8 *)vehicle + 0x216))], 0xA);
+        queueSfxSlot(collisionScale, 0, 1, engineSfxTable[(*(s16 *)((s8 *)vehicle + 0x216))], 0xA);
       }
     }
     func_800602A8((*(s16 *)((s8 *)vehicle + 0xD6)), (*(s16 *)((s8 *)vehicle + 0xDA)), (*(s16 *)((s8 *)vehicle + 0xDE)), (*(s16 *)((s8 *)vehicle + 0x8A)));
@@ -133,7 +133,7 @@ extern s32 D_800BD9E0[];
     (*(u16 *)((s8 *)vehicle + 0xA4)) = (u16) D_800B84C0;
     if ((*(s16 *)((s8 *)vehicle + 0x120)) != 0)
     {
-      func_800493F4(vehicle);
+      updateRecoveryTimer(vehicle);
     }
   }
   (*(u8 *)((s8 *)vehicle + 0xA1)) = (u8) D_800B8537;
@@ -141,7 +141,7 @@ extern s32 D_800BD9E0[];
   (*(u16 *)((s8 *)vehicle + 0x3E)) = (u16) (*(u16 *)((s8 *)&vehicleMoveDelta + 2));
   if (D_800B84A8 != 0)
   {
-    func_8002FCDC(0x28, 0, 0x80, vehicle + 0xD4);
-    func_80054824(vehicle, 1);
+    playSfxAtPosition(0x28, 0, 0x80, vehicle + 0xD4);
+    respawnCarOnTrack(vehicle, 1);
   }
 }

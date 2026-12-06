@@ -17,7 +17,7 @@ s32 func_80030B88(s16, void *, s32);            /* extern */
 s32 func_80040FD8();                 /* extern */
 s32 func_800603A8(s16, s16, s16, s32);      /* extern */
 s32 func_800D63F4(void *);                      /* extern */
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern s16 D_800936DA;
 
 void func_8003CA1C(void *arg0) {
@@ -36,7 +36,7 @@ void func_8003CA1C(void *arg0) {
     case 1:
         var_s1 = (*(s32 *)((s8 *)arg0 + 0x88)) / 187;
         if ((*(s16 *)((s8 *)arg0 + 0xB0)) == 0) {
-            if (((*(u8 *)((s8 *)arg0 + 0x99)) != 0) && ((D_80093268 == 0) || ((*(s16 *)((s8 *)arg0 + 0x216)) <= 0))) {
+            if (((*(u8 *)((s8 *)arg0 + 0x99)) != 0) && ((altSoundMode == 0) || ((*(s16 *)((s8 *)arg0 + 0x216)) <= 0))) {
                 (*(s16 *)((s8 *)arg0 + 0xB0)) = 4;
             }
             if ((*(s16 *)((s8 *)arg0 + 0x22E)) != 1) {
@@ -59,7 +59,7 @@ void func_8003CA1C(void *arg0) {
         return;
     case 6:
         temp_v1 = (*(u16 *)((s8 *)arg0 + 0x11C));
-        if ((((u32) (temp_v1 - 5) < 2U) || ((((s16) temp_v1 == 0x11) | ((s16) temp_v1 == 0xA)) != 0)) && ((*(u8 *)((s8 *)arg0 + 0x99)) != 0) && ((D_80093268 == 0) || ((*(s16 *)((s8 *)arg0 + 0x216)) <= 0)) && ((*(s16 *)((s8 *)arg0 + 0xB0)) == 0)) {
+        if ((((u32) (temp_v1 - 5) < 2U) || ((((s16) temp_v1 == 0x11) | ((s16) temp_v1 == 0xA)) != 0)) && ((*(u8 *)((s8 *)arg0 + 0x99)) != 0) && ((altSoundMode == 0) || ((*(s16 *)((s8 *)arg0 + 0x216)) <= 0)) && ((*(s16 *)((s8 *)arg0 + 0xB0)) == 0)) {
             func_800D63F4(arg0);
 
             (*(s16 *)((s8 *)arg0 + 0xB0)) = 4;
@@ -67,7 +67,7 @@ void func_8003CA1C(void *arg0) {
         }
         break;
     case 3:
-        if (((*(s16 *)((s8 *)arg0 + 0xB0)) == 0) && ((*(u8 *)((s8 *)arg0 + 0x99)) != 0) && ((D_80093268 == 0) || ((*(s16 *)((s8 *)arg0 + 0x216)) <= 0))) {
+        if (((*(s16 *)((s8 *)arg0 + 0xB0)) == 0) && ((*(u8 *)((s8 *)arg0 + 0x99)) != 0) && ((altSoundMode == 0) || ((*(s16 *)((s8 *)arg0 + 0x216)) <= 0))) {
             (*(s16 *)((s8 *)arg0 + 0xB0)) = 4;
         }
         temp_s1 = (*(s32 *)((s8 *)arg0 + 0x88)) / 27;
@@ -111,7 +111,7 @@ do { do { func_80030B88((*(s16 *)((s8 *)arg0 + 0x230)), arg0 + 0xD4, var_a2 >> 0
 return;
 }
     case 10:
-        if (((*(s16 *)((s8 *)arg0 + 0xB0)) == 0) && ((*(s32 *)((s8 *)arg0 + 0x88)) >= 0x3E9) && ((*(u8 *)((s8 *)arg0 + 0x99)) != 0) && ((D_80093268 == 0) || ((*(s16 *)((s8 *)arg0 + 0x216)) <= 0)) && ((*(u8 *)((s8 *)arg0 + 0x9B)) != 0)) {
+        if (((*(s16 *)((s8 *)arg0 + 0xB0)) == 0) && ((*(s32 *)((s8 *)arg0 + 0x88)) >= 0x3E9) && ((*(u8 *)((s8 *)arg0 + 0x99)) != 0) && ((altSoundMode == 0) || ((*(s16 *)((s8 *)arg0 + 0x216)) <= 0)) && ((*(u8 *)((s8 *)arg0 + 0x9B)) != 0)) {
             if ((*(s32 *)((s8 *)arg0 + 0x88)) / 33) {
                 func_800603A8(*(s16 *)((s8 *)arg0 + 0xD6), *(s16 *)((s8 *)arg0 + 0xDA), *(s16 *)((s8 *)arg0 + 0xDE), 0);
             } else {

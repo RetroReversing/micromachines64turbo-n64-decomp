@@ -44,7 +44,7 @@ extern char D_800AD2D0[];
 extern u8 D_800B2D94;
 extern char D_801D20D0[];
 
-void func_8002FCDC(s16 arg0, s16 arg1, s16 arg2, void *arg3) {
+void playSfxAtPosition(s16 arg0, s16 arg1, s16 arg2, void *arg3) {
     s32 saved_reg_fp;
     f32 var_a1_2;
     f32 var_fs0;

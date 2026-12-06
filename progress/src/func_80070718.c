@@ -1,4 +1,4 @@
-s32 func_8002FCDC(s32, s32, s32, void *);
+s32 playSfxAtPosition(s32, s32, s32, void *);
 s32 func_8004AAC0(u16 *, s32 *);
 s32 loadTransformMatrix(s32 *);
 s32 setTransformOrigin(s32 *);
@@ -45,6 +45,6 @@ void func_80070718(void *arg0)
     func_800D5F10(sp10, sp30);
     *((s16 *) (((char *) arg0) + 0x25C)) = 0x3C;
     *((s16 *) (((char *) arg0) + 0x25A)) = 0x32;
-    func_8002FCDC(0x2C, 0, 0x80, arg0 + 0xD4);
+    playSfxAtPosition(0x2C, 0, 0x80, arg0 + 0xD4);
   }
 }

@@ -1,4 +1,4 @@
-s32 func_8002FCDC(s16, s16, s16, void *);
+s32 playSfxAtPosition(s16, s16, s16, void *);
 s32 fixedSin12(s32);
 s32 fixedCos12(s32);
 s32 func_80058C94();
@@ -84,7 +84,7 @@ void func_8003E498(void *arg0, void *arg1, s32 arg2, s32 arg3)
         {
           do
           {
-            func_8002FCDC(temp_s0_copy, (s16) (func_80058C94() % 3), temp, arg0 + 0xD4);
+            playSfxAtPosition(temp_s0_copy, (s16) (func_80058C94() % 3), temp, arg0 + 0xD4);
           }
           while (0);
         }

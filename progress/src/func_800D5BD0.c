@@ -1,6 +1,6 @@
-s32 func_8002FCDC();
+s32 playSfxAtPosition();
 s32 func_80040194();
-s32 func_80054824();
+s32 respawnCarOnTrack();
 s32 func_8005FE90();
 s32 func_800D4FB0();
 s32 func_800D5600();
@@ -50,10 +50,10 @@ void func_800D5BD0(void *arg0) {
                 }
             }
             if ((var_s1 & 0xFF) != 0) {
-                func_8002FCDC(0x13, 0, 0x80, (arg0 + 0x10));
+                playSfxAtPosition(0x13, 0, 0x80, (arg0 + 0x10));
                 func_8005FE90(*(s32 *)((s8 *)arg0 + 0x10), *(s32 *)((s8 *)arg0 + 0x10), *(s32 *)((s8 *)arg0 + 0x10), 0xC8, 6);
                 func_800D610C((arg0 + 0x10));
-                func_80054824((var_s4 * 0x270) + raceObjects, 1);
+                respawnCarOnTrack((var_s4 * 0x270) + raceObjects, 1);
                 func_80040194((arg0 + 0x10));
                 func_800D5600(arg0);
                 D_800BE1F0 -= 1;

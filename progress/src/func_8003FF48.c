@@ -1,7 +1,7 @@
 s32 fixedSin12();
 s32 fixedCos12();
 s32 func_80049630();
-s32 func_80054824();
+s32 respawnCarOnTrack();
 s32 func_800689B0();
 extern s32 raceObjectCount;
 extern char raceObjects[];
@@ -52,7 +52,7 @@ void func_8003FF48(void *arg0, s32 arg1)
         }
         if (temp_a0_1 >= 0x3E8)
         {
-          func_80054824((var_s1 * 0x270) + raceObjects, 1);
+          respawnCarOnTrack((var_s1 * 0x270) + raceObjects, 1);
           var_s1 += 1;
         }
         else

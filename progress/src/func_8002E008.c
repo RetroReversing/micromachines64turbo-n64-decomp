@@ -86,7 +86,7 @@ extern u8 D_80093218;
 extern s32 D_80093230;
 extern char D_80093240[];
 extern u8 D_80093260;
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern u8 D_80093285;
 extern u8 D_80093286;
 extern u8 D_80093287;
@@ -456,7 +456,7 @@ else
             else
             {
                 func_8002FBA4();
-                if ((D_80093268 != 0) && (D_80093286 != 0))
+                if ((altSoundMode != 0) && (D_80093286 != 0))
                 {
                     func_8006D0BC();
                 }

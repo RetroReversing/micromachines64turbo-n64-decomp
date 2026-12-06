@@ -9,7 +9,7 @@
 #define sp80 work.angles
 #define sp88 work.matrix[0]
 s32 buildTransformMatrix(s32 *, s16 *, s16 *, s32);
-s32 func_8002FCDC(s32, s32, s32, s32);
+s32 playSfxAtPosition(s32, s32, s32, s32);
 s32 emitObjectDisplayList(void *);
 s32 func_80046020(s32, void *, void *, void *);
 s32 func_8004AAC0(s16 *, s32 *);
@@ -272,7 +272,7 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
       D_80125FEC = 0;
       if ((((!(isMenuAnimRunning(*((u8 *) (((char *) raceHudBase) + 0x5CA))) & 0xFF)) && (!(isMenuAnimRunning(*((u8 *) (((char *) raceHudBase) + 0x5CB))) & 0xFF))) && (!(isMenuAnimRunning(*((u8 *) (((char *) raceHudBase) + 0x5CC))) & 0xFF))) && (!(isMenuAnimRunning(*((u8 *) (((char *) raceHudBase) + 0x5CD))) & 0xFF)))
     {
-      func_8002FCDC(0x3E, 0, 0x7F, 0);
+      playSfxAtPosition(0x3E, 0, 0x7F, 0);
       *((u8 *) (((char *) raceHudBase) + 0x5D6)) = 6U;
       *((s16 *) (((char *) raceHudBase) + 0x5D4)) = 0x10;
     }

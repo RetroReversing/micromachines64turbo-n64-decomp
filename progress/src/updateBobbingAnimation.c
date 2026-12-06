@@ -5,7 +5,7 @@ extern u16 D_80096518;
 extern u16 bobBaseOffset;
 extern s32 D_801252A0;
 extern s8 D_801252E6;
-void func_8002FCDC(s32, s32, s32, void *);
+void playSfxAtPosition(s32, s32, s32, void *);
 s32 fixedSin12(s32);
 void func_80054190(void *);
 
@@ -77,7 +77,7 @@ void func_80054190(void *);
                 } else {
                     stepIndex = 0;
                     D_80096518 = (u16)-(s32)D_80096518;
-                    func_8002FCDC(0x64, 0, 0x80, (s8 *)object + 0xD4);
+                    playSfxAtPosition(0x64, 0, 0x80, (s8 *)object + 0xD4);
                 }
                 stepOffset = (s32)((u32)stepIndex << 16);
                 stepValue = *(u16 *)((stepOffset >> 15) + (u32)temp_s3 + 2);
@@ -87,7 +87,7 @@ void func_80054190(void *);
         *(s16 *)(animState + 0xA) = (s16)stepValue;
         *(u16 *)(animState + 0xC) = temp_s3[(s16)stepIndex];
         if ((s16)stepIndex == 4) {
-            func_8002FCDC(0x65, 0, 0x80, (s8 *)object + 0xD4);
+            playSfxAtPosition(0x65, 0, 0x80, (s8 *)object + 0xD4);
         }
         stepIndex += 2;
         *(u16 *)(animState + 8) = stepIndex;

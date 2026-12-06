@@ -1,5 +1,5 @@
 s32 func_8002F16C(s32);
-s32 func_8002FCDC(s32, s32, s32, s32);
+s32 playSfxAtPosition(s32, s32, s32, s32);
 s32 func_80040638();
 s32 func_800681C8(s32);
 s32 func_800684A0();
@@ -78,7 +78,7 @@ s32 func_8002F41C(void) {
                             D_80125014 = 0;
                         }
                         if ((temp_s0 & 0x2000) && (temp_a1 & 2)) {
-                            func_8002FCDC(0, 0, 0x80, 0);
+                            playSfxAtPosition(0, 0, 0x80, 0);
                             D_802082C8.value = D_802082C8.value == 0;
                         }
                     }

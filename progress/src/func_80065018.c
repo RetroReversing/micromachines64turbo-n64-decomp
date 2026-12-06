@@ -18,7 +18,7 @@ extern char D_205C900[];
 extern char D_80027154[];
 extern char D_80027160[];
 extern s32 D_80093264;
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern u8 D_80093277[];
 extern u8 D_80093284;
 extern u8 D_8009328D;
@@ -167,7 +167,7 @@ void func_80065018(void)
 
   }
 
-  if ((D_80093268 != 0) && ((D_800BD2F8 != 0) || (D_800BD2FC != 0x7FFFFFFF)))
+  if ((altSoundMode != 0) && ((D_800BD2F8 != 0) || (D_800BD2FC != 0x7FFFFFFF)))
   {
     temp_v1_10 = (*((M2CCommandPair **) (&gfxCursor)))++;
     *((s32 *) (((s8 *) temp_v1_10) + 0)) = 0xFD100000;
@@ -299,7 +299,7 @@ void func_80065018(void)
   else
   {
     block_46:
-    if ((D_80093268 == 0) && (D_80093284 == 0))
+    if ((altSoundMode == 0) && (D_80093284 == 0))
     {
       D_800BD319 = 0;
       var_a0_3 = D_80093277[0];

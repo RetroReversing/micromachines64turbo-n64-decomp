@@ -21,7 +21,7 @@ s32 func_80049630(s16, s16);                        /* extern */
 s32 loadTransformMatrix(void *);                      /* extern */
 s32 setTransformOrigin(s32 *);                   /* extern */
 s32 transformPointByMatrix(s32 *, s32 *);        /* extern */
-extern u8 D_8009418C;
+extern u8 racePhysicsActive;
 extern s32 viewCamera;
 extern s32 D_800B2710;
 extern u16 D_800B2712;
@@ -61,7 +61,7 @@ s32 __repair_phase_var_v0_2;
         var_v0 = temp;
     }
     temp_s0 = temp_s0 - ((var_v0 >> 0xC) << 0xC);
-    if ((D_8009418C != 0) && ((*(s16 *)((s8 *)arg0 + 0xA6)) == 0)) {
+    if ((racePhysicsActive != 0) && ((*(s16 *)((s8 *)arg0 + 0xA6)) == 0)) {
         var_v0_2 = fixedSin12(temp_s0) * (*(s32 *)((s8 *)arg0 + 0x84));
         var_s2 = (var_v0_2 / 0x1000) + ((*(u16 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x138)) + 0x10)) << 8);
         __repair_phase_var_v0_2 = fixedCos12(temp_s0) * (*(s32 *)((s8 *)arg0 + 0x84));

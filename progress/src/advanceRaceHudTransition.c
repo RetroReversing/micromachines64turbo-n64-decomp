@@ -14,7 +14,7 @@ s32 func_800FEED8_code_800F784C();
 s32 func_802273C8_code_80222D60();
 s32 func_8022B2C4();
 extern s8 D_80093260;
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern u8 D_8009328D;
 extern u8 D_80093296;
 extern u8 D_80093297;
@@ -84,7 +84,7 @@ s32 slotIndex;
     {
       if ((double) (raceState != 7))
       {
-        if (((D_80093268 != 0) && ((*((u8 *) (((s8 *) __repair_operand) + 0x71))) == 1)) && ((*((u8 *) (((s8 *) __repair_operand) + 0x296C))) != 0))
+        if (((altSoundMode != 0) && ((*((u8 *) (((s8 *) __repair_operand) + 0x71))) == 1)) && ((*((u8 *) (((s8 *) __repair_operand) + 0x296C))) != 0))
         {
           *((s32 *) (((s8 *) __repair_operand) + 0x2984)) = 0x7FFFFFFF;
           *((s32 *) (((s8 *) __repair_operand) + 0x2980)) = 0x7FFFFFFF;

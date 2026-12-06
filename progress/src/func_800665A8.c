@@ -23,7 +23,7 @@ M2C_UNK func_800668D0(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_800D188C();                            /* extern */
 s32 func_800E89D0(u8);                              /* extern */
 extern s32 D_80093264;
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern u16 D_8009326E;
 extern u8 D_80093284;
 extern u8 D_8009328E;
@@ -75,7 +75,7 @@ void func_800665A8(s32 arg0, s32 arg1) {
     D_80097430 = var_v0;
     func_80066548();
     func_800668D0(0, 0);
-    if (D_80093268 != 0) {
+    if (altSoundMode != 0) {
         temp_v0 = func_80059264();
         *(s64 *)&D_800BD2F8 = (s64)temp_v0;
         if ((*(s32 *)&D_800BD2F8 != 0) || (D_800BD2FC != 0x7FFFFFFF)) {
@@ -92,7 +92,7 @@ void func_800665A8(s32 arg0, s32 arg1) {
         }
     } else {
 block_11:
-        if ((D_80093268 == 0) && (D_80093284 == 0)) {
+        if ((altSoundMode == 0) && (D_80093284 == 0)) {
             func_80066518();
         }
     }

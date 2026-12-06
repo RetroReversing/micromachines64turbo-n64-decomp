@@ -11,15 +11,15 @@ void func_8006EC00(void *);
 void func_8006EE30(void *);
 void func_8006EE64(void *);
 void func_8006EFB0(void *);
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern s8 D_80093288;
 extern u8 D_8009400E;
-extern u8 D_8009418C;
+extern u8 racePhysicsActive;
 extern void *gameState;
 extern u8 D_800AD1A0;
 extern u8 D_800B2829;
 extern s32 D_800B28B0;
-extern s32 D_800BD9E0;
+extern s32 engineSfxTable;
 extern s16 D_80125284;
 int abs(int);
 inline static int inline_fn(s32 arg0)
@@ -93,12 +93,12 @@ void func_8003D068(void *arg0)
   }
   else
   {
-    temp_v0 = getPadInput() + ((*((s32 *) (((s8 *) (&D_800BD9E0)) + ((*((s16 *) (((char *) arg0) + 0x216))) * 4)))) * 0x18);
+    temp_v0 = getPadInput() + ((*((s32 *) (((s8 *) (&engineSfxTable)) + ((*((s16 *) (((char *) arg0) + 0x216))) * 4)))) * 0x18);
     sp10[0] = *((u16 *) (((char *) temp_v0) + 0x12));
     sp10[1] = *((u16 *) (((char *) temp_v0) + 0x16));
   }
   var_s3 = (-(D_800B2829 == 0)) & func_800685BC(*((s16 *) (((char *) arg0) + 0x216)));
-  if (D_80093268 != 0)
+  if (altSoundMode != 0)
   {
     if ((*((s16 *) (((char *) arg0) + 0x216))) == 0)
     {
@@ -220,7 +220,7 @@ void func_8003D068(void *arg0)
       }
     }
   }
-  if (D_8009418C != 0)
+  if (racePhysicsActive != 0)
   {
     __repair_phase_temp_a0_2 = *((s16 *) (((char *) arg0) + 0x234));
     temp_v1_7 = inline_fn(var_s3);

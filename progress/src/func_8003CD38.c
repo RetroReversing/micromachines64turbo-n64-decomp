@@ -1,7 +1,7 @@
 typedef s32 M2C_UNK;
 extern s16 func_800302A4(s16, s32, s16, M2C_UNK, void *);
 extern s32 func_80058C94(void);
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern s16 D_800936DA;
 
 void func_8003CD38(void *arg0, s32 arg1) {
@@ -11,7 +11,7 @@ void func_8003CD38(void *arg0, s32 arg1) {
         if ((*(u8 *)((s8 *)arg0 + 0x22A) == 0) &&
             (*(s16 *)((s8 *)arg0 + 0x11C) != 5) &&
             (*(u8 *)((s8 *)arg0 + 0x9B) != 0) &&
-            ((D_80093268 == 0) || (*(s16 *)((s8 *)arg0 + 0x216) <= 0)) &&
+            ((altSoundMode == 0) || (*(s16 *)((s8 *)arg0 + 0x216) <= 0)) &&
             (*(s16 *)((s8 *)arg0 + 0xB0) == 0) &&
             ((*(u16 *)((s8 *)arg0 + 0x24A) != 5) & (arg1 > 0x4C4B40))) {
             *(u16 *)((s8 *)arg0 + 0xB2) = *(u16 *)((s8 *)arg0 + 0xB2) + 0x2BC;
@@ -24,7 +24,7 @@ void func_8003CD38(void *arg0, s32 arg1) {
         if (!((*(u8 *)((s8 *)arg0 + 0x22A) == 0) &&
               (*(s16 *)((s8 *)arg0 + 0x11C) != 5) &&
               (*(u8 *)((s8 *)arg0 + 0x9B) != 0) &&
-              ((D_80093268 == 0) || (*(s16 *)((s8 *)arg0 + 0x216) <= 0)))) {
+              ((altSoundMode == 0) || (*(s16 *)((s8 *)arg0 + 0x216) <= 0)))) {
             return;
         }
         break;

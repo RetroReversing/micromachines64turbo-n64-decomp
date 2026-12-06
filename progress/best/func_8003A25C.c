@@ -10,7 +10,7 @@ s32 func_8006D8A8(u16, s32, s32);
 s32 func_80071B70();
 s32 func_800CEE1C(void *, s32);
 extern s32 D_80093264;
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern s32 D_80093270;
 extern s32 raceObjectCount;
 extern u8 D_80093284;
@@ -22,7 +22,7 @@ extern s32 D_8009415C;
 extern s32 D_80094164;
 extern s16 D_8009416C;
 extern s16 D_8009417C;
-extern s8 D_8009418C;
+extern s8 racePhysicsActive;
 extern s8 D_8009418D;
 extern s32 D_80094190;
 extern s32 D_800941D4;
@@ -97,7 +97,7 @@ void func_8003A25C(void)
         goto loop_3;
       }
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0x216)) = var_s2;
-      if (D_80093268 != 0)
+      if (altSoundMode != 0)
       {
         var_v0_2 = gameState;
       }
@@ -121,7 +121,7 @@ void func_8003A25C(void)
         *((s16 *) (((char *) ((s8 *) var_s1)) + 0x134)) = (s16) ((struct __rows_D_80096A0C_10 *) gameState)->e[var_s2].ma;
       }
       else
-        if (D_80093268 == 0)
+        if (altSoundMode == 0)
       {
         *((s16 *) (((char *) ((s8 *) var_s1)) + 0x120)) = 1;
       }
@@ -140,7 +140,7 @@ void func_8003A25C(void)
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0xC2)) = 0;
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0xC4)) = 0;
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0xC6)) = 0;
-      if (D_80093268 != 0)
+      if (altSoundMode != 0)
       {
         s32 var_a2_a1;
         var_a2_a1 = D_8009416C;
@@ -178,7 +178,7 @@ void func_8003A25C(void)
       *((s32 *) (((char *) ((s8 *) var_s1)) + 0xD4)) = (s32) (((s32) (*((s32 *) (((char *) ((s8 *) var_s1)) + 0)))) / 256);
       *((s32 *) (((char *) ((s8 *) var_s1)) + 0xD8)) = (s32) (((s32) (*((s32 *) (((char *) ((s8 *) var_s1)) + 4)))) / 256);
       *((s32 *) (((char *) ((s8 *) var_s1)) + 0xDC)) = (s32) (((s32) (*((s32 *) (((char *) ((s8 *) var_s1)) + 8)))) / 256);
-      if ((D_80093268 != 0) & (var_s2 > 0))
+      if ((altSoundMode != 0) & (var_s2 > 0))
       {
         var_s0 = 8;
       }
@@ -270,7 +270,7 @@ void func_8003A25C(void)
       *((s8 *) (((char *) ((s8 *) var_s1)) + 0x22A)) = 0;
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0x236)) = -1;
       *((s32 *) (((char *) ((s8 *) var_s1)) + 0x218)) = 0;
-      if (!((D_80093268 != 0) && ((*((s16 *) (((char *) ((s8 *) var_s1)) + 0x216))) > 0)))
+      if (!((altSoundMode != 0) && ((*((s16 *) (((char *) ((s8 *) var_s1)) + 0x216))) > 0)))
       {
         func_80040F2C((s8 *) var_s1, 0);
       }
@@ -288,7 +288,7 @@ void func_8003A25C(void)
   }
   func_80071B70();
   D_800B8656 = 0;
-  D_8009418C = 1;
+  racePhysicsActive = 1;
   D_8009418D = 0;
   if (D_80093264 == 1)
   {

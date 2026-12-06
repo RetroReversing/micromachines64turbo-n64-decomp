@@ -22,7 +22,7 @@ s32 func_800E4640();
 s32 func_800E4950();
 s32 func_800E5900();
 extern s32 D_80093264;
-extern u8 D_80093268;
+extern u8 altSoundMode;
 extern s32 D_80094190;
 extern s32 D_800AD1A8;
 extern char D_80125280[];
@@ -57,7 +57,7 @@ void func_800D1014(void *arg0) {
     if ((s16) temp_v0 == 0xBE) {
         if (*(u16 *)(D_80208308 + (D_800AD1A8 * 0x270)) != 0) {
             (*(u16 *)((s8 *)arg0 + 0xC)) = 0xBFU;
-        } else if ((((*(s16 *)(D_802083F0 + (D_800AD1A8 * 0x270)) == 1) || (D_80093264 == 1)) && (D_80093268 == 0)) || ((D_80093268 != 0) && (D_802083EC < func_80059264()))) {
+        } else if ((((*(s16 *)(D_802083F0 + (D_800AD1A8 * 0x270)) == 1) || (D_80093264 == 1)) && (altSoundMode == 0)) || ((altSoundMode != 0) && (D_802083EC < func_80059264()))) {
             func_80055D54((D_800AD1A8 * 0x270) + raceObjects);
             func_800E5900((func_800589B0(D_800AD1A8) & 0xFF) + 8);
         }
