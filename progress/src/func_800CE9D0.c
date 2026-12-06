@@ -12,18 +12,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_80108744;
-extern void *D_80108748;
+extern void *freeObjectNodeList;
+extern void *activeObjectList;
 extern s32 raceStageCounter;
 
 void *func_800CE9D0(void) {
     void *temp_v1;
 
-    temp_v1 = D_80108744;
+    temp_v1 = freeObjectNodeList;
     if (temp_v1 != NULL) {
-        D_80108744 = M2C_FIELD(temp_v1, M2C_UNK **, 8);
-        M2C_FIELD(temp_v1, M2C_UNK **, 8) = (void *) D_80108748;
-        D_80108748 = temp_v1;
+        freeObjectNodeList = M2C_FIELD(temp_v1, M2C_UNK **, 8);
+        M2C_FIELD(temp_v1, M2C_UNK **, 8) = (void *) activeObjectList;
+        activeObjectList = temp_v1;
         M2C_FIELD(temp_v1, s16 *, 0) = 0;
         raceStageCounter -= 1;
     }

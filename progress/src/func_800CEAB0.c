@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_80108748;
+extern void *activeObjectList;
 extern s32 D_8010874C;
 
 void func_800CEAB0(void) {
@@ -20,7 +20,7 @@ void func_800CEAB0(void) {
     void *var_a0;
 
     D_8010874C += 1;
-    var_a0 = D_80108748;
+    var_a0 = activeObjectList;
     if (var_a0 != NULL) {
         do {
             temp_s0 = M2C_FIELD(var_a0, M2C_UNK **, 8);

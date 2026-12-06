@@ -1,5 +1,5 @@
-extern s32 *D_80108744;
-extern s32 D_80108748;
+extern s32 *freeObjectNodeList;
+extern s32 activeObjectList;
 extern s32 D_8010874C;
 extern s32 raceStageCounter;
 extern char D_801DF458[];
@@ -23,8 +23,8 @@ void func_800CE950(void) {
     t_2 = (i << 3) - i;
     cell_2 = t_2 << 3;
     *(s32 *)(D_801DF460 + cell_2) = 0;
-    D_80108744 = (s32 *)D_801DF458;
-    D_80108748 = 0;
+    freeObjectNodeList = (s32 *)D_801DF458;
+    activeObjectList = 0;
     raceStageCounter = 0x1E;
     D_8010874C = 0;
 }
