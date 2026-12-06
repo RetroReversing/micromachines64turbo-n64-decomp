@@ -282,7 +282,6 @@ void func_8003A25C(void)
       *((s32 *) (((char *) ((s8 *) var_s1)) + 0x23C)) = 0;
       *((s32 *) (((char *) ((s8 *) var_s1)) + 0x240)) = 0x7FFFFFFF;
       *((s32 *) (((char *) ((s8 *) var_s1)) + 0x244)) = 0x7FFFFFFF;
-      var_v0 = var_s2 * 4;
     }
     while (var_s2 < raceObjectCount);
   }
@@ -306,8 +305,8 @@ void func_8003A25C(void)
   {
     var_s1 = D_800974B4;
   }
-  temp_s0 = fixedSin12(D_800974B0);
-  D_800B2850 = ((s32) (temp_s0 * 0xC)) / func_800495C0(var_s1);
+  var_s0 = fixedSin12(D_800974B0);
+  D_800B2850 = ((s32) (var_s0 * 0xC)) / func_800495C0(var_s1);
   temp_s0_2 = fixedCos12(D_800974B0);
   D_800B2854 = ((s32) ((-temp_s0_2) * 0xC)) / func_800495C0(var_s1);
   D_800B2CE8 = 0;

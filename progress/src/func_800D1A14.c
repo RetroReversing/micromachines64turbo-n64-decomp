@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002B31C(u8, u8, u8);                  /* extern */
+M2C_UNK setSoundCue(u8, u8, u8);                  /* extern */
 M2C_UNK func_800D198C(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_800D19A4(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_800D19BC(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
@@ -611,5 +611,5 @@ shared_tail:
     }
     D_8013289C = D_80132834;
     D_801005E4 = (f32) D_80132834;
-    func_8002B31C(M2C_FIELD(&D_80125020, u8 *, 0), M2C_FIELD(&D_80125020, u8 *, 1), M2C_FIELD(&D_80125020, u8 *, 2));
+    setSoundCue(M2C_FIELD(&D_80125020, u8 *, 0), M2C_FIELD(&D_80125020, u8 *, 1), M2C_FIELD(&D_80125020, u8 *, 2));
 }

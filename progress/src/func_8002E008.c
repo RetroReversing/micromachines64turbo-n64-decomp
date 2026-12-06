@@ -18,7 +18,7 @@ extern unsigned char D_800932B9;
 extern unsigned char D_800932BA;
 extern unsigned char D_800932B7;
 s32 func_8002B030();
-s32 func_8002B31C();
+s32 setSoundCue();
 s32 func_8002B33C();
 s32 func_8002B514();
 s32 func_8002B698();
@@ -71,7 +71,7 @@ s32 func_800E0E94();
 u8 updateControllerPakStatus();
 s32 func_800E180C();
 s32 updateRaceStartSequence();
-s32 func_800E22D8();
+s32 drawRaceStartOverlay();
 s32 func_800E90D8();
 s32 renderEnvironmentOverlay();
 s32 func_800F3998();
@@ -150,14 +150,14 @@ for (;;)
     if (D_80093218 == one)
     {
         var_s1 = 0x11;
-        func_8002B31C(0, 0, 0);
+        setSoundCue(0, 0, 0);
         func_800307D8();
         func_8002FB70();
     }
     switch (var_s1) {                               /* switch 1; irregular */
     case 16:                                        /* switch 1 */
         D_800932B8 = (u8) (D_800932B8 + 1);
-        func_8002B31C(0, 0, 0);
+        setSoundCue(0, 0, 0);
         if ((u8) D_800932B8 >= 0xFU)
         {
             var_s4 = 1;
@@ -208,7 +208,7 @@ for (;;)
         {
             D_800932B5 -= 1;
         }
-        func_8002B31C(0, 0, 0);
+        setSoundCue(0, 0, 0);
         break;
     }
     temp_v1 = (D_80093230 * 0x2A970) + D_801454E0;
@@ -311,7 +311,7 @@ for (;;)
                     {
                         var_s1 = 0xF;
                         D_800932B6 = five;
-                        func_8002B31C(0, 0, 0);
+                        setSoundCue(0, 0, 0);
                         func_8002DC54();
                         func_8006CBF0();
                     }
@@ -325,7 +325,7 @@ for (;;)
 block_39:
                     var_s1 = 4;
                 }
-                func_800E22D8();
+                drawRaceStartOverlay();
             }
             break;
         case 13:                                    /* switch 2 */
@@ -340,7 +340,7 @@ else
 {
                 D_800932B4 -= 1;
             }
-            func_8002B31C(0, 0, 0);
+            setSoundCue(0, 0, 0);
             break;
         case 14:                                    /* switch 2 */
             var_s1 = 0xC;
@@ -354,7 +354,7 @@ else
         case 0:                                     /* switch 2 */
             if (renderEnvironmentOverlay() & 0xFF)
             {
-                func_8002B31C(0, 0, 0);
+                setSoundCue(0, 0, 0);
                 if (D_8009328D != 0)
                 {
                     D_800932B6 = 0xEU;

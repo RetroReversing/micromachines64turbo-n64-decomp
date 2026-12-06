@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8002AFA0(void);                     /* extern */
-M2C_UNK func_8002B31C(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK setSoundCue(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK emitTiledRectGrid(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
 M2C_UNK func_8004DD60();                            /* extern */
 M2C_UNK func_8022F48C_code_8022EED0();              /* extern */
@@ -44,14 +44,14 @@ void func_80234088_code_8022EED0(void) {
 
     if (D_80100AC4 == 5) {
         if (D_8024C2DC == 0) {
-            func_8002B31C(0, 0, 0);
+            setSoundCue(0, 0, 0);
             func_8004DD60();
             return;
         }
         goto block_4;
     }
 block_4:
-    func_8002B31C(0, 0, 0x71);
+    setSoundCue(0, 0, 0x71);
     func_8022F48C_code_8022EED0();
     func_8022FE80_code_8022EED0();
     __base_D_800AD1E4 = &gfxCursor;

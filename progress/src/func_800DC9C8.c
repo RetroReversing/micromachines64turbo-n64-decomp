@@ -2,9 +2,9 @@ s32 func_8005B7DC();
 s32 func_8005CED0();
 s32 func_800DD0DC();
 s32 func_800DD890();
-extern u8 D_80117439;
+extern u8 drawListCount;
 extern char D_80117458[];
-extern char D_8011ACC0[];
+extern char drawListEntries[];
 inline static char *inline_fn(char *arg0)
 {
   return ((char *) arg0) + 2;
@@ -33,14 +33,14 @@ void func_800DC9C8(void)
   var_s1 = 0;
   var_s3 = 0;
   do {
-if (D_80117439 != 0)
+if (drawListCount != 0)
   {
     neg4 = -4;
     neg2 = -2;
     base = (s32)D_80117458;
     do
     {
-      temp_a0 = ((var_s1 & 0xFF) * 8) + D_8011ACC0;
+      temp_a0 = ((var_s1 & 0xFF) * 8) + drawListEntries;
       temp_v1 = *((u8 *) (((char *) temp_a0) + 0));
       if (temp_v1 == 0xFE) continue;
       switch (temp_v1) {
@@ -85,7 +85,7 @@ if (D_80117439 != 0)
       }
       var_s3 += 1;
     }
-    while (var_s1++, ((u32) (var_s3 & 0xFF)) < ((u8) D_80117439));
+    while (var_s1++, ((u32) (var_s3 & 0xFF)) < ((u8) drawListCount));
   }
   } while (0);
 }

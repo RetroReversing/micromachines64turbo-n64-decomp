@@ -4,7 +4,7 @@ extern u8 D_8011EB6C;
 extern s8 D_8011EB6E;
 extern s16 D_80122522;
 
-void func_8002B31C(s8 arg0, s8 arg1, s8 arg2);
+void setSoundCue(s8 arg0, s8 arg1, s8 arg2);
 s32 func_8002B4BC(void);
 void func_8002B4CC(s8 arg0, s32 arg1, s8 arg2, s8 arg3, u8 arg4, u8 arg5);
 
@@ -30,7 +30,7 @@ u8 func_800E11EC(void) {
             D_8011EB6A = 0;
             D_8011EB6C = 0;
             if (raceStartPhase == 0) {
-                func_8002B31C(0, 0, 0);
+                setSoundCue(0, 0, 0);
             }
             raceStartPhase += 1;
             D_8011EB6E = 1;

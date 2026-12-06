@@ -3,7 +3,7 @@ extern s16 D_80117434;
 extern char D_80117458[];
 extern char D_8011745A[];
 extern char D_8011745C[];
-extern char D_8011ACC0[];
+extern char drawListEntries[];
 extern char D_8011ACC2[];
 extern char D_8011ACC4[];
 extern char D_8011ACC6[];
@@ -24,7 +24,7 @@ s32 func_800DB984(s32 arg0, s32 arg1) {
         temp_v1 = arg0 & 0xFF;
         if (temp_v1 < 0x32U) {
             temp_v1_2 = temp_v1 * 8;
-            if ((u8) *(D_8011ACC0 + temp_v1_2) < 5U) {
+            if ((u8) *(drawListEntries + temp_v1_2) < 5U) {
                 temp_a2 = D_80117432;
                 if (*(s16 *)(D_8011ACC6 + temp_v1_2) != 0) goto else_arm;
                 *(s16 *)(D_8011ACC2 + temp_v1_2) = temp_a2;

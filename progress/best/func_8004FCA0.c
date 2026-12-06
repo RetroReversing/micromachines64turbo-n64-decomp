@@ -36,7 +36,7 @@ s32 func_8004FCA0(void)
   s16 temp_v0_4;
   s16 temp_v0_5;
   s16 temp_v0_6;
-  s32 temp_v1;
+  s16 temp_v1;
   s16 temp_v1_2;
   s16 var_a1;
   s16 var_s0;
@@ -44,7 +44,7 @@ s32 func_8004FCA0(void)
   s16 var_s5;
   u16 var_v0_2;
   
-  unsigned int var_v0 = 0;
+  unsigned int var_v0;
 unsigned int __repair_phase_var_v0;
   int temp;
   int temp2;
@@ -80,7 +80,6 @@ unsigned int __repair_phase_var_v0;
     if (temp_v0 < (*((s16 *) (((char *) D_800B8514) + 0))))
     {
       temp_v0_2 = (((s16) D_800B8530) / 8192) + D_800B842A;
-      var_v0 = 0;
       var_s5 = temp_v0_2;
       temp_v1 = *((s16 *) (((char *) D_800B8514) + 0));
       if (temp_v0_2 >= temp_v1)
@@ -89,7 +88,6 @@ unsigned int __repair_phase_var_v0;
       }
       if (((s16) var_s5) >= 0)
       {
-        var_v0 = 0;
         temp = D_800B842C & (((s32) (~((s16) D_800B842C))) >> 0x1F);
         temp_v0_3 = temp;
         if (temp_v0_3 < (*((s16 *) (((char *) D_800B8514) + 2))))
@@ -190,5 +188,5 @@ unsigned int __repair_phase_var_v0;
     break;
   }
 
-  return (s32) var_v0;
+  return 0;
 }

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002B31C(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK setSoundCue(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_8002C3A0();                            /* extern */
 M2C_UNK func_8002F6E0();                            /* extern */
 M2C_UNK func_8002FB70();                            /* extern */
@@ -125,7 +125,7 @@ void func_8002D608(void) {
     func_80067090();
     func_80041250(&sp10, &sp11);
     func_800D1A14(D_80093278);
-    func_8002B31C(0, 0, 0);
+    setSoundCue(0, 0, 0);
     func_800413C8(sp10, sp11);
     func_8012CA88();
     func_8012D944();

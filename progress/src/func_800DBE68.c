@@ -17,7 +17,7 @@ extern s16 D_80117432;
 extern u16 D_80117434;
 extern char D_80117458[];
 extern char D_8011745A[];
-extern char D_8011ACC0[];
+extern char drawListEntries[];
 extern char D_8011ACC2[];
 extern char D_8011ACC4[];
 extern char D_8011ACC6[];
@@ -40,7 +40,7 @@ void func_800DBE68(s32 arg0) {
       u16 temp_v1_2;
       temp_v1_2 = temp_v1 * 8;
 do { } while (0);
-      if (((u8) *(D_8011ACC0 + temp_v1_2) < 5U))
+      if (((u8) *(drawListEntries + temp_v1_2) < 5U))
       {
         do { var_v0 = (s16)*(u16 *)(D_8011ACC2 + temp_v1_2); } while (0);
         while ((var_v0 != -2) & (var_v0 != -4)) {
@@ -51,7 +51,7 @@ do { } while (0);
                     D_80117432 = var_v0;
                 }
                 do { D_80117434 -= 1;
-                temp2 = (s8 *)(temp_v1_2 + D_8011ACC0);
+                temp2 = (s8 *)(temp_v1_2 + drawListEntries);
                 (*(s16 *)(temp2 + 6)) = (s16) (*(u16 *)(D_8011ACC6 + temp_v1_2) - 1);
                 __index_D_8011745A = var_v0 * 0x24;
                 __base_D_8011745A = D_8011745A;

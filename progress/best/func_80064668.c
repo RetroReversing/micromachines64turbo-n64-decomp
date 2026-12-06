@@ -237,12 +237,13 @@ void func_80064668(s32 arg0, s32 arg1)
       *((s32 *) (((s8 *) temp_v1_25) + 4)) = 0;
       temp_v1_26 = gfxCursor.block;
       gfxCursor.block = temp_v1_26 + 8;
-      var_t8 += 0xE;
-      *((s32 *) (((s8 *) temp_v1_26) + 4)) = 0x04000400;
+      gfxCursor.block = temp_v1_26 + 8;
       *((s32 *) (((s8 *) temp_v1_26) + 0)) = 0xB3000000;
+      *((s32 *) (((s8 *) temp_v1_26) + 4)) = 0x04000400;
+      var_t8 += 0xE;
       __repair_var_t0_1 += 1;
     }
-    while (((u32) (__repair_var_t0_1 & 0xFF)) < ((u32) arg0));
+    while (((u32) (__repair_var_t0_1 & 0xFF)) < ((u32) (var_a1 = arg0)));
   }
 }
 

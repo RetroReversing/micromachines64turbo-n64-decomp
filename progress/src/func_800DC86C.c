@@ -5,12 +5,12 @@ extern u8 D_80093277;
 extern s8 D_80117430;
 extern s16 D_80117432;
 extern s16 D_80117434;
-extern s8 D_80117436;
+extern s8 showTrackMapFlag;
 extern u8 D_80117437;
 extern s8 D_80117438;
-extern s8 D_80117439;
+extern s8 drawListCount;
 extern char D_80117458[];
-extern u8 D_8011ACC0[];
+extern u8 drawListEntries[];
 extern char D_8011ACC1[];
 extern char D_8011ACC2[];
 extern char D_8011ACC4[];
@@ -22,8 +22,8 @@ void func_800DC86C(void) {
     s32 lit_FC;
     s32 temp;
 
-    D_80117436 = 0;
-    D_80117439 = 0;
+    showTrackMapFlag = 0;
+    drawListCount = 0;
     D_80117430 = 0;
     D_80117434 = 0;
     D_80117432 = 0;
@@ -31,7 +31,7 @@ void func_800DC86C(void) {
     i = 0;
     do {
         off = (i << 16) >> 13;
-        *(D_8011ACC0 + off) = 0xFE;
+        *(drawListEntries + off) = 0xFE;
         *(s16 *)(D_8011ACC2 + off) = -4;
         *(s16 *)(D_8011ACC4 + off) = -4;
         *(s16 *)(D_8011ACC6 + off) = 0;
