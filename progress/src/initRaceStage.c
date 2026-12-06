@@ -10,7 +10,7 @@ s32 initAiRacerSlots();
 s32 setupRacerSlotsFromNodes();
 s32 initRacerSlotsFromNodes();
 s32 collectRacerNodes();
-s32 func_8006C668();
+s32 initAiRacerSlotsB();
 s32 func_8006C774();
 extern s8 playerNodeFound;
 extern char markerActive[];
@@ -80,7 +80,7 @@ extern char leftRacerNode[];
         collectRacerNodes();
         return;
     case 0x25:
-        func_8006C668();
+        initAiRacerSlotsB();
         return;
     case 0x4C:
         func_8006C774();
