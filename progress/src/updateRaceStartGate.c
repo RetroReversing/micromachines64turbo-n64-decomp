@@ -5,7 +5,7 @@ extern s8 gRaceOverlayBssStart;
 extern u8 gRaceResetPending;
 extern char transformSlots[];
 extern char raceObjects[];
-extern char D_802082D6[];
+extern char racerSlotEntries[];
 
 /* Per-frame race start gate: resets the racer's input when the gate is closed, and advances the start counter while racing. */ void updateRaceStartGate(void *racerState, s16 unusedArg)
 {
@@ -31,7 +31,7 @@ extern char D_802082D6[];
     do
     {
       slotOffset = ((((slotIdx + (slotIdx * 3)) + slotIdx) * 8) - slotIdx) * 0x10;
-      if (*(D_802082D6 + slotOffset) == 0)
+      if (*(racerSlotEntries + slotOffset) == 0)
       {
         raceObject = slotOffset + raceObjects;
         objectMode = *(const s16 *) ((s8 *) raceObject + 0x146);

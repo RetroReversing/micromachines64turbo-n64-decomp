@@ -1,7 +1,7 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s16 updateStartGridPosition(s32, s16);                        /* extern */
 s32 func_800D0150();                                /* extern */
-s32 func_800D017C(s32);                             /* extern */
+s32 noFreeSlotOutsidePair(s32);                             /* extern */
 extern u8 D_8009328E;
 extern s32 gRacerCount;
 extern s32 D_800AD1A4;
@@ -18,7 +18,7 @@ extern s16 D_800BD398;
     gridResult = 0;
     if (D_8009328E != 0) {
         if (!(func_800D0150() & 0xFF)) {
-            if (func_800D017C(racerIndex) & 0xFF) {
+            if (noFreeSlotOutsidePair(racerIndex) & 0xFF) {
                 var_v0 = 0;
                 if (gRacerCount == 2) {
                     goto block_4;

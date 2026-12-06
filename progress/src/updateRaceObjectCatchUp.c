@@ -9,7 +9,7 @@ extern char D_802081E4[];
 extern char D_802081E6[];
 extern char racerPosX[];
 extern char racerPosZ[];
-extern char D_802082D6[];
+extern char racerSlotEntries[];
 extern char D_802082D7[];
 inline static int inline_fn(s32 arg0, int arg1)
 {
@@ -38,7 +38,7 @@ void updateRaceObjectCatchUp(void *targetPos, s32 distanceScale)
     do
     {
       recordOffset = ((((objIndex * 4) + objIndex) * 8) - objIndex) * 0x10;
-      if (((*(D_802082D6 + recordOffset)) == 0) && ((*(D_802082D7 + recordOffset)) == 0))
+      if (((*(racerSlotEntries + recordOffset)) == 0) && ((*(D_802082D7 + recordOffset)) == 0))
       {
         deltaX = (*((s32 *) (((char *) targetPos) + 0))) - (*((s32 *) (racerPosX + recordOffset)));
         deltaZ = (*((s32 *) (((char *) targetPos) + 4))) - (*((s32 *) (racerPosZ + recordOffset)));

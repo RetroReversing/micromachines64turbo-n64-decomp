@@ -9,7 +9,7 @@ extern u8 startGridPositions[];
 extern s16 startGridFallbackPos;
 extern s8 cameraLeashEnabled;
 extern u8 raceObjects[];
-extern u8 D_802082D6[];
+extern u8 racerSlotEntries[];
 extern u8 D_802082D7[];
 extern u8 D_802082D8;
 s32 updateLapDigit(s32);
@@ -71,7 +71,7 @@ void assignNextRacerToPlace(void *playerObj)
                         {
                             placeIdx = (s32) racerIdx;
                         }
-                        do { if (((*((s16 *) ((placeIdx * 2) + startGridPositions))) == leadKey) && ((((racerOffset = racerIdx * 0x270, (*inline_fn(D_802082D6, racerOffset)) == 0)) && ((*(D_802082D7 + racerOffset)) == 0)) || ((saved_reg_s6 == 1))))
+                        do { if (((*((s16 *) ((placeIdx * 2) + startGridPositions))) == leadKey) && ((((racerOffset = racerIdx * 0x270, (*inline_fn(racerSlotEntries, racerOffset)) == 0)) && ((*(D_802082D7 + racerOffset)) == 0)) || ((saved_reg_s6 == 1))))
                         {
                             currentRacerIndex = racerIdx;
                             {
