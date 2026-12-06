@@ -21,7 +21,7 @@ M2C_UNK setSoundCue(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK emitTiledRectGrid(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
 M2C_UNK func_8004DD60();                            /* extern */
 M2C_UNK updateCameraFrame();              /* extern */
-M2C_UNK func_8022FE80_code_8022EED0();              /* extern */
+M2C_UNK computeViewProjMatrix();              /* extern */
 M2C_UNK func_80231A00_code_8022EED0();              /* extern */
 M2C_UNK func_802321FC_code_8022EED0();              /* extern */
 M2C_UNK emitHudPanelDisplayList();              /* extern */
@@ -53,7 +53,7 @@ extern s16 D_8024C2DC;
 block_4:
     setSoundCue(0, 0, 0x71);
     updateCameraFrame();
-    func_8022FE80_code_8022EED0();
+    computeViewProjMatrix();
     __base_D_800AD1E4 = &gfxCursor;
     syncCmd = (*__base_D_800AD1E4);
     (*__base_D_800AD1E4) = syncCmd + 8;

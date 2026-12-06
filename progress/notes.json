@@ -4481,6 +4481,14 @@
   "score_after": 5
  },
  {
+  "function": "computeHudGroupIndex",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Profile probe only: its target loads through $at (SN assembler form); SN 2.7.2 0001/as0004 -O2 score 700 and gcc-2.8.1-pm-sn-as 585 on the saved C (own KMC 585), so the source, not only the assembler, still differs.",
+  "by": "manual-4b988d79d48b489d",
+  "created_at": 1795810572.754527,
+  "score_before": 585,
+  "score_after": 585
+ },
+ {
   "function": "piStartDma",
   "text": "Small-model attempt at func_800911E0: 3 tries.\n  best 760 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 1945 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2205 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\nSaved best 325 (own). Early return on nonzero call result matches the -1 delay slot row, but the flag if/else layout and the lui $a1/$v1 register choice still differ (scores 805, 760 in the same profile: worse, not saved). Not matched.",
   "by": "manual-3c788c9436ab4d33",
@@ -9141,6 +9149,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4b6c33ec014fa993bba699cebdc80c523e86acdb642610b10092953296b92c1e"
  },
  {
+  "function": "computeHudGroupIndex",
+  "text": "Best 405 (rev e20b1247e89ac26f4776): `u8 frame[8]` gives the target's `beqz` and frame. The remaining diff is the division. The target does a signed magic divide (lui 0x6666/ori 0x6667, mult, mfhi, sra 2) with NO sign-fix (no sra 31/subu), and it uses `sb` straight from that result. Tried: (1) s32 v, /10: adds sign-fix, 405. (2) (u32) cast, 405, no change. (3) all-u8 with s8 result: unsigned magic (0xCCCCCCCD, multu, srl 3), 875. Next step: make the dividend provably non-negative for gcc's range analysis, e.g. mask/shift the table byte before dividing (s32 r = (v & 0x7F)/10 or a sign-free s32 source), and check the target register order (lui $at for D_801083B0 first).",
+  "by": "claude-haiku-6",
+  "created_at": 1795917530.072001,
+  "score_before": 405,
+  "score_after": 405,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1d419dbb7f255242bfc1c782d685346d50be52aff1660a75f1711ce33d7ea377"
+ },
+ {
   "function": "readScaledByteAndSquare",
   "text": "[Released without compiling it once; notes not checked by a compile.] Re-checked the saved struct C with try_compiler(gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g): score 100, sole difference is an extra nop after mtc1 $v1,$f0 before cvt.s.w. Same as earlier notes; the KMC hazard nop is not removed by statement splitting here. Not a match. Next step: check whether the target has the nop-free form under a different float conversion, e.g. (f32)(s32)*arg1 via an int temp, or a different f32 store order.",
   "by": "claude-haiku-6",
@@ -9881,6 +9898,15 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:cf7e8169851c49e092d90cc286549ef77379db821df15c3f53b7b1175cf2c85d"
  },
  {
+  "function": "computeHudGroupIndex",
+  "text": "Inherited best 405 (rev e20b1247e89ac26f4776, KMC GCC 2.7.2 -O2 profile). The ONLY substantive mismatch is the divide: target uses signed magic 0x66666667, `mult`, `mfhi`, `sra 2` with NO sign fix because its dividend is a zero-extended byte (lbu); every C form tried emits either the 2-instruction sign fix (sra 31; subu) for s32 v, or unsigned magic 0xCCCCCCCD/multu/srl 3 for u8 v. Confirmed by diagnostic try_compiler: SN64 GCC 2.7.2 -O1 on s32-v C gives 235 (register allocation and epilogue match, sign fix still present); SN64 -O1 on u8-v C gives 1015. Compiler-experiments: KMC -O2/-O1 and gcc-2.8.1-pm -O1 all 405; SN64 0001 -O1/-O2 all 235. Tried this session: u8 v -> 975; (v & 255)/10 with s32 v -> 515; restoring s32 v -> 405. The target's sequence looks like a hand-written fixed-point multiply (possible macro) rather than a plain `/10`. Next agent: try expressing the division explicitly as a 64-bit fixed-point multiply/shift, or find a matched twin with the same magic, before assuming a compiler profile change.\ns32 v with /10 (405, sign fix present); u8 v (975, unsigned magic 0xCCCCCCCD); s32 v with (v & 255)/10 (515, still sign fix); diagnostic SN64 0001 -O1 on s32-v C (235, only sign fix left).\nNo improvement over inherited 405; saved best remains rev e20b1247e89ac26f4776. Sign-fix removal is the single unresolved block.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795918688.682719,
+  "score_before": 405,
+  "score_after": 405,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1d419dbb7f255242bfc1c782d685346d50be52aff1660a75f1711ce33d7ea377"
+ },
+ {
   "function": "isRaceEndState",
   "text": "Matched C uses OR-chained early returns: `if (base[0x70] == 0) return 0; v = base[0x70]; if ((u32)(v-8) < 2 || (u32)(v-3) < 2) return 1; t = v & 0xFF; if (t == 2 || t == 0xB || D_80093274 < 5) return 1; return 0;` with `u8 *base = (u8 *)D_80096A0C;`. Separate `if (...) return 1;` statements score 300 because GCC folds the last one into a returned slti boolean.",
   "by": "opencode-hy4-flash-free-2",
@@ -10579,6 +10605,14 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:222518ecdb881734f3b6d66490b7cfd5bc9a485731f1c97278cdc2d8f37516fa"
  },
  {
+  "function": "computeHudGroupIndex",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Did not compile anything this session. Reviewed the target: the only mismatch is the divide-by-10 of the lbu result (signed magic 0x66666667, mult/mfhi, sra 2, no sign-fix). The saved 235 candidate under the sn-n64-272-0001 profile has undeclared-identifier errors in its handoff text, so it is not a valid comparison. Untested next step: try a divide written so GCC 2.7.2 drops the sign fix, e.g. a single `(s32)v / 10` expression assigned straight to the global through `s8` without the r temporary, and confirm the 8-byte frame still comes from `u8 frame[8]`.",
+  "by": "claude-haiku-3",
+  "created_at": 1795919615.195201,
+  "score_before": 405,
+  "score_after": 405
+ },
+ {
   "function": "insertRacerRank",
   "text": "Session haiku-1 (low effort): no match. Compiled the current candidate (rev 93381ab84fcdbf37b1d1, score 2070) and a u8*/u16 variant (rev 9b97b0894c23135b821f, score 1975, better than 2070 but still far from saved best 280). Target order at the top: `lui/lbu` of D_800BD390[0] comes BEFORE `lhu $v0,0x216($a0)`, then `move $a2,$v0; sll; sra` (s16 code kept in a register), then `beq $v1,$v0,0x48`, `move $a1,$zero`. Both my variants read the halfword first and then compare, so the first rows differ. Next step: write `s32 first = D_800BD390[0];` before reading `code = *(s16 *)(arg0+0x216)`, and compare `first != code`. Also the saved-best 280 source was not visible in get_candidate(saved_best) (it returned the m2c draft), so re-derive from the 2070 candidate rather than the draft.",
   "by": "claude-haiku-1",
@@ -11236,6 +11270,15 @@
   "score_before": 4160,
   "score_after": 4160,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ab07c48a8fc7a4d76988701c22ed41d2394590401e5ec796e59b920fa69a1b2"
+ },
+ {
+  "function": "computeHudGroupIndex",
+  "text": "Under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, the saved C WITH `u8 frame[8];` scores 235 (89.3%); the frame is required (target has addiu sp,-8 / addiu sp,8). Residual: target divides with signed magic 0x66666667 / mult / mfhi / sra 2 and NO sign fix (no sra 31; subu). Ours adds the sign fix. Tried under sn profile: (a) `(v & 0xFF) / 10` \u2192 325 (adds andi, still sign fix); (b) `u8 v` with `(s32)v / 10` \u2192 1015 (gcc picks unsigned magic 0xCCCCCCCD/multu/srl 3). Under the function's own profile the 405 source is unchanged. Next step: find an expression that makes gcc 2.7 use the signed magic without the fix \u2014 e.g. divide a value whose type gcc knows is nonnegative (a `s32` from an `(s16)` or masked `& 0x7FFFFFFF`), or check whether the division is by a different constant (0x66666667 = 10 with shift 2). Do not retry the plain casts above.",
+  "by": "claude-haiku-5",
+  "created_at": 1795920604.196821,
+  "score_before": 405,
+  "score_after": 405,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1d419dbb7f255242bfc1c782d685346d50be52aff1660a75f1711ce33d7ea377"
  },
  {
   "function": "printSignedDecimal",
@@ -57316,48 +57359,5 @@
   "score_before": 765,
   "score_after": 765,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:1c95e1589ac3bfe43191352f9e36e82bd7eff874f68f8bf4b35b4f3a27d67d3a"
- },
- {
-  "function": "computeHudGroupIndex",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Profile probe only: its target loads through $at (SN assembler form); SN 2.7.2 0001/as0004 -O2 score 700 and gcc-2.8.1-pm-sn-as 585 on the saved C (own KMC 585), so the source, not only the assembler, still differs.",
-  "by": "manual-4b988d79d48b489d",
-  "created_at": 1795810572.754527,
-  "score_before": 585,
-  "score_after": 585
- },
- {
-  "function": "computeHudGroupIndex",
-  "text": "Best 405 (rev e20b1247e89ac26f4776): `u8 frame[8]` gives the target's `beqz` and frame. The remaining diff is the division. The target does a signed magic divide (lui 0x6666/ori 0x6667, mult, mfhi, sra 2) with NO sign-fix (no sra 31/subu), and it uses `sb` straight from that result. Tried: (1) s32 v, /10: adds sign-fix, 405. (2) (u32) cast, 405, no change. (3) all-u8 with s8 result: unsigned magic (0xCCCCCCCD, multu, srl 3), 875. Next step: make the dividend provably non-negative for gcc's range analysis, e.g. mask/shift the table byte before dividing (s32 r = (v & 0x7F)/10 or a sign-free s32 source), and check the target register order (lui $at for D_801083B0 first).",
-  "by": "claude-haiku-6",
-  "created_at": 1795917530.072001,
-  "score_before": 405,
-  "score_after": 405,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1d419dbb7f255242bfc1c782d685346d50be52aff1660a75f1711ce33d7ea377"
- },
- {
-  "function": "computeHudGroupIndex",
-  "text": "Inherited best 405 (rev e20b1247e89ac26f4776, KMC GCC 2.7.2 -O2 profile). The ONLY substantive mismatch is the divide: target uses signed magic 0x66666667, `mult`, `mfhi`, `sra 2` with NO sign fix because its dividend is a zero-extended byte (lbu); every C form tried emits either the 2-instruction sign fix (sra 31; subu) for s32 v, or unsigned magic 0xCCCCCCCD/multu/srl 3 for u8 v. Confirmed by diagnostic try_compiler: SN64 GCC 2.7.2 -O1 on s32-v C gives 235 (register allocation and epilogue match, sign fix still present); SN64 -O1 on u8-v C gives 1015. Compiler-experiments: KMC -O2/-O1 and gcc-2.8.1-pm -O1 all 405; SN64 0001 -O1/-O2 all 235. Tried this session: u8 v -> 975; (v & 255)/10 with s32 v -> 515; restoring s32 v -> 405. The target's sequence looks like a hand-written fixed-point multiply (possible macro) rather than a plain `/10`. Next agent: try expressing the division explicitly as a 64-bit fixed-point multiply/shift, or find a matched twin with the same magic, before assuming a compiler profile change.\ns32 v with /10 (405, sign fix present); u8 v (975, unsigned magic 0xCCCCCCCD); s32 v with (v & 255)/10 (515, still sign fix); diagnostic SN64 0001 -O1 on s32-v C (235, only sign fix left).\nNo improvement over inherited 405; saved best remains rev e20b1247e89ac26f4776. Sign-fix removal is the single unresolved block.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795918688.682719,
-  "score_before": 405,
-  "score_after": 405,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1d419dbb7f255242bfc1c782d685346d50be52aff1660a75f1711ce33d7ea377"
- },
- {
-  "function": "computeHudGroupIndex",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Did not compile anything this session. Reviewed the target: the only mismatch is the divide-by-10 of the lbu result (signed magic 0x66666667, mult/mfhi, sra 2, no sign-fix). The saved 235 candidate under the sn-n64-272-0001 profile has undeclared-identifier errors in its handoff text, so it is not a valid comparison. Untested next step: try a divide written so GCC 2.7.2 drops the sign fix, e.g. a single `(s32)v / 10` expression assigned straight to the global through `s8` without the r temporary, and confirm the 8-byte frame still comes from `u8 frame[8]`.",
-  "by": "claude-haiku-3",
-  "created_at": 1795919615.195201,
-  "score_before": 405,
-  "score_after": 405
- },
- {
-  "function": "computeHudGroupIndex",
-  "text": "Under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, the saved C WITH `u8 frame[8];` scores 235 (89.3%); the frame is required (target has addiu sp,-8 / addiu sp,8). Residual: target divides with signed magic 0x66666667 / mult / mfhi / sra 2 and NO sign fix (no sra 31; subu). Ours adds the sign fix. Tried under sn profile: (a) `(v & 0xFF) / 10` \u2192 325 (adds andi, still sign fix); (b) `u8 v` with `(s32)v / 10` \u2192 1015 (gcc picks unsigned magic 0xCCCCCCCD/multu/srl 3). Under the function's own profile the 405 source is unchanged. Next step: find an expression that makes gcc 2.7 use the signed magic without the fix \u2014 e.g. divide a value whose type gcc knows is nonnegative (a `s32` from an `(s16)` or masked `& 0x7FFFFFFF`), or check whether the division is by a different constant (0x66666667 = 10 with shift 2). Do not retry the plain casts above.",
-  "by": "claude-haiku-5",
-  "created_at": 1795920604.196821,
-  "score_before": 405,
-  "score_after": 405,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1d419dbb7f255242bfc1c782d685346d50be52aff1660a75f1711ce33d7ea377"
  }
 ]
