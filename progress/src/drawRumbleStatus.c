@@ -13,22 +13,22 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 addFormattedTextEntry(); /* extern */
-extern s32 D_800266C0;
-extern s32 D_800266CC;
-extern s32 D_800266E0;
+extern s32 rumbleInitText;
+extern s32 rumbleConnectedText;
+extern s32 rumbleOffText;
 extern u8 rumbleEffectMask;
 extern u8 rumbleUpdated;
 
-void func_80038198(void) {
+/* Draws the rumble status text: the init message when rumbleUpdated is set, then CONNECTED or OFF based on the effect mask. */ void drawRumbleStatus(void) {
 
     if (rumbleUpdated != 0) {
-        addFormattedTextEntry(&D_800266C0, 0x14, 0x6E, 0, 0, 0, 0, 0, 0, 0);
+        addFormattedTextEntry(&rumbleInitText, 0x14, 0x6E, 0, 0, 0, 0, 0, 0, 0);
     }
     {
         if (rumbleEffectMask & 1) {
-            addFormattedTextEntry(&D_800266CC, 0x14, 0x5A, 0, 0, 0, 0, 0, 0, 0);
+            addFormattedTextEntry(&rumbleConnectedText, 0x14, 0x5A, 0, 0, 0, 0, 0, 0, 0);
         } else {
-            addFormattedTextEntry(&D_800266E0, 0x14, 0x5A, 0, 0, 0, 0, 0, 0, 0);
+            addFormattedTextEntry(&rumbleOffText, 0x14, 0x5A, 0, 0, 0, 0, 0, 0, 0);
         }
     }
 }
