@@ -17,7 +17,7 @@ extern s32 racerHudAssetPrimary;
 extern s32 racerHudAssetSecondary;
 extern void *gameState;
 
-/* Sets the primary and secondary racer HUD asset indices; the secondary is fixed to 6 unless game state is 9 */ void initRacerHudAssets(void) {
+/* Sets the primary and secondary racer HUD asset indices; the secondary is 6 unless game state is 9, when it is looked up */ /* Sets the primary and secondary racer HUD asset indices; the secondary is fixed to 6 unless game state is 9 */ void initRacerHudAssets(void) {
     s32 secondaryIndex;
 
     racerHudAssetPrimary = getRacerHudAssetIndex(0);

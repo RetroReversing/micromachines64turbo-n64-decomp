@@ -1,6 +1,6 @@
 s32 fixedSin12(s32);
 extern u8 cheatToggle2;
-extern s32 D_80094434;
+extern s32 cameraOffsetVec;
 extern s16 D_80094436;
 extern s16 D_80094438;
 extern s32 cameraSwayOffset;
@@ -25,15 +25,15 @@ extern s32 forwardVectorZ;
             *offsetPtr = -newOffset;
             cameraSwayVelocity = -cameraSwayVelocity / 2;
             if (cameraSwayVelocity >= -0xFF) {
-                (*(s16 *)((s8 *)&D_80094434 + 0)) = 0;
-                (*(s16 *)((s8 *)&D_80094434 + 2)) = 0;
-                (*(s16 *)((s8 *)&D_80094434 + 4)) = 0;
+                (*(s16 *)((s8 *)&cameraOffsetVec + 0)) = 0;
+                (*(s16 *)((s8 *)&cameraOffsetVec + 2)) = 0;
+                (*(s16 *)((s8 *)&cameraOffsetVec + 4)) = 0;
                 cameraAssistEnabled = 0;
                 return;
             }
         }
     }
-    (*(s16 *)((s8 *)&D_80094434 + 0)) = (s16) ((cameraSwayOffset * forwardVectorX) / 0x100000);
+    (*(s16 *)((s8 *)&cameraOffsetVec + 0)) = (s16) ((cameraSwayOffset * forwardVectorX) / 0x100000);
     D_80094436 = (s16) ((cameraSwayOffset * forwardVectorZ) / 0x100000);
     D_80094438 = (s16) ((s32) cameraSwayOffset / 256);
     cameraSwayVelocity += 0xC8;

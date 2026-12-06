@@ -20,7 +20,7 @@ s32 buildTrackVisibilityBounds(s32 *, s16, void *);      /* extern */
 s32 func_80049A2C(void *);                      /* extern */
 s32 isObjectOffScreen(s32 *, void *);               /* extern */
 s32 applyViewportTransform(s32 *, s32 *, void *); /* extern */
-s32 func_8004AA6C(void *);                      /* extern */
+s32 resetObjectListFlags(void *);                      /* extern */
 s32 loadTransformMatrix();              /* extern */
 s32 setTransformOrigin(s32 *);                   /* extern */
 s32 transformPointByMatrix(s16 *, s32 *);            /* extern */
@@ -133,7 +133,7 @@ extern s32 D_8013289C;
             {
                 func_80049A2C(pendingObjectList);
                 pendingObjectList = NULL;
-                func_8004AA6C(visibleObjectList);
+                resetObjectListFlags(visibleObjectList);
             }
             else
             {

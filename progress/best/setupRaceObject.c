@@ -1,6 +1,6 @@
 s32 playSfxAtPosition(s32, s32, s32, void *);
 s32 setRacerEngineSound(void *, s32);
-s32 func_80047588(s32);
+s32 resetCameraState(s32);
 s32 setObjectSize(void *, s16, s16);
 s32 dispatchRacerEffectState(void *);
 s32 startActorEventSequence(void *);
@@ -51,7 +51,7 @@ unsigned long setupRaceObject(void *arg0, u32 arg1)
       *((s16 *) (((u8 *) arg0) + 0x258)) = 0x41;
     }
       playSfxAtPosition(0x36, 0, 0x80, ((u8 *) arg0) + 0xD4);
-      func_80047588(0x708);
+      resetCameraState(0x708);
       *((s16 *) (((u8 *) arg0) + 0x222)) = 0x9C4;
       return;
 

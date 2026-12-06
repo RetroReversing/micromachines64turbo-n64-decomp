@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8004AA6C(void *arg0) {
+void resetObjectListFlags(void *arg0) {
     s32 var_v1;
     void *temp_v0;
     void *var_a0;

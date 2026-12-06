@@ -1,6 +1,6 @@
 #define sp1C (*(volatile s32 *)(sp + 0x04))
 #define sp36 (*(u16 *)(sp + 0x1E))
-extern s16 D_80094434[2];
+extern s16 cameraOffsetVec[2];
 s32 func_8005E520();
 void emitQuadBatch(s32, s32);
 extern char D_20899F0[];
@@ -86,16 +86,16 @@ void func_800DFB34(s32 arg0)
       }
       temp_v0_7 = (var_v0 >> 5) * 2; var_s6 = temp_v0_7 + 0x14C;
       sp1C = ((s32) wobbleOffsetX) / 2;
-      sp1C += D_80094434[0];
+      sp1C += cameraOffsetVec[0];
       sp24 = ((s32) wobbleOffsetY) / 2;
-      sp24 += D_80094434[1];
+      sp24 += cameraOffsetVec[1];
     }
     else
     {
-      sp1C = D_80094434[0];
+      sp1C = cameraOffsetVec[0];
       do
       {
-        sp24 = D_80094434[1];
+        sp24 = cameraOffsetVec[1];
       }
       while (0);
     }
