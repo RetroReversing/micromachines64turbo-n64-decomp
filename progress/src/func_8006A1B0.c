@@ -12,30 +12,30 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800BE270;
+extern M2C_UNK trackMarkerTable;
 extern s16 D_800BE272;
 extern s16 D_800BE274;
 
 void func_8006A1B0(void) {
-    M2C_FIELD(&D_800BE270, s16 *, 0) = 0x21C;
+    M2C_FIELD(&trackMarkerTable, s16 *, 0) = 0x21C;
     D_800BE272 = 0xEE7;
     D_800BE274 = -0xE1;
-    M2C_FIELD(&D_800BE270, s16 *, 8) = 0xE8;
-    M2C_FIELD(&D_800BE270, s16 *, 0xA) = 0x8CC;
-    M2C_FIELD(&D_800BE270, s16 *, 0xC) = -0xFA;
-    M2C_FIELD(&D_800BE270, s16 *, 0x10) = 0x2D3;
-    M2C_FIELD(&D_800BE270, s16 *, 0x12) = 0x517;
-    M2C_FIELD(&D_800BE270, s16 *, 0x14) = -0xF0;
-    M2C_FIELD(&D_800BE270, s16 *, 0x18) = 0xC1;
-    M2C_FIELD(&D_800BE270, s16 *, 0x1A) = 0x13;
-    M2C_FIELD(&D_800BE270, s16 *, 0x1C) = -0x1D6;
-    M2C_FIELD(&D_800BE270, s16 *, 0x20) = 0x389;
-    M2C_FIELD(&D_800BE270, s16 *, 0x22) = 0x68B;
-    M2C_FIELD(&D_800BE270, s16 *, 0x24) = -0xFA;
-    M2C_FIELD(&D_800BE270, s16 *, 0x28) = 0x5F6;
-    M2C_FIELD(&D_800BE270, s16 *, 0x2A) = 0xC05;
-    M2C_FIELD(&D_800BE270, s16 *, 0x2C) = -0xC8;
-    M2C_FIELD(&D_800BE270, s16 *, 0x30) = 0x66C;
-    M2C_FIELD(&D_800BE270, s16 *, 0x32) = 0x1500;
-    M2C_FIELD(&D_800BE270, s16 *, 0x34) = -0xFA;
+    M2C_FIELD(&trackMarkerTable, s16 *, 8) = 0xE8;
+    M2C_FIELD(&trackMarkerTable, s16 *, 0xA) = 0x8CC;
+    M2C_FIELD(&trackMarkerTable, s16 *, 0xC) = -0xFA;
+    M2C_FIELD(&trackMarkerTable, s16 *, 0x10) = 0x2D3;
+    M2C_FIELD(&trackMarkerTable, s16 *, 0x12) = 0x517;
+    M2C_FIELD(&trackMarkerTable, s16 *, 0x14) = -0xF0;
+    M2C_FIELD(&trackMarkerTable, s16 *, 0x18) = 0xC1;
+    M2C_FIELD(&trackMarkerTable, s16 *, 0x1A) = 0x13;
+    M2C_FIELD(&trackMarkerTable, s16 *, 0x1C) = -0x1D6;
+    M2C_FIELD(&trackMarkerTable, s16 *, 0x20) = 0x389;
+    M2C_FIELD(&trackMarkerTable, s16 *, 0x22) = 0x68B;
+    M2C_FIELD(&trackMarkerTable, s16 *, 0x24) = -0xFA;
+    M2C_FIELD(&trackMarkerTable, s16 *, 0x28) = 0x5F6;
+    M2C_FIELD(&trackMarkerTable, s16 *, 0x2A) = 0xC05;
+    M2C_FIELD(&trackMarkerTable, s16 *, 0x2C) = -0xC8;
+    M2C_FIELD(&trackMarkerTable, s16 *, 0x30) = 0x66C;
+    M2C_FIELD(&trackMarkerTable, s16 *, 0x32) = 0x1500;
+    M2C_FIELD(&trackMarkerTable, s16 *, 0x34) = -0xFA;
 }

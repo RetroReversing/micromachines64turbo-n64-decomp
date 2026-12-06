@@ -12,7 +12,7 @@ typedef struct {
 
 s32 alHeapDBAlloc(s32, s32, s32, s32, s32);
 void func_8008E590(void *, s32, s32, s32);
-s32 func_80090304(s32);
+s32 loadSampleBankTable(s32);
 s32 func_800907D4(void);
 s32 func_80090890(void);
 extern s32 D_800CCFB0;
@@ -39,5 +39,5 @@ void func_8009017C(FxRec *arg0, ParamRec *arg1, s32 arg2)
     D_800CCFBC = alHeapDBAlloc(0, 0, arg2, 1, 0x20);
     D_800CCFC0 = alHeapDBAlloc(0, 0, arg2, 1, 0x30);
     D_800CCFC4 = alHeapDBAlloc(0, 0, arg2, 1, 8);
-    func_80090304(arg1->field20);
+    loadSampleBankTable(arg1->field20);
 }

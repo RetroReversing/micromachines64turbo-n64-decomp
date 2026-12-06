@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 u32 func_800296B0();
 s32 func_80049630();
 s32 func_8004AAC0();
-extern char D_800BE270[];
+extern char trackMarkerTable[];
 extern char D_800BE272[];
 extern char D_800BE274[];
 
@@ -46,7 +46,7 @@ u16 __repair_phase_temp2;
     }
     temp_v1_2 = (*(u16 *)((s8 *)arg0 + 0x7E)) * 8;
     temp_s3 = *(s16 *)(D_800BE272 + temp_v1_2) - (*(s16 *)((s8 *)((*(s32 **)((s8 *)arg0 + 0x4C))) + 0xA));
-    temp_s2 = *(s16 *)(D_800BE270 + temp_v1_2) - (*(s16 *)((s8 *)((*(s32 **)((s8 *)arg0 + 0x4C))) + 8));
+    temp_s2 = *(s16 *)(trackMarkerTable + temp_v1_2) - (*(s16 *)((s8 *)((*(s32 **)((s8 *)arg0 + 0x4C))) + 8));
     temp_s4 = *(s16 *)(D_800BE274 + temp_v1_2) - (*(s16 *)((s8 *)((*(s32 **)((s8 *)arg0 + 0x4C))) + 0xC));
     sp20[0] = 0;
     sp20[1] = 0;

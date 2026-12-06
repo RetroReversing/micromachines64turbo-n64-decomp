@@ -6,7 +6,7 @@ s32 transformPointByMatrix(s16 *, s32 *, s32 *);
 s32 func_800D7D10(void *);
 s32 func_800E78E8(void *);
 extern s32 viewCamera;
-extern s16 D_800BE270[][4];
+extern s16 trackMarkerTable[][4];
 extern s32 D_800BFE40;
 extern u16 D_80100454;
 
@@ -25,9 +25,9 @@ void func_800D7FC0(void *arg0) {
     if (temp_s1 == 0) {
         *(s16 *)((s8 *)arg0 + 0x30) = 0;
         *(s16 *)((s8 *)arg0 + 0x32) = 0;
-        *(s32 *)((s8 *)arg0 + 0) = D_800BE270[*(u16 *)((s8 *)arg0 + 0x7E)][0] << 8;
-        *(s32 *)((s8 *)arg0 + 4) = D_800BE270[*(u16 *)((s8 *)arg0 + 0x7E)][1] << 8;
-        *(s32 *)((s8 *)arg0 + 8) = D_800BE270[*(u16 *)((s8 *)arg0 + 0x7E)][2] << 8;
+        *(s32 *)((s8 *)arg0 + 0) = trackMarkerTable[*(u16 *)((s8 *)arg0 + 0x7E)][0] << 8;
+        *(s32 *)((s8 *)arg0 + 4) = trackMarkerTable[*(u16 *)((s8 *)arg0 + 0x7E)][1] << 8;
+        *(s32 *)((s8 *)arg0 + 8) = trackMarkerTable[*(u16 *)((s8 *)arg0 + 0x7E)][2] << 8;
     }
     var_v0 = temp_s1 << 0x10;
     temp_a1 = var_v0 >> 0x10;

@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 func_800D7800();
 s32 func_800E80A8();
 s32 updateHudAnimation();
-extern char D_800BE270[];
+extern char trackMarkerTable[];
 extern char D_800BE272[];
 extern char D_800BE274[];
 extern char D_800BE450[];
@@ -34,7 +34,7 @@ void func_800D7B34(void *arg0) {
     if (M2C_FIELD(arg0, u16 *, 0x50) == 0xC6) {
         M2C_FIELD(arg0, s16 *, 0x30) = 0;
         M2C_FIELD(arg0, s16 *, 0x32) = 0;
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (*(s16 *)(D_800BE270 + (M2C_FIELD(arg0, u16 *, 0x56) * 8)) << 8);
+        M2C_FIELD(arg0, s32 *, 0) = (s32) (*(s16 *)(trackMarkerTable + (M2C_FIELD(arg0, u16 *, 0x56) * 8)) << 8);
         M2C_FIELD(arg0, s32 *, 4) = (s32) (*(s16 *)(D_800BE272 + (M2C_FIELD(arg0, u16 *, 0x56) * 8)) << 8);
         M2C_FIELD(arg0, s32 *, 8) = (s32) (*(s16 *)(D_800BE274 + (M2C_FIELD(arg0, u16 *, 0x56) * 8)) << 8);
     }

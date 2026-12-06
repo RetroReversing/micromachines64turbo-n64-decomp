@@ -89,6 +89,7 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
   void *temp_fp;
   void *temp_v1_4;
   void *var_a0_2;
+  #define temp_s1_2 var_s1_2
   saved.x = arg1;
   temp_fp = (((*((u8 *) (((s8 *) gameState) + 0x2953))) * 0x510) + 0xA8) + gameState;
   temp_s1 = func_800684A0(gameState);
