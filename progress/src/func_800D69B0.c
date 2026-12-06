@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80044B70();
+s32 releaseSlot();
 extern char D_800BDBA0[];
 
 void func_800D69B0(void *arg0) {
@@ -39,7 +39,7 @@ void func_800D69B0(void *arg0) {
     (*(s32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x58)) + 0x68)) = (*(s32 *)((s8 *)p + 0xC));
     temp_a0_2 = (*(s32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x58)) + 0x14));
     if (temp_a0_2 >= 0) {
-        func_80044B70(temp_a0_2);
+        releaseSlot(temp_a0_2);
         (*(s32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x58)) + 0x14)) = -1;
     }
 }

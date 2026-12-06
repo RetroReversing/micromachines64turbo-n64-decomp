@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80044A68();
-s32 func_80044B70();
+s32 releaseSlot();
 s16 func_80044D48();
 s32 func_80046020();
 s32 func_8004B0A0();
@@ -21,7 +21,7 @@ s32 func_8006EA90();
 s32 func_8006F098();
 extern u8 altSoundMode;
 extern s32 raceObjectCount;
-extern char D_8009415C[];
+extern char secondarySlotIds[];
 extern s32 D_80094190;
 extern char D_800941A8[];
 extern s32 D_800B28AC;
@@ -44,12 +44,12 @@ void func_800388C4(void *arg0, s32 arg1, s32 arg2) {
     if (raceObjectCount >= 2) {
         if ((D_800B28AC == 1) || ((altSoundMode != 0) && (M2C_FIELD(arg0, s16 *, 0x216) == 0))) {
             if (M2C_FIELD(arg0, s16 *, 0x92) == -1) {
-                M2C_FIELD(arg0, s16 *, 0x92) = func_80044D48(*(u16 *)(D_8009415C + (M2C_FIELD(arg0, s16 *, 0x11E) * 2)), D_800941A8, D_800941A8, M2C_FIELD(arg0, u16 *, 0x136), 0, 1);
+                M2C_FIELD(arg0, s16 *, 0x92) = func_80044D48(*(u16 *)(secondarySlotIds + (M2C_FIELD(arg0, s16 *, 0x11E) * 2)), D_800941A8, D_800941A8, M2C_FIELD(arg0, u16 *, 0x136), 0, 1);
             }
         } else {
             temp_a0 = M2C_FIELD(arg0, s16 *, 0x92);
             if (temp_a0 != -1) {
-                func_80044B70(temp_a0);
+                releaseSlot(temp_a0);
                 M2C_FIELD(arg0, s16 *, 0x92) = -1;
             }
         }

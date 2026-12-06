@@ -2,7 +2,7 @@ s32 func_80043928();
 extern s32 assetInfoTable;
 extern char D_B060D1E7[];
 
-void func_8004400C(s32 arg0, s32 arg1, s32 arg2) {
+void loadAssetRecordBlock(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp2;
     s32 word;
     s32 masked;

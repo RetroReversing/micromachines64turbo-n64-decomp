@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004038C(void *);
+M2C_UNK swapRacerDoubleBuffer(void *);
 M2C_UNK func_8006D748(void *);
 M2C_UNK func_800CEA20(void *);
 M2C_UNK func_800D6ED4(void *, void *);
@@ -32,7 +32,7 @@ void func_800D0858(void *arg0) {
         func_800D6ED4((s8 *)temp_s1 + 0xD4, temp_s1);
     }
     if (temp_s3 == 0xF) {
-        func_8004038C(temp_s1);
+        swapRacerDoubleBuffer(temp_s1);
     }
     temp_s0 = M2C_FIELD(arg0, void **, 0x14);
     M2C_FIELD(temp_s0, u16 *, 0) = (u16) M2C_FIELD(temp_s1, u16 *, 0xD6);

@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80044B70(s16);                         /* extern */
+M2C_UNK releaseSlot(s16);                         /* extern */
 
 void func_80070C6C(void *arg0) {
     M2C_FIELD(arg0, s16 *, 0x24A) = 0;
-    func_80044B70(M2C_FIELD(arg0, s16 *, 0x25A));
+    releaseSlot(M2C_FIELD(arg0, s16 *, 0x25A));
 }

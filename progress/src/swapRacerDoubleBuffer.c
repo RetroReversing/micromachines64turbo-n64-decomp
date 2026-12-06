@@ -1,0 +1,85 @@
+s32 func_80038DA4();
+s32 func_80040F2C();
+s32 loadAssetRecordBlock();
+s32 func_80044A68();
+s32 releaseSlot();
+s16 func_80044D48();
+s32 func_8006D748();
+s32 func_8006D8A8();
+extern s32 raceObjectCount;
+extern char secondarySlotIds[];
+extern char primarySlotIds[];
+extern char D_80094238[];
+extern char oddBankBufferBase[];
+extern char evenBankBufferBase[];
+extern char D_800B2CD8[];
+extern char racerBufferAddrA[];
+extern char racerBufferAddrB[];
+extern char racerBufferParamA[];
+extern char racerBufferParamB[];
+extern char racerBufferDirty[];
+extern char raceObjects[];
+
+/* Flips the racer's double-buffered bank: releases the old slots, allocates the new bank's slots and rebuilds its buffer records. */ void swapRacerDoubleBuffer(void *racer)
+{
+    s16 prevSecondarySlot;
+    s32 newBank;
+    s16 primarySlot;
+    s32 evenBufferOffset;
+    s32 recordOffset;
+    s32 indexScaled;
+    s32 evenRecordOffset;
+    s32 racerIndex;
+    s32 bankOffset;
+    s32 recordByteOffset;
+    s32 oddBufferOffset;
+    s32 pairIndex;
+    u16 *bankBufferIdPtr;
+
+    prevSecondarySlot = (*(s16 *)((s8 *)racer + 0x92));
+    newBank = (*(s16 *)((s8 *)racer + 0x11E));
+    newBank ^= 1;
+    if (prevSecondarySlot >= 0) {
+        releaseSlot(prevSecondarySlot);
+    }
+    bankOffset = newBank * 2;
+    releaseSlot((*(s16 *)((s8 *)racer + 0x94)));
+    primarySlot = func_80044D48(*(u16 *)(primarySlotIds + bankOffset), D_80094238, D_80094238, (*(u16 *)((s8 *)racer + 0x136)), 0, 1);
+    (*(s16 *)((s8 *)racer + 0x94)) = primarySlot;
+    func_80044A68(primarySlot, 0);
+    if (raceObjectCount < 2) {
+        (*(s16 *)((s8 *)racer + 0x92)) = func_80044D48(*(u16 *)(secondarySlotIds + bankOffset), D_80094238, D_80094238, (*(u16 *)((s8 *)racer + 0x136)), 0, 1);
+    } else {
+        (*(s16 *)((s8 *)racer + 0x92)) = -1;
+    }
+    func_8006D748((*(s32 *)((s8 *)racer + 0xEC)));
+    bankBufferIdPtr = (newBank * 2) + D_800B2CD8;
+    (*(s32 *)((s8 *)racer + 0xEC)) = func_8006D8A8(*bankBufferIdPtr, 0x4B, 0x4B);
+    (*(s16 *)((s8 *)racer + 0x11E)) = newBank;
+    (*(u16 *)((s8 *)racer + 0x11C)) = (u16) *bankBufferIdPtr;
+    func_80038DA4(racer);
+    func_80040F2C(racer, 0);
+    (*(s16 *)((s8 *)racer + 0xA6)) = 0;
+    racerIndex = (s32)(racer - (s32) &raceObjects);
+    indexScaled = racerIndex * (s32)0x96F96F97;
+    racerIndex = indexScaled >> 4;
+    recordOffset = racerIndex * 0xC;
+    *(racerBufferParamA + recordOffset) = (*(u8 *)((s8 *)racer + 0x11D));
+    *(racerBufferParamB + recordOffset) = (*(u8 *)((s8 *)racer + 0x137));
+    if (newBank & 1) {
+        oddBufferOffset = racerIndex << 6;
+        *(s32 *)(racerBufferAddrA + recordOffset) = oddBufferOffset + oddBankBufferBase;
+        *(s32 *)(racerBufferAddrB + recordOffset) = oddBufferOffset + (oddBankBufferBase + 0x20);
+        pairIndex = racerIndex * 2;
+    } else {
+        evenRecordOffset = racerIndex * 0xC;
+        evenBufferOffset = racerIndex << 6;
+        *(s32 *)(racerBufferAddrA + evenRecordOffset) = evenBufferOffset + evenBankBufferBase;
+        *(s32 *)(racerBufferAddrB + evenRecordOffset) = evenBufferOffset + (evenBankBufferBase + 0x20);
+        pairIndex = racerIndex * 2;
+    }
+    recordByteOffset = (pairIndex + racerIndex) * 4;
+    loadAssetRecordBlock(*(s32 *)(racerBufferAddrA + recordByteOffset), *(racerBufferParamA + recordByteOffset), *(racerBufferParamB + recordByteOffset));
+    loadAssetRecordBlock(*(s32 *)(racerBufferAddrB + recordByteOffset), *(racerBufferParamA + recordByteOffset), *(racerBufferParamB + recordByteOffset));
+    *(racerBufferDirty + recordByteOffset) = 0;
+}

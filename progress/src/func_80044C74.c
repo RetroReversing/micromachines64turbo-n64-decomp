@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80044CC8(s32);                         /* extern */
-extern s32 D_800B2FE8;
+extern s32 freeSlotHead;
 
 void func_80044C74(void) {
-    if (D_800B2FE8 != -1) {
+    if (freeSlotHead != -1) {
         do {
-            func_80044CC8(D_800B2FE8);
-        } while (D_800B2FE8 != -1);
+            func_80044CC8(freeSlotHead);
+        } while (freeSlotHead != -1);
     }
 }

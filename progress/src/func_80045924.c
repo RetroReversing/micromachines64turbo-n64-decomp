@@ -1,7 +1,7 @@
 s32 func_80044C74();
 s32 func_800E2DD0();
 extern u8 D_800AD1D6;
-extern s32 D_800B2FE0;
+extern s32 activeSlotHead;
 extern char D_80202898[];
 extern char D_802028D0[];
 extern char D_802028D2[];
@@ -14,7 +14,7 @@ void func_80045924(void) {
     s32 nextOffset;
     void *ptr;
 
-    i = D_800B2FE0;
+    i = activeSlotHead;
     if (i >= 0) {
         do {
             offset = (((i * 4) + i) * 4 + i) * 4;

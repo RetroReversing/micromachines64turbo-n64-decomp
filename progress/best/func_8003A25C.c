@@ -18,8 +18,8 @@ extern s32 D_80094010;
 extern s32 D_80094024;
 extern s32 D_80094028;
 extern s32 D_8009402C;
-extern s32 D_8009415C;
-extern s32 D_80094164;
+extern s32 secondarySlotIds;
+extern s32 primarySlotIds;
 extern s16 gridOffsetX;
 extern s16 gridOffsetZ;
 extern s8 racePhysicsActive;
@@ -189,7 +189,7 @@ void func_8003A25C(void)
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0x136)) = (s16) var_s0;
       if (raceObjectCount < 2)
       {
-        *((s16 *) (((char *) ((s8 *) var_s1)) + 0x92)) = func_80044D48(*((u16 *) ((temp_s3 * 2) + ((u8 *) (&D_8009415C)))), &D_800941D4, &D_800941D4, var_s0 & 0xFFFF, 0, 1);
+        *((s16 *) (((char *) ((s8 *) var_s1)) + 0x92)) = func_80044D48(*((u16 *) ((temp_s3 * 2) + ((u8 *) (&secondarySlotIds)))), &D_800941D4, &D_800941D4, var_s0 & 0xFFFF, 0, 1);
       }
       else
       {
@@ -197,11 +197,11 @@ void func_8003A25C(void)
       }
       if (D_80093284 != 0)
       {
-        var_a0_4 = *((u16 *) ((temp_s3 * 2) + ((u8 *) (&D_8009415C))));
+        var_a0_4 = *((u16 *) ((temp_s3 * 2) + ((u8 *) (&secondarySlotIds))));
       }
       else
       {
-        var_a0_4 = *((u16 *) (((s8 *) (&D_80094164)) + (temp_s3 * 2)));
+        var_a0_4 = *((u16 *) (((s8 *) (&primarySlotIds)) + (temp_s3 * 2)));
       }
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0x94)) = func_80044D48(var_a0_4, &D_800941D4, &D_800941D4, var_s0 & 0xFFFF, 0, 1);
       func_80044A68(*((s16 *) (((char *) ((s8 *) var_s1)) + 0x94)), 0);

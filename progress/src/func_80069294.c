@@ -2,7 +2,7 @@ extern s32 D_80097460[];
 extern s32 D_80097484[];
 extern void *D_800BE1EC;
 s32 playSfxAtPosition(s32, s32, s32, void *);
-void func_80044B70(s32);
+void releaseSlot(s32);
 
 #define F(p, t, o) (*(t *)((u8 *)(p) + (o)))
 
@@ -25,7 +25,7 @@ void func_80069294(void *arg0)
                     F(F(obj, void *, 0x58), s32, 0x68) = F(arg0, s32, 0x138);
                     temp = F(F(obj, void *, 0x58), s32, 0x14);
                     if (temp >= 0) {
-                        func_80044B70(temp);
+                        releaseSlot(temp);
                         F(F(obj, void *, 0x58), s32, 0x14) = -1;
                     }
                     F(node, u16, 0xA) = (u16) F(node, s16, 8);

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80044A68(s16, M2C_UNK);                /* extern */
-M2C_UNK func_80044B70(s16);                         /* extern */
+M2C_UNK releaseSlot(s16);                         /* extern */
 s16 func_80044D48(M2C_UNK, M2C_UNK *, M2C_UNK *, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_8006D748(s32);                         /* extern */
 extern M2C_UNK D_80094240;
@@ -25,12 +25,12 @@ void func_800406D0(void *arg0, M2C_UNK arg1) {
 
     temp_a0 = M2C_FIELD(arg0, s16 *, 0x92);
     if (temp_a0 != -1) {
-        func_80044B70(temp_a0);
+        releaseSlot(temp_a0);
         M2C_FIELD(arg0, s16 *, 0x92) = -1;
     }
     temp_a0_2 = M2C_FIELD(arg0, s16 *, 0x94);
     if (temp_a0_2 != -1) {
-        func_80044B70(temp_a0_2);
+        releaseSlot(temp_a0_2);
     }
     func_8006D748(M2C_FIELD(arg0, s32 *, 0xEC));
     M2C_FIELD(arg0, s32 *, 0xEC) = 0;

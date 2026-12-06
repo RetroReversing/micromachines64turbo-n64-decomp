@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004038C(void);                         /* extern */
+M2C_UNK swapRacerDoubleBuffer(void);                         /* extern */
 
 void func_8003E7D8(void *arg0, s32 arg1) {
     s16 temp_a2;
@@ -30,7 +30,7 @@ void func_8003E7D8(void *arg0, s32 arg1) {
             var_v1 = (temp_v0 == 6) | (temp_v0 == 0xA);
         }
         if (var_v1 != 0) {
-            func_8004038C();
+            swapRacerDoubleBuffer();
         }
     }
 }
