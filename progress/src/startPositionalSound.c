@@ -61,7 +61,7 @@ s16 startPositionalSound(s16 arg0, s16 arg1, s32 arg2, s16 arg3, void *arg4_in) 
     s32 var_v1_2;
     u16 temp_v1;
     u16 var_a0;
-    u32 temp_s0;
+    s16 temp_s0;
 
     s16 a0_copy, a1_copy;
     s32 a2_copy;
@@ -119,21 +119,26 @@ s16 startPositionalSound(s16 arg0, s16 arg1, s32 arg2, s16 arg3, void *arg4_in) 
         if ((s16)var_s1 == -1) goto no_slot;
         {
             var_a0 = D_800936D8;
+            {
+            s32 w;
             var_v0_2 = var_a0 << 0x10;
+            w = var_v0_2;
             if (*(slotFadeEnabled + (var_v0_2 >> 0x10)) != 0) {
                 do {
-                    var_a0 = ((var_v0_2 >> 0x10) + 1) % 24;
+                    var_a0 = ((w >> 0x10) + 1) % 24;
                     if ((s16) var_a0 == (s16) D_800936D8) {
                         goto no_slot;
                     }
-                    var_v0_2 = var_a0 << 0x10;
-                } while (*(slotFadeEnabled + (var_v0_2 >> 0x10)) != 0);
+                    w = var_a0 << 0x10;
+                } while (*(slotFadeEnabled + (w >> 0x10)) != 0);
+                var_v0_2 = w;
+            }
             }
             D_800936D8 = var_a0;
             if (var_s0 >= 0x80) {
                 var_s0 = 0x7F;
             }
-            var_a0_2 = var_s0 * *(s16 *)(D_80093448 + (arg1 * 6));
+            { s32 vol = var_s0; var_a0_2 = vol * *(s16 *)(D_80093448 + (arg1 * 6)); }
             if (var_a0_2 < 0) {
                 var_a0_2 += 0x7F;
             }
