@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 M2C_UNK updatePadInput(M2C_UNK);                     /* extern */
 extern M2C_UNK gRawPadButtons;
 
-s32 getPadPressedBits(void) {
-    s32 i;
-    s32 acc;
-    acc = 0;
+/* Polls the pad input and returns the OR of all eight raw button words. */ s32 getPadPressedBits(void) {
+    s32 slotIndex;
+    s32 pressedBits;
+    pressedBits = 0;
     updatePadInput(0);
-    for (i = 0; i < 8; i++) {
-        acc |= ((s32 *)&gRawPadButtons)[i];
+    for (slotIndex = 0; slotIndex < 8; slotIndex++) {
+        pressedBits |= ((s32 *)&gRawPadButtons)[slotIndex];
     }
-    return acc;
+    return pressedBits;
 }
