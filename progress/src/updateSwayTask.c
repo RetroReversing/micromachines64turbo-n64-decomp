@@ -21,16 +21,16 @@ extern s8 D_8010066B;
 extern M2C_UNK cameraState;
 extern s32 D_80125298;
 
-void func_800D3590(void *arg0) {
-    s32 temp_a0;
-    s32 temp_s0;
-    s32 temp_s2;
+/* Per-frame task callback: advances its phase counter, applies two sine-driven sway values to the sound channel, and toggles the sway flag depending on the speed threshold. */ void updateSwayTask(void *arg0) {
+    s32 nextPhase;
+    s32 swayStep;
+    s32 phase;
 
-    temp_s2 = M2C_FIELD(arg0, s32 *, 0xC);
-    temp_a0 = temp_s2 + 0x20;
-    M2C_FIELD(arg0, s32 *, 0xC) = temp_a0;
-    temp_s0 = (fixedSin12(temp_a0) + 0x1000) / 33;
-    func_80061320(0xFA, temp_s0, (fixedSin12(temp_s2 + 0x820) + 0x1000) / 33);
+    phase = M2C_FIELD(arg0, s32 *, 0xC);
+    nextPhase = phase + 0x20;
+    M2C_FIELD(arg0, s32 *, 0xC) = nextPhase;
+    swayStep = (fixedSin12(nextPhase) + 0x1000) / 33;
+    func_80061320(0xFA, swayStep, (fixedSin12(phase + 0x820) + 0x1000) / 33);
     if (D_80125298 < 0x2EE0) {
         if (D_800B8640 != 0) {
             D_8010066B = 0;
