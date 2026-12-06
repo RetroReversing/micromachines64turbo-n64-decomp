@@ -1,12 +1,3 @@
-/* identical to func_8008DC90 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800748C0 in RAMPAGE2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80023530 in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80282FA8 in SCARS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8007DA20 in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80088EC0 in Starshot (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80078AA0 in Supercross (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8006D840 in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osPfsFindFile in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 s32 __osCheckId(void *);
 s32 __osContRamRead(void *, s32, u16, u8 *);
 typedef struct {
@@ -38,18 +29,18 @@ s32 osPfsFindFile(PfsT *pfs, u16 companyCode, u32 gameCode, u8 *gameName, u8 *ex
     s32 entryIndex;
     int charIndex;
     DirEnt entry;
-    s32 ret = 0;
+    s32 result = 0;
     int nameMismatch;
 
     if (!(pfs->status & 1)) {
         return 5;
     }
-    if ((ret = __osCheckId(pfs)) != 0) {
-        return ret;
+    if ((result = __osCheckId(pfs)) != 0) {
+        return result;
     }
     for (entryIndex = 0; entryIndex < pfs->dir_size; entryIndex++) {
-        if ((ret = __osContRamRead(pfs->queue, pfs->channel, pfs->dir_table + entryIndex, (u8 *) &entry)) != 0) {
-            return ret;
+        if ((result = __osContRamRead(pfs->queue, pfs->channel, pfs->dir_table + entryIndex, (u8 *) &entry)) != 0) {
+            return result;
         }
         if (entry.company_code == companyCode && entry.game_code == gameCode) {
             nameMismatch = 0;
@@ -71,7 +62,7 @@ s32 osPfsFindFile(PfsT *pfs, u16 companyCode, u32 gameCode, u8 *gameName, u8 *ex
             }
             if (!nameMismatch) {
                 *fileNo = entryIndex;
-                return ret;
+                return result;
             }
         }
     }
