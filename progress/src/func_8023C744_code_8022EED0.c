@@ -10,7 +10,7 @@ extern s32 D_800BBBB4;
 extern s32 D_8022E884;
 extern s32 D_8022E888;
 extern s32 D_80247BB0;
-extern f32 D_80247BB4;
+extern f32 objectBobAmount;
 s32 getHudSlotValue(u8);
 void *getHudString(s32);
 void setHudElementPos(void *, s16, s32);
@@ -21,7 +21,7 @@ void func_80224D84_code_80222D60(void *, void *, s32);
 void func_80225034_code_80222D60(void *, s32, s32);
 void func_8023C20C_code_8022EED0(u16);
 void func_8023C398_code_8022EED0(void);
-void func_8023C424_code_8022EED0(void);
+void drawSceneObjectDl(void);
 
 s32 func_8023C744_code_8022EED0(void) {
     s32 temp_s2;
@@ -47,8 +47,8 @@ s32 func_8023C744_code_8022EED0(void) {
             setHudElementPos(&D_800BBB94, temp_s2, 0);
             setHudElementPos(&D_800BBBB4, temp_s2, 0);
         }
-        if ((D_80247BB4 > 0.0f) && (D_800BC125 != 0)) {
-            func_8023C424_code_8022EED0();
+        if ((objectBobAmount > 0.0f) && (D_800BC125 != 0)) {
+            drawSceneObjectDl();
         }
         {
             s32 base = gameState;

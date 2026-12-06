@@ -9,7 +9,7 @@ extern u32 D_800BC0E4;
 extern s32 D_800BC123;
 extern u8 D_800BC125;
 extern s32 D_80247B90;
-extern s32 D_80247BB4;
+extern s32 objectBobAmount;
 inline static s8 *inline_fn(s8 *arg0)
 {
   return arg0 + 0x443;
@@ -76,6 +76,6 @@ do {
   startMenuAnim(slotTable + 0x5D8, 2, 0x1E, 0, 0x140, 0, 1);
   startMenuAnim(slotTable + 0x5D9, 2, 0xF, 0, 0x500, 0, 1);
   playSfx(0xA);
-  D_80247BB4 = 0;
+  objectBobAmount = 0;
   func_8023CA24_code_8022EED0(*((s16 *) (((s8 *) (slotTable + ((*((u8 *) (((s8 *) slotTable) + 0x5D3))) * 2))) + 0x594)));
 }
