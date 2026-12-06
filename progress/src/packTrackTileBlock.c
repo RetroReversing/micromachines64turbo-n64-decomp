@@ -2,7 +2,7 @@ static __inline__ u8 __repair_inline(u8 a) { return a; }
 /* Packs one 32x32 block of track tiles into dest, two tiles per byte; each tile is classified by its neighbour score via func_800DEB14. */
 u8 func_800DEB14(s32, s32, s32);                    /* extern */
 
-void packTrackTileBlock(s32 trackBuffer, s32 dest, s32 cellX, s32 cellY) {
+/* Packs one 32x32 block of track tiles into dest, one byte per tile pair: high nibble from the tile flag, low nibble from the neighbour-scored cell value. */ void packTrackTileBlock(s32 trackBuffer, s32 dest, s32 cellX, s32 cellY) {
     s32 baseX;
     s32 baseY;
     s32 pending;
