@@ -16,42 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800F5A04_code_800F4F08(M2C_UNK);       /* extern */
-extern void *gameState;
-extern s32 D_80108204;
+M2C_UNK setRacePlaceHudEntry();              /* extern */
 extern void *raceHudBase;
 
-void func_800F6344_code_800F4F08(void) {
-    s32 var_v0;
-    u8 temp_v1;
-
-    temp_v1 = M2C_FIELD(gameState, u8 *, 0x70);
-    switch (temp_v1) {
-    case 0:
-        D_80108204 = 0;
-        break;
-
-    case 2:
-        D_80108204 = 1;
-        break;
-
-    case 6:
-        D_80108204 = 2;
-        break;
-
-    case 4:
-        D_80108204 = 3;
-        break;
-
-    case 1:
-        D_80108204 = 4;
-        break;
-
-    case 8:
-        D_80108204 = 5;
-        break;
-
-}
-    M2C_FIELD(raceHudBase, s8 *, 0xFF3) = 0;
-    func_800F5A04_code_800F4F08(0);
+void setRaceHudPage(s8 arg0) {
+    M2C_FIELD(raceHudBase, s8 *, 0x528) = arg0;
+    M2C_FIELD(raceHudBase, s32 *, 0x524) = 0x78;
+    setRacePlaceHudEntry();
+    if ((M2C_FIELD(raceHudBase, u8 *, 0xFF5) == 3) && (M2C_FIELD(raceHudBase, s8 *, 0x974) >= 0)) {
+        M2C_FIELD(raceHudBase, s32 *, 0x524) = -1;
+    }
 }

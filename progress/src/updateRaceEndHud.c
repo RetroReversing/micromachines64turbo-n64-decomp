@@ -22,7 +22,7 @@ extern Blk8 D_800CE270;
 extern M2C_UNK D_800CE454;
 extern f64 D_800CE460;
 extern M2C_UNK D_801081EC[];
-extern s32 D_80108204;
+extern s32 gRaceEndKind;
 extern void *raceHudBase;
 /* Updates the race-end results HUD: timer and place text, menu transitions, and the end-of-race menu choice. */ void updateRaceEndHud(s32 screenX, s16 baseX, s16 baseY) {
     int __repair_literal;
@@ -49,12 +49,12 @@ extern void *raceHudBase;
         sp28[8] = (s32) timeSeconds;
         sp28[9] = 0;
         *(Blk8 *)&sp28[5] = *(Blk8 *)(raceHudBase + 0xBC);
-        if (D_80108204 == 2) {
+        if (gRaceEndKind == 2) {
             sp28[3] = sp28[2] = sp28[1] = 0xC00;
         } else {
             sp28[3] = sp28[2] = sp28[1] = 0x1333;
         }
-        sp28[0] = D_801081EC[D_80108204];
+        sp28[0] = D_801081EC[gRaceEndKind];
         emitRacerDisplayList(sp28, 0, 0);
     } else {
         if (!(isMenuAnimRunning(*(u8 *)(raceHudBase + 0xFCD)) & 0xFF)) {
