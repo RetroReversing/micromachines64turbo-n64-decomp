@@ -54,16 +54,17 @@ typedef struct {
     u8 pCD[0xD3 - 0xCD];
     u8 fD3;
 } Rec;
-#define R ((Rec *)arg0)
+#define R ((Rec *)voice)
 
-/* Clears one synth voice slot (0x130 bytes) and sets its default volume, pan and envelope values, keeping the byte at 0xC9. */ void initSynVoice(s8 *arg0) {
+/* Clears one synth voice slot (0x130 bytes) and sets its default volume, pan and envelope values, keeping the byte at 0xC9. */
+void initSynVoice(s8 *voice) {
     u8 savedFlagC9;
     s8 *cursor;
     u32 i;
 
     R->f4 = 0;
     savedFlagC9 = R->fC9;
-    cursor = arg0;
+    cursor = voice;
     i = 0;
     for (; i < 0x130; i++) {
         *cursor++ = 0;
