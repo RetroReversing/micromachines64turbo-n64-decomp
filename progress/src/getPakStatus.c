@@ -14,21 +14,21 @@ extern s32 osRecvMesg(s32, void *, s32);
  * its data and returns a code: 2 when the status reports both busy bits, 1
  * when the pak id is not 0x100, 4 when the flag bit 4 is set, and otherwise
  * the result of the first request (0 on success). */
-s32 getPakStatus(s32 mq, s32 channel)
+/* Reads the controller pak status on the given channel and returns a code: 2 if both busy bits are set, 1 if the pak id is wrong, 4 if bit 4 is set, else the DMA result. */ s32 getPakStatus(s32 msgQueue, s32 channel)
 {
   int timeout;
   s32 status[2];
-  s32 msg[2];
-  s32 result;
-  void *buf;
+  s32 replyMsg[2];
+  s32 dmaResult;
+  void *pifRamPtr;
   timeout = 250;
   D_8009A3D4 = timeout;
   __osPfsRequestOneChannel(channel);
-  buf = &osPifRam;
-  __osSiRawStartDma(1, buf);
-  osRecvMesg(mq, msg, 1);
-  result = __osSiRawStartDma(0, buf);
-  osRecvMesg(mq, msg, 1);
+  pifRamPtr = &osPifRam;
+  __osSiRawStartDma(1, pifRamPtr);
+  osRecvMesg(msgQueue, replyMsg, 1);
+  dmaResult = __osSiRawStartDma(0, pifRamPtr);
+  osRecvMesg(msgQueue, replyMsg, 1);
   __osPfsGetOneChannelData(channel, status);
   if ((((u8 *) status)[2] & 1) && (((u8 *) status)[2] & 2))
   {
@@ -42,5 +42,5 @@ s32 getPakStatus(s32 mq, s32 channel)
   {
     return 4;
   }
-  return result;
+  return dmaResult;
 }
