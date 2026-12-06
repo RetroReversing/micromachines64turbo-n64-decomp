@@ -48,7 +48,6 @@ s32 __repair_phase_off;
   __repair_phase_s0 = v0;
 
   a0 = (s8) __repair_phase_s0;
-  do { v0 = a1 + 1; } while (0);
   do
   {
     if (a0 < 0)
@@ -58,10 +57,10 @@ s32 __repair_phase_off;
     off = (*pb) * 308;
   }
   while (0);
-  s32 scaled; scaled = (u32)a0 << 4;
   if (a0 < slotEntryCount[off])
   {
-    if (slotEntryPresent[(scaled-a0)+off] == 0)
+    s32 so; so = a0 * 0xF;
+    if (slotEntryPresent[so+off] == 0)
     {
       playSfx(0);
       pb[0xF5] = nine;
@@ -70,7 +69,6 @@ s32 __repair_phase_off;
     }
   }
   __repair_phase_a0 = (s8) __repair_phase_s0;
-  do { v0 = a1 + 1; } while (0);
   if (__repair_phase_a0 < 0)
   {
     goto L6BC;
@@ -81,8 +79,8 @@ s32 __repair_phase_off;
     v0 = __repair_phase_s0 - 2;
     goto L5F0;
   }
-  do { v0 = a1 + 1; } while (0);
   L6BC:
+  v0 = a1 + 1;
   a1 = v0;
   if (((s8) v0) < 2)
   {
