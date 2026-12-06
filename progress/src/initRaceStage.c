@@ -1,8 +1,8 @@
 s32 initRaceObjectSlots();
-s32 func_8006AC50();
+s32 initRaceMarkers();
 s32 initRacerObjectSlots();
 s32 initRaceNodes();
-s32 func_8006B2F0();
+s32 initRaceMarkersCopy();
 s32 initializeTrackObjects();
 s32 spawnRacerNodes();
 s32 initRacerSlots();
@@ -47,7 +47,7 @@ extern char leftRacerNode[];
         initRaceObjectSlots();
         return;
     case 0xC:
-        func_8006AC50();
+        initRaceMarkers();
         return;
     case 0xD:
         initRacerObjectSlots();
@@ -56,7 +56,7 @@ extern char leftRacerNode[];
         initRaceNodes();
         return;
     case 0xF:
-        func_8006B2F0();
+        initRaceMarkersCopy();
         return;
     case 0x10:
         initializeTrackObjects();
