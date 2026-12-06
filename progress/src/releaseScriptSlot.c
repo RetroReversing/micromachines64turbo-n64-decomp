@@ -4,16 +4,16 @@ extern s32 activeScriptCount;
 extern char scriptSlotActive[];
 extern s32 settleCount;
 
-void releaseScriptSlot(s32 arg0) {
-    s32 temp_v0;
-    s32 temp_v1;
+/* Clears a script slot's active flag and decrements activeScriptCount; when the last script is released, resets sequenceState and settleCount. */ void releaseScriptSlot(s32 slot) {
+    s32 remaining;
+    s32 slotOffset;
 
-    temp_v1 = arg0 * 0x18;
-    if (*(scriptSlotActive + temp_v1) != 0) {
-        *(scriptSlotActive + temp_v1) = 0;
-        temp_v0 = activeScriptCount - 1;
-        activeScriptCount = temp_v0;
-        if (temp_v0 == 0) {
+    slotOffset = slot * 0x18;
+    if (*(scriptSlotActive + slotOffset) != 0) {
+        *(scriptSlotActive + slotOffset) = 0;
+        remaining = activeScriptCount - 1;
+        activeScriptCount = remaining;
+        if (remaining == 0) {
             sequenceState = 0;
             settleCount = 0;
         }
