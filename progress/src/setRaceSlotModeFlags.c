@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern void *gameState;
 
-void setRaceSlotModeFlags(void) {
+/* Clears the slot flag at gameState+0x2951 and sets the slot mode at +0x2952 to 9 when gameState+0x6D is set, else 3. */ void setRaceSlotModeFlags(void) {
     s8 var_v1;
 
     M2C_FIELD(gameState, s8 *, 0x2951) = 0;
