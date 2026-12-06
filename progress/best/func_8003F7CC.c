@@ -21,7 +21,7 @@ s32 projectPointToScreen(u16 *, void *);                   /* extern */
 s32 setScreenCenter(s32, s32);                    /* extern */
 s32 setProjFocalScale(s32);                     /* extern */
 s32 checkRaceFinish();                            /* extern */
-s32 func_800D041C();                            /* extern */
+s32 noopRaceModeTwoHandler();                            /* extern */
 s32 copyStateWithDeltas(void *, u16 *);                       /* extern */
 extern f64 D_800267C8;
 extern f64 D_800267D0;
@@ -267,7 +267,7 @@ block_54:
                     checkRaceFinish();
                 }
                 if (raceMode == 2) {
-                    func_800D041C();
+                    noopRaceModeTwoHandler();
                 }
             }
             goto block_67;
