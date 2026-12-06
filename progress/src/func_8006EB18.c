@@ -18,7 +18,7 @@ M2C_UNK func_80070380();                            /* extern */
 M2C_UNK func_80070590();                            /* extern */
 M2C_UNK func_80070A30();                            /* extern */
 M2C_UNK func_80070DCC();                            /* extern */
-M2C_UNK func_800712B4();                            /* extern */
+M2C_UNK updateRacerTimerEffect();                            /* extern */
 M2C_UNK func_8007166C();                            /* extern */
 M2C_UNK func_80071924();                            /* extern */
 M2C_UNK func_80071B1C();                            /* extern */
@@ -47,7 +47,7 @@ void func_8006EB18(void *arg0) {
         func_8007166C();
         return;
     case 9:
-        func_800712B4();
+        updateRacerTimerEffect();
         return;
     case 12:
         func_80071924();
