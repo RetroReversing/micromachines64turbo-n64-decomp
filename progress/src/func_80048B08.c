@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80049710(s32);                         /* extern */
+M2C_UNK scaleByLogTable(s32);                         /* extern */
 
 void func_80048B08(s32 arg0, s32 arg1) {
     s32 var_a0;
@@ -21,5 +21,5 @@ void func_80048B08(s32 arg0, s32 arg1) {
     if (var_a0 < 0) {
         var_a0 += 0xFF;
     }
-    func_80049710((var_a0 >> 8) + ((s32) (arg1 * arg1) / 256));
+    scaleByLogTable((var_a0 >> 8) + ((s32) (arg1 * arg1) / 256));
 }
