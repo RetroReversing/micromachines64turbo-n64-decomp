@@ -10,7 +10,7 @@ s32 drawRaceTimeHud();
 s32 drawTextureVariant();
 s32 func_800638D4();
 s32 func_80063F94();
-u32 func_80064560();
+u32 getRacerSlotPackedValue();
 s32 func_80064668();
 s32 appendTextureStripCommands();
 extern char D_205C828[];
@@ -207,7 +207,7 @@ void func_80065018(void)
       var_t0_3 = 0x100;
       if (D_8009328E == 0)
       {
-        var_t0_3 = func_80064560(0);
+        var_t0_3 = getRacerSlotPackedValue(0);
         var_t1 = D_802083F3;
       }
       else
@@ -218,7 +218,7 @@ void func_80065018(void)
       var_t0_2 = 0x100;
       if (D_8009328E == 0)
       {
-        var_t0_2 = func_80064560(1);
+        var_t0_2 = getRacerSlotPackedValue(1);
         var_t1_2 = D_80208663;
       }
       else
@@ -258,7 +258,7 @@ void func_80065018(void)
         if (D_8009328E == 0)
         {
           temp_s0 = var_s1_2 & 0xFF;
-          var_t0_3 = func_80064560(temp_s0);
+          var_t0_3 = getRacerSlotPackedValue(temp_s0);
           var_t1_3 = *(&D_802083F3 + (temp_s0 * 0x270));
         }
         else
@@ -315,7 +315,7 @@ void func_80065018(void)
         var_v0_2 = var_a0_3 - 1;
       } while (temp_v1_18);
       func_80064668(*((u8 *) D_80093277), D_800BD319);
-      var_t0_3 = func_80064560(0);
+      var_t0_3 = getRacerSlotPackedValue(0);
       func_800638D4(D_802083F3, var_t0_3 & 0xFF, *((u8 *) D_80093277), (var_t0_3 >> 8) & 0xFF);
     }
 
