@@ -16,7 +16,7 @@ s32 buildRotationMatrix();
 extern s32 freeSlotListHead;
 extern s32 activeSlotHead;
 extern char transformSlots[];
-extern char D_802028E0[];
+extern char gSlotPool[];
 
 /* Takes a slot from the free list, fills in its position, rotation and object id, and returns its index (-1 if none are free). */ s32 spawnSceneObject(s32 objectId, void *pos, void *rot, s16 scale, u16 flags, u8 layer) {
     s32 slotOffset;
@@ -28,8 +28,8 @@ extern char D_802028E0[];
         return -1;
     }
     slotOffset = slotIndex * 0x54;
-    freeSlotListHead = *(s32 *)(D_802028E0 + slotOffset);
-    *(s32 *)(D_802028E0 + slotOffset) = activeSlotHead;
+    freeSlotListHead = *(s32 *)(gSlotPool + slotOffset);
+    *(s32 *)(gSlotPool + slotOffset) = activeSlotHead;
     activeSlotHead = slotIndex;
     slot = slotOffset + transformSlots;
     M2C_FIELD(slot, s32 *, 0x4C) = -1;

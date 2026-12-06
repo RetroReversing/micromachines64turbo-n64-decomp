@@ -23,7 +23,7 @@ extern s16 D_800B8538;
 extern s16 D_800B8542;
 extern s16 D_800B8544;
 
-void func_8004F9A0(void *arg0) {
+/* Unpacks a racer boundary record into the boundary globals: scaled X/Z extents, a flags byte, and a line slope. */ void loadRacerBoundaryRecord(void *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
     s32 temp_v0_4;
@@ -31,13 +31,13 @@ void func_8004F9A0(void *arg0) {
     s32 temp_v0_6;
     s32 temp_v0_7;
     s32 temp_v0_3;
-    s32 *temp;
-    int temp2;
+    s32 *boundaryXPtr;
+    int scaledX;
 
-    temp = (s32 *)((s8 *)&racerBoundaryX + 0);
-    temp2 = ((*(u8 *)((s8 *)arg0 + 0)) << 7) + D_800B852A;
-    temp_v0 = temp2;
-    (*temp) = temp_v0;
+    boundaryXPtr = (s32 *)((s8 *)&racerBoundaryX + 0);
+    scaledX = ((*(u8 *)((s8 *)arg0 + 0)) << 7) + D_800B852A;
+    temp_v0 = scaledX;
+    (*boundaryXPtr) = temp_v0;
     D_800B8542 = (s16) temp_v0;
     temp_v0_2 = ((*(u8 *)((s8 *)arg0 + 2)) << 7) + D_800B852A;
     (*(s32 *)((s8 *)&racerBoundaryX + 8)) = temp_v0_2;
@@ -52,13 +52,13 @@ void func_8004F9A0(void *arg0) {
         { (*(s32 *)((s8 *)&racerBoundaryX + 0xC)) = temp_v0_5; }
         { { { D_800B8544 = (s16) temp_v0_5; } } }
     } else {
-        s32 *temp_a1;
-        temp_a1 = (s32 *)((s8 *)&racerBoundaryZ + 0);
+        s32 *boundaryZPtr;
+        boundaryZPtr = (s32 *)((s8 *)&racerBoundaryZ + 0);
         temp_v0_6 = ((*(u8 *)((s8 *)arg0 + 1)) << 7) + D_800B852C;
-        (*temp_a1) = temp_v0_6;
+        (*boundaryZPtr) = temp_v0_6;
         D_800B8544 = (s16) temp_v0_6;
         temp_v0_7 = ((*(u8 *)((s8 *)arg0 + 3)) << 7) + D_800B852C;
-        (*(s32 *)((s8 *)temp_a1 + 8)) = temp_v0_7;
+        (*(s32 *)((s8 *)boundaryZPtr + 8)) = temp_v0_7;
         D_800B8538 = (s16) temp_v0_7;
     }
     racerLineSlopeB = (*(u16 *)((s8 *)arg0 + 6));

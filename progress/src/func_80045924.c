@@ -6,7 +6,7 @@ extern char transformSlots[];
 extern char D_802028D0[];
 extern char D_802028D2[];
 extern char D_802028DC[];
-extern char D_802028E0[];
+extern char gSlotPool[];
 
 void func_80045924(void) {
     s32 i;
@@ -26,7 +26,7 @@ void func_80045924(void) {
                 }
             }
             nextOffset = (((i * 4) + i) * 4 + i) * 4;
-            i = *(s32 *)(D_802028E0 + nextOffset);
+            i = *(s32 *)(gSlotPool + nextOffset);
         } while (i >= 0);
     }
     func_80044C74();

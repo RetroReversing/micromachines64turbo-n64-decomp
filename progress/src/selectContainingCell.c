@@ -1,6 +1,6 @@
 s32 func_8004F6D4(void);
 void updateBestCellTarget(void);
-s32 func_8004F9A0(void *);
+s32 loadRacerBoundaryRecord(void *);
 extern void *selectedCellEntry;
 extern s32 cellIndex;
 extern s32 D_800B84B0;
@@ -33,7 +33,7 @@ extern s16 D_800B8540;
             if ((minX >= (s32) *(u8 *)((s8 *)cellEntry + 0)) && ((s32) *(u8 *)((s8 *)cellEntry + 2) >= maxX) && (minZ >= (s32) *(u8 *)((s8 *)cellEntry + 1)) && ((s32) *(u8 *)((s8 *)cellEntry + 3) >= maxZ)) {
                 selectedCellEntry = cellEntry;
                 if (cellEntry != (void *) D_800B84B0) {
-                    func_8004F9A0(cellEntry);
+                    loadRacerBoundaryRecord(cellEntry);
                     if ((func_8004F6D4() & 0xFF) && (D_800B84E4 != 0)) {
                         updateBestCellTarget();
                     }
