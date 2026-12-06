@@ -4,7 +4,7 @@ s32 func_800E4950(s32, s32);
 s32 stepCameraSway(s32 *);
 s32 loadCameraOffsetVector(f32 *);
 void *getFlyCameraTarget(void);
-s32 func_80236DE4_code_8022EED0();
+s32 allAiPathsIdle();
 extern s8 sequenceTweenBusy;
 extern s8 cameraLeashEnabled;
 extern s8 D_8010066A;
@@ -166,7 +166,7 @@ inline static s8 *inline_fn()
         {
           if ((*((u16 *) (((s8 *) (&D_80243F7A)) + temp_v1_2))) == 0)
           {
-            var_v0 = func_80236DE4_code_8022EED0();
+            var_v0 = allAiPathsIdle();
             var_v0 = (var_v0 & 0xFF) != 0;
           }
           else

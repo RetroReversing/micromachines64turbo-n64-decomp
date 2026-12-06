@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK loadSegmentGroup(s32, s16, M2C_UNK);           /* extern */
 extern s16 D_800936DA;
-extern s32 D_800939F8;
-extern s32 D_800939FC;
-extern s32 D_80093A00;
+extern s32 activeSegmentGroup;
+extern s32 pendingSegmentGroup;
+extern s32 segmentLoadDelay;
 
-void func_80031594(void) {
-    if (D_800939FC != D_800939F8) {
-        D_800939F8 = D_800939FC;
-        if (D_800939FC != 0) {
-            loadSegmentGroup(D_800939FC, D_800936DA, 1);
-            D_80093A00 = 0;
+/* When the pending segment group changes, makes it the active group and loads it, then clears the flag at segmentLoadDelay. */ void updateSegmentGroup(void) {
+    if (pendingSegmentGroup != activeSegmentGroup) {
+        activeSegmentGroup = pendingSegmentGroup;
+        if (pendingSegmentGroup != 0) {
+            loadSegmentGroup(pendingSegmentGroup, D_800936DA, 1);
+            segmentLoadDelay = 0;
         }
     }
 }

@@ -1,6 +1,6 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 func_8003155C();
-s32 func_80031594();
+s32 updateSegmentGroup();
 s32 func_80031D70();
 s32 setMasterVolumes();
 extern s16 D_800936D8;
@@ -26,5 +26,5 @@ extern s32 slotFadeFrame;
     slotFadeReverse = 0;
     setMasterVolumes(1, 0x7FFF);
     func_8003155C(0);
-    func_80031594();
+    updateSegmentGroup();
 }

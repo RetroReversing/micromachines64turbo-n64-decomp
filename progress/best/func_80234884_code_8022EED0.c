@@ -34,9 +34,9 @@ s32 func_802341DC_code_8022EED0();
 void *lookupTrackCell(f32, f32, u8 *, u8 *, u8 *, u8 *);
 s32 initAiRacerPaths();
 void *getFlyCameraTarget();
-s32 func_80236DE4_code_8022EED0();
+s32 allAiPathsIdle();
 s32 updateAiRacers();
-s32 func_80237C54_code_8022EED0();
+s32 setAiRacerSlot();
 extern s32 raceObjectCount;
 extern void *gameState;
 extern s32 selectMode;
@@ -161,7 +161,7 @@ void func_80234884_code_8022EED0(s32 arg0)
         var_v0 = 0 << 0x10;
         do
         {
-          func_80237C54_code_8022EED0(var_s2, D_80248150[var_s2]);
+          setAiRacerSlot(var_s2, D_80248150[var_s2]);
           ++var_s2;
         }
         while (var_s2 < 8);
@@ -189,7 +189,7 @@ void func_80234884_code_8022EED0(s32 arg0)
 
       case 1:
         temp_s0 = getFlyCameraTarget();
-        if (func_80236DE4_code_8022EED0() & 0xFF)
+        if (allAiPathsIdle() & 0xFF)
       {
         D_80248120 = lookupTrackCell(*((f32 *) (((char *) temp_s0) + 4)), *((f32 *) (((char *) temp_s0) + 0xC)), &sp18, &D_80248124, &D_80248125, &D_80248126);
         switch (sp18)
@@ -355,7 +355,7 @@ void func_80234884_code_8022EED0(s32 arg0)
         {
           *((u8 *) (((char *) gameState) + 0x6E)) = (u8) D_8024814C;
           do {
-            func_80237C54_code_8022EED0(var_s2_3, D_80248150[var_s2_3]);
+            setAiRacerSlot(var_s2_3, D_80248150[var_s2_3]);
             ++var_s2_3;
           } while (var_s2_3 < 8);
           (*(s32 *)&D_80100AC4) = 6;
@@ -372,7 +372,7 @@ void func_80234884_code_8022EED0(s32 arg0)
           {
             assignRacerSlots();
             do {
-              func_80237C54_code_8022EED0(var_s2_4, ((u8 *)gameState)[0x298B + var_s2_4 * 16]);
+              setAiRacerSlot(var_s2_4, ((u8 *)gameState)[0x298B + var_s2_4 * 16]);
               ((u8 *)gameState)[0xA0 + var_s2_4] = ((u8 *)gameState)[0x298B + var_s2_4 * 16];
               ++var_s2_4;
             } while (var_s2_4 < 8);

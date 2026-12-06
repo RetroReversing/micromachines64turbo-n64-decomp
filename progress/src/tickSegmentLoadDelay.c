@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK loadSegmentGroup(s32, s16, M2C_UNK);           /* extern */
 extern s16 D_800936DA;
-extern s32 D_800939F8;
-extern s32 D_80093A00;
+extern s32 activeSegmentGroup;
+extern s32 segmentLoadDelay;
 
-void func_80031624(void) {
+void tickSegmentLoadDelay(void) {
     s32 temp_v0;
 
-    if (D_80093A00 > 0) {
-        temp_v0 = D_80093A00 - 1;
-        D_80093A00 = temp_v0;
-        if ((temp_v0 == 0) && (D_800939F8 != 0)) {
-            loadSegmentGroup(D_800939F8, D_800936DA, 1);
+    if (segmentLoadDelay > 0) {
+        temp_v0 = segmentLoadDelay - 1;
+        segmentLoadDelay = temp_v0;
+        if ((temp_v0 == 0) && (activeSegmentGroup != 0)) {
+            loadSegmentGroup(activeSegmentGroup, D_800936DA, 1);
         }
     }
 }

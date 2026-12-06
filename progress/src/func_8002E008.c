@@ -44,7 +44,7 @@ s32 initSegmentTable();
 s32 respawnEmptyGroupSlot();
 s32 rampValueTowardTarget();
 s32 func_8003155C();
-s32 func_80031594();
+s32 updateSegmentGroup();
 s32 func_8003174C();
 s32 loadSoundBank();
 s32 func_8003187C();
@@ -185,7 +185,7 @@ for (;;)
         resetSlotFadeState();
         initSegmentTable();
         func_8003155C(segmentTable);
-        func_80031594();
+        updateSegmentGroup();
         resetPadState();
         break;
     case 15:                                        /* switch 1 */

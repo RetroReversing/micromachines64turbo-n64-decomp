@@ -1,5 +1,5 @@
 extern unsigned char raceScreenDone;
-s32 func_80031624();
+s32 tickSegmentLoadDelay();
 s32 func_8004DD60();
 s32 isMenuAnimRunning();
 s32 updatePadInput();
@@ -76,7 +76,7 @@ block_5:
             }
             break;
         }
-        func_80031624();
+        tickSegmentLoadDelay();
         D_801260F1 = func_8022B190(*((u8 *)raceHudBase + 0xFC4));
         updateRaceCallouts();
     }

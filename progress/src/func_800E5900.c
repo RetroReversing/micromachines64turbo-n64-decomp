@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_800312FC(M2C_UNK);                     /* extern */
 M2C_UNK func_8003155C(s32);                         /* extern */
-M2C_UNK func_80031594();                            /* extern */
+M2C_UNK updateSegmentGroup();                            /* extern */
 extern s32 D_800939AC;
 
 void func_800E5900(void) {
     func_8003155C(0);
-    func_80031594();
+    updateSegmentGroup();
     func_8003155C(D_800939AC);
-    func_80031594();
+    updateSegmentGroup();
     func_800312FC(0);
 }

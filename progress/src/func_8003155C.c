@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_800313BC();                            /* extern */
-extern s32 D_800939F8;
-extern s32 D_800939FC;
+extern s32 activeSegmentGroup;
+extern s32 pendingSegmentGroup;
 
 void func_8003155C(s32 arg0) {
-    D_800939FC = arg0;
-    if (arg0 != D_800939F8) {
+    pendingSegmentGroup = arg0;
+    if (arg0 != activeSegmentGroup) {
         func_800313BC();
     }
 }
