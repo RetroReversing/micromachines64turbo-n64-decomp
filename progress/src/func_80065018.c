@@ -45,8 +45,8 @@ extern s16 D_800BD35E;
 extern s16 D_800BD360;
 extern s16 D_800BD362;
 extern s16 D_800BD366;
-extern char D_800BD368[];
-extern char D_800BD370[];
+extern char sfxFrameTimers[];
+extern char sfxRepeatsLeft[];
 extern char D_800BD378[];
 extern char racerRankOrder[];
 extern u8 D_800BD39D;
@@ -238,9 +238,9 @@ void func_80065018(void)
       loop_0:
       {
         var_s3 = 0;
-        if ((*(D_800BD370 + (var_s1_2 & 0xFF))) != 0)
+        if ((*(sfxRepeatsLeft + (var_s1_2 & 0xFF))) != 0)
         {
-          if (((u8) (*(D_800BD368 + (var_s1_2 & 0xFF)))) < 5U)
+          if (((u8) (*(sfxFrameTimers + (var_s1_2 & 0xFF)))) < 5U)
           {
             var_s2 = *(D_800BD378 + (var_s1_2 & 0xFF));
           }

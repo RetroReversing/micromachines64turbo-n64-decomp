@@ -16,8 +16,8 @@ extern u8 D_8009328E;
 extern s32 gRacerCount;
 extern s16 D_800BD342;
 extern char D_800BD348[];
-extern char D_800BD368[];
-extern char D_800BD370[];
+extern char sfxFrameTimers[];
+extern char sfxRepeatsLeft[];
 extern char D_800BD378[];
 extern s16 gGridSpacing;
 extern char startGridPositions[];
@@ -64,8 +64,8 @@ s16 updateStartGridPosition(u32 rawSlot, s32 offset) {
   else
   {
     *(D_800BD378 + (slot & 0xFF)) = *(D_800BD3A1 + ((slot & 0xFF) * 2));
-    *(D_800BD368 + (slot & 0xFF)) = 0xA;
-    *(D_800BD370 + (slot & 0xFF)) = 6;
+    *(sfxFrameTimers + (slot & 0xFF)) = 0xA;
+    *(sfxRepeatsLeft + (slot & 0xFF)) = 6;
     if ((s16)offset == ((s32) gRacerCount / 2))
     {
       laneLimit = gGridSpacing;

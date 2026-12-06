@@ -440,9 +440,9 @@ void func_80067540(void *arg0) {
         gfxCursor = temp_v0_9 + 8;
         M2C_FIELD(temp_v0_9, s32 *, 0) = 0xE7000000;
         M2C_FIELD(temp_v0_9, s32 *, 4) = 0;
+        var_s1_4 = trackObjectList;
         temp_fs1_2 = D_800271B4;
         temp_fs0_3 = D_800271B8;
-        var_s1_4 = trackObjectList;
         if (var_s1_4 != NULL) {
             do {
                 if (M2C_FIELD(var_s1_4, u8 *, 0x18) == 1) {

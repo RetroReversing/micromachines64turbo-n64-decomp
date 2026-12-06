@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK setTextDrawParams(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
-M2C_UNK func_80066838(s32, M2C_UNK);                /* extern */
+M2C_UNK drawCenteredText(s32, M2C_UNK);                /* extern */
 M2C_UNK freeObjectNode(void *);                      /* extern */
 s32 getHudString(M2C_UNK);                         /* extern */
 
@@ -26,8 +26,8 @@ s32 getHudString(M2C_UNK);                         /* extern */
     __repair_narrow_temp_v0 = (s16) timer;
     if ((u32) ((__repair_narrow_temp_v0 & 0xF) - 7) < 9U) {
         setTextDrawParams(2, 1, 0, 0, 0, 0, 0);
-        func_80066838(getHudString(0x6F), 0x40);
-        func_80066838(getHudString(0x70), 0x50);
+        drawCenteredText(getHudString(0x6F), 0x40);
+        drawCenteredText(getHudString(0x70), 0x50);
     }
     if (__repair_narrow_temp_v0 <= 0) {
         freeObjectNode(countdown);

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s8 getGlyphWidth(u8, M2C_UNK);                      /* extern */
 
-s16 func_800667B8(u8 *arg0) {
+s16 getCenteredTextX(u8 *arg0) {
     s32 var_s1;
     s32 temp_v0;
     s32 var_v0;

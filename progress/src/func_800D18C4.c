@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK setTextDrawParams(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
-M2C_UNK func_80066838(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK drawCenteredText(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK freeObjectNode(void *);                      /* extern */
 extern M2C_UNK D_800CD364;
 
@@ -26,7 +26,7 @@ void func_800D18C4(void *arg0) {
     __repair_narrow_temp_v0 = (s16) temp_v0;
     if ((u32) ((__repair_narrow_temp_v0 & 0xF) - 7) < 9U) {
         setTextDrawParams(2, 1, 0, 0, 0, 0, 0);
-        func_80066838(&D_800CD364, 0xA0);
+        drawCenteredText(&D_800CD364, 0xA0);
     }
     if (__repair_narrow_temp_v0 <= 0) {
         do { freeObjectNode(arg0); } while (0);

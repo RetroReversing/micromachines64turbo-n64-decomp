@@ -3,7 +3,7 @@ void func_800307D8(void);
 void func_8003084C(void);
 void setTextDrawParams(s8, s8, s8, s8, u8, u8, u8);
 s32 addFormattedTextEntry(void *, s16, s16, s32, s32, s32, s32, s32, s32, s32);
-s32 func_80066838(s32, s16);
+s32 drawCenteredText(s32, s16);
 void accumulateElapsedTime(void);
 s32 getPadHeldButtons(void);
 s32 getPadPressedBits(void);
@@ -83,9 +83,9 @@ void func_8002EAB0(void) {
         }
         setTextDrawParams(2, 1, 0, 0, 0, 0, 0);
         if (D_8009328B != 0) {
-            func_80066838(&D_80025D8C, (s16)(D_800AD18A[0] + 0x10));
+            drawCenteredText(&D_80025D8C, (s16)(D_800AD18A[0] + 0x10));
         } else {
-            func_80066838(getHudString(0x5E), (s16)(D_800AD18A[0] + 4));
+            drawCenteredText(getHudString(0x5E), (s16)(D_800AD18A[0] + 4));
             switch (D_80107EA8) {
             case 0:
                 var_a0 = getHudString(0x5F);

@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK setTextDrawParams(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
 M2C_UNK addFormattedTextEntry(M2C_UNK *, s16, s16, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
-s16 func_800667B8();                                /* extern */
+s16 getCenteredTextX();                                /* extern */
 extern M2C_UNK fmtPercentS;
 
-void func_80066838(s32 arg0, s16 arg1) {
+void drawCenteredText(s32 arg0, s16 arg1) {
     s16 temp_s0;
 
-    temp_s0 = func_800667B8();
+    temp_s0 = getCenteredTextX();
     setTextDrawParams(2, 1, 0, 0, 0, 0, 0);
     addFormattedTextEntry(&fmtPercentS, temp_s0, arg1, 0, 0, 0, 0, 0, 0, arg0);
 }
