@@ -8309,14 +8309,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  },
  {
-  "function": "recordSlotHit",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Draft fails to compile (cc1n64 exit 33) and is not usable as-is. Uses raw char[] externs for the D_801006xx table with (arg1 * 0x10) strides, plus do{}while(0) and manual byte-by-byte field writes. Next step: declare D_80100680 as a 16-byte-stride u8 table (e.g. u8 D_80100680[][0x10] or a struct per row) so the (arg1*0x10) index is one expression, then compile once to see the first mismatch.",
-  "by": "claude-haiku-5",
-  "created_at": 1795916549.336489,
-  "score_before": 460,
-  "score_after": 460
- },
- {
   "function": "unsignedDivMod64",
   "text": "Not matched. Target is a 64-bit unsigned divide/shift helper (1596 bytes, 399 insns): normalises divisor via D_800275A0 leading-zero table (lbu at %lo), uses divu with a 16-bit-digit correction loop (two-step quotient digits, mflo/mfhi), and a dmult-style MULTU_HI tail; writes 64-bit result to arg4 when non-NULL (sw at offsets 0 and 4). The saved m2c draft (score 15263) has the right overall shape but is far from exact. A quick stub rewrite scored 39765 (only 2 insns), so it was discarded; saved best 15263 remains. Next step: rewrite the arg2==0 path first (u32 divide by arg3 with the same two-digit correction) and match it alone, then the arg2!=0 path; declare D_800275A0 as u8[] and replace MULTU_HI with ((u64)a*b)>>32.",
   "by": "claude-haiku-1",
@@ -19530,15 +19522,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21fbce29a5bd234dfcacb4930296c54589a8e9e6d8f963766c0a12925a150ed6"
  },
  {
-  "function": "recordSlotHit",
-  "text": "Compiled the draft once: 915 (saved best 460, so restore it with get_candidate(base=\"saved_best\") first). The draft's structure is off: the target computes the record address once into $a2 (`move $a2,$a0`) and reuses it, with the table index `sll $v0,$a1,1; addu; sll 2` (i.e. arg1*0x14 for one table and arg1*0x10 for the D_801006xx stride) and the first branch is the 0x39B==0 path. The candidate uses arg0 + arg1*0xC with pointer arithmetic that the compiler folds differently, and the `temp_a2` / `temp_a0_2` split costs registers. Next step: write the init branch as a single pointer `u8 *rec = (u8 *)arg0 + arg1*0xC;` and index the table with an explicit `arg1 * 0x10` computed once in a local, then re-check the first row (the move into $a2).",
-  "by": "claude-haiku-7",
-  "created_at": 1795945974.654227,
-  "score_before": 460,
-  "score_after": 460,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d738681ba6b61556b880858c32c532322c7eda30fd72e798fbeb5c772d8e7160"
- },
- {
   "function": "buildGridSurfaceDisplayList",
   "text": "No match this session. Best candidate: revision 4466d3cced2ba6fe78a3 (score 6145, compiles, C89). Tried since then: dropping the `pp` local to use D_800AD1E4 directly in the macro (revision 543fe5e646be2912ad94) scored 26206, worse; do not repeat. Remaining differences in 4466d3: frame layout (target saves $ra/$fp/$s3 at 0x34/0x30 and has extra save slots; mine saves less), `move $fp,$a0` / `move $s3,$a1` register choice, loop counter order (target's $t2 is the outer counter, mine $t0), and D_802440C8 base in $s4 vs $t8. Next step: keep 4466d3 as the base, make the outer loop variable the one used with `andi $v1,$t2,0xffff` (i) and make arg0/arg1 live in fp/s3 across the first call by using them after the loops, then check the frame size before touching registers.",
   "by": "claude-haiku-8",
@@ -21372,15 +21355,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a626ecb704fca8cd7de7e8dcb323e7f1d503b8fe57faaab64b436317b19c7f5d"
  },
  {
-  "function": "recordSlotHit",
-  "text": "Best 460 (98.9%), 16 differing rows, saved best revision 986cce0a987f283433f6. Two compiles this claim, no improvement. Temp_a0 as s32 had no effect. Remaining diffs: base pointer register ($a2 in target, $a3 in ours) and an lbu order swap for D_80100685 vs D_8010068D (rows 292/295). Next step: reorder those two loads in the second block, then retry the base register.",
-  "by": "claude-haiku-4",
-  "created_at": 1795949352.966593,
-  "score_before": 460,
-  "score_after": 460,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d738681ba6b61556b880858c32c532322c7eda30fd72e798fbeb5c772d8e7160"
- },
- {
   "function": "func_800DF074",
   "text": "Two more compiles this session, no improvement (best still 2921). (1) Inlining the f64 `temp` local gave the same 2921 score and same diff; frame is still 0x58 vs target 0x48. (2) Target locals appear to total ~24 bytes (0x10..0x28), ours ~40 bytes; sp[12]/sp10[3] alone do not explain the extra stack. Target loads D_800CD8D8 with ldc1, ours uses lwc1 pairs, so the global's type/use needs a second look. Next step: vary the size of `u8 sp[]` (8 vs 16) and compare the frame size before touching the loop body.\nremoved f64 temp local (inline D_8011AE70.unk4 expr)\nno score change, still 2921; frame 0x58 vs target 0x48",
   "by": "claude-haiku-3",
@@ -22826,15 +22800,6 @@
   "score_before": 13975,
   "score_after": 13975,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9bb924261f557d7f5fe24c93bdc38df6762f7da0353086d0a15a063c57bb70d8"
- },
- {
-  "function": "recordSlotHit",
-  "text": "Improved historical best 460 -> 120 (99.7%). Two fixes: (1) compute each subtrahend byte (D_80100685/86/87) into a named s32 local before subtracting D_8010068D/8E/8F, which reverses the two lbu's into target order (460 -> 340); (2) replace m2c's pointer-increment do/while zeroing loop with a plain for-index loop (340 -> 120), which also moved the saved arg0 base from $a3 to $a2. Tried and rejected: explicit arg0_copy (no output change), declaration reorder/removal (no change), off16 local (180, worse), shifting form arg1<<4 (no change), using temp_a0 in the loop (2005, much worse), reversing ALL base additions (135: fixed the 4 loop addu operand-order rows but broke rows 4/62/72), and reversing only the loop addition (no change, GCC CSE uses the first occurrence's operand order). Compiler checks: KMC -O1/-g 6480, -O1 3850, SN64 -O2 4540, as0004-compatible baseline 460; SN64 -O1 profile is correct. Remaining 5 rows: one extra `sll $v1,$a1,4` after the second first-half store, and 4 addu operand-order rows in the zeroing loop (`addu $a0,$v0,$a2` vs target `addu $a0,$a2,$v0`, plus the three dependent pointer adds). Best revision 2711a504fd55d6e43c57 (same output as b92a473a50b6e588d07a).\noff16 named local (worse), arg1<<4 (no change), reversing all or only loop base additions (worse/no change), declaration edits (no change)\nScore 120 persists; extra sll plus four addu operand-order rows",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795960856.9233558,
-  "score_before": 460,
-  "score_after": 120,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d738681ba6b61556b880858c32c532322c7eda30fd72e798fbeb5c772d8e7160"
  },
  {
   "function": "updateRaceObjectMarker",
@@ -58104,5 +58069,40 @@
   "created_at": 1796552431.553385,
   "score_before": 200,
   "score_after": 200
+ },
+ {
+  "function": "recordSlotHit",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Draft fails to compile (cc1n64 exit 33) and is not usable as-is. Uses raw char[] externs for the D_801006xx table with (arg1 * 0x10) strides, plus do{}while(0) and manual byte-by-byte field writes. Next step: declare D_80100680 as a 16-byte-stride u8 table (e.g. u8 D_80100680[][0x10] or a struct per row) so the (arg1*0x10) index is one expression, then compile once to see the first mismatch.",
+  "by": "claude-haiku-5",
+  "created_at": 1795916549.336489,
+  "score_before": 460,
+  "score_after": 460
+ },
+ {
+  "function": "recordSlotHit",
+  "text": "Compiled the draft once: 915 (saved best 460, so restore it with get_candidate(base=\"saved_best\") first). The draft's structure is off: the target computes the record address once into $a2 (`move $a2,$a0`) and reuses it, with the table index `sll $v0,$a1,1; addu; sll 2` (i.e. arg1*0x14 for one table and arg1*0x10 for the D_801006xx stride) and the first branch is the 0x39B==0 path. The candidate uses arg0 + arg1*0xC with pointer arithmetic that the compiler folds differently, and the `temp_a2` / `temp_a0_2` split costs registers. Next step: write the init branch as a single pointer `u8 *rec = (u8 *)arg0 + arg1*0xC;` and index the table with an explicit `arg1 * 0x10` computed once in a local, then re-check the first row (the move into $a2).",
+  "by": "claude-haiku-7",
+  "created_at": 1795945974.654227,
+  "score_before": 460,
+  "score_after": 460,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d738681ba6b61556b880858c32c532322c7eda30fd72e798fbeb5c772d8e7160"
+ },
+ {
+  "function": "recordSlotHit",
+  "text": "Best 460 (98.9%), 16 differing rows, saved best revision 986cce0a987f283433f6. Two compiles this claim, no improvement. Temp_a0 as s32 had no effect. Remaining diffs: base pointer register ($a2 in target, $a3 in ours) and an lbu order swap for D_80100685 vs D_8010068D (rows 292/295). Next step: reorder those two loads in the second block, then retry the base register.",
+  "by": "claude-haiku-4",
+  "created_at": 1795949352.966593,
+  "score_before": 460,
+  "score_after": 460,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d738681ba6b61556b880858c32c532322c7eda30fd72e798fbeb5c772d8e7160"
+ },
+ {
+  "function": "recordSlotHit",
+  "text": "Improved historical best 460 -> 120 (99.7%). Two fixes: (1) compute each subtrahend byte (D_80100685/86/87) into a named s32 local before subtracting D_8010068D/8E/8F, which reverses the two lbu's into target order (460 -> 340); (2) replace m2c's pointer-increment do/while zeroing loop with a plain for-index loop (340 -> 120), which also moved the saved arg0 base from $a3 to $a2. Tried and rejected: explicit arg0_copy (no output change), declaration reorder/removal (no change), off16 local (180, worse), shifting form arg1<<4 (no change), using temp_a0 in the loop (2005, much worse), reversing ALL base additions (135: fixed the 4 loop addu operand-order rows but broke rows 4/62/72), and reversing only the loop addition (no change, GCC CSE uses the first occurrence's operand order). Compiler checks: KMC -O1/-g 6480, -O1 3850, SN64 -O2 4540, as0004-compatible baseline 460; SN64 -O1 profile is correct. Remaining 5 rows: one extra `sll $v1,$a1,4` after the second first-half store, and 4 addu operand-order rows in the zeroing loop (`addu $a0,$v0,$a2` vs target `addu $a0,$a2,$v0`, plus the three dependent pointer adds). Best revision 2711a504fd55d6e43c57 (same output as b92a473a50b6e588d07a).\noff16 named local (worse), arg1<<4 (no change), reversing all or only loop base additions (worse/no change), declaration edits (no change)\nScore 120 persists; extra sll plus four addu operand-order rows",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795960856.9233558,
+  "score_before": 460,
+  "score_after": 120,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d738681ba6b61556b880858c32c532322c7eda30fd72e798fbeb5c772d8e7160"
  }
 ]
