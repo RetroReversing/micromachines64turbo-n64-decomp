@@ -3,7 +3,7 @@ extern void *gameState;
 extern s32 menuPrevPadButtons;
 s32 getPadPressedBits(void);
 s32 getPadHeldButtons(void);
-s32 func_80223730_code_80222D60(void);
+s32 drawRaceEndRows(void);
 s32 isMenuAnimRunning(u8);
 void playSfx(s32);
 void startMenuAnim(u8 *, s32, s32, s32, s32, s32, s32);
@@ -19,7 +19,7 @@ s32 updateMenuAnimState(void) {
     menuPrevPadButtons = pressedBits & 0xFFFF;
     pressedBits = changedBits & menuPrevPadButtons;
     heldButtons = getPadHeldButtons();
-    confirmPressed = func_80223730_code_80222D60();
+    confirmPressed = drawRaceEndRows();
     switch (menuAnimMode) {
     case 0:
         ptr = &menuAnimHandle;
