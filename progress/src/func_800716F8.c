@@ -3,7 +3,7 @@ typedef struct { u16 f[4]; } Copy8;
 extern Copy8 D_80027528;
 extern s32 projectileCount;
 void playSfxAtPosition(s32, s32, s32, void *);
-void func_800D5AFC(s32 *, Copy8 *, void *);
+void spawnSideMarkerNode(s32 *, Copy8 *, void *);
 
 void func_800716F8(void *arg0) {
     s32 sp10[3];
@@ -14,7 +14,7 @@ void func_800716F8(void *arg0) {
     sp10[1] = *(s32 *)((u8 *)arg0 + 0xD8);
     sp10[2] = *(s32 *)((u8 *)arg0 + 0xDC);
     if ((*(s16 *)((u8 *)arg0 + 0x258) > 0) && (projectileCount < 0x32)) {
-        func_800D5AFC(sp10, &sp20, arg0);
+        spawnSideMarkerNode(sp10, &sp20, arg0);
         *(s16 *)((u8 *)arg0 + 0x258) -= 1;
         projectileCount += 1;
         playSfxAtPosition(0x2B, 0, 0x80, (u8 *)arg0 + 0xD4);
