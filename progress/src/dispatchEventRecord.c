@@ -7,17 +7,17 @@ typedef struct {
     s32 field_4;
 } Rec;
 
-void dispatchEventRecord(void *arg0)
+/* Handles one event record: type 0 and 1 turn a sound slot on or off, type 2 loads a sample bank. */ void dispatchEventRecord(void *record)
 {
-    switch (((Rec *)arg0)->field_0) {
+    switch (((Rec *)record)->field_0) {
     case 0:
-        setSlotFlagsByOwner(((Rec *)arg0)->field_4, -2, 1);
+        setSlotFlagsByOwner(((Rec *)record)->field_4, -2, 1);
         break;
     case 1:
-        setSlotFlagsByOwner(((Rec *)arg0)->field_4, -2, 0);
+        setSlotFlagsByOwner(((Rec *)record)->field_4, -2, 0);
         break;
     case 2:
-        loadSampleBankById(((Rec *)arg0)->field_4);
+        loadSampleBankById(((Rec *)record)->field_4);
         break;
     }
 }
