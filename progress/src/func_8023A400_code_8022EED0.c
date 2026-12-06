@@ -1,6 +1,6 @@
-s32 func_80031B14(s32);
+s32 playSfx(s32);
 s32 func_800593C0(s32 *, s32);
-extern s32 D_80096A0C;
+extern s32 gameState;
 extern s32 D_800BC418;
 extern u8 D_800BC427;
 extern s32 D_80247B0C;
@@ -22,7 +22,7 @@ s32 func_8023A400_code_8022EED0(void)
         v = i * 2;
         off = (v + i) * 4;
         if (func_800593C0(&D_800BC418, *(s32 *)((u8 *)&D_80247B10 + off))) {
-            base = D_80096A0C;
+            base = gameState;
             addend = *(u8 *)((u8 *)&D_80247B0C + off);
             base += addend;
             *(u8 *)(base + 0x69) = held;
@@ -31,7 +31,7 @@ s32 func_8023A400_code_8022EED0(void)
             v = i * 2;
             off = (v + i) * 4;
             if (func_800593C0(&D_800BC418, *(s32 *)((u8 *)&D_80247B14 + off))) {
-                base = D_80096A0C;
+                base = gameState;
                 addend = *(u8 *)((u8 *)&D_80247B0C + off);
                 base += addend;
                 *(u8 *)(base + 0x69) = 0;
@@ -41,7 +41,7 @@ s32 func_8023A400_code_8022EED0(void)
         if (s2 != 0) {
             p[0] = 0;
             p[-0xF] = 0;
-            func_80031B14(0xB);
+            playSfx(0xB);
             return 1;
         }
     }

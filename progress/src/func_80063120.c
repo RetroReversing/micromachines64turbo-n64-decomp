@@ -16,7 +16,7 @@ M2C_UNK func_800617F0(M2C_UNK *, s16, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK func_80062B8C(void *, M2C_UNK, M2C_UNK);    /* extern */
 extern M2C_UNK D_205C730;
 extern M2C_UNK D_205C808;
-extern void *D_800AD1E4;
+extern void *gfxCursor;
 
 void func_80063120(void *arg0) {
     void **__base_D_800AD1E4;
@@ -31,7 +31,7 @@ void func_80063120(void *arg0) {
     void *temp;
 
     var_a2 = 1;
-    __base_D_800AD1E4 = &D_800AD1E4;
+    __base_D_800AD1E4 = &gfxCursor;
     temp_v1 = (*__base_D_800AD1E4);
     temp = temp_v1 + 8;
     (*__base_D_800AD1E4) = temp;

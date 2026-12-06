@@ -12,7 +12,7 @@ extern u8 D_80093268;
 extern s32 D_80093270;
 extern s32 D_80093274;
 extern u8 D_8009328E;
-extern void *D_80096A0C;
+extern void *gameState;
 extern void *D_80108220;
 
 typedef struct { u16 v; } Field_u16;
@@ -36,30 +36,30 @@ void *__repair_phase_temp_a0;
 
     if (D_8009328E != 0) {
         func_80059118();
-        (*(s8 *)((char *)(D_80096A0C) + 0x2962)) = (s8) ((u8) (*(u8 *)((char *)(D_80096A0C) + 0x298A)) >> 1);
+        (*(s8 *)((char *)(gameState) + 0x2962)) = (s8) ((u8) (*(u8 *)((char *)(gameState) + 0x298A)) >> 1);
         goto block_13;
     }
-    temp_v1 = (*(u8 *)((char *)(D_80096A0C) + 0x70));
+    temp_v1 = (*(u8 *)((char *)(gameState) + 0x70));
     switch (temp_v1) {
     case 2:
     case 3:
     case 4:
     case 11:
-        D_80093274 = (s32) (*(u8 *)((char *)(D_80096A0C) + 0x6E));
+        D_80093274 = (s32) (*(u8 *)((char *)(gameState) + 0x6E));
         func_80058F40();
         if ((arg0 & 0xFF)) {
             __repair_phase_var_s0_3 = 0;
             if (D_80093274 > 0) {
                 do {
-                    { s32 base; s32 addend; base = (s32) D_80096A0C; addend = __repair_phase_var_s0_3 * 0x10; base += addend; *(s8 *)((char *)base + 0x2988) = __repair_phase_var_s0_3 + 1; }
+                    { s32 base; s32 addend; base = (s32) gameState; addend = __repair_phase_var_s0_3 * 0x10; base += addend; *(s8 *)((char *)base + 0x2988) = __repair_phase_var_s0_3 + 1; }
                     __repair_phase_var_s0_3 = __repair_phase_var_s0_3 + 1;
                 } while (__repair_phase_var_s0_3 < D_80093274);
             }
         }
-        if ((*(u8 *)((char *)(D_80096A0C) + 0x70)) == 2) {
-            var_s0_2 = ((*(u8 *)((char *)(D_80096A0C) + 0x2953)) * 0x510) + 0xA8 + D_80096A0C;
+        if ((*(u8 *)((char *)(gameState) + 0x70)) == 2) {
+            var_s0_2 = ((*(u8 *)((char *)(gameState) + 0x2953)) * 0x510) + 0xA8 + gameState;
             if (func_800F5A64_code_800F4F08(sp10) & 0xFF) {
-                func_800E8C88(var_s0_2, (*(u8 *)((char *)(D_80096A0C) + 0x2950)), (*(u8 *)((char *)(D_80096A0C) + 0x2951)), sp10[0]);
+                func_800E8C88(var_s0_2, (*(u8 *)((char *)(gameState) + 0x2950)), (*(u8 *)((char *)(gameState) + 0x2951)), sp10[0]);
             }
             break;
         }
@@ -72,12 +72,12 @@ void *__repair_phase_temp_a0;
         break;
     case 0:
     case 1:
-        var_s0_2 = ((*(u8 *)((char *)(D_80096A0C) + 0x2953)) * 0x510) + 0xA8 + D_80096A0C;
-        func_8005901C(D_80096A0C);
+        var_s0_2 = ((*(u8 *)((char *)(gameState) + 0x2953)) * 0x510) + 0xA8 + gameState;
+        func_8005901C(gameState);
         goto block_11;
     block_11:
         if (func_800F5A64_code_800F4F08(sp10) & 0xFF) {
-            func_800E8C88(var_s0_2, (*(u8 *)((char *)(D_80096A0C) + 0x2950)), (*(u8 *)((char *)(D_80096A0C) + 0x2951)), sp10[0]);
+            func_800E8C88(var_s0_2, (*(u8 *)((char *)(gameState) + 0x2950)), (*(u8 *)((char *)(gameState) + 0x2951)), sp10[0]);
         }
         break;
     default:
@@ -87,28 +87,28 @@ void *__repair_phase_temp_a0;
     if ((arg0 & 0xFF) != 0) {
         __repair_phase_var_s0_3 = 0;
         if (D_8009328E == 0) {
-            if (((*(u8 *)((char *)(D_80096A0C) + 0x71)) == 0) && (D_80093268 != 0)) {
-                if ((*(u8 *)((char *)(D_80096A0C) + 0x6F)) == 1) {
-                    __repair_phase_var_s0_3 = (*(s32 *)((char *)(D_80096A0C) + 0x2980));
+            if (((*(u8 *)((char *)(gameState) + 0x71)) == 0) && (D_80093268 != 0)) {
+                if ((*(u8 *)((char *)(gameState) + 0x6F)) == 1) {
+                    __repair_phase_var_s0_3 = (*(s32 *)((char *)(gameState) + 0x2980));
                 } else {
-                    __repair_phase_var_s0_3 = (*(s32 *)((char *)(D_80096A0C) + 0x2984));
+                    __repair_phase_var_s0_3 = (*(s32 *)((char *)(gameState) + 0x2984));
                 }
                 if (__repair_phase_var_s0_3 < func_80059264()) {
-                    __repair_operand = D_80096A0C;
-                    __repair_phase___repair_phase_var_s0_3 = (u32) (__repair_operand + ((*(u8 *)((char *)(D_80096A0C) + 0x298A)) * 0x510));
+                    __repair_operand = gameState;
+                    __repair_phase___repair_phase_var_s0_3 = (u32) (__repair_operand + ((*(u8 *)((char *)(gameState) + 0x298A)) * 0x510));
                     (*(u16 *)((char *)(((void *) __repair_phase___repair_phase_var_s0_3)) + 0x412)) = (u16) ((*(u16 *)((char *)(((void *) __repair_phase___repair_phase_var_s0_3)) + 0x412)) + 1);
                 }
-            } else if ((u8) (*(u8 *)((char *)(D_80096A0C) + 0x2989)) < (u8) (*(u8 *)((char *)(D_80096A0C) + 0x6E))) {
-                temp_v1_2 = (void *)(D_80096A0C); temp_v1_2 = (void *)((char *)temp_v1_2 + (s32)(((*(u8 *)((char *)(D_80096A0C) + 0x298A)) * 0x510)));
+            } else if ((u8) (*(u8 *)((char *)(gameState) + 0x2989)) < (u8) (*(u8 *)((char *)(gameState) + 0x6E))) {
+                temp_v1_2 = (void *)(gameState); temp_v1_2 = (void *)((char *)temp_v1_2 + (s32)(((*(u8 *)((char *)(gameState) + 0x298A)) * 0x510)));
                 (*(u16 *)((char *)(temp_v1_2) + 0x412)) = (u16) ((*(u16 *)((char *)(temp_v1_2) + 0x412)) + 1);
             }
             __repair_phase_var_s0_3 = 0;
             if (D_80093274 > 0) {
                 do {
-                    { void *base = D_80096A0C; s32 off = __repair_phase_var_s0_3 * 0x10; __repair_phase_temp_a0 = base; __repair_phase_temp_a0 += off; }
+                    { void *base = gameState; s32 off = __repair_phase_var_s0_3 * 0x10; __repair_phase_temp_a0 = base; __repair_phase_temp_a0 += off; }
                     __repair_phase_var_s0_3 += 1;
-                    if ((u8) (*(u8 *)((char *)(__repair_phase_temp_a0) + 0x2989)) < (u8) (*(u8 *)((char *)(D_80096A0C) + 0x6E))) {
-                        temp_v1_3 = (void *)(D_80096A0C); temp_v1_3 = (void *)((char *)temp_v1_3 + (s32)(((*(u8 *)((char *)(__repair_phase_temp_a0) + 0x298A)) * 0x510)));
+                    if ((u8) (*(u8 *)((char *)(__repair_phase_temp_a0) + 0x2989)) < (u8) (*(u8 *)((char *)(gameState) + 0x6E))) {
+                        temp_v1_3 = (void *)(gameState); temp_v1_3 = (void *)((char *)temp_v1_3 + (s32)(((*(u8 *)((char *)(__repair_phase_temp_a0) + 0x298A)) * 0x510)));
                         ((((Field_u16 *) ((char *)(temp_v1_3) + 0x410))->v)) = (u16) (((((Field_u16 *) ((char *)(temp_v1_3) + 0x410))->v)) + 1);
                     }
                 } while (__repair_phase_var_s0_3 < D_80093274);
@@ -120,7 +120,7 @@ void *__repair_phase_temp_a0;
             __repair_phase_var_s0_3 += 1;
         } while (__repair_phase_var_s0_3 < 8);
         if (D_8009328E != 0) {
-            if ((*(u8 *)((char *)(D_80096A0C) + 0x70)) != 6) {
+            if ((*(u8 *)((char *)(gameState) + 0x70)) != 6) {
                 __repair_phase_var_s0_3 = 0;
                 if (((s32) D_80093274 / 2) > 0) {
 loop_35:
@@ -134,8 +134,8 @@ loop_35:
                 goto block_42;
             }
         } else {
-            temp_v1_4 = (*(u8 *)((char *)(D_80096A0C) + 0x70));
-            if ((temp_v1_4 == 3) || (((*(u8 *)((char *)(D_80096A0C) + 0x70))) == 5)) {
+            temp_v1_4 = (*(u8 *)((char *)(gameState) + 0x70));
+            if ((temp_v1_4 == 3) || (((*(u8 *)((char *)(gameState) + 0x70))) == 5)) {
                 __repair_phase_var_s0_3 = 0;
                 if (__repair_phase_var_s0_3 < D_80093270) {
 loop_40:

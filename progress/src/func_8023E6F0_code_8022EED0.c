@@ -3,7 +3,7 @@ extern u8 D_800BC6D4[];
 extern u8 D_800BD09E;
 extern u8 D_800BCFA9;
 extern u8 D_800BCFAA;
-void func_80031B14(s32 arg0);
+void playSfx(s32 arg0);
 
 void func_8023E6F0_code_8022EED0(s32 arg0)
 {
@@ -25,7 +25,7 @@ s32 __repair_phase_a0;
 
     a0 = arg0 & 0xFF;
     if (!a0) {
-        func_80031B14(0);
+        playSfx(0);
     }
     a3 = 0;
     pa = __base_D_800BCFAA;

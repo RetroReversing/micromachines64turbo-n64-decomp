@@ -20,7 +20,7 @@ s32 func_800DABD4();
 s32 func_800DD230();
 s32 drawRaceTrackTilemap();
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
-extern Gfx *volatile D_800AD1E4;
+extern Gfx *volatile gfxCursor;
 extern u8 D_80117436;
 extern u8 D_80117439;
 extern char D_8011ACC0[];
@@ -40,7 +40,7 @@ void func_800DCB7C(s16 arg0, s16 arg1, u8 arg2) {
 
     var_fp = 0;
     var_s7 = 0;
-    __base = &D_800AD1E4;
+    __base = &gfxCursor;
     DL(0xE7000000, 0);
     DL(0xB900031D, 0x552038);
     DL(0xBA001301, 0x80000);

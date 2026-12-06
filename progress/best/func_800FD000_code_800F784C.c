@@ -7,7 +7,7 @@ s32 func_800EA908(s32);
 s32 func_800F557C_code_800F4F08();
 s32 sprintf(void *, s32, s32);
 extern u8 D_8009328E;
-extern void *D_80096A0C[];
+extern void *gameState[];
 extern s32 D_800CE554;
 extern void *D_80108220[];
 extern s32 D_80108228;
@@ -79,12 +79,12 @@ void func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
   if (D_8009328E != 0)
   {
     var_s7 = arg1 * 2;
-    temp_s0 = ((u8) ((struct __rows_D_80096A0C_20 *) D_80096A0C[0])->e[arg1].ma) >> 1;
+    temp_s0 = ((u8) ((struct __rows_D_80096A0C_20 *) gameState[0])->e[arg1].ma) >> 1;
     if (arg2 == 3)
     {
       if (var_s6 & 0xFF)
       {
-        if ((*((u8 *) (((s8 *) D_80096A0C[0]) + 0x70))) != 6)
+        if ((*((u8 *) (((s8 *) gameState[0]) + 0x70))) != 6)
         {
           {
             s32 fmt = func_800EA908(0x10);
@@ -95,7 +95,7 @@ void func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
         var_s1 = (*((s32 *) (((s8 *) ((arg1 * 4) + D_80108220[0])) + 0x52C))) == 0;
       }
       {
-        u8 *base = D_80096A0C[0];
+        u8 *base = gameState[0];
         s32 off = var_s7 * 0x10;
         var_s3 = (base + off)[0x2988];
       }
@@ -106,13 +106,13 @@ void func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
       if (var_s6 & 0xFF)
       {
         var_a0 = 0x10;
-        if ((*((u8 *) (((s8 *) D_80096A0C[0]) + 0x70))) == 6)
+        if ((*((u8 *) (((s8 *) gameState[0]) + 0x70))) == 6)
         {
           var_a0 = 0xF;
         }
-        sprintf(D_80108220[0] + 6, func_800EA908(var_a0), (s32) (*((u16 *) (((s8 *) ((temp_s0 * 2) + D_80096A0C[0])) + 0x295A))));
+        sprintf(D_80108220[0] + 6, func_800EA908(var_a0), (s32) (*((u16 *) (((s8 *) ((temp_s0 * 2) + gameState[0])) + 0x295A))));
       }
-      var_s3 = *((u16 *) (((s8 *) ((temp_s0 * 2) + D_80096A0C[0])) + 0x295A));
+      var_s3 = *((u16 *) (((s8 *) ((temp_s0 * 2) + gameState[0])) + 0x295A));
       var_v0 = var_s1 & 0xFF;
     }
   }
@@ -120,7 +120,7 @@ void func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
   {
     if (arg2 == 3)
     {
-      temp_v1 = *((u8 *) (((s8 *) D_80096A0C[0]) + 0x70));
+      temp_v1 = *((u8 *) (((s8 *) gameState[0]) + 0x70));
       switch (temp_v1)
       {
         case 1:
@@ -139,13 +139,13 @@ void func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
           break;
 
         default:
-          if ((*((u8 *) (((s8 *) D_80096A0C[0]) + 0x6F))) == 1)
+          if ((*((u8 *) (((s8 *) gameState[0]) + 0x6F))) == 1)
         {
-          func_800591A0(*((s32 *) (((s8 *) (((u8 *) D_80096A0C[0]) + (arg1 << 4))) + 0x2980)), D_80108220[0] + 6);
+          func_800591A0(*((s32 *) (((s8 *) (((u8 *) gameState[0]) + (arg1 << 4))) + 0x2980)), D_80108220[0] + 6);
         }
         else
         {
-          u8 *base = D_80096A0C[0];
+          u8 *base = gameState[0];
           int off = arg1 * 16;
           base += off;
           func_800591A0(*((s32 *) (base + 0x2984)), D_80108220[0] + 6);
@@ -154,12 +154,12 @@ void func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
 
       }
 
-      var_s3 = *((u8 *) (((s8 *) (D_80096A0C[0] + (arg1 * 0x10))) + 0x2988));
-      temp_a0 = *((u8 *) (((s8 *) D_80096A0C[0]) + 0x70));
+      var_s3 = *((u8 *) (((s8 *) (gameState[0] + (arg1 * 0x10))) + 0x2988));
+      temp_a0 = *((u8 *) (((s8 *) gameState[0]) + 0x70));
       if ((temp_a0 < 3) && (((s32) ((s16) temp_a0)) >= 0))
       {
-        temp_s0_2 = *((u8 *) (((s8 *) D_80096A0C[0]) + 0x2951));
-        if (temp_s0_2 == (func_800E89D0(*((u8 *) (((s8 *) D_80096A0C[0]) + 0x2950))) - 1))
+        temp_s0_2 = *((u8 *) (((s8 *) gameState[0]) + 0x2951));
+        if (temp_s0_2 == (func_800E89D0(*((u8 *) (((s8 *) gameState[0]) + 0x2950))) - 1))
         {
           var_s1 = arg1 > 0;
         }
@@ -174,19 +174,19 @@ void func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
       }
       goto block_39;
     }
-    temp_v0 = *((u8 *) (((s8 *) D_80096A0C[0]) + 0x70));
+    temp_v0 = *((u8 *) (((s8 *) gameState[0]) + 0x70));
     switch (temp_v0)
     {
       case 4:
 
       case 6:
       {
-        u8 *base = D_80096A0C[0];
+        u8 *base = gameState[0];
         int off = arg1 * 16;
         u8 idx = (base + off)[0x298a];
         base += idx * 0x510; var_s3 = *((u16 *) (base + 0x416));
       }
-        sprintf(D_80108220[0] + 6, func_800EA908(0xF), (s32) (*((u16 *) (((s8 *) (D_80096A0C[0] + (((*((u8 *) (((s8 *) (((u8 *) D_80096A0C[0]) + (arg1 << 4))) + 0x298A))) * 81) << 4))) + 0x416))));
+        sprintf(D_80108220[0] + 6, func_800EA908(0xF), (s32) (*((u16 *) (((s8 *) (gameState[0] + (((*((u8 *) (((s8 *) (((u8 *) gameState[0]) + (arg1 << 4))) + 0x298A))) * 81) << 4))) + 0x416))));
         var_v0 = var_s6 & 0xFF;
         break;
 
@@ -196,12 +196,12 @@ void func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
 
       case 11:
       {
-        u8 *base = D_80096A0C[0];
+        u8 *base = gameState[0];
         int off = arg1 * 16;
         u8 idx = (base + off)[0x298a];
         base += idx * 0x510; var_s3 = *((u16 *) (base + 0x418));
       }
-        sprintf(D_80108220[0] + 6, func_800EA908(0x10), (s32) (*((u16 *) (((s8 *) (D_80096A0C[0] + (((*((((u8 *) D_80096A0C[0]) + (arg1 << 4)) + 0x298a)) * 81) << 4))) + 0x418))));
+        sprintf(D_80108220[0] + 6, func_800EA908(0x10), (s32) (*((u16 *) (((s8 *) (gameState[0] + (((*((((u8 *) gameState[0]) + (arg1 << 4)) + 0x298a)) * 81) << 4))) + 0x418))));
         break;
 
       default:

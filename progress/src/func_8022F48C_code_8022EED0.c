@@ -16,18 +16,18 @@ M2C_UNK func_800E3C3C(M2C_UNK *);                   /* extern */
 M2C_UNK func_800E4540(M2C_UNK *);                   /* extern */
 M2C_UNK func_8022F5CC_code_8022EED0(M2C_UNK *);     /* extern */
 M2C_UNK buildCameraViewDisplayList(M2C_UNK *);     /* extern */
-extern void *D_800AD200;
+extern void *renderState;
 extern M2C_UNK D_80125280;
 extern s32 D_80247E44;
 extern s32 D_80247E84;
 
 void func_8022F48C_code_8022EED0(void) {
     s32 *temp;
-    D_80247E84 = (*(s32 *)((s8 *)(D_800AD200) + (0x11308)));
-    temp = (s32 *)((s8 *)(D_800AD200) + (0x11308));
-    (*temp) = (s32) ((*(s32 *)((s8 *)(D_800AD200) + (0x11308))) + 0x40);
-    D_80247E44 = (*(s32 *)((s8 *)(D_800AD200) + (0x11308)));
-    (*(s32 *)((s8 *)(D_800AD200) + (0x11308))) = (s32) ((*(s32 *)((s8 *)(D_800AD200) + (0x11308))) + 0x40);
+    D_80247E84 = (*(s32 *)((s8 *)(renderState) + (0x11308)));
+    temp = (s32 *)((s8 *)(renderState) + (0x11308));
+    (*temp) = (s32) ((*(s32 *)((s8 *)(renderState) + (0x11308))) + 0x40);
+    D_80247E44 = (*(s32 *)((s8 *)(renderState) + (0x11308)));
+    (*(s32 *)((s8 *)(renderState) + (0x11308))) = (s32) ((*(s32 *)((s8 *)(renderState) + (0x11308))) + 0x40);
     func_8022F5CC_code_8022EED0(&D_80125280);
     func_800E4540(&D_80125280);
     func_800E3C3C(&D_80125280);

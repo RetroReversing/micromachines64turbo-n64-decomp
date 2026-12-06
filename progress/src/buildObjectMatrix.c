@@ -4,7 +4,7 @@ inline static s16 inline_fn(char *arg0)
   return *((s16 *) arg0);
 }
 
-void func_8004B2EC(void *arg0, void *arg1)
+void buildObjectMatrix(void *arg0, void *arg1)
 {
     s16 *h;
     s32 *w;

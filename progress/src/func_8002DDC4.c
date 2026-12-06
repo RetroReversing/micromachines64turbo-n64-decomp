@@ -10,7 +10,7 @@ extern char D_800AA5B0[];
 extern char D_800AC7BC[];
 extern u8 D_800AC200[];
 extern u8 D_800ACA00[];
-extern char D_800AD200[];
+extern char renderState[];
 extern char D_801454E0[];
 typedef struct 
 {
@@ -31,7 +31,7 @@ void func_8002DDC4(void)
   void *temp_v0;
   s32 temp;
   osRecvMesg(D_800AA5B0, D_800AC7BC, 1);
-  base = D_800AD200;
+  base = renderState;
   do { do { temp = D_80093230 * 0x2A970; } while (0); } while (0);
   temp_v0 = temp + D_801454E0;
   ((__repair_field_0 *) base)->value = temp_v0;

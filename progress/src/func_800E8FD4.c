@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_800E8C88();
-extern void *D_80096A0C;
+extern void *gameState;
 extern char D_80100A48[];
 extern char D_80100A8C[];
 
@@ -25,9 +25,9 @@ void func_800E8FD4(void) {
     s32 var_s1;
     void *temp_s2;
 
-    temp_s2 = (M2C_FIELD(D_80096A0C, u8 *, 0x2953) * 0x510) + 0xA8 + D_80096A0C;
-    var_s0 = (u8)(M2C_FIELD(D_80096A0C, u8 *, 0x2950));
-    temp_v1 = M2C_FIELD(D_80096A0C, u8 *, 0x70);
+    temp_s2 = (M2C_FIELD(gameState, u8 *, 0x2953) * 0x510) + 0xA8 + gameState;
+    var_s0 = (u8)(M2C_FIELD(gameState, u8 *, 0x2950));
+    temp_v1 = M2C_FIELD(gameState, u8 *, 0x70);
     switch (temp_v1) {
         case 4:
         case 6:
@@ -40,7 +40,7 @@ void func_800E8FD4(void) {
     if (var_s1 != 0) {
         s32 var_s0_a1 = 0;
         do {
-            func_800E8C88(temp_s2, M2C_FIELD(D_80096A0C, u8 *, 0x2950), var_s0_a1, 3);
+            func_800E8C88(temp_s2, M2C_FIELD(gameState, u8 *, 0x2950), var_s0_a1, 3);
             var_s0_a1 += 1;
         } while (var_s0_a1 < (s32) var_s1);
     }

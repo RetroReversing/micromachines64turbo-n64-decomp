@@ -2,7 +2,7 @@ void func_800617F0(void *, s16, s16, s32, s32);
 extern u8 D_2059530[];
 extern u8 D_2059B50[];
 extern u8 D_80097420[];
-extern u32 *D_800AD1E4;
+extern u32 *gfxCursor;
 
 void func_800637B0(s32 arg0, s32 arg1, s32 arg2) {
     u32 **base;
@@ -11,7 +11,7 @@ void func_800637B0(s32 arg0, s32 arg1, s32 arg2) {
     u32 *g2;
 
     t = D_80097420[arg2 & 0xFF];
-    base = &D_800AD1E4;
+    base = &gfxCursor;
     g2 = *base;
     *base = g2 + 2;
     g2[0] = 0xFD100000;

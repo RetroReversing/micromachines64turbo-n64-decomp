@@ -1,4 +1,4 @@
-s32 func_80031B14();
+s32 playSfx();
 s32 func_8023A400_code_8022EED0();
 extern char D_800BC418[];
 extern struct { u8 value; } D_800BC427;
@@ -14,7 +14,7 @@ s32 func_8023A524_code_8022EED0(s32 arg0) {
         if (func_8023A400_code_8022EED0() & 0xFF) {
             return 0;
         }
-        func_80031B14(6);
+        playSfx(6);
         return 1;
     }
     goto default_case;
@@ -41,6 +41,6 @@ default_case:
     }
 
 call_action:
-    func_80031B14(action);
+    playSfx(action);
     return 0;
 }

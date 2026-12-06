@@ -12,7 +12,7 @@ s32 func_800F87FC_code_800F784C(s32, s16);
 extern u8 D_80093296;
 extern u8 D_80093297;
 extern u8 D_8009329A;
-extern void *D_80096A0C;
+extern void *gameState;
 extern void *D_80108220;
 extern u8 D_8010824C;
 
@@ -68,7 +68,7 @@ void func_800FCC34_code_800F784C(s32 arg0, s16 arg1)
   }
   if (func_800F844C_code_800F784C(0) & 0xFF)
   {
-    temp_v1 = *((u8 *) (((s8 *) D_80096A0C) + 0x70));
+    temp_v1 = *((u8 *) (((s8 *) gameState) + 0x70));
     switch (temp_v1) {
     case 3:
     case 0xB:

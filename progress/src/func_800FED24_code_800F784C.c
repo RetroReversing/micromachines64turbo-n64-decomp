@@ -1,6 +1,6 @@
 void func_800E6A18(s32, s32, s32);
 extern u8 D_8009328D;
-extern u8 *D_80096A0C;
+extern u8 *gameState;
 void func_800FED24_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
 {
   s32 v1;
@@ -13,7 +13,7 @@ void func_800FED24_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
   }
   else
   {
-    temp_a1 = D_80096A0C[0x70];
+    temp_a1 = gameState[0x70];
     switch (temp_a1)
     {
       case 10:
@@ -61,7 +61,7 @@ void func_800FED24_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
         break;
 
       case 9:
-        temp_a1_2 = D_80096A0C[0x6E];
+        temp_a1_2 = gameState[0x6E];
         switch (temp_a1_2)
       {
         case 4:

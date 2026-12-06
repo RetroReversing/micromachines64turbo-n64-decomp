@@ -1,6 +1,6 @@
 typedef struct { s16 x, y, z, flag; s16 s, t; u8 r, g, b, a; } Vtx;
 s32 osVirtualToPhysical(s32 arg0);
-extern char D_800AD200[];
+extern char renderState[];
 
 void func_800EEF9C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4) {
     Vtx *v;
@@ -9,7 +9,7 @@ void func_800EEF9C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4) {
     s32 temp_s0_2;
     s32 *gfx;
 
-    pool = *(char **)D_800AD200;
+    pool = *(char **)renderState;
     v = *(Vtx **)(pool + 0x1130C);
     *(Vtx **)(pool + 0x1130C) = v + 4;
     if (arg4 == 0) {
@@ -34,13 +34,13 @@ do {
         v[3].r = 0; v[3].g = 0; v[3].b = 0x7F; v[3].a = 0xFF;
     }
     temp_s0 = osVirtualToPhysical((s32)v);
-    temp_s0_2 = (temp_s0 - osVirtualToPhysical(*(s32 *)D_800AD200)) + 0x01000000;
-    gfx = *(s32 **)(D_800AD200 - 0x1C);
-    *(s32 **)(D_800AD200 - 0x1C) = gfx + 2;
+    temp_s0_2 = (temp_s0 - osVirtualToPhysical(*(s32 *)renderState)) + 0x01000000;
+    gfx = *(s32 **)(renderState - 0x1C);
+    *(s32 **)(renderState - 0x1C) = gfx + 2;
     gfx[0] = 0x0400103F;
     gfx[1] = temp_s0_2;
-    gfx = *(s32 **)(D_800AD200 - 0x1C);
-    *(s32 **)(D_800AD200 - 0x1C) = gfx + 2;
+    gfx = *(s32 **)(renderState - 0x1C);
+    *(s32 **)(renderState - 0x1C) = gfx + 2;
     gfx[0] = 0xB1000204;
     gfx[1] = 0x406;
 }

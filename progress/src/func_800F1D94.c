@@ -1,5 +1,5 @@
 extern s32 D_80093274;
-extern u8 *D_80096A0C;
+extern u8 *gameState;
 extern s32 D_80108220;
 extern u16 D_8010816C[];
 extern u16 D_80108170[];
@@ -21,7 +21,7 @@ s32 __repair_phase_v1;
     temp = (arg0 << 7) + 0x320;
     __repair_phase_x = temp;
     rec = (u8 *)(__repair_phase_x + D_80108220);
-    c = D_80096A0C[0x71];
+    c = gameState[0x71];
     if (c == 2) goto L1F0C;
     if (c < 3) {
         if (c < 0) goto L2024;
@@ -31,7 +31,7 @@ s32 __repair_phase_v1;
     goto L2024;
 
 L1DF0:
-    c = D_80096A0C[0x70];
+    c = gameState[0x70];
     switch (c) {
     case 2: case 3: case 4: case 11:
         s0 = -0x60;
@@ -126,7 +126,7 @@ L2024:
     __repair_phase_v1 = s0 + 0xA0;
     *(s16 *)(rec + 0x5E) = __repair_phase_v1;
     *(s16 *)(rec + 0x60) = a1 + 0x78;
-    if (D_80096A0C[0x70] == 9) {
+    if (gameState[0x70] == 9) {
         *(s16 *)(rec + 0x66) = 0x40;
         *(s16 *)(rec + 0x68) = 0x38;
     } else {

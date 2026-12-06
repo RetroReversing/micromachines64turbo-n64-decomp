@@ -20,7 +20,7 @@ M2C_UNK func_80058FA4();                            /* extern */
 M2C_UNK func_80058FE0();                            /* extern */
 M2C_UNK func_800590D0();                            /* extern */
 extern u8 D_8009328E;
-extern void *D_80096A0C;
+extern void *gameState;
 
 void func_800F6230_code_800F4F08(void) {
     u8 temp_v0;
@@ -29,7 +29,7 @@ void func_800F6230_code_800F4F08(void) {
         func_800590D0();
         return;
     }
-    temp_v0 = M2C_FIELD(D_80096A0C, u8 *, 0x70);
+    temp_v0 = M2C_FIELD(gameState, u8 *, 0x70);
     switch (temp_v0) {
     case 4:
     case 6:

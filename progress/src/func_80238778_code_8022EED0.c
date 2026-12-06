@@ -1,6 +1,6 @@
-s32 func_80031B14(s32);
-s32 func_800570B8(u8);
-s32 func_800572EC(u8 *, s32, s32, s32, s32, s32, s32);
+s32 playSfx(s32);
+s32 isMenuAnimRunning(u8);
+s32 startMenuAnim(u8 *, s32, s32, s32, s32, s32, s32);
 s32 func_80068454(void);
 s32 func_800684A0(void);
 s32 func_800E6C9C(s32, s32);
@@ -25,7 +25,7 @@ s32 func_80238778_code_8022EED0(void) {
     switch (D_800BBBA8) {
     case 0:
         s0 = (s32)&D_800BBBA9;
-        if (func_800570B8(*(u8 *)s0) & 0xFF) {
+        if (isMenuAnimRunning(*(u8 *)s0) & 0xFF) {
             return 0;
         }
         if (s1 & 0xFF) {
@@ -35,17 +35,17 @@ s32 func_80238778_code_8022EED0(void) {
     case 1: {
         u8 *q;
         if (s0 & 0x9000) {
-            func_80031B14(6);
+            playSfx(6);
             q = &D_800BBBA8;
             *q = 2;
-            func_800572EC(q + 1, 3, 0xF, 0xF, 0, 0x140, 1);
+            startMenuAnim(q + 1, 3, 0xF, 0xF, 0, 0x140, 1);
             func_800E6C9C(6, 3);
-            func_80031B14(0xA);
+            playSfx(0xA);
         }
         return 0;
     }
     case 2:
-        if (func_800570B8(D_800BBBA9) & 0xFF) {
+        if (isMenuAnimRunning(D_800BBBA9) & 0xFF) {
             return 0;
         }
         if ((u8)s1) {

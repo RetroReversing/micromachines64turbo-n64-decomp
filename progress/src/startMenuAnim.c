@@ -3,7 +3,7 @@ u8 func_8005704C();
 extern char D_80096574[];
 extern const char D_80096588[];
 extern char D_80096590[];
-void func_800572EC(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, u16 arg4, u16 arg5, u8 arg6)
+void startMenuAnim(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, u16 arg4, u16 arg5, u8 arg6)
 {
   
   unsigned int var_v1;

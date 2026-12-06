@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_800D9FB8();
 extern char D_2061FC0[];
-extern void *D_800AD1E4;
+extern void *gfxCursor;
 
 void func_800DA83C(s32 arg0) {
     void **__base_D_800AD1E4;
@@ -26,7 +26,7 @@ void func_800DA83C(s32 arg0) {
     void *temp_v1_6;
     void *temp_v1_7;
 
-    __base_D_800AD1E4 = &D_800AD1E4;
+    __base_D_800AD1E4 = &gfxCursor;
     temp_v1 = (*__base_D_800AD1E4);
     (*__base_D_800AD1E4) = temp_v1 + 8;
     M2C_FIELD(temp_v1, s32 *, 0) = 0xFD900000;

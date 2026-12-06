@@ -16,7 +16,7 @@ s32 func_800FCC34_code_800F784C(s32, s16, s16);
 s32 func_800FCED0_code_800F784C(s32, s16, s16);
 s32 func_800FD6DC_code_800F784C(s32, s32, s16);
 s32 updatePlayerSelectionDisplay(s32, s16, s16);
-extern void *D_80096A0C;
+extern void *gameState;
 extern u8 D_800AD1B0;
 extern void *D_80108220;
 extern u16 D_8010824A;
@@ -137,7 +137,7 @@ extern u16 D_8010824A;
         *((s8 *) (((s8 *) D_80108220) + 0xFC4)) = 0;
         if (D_800AD1B0 == 0)
         {
-          playerTypeForExit = *((u8 *) (((s8 *) D_80096A0C) + 0x70));
+          playerTypeForExit = *((u8 *) (((s8 *) gameState) + 0x70));
           switch (playerTypeForExit)
           {
             default:
@@ -198,7 +198,7 @@ extern u16 D_8010824A;
 
     default:
     else_block:
-      playerType = *((u8 *) (((s8 *) D_80096A0C) + 0x70));
+      playerType = *((u8 *) (((s8 *) gameState) + 0x70));
       switch (playerType)
       {
         case 1:
@@ -216,7 +216,7 @@ extern u16 D_8010824A;
         case 4:
 
         case 11:
-          if ((*((u8 *) (((s8 *) D_80096A0C) + 0x71))) == 0)
+          if ((*((u8 *) (((s8 *) gameState) + 0x71))) == 0)
         {
           func_800FCC34_code_800F784C(menuState, inputFade, otherInputFade);
         }

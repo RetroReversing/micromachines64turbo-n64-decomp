@@ -7,7 +7,7 @@ extern s16 D_800941B0[];
 extern s16 D_80094120[];
 extern s16 D_80094030[];
 extern s16 D_80094250;
-extern void *D_80096A0C;
+extern void *gameState;
 
 s32 func_80038BAC(void *arg0) {
     s32 s1;
@@ -32,8 +32,8 @@ s32 func_80038BAC(void *arg0) {
         s1 = D_80094250 - 1;
     }
     if (D_8009328D == 0) {
-        a0 = ((u8 *)D_80096A0C)[0x2950];
-        a1 = ((u8 *)D_80096A0C)[0x2951];
+        a0 = ((u8 *)gameState)[0x2950];
+        a1 = ((u8 *)gameState)[0x2951];
         if (D_80093264 == 1) {
             v = D_80094120[a0 * 5 + a1];
         } else {

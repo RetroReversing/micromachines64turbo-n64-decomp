@@ -22,7 +22,7 @@ extern u8 D_8009328B;
 extern u8 D_8009328C;
 extern s32 D_800932B0;
 extern u16 D_800932BC;
-extern void *D_80096A0C;
+extern void *gameState;
 extern s32 D_800AD140;
 extern s32 D_800AD144;
 extern s32 D_800AD148;
@@ -61,7 +61,7 @@ void func_8002EAB0(void) {
         func_800307D8();
         func_8002FCDC(0x14, 0, 0x80, 0);
         D_8009328A = 1;
-        if (((u8 *)D_80096A0C)[0x70] == 3) {
+        if (((u8 *)gameState)[0x70] == 3) {
             D_800AD188 = 0x83;
             value = 0x55;
         } else {
@@ -111,7 +111,7 @@ void func_8002EAB0(void) {
             }
             addFormattedTextEntry(func_800EA908(2), 0xB4, (s16)(D_800AD18A[0] + 0x1D), 0, 0, 0, 0, 0, 0, 0);
             addFormattedTextEntry(func_800EA908(3), 0xB4, (s16)(D_800AD18A[0] + 0x31), 0, 0, 0, 0, 0, 0, 0);
-            temp_s0 = ((u8 *)D_80096A0C)[0x70];
+            temp_s0 = ((u8 *)gameState)[0x70];
             if (temp_s0 == 3) {
                 addFormattedTextEntry(&D_80025D9C, 0xB4, (s16)(D_800AD18A[0] + 0x45), 0, 0, 0, 0, 0, 0, 0);
                 D_800AD140 = temp_s0;

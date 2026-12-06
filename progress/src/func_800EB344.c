@@ -2,7 +2,7 @@ s8 func_800EB0A8();
 s32 func_800EB104();
 u8 func_800EB1F4();
 s32 func_800EB23C();
-extern void *D_80096A0C;
+extern void *gameState;
 extern u8 D_801080CA;
 extern char D_801080CC[];
 extern char D_801080D8[];
@@ -53,7 +53,7 @@ char *__repair_phase_sum;
   }
   while (0);
   var_a3 = arg3;
-  temp_v0_4 = *((u8 *) (((s8 *) D_80096A0C) + 0x70));
+  temp_v0_4 = *((u8 *) (((s8 *) gameState) + 0x70));
   var_s2 = 0;
   switch (temp_v0_4)
   {
@@ -75,7 +75,7 @@ char *__repair_phase_sum;
       var_s5 = D_80108110;
       block_5:
     var_s0 = 0;
-      if ((*((u8 *) (((s8 *) D_80096A0C) + 0x6B))) != 0)
+      if ((*((u8 *) (((s8 *) gameState) + 0x6B))) != 0)
     {
       var_s4 = D_801080E0;
     }
@@ -87,13 +87,13 @@ char *__repair_phase_sum;
       sum = __base_D_80125FA0 + var_s0;
       *sum = 0;
       var_a0 = 0;
-      temp = (s32) (*((u8 *) (((s8 *) D_80096A0C) + 0x84)));
-      for (var_a0 = 0; var_a0 < ((s32) (*((u8 *) (((s8 *) D_80096A0C) + 0x84)))); var_a0 += 1)
+      temp = (s32) (*((u8 *) (((s8 *) gameState) + 0x84)));
+      for (var_a0 = 0; var_a0 < ((s32) (*((u8 *) (((s8 *) gameState) + 0x84)))); var_a0 += 1)
       {
         var_a1 = var_s1 + var_s0;
 __repair_literal = 0x10;
 
-        *((u8 *) var_a1) |= *((u8 *) (((s8 *) ((D_80096A0C + (((((var_a0 * 4) + var_a0) * 0x10) + var_a0) * __repair_literal)) + var_s0)) + 0x43A));
+        *((u8 *) var_a1) |= *((u8 *) (((s8 *) ((gameState + (((((var_a0 * 4) + var_a0) * 0x10) + var_a0) * __repair_literal)) + var_s0)) + 0x43A));
       }
       temp_v0_2 = func_800EB104(var_a0, var_a1, var_a2, var_a3);
       switch (temp_v0_2)
@@ -112,9 +112,9 @@ __repair_literal = 0x10;
       }
       if (var_s0 == 1)
       {
-        if ((((temp_v0_4 = *((u8 *) (((s8 *) D_80096A0C) + 0x70))) == 9) | (temp_v0_4 == 0xB)) == 0)
+        if ((((temp_v0_4 = *((u8 *) (((s8 *) gameState) + 0x70))) == 9) | (temp_v0_4 == 0xB)) == 0)
         {
-          if (((*((u8 *) (((s8 *) D_80096A0C) + 0x70)) == 7) || ((*((u8 *) (((s8 *) D_80096A0C) + 0x71))) == 2)))
+          if (((*((u8 *) (((s8 *) gameState) + 0x70)) == 7) || ((*((u8 *) (((s8 *) gameState) + 0x71))) == 2)))
           {
             goto block_23;
           }
@@ -129,7 +129,7 @@ __repair_literal = 0x10;
       if (var_s0 == 3)
       {
         { u8 *__f; do { __f = var_s1; } while (0); }
-        if ((*((u8 *) (((s8 *) D_80096A0C) + 0x70))) == 0xB)
+        if ((*((u8 *) (((s8 *) gameState) + 0x70))) == 0xB)
         {
           sp10[3] &= 0xFB;
           temp_a0 = var_s1 + var_s0;
@@ -183,9 +183,9 @@ __repair_literal = 0x10;
     }
     while (var_s0 < 8);
       D_801080CA = func_800EB1F4(D_801080CA, var_a1, var_a2, var_a3);
-      *((s8 *) (((s8 *) D_80096A0C) + 0x72)) = func_800EB0A8(D_801080CA, *(D_801080CC + D_801080CA));
-      temp_v0_5 = *((u8 *) (((s8 *) D_80096A0C) + 0x70));
-      if (((((temp_v0_5 == 6) | (temp_v0_5 == 4)) != 0) && ((*((u8 *) (((s8 *) D_80096A0C) + 0x2950))) == 6)) && (D_80108225 != 0))
+      *((s8 *) (((s8 *) gameState) + 0x72)) = func_800EB0A8(D_801080CA, *(D_801080CC + D_801080CA));
+      temp_v0_5 = *((u8 *) (((s8 *) gameState) + 0x70));
+      if (((((temp_v0_5 == 6) | (temp_v0_5 == 4)) != 0) && ((*((u8 *) (((s8 *) gameState) + 0x2950))) == 6)) && (D_80108225 != 0))
     {
       func_800EB23C(var_s2);
       D_80108225 = 0;

@@ -1,6 +1,6 @@
 typedef union { s64 q; struct { s32 hi; s32 lo; } w; } Mul;
 
-extern void *D_80096A0C;
+extern void *gameState;
 extern s8 D_801080D4;
 extern char D_801083B0[];
 
@@ -8,7 +8,7 @@ void func_800ECD54(void) {
     u8 frame[8];
     s32 v;
     s32 r;
-    v = *(u8 *)(D_801083B0 + *(u8 *)((s8 *)D_80096A0C + 0x72));
+    v = *(u8 *)(D_801083B0 + *(u8 *)((s8 *)gameState + 0x72));
     if ((u32)(v - 0x10) < 2U) {
         r = 4;
     } else {

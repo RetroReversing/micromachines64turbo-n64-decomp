@@ -15,7 +15,7 @@ M2C_UNK func_8004C9D8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* ext
 M2C_UNK addFormattedTextEntry(M2C_UNK *, s16, s16, M2C_UNK, s32, s32, s32, s32, s32, M2C_UNK *); /* extern */
 M2C_UNK drawTextureVariant(M2C_UNK, s16, M2C_UNK);       /* extern */
 extern M2C_UNK D_80027120;
-extern void *D_800AD1E4;
+extern void *gfxCursor;
 extern M2C_UNK D_800BD320;
 
 void func_80063698(s16 arg0, s16 arg1) {
@@ -24,7 +24,7 @@ void func_80063698(s16 arg0, s16 arg1) {
 
     var_s1 = arg1;
     {
-        void **b = &D_800AD1E4;
+        void **b = &gfxCursor;
         void *g = *b;
         *b = g + 8;
         M2C_FIELD(g, s32 *, 0) = 0xFA000000;
@@ -39,7 +39,7 @@ void func_80063698(s16 arg0, s16 arg1) {
         addFormattedTextEntry(&D_80027120, arg0, (s16) (var_s1 + 0x2D), 0, 0, 0, 0, 0, 0, &D_800BD320);
     }
     {
-        void **b = &D_800AD1E4;
+        void **b = &gfxCursor;
         void *g = *b;
         *b = g + 8;
         M2C_FIELD(g, s32 *, 0) = 0xFA000000;

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 extern u8 D_80093268;
 extern s32 D_80093270;
 extern s32 D_80093274;
-extern void *volatile D_80096A0C;
+extern void *volatile gameState;
 
 void func_800F2F9C(void) {
     u8 temp_v0;
@@ -24,11 +24,11 @@ void func_800F2F9C(void) {
     if (D_80093268 != 0) {
         var_v0 = 1;
     } else {
-        temp_v1 = *(u8 *)((s8 *)D_80096A0C + 0x71);
+        temp_v1 = *(u8 *)((s8 *)gameState + 0x71);
         switch ((s32)temp_v1) {
         case 0:
             D_80093270 = 1;
-            temp_v0 = *(u8 *)((s8 *)D_80096A0C + 0x70);
+            temp_v0 = *(u8 *)((s8 *)gameState + 0x70);
             switch ((s32)temp_v0) {
             case 0:
                 D_80093274 = 5;
@@ -42,15 +42,15 @@ void func_800F2F9C(void) {
             }
         case 1:
         case 2:
-            var_v0 = *(u8 *)((s8 *)D_80096A0C + 0x6E);
+            var_v0 = *(u8 *)((s8 *)gameState + 0x6E);
             D_80093270 = var_v0;
             D_80093274 = var_v0;
             return;
         case 3:
-            if (*(u8 *)((s8 *)D_80096A0C + 0x70) == 8) {
+            if (*(u8 *)((s8 *)gameState + 0x70) == 8) {
                 var_v0 = 2;
             } else {
-                var_v0 = *(u8 *)((s8 *)D_80096A0C + 0x6E);
+                var_v0 = *(u8 *)((s8 *)gameState + 0x6E);
             }
             break;
         default:

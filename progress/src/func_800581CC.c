@@ -12,15 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_80096A0C;
+extern void *gameState;
 
 void func_800581CC(void) {
     s8 var_v1;
 
-    M2C_FIELD(D_80096A0C, s8 *, 0x2951) = 0;
+    M2C_FIELD(gameState, s8 *, 0x2951) = 0;
     var_v1 = 3;
-    if (M2C_FIELD(D_80096A0C, u8 *, 0x6D) != 0) {
+    if (M2C_FIELD(gameState, u8 *, 0x6D) != 0) {
         var_v1 = 9;
     }
-    M2C_FIELD(D_80096A0C, s8 *, 0x2952) = var_v1;
+    M2C_FIELD(gameState, s8 *, 0x2952) = var_v1;
 }

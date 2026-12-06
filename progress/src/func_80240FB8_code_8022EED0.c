@@ -1,6 +1,6 @@
-s32 func_80031B14(s32);
-s32 func_800572EC(void *, s32, s32, s32, s32, s32, s32);
-s32 func_800598D0();
+s32 playSfx(s32);
+s32 startMenuAnim(void *, s32, s32, s32, s32, s32, s32);
+s32 raiseMenuConfirmFlag();
 s32 func_80068454();
 s32 func_800684A0();
 s32 func_800E6C9C(s32, s32);
@@ -37,30 +37,30 @@ void func_80240FB8_code_8022EED0(void)
   temp_v1 = func_80068454();
   if ((temp_s0 & 0x4000))
   {
-    func_800598D0();
-    func_80031B14(0xA);
+    raiseMenuConfirmFlag();
+    playSfx(0xA);
     *((u8 *) (((s8 *) D_800BD09D) + 0)) = (u8) (*((u8 *) (((s8 *) D_800BD09D) + 1)));
     *((s8 *) (((s8 *) D_800BD09D) + 2)) = 2;
     *((u8 *) (((s8 *) D_800BD09D) + 1)) = 3U;
-    func_800572EC(D_800BD09D - 0xF1, 3, 0x1E, 0, 0, 0x100, 1);
+    startMenuAnim(D_800BD09D - 0xF1, 3, 0x1E, 0, 0, 0x100, 1);
     func_800E6C9C(6, 3);
     return;
   }
   if (temp_s0 & 0x9000)
   {
-    func_80031B14(6);
+    playSfx(6);
     func_802404D4_code_8022EED0();
     return;
   }
   if (inline_fn(temp_s0))
   {
-    func_80031B14(6);
+    playSfx(6);
     func_8023F75C_code_8022EED0();
     return;
   }
   if (temp_s0 & 1)
   {
-    func_80031B14(6);
+    playSfx(6);
     func_8023F870_code_8022EED0();
     return;
   }

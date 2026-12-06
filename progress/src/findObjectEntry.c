@@ -4,7 +4,7 @@ extern char D_800B2DB0[];
 extern char D_800B2DB1[];
 extern char D_800B2DB2[];
 
-s32 func_80044080(s32 arg0, s32 arg1) {
+s32 findObjectEntry(s32 arg0, s32 arg1) {
     u8 __repair_frame[8];
     char *__base_D_800B2DA8;
     s32 temp_v1;

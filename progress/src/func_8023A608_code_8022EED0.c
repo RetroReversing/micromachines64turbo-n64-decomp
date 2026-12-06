@@ -4,7 +4,7 @@ extern void func_80057B60(u8 *, void *, s32);
 extern void func_80059790(void *, s32);
 extern void *func_800EA908(s16);
 extern s32 sprintf();
-extern void *D_80096A0C;
+extern void *gameState;
 extern u8 D_800BBE10[];
 extern u8 D_800BC310;
 extern u8 D_800BC330;
@@ -76,7 +76,7 @@ void func_8023A608_code_8022EED0(s32 arg0)
     u8 *last = &D_800BC427;
     if ((*last) == 0)
     {
-      sprintf(&D_800BC427 - 0xD7, &D_8022E7F8, (((*((u8 *) (((u8 *) D_80096A0C) + 0x84))) * 0x510) + ((u8 *) D_80096A0C)) - 0x467);
+      sprintf(&D_800BC427 - 0xD7, &D_8022E7F8, (((*((u8 *) (((u8 *) gameState) + 0x84))) * 0x510) + ((u8 *) gameState)) - 0x467);
       {
         u8 *q = last - 0xD7;
         u8 *r = q - inline_fn();

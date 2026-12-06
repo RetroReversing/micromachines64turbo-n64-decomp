@@ -8,7 +8,7 @@ typedef union
   } words;
   long long force_structure_alignment;
 } Gfx;
-extern Gfx *D_800AD1E4;
+extern Gfx *gfxCursor;
 extern u8 D_8010FB68;
 extern s32 D_8010FBB0;
 extern s32 D_8010FBC0;
@@ -32,7 +32,7 @@ void func_800DABD4(s16 arg0, s16 arg1)
   u8 byte54;
   func_800607FC(&D_8010FBB0, &D_8010FBC0);
   {
-    Gfx **gfxp = &D_800AD1E4;
+    Gfx **gfxp = &gfxCursor;
     s32 cmdE700;
     GFX(gfxp, cmdE700 = 0xE7000000, 0);
     GFX(gfxp, 0xB6000000, -1);
@@ -61,7 +61,7 @@ void func_800DABD4(s16 arg0, s16 arg1)
     u32 sync = 0xE7000000;
     for (high = arg0; 0;) {}
     for (low = arg1; 0;) {}
-    gfxp = &D_800AD1E4;
+    gfxp = &gfxCursor;
     do
     {
       next = *((void **) (((char *) cur) + 0x48));

@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_80096A0C;
+extern void *gameState;
 
 void func_80059948(void) {
-    M2C_FIELD(D_80096A0C, s16 *, 0x34C0) = 2;
+    M2C_FIELD(gameState, s16 *, 0x34C0) = 2;
 }

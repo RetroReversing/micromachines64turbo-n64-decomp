@@ -1,10 +1,10 @@
-s32 func_80031B14(s32);
-s32 func_800572EC(s8 *, s32, s32, s32, s32, s32, s32);
+s32 playSfx(s32);
+s32 startMenuAnim(s8 *, s32, s32, s32, s32, s32, s32);
 s32 func_800579AC(s32 *, s32, s32, s32, s32, s32, s32, s32);
 s32 func_800E6A18(s32 *, s32, s32);
 s32 func_800E6C9C(s32, s32, s32 *);
 extern s32 D_305A3A0;
-extern void *D_80096A0C;
+extern void *gameState;
 extern s32 D_800BBB50;
 extern s32 D_800BBB70;
 extern s32 D_800BBB74;
@@ -52,9 +52,9 @@ void func_80238020_code_8022EED0(void) {
     func_800579AC(&D_800BBB50, 1, 1, 1, -0xA0, -0x30, 0x140, 0x40);
     p = &D_800BBC4C;
     *p = 0;
-    func_800572EC(p + 1, 2, 0xF, 0, 0x140, 0, 1);
-    func_80031B14(9);
-    temp_v0_2 = *(u8 *)((s8 *)D_80096A0C + 0x70);
+    startMenuAnim(p + 1, 2, 0xF, 0, 0x140, 0, 1);
+    playSfx(9);
+    temp_v0_2 = *(u8 *)((s8 *)gameState + 0x70);
     switch (temp_v0_2) {
     case 5:
         var_s1 = 0x15;
@@ -69,7 +69,7 @@ void func_80238020_code_8022EED0(void) {
         var_s1 = 0x14;
         break;
     case 9:
-        temp_v1 = *(u8 *)((s8 *)D_80096A0C + 0x6E);
+        temp_v1 = *(u8 *)((s8 *)gameState + 0x6E);
         switch (temp_v1) {
         case 4:
             var_s1 = 0x1A;
@@ -88,10 +88,10 @@ void func_80238020_code_8022EED0(void) {
     }
     func_800E6A18(&D_8022E57C, var_s1, 0);
     D_80247A20 = 0;
-    if (*(u8 *)((s8 *)D_80096A0C + 0x2950) >= 3U &&
-        (u32)(*(u8 *)((s8 *)D_80096A0C + 0x71) - 1) >= 2U &&
-        (u32)(*(u8 *)((s8 *)D_80096A0C + 0x70) - 7) >= 2U) {
-        temp_v1 = *(u8 *)((s8 *)D_80096A0C + 0x70);
+    if (*(u8 *)((s8 *)gameState + 0x2950) >= 3U &&
+        (u32)(*(u8 *)((s8 *)gameState + 0x71) - 1) >= 2U &&
+        (u32)(*(u8 *)((s8 *)gameState + 0x70) - 7) >= 2U) {
+        temp_v1 = *(u8 *)((s8 *)gameState + 0x70);
         if (temp_v1 != 9) {
             D_80247A20 = 1;
         }

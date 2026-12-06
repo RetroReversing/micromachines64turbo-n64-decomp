@@ -22,7 +22,7 @@ M2C_UNK func_800E6A18(s32, M2C_UNK, M2C_UNK);       /* extern */
 s32 func_800EA908(M2C_UNK);                         /* extern */
 M2C_UNK func_802248D4_code_80222D60(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK func_8023CB6C_code_8022EED0();              /* extern */
-extern void *D_80096A0C;
+extern void *gameState;
 extern M2C_UNK D_800BBB54;
 extern M2C_UNK D_800BBB74;
 extern M2C_UNK D_800BBB94;
@@ -53,7 +53,7 @@ void func_8023CD20(void) {
         var_a0 = func_800EA908(0x8D);
         var_a1 = 0x22;
       func_800E6A18(var_a0, var_a1, 0);
-    } else if (M2C_FIELD(D_80096A0C, u8 *, 0x70) == 7) {
+    } else if (M2C_FIELD(gameState, u8 *, 0x70) == 7) {
         var_a0 = func_800EA908(0x8E);
         var_a1 = 0x13;
       func_800E6A18(var_a0, var_a1, 0);

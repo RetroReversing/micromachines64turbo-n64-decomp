@@ -2,7 +2,7 @@ void *func_8002CC90(void);
 s32 func_80234648_code_8022EED0(f32, f32, u8 *, u8 *, u8 *, u8 *);
 void func_80235680_code_8022EED0(s32);
 s32 func_80236E40_code_8022EED0(u8, s32);
-extern void *D_80096A0C;
+extern void *gameState;
 extern f64 D_8022E520;
 extern char D_80257AF0[];
 extern char D_80257AF4[];
@@ -34,7 +34,7 @@ void func_802378B0_code_8022EED0(void)
   u8 temp_a0;
   void *temp_a0_3;
   func_8002CC90();
-  temp_a0 = *((u8 *) (((s8 *) D_80096A0C) + 0x6E));
+  temp_a0 = *((u8 *) (((s8 *) gameState) + 0x6E));
   temp_v1 = temp_a0 & 0xFF;
   if ((temp_v1 != D_8025A5E8) && (((u8) D_8025A5E8) < temp_v1))
   {
@@ -69,13 +69,13 @@ void func_802378B0_code_8022EED0(void)
         if (((*(D_80257B22 + temp_a0_2)) == 1) && ((sp18 == 1) & (((temp_v1_shift & 0xFF) == 0xF))))
         {
           *((s32 *) (D_80257B10 + temp_a0_2)) = 0;
-          *((u8 *) (((s8 *) D_80096A0C) + 0x6E)) -= 1;
+          *((u8 *) (((s8 *) gameState) + 0x6E)) -= 1;
         }
-        if ((*((u8 *) (((s8 *) D_80096A0C) + 0x6E))) == 0)
+        if ((*((u8 *) (((s8 *) gameState) + 0x6E))) == 0)
         {
-          *((u8 *) (((s8 *) D_80096A0C) + 0x6E)) = 1U;
+          *((u8 *) (((s8 *) gameState) + 0x6E)) = 1U;
         }
-        D_8025A5E8 = *((u8 *) (((s8 *) D_80096A0C) + 0x6E));
+        D_8025A5E8 = *((u8 *) (((s8 *) gameState) + 0x6E));
       }
     }
     while (0);

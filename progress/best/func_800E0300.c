@@ -1,4 +1,4 @@
-extern void *D_800AD1E4;
+extern void *gfxCursor;
 void func_800E0300(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   void **__base_D_800AD1E4;
@@ -23,7 +23,7 @@ void func_800E0300(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   void *temp_v1_7;
   void *temp_v1_8;
   void *temp_v1_9;
-  __base_D_800AD1E4 = &D_800AD1E4;
+  __base_D_800AD1E4 = &gfxCursor;
   temp_v1 = *__base_D_800AD1E4;
   *__base_D_800AD1E4 = temp_v1 + 8;
   *((s32 *) (((s8 *) temp_v1) + 0)) = 0xFD100000;
@@ -106,7 +106,7 @@ void func_800E0300(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     temp_v0_4_web = ((s32) (arg3 << 0x12)) >> 0xD;
     *((s32 *) (((s8 *) b4) + 4)) = (s32) (((-((-(temp_v0_4_web < 1)) & temp_v0_4_web)) & 0xFFFF) | var_a2);
   }
-  __base_D_800AD1E4 = &D_800AD1E4;
+  __base_D_800AD1E4 = &gfxCursor;
   temp_v1_14 = *__base_D_800AD1E4;
   *__base_D_800AD1E4 = temp_v1_14 + 8;
   *((s32 *) (((s8 *) temp_v1_14) + 0)) = 0xB3000000;

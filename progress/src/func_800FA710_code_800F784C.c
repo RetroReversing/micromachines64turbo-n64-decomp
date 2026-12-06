@@ -16,22 +16,22 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800572EC(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
+M2C_UNK startMenuAnim(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
 M2C_UNK func_800F6594_code_800F4F08(void);        /* extern */
 extern s8 D_80093277;
-extern void *D_80096A0C;
+extern void *gameState;
 extern void *D_80108220;
 
 void func_800FA710_code_800F784C(void) {
   char wide_sum;
     wide_sum = M2C_FIELD(D_80108220, u8 *, 0x5D7) + (D_80093277 - 1);
     M2C_FIELD(D_80108220, u8 *, 0x5D7) = (u8) wide_sum;
-    if ((u8) M2C_FIELD(D_80108220, u8 *, 0x5D7) < (u8) M2C_FIELD(D_80096A0C, u8 *, 0x6E)) {
+    if ((u8) M2C_FIELD(D_80108220, u8 *, 0x5D7) < (u8) M2C_FIELD(gameState, u8 *, 0x6E)) {
         M2C_FIELD(D_80108220, s8 *, 0x5D6) = 1;
         return;
     }
     M2C_FIELD(D_80108220, s8 *, 0x5D6) = 8;
     func_800F6594_code_800F4F08();
-    func_800572EC(D_80108220 + 0xFCE, 3, 0xF, 0, 0, 0x140, 1);
-    func_800572EC(D_80108220 + 0x5C8, 3, 0xF, 0, 0, 0x2BC, 1);
+    startMenuAnim(D_80108220 + 0xFCE, 3, 0xF, 0, 0, 0x140, 1);
+    startMenuAnim(D_80108220 + 0x5C8, 3, 0xF, 0, 0, 0x2BC, 1);
 }

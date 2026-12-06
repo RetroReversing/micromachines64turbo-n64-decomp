@@ -30,8 +30,8 @@ M2C_UNK func_80233F64_code_8022EED0();              /* extern */
 M2C_UNK func_80236590_code_8022EED0();              /* extern */
 M2C_UNK func_80236DD4_code_8022EED0();              /* extern */
 extern M2C_UNK D_30750D0;
-extern void *D_80096A0C;
-extern void *D_800AD1E4;
+extern void *gameState;
+extern void *gfxCursor;
 extern s32 D_80100AC4;
 extern u8 D_80246150;
 extern s16 D_8024C2DC;
@@ -54,7 +54,7 @@ block_4:
     func_8002B31C(0, 0, 0x71);
     func_8022F48C_code_8022EED0();
     func_8022FE80_code_8022EED0();
-    __base_D_800AD1E4 = &D_800AD1E4;
+    __base_D_800AD1E4 = &gfxCursor;
     temp_v1 = (*__base_D_800AD1E4);
     (*__base_D_800AD1E4) = temp_v1 + 8;
     M2C_FIELD(temp_v1, s32 *, 0) = 0xE7000000;
@@ -74,7 +74,7 @@ block_4:
     func_802334BC_code_8022EED0();
     func_802321FC_code_8022EED0();
     func_80232FB0_code_8022EED0();
-    if ((M2C_FIELD(D_80096A0C, u8 *, 0x73) == 0) || (D_80246150 != 0)) {
+    if ((M2C_FIELD(gameState, u8 *, 0x73) == 0) || (D_80246150 != 0)) {
         func_80233F64_code_8022EED0();
     }
     func_8002B7C4(0x60, 0x20, 0xD0, 0xF, &D_30750D0, 1);

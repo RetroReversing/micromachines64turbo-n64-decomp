@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 u8 func_8002C53C(void);                                /* extern */
 void *func_8002CC90();                              /* extern */
-extern void *D_80096A0C;
+extern void *gameState;
 extern s32 D_800AD1B4;
 extern u8 D_800BD998;
 extern s32 D_800BD9A0;
@@ -37,7 +37,7 @@ void func_800681C8(s32 arg0) {
     D_800BD998 = 0;
     var_a1 = func_8002CC90();
     var_a2 = 0;
-    base = D_80096A0C;
+    base = gameState;
     do {
         var_v0 = base + var_a2;
         temp_v1 = (*(u8 *)((s8 *)var_v0 + 0x79));

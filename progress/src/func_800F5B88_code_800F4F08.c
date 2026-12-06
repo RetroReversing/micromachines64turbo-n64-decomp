@@ -1,4 +1,4 @@
-extern void *D_80096A0C;
+extern void *gameState;
 struct __rows_D_80096A0C_10
 {
   char pad[0x2980];
@@ -14,10 +14,10 @@ s32 func_800F5B88_code_800F4F08(s32 arg0)
   s32 var_a0;
   unsigned short temp_a1;
   s32 temp_v1;
-  temp_v1 = ((struct __rows_D_80096A0C_10 *) D_80096A0C)->e[arg0].m8;
+  temp_v1 = ((struct __rows_D_80096A0C_10 *) gameState)->e[arg0].m8;
   do
   {
-    temp_a1 = *((u8 *) (((s8 *) D_80096A0C) + 0x6E));
+    temp_a1 = *((u8 *) (((s8 *) gameState) + 0x6E));
     var_a0 = 0;
   }
   while (0);

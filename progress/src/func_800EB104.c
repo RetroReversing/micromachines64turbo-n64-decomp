@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_80096A0C;
+extern void *gameState;
 
 s32 func_800EB104(void) {
     void *p80096A0C;
@@ -27,15 +27,15 @@ s32 func_800EB104(void) {
     int temp;
 
     do {
-        p80096A0C = D_80096A0C;
+        p80096A0C = gameState;
         temp_v1 = (*(u8 *)((s8 *)p80096A0C + 0x70));
 p80096A0C = 0;
     } while (0);
     var_a2 = 2;
     if ((temp_v1 == 7) || (var_v0 = 2, (temp_v1 == 0xB))) {
   s32 temp2;
-        var_v0_2 = D_80096A0C;
-        p80096A0C_1 = D_80096A0C;
+        var_v0_2 = gameState;
+        p80096A0C_1 = gameState;
         temp2 = (s32) (*(u8 *)((s8 *)p80096A0C_1 + 0x6E));
         var_a1 = 0;
         if (temp2 > 0) {
@@ -47,9 +47,9 @@ for (;;)
                 var_a2 = temp == 0;
             } else {
                 var_a1 += 1;
-                p80096A0C_1 = D_80096A0C;
+                p80096A0C_1 = gameState;
                 var_v0_2 = p80096A0C_1 + var_a1;
-                if (var_a1 < (s32) (*(u8 *)((s8 *)D_80096A0C + 0x6E))) {
+                if (var_a1 < (s32) (*(u8 *)((s8 *)gameState + 0x6E))) {
                     continue;
                 }
             }

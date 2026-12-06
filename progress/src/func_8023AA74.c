@@ -1,13 +1,13 @@
 s32 func_8002CC90();
-s32 func_80031B14(s32);
-s32 func_800570B8(u8);
-s32 func_800572EC(u8 *, s32, s32, s32, s32, s32, s32);
+s32 playSfx(s32);
+s32 isMenuAnimRunning(u8);
+s32 startMenuAnim(u8 *, s32, s32, s32, s32, s32, s32);
 s32 func_80059360(void *, u8 *);
 s32 func_800681C8(s32);
 s32 func_8023A524_code_8022EED0(s32);
 void func_8023A608_code_8022EED0(s32);
 typedef struct { u8 b0; u8 b1; u8 b2; u8 b3; } BC;
-extern void *D_80096A0C;
+extern void *gameState;
 extern BC D_800BC428;
 extern s32 D_800BD9C0[];
 extern s32 D_80247AE0;
@@ -32,13 +32,13 @@ s32 func_8023AA74(s32 arg0)
   switch (D_800BC428.b2)
   {
   case 0:
-    if (!(func_800570B8(D_800BC428.b3) & 0xFF))
+    if (!(isMenuAnimRunning(D_800BC428.b3) & 0xFF))
     {
       D_800BC428.b2 = 1;
     }
     break;
   case 2:
-    if (!(func_800570B8(D_800BC428.b3) & 0xFF))
+    if (!(isMenuAnimRunning(D_800BC428.b3) & 0xFF))
     {
       return 1;
     }
@@ -52,7 +52,7 @@ s32 func_8023AA74(s32 arg0)
     temp_v1 = inline_fn(arg0, arg0);
     if ((temp_s1 & 0x800) || (temp_v1 & 1))
     {
-      func_80031B14(0);
+      playSfx(0);
       p = &D_800BC428.b0;
       b = *p;
       var_v1 = b + 3;
@@ -65,7 +65,7 @@ s32 func_8023AA74(s32 arg0)
     }
     else if ((temp_s1 & 0x400) || (temp_v1 & 2))
     {
-      func_80031B14(0);
+      playSfx(0);
       p = &D_800BC428.b0;
       b = *p;
       var_v1 = b + 5;
@@ -78,12 +78,12 @@ s32 func_8023AA74(s32 arg0)
     }
     else if ((temp_s1 & 0x200) || (temp_v1 & 4))
     {
-      func_80031B14(0);
+      playSfx(0);
       D_800BC428.b1 = (D_800BC428.b1 + 9) % 10;
     }
     else if ((temp_s1 & 0x100) || (temp_v1 & 8))
     {
-      func_80031B14(0);
+      playSfx(0);
       D_800BC428.b1 = (D_800BC428.b1 + 0xB) % 10;
     }
     temp = D_800BC428.b0 * 0xA;
@@ -94,11 +94,11 @@ s32 func_8023AA74(s32 arg0)
       {
         if (*((u8 *)&D_800BC428 - 1) != 0)
         {
-          func_80059360((((*(u8 *)((s8 *)D_80096A0C + 0x84)) * 0x510) + (s8 *)D_80096A0C) - 0x467, (s8 *)&D_800BC428 - 0x10);
+          func_80059360((((*(u8 *)((s8 *)gameState + 0x84)) * 0x510) + (s8 *)gameState) - 0x467, (s8 *)&D_800BC428 - 0x10);
         }
         D_800BC428.b2 = 2;
-        func_800572EC(&D_800BC428.b3, 3, 0xF, 0, 0, -0xA0, 1);
-        func_80031B14(0xA);
+        startMenuAnim(&D_800BC428.b3, 3, 0xF, 0, 0, -0xA0, 1);
+        playSfx(0xA);
       }
     }
     break;

@@ -1,7 +1,7 @@
 s16 func_800411B0();
 s32 func_800E61EC();
 extern s32 D_80094270;
-extern void *D_80096A0C;
+extern void *gameState;
 extern s32 D_800B2D60;
 extern s32 D_800B2D64;
 void func_800447C8(s32 arg0, s32 arg1, s32 arg2) {
@@ -9,7 +9,7 @@ void func_800447C8(s32 arg0, s32 arg1, s32 arg2) {
     do { var_a1 = arg1; } while (0);
     var_a2 = arg2;
     var_s2 = 2;
-    if (*(u8 *)((s8 *)D_80096A0C + 0x70) == 7) var_s2 = *(u8 *)((s8 *)D_80096A0C + 0x6E);
+    if (*(u8 *)((s8 *)gameState + 0x70) == 7) var_s2 = *(u8 *)((s8 *)gameState + 0x6E);
     var_s1 = 0;
     var_s0 = 0;
     if (var_s2 != 0) {

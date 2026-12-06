@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK buildTransformMatrix(s32 *, s16 *, s16 *, s32);    /* extern */
 s32 osVirtualToPhysical(s32);                             /* extern */
-extern M2C_UNK D_800AD1E4;
-extern void *D_800AD200;
+extern M2C_UNK gfxCursor;
+extern void *renderState;
 extern f32 D_800CE128;
 extern f32 D_800CE12C;
 
@@ -28,8 +28,8 @@ void func_800F06F0(s32 arg0, s32 arg1, s32 arg2, f32 arg3) {
     s32 temp_s0_2;
     void *temp_s2;
 
-    temp_s0 = M2C_FIELD(D_800AD200, s32 *, 0x11308);
-    M2C_FIELD(D_800AD200, s32 *, 0x11308) = (s32) (temp_s0 + 0x40);
+    temp_s0 = M2C_FIELD(renderState, s32 *, 0x11308);
+    M2C_FIELD(renderState, s32 *, 0x11308) = (s32) (temp_s0 + 0x40);
     sp20[1] = 0;
     sp20[2] = 0;
     sp20[0] = 0;
@@ -41,9 +41,9 @@ void func_800F06F0(s32 arg0, s32 arg1, s32 arg2, f32 arg3) {
     sp28[1] = (s16) temp_fv1;
     sp28[0] = (s16) temp_fv1;
     buildTransformMatrix(sp10, sp20, sp28, temp_s0);
-    temp_s2 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
-    M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0) = (void *) (temp_s2 + 8);
+    temp_s2 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
+    M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_s2 + 8);
     M2C_FIELD(temp_s2, s32 *, 0) = 0x01040040;
     temp_s0_2 = osVirtualToPhysical(temp_s0);
-    M2C_FIELD(temp_s2, s32 *, 4) = (s32) ((temp_s0_2 - osVirtualToPhysical(M2C_FIELD(&D_800AD1E4, s32 *, 0x1C))) + 0x01000000);
+    M2C_FIELD(temp_s2, s32 *, 4) = (s32) ((temp_s0_2 - osVirtualToPhysical(M2C_FIELD(&gfxCursor, s32 *, 0x1C))) + 0x01000000);
 }

@@ -1,4 +1,4 @@
-extern s32 D_80096A0C;
+extern s32 gameState;
 
 void func_80058100(void) {
     s32 var_v1;
@@ -6,7 +6,7 @@ void func_80058100(void) {
     s32 offset;
 
     var_v1 = 0;
-    base = D_80096A0C;
+    base = gameState;
     do {
         offset = ((((var_v1 * 4) + var_v1) * 0x10) + var_v1) * 0x10;
         *(s16 *)((s8 *)(base + offset) + 0x418) = 0;

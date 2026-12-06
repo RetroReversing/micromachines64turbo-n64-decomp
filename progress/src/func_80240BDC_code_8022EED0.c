@@ -1,4 +1,4 @@
-s32 func_80031B14();
+s32 playSfx();
 s32 func_8023E564_code_8022EED0();
 s32 func_8023E81C_code_8022EED0();
 extern s8 D_800BC6D4[];
@@ -138,6 +138,6 @@ void func_80240BDC_code_8022EED0(s32 arg0, s32 arg1, s32 *arg2, s32 arg3)
 
   if ((temp_s0 & 0xFF) != (*((u8 *) (((char *) (&D_800BD09E)) + 0))))
   {
-    func_80031B14(0);
+    playSfx(0);
   }
 }

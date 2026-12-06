@@ -2,7 +2,7 @@
 
 extern s32 D_800AD188;
 extern s32 D_800AD18C;
-extern void *D_800AD1E4;
+extern void *gfxCursor;
 
 void func_8002E9AC(void)
 {
@@ -16,7 +16,7 @@ void func_8002E9AC(void)
     void *temp_a1;
     s32 temp_v0;
 
-    __base_D_800AD1E4 = &D_800AD1E4;
+    __base_D_800AD1E4 = &gfxCursor;
     temp_v1 = *__base_D_800AD1E4;
     *__base_D_800AD1E4 = temp_v1 + 8;
     M2C_FIELD(temp_v1, s32 *, 0) = 0xE7000000;

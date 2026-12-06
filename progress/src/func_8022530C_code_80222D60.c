@@ -17,19 +17,19 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_8022517C_code_80222D60(s32);               /* extern */
-extern void *D_80096A0C;
+extern void *gameState;
 
 s32 func_8022530C_code_80222D60(s32 arg0) {
     s32 var_s0;
 
     var_s0 = 0;
-    if (var_s0 < (s32) M2C_FIELD(D_80096A0C, u8 *, 0x85)) {
+    if (var_s0 < (s32) M2C_FIELD(gameState, u8 *, 0x85)) {
 do {
         if (!(func_8022517C_code_80222D60(var_s0) != arg0))
       break;
 
             var_s0 += 1;
-            } while (var_s0 < (s32) M2C_FIELD(D_80096A0C, u8 *, 0x85));
+            } while (var_s0 < (s32) M2C_FIELD(gameState, u8 *, 0x85));
     }
-    return var_s0 < (s32) M2C_FIELD(D_80096A0C, u8 *, 0x85);
+    return var_s0 < (s32) M2C_FIELD(gameState, u8 *, 0x85);
 }

@@ -7,7 +7,7 @@ s32 func_8023EA58_code_8022EED0(s8, void *, u8);
 s32 func_802400F0_code_8022EED0(u8 *, u8 *);
 s32 func_80243F00_code_80243F00(s32 *, void *, void *, u8);
 s32 sprintf();
-extern s32 D_80096A0C;
+extern s32 gameState;
 extern u8 D_800BCE06[];
 extern u8 D_800BCF66[];
 extern u8 D_800BCFA9;
@@ -42,8 +42,8 @@ void func_802401D4_code_8022EED0(s8 arg0)
   do
   {
     do { temp = (arg0 * 0x510) + 0xA8;
-    temp_s5 = temp + D_80096A0C;
-    temp_s1 = (0x2928 + D_80096A0C) + (arg0 * 5); } while (0);
+    temp_s5 = temp + gameState;
+    temp_s1 = (0x2928 + gameState) + (arg0 * 5); } while (0);
   }
   while (0);
   func_80059360(&D_800BD099, &D_8022E974);
@@ -101,7 +101,7 @@ void func_802401D4_code_8022EED0(s8 arg0)
   sprintf((&D_800BCFA9) + 0xE, &D_8022E978, (s32 *) 3, *((u8 *) (((char *) temp_s5) + 0xA)), temp_s5 + 1);
   if (func_8023037C_code_8022EED0((&D_800BCFA9) + 0xD6, ((&D_800BCFA9) + 0xE) + 0xE2, (unsigned int) *p, &D_8025A7F0, (w + 0x7F) & 0xF80, (&D_800BCFA9) + 0xE, &D_80247BC4) & 0xFF)
   {
-    { char *__repair_store_address = (char *)D_80096A0C; __repair_store_address += (arg0 * 0x510); *(s8 *)(__repair_store_address + 0xB3) = 1; }
+    { char *__repair_store_address = (char *)gameState; __repair_store_address += (arg0 * 0x510); *(s8 *)(__repair_store_address + 0xB3) = 1; }
   }
   }
 }

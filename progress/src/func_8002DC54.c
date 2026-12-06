@@ -20,7 +20,7 @@ extern s32 D_80093270;
 extern s32 D_80093278;
 extern s8 D_8009328D;
 extern s8 D_8009328E;
-extern void *D_80096A0C;
+extern void *gameState;
 extern char D_801083B0[];
 
 void func_8002DC54(void) {
@@ -28,11 +28,11 @@ void func_8002DC54(void) {
     u8 temp_v1;
 
     func_80058480(0);
-    D_80093270 = (s32) M2C_FIELD(D_80096A0C, u8 *, 0x6E);
-    D_8009326C = (s32) M2C_FIELD(D_80096A0C, u8 *, 0x6F);
-    D_80093278 = (s32) *(D_801083B0 + M2C_FIELD(D_80096A0C, u8 *, 0x72));
-    D_8009328D = M2C_FIELD(D_80096A0C, s8 *, 0x68) > 0;
-    temp_v1 = M2C_FIELD(D_80096A0C, u8 *, 0x70);
+    D_80093270 = (s32) M2C_FIELD(gameState, u8 *, 0x6E);
+    D_8009326C = (s32) M2C_FIELD(gameState, u8 *, 0x6F);
+    D_80093278 = (s32) *(D_801083B0 + M2C_FIELD(gameState, u8 *, 0x72));
+    D_8009328D = M2C_FIELD(gameState, s8 *, 0x68) > 0;
+    temp_v1 = M2C_FIELD(gameState, u8 *, 0x70);
     switch (temp_v1) {
     case 2:
     case 3:
@@ -57,7 +57,7 @@ void func_8002DC54(void) {
         break;
     }
     var_a1 = 0;
-    if ((M2C_FIELD(D_80096A0C, u8 *, 0x71) == 2) || (M2C_FIELD(D_80096A0C, u8 *, 0x70) == 9)) {
+    if ((M2C_FIELD(gameState, u8 *, 0x71) == 2) || (M2C_FIELD(gameState, u8 *, 0x70) == 9)) {
         var_a1 = 1;
     }
     D_8009328E = var_a1;

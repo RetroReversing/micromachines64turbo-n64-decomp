@@ -1,7 +1,7 @@
 s32 func_80068EC4();
 extern s32 D_80093264;
 extern u8 D_80093268;
-extern void *D_80096A0C;
+extern void *gameState;
 typedef struct { u16 f0; u8 pad[14]; } Slot_800BDBA0;
 extern Slot_800BDBA0 D_800BDBA0[];
 extern char D_800BDBA4[];
@@ -32,7 +32,7 @@ void func_80068CE0(void) {
     D_800BDED4[i].f0 = 0;
     D_800BE1E8 = D_800BDEC8;
     D_800BE1EC = 0;
-    if ((D_80093268 == 0) && (*((u8 *) ((s8 *) D_80096A0C + 0x74)) != 0)) {
+    if ((D_80093268 == 0) && (*((u8 *) ((s8 *) gameState + 0x74)) != 0)) {
         i = 0;
         if (D_800BDEC0 > 0) {
             do {

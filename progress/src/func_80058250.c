@@ -19,12 +19,12 @@ M2C_UNK func_80058140();                            /* extern */
 M2C_UNK func_80058148(void *);                      /* extern */
 M2C_UNK func_800581CC();                            /* extern */
 M2C_UNK func_800581F8();                            /* extern */
-extern void *D_80096A0C;
+extern void *gameState;
 
 void func_80058250(void) {
     u8 temp_v1;
 
-    temp_v1 = M2C_FIELD(D_80096A0C, u8 *, 0x70);
+    temp_v1 = M2C_FIELD(gameState, u8 *, 0x70);
     switch (temp_v1) {
     case 8:
         func_80057FAC();
@@ -55,7 +55,7 @@ block_4:
         func_800581F8();
         break;
     }
-    if ((M2C_FIELD(D_80096A0C, u8 *, 0x70) == 9) || (M2C_FIELD(D_80096A0C, u8 *, 0x71) == 2)) {
-        func_80058148(D_80096A0C);
+    if ((M2C_FIELD(gameState, u8 *, 0x70) == 9) || (M2C_FIELD(gameState, u8 *, 0x71) == 2)) {
+        func_80058148(gameState);
     }
 }

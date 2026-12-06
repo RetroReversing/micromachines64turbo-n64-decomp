@@ -17,7 +17,7 @@ extern char D_205C680[];
 extern char D_205C710[];
 extern char D_205C920[];
 extern char D_205DD20[];
-extern void *D_800AD1E4;
+extern void *gfxCursor;
 extern s16 D_800BD2A0;
 
 void func_80062EF4(u16 arg0) {
@@ -44,7 +44,7 @@ void func_80062EF4(u16 arg0) {
   {
     D_800BD2A0 = 9;
   }
-  __base_D_800AD1E4 = &D_800AD1E4;
+  __base_D_800AD1E4 = &gfxCursor;
   temp_v1 = (*__base_D_800AD1E4);
   (*__base_D_800AD1E4) = temp_v1 + 8;
   M2C_FIELD(temp_v1, s32 *, 0) = 0xFD100000;

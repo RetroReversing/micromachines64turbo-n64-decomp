@@ -15,7 +15,7 @@ extern s32 D_80094254;
 extern s32 D_80094260;
 extern s32 D_80094264;
 extern u8 D_80094280;
-extern void *D_800AD1E4;
+extern void *gfxCursor;
 
 void func_8002F7F8(void) {
     void **__base_D_800AD1E4;
@@ -25,7 +25,7 @@ void func_8002F7F8(void) {
     void *temp_v1_4;
     void *temp_v1_5;
 
-    __base_D_800AD1E4 = &D_800AD1E4;
+    __base_D_800AD1E4 = &gfxCursor;
     temp_v1 = (*__base_D_800AD1E4);
     (*__base_D_800AD1E4) = temp_v1 + 8;
     M2C_FIELD(temp_v1, s32 *, 0) = 0xBC000006;
@@ -34,7 +34,7 @@ void func_8002F7F8(void) {
     temp_v1_2 = (*__base_D_800AD1E4);
     (*__base_D_800AD1E4) = temp_v1_2 + 8;
     M2C_FIELD(temp_v1_2, s32 *, 0) = 0xBC000406;
-    M2C_FIELD(temp_v1_2, s32 *, 4) = osVirtualToPhysical(M2C_FIELD(&D_800AD1E4, s32 *, 0x1C));
+    M2C_FIELD(temp_v1_2, s32 *, 4) = osVirtualToPhysical(M2C_FIELD(&gfxCursor, s32 *, 0x1C));
 
     temp_v1_3 = (*__base_D_800AD1E4);
     (*__base_D_800AD1E4) = temp_v1_3 + 8;

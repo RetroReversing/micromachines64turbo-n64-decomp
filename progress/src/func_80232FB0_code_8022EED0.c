@@ -1,7 +1,7 @@
 s32 osVirtualToPhysical(void *);
 extern char D_30748D0[];
-extern void *D_800AD1E4;
-extern void *D_800AD200;
+extern void *gfxCursor;
+extern void *renderState;
 extern char D_80246824[];
 extern char D_80246826[];
 extern char D_80246828[];
@@ -61,52 +61,52 @@ void func_80232FB0_code_8022EED0(void)
   void *temp_v1_8;
   void *temp_v1_9;
   int late_zero; s32 t0_bits, t0_word;
-  temp_v1 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
+  temp_v1 = (*((M2CCommandPair **) (&gfxCursor)))++;
   *((s32 *) (((char *) temp_v1) + 0)) = 0xE7000000;
   *((s32 *) (((char *) temp_v1) + 4)) = 0;
-  temp_v1_2 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
+  temp_v1_2 = (*((M2CCommandPair **) (&gfxCursor)))++;
   *((s32 *) (((char *) temp_v1_2) + 0)) = 0xB6000000;
   *((s32 *) (((char *) temp_v1_2) + 4)) = -1;
-  temp_v1_3 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
+  temp_v1_3 = (*((M2CCommandPair **) (&gfxCursor)))++;
   *((s32 *) (((char *) temp_v1_3) + 0)) = 0xB7000000;
   *((s32 *) (((char *) temp_v1_3) + 4)) = 0x205;
-  temp_v1_4 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
+  temp_v1_4 = (*((M2CCommandPair **) (&gfxCursor)))++;
   *((s32 *) (((char *) temp_v1_4) + 0)) = 0xFA000000;
   *((s32 *) (((char *) temp_v1_4) + 4)) = 0x28282864;
-  temp_v1_5 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
+  temp_v1_5 = (*((M2CCommandPair **) (&gfxCursor)))++;
   *((s32 *) (((char *) temp_v1_5) + 0)) = 0xBB000001;
   *((s32 *) (((char *) temp_v1_5) + 4)) = 0x80008000;
-  temp_v1_6 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
+  temp_v1_6 = (*((M2CCommandPair **) (&gfxCursor)))++;
   *((s32 *) (((char *) temp_v1_6) + 0)) = 0xB900031D;
   *((s32 *) (((char *) temp_v1_6) + 4)) = 0x5049D8;
-  temp_v1_7 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
+  temp_v1_7 = (*((M2CCommandPair **) (&gfxCursor)))++;
   *((s32 *) (((char *) temp_v1_7) + 0)) = 0xFCFFB3FF;
   *((s32 *) (((char *) temp_v1_7) + 4)) = 0xFF65FEFF;
-  temp_v1_8 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
+  temp_v1_8 = (*((M2CCommandPair **) (&gfxCursor)))++;
   *((s32 *) (((char *) temp_v1_8) + 0)) = 0xBA000C02;
   *((s32 *) (((char *) temp_v1_8) + 4)) = 0x2000;
-  temp_v1_9 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
+  temp_v1_9 = (*((M2CCommandPair **) (&gfxCursor)))++;
   *((s32 *) (((char *) temp_v1_9) + 0)) = 0xBA000E02;
   *((s32 *) (((char *) temp_v1_9) + 4)) = 0;
-  temp_v1_10 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
+  temp_v1_10 = (*((M2CCommandPair **) (&gfxCursor)))++;
   *((s32 *) (((char *) temp_v1_10) + 0)) = 0xFD900000;
   *((s32 **) (((char *) temp_v1_10) + 4)) = D_30748D0;
-  temp_v1_11 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
+  temp_v1_11 = (*((M2CCommandPair **) (&gfxCursor)))++;
   *((s32 *) (((char *) temp_v1_11) + 0)) = 0xF5900000;
   *((s32 *) (((char *) temp_v1_11) + 4)) = 0x07080200;
-  temp_v1_12 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
+  temp_v1_12 = (*((M2CCommandPair **) (&gfxCursor)))++;
   *((s32 *) (((char *) temp_v1_12) + 0)) = 0xE6000000;
   *((s32 *) (((char *) temp_v1_12) + 4)) = 0;
-  temp_v1_13 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
+  temp_v1_13 = (*((M2CCommandPair **) (&gfxCursor)))++;
   *((s32 *) (((char *) temp_v1_13) + 0)) = 0xF3000000;
   *((s32 *) (((char *) temp_v1_13) + 4)) = 0x070FF400;
-  temp_v0 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
+  temp_v0 = (*((M2CCommandPair **) (&gfxCursor)))++;
   *((s32 *) (((char *) temp_v0) + 0)) = 0xE7000000;
   *((s32 *) (((char *) temp_v0) + 4)) = 0;
-  temp_v1_14 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
+  temp_v1_14 = (*((M2CCommandPair **) (&gfxCursor)))++;
   *((s32 *) (((char *) temp_v1_14) + 0)) = 0xF5800400;
   *((s32 *) (((char *) temp_v1_14) + 4)) = 0x80200;
-  temp_v1_15 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
+  temp_v1_15 = (*((M2CCommandPair **) (&gfxCursor)))++;
   *((s32 *) (((char *) temp_v1_15) + 0)) = 0xF2000000;
   *((s32 *) (((char *) temp_v1_15) + 4)) = 0x7C07C;
   do
@@ -114,8 +114,8 @@ void func_80232FB0_code_8022EED0(void)
     var_s1 = 0x4C;
   }
   while (0);
-  temp_s0 = *((s32 **) (((char *) D_800AD200) + 0x1130C));
-  *((s32 **) (((char *) D_800AD200) + 0x1130C)) = (void *) (temp_s0 + 0x4C0);
+  temp_s0 = *((s32 **) (((char *) renderState) + 0x1130C));
+  *((s32 **) (((char *) renderState) + 0x1130C)) = (void *) (temp_s0 + 0x4C0);
   do
   {
     var_a3 = 0;
@@ -203,7 +203,7 @@ void func_80232FB0_code_8022EED0(void)
   }
   while ((var_a3 & 0xFFFF) != 0x13);
   var_s0 = osVirtualToPhysical(temp_s0);
-  var_s0 = (var_s0 - osVirtualToPhysical(D_800AD200)) + 0x01000000;
+  var_s0 = (var_s0 - osVirtualToPhysical(renderState)) + 0x01000000;
   if ((var_s1 << 0x10) > 0)
   {
     do
@@ -218,7 +218,7 @@ void func_80232FB0_code_8022EED0(void)
         var_t0 = 0x20;
       }
       {
-        void **cursor = &D_800AD1E4;
+        void **cursor = &gfxCursor;
         temp_a1_2 = *cursor;
         *cursor = (M2CCommandPair *)temp_a1_2 + 1;
         t0_word = ({
@@ -239,7 +239,7 @@ void func_80232FB0_code_8022EED0(void)
         {
           do
           {
-            temp_a2_2 = (*((M2CCommandPair **) (&D_800AD1E4)))++; temp_a1_3 = ((var_a3_2 * 2) & 0xFF) << 0x10; temp_a1_3 |= 0;
+            temp_a2_2 = (*((M2CCommandPair **) (&gfxCursor)))++; temp_a1_3 = ((var_a3_2 * 2) & 0xFF) << 0x10; temp_a1_3 |= 0;
             *((s32 *) (((char *) temp_a2_2) + 0)) = (s32) (((temp_a1_3 | (((var_a3_2 + 1) << 9) & 0xFE00)) | (temp_v1_21 = (var_a3_2 + 2) * 2)) | 0xB1000000); temp_a1_4 = (temp_a1_3 | (temp_v1_21 << 8)) | (((var_a3_2 + 3) * 2) & 0xFF); temp_v0_3 = var_a3_2 + 4; var_a3_2 = temp_v0_3;
             *((s32 *) (((char *) temp_a2_2) + 4)) = temp_a1_4;
           }

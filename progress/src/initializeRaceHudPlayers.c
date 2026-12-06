@@ -11,7 +11,7 @@ s32 func_800EB9F4(void *, u8, u8);
 s32 func_800EBABC(void);
 s32 func_800F1D94(s32);
 extern s32 D_80093274;
-extern void *D_80096A0C;
+extern void *gameState;
 extern void *D_80108220;
 struct __rows_D_80096A0C_10
 {
@@ -72,12 +72,12 @@ inline static void *inline_fn_r(s32 off, s32 base)
       *((s32 *) (((s8 *) (*((s32 **) (((s8 *) playerHud) + 0x74)))) + 4)) = 0;
       *((s32 *) (((s8 *) (*((s32 **) (((s8 *) playerHud) + 0x74)))) + 8)) = 0;
       *((s32 *) (((s8 *) (*((s32 **) (((s8 *) playerHud) + 0x74)))) + 0xC)) = 0;
-      if (((((*((u8 *) (((s8 *) D_80096A0C) + 0x70))) == 0xB) | ((*((u8 *) (((s8 *) D_80096A0C) + 0x70))) == 3)) != 0) || ((*((u8 *) (((s8 *) D_80096A0C) + 0x70))) == 4))
+      if (((((*((u8 *) (((s8 *) gameState) + 0x70))) == 0xB) | ((*((u8 *) (((s8 *) gameState) + 0x70))) == 3)) != 0) || ((*((u8 *) (((s8 *) gameState) + 0x70))) == 4))
       {
         func_800EBABC();
         *((s16 *) (((s8 *) playerHud) + 0x1E)) = (s16) (func_800589B0(0) & 0xFF);
         *((s32 *) (((s8 *) playerHud) + 0x48)) = func_800588E4(0);
-        if ((*((u8 *) (((s8 *) D_80096A0C) + 0x296D))) != 0)
+        if ((*((u8 *) (((s8 *) gameState) + 0x296D))) != 0)
         {
           *((s8 *) (((s8 *) playerHud) + 0x1C)) = 3;
           *((s32 *) (((s8 *) playerHud) + 0x20)) = 0x1000;
@@ -93,7 +93,7 @@ inline static void *inline_fn_r(s32 off, s32 base)
         *((s32 *) (((s8 *) playerHud) + 0x20)) = 0x400;
         *((s32 *) (((s8 *) playerHud) + 0x48)) = func_800588E4(playerIndex);
         *((s8 *) (((s8 *) playerHud) + 0x1C)) = 0;
-        if ((*((u8 *) (((s8 *) D_80096A0C) + 0x71))) == 2)
+        if ((*((u8 *) (((s8 *) gameState) + 0x71))) == 2)
         {
           playerRank = (playerIndex / 2) + 0xC;
         }
@@ -102,7 +102,7 @@ inline static void *inline_fn_r(s32 off, s32 base)
           playerRank = func_800589B0(playerIndex) & 0xFF;
         }
         *((s16 *) (((s8 *) playerHud) + 0x1E)) = playerRank;
-        func_800EB9F4(playerHud, ((struct __rows_D_80096A0C_10 *) D_80096A0C)->e[playerIndex].mc, ((struct __rows_D_80096A0C_10 *) D_80096A0C)->e[playerIndex].mb);
+        func_800EB9F4(playerHud, ((struct __rows_D_80096A0C_10 *) gameState)->e[playerIndex].mc, ((struct __rows_D_80096A0C_10 *) gameState)->e[playerIndex].mb);
       }
       *((s8 *) (((s8 *) playerHud) + 0x7E)) = 0;
       lapCount = func_80058C94();
@@ -119,9 +119,9 @@ inline static void *inline_fn_r(s32 off, s32 base)
     }
     while (playerIndex < D_80093274);
   }
-  if ((*((u8 *) (((s8 *) D_80096A0C) + 0x70))) != 9)
+  if ((*((u8 *) (((s8 *) gameState) + 0x70))) != 9)
   {
-    __repair_temp_v1_3_wide = (u8) (*((u8 *) (((s8 *) D_80096A0C) + 0x70)));
+    __repair_temp_v1_3_wide = (u8) (*((u8 *) (((s8 *) gameState) + 0x70)));
     if (((s32) __repair_temp_v1_3_wide) < 0xA)
     {
       if (((s32) __repair_temp_v1_3_wide) < 5)

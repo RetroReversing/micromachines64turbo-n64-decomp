@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_800F784C_code_800F784C(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-extern void *D_80096A0C;
+extern void *gameState;
 
 void func_800F7BAC_code_800F784C(void) {
     M2C_UNK var_a0;
 
-    if ((u8) M2C_FIELD(D_80096A0C, u8 *, 0x70) < 2U)
+    if ((u8) M2C_FIELD(gameState, u8 *, 0x70) < 2U)
     {
       func_800F784C_code_800F784C(0xD, 1, 1);
     }

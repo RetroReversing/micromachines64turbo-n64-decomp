@@ -1,5 +1,5 @@
 extern u8 D_800BBDE8[];
-extern s32 D_80096A0C;
+extern s32 gameState;
 extern s16 D_80096B10;
 extern u8 D_800BBB50[];
 extern u8 D_800BBD18[];
@@ -42,7 +42,7 @@ s32 func_800E6E80(void) {
     }
 body:
     p = func_800EA908(0xD5);
-    base = D_80096A0C;
+    base = gameState;
     sprintf(D_800BBD18, D_800CDC70, p, ((struct { u8 pad[0x2980]; struct { u8 p0[0xA]; u8 ma; u8 pb[5]; } e[1]; } *)base)->e[D_80096B10].ma * 0x510 + base + 0xA9);
     
     func_800578C4(D_800BBB50, temp_s3, 0);

@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800AD1E4;
+extern void *gfxCursor;
 
 void func_8005A780(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u32 arg6) {
     void **__base_D_800AD1E4;
@@ -51,8 +51,8 @@ void func_8005A780(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u
     u8 alpha;
     do { arg1_copy = arg1; alpha = ((u8 *)&arg6)[sizeof(arg6) - 1]; } while (0);
 
-    __base_D_800AD1E4 = &D_800AD1E4;
-    { void **head_base = &D_800AD1E4;
+    __base_D_800AD1E4 = &gfxCursor;
+    { void **head_base = &gfxCursor;
     temp_v1 = (*head_base);
     (*head_base) = temp_v1 + 8; }
     (*(s32 *)((s8 *)temp_v1 + 0)) = 0xE7000000;
@@ -168,7 +168,7 @@ void func_8005A780(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u
             (*(s32 *)((s8 *)temp_b4 + 4)) = (s32) ((-(-(temp_v1_21 < 1) & temp_v1_21) & 0xFFFF) | var_a0);
         }
     }
-    { void **tail_base = &D_800AD1E4;
+    { void **tail_base = &gfxCursor;
     temp_v1_22 = (*tail_base);
     (*tail_base) = temp_v1_22 + 8; }
     (*(s32 *)((s8 *)temp_v1_22 + 0)) = 0xB3000000;

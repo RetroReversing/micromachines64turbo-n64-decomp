@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80096A0C;
+extern s32 gameState;
 struct R16 { char pad[0x2980]; struct { char p0[0xb]; u8 f; s8 g; char p1[3]; } e[1]; };
 struct R2 { char pad[0x295A]; s16 e[1]; };
 extern char D_80096A10[];
@@ -24,15 +24,15 @@ int __repair_literal;
     
 
     for (var_a1 = 0; var_a1 < 8; var_a1++) {
-        { { ((struct R16 *)D_80096A0C)->e[var_a1].g = (s8) (var_a1 & 1); } }
+        { { ((struct R16 *)gameState)->e[var_a1].g = (s8) (var_a1 & 1); } }
 __repair_literal = 0x10;
 
-        ((struct R16 *)D_80096A0C)->e[var_a1].f = (u8) *(D_80096A10 + (var_a1 / 2));
+        ((struct R16 *)gameState)->e[var_a1].f = (u8) *(D_80096A10 + (var_a1 / 2));
     }
     var_a1 = 0;
     do {
       s32 var_a1_2_x2 = var_a1 * 2;
-        M2C_FIELD(((var_a1_2_x2) + D_80096A0C), s16 *, 0x295A) = 0;
+        M2C_FIELD(((var_a1_2_x2) + gameState), s16 *, 0x295A) = 0;
         var_a1 += 1;
     } while (var_a1 < 4);
 }

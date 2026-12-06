@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_800581CC();                            /* extern */
-extern s32 D_80096A0C;
+extern s32 gameState;
 
 void func_800581F8(void) {
 int __repair_literal;
@@ -26,7 +26,7 @@ int __repair_literal;
     do {
 __repair_literal = 0x10;
 
-        M2C_FIELD((D_80096A0C + (((((var_v1 * 4) + var_v1) * 0x10) + var_v1) * __repair_literal)), s16 *, 0x416) = 0;
+        M2C_FIELD((gameState + (((((var_v1 * 4) + var_v1) * 0x10) + var_v1) * __repair_literal)), s16 *, 0x416) = 0;
         var_v1 += 1;
         
     } while (var_v1 < 8);

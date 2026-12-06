@@ -1,6 +1,6 @@
 extern u8 D_80093268;
 extern s32 D_80093274;
-extern void *D_80096A0C;
+extern void *gameState;
 extern char D_800B2CD8[];
 extern char D_802081A8[];
 typedef struct {
@@ -26,7 +26,7 @@ void func_8003A194(void) {
     if (D_80093274 > 0) {
         recbase = D_802081A8;
         flag = D_80093268;
-        base96 = D_80096A0C;
+        base96 = gameState;
         tab = D_800B2CD8;
         do {
             var_v0 = var_a0 * 4;

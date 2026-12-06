@@ -23,7 +23,7 @@ s32 func_80044D48();
 s32 func_80043E70();
 
 extern s32 D_80093274;
-extern u8 *D_80096A0C;
+extern u8 *gameState;
 extern s16 D_80096B10;
 extern s32 D_800B2D78;
 extern s16 D_802082C6;
@@ -47,7 +47,7 @@ void func_8023CA24_code_8022EED0(s32 arg0)
     arg0 = (s16)arg0;
     func_80041E88(arg0, 3);
     {
-        u8 *base = D_80096A0C;
+        u8 *base = gameState;
         u8 *p1 = base + D_80096B10 * 0x10;
         temp_s0 = p1[0x298A];
         {

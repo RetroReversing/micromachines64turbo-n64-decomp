@@ -7,7 +7,7 @@ s32 func_8022489C_code_80222D60(s32 *, s16, s32);
 s32 func_80224D84_code_80222D60(s32 *, u8 *, s32);
 s32 func_80225034_code_80222D60(u8 *, u8, s32);
 s32 sprintf();
-extern s32 D_80096A0C;
+extern s32 gameState;
 extern s32 D_800BBB50;
 extern u8 D_800BBB6F[];
 extern s32 D_800BBBB0;
@@ -58,7 +58,7 @@ void func_80238C30_code_8022EED0(void)
   u8 *var_a1;
   s32 var_v1;
   void *temp_s0;
-  temp_s3 = (s32) &(((func_80238C30_code_8022EED0_view1 *) D_80096A0C)->r[*((s8 *) (((s8 *) (&D_800BBF08)) + 0))]);
+  temp_s3 = (s32) &(((func_80238C30_code_8022EED0_view1 *) gameState)->r[*((s8 *) (((s8 *) (&D_800BBF08)) + 0))]);
   temp_a1 = func_80057108(*((u8 *) (((s8 *) (&D_800BBF08)) + 4)));
   if ((*((u8 *) (((s8 *) (&D_800BBF08)) + (-3)))) == 6)
   {
@@ -218,7 +218,7 @@ void func_80238C30_code_8022EED0(void)
       case 4:
         addend = *((u8 *) (((s8 *) (&D_800BBF07.unk0)) + 0));
         var_v0 = addend * 5 + 0x2928;
-        temp_s2 = var_v0 + D_80096A0C;
+        temp_s2 = var_v0 + gameState;
         func_8022489C_code_80222D60((&D_800BBF07.unk0) - 0x2C7, temp_a1, 0);
         func_8022489C_code_80222D60((&D_800BBF07.unk0) - 0x28F, temp_a1, 0);
         func_800578C4((&D_800BBF07.unk0) - 0x3B7, temp_a1, 0);

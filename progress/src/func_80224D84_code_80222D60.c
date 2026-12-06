@@ -2,7 +2,7 @@ s32 func_80057B60(u8 *, void *, s32);
 s32 func_8005AB68(u8 *, s16, s16, u8);
 s32 func_800EAD20(s16 *, s32, s16, s16);
 s32 func_802249A0_code_80222D60(s16, s16, s16, s16);
-extern void *D_800AD1E4;
+extern void *gfxCursor;
 
 void func_80224D84_code_80222D60(u8 *arg0, u8 *arg1, s32 arg2) {
     struct {
@@ -66,7 +66,7 @@ mode2:
     flag = (flag != 0);
     flag = -flag;
     flag &= 0xFF;
-    gdl = &D_800AD1E4;
+    gdl = &gfxCursor;
     p_1 = *gdl;
     *gdl = p_1 + 2;
     p_1[0] = 0xE7000000;

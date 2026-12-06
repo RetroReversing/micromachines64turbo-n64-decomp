@@ -7,8 +7,8 @@ void setTransformOrigin(void *);
 void transformPointByMatrix(void *, void *);
 s32 func_800EAD20(void *, s32, s32, s32);
 s32 func_800EEF9C(s16, s16, s16, s16, s32);
-extern void *D_80096A0C;
-extern void *D_800AD1E4;
+extern void *gameState;
+extern void *gfxCursor;
 extern u8 D_800CE0E0[];
 extern s32 D_800CE0E8[];
 extern s32 D_80108148[];
@@ -64,7 +64,7 @@ void func_800EF188(u16 *arg0) {
     func_8004AD28(sp50, sp20);
     loadTransformMatrix(sp50);
     setTransformOrigin(sp50);
-    if ((u32) (D_801083B0[*(u8 *)((u8 *)D_80096A0C + 0x72)] - 0x10) < 2U) {
+    if ((u32) (D_801083B0[*(u8 *)((u8 *)gameState + 0x72)] - 0x10) < 2U) {
         var_fp = 0x68;
         var_s1 = 0x68;
         var_s7 = 0x68;
@@ -83,7 +83,7 @@ void func_800EF188(u16 *arg0) {
         var_a1 = 0x20;
         D_80108154[2] = var_a1;
     }
-    pp = (s32 **)&D_800AD1E4;
+    pp = (s32 **)&gfxCursor;
     p_1 = *pp; *pp = p_1 + 2; p_1[0] = 0xE7000000; p_1[1] = 0;
     p_2 = *pp; *pp = p_2 + 2; p_2[0] = 0xB6000000; p_2[1] = -1;
     p_3 = *pp; *pp = p_3 + 2; p_3[0] = 0xB7000000; p_3[1] = 0x205;

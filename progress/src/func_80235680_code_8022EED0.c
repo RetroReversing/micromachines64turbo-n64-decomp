@@ -20,7 +20,7 @@ s32 func_800E76F4();
 s32 func_800E775C();
 s32 func_80237C54_code_8022EED0();
 extern char D_30336E8[];
-extern s32 D_80096A0C;
+extern s32 gameState;
 extern f32 D_8022E450;
 extern char D_80257AF4[];
 extern char D_80257AF8[];
@@ -76,5 +76,5 @@ void func_80235680_code_8022EED0(s32 arg0) {
     temp_s0 = (void *)((var_s1 * 0x4D0)); temp_s0 = (void *)((char *)temp_s0 + (s32)(D_80257F68));
     func_800E76F4(temp_s0, D_30336E8, 0, 1);
     func_800E775C(temp_s0, D_E0B3618, 0);
-    func_80237C54_code_8022EED0(var_s1, M2C_FIELD((D_80096A0C + var_s1), u8 *, 0xA0));
+    func_80237C54_code_8022EED0(var_s1, M2C_FIELD((gameState + var_s1), u8 *, 0xA0));
 }

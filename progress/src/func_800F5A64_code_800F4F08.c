@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 func_80059264(s32, s32, void *);                /* extern */
 s32 func_800E89D0(u8, s32, void *);                 /* extern */
 extern s32 D_80093274;
-extern void *D_80096A0C;
+extern void *gameState;
 
 s32 func_800F5A64_code_800F4F08(s32 *arg0, s32 arg1, void *arg2) {
     s32 pad[2];
@@ -35,7 +35,7 @@ s32 func_800F5A64_code_800F4F08(s32 *arg0, s32 arg1, void *arg2) {
     var_a2 = arg2;
     var_a0 = 0;
     if (D_80093274 > 0) {
-        do { var_a2 = D_80096A0C; } while (0);
+        do { var_a2 = gameState; } while (0);
         var_a1 = D_80093274;
         var_a0 = 0;
         while (1) {
@@ -48,20 +48,20 @@ s32 func_800F5A64_code_800F4F08(s32 *arg0, s32 arg1, void *arg2) {
             if (var_a0 >= var_a1) break;
         }
     }
-    temp_v1_2 = M2C_FIELD(D_80096A0C, u8 *, 0x70);
+    temp_v1_2 = M2C_FIELD(gameState, u8 *, 0x70);
     switch (temp_v1_2) {
     case 1:
         return *arg0 == 0;
     case 2:
         var_v0 = func_80059264(var_a0, var_a1, var_a2);
         *arg0 = 0;
-        if (M2C_FIELD(D_80096A0C, u8 *, 0x6F) == 1) {
-            return M2C_FIELD(D_80096A0C, s32 *, 0x2980) < var_v0;
+        if (M2C_FIELD(gameState, u8 *, 0x6F) == 1) {
+            return M2C_FIELD(gameState, s32 *, 0x2980) < var_v0;
         }
-        return M2C_FIELD(D_80096A0C, s32 *, 0x2984) < var_v0;
+        return M2C_FIELD(gameState, s32 *, 0x2984) < var_v0;
     default:
-        temp_s0 = M2C_FIELD(D_80096A0C, u8 *, 0x2951);
-        if (temp_s0 == (func_800E89D0(M2C_FIELD(D_80096A0C, u8 *, 0x2950), var_a1, var_a2) - 1)) {
+        temp_s0 = M2C_FIELD(gameState, u8 *, 0x2951);
+        if (temp_s0 == (func_800E89D0(M2C_FIELD(gameState, u8 *, 0x2950), var_a1, var_a2) - 1)) {
             return *arg0 == 0;
         }
         return *arg0 < 2;

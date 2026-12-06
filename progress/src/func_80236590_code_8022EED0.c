@@ -1,9 +1,9 @@
 s32 buildTransformMatrix(s32 *, s16 *, s16 *, s32);
-s32 func_800E7DD4(void *);
+s32 drawObjectParts(void *);
 void func_80234648_code_8022EED0(f32, f32, u8 *, u8 *, u8 *, u8 *);
 s32 osVirtualToPhysical(s32);
-extern s32 D_800AD1E4;
-extern void *D_800AD200;
+extern s32 gfxCursor;
+extern void *renderState;
 extern const f32 D_8022E4A8;
 extern const f64 D_8022E4B0;
 extern f32 D_8022E4B8, D_8022E4BC, D_8022E4C0, D_8022E4D0, D_8022E4D4, D_8022E4D8, D_8022E4E8, D_8022E4EC, D_8022E4F0;
@@ -13,7 +13,7 @@ extern s32 D_80257F68;
 extern u8 D_8025A5E8;
 typedef struct { f32 x,y,z,rx,ry,rz; char pad[24]; f32 scale; char pad2[2]; s16 texture; char pad3[4]; } IndexedRow;
 extern IndexedRow D_80257AF4[];
-#define DL (*(u32 **)&D_800AD1E4)
+#define DL (*(u32 **)&gfxCursor)
 #define EMIT(w0,w1) { u32 *pkt=DL; DL=pkt+2; pkt[0]=(w0); pkt[1]=(w1); }
 #define LOADSLOT(n,tile) EMIT(0xFD100000, D_80246F30[index][n]); EMIT(0xE8000000,0); EMIT(tile,0x07000000); EMIT(0xE6000000,0); EMIT(0xF0000000,0x0703C000); EMIT(0xE7000000,0)
 void func_80236590_code_8022EED0(void) {
@@ -47,8 +47,8 @@ void func_80236590_code_8022EED0(void) {
  }
  }
  fx=(f32)((f64)fx*D_8022E4E0);
- matrix=*(s32 *)((u8 *)D_800AD200+0x11308);
- *(s32 *)((u8 *)D_800AD200+0x11308)=matrix+0x40;
+ matrix=*(s32 *)((u8 *)renderState+0x11308);
+ *(s32 *)((u8 *)renderState+0x11308)=matrix+0x40;
  {
  f32 k = D_8022E4A8; f64 d = D_8022E4B0;
  f32 a;
@@ -67,8 +67,8 @@ void func_80236590_code_8022EED0(void) {
  pkt=DL++; DL++;
  pkt[0]=0x01040040;
  phys=osVirtualToPhysical(matrix);
- pkt[1]=phys-osVirtualToPhysical(*(s32 *)((u8 *)&D_800AD1E4+0x1C))+0x01000000;
- func_800E7DD4((u8 *)&D_80257F68+i*0x4D0);
+ pkt[1]=phys-osVirtualToPhysical(*(s32 *)((u8 *)&gfxCursor+0x1C))+0x01000000;
+ drawObjectParts((u8 *)&D_80257F68+i*0x4D0);
  EMIT(0xBD000000,0); EMIT(0xBD000000,0);
  ++i;
  } while (i!=D_8025A5E8);

@@ -19,18 +19,18 @@ extern f32 m2c_fbits;
 M2C_UNK func_800FD000_code_800F784C(s32, s32, M2C_UNK, s16); /* extern */
 extern s32 D_80093274;
 extern u8 D_8009328E;
-extern void *D_80096A0C;
+extern void *gameState;
 
 void func_800FD614_code_800F784C(s32 arg0, M2C_UNK arg1, s16 arg2) {
     s32 var_s0;
     u32 var_s1;
 
     if (D_8009328E != 0) {
-        var_s1 = (u8) M2C_FIELD(D_80096A0C, u8 *, 0x6E) >> 1;
-    } else if (M2C_FIELD(D_80096A0C, u8 *, 0x70) == 0) {
+        var_s1 = (u8) M2C_FIELD(gameState, u8 *, 0x6E) >> 1;
+    } else if (M2C_FIELD(gameState, u8 *, 0x70) == 0) {
         var_s1 = (u32) D_80093274;
     } else {
-        var_s1 = (u32) M2C_FIELD(D_80096A0C, u8 *, 0x6E);
+        var_s1 = (u32) M2C_FIELD(gameState, u8 *, 0x6E);
     }
     var_s0 = 0;
     if (var_s0 < (s32) var_s1) {

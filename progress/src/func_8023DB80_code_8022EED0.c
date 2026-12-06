@@ -20,7 +20,7 @@ s32 func_800EA908(M2C_UNK);                         /* extern */
 M2C_UNK func_8022489C_code_80222D60(u8 *, M2C_UNK, s16); /* extern */
 M2C_UNK func_80224D84_code_80222D60(s32, u8 *, M2C_UNK); /* extern */
 M2C_UNK func_80225034_code_80222D60(u8 *, u8, M2C_UNK); /* extern */
-extern void *D_80096A0C;
+extern void *gameState;
 extern u8 D_800BBBE1;
 
 s32 func_8023DB80_code_8022EED0(void) {
@@ -35,10 +35,10 @@ void *__repair_phase_p80096A0C;
     func_8022489C_code_80222D60(__base_D_800BBBE1 - 0x39, 0, temp_v0);
     do {
         func_800578C4(__base_D_800BBBE1 - 0x91, temp_v0, 0);
-        p80096A0C = D_80096A0C;
+        p80096A0C = gameState;
         func_80225034_code_80222D60(__base_D_800BBBE1 - 0x71, M2C_FIELD(p80096A0C, const u8 *, 0x74), 0x1800);
     } while (0);
-    __repair_phase_p80096A0C = D_80096A0C;
+    __repair_phase_p80096A0C = gameState;
     { u8 *__fence___base_D_800BBBE1; do { __fence___base_D_800BBBE1 = __base_D_800BBBE1; } while (0); func_80225034_code_80222D60(__fence___base_D_800BBBE1 - 0x39, M2C_FIELD(__repair_phase_p80096A0C, const u8 *, 0x74) == 0, 0x1800); }
     func_80224D84_code_80222D60(func_800EA908(2), __base_D_800BBBE1 - 0x71, 1);
     func_80224D84_code_80222D60(func_800EA908(3), __base_D_800BBBE1 - 0x39, 1);

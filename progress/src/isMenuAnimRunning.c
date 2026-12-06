@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern char D_80096574[];
 
-s32 func_800570B8(s32 arg0) {
+s32 isMenuAnimRunning(s32 arg0) {
     void *temp_a0;
 
     temp_a0 = ((arg0 & 0xFF) * 0x24) + D_80096574;

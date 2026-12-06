@@ -1,8 +1,8 @@
-s32 func_80031B14(s32);
+s32 playSfx(s32);
 s32 func_800366F0(s32);
 s32 func_8023E3D4_code_8022EED0();
 s32 func_8023E564_code_8022EED0(void *);
-extern void *D_80096A0C;
+extern void *gameState;
 extern u8 D_800BC804;
 extern u8 D_800BC805;
 extern u8 D_800BC807;
@@ -31,7 +31,7 @@ void func_8024093C_code_8022EED0(void *arg0)
       var_v1 = temp2;
       if (temp_s1 != D_800BCFAB[0])
     {
-      func_80031B14(0);
+      playSfx(0);
       var_v1 = var_v1 & 0xFF;
     }
       break;
@@ -40,9 +40,9 @@ void func_8024093C_code_8022EED0(void *arg0)
       temp_a0 = (s32) ((char *) (&D_800BCFB4)) + 1;
       if ((*((u8 *) (((char *) (&D_800BCFB4)) + 1))) != 0)
     {
-      if ((*((u8 *) (((char *) D_80096A0C) + 0x84))) != 0)
+      if ((*((u8 *) (((char *) gameState) + 0x84))) != 0)
       {
-        *((u8 *) (((char *) (((char *) (&D_800BCFB4)) + 1)) + (-0xA))) = (u8) (*((u8 *) (((char *) D_80096A0C) + 0x84)));
+        *((u8 *) (((char *) (((char *) (&D_800BCFB4)) + 1)) + (-0xA))) = (u8) (*((u8 *) (((char *) gameState) + 0x84)));
         func_8023E3D4_code_8022EED0((void *) temp_a0);
         temp2 = var_v1 & 0xFF;
     var_v1 = temp2;
@@ -113,6 +113,6 @@ void func_8024093C_code_8022EED0(void *arg0)
 
   if (var_v1 != D_800BD09E[0])
   {
-    func_80031B14(0);
+    playSfx(0);
   }
 }

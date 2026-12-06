@@ -2,8 +2,8 @@ s32 osVirtualToPhysical();
 extern struct
 {
   void *block;
-} D_800AD1E4;
-extern void *D_800AD200;
+} gfxCursor;
+extern void *renderState;
 extern char D_8011745E[];
 typedef struct
 {
@@ -47,10 +47,10 @@ void func_800DD9A8(s32 arg0)
   temp_s1 = temp_s4 & 0xFF;
   if (temp_s1 >= 2U)
   {
-    temp_s2 = *((s32 **) (((char *) D_800AD200) + 0x1130C));
-    *((s32 **) (((char *) D_800AD200) + 0x1130C)) = (void *) inline_fn((temp_s1 * 0x10) + temp_s2);
+    temp_s2 = *((s32 **) (((char *) renderState) + 0x1130C));
+    *((s32 **) (((char *) renderState) + 0x1130C)) = (void *) inline_fn((temp_s1 * 0x10) + temp_s2);
     temp_s0 = osVirtualToPhysical(temp_s2);
-    temp_s0_2 = (temp_s0 - osVirtualToPhysical(D_800AD200)) + 0x01000000;
+    temp_s0_2 = (temp_s0 - osVirtualToPhysical(renderState)) + 0x01000000;
     var_a3 = D_8011ACC2[arg0 & 0xFF].f0;
     var_a2 = 0;
     if (temp_s1 != 0)
@@ -76,8 +76,8 @@ void func_800DD9A8(s32 arg0)
       }
       while (((u32) (var_a2 & 0xFF)) < ((u32) (temp_s4 & 0xFF)));
     }
-    temp_a1_2 = D_800AD1E4.block;
-    D_800AD1E4.block = temp_a1_2 + 8;
+    temp_a1_2 = gfxCursor.block;
+    gfxCursor.block = temp_a1_2 + 8;
     temp_a0_2 = temp_s4 & 0xFF;
     *((s32 *) (((char *) temp_a1_2) + 0)) = (s32) ((((temp_a0_2 << 0xA) | ((temp_a0_2 * 0x10) - 1)) & 0xFFFF) | 0x04000000);
     *((s32 *) (((char *) temp_a1_2) + 4)) = temp_s0_2;
@@ -87,8 +87,8 @@ void func_800DD9A8(s32 arg0)
     {
       do
       {
-        temp_v0 = D_800AD1E4.block;
-        D_800AD1E4.block = temp_v0 + 8;
+        temp_v0 = gfxCursor.block;
+        gfxCursor.block = temp_v0 + 8;
         temp_a4 = temp_v0;
         *((s32 *) (((char *) temp_a4) + 0)) = 0xB5000000;
         if ((var_a2 & 0xFF) == 0)

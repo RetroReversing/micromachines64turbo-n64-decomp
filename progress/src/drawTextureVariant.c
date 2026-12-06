@@ -1,5 +1,5 @@
 #define PUSH(pp, a, b) do { Gfx2 *g_ = (*(pp))++; g_->w0 = (a); g_->w1 = (b); } while (0)
-extern void *D_800AD1E4;
+extern void *gfxCursor;
 extern s32 D_205ABF0;
 extern s32 D_205A6E0;
 extern s32 D_205A6C0;
@@ -48,7 +48,7 @@ void drawTextureVariant(s32 x, s16 y, s32 textureVariant)
   c0:
   drawX = xCopy << 16;
 
-  displayList = (Gfx2 **) (&D_800AD1E4);
+  displayList = (Gfx2 **) (&gfxCursor);
   PUSH(displayList, 0xFD100000, (u32) (&D_205A6C0));
   PUSH(displayList, 0xE8000000, 0);
   PUSH(displayList, 0xF5000100, 0x07000000);
@@ -60,7 +60,7 @@ void drawTextureVariant(s32 x, s16 y, s32 textureVariant)
   func_800617F0(textureData, drawX >> 16, drawY >> 16, 0x70, 0x22);
   return;
   c1:
-  displayList = (Gfx2 **) (&D_800AD1E4);
+  displayList = (Gfx2 **) (&gfxCursor);
   PUSH(displayList, 0xFD100000, (u32) (&D_205ABF0));
   PUSH(displayList, 0xE8000000, 0);
   PUSH(displayList, 0xF5000100, 0x07000000);
@@ -70,7 +70,7 @@ void drawTextureVariant(s32 x, s16 y, s32 textureVariant)
   func_800617F0(&D_205A6E0, (s16) xCopy, yCopy, 0x60, 0x1B);
   return;
   c2:
-  displayList = (Gfx2 **) (&D_800AD1E4);
+  displayList = (Gfx2 **) (&gfxCursor);
   PUSH(displayList, 0xFD100000, (u32) (&D_205BBA0));
   PUSH(displayList, 0xE8000000, 0);
   PUSH(displayList, 0xF5000100, 0x07000000);
@@ -82,7 +82,7 @@ void drawTextureVariant(s32 x, s16 y, s32 textureVariant)
   c3:
   drawX = (x + xCopy - x) << 16;
 
-  displayListForLastVariant = (Gfx2 **) (&D_800AD1E4);
+  displayListForLastVariant = (Gfx2 **) (&gfxCursor);
   PUSH(displayListForLastVariant, 0xFD100000, (u32) (&D_205B380));
   PUSH(displayListForLastVariant, 0xE8000000, 0);
   PUSH(displayListForLastVariant, 0xF5000100, 0x07000000);

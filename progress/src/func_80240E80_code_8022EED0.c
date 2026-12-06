@@ -1,4 +1,4 @@
-s32 func_80031B14(s32);
+s32 playSfx(s32);
 s32 func_8023E92C_code_8022EED0();
 extern u8 D_800BC805[];
 extern u8 D_800BC807[];
@@ -48,7 +48,7 @@ done:
   }
   if (var_v1 != D_800BD09E[0])
   {
-    func_80031B14(0);
+    playSfx(0);
   }
 }
 

@@ -1,5 +1,5 @@
 typedef s32 M2C_UNK;
-extern s32 D_80096A0C;
+extern s32 gameState;
 
 s32 func_80058F10(void *arg0, void *arg1) {
     u8 t0;
@@ -10,7 +10,7 @@ s32 func_80058F10(void *arg0, void *arg1) {
 
     t0 = *(u8 *)((s8 *)arg0 + 0xA);
     t1 = *(u8 *)((s8 *)arg1 + 0xA);
-    g = D_80096A0C;
+    g = gameState;
     a = *(u16 *)((s8 *)((t1 & 0xFE) + g) + 0x295A);
     b = *(u16 *)((s8 *)((t0 & 0xFE) + g) + 0x295A);
     return a - b;

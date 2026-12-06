@@ -1,4 +1,4 @@
-extern void *D_800AD1E4;
+extern void *gfxCursor;
 extern char D_8024569C[];
 extern char D_802461B8[];
 extern u8 D_80246F25;
@@ -24,7 +24,7 @@ void func_80231394_code_8022EED0(s32 arg0, s32 arg1) {
     arg0 = temp_a2 & 0xFF;
     if (arg0 != D_80246F25) {
         arg1 = *(u32 *)(D_802461B8 + (arg0 * 4));
-        __base_D_800AD1E4 = &D_800AD1E4;
+        __base_D_800AD1E4 = &gfxCursor;
         temp_v1_2 = (*__base_D_800AD1E4);
         (*__base_D_800AD1E4) = temp_v1_2 + 8;
         *(s32 *)temp_v1_2 = 0xFD100000;

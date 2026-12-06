@@ -2,7 +2,7 @@ s32 osVirtualToPhysical();
 s32 func_800D9F00();
 s32 func_800D9F34();
 s32 func_800D9F68();
-extern char *D_800AD200[];
+extern char *renderState[];
 extern char D_8010FBB0[];
 extern char D_8010FBC0[];
 
@@ -26,10 +26,10 @@ void func_800D9FB8(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     s16 s2;
     s16 s3;
 
-    vt = *((Vtx16 **) ((char *) D_800AD200[0] + 0x1130C));
-    *((Vtx16 **) ((char *) D_800AD200[0] + 0x1130C)) = vt + 4;
+    vt = *((Vtx16 **) ((char *) renderState[0] + 0x1130C));
+    *((Vtx16 **) ((char *) renderState[0] + 0x1130C)) = vt + 4;
     tmp = osVirtualToPhysical((s32) vt);
-    phys = (tmp - osVirtualToPhysical((s32) D_800AD200[0])) + 0x01000000;
+    phys = (tmp - osVirtualToPhysical((s32) renderState[0])) + 0x01000000;
 
     s1 = (s16) arg1;
     func_800D9F68(s1, D_8010FBB0, sp18);
@@ -85,13 +85,13 @@ void func_800D9FB8(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     vt[3].cn[2] = 0xFF;
     vt[3].cn[3] = 0xFF;
 
-    dl = *((u32 **) ((char *) D_800AD200 - 0x1C));
-    *((u32 **) ((char *) D_800AD200 - 0x1C)) = dl + 2;
+    dl = *((u32 **) ((char *) renderState - 0x1C));
+    *((u32 **) ((char *) renderState - 0x1C)) = dl + 2;
     dl[0] = 0x0400103F;
     dl[1] = phys;
 
-    dl = *((u32 **) ((char *) D_800AD200 - 0x1C));
-    *((u32 **) ((char *) D_800AD200 - 0x1C)) = dl + 2;
+    dl = *((u32 **) ((char *) renderState - 0x1C));
+    *((u32 **) ((char *) renderState - 0x1C)) = dl + 2;
     dl[0] = 0xB1000206;
     dl[1] = 0x00060204;
 }

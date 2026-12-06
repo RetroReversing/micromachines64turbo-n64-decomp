@@ -1,4 +1,4 @@
-extern void *D_800AD1E4;
+extern void *gfxCursor;
 extern f32 D_800CD9F0;
 extern s32 D_801005D0, D_80130FA0, D_80132834, D_80132840, D_801328C0;
 extern u8 D_80132850[], D_80132898;
@@ -11,13 +11,13 @@ void func_800617C0(s16,s16);
 void loadTransformMatrix(void *);
 void setTransformOrigin(void *);
 void func_8012E230(s32,s32,void*);
-void func_80045A18(s32);
+void emitObjectDisplayList(s32);
 void func_800DFB34(s32);
 #define CMD(a,b) do { u32 *p = *dl; *dl = p+2; p[0] = (a); p[1] = (b); } while(0)
 void func_800E26F8(void) {
  u16 lastType=0xFFFF;
  s16 lastDepth=10000;
- void **dl=&D_800AD1E4;
+ void **dl=&gfxCursor;
  s32 i;
  f32 adjust;
  DrawItem *item;
@@ -50,7 +50,7 @@ void func_800E26F8(void) {
     break;
    case 1:
     if (lastType!=1) { CMD(0xE7000000,0); CMD(0xB6000000,-1); CMD(0xB7000000,0x22205); }
-    func_80045A18(*(s32 *)item);
+    emitObjectDisplayList(*(s32 *)item);
     break;
    case 2:
     if (lastType!=2) { CMD(0xE7000000,0); CMD(0xB6000000,-1); CMD(0xB7000000,1); CMD(0xBB000001,0x80008000); CMD(0xB900031D,0x504A50); CMD(0xBA000E02,0); CMD(0xFCFF97FF,0xFF2DFEFF); CMD(0xFA000000,0x191919A0); }

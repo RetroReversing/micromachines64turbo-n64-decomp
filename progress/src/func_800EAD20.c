@@ -1,4 +1,4 @@
-extern void *D_800AD1E4;
+extern void *gfxCursor;
 s32 osViSetSpecialFeatures(s32);
 
 void func_800EAD20(void *arg0, s32 arg1, s32 arg2, s32 arg3)
@@ -56,7 +56,7 @@ void func_800EAD20(void *arg0, s32 arg1, s32 arg2, s32 arg3)
       {
         var_s4 = 0xF0;
       }
-      dp = &D_800AD1E4;
+      dp = &gfxCursor;
       temp_v1_2 = *dp;
       *dp = temp_v1_2 + 8;
       c_e7 = 0xE7000000;

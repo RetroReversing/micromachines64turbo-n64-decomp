@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 func_800588E4(s32);                             /* extern */
 s32 sprintf(s8 *, M2C_UNK *, s32);                  /* extern */
 extern u8 D_8009328E;
-extern void *D_80096A0C;
+extern void *gameState;
 extern M2C_UNK D_800CDF4C;
 
 void func_800EC880(s8 *arg0, s32 arg1) {
@@ -26,17 +26,17 @@ void func_800EC880(s8 *arg0, s32 arg1) {
     var_s0 = arg1;
     if (D_8009328E != 0) {
         *var_s1 = 0;
-        if (var_s0 < (s32) ((u8) M2C_FIELD(D_80096A0C, u8 *, 0x6E) >> 1)) {
+        if (var_s0 < (s32) ((u8) M2C_FIELD(gameState, u8 *, 0x6E) >> 1)) {
 loop_2:
             var_s1 = &var_s1[sprintf(var_s1, &D_800CDF4C, func_800588E4(var_s0 * 2))];
             var_s0 += 2;
-            if (var_s0 < (s32) ((u8) M2C_FIELD(D_80096A0C, u8 *, 0x6E) >> 1)) {
+            if (var_s0 < (s32) ((u8) M2C_FIELD(gameState, u8 *, 0x6E) >> 1)) {
                 goto loop_2;
             }
         }
     } else {
         *var_s1 = 0;
-        while (var_s0 < (s32) M2C_FIELD(D_80096A0C, u8 *, 0x6E)) {
+        while (var_s0 < (s32) M2C_FIELD(gameState, u8 *, 0x6E)) {
             var_s1 = &var_s1[sprintf(var_s1, &D_800CDF4C, func_800588E4(var_s0))];
             var_s0 += 2;
         }

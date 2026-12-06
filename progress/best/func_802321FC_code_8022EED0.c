@@ -8,8 +8,8 @@ typedef struct { u8 pad[0x11308]; RenderMatrix *next; } MatrixPool;
 typedef struct { u8 pad[0x3B4]; void *model; f32 scale; s16 yaw; u8 rest[0x112]; } SceneryModel;
 extern OffsetPair D_8022E2F8, D_8022E310, D_8022E328;
 extern OffsetQuad D_8022E340;
-extern RenderState D_800AD1E4;
-extern MatrixPool *D_800AD200;
+extern RenderState gfxCursor;
+extern MatrixPool *renderState;
 extern SceneryModel *D_8024C2E0;
 extern u8 D_802468BC, D_802468BD, D_802468BE;
 extern s16 D_802468C0, D_802468C2, D_802468C4;
@@ -20,7 +20,7 @@ extern f64 D_8022E378, D_8022E388, D_8022E390;
 extern s32 osVirtualToPhysical(s32);
 extern void buildTransformMatrix(s32 *, s16 *, s16 *, RenderMatrix *);
 extern void func_8002C12C(s32);
-extern void func_800E7DD4(SceneryModel *);
+extern void drawObjectParts(SceneryModel *);
 extern s32 func_8022FFB8_code_8022EED0();
 
 #define SLOT(sym, type, offset) (*(type *)((u8 *)&(sym) + (offset)))
@@ -35,7 +35,7 @@ extern s32 func_8022FFB8_code_8022EED0();
 #define SPECIAL(m) ((m)->model == &D_3049480 || (m)->model == &D_3025BD8)
 #define SCALE_MODEL(m) (scale[0] = scale[1] = scale[2] = (s16)(s32)((f64)(m)->scale * modelScale * modelFactor))
 #define MODEL_ANGLES(off, m) do { rotation[2] = 0; rotation[0] = 0; rotation[1] = (s16)(s32)((f64)((f32)(YAW(off) + (m)->yaw) * angleScale) / angleDivisor); } while (0)
-#define OFFSET_TRANSFORM(offset, m, p) do { matrix = D_800AD200->next; D_800AD200->next = matrix + 1; MODEL_ANGLES(offset, m); off = (offset); pos[0] = (s32)((f32)(X(off) + (p).xyz[0]) * posScale); pos[1] = (s32)((f32)(Y(off) + ((p).xyz[1] + 39)) * posScale); pos[2] = (s32)((f32)(Z(off) + (p).xyz[2]) * posScale); SCALE_MODEL(m); buildTransformMatrix(pos, rotation, scale, matrix); } while (0)
+#define OFFSET_TRANSFORM(offset, m, p) do { matrix = renderState->next; renderState->next = matrix + 1; MODEL_ANGLES(offset, m); off = (offset); pos[0] = (s32)((f32)(X(off) + (p).xyz[0]) * posScale); pos[1] = (s32)((f32)(Y(off) + ((p).xyz[1] + 39)) * posScale); pos[2] = (s32)((f32)(Z(off) + (p).xyz[2]) * posScale); SCALE_MODEL(m); buildTransformMatrix(pos, rotation, scale, matrix); } while (0)
 
 void func_802321FC_code_8022EED0(void) {
     s32 pos[3] __attribute__((aligned(8)));
@@ -62,7 +62,7 @@ void func_802321FC_code_8022EED0(void) {
     angleScale = D_8022E370;
     angleDivisor = D_8022E378;
     posScale = D_8022E380;
-    render = &D_800AD1E4;
+    render = &gfxCursor;
     modelScale = D_8022E388;
     modelFactor = D_8022E390;
     for (; (u16)i != 22; ++i) {
@@ -72,8 +72,8 @@ void func_802321FC_code_8022EED0(void) {
         if (!(visible & 255) & !(func_8022FFB8_code_8022EED0(X(off), Y(off) + 40, Z(off)) & 255)) {
             continue;
         }
-        matrix = D_800AD200->next;
-        D_800AD200->next = matrix + 1;
+        matrix = renderState->next;
+        renderState->next = matrix + 1;
         rotation[2] = 0;
         rotation[0] = 0;
         rotation[1] = (s16)(s32)((f64)((f32)YAW(off) * angleScale) / angleDivisor);
@@ -83,7 +83,7 @@ void func_802321FC_code_8022EED0(void) {
         scale[0] = scale[1] = scale[2] = 128;
         buildTransformMatrix(pos, rotation, scale, matrix);
         MATRIX_CMD(matrix);
-        func_800E7DD4((SceneryModel *)((u8 *)D_8024C2E0 + (((off - i) << 2) + i) * 16));
+        drawObjectParts((SceneryModel *)((u8 *)D_8024C2E0 + (((off - i) << 2) + i) * 16));
         if ((u16)(i - 7) < 4) {
             CMD(0x06000000, &D_30002C0);
         }
@@ -98,8 +98,8 @@ void func_802321FC_code_8022EED0(void) {
             if (SPECIAL(m)) {
                 func_8002C12C(0);
             }
-            matrix = D_800AD200->next;
-            D_800AD200->next = matrix + 1;
+            matrix = renderState->next;
+            renderState->next = matrix + 1;
             off = (u16)i * 20;
             MODEL_ANGLES(off, m);
             pos[0] = (s32)((f32)X(off) * posScale);
@@ -108,7 +108,7 @@ void func_802321FC_code_8022EED0(void) {
             SCALE_MODEL(m);
             buildTransformMatrix(pos, rotation, scale, matrix);
             MATRIX_CMD(matrix);
-            func_800E7DD4(m);
+            drawObjectParts(m);
             CMD(0xBD000000, 0);
             break;
         }
@@ -132,8 +132,8 @@ void func_802321FC_code_8022EED0(void) {
                     PositionOffset *p;
                     s32 z;
 #define OFFSET_XY(tbl, idx) do { \
-    matrix = D_800AD200->next; \
-    D_800AD200->next = matrix + 1; \
+    matrix = renderState->next; \
+    renderState->next = matrix + 1; \
     MODEL_ANGLES(idx, m); \
     { s32 x = X(idx); \
       p = &(tbl).p[(u16)j]; \
@@ -155,7 +155,7 @@ void func_802321FC_code_8022EED0(void) {
                     buildTransformMatrix(pos, rotation, scale, matrix);
                 }
                 MATRIX_CMD(matrix);
-                func_800E7DD4(m);
+                drawObjectParts(m);
                 CMD(0xBD000000, 0);
                 if (SPECIAL(m)) {
                     CMD(0xE7000000, 0);
@@ -174,7 +174,7 @@ void func_802321FC_code_8022EED0(void) {
                 }
                 OFFSET_TRANSFORM(caseOff, m, group.p[(u16)k]);
                 MATRIX_CMD(matrix);
-                func_800E7DD4(m);
+                drawObjectParts(m);
                 CMD(0xBD000000, 0);
             }
             break;

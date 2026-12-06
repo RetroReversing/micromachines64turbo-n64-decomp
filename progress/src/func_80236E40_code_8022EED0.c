@@ -1,4 +1,4 @@
-s32 func_80031B14();
+s32 playSfx();
 f32 func_80075A30(f32);
 f32 func_80076950(f32);
 s32 func_800E775C();
@@ -100,37 +100,37 @@ unsigned char func_80236E40_code_8022EED0(s32 arg0, s32 arg1)
     case 9:
       *((s32 *) (D_80257B18 + ((arg1 & 0xFF) * 0x3C))) = D_802470C8;
       func_800E775C(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B34D8, 0);
-      func_80031B14(1);
+      playSfx(1);
       var_s0 = arg1 & 0xFF;
       break;
     case 0x11:
       *((s32 *) (D_80257B18 + ((arg1 & 0xFF) * 0x3C))) = D_80247038;
       func_800E775C(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B3618, 0);
-      func_80031B14(1);
+      playSfx(1);
       var_s0 = arg1 & 0xFF;
       break;
     case 0xA:
       *((s32 *) inline_fn(arg1 & 0xFF)) = D_802470C8;
       func_800E775C(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B3588, 0);
-      func_80031B14(2);
+      playSfx(2);
       var_s0 = arg1 & 0xFF;
       break;
     case 0x10:
       *((s32 *) (D_80257B18 + ((arg1 & 0xFF) * 0x3C))) = D_80247038;
       func_800E775C(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B3618, 0);
-      func_80031B14(2);
+      playSfx(2);
       var_s0 = arg1 & 0xFF;
       break;
     case 0xC:
       *((s32 *) inline_fn(arg1 & 0xFF)) = D_8024741C;
       func_800E775C(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B36D8, 0);
-      func_80031B14(8);
+      playSfx(8);
       var_s0 = arg1 & 0xFF;
       break;
     case 0xD:
       *((s32 *) inline_fn(arg1 & 0xFF)) = D_8024747C;
       func_800E775C(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B38F8, 0);
-      func_80031B14(8);
+      playSfx(8);
       var_s0 = arg1 & 0xFF;
       break;
     case 0:

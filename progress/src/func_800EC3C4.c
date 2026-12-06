@@ -10,7 +10,7 @@ s32 func_8004BA10();
 s32 func_800EBB40();
 s32 func_800FEE54_code_800F784C();
 extern char D_800936E0[];
-extern void *D_80096A0C;
+extern void *gameState;
 extern s16 D_80108124;
 extern s16 D_8010812A;
 extern void *D_80108220;
@@ -74,7 +74,7 @@ s32 __repair_phase_temp_a0;
     if ((*(s16 *)((s8 *)arg0 + 0x5C)) < 0) {
         if ((arg1 & 0x2026) != 0) {
             if ((*(u8 *)((s8 *)arg0 + 0x1C)) == 0) {
-                temp3 = D_80096A0C;
+                temp3 = gameState;
                 __repair_phase_temp_a0 = (s32) ((s8 *)arg0 - 0x320);
 __repair_literal = 0x10;
 
@@ -102,7 +102,7 @@ block_21:
     (*(u16 *)((s8 *)arg0 + 0x4C)) = var_v0_5;
     if ((arg1 & 0x1000) && ((*(u8 *)((s8 *)arg0 + 0x1C)) == 0) && ((*(u16 *)((s8 *)D_80108220 + 0x898)) == 8)) {
         func_800FEE54_code_800F784C();
-        if ((*(u8 *)((s8 *)D_80096A0C + 0x70)) == 9) {
+        if ((*(u8 *)((s8 *)gameState + 0x70)) == 9) {
             func_800EBB40();
         } else {
             (*(u8 *)((s8 *)arg0 + 0x1C)) = 1U;

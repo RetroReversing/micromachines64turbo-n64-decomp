@@ -18,8 +18,8 @@ extern M2C_UNK D_2062260;
 extern M2C_UNK D_2062460;
 extern M2C_UNK D_2062480;
 extern M2C_UNK D_2062680;
-extern void *D_800AD1E4;
-extern void *D_800AD200;
+extern void *gfxCursor;
+extern void *renderState;
 extern M2C_UNK D_8010FB40;
 
 void drawEffectSprite(void *sprite, s32 variant) {
@@ -56,7 +56,7 @@ void drawEffectSprite(void *sprite, s32 variant) {
 
     /* Emits texture setup and sprite geometry for the selected effect variant. */
     if (!(variant & 0xFF)) {
-        p = (M2C_UNK **)&D_800AD1E4;
+        p = (M2C_UNK **)&gfxCursor;
         temp_v1 = M2C_FIELD(p, M2C_UNK **, 0);
         M2C_FIELD(p, M2C_UNK **, 0) = temp_v1 + 8;
         M2C_FIELD(temp_v1, s32 *, 0) = 0xFD500000;
@@ -90,7 +90,7 @@ void drawEffectSprite(void *sprite, s32 variant) {
         M2C_FIELD(temp_v1_8, s32 *, 0) = 0xFD100000;
         M2C_FIELD(temp_v1_8, M2C_UNK **, 4) = &D_2062460;
     } else {
-        p = (M2C_UNK **)&D_800AD1E4;
+        p = (M2C_UNK **)&gfxCursor;
         temp_v1_9 = M2C_FIELD(p, M2C_UNK **, 0);
         M2C_FIELD(p, M2C_UNK **, 0) = temp_v1_9 + 8;
         M2C_FIELD(temp_v1_9, s32 *, 0) = 0xFD500000;
@@ -144,24 +144,24 @@ void drawEffectSprite(void *sprite, s32 variant) {
     M2C_FIELD(p, M2C_UNK **, 0) = temp_v0_2 + 8;
     M2C_FIELD(temp_v0_2, s32 *, 0) = cmdE700;
     { void *__fence_temp_v0_2; do { __fence_temp_v0_2 = temp_v0_2; } while (0); M2C_FIELD(__fence_temp_v0_2, s32 *, 4) = 0; }
-    temp_v1_20 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
-    M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0) = temp_v1_20 + 8;
+    temp_v1_20 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
+    M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = temp_v1_20 + 8;
     M2C_FIELD(temp_v1_20, s32 *, 0) = 0xE7000000;
     M2C_FIELD(temp_v1_20, s32 *, 4) = 0;
-    temp_s2 = M2C_FIELD(D_800AD200, s32 *, 0x1130C);
-    M2C_FIELD(D_800AD200, s32 *, 0x1130C) = (s32) (temp_s2 + 0x40);
+    temp_s2 = M2C_FIELD(renderState, s32 *, 0x1130C);
+    M2C_FIELD(renderState, s32 *, 0x1130C) = (s32) (temp_s2 + 0x40);
     temp_s1 = osVirtualToPhysical(temp_s2);
-    temp_s1_2 = (temp_s1 - osVirtualToPhysical(M2C_FIELD(&D_800AD1E4, s32 *, 0x1C))) + 0x01000000;
+    temp_s1_2 = (temp_s1 - osVirtualToPhysical(M2C_FIELD(&gfxCursor, s32 *, 0x1C))) + 0x01000000;
     M2C_FIELD(&D_8010FB40, s32 *, 0) = (s32) M2C_FIELD(sprite, s32 *, 0x10);
     M2C_FIELD(&D_8010FB40, s32 *, 4) = (s32) M2C_FIELD(sprite, s32 *, 0x14);
     M2C_FIELD(&D_8010FB40, s32 *, 8) = (s32) (M2C_FIELD(sprite, s32 *, 0x18) - 0xA);
     func_800D9E04(&D_8010FB40, 0x1E, 0x20, temp_s2);
-    temp_v1_21 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
-    M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0) = temp_v1_21 + 8;
+    temp_v1_21 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
+    M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = temp_v1_21 + 8;
     M2C_FIELD(temp_v1_21, s32 *, 0) = 0x0400103F;
     M2C_FIELD(temp_v1_21, s32 *, 4) = temp_s1_2;
-    temp_v1_22 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
-    M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0) = temp_v1_22 + 8;
+    temp_v1_22 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
+    M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = temp_v1_22 + 8;
     M2C_FIELD(temp_v1_22, s32 *, 0) = 0xB1000206;
     M2C_FIELD(temp_v1_22, s32 *, 4) = 0x60204;
 }

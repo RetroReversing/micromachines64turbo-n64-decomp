@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_800F5A04_code_800F4F08(M2C_UNK);       /* extern */
-extern void *D_80096A0C;
+extern void *gameState;
 extern s32 D_80108204;
 extern void *D_80108220;
 
@@ -25,7 +25,7 @@ void func_800F6344_code_800F4F08(void) {
     s32 var_v0;
     u8 temp_v1;
 
-    temp_v1 = M2C_FIELD(D_80096A0C, u8 *, 0x70);
+    temp_v1 = M2C_FIELD(gameState, u8 *, 0x70);
     switch (temp_v1) {
     case 0:
         D_80108204 = 0;

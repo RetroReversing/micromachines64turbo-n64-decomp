@@ -13,7 +13,7 @@ s32 func_80224D84_code_80222D60(s32 *, s8 *, s32);
 s32 func_80225034_code_80222D60(s8 *, s32, s32);
 s32 func_80227A24_code_80222D60(s16, s16, s32, f32, f32, f32, s32, s32);
 s32 func_80241164_code_8022EED0(s16);
-extern void *D_80096A0C;
+extern void *gameState;
 extern s32 D_800BBE10;
 extern u8 D_800BBE30;
 extern s32 D_800BBE4F;
@@ -166,7 +166,7 @@ block_22:
             var_s3_2 = 0;
             do {
                 func_800EAD20(&D_80247E24, 0xFFFF, (s16)(*(u16 *)&D_800BC1F0 + *(u16 *)((s8 *)&D_800BC1F0 + 0x12) + 0xA0), (s16)(D_800BC210[var_s3_2].y + 0x79));
-                if (var_s3_2 < *(u8 *)((s8 *)D_80096A0C + 0x84)) {
+                if (var_s3_2 < *(u8 *)((s8 *)gameState + 0x84)) {
                     var_s2_3 = 0;
                     if (*(u8 *)((s8 *)&D_800BC1F0 + 0xEAE) == 0xA) {
                         var_s2_3 = var_s3_2 == *(u8 *)((s8 *)&D_800BC1F0 + 0xDBB);
@@ -175,14 +175,14 @@ block_22:
                     temp_s0_2 = (var_s3_2 * 0x38) + (s8 *)&D_800BC210;
                     func_802247E0((char *)temp_s0_2, var_v0);
                     func_80225034_code_80222D60(temp_s0_2, var_s2_3 & 0xFF, 0x1000);
-                    func_80224D84_code_80222D60((s32 *)((var_s3_2 * 0x510) + (s8 *)D_80096A0C + 0xA9), temp_s0_2, 0);
+                    func_80224D84_code_80222D60((s32 *)((var_s3_2 * 0x510) + (s8 *)gameState + 0xA9), temp_s0_2, 0);
                 }
                 temp_v0_2 = var_s3_2 + 1;
                 var_s3_2 = temp_v0_2;
                 var_a0 = 0xDD;
             } while (temp_v0_2 < 8);
         } else {
-            temp_s0_3 = (*(u8 *)((s8 *)&D_800BCFB6) * 0x510) + 0xA8 + (s8 *)D_80096A0C;
+            temp_s0_3 = (*(u8 *)((s8 *)&D_800BCFB6) * 0x510) + 0xA8 + (s8 *)gameState;
             func_800EAD20(&D_80247E2C, 0, (s16)(*(u16 *)((s8 *)&D_800BCFB6 - 0xDC6) + *(u16 *)((s8 *)&D_800BCFB6 - 0xDB4) + 0xA0), (s16)(*(u16 *)((s8 *)&D_800BCFB6 - 0xD90) + 0x79));
             func_80057B60(temp_s0_3 + 1, (u8 *)&D_800BCFB6 - 0xDC6, 0xFFFF);
             temp_a2 = *(u16 *)((s8 *)&D_800BCFB6 - 0xDC6) + *(u16 *)((s8 *)&D_800BCFB6 - 0xDB4);

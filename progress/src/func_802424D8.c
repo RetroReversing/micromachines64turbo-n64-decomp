@@ -8,8 +8,8 @@ void func_800E6A18(s32, s32, s32);
 s32 func_800EA908(s16);
 void func_802248D4_code_80222D60(void *, s32, s8, s8, u8, u8, s32, s32, s32, s32);
 void func_80230080_code_8022EED0(void);
-M2C_UNK func_800572EC(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
-extern void *D_80096A0C;
+M2C_UNK startMenuAnim(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
+extern void *gameState;
 extern s8 D_80096B18;
 extern M2C_UNK D_800BBE10;
 extern M2C_UNK D_800BBE30;
@@ -65,7 +65,7 @@ void func_802424D8(u8 arg0, s32 arg1) {
     D_80247DC4 = 0xFFFF;
     D_80247DC8 = 0;
     if (var_fp & 0x80) {
-        var_fp = *((u8 *)D_80096A0C + 0x84) - 1;
+        var_fp = *((u8 *)gameState + 0x84) - 1;
     }
     func_800579AC(&D_8025C140, 3, 1, 1, -0x64, -0x28, 0xC8U, 0x64U);
     func_800579AC(&D_800BBE10, 1, 1, 1, -0xA0, -0x70, 0x140U, 0x20U);
@@ -133,6 +133,6 @@ void func_802424D8(u8 arg0, s32 arg1) {
     }
     func_800E6A18(unset_v0, 0x26, 0);
     if (sp2F == 0) {
-        func_800572EC(&D_800BCFAE, 0, 1, 0, 0x7F, 0x7F, 1);
+        startMenuAnim(&D_800BCFAE, 0, 1, 0, 0x7F, 0x7F, 1);
     }
 }

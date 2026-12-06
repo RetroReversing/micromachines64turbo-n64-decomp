@@ -1,4 +1,4 @@
-extern void *D_800AD1E4;
+extern void *gfxCursor;
 void osViSetSpecialFeatures(u32);
 typedef struct { u32 w0,w1; } Cmd;
 #define CMD(a,b) do { Cmd *p = (*dl)++; p->w0 = (a); p->w1 = (b); } while (0)
@@ -6,7 +6,7 @@ extern u8 D_0E09AC20[], D_0E09AC40[], D_0E09AC60[], D_0E09AC80[];
 #define REUSE(a,b) do { Cmd *p = *dl; next = p+1; *dl = next; p->w0 = (a); p->w1 = (b); } while (0)
 #define TLUT(addr,tmem) CMD(tex,(u32)(addr)); REUSE(tile,0); CMD(0xF5000000 | (tmem),targ); REUSE(load,0); REUSE(tlut,pal); REUSE(sync,0)
 void func_8022AA00_code_8022AA00(void) {
-    register Cmd **dl = (Cmd **)&D_800AD1E4;
+    register Cmd **dl = (Cmd **)&gfxCursor;
     register u32 sync, tex, tile, targ, load, tlut, pal;
     Cmd *next;
 CMD(sync = 0xE7000000,0);

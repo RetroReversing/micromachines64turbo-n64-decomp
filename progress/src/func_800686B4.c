@@ -5,8 +5,8 @@ s32 func_8006862C(s32);
 s32 *func_800EA908(s32);
 s32 sprintf(s32 *, s32 *, s32);
 extern s32 D_800271D0;
-extern void *D_80096A0C;
-extern void *D_800AD1E4;
+extern void *gameState;
+extern void *gfxCursor;
 extern s32 D_800BD930;
 extern s32 D_800BD950;
 extern s32 D_800BD970;
@@ -35,7 +35,7 @@ s32 func_800686B4(s32 arg0_in)
     var_s4 = 1;
   }
   temp_a0 = func_8006862C(0);
-  temp_v0 = *((u8 *) (((s8 *) D_80096A0C) + 0x70));
+  temp_v0 = *((u8 *) (((s8 *) gameState) + 0x70));
   switch (temp_v0)
   {
     case 2:
@@ -59,11 +59,11 @@ s32 func_800686B4(s32 arg0_in)
       break;
 
     case 9:
-      var_s3 = ((u8) (*((u8 *) (((s8 *) D_80096A0C) + 0x6E)))) >> 1;
+      var_s3 = ((u8) (*((u8 *) (((s8 *) gameState) + 0x6E)))) >> 1;
       break;
 
     default:
-      var_s3 = (u32) (*((u8 *) (((s8 *) D_80096A0C) + 0x6E)));
+      var_s3 = (u32) (*((u8 *) (((s8 *) gameState) + 0x6E)));
       break;
 
   }
@@ -108,7 +108,7 @@ s32 func_800686B4(s32 arg0_in)
     }
     if (!(arg0 & 0xFF))
     {
-      __base_D_800AD1E4 = &D_800AD1E4;
+      __base_D_800AD1E4 = &gfxCursor;
       {
         void **__fence___base_D_800AD1E4;
         do

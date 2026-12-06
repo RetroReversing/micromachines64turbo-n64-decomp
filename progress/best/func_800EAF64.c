@@ -1,10 +1,10 @@
-extern void *D_800AD1E4;
+extern void *gfxCursor;
 
 void func_800EAF64(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
     void **base;
     void *p1, *p2, *p3, *p4, *p5, *p6, *p7;
 
-    base = &D_800AD1E4;
+    base = &gfxCursor;
 
     p1 = *base;
     *base = p1 + 8;

@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80031B14(s32);                     /* extern */
-s32 func_800572EC(void *, s32, s32, s32, s32, s32, s32); /* extern */
+s32 playSfx(s32);                     /* extern */
+s32 startMenuAnim(void *, s32, s32, s32, s32, s32, s32); /* extern */
 s32 func_800577C0(s32 *, s32, s32, s32, s32, s32); /* extern */
 s32 func_800579AC(s32 *, s32, s32, s32, s32, s32, s32, s32); /* extern */
 extern s32 D_800BBE10;
@@ -37,8 +37,8 @@ void func_8023A88C(void) {
     (*(s8 *)((s8 *)D_800BC418 + 0x10)) = 3;
     (*(s8 *)((s8 *)D_800BC418 + 0x11)) = 9;
     (*(s8 *)((s8 *)D_800BC418 + 0x12)) = 0;
-    func_800572EC(D_800BC418 + 0x13, 2, 0xF, 0, -0xA0, 0, 1);
-    func_80031B14(9);
+    startMenuAnim(D_800BC418 + 0x13, 2, 0xF, 0, -0xA0, 0, 1);
+    playSfx(9);
     var_s1 = 0;
     do {
         temp_s0 = (void *)((var_s1 << 5)); temp_s0 = (void *)((char *)temp_s0 + (s32)(&D_800BBE10));

@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 extern u8 D_8009328D;
-extern void *D_80096A0C;
-extern void *D_800AD1E4;
+extern void *gameState;
+extern void *gfxCursor;
 extern M2C_UNK D_E032920;
 extern M2C_UNK D_E033120;
 extern M2C_UNK D_E033140;
@@ -87,7 +87,7 @@ void buildScreenTextureDisplayList(void) {
         textureImage = &D_E033940;
         texturePalette = &D_E033140;
     } else {
-        playerIndex = M2C_FIELD(D_80096A0C, u8 *, 0x70);
+        playerIndex = M2C_FIELD(gameState, u8 *, 0x70);
         switch (playerIndex) {
         case 0: textureImage = &D_E033120; texturePalette = &D_E032920; break;
         case 1: textureImage = &D_E034160; texturePalette = &D_E033960; break;
@@ -102,7 +102,7 @@ void buildScreenTextureDisplayList(void) {
         default: textureImage = &D_E0351A0; texturePalette = &D_E0349A0; break;
         }
     }
-    __base_D_800AD1E4 = &D_800AD1E4;
+    __base_D_800AD1E4 = &gfxCursor;
     temp_v1_2 = (*__base_D_800AD1E4); (*__base_D_800AD1E4) = temp_v1_2 + 8; M2C_FIELD(temp_v1_2, s32 *, 0) = 0xE7000000; M2C_FIELD(temp_v1_2, s32 *, 4) = 0;
     temp_v1_3 = (*__base_D_800AD1E4); (*__base_D_800AD1E4) = temp_v1_3 + 8; M2C_FIELD(temp_v1_3, s32 *, 0) = 0xBA001402; M2C_FIELD(temp_v1_3, s32 *, 4) = 0;
     temp_v1_4 = (*__base_D_800AD1E4); (*__base_D_800AD1E4) = temp_v1_4 + 8; M2C_FIELD(temp_v1_4, s32 *, 0) = 0xBA000602; M2C_FIELD(temp_v1_4, s32 *, 4) = 0;

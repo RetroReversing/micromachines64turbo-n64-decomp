@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 s32 func_800424C8(M2C_UNK);                         /* extern */
 extern s32 D_8009327C;
 extern s32 D_80093280;
-extern void *D_80096A0C;
+extern void *gameState;
 
 void func_80042478(void) {
     s32 var_v0;
 
     D_8009327C = func_800424C8(0);
-    if (M2C_FIELD(D_80096A0C, u8 *, 0x70) != 9) { var_v0 = 6; } else { var_v0 = func_800424C8(1); }
+    if (M2C_FIELD(gameState, u8 *, 0x70) != 9) { var_v0 = 6; } else { var_v0 = func_800424C8(1); }
     D_80093280 = var_v0;
 }

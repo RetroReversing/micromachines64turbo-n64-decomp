@@ -11,7 +11,7 @@ s32 func_80224D84_code_80222D60();
 s32 func_80225034_code_80222D60();
 s32 func_8023E0A0_code_8022EED0();
 s32 sprintf(void *, s32 *, void *);
-extern s32 D_80096A0C;
+extern s32 gameState;
 extern s32 D_800BBE30;
 extern s32 D_800BBE50;
 extern u8 D_800BBE70;
@@ -178,7 +178,7 @@ void func_80241164_code_8022EED0(unsigned int arg0)
             u8 *trackData;
             s32 track;
             temp_a0_2 = (var_s3 * 0xF) + ((*((u8 *) (((s8 *) (&D_800BD09E)) + (-0xF5)))) * 0x134);
-            trackData = (u8 *) D_80096A0C;
+            trackData = (u8 *) gameState;
             track = ((u8 *) (&D_800BD09E))[-0xF3];
             temp_a2 = track * 5;
             temp_a1 = trackData + temp_a2;
@@ -223,11 +223,9 @@ void func_80241164_code_8022EED0(unsigned int arg0)
         var_a0_3 = func_800EA908(0x50);
         func_80224D84_code_80222D60(var_a0_3, var_s0_2, 0xFFFF);
       }
-      temp_v0 = var_s3 + 1;
-      var_s3 = temp_v0;
-      var_v0 = var_s3 << 0x18;
+      temp_v0 = ++var_s3;
     }
-    while (var_s3 < 0x10);
+    while ((s8)temp_v0 < 0x10);
     func_80225034_code_80222D60((&D_800BD09E) - 0xC06, (*((u8 *) (((s8 *) (&D_800BD09E)) + 0))) == 0xB, 0x1000);
     func_8022489C_code_80222D60((&D_800BD09E) - 0xC06, arg0, 0);
     func_80224D84_code_80222D60(&D_8022EA14, (&D_800BD09E) - 0xC06, 0xFFFF);

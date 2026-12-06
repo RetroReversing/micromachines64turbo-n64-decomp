@@ -3,7 +3,7 @@ extern u8 D_800BC6D4[];
 extern u8 D_800BD09E;
 extern u8 D_800BCFA9;
 extern u8 D_800BCFAA;
-void func_80031B14(s32 arg0);
+void playSfx(s32 arg0);
 inline static int inline_fn()
 {
   return D_800BCFA9 * 308;
@@ -63,7 +63,7 @@ s32 __repair_phase_off;
   {
     if (D_800BC6D4[(scaled-a0)+off] == 0)
     {
-      func_80031B14(0);
+      playSfx(0);
       pb[0xF5] = nine;
       pb[1] = __repair_phase_s0;
       return;

@@ -1,4 +1,4 @@
-s32 func_800570B8();
+s32 isMenuAnimRunning();
 s32 func_80057108();
 s32 func_800E6688();
 s32 func_800E67EC();
@@ -29,7 +29,7 @@ s32 func_800E6A94(void)
     case 3:
         break;
     case 4:
-        return (func_800570B8(D_80125423) & 0xFF) == 0;
+        return (isMenuAnimRunning(D_80125423) & 0xFF) == 0;
     case 5:
         v = D_8012542C + D_80125490;
         if (v == 0) {

@@ -10,15 +10,15 @@
 #define sp88 work.matrix[0]
 s32 buildTransformMatrix(s32 *, s16 *, s16 *, s32);
 s32 func_8002FCDC(s32, s32, s32, s32);
-s32 func_80045A18(void *);
+s32 emitObjectDisplayList(void *);
 s32 func_80046020(s32, void *, void *, void *);
 s32 func_8004AAC0(s16 *, s32 *);
 s32 func_8004AD28(s32 *, s32 *);
 s32 func_8004B210(s32 *, s32 *);
-s32 func_8004B2EC(s32 *, s32);
-s32 func_800570B8();
+s32 buildObjectMatrix(s32 *, s32);
+s32 isMenuAnimRunning();
 s16 func_80057108(u8);
-s32 func_800572EC();
+s32 startMenuAnim();
 s32 func_800578C4(void *, s16, s16);
 s32 func_80057B60(s32 *, void *, s32);
 s32 *func_800588E4(u8);
@@ -35,10 +35,10 @@ s32 func_800FEEAC_code_800F784C();
 s32 osVirtualToPhysical(s32);
 s32 sprintf(s32 *, s32, s32 *);
 extern s32 D_80093274;
-extern void *D_80096A0C;
+extern void *gameState;
 extern s8 D_800AD1B0;
-extern s32 D_800AD1E4;
-extern void *D_800AD200;
+extern s32 gfxCursor;
+extern void *renderState;
 extern s16 D_800B2CD8[];
 extern f64 D_800CE4B8;
 extern f64 D_800CE4C0;
@@ -58,7 +58,7 @@ extern s32 D_E00ED60;
 extern s32 D_E00FBC0;
 inline static char *inline_fn(int arg0)
 {
-  return ((char *) (&D_800AD1E4)) + arg0;
+  return ((char *) (&gfxCursor)) + arg0;
 }
 
 void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
@@ -129,7 +129,7 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
   void *temp_v1_6;
   void *var_a0;
   {
-    unsigned char *base = D_80096A0C;
+    unsigned char *base = gameState;
     unsigned char *last;
     unsigned int mode;
     temp_s3 = (((*((u8 *) (((char *) base) + 0x298A))) * 0x510) + 0xA8) + base;
@@ -165,7 +165,7 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
       D_80125FEC = 0;
       temp_s0 = func_800EA908(0x6A);
       sprintf(&D_80126000, temp_s0, func_800588E4(0U));
-      if ((!(func_800570B8(*((u8 *) (((char *) D_80108220) + 0x5C8))) & 0xFF)) && (!(func_800570B8(*((u8 *) (((char *) D_80108220) + 0xFCD))) & 0xFF)))
+      if ((!(isMenuAnimRunning(*((u8 *) (((char *) D_80108220) + 0x5C8))) & 0xFF)) && (!(isMenuAnimRunning(*((u8 *) (((char *) D_80108220) + 0xFCD))) & 0xFF)))
     {
       *((u8 *) (((char *) D_80108220) + 0x5D6)) = 1U;
     }
@@ -173,21 +173,21 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
 
     case 1:
       *((u8 *) (((char *) D_80108220) + 0x5D6)) = 2U;
-      func_800572EC(D_80108220 + 0x5CF, 1, 0xF, 0, -0xC8, 0x28, 1);
-      func_800572EC(D_80108220 + 0x56C, 2, 0xF, 0, 0xA0, 0, 1);
+      startMenuAnim(D_80108220 + 0x5CF, 1, 0xF, 0, -0xC8, 0x28, 1);
+      startMenuAnim(D_80108220 + 0x56C, 2, 0xF, 0, 0xA0, 0, 1);
       break;
       block_33:
-    func_800572EC(var_a0, 2, 0xF, 0, -0xDC, 0x40, 1);
+    startMenuAnim(var_a0, 2, 0xF, 0, -0xDC, 0x40, 1);
 
       break;
       block_34:
-    func_800572EC(var_a0, var_a1, 0xF, 0, 0, 0xA0, 1);
+    startMenuAnim(var_a0, var_a1, 0xF, 0, 0, 0xA0, 1);
 
       break;
 
     case 2:
       D_80125FEC = 0;
-      if (!(func_800570B8(*((u8 *) (((char *) D_80108220) + 0x5CF))) & 0xFF))
+      if (!(isMenuAnimRunning(*((u8 *) (((char *) D_80108220) + 0x5CF))) & 0xFF))
     {
       if ((*((u8 *) (((char *) D_80108220) + 0x5D7))) == (D_80093274 - 1))
       {
@@ -195,10 +195,10 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
         if (((u8) (*((u8 *) (((char *) (temp_s3 + temp_v0)) + 0x39A)))) >= ((u8) (*((u8 *) (((char *) (temp_s4 + temp_v0)) + 0x39A)))))
         {
           *((u8 *) (((char *) D_80108220) + 0x5D6)) = 5U;
-          func_800572EC(D_80108220 + 0x5CA, 2, 0xF, 0, -0xC8, 0x3C, 1);
-          func_800572EC(D_80108220 + 0x5CB, 3, 7, 7, 0x155, -0x2AA, 1);
-          func_800572EC(D_80108220 + 0x5CC, 3, 7, 7, 0x1C7, 0, 1);
-          func_800572EC(D_80108220 + 0x5CD, 3, 7, 7, 0, 0x1C7, 1);
+          startMenuAnim(D_80108220 + 0x5CA, 2, 0xF, 0, -0xC8, 0x3C, 1);
+          startMenuAnim(D_80108220 + 0x5CB, 3, 7, 7, 0x155, -0x2AA, 1);
+          startMenuAnim(D_80108220 + 0x5CC, 3, 7, 7, 0x1C7, 0, 1);
+          startMenuAnim(D_80108220 + 0x5CD, 3, 7, 7, 0, 0x1C7, 1);
         }
         else
         {
@@ -224,13 +224,13 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
         block_14:
         *((u8 *) (((char *) D_80108220) + 0x5D6)) = 3U;
 
-        func_800572EC(D_80108220 + 0x5C8, 1, 0x15, 0, 0, 0, 1);
-        func_800572EC(D_80108220 + 0x5D1, 0, 7, 0xF, -0x2AA, -0x155, 1);
-        func_800572EC(D_80108220 + 0x5D2, 0, 7, 0xF, 0, 0, 1);
-        func_800572EC(D_80108220 + 0x5D3, 0, 7, 0xF, 0x1C7, 0xE3, 1);
-        func_800572EC(D_80108220 + 0x5CE, 2, 0xF, 7, -0x55, 0x96, 1);
-        func_800572EC(D_80108220 + 0x5CF, 2, 7, 7, 0x28, -0x6E, 1);
-        func_800572EC(D_80108220 + 0x5D0, 2, 0xF, 7, 0x4B0, 0xBB8, 1);
+        startMenuAnim(D_80108220 + 0x5C8, 1, 0x15, 0, 0, 0, 1);
+        startMenuAnim(D_80108220 + 0x5D1, 0, 7, 0xF, -0x2AA, -0x155, 1);
+        startMenuAnim(D_80108220 + 0x5D2, 0, 7, 0xF, 0, 0, 1);
+        startMenuAnim(D_80108220 + 0x5D3, 0, 7, 0xF, 0x1C7, 0xE3, 1);
+        startMenuAnim(D_80108220 + 0x5CE, 2, 0xF, 7, -0x55, 0x96, 1);
+        startMenuAnim(D_80108220 + 0x5CF, 2, 7, 7, 0x28, -0x6E, 1);
+        startMenuAnim(D_80108220 + 0x5D0, 2, 0xF, 7, 0x4B0, 0xBB8, 1);
         func_800FEEAC_code_800F784C();
       }
       if ((*((u8 *) (((char *) D_80108220) + 0x5D7))) == (D_80093274 - 1))
@@ -253,16 +253,16 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
       break;
 
     case 3:
-      if (!(func_800570B8(*((u8 *) (((char *) D_80108220) + 0x5CF))) & 0xFF))
+      if (!(isMenuAnimRunning(*((u8 *) (((char *) D_80108220) + 0x5CF))) & 0xFF))
     {
       *((u8 *) (((char *) D_80108220) + 0x5D6)) = 4U;
-      func_800572EC(D_80108220 + 0x5CF, 3, 6, 1, -0x6E, 0x64, 1);
-      func_800572EC(D_80108220 + 0x56C, 3, 0xF, 0, 0, 0xA0, 1);
+      startMenuAnim(D_80108220 + 0x5CF, 3, 6, 1, -0x6E, 0x64, 1);
+      startMenuAnim(D_80108220 + 0x56C, 3, 0xF, 0, 0, 0xA0, 1);
     }
       break;
 
     case 4:
-      if (!(func_800570B8(*((u8 *) (((char *) D_80108220) + 0x5C8))) & 0xFF))
+      if (!(isMenuAnimRunning(*((u8 *) (((char *) D_80108220) + 0x5C8))) & 0xFF))
     {
       func_800FA710_code_800F784C();
     }
@@ -270,7 +270,7 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
 
     case 5:
       D_80125FEC = 0;
-      if ((((!(func_800570B8(*((u8 *) (((char *) D_80108220) + 0x5CA))) & 0xFF)) && (!(func_800570B8(*((u8 *) (((char *) D_80108220) + 0x5CB))) & 0xFF))) && (!(func_800570B8(*((u8 *) (((char *) D_80108220) + 0x5CC))) & 0xFF))) && (!(func_800570B8(*((u8 *) (((char *) D_80108220) + 0x5CD))) & 0xFF)))
+      if ((((!(isMenuAnimRunning(*((u8 *) (((char *) D_80108220) + 0x5CA))) & 0xFF)) && (!(isMenuAnimRunning(*((u8 *) (((char *) D_80108220) + 0x5CB))) & 0xFF))) && (!(isMenuAnimRunning(*((u8 *) (((char *) D_80108220) + 0x5CC))) & 0xFF))) && (!(isMenuAnimRunning(*((u8 *) (((char *) D_80108220) + 0x5CD))) & 0xFF)))
     {
       func_8002FCDC(0x3E, 0, 0x7F, 0);
       *((u8 *) (((char *) D_80108220) + 0x5D6)) = 6U;
@@ -287,31 +287,31 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
     }
     else
     {
-      func_800572EC(D_80108220 + 0x5CA, 3, 0xF, 0, -0x5C, -0xC8, 1);
-      func_800572EC(D_80108220 + 0x5CE, 3, 0xF, 0, -0x55, -0xFA, 1);
-      func_800572EC(D_80108220 + 0x5CF, 3, 0xF, 0, 0x28, 0x28, 1);
-      func_800572EC(D_80108220 + 0x5D0, 3, 0xF, 0, 0x4B0, 0x4B0, 1);
-      func_800572EC(D_80108220 + 0x56C, 3, 0xF, 0, 0, 0xA0, 1);
+      startMenuAnim(D_80108220 + 0x5CA, 3, 0xF, 0, -0x5C, -0xC8, 1);
+      startMenuAnim(D_80108220 + 0x5CE, 3, 0xF, 0, -0x55, -0xFA, 1);
+      startMenuAnim(D_80108220 + 0x5CF, 3, 0xF, 0, 0x28, 0x28, 1);
+      startMenuAnim(D_80108220 + 0x5D0, 3, 0xF, 0, 0x4B0, 0x4B0, 1);
+      startMenuAnim(D_80108220 + 0x56C, 3, 0xF, 0, 0, 0xA0, 1);
       *((u8 *) (((char *) D_80108220) + 0x5D6)) = 7U;
     }
       break;
 
     case 7:
-      if (!(func_800570B8(*((u8 *) (((char *) D_80108220) + 0x5CA))) & 0xFF))
+      if (!(isMenuAnimRunning(*((u8 *) (((char *) D_80108220) + 0x5CA))) & 0xFF))
     {
       func_800FA710_code_800F784C();
     }
       break;
 
     case 8:
-      if (!(func_800570B8(*((u8 *) (((char *) D_80108220) + 0x5C8))) & 0xFF))
+      if (!(isMenuAnimRunning(*((u8 *) (((char *) D_80108220) + 0x5C8))) & 0xFF))
     {
       *((u8 *) (((char *) D_80108220) + 0x5D6)) = 9U;
       func_80059058();
       func_800F676C_code_800F4F08();
       func_800F5A04_code_800F4F08(3);
-      func_800572EC(D_80108220 + 0xFCC, 2, 0xF, 0x5A, 0x140, 0, 1);
-      func_800572EC(D_80108220 + 0xFCD, 2, 0xF, 0, -0xDC, 0x40, 1);
+      startMenuAnim(D_80108220 + 0xFCC, 2, 0xF, 0x5A, 0x140, 0, 1);
+      startMenuAnim(D_80108220 + 0xFCD, 2, 0xF, 0, -0xDC, 0x40, 1);
     }
       break;
 
@@ -381,8 +381,8 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
       {
         var_fs0 = D_800CE4D4;
       }
-      temp_s5 = *((s32 *) (((char *) D_800AD200) + 0x11308));
-      *((s32 *) (((char *) D_800AD200) + 0x11308)) = (s32) (temp_s5 + 0x40);
+      temp_s5 = *((s32 *) (((char *) renderState) + 0x11308));
+      *((s32 *) (((char *) renderState) + 0x11308)) = (s32) (temp_s5 + 0x40);
       sp38[1] = 0;
       sp38[0] = 0;
       sp38[2] = 0;
@@ -411,7 +411,7 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
         sp70[1] = 0xCCC;
         sp70[2] = 0xCCC;
         func_8004B210(((*((s32 *) (((char *) (((*((u8 *) (((char *) D_80108220) + 0x5D7))) * 4) + D_80108220)) + 0x5B0))) * 0x54) + ((char *) (&D_80202898)), sp70);
-        func_80045A18(((*((s32 *) (((char *) (((*((u8 *) (((char *) D_80108220) + 0x5D7))) * 4) + D_80108220)) + 0x5B0))) * 0x54) + ((char *) (&D_80202898)));
+        emitObjectDisplayList(((*((s32 *) (((char *) (((*((u8 *) (((char *) D_80108220) + 0x5D7))) * 4) + D_80108220)) + 0x5B0))) * 0x54) + ((char *) (&D_80202898)));
       }
       temp_v1_10 = *((s32 **) inline_fn(0));
       *((s32 **) inline_fn(0)) = (void *) (temp_v1_10 + 8);
@@ -439,10 +439,10 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
         var_v0 = func_80057108(*((u8 *) (((char *) D_80108220) + 0x5CA)));
         sp5A = var_v0;
       }
-      temp_s3_2 = *((volatile s32 *) (((char *) D_800AD200) + 0x11308));
-      *((volatile s32 *) (((char *) D_800AD200) + 0x11308)) = temp_s3_2 + 0x40;
-      temp_s5 = *((volatile s32 *) (((char *) D_800AD200) + 0x11308));
-      *((volatile s32 *) (((char *) D_800AD200) + 0x11308)) = temp_s5 + 0x40;
+      temp_s3_2 = *((volatile s32 *) (((char *) renderState) + 0x11308));
+      *((volatile s32 *) (((char *) renderState) + 0x11308)) = temp_s3_2 + 0x40;
+      temp_s5 = *((volatile s32 *) (((char *) renderState) + 0x11308));
+      *((volatile s32 *) (((char *) renderState) + 0x11308)) = temp_s5 + 0x40;
       sp38[0] = -0x320000;
       sp38[1] = 0;
       sp38[2] = 0x012C0000;
@@ -462,7 +462,7 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
       sp70[1] = 0x1000;
       sp70[2] = 0x1000;
       func_8004B210(&sp88, sp70);
-      func_8004B2EC(&sp88, temp_s5);
+      buildObjectMatrix(&sp88, temp_s5);
       temp_s2_3 = *((s32 **) inline_fn(0));
       *((s32 **) inline_fn(0)) = (void *) (temp_s2_3 + 8);
       *((s32 *) (((char *) temp_s2_3) + 0)) = 0x01040040;
@@ -526,8 +526,8 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
 
     ;
     ;
-    temp_s5_3 = *((s32 *) (((char *) D_800AD200) + 0x11308));
-    *((s32 *) (((char *) D_800AD200) + 0x11308)) = (s32) (temp_s5_3 + 0x40);
+    temp_s5_3 = *((s32 *) (((char *) renderState) + 0x11308));
+    *((s32 *) (((char *) renderState) + 0x11308)) = (s32) (temp_s5_3 + 0x40);
     sp38[0] = (s32) (((f32) (*((const s16 *) (&sp58)))) * D_800CE4EC);
     sp38[1] = (s32) (((f32) (*((const s16 *) (&sp5A)))) * D_800CE4EC);
     sp38[2] = 0xFF060000;
@@ -556,9 +556,9 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
   {
     D_800AD1B0 = 1;
     func_800F784C_code_800F784C(0xC, 1, 0);
-    func_800572EC(D_80108220 + 0xFCD, 3, 0xF, 0, 0x40, -0xDC, 1);
-    func_800572EC(D_80108220 + 0x5C8, 3, 0xF, 0, 0, 0x2BC, 1);
-    func_800572EC(D_80108220 + 0x5C9, 3, 0xF, 0, 0, 0x1000, 1);
+    startMenuAnim(D_80108220 + 0xFCD, 3, 0xF, 0, 0x40, -0xDC, 1);
+    startMenuAnim(D_80108220 + 0x5C8, 3, 0xF, 0, 0, 0x2BC, 1);
+    startMenuAnim(D_80108220 + 0x5C9, 3, 0xF, 0, 0, 0x1000, 1);
   }
 }
 

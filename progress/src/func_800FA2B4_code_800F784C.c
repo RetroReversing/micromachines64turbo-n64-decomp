@@ -1,9 +1,9 @@
 typedef s32 M2C_UNK;
 typedef struct { u8 raw[8]; } Blk8;
 typedef union { Blk8 blk; s16 h[4]; } Pair8;
-s32 func_800570B8();
+s32 isMenuAnimRunning();
 s32 func_80057108();
-M2C_UNK func_800572EC(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
+M2C_UNK startMenuAnim(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
 M2C_UNK func_800578C4(void *, M2C_UNK, s16);
 M2C_UNK func_80057B60(M2C_UNK *, void *, M2C_UNK);
 M2C_UNK func_80059360(void *, M2C_UNK *);
@@ -17,7 +17,7 @@ M2C_UNK func_800F62B0_code_800F4F08();
 M2C_UNK func_800F784C_code_800F784C(M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK func_800F87FC_code_800F784C(s32, s32);
 M2C_UNK sprintf();
-extern void *D_80096A0C;
+extern void *gameState;
 extern Blk8 D_800CE270;
 extern M2C_UNK D_800CE454;
 extern f64 D_800CE460;
@@ -57,24 +57,24 @@ void func_800FA2B4_code_800F784C(s32 arg0, s16 arg1, s16 arg2) {
         sp28[0] = D_801081EC[D_80108204];
         func_800EFB58(sp28, 0, 0);
     } else {
-        if (!(func_800570B8(*(u8 *)(D_80108220 + 0xFCD)) & 0xFF)) {
-            if (!(func_800570B8(*(u8 *)(D_80108220 + 0xFCE)) & 0xFF)) {
+        if (!(isMenuAnimRunning(*(u8 *)(D_80108220 + 0xFCD)) & 0xFF)) {
+            if (!(isMenuAnimRunning(*(u8 *)(D_80108220 + 0xFCE)) & 0xFF)) {
                 func_800F62B0_code_800F4F08();
-                func_800572EC(D_80108220 + 0xFCC, 2, 0xF, 0x5A, 0x140, 0, 1);
+                startMenuAnim(D_80108220 + 0xFCC, 2, 0xF, 0x5A, 0x140, 0, 1);
             }
         }
     }
     func_800F87FC_code_800F784C(arg0, (s16) arg1);
     func_800578C4(D_80108220 + 0x54C, 0, (s16) (arg1 + 0x1E));
     func_800578C4(D_80108220 + 0x56C, 0, (s16) (arg2 - 0xA));
-    temp_v1 = *(u8 *)(D_80096A0C + 0x70);
+    temp_v1 = *(u8 *)(gameState + 0x70);
     switch (temp_v1) {
     case 4:
     case 6:
-        if (*(u8 *)(D_80096A0C + 0x71) == 2) {
-            var_a0 = *(u8 *)(D_80096A0C + 0x2950);
+        if (*(u8 *)(gameState + 0x71) == 2) {
+            var_a0 = *(u8 *)(gameState + 0x2950);
         } else {
-            var_a0 = *(u8 *)(D_80096A0C + 0x2950);
+            var_a0 = *(u8 *)(gameState + 0x2950);
         }
         temp_s0 = func_800E8B6C(var_a0);
         sprintf(D_80108220 + 6, &D_800CE454, temp_s0, func_800EA908(0x3F));
@@ -83,7 +83,7 @@ void func_800FA2B4_code_800F784C(s32 arg0, s16 arg1, s16 arg2) {
     case 1:
     case 2:
         temp_s0_2 = func_800EA908(0x45);
-        sprintf(D_80108220 + 6, temp_s0_2, func_800E8B6C(*(u8 *)(D_80096A0C + 0x2950)));
+        sprintf(D_80108220 + 6, temp_s0_2, func_800E8B6C(*(u8 *)(gameState + 0x2950)));
         break;
     case 8:
         func_80059360(D_80108220 + 6, func_800EA908(0x44));
@@ -97,12 +97,12 @@ void func_800FA2B4_code_800F784C(s32 arg0, s16 arg1, s16 arg2) {
     if (func_800F557C_code_800F4F08() != 0) {
         func_80057B60(func_800EA908(0x69), D_80108220 + 0x56C, 0);
     }
-    if ((*(u8 *)(D_80108220 + 0xFF5) == 9) && (func_800684A0() & 0x9000) && !(func_800570B8(*(u8 *)(D_80108220 + 0xFCC)) & 0xFF)) {
-        switch ((s32)*(u8 *)(D_80096A0C + 0x70)) {
+    if ((*(u8 *)(D_80108220 + 0xFF5) == 9) && (func_800684A0() & 0x9000) && !(isMenuAnimRunning(*(u8 *)(D_80108220 + 0xFCC)) & 0xFF)) {
+        switch ((s32)*(u8 *)(gameState + 0x70)) {
         case 0:
         case 1:
         case 2:
-            if (*(u8 *)(D_80096A0C + 0x2950) == 5) {
+            if (*(u8 *)(gameState + 0x2950) == 5) {
                 var_a0_2 = 0xA;
             } else {
                 *(s8 *)(D_80108220 + 0xFC4) = 0;
@@ -116,6 +116,6 @@ void func_800FA2B4_code_800F784C(s32 arg0, s16 arg1, s16 arg2) {
             var_a0_2 = 0xB;
         }
         func_800F784C_code_800F784C(var_a0_2, 1, 1);
-        func_800572EC(D_80108220 + 0x97B, 3, 0xF, 0, 0, 0x3E8, 1);
+        startMenuAnim(D_80108220 + 0x97B, 3, 0xF, 0, 0, 0x3E8, 1);
     }
 }

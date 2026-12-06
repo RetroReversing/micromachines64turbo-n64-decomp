@@ -1,12 +1,12 @@
 typedef struct { u32 w0, w1; } DLWord;
-extern DLWord *D_800AD1E4;
+extern DLWord *gfxCursor;
 extern u8 D_E09ACA0[];
 #define PACK(x) ((u32)(x) & 0xFFF)
 #define CMD(a,b) do { DLWord *p = (*gfxp)++; p->w0 = (a); p->w1 = (b); } while (0)
 #define WORD(dst, high, low, opcode) do { u32 hi = (high); u32 lo = (low) | (opcode); (dst) = hi | lo; } while (0)
 void func_8022AE98_code_8022AE98(s32 x,s32 y,s32 s,s32 row,s32 pal) {
     s32 end = row * 16;
-    DLWord **gfxp = &D_800AD1E4;
+    DLWord **gfxp = &gfxCursor;
     u32 tl, br;
     CMD(0xFD48007F,(u32)D_E09ACA0);
     CMD(0xF5480200,0x07010040);

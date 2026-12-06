@@ -1,11 +1,11 @@
 s32 osVirtualToPhysical(void *);
 void buildTransformMatrix(s32 *, s16 *, u16 *, void *);
-extern u32 *D_800AD1E4;
+extern u32 *gfxCursor;
 extern f32 D_800CDCC0;
 extern f32 D_800CDCC4;
 extern f64 D_800CDCC8;
 
-void func_800E87B8(const void *arg0) {
+void drawObjectPartsWide(const void *arg0) {
     s32 sp10[3];
     u16 sp20[3];
     s16 sp28[3];
@@ -20,7 +20,7 @@ void func_800E87B8(const void *arg0) {
 
     do { s0 = (*(s32 *)((u8 *)arg0 + 0x87C)) << 6; } while (0);
     {
-        u32 **base = &D_800AD1E4;
+        u32 **base = &gfxCursor;
         u32 *p = *base;
         s3 = (u8 *)p + 0x10;
         *base = (u32 *)((u8 *)p + 8);
@@ -62,7 +62,7 @@ void func_800E87B8(const void *arg0) {
         } while ((i & 0xFF) != *(s32 *)((u8 *)arg0 + 0x87C));
     }
     {
-        u32 **base2 = &D_800AD1E4;
+        u32 **base2 = &gfxCursor;
         u32 *p2 = *base2;
         *base2 = (u32 *)((u8 *)p2 + 8);
         p2[0] = 0x06000000;

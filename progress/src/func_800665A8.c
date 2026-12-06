@@ -27,7 +27,7 @@ extern u8 D_80093268;
 extern u16 D_8009326E;
 extern u8 D_80093284;
 extern u8 D_8009328E;
-extern void *D_80096A0C;
+extern void *gameState;
 extern s32 D_80097430;
 extern s32 D_800AD208;
 extern u16 D_800BD2A0;
@@ -96,9 +96,9 @@ block_11:
             func_80066518();
         }
     }
-    if (M2C_FIELD(D_80096A0C, u8 *, 0x70) == 0) {
-        temp_s0 = M2C_FIELD(D_80096A0C, u8 *, 0x2951);
-        if (temp_s0 == (func_800E89D0(M2C_FIELD(D_80096A0C, u8 *, 0x2950)) - 1)) {
+    if (M2C_FIELD(gameState, u8 *, 0x70) == 0) {
+        temp_s0 = M2C_FIELD(gameState, u8 *, 0x2951);
+        if (temp_s0 == (func_800E89D0(M2C_FIELD(gameState, u8 *, 0x2950)) - 1)) {
             func_800D188C();
         }
     }

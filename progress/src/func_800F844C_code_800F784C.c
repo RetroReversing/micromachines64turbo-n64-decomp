@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800570B8(u8);                              /* extern */
+s32 isMenuAnimRunning(u8);                              /* extern */
 s16 func_80057108(u8);                              /* extern */
 s32 func_800684A0();                                /* extern */
 s32 *func_800EA908(s32);                    /* extern */
@@ -44,7 +44,7 @@ s32 func_800F844C_code_800F784C(s32 arg0) {
         func_80225034_code_80222D60(D_80108220 + 0xDC, (*(u8 *)((s8 *)D_80108220 + 0xFF2)), 0x1800);
         func_80224D84_code_80222D60(func_800EA908(5), D_80108220 + 0xDC, 0);
     }
-    if (func_800570B8((*(u8 *)((s8 *)D_80108220 + 0xFCC))) & 0xFF) {
+    if (isMenuAnimRunning((*(u8 *)((s8 *)D_80108220 + 0xFCC))) & 0xFF) {
         return 0;
     }
     if (arg0 & 0xFF) {

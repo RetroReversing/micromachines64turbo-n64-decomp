@@ -16,7 +16,7 @@ s32 func_80039244();
 s32 func_80039454();
 extern u8 D_80093268;
 extern char D_80093BA0[];
-extern void *D_80096A0C;
+extern void *gameState;
 extern s8 D_800B2820;
 extern s32 D_800B285C;
 
@@ -31,7 +31,7 @@ void func_80038DA4(void *arg0) {
     int temp;
 
     D_800B2820 = 0;
-    p80096A0C = D_80096A0C;
+    p80096A0C = gameState;
     temp_v0 = (*(u8 *)((s8 *)p80096A0C + 0x70));
     if (((temp_v0 == 0xB) | (temp_v0 == 7)) != 0) {
         D_800B2820 = 1;
@@ -40,7 +40,7 @@ void func_80038DA4(void *arg0) {
             var_v1 = (*(s16 *)((s8 *)&D_802082DC + (-0x18)));
         } else {
             var_v1=(*(s16 *)((s8 *)arg0 + 0x134)); temp=var_v1 * 0x510 + 0xA8;
-            __branch_p80096A0C=D_80096A0C;
+            __branch_p80096A0C=gameState;
             var_a1 = (void *)((u32)(temp) + (u32)__branch_p80096A0C);
             var_v1 = (*(s16 *)((s8 *)arg0 + 0x11C));
         }
@@ -67,7 +67,7 @@ void func_80038DA4(void *arg0) {
         func_80039454(arg0, (*(s16 *)((s8 *)arg0 + 0x122)));
     }
     (*(s32 *)((s8 *)arg0 + 0x204)) = (s32) (*(s32 *)((s8 *)arg0 + 0x1D4));
-    { u8 *last = D_80096A0C; s32 offset=(*(s16 *)((s8 *)arg0 + 0x216)); u8 *row=(u8 *)((u32)last + (u32)offset*16U);
+    { u8 *last = gameState; s32 offset=(*(s16 *)((s8 *)arg0 + 0x216)); u8 *row=(u8 *)((u32)last + (u32)offset*16U);
     if (row[0x298d] != 0) {
         temp_v0_2 = (*(s32 *)((s8 *)arg0 + 0x1D4)) * 2;
         (*(s32 *)((s8 *)arg0 + 0x1D4)) = temp_v0_2;

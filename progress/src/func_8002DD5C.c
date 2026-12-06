@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
 extern M2C_UNK D_80093240;
 extern M2C_UNK D_800ACF40;
-extern void *D_800AD1E4;
+extern void *gfxCursor;
 
 typedef struct { s32 f0; s32 f4; } PtrRec_temp_v1;
 void func_8002DD5C(void) {
@@ -23,7 +23,7 @@ void func_8002DD5C(void) {
     void *temp_v1;
 
     do {
-    __base_D_800AD1E4 = &D_800AD1E4;
+    __base_D_800AD1E4 = &gfxCursor;
     temp_v1 = (*__base_D_800AD1E4);
     (*__base_D_800AD1E4) = temp_v1 + 8;
     } while (0);

@@ -28,7 +28,7 @@ void func_800F06F0(s32, s32, s32, f32);
 s32 func_800F557C_code_800F4F08(void);
 s32 osVirtualToPhysical(s32);
 M2C_UNK buildTransformMatrix(s32 *, s16 *, s16 *, s32);
-M2C_UNK func_80045A18(void *);
+M2C_UNK emitObjectDisplayList(void *);
 M2C_UNK addFormattedTextEntry(M2C_UNK *, s16, s16, M2C_UNK, s32, s32, s32, s32, s32, s32);
 s16 func_800576E4(M2C_UNK, M2C_UNK, s32);
 M2C_UNK func_80057B60(M2C_UNK *, s32, M2C_UNK);
@@ -42,9 +42,9 @@ M2C_UNK func_800F5480_code_800F4F08(M2C_UNK, s16, s16);
 M2C_UNK func_80227A24_code_80222D60(s16, s16, M2C_UNK, f32, f32, f32, s32, s32);
 M2C_UNK sprintf(s32, M2C_UNK, s32);
 extern s32 D_80093270;
-extern void *D_80096A0C;
-extern M2C_UNK D_800AD1E4;
-extern void *D_800AD200;
+extern void *gameState;
+extern M2C_UNK gfxCursor;
+extern void *renderState;
 extern M2C_UNK D_800CDF3C;
 extern M2C_UNK D_800CE0E0;
 extern M2C_UNK D_800CE130;
@@ -132,8 +132,8 @@ u8 func_800F0810(u32 arg0, s32 arg1) {
         if (!(temp_s0 & 0xFF)) {
             func_800EF188(arg0);
         }
-        temp_s0_2 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
-        M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0) = (void *) (temp_s0_2 + 8);
+        temp_s0_2 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
+        M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_s0_2 + 8);
         M2C_FIELD(temp_s0_2, s32 *, 0) = 0x01020040;
         M2C_FIELD(temp_s0_2, s32 *, 4) = osVirtualToPhysical((s32) &D_801005E8);
         func_800EABB0(0, 0, 0x140, 0xF0);
@@ -165,8 +165,8 @@ u8 func_800F0810(u32 arg0, s32 arg1) {
             sp28[0] = (s32) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x74), s16 *, 0x14);
             sp28[1] = (s32) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x74), s16 *, 0x16);
             sp28[2] = (s32) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x74), s16 *, 0x18);
-            temp_s0_3 = M2C_FIELD(D_800AD200, s32 *, 0x11308);
-            M2C_FIELD(D_800AD200, s32 *, 0x11308) = (s32) (temp_s0_3 + 0x40);
+            temp_s0_3 = M2C_FIELD(renderState, s32 *, 0x11308);
+            M2C_FIELD(renderState, s32 *, 0x11308) = (s32) (temp_s0_3 + 0x40);
             sp60[0] = 0;
             ((u16 *)sp60)[1] = 0x8000;
             sp60[2] = 0;
@@ -179,11 +179,11 @@ u8 func_800F0810(u32 arg0, s32 arg1) {
             sp68[1] = -0x80;
             sp68[2] = 0x80;
             buildTransformMatrix(sp50, sp60, sp68, temp_s0_3);
-            temp_s2 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
-            M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0) = (void *) (temp_s2 + 8);
+            temp_s2 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
+            M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_s2 + 8);
             M2C_FIELD(temp_s2, s32 *, 0) = 0x01040040;
             temp_s0_4 = osVirtualToPhysical(temp_s0_3);
-            M2C_FIELD(temp_s2, s32 *, 4) = (s32) ((temp_s0_4 - osVirtualToPhysical(M2C_FIELD(&D_800AD1E4, s32 *, 0x1C))) + 0x01000000);
+            M2C_FIELD(temp_s2, s32 *, 4) = (s32) ((temp_s0_4 - osVirtualToPhysical(M2C_FIELD(&gfxCursor, s32 *, 0x1C))) + 0x01000000);
             sp40[0] = 0;
             sp40[1] = 0;
             sp40[2] = 0;
@@ -191,12 +191,12 @@ u8 func_800F0810(u32 arg0, s32 arg1) {
             func_8006E9BC(M2C_FIELD(arg0, M2C_UNK **, 0x70), sp28);
             func_8006D9B4();
             func_8006DD14(M2C_FIELD(arg0, M2C_UNK **, 0x70));
-            temp_v1_3 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
-            M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0) = (void *) (temp_v1_3 + 8);
+            temp_v1_3 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
+            M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v1_3 + 8);
             M2C_FIELD(temp_v1_3, s32 *, 0) = 0xBD000000;
             M2C_FIELD(temp_v1_3, s32 *, 4) = 0;
-            temp_s0_5 = M2C_FIELD(D_800AD200, s32 *, 0x11308);
-            M2C_FIELD(D_800AD200, s32 *, 0x11308) = (s32) (temp_s0_5 + 0x40);
+            temp_s0_5 = M2C_FIELD(renderState, s32 *, 0x11308);
+            M2C_FIELD(renderState, s32 *, 0x11308) = (s32) (temp_s0_5 + 0x40);
             sp60[0] = 0;
             ((u16 *)sp60)[1] = 0x8000;
             sp60[2] = 0;
@@ -207,56 +207,56 @@ u8 func_800F0810(u32 arg0, s32 arg1) {
             sp68[1] = -0x80;
             sp68[2] = 0x80;
             buildTransformMatrix(sp50, sp60, sp68, temp_s0_5);
-            temp_s2_2 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
-            M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0) = (void *) (temp_s2_2 + 8);
+            temp_s2_2 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
+            M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_s2_2 + 8);
             M2C_FIELD(temp_s2_2, s32 *, 0) = 0x01040040;
             temp_s0_6 = osVirtualToPhysical(temp_s0_5);
-            M2C_FIELD(temp_s2_2, s32 *, 4) = (s32) ((temp_s0_6 - osVirtualToPhysical(M2C_FIELD(&D_800AD1E4, s32 *, 0x1C))) + 0x01000000);
-            temp_v1_4 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
-            M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0) = (void *) (temp_v1_4 + 8);
+            M2C_FIELD(temp_s2_2, s32 *, 4) = (s32) ((temp_s0_6 - osVirtualToPhysical(M2C_FIELD(&gfxCursor, s32 *, 0x1C))) + 0x01000000);
+            temp_v1_4 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
+            M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v1_4 + 8);
             M2C_FIELD(temp_v1_4, s32 *, 0) = 0xE7000000;
             M2C_FIELD(temp_v1_4, s32 *, 4) = 0;
-            temp_v1_5 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
-            M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0) = (void *) (temp_v1_5 + 8);
+            temp_v1_5 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
+            M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v1_5 + 8);
             M2C_FIELD(temp_v1_5, s32 *, 0) = 0xB6000000;
             M2C_FIELD(temp_v1_5, s32 *, 4) = -1;
-            temp_v1_6 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
-            M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0) = (void *) (temp_v1_6 + 8);
+            temp_v1_6 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
+            M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v1_6 + 8);
             M2C_FIELD(temp_v1_6, s32 *, 0) = 0xB7000000;
             M2C_FIELD(temp_v1_6, s32 *, 4) = 0x21205;
-            temp_v1_7 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
-            M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0) = (void *) (temp_v1_7 + 8);
+            temp_v1_7 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
+            M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v1_7 + 8);
             M2C_FIELD(temp_v1_7, s32 *, 0) = 0xB900031D;
             M2C_FIELD(temp_v1_7, s32 *, 4) = 0x552078;
-            temp_v1_8 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
-            M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0) = (void *) (temp_v1_8 + 8);
+            temp_v1_8 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
+            M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v1_8 + 8);
             M2C_FIELD(temp_v1_8, s32 *, 0) = 0xBC000002;
             M2C_FIELD(temp_v1_8, s32 *, 4) = 0x80000040;
-            temp_v1_9 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
-            M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0) = (void *) (temp_v1_9 + 8);
+            temp_v1_9 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
+            M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v1_9 + 8);
             M2C_FIELD(temp_v1_9, s32 *, 0) = 0x03860010;
             M2C_FIELD(temp_v1_9, M2C_UNK **, 4) = &D_80107EC0;
-            temp_v1_10 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
-            M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0) = (void *) (temp_v1_10 + 8);
+            temp_v1_10 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
+            M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v1_10 + 8);
             M2C_FIELD(temp_v1_10, s32 *, 0) = 0x03880010;
             M2C_FIELD(temp_v1_10, M2C_UNK **, 4) = (void *) ((u8 *)&D_80107EC0 - 8);
             func_80046020(M2C_FIELD(arg0, s32 *, 0x6C), &sp38, (u8 *)M2C_FIELD(arg0, M2C_UNK **, 0x74) + 0x14);
-            func_80045A18((M2C_FIELD(arg0, s32 *, 0x6C) * 0x54) + (u8 *)&D_80202898);
-            temp_v0_2 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
-            M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0) = (void *) (temp_v0_2 + 8);
+            emitObjectDisplayList((M2C_FIELD(arg0, s32 *, 0x6C) * 0x54) + (u8 *)&D_80202898);
+            temp_v0_2 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
+            M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v0_2 + 8);
             M2C_FIELD(temp_v0_2, s32 *, 0) = 0xBD000000;
             M2C_FIELD(temp_v0_2, s32 *, 4) = 0;
-            temp_v0_3 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
-            M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0) = (void *) (temp_v0_3 + 8);
+            temp_v0_3 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
+            M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v0_3 + 8);
             M2C_FIELD(temp_v0_3, s32 *, 0) = 0xE7000000;
             M2C_FIELD(temp_v0_3, s32 *, 4) = 0;
-            temp_v1_11 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
-            M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0) = (void *) (temp_v1_11 + 8);
+            temp_v1_11 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
+            M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v1_11 + 8);
             M2C_FIELD(temp_v1_11, s32 *, 0) = 0xB6000000;
             M2C_FIELD(temp_v1_11, s32 *, 4) = 0x20000;
         }
     }
-    if (M2C_FIELD(D_80096A0C, u8 *, 0x70) != 9) {
+    if (M2C_FIELD(gameState, u8 *, 0x70) != 9) {
         temp_s0 = func_800EABB0((s16) (sp9E + 4), (s16) (s32) ((temp_ft0_3 = (f64) (s16) spA6) - D_800CE168), (s16) (s32) ((f64) (s16) sp9E + D_800CE170), (s16) (s32) (temp_ft0_3 + D_800CE178));
         func_8004C9D8(3, 0, 0, 0, 0U, 1U, 0U);
         func_8004CA54(-1, -1, -1, -1);
@@ -279,7 +279,7 @@ u8 func_800F0810(u32 arg0, s32 arg1) {
             func_800EAD20(&D_80108160, 0, (s16) sp9E, (s16) (spA6 - 0xA));
         }
         func_800EABB0(0, 0, 0x140, 0xF0);
-        if (M2C_FIELD(D_80096A0C, u8 *, 0x71) == 2) {
+        if (M2C_FIELD(gameState, u8 *, 0x71) == 2) {
             u32 obj;
             sprintf(D_80108220 + 6, func_800EA908(0x11), (((s32) ((obj = arg0 - 0x320) - (u32)D_80108220) >> 7) & 1) + 1);
             addFormattedTextEntry(&D_800CE130, (s16) (sp9E + ((s32) (0x44 - func_800576E4(3, 0, D_80108220 + 6)) / 2)), (s16) (spA6 - 6), 0, 0, 0, 0, 0, 0, D_80108220 + 6);
@@ -291,7 +291,7 @@ u8 func_800F0810(u32 arg0, s32 arg1) {
         }
         if (sp7F != 0) {
             temp_v0_5 = M2C_FIELD(arg0, u8 *, 0x1C);
-            if (((temp_v0_5 != 3) & (temp_v0_5 != 1)) && (M2C_FIELD(arg0, u8 *, 0x1C) != 2) && (func_800F557C_code_800F4F08() != 0) && (((temp_v0_6 = M2C_FIELD(D_80096A0C, u8 *, 0x70), (((temp_v0_6 != 0xB) & (temp_v0_6 != 3)) != 0)) && (M2C_FIELD(D_80096A0C, u8 *, 0x70) != 4)) || (M2C_FIELD(D_80096A0C, u8 *, 0x296D) == 0))) {
+            if (((temp_v0_5 != 3) & (temp_v0_5 != 1)) && (M2C_FIELD(arg0, u8 *, 0x1C) != 2) && (func_800F557C_code_800F4F08() != 0) && (((temp_v0_6 = M2C_FIELD(gameState, u8 *, 0x70), (((temp_v0_6 != 0xB) & (temp_v0_6 != 3)) != 0)) && (M2C_FIELD(gameState, u8 *, 0x70) != 4)) || (M2C_FIELD(gameState, u8 *, 0x296D) == 0))) {
                 func_800F5480_code_800F4F08(0x11, (s16) sp9E, (s16) (spA6 + 0x52));
             }
         }

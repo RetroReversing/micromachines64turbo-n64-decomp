@@ -12,27 +12,27 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_800E8F80(u8, u8);
-extern void *D_80096A0C;
+extern void *gameState;
 
 s32 func_80059264(void) {
     u8 temp_v1;
 
-    if (M2C_FIELD(D_80096A0C, u8 *, 0x71) == 0) {
-        temp_v1 = M2C_FIELD(D_80096A0C, u8 *, 0x70);
+    if (M2C_FIELD(gameState, u8 *, 0x71) == 0) {
+        temp_v1 = M2C_FIELD(gameState, u8 *, 0x70);
         switch (temp_v1) {
         case 0xB:
-            if (M2C_FIELD(D_80096A0C, u8 *, 0x6F) == 1) {
-                return M2C_FIELD((D_80096A0C + (M2C_FIELD(D_80096A0C, u8 *, 0x72) << 6)), s32 *, 0x2A20);
+            if (M2C_FIELD(gameState, u8 *, 0x6F) == 1) {
+                return M2C_FIELD((gameState + (M2C_FIELD(gameState, u8 *, 0x72) << 6)), s32 *, 0x2A20);
             }
-            return M2C_FIELD((D_80096A0C + (M2C_FIELD(D_80096A0C, u8 *, 0x72) << 6)), s32 *, 0x2A30);
+            return M2C_FIELD((gameState + (M2C_FIELD(gameState, u8 *, 0x72) << 6)), s32 *, 0x2A30);
         case 2:
-            return func_800E8F80(M2C_FIELD(D_80096A0C, u8 *, 0x2950), M2C_FIELD(D_80096A0C, u8 *, 0x2951));
+            return func_800E8F80(M2C_FIELD(gameState, u8 *, 0x2950), M2C_FIELD(gameState, u8 *, 0x2951));
         default:
-            if (M2C_FIELD(D_80096A0C, u8 *, 0x6F) == 1) {
-                return M2C_FIELD((D_80096A0C + (M2C_FIELD(D_80096A0C, u8 *, 0x72) << 6)), s32 *, 0x2A00);
+            if (M2C_FIELD(gameState, u8 *, 0x6F) == 1) {
+                return M2C_FIELD((gameState + (M2C_FIELD(gameState, u8 *, 0x72) << 6)), s32 *, 0x2A00);
             }
-            return M2C_FIELD((D_80096A0C + (M2C_FIELD(D_80096A0C, u8 *, 0x72) << 6)), s32 *, 0x2A10);
+            return M2C_FIELD((gameState + (M2C_FIELD(gameState, u8 *, 0x72) << 6)), s32 *, 0x2A10);
         }
     }
-    return M2C_FIELD(D_80096A0C, s32 *, 0x2970);
+    return M2C_FIELD(gameState, s32 *, 0x2970);
 }

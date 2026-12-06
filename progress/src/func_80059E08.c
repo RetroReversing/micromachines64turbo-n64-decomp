@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_800685E4(s32);                         /* extern */
-extern s32 D_80096A0C;
+extern s32 gameState;
 extern s8 D_80125591;
 
 void func_80059E08(void) {
     D_80125591 = 1;
-    func_800685E4(D_80096A0C + 0x79);
+    func_800685E4(gameState + 0x79);
 }

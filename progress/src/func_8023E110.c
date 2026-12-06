@@ -1,4 +1,4 @@
-extern void * volatile D_80096A0C;
+extern void * volatile gameState;
 inline static u16 *inline_fn(s8 *arg0, s8 arg1)
 {
   return (u16 *) ((arg0 + (((s32) arg1) * 0x510)) + 0x414);
@@ -12,13 +12,13 @@ void func_8023E110(void)
   s8 *work;
   s8 *tmp;
   u8 count;
-  tmp = (s8 *) D_80096A0C;
+  tmp = (s8 *) gameState;
   count = *(u8 *)(tmp + 0x84);
   base = tmp;
   i = 0;
   if (count != 0)
   {
-    work = (s8 *) D_80096A0C;
+    work = (s8 *) gameState;
     do
     {
       *inline_fn(base, i) = 0;
@@ -34,6 +34,6 @@ void func_8023E110(void)
       while (j < 0x1F);
       i = (s8) (i + 1);
     }
-    while (i < (*(((u8 *) (base = (s8 *) D_80096A0C)) + 0x84)));
+    while (i < (*(((u8 *) (base = (s8 *) gameState)) + 0x84)));
   }
 }

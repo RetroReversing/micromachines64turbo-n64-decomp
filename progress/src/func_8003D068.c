@@ -15,7 +15,7 @@ extern u8 D_80093268;
 extern s8 D_80093288;
 extern u8 D_8009400E;
 extern u8 D_8009418C;
-extern void *D_80096A0C;
+extern void *gameState;
 extern u8 D_800AD1A0;
 extern u8 D_800B2829;
 extern s32 D_800B28B0;
@@ -86,7 +86,7 @@ void func_8003D068(void *arg0)
   void *temp_a0_4;
   void *temp_v0;
   var_s5 = 0;
-  if ((*((u8 *) (((char *) D_80096A0C) + 0x70))) == 9)
+  if ((*((u8 *) (((char *) gameState) + 0x70))) == 9)
   {
     sp10[0] = 0;
     sp10[1] = 0;

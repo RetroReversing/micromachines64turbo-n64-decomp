@@ -6,7 +6,7 @@ typedef struct {
 typedef struct {
     Item items[1];
 } Outer;
-extern Outer *D_80096A0C;
+extern Outer *gameState;
 extern u8 D_800BC6D4[], D_800BC6D6[], D_800BC6D7[], D_800BC6D8[], D_800BC6D9[], D_800BCFA9[];
 extern s8 D_800BC805[];
 void func_8023E1F8_code_8022EED0(void) {
@@ -21,9 +21,9 @@ void func_8023E1F8_code_8022EED0(void) {
             k += D_800BCFA9[0] * 0x134;
             D_800BC6D4[k] = 0;
         }
-        for (j = 0; j < ((u8 *)D_80096A0C)[0x84]; j++) {
+        for (j = 0; j < ((u8 *)gameState)[0x84]; j++) {
             s32 k = i * 15 + D_800BCFA9[0] * 0x134;
-            Outer *saved = D_80096A0C;
+            Outer *saved = gameState;
             u8 *base = (u8 *)saved + j * 5;
             if (D_800BC6D7[k] == base[0x2929] && D_800BC6D8[k] == base[0x292A] && D_800BC6D9[k] == base[0x292B] && D_800BC6D6[k] == base[0x292C] && saved->items[j].f) {
                 D_800BC6D4[k] = 1;

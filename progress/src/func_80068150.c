@@ -1,5 +1,5 @@
 extern s32 D_800BD9E0[];
-extern s32 D_80096A0C;
+extern s32 gameState;
 
 void func_80068150(void) {
     s32 i;
@@ -9,7 +9,7 @@ void func_80068150(void) {
         D_800BD9E0[i] = -1;
     }
     i = 0;
-    p = (u8 *) D_80096A0C;
+    p = (u8 *) gameState;
     for (; i < 4; i++) {
         u8 a = *(u8 *)(p + i + 0x79);
         if (a < 8) {

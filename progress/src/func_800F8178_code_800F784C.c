@@ -13,7 +13,7 @@ extern u8 D_80093298;
 extern u8 D_80093299;
 extern u8 D_8009329A;
 extern s32 D_800939EC;
-extern void *D_80096A0C;
+extern void *gameState;
 extern void *D_80108220;
 extern volatile u8 D_8010824C;
 
@@ -33,7 +33,7 @@ s32 func_800F8178_code_800F784C(void)
     if (D_8010824C) {
         return 0;
     }
-    if (((u8 *)D_80096A0C)[0x71]) {
+    if (((u8 *)gameState)[0x71]) {
         return 0;
     }
     p = (u8 *)D_80108220;
@@ -55,7 +55,7 @@ s32 func_800F8178_code_800F784C(void)
         return 0;
     }
 body:
-    b = ((u8 *)D_80096A0C)[0x70];
+    b = ((u8 *)gameState)[0x70];
     s0 = 0;
     switch (b) {
     case 0:

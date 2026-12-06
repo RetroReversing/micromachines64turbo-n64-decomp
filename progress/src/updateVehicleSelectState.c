@@ -1,7 +1,7 @@
 /* machine draft (m2c) for sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, tried by autopilot */
 s32 func_8002B4BC();
 void func_8002B4CC();
-void func_80031B14();
+void playSfx();
 s32 func_80068454(void);
 s32 func_800684A0(void);
 void func_800EA7A0();
@@ -64,7 +64,7 @@ void updateVehicleSelectState(void) {
 block_13:
                 D_80122525 = var_v0;
                 D_8011EB7C = 3;
-                func_80031B14(0);
+                playSfx(0);
             }
 block_14:
             D_801005A4 = 0;
@@ -72,7 +72,7 @@ block_14:
             D_8011EB7E = 0xF;
             D_8011EB7C = 4;
             D_801005A4 = 0;
-            func_80031B14(6);
+            playSfx(6);
         }
         D_801005A4 = (u16) D_801005A4 + 1;
         return;

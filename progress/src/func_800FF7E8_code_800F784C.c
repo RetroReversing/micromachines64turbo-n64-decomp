@@ -2,9 +2,9 @@ void *func_800588E4(s32);
 void func_80059094(void);
 void func_80059360(u8 *, u8 *);
 s32 func_800F55B8_code_800F4F08(void);
-extern void *D_80096A0C;
+extern void *gameState;
 extern u8 D_8010824C;
-#define BASE ((u8 *)D_80096A0C)
+#define BASE ((u8 *)gameState)
 #define RELOAD BASE
 #define WORD(p,off) (*(s32 *)((p)+(off)))
 #define RECORD(t,wr,tag,rec) \

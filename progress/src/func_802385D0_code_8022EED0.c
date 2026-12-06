@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80031B14();
-s32 func_800572EC();
+s32 playSfx();
+s32 startMenuAnim();
 s32 func_800579AC();
 s32 func_800E6A18();
 s32 func_800E6C9C();
 s32 func_802248D4_code_80222D60();
-extern void *D_80096A0C;
+extern void *gameState;
 extern char D_800BBB50[];
 extern char D_800BBB70[];
 extern s8 D_800BBBA8;
@@ -42,9 +42,9 @@ void func_802385D0_code_8022EED0(void) {
     func_802248D4_code_80222D60(D_800BBB70, D_800BD0A0, 3, 0, 0, 0xAA, 0, 0x50, 0x1A, 0x18);
     p = &D_800BBBA8;
     *p = 0;
-    func_800572EC(p + 1, 2, 0xF, 0, 0x140, 0, 1);
-    func_80031B14(9);
-    temp_v0 = M2C_FIELD(D_80096A0C, u8 *, 0x70);
+    startMenuAnim(p + 1, 2, 0xF, 0, 0x140, 0, 1);
+    playSfx(9);
+    temp_v0 = M2C_FIELD(gameState, u8 *, 0x70);
     switch (temp_v0) {                              /* switch 1 */
     case 5:                                         /* switch 1 */
         var_s1 = 0x15;
@@ -59,7 +59,7 @@ void func_802385D0_code_8022EED0(void) {
         var_s1 = 0x14;
         break;
     case 9:                                         /* switch 1 */
-        temp_v1 = M2C_FIELD(D_80096A0C, u8 *, 0x6E);
+        temp_v1 = M2C_FIELD(gameState, u8 *, 0x6E);
         switch (temp_v1) {                          /* switch 2; irregular */
         case 4:                                     /* switch 2 */
             var_s1 = 0x1A;

@@ -14,18 +14,18 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80058D20(void *, s32, M2C_UNK, M2C_UNK *); /* extern */
 extern s32 D_80093274;
-extern void *D_80096A0C;
+extern void *gameState;
 extern M2C_UNK func_80058E20;
 extern M2C_UNK func_80058E30;
 
 void func_80058F40(void) {
     M2C_UNK *var_a3;
 
-    if (M2C_FIELD(D_80096A0C, u8 *, 0x6F) == 1) {
+    if (M2C_FIELD(gameState, u8 *, 0x6F) == 1) {
         var_a3 = &func_80058E20;
-      func_80058D20(D_80096A0C + 0x2980, D_80093274, 0x10, var_a3);
+      func_80058D20(gameState + 0x2980, D_80093274, 0x10, var_a3);
     } else {
         var_a3 = &func_80058E30;
-      func_80058D20(D_80096A0C + 0x2980, D_80093274, 0x10, var_a3);
+      func_80058D20(gameState + 0x2980, D_80093274, 0x10, var_a3);
     }
 }

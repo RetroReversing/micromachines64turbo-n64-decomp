@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8022626C_code_80222D60();              /* extern */
-extern void *D_80096A0C;
+extern void *gameState;
 extern s32 D_802286F0_code_80222D60;
 
 void func_80227264_code_80222D60(void) {
     D_802286F0_code_80222D60 = 0xFFFF;
-    M2C_FIELD(D_80096A0C, s8 *, 0x86) = 0;
+    M2C_FIELD(gameState, s8 *, 0x86) = 0;
     func_8022626C_code_80222D60();
 }

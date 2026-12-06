@@ -1,5 +1,5 @@
 extern u8 D_8009328E;
-extern s32 D_80096A0C;
+extern s32 gameState;
 extern s32 D_80097430;
 extern s32 D_800AD208;
 extern s16 D_800BD3A0[];
@@ -48,12 +48,12 @@ void func_800D0CC0(void)
         rank++;
       }
       {
-        s32 base = D_80096A0C;
+        s32 base = gameState;
         rec = (char *)(((u32)(s16)i * 2) + (u32)ids);
         *((s8 *) (ptr(base + (get(rec, 0) << 5)) + 0x2988)) = rank;
       }
       {
-        s32 base = D_80096A0C;
+        s32 base = gameState;
         *((s8 *) (ptr(base + ((get(rec, 0) << 5) | 16)) + 0x2988)) = rank;
       }
       off = get(rec, 0) * 0x4E0;
@@ -75,7 +75,7 @@ void func_800D0CC0(void)
         rank++;
       }
       {
-        s32 base = D_80096A0C;
+        s32 base = gameState;
         rec = (char *)(((u32)(s16)i * 2) + (u32)ids);
         *((s8 *) (ptr(base + (get(rec, 0) << 4)) + 0x2988)) = rank;
       }

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80096A0C;
+extern s32 gameState;
 
 void func_8023EA58_code_8022EED0(s8 arg0, void *arg1, u8 arg2) {
     s32 var_a2;
@@ -26,7 +26,7 @@ void func_8023EA58_code_8022EED0(s8 arg0, void *arg1, u8 arg2) {
 
     do {
     temp2 = (arg0 * 0x510) + 0xA8;
-    temp = temp2 + D_80096A0C;
+    temp = temp2 + gameState;
     M2C_FIELD(arg1, u8 *, 2) = arg2;
     M2C_FIELD(arg1, u8 *, 1) = arg2;
     M2C_FIELD(arg1, u8 *, 0) = arg2;

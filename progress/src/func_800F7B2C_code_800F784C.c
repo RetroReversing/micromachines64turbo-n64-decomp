@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 
 s32 func_800E89D0(u8);                              /* extern */
 s32 func_800F784C_code_800F784C(s32, s32, s32); /* extern */
-extern void *D_80096A0C;
+extern void *gameState;
 
 void func_800F7B2C_code_800F784C(void) {
     u8 temp_s0;
     u8 temp_v0;
 
-    temp_s0 = (*(u8 *)((s8 *)D_80096A0C + 0x2951));
-    if ((s32) temp_s0 >= (func_800E89D0((*(u8 *)((s8 *)D_80096A0C + 0x2950))) - 1))
+    temp_s0 = (*(u8 *)((s8 *)gameState + 0x2951));
+    if ((s32) temp_s0 >= (func_800E89D0((*(u8 *)((s8 *)gameState + 0x2950))) - 1))
     {
-        temp_v0 = (*(u8 *)((s8 *)D_80096A0C + 0x70));
+        temp_v0 = (*(u8 *)((s8 *)gameState + 0x70));
         if (((temp_v0 == 6) | (temp_v0 == 4)) != 0)
         {
           func_800F784C_code_800F784C(5, 1, 1);

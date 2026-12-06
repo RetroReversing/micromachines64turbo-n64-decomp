@@ -8,7 +8,7 @@ s32 func_802305E4_code_8022EED0();
 s32 func_8023EA58_code_8022EED0();
 s32 func_80243F00_code_80243F00();
 s32 sprintf();
-extern s32 D_80096A0C;
+extern s32 gameState;
 extern char D_800BCFB4[];
 extern char D_800BD07F[];
 extern u8 data_800BD099;
@@ -36,8 +36,8 @@ s32 func_8023FE5C_code_8022EED0(s32 arg0)
 u8 *__repair_phase_p;
     s32 size;
 
-    s6 = (u8 *)(D_80096A0C + 0xA8 + arg0 * 0x510);
-    s2 = (u8 *)(D_80096A0C + 0x2928 + arg0 * 5);
+    s6 = (u8 *)(gameState + 0xA8 + arg0 * 0x510);
+    s2 = (u8 *)(gameState + 0x2928 + arg0 * 5);
     size = 0x510;
     s3 = s2[0];
     sprintf(sp38, D_8022E960, D_8022E950, s2[1], s2[2], s2[3], s2[4]);

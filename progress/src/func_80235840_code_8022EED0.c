@@ -1,6 +1,6 @@
 s32 func_80235680_code_8022EED0(s32);
 s32 func_80237C54_code_8022EED0(s32, s32);
-extern void *D_80096A0C;
+extern void *gameState;
 extern f32 D_8022E454;
 extern f32 D_8022E458;
 extern f32 D_8022E45C;
@@ -26,7 +26,7 @@ __repair_rows:
   func_80235680_code_8022EED0(var_a0);
   if ((var_s0 & ((char) 0xFF)) == var_s1)
   {
-    if ((*((u8 *) (((s8 *) D_80096A0C) + 0x73))) != 0)
+    if ((*((u8 *) (((s8 *) gameState) + 0x73))) != 0)
     {
       D_80257AF8 = D_8022E45C;
       func_80237C54_code_8022EED0(0, 8);

@@ -23,7 +23,7 @@ M2C_UNK func_80057B60(void *, M2C_UNK *, M2C_UNK);  /* extern */
 void *func_80058C7C(s32, s32);                      /* extern */
 void *func_800EA908();                  /* extern */
 M2C_UNK sprintf(void *, M2C_UNK *, void *, void *, void *, void *, void *); /* extern */
-extern Game *D_80096A0C;
+extern Game *gameState;
 extern s16 D_80096B10;
 extern M2C_UNK D_800BBB74;
 extern u8 D_800BC125[];
@@ -40,7 +40,7 @@ void func_8023C20C_code_8022EED0(s32 arg0) {
     Item *temp_s4;
     void *var_a0;
 
-    temp_s4 = &D_80096A0C->players[D_80096A0C->slots[D_80096B10].idx].items[arg0];
+    temp_s4 = &gameState->players[gameState->slots[D_80096B10].idx].items[arg0];
     if (M2C_FIELD(D_800BC125, u8 *, 0) != 0) {
         M2C_FIELD(D_800BC125, s8 *, -0x592) = 0;
         func_80057B60(func_80058C7C(arg0, arg0), D_800BC125 - 0x5B1, 0);

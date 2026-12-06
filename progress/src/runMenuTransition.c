@@ -15,16 +15,16 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_800575DC();                            /* extern */
 extern M2C_UNK D_80096B1C;
 extern M2C_UNK D_80096B20;
-extern s32 D_800BD0A4;
+extern s32 menuTransitionIndex;
 extern s32 D_80257AE8;
 
-void func_80059868(s32 arg0) {
+void runMenuTransition(s32 arg0) {
     M2C_UNK (*temp_v0)(M2C_UNK, M2C_UNK);
 
     func_800575DC();
     temp_v0 = *(&D_80096B1C + arg0 * 2);
     if (temp_v0 != NULL) {
         temp_v0(0, 0);
-        D_80257AE8 = *(&D_80096B20 + D_800BD0A4 * 2);
+        D_80257AE8 = *(&D_80096B20 + menuTransitionIndex * 2);
     }
 }

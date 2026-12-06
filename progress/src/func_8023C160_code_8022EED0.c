@@ -1,12 +1,12 @@
-extern void *D_80096A0C;
+extern void *gameState;
 s32 func_8023C160_code_8022EED0(void) {
     u8 __repair_frame[1];
     s32 var_a1, var_a2, var_v1;
     u8 temp_a0;
     var_v1 = 0;
     var_a2 = 0;
-    for (var_a1 = 0; var_a1 < (s32) (*((u8 *) (((s8 *) D_80096A0C) + 0x6E))); var_a1++) {
-        temp_a0 = (*((u8 *) (((s8 *) D_80096A0C) + var_a1 + 0x75)));
+    for (var_a1 = 0; var_a1 < (s32) (*((u8 *) (((s8 *) gameState) + 0x6E))); var_a1++) {
+        temp_a0 = (*((u8 *) (((s8 *) gameState) + var_a1 + 0x75)));
         switch (temp_a0) {
             case 5:
             case 0x11:

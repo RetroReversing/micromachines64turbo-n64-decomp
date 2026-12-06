@@ -20,7 +20,7 @@ void func_800DC72C(void);
 void func_800E05AC(void);
 void func_800E0AF8(void);
 s32 drawTiledTextureRegionAlt(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
-void func_800E87B8(void *arg0);
+void drawObjectPartsWide(void *arg0);
 extern char D_2000000[];
 extern char D_2005000[];
 extern char D_2005020[];
@@ -29,7 +29,7 @@ extern char D_200A040[];
 extern char D_2016840[];
 extern char D_20557F0[];
 extern char D_20573F0[];
-extern void *D_800AD1E4;
+extern void *gfxCursor;
 extern char D_801004F8[];
 extern u8 D_8011EB68;
 extern u8 D_8011EB6E;
@@ -76,9 +76,9 @@ void func_800E22D8(void) {
     case 2:
         drawTiledTextureRegionAlt(0x140, 0xA0, 0, 0x20, D_200A040, D_2016840, 0);
         break;
-    __base_D_800AD1E4 = &D_800AD1E4;
+    __base_D_800AD1E4 = &gfxCursor;
     case 3:
-        __base_D_800AD1E4 = &D_800AD1E4;
+        __base_D_800AD1E4 = &gfxCursor;
         temp_v1 = (*__base_D_800AD1E4);
         (*__base_D_800AD1E4) = temp_v1 + 8;
         (*(s32 *)((s8 *)temp_v1 + 0)) = 0xE7000000;
@@ -108,11 +108,11 @@ void func_800E22D8(void) {
         (*(s32 *)((s8 *)temp_v1_7 + 0)) = 0x03880010;
         (*(s32 **)((s8 *)temp_v1_7 + 4)) = (void *) (D_801004F8 - 8);
         func_8002C12C(5);
-        func_800E87B8(D_8011EBA0);
+        drawObjectPartsWide(D_8011EBA0);
         break;
     case 4:
         func_800DC72C();
-        __base_D_800AD1E4 = &D_800AD1E4;
+        __base_D_800AD1E4 = &gfxCursor;
         temp_v1_8 = (*__base_D_800AD1E4);
         (*__base_D_800AD1E4) = temp_v1_8 + 8;
         (*(s32 *)((s8 *)temp_v1_8 + 0)) = 0xE7000000;
@@ -142,7 +142,7 @@ void func_800E22D8(void) {
         (*(s32 *)((s8 *)temp_v1_14 + 0)) = 0x03880010;
         (*(s32 **)((s8 *)temp_v1_14 + 4)) = (void *) (D_801004F8 - 8);
         if (D_8011EB88 == 0) if (D_8011EB72 != 2) if (D_8011EB72 >= 3) {
-            func_800E87B8(D_801219A0);
+            drawObjectPartsWide(D_801219A0);
             drawTiledTextureRegionAlt(0x70, 0x40, 0x68, D_8011EB74, D_20557F0, D_20573F0, 0);
         }
         break;

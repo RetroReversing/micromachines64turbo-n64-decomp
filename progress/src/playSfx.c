@@ -11,7 +11,7 @@ extern u8 D_80093A3C[];
 extern char D_800AD408[];
 extern char D_801D20D0[];
 
-void func_80031B14(s32 arg0) {
+void playSfx(s32 arg0) {
     s32 *temp_s0;
     s32 temp_a0;
     s32 temp_s1;

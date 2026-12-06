@@ -1,6 +1,6 @@
 s32 func_8002CC90();
-s32 func_80031B14(s32);
-s32 func_800598D0();
+s32 playSfx(s32);
+s32 raiseMenuConfirmFlag();
 u16 func_80068454();
 extern u8 D_800BBE0B;
 extern u8 D_800BBE0D;
@@ -42,7 +42,7 @@ s32 func_80225670_code_80222D60(void)
     if (v0 != 0 || (s2 & 1)) {
         pf = &D_800BBE0F;
         if (*pf != 0) {
-            func_80031B14(0);
+            playSfx(0);
             *pf = 0;
             goto block_20;
         }
@@ -51,20 +51,20 @@ s32 func_80225670_code_80222D60(void)
     if (v0 != 0 || (s2 & 2)) {
         pf = &D_800BBE0F;
         if (*pf == 0) {
-            func_80031B14(0);
+            playSfx(0);
             *pf = 1;
             goto block_20;
         }
     }
     v0 = s1 & 0x9000;
     if (v0 != 0) {
-        func_80031B14(6);
+        playSfx(6);
         D_802288B4_code_80222D60 = 1;
         return 1;
     }
     v0 = s1 & 0x4000;
     if (v0 != 0) {
-        func_800598D0();
+        raiseMenuConfirmFlag();
         D_802288B4_code_80222D60 = 1;
         return 1;
     }

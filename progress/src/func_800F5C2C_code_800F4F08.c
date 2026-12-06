@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_80096A0C;
+extern void *gameState;
 
 s32 func_800F5C2C_code_800F4F08(s32 arg0) {
     s32 var_a0;
@@ -24,8 +24,8 @@ s32 func_800F5C2C_code_800F4F08(s32 arg0) {
     s32 temp_v1;
     u8 temp;
 
-    do { temp = M2C_FIELD(D_80096A0C, u8 *, 0x6E);
-    temp_v1 = M2C_FIELD((D_80096A0C + (arg0 << 5)), u8 *, 0x2988);
+    do { temp = M2C_FIELD(gameState, u8 *, 0x6E);
+    temp_v1 = M2C_FIELD((gameState + (arg0 << 5)), u8 *, 0x2988);
     temp_a1 = temp;
     var_a0 = 0; } while (0);
     switch (temp_a1) {                              /* switch 1; irregular */

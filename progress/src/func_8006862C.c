@@ -1,5 +1,5 @@
 s32 *func_8002C52C(void);
-extern s32 D_80096A0C;
+extern s32 gameState;
 extern s8 D_800BD998;
 
 s32 func_8006862C(void) {
@@ -13,7 +13,7 @@ s32 func_8006862C(void) {
     zeros = 0;
     entries = (u8 *) func_8002C52C();
     i = 0;
-    states = (s8 *) D_80096A0C;
+    states = (s8 *) gameState;
     do {
         s8 *state = states + i;
         if (state[0x79] >= 0) {

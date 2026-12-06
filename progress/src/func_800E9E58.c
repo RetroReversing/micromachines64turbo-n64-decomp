@@ -1,6 +1,6 @@
-extern s8 D_800BBF68[];
-s32 func_80031B14();
-s32 func_800572EC();
+extern s8 menuState[];
+s32 playSfx();
+s32 startMenuAnim();
 s32 func_800579AC();
 s32 func_800E6A18();
 s32 func_800E6C9C();
@@ -15,7 +15,7 @@ extern char D_800BBD68[];
 extern char D_800BBDA0[];
 extern char D_800BBF6B[];
 extern char D_800BD0A0[];
-extern s32 D_80100AD0;
+extern s32 prevButtons;
 extern u8 D_80125591;
 
 void func_800E9E58(void) {
@@ -29,7 +29,7 @@ void func_800E9E58(void) {
 
     __base_D_800BBF6B = D_800BBF6B;
 
-    D_80100AD0 = 0xFFFF;
+    prevButtons = 0xFFFF;
     func_800E6C9C(5, 3);
     func_800579AC(D_800BBB50, 1, 1, 1, -0x18, -0x38, 0x50, 0x10);
     func_800579AC(D_800BBB70, 1, 1, 1, 0x40, -0x38, 0x50, 0x10);
@@ -46,13 +46,13 @@ void func_800E9E58(void) {
         addr3 += var_s2 * 0x60;
         func_800579AC((char *) addr3, 3, 1, 0, 0x40, (s32) temp_s0_2, 0x50, 0x18);
         __base_D_800BBF6B = D_800BBF6B;
-        func_800572EC((char *)(var_s2 + (int) __base_D_800BBF6B), 2, 0x1E, var_s2 * 4, 0x140, 0, 1);
+        startMenuAnim((char *)(var_s2 + (int) __base_D_800BBF6B), 2, 0x1E, var_s2 * 4, 0x140, 0, 1);
         var_s2 += 1;
     } while (var_s2 < 4);
-    D_800BBF68[0] = 0;
-    D_800BBF68[1] = 0;
-    func_800572EC(D_800BBF68 + 2, 2, 0x1E, 0, 0x140, 0, 1);
-    func_80031B14(9);
+    menuState[0] = 0;
+    menuState[1] = 0;
+    startMenuAnim(menuState + 2, 2, 0x1E, 0, 0x140, 0, 1);
+    playSfx(9);
     if (((D_80125591 == 1) | (D_80125591 == 3)) != 0) {
         var_a0 = func_800EA908(0x88);
         var_a1 = 0x23;

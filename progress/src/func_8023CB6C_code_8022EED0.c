@@ -1,8 +1,8 @@
-s32 func_80031B14(s32);
-s32 func_800572EC(void *, s32, s32, s32, s32, s32, s32);
+s32 playSfx(s32);
+s32 startMenuAnim(void *, s32, s32, s32, s32, s32, s32);
 s32 func_800E6C9C(s32, s32);
 s32 func_8023CA24_code_8022EED0(s16);
-extern s32 D_80096A0C;
+extern s32 gameState;
 extern s16 D_80096B10;
 extern u8 D_800BBB50[];
 extern u32 D_800BC0E4;
@@ -41,7 +41,7 @@ void func_8023CB6C_code_8022EED0(void)
       var_a1 = 0;
     }
     while (0);
-    base = (u8 *) D_80096A0C;
+    base = (u8 *) gameState;
     rowbase = base + (D_80096B10 << 4);
     p125 = &D_800BC125;
     p0e4 = (s16 *) &D_800BC0E4;
@@ -71,11 +71,11 @@ do {
   }
   while (0);
   *((s32 *) (((s8 *) D_800BBB50) + 0)) = (s32) (*((u8 *) (((s8 *) D_800BBB50) + 0x5D5)));
-  func_800572EC(D_800BBB50 + 0x5D6, 2, 0x1E, 0, 0x140, 0, 1);
-  func_800572EC(D_800BBB50 + 0x5D7, 2, 0x1E, 0, 0xC8, 0, 1);
-  func_800572EC(D_800BBB50 + 0x5D8, 2, 0x1E, 0, 0x140, 0, 1);
-  func_800572EC(D_800BBB50 + 0x5D9, 2, 0xF, 0, 0x500, 0, 1);
-  func_80031B14(0xA);
+  startMenuAnim(D_800BBB50 + 0x5D6, 2, 0x1E, 0, 0x140, 0, 1);
+  startMenuAnim(D_800BBB50 + 0x5D7, 2, 0x1E, 0, 0xC8, 0, 1);
+  startMenuAnim(D_800BBB50 + 0x5D8, 2, 0x1E, 0, 0x140, 0, 1);
+  startMenuAnim(D_800BBB50 + 0x5D9, 2, 0xF, 0, 0x500, 0, 1);
+  playSfx(0xA);
   D_80247BB4 = 0;
   func_8023CA24_code_8022EED0(*((s16 *) (((s8 *) (D_800BBB50 + ((*((u8 *) (((s8 *) D_800BBB50) + 0x5D3))) * 2))) + 0x594)));
 }

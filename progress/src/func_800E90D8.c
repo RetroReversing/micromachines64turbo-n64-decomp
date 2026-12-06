@@ -19,8 +19,8 @@ M2C_UNK func_8004CA7C();                            /* extern */
 M2C_UNK func_80058480(M2C_UNK);                     /* extern */
 M2C_UNK func_800E90B0();                            /* extern */
 M2C_UNK func_800EA820();                            /* extern */
-M2C_UNK func_80230630_code_8022EED0();              /* extern */
-extern void *D_80096A0C;
+M2C_UNK initTrackObjects();              /* extern */
+extern void *gameState;
 extern u8 D_80100AC0;
 
 void func_800E90D8(void) {
@@ -28,14 +28,14 @@ void func_800E90D8(void) {
         D_80100AC0 = 0;
         func_80058480(1);
     }
-    if (M2C_FIELD(D_80096A0C, s8 *, 0x68) != 0) {
-        M2C_FIELD(D_80096A0C, s8 *, 0x68) = 0;
+    if (M2C_FIELD(gameState, s8 *, 0x68) != 0) {
+        M2C_FIELD(gameState, s8 *, 0x68) = 0;
     }
     func_8002D560();
     func_80041F10();
     func_800E90B0();
     func_8002C3A0();
-    func_80230630_code_8022EED0();
+    initTrackObjects();
     func_800EA820();
     func_8004CA7C();
 }

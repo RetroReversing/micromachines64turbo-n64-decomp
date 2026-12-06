@@ -3,7 +3,7 @@ extern char D_205BBC0[];
 extern char D_205C0C0[];
 extern char D_205C0E0[];
 extern char D_205C600[];
-extern void *D_800AD1E4;
+extern void *gfxCursor;
 inline static int inline_fn(u8 arg0)
 {
   return arg0 != 0;
@@ -30,7 +30,7 @@ void func_80062B8C(void *arg0, s16 arg1, s16 arg2)
   void *temp_v1_7;
   void *temp_v1_8;
   __repair_phase_storage_value = 0;
-  __base_D_800AD1E4 = &D_800AD1E4;
+  __base_D_800AD1E4 = &gfxCursor;
   temp_v1 = *__base_D_800AD1E4;
   *__base_D_800AD1E4 = temp_v1 + 8;
   *((s32 *) (((s8 *) temp_v1) + 0)) = 0xFD100000;

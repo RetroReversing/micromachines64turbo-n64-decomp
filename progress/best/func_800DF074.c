@@ -26,7 +26,7 @@ s32 func_800DEF2C();
 extern char D_80000400[];
 extern s32 D_80093278;
 extern s32 D_80094254;
-extern char D_800AD1E4[];
+extern char gfxCursor[];
 extern s32 D_800B2D90;
 extern void *D_800B2FF8;
 extern f64 D_800CD8D8;
@@ -235,11 +235,11 @@ void func_800DF074(void)
   }
   while ((var_s3 & 0xFF) == 0);
   buildCameraDisplayList(&D_8011AE70.unk0);
-  func_8002B33C(D_800AD1E4, D_80093210[0], 6);
-  func_8002B33C(D_800AD1E4, D_80093210[1], 6);
+  func_8002B33C(gfxCursor, D_80093210[0], 6);
+  func_8002B33C(gfxCursor, D_80093210[1], 6);
   func_800DE9C4();
   buildCameraDisplayList(&D_8011AE70.unk0);
-  func_8002B33C(D_800AD1E4, D_80093210[0], 6);
-  func_8002B33C(D_800AD1E4, D_80093210[1], 6);
+  func_8002B33C(gfxCursor, D_80093210[0], 6);
+  func_8002B33C(gfxCursor, D_80093210[1], 6);
   func_800DE9C4();
 }

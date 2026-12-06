@@ -1,5 +1,5 @@
 s32 func_802252A8_code_80222D60(s32);
-extern void *D_80096A0C;
+extern void *gameState;
 extern u8 D_800BCFAB;
 extern s8 D_800BD09E;
 
@@ -10,7 +10,7 @@ void func_8023E448_code_8022EED0(void) {
 
     var_s0 = *(u8 *)base;
     *pF3 = 0xA;
-    if (var_s0 == (*(u8 *)((s8 *)D_80096A0C + 0x84) - 1)) {
+    if (var_s0 == (*(u8 *)((s8 *)gameState + 0x84) - 1)) {
         *pF3 = 0xD;
         return;
     }
@@ -20,7 +20,7 @@ void func_8023E448_code_8022EED0(void) {
             *(u8 *)&D_800BCFAB = (u8)var_s0;
             return;
         }
-        if (var_s0 == (*(u8 *)((s8 *)D_80096A0C + 0x84) - 1)) {
+        if (var_s0 == (*(u8 *)((s8 *)gameState + 0x84) - 1)) {
             D_800BD09E = 0xD;
             return;
         }

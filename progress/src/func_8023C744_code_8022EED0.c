@@ -1,7 +1,7 @@
 extern u8 D_800BC122[];
 extern u8 D_800BC125;
 extern u8 D_800BC126[];
-extern s32 D_80096A0C;
+extern s32 gameState;
 extern s16 D_80096B10;
 extern s32 D_800BBB54;
 extern s32 D_800BBB74;
@@ -51,7 +51,7 @@ s32 func_8023C744_code_8022EED0(void) {
             func_8023C424_code_8022EED0();
         }
         {
-            s32 base = D_80096A0C;
+            s32 base = gameState;
             s32 idx16 = D_80096B10 * 16;
             s32 v = *(u8 *)(base + idx16 + 0x298A);
             func_80057B60((void *)(v * 0x510 + base + 0xA9), &D_800BBB54, 0);

@@ -1,4 +1,4 @@
-extern void *D_80096A0C;
+extern void *gameState;
 extern volatile u8 D_8009328D;
 extern s8 D_80100AC0;
 extern u8 D_80100AC8;
@@ -33,7 +33,7 @@ s32 func_800E9160(s32 arg0) {
     }
     switch (D_80100ACA) {
     case 1:
-        *((s8 *)D_80096A0C + 0x73) = 1;
+        *((s8 *)gameState + 0x73) = 1;
         D_80100ACB = 2;
         break;
     case 2:
@@ -44,8 +44,8 @@ s32 func_800E9160(s32 arg0) {
     if (D_80100AC8 == 0) {
         return s1 & 0xFF;
     }
-    if ((u32)(*((u8 *)D_80096A0C + 0x71) - 1) >= 2U) {
-        *((s8 *)D_80096A0C + 0x74) = 1;
+    if ((u32)(*((u8 *)gameState + 0x71) - 1) >= 2U) {
+        *((s8 *)gameState + 0x74) = 1;
     }
     if (D_80100AC9 == 0) {
         func_8002B4CC(0, 0x3F800000, 0, 0, 0, 10);
@@ -58,7 +58,7 @@ s32 func_800E9160(s32 arg0) {
         u32 i;
         do {do {do { i = 0; } while (0);} while (0);} while (0);
         do {
-            s8 *base = D_80096A0C;
+            s8 *base = gameState;
             base += (i & 255) * 16;
             base[0x2989] = i;
             i++;
@@ -72,7 +72,7 @@ loop1:
     {
         u32 i = 0;
         do {
-            s8 *base = D_80096A0C;
+            s8 *base = gameState;
             base += (i & 255) * 16;
             base[0x2989] = i;
             i++;
@@ -80,7 +80,7 @@ loop1:
     }
 
 post:
-    D_8009328D = *((s8 *)D_80096A0C + 0x68) > 0;
+    D_8009328D = *((s8 *)gameState + 0x68) > 0;
     if (D_8009328D != 0) {
         D_80100AC0 = 1;
     }

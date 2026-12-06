@@ -1,4 +1,4 @@
-extern void *D_80096A0C;
+extern void *gameState;
 extern f64 D_8022E3E0;
 extern f64 D_8022E3E8;
 extern s8 D_802440C0;
@@ -96,7 +96,7 @@ s32 func_80234648_code_8022EED0(f32 arg0, f32 arg1, u8 *arg2, u8 *arg3, u8 *arg4
       *arg3 = *(D_80246AE7 + temp_v0);
       *arg4 = *(D_80246AEC + temp_v0);
       *arg5 = *(D_80246AED + temp_v0);
-      if ((*((u8 *) (((char *) D_80096A0C) + 0x71))) == 2)
+      if ((*((u8 *) (((char *) gameState) + 0x71))) == 2)
       {
         if ((*arg4) == 0x13)
         {
@@ -107,7 +107,7 @@ s32 func_80234648_code_8022EED0(f32 arg0, f32 arg1, u8 *arg2, u8 *arg3, u8 *arg4
           *arg4 = 0x3A;
         }
       }
-      if (((*((u8 *) (((char *) D_80096A0C) + 0x70))) == 7) && ((*arg5) == 0x38))
+      if (((*((u8 *) (((char *) gameState) + 0x70))) == 7) && ((*arg5) == 0x38))
       {
 do {
         D_802440C0 = 1;
@@ -118,7 +118,7 @@ do {
       {
         D_802440C0 = 0;
       }
-      if ((*((u8 *) (((char *) D_80096A0C) + 0x84))) == 0)
+      if ((*((u8 *) (((char *) gameState) + 0x84))) == 0)
       {
         if ((*arg5) == 0x38)
         {

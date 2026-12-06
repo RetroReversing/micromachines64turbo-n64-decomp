@@ -23,7 +23,7 @@ s32 func_800F8394_code_800F784C(M2C_UNK);           /* extern */
 M2C_UNK func_8022489C_code_80222D60(void *, M2C_UNK, s16); /* extern */
 M2C_UNK func_80224D84_code_80222D60(M2C_UNK *, void *, M2C_UNK); /* extern */
 M2C_UNK func_80225034_code_80222D60(void *, u8, M2C_UNK); /* extern */
-extern void *D_80096A0C;
+extern void *gameState;
 extern M2C_UNK D_800CE3A4;
 extern void *D_80108220;
 
@@ -36,7 +36,7 @@ s32 func_800F8664_code_800F784C(void) {
 
     temp_s0 = func_80057108(M2C_FIELD(D_80108220, u8 *, 0xFCC));
     __repair_phase_storage.pointer = &D_800CE3A4;
-    temp_v1 = M2C_FIELD(D_80096A0C, u8 *, 0x70);
+    temp_v1 = M2C_FIELD(gameState, u8 *, 0x70);
     switch (temp_v1) {
     case 3:
     case 5:

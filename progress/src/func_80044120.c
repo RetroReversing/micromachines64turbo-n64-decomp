@@ -4,7 +4,7 @@ s16 func_800411B0(s32);
 s32 func_80042154(s16, s32);
 extern s32 D_800936E0;
 extern s32 D_800936E8;
-extern void *D_80096A0C;
+extern void *gameState;
 extern s32 D_800AD44C;
 extern s32 D_800AD450;
 extern s32 D_800B2CD8;
@@ -24,8 +24,8 @@ void func_80044120(u8 arg0) {
         func_8002FAD4(D_800AD450, D_800AD44C);
     }
     var_s3 = 2;
-    if ((*(u8 *)((s8 *)D_80096A0C + 0x70)) == 7) {
-        var_s3 = (*(u8 *)((s8 *)D_80096A0C + 0x6E));
+    if ((*(u8 *)((s8 *)gameState + 0x70)) == 7) {
+        var_s3 = (*(u8 *)((s8 *)gameState + 0x6E));
     }
     { var_s0 = 0; if (var_s3 > var_s0) {
         do {

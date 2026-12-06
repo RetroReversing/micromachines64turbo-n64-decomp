@@ -1,10 +1,10 @@
-s32 func_80031B14();
+s32 playSfx();
 s32 func_800684A0();
 s32 func_80068578();
 s32 func_800685E4();
 extern s32 D_80096520;
-extern void *D_80096A0C;
-extern s8 D_800BBC70[];
+extern void *gameState;
+extern s8 menuPickedIds[];
 extern u8 D_800BBC79;
 
 typedef struct {
@@ -35,14 +35,14 @@ s32 func_80056100(void)
   D_80096520 = temp_v0_2;
   if (temp_v1 & 0x1000)
   {
-    func_80031B14(6);
+    playSfx(6);
     temp_s0 = func_80068578(0x1000);
-    if (((MMState *)D_80096A0C)->f71 == 2)
+    if (((MMState *)gameState)->f71 == 2)
     {
       count = D_800BBC79;
       if (count > 0)
       {
-        c = D_800BBC70[temp_s0];
+        c = menuPickedIds[temp_s0];
         i = 0;
         do
         {
@@ -54,10 +54,10 @@ s32 func_80056100(void)
         }
         while (i < D_800BBC79);
       }
-      D_800BBC70[temp_s0] = D_800BBC79;
+      menuPickedIds[temp_s0] = D_800BBC79;
       return 1;
     }
-    temp_v1_2 = ((MMState *)D_80096A0C)->f70;
+    temp_v1_2 = ((MMState *)gameState)->f70;
     if (temp_v1_2 != 9)
     {
       if (temp_v1_2 < 10)
@@ -84,7 +84,7 @@ s32 func_80056100(void)
       i = 0;
       do
       {
-        if (((MMState *)D_80096A0C)->f2964[i / 2] == temp_s0)
+        if (((MMState *)gameState)->f2964[i / 2] == temp_s0)
         {
           return 0;
         }
@@ -92,12 +92,12 @@ s32 func_80056100(void)
       }
       while (i < D_800BBC79);
     }
-    ((MMState *)D_80096A0C)->f2964[D_800BBC79 / 2] = temp_s0;
+    ((MMState *)gameState)->f2964[D_800BBC79 / 2] = temp_s0;
     return 1;
     clear:
-    func_800685E4(D_800BBC70);
+    func_800685E4(menuPickedIds);
 
-    D_800BBC70[temp_s0] = 0;
+    menuPickedIds[temp_s0] = 0;
     return 1;
     generic:
     count = D_800BBC79;
@@ -107,7 +107,7 @@ s32 func_80056100(void)
       i = 0;
       do
       {
-        if (((MMState *)D_80096A0C)->f297B[i] == temp_s0)
+        if (((MMState *)gameState)->f297B[i] == temp_s0)
         {
           return 0;
         }
@@ -115,7 +115,7 @@ s32 func_80056100(void)
       }
       while (i < D_800BBC79);
     }
-    ((MMState *)D_80096A0C)->f297B[D_800BBC79] = temp_s0;
+    ((MMState *)gameState)->f297B[D_800BBC79] = temp_s0;
     return 1;
   }
   return 0;

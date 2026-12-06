@@ -56,7 +56,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #ifndef gRawWords
 #define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
 #endif
-extern Gfx *D_800AD1E4;
+extern Gfx *gfxCursor;
 extern u16 gTextEntryCount;
 extern char gTextEntries[];
 extern char D_800B3C36[];
@@ -160,14 +160,14 @@ void func_8004DD60(void) {
     void *temp_s0;
     void *temp_s2;
 
-#define D_800AD1E4 (*(Gfx *volatile *)&D_800AD1E4)
-    gDPPipeSync(D_800AD1E4++);
-    gRawWords(D_800AD1E4++, 0xB6000000, -1);
-    gRawWords(D_800AD1E4++, 0xB900031D, 0x504240);
-    gRawWords(D_800AD1E4++, 0xBB000001, 0x80008000);
-    gRawWords(D_800AD1E4++, 0xBA001301, 0);
-    gRawWords(D_800AD1E4++, 0xBA000C02, 0x2000);
-    gRawWords(D_800AD1E4++, 0xBA000E02, 0);
+#define gfxCursor (*(Gfx *volatile *)&gfxCursor)
+    gDPPipeSync(gfxCursor++);
+    gRawWords(gfxCursor++, 0xB6000000, -1);
+    gRawWords(gfxCursor++, 0xB900031D, 0x504240);
+    gRawWords(gfxCursor++, 0xBB000001, 0x80008000);
+    gRawWords(gfxCursor++, 0xBA001301, 0);
+    gRawWords(gfxCursor++, 0xBA000C02, 0x2000);
+    gRawWords(gfxCursor++, 0xBA000E02, 0);
     var_fp = 0;
     if (gTextEntryCount != 0) {
         temp_fs2 = D_80026C70;
@@ -179,26 +179,26 @@ void func_8004DD60(void) {
             temp_s0 = ((u8)D_800B3C38[temp_v0] << 5) + D_800B8330;
             temp_s2 = temp_v0 + gTextEntries;
             if (M2C_FIELD(temp_s0, u8 *, 4) == 2) {
-                var_v1 = (s32 *)D_800AD1E4++;
+                var_v1 = (s32 *)gfxCursor++;
                 M2C_FIELD(var_v1, s32 *, 0) = 0xFCFFB3FF;
                 var_v0 = 0xFF65FEFF;
                 M2C_FIELD(var_v1, s32 *, 4) = var_v0;
-                temp_a0 = D_800AD1E4;
-                D_800AD1E4 = (s8 *) temp_a0 + 8;
+                temp_a0 = gfxCursor;
+                gfxCursor = (s8 *) temp_a0 + 8;
                 M2C_FIELD(temp_a0, s32 *, 0) = 0xFA000000;
                 M2C_FIELD(temp_a0, s32 *, 4) = (s32) ((M2C_FIELD(temp_s2, u8 *, 0x2A) << 0x18) | (M2C_FIELD(temp_s2, u8 *, 0x2B) << 0x10) | (M2C_FIELD(temp_s2, u8 *, 0x2C) << 8) | M2C_FIELD(temp_s2, u8 *, 0x2D));
             } else {
                 if (M2C_FIELD(temp_s2, u8 *, 0x2E) == 1) {
-                    var_v1 = (s32 *)D_800AD1E4++;
+                    var_v1 = (s32 *)gfxCursor++;
                     M2C_FIELD(var_v1, s32 *, 0) = 0xFC30B261;
                     var_v0 = 0xFF67FFFF;
                     M2C_FIELD(var_v1, s32 *, 4) = var_v0;
-                    temp_a0 = D_800AD1E4;
-                    D_800AD1E4 = (s8 *) temp_a0 + 8;
+                    temp_a0 = gfxCursor;
+                    gfxCursor = (s8 *) temp_a0 + 8;
                     M2C_FIELD(temp_a0, s32 *, 0) = 0xFA000000;
                     M2C_FIELD(temp_a0, s32 *, 4) = (s32) ((M2C_FIELD(temp_s2, u8 *, 0x2A) << 0x18) | (M2C_FIELD(temp_s2, u8 *, 0x2B) << 0x10) | (M2C_FIELD(temp_s2, u8 *, 0x2C) << 8) | M2C_FIELD(temp_s2, u8 *, 0x2D));
                 } else {
-                    gDPSetCombine(D_800AD1E4++, 0xffffff, 0xFFFCF279);
+                    gDPSetCombine(gfxCursor++, 0xffffff, 0xFFFCF279);
                 }
             }
             temp_v1_9 = M2C_FIELD(temp_s2, u8 *, 0x29);
@@ -221,13 +221,13 @@ void func_8004DD60(void) {
             temp_fv1_2 = (f32) (M2C_FIELD(temp_s0, u8 *, 1) * 2) / var_fs1;
             sp1F = (u32) temp_fv1_2;
             if (M2C_FIELD(temp_s0, u8 *, 4) == 1) {
-                gDPSetTextureImage(D_800AD1E4++, 0, 2, 1, M2C_FIELD(temp_s0, s32 *, 0x18));
-                gDPTileSync(D_800AD1E4++);
-                gDPSetTile(D_800AD1E4++, 0, 0, 0, 0x100, 7, 0, 0, 0, 0, 0, 0, 0);
-                gDPLoadSync(D_800AD1E4++);
-                gDPLoadTLUTCmd(D_800AD1E4++, 7, 0xf);
-                gDPPipeSync(D_800AD1E4++);
-                gRawWords(D_800AD1E4++, 0xBA000E02, 0x8000);
+                gDPSetTextureImage(gfxCursor++, 0, 2, 1, M2C_FIELD(temp_s0, s32 *, 0x18));
+                gDPTileSync(gfxCursor++);
+                gDPSetTile(gfxCursor++, 0, 0, 0, 0x100, 7, 0, 0, 0, 0, 0, 0, 0);
+                gDPLoadSync(gfxCursor++);
+                gDPLoadTLUTCmd(gfxCursor++, 7, 0xf);
+                gDPPipeSync(gfxCursor++);
+                gRawWords(gfxCursor++, 0xBA000E02, 0x8000);
             }
             temp_a3 = -(M2C_FIELD(temp_s2, u8 *, 0x2F) == 1) | 1;
             var_s3 = 0;
@@ -271,10 +271,10 @@ loop_33:
                     temp_v1_17 = M2C_FIELD(__repair_entry_temp_s0, u8 *, 4);
                     switch (temp_v1_17) {           /* switch 2; irregular */
                     case 0:                         /* switch 2 */
-                        gDPSetTextureImage(D_800AD1E4++, 0, 2, 1, ((temp_v0_2 & 0xFF) * M2C_FIELD(__repair_entry_temp_s0, u8 *, 0) * M2C_FIELD(__repair_entry_temp_s0, u8 *, 1) * 2) + M2C_FIELD(__repair_entry_temp_s0, s32 *, 8));
-                        gRawWords(D_800AD1E4++, 0xF5100000, 0x07094250);
-                        gDPLoadSync(D_800AD1E4++);
-                        temp_v1_20 = (s32 *)D_800AD1E4++;
+                        gDPSetTextureImage(gfxCursor++, 0, 2, 1, ((temp_v0_2 & 0xFF) * M2C_FIELD(__repair_entry_temp_s0, u8 *, 0) * M2C_FIELD(__repair_entry_temp_s0, u8 *, 1) * 2) + M2C_FIELD(__repair_entry_temp_s0, s32 *, 8));
+                        gRawWords(gfxCursor++, 0xF5100000, 0x07094250);
+                        gDPLoadSync(gfxCursor++);
+                        temp_v1_20 = (s32 *)gfxCursor++;
                         M2C_FIELD(temp_v1_20, s32 *, 0) = 0xF3000000;
                         var_v0_3 = M2C_FIELD(__repair_entry_temp_s0, u8 *, 0);
                         if (var_v0_3 < 0) var_v0_3 += 3;
@@ -300,20 +300,20 @@ loop_33:
                             var_v0_5 = (var_v1_3 / (divisor >> 2)) & 0xFFF;
                         }
                         M2C_FIELD(temp_v1_20, s32 *, 4) = var_a0_2 | var_v0_5;
-                        temp_v1_22 = D_800AD1E4;
-                        D_800AD1E4 = (s8 *) temp_v1_22 + 8;
+                        temp_v1_22 = gfxCursor;
+                        gfxCursor = (s8 *) temp_v1_22 + 8;
                         M2C_FIELD(temp_v1_22, s32 *, 0) = 0xE7000000;
                         M2C_FIELD(temp_v1_22, s32 *, 4) = 0;
-                        var_a0_3 = D_800AD1E4;
-                        D_800AD1E4 = (Gfx *)var_a0_3 + 1;
+                        var_a0_3 = gfxCursor;
+                        gfxCursor = (Gfx *)var_a0_3 + 1;
                         var_v0_6 = ((u32) ((M2C_FIELD(__repair_entry_temp_s0, u8 *, 0) * 2) + 7) >> 3) << 9;
                         var_v1_4 = 0xF5100000;
                         goto block_88;
                     case 1:                         /* switch 2 */
-                        gDPSetTextureImage(D_800AD1E4++, 2, 2, 1, (((temp_v0_2 & 0xFF) * M2C_FIELD(__repair_entry_temp_s0, u8 *, 0) * M2C_FIELD(__repair_entry_temp_s0, u8 *, 1)) >> 1) + M2C_FIELD(__repair_entry_temp_s0, s32 *, 0xC));
-                        gRawWords(D_800AD1E4++, 0xF5500000, 0x07094250);
-                        gDPLoadSync(D_800AD1E4++);
-                        temp_v1_25 = (s32 *)D_800AD1E4++;
+                        gDPSetTextureImage(gfxCursor++, 2, 2, 1, (((temp_v0_2 & 0xFF) * M2C_FIELD(__repair_entry_temp_s0, u8 *, 0) * M2C_FIELD(__repair_entry_temp_s0, u8 *, 1)) >> 1) + M2C_FIELD(__repair_entry_temp_s0, s32 *, 0xC));
+                        gRawWords(gfxCursor++, 0xF5500000, 0x07094250);
+                        gDPLoadSync(gfxCursor++);
+                        temp_v1_25 = (s32 *)gfxCursor++;
                         M2C_FIELD(temp_v1_25, s32 *, 0) = 0xF3000000;
                         temp_v0_3 = (u8) M2C_FIELD(__repair_entry_temp_s0, u8 *, 0) >> 4;
                         var_v1_5 = temp_v0_3 + 0x7FF;
@@ -332,29 +332,29 @@ loop_33:
                             var_v0_7 = var_v1_5 & 0xFFF;
                         }
                         M2C_FIELD(temp_v1_25, s32 *, 4) = var_a0_4 | var_v0_7;
-                        temp_v1_26 = D_800AD1E4;
-                        D_800AD1E4 = (s8 *) temp_v1_26 + 8;
+                        temp_v1_26 = gfxCursor;
+                        gfxCursor = (s8 *) temp_v1_26 + 8;
                         M2C_FIELD(temp_v1_26, s32 *, 0) = 0xE7000000;
                         M2C_FIELD(temp_v1_26, s32 *, 4) = 0;
-                        var_a0_3 = D_800AD1E4;
-                        D_800AD1E4 = (Gfx *)var_a0_3 + 1;
+                        var_a0_3 = gfxCursor;
+                        gfxCursor = (Gfx *)var_a0_3 + 1;
                         var_v0_6 = ((u32) (((u8) M2C_FIELD(__repair_entry_temp_s0, u8 *, 0) >> 1) + 7) >> 3) << 9;
                         var_v1_4 = 0xF5400000;
                         goto block_88;
                     case 2:                         /* switch 2 */
-                        temp_a0_5 = (s32 *)D_800AD1E4++;
+                        temp_a0_5 = (s32 *)gfxCursor++;
                         M2C_FIELD(temp_a0_5, s32 *, 0) = 0xFD900000;
                         M2C_FIELD(temp_a0_5, s32 *, 4) = (s32) (((s32) ((temp_v0_2 & 0xFF) * M2C_FIELD(__repair_entry_temp_s0, u8 *, 0) * M2C_FIELD(__repair_entry_temp_s0, u8 *, 1)) >> 1) + M2C_FIELD(__repair_entry_temp_s0, s32 *, 0xC));
-                        temp_v1_27 = D_800AD1E4;
-                        D_800AD1E4 = (s8 *) temp_v1_27 + 8;
+                        temp_v1_27 = gfxCursor;
+                        gfxCursor = (s8 *) temp_v1_27 + 8;
                         M2C_FIELD(temp_v1_27, s32 *, 0) = 0xF5900000;
                         M2C_FIELD(temp_v1_27, s32 *, 4) = 0x07094250;
-                        temp_v1_28 = D_800AD1E4;
-                        D_800AD1E4 = (s8 *) temp_v1_28 + 8;
+                        temp_v1_28 = gfxCursor;
+                        gfxCursor = (s8 *) temp_v1_28 + 8;
                         M2C_FIELD(temp_v1_28, s32 *, 0) = 0xE6000000;
                         M2C_FIELD(temp_v1_28, s32 *, 4) = 0;
-                        temp_v1_29 = D_800AD1E4;
-                        D_800AD1E4 = (Gfx *)temp_v1_29 + 1;
+                        temp_v1_29 = gfxCursor;
+                        gfxCursor = (Gfx *)temp_v1_29 + 1;
                         M2C_FIELD(temp_v1_29, s32 *, 0) = 0xF3000000;
                         temp_v0_5 = (u8) M2C_FIELD(__repair_entry_temp_s0, u8 *, 0) >> 4;
                         var_v1_6 = temp_v0_5 + 0x7FF;
@@ -373,29 +373,29 @@ loop_33:
                             var_v0_8 = var_v1_6 & 0xFFF;
                         }
                         M2C_FIELD(temp_v1_29, s32 *, 4) = var_a0_5 | var_v0_8;
-                        temp_v1_30 = D_800AD1E4;
-                        D_800AD1E4 = (Gfx *)temp_v1_30 + 1;
+                        temp_v1_30 = gfxCursor;
+                        gfxCursor = (Gfx *)temp_v1_30 + 1;
                         M2C_FIELD(temp_v1_30, s32 *, 0) = 0xE7000000;
                         M2C_FIELD(temp_v1_30, s32 *, 4) = 0;
-                        var_a0_3 = D_800AD1E4;
-                        D_800AD1E4 = (Gfx *)var_a0_3 + 1;
+                        var_a0_3 = gfxCursor;
+                        gfxCursor = (Gfx *)var_a0_3 + 1;
                         var_v0_6 = ((u32) (((u8) M2C_FIELD(__repair_entry_temp_s0, u8 *, 0) >> 1) + 7) >> 3) << 9;
                         var_v1_4 = 0xF5800000;
 block_88:
                         M2C_FIELD(var_a0_3, s32 *, 0) = var_v0_6 | var_v1_4;
                         M2C_FIELD(var_a0_3, s32 *, 4) = 0x94250;
-                        temp_a0_3 = D_800AD1E4;
-                        D_800AD1E4 = (s8 *) temp_a0_3 + 8;
+                        temp_a0_3 = gfxCursor;
+                        gfxCursor = (s8 *) temp_a0_3 + 8;
                         M2C_FIELD(temp_a0_3, s32 *, 0) = 0xF2000000;
                         M2C_FIELD(temp_a0_3, s32 *, 4) = (s32) (((((M2C_FIELD(__repair_entry_temp_s0, u8 *, 0) - 1) * 4) & 0xFFF) << 0xC) | (((M2C_FIELD(__repair_entry_temp_s0, u8 *, 1) - 1) * 4) & 0xFFF));
                         break;
                     }
-                    gDPPipeSync(D_800AD1E4++);
-                    { Gfx *rect = D_800AD1E4++;
+                    gDPPipeSync(gfxCursor++);
+                    { Gfx *rect = gfxCursor++;
                     temp_fv1_3 = (s32) ((f64) var_fs0 + D_80026C88);
                     gRawWords(rect, ((((temp_fv1_3 + sp17) * 4) & 0xFFF) << 0xC) | (((((s16) var_s5 + sp1F) * 4) & 0xFFF) | 0xE4000000), (((temp_fv1_3 * 4) & 0xFFF) << 0xC) | (((s16) var_s5 * 4) & 0xFFF)); }
-                    gRawWords(D_800AD1E4++, 0xB4000000, 0);
-                    gRawWords(D_800AD1E4++, 0xB3000000, (sp26 << 0x10) | sp26);
+                    gRawWords(gfxCursor++, 0xB4000000, 0);
+                    gRawWords(gfxCursor++, 0xB3000000, (sp26 << 0x10) | sp26);
                     if (temp_a3 == 1) {
                         var_fs0 += var_ft0;
                     }
@@ -422,10 +422,10 @@ block_105:
                     }
                 }
             }
-            gDPPipeSync(D_800AD1E4++);
+            gDPPipeSync(gfxCursor++);
             var_fp += 1;
             if (M2C_FIELD(temp_s0, u8 *, 4) == 1) {
-                gRawWords(D_800AD1E4++, 0xBA000E02, 0);
+                gRawWords(gfxCursor++, 0xBA000E02, 0);
             }
             } while ((u32) (var_fp & 0xFFFF) < (u16) gTextEntryCount);
     }

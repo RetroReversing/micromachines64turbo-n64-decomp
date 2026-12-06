@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80096A0C;
+extern s32 gameState;
 
 s32 func_80058E40(void *arg0, void *arg1) {
     s32 *__base_D_80096A0C;
     s32 temp;
     u16 *temp2;
     s32 first;
-    __base_D_80096A0C = &D_80096A0C;/*__repair_loop_weight*/do {
+    __base_D_80096A0C = &gameState;/*__repair_loop_weight*/do {
     temp = *__base_D_80096A0C;} while (0);
     do { temp2 = (u16 *)((s8 *)(temp + ((*(u8 *)((s8 *)arg1 + 0xA)) * 0x510)) + 0x416); } while (0);
     first = (*temp2);

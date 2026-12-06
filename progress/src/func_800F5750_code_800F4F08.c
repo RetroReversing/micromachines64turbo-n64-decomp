@@ -17,33 +17,33 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_80059264();                                /* extern */
-extern void *D_80096A0C;
+extern void *gameState;
 
 s32 func_800F5750_code_800F4F08(s32 *arg0, s32 *arg1) {
     u8 temp_v1;
 
     *arg1 = func_80059264();
-    temp_v1 = (*(u8 *)((s8 *)D_80096A0C + 0x70));
+    temp_v1 = (*(u8 *)((s8 *)gameState + 0x70));
     switch (temp_v1) {
         case 0xb:
-            if ((*(u8 *)((s8 *)D_80096A0C + 0x6F)) == 1) {
-                *arg0 = (*(s32 *)((s8 *)D_80096A0C + 0x2980));
+            if ((*(u8 *)((s8 *)gameState + 0x6F)) == 1) {
+                *arg0 = (*(s32 *)((s8 *)gameState + 0x2980));
             } else {
-                *arg0 = (*(s32 *)((s8 *)D_80096A0C + 0x2984));
+                *arg0 = (*(s32 *)((s8 *)gameState + 0x2984));
             }
             break;
         case 2:
-            if ((*(u8 *)((s8 *)D_80096A0C + 0x6F)) == 1) {
-                *arg0 = (*(s32 *)((s8 *)D_80096A0C + 0x2980));
+            if ((*(u8 *)((s8 *)gameState + 0x6F)) == 1) {
+                *arg0 = (*(s32 *)((s8 *)gameState + 0x2980));
             } else {
-                *arg0 = (*(s32 *)((s8 *)D_80096A0C + 0x2984));
+                *arg0 = (*(s32 *)((s8 *)gameState + 0x2984));
             }
             break;
         default:
-            if ((*(u8 *)((s8 *)D_80096A0C + 0x6F)) == 1) {
-                *arg0 = (*(s32 *)((s8 *)D_80096A0C + 0x2980));
+            if ((*(u8 *)((s8 *)gameState + 0x6F)) == 1) {
+                *arg0 = (*(s32 *)((s8 *)gameState + 0x2980));
             } else {
-                *arg0 = (*(s32 *)((s8 *)D_80096A0C + 0x2984));
+                *arg0 = (*(s32 *)((s8 *)gameState + 0x2984));
             }
             break;
     }

@@ -21,7 +21,7 @@ extern M2C_UNK D_800975D0;
 extern M2C_UNK D_800A7CE0;
 extern M2C_UNK D_800AA520;
 extern s32 D_800AA590;
-extern M2C_UNK D_800AD200;
+extern M2C_UNK renderState;
 extern M2C_UNK D_801328D0;
 extern M2C_UNK D_801334D0;
 extern M2C_UNK D_801354D8;
@@ -29,14 +29,14 @@ extern M2C_UNK D_801454D8;
 
 void func_8002CFE0(void *arg0) {
     osWritebackDCacheAll();
-    M2C_FIELD(arg0, s32 *, 0x40) = (s32) (M2C_FIELD(&D_800AD200, s32 *, 0) + 0x11310);
+    M2C_FIELD(arg0, s32 *, 0x40) = (s32) (M2C_FIELD(&renderState, s32 *, 0) + 0x11310);
     {
-        s32 span = M2C_FIELD(&D_800AD200, s32 *, -0x1C) - 0x11310;
-        M2C_FIELD(arg0, s32 *, 0x44) = (s32) (((span - M2C_FIELD(&D_800AD200, s32 *, 0)) >> 3) * 8);
+        s32 span = M2C_FIELD(&renderState, s32 *, -0x1C) - 0x11310;
+        M2C_FIELD(arg0, s32 *, 0x44) = (s32) (((span - M2C_FIELD(&renderState, s32 *, 0)) >> 3) * 8);
     }
     {
-        s32 span = M2C_FIELD(&D_800AD200, s32 *, -0x1C) - 0x11310;
-        D_800AA590 = (span - M2C_FIELD(&D_800AD200, s32 *, 0)) >> 3;
+        s32 span = M2C_FIELD(&renderState, s32 *, -0x1C) - 0x11310;
+        D_800AA590 = (span - M2C_FIELD(&renderState, s32 *, 0)) >> 3;
     }
     M2C_FIELD(arg0, s32 *, 0x10) = 1;
     M2C_FIELD(arg0, s32 *, 0x14) = 6;

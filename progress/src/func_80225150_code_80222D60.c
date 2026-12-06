@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_80096A0C;
+extern void *gameState;
 
 u32 func_80225150_code_80222D60(s32 arg0) {
-    if (arg0 == M2C_FIELD(D_80096A0C, u8 *, 0x85)) {
+    if (arg0 == M2C_FIELD(gameState, u8 *, 0x85)) {
         return 2U;
     }
-    return (u8) M2C_FIELD((D_80096A0C + arg0), u8 *, 0x8F) >> 7;
+    return (u8) M2C_FIELD((gameState + arg0), u8 *, 0x8F) >> 7;
 }

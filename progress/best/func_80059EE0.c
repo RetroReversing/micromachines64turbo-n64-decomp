@@ -1,4 +1,4 @@
-/* machine draft (m2c) with cached &D_800AD1E4 pointer */
+/* machine draft (m2c) with cached &gfxCursor pointer */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 osViSetSpecialFeatures(); /* extern */
-extern void *D_800AD1E4;
+extern void *gfxCursor;
 
 void func_80059EE0(s32 arg0_in, s32 arg1_in, s16 arg2_in, s16 arg3_in, s32 arg4, s32 arg5) {
     s16 arg2; s16 arg3;
@@ -67,7 +67,7 @@ void func_80059EE0(s32 arg0_in, s32 arg1_in, s16 arg2_in, s16 arg3_in, s32 arg4,
     void *temp_v1_9;
   u32 guard_value_3;
   void **dlp;
-#define NEXT(t) { void **p = &D_800AD1E4; void *cmd = *p; *p = (s8 *)cmd + 8; t = cmd; }
+#define NEXT(t) { void **p = &gfxCursor; void *cmd = *p; *p = (s8 *)cmd + 8; t = cmd; }
   arg0=arg0_in; arg1=arg1_in; arg2=arg2_in; arg3=arg3_in;    NEXT(temp_v1);
     (*(s32 *)((s8 *)temp_v1 + 0)) = 0xE7000000;
     (*(s32 *)((s8 *)temp_v1 + 4)) = 0;
@@ -161,7 +161,7 @@ void func_80059EE0(s32 arg0_in, s32 arg1_in, s16 arg2_in, s16 arg3_in, s32 arg4,
         }
     }
     (*(s32 *)((s8 *)temp_v1_16 + 4)) = var_v0;
-    dlp = &D_800AD1E4;
+    dlp = &gfxCursor;
     NEXT(temp_v1_17);
     (*(s32 *)((s8 *)temp_v1_17 + 0)) = 0xE6000000;
     (*(s32 *)((s8 *)temp_v1_17 + 4)) = 0;
@@ -181,16 +181,16 @@ void func_80059EE0(s32 arg0_in, s32 arg1_in, s16 arg2_in, s16 arg3_in, s32 arg4,
     if ((arg2 / 16) > 0) {
         var_v0_3 = (var_v1_2 / (s32) (arg2 / 16)) & 0xFFF;
         (*(s32 *)((s8 *)temp_v1_18 + 4)) = (var_a0 | var_v0_3);
-        dlp = &D_800AD1E4;
+        dlp = &gfxCursor;
     } else {
         var_v0_3 = var_v1_2 & 0xFFF;
         (*(s32 *)((s8 *)temp_v1_18 + 4)) = (var_a0 | var_v0_3);
-        dlp = &D_800AD1E4;
+        dlp = &gfxCursor;
     }
     NEXT(temp_v1_19);
     (*(s32 *)((s8 *)temp_v1_19 + 0)) = 0xE7000000;
     (*(s32 *)((s8 *)temp_v1_19 + 4)) = 0;
-    { void **p = &D_800AD1E4;
+    { void **p = &gfxCursor;
       void *tmp = *p;
       *p = (s8 *)tmp + 8;
       temp_v1_20 = tmp; }
@@ -234,7 +234,7 @@ void func_80059EE0(s32 arg0_in, s32 arg1_in, s16 arg2_in, s16 arg3_in, s32 arg4,
         }
     }
     (*(s32 *)((s8 *)temp_v1_20 + 4)) = var_v0_4;
-    dlp = &D_800AD1E4;
+    dlp = &gfxCursor;
     NEXT(temp_a0);
     (*(s32 *)((s8 *)temp_a0 + 0)) = 0xF2000000;
     { u32 w = (((((s32)((u32)arg2 << 16) >> 14) - 4) & 0xFFF) << 12);
@@ -248,7 +248,7 @@ void func_80059EE0(s32 arg0_in, s32 arg1_in, s16 arg2_in, s16 arg3_in, s32 arg4,
       (*(s32 *)((s8 *)temp_a2 + 0)) = x | y; }
     temp_a3 = arg0 * 4;
     (*(s32 *)((s8 *)temp_a2 + 4)) = (s32) ((((arg0 * 4) & ((s32) ~temp_a3 >> 0x1F) & 0xFFF) << 0xC) | ((arg1 * 4) & ((s32) ~(s16) (arg1 * 4) >> 0x1F) & 0xFFF));
-    { void **p = &D_800AD1E4;
+    { void **p = &gfxCursor;
       void *tmp = *p;
       *p = (s8 *)tmp + 8;
       temp_v1_21 = tmp; }

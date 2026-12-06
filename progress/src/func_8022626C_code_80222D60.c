@@ -1,4 +1,4 @@
-extern void *D_80096A0C;
+extern void *gameState;
 extern s32 D_800BBB54[];
 extern s32 D_800BBB8C[];
 extern s32 D_800BBBC4[];
@@ -26,16 +26,16 @@ void func_8022626C_code_80222D60(void) {
     func_800579AC(D_800BBC24, 1, 1, 1, -0xA0, 8, 0x9C, 0x40);
     func_800579AC(D_800BBC44, 3, 1, 1, -0xA0, 0x20, 0x9C, 0x40);
     func_800E6C9C(5, 3);
-    func_800572EC((char *)D_800BBE04 + 1, 0, 1, 0, 0, 0, 0);
-    func_800572EC((char *)D_800BBE04 + 3, 0, 1, 0, 0x3FFF, 0x3FFF, 1);
-    func_80031B14(9);
+    startMenuAnim((char *)D_800BBE04 + 1, 0, 1, 0, 0, 0, 0);
+    startMenuAnim((char *)D_800BBE04 + 3, 0, 1, 0, 0x3FFF, 0x3FFF, 1);
+    playSfx(9);
     *(s8 *)D_800BBC64 = 0;
     *(s16 *)((char *)D_800BBC64 + 0x19A) = 0;
     *(s8 *)((char *)D_800BBC64 + 0x1A8) = -1;
     *(s8 *)((char *)D_800BBC64 + 0x1AA) = 1;
     *(s8 *)((char *)D_800BBC64 + 0x1AB) = 0;
     flag = (s8 *)((char *)D_800BBC64 + 0x1A9);
-    temp_a0 = *(s32 *)((char *)D_80096A0C + 0x70) & 0xFFFF0000;
+    temp_a0 = *(s32 *)((char *)gameState + 0x70) & 0xFFFF0000;
     var_a1 = 0;
     if (((temp_a0 == 0x08030000) | (temp_a0 == 0x03010000)) || (temp_a0 == 0x04010000)) {
         var_a1 = 1;

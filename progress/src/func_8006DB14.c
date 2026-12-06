@@ -1,5 +1,5 @@
 s32 func_8006DD14();
-extern void *D_800AD1E4;
+extern void *gfxCursor;
 extern char D_800C2F50[];
 typedef struct { u16 f0; u8 pad[28]; } Slot_800C2F54;
 extern Slot_800C2F54 D_800C2F54[];
@@ -23,7 +23,7 @@ void func_8006DB14(s16 arg0, s16 arg1) {
     void *temp_v1_8;
     void *temp_v1_9;
 
-    __base_D_800AD1E4 = &D_800AD1E4;
+    __base_D_800AD1E4 = &gfxCursor;
     temp_v1_1 = (*__base_D_800AD1E4);
     (*__base_D_800AD1E4) = temp_v1_1 + 8;
     (*(s32 *)((s8 *)temp_v1_1 + 0)) = 0xE7000000;

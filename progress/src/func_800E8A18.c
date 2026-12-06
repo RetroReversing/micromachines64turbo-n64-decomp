@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_80096A0C;
+extern void *gameState;
 extern u8 D_80100A48[];
 extern u8 D_80100A8C[];
 
@@ -26,7 +26,7 @@ s32 func_800E8A18(s32 arg0, s32 arg1) {
     var_a3 = 0;
     var_v1 = 0;
     if (arg0 > 0) {
-        temp_a2 = M2C_FIELD(D_80096A0C, u8 *, 0x70);
+        temp_a2 = M2C_FIELD(gameState, u8 *, 0x70);
         do {
             temp_v0 = var_v1 & 0xFF;
             if ((temp_a2 == 4) || (temp_a2 == 6)) {

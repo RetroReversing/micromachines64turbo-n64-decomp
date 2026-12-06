@@ -10,11 +10,11 @@ s32 func_800F5480_code_800F4F08(s32, s16, s16);
 s32 func_8022489C_code_80222D60(u8 *, s16, s16);
 s32 func_80224D84_code_80222D60(s32 *, u8 *, s32);
 s32 func_80225034_code_80222D60(u8 *, s32, s32);
-extern void *D_80096A0C;
+extern void *gameState;
 extern s16 D_80096B10;
 extern s32 D_800BBB70;
 extern s32 D_800BBB90;
-extern s32 D_800BBC70;
+extern s32 menuPickedIds;
 extern u8 D_800BBE30;
 extern u8 D_800BBE31;
 extern u8 D_800BBE34;
@@ -50,7 +50,7 @@ u8 func_80222D60_code_80222D60(void)
   u8 *ptrBBE30;
   temp_fp = func_80057108(*((u8 *) (((char *) (&D_800BBE31)) + 0)));
   temp_s5 = ((s32 (*)(u8)) func_80057108)(*((u8 *) (((char *) (&D_800BBE31)) + 1)));
-  do { base_top = D_80096A0C;
+  do { base_top = gameState;
   temp4 = D_80096B10 * 0x10;
   {
     u32 off = *((u8 *)base_top + temp4 + 0x298A) * 0x510 + 0xA8;
@@ -65,7 +65,7 @@ u8 func_80222D60_code_80222D60(void)
     var_a0 = var_s1 << 5;
     func_800578C4(var_a0 + ((u8 *)&D_800BBB90), temp_fp, 0);
     temp = var_s1 * 0x38;
-    func_8022489C_code_80222D60(temp + ((u8 *)&D_800BBC70), temp_fp, 0);
+    func_8022489C_code_80222D60(temp + ((u8 *)&menuPickedIds), temp_fp, 0);
     var_s1 += 1;
     var_a0 = var_s1 << 5;
   }
@@ -77,7 +77,7 @@ u8 func_80222D60_code_80222D60(void)
   {
     func_80224D84_code_80222D60(&D_80222C30, (u8 *)((u32)ptrBBE30 * 2 - ((u32)ptrBBE30 + 0x38)), 1);
   } } while (0);
-  temp_v1 = *((u8 *) (((char *) D_80096A0C) + 0x70));
+  temp_v1 = *((u8 *) (((char *) gameState) + 0x70));
   switch (temp_v1) {
     case 0:
       var_s4 = 2;
@@ -103,10 +103,10 @@ u8 func_80222D60_code_80222D60(void)
     {
       if (D_80125592 != 0)
       {
-        u8 *rowBase = (u8 *)&D_800BBC70;
+        u8 *rowBase = (u8 *)&menuPickedIds;
         temp_s0 = (void *)((u32)rowBase + (u32)(var_s1 * 0x38));
         func_8022489C_code_80222D60(temp_s0, temp_fp, 0);
-        func_80225034_code_80222D60(temp_s0, (*((u8 *) (((char *) D_80096A0C) + 0x2950))) == var_s1, 0x1800);
+        func_80225034_code_80222D60(temp_s0, (*((u8 *) (((char *) gameState) + 0x2950))) == var_s1, 0x1800);
         func_80224D84_code_80222D60(func_800E8B6C(var_s1), temp_s0, 1);
         var_s2 = 0;
       }
@@ -128,7 +128,7 @@ u8 func_80222D60_code_80222D60(void)
           var_v1 = 0;
           if (temp_s0_3 != 3)
           {
-            if ((*((u8 *) (((char *) D_80096A0C) + 0x70))) == 0)
+            if ((*((u8 *) (((char *) gameState) + 0x70))) == 0)
             {
               switch (temp_s0_3) {
                   case 0:
@@ -147,7 +147,7 @@ u8 func_80222D60_code_80222D60(void)
             if (!(var_v1 & 0xFF))
             {
               temp_a1 = var_s2 << 5;
-              if ((*((u8 *) (((char *) D_80096A0C) + 0x70))) == 2)
+              if ((*((u8 *) (((char *) gameState) + 0x70))) == 2)
               {
                 var_a0_2 = var_s4 & 0xFF;
                 func_800F5480_code_800F4F08(var_a0_2, (temp_a1 + temp_s5_2) + 0x98, temp_v0);
@@ -179,7 +179,7 @@ u8 func_80222D60_code_80222D60(void)
     var_s1 += 1;
   }
   while (var_s1 < 6);
-  temp3 = D_80096A0C;
+  temp3 = gameState;
   __repair_ptr1 = temp3 + (D_80096B10 * 0x10);
   func_80057B60((void *)(((u32)(*((u8 *)__repair_ptr1 + 0x298A)) * 0x510 + (u32)temp3) + 0xA9), &D_800BBB70, 1);
   return sp1F;

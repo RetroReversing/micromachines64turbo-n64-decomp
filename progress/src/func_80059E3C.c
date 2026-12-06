@@ -13,16 +13,16 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_800685E4(void *);                      /* extern */
-extern void *D_80096A0C;
+extern void *gameState;
 extern s16 D_80096B10;
 extern s32 D_80096B14;
 
 void func_80059E3C(void) {
-    M2C_FIELD(D_80096A0C, s16 *, 0x34C0) = 2;
-    func_800685E4(D_80096A0C + 0x79);
-    M2C_FIELD(D_80096A0C, s8 *, 0x6E) = 1;
-    M2C_FIELD(D_80096A0C, s8 *, 0x71) = 0;
-    M2C_FIELD(D_80096A0C, s8 *, 0x70) = 0xB;
+    M2C_FIELD(gameState, s16 *, 0x34C0) = 2;
+    func_800685E4(gameState + 0x79);
+    M2C_FIELD(gameState, s8 *, 0x6E) = 1;
+    M2C_FIELD(gameState, s8 *, 0x71) = 0;
+    M2C_FIELD(gameState, s8 *, 0x70) = 0xB;
     D_80096B10 = 0;
     D_80096B14 = 1;
 }

@@ -1,6 +1,6 @@
 s32 func_8002C12C();
-s32 func_800570B8();
-s32 func_800572EC();
+s32 isMenuAnimRunning();
+s32 startMenuAnim();
 s32 func_800578C4();
 s32 func_80057B60();
 s32 func_800588E4();
@@ -17,7 +17,7 @@ s32 func_80227A24_code_80222D60(s16, s32, s32, f32, f32, f32, s32, s32);
 s32 func_802290D8();
 s32 func_8022916C();
 s32 sprintf();
-extern void *D_80096A0C;
+extern void *gameState;
 extern u8 D_800AD1B0;
 extern f64 D_800CE440;
 extern f64 D_800CE448;
@@ -49,7 +49,7 @@ void updateGameOverScreen(s32 screenX, s32 screenY, s32 frameOffset)
   switch (__repair_temp_v1_wide)
   {
   case 0:
-    if ((!(func_800570B8(*((u8 *) (((char *) D_80108220) + 0xFCD))) & 0xFF)) && (!(func_800570B8(*((u8 *) (((char *) D_80108220) + 0xFCE))) & 0xFF)))
+    if ((!(isMenuAnimRunning(*((u8 *) (((char *) D_80108220) + 0xFCD))) & 0xFF)) && (!(isMenuAnimRunning(*((u8 *) (((char *) D_80108220) + 0xFCE))) & 0xFF)))
     {
       func_800F5A04_code_800F4F08(4);
       *((u8 *) (((char *) D_80108220) + 0x58E)) = 1U;
@@ -61,7 +61,7 @@ void updateGameOverScreen(s32 screenX, s32 screenY, s32 frameOffset)
     {
       D_80125FE8 = 1;
       *((s32 **) (((char *) D_80108220) + 0xFC8)) = D_801081D0;
-      func_800572EC(D_80108220 + 0xFCE, 3, 0xF, 0, 0, 0x140, 1);
+      startMenuAnim(D_80108220 + 0xFCE, 3, 0xF, 0, 0, 0x140, 1);
       func_800FEEAC_code_800F784C();
       *((u8 *) (((char *) D_80108220) + 0x58E)) = (var_v0 = 2);
     }
@@ -90,7 +90,7 @@ void updateGameOverScreen(s32 screenX, s32 screenY, s32 frameOffset)
   screenState = *((u8 *) (((char *) D_80108220) + 0x58E));
   if ((inline_fn(screenState) < 3) && (inline_fn(screenState) >= 0))
   {
-    switch (*((u8 *) (((char *) D_80096A0C) + 0x70)))
+    switch (*((u8 *) (((char *) gameState) + 0x70)))
     {
     case 0: func_80059360(D_80108220 + 6, func_800EA908(0x46)); break;
     case 1: func_80059360(D_80108220 + 6, func_800EA908(0x47)); break;
@@ -114,6 +114,6 @@ void updateGameOverScreen(s32 screenX, s32 screenY, s32 frameOffset)
     *((u8 *) (((char *) D_80108220) + 0xFC4)) = 0;
     func_800F784C_code_800F784C(0xC, 1, 1);
     func_800E6C9C(2, 3);
-    func_800572EC(D_80108220 + 0x58D, 0, 0xA, 0, 0x3FFF, 0, 1);
+    startMenuAnim(D_80108220 + 0x58D, 0, 0xA, 0, 0x3FFF, 0, 1);
   }
 }

@@ -1,13 +1,13 @@
 #define U8(p) (*(u8 *)(p))
 #define S32(p) (*(s32 *)(p))
-#define UPDATE(src, dst) do {     char *source = (char *)((u32)(i * 4) + (u32)temp_s2);     char *base0 = D_80096A0C;     char *dest = base0 + i * 64;     s32 value = S32(source + (src));     s32 record = S32(dest + (dst));     if (!(value < record)) { if (record != 0x7FFFFFFF) break; }     {       char *base = D_80096A0C;       s32 off = i * 64;       S32(base + off + (dst)) = S32(temp_s2 + i * 4 + (src));       func_80059360((void *)(((u32)off - (0U - (u32)base)) + ((dst) + 4U)), temp_s2 + 1);     }   } while (0)
+#define UPDATE(src, dst) do {     char *source = (char *)((u32)(i * 4) + (u32)temp_s2);     char *base0 = gameState;     char *dest = base0 + i * 64;     s32 value = S32(source + (src));     s32 record = S32(dest + (dst));     if (!(value < record)) { if (record != 0x7FFFFFFF) break; }     {       char *base = gameState;       s32 off = i * 64;       S32(base + off + (dst)) = S32(temp_s2 + i * 4 + (src));       func_80059360((void *)(((u32)off - (0U - (u32)base)) + ((dst) + 4U)), temp_s2 + 1);     }   } while (0)
 extern u8 D_800BCFAA;
 extern s32 func_80059360();
 extern s32 func_800E5300();
 extern s32 func_802304B0_code_8022EED0();
 extern s32 func_8023EC00_code_8022EED0();
 extern s32 sprintf();
-extern void * volatile D_80096A0C;
+extern void * volatile gameState;
 extern u8 D_800BC6D4[];
 extern char D_800BC6D6[];
 extern char D_800BC6D7[];
@@ -49,7 +49,7 @@ s32 func_8023F988_code_8022EED0(s8 arg0)
   s8 i;
   s32 size;
   {
-    char *base = D_80096A0C;
+    char *base = gameState;
     temp_a0 = base[0x84];
     temp_s2=({s32 a=temp_a0; s32 five=5*a; s32 eightyone=16*five+a; s32 offset=16*eightyone+0xA8; (void *)((u32)offset+(u32)base);});
     temp2=(char *)({s32 offset=5*temp_a0+0x2928; (u32)offset+(u32)base;});

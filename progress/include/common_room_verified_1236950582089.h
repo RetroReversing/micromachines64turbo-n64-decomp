@@ -24,8 +24,8 @@ typedef int s32_bool;
 
 s32 func_80030AC0(s16, s32);
 s32 func_8004AAC0(u16 *, s32 *);
-s32 func_8004AD48(s32 *);
-s32 func_8004AD9C(s32 *);
-s32 func_8004ADC0(s16 *, s32 *, s32 *);
+s32 loadTransformMatrix(s32 *);
+s32 setTransformOrigin(s32 *);
+s32 transformPointByMatrix(s16 *, s32 *, s32 *);
 
 typedef struct { s32 f[8]; } CopyStruct32x8;

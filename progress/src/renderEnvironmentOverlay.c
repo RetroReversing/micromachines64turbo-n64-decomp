@@ -4,7 +4,7 @@ s32 func_800E9160(s32);
 s32 func_800E9378();
 s32 func_80234648_code_8022EED0(f32, f32, u8 *, u8 *, u8 *, u8 *);
 void *func_80236DD4_code_8022EED0();
-extern void *D_800AD1E4;
+extern void *gfxCursor;
 extern f64 D_800CDEA0;
 extern f64 D_800CDEA8;
 extern s32 D_80100AC4;
@@ -102,22 +102,22 @@ s32 renderEnvironmentOverlay(void)
   func_800E9378();
   if (temp_s0 == 0)
   {
-    temp_v1 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
+    temp_v1 = (*((M2CCommandPair **) (&gfxCursor)))++;
     *((s32 *) (((char *) temp_v1) + 0)) = 0xE7000000;
     *((s32 *) (((char *) temp_v1) + 4)) = 0;
-    temp_v1_2 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
+    temp_v1_2 = (*((M2CCommandPair **) (&gfxCursor)))++;
     *((s32 *) (((char *) temp_v1_2) + 0)) = 0xB6000000;
     *((s32 *) (((char *) temp_v1_2) + 4)) = 1;
-    temp_v1_3 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
+    temp_v1_3 = (*((M2CCommandPair **) (&gfxCursor)))++;
     *((s32 *) (((char *) temp_v1_3) + 0)) = 0xFCFFFFFF;
     *((s32 *) (((char *) temp_v1_3) + 4)) = 0xFFFDF6FB;
-    temp_v1_4 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
+    temp_v1_4 = (*((M2CCommandPair **) (&gfxCursor)))++;
     *((s32 *) (((char *) temp_v1_4) + 0)) = 0xB900031D;
     *((s32 *) (((char *) temp_v1_4) + 4)) = 0x5041C8;
-    temp_v1_5 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
+    temp_v1_5 = (*((M2CCommandPair **) (&gfxCursor)))++;
     *((s32 *) (((char *) temp_v1_5) + 0)) = 0xFA000000;
     *((s32 *) (((char *) temp_v1_5) + 4)) = 0xAA;
-    temp_v1_6 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
+    temp_v1_6 = (*((M2CCommandPair **) (&gfxCursor)))++;
     *((s32 *) (((char *) temp_v1_6) + 0)) = 0xF65002D0;
     *((s32 *) (((char *) temp_v1_6) + 4)) = 0;
   }
@@ -128,31 +128,31 @@ s32 renderEnvironmentOverlay(void)
   while (0);
   if (!(var_s1 & 0xFF))
   {
-    temp_v1_7 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
+    temp_v1_7 = (*((M2CCommandPair **) (&gfxCursor)))++;
     *((s32 *) (((char *) temp_v1_7) + 0)) = 0xE7000000;
     *((s32 *) (((char *) temp_v1_7) + 4)) = 0;
-    temp_v1_8 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
+    temp_v1_8 = (*((M2CCommandPair **) (&gfxCursor)))++;
     *((s32 *) (((char *) temp_v1_8) + 0)) = 0xB6000000;
     *((s32 *) (((char *) temp_v1_8) + 4)) = 1;
-    temp_v1_9 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
+    temp_v1_9 = (*((M2CCommandPair **) (&gfxCursor)))++;
     *((s32 *) (((char *) temp_v1_9) + 0)) = 0xFCFFFFFF;
     *((s32 *) (((char *) temp_v1_9) + 4)) = 0xFFFDF6FB;
-    temp_v1_10 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
+    temp_v1_10 = (*((M2CCommandPair **) (&gfxCursor)))++;
     *((s32 *) (((char *) temp_v1_10) + 0)) = 0xB900031D;
     *((s32 *) (((char *) temp_v1_10) + 4)) = 0x5041C8;
-    temp_v1_11 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
+    temp_v1_11 = (*((M2CCommandPair **) (&gfxCursor)))++;
     *((s32 *) (((char *) temp_v1_11) + 0)) = 0xFA000000;
     *((s32 *) (((char *) temp_v1_11) + 4)) = 0xAA;
-    temp_v1_12 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
+    temp_v1_12 = (*((M2CCommandPair **) (&gfxCursor)))++;
     *((s32 *) (((char *) temp_v1_12) + 0)) = 0xF65003C0;
     *((s32 *) (((char *) temp_v1_12) + 4)) = 0x2D0;
-    temp_v0_2 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
+    temp_v0_2 = (*((M2CCommandPair **) (&gfxCursor)))++;
     *((s32 *) (((char *) temp_v0_2) + 0)) = 0xE7000000;
     *((s32 *) (((char *) temp_v0_2) + 4)) = 0;
-    temp_v1_13 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
+    temp_v1_13 = (*((M2CCommandPair **) (&gfxCursor)))++;
     *((s32 *) (((char *) temp_v1_13) + 0)) = 0xB7000000;
     *((s32 *) (((char *) temp_v1_13) + 4)) = 1;
-    temp_v1_14 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
+    temp_v1_14 = (*((M2CCommandPair **) (&gfxCursor)))++;
     *((s32 *) (((char *) temp_v1_14) + 0)) = 0xB900031D;
     *((s32 *) (((char *) temp_v1_14) + 4)) = 0x552078;
     do

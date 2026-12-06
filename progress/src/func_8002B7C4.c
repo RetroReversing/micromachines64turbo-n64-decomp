@@ -8,7 +8,7 @@ typedef union
   long long force_structure_alignment;
 } Gfx;
 
-extern Gfx *D_800AD1E4;
+extern Gfx *gfxCursor;
 
 #define EMIT(g, a, b) do { Gfx *_g = *g; *g = _g + 1; _g->words.w0 = (a); _g->words.w1 = (b); } while (0)
 
@@ -24,7 +24,7 @@ void func_8002B7C4(u32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5)
     u32 temp;
 
     {
-        base = &D_800AD1E4;
+        base = &gfxCursor;
         EMIT(base, 0xE7000000, 0);
         EMIT(base, 0xBA001402, 0);
         EMIT(base, 0xBA000602, 0);
@@ -40,11 +40,11 @@ void func_8002B7C4(u32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5)
         }
         else
         {
-            Gfx **g2 = &D_800AD1E4;
+            Gfx **g2 = &gfxCursor;
             EMIT(g2, 0xB900031D, 0x552048);
         }
         {
-            Gfx **g2 = &D_800AD1E4;
+            Gfx **g2 = &gfxCursor;
             EMIT(g2, 0xFCFFFFFF, 0xFFFCF279);
             EMIT(g2, 0xBB000001, 0);
         }
@@ -53,7 +53,7 @@ void func_8002B7C4(u32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5)
     for (s = 0; s < arg0; s += 0x10)
     {
         t = 0;
-        __repair_entry_base = &D_800AD1E4;
+        __repair_entry_base = &gfxCursor;
         if (arg1 != 0)
         {
             do
@@ -78,7 +78,7 @@ void func_8002B7C4(u32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5)
     }
 
     {
-        Gfx **base = &D_800AD1E4;
+        Gfx **base = &gfxCursor;
         EMIT(base, 0xE7000000, 0);
         EMIT(base, 0xB900031D, 0x552078);
         EMIT(base, 0xBA001301, 0x80000);

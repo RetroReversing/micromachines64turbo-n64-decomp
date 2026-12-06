@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80031B14(M2C_UNK);                     /* extern */
-extern s8 D_80096B19;
+M2C_UNK playSfx(M2C_UNK);                     /* extern */
+extern s8 menuConfirmFlag;
 
-void func_800598D0(void) {
-    func_80031B14(7);
-    D_80096B19 = 1;
+void raiseMenuConfirmFlag(void) {
+    playSfx(7);
+    menuConfirmFlag = 1;
 }

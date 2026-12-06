@@ -28,7 +28,7 @@ extern s32 D_80094190;
 extern s32 D_800941D4;
 extern s32 D_800941DC;
 extern s32 viewCamera;
-extern void *D_80096A0C;
+extern void *gameState;
 extern s32 D_800974B0;
 extern s32 D_800974B4;
 extern s32 D_800AD1A8;
@@ -75,7 +75,7 @@ void func_8003A25C(void)
   void *__repair_phase_var_a0_2;
   void *var_v0_2;
   int temp;
-  D_800B285C = *((s32 *) (((s8 *) (&D_80094010)) + ((*((s16 *) (((char *) D_80096A0C) + 0x34C0))) * 4)));
+  D_800B285C = *((s32 *) (((s8 *) (&D_80094010)) + ((*((s16 *) (((char *) gameState) + 0x34C0))) * 4)));
   D_80094024 = 0;
   D_80094028 = 0;
   D_8009402C = 2;
@@ -99,12 +99,12 @@ void func_8003A25C(void)
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0x216)) = var_s2;
       if (D_80093268 != 0)
       {
-        var_v0_2 = D_80096A0C;
+        var_v0_2 = gameState;
       }
       else
       {
         s32 slot = var_s2 * 0x10;
-        void *base = D_80096A0C;
+        void *base = gameState;
         var_v0_2 = base + slot;
       }
       temp_s3 = *((u8 *) (((char *) var_v0_2) + 0x298C));
@@ -118,7 +118,7 @@ void func_8003A25C(void)
       if (var_s2 < D_80093270)
       {
         *((s16 *) (((char *) ((s8 *) var_s1)) + 0x120)) = 0;
-        *((s16 *) (((char *) ((s8 *) var_s1)) + 0x134)) = (s16) ((struct __rows_D_80096A0C_10 *) D_80096A0C)->e[var_s2].ma;
+        *((s16 *) (((char *) ((s8 *) var_s1)) + 0x134)) = (s16) ((struct __rows_D_80096A0C_10 *) gameState)->e[var_s2].ma;
       }
       else
         if (D_80093268 == 0)
@@ -184,7 +184,7 @@ void func_8003A25C(void)
       }
       else
       {
-        var_s0 = ((struct __rows_D_80096A0C_10 *) D_80096A0C)->e[var_s2].mb;
+        var_s0 = ((struct __rows_D_80096A0C_10 *) gameState)->e[var_s2].mb;
       }
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0x136)) = (s16) var_s0;
       if (D_80093274 < 2)

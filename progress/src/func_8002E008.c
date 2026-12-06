@@ -107,8 +107,8 @@ extern char D_800AC7BC[];
 extern char D_800ACF40[];
 extern u8 D_800AD1B0;
 extern u8 D_800AD1D2;
-extern void *D_800AD1E4;
-extern void *D_800AD200;
+extern void *gfxCursor;
+extern void *renderState;
 extern u8 D_800AD20E;
 extern u8 D_800AD20F;
 extern char D_801454E0[];
@@ -142,7 +142,7 @@ void func_8002E008(void) {
     var_s1 = 0x10;
     one = 1;
     five = 5;
-    d1e4=({base=(void *volatile *)((char *)&D_800AD200); &D_800AD1E4;});
+    d1e4=({base=(void *volatile *)((char *)&renderState); &gfxCursor;});
 for (;;)
 {
     osRecvMesg(D_800AA5B0, D_800AC7BC, 1);
@@ -241,9 +241,9 @@ for (;;)
     { M2C_FIELD(temp_s0_5, s32 *, 4) = osVirtualToPhysical(D_8009426C);
     func_8002B030(d1e4);
     {
-        { void *out = D_800AD200; void *in; for (in = (*base); 0;) {}
+        { void *out = renderState; void *in; for (in = (*base); 0;) {}
           *(s32 **)((s8 *)out + 0x11308) = (void *) ((s8 *)in + 8); }
-        { void *out = D_800AD200; void *in; for (in = (*base); 0;) {}
+        { void *out = renderState; void *in; for (in = (*base); 0;) {}
           *(s32 **)((s8 *)out + 0x1130C) = (void *) ((s8 *)in + 0x1908); }
     }
     temp = (u8) var_s1;

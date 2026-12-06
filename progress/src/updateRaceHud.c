@@ -1,4 +1,4 @@
-s32 func_800570B8(s32);
+s32 isMenuAnimRunning(s32);
 void func_800578C4(void *, s16, s16);
 void *func_800588E4(s32);
 s32 func_800EA908(s16);
@@ -7,8 +7,8 @@ s32 func_80057108(u8);
 s32 func_80057B60(s32, void *, s32);
 s32 func_800591A0(s32, void *);
 s32 func_800EFB58(s32 **, s32, s32);
-extern void *D_80096A0C;
-extern void *D_800AD1E4;
+extern void *gameState;
+extern void *gfxCursor;
 extern s32 D_800CE0E0;
 extern s16 D_80107EA8;
 extern s32 D_80108158;
@@ -43,7 +43,7 @@ void *__repair_phase_temp_v1_2;
     dl.c8a = *(Copy8 *)&D_800CE0E0;
     var_s0 = 1;
     if (*(s16 *)((u8 *)&D_80108158) < 0xA0) {
-        var_s0 = (func_800570B8((s32) *((u8 *)D_80108220 + 0x28C)) & 0xFF) != 0;
+        var_s0 = (isMenuAnimRunning((s32) *((u8 *)D_80108220 + 0x28C)) & 0xFF) != 0;
     }
     func_800591A0(*progress, (u8 *)D_80108220 + 0x6A);
     if (*progress == 0x7FFFFFFF) {
@@ -57,24 +57,24 @@ void *__repair_phase_temp_v1_2;
             }
         }
     } else {
-        if (*((u8 *)D_80096A0C + 0x71) == 0) {
-            temp_v1 = *((u8 *)D_80096A0C + 0x70);
+        if (*((u8 *)gameState + 0x71) == 0) {
+            temp_v1 = *((u8 *)gameState + 0x70);
             switch (temp_v1) {
             case 0xB:
-                if (*((u8 *)D_80096A0C + 0x6F) == 1) {
-                    temp_v0 = (*((u8 *)D_80096A0C + 0x72) << 6) + (u8 *)D_80096A0C + 0x2A24;
+                if (*((u8 *)gameState + 0x6F) == 1) {
+                    temp_v0 = (*((u8 *)gameState + 0x72) << 6) + (u8 *)gameState + 0x2A24;
                 } else {
-                    temp_v0 = (*((u8 *)D_80096A0C + 0x72) << 6) + (u8 *)D_80096A0C + 0x2A34;
+                    temp_v0 = (*((u8 *)gameState + 0x72) << 6) + (u8 *)gameState + 0x2A34;
                 }
                 break;
             case 2:
                 temp_v0 = func_800EA908(0x41);
                 break;
             default:
-                if (*((u8 *)D_80096A0C + 0x6F) == 1) {
-                    temp_v0 = (*((u8 *)D_80096A0C + 0x72) << 6) + (u8 *)D_80096A0C + 0x2A04;
+                if (*((u8 *)gameState + 0x6F) == 1) {
+                    temp_v0 = (*((u8 *)gameState + 0x72) << 6) + (u8 *)gameState + 0x2A04;
                 } else {
-                    temp_v0 = (*((u8 *)D_80096A0C + 0x72) << 6) + (u8 *)D_80096A0C + 0x2A14;
+                    temp_v0 = (*((u8 *)gameState + 0x72) << 6) + (u8 *)gameState + 0x2A14;
                 }
                 break;
             }
@@ -84,13 +84,13 @@ void *__repair_phase_temp_v1_2;
         if (!(var_s0 & 0xFF)) {
             func_80057B60(temp_v0, (u8 *)D_80108220 + 0x290, 0);
         }
-        if (((*((u8 *)D_80096A0C + 0x296D) == 0) || ((*progress < progressLimit) != 0) || (func_800F557C_code_800F4F08() != 0)) && ((var_s0 & 0xFF) == 0)) {
+        if (((*((u8 *)gameState + 0x296D) == 0) || ((*progress < progressLimit) != 0) || (func_800F557C_code_800F4F08() != 0)) && ((var_s0 & 0xFF) == 0)) {
             func_80057B60((u8 *)D_80108220 + 0x6A, (u8 *)D_80108220 + 0x2B0, 0);
         }
     }
     func_800578C4((u8 *)D_80108220 + 0x2F0, (s16) (-temp_s3), 0);
     func_800578C4((u8 *)D_80108220 + 0x2D0, 0, (s16) temp_s3);
-    if ((*(s32 *)((u8 *)D_80096A0C + 0x296C) & 0xFFFF0000) && (*((u8 *)D_80096A0C + 0x296D) != 0)) {
+    if ((*(s32 *)((u8 *)gameState + 0x296C) & 0xFFFF0000) && (*((u8 *)gameState + 0x296D) != 0)) {
         if ((*progress >= progressLimit) & (progressLimit <= 0x7FFFFFFE)) {
             if (func_800F557C_code_800F4F08() != 0) {
                 *((s8 *)D_80108220 + 0x2EF) = 0;
@@ -119,7 +119,7 @@ void *__repair_phase_temp_v1_2;
     dl.arr[1] = 0x1999;
     dl.arr[2] = 0x1999;
     dl.p = &D_E008AD0;
-    dlist = &D_800AD1E4;
+    dlist = &gfxCursor;
     temp_v1_2 = *dlist; *dlist = (u8 *)temp_v1_2 + 8; ((s32 *)temp_v1_2)[0] = 0xE7000000; ((s32 *)temp_v1_2)[1] = 0;
     temp_v1_2 = *dlist; *dlist = (u8 *)temp_v1_2 + 8; ((s32 *)temp_v1_2)[0] = 0xBA001402; ((s32 *)temp_v1_2)[1] = 0;
     temp_v1_2 = *dlist; *dlist = (u8 *)temp_v1_2 + 8; ((s32 *)temp_v1_2)[0] = 0xBA001001; ((s32 *)temp_v1_2)[1] = 0;

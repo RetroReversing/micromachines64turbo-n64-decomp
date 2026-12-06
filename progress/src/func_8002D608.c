@@ -91,7 +91,7 @@ extern s32 D_800932A4;
 extern s32 D_800932A8;
 extern s32 D_800932AC;
 extern s32 D_800932B0;
-extern void *D_80096A0C;
+extern void *gameState;
 extern s32 D_800AD190;
 extern s32 D_800AD194;
 extern s32 D_800AD198;
@@ -195,7 +195,7 @@ void func_8002D608(void) {
     D_800932A8 = 0;
     D_800932AC = -1;
     func_80068150();
-    func_80037FC4(M2C_FIELD(D_80096A0C, u8 *, 0x70) != 9);
+    func_80037FC4(M2C_FIELD(gameState, u8 *, 0x70) != 9);
     D_80132840 = 0;
     D_801328C0 = 0;
     D_800AD19C = 0;
