@@ -28,23 +28,23 @@ extern s16 D_800B8544;
 extern s16 racerAbsLineSlopeB;
 
 int abs(int);
-s32 func_8004F6D4(void) {
-    M2C_UNK *__base_D_800B84E8;
-    s16 var_v0_2;
-    s32 var_v0;
+/* Chooses the racer's steering target for the current track state and returns the state code (low byte). */ s32 chooseRacerTargetPoint(void) {
+    M2C_UNK *racerPos;
+    s16 absSlope;
+    s32 targetState;
 
-    do { do { do { do { __base_D_800B84E8 = &racerX; } while (0); } while (0); } while (0); } while (0);
-    if ((M2C_FIELD(__base_D_800B84E8, s32 *, 0) < D_800B8534) && (D_800B8542 < M2C_FIELD(__base_D_800B84E8, s32 *, 0)) && (M2C_FIELD(__base_D_800B84E8, s32 *, 4) < D_800B8538) && (D_800B8544 < M2C_FIELD(__base_D_800B84E8, s32 *, 4))) {
-        var_v0 = computeRacerTargetPoint(__base_D_800B84E8);
+    do { do { do { do { racerPos = &racerX; } while (0); } while (0); } while (0); } while (0);
+    if ((M2C_FIELD(racerPos, s32 *, 0) < D_800B8534) && (D_800B8542 < M2C_FIELD(racerPos, s32 *, 0)) && (M2C_FIELD(racerPos, s32 *, 4) < D_800B8538) && (D_800B8544 < M2C_FIELD(racerPos, s32 *, 4))) {
+        targetState = computeRacerTargetPoint(racerPos);
     } else if (D_800B853E == D_800B8530) {
-        var_v0 = func_8004F8C0();
+        targetState = func_8004F8C0();
     } else if (D_800B8542 != D_800B8534) {
-        var_v0_2 = abs(racerLineSlopeB);
-        racerAbsLineSlopeB = var_v0_2;
-        updateRacerTargetFromBoundary(__base_D_800B84E8);
-        var_v0 = func_8004F7D4();
+        absSlope = abs(racerLineSlopeB);
+        racerAbsLineSlopeB = absSlope;
+        updateRacerTargetFromBoundary(racerPos);
+        targetState = func_8004F7D4();
     } else {
-        var_v0 = func_8004F930(__base_D_800B84E8);
+        targetState = func_8004F930(racerPos);
     }
-    return var_v0 & 0xFF;
+    return targetState & 0xFF;
 }

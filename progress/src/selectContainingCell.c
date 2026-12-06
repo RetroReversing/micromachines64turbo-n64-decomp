@@ -1,4 +1,4 @@
-s32 func_8004F6D4(void);
+s32 chooseRacerTargetPoint(void);
 void updateBestCellTarget(void);
 s32 loadRacerBoundaryRecord(void *);
 extern void *selectedCellEntry;
@@ -34,7 +34,7 @@ extern s16 D_800B8540;
                 selectedCellEntry = cellEntry;
                 if (cellEntry != (void *) D_800B84B0) {
                     loadRacerBoundaryRecord(cellEntry);
-                    if ((func_8004F6D4() & 0xFF) && (D_800B84E4 != 0)) {
+                    if ((chooseRacerTargetPoint() & 0xFF) && (D_800B84E4 != 0)) {
                         updateBestCellTarget();
                     }
                 }
