@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 s32 findNearestObjectHit(void *, void *);              /* extern */
 s32 func_8003E854(void *);                      /* extern */
 s32 placeRacersOnGrid();                            /* extern */
-s32 func_800546D0(void *);                          /* extern */
+s32 pollRaceStartGate(void *);                          /* extern */
 s32 func_80068BF8(void *);                      /* extern */
 s32 func_800D07F8(s32, s32 *, s16);     /* extern */
 s32 func_800E4640(s32 *, s32, s32, s32);    /* extern */
 extern s32 raceMode;
 extern s32 currentRacerIndex;
 extern s32 racerSlotCount;
-extern u8 D_800B8656;
+extern u8 gridPlacementPending;
 extern s8 D_80100669;
 extern s32 D_80125280;
 extern s32 D_801252F4;
@@ -54,20 +54,20 @@ extern s32 func_80054B20;
             if ((*(s16 *)((s8 *)racer + 0x216)) == currentRacerIndex) {
                 (*(u16 *)((s8 *)racer + 0xCE)) = (u16) ((*(u16 *)((s8 *)racer + 0xCE)) + 1);
             }
-            if (func_800546D0(racer) & 0xFF) {
+            if (pollRaceStartGate(racer) & 0xFF) {
                 (*(s16 *)((s8 *)racer + 0x132)) = 0;
                 goto block_15;
             }
             if (raceMode == 1) {
                 (*(u16 *)((s8 *)racer + 0x16E)) = 2U;
-                D_800B8656 = 1;
+                gridPlacementPending = 1;
             } else {
                 (*(s16 *)((s8 *)racer + 0x132)) = 0;
 block_15:
-                if (D_800B8656 != 0) {
+                if (gridPlacementPending != 0) {
                     placeRacersOnGrid();
                     D_80100669 = 1;
-                    D_800B8656 = 0;
+                    gridPlacementPending = 0;
                 } else {
                     func_8003E854(racer);
                     if ((*(s16 *)((s8 *)racer + 0x216)) == currentRacerIndex) {

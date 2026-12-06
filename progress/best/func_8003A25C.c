@@ -41,7 +41,7 @@ extern s32 gridRotation;
 extern s32 D_800B2CD8;
 extern s32 rankedRacerCount;
 extern s32 firstGridHit;
-extern s8 D_800B8656;
+extern s8 gridPlacementPending;
 extern s32 raceObjects;
 struct __rows_D_80096A0C_10
 {
@@ -285,7 +285,7 @@ void func_8003A25C(void)
     while (var_s2 < raceObjectCount);
   }
   func_80071B70();
-  D_800B8656 = 0;
+  gridPlacementPending = 0;
   racePhysicsActive = 1;
   D_8009418D = 0;
   if (raceMode == 1)
