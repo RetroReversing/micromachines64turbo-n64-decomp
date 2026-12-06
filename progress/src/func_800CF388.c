@@ -3,11 +3,11 @@ s32 func_80038B58(void *);
 s32 vec3Length(s32, s32, s32, s32);
 s32 maybeSwapRacerBuffer(void *, s32);
 s32 placeObjectNearTrackPoint(void *, s32 *, int, s16);
-s32 func_8004817C(void *);
+s32 updateRacerStateMachine(void *);
 s32 scaleThreeVec3ByAxis(void *, s32 *);
 s32 startRacerDustEffect(void *);
 s32 initRacerRaceState(void *);
-s32 func_80066C60(s16);
+s32 updateLapDigit(s16);
 s32 func_8006EFB0(void *);
 s32 freeObjectNode(void *);
 void *func_800CEB10(s32);
@@ -144,7 +144,7 @@ void func_800CF388(void *arg0) {
                 temp_s0_4 = (((((i * 4) + i) * 8) - i) * 0x10) + (u8 *)&raceObjects;
                 if ((*(u8 *)((s8 *)temp_s0_4 + 0x12F)) == 0) {
                     placeObjectNearTrackPoint(temp_s0_4, sp10, *(s16 *)(((((s32) (i + gridRotation) % var_s3) & 7) * 2) + (u8 *)&gridOffsetX), *((s16 *)((s8 *)&gridOffsetZ + ((((s32) (i + gridRotation) % var_s3) & 7) * 2))));
-                    func_8004817C(temp_s0_4);
+                    updateRacerStateMachine(temp_s0_4);
                     maybeSwapRacerBuffer(temp_s0_4, (*(s32 *)((s8 *)temp_s0_4 + 0x1CC)));
                     func_80038B58(temp_s0_4);
                     (*(s32 *)((s8 *)temp_s0_4 + 0x1F4)) = (s32) D_80094190;
@@ -178,7 +178,7 @@ void func_800CF388(void *arg0) {
                 i += 1;
             } while (i < raceObjectCount);
         }
-        func_80066C60((s16) var_s6);
+        updateLapDigit((s16) var_s6);
         if (vec3Length((*(s32 *)((s8 *)&D_80125298 + 0)) - racerPosX, (*(s32 *)((s8 *)&D_80125298 + 4)) - racerPosZ, (*(s32 *)((s8 *)&D_80125298 + 8)) - D_80208284, (*(s32 *)((s8 *)&D_80125298 + 0))) <= 0x1869F) {
             cameraLeashEnabled = 1;
             func_800E4950(1, 0x1E);

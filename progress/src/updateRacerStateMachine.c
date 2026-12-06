@@ -37,7 +37,7 @@ extern s32 raceHudPage;
 extern s16 D_800936DA;
 extern u8 racePhysicsActive;
 
-void func_8004817C(void *arg0) {
+void updateRacerStateMachine(void *arg0) {
     s32 var_a2;
     s32 temp_s2;
     s32 temp_s2_2;

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 
 s32 maybeSwapRacerBuffer();
 s32 placeObjectNearTrackPoint();
-s32 func_8004817C();
+s32 updateRacerStateMachine();
 s32 findLeaderAndLastPlace();
 extern s32 raceObjectCount;
 extern char gridOffsetX[];
@@ -61,7 +61,7 @@ void placeRacersOnGrid(void) {
             racer = ((((slot * 4 + slot) * 8) - slot) * 0x10) + raceObjects;
             if ((*(u8 *)((s8 *)racer + 0x12E)) == 0) {
                 placeObjectNearTrackPoint(racer, (order.leaderIdx * 0x270) + (raceObjects + 0x148), *(s16 *)(((((s32)(gridPos + gridRotation) % activeCount) & 7) * 2) + gridOffsetX), *(s16 *)(gridOffsetZ + ((((s32)(gridPos + gridRotation) % activeCount) & 7) * 2)));
-                func_8004817C(racer);
+                updateRacerStateMachine(racer);
                 if (initialState == -1) {
                     initialState = (*(s32 *)((s8 *)racer + 0x1CC));
                 }

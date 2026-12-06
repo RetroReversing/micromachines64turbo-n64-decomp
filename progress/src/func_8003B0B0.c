@@ -24,7 +24,7 @@ s32 findNearestObjectHit(void *, void *);                  /* extern */
 s32 func_8003F7B8(void *, s32);                     /* extern */
 M2C_UNK func_80040AA8(s32, void *);                 /* extern */
 M2C_UNK updateRacerSurface(void *);                      /* extern */
-M2C_UNK func_8004817C(void *);                      /* extern */
+M2C_UNK updateRacerStateMachine(void *);                      /* extern */
 M2C_UNK func_80049474(void *);                      /* extern */
 M2C_UNK updateVehicleCollisionState(void *);                      /* extern */
 M2C_UNK respawnCarOnTrack(void *, M2C_UNK);             /* extern */
@@ -153,7 +153,7 @@ block_34:
             }
         }
         M2C_FIELD(arg0, u8 *, 0x99) = 1U;
-        func_8004817C(arg0);
+        updateRacerStateMachine(arg0);
         updateCarRespawnState(arg0, temp_s1);
         M2C_FIELD(arg0, s32 *, 0x154) = (s32) M2C_FIELD(temp_s2, s16 *, 4);
         M2C_FIELD(arg0, s32 *, 0x158) = (s32) M2C_FIELD(temp_s2, s16 *, 6);
@@ -226,7 +226,7 @@ block_77:
         }
         M2C_FIELD(arg0, s32 *, 8) = (s32) ((s16) M2C_FIELD(arg0, u16 *, 0x40) + M2C_FIELD(arg0, s32 *, 8));
         M2C_FIELD(arg0, u8 *, 0x99) = 0U;
-        func_8004817C(arg0);
+        updateRacerStateMachine(arg0);
     }
     M2C_FIELD(arg0, s32 *, 0xDC) = (s32) ((s32) M2C_FIELD(arg0, s32 *, 8) / 256);
     if ((M2C_FIELD(arg0, u16 *, 0x160) == 0) && (racePhysicsActive != 0) && (M2C_FIELD(arg0, u8 *, 0x9D) == 0)) {

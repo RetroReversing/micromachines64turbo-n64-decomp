@@ -12,7 +12,7 @@ extern u8 raceObjects[];
 extern u8 D_802082D6[];
 extern u8 D_802082D7[];
 extern u8 D_802082D8;
-s32 func_80066C60(s32);
+s32 updateLapDigit(s32);
 s32 func_80066D1C();
 s32 resetRacerRespawn(u32);
 s32 showRacerNameBanner(u32);
@@ -34,7 +34,7 @@ void assignNextRacerToPlace(void *playerObj)
     u32 racerIdx;
     u8 *candidateObj = (u8 *) playerObj;
     u8 *flagPtr;
-    func_80066C60(D_8009326C);
+    updateLapDigit(D_8009326C);
     if (gRacerCount == 2)
     {
         if ((*((s16 *) inline_fn((s8 *) startGridPositions, 0))) == (*((s16 *) inline_fn((s8 *) startGridPositions, 2))))

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK playSfxAtPosition(M2C_UNK, s16, M2C_UNK, void *); /* extern */
 M2C_UNK updateRaceObjectMarker(void *, void *);              /* extern */
-M2C_UNK func_8004817C(void *);                      /* extern */
+M2C_UNK updateRacerStateMachine(void *);                      /* extern */
 M2C_UNK updateRacerModeHandler(void *);                      /* extern */
 M2C_UNK func_80060BE8(void *, M2C_UNK, M2C_UNK);    /* extern */
 M2C_UNK spawnRacerJitterEffect(void *);                      /* extern */
@@ -49,7 +49,7 @@ void updateRacerDynamics(void *racer) {
             do { playSfxAtPosition(4, 0, 0x80, sfxPos); } while (0);
         }
         M2C_FIELD(racer, u8 *, 0x99) = (u8) M2C_FIELD(racer, u8 *, 0x178);
-        func_8004817C(racer);
+        updateRacerStateMachine(racer);
         if ((M2C_FIELD(racer, s32 *, 0x1CC) == 6) && (M2C_FIELD(racer, u8 *, 0x99) != 0) && ((altSoundMode == 0) || (M2C_FIELD(racer, s16 *, 0x216) <= 0))) {
             bankId = M2C_FIELD(racer, s16 *, 0x11C);
             sfxPosAlt = racer + 0xD4;

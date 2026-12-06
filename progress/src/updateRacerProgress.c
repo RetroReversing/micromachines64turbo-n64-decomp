@@ -21,7 +21,7 @@ s32 findRacerSegmentIndex(s32); /* matched callee */
 void assignRacerPlaces(void); /* matched callee */
 void func_800405FC(void *); /* matched callee */
 void func_80040628(void *); /* matched callee */
-void func_80066C60(s32); /* matched callee */
+void updateLapDigit(s32); /* matched callee */
 void func_80066D1C(void); /* matched callee */
 void func_8006EE30(void *); /* matched callee */
 void func_800D0740(void); /* matched callee */
@@ -84,7 +84,7 @@ extern M2C_UNK func_800D17AC;
                         lapCountNext = M2C_FIELD(arg0, u16 *, 0x13E) - 1;
                         M2C_FIELD(arg0, u16 *, 0x13E) = lapCountNext;
                         if (M2C_FIELD(arg0, s16 *, 0x216) < racerSlotCount) {
-                            func_80066C60((s32) (s16) lapCountNext);
+                            updateLapDigit((s32) (s16) lapCountNext);
                         }
                     }
                 }
@@ -106,7 +106,7 @@ extern M2C_UNK func_800D17AC;
                                 if (raceMode == 1) {
                                     assignNextRacerToPlace(arg0);
                                 } else if (M2C_FIELD(arg0, u8 *, 0x130) == 0) {
-                                    func_80066C60((s32) (s16) M2C_FIELD(arg0, u16 *, 0x13E));
+                                    updateLapDigit((s32) (s16) M2C_FIELD(arg0, u16 *, 0x13E));
                                     func_800D0740();
                                     countdownBeepReady = 0;
                                     func_80066D1C();
@@ -130,7 +130,7 @@ extern M2C_UNK func_800D17AC;
                                     func_80040628(arg0);
                                 }
                             } else {
-                                func_80066C60((s32) (s16) M2C_FIELD(arg0, u16 *, 0x13E));
+                                updateLapDigit((s32) (s16) M2C_FIELD(arg0, u16 *, 0x13E));
                                 func_800D0740();
                             }
                         } else {

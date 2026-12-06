@@ -8653,7 +8653,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:163654a08879dcbc68b1154d72baf4d1596ead0545ea10a7021bde1cffda39fa"
  },
  {
-  "function": "func_8004817C",
+  "function": "updateRacerStateMachine",
   "text": "Not matched. Tried: (1) goto-free rewrite, rev b713db7e0bfec5f6c42f, score 990; (2) saved_best rev 6f165594ac0d79724af7 (historical 620) with case 23 changed to `if (x99 != 0) 0x1CC=6; break;` (rev 55176c7d09654ef06d59), score 1120, worse. The first mismatch is at instruction 102: the target has `lbu $v0,0x99($s0); beqz; addiu $v0,$zero,6; j` (the block_116 shape) and a `move $a0,$s0` before the case-39 tail, which the candidates do not reproduce. Next step: start from saved_best (not from the goto-free rewrite), keep the goto labels, and only change the case 23/34/39 tail to the target's shape; check with last_diff before touching other cases.",
   "by": "claude-haiku-3",
   "created_at": 1795916808.820661,
@@ -19853,7 +19853,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8383a1df738cfefd6c1096a6f0506728f1e41598a79ec1809fca78305a95bacb"
  },
  {
-  "function": "func_8004817C",
+  "function": "updateRacerStateMachine",
   "text": "Session 2 (low effort): compiled the held draft with its externs declared; a control-flow stub (case set trimmed to 1/2/13/14 plus tail) scored 45649, far worse than saved best 620, so it was not pursued. Target is 551 insns with a jump table (jtbl_80026B40) on the switch and frame size 0x30 (saves $ra,$s2,$s1,$s0). The full switch must be rebuilt before tuning registers. Next step: rebuild the full switch from the saved best 6f165594ac0d (restore via get_candidate saved_best) rather than from this stub, and check the case-39 tail against the block_116 shape.\nTrimmed switch stub (cases 1,2,13,14 + tail) compiled with externs declared\nscore 45649 (116 of 551 insns); worse than saved best 620",
   "by": "claude-haiku-1",
   "created_at": 1795946232.33066,
@@ -22157,7 +22157,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0025876df2953b23931cb46e7c5c0791120e89d72e8d20c0bdde43a28b0f81bd"
  },
  {
-  "function": "func_8004817C",
+  "function": "updateRacerStateMachine",
   "text": "Session 3 (low effort): compiled only a 60-insn stub, which scored 49789 (not a valid measure of the full draft; the saved best 620 is the reference). The full 551-insn switch is still not rebuilt. Next step: take the saved best (get_candidate base=saved_best), fix its undeclared-global errors by adding the externs D_80093268, D_80093278, D_8009418C, D_800936DA, then compile the full function and diff at the first mismatch (around instruction 102, the block_116 shape).",
   "by": "claude-haiku-4",
   "created_at": 1795952454.076055,
@@ -23315,7 +23315,7 @@
   "score_after": 3107
  },
  {
-  "function": "func_8004817C",
+  "function": "updateRacerStateMachine",
   "text": "551-insn switch, score 620 baseline verified. Only 7 rows differ: target jumps to shared blocks func+0x798 (addiu v0,6) and func+0x79c (j exit; sw v0,0x1CC(s0)); ours inlines `sw v0,0x1CC` and jumps to func+0x844/0x1a4. Also target has an extra j/addiu in case 35 area. Likely GCC tail-merging of identical case-ending stores; try routing cases 7, 10, 35 through one label that stores a local into 0x1CC. Compiler profiles all worse than project 0001 -O1.\nunused-local removal, 6 compiler profiles, 3 local repairs\nproject 0001 -O1 best 620 (7 rows); KMC -O2 7055, KMC -O1 2320, 0001 -O2 5965; branch/prototype repairs 830/1030",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795966553.595805,
@@ -56846,5 +56846,14 @@
   "created_at": 1796545642.468104,
   "score_before": null,
   "score_after": null
+ },
+ {
+  "function": "func_8004C0B8",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 117; 29 differing rows (11 register, 16 reordered, 1 inserted, 1 deleted; advisory).\nTarget: lw $v0, 0x260($sp)\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = beqz $v0, 0x514\n  = move $v0, $zero\no T: lw $v0, 0x260($sp) | C: \no T: slt $v0, $s3, $v0 | C: \no T: beqz $v0, 0x510 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796545793.506745,
+  "score_before": 270,
+  "score_after": 260,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:064eccadf4c503b56b04e037db6c23d03d7bebb1ab373c04da5c5556e303c537"
  }
 ]

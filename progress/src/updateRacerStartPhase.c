@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 findNearestObjectHit(void *, void *);              /* extern */
-s32 func_8003E854(void *);                      /* extern */
+s32 updateRacerTrackState(void *);                      /* extern */
 s32 placeRacersOnGrid();                            /* extern */
 s32 pollRaceStartGate(void *);                          /* extern */
 s32 recycleListNode(void *);                      /* extern */
@@ -69,7 +69,7 @@ block_15:
                     cameraLeashEnabled = 1;
                     gridPlacementPending = 0;
                 } else {
-                    func_8003E854(racer);
+                    updateRacerTrackState(racer);
                     if ((*(s16 *)((s8 *)racer + 0x216)) == currentRacerIndex) {
                         (*(s16 *)((s8 *)&D_801252F4 + 0)) = 0x3E8;
                         (*(s8 *)((s8 *)&D_801252F4 + (-0xC))) = 1;
