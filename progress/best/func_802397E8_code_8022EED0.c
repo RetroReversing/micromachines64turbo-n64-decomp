@@ -226,11 +226,13 @@ block_24:
         if (temp_s0 & 0x9000) {
             playSfx(6);
             switch (D_800BBE38) {
-            case 2:
-                goto transition_10;
             case 0:
                 if (!func_80034B90(D_8025A7B4)) goto block_91;
                 goto block_92;
+            case 2:
+                goto transition_10;
+            default:
+                goto block_129;
             case 1:
                 M2C_FIELD(&D_800BBF04, u8 *, 0) = M2C_FIELD(&D_800BBF04, u8 *, 1);
                 M2C_FIELD(&D_800BBF04, u8 *, 1) = 6;

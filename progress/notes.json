@@ -6324,6 +6324,15 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:223d2b88f65bcb3a93089f5a8e4dc601b13dccd1239ab8fe18b92c3c71b41e5d"
  },
  {
+  "function": "updateRaceObjectSounds",
+  "text": "Best score 475 (pointer-arithmetic table access) / 480 (2-D array access, only 9 diff rows). Target 93 insns. Verified: `func_800442FC` takes ONE s32 arg (matched source `void func_800442FC(s32 arg0)` toggles D_800B2DB2[arg0*12]); changing the call from 3 args to 1 removed an extra `move $a0,$s0`/`sll $a1,$a2,1` and shifted score 640\u2192480. Jump table jtbl_800267E8 entries are 0x80040B7C (negate cases 0,5,7,21), 0x80040B84 (divide cases 12,16,17,19,24), 0x80040C0C (all others) \u2014 the data diff is a consequence of label offsets, not a separate data problem. Compiler/flag probes: sn-n64-272-0001-as0004 and current profile both score 480 with -O1; 0004/0006/281 much worse. Failed: `mod` local for %3 (score 1125, broad register churn), `volatile s16` row load (735, emits lhu+sign-extend), row local before divide (neutral), flat s16 cast (620).\narray form (480: correct s3=magic/s4=base but hoisted s4 before s3); pointer form (475: hoist order right but s3/s4 registers swapped); mod local and volatile row (worse)\nscore 640 -> 480 with single-arg call; no source spelling tried so far produced target's s3-before-s4 hoist order together with correct register assignment",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795908956.451023,
+  "score_before": 640,
+  "score_after": 475,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
+ },
+ {
   "function": "func_80047F7C",
   "text": "Best 235 at revision e8029c935bba73bd61bb (restored as current). Deleting redundant `if (cols>0)`/`if (rows>0)` guards around the for loops removed duplicate blez/blezl and a spill (635->235). Remaining diff is register allocation: target info=t2,count=t3,src=t4,i=t0,j=a3,h=t1 plus `move $a2,$t3` loop-end copy; candidate info=t1,count=t2,src=t3,i=a3,j=a2,h=t0, no copy. Failed: global-bound k loop 310 (copy created but hoisted load moved after src setup, a2/a3 swapped); early count + global loop with if guard 325; declaration/signedness/k-type variants and local repairs no gain.",
   "by": "opencode-hy4-flash-free-3",
@@ -10782,6 +10791,15 @@
   "score_after": 8342
  },
  {
+  "function": "updateRaceObjectSounds",
+  "text": "Best score 475 (93 insns, mostly register allocation). Target keeps 0x5555 magic in $s3 and the D_800B2868 base in $s4; candidate has them swapped. Tried swapping operands in `(var_a3 + var_a2) % 3` to `(var_a2 + var_a3) % 3`: still 475, the only change is the addu operand order (target `addu $a0,$a3,$a2`). Next step: declare the D_800B2868 row pointer as a separate local computed before the loop so it claims $s4, or try `var_a3` as an s32 declared after `var_a2`.",
+  "by": "claude-haiku-1",
+  "created_at": 1795919186.967563,
+  "score_before": 475,
+  "score_after": 475,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
+ },
+ {
   "function": "initMapProjection",
   "text": "[Released without compiling it once; notes not checked by a compile.] Re-checked the handoff's source under sn-n64-272-0001-as0004 -G0 -mips3 -O1: score 110 (98.9%), 22 FP regalloc diffs only. Each chain (mtc1/cvt/mul.d/div.d/cvt.s.d, then sin/cos calls) puts its value in $f0/$f28 where the target uses $f20; the second chain's result is stored from $f20 in the target and $f28 here. Not retried further. Next step: pass the first call's result through a temporary declared after the second chain's temporaries, or force the stored f32 into a separate local to move it off $f28.",
   "by": "claude-haiku-5",
@@ -11624,6 +11642,15 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3bd29ccc1b484aab8b8722a3eaaf5f14582e2836cfca95b828b127cd60bc0ae9"
  },
  {
+  "function": "updateRaceObjectSounds",
+  "text": "Best 475 (94.8%) at rev a8184baa466f2ab41408. Remaining 15 register rows: target keeps magic 0x55555556 in $s3 and D_800B2868 in $s4 (ours swapped). Tried: (a) rowtab declared before the if and used in loop: 625 (base loaded before blez). (b) rowtab assigned inside the if before do: 635 (worse; jtbl ordering changes). Unused rowtab: 475. Next step: keep the 475 candidate; try moving `var_a3 / 341` or the `0x3FF - var_a3` into separate statements to change which of magic/base is loaded first, rather than introducing a row pointer.",
+  "by": "claude-haiku-7",
+  "created_at": 1795920349.78443,
+  "score_before": 475,
+  "score_after": 475,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
+ },
+ {
   "function": "func_800E7858",
   "text": "Not matched. Best 65 (98.1%, 13 register rows). Confirmed this session: `(s32)arg1 * 2` gives the target's sll/sra index, control flow matches. Tried `((u8 *)arg0)[...]` indexing (same 65, same rows). Remaining: target emits `addu $v0,$a0,$v0` (base first), we emit `addu $v0,$v0,$a0`, and the lbu lands in $v0 in the target but $v1 in ours, so the temp lifetime is off by one register. Next step: try_local_repairs with families declaration_order and temporaries on rev 5a3dc9d81d6c5ca46040, or stage `t = arg0 + idx` as a separate local before the lbu.",
   "by": "claude-haiku-4",
@@ -12267,6 +12294,15 @@
   "score_before": 1520,
   "score_after": 1520,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1c54ee1ef03bd127985fe7f8ab519c4213f491d147beeae13bbc29e37b854700"
+ },
+ {
+  "function": "updateRaceObjectSounds",
+  "text": "re-compiled saved 475 candidate; no change\n475 (94.8%), same as before; 15 register rows",
+  "by": "claude-haiku-4",
+  "created_at": 1795921265.576127,
+  "score_before": 475,
+  "score_after": 475,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
  },
  {
   "function": "initMapProjection",
@@ -13810,6 +13846,15 @@
   "score_before": 215,
   "score_after": 215,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8a6e115a4fba3e031715f3a3da3c1930b7afa2e65a6003b11c902c1ffe81c10"
+ },
+ {
+  "function": "updateRaceObjectSounds",
+  "text": "Improved inherited 475 to 275 (97.0%). Winning change: introduce `s32 temp_row;` and read the row index inside the matching switch case immediately BEFORE `var_a3 = var_a3 / 341;` (`temp_row = *((const s16 *)((s8*)temp_a0 + 0x11E));`), then index `D_800B2868 + temp_row` in the inner loop. This moves the target's `lh $a0,0x11e($a0)` to the right place and removes the earlier `lhu`+sign-extension pair. Remaining 17 rows: target keeps magic 0x55555556 in $s3 and D_800B2868 in $s4; ours has them swapped ($s4 magic, $s3 rowtab). Target also computes the row base once before the inner loop (`sll $a0,$a0,3; addu $t0,$a0,$s4`) whereas ours recomputes `addu $v0,$t0,$v0` inside the loop, and the modulo temporaries rotate through different registers. Failed: explicit `s16 *row = D_800B2868[temp_row];` local (933 \u2014 frame became 0x38 and lost $s5), s16 temp_row (475), unsigned division (1285), row read after division (475), temp_a3 named division temp (no change), local-repair families default_into_then/narrow_widening/signedness (no improvement). Reverted to saved_best 275 (rev fe0ce478197319b22f44).",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795927685.959281,
+  "score_before": 475,
+  "score_after": 275,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
  },
  {
   "function": "formatIntDigits",
@@ -23666,6 +23711,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9505a3f45d020d8cb019f14c8e98d13228d3cc12e2c3f39e304ad222380d114f"
  },
  {
+  "function": "updateRaceObjectSounds",
+  "text": "Best verified 155 (98.3%): 93/93 instructions, only 11 diff rows. All remaining diffs stem from two linked facts: (1) target keeps the loop count `var_s1` in $s1 and the `sp10` frame base in $s2; candidate has them swapped ($s2 count, $s1 sp-base); (2) target hoists `lui/addiu $s4,D_800B2868` AFTER the sp-base and the 0x55555556 magic constant ($s3), candidate hoists it BEFORE both. Rows: addiu/lui/lw/blez count, addiu sp-base, addu $a1 index, slt final compare, plus the two reordered $s4 rows.\n\nTried from baseline 558a50d17fe1824502ff (all judged):\n- remove unused `s32 temp_a3;` -> 155, byte-identical output.\n- declare `var_s1` before `sp10` -> 155, byte-identical output.\n- `*((s16*)sp10 + var_a2)` destination spelling -> 155, byte-identical output.\n- `D_800B2868[temp_row]` instead of `inline_fn(temp_row)` -> 270 (worse, 16 rows).\n- named `s32 idx = (var_a3 + var_a2) % 3;` -> 910 (worse, 28 rows).\n- explicit `s16 *dst`/`s16 *row` locals staged in the case -> 1508: changed the frame from 0x40 to 0x38, dropped s5/s4 saves and shifted jtbl_800267E8 by 0x14, so do NOT add new pointer locals here.\n\nThe jump table jtbl_800267E8 is in the same link unit: any change in code size shifts its addresses and dominates the score, so keep exactly 93 instructions/0x40 frame. Saved best restored: revision 5fdbcf78c56e7070a84e (same source as verified 558a50d17fe1824502ff).\nSix explicit source patches and a full explicit-pointer rewrite from baseline 558a50d17fe1824502ff; none improved on 155 (see notes).\nBest stays 155; explicit dst/row pointers regressed to 1508 by shrinking the stack frame and shifting jtbl_800267E8.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795964248.42355,
+  "score_before": 270,
+  "score_after": 155,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
+ },
+ {
   "function": "updateStandingsMenu",
   "text": "Moving on: 4 compiles without improvement, budget exhausted. Tried (a) linearised prologue (s0 = func_800684A0(); x = s0 ^ D_80247A24; D_80247A24 = s0 & 0xFFFF; s0 = x & D_80247A24; s2 = func_80068454(); s1 = func_80237CB0()) -> 3881, worse. (b) saved-best source with single __base_D_800BBC4D pointer -> 3711, no change. Best kept: revision 2bd70ef9a64d0a0922a4 (score 3711, 76.3%). Remaining structural mismatch: candidate saves s0-s3 (extra s3 at 0x2c); target saves only s0-s2 plus ra at 0x34. Target keeps &D_800BBC4D in s0 across func_800570B8 and reloads lbu 0($s0); candidate re-materialises lui/lbu three times. Next step: reduce the live set in the D_800BBC4C==0/2 branches so the pointer is the only extra value, then re-check the 0x100/0x9000 tests against temp_s0.",
   "by": "claude-haiku-4",
@@ -24963,6 +25017,14 @@
   "created_at": 1795842034.860011,
   "score_before": 978,
   "score_after": 818
+ },
+ {
+  "function": "updateRaceObjectSounds",
+  "text": "Profile probe: this saved C scores 1090 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (257 functions of this project were built with it), 1490 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795842773.853954,
+  "score_before": 1490,
+  "score_after": 1090
  },
  {
   "function": "updateRacerLabel",
@@ -26904,6 +26966,15 @@
   "score_after": 4000
  },
  {
+  "function": "updateRaceObjectSounds",
+  "text": "Best 155 (98.3%), 93/93 instructions, rev 558a50d17fe1824502ff (same C as 5fdbcf78c56e7070a84e). Remaining 11 diff rows (7 regalloc, 4 reordered), all from two linked facts: target keeps loop count var_s1 in $s1 and the sp10 frame base in $s2; ours has them swapped ($s2 count, $s1 base). Target order at loop entry: jtbl base (16/17), addiu $s2,$sp,0x10 (20), magic 0x55555556 into $s3 (21/22), then D_800B2868 base into $s4 (23/24). Ours computes D_800B2868 base at 18/19, before sp10. Tried this session (all judged): moving var_s1 declaration first = tied 155; `register s32 var_s1` = tied 155; `char *temp_a0` and `s32 temp_a0` = tied 155; `s16 sp10[8]` = 455 but improved one target region (2 rows changed, worth revisiting); removing var_s0=0 = 795 (jtbl data conflict); replacing inline_fn with a direct deref failed to compile (invalid unary *). Profile note: saved C scores 1090 under sn-n64-272-0001 -O1 -G0 -mips3 -mgas -meb -mhard-float vs 1490 under its own settings.\nDeclaration order, register keyword, pointer types for temp_a0, sp10 element type, and inline_fn removal\nNo score gain: 155 tied or worse; s16 sp10[8] reached 455 but fixed a target region",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1795982680.610326,
+  "score_before": 155,
+  "score_after": 155,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
+ },
+ {
   "function": "layoutRaceHudPlayer",
   "text": "Best C at rev ec744eee2f9e4c10c75d. Two verified wins: (1) never cache D_80093274 in a local - target reloads it at L1E58/L1E94/L1EC8/L1F0C; (2) L1E3C must be if/else with a1=-0x30 assigned in BOTH arms (an a1-at-join form compiles branchlessly and scores 4000). Target's early-guard exits jump to .L2028 with `addiu $v0,$s0,0xA0` in the delay slot, but forcing that in C regressed to 2945 (bltz/bgez polarity flipped). Remaining 25 register rows: target's rec/x uses $v0/$v1 opposite to ours, a1 variable should be $a1 not $a2, h should be $a1. Prototype advisory: matched callee func_800F1D48 is s32(s32,s32,s16,s16); our caller declares all s32. Local repairs: signed_division / split_read_modify_write neutral at 2595; goto_run_copy 3400.",
   "by": "opencode-hy4-flash-free-3",
@@ -28216,6 +28287,15 @@
   "created_at": 1795991651.359195,
   "score_before": 200,
   "score_after": 200
+ },
+ {
+  "function": "updateRaceObjectSounds",
+  "text": "Near-match at 120 (4 reordered rows only). Removing the do{...}while(0) wrapper around the switch-case body fixed an earlier register swap (var_s1->$s1, &sp10->$s2). Remaining: loop-invariant hoist order \u2014 GCC hoists the D_800B2868 base from inline_fn(temp_row) right after the jump-table setup; target hoists it last, after &sp10 and the 0x55555556 constant. Operand swaps of ptr+idx are canonicalized (no effect); a temp_idx pseudo broke allocation (885). Try making the row-pointer computation appear later in inner-loop RTL without a persistent pseudo, e.g. inline_fn body `return D_800B2868[arg0];`, keeping greg priorities var_s1 0.145 > &sp10 0.133.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1795991670.3178098,
+  "score_before": 155,
+  "score_after": 120,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
  },
  {
   "function": "updateRaceObjectAnim",
@@ -30801,6 +30881,15 @@
   "score_before": 765,
   "score_after": 145,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
+ },
+ {
+  "function": "updateRaceObjectSounds",
+  "text": "Score 120, 93/93 insns, only 4 reordered rows: our `lui/addiu $s4,%hi/lo(D_800B2868)` are hoisted right after the jump-table base; target hoists them after `addiu $s2,$sp,0x10` and the 0x55555556 magic constant. Tried this session (all worse): direct 2D array indexing (270), swapping division/var_a2 statements (180), moving temp_row load after division (330), s16 sp10[8] (420), explicit dst/src pointer locals (728), macro instead of inline helper (275). try_local_repairs only offered narrow_widening (1016), block_accumulator_lifetime (120), signedness (420). Prior agents: 39 explicit patches (best 120), 10 local repairs.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796008405.936975,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
  },
  {
   "function": "drawRaceStartOverlay",
@@ -35400,6 +35489,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
  },
  {
+  "function": "updateRaceObjectSounds",
+  "text": "Near-match: score 120, 93/93 insns, only 4 reordered rows. Candidate hoists `lui/addiu $s4,%hi/lo(D_800B2868)` to preheader positions 18-19 (right after jump-table base); target hoists them to 23-24, after `addiu $s2,$sp,0x10` and the `0x55555556` magic. Tried this session (all neutral or worse): RHS operand swaps and `inline_fn(...)[idx]` spelling (120, identical assembly); extracted `rem` local (885); extracted `row_ptr` local (120); both locals + call-site global reference via inline_fn array parameter (678/885, frame/regalloc changed). Historical: direct 2D indexing 270, macro inline_fn 275, division/var_a2 statement swaps 180. Saved best restored at revision 44e825be757097a8c0d6.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796031553.809673,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
+ },
+ {
   "function": "func_80064668",
   "text": "314-insn display-list emitter. Rechecked saved best at 3262 under project profile; try_compiler gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g gives 3125 and fixes the prologue (frame 8, saves s0/s1 like target). Remaining ~95 register rows are systematic. Key structural clue: target keeps var_s0=0x22 in $s1 as a real variable (preheader `addu $v1,$s1,$zero; addiu $v0,$v1,0x10; sll $t2,$v0,14; sll $t1,$v1,14`) and builds 0xE4000000 as a separate `lui $a1,0xe400; or` \u2014 our C constant-folds it to `lui $a1,0xe40e`. Need a source form that prevents GCC folding var_s0 (e.g. non-constant init or indirection). Handoff notes from prior agents: flags ruled out; raw m2c draft has *0x270 stride vs struct array (target uses struct stride 624), literal 0x32/0x22 shifts, &global vs global.",
   "by": "opencode-hy4-flash-free-7",
@@ -36358,6 +36456,15 @@
   "score_before": 12422,
   "score_after": 4361,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:a5c100b74afd0f41bea263bb40f794e115de43277165480ce006977d9f3e1322"
+ },
+ {
+  "function": "updateRaceObjectSounds",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 18; 23 differing rows (1 opcode, 15 register, 1 operand, 3 inserted, 3 deleted; advisory).\nTarget: addiu $s2, $sp, 0x10\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $s5, %hi(jtbl_800267E8)\n  = addiu $s5, $s5, %lo(jtbl_800267E8)\n< T: addiu $s2, $sp, 0x10 | C: \n  = lui $s3, 0x5555\n  = ori $s3, $s3, 0x5556\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest verified 70 (99.2%, 93/93 insns), rev 9955f3c132336e30c6a0. KEY WIN: inner-loop RHS written as `*({ s32 t = (var_a3 + var_a2) % 3; inline_fn(temp_row) + t; });` fixes the hoist order. Baseline 120 had lui/addiu $s4,D_800B2868 right after jtbl base; target wants them after &sp10 and 0x55555556 magic. Statement expression makes GCC expand %3 first, so loop.c hoists insns in target order (verified: 238 jtbl, 239 sp, 241 magic, 243 symbol). Ordinary operand swaps / side-effect-free comma / `(s32)inline_fn(...)` all canonicalize back to 120. REMAINING: 14 pure register diffs in inner loop \u2014 target keeps destination `sp10+var_a2*2` in $a1 and sum/mod/source in $a0; candidate has destination in $a0 and sum/mod in $v1/$a1/$v0 (final add operand order also flips to `addu $v0,$t0,$v0`). New pseudo 104 (15 refs, 5 live, priority 9.0) gets $a1. FAILED at rev 9955f3: inline helper `inline_get(row,sum){s32 t=sum%3; return D_800B2868[row][t];}` = 885; function-level temp_mod local, register keyword, char*/s32 temp_a0, ((s16*)sp10)[var_a2], explicit s16 *d local, declaration_order swaps, mapped_register_lifetime/value_lifetime/allocation_initialization_order (no applicable) all = 70 unchanged. NEXT STEP: find a formulation that creates the %3 pseudo before the symbol_ref WITHOUT giving it $a1 \u2014 e.g. compute the modulo in an earlier statement whose result feeds a value that dies before the destination address is formed, or change pseudo priority/lifetime so $a0 goes to the sum and $a1 to the destination. Preserve the statement expression for hoist order.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796037434.211395,
+  "score_before": 275,
+  "score_after": 70,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
  },
  {
   "function": "updateRaceObjectMarker",
@@ -37623,6 +37730,15 @@
   "score_after": 460
  },
  {
+  "function": "updateRaceObjectSounds",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction shape; first differing row 18; 4 differing rows (4 reordered; advisory).\nTarget: \nCandidate: lui $s4, %hi(D_800B2868)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $s5, %hi(jtbl_800267E8)\n  = addiu $s5, $s5, %lo(jtbl_800267E8)\no T:  | C: lui $s4, %hi(D_800B2868)\no T:  | C: addiu $s4, $s4, %lo(D_800B2868)\n  = addiu $s2, $sp, 0x10\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nVerified on this claim (sn-n64-272-0001 -O1): the inner copy loop's 14 register differences come from the RHS source shape. Statement-expression RHS `*({ s32 t=(var_a3+var_a2)%3; inline_fn(temp_row)+t; });` keeps setup order s5,s2,s3,s4 (target order) but puts the LHS dst pointer in $a0 and t in $v1 (wrong; target $a1/$a0). Rewriting RHS as the direct array subscript `inline_fn(temp_row)[(var_a3 + var_a2) % 3];` fixes ALL 14 register rows (loop body then byte-identical) but hoists `lui/addiu $s4,D_800B2868` ahead of `addiu $s2,$sp,0x10`, leaving 4 reordered rows (score 120 vs 70 \u2014 the scorer weights regalloc more than order). Variants that split `t` into its own local before direct subscripting regressed to 885/735/70; `3u` modulo was neutral. Next step: keep the direct-subscript RHS and find a source shape that delays the D_800B2868 base setup until after the s2/s3 setup (e.g. move the row-pointer expression later in source order, or split the inline_fn call into a separate statement after the destination/magic computations).",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796047097.795351,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
+ },
+ {
   "function": "func_80046518",
   "text": "Fresh compile of inherited candidate (rev 1eee1b... resubmitted, new rev a1bf9733dee914ec575c) verified score 7937 (86.3%), 553 insns vs target 580, 130 diff rows. First rows are the whole frame: target sp -0x68 with ra@0x60,s7@0x5c...s0@0x40; ours sp -0x78 with ra@0x70...s0@0x50; target local args at sp+0x18 and sp+0x2c vs ours sp+0x20 and sp+0x40 (a 0x10 frame excess plus shifted locals). Also 11x `bne $v1,$v0` and 5x `lui/lw D_80093278` in target that ours tail-merges into `beq $v1,$s4`; linker note: code refers to .rdata+0x0 where ROM has no address. Prior agents already identified the same frame gap. Releasing to use a smaller claim.\ncompile_and_diff on inherited candidate source\nverified 7937, frame -0x78 vs -0x68, 130 diff rows; prior 7937/7917 under variant profiles",
   "by": "opencode-hy4-flash-free-5",
@@ -38439,6 +38555,15 @@
   "score_before": 2305,
   "score_after": 2305,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:2b55bca140d036e504c785a3e02361710f7cd7146adabe9c4ca1d467319a54c1"
+ },
+ {
+  "function": "updateRaceObjectSounds",
+  "text": "Best 70 (99.2%, 93/93 insns): sole remaining diff is 14 register rows in the inner copy loop. greg dump: pseudo 104 (sum/mod chain, 15 refs, 5 live, priority 9.0) is assigned $a1 because its conflict set includes hard reg 4 ($a0); pseudo 79 (dst = sp10+i*2, 8 refs, 18 live, priority 1.33) gets $a0. Target has dst in $a1 and sum in $a0. Statement-expression RHS is REQUIRED for the correct preheader hoist order (lui/addiu $s4,D_800B2868 must come after $s2 frame base and $s3 magic; plain direct subscript hoists it early = 120 with 4 reordered rows). Do not change code size/frame: jtbl_800267E8 shares the link unit and any shift dominates the score.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796053372.162153,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
  },
  {
   "function": "updateSecondaryMenuState",
@@ -54669,130 +54794,5 @@
   "score_before": 626,
   "score_after": 10,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:aaeb0947747e401a0a707a1d88e8f5345c1dd4d0eaf55164916faf053feae380"
- },
- {
-  "function": "updateRaceObjectSounds",
-  "text": "Best score 475 (pointer-arithmetic table access) / 480 (2-D array access, only 9 diff rows). Target 93 insns. Verified: `func_800442FC` takes ONE s32 arg (matched source `void func_800442FC(s32 arg0)` toggles D_800B2DB2[arg0*12]); changing the call from 3 args to 1 removed an extra `move $a0,$s0`/`sll $a1,$a2,1` and shifted score 640\u2192480. Jump table jtbl_800267E8 entries are 0x80040B7C (negate cases 0,5,7,21), 0x80040B84 (divide cases 12,16,17,19,24), 0x80040C0C (all others) \u2014 the data diff is a consequence of label offsets, not a separate data problem. Compiler/flag probes: sn-n64-272-0001-as0004 and current profile both score 480 with -O1; 0004/0006/281 much worse. Failed: `mod` local for %3 (score 1125, broad register churn), `volatile s16` row load (735, emits lhu+sign-extend), row local before divide (neutral), flat s16 cast (620).\narray form (480: correct s3=magic/s4=base but hoisted s4 before s3); pointer form (475: hoist order right but s3/s4 registers swapped); mod local and volatile row (worse)\nscore 640 -> 480 with single-arg call; no source spelling tried so far produced target's s3-before-s4 hoist order together with correct register assignment",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795908956.451023,
-  "score_before": 640,
-  "score_after": 475,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
- },
- {
-  "function": "updateRaceObjectSounds",
-  "text": "Best score 475 (93 insns, mostly register allocation). Target keeps 0x5555 magic in $s3 and the D_800B2868 base in $s4; candidate has them swapped. Tried swapping operands in `(var_a3 + var_a2) % 3` to `(var_a2 + var_a3) % 3`: still 475, the only change is the addu operand order (target `addu $a0,$a3,$a2`). Next step: declare the D_800B2868 row pointer as a separate local computed before the loop so it claims $s4, or try `var_a3` as an s32 declared after `var_a2`.",
-  "by": "claude-haiku-1",
-  "created_at": 1795919186.967563,
-  "score_before": 475,
-  "score_after": 475,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
- },
- {
-  "function": "updateRaceObjectSounds",
-  "text": "Best 475 (94.8%) at rev a8184baa466f2ab41408. Remaining 15 register rows: target keeps magic 0x55555556 in $s3 and D_800B2868 in $s4 (ours swapped). Tried: (a) rowtab declared before the if and used in loop: 625 (base loaded before blez). (b) rowtab assigned inside the if before do: 635 (worse; jtbl ordering changes). Unused rowtab: 475. Next step: keep the 475 candidate; try moving `var_a3 / 341` or the `0x3FF - var_a3` into separate statements to change which of magic/base is loaded first, rather than introducing a row pointer.",
-  "by": "claude-haiku-7",
-  "created_at": 1795920349.78443,
-  "score_before": 475,
-  "score_after": 475,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
- },
- {
-  "function": "updateRaceObjectSounds",
-  "text": "re-compiled saved 475 candidate; no change\n475 (94.8%), same as before; 15 register rows",
-  "by": "claude-haiku-4",
-  "created_at": 1795921265.576127,
-  "score_before": 475,
-  "score_after": 475,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
- },
- {
-  "function": "updateRaceObjectSounds",
-  "text": "Improved inherited 475 to 275 (97.0%). Winning change: introduce `s32 temp_row;` and read the row index inside the matching switch case immediately BEFORE `var_a3 = var_a3 / 341;` (`temp_row = *((const s16 *)((s8*)temp_a0 + 0x11E));`), then index `D_800B2868 + temp_row` in the inner loop. This moves the target's `lh $a0,0x11e($a0)` to the right place and removes the earlier `lhu`+sign-extension pair. Remaining 17 rows: target keeps magic 0x55555556 in $s3 and D_800B2868 in $s4; ours has them swapped ($s4 magic, $s3 rowtab). Target also computes the row base once before the inner loop (`sll $a0,$a0,3; addu $t0,$a0,$s4`) whereas ours recomputes `addu $v0,$t0,$v0` inside the loop, and the modulo temporaries rotate through different registers. Failed: explicit `s16 *row = D_800B2868[temp_row];` local (933 \u2014 frame became 0x38 and lost $s5), s16 temp_row (475), unsigned division (1285), row read after division (475), temp_a3 named division temp (no change), local-repair families default_into_then/narrow_widening/signedness (no improvement). Reverted to saved_best 275 (rev fe0ce478197319b22f44).",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795927685.959281,
-  "score_before": 475,
-  "score_after": 275,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
- },
- {
-  "function": "updateRaceObjectSounds",
-  "text": "Best verified 155 (98.3%): 93/93 instructions, only 11 diff rows. All remaining diffs stem from two linked facts: (1) target keeps the loop count `var_s1` in $s1 and the `sp10` frame base in $s2; candidate has them swapped ($s2 count, $s1 sp-base); (2) target hoists `lui/addiu $s4,D_800B2868` AFTER the sp-base and the 0x55555556 magic constant ($s3), candidate hoists it BEFORE both. Rows: addiu/lui/lw/blez count, addiu sp-base, addu $a1 index, slt final compare, plus the two reordered $s4 rows.\n\nTried from baseline 558a50d17fe1824502ff (all judged):\n- remove unused `s32 temp_a3;` -> 155, byte-identical output.\n- declare `var_s1` before `sp10` -> 155, byte-identical output.\n- `*((s16*)sp10 + var_a2)` destination spelling -> 155, byte-identical output.\n- `D_800B2868[temp_row]` instead of `inline_fn(temp_row)` -> 270 (worse, 16 rows).\n- named `s32 idx = (var_a3 + var_a2) % 3;` -> 910 (worse, 28 rows).\n- explicit `s16 *dst`/`s16 *row` locals staged in the case -> 1508: changed the frame from 0x40 to 0x38, dropped s5/s4 saves and shifted jtbl_800267E8 by 0x14, so do NOT add new pointer locals here.\n\nThe jump table jtbl_800267E8 is in the same link unit: any change in code size shifts its addresses and dominates the score, so keep exactly 93 instructions/0x40 frame. Saved best restored: revision 5fdbcf78c56e7070a84e (same source as verified 558a50d17fe1824502ff).\nSix explicit source patches and a full explicit-pointer rewrite from baseline 558a50d17fe1824502ff; none improved on 155 (see notes).\nBest stays 155; explicit dst/row pointers regressed to 1508 by shrinking the stack frame and shifting jtbl_800267E8.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795964248.42355,
-  "score_before": 270,
-  "score_after": 155,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
- },
- {
-  "function": "updateRaceObjectSounds",
-  "text": "Profile probe: this saved C scores 1090 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (257 functions of this project were built with it), 1490 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795842773.853954,
-  "score_before": 1490,
-  "score_after": 1090
- },
- {
-  "function": "updateRaceObjectSounds",
-  "text": "Best 155 (98.3%), 93/93 instructions, rev 558a50d17fe1824502ff (same C as 5fdbcf78c56e7070a84e). Remaining 11 diff rows (7 regalloc, 4 reordered), all from two linked facts: target keeps loop count var_s1 in $s1 and the sp10 frame base in $s2; ours has them swapped ($s2 count, $s1 base). Target order at loop entry: jtbl base (16/17), addiu $s2,$sp,0x10 (20), magic 0x55555556 into $s3 (21/22), then D_800B2868 base into $s4 (23/24). Ours computes D_800B2868 base at 18/19, before sp10. Tried this session (all judged): moving var_s1 declaration first = tied 155; `register s32 var_s1` = tied 155; `char *temp_a0` and `s32 temp_a0` = tied 155; `s16 sp10[8]` = 455 but improved one target region (2 rows changed, worth revisiting); removing var_s0=0 = 795 (jtbl data conflict); replacing inline_fn with a direct deref failed to compile (invalid unary *). Profile note: saved C scores 1090 under sn-n64-272-0001 -O1 -G0 -mips3 -mgas -meb -mhard-float vs 1490 under its own settings.\nDeclaration order, register keyword, pointer types for temp_a0, sp10 element type, and inline_fn removal\nNo score gain: 155 tied or worse; s16 sp10[8] reached 455 but fixed a target region",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1795982680.610326,
-  "score_before": 155,
-  "score_after": 155,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
- },
- {
-  "function": "updateRaceObjectSounds",
-  "text": "Near-match at 120 (4 reordered rows only). Removing the do{...}while(0) wrapper around the switch-case body fixed an earlier register swap (var_s1->$s1, &sp10->$s2). Remaining: loop-invariant hoist order \u2014 GCC hoists the D_800B2868 base from inline_fn(temp_row) right after the jump-table setup; target hoists it last, after &sp10 and the 0x55555556 constant. Operand swaps of ptr+idx are canonicalized (no effect); a temp_idx pseudo broke allocation (885). Try making the row-pointer computation appear later in inner-loop RTL without a persistent pseudo, e.g. inline_fn body `return D_800B2868[arg0];`, keeping greg priorities var_s1 0.145 > &sp10 0.133.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1795991670.3178098,
-  "score_before": 155,
-  "score_after": 120,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
- },
- {
-  "function": "updateRaceObjectSounds",
-  "text": "Score 120, 93/93 insns, only 4 reordered rows: our `lui/addiu $s4,%hi/lo(D_800B2868)` are hoisted right after the jump-table base; target hoists them after `addiu $s2,$sp,0x10` and the 0x55555556 magic constant. Tried this session (all worse): direct 2D array indexing (270), swapping division/var_a2 statements (180), moving temp_row load after division (330), s16 sp10[8] (420), explicit dst/src pointer locals (728), macro instead of inline helper (275). try_local_repairs only offered narrow_widening (1016), block_accumulator_lifetime (120), signedness (420). Prior agents: 39 explicit patches (best 120), 10 local repairs.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796008405.936975,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
- },
- {
-  "function": "updateRaceObjectSounds",
-  "text": "Near-match: score 120, 93/93 insns, only 4 reordered rows. Candidate hoists `lui/addiu $s4,%hi/lo(D_800B2868)` to preheader positions 18-19 (right after jump-table base); target hoists them to 23-24, after `addiu $s2,$sp,0x10` and the `0x55555556` magic. Tried this session (all neutral or worse): RHS operand swaps and `inline_fn(...)[idx]` spelling (120, identical assembly); extracted `rem` local (885); extracted `row_ptr` local (120); both locals + call-site global reference via inline_fn array parameter (678/885, frame/regalloc changed). Historical: direct 2D indexing 270, macro inline_fn 275, division/var_a2 statement swaps 180. Saved best restored at revision 44e825be757097a8c0d6.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796031553.809673,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
- },
- {
-  "function": "updateRaceObjectSounds",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 18; 23 differing rows (1 opcode, 15 register, 1 operand, 3 inserted, 3 deleted; advisory).\nTarget: addiu $s2, $sp, 0x10\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $s5, %hi(jtbl_800267E8)\n  = addiu $s5, $s5, %lo(jtbl_800267E8)\n< T: addiu $s2, $sp, 0x10 | C: \n  = lui $s3, 0x5555\n  = ori $s3, $s3, 0x5556\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest verified 70 (99.2%, 93/93 insns), rev 9955f3c132336e30c6a0. KEY WIN: inner-loop RHS written as `*({ s32 t = (var_a3 + var_a2) % 3; inline_fn(temp_row) + t; });` fixes the hoist order. Baseline 120 had lui/addiu $s4,D_800B2868 right after jtbl base; target wants them after &sp10 and 0x55555556 magic. Statement expression makes GCC expand %3 first, so loop.c hoists insns in target order (verified: 238 jtbl, 239 sp, 241 magic, 243 symbol). Ordinary operand swaps / side-effect-free comma / `(s32)inline_fn(...)` all canonicalize back to 120. REMAINING: 14 pure register diffs in inner loop \u2014 target keeps destination `sp10+var_a2*2` in $a1 and sum/mod/source in $a0; candidate has destination in $a0 and sum/mod in $v1/$a1/$v0 (final add operand order also flips to `addu $v0,$t0,$v0`). New pseudo 104 (15 refs, 5 live, priority 9.0) gets $a1. FAILED at rev 9955f3: inline helper `inline_get(row,sum){s32 t=sum%3; return D_800B2868[row][t];}` = 885; function-level temp_mod local, register keyword, char*/s32 temp_a0, ((s16*)sp10)[var_a2], explicit s16 *d local, declaration_order swaps, mapped_register_lifetime/value_lifetime/allocation_initialization_order (no applicable) all = 70 unchanged. NEXT STEP: find a formulation that creates the %3 pseudo before the symbol_ref WITHOUT giving it $a1 \u2014 e.g. compute the modulo in an earlier statement whose result feeds a value that dies before the destination address is formed, or change pseudo priority/lifetime so $a0 goes to the sum and $a1 to the destination. Preserve the statement expression for hoist order.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796037434.211395,
-  "score_before": 275,
-  "score_after": 70,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
- },
- {
-  "function": "updateRaceObjectSounds",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction shape; first differing row 18; 4 differing rows (4 reordered; advisory).\nTarget: \nCandidate: lui $s4, %hi(D_800B2868)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $s5, %hi(jtbl_800267E8)\n  = addiu $s5, $s5, %lo(jtbl_800267E8)\no T:  | C: lui $s4, %hi(D_800B2868)\no T:  | C: addiu $s4, $s4, %lo(D_800B2868)\n  = addiu $s2, $sp, 0x10\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nVerified on this claim (sn-n64-272-0001 -O1): the inner copy loop's 14 register differences come from the RHS source shape. Statement-expression RHS `*({ s32 t=(var_a3+var_a2)%3; inline_fn(temp_row)+t; });` keeps setup order s5,s2,s3,s4 (target order) but puts the LHS dst pointer in $a0 and t in $v1 (wrong; target $a1/$a0). Rewriting RHS as the direct array subscript `inline_fn(temp_row)[(var_a3 + var_a2) % 3];` fixes ALL 14 register rows (loop body then byte-identical) but hoists `lui/addiu $s4,D_800B2868` ahead of `addiu $s2,$sp,0x10`, leaving 4 reordered rows (score 120 vs 70 \u2014 the scorer weights regalloc more than order). Variants that split `t` into its own local before direct subscripting regressed to 885/735/70; `3u` modulo was neutral. Next step: keep the direct-subscript RHS and find a source shape that delays the D_800B2868 base setup until after the s2/s3 setup (e.g. move the row-pointer expression later in source order, or split the inline_fn call into a separate statement after the destination/magic computations).",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796047097.795351,
-  "score_before": 70,
-  "score_after": 70,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
- },
- {
-  "function": "updateRaceObjectSounds",
-  "text": "Best 70 (99.2%, 93/93 insns): sole remaining diff is 14 register rows in the inner copy loop. greg dump: pseudo 104 (sum/mod chain, 15 refs, 5 live, priority 9.0) is assigned $a1 because its conflict set includes hard reg 4 ($a0); pseudo 79 (dst = sp10+i*2, 8 refs, 18 live, priority 1.33) gets $a0. Target has dst in $a1 and sum in $a0. Statement-expression RHS is REQUIRED for the correct preheader hoist order (lui/addiu $s4,D_800B2868 must come after $s2 frame base and $s3 magic; plain direct subscript hoists it early = 120 with 4 reordered rows). Do not change code size/frame: jtbl_800267E8 shares the link unit and any shift dominates the score.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796053372.162153,
-  "score_before": 70,
-  "score_after": 70,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
  }
 ]
