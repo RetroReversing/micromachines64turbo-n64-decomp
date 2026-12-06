@@ -37,7 +37,7 @@ inline static s32 inline_fn23(s32 arg0)
   return (s32) (arg0 << 0xC);
 }
 
-void updatePlayerRacerInput(void *arg0)
+/* Per-frame player input: reads the pad (or recorded input), updates the racer's speed and steering target from the pressed buttons and stick, and applies the racer state effects. */ void updatePlayerRacerInput(void *arg0)
 {
   u16 sp10[2];
   s32 temp_a0_2;
@@ -47,7 +47,7 @@ void updatePlayerRacerInput(void *arg0)
   s32 temp_s1_2;
   s32 temp_v0_7;
   s32 temp_v0_8;
-  unsigned int var_s1;
+  unsigned int targetSpeed;
   s32 var_s1_2;
   s32 var_v0_7;
   s32 var_v1_2;
@@ -74,7 +74,7 @@ void updatePlayerRacerInput(void *arg0)
   s32 var_a0;
   s32 var_a0_2;
   s32 var_a1;
-  s32 var_s3;
+  s32 buttons;
   s32 var_s5;
   s32 var_v0;
   s32 var_v0_2;
@@ -97,21 +97,21 @@ void updatePlayerRacerInput(void *arg0)
     sp10[0] = *((u16 *) (((char *) temp_v0) + 0x12));
     sp10[1] = *((u16 *) (((char *) temp_v0) + 0x16));
   }
-  var_s3 = (-(inputLocked == 0)) & func_800685BC(*((s16 *) (((char *) arg0) + 0x216)));
+  buttons = (-(inputLocked == 0)) & func_800685BC(*((s16 *) (((char *) arg0) + 0x216)));
   if (altSoundMode != 0)
   {
     if ((*((s16 *) (((char *) arg0) + 0x216))) == 0)
     {
-      recordInputSample(var_s3 & 0xFFFF, (s16) sp10[0], (s16) sp10[1]);
+      recordInputSample(buttons & 0xFFFF, (s16) sp10[0], (s16) sp10[1]);
     }
     else
     {
-      var_s3 = readRecordedInputFrame(sp10, &sp10[1]);
+      buttons = readRecordedInputFrame(sp10, &sp10[1]);
     }
   }
   temp_s2 = *((s32 *) (((char *) arg0) + 0x218));
-  temp_s4 = (var_s3 ^ temp_s2) & var_s3;
-  *((s32 *) (((char *) arg0) + 0x218)) = var_s3;
+  temp_s4 = (buttons ^ temp_s2) & buttons;
+  *((s32 *) (((char *) arg0) + 0x218)) = buttons;
   if ((temp_s4 & 0x1000) && (D_800AD1A0 == 0))
   {
     cameraAssistSuppressed = 1;
@@ -128,14 +128,14 @@ void updatePlayerRacerInput(void *arg0)
     }
   }
   else
-    if (var_s3 & 0xC000)
+    if (buttons & 0xC000)
   {
-    var_v0 = var_s3 & 0x4000;
-    if (var_s3 & 0x8000)
+    var_v0 = buttons & 0x4000;
+    if (buttons & 0x8000)
     {
       temp_a0_2 = *((s32 *) (((char *) arg0) + 0x84));
       temp_v1 = *((s32 *) (((char *) arg0) + 0x1DC));
-      var_v0 = var_s3 & 0x4000;
+      var_v0 = buttons & 0x4000;
       if (temp_a0_2 <= temp_v1)
       {
         temp_lo = inline_fn23(temp_a0_2) / temp_v1;
@@ -163,10 +163,10 @@ void updatePlayerRacerInput(void *arg0)
         {
           *((s32 *) (((char *) arg0) + 0x84)) = temp_v1_2;
         }
-        var_v0 = var_s3 & 0x4000;
+        var_v0 = buttons & 0x4000;
       }
     }
-    if ((var_s3 & 0x4000) != 0)
+    if ((buttons & 0x4000) != 0)
     {
       temp_v0_4 = (*((s32 *) (((char *) arg0) + 0x84))) - (*((s32 *) (((char *) arg0) + 0x1D8)));
       *((s32 *) (((char *) arg0) + 0x84)) = temp_v0_4;
@@ -223,19 +223,19 @@ void updatePlayerRacerInput(void *arg0)
   if (racePhysicsActive != 0)
   {
     __repair_phase_temp_a0_2 = *((s16 *) (((char *) arg0) + 0x234));
-    temp_v1_7 = inline_fn(var_s3);
+    temp_v1_7 = inline_fn(buttons);
     if (__repair_phase_temp_a0_2 >= 0)
     {
       releaseSlotFade(__repair_phase_temp_a0_2);
       *((s16 *) (((char *) arg0) + 0x234)) = -1;
     }
-    temp_v1_7 = inline_fn(var_s3);
+    temp_v1_7 = inline_fn(buttons);
     do {
       do {
         temp_v1_7 = temp_v1_7 != 0;
       } while (0);
     } while (0);
-    var_s1 = temp_v1_7;
+    targetSpeed = temp_v1_7;
     do {
       temp_v0_5 = inline_fn(temp_s2) != 0;
     } while (0);
@@ -256,9 +256,9 @@ void updatePlayerRacerInput(void *arg0)
       }
       while (0);
     }
-    if ((var_s1 & 0xFF) == 0)
+    if ((targetSpeed & 0xFF) == 0)
     {
-      if (var_s1 != temp_s2)
+      if (targetSpeed != temp_s2)
       {
         do
         {
@@ -342,15 +342,15 @@ void updatePlayerRacerInput(void *arg0)
     }
     if ((*((s16 *) (((char *) arg0) + 0xB8))) == 0)
     {
-      var_s1 = 0;
-      if (var_s3 & 0x200)
+      targetSpeed = 0;
+      if (buttons & 0x200)
       {
         var_s5 = 1;
         var_v0_7 = *((s16 *) (((char *) arg0) + 0x1E4));
-        var_s1 = -var_v0_7;
+        targetSpeed = -var_v0_7;
         goto block_87;
       }
-      if (var_s3 & 0x100)
+      if (buttons & 0x100)
       {
         var_v0_7 = *((s16 *) (((char *) arg0) + 0x1E4));
         var_s5 = 1;
@@ -445,15 +445,15 @@ void updatePlayerRacerInput(void *arg0)
             var_s5 = 1;
             var_v0_7 = (((s16) sp10[0]) * (*((s16 *) (((char *) arg0) + 0x1E4)))) / 50;
             block_86:
-            var_s1 += var_v0_7;
+            targetSpeed += var_v0_7;
 
           }
           while (0);
         }
         block_87:
-        *((s16 *) (((char *) arg0) + 0xBA)) = var_s1;
+        *((s16 *) (((char *) arg0) + 0xBA)) = targetSpeed;
 
-        var_s1_2 = var_s1 + (*((s16 *) (((char *) arg0) + 0xCE)));
+        var_s1_2 = targetSpeed + (*((s16 *) (((char *) arg0) + 0xCE)));
       }
       var_v0_2 = D_8009400E == 0;
       if (var_v0_2 & (var_s5 ^ 1))
@@ -491,7 +491,7 @@ void updatePlayerRacerInput(void *arg0)
       if (var_s5 & 0xFF)
       {
         var_v0_9 = abs(*((s32 *) (((char *) arg0) + 0x84)));
-        if ((var_v0_9 < 0x190) && ((!(var_s3 & 0xC000)) || ((*((u8 *) (((char *) arg0) + 0x130))) != 0)))
+        if ((var_v0_9 < 0x190) && ((!(buttons & 0xC000)) || ((*((u8 *) (((char *) arg0) + 0x130))) != 0)))
         {
           *((s32 *) (((char *) arg0) + 0x84)) = 0x190;
         }
