@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK setHudPanelTint(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_800577EC(void *, s16, s16);            /* extern */
+M2C_UNK setHudPanelPosition(void *, s16, s16);            /* extern */
 
 void initHudPanel(void *arg0, s8 arg1, s8 arg2, s8 arg3, s32 arg4, s32 arg5, u16 arg6, u16 arg7) {
     M2C_FIELD(arg0, s8 *, 0x1E) = arg1;
@@ -25,5 +25,5 @@ void initHudPanel(void *arg0, s8 arg1, s8 arg2, s8 arg3, s32 arg4, s32 arg5, u16
     M2C_FIELD(arg0, s16 *, 0x12) = 0;
     M2C_FIELD(arg0, s16 *, 0x14) = 0;
     setHudPanelTint(arg0, 0xFF, 0xFF, 0xFF, 0, 0x1000);
-    func_800577EC(arg0, (s16) arg4, (s16) arg5);
+    setHudPanelPosition(arg0, (s16) arg4, (s16) arg5);
 }

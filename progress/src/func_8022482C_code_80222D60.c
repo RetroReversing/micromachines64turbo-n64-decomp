@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800577EC(void *, s16, s16);            /* extern */
+M2C_UNK setHudPanelPosition(void *, s16, s16);            /* extern */
 
 void func_8022482C_code_80222D60(void *arg0, s16 arg1, s16 arg2) {
     M2C_FIELD(arg0, s16 *, 0) = arg1;
     M2C_FIELD(arg0, s16 *, 2) = arg2;
-    func_800577EC(arg0 + 0x14, (s16) (arg1 - ((s16) M2C_FIELD(arg0, u16 *, 0x18) / 2)), (s16) (arg2 - ((s16) M2C_FIELD(arg0, u16 *, 0x1A) / 2)));
+    setHudPanelPosition(arg0 + 0x14, (s16) (arg1 - ((s16) M2C_FIELD(arg0, u16 *, 0x18) / 2)), (s16) (arg2 - ((s16) M2C_FIELD(arg0, u16 *, 0x1A) / 2)));
 }
