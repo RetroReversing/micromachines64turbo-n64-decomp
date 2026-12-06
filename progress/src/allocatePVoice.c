@@ -26,9 +26,9 @@ s32 alUnlink();
  * If both are empty, scans the active list for an idle voice (+0xD8 == 0) whose wave priority
  * (+0x16 of its wave at +8) is no greater than `prio` and returns the one with the lowest
  * priority. Returns 1 when a voice was picked from the active list, 0 otherwise. */
-s32 allocatePVoice(u8 *pool, void **voiceOut, s16 prio)
+/* Picks a voice for a new note: a free voice from the pool if there is one, otherwise the lowest-priority idle active voice whose priority is at most maxPriority. */ s32 allocatePVoice(u8 *pool, void **voiceOut, s16 maxPriority)
 {
-    s32 found = 0;
+    s32 pickedFromActive = 0;
     void *voice;
 
     voice = *(void **)(pool + 0x14);
@@ -42,13 +42,13 @@ s32 allocatePVoice(u8 *pool, void **voiceOut, s16 prio)
     } else {
         voice = *(void **)(pool + 0xC);
         while (voice != NULL) {
-            if (prio >= *(s16 *)(*(u8 **)((u8 *)voice + 8) + 0x16) && *(s32 *)((u8 *)voice + 0xD8) == 0) {
+            if (maxPriority >= *(s16 *)(*(u8 **)((u8 *)voice + 8) + 0x16) && *(s32 *)((u8 *)voice + 0xD8) == 0) {
                 *voiceOut = voice;
-                found = 1;
-                prio = *(u16 *)(*(u8 **)((u8 *)voice + 8) + 0x16);
+                pickedFromActive = 1;
+                maxPriority = *(u16 *)(*(u8 **)((u8 *)voice + 8) + 0x16);
             }
             voice = *(void **)voice;
         }
     }
-    return found;
+    return pickedFromActive;
 }
