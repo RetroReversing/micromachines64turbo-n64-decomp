@@ -35,7 +35,7 @@ extern M2C_UNK D_800ACF78;
 extern M2C_UNK func_8002D1E4;
 extern M2C_UNK func_8002E008;
 
-void func_8002CDEC(s32 arg0) {
+void startGameThreads(s32 arg0) {
     M2C_UNK *var_a0;
 
     osCreateViManager(0xFE);
