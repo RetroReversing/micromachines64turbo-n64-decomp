@@ -12,7 +12,7 @@ s32 func_800638D4();
 s32 func_80063F94();
 u32 func_80064560();
 s32 func_80064668();
-s32 func_80064B50();
+s32 appendTextureStripCommands();
 extern char D_205C828[];
 extern char D_205C900[];
 extern char D_80027154[];
@@ -203,7 +203,7 @@ void func_80065018(void)
   {
     if (D_80097430 == 2)
     {
-      func_80064B50();
+      appendTextureStripCommands();
       var_t0_3 = 0x100;
       if (D_8009328E == 0)
       {

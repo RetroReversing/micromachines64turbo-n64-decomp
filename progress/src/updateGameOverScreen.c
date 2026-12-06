@@ -29,15 +29,15 @@ extern void *D_80108220;
 extern s32 D_80125FE8;
 inline static s32 inline_fn(u8 arg0) { return (s32)arg0; }
 
-/* Updates the game-over state machine and draws its text and menu. */ /* Updates the game-over state machine and draws its text and menu. */ void updateGameOverScreen(s32 screenX, s32 screenY, s32 frameOffset)
+/* Updates the game-over state machine and draws its text and menu. */ void updateGameOverScreen(s32 screenX, s32 screenY, s32 frameOffset)
 {
   s32 __repair_temp_v1_wide;
   s32 var_a0;
   f32 textScale;
   f64 boxCenter;
   s16 textPosX;
-  s32 continueMsg;
-  s32 countdown;
+  s32 continueMsgId;
+  s32 resetTimer;
   s32 menuChanged;
   unsigned long nextState;
   u8 gameOverState;
@@ -67,9 +67,9 @@ inline static s32 inline_fn(u8 arg0) { return (s32)arg0; }
     }
     break;
   case 2:
-    countdown = D_80125FE8 - 1;
-    D_80125FE8 = countdown;
-    if (countdown < 0)
+    resetTimer = D_80125FE8 - 1;
+    D_80125FE8 = resetTimer;
+    if (resetTimer < 0)
     {
       func_8022916C(D_80108220 + 0x594);
       *((u8 *) (((char *) D_80108220) + 0x58E)) = (nextState = 3);
@@ -99,8 +99,8 @@ inline static s32 inline_fn(u8 arg0) { return (s32)arg0; }
     func_80057B60(D_80108220 + 6, D_80108220 + 0x54C, 0);
     if (func_800F557C_code_800F4F08() != 0)
     {
-      continueMsg = func_800EA908(0x68);
-      sprintf(D_80108220 + 6, continueMsg, func_800588E4(0));
+      continueMsgId = func_800EA908(0x68);
+      sprintf(D_80108220 + 6, continueMsgId, func_800588E4(0));
       func_80057B60(D_80108220 + 6, D_80108220 + 0x56C, 0);
     }
   }
