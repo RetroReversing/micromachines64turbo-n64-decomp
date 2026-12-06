@@ -1,4 +1,4 @@
-void func_800E2FC8(s32 arg0, u8 arg1);
+void addSortQueueEntry(s32 arg0, u8 arg1);
 
 typedef struct {
     void *ptr;
@@ -24,7 +24,7 @@ void func_800DFA98(void) {
             if (*(u8 *)((s8 *)ptr + 0x64) == 1) {
                 ptr2 = *(void **)((s8 *)ptr + 0x68);
                 if (*(u8 *)((s8 *)ptr2 + 0xAE) != 0) {
-                    func_800E2FC8((s32)ptr2, (u8)i);
+                    addSortQueueEntry((s32)ptr2, (u8)i);
                 }
             }
             i++;
