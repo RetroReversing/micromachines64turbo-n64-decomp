@@ -60,7 +60,7 @@ s32 updateRumbleEffects();
 s32 loadBootAssets();
 s32 loadAuxOverlay();
 s32 loadBaseOverlay();
-s32 func_800446A8();
+s32 loadMainOverlay();
 s32 initAssetHeap();
 s32 func_8004DD60();
 s32 func_8006CBF0();
@@ -173,7 +173,7 @@ for (;;)
     case 4:                                         /* switch 1 */
         var_s1 = 0;
         func_8002FB70();
-        func_800446A8();
+        loadMainOverlay();
         loadAuxOverlay();
         func_800E90D8();
         func_8003174C();
@@ -192,7 +192,7 @@ for (;;)
         if (D_800932B5 == 0)
         {
             func_8002FB70();
-            func_800446A8();
+            loadMainOverlay();
             loadBaseOverlay();
             loadBootAssets();
             func_80031DA8(0);
