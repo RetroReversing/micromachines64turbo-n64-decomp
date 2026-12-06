@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -11,14 +10,14 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-
 M2C_UNK addFormattedTextEntry(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
 extern M2C_UNK D_80025CF0;
-extern s32 D_80093200;
+extern s32 textEntryPending;
 
-void func_8002C63C(void) {
-    if (D_80093200 != 0) {
+/* If a text entry is pending, adds the string at D_80025CF0 at (40, 80) and clears the pending flag. */
+void flushPendingTextEntry(void) {
+    if (textEntryPending != 0) {
         addFormattedTextEntry(&D_80025CF0, 0x28, 0x50, 0, 0, 0, 0, 0, 0, 0);
-        D_80093200 = 0;
+        textEntryPending = 0;
     }
 }
