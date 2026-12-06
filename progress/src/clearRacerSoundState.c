@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK serviceSoundObjectState();                            /* extern */
 
-void func_80038B7C(void *arg0) {
+void clearRacerSoundState(void *arg0) {
     void *temp_v0;
 
     M2C_FIELD(arg0, s8 *, 0x98) = 0;

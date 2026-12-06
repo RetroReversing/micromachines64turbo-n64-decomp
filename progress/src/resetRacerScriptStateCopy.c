@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80038B7C();                            /* extern */
+M2C_UNK clearRacerSoundState();                            /* extern */
 M2C_UNK settleScriptSlot(void *);                      /* extern */
 
-void func_800556B8(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x160) = 0;
-    func_80038B7C();
-    M2C_FIELD(arg0, s16 *, 0x3C) = 0;
-    M2C_FIELD(arg0, s16 *, 0x3E) = 0;
-    M2C_FIELD(arg0, s16 *, 0x40) = 0;
-    settleScriptSlot(arg0);
+/* Identical copy of resetRacerScriptState: clears the racer's script-state fields (0x160, 0x3C, 0x3E, 0x40), then settles its script slot. */ void resetRacerScriptStateCopy(void *racer) {
+    M2C_FIELD(racer, s16 *, 0x160) = 0;
+    clearRacerSoundState();
+    M2C_FIELD(racer, s16 *, 0x3C) = 0;
+    M2C_FIELD(racer, s16 *, 0x3E) = 0;
+    M2C_FIELD(racer, s16 *, 0x40) = 0;
+    settleScriptSlot(racer);
 }

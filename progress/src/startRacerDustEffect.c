@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80038B7C();                            /* extern */
+M2C_UNK clearRacerSoundState();                            /* extern */
 M2C_UNK func_8005FDD8(s16, s16, s16);               /* extern */
 M2C_UNK func_800603A8(s16, s16, s16, M2C_UNK);      /* extern */
 void *allocPoolNode();                              /* extern */
@@ -23,7 +23,7 @@ void *allocPoolNode();                              /* extern */
     M2C_FIELD(racer, s16 *, 0x160) = 1;
     M2C_FIELD(racer, s16 *, 0x16E) = 1;
     M2C_FIELD(racer, s16 *, 0x170) = 0x28;
-    func_80038B7C();
+    clearRacerSoundState();
     effectNode = allocPoolNode();
     M2C_FIELD(racer, M2C_UNK **, 0x168) = effectNode;
     M2C_FIELD(effectNode, s32 *, 0x10) = 0x32;

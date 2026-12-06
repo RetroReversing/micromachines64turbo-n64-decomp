@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
 M2C_UNK queueRumbleEffect(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_80038B7C(void *);                      /* extern */
+M2C_UNK clearRacerSoundState(void *);                      /* extern */
 M2C_UNK updateRacerModeHandler();                            /* extern */
 M2C_UNK func_8005FE90(s32, s32, s32, M2C_UNK, s32); /* extern */
 M2C_UNK func_800603A8(s16, s16, s16, M2C_UNK);      /* extern */
@@ -82,7 +82,7 @@ int abs(int);
             }
             func_8005FE90(M2C_FIELD(car, s32 *, 0xD4), M2C_FIELD(car, s32 *, 0xD8), M2C_FIELD(car, s32 *, 0xDC), 0xF0, soundPriority);
         }
-        func_80038B7C(car);
+        clearRacerSoundState(car);
         if (altSoundMode == 0) {
             if (M2C_FIELD(car, s16 *, 0x120) != 0) {
 

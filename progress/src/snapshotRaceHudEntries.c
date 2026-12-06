@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80038B7C(void *); /* matched callee */
+void clearRacerSoundState(void *); /* matched callee */
 extern s32 raceHudPage;
 extern void *gameState;
 extern s32 gLastInputButtons;
@@ -68,7 +68,7 @@ extern s32 D_80208418;
         (*(s32 *)((s8 *)&D_801E3334 + 0)) = -1;
     }
     if ((*(s32 *)((s8 *)&D_801E3334 + 0)) == -1) {
-        func_80038B7C(&D_80208418);
+        clearRacerSoundState(&D_80208418);
         D_800974EA = 0;
     }
     (*(s32 *)((s8 *)&D_801E13F0 + 0)) = (s32) raceHudPage;

@@ -1,6 +1,6 @@
 extern void freeObject(void *);
 extern void recycleListNode(void *);
-extern void func_80038B7C(void *);
+extern void clearRacerSoundState(void *);
 extern void func_80038B58(void *);
 extern void func_800603A8(s16, s16, s16, s32);
 extern s32 spawnEffectParticle(void *, void *, s16, u8);
@@ -35,7 +35,7 @@ extern s32 spawnEffectParticle(void *, void *, s16, u8);
         *(s16 *)((char *)arg0 + 0x160) = 0;
         *(u8 *)((char *)arg0 + 0x9D) = 0;
         *(s32 *)((char *)arg0 + 0x84) = 0;
-        func_80038B7C(arg0);
+        clearRacerSoundState(arg0);
         return;
     }
 
