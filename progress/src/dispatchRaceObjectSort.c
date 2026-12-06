@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_80058FA4();                            /* extern */
 M2C_UNK func_80058FE0();                            /* extern */
-M2C_UNK func_800590D0();                            /* extern */
+M2C_UNK sortRaceObjectsAlt();                            /* extern */
 extern u8 D_8009328E;
 extern void *gameState;
 
@@ -26,7 +26,7 @@ extern void *gameState;
     u8 stateId;
 
     if (D_8009328E != 0) {
-        func_800590D0();
+        sortRaceObjectsAlt();
         return;
     }
     stateId = M2C_FIELD(gameState, u8 *, 0x70);

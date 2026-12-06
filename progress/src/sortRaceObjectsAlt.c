@@ -17,7 +17,7 @@ extern u32 raceObjectCount;
 extern s32 gameState;
 extern M2C_UNK func_80058F10;
 
-void func_800590D0(void) {
+/* Sorts the race object records with compareRaceObjectRanks, using half the object count. Called instead of the normal sort when D_8009328E is set. */ void sortRaceObjectsAlt(void) {
     sortElementsByCompare(gameState + 0x2980, (s32) raceObjectCount / 2, 0x20, &func_80058F10);
 }
 
