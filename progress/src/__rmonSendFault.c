@@ -7,16 +7,16 @@
 /* identical to __rmonSendFault in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 u32 __osRdbSend(u8 *buf, u32 size, u32 type);
 
-void __rmonSendFault(void *thread) {
+/* Sends the 0x1B0-byte thread state block to the debugger over the RDB link in chunks until all bytes are sent. */ void __rmonSendFault(void *threadState) {
     volatile float f;
-    u8 *tPtr;
-    u32 sent = 0;
+    u8 *bytePtr;
+    u32 sentBytes = 0;
 
     f = 0.0f;
 
-    tPtr = (u8 *)thread;
-    while (sent < 0x1B0) {
-        sent += __osRdbSend(tPtr + sent, 0x1B0 - sent, 2);
+    bytePtr = (u8 *)threadState;
+    while (sentBytes < 0x1B0) {
+        sentBytes += __osRdbSend(bytePtr + sentBytes, 0x1B0 - sentBytes, 2);
     }
 }
 
