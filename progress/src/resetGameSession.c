@@ -38,7 +38,7 @@ M2C_UNK initResourceSlotTable();                            /* extern */
 M2C_UNK func_8004EA90();                            /* extern */
 M2C_UNK func_80052620();                            /* extern */
 M2C_UNK func_8005E910();                            /* extern */
-M2C_UNK func_800665A8();                            /* extern */
+M2C_UNK resetRaceCountdownState();                            /* extern */
 M2C_UNK func_80067090();                            /* extern */
 M2C_UNK func_80067230();                            /* extern */
 M2C_UNK func_80068150();                            /* extern */
@@ -153,7 +153,7 @@ void resetGameSession(void) {
     }
     func_8003A25C();
     func_80043E70();
-    func_800665A8();
+    resetRaceCountdownState();
     func_80068CE0();
     func_8006D5FC();
     setSessionTimers(raceHudPage);

@@ -47,10 +47,10 @@ extern s8 D_800BD389;
 extern s8 raceStopwatchRunning;
 extern s64 D_800BD2F8_S64;
 
-void func_800665A8(s32 arg0, s32 arg1) {
-    s32 temp_v0;
-    s32 var_v0;
-    u8 temp_s0;
+/* Clears the countdown, blink and stopwatch state, sets the racer count and lap digit, and starts the race-start sound and the lap-finish check. */ void resetRaceCountdownState(s32 unusedArg0, s32 unusedArg1) {
+    s32 sfxArmedFlag;
+    s32 racerCount;
+    u8 currentLap;
 
     raceStopwatchRunning = 0;
     M2C_FIELD(&D_800BD350, s8 *, 0) = 0;
@@ -68,16 +68,16 @@ void func_800665A8(s32 arg0, s32 arg1) {
     func_80065A08(&D_800BD2F0);
     lapDigit = D_8009326E;
     if (D_8009328E != 0) {
-        var_v0 = (s32) racerSlotCount >> 1;
+        racerCount = (s32) racerSlotCount >> 1;
     } else {
-        var_v0 = racerSlotCount;
+        racerCount = racerSlotCount;
     }
-    D_80097430 = var_v0;
+    D_80097430 = racerCount;
     func_80066548();
     func_800668D0(0, 0);
     if (altSoundMode != 0) {
-        temp_v0 = func_80059264();
-        *(s64 *)&countdownSfxArmed = (s64)temp_v0;
+        sfxArmedFlag = func_80059264();
+        *(s64 *)&countdownSfxArmed = (s64)sfxArmedFlag;
         if ((*(s32 *)&countdownSfxArmed != 0) || (countdownTargetTime != 0x7FFFFFFF)) {
             func_80065AD8(&D_800BD2F0);
         }
@@ -97,8 +97,8 @@ block_11:
         }
     }
     if (M2C_FIELD(gameState, u8 *, 0x70) == 0) {
-        temp_s0 = M2C_FIELD(gameState, u8 *, 0x2951);
-        if (temp_s0 == (func_800E89D0(M2C_FIELD(gameState, u8 *, 0x2950)) - 1)) {
+        currentLap = M2C_FIELD(gameState, u8 *, 0x2951);
+        if (currentLap == (func_800E89D0(M2C_FIELD(gameState, u8 *, 0x2950)) - 1)) {
             func_800D188C();
         }
     }
