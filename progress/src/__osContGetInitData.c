@@ -79,7 +79,7 @@ typedef struct {
 extern u8 __osContPifRam[];
 extern u8 __osMaxControllers;
 
-/* Reads each controller channel's reply from PIF RAM, fills contStatus for the channels that answered without error, and writes their bitmask to connectedMask. */ void __osContGetInitData(u8 *connectedMask, OSContStatus *contStatus)
+/* Reads each controller channel's reply from PIF RAM: sets its errno in contStatus, fills type and status when there is no error, and writes the mask of connected channels to connectedMask. */ /* Reads each controller channel's reply from PIF RAM, fills contStatus for the channels that answered without error, and writes their bitmask to connectedMask. */ void __osContGetInitData(u8 *connectedMask, OSContStatus *contStatus)
 {
     u8 *reqPtr;
     __OSContRequesFormat reqFormat;
