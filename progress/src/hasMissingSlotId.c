@@ -1,17 +1,17 @@
 extern void *gameState;
 s32 hasSlotWithId(s32);
 
-s32 hasMissingSlotId(void) {
-    s8 i;
+/* Returns 1 if any slot id from 0 up to the game state's slot count has no matching slot, otherwise 0. */ s32 hasMissingSlotId(void) {
+    s8 slotId;
 
-    i = 0;
+    slotId = 0;
     if (*(u8 *)((s8 *)gameState + 0x84) != 0) {
         for (;;) {
-            if ((hasSlotWithId((i << 24) >> 24) & 0xFF) == 0) {
+            if ((hasSlotWithId((slotId << 24) >> 24) & 0xFF) == 0) {
                 return 1;
             }
-            i++;
-            if ((s8)i >= *(u8 *)((s8 *)gameState + 0x84)) {
+            slotId++;
+            if ((s8)slotId >= *(u8 *)((s8 *)gameState + 0x84)) {
                 return 0;
             }
         }
