@@ -15,15 +15,15 @@ typedef s32 M2C_UNK32;
 extern void *freeTriggerList;
 extern void *activeTriggerList;
 
-void *allocTriggerNode(void) {
-    void *temp_v1;
+/* Takes the first node off the free trigger list, pushes it onto the active list, and returns it (NULL if none are free). */ void *allocTriggerNode(void) {
+    void *node;
 
-    temp_v1 = freeTriggerList;
-    if (temp_v1 != NULL) {
-        freeTriggerList = M2C_FIELD(temp_v1, M2C_UNK **, 0xC);
-        M2C_FIELD(temp_v1, M2C_UNK **, 0xC) = (void *) activeTriggerList;
-        activeTriggerList = temp_v1;
-        M2C_FIELD(temp_v1, s32 *, 4) = 0;
+    node = freeTriggerList;
+    if (node != NULL) {
+        freeTriggerList = M2C_FIELD(node, M2C_UNK **, 0xC);
+        M2C_FIELD(node, M2C_UNK **, 0xC) = (void *) activeTriggerList;
+        activeTriggerList = node;
+        M2C_FIELD(node, s32 *, 4) = 0;
     }
-    return temp_v1;
+    return node;
 }
