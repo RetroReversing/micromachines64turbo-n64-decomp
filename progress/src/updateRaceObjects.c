@@ -37,7 +37,7 @@ s32 func_800553BC();
 s32 func_800555F4();
 s32 updateBobbingAnimation();
 s32 updateRacerDynamics();
-s32 func_80068F50();
+s32 scanTriggersNearObject();
 s32 func_8006EB18();
 extern u8 altSoundMode;
 extern s32 raceObjectCount;
@@ -151,7 +151,7 @@ extern u32 racerPairDistance[][8];
     objectCountCheck = raceObjectCount;
     if (objectCountCheck > 0) {
         do {
-            func_80068F50((((((objectIndex * 4) + objectIndex) * 8) - objectIndex) * 0x10) + raceObjects);
+            scanTriggersNearObject((((((objectIndex * 4) + objectIndex) * 8) - objectIndex) * 0x10) + raceObjects);
             if (altSoundMode == 0) {
                 otherIndex = objectIndex;
                 if (objectIndex < raceObjectCount) {
