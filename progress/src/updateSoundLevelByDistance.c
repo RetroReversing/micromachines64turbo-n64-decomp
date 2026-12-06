@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80030A10(s32, s32, s32, void *);           /* extern */
-M2C_UNK func_80031EB8(s32);               /* extern */
+M2C_UNK setCurrentSlotLevelByDistance(s32);               /* extern */
 extern M2C_UNK D_80125340;
 
 /* Sets a sound's level from its distance to the listener (D_80125340), clamped between minLevel and maxLevel. */ void updateSoundLevelByDistance(void *source, s16 maxLevel, s16 minLevel) {
@@ -32,5 +32,5 @@ extern M2C_UNK D_80125340;
     if (level < minLevel) {
         level = (s32) minLevel;
     }
-    func_80031EB8(level);
+    setCurrentSlotLevelByDistance(level);
 }
