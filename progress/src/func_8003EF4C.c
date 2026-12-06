@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK assignRacerPlaces();                            /* extern */
-extern s8 D_80093285;
+extern s8 raceBannerDone;
 
 void func_8003EF4C(void) {
     assignRacerPlaces();
-    D_80093285 = 1;
+    raceBannerDone = 1;
 }

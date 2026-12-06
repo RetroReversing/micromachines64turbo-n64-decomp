@@ -12,7 +12,7 @@ void *getHudString(s16);
 extern s32 D_80025D8C;
 extern s32 D_80025D9C;
 extern s32 D_80025DA4;
-extern s8 D_80093285;
+extern s8 raceBannerDone;
 extern u8 D_80093286;
 extern u8 D_80093287;
 extern u8 cameraAssistSuppressed;
@@ -178,7 +178,7 @@ check_exit:
         D_800AD1A0 = 1;
         if (D_80093286 != 0) {
             D_800AD20E = 1;
-            D_80093285 = 1;
+            raceBannerDone = 1;
             if (D_80093287 == 0) {
                 if (D_8009328C == 0) {
                     D_800AD1B0 = 1;

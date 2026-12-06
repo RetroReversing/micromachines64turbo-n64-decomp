@@ -17,7 +17,7 @@ s32 func_80066D1C();
 s32 resetRacerRespawn(u32);
 s32 showRacerNameBanner(u32);
 s32 spawnRaceMessage(s32);
-s32 func_800D14CC();
+s32 showSlidingBanner();
 
 inline static u8 *inline_fn(u8 *arg0, int arg1)
 {
@@ -41,7 +41,7 @@ void assignNextRacerToPlace(void *playerObj)
         {
             if (((*((s16 *) inline_fn(candidateObj, 0x13E))) == D_8009326C) && (D_8009418D == 0))
             {
-                func_800D14CC();
+                showSlidingBanner();
                 D_8009418D = 1;
             }
         }

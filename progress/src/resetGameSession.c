@@ -65,7 +65,7 @@ M2C_UNK func_8012D944();                            /* extern */
 extern u8 altSoundMode;
 extern s32 raceObjectCount;
 extern s32 raceHudPage;
-extern s8 D_80093285;
+extern s8 raceBannerDone;
 extern s8 D_80093286;
 extern s8 D_80093287;
 extern s8 cameraAssistSuppressed;
@@ -143,7 +143,7 @@ void resetGameSession(void) {
     func_8005E910();
     func_8006D630();
     resetDrawLists();
-    D_80093285 = 0;
+    raceBannerDone = 0;
     D_80093286 = 0;
     D_80093287 = 0;
     func_8002F6E0();

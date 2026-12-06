@@ -87,7 +87,7 @@ extern s32 D_80093230;
 extern char D_80093240[];
 extern u8 raceTransitionPending;
 extern u8 altSoundMode;
-extern u8 D_80093285;
+extern u8 raceBannerDone;
 extern u8 D_80093286;
 extern u8 D_80093287;
 extern u8 cameraAssistSuppressed;
@@ -423,7 +423,7 @@ else
             }
             break;
         case 1:                                     /* switch 2 */
-            if ((updateMenuCursorInput() == 0) && (D_80093285 == 0))
+            if ((updateMenuCursorInput() == 0) && (raceBannerDone == 0))
             {
                 updateCameraAssistTimer();
                 if (cameraAssistSuppressed == 0)

@@ -5,7 +5,7 @@ s32 updatePadInput(s32);
 s32 getPadPressedBits();
 s16 countReadyPads(s32);
 extern s32 raceObjectCount;
-extern s8 D_80093285;
+extern s8 raceBannerDone;
 extern u8 D_8009328D;
 extern u8 cheatToggle0;
 extern void *gameState;
@@ -98,12 +98,12 @@ extern Slot_802083F0 D_802083F0[];
     if (D_8009328D != 0) {
         if (getPadPressedBits() & 0x1000) {
             D_800AD1D0 = 0;
-            D_80093285 = 1;
+            raceBannerDone = 1;
             D_800AD1B0 = 1;
             returnFlag = -1;
         } else if (D_800AD1D0 == 0xE10) {
             returnFlag = -1;
-            D_80093285 = 1;
+            raceBannerDone = 1;
         }
     }
     return returnFlag;
