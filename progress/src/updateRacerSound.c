@@ -4,7 +4,7 @@ extern s32 randomRoll32000(void);
 extern u8 altSoundMode;
 extern s16 D_800936DA;
 
-void func_8003CD38(void *arg0, s32 arg1) {
+void updateRacerSound(void *arg0, s32 arg1) {
     s32 temp_s0;
     switch (*(s32 *)((s8 *)arg0 + 0x1CC)) {
     case 0:

@@ -6164,15 +6164,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:7f6671ab2155571197b5b6b52a1b49a0c88fc69e068e2e8bc0bd3785630b43a8"
  },
  {
-  "function": "func_8003CD38",
-  "text": "Best score 420 (96%). switch on the 0x1CC field with case 0 / case 10 / default return fixed all earlier control-flow diffs. Only remaining diff: target sign-extends temp_s0 into the delay slot of the second func_80058C94 call and passes move $a1,$s0; ours schedules the call before the truncation and passes sra $a1,$s0,16. No compiler/flag or repair family changed it.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795905784.363085,
-  "score_before": 420,
-  "score_after": 420,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:311092d5fe31009b78803b9018dd28c3ce865f97a46fb951a79ade8240e0d70b"
- },
- {
   "function": "func_8002F73C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by function extent: this symbol spans 0x8002F73C-0x8002F900 (113 insns) but contains two complete functions. First function ends `addiu $sp,$sp,8; jr $ra; nop` at 0x8002F7EC..0x8002F7F4; a new $sp/$ra/$s2/$s1/$s0 prologue starts 0x8002F7F8 (display-list builder using D_800AD1E4 and osVirtualToPhysical, own jr $ra at 0x8002F8F4). No C single function can emit two returns at that layout. Proposed split_end at 0x8002F7F8 (proposal saved, awaits user approval). The m2c draft for the first half looks plausible; no point tuning it until the extent is fixed.",
   "by": "opencode-hy4-flash-free-2",
@@ -10446,15 +10437,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a6df15e9bd13b49346650c669634eb4fa743cd183ba1fc1066367a014ab738ae"
  },
  {
-  "function": "func_8003CD38",
-  "text": "Best 420 (96.0%) at revision 63f2d204c9f035aee0a0 (inherited C). Only diff: target truncates temp_s0 with `sll` before the second func_80058C94 call and `sra` in its delay slot, then `move $a1,$s0`; candidate schedules the call before the truncation and passes `sra $a1,$s0,16`. Tried without gain: temp_s0 as s32 (805, worse); `temp_s0 = (s16)((func_80058C94() % 6) + 0x18)` (420, no change). Next step: hoist the second call's `% 5` value into its own s16 local before the func_800302A4 statement, or try the first call's result via a separate s32 temporary and a narrowing assignment.",
-  "by": "claude-haiku-5",
-  "created_at": 1795918746.041099,
-  "score_before": 420,
-  "score_after": 420,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:311092d5fe31009b78803b9018dd28c3ce865f97a46fb951a79ade8240e0d70b"
- },
- {
   "function": "func_80238510_code_8022EED0",
   "text": "Best 60 (rev e7fdcada6c2f19b6e696): 48/48 insns; only diff is `sb $zero,-0x3a($s1)` should come right after the func_80224D84 call (before func_800EA908). Tried: moving the zero store there with `D_800BBBA9[-0x3A]=0` (250, the -0x3a address is kept in $s0 and the func_80057B60 arg becomes `addiu $a1,$s0,-0x1f`); a `u8 *base` local (1845, base lives in $s2). Both worse.\nNext step: keep rev e7fd... shape, move only the zero store after the 224D84 call, and compute `func_800EA908(0xF4)` into a temp before the store so the -0x59 address isn't derived from the -0x3a pointer.",
   "by": "claude-haiku-8",
@@ -11241,15 +11223,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aadeb63c7806b29d886b5b54072073dd1fb49c710aadc104507e995fda015e14"
  },
  {
-  "function": "func_8003CD38",
-  "text": "Session (haiku-5.5): restored the saved 420 source (revision 63f2d204c9f035aee0a0) and confirmed it. The only residual row is the 5th argument of func_800302A4: target `move $a1,$s0` (the value is already a 16-bit sign-extended s0 from the second call), ours `sra $a1,$s0,0x10` (we re-extend after the call). Splitting the second call's value into an s16 local scored 480, worse. Next step: keep 420; test a `s32` intermediate for the second call's result (`s32 r = func_80058C94() % 5;` then pass `(s16) r`) so the sign extension is taken from the call's return register directly.",
-  "by": "claude-haiku-4",
-  "created_at": 1795919719.987644,
-  "score_before": 420,
-  "score_after": 420,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:311092d5fe31009b78803b9018dd28c3ce865f97a46fb951a79ade8240e0d70b"
- },
- {
   "function": "sortRacerPositions",
   "text": "No match; saved best stays 1060 (u8 temp_t0, do{...}while(0) wrappers, outer guard var_t3 declared last). Tried this session, all no better: s32 temp_t0 without wrappers 1710; s32 temp_t0 with wrappers 1315; var_t3 declared first 1060 (same diff); separate s32 temp_v0 = temp_t0 copy for the second *0x270 \u2192 2360 (target's `move $v0,$t0` needs the copy but reg/loop-increment allocation then breaks). Why stalled: every fix to the unmasked `move $v0,$t0`/`move $v0,$a3` copies shifts the t1/t2/t3 and a1/a2/a3 allocation, and the best still differs in 30 rows. Next step: restore saved_best, and try expressing the swap block as a single do{...}while(0) with temp_v0 = (s32)temp_t0 applied only in the first multiply, or compile_variants over the three loop-increment forms against that baseline.",
   "by": "claude-haiku-2",
@@ -11976,15 +11949,6 @@
   "score_before": 520,
   "score_after": 295,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ed609251e9e2cbde1d3c06ef838dfbf44c80b7a032354763c82a0c1f3c09094a"
- },
- {
-  "function": "func_8003CD38",
-  "text": "Session (haiku-5.5, low effort): tried splitting the second func_80058C94() % 5 into its own s16 temp_a2 local. Scored 480 (worse than saved 420), with the same residual: target `move $a1,$s0` vs ours `sra $a1,$s0,0x16`-style re-extension after the call. Two compiles without improvement; budget spent. Next step: the target treats temp_s0 as already s16 when passed as a1, so try making the first call's result feed a `s16` arg directly via a cast on the call expression `(s16)(func_80058C94() % 6) + 0x18` with the second call's % 5 kept in an s32 temp rather than s16.",
-  "by": "claude-haiku-8",
-  "created_at": 1795920760.603329,
-  "score_before": 420,
-  "score_after": 420,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:311092d5fe31009b78803b9018dd28c3ce865f97a46fb951a79ade8240e0d70b"
  },
  {
   "function": "getHudSlotValue",
@@ -14475,15 +14439,6 @@
   "score_before": 1925,
   "score_after": 1925,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dacf2a60635fd5a88caa4e01f624d91e1c48a0ca94adfc05f717cd7ffd895f4b"
- },
- {
-  "function": "func_8003CD38",
-  "text": "Best remains 420. Original saved best 95f8475633f4989f18ed (prototype second param s16): ours `sra $a1,$s0,0x10` vs target `move $a1,$s0`. Changing the prototype to `func_800302A4(s16, s32, s16, M2C_UNK, void *)` (rev 7d71239ba5cbf9ccd2f5) also scores 420 but changes the diff: target schedules `sll $s0,$s0,16` before the second `jal func_80058C94` with `sra $s0,$s0,16` in its delay slot, then `move $a1,$s0`; ours schedules both after the call (`sll $s0`, `sra $a1,$s0,16`). Tried with no improvement: explicit (s16) casts in the assignment, do/while(0) wrapper, s32 temp_s0 (510), u16 temp_s0 (460, improves one region), separate s16 temp local, switch casts/order, s32 third param (650). The s16 extension must be forced before the second call; no source form found.\ns32 prototype and explicit casts: 420; u16 temp_s0:460; s32 temp_s0:510; s32 third param:650\nPrototype change alters scheduling but not score; target's `sra $s0,$s0,16` sits in the second call's delay slot",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795930741.6157749,
-  "score_before": 420,
-  "score_after": 420,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:311092d5fe31009b78803b9018dd28c3ce865f97a46fb951a79ade8240e0d70b"
  },
  {
   "function": "updateMenuHud",
@@ -25977,15 +25932,6 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
- },
- {
-  "function": "func_8003CD38",
-  "text": "Session trials (best 420 unchanged, revision 95f8475633f4989f18ed): residual is target `sll $s0,$s0,16; jal func_80058C94; sra $s0,$s0,16` then `addu $a1,$s0,$zero` vs ours `jal func_80058C94; sll $s0,$s0,16` then `sra $a1,$s0,16` \u2014 the s16 truncation is scheduled across the second call's delay slot in the target and our extension lands in a1. Tried: callee prototype second arg s32/u32 and first arg s32 (all identical 420); redundant `(s16)temp_s0` cast at call (420); third arg into s16 local (480); temp_s0 as s32 (805); combined cast + local (480). Prior agents tried splitting %5 into s16 temp (480). Need a source shape where the truncation of temp_s0 stays in s0 and is scheduled before/into the second call while a1 receives a plain move.\n\nBest 420. Residual: target schedules temp_s0's s16 truncation around the second call (sll before jal, sra in delay slot) and passes a1 with move; ours extends into a1 after the call. Prototype and cast variants did not help; see add_note.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795974549.9587688,
-  "score_before": 420,
-  "score_after": 420,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:311092d5fe31009b78803b9018dd28c3ce865f97a46fb951a79ade8240e0d70b"
  },
  {
   "function": "func_80053EE0",
@@ -54403,5 +54349,68 @@
   "score_before": 3545,
   "score_after": 2925,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Saved best rechecked at 505. Tail per-arm base assignments do move the base to the correct region, but make stores use separate absolute symbols (1685). Narrow casts on the volatile cursor comparison leave the extra andi unchanged; a plain first read worsens to 655. Case-8 local pointer trial changed whole-function allocation, scoring 1240.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796533022.657546,
+  "score_before": 505,
+  "score_after": 505,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "updateRacerSound",
+  "text": "Best score 420 (96%). switch on the 0x1CC field with case 0 / case 10 / default return fixed all earlier control-flow diffs. Only remaining diff: target sign-extends temp_s0 into the delay slot of the second func_80058C94 call and passes move $a1,$s0; ours schedules the call before the truncation and passes sra $a1,$s0,16. No compiler/flag or repair family changed it.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795905784.363085,
+  "score_before": 420,
+  "score_after": 420,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:311092d5fe31009b78803b9018dd28c3ce865f97a46fb951a79ade8240e0d70b"
+ },
+ {
+  "function": "updateRacerSound",
+  "text": "Best 420 (96.0%) at revision 63f2d204c9f035aee0a0 (inherited C). Only diff: target truncates temp_s0 with `sll` before the second func_80058C94 call and `sra` in its delay slot, then `move $a1,$s0`; candidate schedules the call before the truncation and passes `sra $a1,$s0,16`. Tried without gain: temp_s0 as s32 (805, worse); `temp_s0 = (s16)((func_80058C94() % 6) + 0x18)` (420, no change). Next step: hoist the second call's `% 5` value into its own s16 local before the func_800302A4 statement, or try the first call's result via a separate s32 temporary and a narrowing assignment.",
+  "by": "claude-haiku-5",
+  "created_at": 1795918746.041099,
+  "score_before": 420,
+  "score_after": 420,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:311092d5fe31009b78803b9018dd28c3ce865f97a46fb951a79ade8240e0d70b"
+ },
+ {
+  "function": "updateRacerSound",
+  "text": "Session (haiku-5.5): restored the saved 420 source (revision 63f2d204c9f035aee0a0) and confirmed it. The only residual row is the 5th argument of func_800302A4: target `move $a1,$s0` (the value is already a 16-bit sign-extended s0 from the second call), ours `sra $a1,$s0,0x10` (we re-extend after the call). Splitting the second call's value into an s16 local scored 480, worse. Next step: keep 420; test a `s32` intermediate for the second call's result (`s32 r = func_80058C94() % 5;` then pass `(s16) r`) so the sign extension is taken from the call's return register directly.",
+  "by": "claude-haiku-4",
+  "created_at": 1795919719.987644,
+  "score_before": 420,
+  "score_after": 420,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:311092d5fe31009b78803b9018dd28c3ce865f97a46fb951a79ade8240e0d70b"
+ },
+ {
+  "function": "updateRacerSound",
+  "text": "Session (haiku-5.5, low effort): tried splitting the second func_80058C94() % 5 into its own s16 temp_a2 local. Scored 480 (worse than saved 420), with the same residual: target `move $a1,$s0` vs ours `sra $a1,$s0,0x16`-style re-extension after the call. Two compiles without improvement; budget spent. Next step: the target treats temp_s0 as already s16 when passed as a1, so try making the first call's result feed a `s16` arg directly via a cast on the call expression `(s16)(func_80058C94() % 6) + 0x18` with the second call's % 5 kept in an s32 temp rather than s16.",
+  "by": "claude-haiku-8",
+  "created_at": 1795920760.603329,
+  "score_before": 420,
+  "score_after": 420,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:311092d5fe31009b78803b9018dd28c3ce865f97a46fb951a79ade8240e0d70b"
+ },
+ {
+  "function": "updateRacerSound",
+  "text": "Best remains 420. Original saved best 95f8475633f4989f18ed (prototype second param s16): ours `sra $a1,$s0,0x10` vs target `move $a1,$s0`. Changing the prototype to `func_800302A4(s16, s32, s16, M2C_UNK, void *)` (rev 7d71239ba5cbf9ccd2f5) also scores 420 but changes the diff: target schedules `sll $s0,$s0,16` before the second `jal func_80058C94` with `sra $s0,$s0,16` in its delay slot, then `move $a1,$s0`; ours schedules both after the call (`sll $s0`, `sra $a1,$s0,16`). Tried with no improvement: explicit (s16) casts in the assignment, do/while(0) wrapper, s32 temp_s0 (510), u16 temp_s0 (460, improves one region), separate s16 temp local, switch casts/order, s32 third param (650). The s16 extension must be forced before the second call; no source form found.\ns32 prototype and explicit casts: 420; u16 temp_s0:460; s32 temp_s0:510; s32 third param:650\nPrototype change alters scheduling but not score; target's `sra $s0,$s0,16` sits in the second call's delay slot",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795930741.6157749,
+  "score_before": 420,
+  "score_after": 420,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:311092d5fe31009b78803b9018dd28c3ce865f97a46fb951a79ade8240e0d70b"
+ },
+ {
+  "function": "updateRacerSound",
+  "text": "Session trials (best 420 unchanged, revision 95f8475633f4989f18ed): residual is target `sll $s0,$s0,16; jal func_80058C94; sra $s0,$s0,16` then `addu $a1,$s0,$zero` vs ours `jal func_80058C94; sll $s0,$s0,16` then `sra $a1,$s0,16` \u2014 the s16 truncation is scheduled across the second call's delay slot in the target and our extension lands in a1. Tried: callee prototype second arg s32/u32 and first arg s32 (all identical 420); redundant `(s16)temp_s0` cast at call (420); third arg into s16 local (480); temp_s0 as s32 (805); combined cast + local (480). Prior agents tried splitting %5 into s16 temp (480). Need a source shape where the truncation of temp_s0 stays in s0 and is scheduled before/into the second call while a1 receives a plain move.\n\nBest 420. Residual: target schedules temp_s0's s16 truncation around the second call (sll before jal, sra in delay slot) and passes a1 with move; ours extends into a1 after the call. Prototype and cast variants did not help; see add_note.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795974549.9587688,
+  "score_before": 420,
+  "score_after": 420,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:311092d5fe31009b78803b9018dd28c3ce865f97a46fb951a79ade8240e0d70b"
  }
 ]

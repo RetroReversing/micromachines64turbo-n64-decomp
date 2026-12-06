@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_8003C9B4(void *);                      /* extern */
 s32 updateRacerEngineSound(void *);                      /* extern */
-s32 func_8003CD38(void *, s32);                 /* extern */
+s32 updateRacerSound(void *, s32);                 /* extern */
 s32 fixedSin12();                  /* extern */
 s32 fixedCos12(int);                             /* extern */
 s32 atan2Angle(s16, s16);                        /* extern */
@@ -83,7 +83,7 @@ void updateRacerCamera(void *racer) {
         (*(s32 *)((s8 *)&D_800B2710 + 0)) = (s32) targetX;
         (*(s32 *)((s8 *)&D_800B2710 + 4)) = (s32) targetZ;
     } else {
-        { func_8003CD38(racer, distSq - (*(s32 *)((s8 *)racer + 0x200))); }
+        { updateRacerSound(racer, distSq - (*(s32 *)((s8 *)racer + 0x200))); }
         angle = atan2Angle(dx, dz);
         do { { s32 val = fixedCos12(angle); s32 *p2710 = &D_800B2710; s32 *load = p2710; scaled = val * (*(s32 *)((s8 *)racer + 0x204)); if (scaled < 0) scaled += 0xFFF; *p2710 = (scaled >> 12) + *load; }
         { s32 val = fixedSin12(angle); s32 *p = D_800B2714; s32 *q = p; scaled = val * (*(s32 *)((s8 *)racer + 0x204)); *p = *q + scaled / 0x1000; }
