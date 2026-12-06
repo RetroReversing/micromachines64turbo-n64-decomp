@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 
 extern void *gameState;
 
-u32 getRacerInputMode(s32 arg0) {
-    if (arg0 == M2C_FIELD(gameState, u8 *, 0x85)) {
+/* Returns 2 when racerIndex is the local player's slot; otherwise returns bit 7 of that racer's input flag byte (1 = controlled by a pad). */ u32 getRacerInputMode(s32 racerIndex) {
+    if (racerIndex == M2C_FIELD(gameState, u8 *, 0x85)) {
         return 2U;
     }
-    return (u8) M2C_FIELD((gameState + arg0), u8 *, 0x8F) >> 7;
+    return (u8) M2C_FIELD((gameState + racerIndex), u8 *, 0x8F) >> 7;
 }
