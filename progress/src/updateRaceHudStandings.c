@@ -6,7 +6,7 @@ s32 func_80059118();                            /* extern */
 s32 getRaceResultValue(void);                          /* extern */
 s32 setGroupSlotBits(void *, u8, u8, s32);         /* extern */
 s32 checkPlayerRaceResult(s32 *);             /* extern */
-s32 func_800F5B88_code_800F4F08(s32);               /* extern */
+s32 getRacerPlacePoints(s32);               /* extern */
 s32 func_800F5C2C_code_800F4F08(s32);               /* extern */
 extern u8 altSoundMode;
 extern s32 racersFinished;
@@ -139,7 +139,7 @@ loop_35:
                 __repair_phase_var_s0_3 = 0;
                 if (__repair_phase_var_s0_3 < racersFinished) {
 loop_40:
-                    (*(s32 *)((char *)(((__repair_phase_var_s0_3 * 4) + raceHudBase)) + 0x52C)) = func_800F5B88_code_800F4F08(__repair_phase_var_s0_3);
+                    (*(s32 *)((char *)(((__repair_phase_var_s0_3 * 4) + raceHudBase)) + 0x52C)) = getRacerPlacePoints(__repair_phase_var_s0_3);
                     __repair_phase_var_s0_3 += 1;
                     if (__repair_phase_var_s0_3 < racersFinished) {
                         goto loop_40;
