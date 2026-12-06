@@ -6502,15 +6502,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:af80acff3f7a16d06ff1464001ee660f01d058d2b9acaff9cb4738a30834deb3"
  },
  {
-  "function": "expandSiblingBounds",
-  "text": "Best revision 9f30e3d09f5c1c9ddd6e scores 850. Making arg2 and helper index parameters s32, plus a plain switch, removed spurious call sign extensions. Remaining: prologue register cycle ($t0/a3 versus $a1/$t0) and missing initial s16 index conversion. Declaration-only cleanup scored 955; combined initial-index edit was not measured because compile_variants tested patches independently.",
-  "by": "opencode-hungerg-free-2",
-  "created_at": 1795911073.313157,
-  "score_before": 3570,
-  "score_after": 850,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:6560174c5065c03d81784b144d51558621aee331d9638303ce80a5678d80e288"
- },
- {
   "function": "func_800D5600",
   "text": "Best saved revision remains 4db7174ad0a282320f21 at 890. Current compiler is better than KMC O1 or SN64 O1 (both 1170). Established D_800CD820 as matching 116-byte .bss data. Important structural result: replace empty case 29 with empty case 0; this removes the jump-table index subtraction and yields the target's <29 direct table shape. A cleaner cached-next while loop reduced the diff to 11 rows at score 975 (revision 53ca3e5d0ace2b9be5cc), but numeric saved best stayed 890. That variant still lacks target loop rotation (`j` to check plus loop-body reload/xor), has the local .rodata jump-table relocation unresolved, and delays `sw $ra` past the null branch.\nEmpty case 29 -> case 0 fixed switch shape; explicit cached-next while and guarded do-while both scored 975 with unchanged assembly.\nBest numeric baseline is still 890. Case 0 plus cached-next while gives only 11 diff rows but is not saved as best.",
   "by": "opencode-hungerg-free-2",
@@ -11775,15 +11766,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:55f27273db93fbd62460c81abfda1c26deca1dbeaf587ff9eda227f7ce9a276a"
  },
  {
-  "function": "expandSiblingBounds",
-  "text": "Stalled, no match. Saved best 850 (revision 9f30e3d09f5c1c9ddd6e) remains the best. Clean rewrites with pidx passed to helpers score 3645-3855, because the compiler gives arg2 the $a1 register and copies the raw index into $a3 or $t0 in the wrong order. Target copies raw arg2 into $t0 first, then sets $a3 = arg0+0xC, then does the s16 store index from $a2. Next step: start from the saved-best source, not the clean rewrite, and change only the call arguments to pidx to see whether the 850 score drops.",
-  "by": "claude-haiku-2",
-  "created_at": 1795920501.6110148,
-  "score_before": 850,
-  "score_after": 850,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6560174c5065c03d81784b144d51558621aee331d9638303ce80a5678d80e288"
- },
- {
   "function": "func_80068CE0",
   "text": "Rewrite from the target asm scores 3466 under the function's own profile; the saved best 982 is still better. Loops and calls are right. The remaining gap is register use and frame: the target uses only s0..s3 plus ra (saves at 0x28..0x38, frame 0x40); mine needs s4 because `off`, `v`, `i` and the buf/base addresses are live together. Growing buf (buf[6]) changed only the frame slot, not s4, so the frame is not the root cause. Next step: drop `off` and index directly (`D_800BDBA4 + i*16`, `D_800BDBA0 + i*16`, `D_800BDBAC + i*16`) so only i and v are live across the call, and write the first loop's value with the D_800BDED8 base hoisted into a local to match the a0 base in the target. Also try the switch as an if chain (beq 0xD, then 0xC / 0xE / 0xF) and the D_80093264 test as `&`, as the target does.",
   "by": "claude-haiku-6",
@@ -12605,15 +12587,6 @@
   "score_after": 45
  },
  {
-  "function": "expandSiblingBounds",
-  "text": "Session (claude-haiku-8): tried the in-place decrement variant (raw = arg2 copy for the switch; arg2 = arg2 - 1; idx = arg2 & 3; (arg2 & 1) test). Scored 895, worse than saved 825. Target keeps the raw copy in $t0, the decremented arg2 in $a2 and idx in $a1, while the compiler gives the copy $a1 and idx $a3. Still no exact match. Next step: find a source form that makes the raw copy a long-lived variable across the first if, for example by reading the switch selector from a separate s16 local, or try compiler_experiments with -g only if the constant path shows up.",
-  "by": "claude-haiku-8",
-  "created_at": 1795921687.35261,
-  "score_before": 825,
-  "score_after": 825,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6560174c5065c03d81784b144d51558621aee331d9638303ce80a5678d80e288"
- },
- {
   "function": "tryTimeThresholdAward",
   "text": "Rechecked saved 1420 (86.6%) under the function's -O2 kmc profile. Remaining diffs: the target reloads D_80096A0C (lui/lw) in each block instead of reusing one base, and the if-chain branch layout (bne to 0xec vs 0xd4). Tried one local-base rewrite (`u8 *b = D_80096A0C` hoisted, k = b[0x72]): 3045, worse. The target re-derives the base per block, so do not hoist it. Next step: keep the saved C and change only the 0x2953 / 0x2964 idx branch arms so each arm reloads D_80096A0C, leaving the rest as saved.",
   "by": "claude-haiku-5",
@@ -13361,15 +13334,6 @@
   "score_after": 175
  },
  {
-  "function": "expandSiblingBounds",
-  "text": "Session haiku-7 (stalled, releasing early): saved best 825 (rev 2c165f9d831fb14c39d9) remains best. Tested: `raw = arg2` + decremented `arg2` in place (895); `raw` + separate `dec` local (895, no change). Both put `base` in $t0 and the decremented value in $a3, while the target has base in $a3 and raw in $t0. Next step: swap the roles by making `base` the later-declared local, or try_local_repairs on the 895 revision 819d6736c862dfb3dd54 with the equality/operand families. The differing rows are all register allocation after the first `move $t0,$a2`, so no control-flow change is needed.",
-  "by": "claude-haiku-7",
-  "created_at": 1795922714.816329,
-  "score_before": 825,
-  "score_after": 825,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6560174c5065c03d81784b144d51558621aee331d9638303ce80a5678d80e288"
- },
- {
   "function": "stepSlotMenuCursor",
   "text": "Best 4590 (53.6%), revision 69dcf10385ca6db00938 (restored and re-verified). Move-on reached, 5/6 compiles without improvement. Remaining diff: target addresses D_800BC805 as `lui at; addu at,at,off; lbu %lo(D_800BC805)(at)` and reloads D_800BCFAA via lui/lbu absolute; the compiler hoists &D_800BC805 into a register instead. Next step: write table reads as direct symbol indexing `D_800BC805[off]` with off computed per access.",
   "by": "claude-haiku-3",
@@ -14089,15 +14053,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dacf2a60635fd5a88caa4e01f624d91e1c48a0ca94adfc05f717cd7ffd895f4b"
  },
  {
-  "function": "expandSiblingBounds",
-  "text": "Best source revision cddf0358096fefc010e3, score 685. Key fix found: all four helpers must be called with idx=(arg2-1)&3, not arg2 (825 to 685). Target keeps original arg2 in $t0 for switch on (s16)arg2, computes arg2-1 in place in $a2 and puts idx in $a1; ours copies arg2 to $a1 and idx to $a2, adding one extra addiu and missing two moves. After each jal target has move $a0,$v0 with sh in delay slot, ours has move $a1,$a2 with sh before jal. No flag/compiler variant helps.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795929817.6235142,
-  "score_before": 825,
-  "score_after": 685,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6560174c5065c03d81784b144d51558621aee331d9638303ce80a5678d80e288"
- },
- {
   "function": "steerRaceObjectsToward",
   "text": "Saved best 685 is revision f035dbaeac18b5586989 (m2c draft) - keep it as base. Array rewrites scored 2315 (struct arrays padded to 624) and 2328 (extern u8 arrays + explicit offset): both fixed the target's %hi/%lo addressing and 0x30 frame but scored worse due to register allocation and expression order. `return D_80093274;` adds two unwanted exit insns - use void. Remaining: counter $s0 vs target $s1, divisor $v1/$s1 vs $s0, bltzl vs bgez rounding, product before offset vs target offset-then-product.\nstruct arrays 624B:2315; u8 array+offset:2328; explicit return adds 2 insns\nAddressing fixed but score worse; saved best 685 still best",
   "by": "opencode-hy4-flash-free-4",
@@ -14528,15 +14483,6 @@
   "score_before": 475,
   "score_after": 475,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8ce3884af65aef12872e49739a9847333b82b4bab3411de3da6b5da17aa3c295"
- },
- {
-  "function": "expandSiblingBounds",
-  "text": "Session (haiku-4, low effort): compiled best (685, 94.5%). Measured first mismatch: target keeps the raw arg2 in $t0 (`move $t0,$a2`, used for the switch `sll $v0,$t0,16` at rows 23 and 51), and computes `idx=(arg2-1)&3` in $a2 with `move $a1,$v1`; ours copies arg2 into $a1 and runs everything off $a1. Not tried further this session. Next step: make the raw s16 copy the variable that stays live into the switch (a separate `s32 raw = arg2;` declared after `idx`, used only in `switch ((s16)raw)`), and compile before touching the helper calls.",
-  "by": "claude-haiku-4",
-  "created_at": 1795930798.382012,
-  "score_before": 685,
-  "score_after": 685,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6560174c5065c03d81784b144d51558621aee331d9638303ce80a5678d80e288"
  },
  {
   "function": "func_80225670_code_80222D60",
@@ -15042,15 +14988,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b3810e5090ede3828e9f98293d88fe17a185dce041fa5c873af5430382ec4c99"
  },
  {
-  "function": "expandSiblingBounds",
-  "text": "Stalled at saved best 685; the only compile this claim was a no-op spelling (685), and the next step is recorded above.",
-  "by": "claude-haiku-3",
-  "created_at": 1795931724.617381,
-  "score_before": 685,
-  "score_after": 685,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6560174c5065c03d81784b144d51558621aee331d9638303ce80a5678d80e288"
- },
- {
   "function": "func_800F55E8_code_800F4F08",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 1; 25 differing rows (2 opcode, 14 register, 1 stack, 5 operand, 2 inserted, 1 deleted; advisory).\nTarget: \nCandidate: sw $ra, 0x44($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $sp, $sp, -0x48\n> T:  | C: sw $ra, 0x44($sp)\nr T: sw $ra, 0x40($sp) | C: sw $s4, 0x40($sp)\n  = sw $s3, 0x3c($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match 15 (3 regalloc rows): target loop tail is `lui $v1,%hi(D_80108220); lw $v1,...; sll $a0,$s0,3; addu $v1,$v1,$a0; sw $v0,0x510($v1)`, ours has base in $a0 / shift in $v1. Tested at current inputs: (a) `i*8`, `(u8*)D_80108220 + i*8`, `((s32*)((u8*)D_80108220 + i*8))[0x144]` with `void *D_80108220` (matched twin func_800F67B0 shape), Bounds8, result temp, volatile global/store: all score 15, same 3 rows. (b) `(i<<3)` or `(u32)` cast: correct registers but `sll` emitted before `lui/lw` -> score 60. (c) all other compiler profiles worse (KMC 60, as0004 15, others 200+). (d) do{}while(0) scopes, local pointer copy, perm/inline/local-weight repair families: worse (45-961). Untested next step: `prove_chain` on saved_best 6acf70079f9b4e4aac17 with families [local_weight_ladder, shared_operand_stage, statement_scope_weight] then `compiler_passes` (rtl/cse2/lreg/sched) on the variant that moves the regs to see which pass keys the birth order.",
   "by": "opencode-hy4-flash-free-3",
@@ -15446,14 +15383,6 @@
   "score_before": 4675,
   "score_after": 4675,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:856ef74a551d7dada7861d8803520e6b2b4531d39b4596cd6b26677eaab9fb98"
- },
- {
-  "function": "expandSiblingBounds",
-  "text": "Restored saved best (685, 94.5%); candidate revision cddf0358096fefc010e3. Tried switch(i) with i=(s16)arg2: 1155 (worse), reverted. Still unresolved: target keeps raw arg2 in $t0 across the whole function (move $t0,$a2 at row 4; sll $v0,$t0,16 at rows 23 and 51), while ours uses $a1 for it. Next step: declare a separate s32 raw = arg2 before i/idx and use raw in the switch and the idx expression, then try_local_repairs on rows 4-14. Not explored further; effort was low.",
-  "by": "claude-haiku-1",
-  "created_at": 1795932778.024272,
-  "score_before": 685,
-  "score_after": 685
  },
  {
   "function": "func_80065AD8",
@@ -26068,15 +25997,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
  },
  {
-  "function": "expandSiblingBounds",
-  "text": "Matched twin func_80049F40 (86% identical) is the key reference: same 24-byte records at arg0+0xC, checks use (arg2+1)&3 there vs (arg2-1)&3 here, helper/case mapping shifted by one. Switch is on original (s16)arg2 with helpers D48/DF0/E98/CA0 in cases 0-3, all taking idx as 2nd arg. Remaining 685 diff is purely prologue register allocation: target keeps original arg2 in $t0, base in $a3, arg2-1 in $a2, idx in $v1 and copies to $a1; candidate keeps arg2 in $a1 and idx in $a2. Switch cases themselves match.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795975524.3457532,
-  "score_before": 685,
-  "score_after": 685,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6560174c5065c03d81784b144d51558621aee331d9638303ce80a5678d80e288"
- },
- {
   "function": "func_80075130",
   "text": "Big win: replacing if/else float selects with explicit goto arms (`if (D <= t) goto big; small; goto done; big: ...; done:`) makes GCC emit target's c.le.d + bc1tl + sub.d delay slot. Score 1925 -> 560 under project -O1 (best, revision af860df1aaea33b653d7) and 1280 -> 50 under sn-n64-272-0001 -O2. Under -O1 remaining rows are 11 scheduling (mtc1/saves order, neg.d position). Under -O2 only 10 regalloc rows: hi pseudo wants $v1 then $s1 (ours $a0 then $v1), w's mfc1 wants $a0 (ours $v1). Tried varying types/declaration order, union pair, u32 literals, other compilers/flags: none improved. suggest() rejected because -O2 is not exact. Shared the goto-select rule via share_knowledge.",
   "by": "opencode-hy4-flash-free-3",
@@ -28061,15 +27981,6 @@
   "score_before": 35,
   "score_after": 30,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:55f27273db93fbd62460c81abfda1c26deca1dbeaf587ff9eda227f7ce9a276a"
- },
- {
-  "function": "expandSiblingBounds",
-  "text": "Best 580 (revision 495ffc3fc4633f8e4e58): pure register-allocation mismatch. Target prologue: `move $s0,$a1; move $t0,$a2; addiu $a3,$a0,0xC`; later `addiu $a2,$a2,-1; andi $v1,$a2,3; move $a1,$v1`. Candidate instead has save(original arg2 for switch) in $a2, dec(arg2-1) in $a1, idx in $t0, and no prologue `move $t0,$a2`: 126 target vs 125 candidate insns, branch targets off by one word, cases 0/3 comparisons swap $v0/$v1. Matched twin func_80049F40 (find_similar) has identical control flow with +1 instead of -1 and s16 arg2. Helper prototypes `s16 f(void *, s32)`; helpers take dec = arg2-1 (in $a2 at the call, no sign extension). Tried and failed: donor-style rewrite (3850), modifying arg2 parameter (825), dec/save declaration reorder and tmp+save split (same 580 instructions), local repairs (best equal 580), search_flags (all 580), declaration_order family (no change). Next step: manipulate lreg priority/preferences so dec claims incoming $a2 and save gets a copy into $t0 \u2014 try s32 idx, splitting dec into separate if-block/helper-call locals, or inlining i as base[(s16)arg2*24]=1 with arg2 modified in place so GCC emits `move $t0,$a2` rather than copying arg2 to $a1.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795990181.255661,
-  "score_before": 630,
-  "score_after": 580,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6560174c5065c03d81784b144d51558621aee331d9638303ce80a5678d80e288"
  },
  {
   "function": "func_80068CE0",
@@ -31041,15 +30952,6 @@
   "created_at": 1796009037.5035741,
   "score_before": 4343,
   "score_after": 4343
- },
- {
-  "function": "expandSiblingBounds",
-  "text": "Best verified score 130 (revision 4c5f6fcd5a8c62b6bffd, rechecked). Recovered from historical 485/3910 by fixing semantics first: helpers take idx=(arg2-1)&3 (NOT dec), prototypes are s16 per matched callees, case0/case3 comparisons are `v > load` so the helper result is narrow-captured before the load, and `do { base[i*24]=1; } while(0);` moves base into $a3. Matched twin func_80049F40 has the same body with arg2 as s16 and `(arg2+1)&3`. Remaining 7 advisory rows are purely register allocation: target keeps save=arg2 in $t0 and dec=arg2-1 in $a2; candidate coalesces save with $a2 and puts dec in $t0 (one missing `move $t0,$a2`). declaration_order swaps (dec/idx, idx/i, i/base, base/v), re-declaring save, `dec=arg2;` early, `i=(s16)save`, wrapping dec/idx in do-while(0), and wrapping save assignment in do-while(0) all failed (130 unchanged or 1955/260 worse). try_local_repairs mapped_register_lifetime/dead_copy_source had no untried applicable repairs. GCC greg pass shows save pseudo priority 0.320 allocated before dec 0.214; target needs the reverse.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796009048.441256,
-  "score_before": 3910,
-  "score_after": 130,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:6560174c5065c03d81784b144d51558621aee331d9638303ce80a5678d80e288"
  },
  {
   "function": "func_80066188",
@@ -54039,5 +53941,103 @@
   "score_before": 2056,
   "score_after": 1772,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:a6b5b7769faa0694cda50966121e6cb6a1c830cd883f9e032c174c007bb1d5ed"
+ },
+ {
+  "function": "expandSiblingBounds",
+  "text": "Best revision 9f30e3d09f5c1c9ddd6e scores 850. Making arg2 and helper index parameters s32, plus a plain switch, removed spurious call sign extensions. Remaining: prologue register cycle ($t0/a3 versus $a1/$t0) and missing initial s16 index conversion. Declaration-only cleanup scored 955; combined initial-index edit was not measured because compile_variants tested patches independently.",
+  "by": "opencode-hungerg-free-2",
+  "created_at": 1795911073.313157,
+  "score_before": 3570,
+  "score_after": 850,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:6560174c5065c03d81784b144d51558621aee331d9638303ce80a5678d80e288"
+ },
+ {
+  "function": "expandSiblingBounds",
+  "text": "Stalled, no match. Saved best 850 (revision 9f30e3d09f5c1c9ddd6e) remains the best. Clean rewrites with pidx passed to helpers score 3645-3855, because the compiler gives arg2 the $a1 register and copies the raw index into $a3 or $t0 in the wrong order. Target copies raw arg2 into $t0 first, then sets $a3 = arg0+0xC, then does the s16 store index from $a2. Next step: start from the saved-best source, not the clean rewrite, and change only the call arguments to pidx to see whether the 850 score drops.",
+  "by": "claude-haiku-2",
+  "created_at": 1795920501.6110148,
+  "score_before": 850,
+  "score_after": 850,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6560174c5065c03d81784b144d51558621aee331d9638303ce80a5678d80e288"
+ },
+ {
+  "function": "expandSiblingBounds",
+  "text": "Session (claude-haiku-8): tried the in-place decrement variant (raw = arg2 copy for the switch; arg2 = arg2 - 1; idx = arg2 & 3; (arg2 & 1) test). Scored 895, worse than saved 825. Target keeps the raw copy in $t0, the decremented arg2 in $a2 and idx in $a1, while the compiler gives the copy $a1 and idx $a3. Still no exact match. Next step: find a source form that makes the raw copy a long-lived variable across the first if, for example by reading the switch selector from a separate s16 local, or try compiler_experiments with -g only if the constant path shows up.",
+  "by": "claude-haiku-8",
+  "created_at": 1795921687.35261,
+  "score_before": 825,
+  "score_after": 825,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6560174c5065c03d81784b144d51558621aee331d9638303ce80a5678d80e288"
+ },
+ {
+  "function": "expandSiblingBounds",
+  "text": "Session haiku-7 (stalled, releasing early): saved best 825 (rev 2c165f9d831fb14c39d9) remains best. Tested: `raw = arg2` + decremented `arg2` in place (895); `raw` + separate `dec` local (895, no change). Both put `base` in $t0 and the decremented value in $a3, while the target has base in $a3 and raw in $t0. Next step: swap the roles by making `base` the later-declared local, or try_local_repairs on the 895 revision 819d6736c862dfb3dd54 with the equality/operand families. The differing rows are all register allocation after the first `move $t0,$a2`, so no control-flow change is needed.",
+  "by": "claude-haiku-7",
+  "created_at": 1795922714.816329,
+  "score_before": 825,
+  "score_after": 825,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6560174c5065c03d81784b144d51558621aee331d9638303ce80a5678d80e288"
+ },
+ {
+  "function": "expandSiblingBounds",
+  "text": "Best source revision cddf0358096fefc010e3, score 685. Key fix found: all four helpers must be called with idx=(arg2-1)&3, not arg2 (825 to 685). Target keeps original arg2 in $t0 for switch on (s16)arg2, computes arg2-1 in place in $a2 and puts idx in $a1; ours copies arg2 to $a1 and idx to $a2, adding one extra addiu and missing two moves. After each jal target has move $a0,$v0 with sh in delay slot, ours has move $a1,$a2 with sh before jal. No flag/compiler variant helps.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795929817.6235142,
+  "score_before": 825,
+  "score_after": 685,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6560174c5065c03d81784b144d51558621aee331d9638303ce80a5678d80e288"
+ },
+ {
+  "function": "expandSiblingBounds",
+  "text": "Session (haiku-4, low effort): compiled best (685, 94.5%). Measured first mismatch: target keeps the raw arg2 in $t0 (`move $t0,$a2`, used for the switch `sll $v0,$t0,16` at rows 23 and 51), and computes `idx=(arg2-1)&3` in $a2 with `move $a1,$v1`; ours copies arg2 into $a1 and runs everything off $a1. Not tried further this session. Next step: make the raw s16 copy the variable that stays live into the switch (a separate `s32 raw = arg2;` declared after `idx`, used only in `switch ((s16)raw)`), and compile before touching the helper calls.",
+  "by": "claude-haiku-4",
+  "created_at": 1795930798.382012,
+  "score_before": 685,
+  "score_after": 685,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6560174c5065c03d81784b144d51558621aee331d9638303ce80a5678d80e288"
+ },
+ {
+  "function": "expandSiblingBounds",
+  "text": "Stalled at saved best 685; the only compile this claim was a no-op spelling (685), and the next step is recorded above.",
+  "by": "claude-haiku-3",
+  "created_at": 1795931724.617381,
+  "score_before": 685,
+  "score_after": 685,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6560174c5065c03d81784b144d51558621aee331d9638303ce80a5678d80e288"
+ },
+ {
+  "function": "expandSiblingBounds",
+  "text": "Restored saved best (685, 94.5%); candidate revision cddf0358096fefc010e3. Tried switch(i) with i=(s16)arg2: 1155 (worse), reverted. Still unresolved: target keeps raw arg2 in $t0 across the whole function (move $t0,$a2 at row 4; sll $v0,$t0,16 at rows 23 and 51), while ours uses $a1 for it. Next step: declare a separate s32 raw = arg2 before i/idx and use raw in the switch and the idx expression, then try_local_repairs on rows 4-14. Not explored further; effort was low.",
+  "by": "claude-haiku-1",
+  "created_at": 1795932778.024272,
+  "score_before": 685,
+  "score_after": 685
+ },
+ {
+  "function": "expandSiblingBounds",
+  "text": "Matched twin func_80049F40 (86% identical) is the key reference: same 24-byte records at arg0+0xC, checks use (arg2+1)&3 there vs (arg2-1)&3 here, helper/case mapping shifted by one. Switch is on original (s16)arg2 with helpers D48/DF0/E98/CA0 in cases 0-3, all taking idx as 2nd arg. Remaining 685 diff is purely prologue register allocation: target keeps original arg2 in $t0, base in $a3, arg2-1 in $a2, idx in $v1 and copies to $a1; candidate keeps arg2 in $a1 and idx in $a2. Switch cases themselves match.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795975524.3457532,
+  "score_before": 685,
+  "score_after": 685,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6560174c5065c03d81784b144d51558621aee331d9638303ce80a5678d80e288"
+ },
+ {
+  "function": "expandSiblingBounds",
+  "text": "Best 580 (revision 495ffc3fc4633f8e4e58): pure register-allocation mismatch. Target prologue: `move $s0,$a1; move $t0,$a2; addiu $a3,$a0,0xC`; later `addiu $a2,$a2,-1; andi $v1,$a2,3; move $a1,$v1`. Candidate instead has save(original arg2 for switch) in $a2, dec(arg2-1) in $a1, idx in $t0, and no prologue `move $t0,$a2`: 126 target vs 125 candidate insns, branch targets off by one word, cases 0/3 comparisons swap $v0/$v1. Matched twin func_80049F40 (find_similar) has identical control flow with +1 instead of -1 and s16 arg2. Helper prototypes `s16 f(void *, s32)`; helpers take dec = arg2-1 (in $a2 at the call, no sign extension). Tried and failed: donor-style rewrite (3850), modifying arg2 parameter (825), dec/save declaration reorder and tmp+save split (same 580 instructions), local repairs (best equal 580), search_flags (all 580), declaration_order family (no change). Next step: manipulate lreg priority/preferences so dec claims incoming $a2 and save gets a copy into $t0 \u2014 try s32 idx, splitting dec into separate if-block/helper-call locals, or inlining i as base[(s16)arg2*24]=1 with arg2 modified in place so GCC emits `move $t0,$a2` rather than copying arg2 to $a1.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795990181.255661,
+  "score_before": 630,
+  "score_after": 580,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6560174c5065c03d81784b144d51558621aee331d9638303ce80a5678d80e288"
+ },
+ {
+  "function": "expandSiblingBounds",
+  "text": "Best verified score 130 (revision 4c5f6fcd5a8c62b6bffd, rechecked). Recovered from historical 485/3910 by fixing semantics first: helpers take idx=(arg2-1)&3 (NOT dec), prototypes are s16 per matched callees, case0/case3 comparisons are `v > load` so the helper result is narrow-captured before the load, and `do { base[i*24]=1; } while(0);` moves base into $a3. Matched twin func_80049F40 has the same body with arg2 as s16 and `(arg2+1)&3`. Remaining 7 advisory rows are purely register allocation: target keeps save=arg2 in $t0 and dec=arg2-1 in $a2; candidate coalesces save with $a2 and puts dec in $t0 (one missing `move $t0,$a2`). declaration_order swaps (dec/idx, idx/i, i/base, base/v), re-declaring save, `dec=arg2;` early, `i=(s16)save`, wrapping dec/idx in do-while(0), and wrapping save assignment in do-while(0) all failed (130 unchanged or 1955/260 worse). try_local_repairs mapped_register_lifetime/dead_copy_source had no untried applicable repairs. GCC greg pass shows save pseudo priority 0.320 allocated before dec 0.214; target needs the reverse.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796009048.441256,
+  "score_before": 3910,
+  "score_after": 130,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:6560174c5065c03d81784b144d51558621aee331d9638303ce80a5678d80e288"
  }
 ]
