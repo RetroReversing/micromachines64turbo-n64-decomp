@@ -16,7 +16,7 @@ M2C_UNK setTransformSlotPose(s32, u16 *, void *);          /* extern */
 M2C_UNK func_800464BC(s32, u16 *, void *);          /* extern */
 M2C_UNK updateObjectTransformSlot(void *);              /* extern */
 M2C_UNK updateObjectTransformSlotB(void *);              /* extern */
-M2C_UNK func_80069BF4(void *);              /* extern */
+M2C_UNK updateObjectTransformSlotC(void *);              /* extern */
 M2C_UNK func_8006E9E4(void *, void *, void *);      /* extern */
 
 /* Dispatches on the object's state at 0x46: pushes the position into the pose slot for the states that use one, and forwards the other states to their handlers. */ void updateObjectPoseState(void *arg0) {
@@ -47,7 +47,7 @@ M2C_UNK func_8006E9E4(void *, void *, void *);      /* extern */
         return;
     case 18:
     case 19:
-        func_80069BF4(arg0);
+        updateObjectTransformSlotC(arg0);
         return;
     case 6:
     case 16:
