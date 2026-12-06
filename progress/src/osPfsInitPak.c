@@ -46,8 +46,8 @@ typedef struct {
     u16 inverted_checksum;
 } __OSPackId;
 
-extern void  func_800774C4(void);
-extern void  func_80077530(void);
+extern void  __osSiGetAccess(void);
+extern void  __osSiRelAccess(void);
 extern s32   getPakStatus(OSMesgQueue *queue, int channel);
 extern void  func_8007ACA0(const void *, void *, int);
 extern s32   __osPfsSelectBank(OSPfs *pfs, u8 bank);
@@ -69,11 +69,11 @@ extern s32   osPfsChecker(OSPfs *pfs);
     __OSPackId* id;
     __OSPackId newid;
 
-    func_800774C4();
+    __osSiGetAccess();
 
     ret = getPakStatus(queue, channel);
 
-    func_80077530();
+    __osSiRelAccess();
 
     if (ret != 0) {
         return ret;

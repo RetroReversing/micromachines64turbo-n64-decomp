@@ -18,7 +18,7 @@
 /* identical to func_8000A830 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in __osPfsRequestOneChannel in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 extern s32 D_800C6A3C;
-extern s8 contLastCmd;
+extern s8 __osContLastCmd;
 
 typedef struct {
     s8 a;
@@ -46,7 +46,7 @@ void __osPfsRequestOneChannel(s32 zero_count) {
     *status_word = 1;
     cmd.a = 1;
     cmd.b = 3;
-    contLastCmd = 0;
+    __osContLastCmd = 0;
     cmd.c = 0;
     fill = 0xFF;
     cmd.d = fill;

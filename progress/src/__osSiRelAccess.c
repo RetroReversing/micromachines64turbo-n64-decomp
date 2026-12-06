@@ -12,20 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern s32 D_8009A2B0;
-extern M2C_UNK D_800C5510;
 extern M2C_UNK D_800C5520;
 
-void func_800774C4(void) {
-    M2C_UNK sp10;
-
-    if (D_8009A2B0 == 0) {
-        D_8009A2B0 = 1;
-        osCreateMesgQueue(&D_800C5520, &D_800C5510, 1);
-        osSendMesg(&D_800C5520, 0, 0);
-    }
-    osRecvMesg(&D_800C5520, &sp10, 1);
+void __osSiRelAccess(void) {
+    osSendMesg(&D_800C5520, 0, 0);
 }

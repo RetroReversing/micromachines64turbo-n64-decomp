@@ -51,11 +51,11 @@ typedef struct {
       u8 datacrc;
 } __OSContRamReadFormat;
 
-extern u8 contLastCmd;
+extern u8 __osContLastCmd;
 extern s32 osRecvMesg(OSMesgQueue *, OSMesg *, s32);
 extern s32 __osSiRawStartDma(s32, void *);
-void func_800774C4(void);
-void func_80077530(void);
+void __osSiGetAccess(void);
+void __osSiRelAccess(void);
 static OSPifRam __MotorDataBuf[4] __attribute__((aligned(8)));
 
 /* Runs one rumble-pak command on the channel's 32-byte block. flag is the fill byte:
@@ -70,7 +70,7 @@ static OSPifRam __MotorDataBuf[4] __attribute__((aligned(8)));
         return 5;
     }
 
-    func_800774C4();
+    __osSiGetAccess();
     __MotorDataBuf[controller->channel].pifstatus = 1;
     block += controller->channel;
 
@@ -78,7 +78,7 @@ static OSPifRam __MotorDataBuf[4] __attribute__((aligned(8)));
         ((__OSContRamReadFormat *)block)->data[i] = fillByte;
     }
 
-    contLastCmd = 0xfe;
+    __osContLastCmd = 0xfe;
     __osSiRawStartDma(1, &__MotorDataBuf[controller->channel]);
     osRecvMesg(controller->queue, 0, 1);
     ret = __osSiRawStartDma(0, &__MotorDataBuf[controller->channel]);
@@ -97,7 +97,7 @@ static OSPifRam __MotorDataBuf[4] __attribute__((aligned(8)));
         }
     }
 
-    func_80077530();
+    __osSiRelAccess();
 
     return ret;
 }

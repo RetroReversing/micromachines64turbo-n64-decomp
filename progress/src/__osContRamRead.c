@@ -17,13 +17,13 @@ typedef struct {
     u8 data[32];
     u8 datacrc;
 } __OSContRamReadFormat;
-extern u8 contLastCmd;
+extern u8 __osContLastCmd;
 extern s32 contLastChannel;
 extern OSPifRam osPifRam;
 s32 __osContAddressCrc(u32);
 u8 __osContDataCrc(void *);
-s32 func_800774C4();
-s32 func_80077530();
+s32 __osSiGetAccess();
+s32 __osSiRelAccess();
 s32 __osSiRawStartDma();
 s32 func_8007ACA0();
 u32 getPakStatus();
@@ -40,9 +40,9 @@ u32 __osContRamRead(s32 msgQueue, s32 channel, u16 ramAddr, s32 dstBuf)
     result = 0;
     pifCmd = (u8 *)&osPifRam;
     retriesLeft = 2;
-    func_800774C4();
-    if (contLastCmd != 2 || contLastChannel != channel) {
-        contLastCmd = 2;
+    __osSiGetAccess();
+    if (__osContLastCmd != 2 || contLastChannel != channel) {
+        __osContLastCmd = 2;
         contLastChannel = channel;
         for (i = 0; i < channel; i++) {
             *pifCmd++ = 0;
@@ -79,6 +79,6 @@ u32 __osContRamRead(s32 msgQueue, s32 channel, u16 ramAddr, s32 dstBuf)
             result = 1;
         }
     } while (result == 4 && retriesLeft-- >= 0);
-    func_80077530();
+    __osSiRelAccess();
     return result;
 }
