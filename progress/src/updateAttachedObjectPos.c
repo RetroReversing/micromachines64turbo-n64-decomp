@@ -16,45 +16,45 @@ s32 fixedSin12();
 s32 fixedCos12();
 s32 func_800495C0();
 
-void updateAttachedObjectPos(void *arg0, s32 arg1, s32 arg2) {
-    s32 temp_s4;
-    s32 var_s3;
+/* Positions an object relative to its parent track point: while on the path it follows the path point and offsets by the object's lateral and forward distance; otherwise it snaps to the parent with a heading-rotated offset. */ void updateAttachedObjectPos(void *object, s32 segmentIndex, s32 pointIndex) {
+    s32 heading;
+    s32 newPos;
     s32 temp_s0_2;
     s32 temp_s0_3;
     s32 temp_s0_4;
     s32 temp_s0_5;
-    s32 temp_s3;
-    s32 temp_s3_2;
-    void *temp_s0;
-    void *temp_s2;
+    s32 pathTable;
+    s32 pathPos;
+    void *parent;
+    void *attach;
 
     do {
-    temp_s0 = (*(s32 **)((s8 *)arg0 + 0x14));
-    temp_s2 = (*(s32 **)((s8 *)arg0 + 0x18));
-    temp_s4 = (*(s16 *)((s8 *)temp_s0 + 0xC));
+    parent = (*(s32 **)((s8 *)object + 0x14));
+    attach = (*(s32 **)((s8 *)object + 0x18));
+    heading = (*(s16 *)((s8 *)parent + 0xC));
     } while (0);
-    if (((*(s16 *)((s8 *)arg0 + 0xC)) + (*(s16 *)((s8 *)arg0 + 0xE))) < (*(s32 *)((s8 *)temp_s0 + 0x80))) {
-        var_s3 = (*(s16 *)((s8 *)temp_s2 + 2)) + ((s32) ((*(s16 *)((s8 *)arg0 + 0xC)) * func_800495C0(-(*(s16 *)((s8 *)temp_s2 + 0xE)))) / 4096);
-        { var_s3 = var_s3 + ((s32) ((*(s16 *)((s8 *)arg0 + 0xE)) * func_800495C0((*(s16 *)((s8 *)temp_s2 + 0xC)))) / 4096); }
-        temp_s0_3 = fixedCos12(temp_s4);
-        (*(s16 *)((s8 *)arg0 + 0x22)) = (s16) ((s32) (((*(s16 *)((s8 *)temp_s2 + 0xC)) * temp_s0_3) - ((*(s16 *)((s8 *)temp_s2 + 0xE)) * fixedSin12(temp_s4))) / 4096);
-        temp_s0_3 = fixedCos12(temp_s4);
-        { { (*(s16 *)((s8 *)arg0 + 0x24)) = (s16) ((s32) (((*(s16 *)((s8 *)temp_s2 + 0xE)) * temp_s0_3) - ((*(s16 *)((s8 *)temp_s2 + 0xC)) * fixedSin12(temp_s4))) / 4096); } }
-        (*(s16 *)((s8 *)arg0 + 0x20)) = 1;
+    if (((*(s16 *)((s8 *)object + 0xC)) + (*(s16 *)((s8 *)object + 0xE))) < (*(s32 *)((s8 *)parent + 0x80))) {
+        newPos = (*(s16 *)((s8 *)attach + 2)) + ((s32) ((*(s16 *)((s8 *)object + 0xC)) * func_800495C0(-(*(s16 *)((s8 *)attach + 0xE)))) / 4096);
+        { newPos = newPos + ((s32) ((*(s16 *)((s8 *)object + 0xE)) * func_800495C0((*(s16 *)((s8 *)attach + 0xC)))) / 4096); }
+        temp_s0_3 = fixedCos12(heading);
+        (*(s16 *)((s8 *)object + 0x22)) = (s16) ((s32) (((*(s16 *)((s8 *)attach + 0xC)) * temp_s0_3) - ((*(s16 *)((s8 *)attach + 0xE)) * fixedSin12(heading))) / 4096);
+        temp_s0_3 = fixedCos12(heading);
+        { { (*(s16 *)((s8 *)object + 0x24)) = (s16) ((s32) (((*(s16 *)((s8 *)attach + 0xE)) * temp_s0_3) - ((*(s16 *)((s8 *)attach + 0xC)) * fixedSin12(heading))) / 4096); } }
+        (*(s16 *)((s8 *)object + 0x20)) = 1;
     } else {
-      s32 temp_a1;
-      s32 cs;
-        cs = func_800495C0(-(*(s16 *)((s8 *)temp_s2 + 0x12)));
-        temp_a1 = (arg1 + 1) * (*(s32 *)((s8 *)temp_s0 + 0x7C));
-        temp_s3 = (*(s32 *)((s8 *)temp_s0 + 0x98));
-        temp_s3_2 = (*(s16 *)((s8 *)((temp_a1 + arg2) * 0x14 + temp_s3 + 0x16))) + ((s32) (((*(s16 *)((s8 *)arg0 + 0xC)) - (*(s32 *)((s8 *)temp_s0 + 0x80))) * cs) / 4096);
-        var_s3 = temp_s3_2 + ((s32) (((*(s16 *)((s8 *)arg0 + 0xE)) - (*(s32 *)((s8 *)temp_s0 + 0x84))) * func_800495C0((*(s16 *)((s8 *)temp_s2 + 0x10)))) / 4096);
-        temp_s0_4 = fixedCos12(temp_s4);
-        { { (*(s16 *)((s8 *)arg0 + 0x22)) = (s16) ((s32) (((*(s16 *)((s8 *)temp_s2 + 0x10)) * temp_s0_4) - ((*(s16 *)((s8 *)temp_s2 + 0x12)) * fixedSin12(temp_s4))) / 4096); } }
-        temp_s0_5 = fixedCos12(temp_s4);
-        { { (*(s16 *)((s8 *)arg0 + 0x24)) = (s16) ((s32) (((*(s16 *)((s8 *)temp_s2 + 0x12)) * temp_s0_5) - ((*(s16 *)((s8 *)temp_s2 + 0x10)) * fixedSin12(temp_s4))) / 4096); } }
-        (*(s16 *)((s8 *)arg0 + 0x20)) = 0;
+      s32 pathOffset;
+      s32 cosHeading;
+        cosHeading = func_800495C0(-(*(s16 *)((s8 *)attach + 0x12)));
+        pathOffset = (segmentIndex + 1) * (*(s32 *)((s8 *)parent + 0x7C));
+        pathTable = (*(s32 *)((s8 *)parent + 0x98));
+        pathPos = (*(s16 *)((s8 *)((pathOffset + pointIndex) * 0x14 + pathTable + 0x16))) + ((s32) (((*(s16 *)((s8 *)object + 0xC)) - (*(s32 *)((s8 *)parent + 0x80))) * cosHeading) / 4096);
+        newPos = pathPos + ((s32) (((*(s16 *)((s8 *)object + 0xE)) - (*(s32 *)((s8 *)parent + 0x84))) * func_800495C0((*(s16 *)((s8 *)attach + 0x10)))) / 4096);
+        temp_s0_4 = fixedCos12(heading);
+        { { (*(s16 *)((s8 *)object + 0x22)) = (s16) ((s32) (((*(s16 *)((s8 *)attach + 0x10)) * temp_s0_4) - ((*(s16 *)((s8 *)attach + 0x12)) * fixedSin12(heading))) / 4096); } }
+        temp_s0_5 = fixedCos12(heading);
+        { { (*(s16 *)((s8 *)object + 0x24)) = (s16) ((s32) (((*(s16 *)((s8 *)attach + 0x12)) * temp_s0_5) - ((*(s16 *)((s8 *)attach + 0x10)) * fixedSin12(heading))) / 4096); } }
+        (*(s16 *)((s8 *)object + 0x20)) = 0;
     }
-    (*(s16 *)((s8 *)arg0 + 8)) = var_s3;
-    { { (*(s32 *)((s8 *)arg0 + 0)) = (s32) (var_s3 + (*(s32 *)((s8 *)arg0 + 0))); } }
+    (*(s16 *)((s8 *)object + 8)) = newPos;
+    { { (*(s32 *)((s8 *)object + 0)) = (s32) (newPos + (*(s32 *)((s8 *)object + 0))); } }
 }

@@ -7136,15 +7136,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:4e0beb46a47913e9538bbb3931af6f1bd83916fe97850163841bed6c48ec019c"
  },
  {
-  "function": "updateAttachedObjectPos",
-  "text": "Best is 75 (99.5%): m2c draft with the else-branch temp_a1 kept inline and the nested { } blocks removed. Remaining diff: target computes (arg1+1)*X, then loads 0x98 into a register, then adds arg2 (addu a0,a0,s5 after the load), then sll 2. Tried: hoisting base_ and temp_a1 into separate statements (score 1032, new frame slot shifts the saved registers, so do not declare extra locals). Next step: keep the same C and try only reordering the `+ arg2` against the 0x98 load inside the else branch, without adding locals.",
-  "by": "claude-haiku-3",
-  "created_at": 1795913797.5178812,
-  "score_before": 75,
-  "score_after": 75,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:e931a9eda5bbbd8d95e98a1d8414b7a15fb004b51e9a167fa3c990f2f77125de"
- },
- {
   "function": "updateCheatCodeInput",
   "text": "Best saved score 400 (97.6%) at revision 08e0debfe2f02bc76f21, the inherited C unchanged. Three measured variants, none better: (a) temp2 = D_800932AC<<5 with D_800932C0+temp2+D_800932A8*4 scored 1005; (b) D_800932C0+(D_800932AC<<5)+(D_800932A8<<2) scored 870; (c) full rewrite with a single temp scored 1005. Remaining diff: target computes the table address first (lui/addiu of D_800932C0 then addu with the <<5 term) and loads D_800932A8 late; the compiler keeps the array base in $at instead. Also the switch jump table jtbl_80025DC0 differs by one entry (ROM 0x80025DC4 vs ours), so case block sizes/order differ, which may be the real blocker. Untested next step: reorder the switch cases (e.g. case 1 body placed last, or case 2 before case 0) and check jtbl_80025DC0 before changing the address math.",
   "by": "claude-haiku-6",
@@ -15792,14 +15783,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3b136a99a26267eb6ecda39564ed94f55ef0549bedaa85ccd32e479adc495027"
  },
  {
-  "function": "updateAttachedObjectPos",
-  "text": "Not matched. Measured: flat rewrite of the draft (nested blocks removed) scores 135 (99.1%), 160 insns, only register/order differences. try_local_repairs variant 1 (drop var_s3, reuse temp_s3 for the running sum) scores 120; the inline byte-address helper and u32 var_s3 variants score 135 (no change). Saved best is still 75 (m2c draft with the else-branch `temp_a1` kept inline, from an earlier agent); restore it with get_candidate(base=\"saved_best\") first. Remaining diff: target keeps arg1 in $s3 (`move $s3,$a1`) and loads 0x14 into $s0, ours the reverse; the `addu $a0,$a0,$s5` before the 0x98 load is also out of order. Next step (untested): from the 75 version, declare temp_s2 before temp_s0 and compile once; if the rows 9-23 registers don't move, the struct pointer order needs a different source form.",
-  "by": "claude-haiku-1",
-  "created_at": 1795933074.744048,
-  "score_before": 75,
-  "score_after": 75
- },
- {
   "function": "updateRumbleOscillator",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to compile. The machine draft is unusable: it references undeclared D_80093268 / D_800BD9E0 and contains a 'web' temp chain from func_800296B0(0x7FFF) that is garbage. Target structure (from get_assembly lines 12-52): if *(arg0+0x30)==0 then set it to 3; test (arg0+0x1CC)==4 or ==8 and D_8009418C != 0; s3 = abs(arg0+0x88) clamped to 0x1770; the 0x7FFF random values are reduced by the magic multiply 0x20005 (x % 0x7FFF via mulhi), then multiplied by 0x45E7B273 (divide-by-30000 magic). Next step: rewrite from the assembly with a clean two-branch structure, not from this draft.",
   "by": "claude-haiku-4",
@@ -16771,15 +16754,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a2e3c3f6e30797e2b55f375ad8830e06b746b7184982bd9b0141181c70187a17"
  },
  {
-  "function": "updateAttachedObjectPos",
-  "text": "Not matched. Best saved score 75 (m2c draft, else-branch temp_a1 inline, nested blocks removed). Three variants this session: flat rewrite 135; idx=arg1 local copy 140; a1=arg1 local first 140. All show the same diff: target keeps arg1 in $s3 from the start (move $s3,$a1 at row 9), ours uses $s0/$s5 for it, and the arg0 pointer loads shift registers. Local copies of arg1 do not change the allocation. Next step: restore saved_best (75), then try moving the first use of arg1 ahead of the temp_s0 load, or compiler_experiments on register pressure.",
-  "by": "claude-haiku-5",
-  "created_at": 1795935731.498102,
-  "score_before": 75,
-  "score_after": 75,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e931a9eda5bbbd8d95e98a1d8414b7a15fb004b51e9a167fa3c990f2f77125de"
- },
- {
   "function": "updateRumbleOscillator",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. The machine draft does not compile: it uses undeclared D_80093268 and D_800BD9E0 and a garbage 'web' temp chain around func_800296B0(0x7FFF). Target structure: if arg0+0x30 == 0, set it to 3; if arg0+0x1CC is 4 or 8 and D_8009418C != 0, s3 = clamp(abs(arg0+0x88), 0x1770) and s4 = (rand_part * s3) / 30000 via a magic-multiply sequence (0x20005 and 0x45E7B273 constants). Next step: rewrite the random-scaling expression from get_assembly lines 52+ before any compile.",
   "by": "claude-haiku-7",
@@ -17199,15 +17173,6 @@
   "score_before": 3645,
   "score_after": 3015,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9505a3f45d020d8cb019f14c8e98d13228d3cc12e2c3f39e304ad222380d114f"
- },
- {
-  "function": "updateAttachedObjectPos",
-  "text": "Compiled the flat candidate this session (revision 36b48742b8719bafd603): score 135, 160 insns, 17 differing rows, all register/order. Saved best remains 75. First mismatch: target has `move $s3,$a1` at row 9 and keeps arg1 in $s3 for the whole function; ours uses $s0 for arg1 and shifts temp_s0/temp_s2 loads into $s3. Prior notes say local copies of arg1 do not change allocation. Next step: restore saved_best (75) and try declaring the else-branch pointer locals in a different order, or write the running sum as `s32 sum = arg1;` before the first call so arg1 is live across the calls in $s3.",
-  "by": "claude-haiku-8",
-  "created_at": 1795937917.425111,
-  "score_before": 75,
-  "score_after": 75,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e931a9eda5bbbd8d95e98a1d8414b7a15fb004b51e9a167fa3c990f2f77125de"
  },
  {
   "function": "func_800DB984",
@@ -19585,15 +19550,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
  },
  {
-  "function": "updateAttachedObjectPos",
-  "text": "Best 60, revision 0ce8a1f6c4b459eb252b (m2c draft with temp_s3 gave 75). Only the else-branch address computation differs: target `mflo $a0; lw $a1,0x98($s0); addu $a0,$a0,$s5`, ours `mflo $a0; addu; lw`. Tried: arg2 swap 200, B-left 60 (load before addiu), removing temp_a1 60, struct field view 60, explicit temp_a1 statement 711, declaration reorder 60, all flags 60, KMC worse. Next: compute `(arg1+1)*A` into a separate temp first, then add arg2 and B in a second expression so the load lands between mflo and the arg2 add.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795943444.10862,
-  "score_before": 75,
-  "score_after": 60,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e931a9eda5bbbd8d95e98a1d8414b7a15fb004b51e9a167fa3c990f2f77125de"
- },
- {
   "function": "drawRaceStartOverlay",
   "text": "Not matched. Best real candidate is revision ecf66995d6dd958701d8 (score 670, 97% match; 231 target vs 230 ours insns). The saved best 360 (b042d4a) is the m2c draft, which fails to compile (undeclared D_8011EB74 and D_20557F0/D_20573F0 in the draft check), so treat that history score as unreliable. Remaining diff: target row 51 is `addiu $a3,$zero,0x20` for the 4th arg of func_8002BBDC in case 0; ours emits `move $a3,$a2` (the compiler CSEs the duplicate 0x20). Rows after that are register-only (lw/addiu/sw on $v1 vs $a0 in the display-list cases 3/4). Next step: break the duplicate-constant CSE for the 4th arg in case 0 (and check case 1), e.g. by ordering the statements so the constant is reloaded, then re-check the display-list register allocation.\ncompile_and_diff of a cleaned-up rewrite (single base pointer, explicit (s32) casts on extern char arrays, switch cases without the stray __base assignment)\nscore 670 (97.0%); first mismatch row 51 addiu $a3,$zero,0x20 vs move $a3,$a2; remaining rows register-only",
   "by": "claude-haiku-8",
@@ -20059,15 +20015,6 @@
   "score_before": 5580,
   "score_after": 5580,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:46abbf6fa1da280a20ab408a0253b55a14e3281790a3c25f782189bd62fbe01d"
- },
- {
-  "function": "updateAttachedObjectPos",
-  "text": "Still open at saved best 60 (revision 0ce8a1f6c4b459eb252b). Tried this session: flat rewrite without do-while/braces (6cfa4319fde72cd53a75) scored 120; the suggested `s32 idx = arg1 + 1` local in the else branch (42fe516a8c56cad67664) scored 590 with a missing `move $s1,$a0` and a shifted branch. Both are worse. The target's arg1 lives in $s3 (`move $s3,$a1` at row 9) and the frame keeps arg0 in $s1, so the allocator's choice of saved registers differs from the m2c draft. Next step: try a version where arg0 is copied to a local `void *self = arg0;` at the top, so the `move $s1,$a0` and `move $s3,$a1` appear in the target's order, then repair the else-branch address computation.",
-  "by": "claude-haiku-2",
-  "created_at": 1795944426.37874,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e931a9eda5bbbd8d95e98a1d8414b7a15fb004b51e9a167fa3c990f2f77125de"
  },
  {
   "function": "loadSlotEntries",
@@ -21211,15 +21158,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dcbd2fbcfaf42c418d2d419ee05595809274a346f9186a53e49d0ba938dfb435"
  },
  {
-  "function": "updateAttachedObjectPos",
-  "text": "Still open at saved best 60 (revision 0ce8a1f6c4b459eb252b; the saved C restored via get_candidate saved_best, not recompiled this session). This session I compiled a variant that scored 546 (revision b4dabd7db1b479a857b7); it added a spurious `sw $ra,0x2c($sp)`, so it is worse. Only remaining real difference per earlier notes: else-branch address order (`mflo $a0; lw $a1,0x98($s0); addu $a0,$a0,$s5` in target vs `mflo; addu; lw` in ours). Frame layout (sp+0x28 holds $s6 in ours vs $ra in target) is the bigger open question: the target does not save $ra, so the function has no call-frame setup that ours does. Next step: investigate why our frame saves $ra (likely the do{}while or the temp_a1 assignment inside the else-branch expression forces a call-spill); try removing the do/while wrapper only together with the flat else-branch form, and compare against the saved 60 before accepting anything.",
-  "by": "claude-haiku-7",
-  "created_at": 1795947165.56746,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e931a9eda5bbbd8d95e98a1d8414b7a15fb004b51e9a167fa3c990f2f77125de"
- },
- {
   "function": "func_800DFB34",
   "text": "Stopping at the session's low effort budget. The saved 3630 source is still best. The plain-u16 sp36 change scored 6170, so it is worse. Next step: restore saved_best and change only the temporary feeding the sp+0x2C store so the lw for D_8011AEB0 stays in $t1.\nplain u16 local for sp36 instead of macro\nscored 6170, worse than saved 3630",
   "by": "claude-haiku-2",
@@ -21954,15 +21892,6 @@
   "score_before": 2085,
   "score_after": 2085,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:99a508a025723a3782bad61f954719a83184eb981bb259a02b3344505c994279"
- },
- {
-  "function": "updateAttachedObjectPos",
-  "text": "Released at saved best 60 (revision 0ce8a1f6c4b459eb252b, restored via get_candidate saved_best). Tried and worse: the arg2*0x14 reorder in the else-branch address; splitting that address into `s32 off`/`s32 base` locals (score 1532, adds a stack slot). try_local_repairs batch: all 60. Remaining diff: target does `mflo; lw $a1,0x98($s0); addu $a0,$a0,$s5` (arg2 add after base load) and keeps arg1 in $s3 via `move $s3,$a1` at row 9. Next step: keep saved-best C and try a single expression with the base load first, without new locals.",
-  "by": "claude-haiku-4",
-  "created_at": 1795948357.196548,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e931a9eda5bbbd8d95e98a1d8414b7a15fb004b51e9a167fa3c990f2f77125de"
  },
  {
   "function": "updateRaceHud",
@@ -26821,15 +26750,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6661fcdbd67d5c669619a2dab79713d22c05eb9570c21504cf7b6e33a70ccd0a"
  },
  {
-  "function": "updateAttachedObjectPos",
-  "text": "Best score 60 (99.6%; 2 reordered rows of 160). Only remaining diff: target orders `lw $a1,0x98($s0)` after `mflo $a0` and before `addu $a0,$a0,$s5`; current C emits `addu` first. Adding ANY new live local or splitting the 0x98 load into its own statement lengthens temp_a1's live range, pushes register pressure over the threshold, and changes every assigned register (scores 281-1010, frame -0x38, extra $s6). 12 flag variants and 6 other compilers gave no improvement. The diff has been reached by 2 agents / 7 times; likely a source-shape quirk. Keep the load embedded in the address expression; a solution must keep the live range short yet let sched2 place the load in the mflo slot.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795980284.230071,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e931a9eda5bbbd8d95e98a1d8414b7a15fb004b51e9a167fa3c990f2f77125de"
- },
- {
   "function": "startMenuAnim",
   "text": "Matched: use `extern const char D_80096588[]`, compute `temp_v1 = temp_a0 * 0x24;` before the call, assign `temp_call = func_80057010(temp_a0);` in its own statement, then compare `*(D_80096588 + temp_v1) == (temp_call & 0xFF)`. This produces call-before-load, $s0 index, late andi, bne $v1,$v0. Switch's `s8 func_80057010()` declaration was kept; proper `s32 func_80057010(s32)` also works but is not required.",
   "by": "opencode-hy4-flash-free-2",
@@ -27094,15 +27014,6 @@
   "created_at": 1795981385.9423769,
   "score_before": 4000,
   "score_after": 4000
- },
- {
-  "function": "updateAttachedObjectPos",
-  "text": "Best remains 60 (99.6%) at revision 0ce8a1f6c4b459eb252b. Only remaining diff is two reordered rows: target `mult a0,v1; mflo a0; lw a1,0x98(s0); addu a0,a0,s5; sll v1,a0,2...`, ours puts `addu` immediately after `mflo`. Tried this session: direct field read without temp_a1 (60), putting the load first in the addition with corrected parens (60 but the load hoists all the way to just after the func_800495C0 call, mismatch moves to row 80), u32 load, M2C_FIELD macro form, `^0`, `&0xffffffff` (all 60 unchanged), reordering arg2 operand (200), pointer temp (210). search_flags: all 12 sn-n64-272-0001 flag variants score 60; gcc-2.7.2-kmc and other compilers much worse (255-3520). try_local_repairs narrow_load_subtraction had no untried applicable repair. The scheduler tie-break between two independent ready instructions after mflo is not controlled by any expression form tried.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795981398.840945,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e931a9eda5bbbd8d95e98a1d8414b7a15fb004b51e9a167fa3c990f2f77125de"
  },
  {
   "function": "refreshRaceHudState",
@@ -29533,15 +29444,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
  },
  {
-  "function": "updateAttachedObjectPos",
-  "text": "Only remaining diff: 2 reordered independent instructions at target rows 84/85. Target: `mflo $a0; lw $a1, 0x98($s0); addu $a0, $a0, $s5; sll...`; candidate (score 60, revision 0ce8a1f6c4b459eb252b): `mflo $a0; addu $a0, $a0, $s5; lw $a1, 0x98($s0); sll...`. The load is the embedded `(temp_a1 = *(s32*)((s8*)temp_s0+0x98))` in temp_s3_2's expression. A comma expression hoists the load to before the multiply (wrong); splitting the product into a separate statement reverses the whole prologue/register allocation (score 1032). Saved_best restored before release.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1795995880.962425,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e931a9eda5bbbd8d95e98a1d8414b7a15fb004b51e9a167fa3c990f2f77125de"
- },
- {
   "function": "func_8002C12C",
   "text": "[Released without compiling it once; notes not checked by a compile.] C is semantically complete: 157-instruction display list builder. Under assigned gcc-2.8.1-pm-sn-as it scores 2005 (10 extra `move v1,v0`); under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float the SAME C scores 25 (99.8%, only 5 register rows in the second pipe-sync block). Strong evidence the address range's compiler assignment is wrong, but suggest() refuses non-exact trials, so no compiler change proposed. Remaining sn-n64 diff: target `lw v0,(a0); addiu v1,v0,8; sw v1,(a0); sw a2,(v0); sw zero,4(v0)` vs ours the same with v0/v1 swapped. Tried without effect: gDPPipeSync/gRawWords/gDPNoParam forms for either block, reverse store order (35), g2 local, s32*/u32* pointer writes, do-while wrapper, m2c pointer form, declaration/type changes, sn-n64 flags (-g, -fno-expensive-optimizations, -O2, as0004, 0006), search_flags for both compilers. No source form found that flips only those registers; first pipe-sync block must keep `pipe` in a2 (macro recomputes constant \u2192 score 145/45).",
   "by": "opencode-hy4-flash-free-7",
@@ -31677,15 +31579,6 @@
   "score_before": 290,
   "score_after": 290,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:b0af58456d5921a2ab3f99532bca3004f5fa5a1e6b98396e2d70275444a509fb"
- },
- {
-  "function": "updateAttachedObjectPos",
-  "text": "MATCHED (score 0). The single expression in m2c's draft was the problem: GCC -O1 scheduled the 0x98 load on the wrong side of the `+ arg2`. Fix: declare `s32 cs;` in the else block, assign `cs = func_800495C0(-(*(s16 *)((s8 *)temp_s0? use temp_s2 + 0x12)))` FIRST, then `temp_a1 = (arg1+1) * (*(s32 *)((s8 *)temp_s0 + 0x7C));`, then `temp_s3 = (*(s32 *)((s8 *)temp_s0 + 0x98));`, then use `(*(s16 *)((s8 *)((temp_a1 + arg2) * 0x14 + temp_s3 + 0x16)))` plus `cs` in the remaining arithmetic. Hoisting the call avoids keeping the product live across it (an extra `prod` local cost an extra saved register, score 1032).",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796010318.198715,
-  "score_before": 1032,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:e931a9eda5bbbd8d95e98a1d8414b7a15fb004b51e9a167fa3c990f2f77125de"
  },
  {
   "function": "emitTiledRectGrid",
@@ -53521,5 +53414,112 @@
   "score_before": 435,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:a9408ca261f83e182928c967d0c5f26dadbc655c671c5dc8406b3a208b899570"
+ },
+ {
+  "function": "updateAttachedObjectPos",
+  "text": "Best is 75 (99.5%): m2c draft with the else-branch temp_a1 kept inline and the nested { } blocks removed. Remaining diff: target computes (arg1+1)*X, then loads 0x98 into a register, then adds arg2 (addu a0,a0,s5 after the load), then sll 2. Tried: hoisting base_ and temp_a1 into separate statements (score 1032, new frame slot shifts the saved registers, so do not declare extra locals). Next step: keep the same C and try only reordering the `+ arg2` against the 0x98 load inside the else branch, without adding locals.",
+  "by": "claude-haiku-3",
+  "created_at": 1795913797.5178812,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:e931a9eda5bbbd8d95e98a1d8414b7a15fb004b51e9a167fa3c990f2f77125de"
+ },
+ {
+  "function": "updateAttachedObjectPos",
+  "text": "Not matched. Measured: flat rewrite of the draft (nested blocks removed) scores 135 (99.1%), 160 insns, only register/order differences. try_local_repairs variant 1 (drop var_s3, reuse temp_s3 for the running sum) scores 120; the inline byte-address helper and u32 var_s3 variants score 135 (no change). Saved best is still 75 (m2c draft with the else-branch `temp_a1` kept inline, from an earlier agent); restore it with get_candidate(base=\"saved_best\") first. Remaining diff: target keeps arg1 in $s3 (`move $s3,$a1`) and loads 0x14 into $s0, ours the reverse; the `addu $a0,$a0,$s5` before the 0x98 load is also out of order. Next step (untested): from the 75 version, declare temp_s2 before temp_s0 and compile once; if the rows 9-23 registers don't move, the struct pointer order needs a different source form.",
+  "by": "claude-haiku-1",
+  "created_at": 1795933074.744048,
+  "score_before": 75,
+  "score_after": 75
+ },
+ {
+  "function": "updateAttachedObjectPos",
+  "text": "Not matched. Best saved score 75 (m2c draft, else-branch temp_a1 inline, nested blocks removed). Three variants this session: flat rewrite 135; idx=arg1 local copy 140; a1=arg1 local first 140. All show the same diff: target keeps arg1 in $s3 from the start (move $s3,$a1 at row 9), ours uses $s0/$s5 for it, and the arg0 pointer loads shift registers. Local copies of arg1 do not change the allocation. Next step: restore saved_best (75), then try moving the first use of arg1 ahead of the temp_s0 load, or compiler_experiments on register pressure.",
+  "by": "claude-haiku-5",
+  "created_at": 1795935731.498102,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e931a9eda5bbbd8d95e98a1d8414b7a15fb004b51e9a167fa3c990f2f77125de"
+ },
+ {
+  "function": "updateAttachedObjectPos",
+  "text": "Compiled the flat candidate this session (revision 36b48742b8719bafd603): score 135, 160 insns, 17 differing rows, all register/order. Saved best remains 75. First mismatch: target has `move $s3,$a1` at row 9 and keeps arg1 in $s3 for the whole function; ours uses $s0 for arg1 and shifts temp_s0/temp_s2 loads into $s3. Prior notes say local copies of arg1 do not change allocation. Next step: restore saved_best (75) and try declaring the else-branch pointer locals in a different order, or write the running sum as `s32 sum = arg1;` before the first call so arg1 is live across the calls in $s3.",
+  "by": "claude-haiku-8",
+  "created_at": 1795937917.425111,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e931a9eda5bbbd8d95e98a1d8414b7a15fb004b51e9a167fa3c990f2f77125de"
+ },
+ {
+  "function": "updateAttachedObjectPos",
+  "text": "Best 60, revision 0ce8a1f6c4b459eb252b (m2c draft with temp_s3 gave 75). Only the else-branch address computation differs: target `mflo $a0; lw $a1,0x98($s0); addu $a0,$a0,$s5`, ours `mflo $a0; addu; lw`. Tried: arg2 swap 200, B-left 60 (load before addiu), removing temp_a1 60, struct field view 60, explicit temp_a1 statement 711, declaration reorder 60, all flags 60, KMC worse. Next: compute `(arg1+1)*A` into a separate temp first, then add arg2 and B in a second expression so the load lands between mflo and the arg2 add.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795943444.10862,
+  "score_before": 75,
+  "score_after": 60,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e931a9eda5bbbd8d95e98a1d8414b7a15fb004b51e9a167fa3c990f2f77125de"
+ },
+ {
+  "function": "updateAttachedObjectPos",
+  "text": "Still open at saved best 60 (revision 0ce8a1f6c4b459eb252b). Tried this session: flat rewrite without do-while/braces (6cfa4319fde72cd53a75) scored 120; the suggested `s32 idx = arg1 + 1` local in the else branch (42fe516a8c56cad67664) scored 590 with a missing `move $s1,$a0` and a shifted branch. Both are worse. The target's arg1 lives in $s3 (`move $s3,$a1` at row 9) and the frame keeps arg0 in $s1, so the allocator's choice of saved registers differs from the m2c draft. Next step: try a version where arg0 is copied to a local `void *self = arg0;` at the top, so the `move $s1,$a0` and `move $s3,$a1` appear in the target's order, then repair the else-branch address computation.",
+  "by": "claude-haiku-2",
+  "created_at": 1795944426.37874,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e931a9eda5bbbd8d95e98a1d8414b7a15fb004b51e9a167fa3c990f2f77125de"
+ },
+ {
+  "function": "updateAttachedObjectPos",
+  "text": "Still open at saved best 60 (revision 0ce8a1f6c4b459eb252b; the saved C restored via get_candidate saved_best, not recompiled this session). This session I compiled a variant that scored 546 (revision b4dabd7db1b479a857b7); it added a spurious `sw $ra,0x2c($sp)`, so it is worse. Only remaining real difference per earlier notes: else-branch address order (`mflo $a0; lw $a1,0x98($s0); addu $a0,$a0,$s5` in target vs `mflo; addu; lw` in ours). Frame layout (sp+0x28 holds $s6 in ours vs $ra in target) is the bigger open question: the target does not save $ra, so the function has no call-frame setup that ours does. Next step: investigate why our frame saves $ra (likely the do{}while or the temp_a1 assignment inside the else-branch expression forces a call-spill); try removing the do/while wrapper only together with the flat else-branch form, and compare against the saved 60 before accepting anything.",
+  "by": "claude-haiku-7",
+  "created_at": 1795947165.56746,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e931a9eda5bbbd8d95e98a1d8414b7a15fb004b51e9a167fa3c990f2f77125de"
+ },
+ {
+  "function": "updateAttachedObjectPos",
+  "text": "Released at saved best 60 (revision 0ce8a1f6c4b459eb252b, restored via get_candidate saved_best). Tried and worse: the arg2*0x14 reorder in the else-branch address; splitting that address into `s32 off`/`s32 base` locals (score 1532, adds a stack slot). try_local_repairs batch: all 60. Remaining diff: target does `mflo; lw $a1,0x98($s0); addu $a0,$a0,$s5` (arg2 add after base load) and keeps arg1 in $s3 via `move $s3,$a1` at row 9. Next step: keep saved-best C and try a single expression with the base load first, without new locals.",
+  "by": "claude-haiku-4",
+  "created_at": 1795948357.196548,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e931a9eda5bbbd8d95e98a1d8414b7a15fb004b51e9a167fa3c990f2f77125de"
+ },
+ {
+  "function": "updateAttachedObjectPos",
+  "text": "Best score 60 (99.6%; 2 reordered rows of 160). Only remaining diff: target orders `lw $a1,0x98($s0)` after `mflo $a0` and before `addu $a0,$a0,$s5`; current C emits `addu` first. Adding ANY new live local or splitting the 0x98 load into its own statement lengthens temp_a1's live range, pushes register pressure over the threshold, and changes every assigned register (scores 281-1010, frame -0x38, extra $s6). 12 flag variants and 6 other compilers gave no improvement. The diff has been reached by 2 agents / 7 times; likely a source-shape quirk. Keep the load embedded in the address expression; a solution must keep the live range short yet let sched2 place the load in the mflo slot.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795980284.230071,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e931a9eda5bbbd8d95e98a1d8414b7a15fb004b51e9a167fa3c990f2f77125de"
+ },
+ {
+  "function": "updateAttachedObjectPos",
+  "text": "Best remains 60 (99.6%) at revision 0ce8a1f6c4b459eb252b. Only remaining diff is two reordered rows: target `mult a0,v1; mflo a0; lw a1,0x98(s0); addu a0,a0,s5; sll v1,a0,2...`, ours puts `addu` immediately after `mflo`. Tried this session: direct field read without temp_a1 (60), putting the load first in the addition with corrected parens (60 but the load hoists all the way to just after the func_800495C0 call, mismatch moves to row 80), u32 load, M2C_FIELD macro form, `^0`, `&0xffffffff` (all 60 unchanged), reordering arg2 operand (200), pointer temp (210). search_flags: all 12 sn-n64-272-0001 flag variants score 60; gcc-2.7.2-kmc and other compilers much worse (255-3520). try_local_repairs narrow_load_subtraction had no untried applicable repair. The scheduler tie-break between two independent ready instructions after mflo is not controlled by any expression form tried.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795981398.840945,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e931a9eda5bbbd8d95e98a1d8414b7a15fb004b51e9a167fa3c990f2f77125de"
+ },
+ {
+  "function": "updateAttachedObjectPos",
+  "text": "Only remaining diff: 2 reordered independent instructions at target rows 84/85. Target: `mflo $a0; lw $a1, 0x98($s0); addu $a0, $a0, $s5; sll...`; candidate (score 60, revision 0ce8a1f6c4b459eb252b): `mflo $a0; addu $a0, $a0, $s5; lw $a1, 0x98($s0); sll...`. The load is the embedded `(temp_a1 = *(s32*)((s8*)temp_s0+0x98))` in temp_s3_2's expression. A comma expression hoists the load to before the multiply (wrong); splitting the product into a separate statement reverses the whole prologue/register allocation (score 1032). Saved_best restored before release.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1795995880.962425,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e931a9eda5bbbd8d95e98a1d8414b7a15fb004b51e9a167fa3c990f2f77125de"
+ },
+ {
+  "function": "updateAttachedObjectPos",
+  "text": "MATCHED (score 0). The single expression in m2c's draft was the problem: GCC -O1 scheduled the 0x98 load on the wrong side of the `+ arg2`. Fix: declare `s32 cs;` in the else block, assign `cs = func_800495C0(-(*(s16 *)((s8 *)temp_s0? use temp_s2 + 0x12)))` FIRST, then `temp_a1 = (arg1+1) * (*(s32 *)((s8 *)temp_s0 + 0x7C));`, then `temp_s3 = (*(s32 *)((s8 *)temp_s0 + 0x98));`, then use `(*(s16 *)((s8 *)((temp_a1 + arg2) * 0x14 + temp_s3 + 0x16)))` plus `cs` in the remaining arithmetic. Hoisting the call avoids keeping the product live across it (an extra `prod` local cost an extra saved register, score 1032).",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796010318.198715,
+  "score_before": 1032,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:e931a9eda5bbbd8d95e98a1d8414b7a15fb004b51e9a167fa3c990f2f77125de"
  }
 ]
