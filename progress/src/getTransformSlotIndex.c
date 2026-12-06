@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 extern s32 transformSlots;
 
-/* Returns the index of slotAddr within the transformSlots array, computed from the pointer difference. */ s32 getTransformSlotIndex(s32 slotAddr) {
+/* Converts a pointer into the transformSlots array into its element index. */ /* Returns the index of slotAddr within the transformSlots array, computed from the pointer difference. */ s32 getTransformSlotIndex(s32 slotAddr) {
     return (s32) ((((slotAddr - (s32) &transformSlots) * -0xc30c30c3) << 14)) >> 0x10;
 }
