@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8002FB70(s32);                         /* extern */
-M2C_UNK func_80030A40(s32);                         /* extern */
+M2C_UNK releaseSlotFade(s32);                         /* extern */
 extern s16 D_800936DA;
 extern s16 segmentBTableIndex;
 extern s16 segmentDTableIndex;
@@ -25,7 +25,7 @@ void func_8002FBA4(void) {
     do { var_s0 = 0; } while (0);
     var_a0 = var_s0 << 0x10;
     do {
-        func_80030A40(var_a0 >> 0x10);
+        releaseSlotFade(var_a0 >> 0x10);
         var_s0 += 1;
         var_a0 = var_s0 << 0x10;
     } while (var_s0 < 0x18);

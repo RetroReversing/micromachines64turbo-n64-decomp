@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80030A40(s16);                         /* extern */
+M2C_UNK releaseSlotFade(s16);                         /* extern */
 M2C_UNK freeEffectSlot(s32);                         /* extern */
 M2C_UNK func_8006EA1C(s32, s32);                    /* extern */
 M2C_UNK freeObjectNode(void *);                      /* extern */
@@ -34,7 +34,7 @@ extern f32 sideMarkerTable[];
     if ((lifetime << 0x10) == 0) {
         freeEffectSlot(M2C_FIELD(marker, s32 *, 0x14));
         freeEffectSlot(M2C_FIELD(marker, s32 *, 0x18));
-        func_80030A40(M2C_FIELD(marker, s16 *, 0x1C));
+        releaseSlotFade(M2C_FIELD(marker, s16 *, 0x1C));
         freeObjectNode(marker);
         sideMarkerTable[M2C_FIELD(marker, s16 *, 0x10)] = 0;
     }

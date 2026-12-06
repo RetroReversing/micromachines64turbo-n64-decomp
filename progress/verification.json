@@ -10419,7 +10419,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_80030A40": {
+  "releaseSlotFade": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -10429,12 +10429,12 @@
     "platform": "n64",
     "rom_sha1": "9672fa010a06adf01074c9720ee46031f5d9e101"
    },
-   "symbols_sha256": "620fc2c778225c88c9cc1803f5dcb4784da858c53439e8dd7d9e94191d77d113",
-   "recorded_at": 1796498533.6015391,
-   "attempt_id": 1236950640336,
-   "source_sha256": "28eb656277e81db77368f125d500c1a974cb6831de0c661bc3f66ab2e34257e8",
-   "header_sha256": "79a72b853d8838a137aee7b3d5d12d86bcc9242b6cd200528ebfd7925a1dfdfa",
-   "context_version": 270,
+   "symbols_sha256": "56ac2cc723dc08eedef5f530575010229e3c9680411bab230ab15eee7b26c628",
+   "recorded_at": 1796545450.545286,
+   "attempt_id": 1236950656861,
+   "source_sha256": "1df83b5d874b4a7c55cfd46514444b6b9477dbf67607b6a3e20ad6e8764867bb",
+   "header_sha256": "423031d3de04171fcf7dc92bb0de245a53ea6323a629f1bea79c29591fc8530d",
+   "context_version": 1190,
    "compiler": {
     "toolchain": "sn-n64-272-0001",
     "flags": [
@@ -10470,7 +10470,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -10479,37 +10479,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/py-deep-judge-micromachines64tur",
-     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0001/cc1n64.exe",
-     "--cxx",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0001/cc1pln64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0001/cppn64.exe",
-     "--native-cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-970404/cpp",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0001/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-O1",
-     "-mgas",
-     "-meb",
-     "-mhard-float"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "fa40ffae2e724e6ce8d22706624dee1f28e99880f0398aedf57b50ebe1d4711f",
-    "context_sha256": "79a72b853d8838a137aee7b3d5d12d86bcc9242b6cd200528ebfd7925a1dfdfa"
+    "context_sha256": "423031d3de04171fcf7dc92bb0de245a53ea6323a629f1bea79c29591fc8530d"
    },
    "target_sha256": "5a2bf4e21d97f479f4946517408daa1e26c051408e91c5f3fc2f7f217ce769da",
    "relocations_sha256": "285614e83d79bac400237774065b923f1b4f4a5b3cc5acb1e932b97bd4740cea",
@@ -104399,7 +104371,7 @@
   "2f3b7f2a8af155dfb33362af690800049571dc34d1b5a759d1dabec136f865fa": "/* adapted from similar verified C in func_800307D8 in MICROMACHINES64TURBO (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\ns16 func_80030A40(s16 arg0);\nextern s8 D_800939A0;\nextern s8 D_800939A2;\nextern u8 D_800AD220[];\n\nvoid func_8003084C(void) {\n    s32 i;\n\n    for (i = 0; i < 0x18; i++) {\n        if (D_800AD220[i] != 0) {\n            D_800939A0 = 1;\n            D_800939A2 = 0;\n        } else {\n            func_80030A40((s16) i);\n        }\n    }\n}\n",
   "ab06c30e2259fbf0fac9f9221510c6a7cd967686e212d6bccd0fb7532e068ef2": "extern s32 setSlotLevelByObjectId(s32, s32);\nextern f32 D_80025E0C;\nextern f64 D_80025E10;\nextern u8 slotFadeActive;\nextern u8 slotFadeReverse;\nextern u8 slotFadeEnabled[];\nextern s16 slotFadeTargets[];\nextern s32 slotFadeObjectIds[];\nextern u16 slotFadeLastLevel;\nextern s32 slotFadeFrame;\n\n/* Advances the per-slot level fade once per frame: after ten frames each enabled slot's object gets its target level (scaled by progress, inverted when reversed), then the fade stops. */ void updateSlotFadeLevels(void) {\n    f32 progress;\n    f32 level;\n    s32 objectId;\n    s32 slot;\n    s16 *targets;\n    s32 *objectIds;\n    f64 levelScale;\n\n    slot = 0;\n    if (slotFadeActive != 0) {\n        slotFadeFrame += 1;\n        progress = (f32) slotFadeFrame / D_80025E0C;\n        targets = slotFadeTargets;\n        objectIds = slotFadeObjectIds;\n        levelScale = D_80025E10;\n        do {\n            if (*(slotFadeEnabled + slot) == 0) {\n                slot += 1;\n            } else {\n                s16 target;\n                if (slotFadeReverse != 0) {\n                    slotFadeLastLevel = 0;\n                    target = targets[slot];\n                    level = target - (progress * target);\n                } else {\n                    slotFadeLastLevel = (u16)targets[slot];\n                    level = progress * (f32)targets[slot];\n                }\n                objectId = objectIds[slot];\n                setSlotLevelByObjectId(objectId, (s32)((f64)level / levelScale));\n                slot += 1;\n            }\n        } while (slot < 0x18);\n        if (slotFadeFrame == 0xA) {\n            slotFadeFrame = 0;\n            slotFadeActive = 0;\n        }\n    }\n}\n",
   "b9171159b72c97db2ef2353f27e17a419b449e208d507ef9506eb07ce551f49c": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\ns32 func_80030A10(s32 arg0, s32 arg1, s32 arg2) {\n    return (arg0 * arg0) + (arg1 * arg1) + (arg2 * arg2);\n}\n",
-  "28eb656277e81db77368f125d500c1a974cb6831de0c661bc3f66ab2e34257e8": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\ns32 func_80087A4C();\nextern char D_800AD220[];\nextern char D_800AD300[];\n\nvoid func_80030A40(s16 arg0) {\n    s32 temp_a0;\n    s32 temp_v0;\n\n    if (*(D_800AD220 + arg0) != 0) {\n        temp_a0 = *(s32 *)(D_800AD300 + (arg0 * 4));\n        if (temp_a0 != 0) {\n            func_80087A4C(temp_a0, 0);\n        }\n        temp_v0 = (arg0 << 0x10) >> 0x10;\n        *(D_800AD220 + temp_v0) = 0;\n        *(s32 *)(D_800AD300 + (temp_v0 * 4)) = 0;\n    }\n}\n",
+  "1df83b5d874b4a7c55cfd46514444b6b9477dbf67607b6a3e20ad6e8764867bb": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\ns32 setOwnedSlotState();\nextern char slotFadeEnabled[];\nextern char slotFadeObjectIds[];\n\n/* If a fade is active for the slot, clears its owned object state and resets the slot's fade flag and object id. */ void releaseSlotFade(s16 slot) {\n    s32 objectId;\n    s32 slotIndex;\n\n    if (*(slotFadeEnabled + slot) != 0) {\n        objectId = *(s32 *)(slotFadeObjectIds + (slot * 4));\n        if (objectId != 0) {\n            setOwnedSlotState(objectId, 0);\n        }\n        slotIndex = (slot << 0x10) >> 0x10;\n        *(slotFadeEnabled + slotIndex) = 0;\n        *(s32 *)(slotFadeObjectIds + (slotIndex * 4)) = 0;\n    }\n}\n",
   "f00970f8da576aced1213bc64b2ec4d48d5f4839115938a802d4a290aa94e7f5": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_80030A10(s32, s32, s32, void *);           /* extern */\nM2C_UNK func_80087C70(s32, s32);                    /* extern */\nextern f32 D_80025E24;\nextern M2C_UNK D_800AD220;\nextern M2C_UNK D_800AD270;\nextern s32 D_800AD300[];\nextern M2C_UNK D_80125340;\n\n/* Ramps a sound channel's volume toward a target that falls off with the distance from the listener, then applies the new volume to the channel. */ void updateSoundChannelVolume(s16 channel, void *srcPos, s16 baseVolume) {\n    s32 curVolume;\n    s32 targetVolume;\n    s32 maxVolume;\n    s32 dist;\n    f32 volF;\n    s32 volDelta;\n\n    if ((channel != -1) && (*((u8 *)((s8 *)&D_800AD220 + channel)) != 0)) {\n        dist = 0;\n        if (srcPos != NULL) {\n            dist = func_80030A10((s32) (M2C_FIELD(srcPos, s32 *, 0) + M2C_FIELD(&D_80125340, s32 *, 0)) >> 6, (s32) (M2C_FIELD(srcPos, s32 *, 4) + M2C_FIELD(&D_80125340, s32 *, 4)) >> 6, (s32) (M2C_FIELD(srcPos, s32 *, 8) + M2C_FIELD(&D_80125340, s32 *, 8)) >> 6, srcPos);\n        }\n        targetVolume = (s32) (baseVolume * 0x15E) / (s32) (dist + 1);\n        maxVolume = (s32) baseVolume;\n        if (maxVolume < targetVolume) {\n            targetVolume = maxVolume;\n        }\n        curVolume = *((s16 *)((s8 *)&D_800AD270 + ((s32) (channel << 0x10) >> 0xF)));\n        if (curVolume < targetVolume) {\n            if ((targetVolume - curVolume) >= 0x200) {\n                curVolume = curVolume + 0x200;\n            } else {\n                curVolume = targetVolume;\n            }\n        } else {\n            volDelta = curVolume - targetVolume;\n            curVolume = curVolume - 0x200;\n            if (volDelta < 0x200) {\n                curVolume = targetVolume;\n            }\n        }\n        volF = (f32) curVolume;\n        volF = volF / D_80025E24;\n        func_80087C70(D_800AD300[channel], (s32) volF);\n        *((s16 *)((s8 *)&D_800AD270 + (channel * 2))) = (s16) curVolume;\n    }\n}\n",
   "03248ee01753348ac2b35af3efcd7680a874617822528676e1306dce90f748ab": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nextern s16 D_800AD448;\n\nvoid func_80030D1C(s16 arg0) {\n    D_800AD448 = arg0;\n}\n",
   "f379c55b7decea5657128cfb561440d7e4c57d5bdb355d01666760866b1c2749": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nextern s16 D_800AD404;\n\nvoid func_80030D2C(s32 arg0) {\n    D_800AD404 = arg0 & 0xFF;\n}\n",

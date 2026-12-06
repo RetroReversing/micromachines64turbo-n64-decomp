@@ -1,7 +1,7 @@
 s32 lcgRandomMod();
 s32 playSfxAtPosition();
 s16 func_800302A4();
-s32 func_80030A40();
+s32 releaseSlotFade();
 s32 fixedSin12();
 s16 fixedCos12();
 s32 buildRotationMatrix();
@@ -55,7 +55,7 @@ void func_800D8CB0(void *arg0)
   {
     if (temp_v1 == (-0x23))
     {
-      func_80030A40(D_8010FB9C);
+      releaseSlotFade(D_8010FB9C);
       D_8010FB98 = 0;
       D_8010FB9A = 1;
       *((s16 *) (((char *) arg0) + 0x76)) = -0x24;
@@ -80,12 +80,12 @@ void func_800D8CB0(void *arg0)
       }
       if ((*((s16 *) (((char *) arg0) + 0x76))) == 0xC3)
       {
-        func_80030A40(D_8010FB9C);
+        releaseSlotFade(D_8010FB9C);
         D_8010FB9E = func_800302A4(D_800936DA, 0x3E, 0, 0x80, 0);
       }
       if ((*((s16 *) (((char *) arg0) + 0x76))) == 0xA0)
       {
-        func_80030A40(D_8010FB9E);
+        releaseSlotFade(D_8010FB9E);
         playSfxAtPosition(0x10, -0xC, 0x80, 0);
         D_8010045C = 1;
       }
@@ -165,12 +165,12 @@ void func_800D8CB0(void *arg0)
       {
         D_8010045C = 0;
         D_8010FB9E = func_800302A4(D_800936DA, 0x3E, 0, 0x80, 0);
-        func_80030A40(D_8010FBA0);
-        func_80030A40(D_8010FBA2);
+        releaseSlotFade(D_8010FBA0);
+        releaseSlotFade(D_8010FBA2);
       }
       if ((*((s16 *) (((char *) arg0) + 0x76))) == 0x46)
       {
-        func_80030A40(D_8010FB9E);
+        releaseSlotFade(D_8010FB9E);
         sp20[0] = *((u16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x4C)))) + 0));
         sp20[1] = *((u16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x4C)))) + 2));
         sp20[2] = *((u16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x4C)))) + 4));

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80030A40(s16);                         /* extern */
+M2C_UNK releaseSlotFade(s16);                         /* extern */
 M2C_UNK freeObjectNode(void *);                      /* extern */
 void *func_800CEB10(M2C_UNK);                       /* extern */
 
@@ -21,8 +21,8 @@ void func_800D3F68(void) {
 
     temp_v0 = func_800CEB10(0x17);
     if (temp_v0 != NULL) {
-        func_80030A40(M2C_FIELD(temp_v0, s16 *, 0xC));
-        func_80030A40(M2C_FIELD(temp_v0, s16 *, 0xE));
+        releaseSlotFade(M2C_FIELD(temp_v0, s16 *, 0xC));
+        releaseSlotFade(M2C_FIELD(temp_v0, s16 *, 0xE));
         freeObjectNode(temp_v0);
     }
 }

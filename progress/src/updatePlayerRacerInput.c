@@ -1,5 +1,5 @@
 void *getPadInput(void);
-void func_80030A40(s16);
+void releaseSlotFade(s16);
 void updateSoundChannelVolume(s16, void *, s16);
 void func_8003D780(void *);
 s32 atan2Angle(s32, s32);
@@ -226,7 +226,7 @@ void updatePlayerRacerInput(void *arg0)
     temp_v1_7 = inline_fn(var_s3);
     if (__repair_phase_temp_a0_2 >= 0)
     {
-      func_80030A40(__repair_phase_temp_a0_2);
+      releaseSlotFade(__repair_phase_temp_a0_2);
       *((s16 *) (((char *) arg0) + 0x234)) = -1;
     }
     temp_v1_7 = inline_fn(var_s3);
@@ -520,7 +520,7 @@ void updatePlayerRacerInput(void *arg0)
         {
           do
           {
-            func_80030A40(*((s16 *) (((char *) arg0) + 0x238)));
+            releaseSlotFade(*((s16 *) (((char *) arg0) + 0x238)));
           }
           while (0);
         }

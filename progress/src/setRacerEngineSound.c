@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s16 func_800302A4();
-s32 func_80030A40();
+s32 releaseSlotFade();
 s32 func_80030D1C();
 s32 func_80030D2C();
 extern u8 D_80093284;
@@ -22,7 +22,7 @@ extern char slotAltIds[];
 /* Stops a racer's current engine sound, and when active starts a new one, using its engine sound id and volume. */ void setRacerEngineSound(void *racer, s32 active) {
 
     if (M2C_FIELD(racer, s16 *, 0x21C) >= 0) {
-        func_80030A40(M2C_FIELD(racer, s16 *, 0x21E));
+        releaseSlotFade(M2C_FIELD(racer, s16 *, 0x21E));
     }
     if (active >= 0) {
         func_80030D1C(0);

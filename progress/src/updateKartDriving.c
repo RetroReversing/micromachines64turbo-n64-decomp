@@ -1,7 +1,7 @@
 typedef struct { s32 w[4]; } G4;
 extern G4 D_800CDF3C;
 s16 func_800302A4();
-s32 func_80030A40();
+s32 releaseSlotFade();
 s32 func_80030D1C();
 s32 func_80030D2C();
 s32 buildRotationMatrix();
@@ -88,7 +88,7 @@ __repair_literal = 0x10;
             }
         }
     } else if (((buttons & 0x2026) == 0) || ((*(u8 *)((s8 *)kart + 0x1C)) != 0)) {
-        func_80030A40((*(s16 *)((s8 *)kart + 0x5C)));
+        releaseSlotFade((*(s16 *)((s8 *)kart + 0x5C)));
         (*(s16 *)((s8 *)kart + 0x5C)) = -1;
 block_21:
     }

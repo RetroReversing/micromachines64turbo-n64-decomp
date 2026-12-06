@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80030A40(s16);                         /* extern */
+M2C_UNK releaseSlotFade(s16);                         /* extern */
 M2C_UNK updateSoundChannelVolume(s16, void *, M2C_UNK);        /* extern */
 s32 fixedSin12(s32);                             /* extern */
 M2C_UNK updateRacerProximityCheck(void *);                      /* extern */
@@ -89,7 +89,7 @@ extern u8 gRaceOverlayBssStart;
             spinTimer = (u16) M2C_FIELD(racer, s16 *, 0xB8) - 1;
             M2C_FIELD(racer, s16 *, 0xB8) = spinTimer;
             if ((spinTimer << 0x10) == 0) {
-                func_80030A40(M2C_FIELD(racer, s16 *, 0x238));
+                releaseSlotFade(M2C_FIELD(racer, s16 *, 0x238));
             }
         }
         if (M2C_FIELD(racer, u8 *, 0x130) != 0) {
