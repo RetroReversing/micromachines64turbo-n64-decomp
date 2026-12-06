@@ -23,11 +23,11 @@ extern u8 D_80247DCA;
 extern M2C_UNK D_80247DCC;
 extern M2C_UNK D_8025C140;
 
-void func_8023E0A0_code_8022EED0(s32 arg0) {
+/* Draws the HUD label panel and its text the first time it is called; later calls do nothing until the shown flag is cleared. */ void drawHudLabelOnce(s32 textId) {
     if (D_80247DCA == 0) {
         D_80247DCA = 1;
         func_8004DD60();
         drawFillRect(&D_80247DCC, 0, 0x3C, 0x50);
-        drawHudText(arg0, &D_8025C140, 0);
+        drawHudText(textId, &D_8025C140, 0);
     }
 }

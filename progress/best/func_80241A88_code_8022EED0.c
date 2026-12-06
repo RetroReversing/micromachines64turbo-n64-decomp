@@ -4,7 +4,7 @@ s32 *getHudString(s16);
 void func_802247E0(char *, int);
 void func_8022489C_code_80222D60(void *, s16, s16);
 s32 hasSlotWithId(s32);
-void func_8023E0A0_code_8022EED0(s32, s32);
+void drawHudLabelOnce(s32, s32);
 s32 getHudSlotValue(u8);
 s32 drawHudText(s32 *, u8 *, s32);
 s32 func_800EABB0(s16, s16, s16, s16);
@@ -305,7 +305,7 @@ block_70:
             drawMenuCursor(var_a0_5, var_a1_2, 1);
             return;
         case 25:
-            func_8023E0A0_code_8022EED0((s32)&D_8022EA20, 1);
+            drawHudLabelOnce((s32)&D_8022EA20, 1);
             return;
         case 21:
             var_a0_3 = 0x9B;

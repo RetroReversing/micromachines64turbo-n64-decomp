@@ -9,7 +9,7 @@ s32 func_802247E0();
 s32 func_8022489C_code_80222D60(void *, s16, s32);
 s32 drawMenuCursor();
 s32 drawPulsingHighlight();
-s32 func_8023E0A0_code_8022EED0();
+s32 drawHudLabelOnce();
 s32 sprintf(void *, s32 *, void *);
 extern s32 gameState;
 extern s32 D_800BBE30;
@@ -256,13 +256,13 @@ void func_80241164_code_8022EED0(unsigned int arg0)
         {
           var_a0_4 = getHudString(0x51);
           {
-            func_8023E0A0_code_8022EED0(var_a0_4, 0);
+            drawHudLabelOnce(var_a0_4, 0);
             return;
           }
         }
         var_a0_5 = getHudString(0x51);
         {
-          func_8023E0A0_code_8022EED0(var_a0_5, 1);
+          drawHudLabelOnce(var_a0_5, 1);
           return;
         }
       }
@@ -277,11 +277,11 @@ void func_80241164_code_8022EED0(unsigned int arg0)
       if (((u32) D_80247E18) < 0xFU)
       {
         var_a0_5 = &D_8022EA20;
-        func_8023E0A0_code_8022EED0(var_a0_5, 1);
+        drawHudLabelOnce(var_a0_5, 1);
         return;
       }
       var_a0_4 = &D_8022EA20;
-      func_8023E0A0_code_8022EED0(var_a0_4, 0);
+      drawHudLabelOnce(var_a0_4, 0);
       return;
     }
     sprintf((s32 *) (((s8 *) (&slotMenuIndex)) + 0xE), getHudString(0x52), (void *) (*((u8 *) (((u8 *) (&slotCapacity)) + ((*((u8 *) (((s8 *) (&slotMenuIndex)) + 0))) * 0x134)))));
