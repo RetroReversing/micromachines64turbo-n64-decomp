@@ -5,11 +5,11 @@ s32 formatFloatDigits(f32, void *, s32, s32);
 #define FORMAT_INT() ({ unsigned int room = 0x23; unsigned int off = gTextEntryCount * 0x34; char *base = gTextEntries + (pos & 255); off += (unsigned int)base; formatIntDigits(*intPtr, (char *)off, (room - pos) & 255, 0xA, 0, 0); })
 extern u16 gTextEntryCount;
 extern char gTextEntries[];
-extern char D_800B3C33[];
+extern char gTextLength[];
 extern char D_800B3C34[];
 extern char D_800B3C36[];
-extern char D_800B3C38[];
-extern char D_800B3C39[];
+extern char gTextFontIndex[];
+extern char gTextScaleMode[];
 extern char D_800B3C3A[];
 extern char D_800B3C3B[];
 extern char D_800B3C3C[];
@@ -82,8 +82,8 @@ s32 addFormattedTextEntry(u8 *fmt, s16 x, s16 y, f32 floatArg0, f32 floatArg1, f
   entryOff = gTextEntryCount * 0x34;
   *((s16 *) (D_800B3C34 + entryOff)) = x;
   *((s16 *) (D_800B3C36 + entryOff)) = y;
-  *(D_800B3C38 + entryOff) = D_800B83D0;
-  *(D_800B3C39 + (gTextEntryCount * 0x34)) = D_800B83D1;
+  *(gTextFontIndex + entryOff) = D_800B83D0;
+  *(gTextScaleMode + (gTextEntryCount * 0x34)) = D_800B83D1;
   *(D_800B3C3E + (gTextEntryCount * 0x34)) = D_800B83D2;
   *(D_800B3C3A + (gTextEntryCount * 0x34)) = D_800B83D4;
   *(D_800B3C3B + (gTextEntryCount * 0x34)) = D_800B83D5;
@@ -226,7 +226,7 @@ s32 addFormattedTextEntry(u8 *fmt, s16 x, s16 y, f32 floatArg0, f32 floatArg1, f
       }
 
   }
-  *(D_800B3C33 + (gTextEntryCount * 0x34)) = pos;
+  *(gTextLength + (gTextEntryCount * 0x34)) = pos;
   gTextEntryCount += 1;
   return 1;
 }

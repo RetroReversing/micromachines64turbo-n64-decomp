@@ -1,6 +1,6 @@
 s8 func_80057010();
 u8 func_8005704C();
-extern char D_80096574[];
+extern char gHudSlots[];
 extern const char D_80096588[];
 extern char D_80096590[];
 
@@ -26,12 +26,12 @@ void startMenuAnim(u8 *slotIdPtr, s32 animMode, s32 frames, s16 holdFrames, u16 
       entryOffset = (*slotIdPtr) * 0x24;
       if ((*((s32 *) (D_80096590 + entryOffset))) == slotIdPtr)
       {
-        *(D_80096574 + entryOffset) = 5;
+        *(gHudSlots + entryOffset) = 5;
       }
     }
   }
   *slotIdPtr = func_8005704C();
-  entry = ((*slotIdPtr) * 0x24) + D_80096574;
+  entry = ((*slotIdPtr) * 0x24) + gHudSlots;
   switch (animMode)
   {
     case 0:

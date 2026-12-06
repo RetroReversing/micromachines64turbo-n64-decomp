@@ -1,4 +1,4 @@
-extern char D_80096574[];
+extern char gHudSlots[];
 s32 func_80057010(s32 arg0)
 {
   unsigned char var_a0;
@@ -9,7 +9,7 @@ s32 func_80057010(s32 arg0)
   {
   }
   var_v1 = var_a0 & 0xFF;
-  var_a1 = (var_v1 * 0x24) + D_80096574;
+  var_a1 = (var_v1 * 0x24) + gHudSlots;
   var_v1 = 0x14;
   do
   {

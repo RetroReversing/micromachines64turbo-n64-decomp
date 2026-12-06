@@ -1,12 +1,12 @@
-extern volatile u8 D_80096560[];
-extern char D_80096574[];
+extern volatile u8 gHudCurveTable[];
+extern char gHudSlots[];
 #define H(o) (*(u16 *)(p+(o)))
 #define B(o) (*(u8 *)(p+(o)))
 #define W(o) (*(s32 *)(p+(o)))
 static inline int linear(char *p, int k, u8 a) { return (H(2)-k)-a; }
-static inline int lookup(s32 x,s32 n,int k,char *p) { u8 b=*(volatile u8 *)(p+1); return (s8)b * (s8)D_80096560[x-(n-k)]; }
-static inline int lk2(s32 x,s32 n,int k,s32 b) { return b * (s8)D_80096560[x-(n-k)]; }
-static inline int lk3(s32 x,s32 n,int k,s32 b) { return (s8)D_80096560[x-(n-k)] * b; }
+static inline int lookup(s32 x,s32 n,int k,char *p) { u8 b=*(volatile u8 *)(p+1); return (s8)b * (s8)gHudCurveTable[x-(n-k)]; }
+static inline int lk2(s32 x,s32 n,int k,s32 b) { return b * (s8)gHudCurveTable[x-(n-k)]; }
+static inline int lk3(s32 x,s32 n,int k,s32 b) { return (s8)gHudCurveTable[x-(n-k)] * b; }
 static inline int ix(s32 x,s32 n,int k) { return x-(n-k); }
 s16 getHudSlotValue(s32 id)
 {
@@ -16,7 +16,7 @@ s16 getHudSlotValue(s32 id)
  s32 len;
  u32 tri;
  u8 mode, a;
- char *p = D_80096574 + (id&255)*36;
+ char *p = gHudSlots + (id&255)*36;
  if ((u32)H(0x22)<(u32)H(2)) a=B(0x23); else a=B(3);
  if(H(0x20)!=0) { H(0x20)--; return *(s16 *)(p+0xe); }
  mode=B(0);

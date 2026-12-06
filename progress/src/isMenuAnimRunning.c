@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_80096574[];
+extern char gHudSlots[];
 
 s32 isMenuAnimRunning(s32 arg0) {
     void *temp_a0;
 
-    temp_a0 = ((arg0 & 0xFF) * 0x24) + D_80096574;
+    temp_a0 = ((arg0 & 0xFF) * 0x24) + gHudSlots;
     if (M2C_FIELD(temp_a0, u8 *, 0x10) != 0) {
         return (s32) M2C_FIELD(temp_a0, u16 *, 0x22) < (M2C_FIELD(temp_a0, u16 *, 2) + 3);
     }

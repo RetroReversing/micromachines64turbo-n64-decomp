@@ -8,7 +8,7 @@ extern char D_80095A5C[];
 extern char D_80095ABC[];
 extern char D_80095B1C[];
 extern char D_80095B7C[];
-extern char D_800B8330[];
+extern char gFontMaps[];
 s32 func_8004DB9C(s32 arg0, s32 arg1)
 {
   s32 temp_v1;
@@ -23,7 +23,7 @@ s32 func_8004DB9C(s32 arg0, s32 arg1)
   u32 temp_b;
   u32 idx;
   do { temp_b = arg0; } while (0);
-  temp_a3 = ((arg1 & 0xFF) << 5) + D_800B8330;
+  temp_a3 = ((arg1 & 0xFF) << 5) + gFontMaps;
   range_check = (u32) ((arg0 - 0x20) & 0xFF);
   if (range_check >= 0x5FU)
   {

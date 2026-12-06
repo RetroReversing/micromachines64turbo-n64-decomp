@@ -1,6 +1,6 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 typedef struct { u8 f0; u8 pad[35]; } Slot_80096574;
-extern Slot_80096574 D_80096574[];
+extern Slot_80096574 gHudSlots[];
 extern u8 D_800969F4;
 
 u8 func_8005704C(void) {
@@ -12,7 +12,7 @@ u8 func_8005704C(void) {
     var_a1 = 0;
 for (;;)
 {
-    if (D_80096574[D_800969F4].f0 != 5) {
+    if (gHudSlots[D_800969F4].f0 != 5) {
         temp_v1 = D_800969F4 + 1;
         var_v0 = temp_v1;
         if (temp_v1 < 0) {

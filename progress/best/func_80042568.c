@@ -470,15 +470,11 @@ block_45:
 block_49:
                             M2C_FIELD(temp_v0_3, s8 *, 0x6F) = 1;
                         }
-                        if (((raceHudPage != 0x4B) || (var_v0 = 0x1F4, (unksp1E != 5))) && (((raceHudPage / 10) != 7) || (var_v0 = 0xFA, (unksp1E != 0x24))) && ((raceHudPage != 0x22) || (var_v0 = 0x154, (unksp1E != 0x25)))) {
-                            var_v0 = 0x64;
-                            if ((raceHudPage / 10) == 3) {
-                                if (unksp1E == 0x13) {
-                                    M2C_FIELD(temp_v0_3, volatile s16 *, 0x70) = 0x1F4;
-                                    goto next_object;
-                                }
-                            }
-                        }
+                        if (raceHudPage == 0x4B && unksp1E == 5) var_v0 = 500;
+                        else if (raceHudPage / 10 == 7 && unksp1E == 0x24) var_v0 = 250;
+                        else if (raceHudPage == 0x22 && unksp1E == 0x25) var_v0 = 340;
+                        else if (raceHudPage / 10 != 3 || unksp1E != 0x13) var_v0 = 100;
+                        else var_v0 = 500;
 object_value:
                         M2C_FIELD(temp_v0_3, s16 *, 0x70) = var_v0;
                     }
@@ -535,12 +531,12 @@ next_object:
             var_a2 = 0;
             var_s3_6 = 0;
             if (guard > 0) {
-                s32 limit = guard;
+                s32 limit = (u16)D_800B31B4 - 1;
                 do {
                     u16 old;
                     s32 swap;
                     var_a1 = var_s3_6 * 4;
-                    temp_a0 = var_a1 + 4;
+                    temp_a0 = ((u16)var_s3_6 + 1) * 4;
                     swap = M2C_FIELD(&D_800B3020, u16 *, var_a1) > M2C_FIELD(&D_800B3020, u16 *, temp_a0);
                     ++var_s3_6;
                     if (swap) {

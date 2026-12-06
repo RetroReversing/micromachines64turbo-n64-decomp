@@ -32,7 +32,7 @@ extern s8 D_80095ABC;
 extern s8 D_80095B1C;
 extern s8 D_80095B7C;
 extern s8 D_80095BDC;
-extern InitEntry D_800B8330;
+extern InitEntry gFontMaps;
 extern s8 D_800B8331;
 extern s8 D_800B8332;
 extern s8 D_800B8333;
@@ -87,7 +87,7 @@ s32 func_8004C970(void);
 
 /* Fills the five-entry resource slot table with fixed sizes, flags and resource pointers, then calls func_8004C970 to finish setup. */ void initResourceSlotTable(void) {
     int __repair_constant;
-    InitEntry *slotEntry = &D_800B8330;
+    InitEntry *slotEntry = &gFontMaps;
 
     slotEntry->unk00 = 0x20;
     D_800B8331 = 0x20;
