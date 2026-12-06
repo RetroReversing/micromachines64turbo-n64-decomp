@@ -22,75 +22,74 @@ extern u8 altSoundMode;
 extern s32 D_801252A0;
 extern s8 D_801252E6;
 
-/* Advances one racer's per-frame dynamics: the 0x168 motion block, the spin decay, the heading and marker updates, and the sound triggers. */
-void updateRacerDynamics(void *racer) {
-    s16 bankId;
-    s32 timerSum;
-    s32 spinMag;
-    s32 spinRaw;
-    s32 spinNew;
-    u16 headingValue;
-    u16 frameCounter;
-    void *markerObj;
-    void *sfxPos;
-    void *sfxPosAlt;
-    void *dynamics;
+void updateRacerDynamics(void *arg0) {
+    s16 temp_v0_2;
+    s32 temp_v0;
+    s32 temp_v0_3;
+    s32 var_v0;
+    s32 var_v0_2;
+    u16 temp_v0_4;
+    u16 temp_v0_5;
+    void *temp_s0;
+    void *temp_s0_2;
+    void *temp_s2;
+    void *temp_v1;
 
-    dynamics = racer + 0x168;
+    temp_s2 = arg0 + 0x168;
     D_801252E6 = 0;
-    timerSum = M2C_FIELD(racer, s16 *, 0x16C) + M2C_FIELD(racer, s32 *, 0x170);
-    M2C_FIELD(racer, s32 *, 0x170) = timerSum;
-    if (timerSum > 0) {
-        M2C_FIELD(racer, s32 *, 0x170) = 0;
-        M2C_FIELD(racer, s16 *, 0x16C) = (s16) M2C_FIELD(racer, u16 *, 0x16A);
-        playSfxAtPosition(8, (s16) (((s16) M2C_FIELD(racer, u16 *, 0x16A) + 0x1388) / 800), 0x80, (sfxPos = racer + 0xD4));
-        if ((s16) M2C_FIELD(racer, u16 *, 0x16A) < -0x1770) {
-            func_800D0AF0(racer);
-            do { playSfxAtPosition(4, 0, 0x80, sfxPos); } while (0);
+    temp_v0 = M2C_FIELD(arg0, s16 *, 0x16C) + M2C_FIELD(arg0, s32 *, 0x170);
+    M2C_FIELD(arg0, s32 *, 0x170) = temp_v0;
+    if (temp_v0 > 0) {
+        M2C_FIELD(arg0, s32 *, 0x170) = 0;
+        M2C_FIELD(arg0, s16 *, 0x16C) = (s16) M2C_FIELD(arg0, u16 *, 0x16A);
+        playSfxAtPosition(8, (s16) (((s16) M2C_FIELD(arg0, u16 *, 0x16A) + 0x1388) / 800), 0x80, (temp_s0 = arg0 + 0xD4));
+        if ((s16) M2C_FIELD(arg0, u16 *, 0x16A) < -0x1770) {
+            func_800D0AF0(arg0);
+            do { playSfxAtPosition(4, 0, 0x80, temp_s0); } while (0);
         }
-        M2C_FIELD(racer, u8 *, 0x99) = (u8) M2C_FIELD(racer, u8 *, 0x178);
-        func_8004817C(racer);
-        if ((M2C_FIELD(racer, s32 *, 0x1CC) == 6) && (M2C_FIELD(racer, u8 *, 0x99) != 0) && ((altSoundMode == 0) || (M2C_FIELD(racer, s16 *, 0x216) <= 0))) {
-            bankId = M2C_FIELD(racer, s16 *, 0x11C);
-            sfxPosAlt = racer + 0xD4;
-            if (((bankId == 6) | (bankId == 0xA)) != 0) {
-                do { do { playSfxAtPosition(0x37, 0, 0x80, sfxPosAlt);
-                func_80060BE8(sfxPosAlt, 0x1F4, 0); } while (0); } while (0);
-                func_80060BE8(sfxPosAlt, 0x12C, 3);
+        M2C_FIELD(arg0, u8 *, 0x99) = (u8) M2C_FIELD(arg0, u8 *, 0x178);
+        func_8004817C(arg0);
+        if ((M2C_FIELD(arg0, s32 *, 0x1CC) == 6) && (M2C_FIELD(arg0, u8 *, 0x99) != 0) && ((altSoundMode == 0) || (M2C_FIELD(arg0, s16 *, 0x216) <= 0))) {
+            temp_v0_2 = M2C_FIELD(arg0, s16 *, 0x11C);
+            temp_s0_2 = arg0 + 0xD4;
+            if (((temp_v0_2 == 6) | (temp_v0_2 == 0xA)) != 0) {
+                do { do { playSfxAtPosition(0x37, 0, 0x80, temp_s0_2);
+                func_80060BE8(temp_s0_2, 0x1F4, 0); } while (0); } while (0);
+                func_80060BE8(temp_s0_2, 0x12C, 3);
             }
         }
     }
-    M2C_FIELD(racer, s32 *, 8) = (s32) (M2C_FIELD(dynamics, s32 *, 8) + M2C_FIELD(dynamics, s32 *, 0xC));
-    M2C_FIELD(dynamics, u16 *, 4) = (u16) (M2C_FIELD(dynamics, u16 *, 4) + 0x12C);
-    spinMag = M2C_FIELD(racer, s32 *, 0x28);
-    if (spinMag != 0) {
-        if (spinMag < 0) {
-            spinMag = -spinMag;
+    M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(temp_s2, s32 *, 8) + M2C_FIELD(temp_s2, s32 *, 0xC));
+    M2C_FIELD(temp_s2, u16 *, 4) = (u16) (M2C_FIELD(temp_s2, u16 *, 4) + 0x12C);
+    var_v0 = M2C_FIELD(arg0, s32 *, 0x28);
+    if (var_v0 != 0) {
+        if (var_v0 < 0) {
+            var_v0 = -var_v0;
         }
-        if (spinMag < 0x200) {
-            M2C_FIELD(racer, s32 *, 0x28) = 0;
+        if (var_v0 < 0x200) {
+            M2C_FIELD(arg0, s32 *, 0x28) = 0;
         } else {
-            spinRaw = M2C_FIELD(racer, s32 *, 0x28);
-            if (spinRaw < 0) {
-                spinNew = spinRaw + 0x200;
+            temp_v0_3 = M2C_FIELD(arg0, s32 *, 0x28);
+            if (temp_v0_3 < 0) {
+                var_v0_2 = temp_v0_3 + 0x200;
             } else {
-                spinNew = spinRaw - 0x200;
+                var_v0_2 = temp_v0_3 - 0x200;
             }
-            M2C_FIELD(racer, s32 *, 0x28) = spinNew;
+            M2C_FIELD(arg0, s32 *, 0x28) = var_v0_2;
         }
     }
-    M2C_FIELD(racer, s32 *, 0xDC) = (s32) ((s32) M2C_FIELD(racer, s32 *, 8) / 256);
-    D_801252A0 = (s32) M2C_FIELD(dynamics, s32 *, 0xC) / 256;
-    headingValue = M2C_FIELD(racer, u16 *, 0xCE) + ((-M2C_FIELD(dynamics, s16 *, 2) - 0x9C4) / 25);
-    M2C_FIELD(racer, u16 *, 0xCE) = headingValue;
-    markerObj = M2C_FIELD(racer, M2C_UNK **, 0xEC);
-    if (markerObj != NULL) {
-        M2C_FIELD(markerObj, u16 *, 0xC) = headingValue;
-        updateRaceObjectMarker(racer, racer + 0xF4);
+    M2C_FIELD(arg0, s32 *, 0xDC) = (s32) ((s32) M2C_FIELD(arg0, s32 *, 8) / 256);
+    D_801252A0 = (s32) M2C_FIELD(temp_s2, s32 *, 0xC) / 256;
+    temp_v0_4 = M2C_FIELD(arg0, u16 *, 0xCE) + ((-M2C_FIELD(temp_s2, s16 *, 2) - 0x9C4) / 25);
+    M2C_FIELD(arg0, u16 *, 0xCE) = temp_v0_4;
+    temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0xEC);
+    if (temp_v1 != NULL) {
+        M2C_FIELD(temp_v1, u16 *, 0xC) = temp_v0_4;
+        updateRaceObjectMarker(arg0, arg0 + 0xF4);
     }
-    frameCounter = M2C_FIELD(racer, u16 *, 0x168) + 1;
-    M2C_FIELD(racer, u16 *, 0x168) = frameCounter;
-    if ((s16) frameCounter == 0x2328) {
-        func_80054190(racer);
+    temp_v0_5 = M2C_FIELD(arg0, u16 *, 0x168) + 1;
+    M2C_FIELD(arg0, u16 *, 0x168) = temp_v0_5;
+    if ((s16) temp_v0_5 == 0x2328) {
+        func_80054190(arg0);
     }
 }

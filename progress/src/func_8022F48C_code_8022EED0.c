@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 
 #endif
 
-M2C_UNK func_800E3C3C(M2C_UNK *);                   /* extern */
+M2C_UNK updateCameraAngles(M2C_UNK *);                   /* extern */
 M2C_UNK func_800E4540(M2C_UNK *);                   /* extern */
 M2C_UNK updateCameraTracking(M2C_UNK *);     /* extern */
 M2C_UNK buildCameraViewDisplayList(M2C_UNK *);     /* extern */
@@ -30,6 +30,6 @@ void func_8022F48C_code_8022EED0(void) {
     (*(s32 *)((s8 *)(renderState) + (0x11308))) = (s32) ((*(s32 *)((s8 *)(renderState) + (0x11308))) + 0x40);
     updateCameraTracking(&D_80125280);
     func_800E4540(&D_80125280);
-    func_800E3C3C(&D_80125280);
+    updateCameraAngles(&D_80125280);
     buildCameraViewDisplayList(&D_80125280);
 }

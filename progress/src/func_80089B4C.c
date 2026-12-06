@@ -4,7 +4,7 @@ typedef struct {
     char pad_54[0x56]; u16 field_AA; char pad_AC[0xC];
     u8 field_B8; char pad_B9[0x2]; s8 field_BB;
 } Rec80089B4C;
-f32 func_8008A7D0(f32);
+f32 approxExp(f32);
 s32 alSynSetPitch(s32 *, s32, f32);
 extern f64 D_800276F0;
 extern f64 D_800276F8;
@@ -27,7 +27,7 @@ void func_80089B4C(void *arg0, s32 arg1, f32 arg2) {
     sp10 = sp10 + (arg2 + ((Rec80089B4C *)arg0)->field_24);
     if (sp10 == ((Rec80089B4C *)arg0)->field_28) return;
     ((Rec80089B4C *)arg0)->field_28 = sp10;
-    sp10 = func_8008A7D0((f32)((f64)sp10 * D_800276F0));
+    sp10 = approxExp((f32)((f64)sp10 * D_800276F0));
     if (D_800276F8 < (f64)sp10) {
         sp10 = D_80027700;
         ((Rec80089B4C *)arg0)->field_BB = 0;

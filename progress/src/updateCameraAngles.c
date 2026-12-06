@@ -25,7 +25,7 @@ extern s32 D_8013283C;
 extern s32 D_80132848;
 
 int abs(int);
-void func_800E3C3C(void *arg0) {
+void updateCameraAngles(void *arg0) {
     s32 temp_v1;
     s32 var_v0;
     s32 var_v0_2;

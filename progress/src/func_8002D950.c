@@ -13,7 +13,7 @@ s32 func_8006CA40();
 s32 func_800CEAB0();
 s32 func_800D4DD4();
 s32 func_800DC9C8();
-s32 func_800E3C3C();
+s32 updateCameraAngles();
 s32 func_800E3E90();
 s32 func_800E4540();
 s32 func_8012DF4C();
@@ -50,7 +50,7 @@ char __repair_stack_padding[8];
             D_800AD1D0 += 1;
         } while (var_s0 < D_800932A0);
     }
-    func_800E3C3C(D_80125280);
+    updateCameraAngles(D_80125280);
     func_800E3E90(D_80125280, D_800AD1B8);
     updateRaceCountdownSfx();
     if (D_800C2EB4 != 0) {
