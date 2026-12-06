@@ -47,7 +47,7 @@ s32 func_800EE494();
 void updateRaceHud();
 s32 initializeVehicleSelectionScreen();
 s32 func_800F0810();
-s32 func_800F143C();
+s32 drawRaceHudPlayerRows();
 s32 layoutRaceEndMenu();
 s32 initializeRaceHudPlayers();
 s32 setupRaceHudPage();
@@ -160,7 +160,7 @@ s32 func_800F3998(void) {
             }
             D_801080D7 = var_v0;
             if ((u32) (M2C_FIELD(raceHudBase, u16 *, 0x898) - 4) < 2U) {
-                func_800F143C();
+                drawRaceHudPlayerRows();
                 goto block_64;
             }
             if ((u32) (M2C_FIELD(raceHudBase, u16 *, 0x898) - 2) >= 2U) {

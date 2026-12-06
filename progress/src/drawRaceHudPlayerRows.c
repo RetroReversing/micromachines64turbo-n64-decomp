@@ -13,7 +13,7 @@ extern void *gameState;
 extern void *raceHudBase;
 extern s32 D_80125F90;
 
-void func_800F143C(void) {
+void drawRaceHudPlayerRows(void) {
     s16 temp_a1;
     s16 temp_a1_2;
     s16 temp_a1_3;

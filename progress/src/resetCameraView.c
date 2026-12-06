@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 setCameraToCurrentRacer();
-s32 func_80046518();
+s32 updateRaceHudMarkers();
 s32 buildRotationMatrix();
 s32 copyVec3ToObject();
 s32 copyStateWithDeltas();
@@ -32,5 +32,5 @@ s32 copyStateWithDeltas();
     copyStateWithDeltas(camera, deltaState);
     buildRotationMatrix(deltaState, rotMatrix);
     copyVec3ToObject(rotMatrix, viewPoint);
-    func_80046518(rotMatrix);
+    updateRaceHudMarkers(rotMatrix);
 }

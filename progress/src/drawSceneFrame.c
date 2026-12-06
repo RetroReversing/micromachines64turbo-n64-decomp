@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 s32 func_8002B4BC();
 s32 updateRacerLabels();
 s32 queueActiveSlotsForSort();
-s32 func_80046518();
+s32 updateRaceHudMarkers();
 s32 appendLightSetupCommands();
 s32 buildRotationMatrix();
 s32 copyVec3ToObject();
@@ -68,7 +68,7 @@ void drawSceneFrame(void) {
     func_800E26A8();
     func_8012DFA0(origin.rotMatrix);
     queueMarkedSlotsForSort();
-    func_80046518(origin.rotMatrix);
+    updateRaceHudMarkers(origin.rotMatrix);
     queueActiveSlotsForSort();
     sortDrawQueueByDepth();
     func_800E26F8();

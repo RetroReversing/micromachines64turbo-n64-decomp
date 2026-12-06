@@ -11,7 +11,7 @@ extern char D_802028C4[], slotCounts[], D_802028D0[], D_802028D9[], D_802028DC[]
 #define KIND W(obj,0x10)
 #define ADJUST(delta) do { s32 o = INDEX * 0x54; u16 h = ENTRY(D_802028C4,u16,o) + (delta); ENTRY(D_802028C4,u16,o) = h; } while (0)
 inline static s32 scale_height(s32 h, int shift, s32 dist) { return ((s32)(h << shift)) / dist; }
-void func_80046518(void *arg0) {
+void updateRaceHudMarkers(void *arg0) {
   struct { u8 a[0x14]; u8 b[0xC]; u16 v[3]; } scratch;
 #define sp38 scratch.v
   s32 x, y, bound_x, bound_y, ret, distance, min, tag;
