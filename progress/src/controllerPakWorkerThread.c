@@ -1,5 +1,5 @@
 void waitControllerPakMessage();
-s32 initPakForChannel(),func_80033928(),readWriteControllerPakFile(),pfsGetFileState(),osPfsFindFile(),pfsGetFileCount(),osPfsAllocateFile(),osPfsDeleteFile(),osPfsFreeBlocks(),osPfsIsPlug(),osPfsRepairId(),osRecvMesg(),osSendMesg();
+s32 initPakForChannel(),postControllerPakMessage(),readWriteControllerPakFile(),pfsGetFileState(),osPfsFindFile(),pfsGetFileCount(),osPfsAllocateFile(),osPfsDeleteFile(),osPfsFreeBlocks(),osPfsIsPlug(),osPfsRepairId(),osRecvMesg(),osSendMesg();
 extern s32 D_80093B5C;
 extern char siEventMesgQueue[],padRequestQueue[],padReplyQueue[],D_800AF690[],pfsPakHandles[],D_800AF880[],D_800AF890[];
 extern s32 D_800AF860,D_800AF864,D_800AF868,saveKeyWord,D_800AF894;
@@ -82,7 +82,7 @@ void controllerPakWorkerThread(void) {
             if (RES==0) padBlockedMask |= 1 << port;
             break;
         }
-        func_80033928();
+        postControllerPakMessage();
         osSendMesg(padReplyQueue,D_800AF690,1);
     }
 }
