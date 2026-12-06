@@ -1,3 +1,4 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,29 +15,20 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 updateSoundLevelByDistance();
 
-void updateSoundNodeLevel(void *arg0) {
-    void *arg0_plus_10;
-    s32 temp_a1;
-    s32 var_a2;
-    int temp;
+/* Recomputes a sound node's level from the max level stored at offset 0xC, with a min level of that value divided by 16 rounded toward zero. */
+void updateSoundNodeLevel(void *node) {
+    void *source;
+    s32 maxLevel;
+    s32 minLevel;
 
-    loop_goto_1:
-    {
-    arg0_plus_10 = arg0 + 0x10;
-    temp_a1 = M2C_FIELD(arg0, s16 *, 0xC);
-    var_a2 = temp_a1;
+    source = node + 0x10;
+    maxLevel = M2C_FIELD(node, s16 *, 0xC);
+    minLevel = maxLevel;
+    if (maxLevel < 0) {
+        minLevel = maxLevel + 0xF;
     }
-    if (0)
-    {
-        goto loop_goto_1;
-    }
-    if (temp_a1 < 0) {
-        temp = temp_a1 + 0xF;
-        var_a2 = temp;
-    }
-    updateSoundLevelByDistance(arg0_plus_10, temp_a1, var_a2 >> 4);
+    updateSoundLevelByDistance(source, maxLevel, minLevel >> 4);
 }
