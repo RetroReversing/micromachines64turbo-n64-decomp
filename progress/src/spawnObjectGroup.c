@@ -33,7 +33,7 @@ typedef struct Rec {
 
 s32 initSynVoice(void *);
 s32 findFreeObjectSlot(void *, s32);
-void func_8008B450(s32 *, s32, s32);
+void relocatePointerTable(s32 *, s32, s32);
 extern s32 gObjectSlotPool;
 extern s32 D_800CCF50;
 extern s32 D_800CCF58;
@@ -49,10 +49,10 @@ extern s32 D_800CCF58;
     entryCount = group->count;
     if (group->flags == 0) {
         group->flags |= 1;
-        func_8008B450((s32 *)&group->a0c, (s32)ctlArg, 7);
-        func_8008B450(group->a0c, (s32)ctlArg, entryCount);
-        func_8008B450(group->a10, (s32)ctlArg, entryCount);
-        func_8008B450(group->a14, (s32)ctlArg, entryCount);
+        relocatePointerTable((s32 *)&group->a0c, (s32)ctlArg, 7);
+        relocatePointerTable(group->a0c, (s32)ctlArg, entryCount);
+        relocatePointerTable(group->a10, (s32)ctlArg, entryCount);
+        relocatePointerTable(group->a14, (s32)ctlArg, entryCount);
     }
     groupId = D_800CCF50++;
     objRec = (Rec *)(gObjectSlotPool + findFreeObjectSlot(group, -1) * 0x130);

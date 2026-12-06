@@ -46,7 +46,7 @@ void func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
   int var_v0_2;
   s32 var_v0_3;
   u32 temp_s0;
-  s32 temp_a0;
+  short temp_a0;
   u8 temp_s0_2;
   u8 temp_v0;
   u8 temp_v1;
@@ -76,6 +76,7 @@ void func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
   initdone:
   ;
 
+  ;
   ;
   ;
   ;
@@ -162,7 +163,7 @@ void func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
 
       var_s3 = *((u8 *) (((s8 *) inline_fn(arg1, gameState[0])) + 0x2988));
       temp_a0 = *((u8 *) (((s8 *) gameState[0]) + 0x70));
-      if (temp_a0 < 3 && (temp_a0 = (s16)temp_a0) >= 0)
+      if ((temp_a0 < 3) && ((temp_a0 = (s16) temp_a0) >= 0))
       {
         temp_s0_2 = *((u8 *) (((s8 *) gameState[0]) + 0x2951));
         if (temp_s0_2 == (getCupRaceCount(*((u8 *) (((s8 *) gameState[0]) + 0x2950))) - 1))

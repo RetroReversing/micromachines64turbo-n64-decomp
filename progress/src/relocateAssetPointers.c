@@ -1,4 +1,4 @@
-s32 func_8008B450();
+s32 relocatePointerTable();
 s32 osWritebackDCacheAll();
 extern f64 D_80027798 __attribute__((aligned(8)));
 typedef struct {
@@ -32,8 +32,8 @@ typedef struct {
     assetRec = (Rec *)base;
     if (assetRec->field_10 & 0x80000000) return;
     assetRec->field_10 |= 0x80000000;
-    func_8008B450((u8 *)assetRec + 0x24, base, 3);
-    func_8008B450(assetRec->field_2C, base, assetRec->field_20);
+    relocatePointerTable((u8 *)assetRec + 0x24, base, 3);
+    relocatePointerTable(assetRec->field_2C, base, assetRec->field_20);
     for (entryIdx = 0; entryIdx < assetRec->field_20; entryIdx++) {
         entryAddr = assetRec->field_28 + entryIdx * 4;
         entryPtr = entryAddr;
