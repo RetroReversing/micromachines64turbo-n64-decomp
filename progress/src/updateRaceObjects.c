@@ -36,7 +36,7 @@ s32 func_80055130();
 s32 func_800553BC();
 s32 func_800555F4();
 s32 updateBobbingAnimation();
-s32 func_80055E80();
+s32 updateRacerDynamics();
 s32 func_80068F50();
 s32 func_8006EB18();
 extern u8 altSoundMode;
@@ -117,7 +117,7 @@ extern u32 D_801E5280[][8];
                     func_800555F4(raceObject);
                     break;
                 case 9:
-                    func_80055E80(raceObject);
+                    updateRacerDynamics(raceObject);
                     func_8006EB18(raceObject);
                     break;
                 }

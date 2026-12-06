@@ -12,7 +12,7 @@ struct Rec
   u16 a[4];
   s32 w;
 };
-s32 func_8003A930(u16 *arg0, u16 *arg1, s8 *arg2, u8 *arg3)
+s32 projectObjectToScreen(u16 *arg0, u16 *arg1, s8 *arg2, u8 *arg3)
 {
   struct Rec r;
   s16 t[3];

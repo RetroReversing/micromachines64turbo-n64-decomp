@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 lcgRandomMod(M2C_UNK);                         /* extern */
 M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, s16, void *); /* extern */
 M2C_UNK queueSfxSlot(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-s32 func_8003A930(void *, void *, void *, void *, void *); /* extern */
+s32 projectObjectToScreen(void *, void *, void *, void *, void *); /* extern */
 M2C_UNK func_8003B7E8(void *);                      /* extern */
 M2C_UNK func_8003B854(void *, s32);                 /* extern */
 M2C_UNK updateRacerCamera(void *);                      /* extern */
@@ -159,7 +159,7 @@ block_34:
         M2C_FIELD(arg0, s32 *, 0x158) = (s32) M2C_FIELD(temp_s2, s16 *, 6);
         M2C_FIELD(arg0, M2C_UNK **, 0x15C) = (void *) M2C_FIELD(temp_s2, M2C_UNK **, 0x14);
         M2C_FIELD(arg0, u8 *, 0x9C) = 0U;
-        var_v0 = (M2C_FIELD(arg0, u8 *, 0xA0) != 0) || ((u8)func_8003A930(arg0 + 0x3C, arg0 + 0xC2, arg0 + 0x99, temp_s2, arg0 + 0xD4) != 0);
+        var_v0 = (M2C_FIELD(arg0, u8 *, 0xA0) != 0) || ((u8)projectObjectToScreen(arg0 + 0x3C, arg0 + 0xC2, arg0 + 0x99, temp_s2, arg0 + 0xD4) != 0);
         if (var_v0 != 0) {
             if (M2C_FIELD(arg0, s32 *, 0x1CC) == 6) {
                 if ((M2C_FIELD(arg0, u8 *, 0x9B) != 0) && (M2C_FIELD(arg0, u8 *, 0x99) != 0) && ((altSoundMode == 0) || (M2C_FIELD(arg0, s16 *, 0x216) <= 0)) && ((temp_v1_2 = (u16) M2C_FIELD(arg0, s16 *, 0x11C), temp_s1_2 = arg0 + 0xD4, (((u32) (temp_v1_2 - 5) < 2U) != 0)) || ((((s16) temp_v1_2 == 0x11) | ((s16) temp_v1_2 == 10)) != 0))) {

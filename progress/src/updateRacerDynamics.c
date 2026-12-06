@@ -22,7 +22,7 @@ extern u8 altSoundMode;
 extern s32 D_801252A0;
 extern s8 D_801252E6;
 
-void func_80055E80(void *arg0) {
+void updateRacerDynamics(void *arg0) {
     s16 temp_v0_2;
     s32 temp_v0;
     s32 temp_v0_3;
