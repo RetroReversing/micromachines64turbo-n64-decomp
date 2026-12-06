@@ -33,7 +33,7 @@ extern M2C_UNK D_800BBC2C;
 extern M2C_UNK messageBuf;
 extern M2C_UNK D_800BBC9C;
 extern M2C_UNK raceEndPanelImage;
-extern u8 D_80125590;
+extern u8 menuRefreshFlag;
 
 /* Builds the race results HUD: resets the HUD, creates the panels and text sprites, and shows a status line chosen from the race state. */ void initRaceResultsHud(void) {
     M2C_UNK statusTextY;
@@ -49,7 +49,7 @@ extern u8 D_80125590;
     initCenteredHudPanel(&D_800BBC2C, &raceEndPanelImage, 3, 0, 0, 0xAA, 0x60, 0x58, 0x14, 0x10);
     initCenteredHudPanel(&messageBuf, &raceEndPanelImage, 3, 0, 0, 0xAA, 0x7B, 0x5D, 0x18, 0x18);
     initCenteredHudPanel(&D_800BBC9C, &raceEndPanelImage, 3, 0, 0, 0xAA, 0, 0x58, 0x38, 0x18);
-    if (D_80125590 != 0) {
+    if (menuRefreshFlag != 0) {
         statusStringId = getHudString(0x8D);
         statusTextY = 0x22;
       setHudText(statusStringId, statusTextY, 0);

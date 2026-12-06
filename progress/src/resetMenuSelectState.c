@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK clearMenuPickSlots(void *);                      /* extern */
 extern void *gameState;
 extern s32 selectMode;
-extern s8 D_80125590;
+extern s8 menuRefreshFlag;
 
-void func_80059DA0(void) {
+/* Clears the menu pick slots, sets the gameState field at 0x6E to 1, turns off select mode and raises menuRefreshFlag. */ void resetMenuSelectState(void) {
     clearMenuPickSlots(gameState + 0x79);
     M2C_FIELD(gameState, s8 *, 0x6E) = 1;
     selectMode = 0;
-    D_80125590 = 1;
+    menuRefreshFlag = 1;
 }

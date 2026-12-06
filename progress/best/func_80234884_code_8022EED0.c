@@ -44,7 +44,7 @@ extern s8 menuConfirmFlag;
 extern u32 D_80100AC4;
 extern s8 D_80100AC8;
 extern s8 D_80100AC9;
-extern s8 D_80125590;
+extern s8 menuRefreshFlag;
 extern f64 D_8022E3F0;
 extern f64 D_8022E3F8;
 extern f32 D_8022E424;
@@ -347,7 +347,7 @@ void func_80234884_code_8022EED0(s32 arg0)
       {
         func_80031F38(0x40);
         selectMode = 2;
-        (*(u8 *)&D_80125590) = 0;
+        (*(u8 *)&menuRefreshFlag) = 0;
         func_80058CE4();
         resetHudSlotStates();
         var_s2_3 = 0;

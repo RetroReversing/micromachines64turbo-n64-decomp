@@ -10,7 +10,7 @@ extern u8 *gameState;
 extern s16 localPlayerSlot;
 extern u32 menuCursor;
 extern s32 menuTransitionIndex,prevPadPressed;
-extern s8 D_80125590,D_80125591,D_80125592;
+extern s8 menuRefreshFlag,D_80125591,D_80125592;
 
 /* One frame of the main menu: moves the cursor, plays the open and close
  * animations, and starts the chosen transition. Returns 1 when the choice is
@@ -69,7 +69,7 @@ s32 updateMainMenu(void) {
   case 3: localPlayerSlot=0; D_80125591=2; goto mode5;
   case 4: localPlayerSlot=0; D_80125591=3;
   mode5: menuTransitionIndex=5; runMenuTransition(5); break;
-  case 5: localPlayerSlot=0; D_80125590=1; menuTransitionIndex=4; runMenuTransition(4); break;
+  case 5: localPlayerSlot=0; menuRefreshFlag=1; menuTransitionIndex=4; runMenuTransition(4); break;
   case 6: return 1;
   }
   break;

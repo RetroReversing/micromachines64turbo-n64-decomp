@@ -57,7 +57,7 @@ extern u8 menuReadAllPads;
 extern M2C_UNK menuToggleFlag;
 extern M2C_UNK raceEndPanelImage;
 extern s32 menuTransitionIndex;
-extern u8 D_80125590;
+extern u8 menuRefreshFlag;
 typedef struct { char pad[0x8460]; s32 countdown; char pad2[0x28c]; s32 previous; } OverlayState;
 #define D_80228460_code_80222D60 (((OverlayState *)0x80220000)->countdown)
 #define D_802286F0_code_80222D60 (((OverlayState *)0x80220000)->previous)
@@ -263,9 +263,9 @@ block_56:
                     goto block_75;
                 }
                 var_v0 = 0;
-                if (D_80125590 == 0) {
+                if (menuRefreshFlag == 0) {
                     if (selectMode == 1) {
-                        D_80125590 = 0;
+                        menuRefreshFlag = 0;
                         var_v0_5 = 4;
                     } else if (M2C_FIELD((gameState), u8 *, 0x70) == 3) {
                         var_v0_5 = 0xC;

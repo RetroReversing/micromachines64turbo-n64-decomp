@@ -13,7 +13,7 @@ typedef struct { u8 b0; u8 b1; u8 b2; u8 b3; u8 b4; } ModeStruct;
 extern void *gameState;
 extern ModeStruct D_800BBE30;
 extern s32 menuTransitionIndex;
-extern u8 D_80125590;
+extern u8 menuRefreshFlag;
 extern u8 D_80125592;
 extern s32 lastPadPressedBits;
 
@@ -86,7 +86,7 @@ block_25:
     if (!(confirmPressed & 0xFF)) {
       return 0;
     }
-    if (D_80125590 == 0) {
+    if (menuRefreshFlag == 0) {
       if (!(getMenuConfirmFlag() & 0xFF)) {
         fillGroupSlotFlags();
       }
