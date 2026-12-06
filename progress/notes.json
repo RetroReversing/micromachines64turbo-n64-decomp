@@ -8617,15 +8617,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  },
  {
-  "function": "updateMenuNavigation",
-  "text": "Full control flow written from the target (score 8953, 67.3%, 282 vs 274 insns; revision 4148866f6e3c88523ad0). Dispatch on D_800BBE0E (0,1,2,3 cases; others return 0), with the pre-dispatch D_80228370 xor/mask logic. Structure is likely right; what remains is mostly frame and registers: target frame is 0x38 and saves $s0 (used for the &D_800BBE10 / &D_800BBE12 pointers in several cases), while my draft uses $s1-$s3 only. Also the D_80228370 prologue loads/stores come out in the wrong order and register choice. Note: the symbol D_80228370 must be named exactly that (the linker accepts it). Next step: introduce a local `u8 *s0pt` used across cases 0/1/2/3 so $s0 is kept live, then re-check the frame size; then fix the xor/and register order.",
-  "by": "claude-haiku-3",
-  "created_at": 1795916294.56218,
-  "score_before": 8953,
-  "score_after": 8953,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ad58d77747c0b50db0927d761f72ae522c63f5c63a3efc8c5df1955abcade71c"
- },
- {
   "function": "func_80063F94",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in a compile; released at low effort. The machine draft mixes undeclared D_800AD1E4 (should be a Gfx* pointer array), D_20594B0/D_2059390/D_2059D90/D_2059D10 and D_8009328E, plus leftover __repair_phase/__fence temporaries and a duplicated sp34 local. It is a display-list emitter (F3/F5/E7/FD/E8 words) with a loop of 8-byte G_ commands gated on arg3 and arg1. Next step: rewrite as one Gfx-appending helper (gfx = D_800AD1E4[0]; gfx++ per command) with the arg3==0 and loop branches as plain if/else, then compile the first block with one command (E7 pipe sync) to check the store pattern before the rest.",
   "by": "claude-haiku-8",
@@ -20279,15 +20270,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a7a1e64e5103e6922652db47be28674d04dd2c95bd699858e631129b9d817c48"
  },
  {
-  "function": "updateMenuNavigation",
-  "text": "Best stays 8953. Linker fix: the extern must be named `D_80228370` (address 0x80228370 has no `_code_80222D60` symbol; resolve_addresses confirms). This clears the 'not a known symbol' error but does not change the score. The remaining diff is structural: target frame is 0x38 and saves $ra/$s3/$s2 (plus $s0 for the &D_800BBE10 pointer, used with lbu/sb off $s0); the draft uses 0x30 and absolute %lo addressing everywhere. Next step: rewrite case0/case3 with a `u8 *q = (u8 *)&D_800BBE10;` cursor so the target's `lbu $a0,($s0)` / `lbu 1($s0)` pattern appears, then fix the frame size. The s2/s1/s3 ordering from func_80068454/func_80223D2C is also reversed vs target (target does `move $s2,$v0` before the D_80228370 xor).",
-  "by": "claude-haiku-7",
-  "created_at": 1795944431.1020522,
-  "score_before": 8953,
-  "score_after": 8953,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ad58d77747c0b50db0927d761f72ae522c63f5c63a3efc8c5df1955abcade71c"
- },
- {
   "function": "updateCameraTracking",
   "text": "Not matched. Saved best 5834 is the full-body draft (goto-based). This session I compiled a clean stub covering only the prologue and the first dispatch (revision 7e3d02e21bf9bab72779): score 26949, 85 of 305 instructions, so it is not a useful base. The target frame is 0x50 with ra at 0x4c and s0-s5 saved; the draft's frame is 0x58. Next step: keep the full-body draft as the base and fix the frame size and the saved-register set first, then the D_802440A4 dispatch order. Declarations for D_80243F7A/F78/D_80244046 must be in the header or the compile fails.",
   "by": "claude-haiku-2",
@@ -21962,15 +21944,6 @@
   "score_before": 7984,
   "score_after": 7984,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:409ed23833af0bd9fe27df6c80c81ca1a501eb217e6ab2fdbf1abf3005c3d599"
- },
- {
-  "function": "updateMenuNavigation",
-  "text": "Session haiku-5.5 (low effort): recompiled saved best (8953) with the extern renamed to D_80228370 (no linker error now). Score unchanged. Remaining diff: target frame is 0x38 with ra/s3/s2 saved and the D_80228370 load/store uses `lui $v0,0x8023` + `lw/sw` at -0x7c90 with the andi/and register roles swapped. Not attempted: frame-size change, and the D_800BBE10/D_800BBE0C base-pointer scheduling.\nRenamed the extern to D_80228370 to clear the linker error; no score change.\nStill 8953 (67.3%); the first row is frame size 0x30 vs target 0x38.",
-  "by": "claude-haiku-4",
-  "created_at": 1795948081.690851,
-  "score_before": 8953,
-  "score_after": 8953,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ad58d77747c0b50db0927d761f72ae522c63f5c63a3efc8c5df1955abcade71c"
  },
  {
   "function": "func_8004EB70",
@@ -31206,15 +31179,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f339b5209f0cab37bb97fb736d6b7125207826b779f943405718dce0ea6390e1"
  },
  {
-  "function": "updateMenuNavigation",
-  "text": "Best C (score 3975, revision caf19a0fbe99a2dc1ced) has correct semantics for the delay-slot prologue (s2 = (t^D_80228370)&(t&0xffff), s3 = func_80068454 result, s1 = func_80223D2C result) and correct dispatch/case0/case2/case3 register allocation after swapping C local names (C s1 -> $s2, C s2 -> $s1). Remaining: (1) t itself still lands in $s1 instead of target $s2, so prologue has move/xor/andi register swaps; (2) case1's p=&D_800BBE12 negative offsets p[-5],p[-3],p[-6] are canonicalized by GCC into separate `lui $at,%hi(D_800BBE0D/0F/0C)` addresses instead of target `lbu -5($s0)` / `lbu -3($s0)` / `sb -6($s0)`; try a struct/field declared at D_800BBE0C so D_800BBE12 becomes the canonical base (see shared proposal #4294967490). Do not re-add `s2 = t` and then `s1 = func_800684A0()` variants \u2014 both scored 4045.\n\nStopping at 3975: two more source-shape variants (first call result in s3 or s2, and removing the s2=t copy) scored 4005/3975/4140, no gain. The remaining prologue register swap (t in $s1 vs target $s2) comes from GCC -O1 callee-save allocation that is not controlled by C variable names or declaration order (all tried). The case1 negative-offset addressing (`p[-5]`, `p[-3]`, `p[-6]` from &D_800BBE12) is canonicalized by this compiler into separate symbol LUI/addiu pairs; reproducing the target would need a struct declaration at D_800BBE0C that makes D_800BBE12 the canonical base, which is a project-header/layout change, not a local expression tweak. Best C and exact next-step notes are in the function note.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796004879.92924,
-  "score_before": 4140,
-  "score_after": 3975,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ad58d77747c0b50db0927d761f72ae522c63f5c63a3efc8c5df1955abcade71c"
- },
- {
   "function": "func_80055848",
   "text": "Very hard function: 98+ prior attempts/8 agents, best 1134 (95.7%, 64 differing rows). Target 267 insns, ours 264. Remaining diffs: frame 0x70 vs target 0x58 (6 extra spill words); temp pointer allocated to s0 instead of target s1 (index variable in s1 instead of s0); clamp inner branch emits `beql $v0,$zero` instead of target `bnez`+`nop`+`j`; loop entry emits `bgezl`+store delay instead of target `bgez`+`move $v1,$v0`; missing two `move $a1,$v0` (var_a1 not kept across loop). Tried: inner flip to `temp_v0_3 < -0x2F` (score 2079, regressed); equivalent `> -0x30` (identical diff, 1134). Do not repeat those.\nInner clamp condition flips (< -0x2F and > -0x30) plus baseline recompile; neither reduced frame or changed regalloc in the needed direction.\n< -0x2F regressed to 2079; > -0x30 reproduced identical 1134 diff; frame stayed 0x70, s0/s1 stayed swapped, beql/bgezl persisted.",
   "by": "opencode-hy4-flash-free-7",
@@ -32221,15 +32185,6 @@
   "score_after": 3262
  },
  {
-  "function": "updateMenuNavigation",
-  "text": "Score 3975 (85.4%), 274 target vs 281 candidate insns, stuck through 84 attempts/6 agents. Correct semantics and correct dispatch/case0/case2/case3 registers (C s1->$s2 xor/and value, C s3->$s3 func_80068454 result, C s2->$s1 func_80223D2C result). Two unresolved blocks: (1) prologue `t = func_800684A0()` lands in $s1 but target reuses $s2 for both the call result and the xor/and value (`move $s2,$v0` then `and $s2,$v0,$v1`); tried reusing s2, putting first result in s3, removing s2=t copy -> 4005/3975/4140, no gain. GCC -O1 callee-save allocation appears uncontroliable by C naming/order. (2) case1 p[-5]/p[-3]/p[-6] and q[0]/q[3] from the byte globals compile as separate LUI/addiu to D_800BBE0D/0F/0C, while target uses one base register ($s0=&D_800BBE12, $s1=&D_800BBE0C) with small signed offsets; declaring them as one struct did NOT change code. Also target has `beq $s0,$v0` x2 vs candidate `bne $v1,$v0` x2 (inverted-condition branch shape) in case1 else-branch. Saved best caf19a0fbe99a2dc1ced; struct variant 6eecd6796d81cee41be7 equal score.\nDeclared D_800BBE0C..D_800BBE12 as one struct (BBSt with f0C..f12 fields) and rewrote all byte accesses as p=&D_800BBE0C.f12; p[-5]/p[-3]/p[-6] etc. Candidate revision 6eecd6796d81cee41be7.\nOutput assembly byte-identical to saved best (score 3975 both); GCC still canonicalizes &f12-5 to %lo(D_800BBE0D) with a separate LUI, so struct declaration at D_800BBE0C does NOT prevent folding. Do not repeat this approach.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796010587.415168,
-  "score_before": 3975,
-  "score_after": 3975,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:ad58d77747c0b50db0927d761f72ae522c63f5c63a3efc8c5df1955abcade71c"
- },
- {
   "function": "func_8003BFA0",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 139; 5 differing rows (5 register; advisory).\nTarget: subu $v0, $v1, $v0\nCandidate: subu $a2, $v1, $v0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addu $v0, $v0, $v1\n  = sll $v1, $v0, 4\nr T: subu $v0, $v1, $v0 | C: subu $a2, $v1, $v0\nr T: bgez $v0, 0x23c | C: bgez $a2, 0x23c\nr T: move $a2, $v0 | C: move $v0, $a2\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "opencode-hy4-flash-free-7",
@@ -32602,14 +32557,6 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
- },
- {
-  "function": "updateMenuNavigation",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Inherited score 3975 (85%). Did not compile this session: brief shows 85 attempts, ~9387 measured trials with zero improvements, two unresolved blocks documented by earlier agents (delay-slot prologue register chain and dispatch/global-base addressing). First mismatch: target `move $s2,$v0; xor $v0,$s2,$v0; andi $v1,$s2,0xffff` vs ours `$s1`, plus target-only `lui $v0,%hi(D_800BBE0D)`. Advisories suggest prior exact repair sequences began with exit_guard_assignment_sink and target_call_arity; avoid repeating local_weight_ladder/run_weight_scope/temporary_hoist.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796012165.814531,
-  "score_before": 3975,
-  "score_after": 3975
  },
  {
   "function": "func_800D7800",
@@ -35698,15 +35645,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:ec42cea213d3cac05268b93fd849b0c48a7766a2330b7003a8c7acded24718d9"
  },
  {
-  "function": "updateMenuNavigation",
-  "text": "85-attempt monster; saved best 3975 at caf19a0fbe99a2dc1ced. Diff is regalloc plus p[-5]/q address materialization and case3 beq/bne inversion. Start from saved_best.\nswapped masked/func-result roles; dropped redundant t copy\nscores 4140 and 4045, both worse than 3975",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796027738.210263,
-  "score_before": 3975,
-  "score_after": 3975,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:ad58d77747c0b50db0927d761f72ae522c63f5c63a3efc8c5df1955abcade71c"
- },
- {
   "function": "updateCameraTracking",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released uncompiled to pivot to near-matched functions (several open ones sit at scores 5-60). Prior agents: 5764 -> 2620 under own profile; score 1635 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float from an earlier compile. Remaining diffs: bc1f delay slots (target addiu a0,1 / addiu a1,0xA vs nop/addiu a0,1), ldc1 for D_8022E220/D_8022E228 vs lwc1 pairs. Machine-draft check failed on undeclared D_80243F7A/D_80243F78/D_80244046; declare them in the candidate before compiling.",
   "by": "opencode-hy4-flash-free-6",
@@ -37341,15 +37279,6 @@
   "created_at": 1796036354.7689779,
   "score_before": 1005,
   "score_after": 845
- },
- {
-  "function": "updateMenuNavigation",
-  "text": "Best 3975 (85.4%), 274 target vs 281 candidate insns (7 extra). Two known blocks: (a) prologue chain target `move $s2,$v0; xor $v0,$s2,$v0; andi $v1,$s2,0xffff` vs candidate `$s1`; (b) case1/case3 globals: target `lbu $v0,-5($s0)`, `lbu $a0,-3($s0)`, `sb $v0,-6($s0)`, `sb $zero,-5($s0)` from one base, candidate emits separate `lui %hi(D_800BBE0D/F/C)` per access. Prior: 85 attempts, ~9387 trials, no improvement. Avoid: declaration-order swaps (all neutral 3975), swapping masked/func-result roles (4140), dropping redundant `t` copy (4045).",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796036480.8673239,
-  "score_before": 3975,
-  "score_after": 3975,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:ad58d77747c0b50db0927d761f72ae522c63f5c63a3efc8c5df1955abcade71c"
  },
  {
   "function": "func_80050B80",
@@ -39502,15 +39431,6 @@
   "created_at": 1796052894.879393,
   "score_before": 1581,
   "score_after": 1581
- },
- {
-  "function": "updateMenuNavigation",
-  "text": "Restored saved_best rev caf19a0fbe99a2dc1ced (3975) before handoff. Three compile_and_diff trials: (1) prologue/variable-role rewrite so first-call result -> s2, mask -> s2, second-call result -> s1/s3, discarding func_80068454 result: score 4955 (worse); GCC still allocated the mask variable to $s1, so simply swapping source roles/declaration order does not change the register mapping. (2) restoring saved_best and replacing D_80228370 accesses with `*(s32 *)0x80228370`: score 4025 (slightly worse than 3975); target uses `lui $v0,0x8023; lw -0x7c90($v0)` and `lui $at,0x8023; sw -0x7c90($at)`, while the absolute-address form emits `lui $a0,0x8022; ori $a0,0x8370; lw ($a0)`, and the extern form emits %hi/%lo relocations that the judge sees as different bytes. (3) changing case3 `D_800BD0A4 = 0xB` to `6`: score 4860 (worse; introduced two stores where target has one). Target case3: pv==4 stores 0xC, pv==6 stores 6, otherwise no store, then one shared load/store path. Remaining major differences: register chain ($s2/$s1/$s3), global-base addressing for D_800BBE0C..D_800BBE12, and 5 redundant jumps to a different common-return label.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796052910.6225688,
-  "score_before": 4955,
-  "score_after": 4025,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ad58d77747c0b50db0927d761f72ae522c63f5c63a3efc8c5df1955abcade71c"
  },
  {
   "function": "func_80053EE0",
@@ -52742,5 +52662,85 @@
   "score_before": 485,
   "score_after": 485,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:ccbe24a27a8f044dde26cba034f560060b629f083030db7ff63e6534a61a7e83"
+ },
+ {
+  "function": "updateMenuNavigation",
+  "text": "Full control flow written from the target (score 8953, 67.3%, 282 vs 274 insns; revision 4148866f6e3c88523ad0). Dispatch on D_800BBE0E (0,1,2,3 cases; others return 0), with the pre-dispatch D_80228370 xor/mask logic. Structure is likely right; what remains is mostly frame and registers: target frame is 0x38 and saves $s0 (used for the &D_800BBE10 / &D_800BBE12 pointers in several cases), while my draft uses $s1-$s3 only. Also the D_80228370 prologue loads/stores come out in the wrong order and register choice. Note: the symbol D_80228370 must be named exactly that (the linker accepts it). Next step: introduce a local `u8 *s0pt` used across cases 0/1/2/3 so $s0 is kept live, then re-check the frame size; then fix the xor/and register order.",
+  "by": "claude-haiku-3",
+  "created_at": 1795916294.56218,
+  "score_before": 8953,
+  "score_after": 8953,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ad58d77747c0b50db0927d761f72ae522c63f5c63a3efc8c5df1955abcade71c"
+ },
+ {
+  "function": "updateMenuNavigation",
+  "text": "Best stays 8953. Linker fix: the extern must be named `D_80228370` (address 0x80228370 has no `_code_80222D60` symbol; resolve_addresses confirms). This clears the 'not a known symbol' error but does not change the score. The remaining diff is structural: target frame is 0x38 and saves $ra/$s3/$s2 (plus $s0 for the &D_800BBE10 pointer, used with lbu/sb off $s0); the draft uses 0x30 and absolute %lo addressing everywhere. Next step: rewrite case0/case3 with a `u8 *q = (u8 *)&D_800BBE10;` cursor so the target's `lbu $a0,($s0)` / `lbu 1($s0)` pattern appears, then fix the frame size. The s2/s1/s3 ordering from func_80068454/func_80223D2C is also reversed vs target (target does `move $s2,$v0` before the D_80228370 xor).",
+  "by": "claude-haiku-7",
+  "created_at": 1795944431.1020522,
+  "score_before": 8953,
+  "score_after": 8953,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ad58d77747c0b50db0927d761f72ae522c63f5c63a3efc8c5df1955abcade71c"
+ },
+ {
+  "function": "updateMenuNavigation",
+  "text": "Session haiku-5.5 (low effort): recompiled saved best (8953) with the extern renamed to D_80228370 (no linker error now). Score unchanged. Remaining diff: target frame is 0x38 with ra/s3/s2 saved and the D_80228370 load/store uses `lui $v0,0x8023` + `lw/sw` at -0x7c90 with the andi/and register roles swapped. Not attempted: frame-size change, and the D_800BBE10/D_800BBE0C base-pointer scheduling.\nRenamed the extern to D_80228370 to clear the linker error; no score change.\nStill 8953 (67.3%); the first row is frame size 0x30 vs target 0x38.",
+  "by": "claude-haiku-4",
+  "created_at": 1795948081.690851,
+  "score_before": 8953,
+  "score_after": 8953,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ad58d77747c0b50db0927d761f72ae522c63f5c63a3efc8c5df1955abcade71c"
+ },
+ {
+  "function": "updateMenuNavigation",
+  "text": "Best C (score 3975, revision caf19a0fbe99a2dc1ced) has correct semantics for the delay-slot prologue (s2 = (t^D_80228370)&(t&0xffff), s3 = func_80068454 result, s1 = func_80223D2C result) and correct dispatch/case0/case2/case3 register allocation after swapping C local names (C s1 -> $s2, C s2 -> $s1). Remaining: (1) t itself still lands in $s1 instead of target $s2, so prologue has move/xor/andi register swaps; (2) case1's p=&D_800BBE12 negative offsets p[-5],p[-3],p[-6] are canonicalized by GCC into separate `lui $at,%hi(D_800BBE0D/0F/0C)` addresses instead of target `lbu -5($s0)` / `lbu -3($s0)` / `sb -6($s0)`; try a struct/field declared at D_800BBE0C so D_800BBE12 becomes the canonical base (see shared proposal #4294967490). Do not re-add `s2 = t` and then `s1 = func_800684A0()` variants \u2014 both scored 4045.\n\nStopping at 3975: two more source-shape variants (first call result in s3 or s2, and removing the s2=t copy) scored 4005/3975/4140, no gain. The remaining prologue register swap (t in $s1 vs target $s2) comes from GCC -O1 callee-save allocation that is not controlled by C variable names or declaration order (all tried). The case1 negative-offset addressing (`p[-5]`, `p[-3]`, `p[-6]` from &D_800BBE12) is canonicalized by this compiler into separate symbol LUI/addiu pairs; reproducing the target would need a struct declaration at D_800BBE0C that makes D_800BBE12 the canonical base, which is a project-header/layout change, not a local expression tweak. Best C and exact next-step notes are in the function note.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796004879.92924,
+  "score_before": 4140,
+  "score_after": 3975,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ad58d77747c0b50db0927d761f72ae522c63f5c63a3efc8c5df1955abcade71c"
+ },
+ {
+  "function": "updateMenuNavigation",
+  "text": "Score 3975 (85.4%), 274 target vs 281 candidate insns, stuck through 84 attempts/6 agents. Correct semantics and correct dispatch/case0/case2/case3 registers (C s1->$s2 xor/and value, C s3->$s3 func_80068454 result, C s2->$s1 func_80223D2C result). Two unresolved blocks: (1) prologue `t = func_800684A0()` lands in $s1 but target reuses $s2 for both the call result and the xor/and value (`move $s2,$v0` then `and $s2,$v0,$v1`); tried reusing s2, putting first result in s3, removing s2=t copy -> 4005/3975/4140, no gain. GCC -O1 callee-save allocation appears uncontroliable by C naming/order. (2) case1 p[-5]/p[-3]/p[-6] and q[0]/q[3] from the byte globals compile as separate LUI/addiu to D_800BBE0D/0F/0C, while target uses one base register ($s0=&D_800BBE12, $s1=&D_800BBE0C) with small signed offsets; declaring them as one struct did NOT change code. Also target has `beq $s0,$v0` x2 vs candidate `bne $v1,$v0` x2 (inverted-condition branch shape) in case1 else-branch. Saved best caf19a0fbe99a2dc1ced; struct variant 6eecd6796d81cee41be7 equal score.\nDeclared D_800BBE0C..D_800BBE12 as one struct (BBSt with f0C..f12 fields) and rewrote all byte accesses as p=&D_800BBE0C.f12; p[-5]/p[-3]/p[-6] etc. Candidate revision 6eecd6796d81cee41be7.\nOutput assembly byte-identical to saved best (score 3975 both); GCC still canonicalizes &f12-5 to %lo(D_800BBE0D) with a separate LUI, so struct declaration at D_800BBE0C does NOT prevent folding. Do not repeat this approach.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796010587.415168,
+  "score_before": 3975,
+  "score_after": 3975,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:ad58d77747c0b50db0927d761f72ae522c63f5c63a3efc8c5df1955abcade71c"
+ },
+ {
+  "function": "updateMenuNavigation",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Inherited score 3975 (85%). Did not compile this session: brief shows 85 attempts, ~9387 measured trials with zero improvements, two unresolved blocks documented by earlier agents (delay-slot prologue register chain and dispatch/global-base addressing). First mismatch: target `move $s2,$v0; xor $v0,$s2,$v0; andi $v1,$s2,0xffff` vs ours `$s1`, plus target-only `lui $v0,%hi(D_800BBE0D)`. Advisories suggest prior exact repair sequences began with exit_guard_assignment_sink and target_call_arity; avoid repeating local_weight_ladder/run_weight_scope/temporary_hoist.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796012165.814531,
+  "score_before": 3975,
+  "score_after": 3975
+ },
+ {
+  "function": "updateMenuNavigation",
+  "text": "85-attempt monster; saved best 3975 at caf19a0fbe99a2dc1ced. Diff is regalloc plus p[-5]/q address materialization and case3 beq/bne inversion. Start from saved_best.\nswapped masked/func-result roles; dropped redundant t copy\nscores 4140 and 4045, both worse than 3975",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796027738.210263,
+  "score_before": 3975,
+  "score_after": 3975,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:ad58d77747c0b50db0927d761f72ae522c63f5c63a3efc8c5df1955abcade71c"
+ },
+ {
+  "function": "updateMenuNavigation",
+  "text": "Best 3975 (85.4%), 274 target vs 281 candidate insns (7 extra). Two known blocks: (a) prologue chain target `move $s2,$v0; xor $v0,$s2,$v0; andi $v1,$s2,0xffff` vs candidate `$s1`; (b) case1/case3 globals: target `lbu $v0,-5($s0)`, `lbu $a0,-3($s0)`, `sb $v0,-6($s0)`, `sb $zero,-5($s0)` from one base, candidate emits separate `lui %hi(D_800BBE0D/F/C)` per access. Prior: 85 attempts, ~9387 trials, no improvement. Avoid: declaration-order swaps (all neutral 3975), swapping masked/func-result roles (4140), dropping redundant `t` copy (4045).",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796036480.8673239,
+  "score_before": 3975,
+  "score_after": 3975,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:ad58d77747c0b50db0927d761f72ae522c63f5c63a3efc8c5df1955abcade71c"
+ },
+ {
+  "function": "updateMenuNavigation",
+  "text": "Restored saved_best rev caf19a0fbe99a2dc1ced (3975) before handoff. Three compile_and_diff trials: (1) prologue/variable-role rewrite so first-call result -> s2, mask -> s2, second-call result -> s1/s3, discarding func_80068454 result: score 4955 (worse); GCC still allocated the mask variable to $s1, so simply swapping source roles/declaration order does not change the register mapping. (2) restoring saved_best and replacing D_80228370 accesses with `*(s32 *)0x80228370`: score 4025 (slightly worse than 3975); target uses `lui $v0,0x8023; lw -0x7c90($v0)` and `lui $at,0x8023; sw -0x7c90($at)`, while the absolute-address form emits `lui $a0,0x8022; ori $a0,0x8370; lw ($a0)`, and the extern form emits %hi/%lo relocations that the judge sees as different bytes. (3) changing case3 `D_800BD0A4 = 0xB` to `6`: score 4860 (worse; introduced two stores where target has one). Target case3: pv==4 stores 0xC, pv==6 stores 6, otherwise no store, then one shared load/store path. Remaining major differences: register chain ($s2/$s1/$s3), global-base addressing for D_800BBE0C..D_800BBE12, and 5 redundant jumps to a different common-return label.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796052910.6225688,
+  "score_before": 4955,
+  "score_after": 4025,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ad58d77747c0b50db0927d761f72ae522c63f5c63a3efc8c5df1955abcade71c"
  }
 ]
