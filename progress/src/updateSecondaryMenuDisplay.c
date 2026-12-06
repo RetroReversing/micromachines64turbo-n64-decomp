@@ -1,7 +1,7 @@
 s32 getHudSlotValue(u8);
 void setHudElementPos(void *, s16, s16);
 void drawHudText(u8 *, void *, s32);
-s32 func_80057DF0(s32);
+s32 getRacerNameBankEntry(s32);
 void copyString(u8 *, u8 *);
 s32 updateMenuTransition(void);
 s32 getHudString(s32);
@@ -98,13 +98,13 @@ inline static s32 inline_fn(u8 arg0)
     {
       stringBuf = getHudString(0x58);
       {
-        { sprintf((&secondaryMenuState.unk1) - 0xD1, stringBuf, (secondaryMenuState.unk1 & 1) + 1, func_80057DF0(unitIndex & 0xFF)); }
+        { sprintf((&secondaryMenuState.unk1) - 0xD1, stringBuf, (secondaryMenuState.unk1 & 1) + 1, getRacerNameBankEntry(unitIndex & 0xFF)); }
       }
     }
     else
     {
       stringBufB = getHudString(0x58);
-      { sprintf((&secondaryMenuState.unk1) - 0xD1, stringBufB, func_80057DF0(unitIndex & 0xFF), (secondaryMenuState.unk1 & 1) + 1); }
+      { sprintf((&secondaryMenuState.unk1) - 0xD1, stringBufB, getRacerNameBankEntry(unitIndex & 0xFF), (secondaryMenuState.unk1 & 1) + 1); }
     }
   }
   else
@@ -113,7 +113,7 @@ inline static s32 inline_fn(u8 arg0)
     switch (gameMode) {
     case 9:
       stringBufC = getHudString(0x59);
-      sprintf(&raceEndPanelRight, stringBufC, func_80057DF0(unitIndex & 0xFF));
+      sprintf(&raceEndPanelRight, stringBufC, getRacerNameBankEntry(unitIndex & 0xFF));
       break;
     case 3: case 4: case 10:
       copyString(&raceEndPanelRight, (u8 *)getHudString(0x5B));

@@ -180,9 +180,13 @@ s32 func_800F3998(void) {
                             } else if (var_s0 < (s32) M2C_FIELD(gameState, u8 *, 0x6E)) {
                                 temp_v1 = func_800685BC(var_s0);
                                 if ((M2C_FIELD(gameState, u8 *, 0x71) == 0) && (temp_v1 & 0x1000) && (M2C_FIELD(temp_s2, u8 *, 0x1C) == 0)) {
-                                    for (var_a0_2 = 1; var_a0_2 < raceObjectCount; var_a0_2++) {
+                                    var_a0_2 = 1;
+                                    goto check_racers;
+                                    do {
                                         M2C_FIELD((raceHudBase + (var_a0_2 << 7)), s8 *, 0x39F) = 1;
-                                    }
+                                        ++var_a0_2;
+check_racers:;
+                                    } while (var_a0_2 < raceObjectCount);
                                 }
                                 if (M2C_FIELD(gameState, u8 *, 0x70) == 8) {
                                     if (var_s0 == 0) {

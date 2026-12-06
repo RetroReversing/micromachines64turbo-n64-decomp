@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,11 +11,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80057DF0();
+void *getRacerNameBankEntry();
 extern void *gameState;
-extern char D_80096A14[];
+extern char defaultRacerNames[];
 
-void *getRacerName(s32 arg0) {
+// Returns the display name for a racer slot: from the name bank in special modes, from the racer's name block when it is in range, otherwise from the default name table.
+void *getRacerName(s32 racerIndex) {
 void * __repair_operand;
 
     void *temp_a0;
@@ -24,18 +24,17 @@ void * __repair_operand;
     s32 temp2;
 
     if (((*(u8 *)((s8 *)gameState + 0x71)) == 2) || ((*(u8 *)((s8 *)gameState + 0x70)) == 9)) {
-        { s8 *q; q = (s8 *)gameState; q = q + (arg0 * 0x10);
-        return func_80057DF0((u8) (*(u8 *)(q + 0x298A)) >> 1, arg0); }
+        { s8 *q; q = (s8 *)gameState; q = q + (racerIndex * 0x10);
+        return getRacerNameBankEntry((u8) (*(u8 *)(q + 0x298A)) >> 1, racerIndex); }
     }
-    { { temp2 = arg0 * 0x10; } }
+    { { temp2 = racerIndex * 0x10; } }
     __repair_operand = gameState;
     temp = __repair_operand + temp2;
     { temp_a0 = temp; }
     if ((u8) (*(u8 *)((s8 *)temp_a0 + 0x2989)) < (u8) (*(u8 *)((s8 *)gameState + 0x6E))) {
   s32 temp3;
-        temp3 = arg0 * 0x10;
+        temp3 = racerIndex * 0x10;
         return ((*(u8 *)((s8 *)(gameState + temp3) + 0x298A)) * 0x510) + gameState + 0xA9;
     }
-    return *(s32 *)(D_80096A14 + ((*(u8 *)((s8 *)temp_a0 + 0x298A)) * 4));
+    return *(s32 *)(defaultRacerNames + ((*(u8 *)((s8 *)temp_a0 + 0x298A)) * 4));
 }
-

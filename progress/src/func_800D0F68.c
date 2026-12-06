@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_80057DF0();
+s32 getRacerNameBankEntry();
 s32 getRacerName();
 s32 startFadeMessage();
 void *func_800CE9D0();
@@ -33,7 +33,7 @@ void func_800D0F68(s32 arg0) {
     M2C_FIELD(temp_v0, s16 *, 0) = 5;
     M2C_FIELD(temp_v0, s32 **, 4) = &func_800D0C38;
     if (D_8009328E != 0) {
-        var_v0 = func_80057DF0(arg0 >> 1);
+        var_v0 = getRacerNameBankEntry(arg0 >> 1);
     } else {
         var_v0 = getRacerName(arg0);
     }

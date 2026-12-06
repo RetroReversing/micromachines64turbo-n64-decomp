@@ -37457,6 +37457,78 @@
    "unit": "local_source_1236950581839",
    "mode": "rom"
   },
+  "getRacerName": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "9672fa010a06adf01074c9720ee46031f5d9e101"
+   },
+   "symbols_sha256": "699df09cba4af116fe9c8c0c92256606a977e307f14b58b698cc98af620a6a3b",
+   "recorded_at": 1796541181.2768378,
+   "attempt_id": 1236950654296,
+   "source_sha256": "582319ad13f66a9501de732422b7762220d1526879fe3dad08cb3cb46dc1817e",
+   "header_sha256": "423031d3de04171fcf7dc92bb0de245a53ea6323a629f1bea79c29591fc8530d",
+   "context_version": 1190,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O1",
+     "-g"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "5ef31522f566e75a574671e7fb34b3a19469a57d7db88f64cee3d41e5a942b25",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O1",
+      "-g"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "9672fa010a06adf01074c9720ee46031f5d9e101",
+     "game_code": "NV3E",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "fa40ffae2e724e6ce8d22706624dee1f28e99880f0398aedf57b50ebe1d4711f",
+    "context_sha256": "423031d3de04171fcf7dc92bb0de245a53ea6323a629f1bea79c29591fc8530d"
+   },
+   "target_sha256": "6d189478d3a81b14098f4b4c819c161efe55c11f09bdfb34637ac92f6c8315d6",
+   "relocations_sha256": "994fb3c2e4c002317b42249391f2df2c5f48abfe94958011adacc2826b42f879",
+   "vram": 2147846372,
+   "unit": "code_8004351C_033880",
+   "mode": "rom"
+  },
   "getRacerPlace": {
    "format": 1,
    "verdict": "exact",
@@ -97446,6 +97518,7 @@
   "23c87d330dbff6f0072a1b7b9fd5a438625d8f0316f9e354723db63af5ff4a30": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK resetRaceSlotTables();                            /* extern */\nM2C_UNK resetRaceBestTime();                            /* extern */\nM2C_UNK clearRacerTimingFlags();                            /* extern */\nM2C_UNK idleRaceSlotUpdate();                            /* extern */\nM2C_UNK initRaceSlotLayout(void *);                      /* extern */\nM2C_UNK setRaceSlotModeFlags();                            /* extern */\nM2C_UNK clearRacerPlacements();                            /* extern */\nextern void *gameState;\n\n/* Sets up race slot tables for the current race state, then re-initialises the slot layout when the state is 9 or the secondary flag is 2. */ void updateRaceSlotsForState(void) {\n    u8 raceState;\n\n    raceState = M2C_FIELD(gameState, u8 *, 0x70);\n    switch (raceState) {\n    case 8:\n        resetRaceSlotTables();\n        break;\n    case 4:\n        clearRacerPlacements();\n        /* fallthrough */\n    case 3:\n    case 11:\nblock_4:\n        resetRaceBestTime();\n        break;\n    case 2:\n        setRaceSlotModeFlags();\n        goto block_4;\n    case 5:\n        clearRacerTimingFlags();\n        break;\n    case 9:\n        clearRacerTimingFlags();\n        idleRaceSlotUpdate();\n        break;\n    case 0:\n    case 1:\n        setRaceSlotModeFlags();\n        break;\n    case 6:\n        clearRacerPlacements();\n        break;\n    }\n    if ((M2C_FIELD(gameState, u8 *, 0x70) == 9) || (M2C_FIELD(gameState, u8 *, 0x71) == 2)) {\n        initRaceSlotLayout(gameState);\n    }\n}\n",
   "6a101d746e9956788a1a5852b4dda74a4894127c70834bdaf0eec24f842d064f": "extern u8 emptyRecord[12];\nextern void *memcpy(void *, const void *, unsigned int);\n\n/* Resets the race state: clears per-racer flags and timers (times are set to 0x7FFFFFFF, meaning none) and fills the record table with emptyRecord. */\nvoid resetRaceState(void *state) {\n    u8 blank[12];\n    s32 i;\n    s8 *slotPtr;\n    s8 *byteSlot;\n    s8 *entryPtr;\n\n    memcpy(blank, emptyRecord, 12);\n    *(s8 *)((s8 *)state + 0xB) = 0;\n    *(s16 *)((s8 *)state + 0x36E) = 0;\n    *(s16 *)((s8 *)state + 0x370) = 0;\n    *(s16 *)((s8 *)state + 0x36A) = 0;\n    *(s16 *)((s8 *)state + 0x368) = 0;\n    *(s16 *)((s8 *)state + 0x36C) = 0;\n    i = 0;\n    do {\n        slotPtr = (s8 *)(i * 4 + (s32)state);\n        *(s32 *)(slotPtr + 0xC) = 0x7FFFFFFF;\n        *(s32 *)(slotPtr + 0xB8) = 0x7FFFFFFF;\n        byteSlot = (s8 *)state + i;\n        *(s8 *)(byteSlot + 0x2BC) = 0;\n        *(s8 *)(byteSlot + 0x2E7) = 0;\n        *(s32 *)(slotPtr + 0x164) = 0x7FFFFFFF;\n        *(s32 *)(slotPtr + 0x210) = 0x7FFFFFFF;\n        *(s8 *)(byteSlot + 0x312) = 0;\n        i++;\n        *(s8 *)(byteSlot + 0x33D) = 0;\n    } while (i < 0x2B);\n    *(s8 *)((s8 *)state + 0x372) = 3;\n    *(s8 *)((s8 *)state + 0x373) = 3;\n    *(s8 *)((s8 *)state + 0x374) = 3;\n    i = 0;\n    do {\n        *(s8 *)((s8 *)state + i + 0x375) = 0x3F;\n        i++;\n    } while (i < 0x1D);\n    i = 0;\n    do {\n        *(s8 *)((s8 *)state + i + 0x392) = 0;\n        i++;\n    } while (i < 8);\n    i = 0;\n    do {\n        entryPtr = (s8 *)(((i * 2) + i) * 4 + (s32)state);\n        memcpy(entryPtr + 0x39A, blank, 12);\n        i++;\n    } while (i != 0x1F);\n}\n",
   "d6d83c7066b509028de054eed43478827efce26d7e366a1179126f36255cf889": "s32 func_80058250();\ns32 func_80058338(void *);\ns32 func_80059360(void *, s32 *);\ns32 func_800593C0(void *, s32 *);\nextern s32 gameStateSignature;\nextern void *gameState;\nextern s32 D_80096A14[];\ninline static s8 *inline_fn(s32 arg0)\n{\n  return (s8 *) (gameState + arg0);\n}\n\ninline static s8 *inline_fn2(s8 *arg0, int arg1)\n{\n  return arg0 + arg1;\n}\n\n/* Resets the game-state block for a new session when forced or when the stored signature check fails; returns 1 if it reset the state. */ s32 resetGameStateIfNeeded(s32 arg0)\n{\n  void *D_80096A0C_base;\n  s32 slotOffset;\n  s32 recordOffset;\n  s32 recordStateOffset;\n  s32 entryOffset;\n  s32 index;\n  s32 var_v0_3;\n  s32 slotMode;\n  s32 stateMode;\n  s32 stateModeAfterSetup;\n  void *entryPtr;\n  void *entryPtrB;\n  void *var_v0_2;\n  if ((arg0 != 0) || ((func_800593C0(gameState, &gameStateSignature) & 0xFF) == 0))\n  {\n    index = 0;\n    func_80059360(gameState, &gameStateSignature);\n    *((s32 *) inline_fn2((s8 *) gameState, 0x64)) = 0;\n    *((s8 *) inline_fn2((s8 *) gameState, 0x68)) = 0;\n    for (; index < 5; index++)\n    {\n      *((s8 *) inline_fn2((s8 *) inline_fn2(gameState, index), 0x69)) = 0;\n    }\n\n    *((u8 *) inline_fn2((s8 *) gameState, 0x6E)) = 1U;\n    *((u8 *) inline_fn2((s8 *) gameState, 0x70)) = 0;\n    *((u8 *) inline_fn2((s8 *) gameState, 0x71)) = 0;\n    *((s8 *) inline_fn2((s8 *) gameState, 0x6F)) = 1;\n    *((s8 *) inline_fn2((s8 *) gameState, 0x72)) = 0;\n    *((s8 *) inline_fn2((s8 *) gameState, 0x74)) = 1;\n    *((s8 *) inline_fn2((s8 *) gameState, 0x73)) = 1;\n    *((s16 *) inline_fn2((s8 *) gameState, 0x34C0)) = 2;\n    for (index = 0; index < 4; index++)\n    {\n      *((s8 *) inline_fn2((s8 *) inline_fn2(gameState, index), 0x75)) = index;\n    }\n\n    stateMode = *((u8 *) inline_fn2((s8 *) gameState, 0x70));\n    switch (stateMode)\n    {\n      case 8:\n        *((s8 *) inline_fn2((s8 *) gameState, 0x297B)) = 0;\n        *((s8 *) inline_fn2((s8 *) gameState, 0x297C)) = 1;\n        for (index = 0; index < 8; index++)\n      {\n        *((s8 *) inline_fn2((s8 *) inline_fn2(gameState, index), 0x2964)) = index;\n      }\n\n        break;\n\n      case 4:\n\n      case 6:\n        for (index = 0; index < 5; index++)\n      {\n        *((s8 *) inline_fn2((s8 *) inline_fn2(gameState, index), 0x2954)) = index;\n      }\n\n        break;\n\n      case 9:\n        for (index = 0; index < 4; index++)\n      {\n        *((s8 *) inline_fn2((s8 *) inline_fn2(gameState, index), 0x2964)) = index;\n      }\n\n        break;\n\n    }\n\n    stateModeAfterSetup = *((u8 *) inline_fn2((s8 *) gameState, 0x70));\n    if (stateModeAfterSetup < 2) goto skipPlayers;\n    if (stateModeAfterSetup < 5) goto fillPlayers;\n    if (stateModeAfterSetup != 0xB) goto skipPlayers;\nfillPlayers:\n    for (index = 0; index < ((u8 *)gameState)[0x6E]; ++index)\n      ((s8 *)gameState + index)[0x2964] = index;\nskipPlayers:\n    *((s8 *) inline_fn2((s8 *) gameState, 0x2950)) = 0;\n    *((s8 *) inline_fn2((s8 *) gameState, 0x2953)) = 0;\n    func_80058250();\n    *((s8 *) inline_fn2((s8 *) gameState, 0x9F)) = 0;\n    *((s8 *) inline_fn2((s8 *) gameState, 0x84)) = 0;\n    *((s8 *) inline_fn2((s8 *) gameState, 0x86)) = 0;\n    index = 0;\n    do\n    {\n      recordOffset = ((((index * 4) + index) * 0x10) + index) * 0x10;\n      recordStateOffset = recordOffset + 0xA8;\n      func_80059360(inline_fn2(recordStateOffset + gameState, 1), *((s32 *) (&D_80096A14[index])));\n      ((s8 *) (((u32) gameState) + recordOffset))[0xA8] = 3;\n      *((s8 *) inline_fn2((s8 *) inline_fn2(gameState, recordOffset), 0xB2)) = index;\n      func_80058338(recordStateOffset + gameState);\n      index += 1;\n    }\n    while (index < 8);\n    for (index = 0; index < 8; index++)\n    {\n      s8 *firstBase = gameState;\n      slotOffset = index * 0x10;\n      (firstBase + slotOffset)[0x2989] = index;\n      *((s8 *) inline_fn2((s8 *) inline_fn2(gameState, slotOffset), 0x2988)) = index;\n      *((s8 *) inline_fn2((s8 *) inline_fn2(gameState, slotOffset), 0x298A)) = index;\n      if ((*((u8 *) inline_fn2((s8 *) gameState, 0x71))) != 2)\n      {\n        s8 *base = gameState;\n        slotMode = *((u8 *) inline_fn2(base, 0x70));\n        base += slotOffset;\n        if (slotMode != 9)\n        {\n          u32 eq = (slotMode ^ 7) < 1U;\n          ;\n          base[0x298C] = (0U - eq) & index;\n          *((s8 *) inline_fn2((s8 *) inline_fn2(gameState, slotOffset), 0x298B)) = index;\n          *((u8 *) inline_fn2((s8 *) inline_fn2(gameState, index), 0xA0)) = *((u8 *) inline_fn2((s8 *) inline_fn2(gameState, slotOffset), 0x298B));\n        }\n      }\n    }\n\n    for (index = 0; index < 43; index++)\n    {\n      D_80096A0C_base = gameState;\n      entryOffset = (index << 3) << 3;\n      entryPtr = inline_fn2(D_80096A0C_base, entryOffset);\n      *((s32 *) inline_fn2((s8 *) entryPtr, 0x2A20)) = 0x7FFFFFFF;\n      *((s32 *) inline_fn2((s8 *) entryPtr, 0x2A00)) = 0x7FFFFFFF;\n      *((s8 *) inline_fn2((s8 *) entryPtr, 0x2A24)) = 0;\n      *((s8 *) inline_fn2((s8 *) entryPtr, 0x2A04)) = 0;\n      entryPtrB = inline_fn2(gameState, entryOffset);\n      *((s32 *) inline_fn2((s8 *) entryPtrB, 0x2A30)) = 0x7FFFFFFF;\n      *((s32 *) inline_fn2((s8 *) entryPtrB, 0x2A10)) = 0x7FFFFFFF;\n      *((s8 *) inline_fn2((s8 *) entryPtrB, 0x2A34)) = 0;\n      *((s8 *) inline_fn2((s8 *) entryPtrB, 0x2A14)) = 0;\n    }\n\n    for (index = 0; index < 8; index++)\n    {\n      *((s8 *) inline_fn2((s8 *) inline_fn2(gameState, index), 0x79)) = index;\n    }\n\n    return 1;\n  }\n  return 0;\n}\n\n\n",
+  "582319ad13f66a9501de732422b7762220d1526879fe3dad08cb3cb46dc1817e": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid *getRacerNameBankEntry();\nextern void *gameState;\nextern char defaultRacerNames[];\n\n// Returns the display name for a racer slot: from the name bank in special modes, from the racer's name block when it is in range, otherwise from the default name table.\nvoid *getRacerName(s32 racerIndex) {\nvoid * __repair_operand;\n\n    void *temp_a0;\n    void *temp;\n    s32 temp2;\n\n    if (((*(u8 *)((s8 *)gameState + 0x71)) == 2) || ((*(u8 *)((s8 *)gameState + 0x70)) == 9)) {\n        { s8 *q; q = (s8 *)gameState; q = q + (racerIndex * 0x10);\n        return getRacerNameBankEntry((u8) (*(u8 *)(q + 0x298A)) >> 1, racerIndex); }\n    }\n    { { temp2 = racerIndex * 0x10; } }\n    __repair_operand = gameState;\n    temp = __repair_operand + temp2;\n    { temp_a0 = temp; }\n    if ((u8) (*(u8 *)((s8 *)temp_a0 + 0x2989)) < (u8) (*(u8 *)((s8 *)gameState + 0x6E))) {\n  s32 temp3;\n        temp3 = racerIndex * 0x10;\n        return ((*(u8 *)((s8 *)(gameState + temp3) + 0x298A)) * 0x510) + gameState + 0xA9;\n    }\n    return *(s32 *)(defaultRacerNames + ((*(u8 *)((s8 *)temp_a0 + 0x298A)) * 4));\n}",
   "19b6004f438122a04200a135d5e99c7b8ae46c1bdaabed4f0a40f93f526e499c": "extern void *D_80096A0C;\n\nstruct __rows10 { char e[0x10]; };\nstruct __rows_D_80096A0C_10 { char pad[0x2980]; struct { char p0[0xa]; u8 ma; char pb[0x5]; } e[1]; };\nstruct __rows_D_80096A0C_510 { struct { char p0[0xb2]; u8 mb2; char pb3[0x45d]; } e[1]; };\nu8 func_800589B0(s32 arg0) {\n    s32 i = arg0;\n    void *temp_a0;\n\n    if ((*(u8 *)((s8 *)D_80096A0C + 0x71) == 2) || (*(u8 *)((s8 *)D_80096A0C + 0x70) == 9)) {\n        s8 *q;\n        q = (s8 *)D_80096A0C;\n        q = q + (i * 0x10);\n        return (u8)(*(u8 *)(q + 0x298A)) >> 1;\n    }\n    {\n        s8 *q2 = (s8 *)D_80096A0C;\n        temp_a0 = q2 + (i * 0x10);\n    }\n    if ((u8)(*(u8 *)((s8 *)temp_a0 + 0x2989)) < (u8)(*(u8 *)((s8 *)D_80096A0C + 0x6E))) {\n        u8 v;\n        v = (((struct __rows_D_80096A0C_10 *)D_80096A0C)->e[i].ma);\n        return (((struct __rows_D_80096A0C_510 *)D_80096A0C)->e[v].mb2);\n    }\n    return *(u8 *)((s8 *)temp_a0 + 0x298A);\n}\n",
   "cce63ed78f5a5c4716ce4bf73cd191182d8453fcb22e39b7f09076ee6a89191e": "typedef struct { u16 f[4]; } Copy8;\ntypedef struct {\n    char pad[0x2980];\n    struct { char p0[0xa]; u8 f0; u8 f1; u8 f2; char pb[3]; } e[1];\n} Table10;\ns32 func_800589B0(s32);\nextern u8 D_80026FB4[];\nextern s32 raceObjectCount;\nextern u8 *gameState;\nextern u8 D_80096A10[];\n\n/* Fills the race table entry for each racer: in the menu states it uses the racer index, otherwise it takes the racer's value and resolves duplicates to unique slots 0-7. */ /* Fills the race table with each racer's slot, giving every racer a unique slot 0-7 when the race is not in progress. */ void assignRacerSlots(void)\n{\n    Copy8 slotTaken;\n    s32 i;\n    s32 j;\n    s32 k;\n    s32 v;\n\n    slotTaken = *(Copy8 *)D_80026FB4;\n    if (gameState[0x70] == 9 || gameState[0x71] == 2)\n    {\n        for (i = 0; i < raceObjectCount; i++)\n        {\n            ((Table10 *)gameState)->e[i].f0 = i;\n            ((Table10 *)gameState)->e[i].f1 = D_80096A10[i / 2];\n            ((Table10 *)gameState)->e[i].f2 = i & 1;\n        }\n    }\n    else\n    {\n        for (i = 0; i < raceObjectCount; i++)\n        {\n            v = (func_800589B0(i)) & 0xFF;\n            ((Table10 *)gameState)->e[i].f1 = v;\n            ((Table10 *)gameState)->e[i].f2 = (gameState[0x70] == 7) ? i : 0;\n            ((s8 *)&slotTaken)[v] = -1;\n        }\n        for (i = 0; i < raceObjectCount; i++)\n        {\n            for (j = 0; j < i; j++)\n            {\n                if (((Table10 *)gameState)->e[i].f1 == ((Table10 *)gameState)->e[j].f1)\n                {\n                    for (k = 0; k < 8; k++)\n                    {\n                        if (((s8 *)&slotTaken)[k] >= 0)\n                        {\n                            ((Table10 *)gameState)->e[i].f1 = k;\n                            ((s8 *)&slotTaken)[k] = -1;\n                            break;\n                        }\n                    }\n                    break;\n                }\n            }\n        }\n    }\n}\n",
   "47c0c416755e10f57df10601100ae5fb7ef776fabd32afa4c3889e79673d535c": "void func_80058D10(void) {}",
