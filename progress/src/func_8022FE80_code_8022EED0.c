@@ -3,7 +3,7 @@ s32 guMtxCatF();
 s32 guMtxL2F();
 extern s32 projMatrixAddr;
 extern s32 viewMatrixAddr;
-extern char D_80247E90[];
+extern char gViewProjMatrix[];
 
 void func_8022FE80_code_8022EED0(void) {
     u8 sp10[0x40];
@@ -11,5 +11,5 @@ void func_8022FE80_code_8022EED0(void) {
 
     guMtxL2F(sp10, viewMatrixAddr);
     guMtxL2F(sp50, projMatrixAddr);
-    guMtxCatF(sp10, sp50, D_80247E90);
+    guMtxCatF(sp10, sp50, gViewProjMatrix);
 }

@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 
 extern f64 D_80025CE0;
 extern M2C_UNK D_800931E8;
-extern f32 D_8009B600;
-extern f32 D_8009B604;
-extern f32 D_8009B608;
-extern f32 D_8009B60C;
+extern f32 gProjScaleX;
+extern f32 gProjScaleY;
+extern f32 gProjOffsetX;
+extern f32 gProjOffsetY;
 
 void func_8002C3A0(void) {
-    D_8009B600 = (f32) ((f64) M2C_FIELD(&D_800931E8, s16 *, 0) / D_80025CE0);
-    D_8009B604 = (f32) ((f64) M2C_FIELD(&D_800931E8, s16 *, 2) / D_80025CE0);
-    D_8009B608 = (f32) ((f64) M2C_FIELD(&D_800931E8, s16 *, 8) / D_80025CE0);
-    D_8009B60C = (f32) ((f64) M2C_FIELD(&D_800931E8, s16 *, 0xA) / D_80025CE0);
+    gProjScaleX = (f32) ((f64) M2C_FIELD(&D_800931E8, s16 *, 0) / D_80025CE0);
+    gProjScaleY = (f32) ((f64) M2C_FIELD(&D_800931E8, s16 *, 2) / D_80025CE0);
+    gProjOffsetX = (f32) ((f64) M2C_FIELD(&D_800931E8, s16 *, 8) / D_80025CE0);
+    gProjOffsetY = (f32) ((f64) M2C_FIELD(&D_800931E8, s16 *, 0xA) / D_80025CE0);
 }

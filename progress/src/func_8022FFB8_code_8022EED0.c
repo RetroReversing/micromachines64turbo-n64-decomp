@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8022FED8_code_8022EED0(f32 *, f32 *, s16); /* extern */
+M2C_UNK worldToScreenPoint(f32 *, f32 *, s16); /* extern */
 extern f32 D_8022E284;
 extern f32 D_8022E288;
 
@@ -29,7 +29,7 @@ s32 func_8022FFB8_code_8022EED0(s16 arg0, s16 arg1, s16 arg2) {
     sp10[0] = temp;
     sp10[1] = (f32) arg1;
     sp10[2] = (f32) arg2;
-    func_8022FED8_code_8022EED0(sp10, sp20, arg2);
+    worldToScreenPoint(sp10, sp20, arg2);
     if ((sp20[0] > 0.0f) && (sp20[0] < D_8022E284) && (sp20[1] > 0.0f) && (sp20[1] < D_8022E288)) {
         return 1;
     }
