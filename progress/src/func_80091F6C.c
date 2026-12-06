@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800CD340;
+extern M2C_UNK audioHeapState;
 
 M2C_UNK *func_80091F6C(void) {
-    return &D_800CD340;
+    return &audioHeapState;
 }

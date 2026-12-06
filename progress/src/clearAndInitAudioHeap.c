@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 
 void alHeapInit(void *, s32, s32); /* matched callee */
 M2C_UNK memsetBytes(s32, M2C_UNK, s32);           /* extern */
-extern M2C_UNK D_800CD340;
+extern M2C_UNK audioHeapState;
 
-void func_80091E70(s32 arg0, s32 arg1) {
-    memsetBytes(arg0, 0, arg1);
-    alHeapInit(&D_800CD340, arg0, arg1);
+/* Zeroes the audio heap memory region and initializes the audio heap state over it. */ void clearAndInitAudioHeap(s32 heapBase, s32 heapSize) {
+    memsetBytes(heapBase, 0, heapSize);
+    alHeapInit(&audioHeapState, heapBase, heapSize);
 }
