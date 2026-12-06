@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 getRacerHudAssetIndex(M2C_UNK);                         /* extern */
-extern s32 D_8009327C;
-extern s32 D_80093280;
+extern s32 racerHudAssetPrimary;
+extern s32 racerHudAssetSecondary;
 extern void *gameState;
 
-void func_80042478(void) {
-    s32 var_v0;
+/* Sets the primary and secondary racer HUD asset indices; the secondary is fixed to 6 unless game state is 9 */ void initRacerHudAssets(void) {
+    s32 secondaryIndex;
 
-    D_8009327C = getRacerHudAssetIndex(0);
-    if (M2C_FIELD(gameState, u8 *, 0x70) != 9) { var_v0 = 6; } else { var_v0 = getRacerHudAssetIndex(1); }
-    D_80093280 = var_v0;
+    racerHudAssetPrimary = getRacerHudAssetIndex(0);
+    if (M2C_FIELD(gameState, u8 *, 0x70) != 9) { secondaryIndex = 6; } else { secondaryIndex = getRacerHudAssetIndex(1); }
+    racerHudAssetSecondary = secondaryIndex;
 }
