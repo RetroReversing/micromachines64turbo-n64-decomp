@@ -18,8 +18,8 @@ typedef struct {
 
 s32 setTextDrawParams(s32, s32, s32, s32, s32, s32, s32);
 s32 func_8004CA54(u8, u8, u8, s32);
-s32 func_80057620(s32, s32);
-s16 func_8005766C(s32, s32, u8 *);
+s32 getHudLineHeight(s32, s32);
+s16 getHudTextHeight(s32, s32, u8 *);
 s16 measureTextWidth(s32, s32, u8 *);
 s32 drawTextCharAndAdvance(s32, s32, u8, void *, s32);
 
@@ -46,7 +46,7 @@ void drawHudText(u8 *arg0, void *arg1_in, s32 arg2_in)
     originYs = originY & 0xFF;
     setTextDrawParams(originXs, originYs, 0, 0, 0, 1, 0);
     func_8004CA54(layout->f0A, layout->f0B, layout->f0C, 0xFF);
-    blockWidth = func_8005766C(originXs, originYs, cursor);
+    blockWidth = getHudTextHeight(originXs, originYs, cursor);
     alignY = layout->f09;
     switch (alignY) {
     case 0:
@@ -81,7 +81,7 @@ void drawHudText(u8 *arg0, void *arg1_in, s32 arg2_in)
             lineX = drawTextCharAndAdvance((s16)lineX, lineY, *cursor, layout, flags & 0xFFFF);
             cursor++;
         }
-        lineY += func_80057620(originX & 0xFF, originY & 0xFF);
+        lineY += getHudLineHeight(originX & 0xFF, originY & 0xFF);
         { s32 b = (*cursor != 0); cursor = cursor + b; }
         if (*cursor == 0) break;
     }

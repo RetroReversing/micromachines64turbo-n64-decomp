@@ -1,4 +1,4 @@
-s32 func_80057620(s32 arg0, long arg1)
+s32 getHudLineHeight(s32 arg0, long arg1)
 {
   switch (arg0)
   {
