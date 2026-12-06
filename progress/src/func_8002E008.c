@@ -30,7 +30,7 @@ s32 loadRaceStateGlobals();
 s32 func_8002DD5C();
 s32 buildRdpSetupDisplayList();
 s32 func_8002DF80();
-s32 func_8002E9AC();
+s32 emitClearScreenGfx();
 s32 func_8002EAB0();
 s32 updateMenuCursorInput();
 s32 func_8002F73C();
@@ -439,7 +439,7 @@ else
                 drawSceneFrame();
                 if (cameraAssistSuppressed != 0)
                 {
-                    func_8002E9AC();
+                    emitClearScreenGfx();
                     func_8002EAB0();
                     func_8004DD60();
                 }
