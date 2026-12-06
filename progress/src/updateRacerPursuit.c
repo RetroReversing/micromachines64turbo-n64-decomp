@@ -1,7 +1,7 @@
 s32 fixedSin12(s32);
 s32 fixedCos12(s32);
 s32 vec2Length(s32, s32);
-void func_8006D534(void *);
+void updateSideMarkers(void *);
 f32 sqrtf(f32);
 s32 playSfxAtPosition(s32, s32, s32, void *);
 s32 atan2Angle(s32, s32);
@@ -40,7 +40,7 @@ s32 respawnCarOnTrack(void *, s32);
     {
       step = 0x800 - (targetDist / 10);
     }
-    func_8006D534(arg1);
+    updateSideMarkers(arg1);
     if (targetDist < 0x12C)
     {
       heightTmp = *((s32 *) (((char *) arg0) + 8));

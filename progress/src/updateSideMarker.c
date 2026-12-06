@@ -16,7 +16,7 @@ M2C_UNK func_80030A40(s16);                         /* extern */
 M2C_UNK freeEffectSlot(s32);                         /* extern */
 M2C_UNK func_8006EA1C(s32, s32);                    /* extern */
 M2C_UNK freeObjectNode(void *);                      /* extern */
-extern f32 D_800C2EE0[];
+extern f32 sideMarkerTable[];
 
 /* Advances a side marker's animation frame and lifetime, and frees its slots and node when the lifetime runs out. */ void updateSideMarker(void *marker) {
     u16 frame;
@@ -36,6 +36,6 @@ extern f32 D_800C2EE0[];
         freeEffectSlot(M2C_FIELD(marker, s32 *, 0x18));
         func_80030A40(M2C_FIELD(marker, s16 *, 0x1C));
         freeObjectNode(marker);
-        D_800C2EE0[M2C_FIELD(marker, s16 *, 0x10)] = 0;
+        sideMarkerTable[M2C_FIELD(marker, s16 *, 0x10)] = 0;
     }
 }

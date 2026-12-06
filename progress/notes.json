@@ -4089,12 +4089,28 @@
   "score_after": 790
  },
  {
+  "function": "computeVertexLightColor",
+  "text": "Small-model attempt at func_8004BCBC: 2 tries.\n  best 1005 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1005 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 1165 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1165 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1360 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved 350 (scaffolded) kept. A clean rewrite from the branches (s16 tmp[4], out[3], three if-clamps, one s32 v) scores 1005: the sums land in $v1 where the target has lh in $v0, and the clamp is a beql not the target's bnez with move in the slot. Per-channel halfword locals did not change it (1005).",
+  "by": "manual-da1cc28751cf47f4",
+  "created_at": 1795791670.585873,
+  "score_before": 350,
+  "score_after": 350
+ },
+ {
   "function": "buildRdpSetupDisplayList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8002DDC4: 2 tries.\n  best 690 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 705 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 850 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1345 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 6038 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nNear-miss 690 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float kept as compiler trial 314428b6dffd9b834a17 (not applied).\nSaved 790 under the own profile (gcc-2.8.1-pm-sn-as -O1, the profile the app uses). Tried removing the do-while fences from the saved C (850, worse) and a plain char-pointer display-list rewrite (1675, worse); the saved temp_s0 chain stays closer. Left: the display-list cursor order and the s0 register chain in the saved C.",
   "by": "manual-4add791150ad48d3",
   "created_at": 1795791670.632519,
   "score_before": 790,
   "score_after": 790
+ },
+ {
+  "function": "computeVertexLightColor",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8004BCBC: 2 tries.\n  best 1005 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1005 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 1165 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1165 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1360 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved 350 (scaffolded) kept. A clean rewrite from the branches (s16 tmp[4], out[3], three if-clamps, one s32 v) scores 1005: the sums land in $v1 where the target has lh in $v0, and the clamp is a beql not the target's bnez with move in the slot. Per-channel halfword locals did not change it (1005).",
+  "by": "manual-da1cc28751cf47f4",
+  "created_at": 1795791670.852132,
+  "score_before": 350,
+  "score_after": 350
  },
  {
   "function": "updateRadarBlips",
@@ -9279,6 +9295,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:894d42ee2b1edf2739004479a67c7cfdce9868cd5b133f3c2950b60ce35e2335"
  },
  {
+  "function": "computeVertexLightColor",
+  "text": "Stopping here. The if/else third-channel variant (900) was worse than the ternary version (415), so the best stays 415 at revision 1e38db996fc63866f273, behind saved 350. The earlier notes' next step still applies: keep the ternary for channels 1 and 2 and change only the shape of channel 3.",
+  "by": "claude-haiku-8",
+  "created_at": 1795917416.067917,
+  "score_before": 1005,
+  "score_after": 415,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4ede23f2507e0ed70bb0a8efa9698531896167b2f283aa63ee41f48e0094b7a1"
+ },
+ {
   "function": "func_80046164",
   "text": "Best under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g is score 60 (was 430 under the project profile). The C is a clean loop: i in 0..0x95, off = (i*0x10 - i)*8, stores to D_801D9240 (s32 = off + &D_801D9298), D_801D9234 (-1), D_801D9294 (u8 0xFF), D_801D9292 (u8 0), D_801D9238 (s32 0x190), then a tail store of 0 at (i-1)*0x78 and three globals. All 12 remaining diffs are register allocation: target keeps off in $v0 and the stored value in $v1, mine is the reverse, and the tail uses a different scratch. Tried: named val temp, for-loop form, base hoisted to a local (all 60). Next step: try a form where the value is produced from off by a separate statement after the first store, or try a compiler_experiments flag without -g to see if the swap changes.",
   "by": "claude-haiku-7",
@@ -9953,6 +9978,15 @@
   "score_before": 1031,
   "score_after": 1031,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af241c77b11f9e9b1a10557bbeb5ad18ef4e5504571b3009cf19eb35d757d487"
+ },
+ {
+  "function": "computeVertexLightColor",
+  "text": "Plain C with s16 sp10[4]/sp18[4] temps and per-channel `v = (spN + D_800B38xx) >> 4; arg1[i] = (v < 0x100) ? v : 0xFF;` scores 415 (revision 2607abdf2ab238f429e5), 25 diffs, all register/branch-shape. Channels 1 and 2 match the target shape. Channel 3 is the only remaining branch difference: target emits `bnez $v0` (not likely) with `move $v0,$v1` and `addiu $v0,$zero,0xff`; the ternary gives `beql $v0,$zero`. Tried worse: if/else on channel 3 (755), `(v >= 0x100) ? 0xFF : v` on channel 3 (755, no change), if/else for all three (1005). Next step: keep the ternary for channels 1 and 2 and try a different shape for channel 3 only, such as a separate temp s32 holding the clamped value before the store.",
+  "by": "claude-haiku-3",
+  "created_at": 1795918399.070871,
+  "score_before": 415,
+  "score_after": 415,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4ede23f2507e0ed70bb0a8efa9698531896167b2f283aa63ee41f48e0094b7a1"
  },
  {
   "function": "captureTimeBase",
@@ -11176,6 +11210,15 @@
   "score_before": 1605,
   "score_after": 300,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a1ec2804f360679085a73ee18b1af3e77d1e64514558cb35e3d95a09419de0df"
+ },
+ {
+  "function": "computeVertexLightColor",
+  "text": "Best faithful candidate: score 415 (revision c86611e8f9af3a1a6067 / 7044d092214298735328, same output): clean `v=(sp18[i]+D_800B38xx)>>4; out = v < 0x100 ? v : 0xFF;` with s16 sp18[3]. The ternary gives the target's bnez+delay-slot-move shape for channels 1 and 2; channel 3 still emits `beql $v0,$zero` vs target `bnez $v0`. All three channels have register differences: target loads the global into $v1 and the local into $v0 (`lh $v0`, `lui/lw $v1`, `addu $v0,$v0,$v1`, `sra $v1,$v0,4`) and the clamp result into $v0; ours swaps $v0/$v1 and uses $a0 for the clamp result. Saved best 350 (revision 98f505f4d5c3b0f37292) is the unfaithful m2c draft (its channels 2/3 chain off var_v0/temp_v1_2 instead of reading sp18[1]/sp18[2]); its branch shape is correct but it also uses $a0 for the result. Tried and worse: m2c-style copies t/t2 with ternary (2600), swapped operand order `(D + sp18[i])` (2441), u8 local b (415, unchanged). Compiler experiments: current profile best; all others 2441-4045.\nternary clamp, m2c-style copies, swapped addition operands, u8 local, six compiler profiles\nscore 415; channel-3 branch and $v0/$a0 result register remain wrong",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795919973.7530959,
+  "score_before": 415,
+  "score_after": 415,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4ede23f2507e0ed70bb0a8efa9698531896167b2f283aa63ee41f48e0094b7a1"
  },
  {
   "function": "advanceRacerPosition",
@@ -25372,6 +25415,15 @@
   "score_before": 380,
   "score_after": 380,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
+ },
+ {
+  "function": "computeVertexLightColor",
+  "text": "func_8004BCBC: clean C with `s16 sp10[4]; s16 sp18[3]; s32 v; v=(sp18[i]+D_800B38xx)>>4; arg1[i] = v<0x100 ? v : 0xFF;` scores 415 (revision d998b0401a2e71a03237) under sn-n64-272-0001 -O1 (also kmc -O1 -g and sn -O1 -g: all 415). Structure/stack layout/instruction count are correct (49 vs 50 target). All 25 diff rows are register allocation plus one branch shape on channel 3: target `lh $v0`, `lui/lw $v1`, `addu $v0,$v0,$v1`, `sra $v1,$v0,4`, and the stored byte in `$v0`; candidate uses `$v1` for lh/sum and `$a0` for the stored byte. Channel 3 target `bnez $v0` + `move $v0,$v1` delay; candidate `beql $v0,$zero` and no move.\nTried and worse: reversed addend order (2441), s32 t temp (2595), s16* p pointer (1222), sp18 declared before sp10 (stack 0x30 vs 0x28, 1148), u32 v (1015), immediate inline (1472), explicit if/else ternary (810), output struct pointer (415, no change), s8* / void* output (415). Local repair families offered only signedness, immediate_scratch_inline, ternary_result_branches; all worse. Likely needs a declaration/type arrangement that biases GCC's allocator, or a different per-function compiler profile (neighbours use sn-n64-272-0001 -O1).\nclean ternary C (415) plus reversed operands, extra temps, pointer/struct output, declaration order, u32/s32 v, if/else, local repair families\nall attempts >=415; 23 regalloc rows plus channel-3 branch shape remain",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795973423.7259881,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4ede23f2507e0ed70bb0a8efa9698531896167b2f283aa63ee41f48e0094b7a1"
  },
  {
   "function": "stringsEqualUpTo",
@@ -56017,55 +56069,12 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:75c857e5c8ed694304ed8fb6b62f3c15972417358e235348bced7eeb907eb87d"
  },
  {
-  "function": "computeVertexLightColor",
-  "text": "Small-model attempt at func_8004BCBC: 2 tries.\n  best 1005 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1005 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 1165 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1165 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1360 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved 350 (scaffolded) kept. A clean rewrite from the branches (s16 tmp[4], out[3], three if-clamps, one s32 v) scores 1005: the sums land in $v1 where the target has lh in $v0, and the clamp is a beql not the target's bnez with move in the slot. Per-channel halfword locals did not change it (1005).",
-  "by": "manual-da1cc28751cf47f4",
-  "created_at": 1795791670.585873,
-  "score_before": 350,
-  "score_after": 350
- },
- {
-  "function": "computeVertexLightColor",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8004BCBC: 2 tries.\n  best 1005 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1005 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 1165 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1165 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1360 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved 350 (scaffolded) kept. A clean rewrite from the branches (s16 tmp[4], out[3], three if-clamps, one s32 v) scores 1005: the sums land in $v1 where the target has lh in $v0, and the clamp is a beql not the target's bnez with move in the slot. Per-channel halfword locals did not change it (1005).",
-  "by": "manual-da1cc28751cf47f4",
-  "created_at": 1795791670.852132,
-  "score_before": 350,
-  "score_after": 350
- },
- {
-  "function": "computeVertexLightColor",
-  "text": "Stopping here. The if/else third-channel variant (900) was worse than the ternary version (415), so the best stays 415 at revision 1e38db996fc63866f273, behind saved 350. The earlier notes' next step still applies: keep the ternary for channels 1 and 2 and change only the shape of channel 3.",
-  "by": "claude-haiku-8",
-  "created_at": 1795917416.067917,
-  "score_before": 1005,
-  "score_after": 415,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4ede23f2507e0ed70bb0a8efa9698531896167b2f283aa63ee41f48e0094b7a1"
- },
- {
-  "function": "computeVertexLightColor",
-  "text": "Plain C with s16 sp10[4]/sp18[4] temps and per-channel `v = (spN + D_800B38xx) >> 4; arg1[i] = (v < 0x100) ? v : 0xFF;` scores 415 (revision 2607abdf2ab238f429e5), 25 diffs, all register/branch-shape. Channels 1 and 2 match the target shape. Channel 3 is the only remaining branch difference: target emits `bnez $v0` (not likely) with `move $v0,$v1` and `addiu $v0,$zero,0xff`; the ternary gives `beql $v0,$zero`. Tried worse: if/else on channel 3 (755), `(v >= 0x100) ? 0xFF : v` on channel 3 (755, no change), if/else for all three (1005). Next step: keep the ternary for channels 1 and 2 and try a different shape for channel 3 only, such as a separate temp s32 holding the clamped value before the store.",
-  "by": "claude-haiku-3",
-  "created_at": 1795918399.070871,
-  "score_before": 415,
-  "score_after": 415,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4ede23f2507e0ed70bb0a8efa9698531896167b2f283aa63ee41f48e0094b7a1"
- },
- {
-  "function": "computeVertexLightColor",
-  "text": "Best faithful candidate: score 415 (revision c86611e8f9af3a1a6067 / 7044d092214298735328, same output): clean `v=(sp18[i]+D_800B38xx)>>4; out = v < 0x100 ? v : 0xFF;` with s16 sp18[3]. The ternary gives the target's bnez+delay-slot-move shape for channels 1 and 2; channel 3 still emits `beql $v0,$zero` vs target `bnez $v0`. All three channels have register differences: target loads the global into $v1 and the local into $v0 (`lh $v0`, `lui/lw $v1`, `addu $v0,$v0,$v1`, `sra $v1,$v0,4`) and the clamp result into $v0; ours swaps $v0/$v1 and uses $a0 for the clamp result. Saved best 350 (revision 98f505f4d5c3b0f37292) is the unfaithful m2c draft (its channels 2/3 chain off var_v0/temp_v1_2 instead of reading sp18[1]/sp18[2]); its branch shape is correct but it also uses $a0 for the result. Tried and worse: m2c-style copies t/t2 with ternary (2600), swapped operand order `(D + sp18[i])` (2441), u8 local b (415, unchanged). Compiler experiments: current profile best; all others 2441-4045.\nternary clamp, m2c-style copies, swapped addition operands, u8 local, six compiler profiles\nscore 415; channel-3 branch and $v0/$a0 result register remain wrong",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795919973.7530959,
-  "score_before": 415,
-  "score_after": 415,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4ede23f2507e0ed70bb0a8efa9698531896167b2f283aa63ee41f48e0094b7a1"
- },
- {
-  "function": "computeVertexLightColor",
-  "text": "func_8004BCBC: clean C with `s16 sp10[4]; s16 sp18[3]; s32 v; v=(sp18[i]+D_800B38xx)>>4; arg1[i] = v<0x100 ? v : 0xFF;` scores 415 (revision d998b0401a2e71a03237) under sn-n64-272-0001 -O1 (also kmc -O1 -g and sn -O1 -g: all 415). Structure/stack layout/instruction count are correct (49 vs 50 target). All 25 diff rows are register allocation plus one branch shape on channel 3: target `lh $v0`, `lui/lw $v1`, `addu $v0,$v0,$v1`, `sra $v1,$v0,4`, and the stored byte in `$v0`; candidate uses `$v1` for lh/sum and `$a0` for the stored byte. Channel 3 target `bnez $v0` + `move $v0,$v1` delay; candidate `beql $v0,$zero` and no move.\nTried and worse: reversed addend order (2441), s32 t temp (2595), s16* p pointer (1222), sp18 declared before sp10 (stack 0x30 vs 0x28, 1148), u32 v (1015), immediate inline (1472), explicit if/else ternary (810), output struct pointer (415, no change), s8* / void* output (415). Local repair families offered only signedness, immediate_scratch_inline, ternary_result_branches; all worse. Likely needs a declaration/type arrangement that biases GCC's allocator, or a different per-function compiler profile (neighbours use sn-n64-272-0001 -O1).\nclean ternary C (415) plus reversed operands, extra temps, pointer/struct output, declaration order, u32/s32 v, if/else, local repair families\nall attempts >=415; 23 regalloc rows plus channel-3 branch shape remain",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795973423.7259881,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4ede23f2507e0ed70bb0a8efa9698531896167b2f283aa63ee41f48e0094b7a1"
+  "function": "func_800E05AC",
+  "text": "75 reverified. Staged display-list cursor per phase/loop command and combined six neutral/source-lifetime alternatives (63 variants each); neither improved. Naming phase command and mask in local declarations scored 540; preassigning loop color to var_a0 was 97.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796541434.6725261,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
  }
 ]
