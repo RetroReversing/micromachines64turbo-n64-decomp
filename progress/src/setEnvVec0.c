@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK D_800C2EC8;
 
-void func_800D198C(s16 arg0, s16 arg1, s16 arg2) {
-    M2C_FIELD(&D_800C2EC8, s16 *, 0) = arg0;
-    M2C_FIELD(&D_800C2EC8, s16 *, 2) = arg1;
-    M2C_FIELD(&D_800C2EC8, s16 *, 4) = arg2;
+/* Stores three 16-bit environment values (x, y, z) in the first environment vector slot used by setCourseEnvironment. */ void setEnvVec0(s16 x, s16 y, s16 z) {
+    M2C_FIELD(&D_800C2EC8, s16 *, 0) = x;
+    M2C_FIELD(&D_800C2EC8, s16 *, 2) = y;
+    M2C_FIELD(&D_800C2EC8, s16 *, 4) = z;
 }
