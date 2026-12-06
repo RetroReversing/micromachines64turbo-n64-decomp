@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,22 +15,21 @@ s32 scaleRacerPhysicsValues();
 extern s32 raceObjectCount;
 extern char raceObjects[];
 
+/* Walks every race object (0x270 bytes each) and applies its pending physics scale, taken from the s16 at +0x122, when the flag at +0x120 is set. */
 void flushRaceObjectQueue(void) {
-    s32 var_s0;
-    s32 var_v0;
-    void *temp_v1;
+    s32 index;
+    void *obj;
 /* Inferred frame reservation; original purpose unknown. */
 char __repair_stack_padding[8];
 
-    var_s0 = 0;
+    index = 0;
     if (raceObjectCount > 0) {
         do {
-            temp_v1 = (((((var_s0 * 4) + var_s0) * 8) - var_s0) * 0x10) + raceObjects;
-            if (M2C_FIELD(temp_v1, s16 *, 0x120) != 0) {
-                scaleRacerPhysicsValues(temp_v1, M2C_FIELD(temp_v1, s16 *, 0x122));
+            obj = (((((index * 4) + index) * 8) - index) * 0x10) + raceObjects;
+            if (M2C_FIELD(obj, s16 *, 0x120) != 0) {
+                scaleRacerPhysicsValues(obj, M2C_FIELD(obj, s16 *, 0x122));
             }
-            var_s0 += 1;
-            
-        } while (var_s0 < raceObjectCount);
+            index += 1;
+        } while (index < raceObjectCount);
     }
 }
