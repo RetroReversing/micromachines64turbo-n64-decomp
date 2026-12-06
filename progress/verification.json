@@ -81277,6 +81277,78 @@
    "unit": "room_verified_1236950582554",
    "mode": "rom"
   },
+  "getRomAddressResolver": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "9672fa010a06adf01074c9720ee46031f5d9e101"
+   },
+   "symbols_sha256": "2f7ac5c1e922281f607f9ce07d5a722a58d1bc5a86a2261eaee38daed4e8308b",
+   "recorded_at": 1796551336.1443572,
+   "attempt_id": 1236950660284,
+   "source_sha256": "a9234a0b9f62366a0aa011f1edf75dc5242ca50c173e2d7468d49c5753272bc7",
+   "header_sha256": "c97b9f1cdb1aaf6fb6cd789b9c5646387365ae17d55d9f8183d4025624774f2d",
+   "context_version": 635,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O0",
+     "-g"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "5ef31522f566e75a574671e7fb34b3a19469a57d7db88f64cee3d41e5a942b25",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O0",
+      "-g"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "9672fa010a06adf01074c9720ee46031f5d9e101",
+     "game_code": "NV3E",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "room_verified_1236950582555",
+    "scoring_revision": "fa40ffae2e724e6ce8d22706624dee1f28e99880f0398aedf57b50ebe1d4711f",
+    "context_sha256": "c97b9f1cdb1aaf6fb6cd789b9c5646387365ae17d55d9f8183d4025624774f2d"
+   },
+   "target_sha256": "be6d208d8c5919cb8372918f260510f11898bbaf4022a2454be43d118bb6088e",
+   "relocations_sha256": "3fd11b40315e2567b5581bd02d95a12defe9a5172a0329e0aed6780df9b13f7c",
+   "vram": 2148079336,
+   "unit": "room_verified_1236950582555",
+   "mode": "rom"
+  },
   "resolveRomAddressToPhysical": {
    "format": 1,
    "verdict": "exact",
@@ -122732,6 +122804,7 @@
   "c0ea72aa3af88bd196984bd87a11b784c9bde218f93784c2bd9613087779e8f2": "s32 piDmaBusy(void);\ns32 osVirtualToPhysical(s32);\nextern u8 D_8009ABF0;\nextern volatile s32 D_A4500000;\n\n/* Starts a cartridge DMA from ramAddr to romAddr via the PI registers; returns -1 without starting if the PI is busy. */ s32 piStartDma(s32 ramAddr, s32 romAddr) {\n    s32 physAddr;\n\n    physAddr = ramAddr;\n    if (D_8009ABF0 != 0) {\n        physAddr -= 0x2000;\n    }\n    if (((ramAddr + romAddr) & 0x3FFF) == 0x2000) {\n        D_8009ABF0 = 1;\n    } else {\n        D_8009ABF0 = 0;\n    }\n    if (piDmaBusy() != 0) {\n        return -1;\n    }\n    *(volatile s32 *)0xA4500000 = osVirtualToPhysical(physAddr);\n    *(volatile s32 *)0xA4500004 = romAddr;\n    return 0;\n}\n",
   "4b12c8a8a7137e03e3ca6d206c555f2954badd535e7d8b9d40a02ef6fe15affd": "typedef struct Elem {\n    s32 f0;\n    s32 f4;\n    s32 f8;\n    s32 fC;\n    s32 f10;\n} Elem;\n\ns32 osCreateMesgQueue(s32 *, s32, s32);\ns32 osCartRomInit();\ns32 osDriveRomInit();\ns32 func_80091ECC(s32);\ns32 func_80091F9C(s32, s32, s32);\nextern s32 D_800CD1F0;\nextern s32 D_800CD1F4;\nextern s32 D_800CD1F8;\nextern s32 D_800CD1FC;\nextern s32 D_800CD200;\nextern s32 D_800CD204;\nextern s32 D_800CD208;\nextern s32 D_800CD210;\nextern s32 D_800CD228;\nextern s32 D_800CD22C;\nextern s32 func_800916E8;\n\n/* Sets up the ROM transfer queue: a pool of nodeCount list entries, each with a nodeBufSize buffer, plus a message queue; returns the queue handle. */ s32 *initRomTransferQueue(s32 nodeCount, s32 nodeBufSize) {\n    s32 nodeIndex;\n\n    D_800CD228 = osCartRomInit();\n    D_800CD22C = osDriveRomInit();\n    D_800CD1FC = func_80091ECC(nodeCount * 0x30);\n    D_800CD200 = func_80091ECC(nodeCount * 8);\n    D_800CD1F8 = func_80091ECC(nodeCount * 0x14);\n    func_80091F9C(D_800CD1F8, 0, nodeCount * 0x14);\n    nodeIndex = 0;\n    while (nodeIndex < nodeCount - 1) {\n        ((Elem *)(D_800CD1F8 + nodeIndex * 0x14))->f4 = D_800CD1F8 + nodeIndex * 0x14 + 0x14;\n        ((Elem *)(D_800CD1F8 + nodeIndex * 0x14 + 0x14))->f0 = D_800CD1F8 + nodeIndex * 0x14;\n        ((Elem *)(D_800CD1F8 + nodeIndex * 0x14))->f10 = func_80091ECC(nodeBufSize);\n        ((Elem *)(D_800CD1F8 + nodeIndex * 0x14))->fC = -1;\n        nodeIndex++;\n    }\n    ((Elem *)(D_800CD1F8 + nodeIndex * 0x14))->f10 = func_80091ECC(nodeBufSize);\n    ((Elem *)(D_800CD1F8 + nodeIndex * 0x14))->fC = -1;\n    D_800CD204 = nodeBufSize;\n    D_800CD208 = 0;\n    D_800CD1F0 = 0;\n    D_800CD1F4 = D_800CD1F8;\n    osCreateMesgQueue(&D_800CD210, D_800CD200, nodeCount * 2);\n    return &func_800916E8;\n}\n",
   "4689c921b5856b5b67b416b257850958207ddf8e8c84e2d0e432fe4c25d39026": "typedef struct Node8009156C {\n    struct Node8009156C *field0;\n    struct Node8009156C *field4;\n    s32 field8;\n} Node8009156C;\n\nextern Node8009156C *audioTimerList;\nextern Node8009156C *audioTimerFreeList;\nextern s32 audioPendingMsgs;\nextern s32 audioMsgQueue;\nextern s32 osRecvMesg(s32 *, s32 *, s32);\n\n/* Audio thread helper: drains audioPendingMsgs from audioMsgQueue, then counts down each active timer node and moves expired nodes from audioTimerList to audioTimerFreeList. */ void tickAudioTimers(void) {\n    s32 msg;\n    Node8009156C *node;\n    Node8009156C *nextNode;\n\n    while (audioPendingMsgs != 0) {\n        osRecvMesg(&audioMsgQueue, &msg, 0);\n        --audioPendingMsgs;\n    }\n    node = audioTimerList;\n    while (node != NULL) {\n        --node->field8;\n        if (node->field8 == 0) {\n            nextNode = node->field4;\n            if (node->field4 != NULL) {\n                node->field4->field0 = node->field0;\n            }\n            if (node->field0 != NULL) {\n                node->field0->field4 = node->field4;\n            } else {\n                audioTimerList = node->field4;\n            }\n            node->field0 = NULL;\n            node->field4 = audioTimerFreeList;\n            audioTimerFreeList = node;\n            node = nextNode;\n        } else {\n            node = node->field4;\n        }\n    }\n}\n",
+  "a9234a0b9f62366a0aa011f1edf75dc5242ca50c173e2d7468d49c5753272bc7": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\nextern M2C_UNK resolveRomAddressToPhysical;\n/* Returns the address of resolveRomAddressToPhysical, the ROM-to-physical resolver. The argument is unused. */\nM2C_UNK *getRomAddressResolver(s32 unused) {\n    return &resolveRomAddressToPhysical;\n}\n",
   "65c0c4310e07da11e734e270eb3d26fbafdeaa8219854c2ae510e49765c7ae6b": "s32 osVirtualToPhysical(s32);\nvoid *getCachedRomBlock(s32, s32);\n\ntypedef struct {\n    u8 pad0[0xC];\n    s32 mC;\n    s32 m10;\n} Rec;\n\n/* Translates a ROM address to a physical address through its cached ROM block when one exists, and falls back to osVirtualToPhysical otherwise. */ s32 resolveRomAddressToPhysical(s32 address, s32 arg1, s32 arg2) {\n    void *cachedBlock;\n    s32 physicalAddr;\n\n    cachedBlock = getCachedRomBlock(address, arg1);\n    if (cachedBlock == NULL) {\n        return osVirtualToPhysical(address);\n    }\n    if ((address & 0xFF000000) == 0xFF000000) {\n        address &= 0xFFFFFF;\n        address += 0x140000;\n    }\n    physicalAddr = ((Rec *)cachedBlock)->m10 + address - ((Rec *)cachedBlock)->mC;\n    return osVirtualToPhysical(physicalAddr);\n}\n",
   "3327f82600bd10de46a1e3614cc477ff4b2ddaf628ff803fa34b75b475b23baf": "typedef struct Blk {\n    struct Blk *prev;\n    struct Blk *next;\n    s32 f8;\n    u32 start;\n    s32 f10;\n} Blk;\n\ntypedef struct DmaRec {\n    u8 pad0[2];\n    u8 f2;\n    u8 pad3[1];\n    s32 f4;\n    s32 f8;\n    s32 fC;\n    s32 f10;\n} DmaRec;\n\nextern s32 D_800CCF8C;\nextern Blk *D_800CD1F0;\nextern Blk *D_800CD1F4;\nextern s32 D_800CD1FC;\nextern s32 D_800CD204;\nextern s32 D_800CD208;\nextern s32 D_800CD210;\nextern s32 D_800CD228;\nextern s32 D_800CD22C;\ns32 osEPiStartDma(s32, void *, s32);\n\n/* Returns the cached block holding a ROM range, reusing an overlapping block from the LRU list or taking a free one and starting a DMA into it. */ Blk *getCachedRomBlock(u32 romAddr, s32 romSize) {\n    Blk *cur;\n    Blk *blk;\n    Blk *prevBlk;\n    u32 romEnd;\n    s32 piHandle;\n    DmaRec *dmaReq;\n\n    if ((romAddr & 0xFF000000) == 0xFF000000) {\n        piHandle = D_800CD22C;\n        romAddr &= 0xFFFFFF;\n        romAddr += 0x140000;\n    } else {\n        if (D_800CCF8C & 1) {\n            return NULL;\n        }\n        piHandle = D_800CD228;\n    }\n    romEnd = romAddr + romSize;\n    prevBlk = NULL;\n    cur = D_800CD1F0;\n    while (cur != NULL) {\n        if (romAddr < cur->start) {\n            break;\n        }\n        if ((u32)(cur->start + D_800CD204) >= romEnd) {\n            return cur;\n        }\n        prevBlk = cur;\n        cur = cur->next;\n    }\n    blk = D_800CD1F4;\n    if (blk == NULL) {\n        return D_800CD1F0;\n    }\n    D_800CD1F4 = blk->next;\n    if (prevBlk != NULL) {\n        blk->next = prevBlk->next;\n        if (blk->next != NULL) {\n            blk->next->prev = blk;\n        }\n        blk->prev = prevBlk;\n        prevBlk->next = blk;\n    } else {\n        blk->next = D_800CD1F0;\n        blk->prev = NULL;\n        if (D_800CD1F0 != NULL) {\n            D_800CD1F0->prev = blk;\n        }\n        D_800CD1F0 = blk;\n    }\n    blk->start = romAddr & ~1;\n    blk->f8 = 2;\n    dmaReq = (DmaRec *)((u8 *)D_800CD1FC + (D_800CD208++ * 0x18));\n    dmaReq->f2 = 0;\n    dmaReq->f4 = (s32)&D_800CD210;\n    dmaReq->f8 = blk->f10;\n    dmaReq->fC = blk->start;\n    dmaReq->f10 = D_800CD204;\n    osEPiStartDma(piHandle, dmaReq, 0);\n    return blk;\n}\n",
   "48610bf68878ac5da62632b701df3d75be6754ed6a55cc23bab62b17a8ef6b54": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 osJamMesg();\ns32 osPiGetCmdQueue();\ns32 osSendMesg();\nextern s32 piDevMgrActive;\n\n/* Queues an EPI (cartridge) DMA request on the PI command queue; a nonzero isWrite selects the write type, and it fails with -1 when the PI device manager is inactive. */ s32 osEPiStartDma(s32 address, void *ioMesg, s32 isWrite) {\n    s16 unusedMsgType;\n\n    if (piDevMgrActive == 0) {\n        return -1;\n    }\n    M2C_FIELD(ioMesg, s32 *, 0x14) = address;\n    if (isWrite == 0) {\n        M2C_FIELD(ioMesg, s16 *, 0) = 0xF;\n    } else {\n        M2C_FIELD(ioMesg, s16 *, 0) = 0x10;\n    }\n    if (M2C_FIELD(ioMesg, u8 *, 2) != 1) {\n        return osSendMesg(osPiGetCmdQueue(), ioMesg, 0);\n    }\n    return osJamMesg(osPiGetCmdQueue(), ioMesg, 0);\n}\n",

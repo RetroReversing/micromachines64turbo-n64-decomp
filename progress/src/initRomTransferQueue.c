@@ -21,7 +21,7 @@ extern s32 audioPendingMsgs;
 extern s32 audioMsgQueue;
 extern s32 D_800CD228;
 extern s32 D_800CD22C;
-extern s32 func_800916E8;
+extern s32 getRomAddressResolver;
 
 /* Sets up the ROM transfer queue: a pool of nodeCount list entries, each with a nodeBufSize buffer, plus a message queue; returns the queue handle. */ s32 *initRomTransferQueue(s32 nodeCount, s32 nodeBufSize) {
     s32 nodeIndex;
@@ -47,5 +47,5 @@ extern s32 func_800916E8;
     audioTimerList = 0;
     audioTimerFreeList = D_800CD1F8;
     osCreateMesgQueue(&audioMsgQueue, D_800CD200, nodeCount * 2);
-    return &func_800916E8;
+    return &getRomAddressResolver;
 }
