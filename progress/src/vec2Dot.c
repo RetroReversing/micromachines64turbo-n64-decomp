@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_80029D88(void *arg0, void *arg1) {
-    return (f32) ((M2C_FIELD(arg0, s32 *, 0) * M2C_FIELD(arg1, s32 *, 0)) + (M2C_FIELD(arg0, s32 *, 4) * M2C_FIELD(arg1, s32 *, 4)));
+/* Returns the dot product of two 2D integer vectors (x at offset 0, y at offset 4). */ f32 vec2Dot(void *lhs, void *rhs) {
+    return (f32) ((M2C_FIELD(lhs, s32 *, 0) * M2C_FIELD(rhs, s32 *, 0)) + (M2C_FIELD(lhs, s32 *, 4) * M2C_FIELD(rhs, s32 *, 4)));
 }
