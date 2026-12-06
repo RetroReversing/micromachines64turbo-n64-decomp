@@ -4,7 +4,7 @@ extern void *pendingEventList;
 s32 func_80069468(void *);
 s32 initEventObject(void *);
 s32 advanceEventTimer(void *);
-s32 func_80070238(void *);
+s32 restartRacerEffectState(void *);
 s32 startActorEventSequence(void *);
 s32 func_80070548(void *);
 s32 startRacerEffect(void *);
@@ -36,7 +36,7 @@ void resolvePendingEvent(void *actor) {
     switch (eventType) {
     case 1: initEventObject(actor); break;
     case 2: advanceEventTimer(actor); break;
-    case 3: func_80070238(actor); break;
+    case 3: restartRacerEffectState(actor); break;
     case 5: startActorEventSequence(actor); break;
     case 6: startRacerEffect(actor); break;
     case 7: startRacerSceneEvent(actor); break;
