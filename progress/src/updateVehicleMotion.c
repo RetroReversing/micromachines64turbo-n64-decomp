@@ -27,7 +27,7 @@ extern s16 gDampVelocity;
 extern u16 segmentHeading;
 extern s16 D_800B853A;
 extern s16 D_800B853C;
-extern s16 D_800B8548;
+extern s16 headingReversed;
 
 /* Advances the vehicle position along its heading and speed, then updates the move delta and steering phase used for the next frame. */
 void updateVehicleMotion(void) {
@@ -77,7 +77,7 @@ first_pos:    dest &= 0x3FF;
 first_done: dest;
     });
     }
-    if (D_800B8548 != 0) {
+    if (headingReversed != 0) {
       s16 sinPositive;
         sinPositive = fixedSin12((s16) steerHeading);
       D_800B853A = sinPositive;
@@ -99,7 +99,7 @@ pos:    dest &= 0x3FF;
       }
 done: dest;
     });
-    if ((segmentHeading & 0x400) != (D_800B8548 << 0xA)) {
+    if ((segmentHeading & 0x400) != (headingReversed << 0xA)) {
         s16 lateralNeg;
         lateralNeg = -fixedSin12((s16) steerPhaseOut);
         D_800B853C = lateralNeg;

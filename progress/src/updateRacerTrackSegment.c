@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s16 atan2Angle(s16, s16);                        /* extern */
 M2C_UNK updateVehicleMotion();                            /* extern */
-M2C_UNK func_80050A50(s32);                         /* extern */
+M2C_UNK updateLateralDamping(s32);                         /* extern */
 M2C_UNK updateSegmentDamping(s32);                         /* extern */
 s16 func_80050B44(s16, s16);                        /* extern */
 extern u16 D_80095CC8[];
@@ -30,7 +30,7 @@ extern u16 gDampVelocity;
 extern s16 segmentHeading;
 extern s16 gDampTarget;
 extern s16 segmentIndex;
-extern u16 D_800B8548;
+extern u16 headingReversed;
 extern s16 gDampDirection;
 
 /* Updates the racer's current track segment, heading and motion state from the best segment and the movement vector. */ void updateRacerTrackSegment(void) {
@@ -53,9 +53,9 @@ extern s16 gDampDirection;
         racerHeading = headingDelta - 0x1000;
     }
     dampScale = func_80050B44(M2C_FIELD(&vehicleMoveDelta, s16 *, 0), M2C_FIELD(&vehicleMoveDelta, s16 *, 2));
-    func_80050A50((segmentHeading - moveHeading) & 0x7FF);
+    updateLateralDamping((segmentHeading - moveHeading) & 0x7FF);
     updateSegmentDamping((segmentHeading - moveHeading) & 0x7FF);
-    flagXor = movingAgainstSegment ^ D_800B8548;
+    flagXor = movingAgainstSegment ^ headingReversed;
     gDampDirection = flagXor;
     if (flagXor != 0) {
         signedSpeed = gDampVelocity;
