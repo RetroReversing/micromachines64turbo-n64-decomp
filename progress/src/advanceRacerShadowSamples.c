@@ -17,20 +17,20 @@ M2C_UNK func_80051BC4(M2C_UNK *);                   /* extern */
 extern s32 gRacerShadowX;
 extern M2C_UNK gRacerShadowZ;
 
-void func_8004F558(void) {
-    s32 *__base_D_800B84F0;
-    s32 temp_v1;
+/* Steps the racer shadow sample values by 0x80 each and calls the reset helpers when a value has run out (is at or below zero). */ void advanceRacerShadowSamples(void) {
+    s32 *shadowXPtr;
+    s32 newShadowZ;
 
-    temp_v1 = M2C_FIELD(&gRacerShadowZ, s32 *, 0) + 0x80;
-    M2C_FIELD(&gRacerShadowZ, s32 *, 0) = temp_v1;
+    newShadowZ = M2C_FIELD(&gRacerShadowZ, s32 *, 0) + 0x80;
+    M2C_FIELD(&gRacerShadowZ, s32 *, 0) = newShadowZ;
     M2C_FIELD(&gRacerShadowZ, s32 *, -4) = (s32) (M2C_FIELD(&gRacerShadowZ, s32 *, -4) - 0x80);
     M2C_FIELD(&gRacerShadowZ, s32 *, -8) = (s32) (M2C_FIELD(&gRacerShadowZ, s32 *, -8) + 0x80);
     M2C_FIELD(&gRacerShadowZ, s32 *, -0xC) = (s32) (M2C_FIELD(&gRacerShadowZ, s32 *, -0xC) - 0x80);
-    if (temp_v1 <= 0) {
+    if (newShadowZ <= 0) {
         func_80051BC4(&gRacerShadowZ);
     }
-    __base_D_800B84F0 = &gRacerShadowX;
-    if ((*__base_D_800B84F0) <= 0) {
-        func_80051B60(__base_D_800B84F0);
+    shadowXPtr = &gRacerShadowX;
+    if ((*shadowXPtr) <= 0) {
+        func_80051B60(shadowXPtr);
     }
 }

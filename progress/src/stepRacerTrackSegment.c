@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004F558();                            /* extern */
+M2C_UNK advanceRacerShadowSamples();                            /* extern */
 M2C_UNK updateRacerTrackSegment();                            /* extern */
 extern u16 gSegmentStepCount;
 extern s32 gRacerSegmentIndex;
 extern u16 D_800B84B8;
 extern s32 bestSegment;
 
-/* Advances the racer to its best track segment; every fifth step calls func_8004F558 and restarts the step count. */ void stepRacerTrackSegment(void) {
+/* Advances the racer to its best track segment; every fifth step calls advanceRacerShadowSamples and restarts the step count. */ void stepRacerTrackSegment(void) {
     u16 newStepCount;
 
     updateRacerTrackSegment();
@@ -27,7 +27,7 @@ extern s32 bestSegment;
     newStepCount = gSegmentStepCount + 1;
     gSegmentStepCount = newStepCount;
     if ((s16) newStepCount == 5) {
-        func_8004F558();
+        advanceRacerShadowSamples();
         gSegmentStepCount = 0;
     }
     D_800B84B8 += 1;

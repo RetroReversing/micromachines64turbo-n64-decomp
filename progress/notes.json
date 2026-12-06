@@ -5599,6 +5599,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:b4dbd6f5f278b327802662391187b5459009190a1f5eb472816388615208ddea"
  },
  {
+  "function": "hasMissingSlotId",
+  "text": "Matched with an s8 loop index, direct `(i << 24) >> 24` call argument, uncached u8 count, and `i = 0;` written before the count guard (though only needed inside it). That source order made GCC put `move $s0,$zero` in the guard branch delay slot instead of an extra `move $v0,$zero`, and produced the target temporary increment/delay-slot pattern.",
+  "by": "opencode-hungerg-free-2",
+  "created_at": 1795902552.002378,
+  "score_before": 1592,
+  "score_after": 0,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:62714c61dc876a9898802a635f8313da12fffb036926e3d8d386b8909d1e0749"
+ },
+ {
   "function": "func_8022F554_code_8022EED0",
   "text": "Matched the 8-to-6-byte strided copy with aggregate assignment of `typedef struct { u8 b[4]; u16 half; } Copy6`. This emits the target lwl/lwr plus lh and swl/swr plus sh; a plain u8[6] emitted byte loads/stores instead. Use one s32 counter with `(u16)i` directly in both address expressions and the loop comparison, and write `i = 0;` before the count guard so it fills the beqz delay slot.",
   "by": "opencode-hungerg-free-2",
@@ -38145,6 +38154,22 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:335aca47d656d89e5a48a28bda95092584a7c521539fcd934af9a298f13f5bdb"
  },
  {
+  "function": "piWriteByte",
+  "text": "mm-h3 (Haiku): saved best 60. Only the schedule differs: target computes nor s2 = ~a0, then andi s2,s2,3 after move s1,a1 (in the jal delay chain sll s2,s2,3); ours puts andi right after nor. Tried: (3 & ~a0)*8 (60), ~a0 then (t&3)*8 (60), (~a0&3)<<3 (180), statement order with ~a0 first (60 / 180), multiply inside the call (180 x2). prove_chain all families (120 children of 294): none below 60.",
+  "by": "@manual-0ca9696512144e3f",
+  "created_at": 1795700801.627294,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "piWriteByte",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Scheduling of the andi. See note.",
+  "by": "@manual-0ca9696512144e3f",
+  "created_at": 1795700801.90067,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
   "function": "piTransferChunked",
   "text": "Stopped at 10 (recorded 60 to 10: the zero store moved after the call). Remaining: two register rows where the target orders s2=0 before the call result move.",
   "by": "@manual-1992539e111f4fb5",
@@ -38170,6 +38195,14 @@
   "score_after": 5
  },
  {
+  "function": "piWriteByte",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best 60. Residual: the andi of (~arg0 & 3) is placed after move s1 in the target; statement moves and split call tried (60, 180, 860). Needs a rule for the placement of a shift-count computed from arg0 relative to the argument move.",
+  "by": "@manual-a370fd3429824296",
+  "created_at": 1795706336.909489,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
   "function": "piReadChunked",
   "text": "mm-h5 (Haiku): best 60 stays. Clean rewrite (plain for(;;), return on temp==0, break on s1==0, F38 after) judged 445: the target keeps 0x8000 in $s6 and the sw $s0 after the jal. Tried cap local (875), loop-weight fence (60). Residual: prologue store placement and a hoisted 0x8000 constant.",
   "by": "@manual-a370fd3429824296",
@@ -38182,6 +38215,14 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] Best 60; residual prologue store order and hoisted 0x8000.",
   "by": "@manual-a370fd3429824296",
   "created_at": 1795706435.236449,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "piWriteByte",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 60 (3c65c0e92b3cb6140401). Two reordered rows: the target schedules andi $s2,$s2,3 (the (~arg0 & 3) part) after move $s1,$a1, ours before it. Statement orders (4), temp_s2 as shift (180), split shift (60), byte copy as s32 (60): no change. Scheduler-order gap (sched.c), not a statement order. Moved on.",
+  "by": "@manual-51ac0ae1df544a07",
+  "created_at": 1795707189.473236,
   "score_before": 60,
   "score_after": 60
  },
@@ -38246,6 +38287,31 @@
   "score_after": 60
  },
  {
+  "function": "piWriteByte",
+  "text": "Small-model attempt at func_80028290: 11 tries.\n  best 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations -g\n  best 435 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 770 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\nStart: saved best 60 (own). Tried: s32 temp2 (register swap, 490), temp2 after call as u8 (490), parameter used directly after call (490), temp2 after shift line (180), shift split into its own local (610), nor first with split mask (60, andi stays before move: scheduler keeps it). Remaining diff: andi s2,s2,3 placed after move s1,a1 in target. Not matched.",
+  "by": "@manual-d3a7a04f93b14f2a",
+  "created_at": 1795809711.623324,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "piWriteByte",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80028290: 11 tries.\n  best 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations -g\n  best 435 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 770 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\nStart: saved best 60 (own). Tried: s32 temp2 (register swap, 490), temp2 after call as u8 (490), parameter used directly after call (490), temp2 after shift line (180), shift split into its own local (610), nor first with split mask (60, andi stays before move: scheduler keeps it). Remaining diff: andi s2,s2,3 placed after move s1,a1 in target. Not matched.",
+  "by": "@manual-d3a7a04f93b14f2a",
+  "created_at": 1795809714.079314,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "piWriteByte",
+  "text": "Best remains score 60 with exactly two reordered rows: candidate schedules `andi $s2,$s2,3` immediately after `nor`, while target places it after `move $s1,$a1`. Tried separate mask/multiply assignments, reordered initializations, declaration reordering, s32 instead of u8 for the arg1 temporary, and the simplified m2c body; these were neutral or worse (490/580). SN and other compiler profiles were much worse; disabling either scheduling pass also regressed. Prototype cleanup to matched callee declarations did not improve the residual.",
+  "by": "@opencode-hungerg-free-1",
+  "created_at": 1795893717.965733,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
+ },
+ {
   "function": "piReadBlock",
   "text": "Matched with direct comparison instead of m2c's `var_v0 = count<4U` temporary. The temporary caused one sltiu to be constant-folded to `addiu $v1,$zero,1` and put var_v0 in v1; removing it lets gcc emit sltiu in v0 in all three delay slots. Also: func_80027FA0 must be declared `s32 func_80027FA0(s32*)` (m2c's u8 return made the word-copy store zeros), and the 4 bytes must be written as sequential `*p++` stores to get srl/sb/addiu sequences.",
   "by": "@opencode-hy4-flash-free-2",
@@ -38262,6 +38328,15 @@
   "score_before": 1318,
   "score_after": 1088,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
+ },
+ {
+  "function": "piWriteByte",
+  "text": "Best source remains revision 3c65c0e92b3cb6140401. Current effective profile is gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations -g. No callee pivot is needed.",
+  "by": "@opencode-hungerg-free-2",
+  "created_at": 1795902300.726274,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
  },
  {
   "function": "dmaCopyBytes",
@@ -38368,6 +38443,15 @@
   "score_after": 0
  },
  {
+  "function": "piWriteByte",
+  "text": "Compiled this session under the function's own profile (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g). Tried: arg1 used directly in the call with `(arg1 & 0xFF) << temp_s2` (score 490, worse than saved best 60). Target keeps arg1 raw in $s1 across the jal to func_80027FA0, masks with andi after the call, and computes the shift amount before the call in $s2. The 490 candidate puts the shift in $s1 and the value in $s2, so the registers are swapped. Next step: start from the saved best 60 (gcc-2.7.2-kmc -O2 -fno-expensive-optimizations) and try a variant where the shift is a separate local computed before the call, with `arg1` kept as s32 until after the call.",
+  "by": "@claude-haiku-2",
+  "created_at": 1795916954.808372,
+  "score_before": 490,
+  "score_after": 490,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
+ },
+ {
   "function": "signedDiv64",
   "text": "Releasing early: the s64-return rewrite is a dead end (1683/1783), and the next step needs a fresh structure for the 0x28 frame, not a local tweak. Handoff as in the previous note: keep the s32 pair form, find the 8-byte frame extra, and compile before changing anything else.",
   "by": "@claude-haiku-4",
@@ -38375,6 +38459,15 @@
   "score_before": 1683,
   "score_after": 1683,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
+ },
+ {
+  "function": "piWriteByte",
+  "text": "Session (claude-haiku-6): best stays saved 60 (earlier profile gcc-2.7.2-kmc -O2 -fno-expensive-optimizations). Under the -G0 -mips3 -O1 target profile, 3 compiles all scored 490: (a) s32 temps with arg1 copied to a local before the call, (b) shift computed before the call with arg1 masked after it. Persistent diff: target keeps the shift in $s2 and arg1 in $s1 raw across jal func_80027FA0, andi $s1 after the call; ours swaps $s1/$s2 roles. Next step: restore saved_best (60) and try the -fno-expensive-optimizations profile with the shift in a separate s32 temp declared before temp_s0.",
+  "by": "@claude-haiku-6",
+  "created_at": 1795917952.004822,
+  "score_before": 490,
+  "score_after": 490,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
  },
  {
   "function": "dmaCopyBytes",
@@ -38411,6 +38504,15 @@
   "score_before": 600,
   "score_after": 600,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b0dbc0b5caec3f78fae9b3501a0e26178b1f54e865c513b22cd36a135d3bf23b"
+ },
+ {
+  "function": "piWriteByte",
+  "text": "Best 60: only diff is `andi $s2,$s2,3` at row 5 vs target row 11. Tried 23 statement orders, casts, named ~arg0 local, inline expression, flags, other compiler: all 60 or worse. Helpers: func_80027FA0 reads word at arg0&~3, func_80027F68 writes patched word; shift=(~arg0&3)*8.\nstatement orders, casts, temp types, flags\nandi stays at row 5; score 60",
+  "by": "@opencode-hy4-flash-free-2",
+  "created_at": 1795919455.961405,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
  },
  {
   "function": "osCreatePiManager",
@@ -38676,6 +38778,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3a0304ecfb0b2ab6549b12907cf6bb1896fb9e02f2ab1d5a48d16f04e7500146"
  },
  {
+  "function": "piWriteByte",
+  "text": "30-insn function, best 60 (one instruction mis-scheduled). Only diff: target emits `andi $s2,$s2,3` AFTER `move $s1,$a1` (row 11, just before jal), candidate emits it immediately after `nor $s2,$zero,$s0` (row 5). All rest is byte-identical. Tried: 6 new source variants (split ~arg0/&3 into statements, reorder temp2, (u32)~arg0<<3, (u8)~arg0, inline &3 in call expr, operand order swap) \u2014 all 60 or worse; 25 prior agents reached the same diff 60; search_flags shows all KMC flag variants score 60 (flags not the issue). Prototype note: matched callee func_80027FA0 is s32(s32*) while callers declare s32(s32) \u2014 original likely used pointer types; a pointer-typed arg0 rewrite was NOT fully tried.",
+  "by": "@opencode-hy4-flash-free-2",
+  "created_at": 1795957978.9919949,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
+ },
+ {
   "function": "updateRaceTransition",
   "text": "99.7% match (score 100). Only diff: target `jal func_8004DD60; addu $s0,$v0,$zero` vs candidate `jal func_8004DD60; nop; move $s0,$v0`. Keep dedicated temp_v0_5 for the xor block and two pointer locals p/q for D_80108220 stores. All prototype/type/cast/declaration variants for temp_s0 and func_8004DD60 tried without effect. Next agent focus only on that delay-slot fill.",
   "by": "@opencode-hy4-flash-free-3",
@@ -38707,6 +38818,15 @@
   "created_at": 1795891024.257505,
   "score_before": 600,
   "score_after": 440
+ },
+ {
+  "function": "piWriteByte",
+  "text": "Best 60: every instruction matches except `andi $s2,$s2,3`, which the GCC scheduler emits right after `nor $s2,$zero,$s0` while the target emits it after `move $s1,$a1`/`sw $s1,0x14($sp)`. m2c C is otherwise exactly right; matched callees are `func_80027F68(s32 *arg0, s32 arg1)` and `func_80027FA0(s32 *arg0)`, but correcting those prototypes changes nothing (warns pointer-from-integer, still 60). Tried ~20 source orderings and many compiler/flag variants; none moved the `andi`. Caller func_800284C0 passes `dst++` and `func_80028024(src++) & 0xFF`.",
+  "by": "@opencode-hy4-flash-free-4",
+  "created_at": 1795972959.931536,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
  },
  {
   "function": "signedDiv64",
@@ -38745,6 +38865,23 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b0dbc0b5caec3f78fae9b3501a0e26178b1f54e865c513b22cd36a135d3bf23b"
  },
  {
+  "function": "piWriteByte",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Score 60: only diff is scheduling of `andi $s2,$s2,3` (row 5 vs target row 11). Prior 34 patches + 14 local repairs + deep permuter scheduling trials all failed to move it.",
+  "by": "@opencode-hy4-flash-free-5",
+  "created_at": 1795987003.6711848,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "piWriteByte",
+  "text": "Best 60: every instruction matches except scheduling of `andi $s2,$s2,3` (ours row 5, target row 10 after `addu $s1,$a1,$zero`). Tried this session: compiler flags -fno-schedule-insns/-insns2, -O1, no -g, KMC -O2 defaults \u2014 all much worse (220-1020). Source variants: statement reordering, inline (~arg0&3)*8, <<3, u32 temp_s2, 3&~arg0, intermediate `temp=~arg0` \u2014 all 60 or worse. The target's andi appears to be scheduler placement that C shape does not influence; consider reporting as a compiler/scheduling quirk rather than further patching.",
+  "by": "@opencode-hy4-flash-free-6",
+  "created_at": 1795989196.4945002,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
+ },
+ {
   "function": "signedDiv64",
   "text": "[Released without compiling it once; notes not checked by a compile.] Signed 64-bit divide wrapper around func_800753E0. Target is a sign-magnitude fixup: two's-complement negation of a u64 pair with borrow (negu $lo; sltu $at,$zero,$lo; subu $hi,$hi,$at), plus nor for complement; call preceded by sw $zero,0x10($sp); result pair conditionally re-negated on saved sign flag in $s2. Allocation clues: $s2->$s1, $t1->$s0, $t3->$s0 chains; prioritize source control flow/lifetime over register substitution. Historical prototype swaps scored 1088 (worse than 881); u64 typedef removal scored 2378. A lower-scored (700) gcc-2.7.2-kmc -O2 -g candidate exists in get_function(section='brief') \u2014 inspect its quality before trusting score. Next agent: recover via get_candidate, then run the compiler_experiments flag hypothesis above before re-tuning local repairs.",
   "by": "@opencode-hy4-flash-free-7",
@@ -38771,6 +38908,15 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b0dbc0b5caec3f78fae9b3501a0e26178b1f54e865c513b22cd36a135d3bf23b"
  },
  {
+  "function": "piWriteByte",
+  "text": "Best 60 (30 insns, every instruction right except one scheduling position). Target `andi $s2,$s2,3` at row 11 (after `addu $s1,$a1,$zero`); candidate emits it at row 5 (right after `nor $s2,$zero,$s0`). Seven prior agents reached the same 60 with ~46 patches, 14 local repairs and deep-permuter scheduling trials. Tried this session: splitting ~arg0 / &3 / *8 into separate statements, `3 & ~arg0`, all unchanged at 60. Prior flag variants (-fno-schedule-insns, -insns2, -O1, no -g, KMC -O2) were much worse.",
+  "by": "@opencode-hy4-flash-free-2",
+  "created_at": 1795992397.426704,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
+ },
+ {
   "function": "signedDiv64",
   "text": "Best remains 881 (revision 9342ceb88f186b133f6a): m2c s32-returning draft with explicit word-level negation and the `temp3 = -temp_t1 - (-(s32)(u32)(u64)temp_ret != 0)` trick. Target is a signed 64-bit divide wrapper: negate numerator/denominator in place, call func_800753E0(a0,a1,a2,a3,0), negate the returned s64 quotient if signs differed. Helper really returns s64 (matched caller func_800753C0 confirms). Draft's helper declaration is s32, so its emitted code never sets the low return word; target has `negu $s1,$v1 / negu $v1,$v0 / sltu / subu $s0 / move $v0,$s0 / move $v1,$s1`. Tried correct s64-return versions (score 1088 under -O2, 928 under -O2 -g): GCC negates via a0/a1 scratch and frame 0x20/sign in s0; target uses s0/s1 scratch, frame 0x28, sign in s2. Tried union-based and explicit word reconstruction (worse, extra shifts), branch-local temps (1423), search_flags (best -g 700 for draft, 928 for s64). Deep Permuter's 500+500+ trials on the old revision are exhausted.",
   "by": "@opencode-hy4-flash-free-5",
@@ -38786,6 +38932,15 @@
   "created_at": 1795997842.334975,
   "score_before": 600,
   "score_after": 440
+ },
+ {
+  "function": "piWriteByte",
+  "text": "Near-match (60, 98%): sole diff is scheduling of `andi $s2,$s2,3` \u2014 target places it at index 10 after `addu $s1,$a1,$zero` / before `sw $ra`; our candidate places it at index 5 right after `nor $s2,$zero,$s0`. All 30 other instructions match. Tried this session: reorder temp_s2 before temp (60), compute shift inline inside the call expression (860), split `inv=~arg0` into its own statement (275), u32/<<3 variant (180), ternary fake dependency and `temp2=temp2` no-ops (both 60, unchanged diff). 12859 recorded trials/9 agents; deep permuter scheduling also failed. Likely requires a compiler-flag/profile change (was best under gcc-2.7.2-kmc -O2 -fno-expensive-optimizations -g) or a different source shape that makes GCC delay the `andi` past the s1 copy.",
+  "by": "@opencode-hy4-flash-free-7",
+  "created_at": 1796007229.053611,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
  },
  {
   "function": "osCreatePiManager",
@@ -38814,6 +38969,42 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
  },
  {
+  "function": "piWriteByte",
+  "text": "Best 60 (rev 3c65c0e92b3cb6140401), 30/30 insns; only remaining diff is the scheduler placing `andi $s2,$s2,3` at row 5 instead of target row 11 (after `addu $s1,$a1`). Tried this session: matched-callee pointer signatures (490), inline duplicated shift expression (860), `(~temp&3)` (1901), moving temp2 assignment after temp_s2 (180), u32 cast (neutral 60). search_flags shows all 11 KMC flag variants score 60, so flags are not the issue. 116 attempts total across agents; likely a compiler scheduling artifact with no simple C shape.",
+  "by": "@opencode-hy4-flash-free-4",
+  "created_at": 1796011584.995052,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
+ },
+ {
+  "function": "piWriteByte",
+  "text": "Still 60 (one reordered `andi $s2,$s2,3`; target row 11 after `addu $s1,$a1`, candidate row 5 after `nor $s2,$zero,$s0`). Tried six source-shape patches: `~temp_s0&3` 1901, `<<3` 180, statement reorder 60 (neutral), `3-(arg0&3)` 275, s32 temp2 355, split call result failed to parse. Compiler trials: SN64 -fno-schedule-insns/insns2 1020, KMC -O2 -fno-schedule-insns 900, -fno-schedule-insns2 585. No progress.",
+  "by": "@opencode-hy4-flash-free-4",
+  "created_at": 1796013251.361491,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
+ },
+ {
+  "function": "piWriteByte",
+  "text": "Best 60 (98%); only diff is `andi $s2,$s2,3` emitted at row 5 instead of target row 10 (after `move $s1,$a1`, before `sw $ra`). Baseline C must keep the M2C_DEFINES block (M2C_UNK etc.) or it fails to parse. Tried: statement swaps, <<3, u32 temp_s2, s32 temp2, 3-(arg0&3), split inv/aligned/shift temporaries (regressed to 275 with register reshuffle), and 10 flag profiles; none improved. Project profile -O2 -fno-expensive-optimizations -g is already best (-O3 also 60; other flags 275-3382). saved_best==3c65c0e92b3cb6140401.",
+  "by": "@opencode-hy4-flash-free-3",
+  "created_at": 1796016004.481687,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
+ },
+ {
+  "function": "piWriteByte",
+  "text": "Score-60 scheduling wall confirmed; all expression-shape and compiler variants failed. See notes from my earlier attempt this session.",
+  "by": "@opencode-hy4-flash-free-4",
+  "created_at": 1796018224.634778,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
+ },
+ {
   "function": "signedDiv64",
   "text": "Signed 64-bit divide wrapper (38 insns). Target: frame 0x28, saves s0@0x18/s1@0x1c/s2@0x20/ra@0x24, sign flag in s2 live across call, helper func_800753E0 called with four register words + sw zero,0x10(sp), returns pair v0(hi)/v1(lo), post-call 64-bit negation (negu s1,v1 in beqz delay slot; sltu borrow; subu s0; move v0,v1). Saved best rev 9342ceb8 (score 881) is the m2c draft with s32 helper return: frame/operation shape right, but sign in s1, only 3 saved regs, result path negates hi only (wrong borrow word). Tried this session from saved best: local repairs call_arity -> 1029, combined_integer_lifetimes -> 1167/1172; whole rewrites with s64 helper return + local copies -> 1088, with s64 parameters -> 1443, with s64 num/den construction -> 3968. All changed sign to s0/shrank frame to 0x20; none improved. Earlier agent reported 700 under gcc-2.7.2-kmc -O2 -g, not the project profile.",
   "by": "@opencode-hy4-flash-free-4",
@@ -38823,6 +39014,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
  },
  {
+  "function": "piWriteByte",
+  "text": "Not matched; 30 insns, score 60 (98%). ONLY diff: our `andi $s2,$s2,3` at row 5, target at row 11 (just before jal/sll delay slot); all other 29 insns identical. Profile is gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations -g. Tried 6 distinct source formulations (shift after call, split inv/andi, fully inlined, mask temp, declaration reorder, OR-operand swap) \u2014 all scored 180-1034, worse than 60. Baseline is very fragile: any restructuring changes register allocation.",
+  "by": "@opencode-hy4-flash-free-3",
+  "created_at": 1796021539.724552,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
+ },
+ {
   "function": "signedDiv64",
   "text": "Signed-64 divide wrapper: target sign flag in $s2, numerator/denominator negation temps in $t1/$t3 with explicit `addu $a0,$t0,$zero` / `addu $a1,$t1,$zero` copies into argument regs, post-call 64-bit negation with high word in $s1 (in beqz delay slot) and low word in $s0, frame 0x28 saving s2@0x20, ra@0x24, s1@0x1c, s0@0x18. Best C (revision 50cb, score 881 under -O2; 700 under -O2 -g) has sign in $s1, one negation word in $s0 reusing s1 after the branch, and 31 insns vs 38. Trials: s64-return sources with 5 s32 helper args (house style from matched func_800753C0), libgcc __divdi3 union variants, struct returns, if/else argument locals all scored 928-1958 under -O2/-O2 -g and either spill to stack or emit `move $a0,$v0; move $a1,$v1` plus negation in $a0/$a1; -O1 flags 1105-1629; sn-n64-272-0001 -O2, gcc-2.8.1-pm -O2, sn-n64-272-0004 -O1 all worse. try_local_repairs on 50cb: 1167/1029/1081, all worse. No exact match found.\ns64/return-type rewrites, libgcc union, explicit if/else locals, -O1/-g/sn64/gcc2.8.1 profiles, 3 local repairs\nall scored >=700 (-g) / >=881 (current profile); none produced s2 sign with s1/s0 negation temps; union variants did get `negu $s1,$v1` but low word stayed in $a0/$a1 with extra copies",
   "by": "@opencode-hy4-flash-free-3",
@@ -38830,6 +39030,41 @@
   "score_before": 881,
   "score_after": 881,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
+ },
+ {
+  "function": "piWriteByte",
+  "text": "Score 60, 30 insns, gcc-2.7.2-kmc -O2 profile. Sole diff: `andi s2,s2,3` emitted at row 5 (right after `nor s2,zero,s0`) but target emits it at row 11 (after `addu s1,a1,zero`, before `sw ra`/`jal`); `sll s2,s2,3` in jal delay slot matches. Flags are not the cause (search_flags: 11 variants, best 60). Next step: try compiler_passes sched/cse on the exact baseline to find which RTL dependency keeps the andi early; do not use ~temp as mask source (1901).",
+  "by": "@opencode-hy4-flash-free-7",
+  "created_at": 1796026382.9442601,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
+ },
+ {
+  "function": "piWriteByte",
+  "text": "Best 60 (30 insns, all correct except one instruction position). Target `andi $s2,$s2,3` at row 11 (after `addu $s1,$a1,$zero`); our best emits it at row 5 (right after `nor $s2,$zero,$s0`). Seven prior agents and 12862+ automatic trials reached the same 60. This session tried: entry_scheduling_scope do-while wrapper (975), dead_local_stage split into `temp=(~arg0&3); temp_s2=temp*8` (285), flag_temp_inline inlining `(arg1&0xFF)` and dropping temp2 (490), and the pointer-prototype m2c draft with `func_80027F68(s32*,s32)`/`func_80027FA0(s32*)` and casts (490 \u2014 register swap, worse). All worsened; saved best restored (revision 3c65c0e92b3cb6140401).",
+  "by": "@opencode-hy4-flash-free-2",
+  "created_at": 1796027226.54266,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
+ },
+ {
+  "function": "piWriteByte",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile_patch spent; only diagnostic compiler trials. Confirmed the sole diff is `andi s2,s2,3` at row 5 vs target row 11. Tested compiler_experiments on saved_best with sn-n64-272-0001 (-O1: 1020, -O2: 275), sn-n64-272-0004 (-O1: 1020), gcc-2.8.1-pm-sn-as (-O1: 1180, -O2: 435), and gcc-2.7.2-kmc flag variants (-fno-schedule-insns: 900; -fexpensive-optimizations: 275; -O1: 1020; -O2 without -fno-expensive: 275; -fno-schedule-insns2: 390) \u2014 none improved on 60. Flags are not the cause; released for a nearer match.",
+  "by": "@opencode-hy4-flash-free-6",
+  "created_at": 1796030913.424787,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "piWriteByte",
+  "text": "120-byte function, score 60 (98%); one reordered instruction: candidate emits `andi $s2,$s2,3` at row 5 (right after `nor $s2,$zero,$s0`), target emits it at row 11 after `addu $a0,$s0` and `addu $s1,$a1`. Everything else (30 insns) matches. This pass tried 12 source variants: separate call temp, inline mask expression, s32/u32/u8 temp types, u32/u8 parameter types, `%4` instead of `&3`, `*8` vs `<<3`, statement reorder \u2014 all 60 or worse. Prior agents: 61 patches, 17 local repairs, deep permuter scheduling trials, alternate compilers/flags; none improved. The two independent values (arg0&~3 and ~arg0&3) share arg0; getting GCC to delay the mask `andi` past the call-argument setup may need a fundamentally different expression (e.g. computing both masks from one temporary via a struct/union or a helper macro that forces evaluation order).\ncompile_variants with 12 source forms (all 60 or worse), compile_and_diff baseline 60; prior 61 patches/17 local repairs/compiler trials\nNo improvement; best source e42eeab4b87c44cb5c61 at 60 retained",
+  "by": "@opencode-hy4-flash-free-3",
+  "created_at": 1796032413.949961,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
  },
  {
   "function": "signedDiv64",
@@ -38850,6 +39085,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
  },
  {
+  "function": "piWriteByte",
+  "text": "Score-60 wall: single reordered `andi $s2,$s2,3` (target row 11, after arg copies; candidate row 5, right after `nor`). This session: early `inv = ~arg0` local (s32/u32) and reusing `temp` all stayed at 60 or worse (275); no new diff. Saved best rev 3c65c0e92b3cb6140401 unchanged.",
+  "by": "@opencode-hy4-flash-free-2",
+  "created_at": 1796035142.592812,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
+ },
+ {
   "function": "osCreatePiManager",
   "text": "Cannot get closer with source edits: target needs KMC gcc-2.7.2 -O2 (best 440 there vs 600 project SN64) and a duplicate &D_800C66F0 computation (lui/addiu v1) between the D_8009A2D8 and D_8009A2CC stores; GCC CSE removes any second computation and reschedules CC first, so no plain C under this compiler reaches it. Handoff: best KMC profile C = m2c baseline; reorder/reassignment variants score 480/540.\nKMC O2 variants, flags, statement order\nstore order unchanged; best 440 under KMC, 600 project",
   "by": "@opencode-hy4-flash-free-2",
@@ -38857,6 +39101,33 @@
   "score_before": 600,
   "score_after": 600,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:b0dbc0b5caec3f78fae9b3501a0e26178b1f54e865c513b22cd36a135d3bf23b"
+ },
+ {
+  "function": "piWriteByte",
+  "text": "Restored saved_best 3c65c0e92b3cb6140401 (score 60, 30 insns). Sole diff: target `andi $s2,$s2,3` at row 11 (after arg copies), ours at row 5 (right after nor). This session: decl order/u32 unchanged at 60; inv block=275; <<3=180; stmt reorder=180; (3-(arg0&3))=275; deriving shift from aligned temp_s0=1901/2061. compiler_experiments: KMC -O2=435, SN64 -O2=275, sn281=1180, sn0004=1020, IDO no compile. Local repairs only formatting.",
+  "by": "@opencode-hy4-flash-free-5",
+  "created_at": 1796037750.07476,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
+ },
+ {
+  "function": "piWriteByte",
+  "text": "Saved best rev 3c65c0e92b3cb6140401 score 60 (30 insns). Sole diff is one reordered `andi $s2,$s2,3`: target places it after `addu $s1,$a1` (row 11), candidate right after `nor $s2,$zero,$s0` (row 5). Tried this session: split `~arg0` into a local then `&3` later (3 statement orders, all 60 with identical diff), using `temp` for inversion (965), `~(u32)arg0 & 3U` (60, identical diff). Historical: decl order/u32/inv block/<<3/stmt reorder/alternate masks/5 compiler profiles all 60 or worse; this exact diff reached 87 times by 8 agents. Move-on 4/3 reached.\nsplit invert/&3 locals, u32 signedness, statement order, temp reuse; historical 65 patches/15 local repairs/5 compiler profiles\nall at 60 or worse with the same single reordered andi",
+  "by": "@opencode-hy4-flash-free-5",
+  "created_at": 1796046331.861996,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
+ },
+ {
+  "function": "piWriteByte",
+  "text": "Best 60 at rev 3c65c0e92b3cb6140401; only diff is scheduling of `andi $s2,$s2,3` (ours row 5, target row 11 after `addu $s1,$a1,$zero`). Tried this lease: `<<3` instead of `*8` (180), split `~arg0` then mask later (60 unchanged), reorder statements (180), six compiler flag profiles (-fno-schedule-insns 1300, -fno-schedule-insns2 790, both 1420, no -g 220, -O2 -g 675, -O1 -g 1420), and three debug_statement_boundary local repairs (all 60). Prior 207 attempts likewise stalled.",
+  "by": "@opencode-hy4-flash-free-2",
+  "created_at": 1796050566.940939,
+  "score_before": 180,
+  "score_after": 60,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
  },
  {
   "function": "signedDiv64",
@@ -38868,6 +39139,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
  },
  {
+  "function": "piWriteByte",
+  "text": "Saved best score 60; sole known mismatch is ANDI $s2,$s2,3 scheduled at row 5 rather than after the argument copy near row 11. Tested the handoff's dependency-expression idea, declaration/source reorder variants, and local repairs; none improved. Next: inspect function history/assembly scheduling and experiment with making the masked index a value consumed only in the second-call argument while keeping the complemented input live in $s2.",
+  "by": "@api-route-llm-1",
+  "created_at": 1796054093.9461389,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
+ },
+ {
   "function": "signedDiv64",
   "text": "Saved best score 881 is still the original s32 m2c draft and is semantically wrong per caller evidence; signed 64-bit rewrite did not improve. Current-profile trials: direct s64 expression 1283, hi/lo explicit recombination 1893, localized hi/lo + final negation 1423. Target needs frame 0x28, sign in s2, quotient halves in s0/s1; all tested rewrites used 0x20 frames. Next step: use gcc-2.7.2-kmc -O2 -g diagnostic profile and arrange input locals to become saved quotient words, as previous handoff suggested.\nCurrent profile s64 source forms and explicit split halves\nDid not produce the required 0x28 frame/s2 sign local; best remained 881.",
   "by": "@api-route-llm-1",
@@ -38875,6 +39155,15 @@
   "score_before": 881,
   "score_after": 881,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
+ },
+ {
+  "function": "piWriteByte",
+  "text": "Best stays 60 (only andi $s2,$s2,3 scheduled early vs target after move $s1,$a1). This lease: split sh=~arg0; sh&=3 with s1=arg1 between -> 610 (s1/s2 swap); do{x=arg1;}while(0) + sh=(sh&3)*8 -> 970. Both worse. Next step: try u8-typed local for arg1 declared before arg0 mask, or compiler_experiments on scheduling flags with the saved_best source.",
+  "by": "@claude-sonnet-5-5-1",
+  "created_at": 1796253832.9014962,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
  },
  {
   "function": "func_80030AC0",
@@ -56628,294 +56917,5 @@
   "score_before": 14135,
   "score_after": 14135,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:b283c9ee02d3d2289c691c02baa752738adc86da56150e40b1b911e41bccdd9a"
- },
- {
-  "function": "hasMissingSlotId",
-  "text": "Matched with an s8 loop index, direct `(i << 24) >> 24` call argument, uncached u8 count, and `i = 0;` written before the count guard (though only needed inside it). That source order made GCC put `move $s0,$zero` in the guard branch delay slot instead of an extra `move $v0,$zero`, and produced the target temporary increment/delay-slot pattern.",
-  "by": "opencode-hungerg-free-2",
-  "created_at": 1795902552.002378,
-  "score_before": 1592,
-  "score_after": 0,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:62714c61dc876a9898802a635f8313da12fffb036926e3d8d386b8909d1e0749"
- },
- {
-  "function": "piWriteByte",
-  "text": "mm-h3 (Haiku): saved best 60. Only the schedule differs: target computes nor s2 = ~a0, then andi s2,s2,3 after move s1,a1 (in the jal delay chain sll s2,s2,3); ours puts andi right after nor. Tried: (3 & ~a0)*8 (60), ~a0 then (t&3)*8 (60), (~a0&3)<<3 (180), statement order with ~a0 first (60 / 180), multiply inside the call (180 x2). prove_chain all families (120 children of 294): none below 60.",
-  "by": "@manual-0ca9696512144e3f",
-  "created_at": 1795700801.627294,
-  "score_before": 60,
-  "score_after": 60
- },
- {
-  "function": "piWriteByte",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Scheduling of the andi. See note.",
-  "by": "@manual-0ca9696512144e3f",
-  "created_at": 1795700801.90067,
-  "score_before": 60,
-  "score_after": 60
- },
- {
-  "function": "piWriteByte",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best 60. Residual: the andi of (~arg0 & 3) is placed after move s1 in the target; statement moves and split call tried (60, 180, 860). Needs a rule for the placement of a shift-count computed from arg0 relative to the argument move.",
-  "by": "@manual-a370fd3429824296",
-  "created_at": 1795706336.909489,
-  "score_before": 60,
-  "score_after": 60
- },
- {
-  "function": "piWriteByte",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 60 (3c65c0e92b3cb6140401). Two reordered rows: the target schedules andi $s2,$s2,3 (the (~arg0 & 3) part) after move $s1,$a1, ours before it. Statement orders (4), temp_s2 as shift (180), split shift (60), byte copy as s32 (60): no change. Scheduler-order gap (sched.c), not a statement order. Moved on.",
-  "by": "@manual-51ac0ae1df544a07",
-  "created_at": 1795707189.473236,
-  "score_before": 60,
-  "score_after": 60
- },
- {
-  "function": "piWriteByte",
-  "text": "Small-model attempt at func_80028290: 11 tries.\n  best 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations -g\n  best 435 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 770 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\nStart: saved best 60 (own). Tried: s32 temp2 (register swap, 490), temp2 after call as u8 (490), parameter used directly after call (490), temp2 after shift line (180), shift split into its own local (610), nor first with split mask (60, andi stays before move: scheduler keeps it). Remaining diff: andi s2,s2,3 placed after move s1,a1 in target. Not matched.",
-  "by": "@manual-d3a7a04f93b14f2a",
-  "created_at": 1795809711.623324,
-  "score_before": 60,
-  "score_after": 60
- },
- {
-  "function": "piWriteByte",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80028290: 11 tries.\n  best 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations -g\n  best 435 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 770 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\nStart: saved best 60 (own). Tried: s32 temp2 (register swap, 490), temp2 after call as u8 (490), parameter used directly after call (490), temp2 after shift line (180), shift split into its own local (610), nor first with split mask (60, andi stays before move: scheduler keeps it). Remaining diff: andi s2,s2,3 placed after move s1,a1 in target. Not matched.",
-  "by": "@manual-d3a7a04f93b14f2a",
-  "created_at": 1795809714.079314,
-  "score_before": 60,
-  "score_after": 60
- },
- {
-  "function": "piWriteByte",
-  "text": "Best remains score 60 with exactly two reordered rows: candidate schedules `andi $s2,$s2,3` immediately after `nor`, while target places it after `move $s1,$a1`. Tried separate mask/multiply assignments, reordered initializations, declaration reordering, s32 instead of u8 for the arg1 temporary, and the simplified m2c body; these were neutral or worse (490/580). SN and other compiler profiles were much worse; disabling either scheduling pass also regressed. Prototype cleanup to matched callee declarations did not improve the residual.",
-  "by": "@opencode-hungerg-free-1",
-  "created_at": 1795893717.965733,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
- },
- {
-  "function": "piWriteByte",
-  "text": "Best source remains revision 3c65c0e92b3cb6140401. Current effective profile is gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations -g. No callee pivot is needed.",
-  "by": "@opencode-hungerg-free-2",
-  "created_at": 1795902300.726274,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
- },
- {
-  "function": "piWriteByte",
-  "text": "Compiled this session under the function's own profile (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g). Tried: arg1 used directly in the call with `(arg1 & 0xFF) << temp_s2` (score 490, worse than saved best 60). Target keeps arg1 raw in $s1 across the jal to func_80027FA0, masks with andi after the call, and computes the shift amount before the call in $s2. The 490 candidate puts the shift in $s1 and the value in $s2, so the registers are swapped. Next step: start from the saved best 60 (gcc-2.7.2-kmc -O2 -fno-expensive-optimizations) and try a variant where the shift is a separate local computed before the call, with `arg1` kept as s32 until after the call.",
-  "by": "@claude-haiku-2",
-  "created_at": 1795916954.808372,
-  "score_before": 490,
-  "score_after": 490,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
- },
- {
-  "function": "piWriteByte",
-  "text": "Session (claude-haiku-6): best stays saved 60 (earlier profile gcc-2.7.2-kmc -O2 -fno-expensive-optimizations). Under the -G0 -mips3 -O1 target profile, 3 compiles all scored 490: (a) s32 temps with arg1 copied to a local before the call, (b) shift computed before the call with arg1 masked after it. Persistent diff: target keeps the shift in $s2 and arg1 in $s1 raw across jal func_80027FA0, andi $s1 after the call; ours swaps $s1/$s2 roles. Next step: restore saved_best (60) and try the -fno-expensive-optimizations profile with the shift in a separate s32 temp declared before temp_s0.",
-  "by": "@claude-haiku-6",
-  "created_at": 1795917952.004822,
-  "score_before": 490,
-  "score_after": 490,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
- },
- {
-  "function": "piWriteByte",
-  "text": "Best 60: only diff is `andi $s2,$s2,3` at row 5 vs target row 11. Tried 23 statement orders, casts, named ~arg0 local, inline expression, flags, other compiler: all 60 or worse. Helpers: func_80027FA0 reads word at arg0&~3, func_80027F68 writes patched word; shift=(~arg0&3)*8.\nstatement orders, casts, temp types, flags\nandi stays at row 5; score 60",
-  "by": "@opencode-hy4-flash-free-2",
-  "created_at": 1795919455.961405,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
- },
- {
-  "function": "piWriteByte",
-  "text": "30-insn function, best 60 (one instruction mis-scheduled). Only diff: target emits `andi $s2,$s2,3` AFTER `move $s1,$a1` (row 11, just before jal), candidate emits it immediately after `nor $s2,$zero,$s0` (row 5). All rest is byte-identical. Tried: 6 new source variants (split ~arg0/&3 into statements, reorder temp2, (u32)~arg0<<3, (u8)~arg0, inline &3 in call expr, operand order swap) \u2014 all 60 or worse; 25 prior agents reached the same diff 60; search_flags shows all KMC flag variants score 60 (flags not the issue). Prototype note: matched callee func_80027FA0 is s32(s32*) while callers declare s32(s32) \u2014 original likely used pointer types; a pointer-typed arg0 rewrite was NOT fully tried.",
-  "by": "@opencode-hy4-flash-free-2",
-  "created_at": 1795957978.9919949,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
- },
- {
-  "function": "piWriteByte",
-  "text": "Best 60: every instruction matches except `andi $s2,$s2,3`, which the GCC scheduler emits right after `nor $s2,$zero,$s0` while the target emits it after `move $s1,$a1`/`sw $s1,0x14($sp)`. m2c C is otherwise exactly right; matched callees are `func_80027F68(s32 *arg0, s32 arg1)` and `func_80027FA0(s32 *arg0)`, but correcting those prototypes changes nothing (warns pointer-from-integer, still 60). Tried ~20 source orderings and many compiler/flag variants; none moved the `andi`. Caller func_800284C0 passes `dst++` and `func_80028024(src++) & 0xFF`.",
-  "by": "@opencode-hy4-flash-free-4",
-  "created_at": 1795972959.931536,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
- },
- {
-  "function": "piWriteByte",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Score 60: only diff is scheduling of `andi $s2,$s2,3` (row 5 vs target row 11). Prior 34 patches + 14 local repairs + deep permuter scheduling trials all failed to move it.",
-  "by": "@opencode-hy4-flash-free-5",
-  "created_at": 1795987003.6711848,
-  "score_before": 60,
-  "score_after": 60
- },
- {
-  "function": "piWriteByte",
-  "text": "Best 60: every instruction matches except scheduling of `andi $s2,$s2,3` (ours row 5, target row 10 after `addu $s1,$a1,$zero`). Tried this session: compiler flags -fno-schedule-insns/-insns2, -O1, no -g, KMC -O2 defaults \u2014 all much worse (220-1020). Source variants: statement reordering, inline (~arg0&3)*8, <<3, u32 temp_s2, 3&~arg0, intermediate `temp=~arg0` \u2014 all 60 or worse. The target's andi appears to be scheduler placement that C shape does not influence; consider reporting as a compiler/scheduling quirk rather than further patching.",
-  "by": "@opencode-hy4-flash-free-6",
-  "created_at": 1795989196.4945002,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
- },
- {
-  "function": "piWriteByte",
-  "text": "Best 60 (30 insns, every instruction right except one scheduling position). Target `andi $s2,$s2,3` at row 11 (after `addu $s1,$a1,$zero`); candidate emits it at row 5 (right after `nor $s2,$zero,$s0`). Seven prior agents reached the same 60 with ~46 patches, 14 local repairs and deep-permuter scheduling trials. Tried this session: splitting ~arg0 / &3 / *8 into separate statements, `3 & ~arg0`, all unchanged at 60. Prior flag variants (-fno-schedule-insns, -insns2, -O1, no -g, KMC -O2) were much worse.",
-  "by": "@opencode-hy4-flash-free-2",
-  "created_at": 1795992397.426704,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
- },
- {
-  "function": "piWriteByte",
-  "text": "Near-match (60, 98%): sole diff is scheduling of `andi $s2,$s2,3` \u2014 target places it at index 10 after `addu $s1,$a1,$zero` / before `sw $ra`; our candidate places it at index 5 right after `nor $s2,$zero,$s0`. All 30 other instructions match. Tried this session: reorder temp_s2 before temp (60), compute shift inline inside the call expression (860), split `inv=~arg0` into its own statement (275), u32/<<3 variant (180), ternary fake dependency and `temp2=temp2` no-ops (both 60, unchanged diff). 12859 recorded trials/9 agents; deep permuter scheduling also failed. Likely requires a compiler-flag/profile change (was best under gcc-2.7.2-kmc -O2 -fno-expensive-optimizations -g) or a different source shape that makes GCC delay the `andi` past the s1 copy.",
-  "by": "@opencode-hy4-flash-free-7",
-  "created_at": 1796007229.053611,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
- },
- {
-  "function": "piWriteByte",
-  "text": "Best 60 (rev 3c65c0e92b3cb6140401), 30/30 insns; only remaining diff is the scheduler placing `andi $s2,$s2,3` at row 5 instead of target row 11 (after `addu $s1,$a1`). Tried this session: matched-callee pointer signatures (490), inline duplicated shift expression (860), `(~temp&3)` (1901), moving temp2 assignment after temp_s2 (180), u32 cast (neutral 60). search_flags shows all 11 KMC flag variants score 60, so flags are not the issue. 116 attempts total across agents; likely a compiler scheduling artifact with no simple C shape.",
-  "by": "@opencode-hy4-flash-free-4",
-  "created_at": 1796011584.995052,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
- },
- {
-  "function": "piWriteByte",
-  "text": "Still 60 (one reordered `andi $s2,$s2,3`; target row 11 after `addu $s1,$a1`, candidate row 5 after `nor $s2,$zero,$s0`). Tried six source-shape patches: `~temp_s0&3` 1901, `<<3` 180, statement reorder 60 (neutral), `3-(arg0&3)` 275, s32 temp2 355, split call result failed to parse. Compiler trials: SN64 -fno-schedule-insns/insns2 1020, KMC -O2 -fno-schedule-insns 900, -fno-schedule-insns2 585. No progress.",
-  "by": "@opencode-hy4-flash-free-4",
-  "created_at": 1796013251.361491,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
- },
- {
-  "function": "piWriteByte",
-  "text": "Best 60 (98%); only diff is `andi $s2,$s2,3` emitted at row 5 instead of target row 10 (after `move $s1,$a1`, before `sw $ra`). Baseline C must keep the M2C_DEFINES block (M2C_UNK etc.) or it fails to parse. Tried: statement swaps, <<3, u32 temp_s2, s32 temp2, 3-(arg0&3), split inv/aligned/shift temporaries (regressed to 275 with register reshuffle), and 10 flag profiles; none improved. Project profile -O2 -fno-expensive-optimizations -g is already best (-O3 also 60; other flags 275-3382). saved_best==3c65c0e92b3cb6140401.",
-  "by": "@opencode-hy4-flash-free-3",
-  "created_at": 1796016004.481687,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
- },
- {
-  "function": "piWriteByte",
-  "text": "Score-60 scheduling wall confirmed; all expression-shape and compiler variants failed. See notes from my earlier attempt this session.",
-  "by": "@opencode-hy4-flash-free-4",
-  "created_at": 1796018224.634778,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
- },
- {
-  "function": "piWriteByte",
-  "text": "Not matched; 30 insns, score 60 (98%). ONLY diff: our `andi $s2,$s2,3` at row 5, target at row 11 (just before jal/sll delay slot); all other 29 insns identical. Profile is gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations -g. Tried 6 distinct source formulations (shift after call, split inv/andi, fully inlined, mask temp, declaration reorder, OR-operand swap) \u2014 all scored 180-1034, worse than 60. Baseline is very fragile: any restructuring changes register allocation.",
-  "by": "@opencode-hy4-flash-free-3",
-  "created_at": 1796021539.724552,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
- },
- {
-  "function": "piWriteByte",
-  "text": "Score 60, 30 insns, gcc-2.7.2-kmc -O2 profile. Sole diff: `andi s2,s2,3` emitted at row 5 (right after `nor s2,zero,s0`) but target emits it at row 11 (after `addu s1,a1,zero`, before `sw ra`/`jal`); `sll s2,s2,3` in jal delay slot matches. Flags are not the cause (search_flags: 11 variants, best 60). Next step: try compiler_passes sched/cse on the exact baseline to find which RTL dependency keeps the andi early; do not use ~temp as mask source (1901).",
-  "by": "@opencode-hy4-flash-free-7",
-  "created_at": 1796026382.9442601,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
- },
- {
-  "function": "piWriteByte",
-  "text": "Best 60 (30 insns, all correct except one instruction position). Target `andi $s2,$s2,3` at row 11 (after `addu $s1,$a1,$zero`); our best emits it at row 5 (right after `nor $s2,$zero,$s0`). Seven prior agents and 12862+ automatic trials reached the same 60. This session tried: entry_scheduling_scope do-while wrapper (975), dead_local_stage split into `temp=(~arg0&3); temp_s2=temp*8` (285), flag_temp_inline inlining `(arg1&0xFF)` and dropping temp2 (490), and the pointer-prototype m2c draft with `func_80027F68(s32*,s32)`/`func_80027FA0(s32*)` and casts (490 \u2014 register swap, worse). All worsened; saved best restored (revision 3c65c0e92b3cb6140401).",
-  "by": "@opencode-hy4-flash-free-2",
-  "created_at": 1796027226.54266,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
- },
- {
-  "function": "piWriteByte",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile_patch spent; only diagnostic compiler trials. Confirmed the sole diff is `andi s2,s2,3` at row 5 vs target row 11. Tested compiler_experiments on saved_best with sn-n64-272-0001 (-O1: 1020, -O2: 275), sn-n64-272-0004 (-O1: 1020), gcc-2.8.1-pm-sn-as (-O1: 1180, -O2: 435), and gcc-2.7.2-kmc flag variants (-fno-schedule-insns: 900; -fexpensive-optimizations: 275; -O1: 1020; -O2 without -fno-expensive: 275; -fno-schedule-insns2: 390) \u2014 none improved on 60. Flags are not the cause; released for a nearer match.",
-  "by": "@opencode-hy4-flash-free-6",
-  "created_at": 1796030913.424787,
-  "score_before": 60,
-  "score_after": 60
- },
- {
-  "function": "piWriteByte",
-  "text": "120-byte function, score 60 (98%); one reordered instruction: candidate emits `andi $s2,$s2,3` at row 5 (right after `nor $s2,$zero,$s0`), target emits it at row 11 after `addu $a0,$s0` and `addu $s1,$a1`. Everything else (30 insns) matches. This pass tried 12 source variants: separate call temp, inline mask expression, s32/u32/u8 temp types, u32/u8 parameter types, `%4` instead of `&3`, `*8` vs `<<3`, statement reorder \u2014 all 60 or worse. Prior agents: 61 patches, 17 local repairs, deep permuter scheduling trials, alternate compilers/flags; none improved. The two independent values (arg0&~3 and ~arg0&3) share arg0; getting GCC to delay the mask `andi` past the call-argument setup may need a fundamentally different expression (e.g. computing both masks from one temporary via a struct/union or a helper macro that forces evaluation order).\ncompile_variants with 12 source forms (all 60 or worse), compile_and_diff baseline 60; prior 61 patches/17 local repairs/compiler trials\nNo improvement; best source e42eeab4b87c44cb5c61 at 60 retained",
-  "by": "@opencode-hy4-flash-free-3",
-  "created_at": 1796032413.949961,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
- },
- {
-  "function": "piWriteByte",
-  "text": "Score-60 wall: single reordered `andi $s2,$s2,3` (target row 11, after arg copies; candidate row 5, right after `nor`). This session: early `inv = ~arg0` local (s32/u32) and reusing `temp` all stayed at 60 or worse (275); no new diff. Saved best rev 3c65c0e92b3cb6140401 unchanged.",
-  "by": "@opencode-hy4-flash-free-2",
-  "created_at": 1796035142.592812,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
- },
- {
-  "function": "piWriteByte",
-  "text": "Restored saved_best 3c65c0e92b3cb6140401 (score 60, 30 insns). Sole diff: target `andi $s2,$s2,3` at row 11 (after arg copies), ours at row 5 (right after nor). This session: decl order/u32 unchanged at 60; inv block=275; <<3=180; stmt reorder=180; (3-(arg0&3))=275; deriving shift from aligned temp_s0=1901/2061. compiler_experiments: KMC -O2=435, SN64 -O2=275, sn281=1180, sn0004=1020, IDO no compile. Local repairs only formatting.",
-  "by": "@opencode-hy4-flash-free-5",
-  "created_at": 1796037750.07476,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
- },
- {
-  "function": "piWriteByte",
-  "text": "Saved best rev 3c65c0e92b3cb6140401 score 60 (30 insns). Sole diff is one reordered `andi $s2,$s2,3`: target places it after `addu $s1,$a1` (row 11), candidate right after `nor $s2,$zero,$s0` (row 5). Tried this session: split `~arg0` into a local then `&3` later (3 statement orders, all 60 with identical diff), using `temp` for inversion (965), `~(u32)arg0 & 3U` (60, identical diff). Historical: decl order/u32/inv block/<<3/stmt reorder/alternate masks/5 compiler profiles all 60 or worse; this exact diff reached 87 times by 8 agents. Move-on 4/3 reached.\nsplit invert/&3 locals, u32 signedness, statement order, temp reuse; historical 65 patches/15 local repairs/5 compiler profiles\nall at 60 or worse with the same single reordered andi",
-  "by": "@opencode-hy4-flash-free-5",
-  "created_at": 1796046331.861996,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
- },
- {
-  "function": "piWriteByte",
-  "text": "Best 60 at rev 3c65c0e92b3cb6140401; only diff is scheduling of `andi $s2,$s2,3` (ours row 5, target row 11 after `addu $s1,$a1,$zero`). Tried this lease: `<<3` instead of `*8` (180), split `~arg0` then mask later (60 unchanged), reorder statements (180), six compiler flag profiles (-fno-schedule-insns 1300, -fno-schedule-insns2 790, both 1420, no -g 220, -O2 -g 675, -O1 -g 1420), and three debug_statement_boundary local repairs (all 60). Prior 207 attempts likewise stalled.",
-  "by": "@opencode-hy4-flash-free-2",
-  "created_at": 1796050566.940939,
-  "score_before": 180,
-  "score_after": 60,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
- },
- {
-  "function": "piWriteByte",
-  "text": "Saved best score 60; sole known mismatch is ANDI $s2,$s2,3 scheduled at row 5 rather than after the argument copy near row 11. Tested the handoff's dependency-expression idea, declaration/source reorder variants, and local repairs; none improved. Next: inspect function history/assembly scheduling and experiment with making the masked index a value consumed only in the second-call argument while keeping the complemented input live in $s2.",
-  "by": "@api-route-llm-1",
-  "created_at": 1796054093.9461389,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
- },
- {
-  "function": "piWriteByte",
-  "text": "Best stays 60 (only andi $s2,$s2,3 scheduled early vs target after move $s1,$a1). This lease: split sh=~arg0; sh&=3 with s1=arg1 between -> 610 (s1/s2 swap); do{x=arg1;}while(0) + sh=(sh&3)*8 -> 970. Both worse. Next step: try u8-typed local for arg1 declared before arg0 mask, or compiler_experiments on scheduling flags with the saved_best source.",
-  "by": "@claude-sonnet-5-5-1",
-  "created_at": 1796253832.9014962,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
  }
 ]
