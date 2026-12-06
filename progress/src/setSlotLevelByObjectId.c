@@ -3,29 +3,30 @@ extern void *gObjectSlotPool;
 
 typedef struct {
     char pad_0[0x44];
-    s32 field_44;
+    s32 objectId;
     char pad_48[0x56];
-    u16 field_9E;
+    u16 level;
     char pad_A0[0x90];
-} Rec;
+} ObjectSlot;
 
-s32 setSlotLevelByObjectId(s32 arg0, s32 arg1)
+/* Sets the level of every object slot owned by objectId to level. Returns how many slots were updated; objectId 0 means no owner and returns 0. */
+s32 setSlotLevelByObjectId(s32 objectId, s32 level)
 {
-    Rec *sp0;
-    s32 sp4;
-    s32 sp8;
-    if (arg0 == 0) return 0;
+    ObjectSlot *slot;
+    s32 slotIndex;
+    s32 updated;
+    if (objectId == 0) return 0;
 start:
-    sp4 = 0;
-    sp0 = (Rec *)gObjectSlotPool;
-    sp8 = 0;
-    while (sp4 < gObjectSlotCount) {
-        if (sp0->field_44 == arg0) {
-            sp0->field_9E = (u16)arg1;
-            sp8++;
+    slotIndex = 0;
+    slot = (ObjectSlot *)gObjectSlotPool;
+    updated = 0;
+    while (slotIndex < gObjectSlotCount) {
+        if (slot->objectId == objectId) {
+            slot->level = (u16)level;
+            updated++;
         }
-        sp4++;
-        sp0++;
+        slotIndex++;
+        slot++;
     }
-    return sp8;
+    return updated;
 }
