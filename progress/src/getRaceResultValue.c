@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800E8F80(u8, u8);
+s32 getHudEntryValue(u8, u8);
 extern void *gameState;
 
 /* Returns the race result value for the current racer, picking the stored slot by race mode and lap state. */ s32 getRaceResultValue(void) {
@@ -26,7 +26,7 @@ extern void *gameState;
             }
             return M2C_FIELD((gameState + (M2C_FIELD(gameState, u8 *, 0x72) << 6)), s32 *, 0x2A30);
         case 2:
-            return func_800E8F80(M2C_FIELD(gameState, u8 *, 0x2950), M2C_FIELD(gameState, u8 *, 0x2951));
+            return getHudEntryValue(M2C_FIELD(gameState, u8 *, 0x2950), M2C_FIELD(gameState, u8 *, 0x2951));
         default:
             if (M2C_FIELD(gameState, u8 *, 0x6F) == 1) {
                 return M2C_FIELD((gameState + (M2C_FIELD(gameState, u8 *, 0x72) << 6)), s32 *, 0x2A00);

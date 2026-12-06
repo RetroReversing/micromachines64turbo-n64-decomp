@@ -16,13 +16,13 @@ M2C_UNK releaseSlotFade(s16);                         /* extern */
 M2C_UNK freeObjectNode(void *);                      /* extern */
 void *findActiveObjectByKey(M2C_UNK);                       /* extern */
 
-/* Looks up the active object with key 0x17; if found, releases the fades in its two slots and frees the object node. */ void releaseKey17Object(void) {
-    void *keyedObject;
+void releaseKey17Object(void) {
+    void *temp_v0;
 
-    keyedObject = findActiveObjectByKey(0x17);
-    if (keyedObject != NULL) {
-        releaseSlotFade(M2C_FIELD(keyedObject, s16 *, 0xC));
-        releaseSlotFade(M2C_FIELD(keyedObject, s16 *, 0xE));
-        freeObjectNode(keyedObject);
+    temp_v0 = findActiveObjectByKey(0x17);
+    if (temp_v0 != NULL) {
+        releaseSlotFade(M2C_FIELD(temp_v0, s16 *, 0xC));
+        releaseSlotFade(M2C_FIELD(temp_v0, s16 *, 0xE));
+        freeObjectNode(temp_v0);
     }
 }
