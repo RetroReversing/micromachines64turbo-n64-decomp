@@ -80,7 +80,7 @@ typedef struct {
     }
 
 extern s16 D_8009A8A0[];
-s16 _getRate(f64 vol, f64 tgt, s32 count, u16 *ratel);
+s16 computeStepRate(f64 vol, f64 tgt, s32 count, u16 *ratel);
 u32 osVirtualToPhysical(void *);
 
 /* Queues the audio commands for one envelope-mixer sub-frame: pulls the source filter, routes the output to the main and aux buffers, and on the first sub-frame sets the start volumes and rates. */
@@ -101,9 +101,9 @@ AcmdU *envMixerPullSubFrame(void *filter, s16 *inOffsetPtr, s16 *outOffsetPtr, s
     if (envMixer->first) {
         envMixer->first = 0;
         envMixer->ltgt = (envMixer->volume * D_8009A8A0[envMixer->pan]) >> 15;
-        envMixer->lratm = _getRate((f64)envMixer->cvolL, (f64)envMixer->ltgt, envMixer->segEnd, &(envMixer->lratl));
+        envMixer->lratm = computeStepRate((f64)envMixer->cvolL, (f64)envMixer->ltgt, envMixer->segEnd, &(envMixer->lratl));
         envMixer->rtgt = (envMixer->volume * D_8009A8A0[EQPOWER_LENGTH - envMixer->pan - 1]) >> 15;
-        envMixer->rratm = _getRate((f64)envMixer->cvolR, (f64)envMixer->rtgt, envMixer->segEnd, &(envMixer->rratl));
+        envMixer->rratm = computeStepRate((f64)envMixer->cvolR, (f64)envMixer->rtgt, envMixer->segEnd, &(envMixer->rratl));
 
         aSetVolume(ptr++, A_LEFT | A_VOL, envMixer->cvolL, 0, 0);
         aSetVolume(ptr++, A_RIGHT | A_VOL, envMixer->cvolR, 0, 0);

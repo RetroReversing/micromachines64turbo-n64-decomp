@@ -23,7 +23,7 @@ s32 initializeRaceHudPlayers();
 s32 func_800F2F94();
 s32 func_800F2F9C();
 s32 func_800FEEAC_code_800F784C();
-s32 func_802273C8_code_80222D60();
+s32 resetHudSlots();
 extern s32 D_80093264;
 extern u8 altSoundMode;
 extern s32 D_80093270;
@@ -71,7 +71,7 @@ char *__repair_phase___base_D_80108178;
   u8 temp_v1_3;
   u8 *temp;
   __base_D_80108198 = 0;
-  func_802273C8_code_80222D60(0);
+  resetHudSlots(0);
   if ((*((u8 *) (((char *) gameState) + 0x70))) == 9)
   {
     *((u8 *) (((char *) raceHudBase) + 0x891)) = (u8) (*((u8 *) (((char *) gameState) + 0x6E)));

@@ -24,7 +24,7 @@ extern M2C_UNK D_20CC580;
 extern M2C_UNK D_20CCC40;
 extern u8 *gfxCursor;
 extern void *renderState;
-extern u8 D_801260F8;
+extern u8 hudSlots;
 extern M2C_UNK D_8012BCF8;
 extern f32 D_80222D20;
 extern f64 D_80222D28;
@@ -137,7 +137,7 @@ void func_80227A24_code_80222D60(s16 arg0, s16 arg1, s16 arg2, u32 arg3, u32 arg
     M2C_FIELD(temp_v1_2, s32 *, 4) = 0x80000;
     if (arg6 < 8U) {
         u32 triple = arg6 * 3;
-        temp_a1 = (((triple << 3) - arg6) << 7) + &D_801260F8;
+        temp_a1 = (((triple << 3) - arg6) << 7) + &hudSlots;
         var_v0 = (M2C_UNK *)((triple << 4) + (u8 *)&D_80228734_code_80222D60);
         temp_a2 = (arg6 * 2) + (u8 *)&D_802286A8_code_80222D60;
         if (M2C_FIELD(temp_a1, s32 *, 0x870) == var_v0[M2C_FIELD(temp_a2, s16 *, 0)]) {
@@ -150,7 +150,7 @@ void func_80227A24_code_80222D60(s16 arg0, s16 arg1, s16 arg2, u32 arg3, u32 arg
                 *(&D_802286B8_code_80222D60 + arg6) = 0;
             }
         }
-        updateHudAnimation(&D_801260F8 + (((((arg6 << 1) + arg6) << 3) - arg6) << 7));
+        updateHudAnimation(&hudSlots + (((((arg6 << 1) + arg6) << 3) - arg6) << 7));
     }
     temp_s0 = M2C_FIELD(renderState, s32 *, 0x11308);
     M2C_FIELD(renderState, s32 *, 0x11308) = (s32) (temp_s0 + 0x40);
@@ -395,7 +395,7 @@ block_22:
         M2C_FIELD(temp_v1_26, M2C_UNK **, 4) = &D_2091DD0;
         break;
     default:
-        var_a0_2 = (arg6 * 0xB80) + &D_801260F8;
+        var_a0_2 = (arg6 * 0xB80) + &hudSlots;
         {
         drawObjectPartsWide(var_a0_2);break;}
     }

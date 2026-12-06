@@ -1,6 +1,6 @@
 s32 setPlayerSlotData();
 extern char D_8024C2E8[];
-extern char D_801260F8[];
+extern char hudSlots[];
 extern s32 D_8022874C[];
 extern s32 D_80228734[];
 extern u16 D_802286C0[];
@@ -25,7 +25,7 @@ __repair_arg0_wide = arg0;
             __base_D_80228734 = D_80228734;
             q = (char *) __base_D_80228734 + __repair_arg0_wide * 48;
             a2 = *(s32 *) (q + arg1 * 4);
-            p = D_801260F8 + __repair_arg0_wide * 0xB80;
+            p = hudSlots + __repair_arg0_wide * 0xB80;
         }
         if (*(s32 *) (p + 0x870) != a2 || *(u8 *) (p + 0x87A) != 0) {
             setPlayerSlotData(p, a2, 0);

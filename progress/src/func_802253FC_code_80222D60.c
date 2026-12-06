@@ -3,7 +3,7 @@ s32 func_8022530C_code_80222D60();
 s32 startMenuAnim(void *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 s32 func_80225218_code_80222D60();
 s32 func_80225388_code_80222D60();
-s32 func_802273C8_code_80222D60();
+s32 resetHudSlots();
 s32 func_8023E110();
 extern void *gameState;
 extern s32 D_80096B14;
@@ -59,6 +59,6 @@ void func_802253FC_code_80222D60(void)
     }
     while ((float) (var_s0_2 < 8));
   }
-  func_802273C8_code_80222D60(0);
-  func_802273C8_code_80222D60(1);
+  resetHudSlots(0);
+  resetHudSlots(1);
 }

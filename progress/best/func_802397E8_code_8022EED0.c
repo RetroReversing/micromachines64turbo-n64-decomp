@@ -42,7 +42,7 @@ extern u8 D_800BBF0D;
 extern M2C_UNK D_800BBF0E;
 extern u8 D_80247A90;
 extern s32 D_80247A94;
-extern M2C_UNK D_8025A7B0;
+extern u8 D_8025A7B0[];
 extern s32 D_8025A7B4;
 
 s32 func_802397E8_code_8022EED0(void) {
@@ -358,7 +358,7 @@ block_92:
                 M2C_FIELD(&D_800BBF04, s8 *, 2) = 0xA;
                 goto block_126;
             }
-            M2C_FIELD(&D_800BBF06, s8 *, 0) = 3;
+            M2C_FIELD(&D_800BBF04, s8 *, 2) = 3;
             startMenuAnim(&D_800BBF0C, 3, 0x1E, 0, 0, -0x140, 1);
             goto block_128;
         }

@@ -11,7 +11,7 @@ s32 updateRaceHudStandings();
 s32 func_800F6594_code_800F4F08();
 s32 func_800FE61C_code_800F784C();
 s32 func_800FEED8_code_800F784C();
-s32 func_802273C8_code_80222D60();
+s32 resetHudSlots();
 s32 func_8022B2C4();
 extern s8 raceTransitionPending;
 extern u8 altSoundMode;
@@ -56,7 +56,7 @@ s32 slotIndex;
   cheatHudActive = anyRaceFlagSet;
   raceFlowReady = 1;
   D_801260F1 = 1;
-  func_802273C8_code_80222D60(0);
+  resetHudSlots(0);
   initResourceSlotTable();
   __repair_phase_var_v0 = 0xA;
   if (D_8009328D != 0)
