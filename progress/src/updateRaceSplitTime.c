@@ -1,4 +1,4 @@
-s32 func_80065AD8(void *, s32, s32, u32);
+s32 splitTimeDigits(void *, s32, s32, u32);
 extern s8 raceSplitRecorded;
 extern s32 raceStopwatchHi;
 extern s32 raceSplitTimeHi;
@@ -27,7 +27,7 @@ extern u32 raceSplitStartLo;
     hiWord -= borrow;
     *splitTime = hiWord;
     *splitTimeLo = loWord;
-    func_80065AD8(splitTime - 2, borrow, startHi, startLo);
+    splitTimeDigits(splitTime - 2, borrow, startHi, startLo);
     hiWord = *(s32 *)stopwatch;
     loWord = *(s32 *)stopwatchLo;
     raceSplitStartHi = hiWord;

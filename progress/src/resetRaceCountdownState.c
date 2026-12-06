@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 
 s32 getRaceResultValue();                                /* extern */
 M2C_UNK captureTimerValue(); /* extern */
-M2C_UNK func_80065AD8(M2C_UNK *);                   /* extern */
+M2C_UNK splitTimeDigits(M2C_UNK *);                   /* extern */
 M2C_UNK initRaceStartGrid();                            /* extern */
 M2C_UNK func_80066444();                            /* extern */
 M2C_UNK func_80066518();                            /* extern */
-M2C_UNK func_80066548();                            /* extern */
+M2C_UNK resetRaceStopwatch();                            /* extern */
 M2C_UNK startFadeMessage(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_800D188C();                            /* extern */
 s32 getCupRaceCount(u8);                              /* extern */
@@ -73,13 +73,13 @@ extern s64 D_800BD2F8_S64;
         racerCount = racerSlotCount;
     }
     gRacerCount = racerCount;
-    func_80066548();
+    resetRaceStopwatch();
     startFadeMessage(0, 0);
     if (altSoundMode != 0) {
         sfxArmedFlag = getRaceResultValue();
         *(s64 *)&countdownSfxArmed = (s64)sfxArmedFlag;
         if ((*(s32 *)&countdownSfxArmed != 0) || (countdownTargetTime != 0x7FFFFFFF)) {
-            func_80065AD8(&countdownTimeDigits);
+            splitTimeDigits(&countdownTimeDigits);
         }
     }
     if (raceMode == 1) {

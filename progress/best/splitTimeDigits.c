@@ -7,7 +7,7 @@ typedef struct
 } S;
 s64 func_800753C0(s64, s64);
 void captureTimerValue(S *);
-void func_80065AD8(S *s)
+void splitTimeDigits(S *s)
 {
   volatile s64 n;
   volatile s64 q1;

@@ -2559,30 +2559,12 @@
   "score_after": 205
  },
  {
-  "function": "func_80066548",
-  "text": "Hand-off of func_80066548: best 20 (4 differing rows) in /tmp/dd-mm-h12/cand/b1.c.\n\nRemaining rows (marker | target | candidate):\n  r | move $v0, $zero | move $a2, $zero\n  r | move $v1, $zero | move $a3, $zero\n  r | sw $v0, ($a0) | sw $a2, ($a0)\n  r | sw $v1, 4($a0) | sw $a3, 4($a0)\n\nRegister pairs (explain_regs.py):\n  $a2 where the target has $v0 (2 rows):\n  $a3 where the target has $v1 (2 rows):\n\nTried (approach: score):\n  - saved best, 32-bit zero locals and stores: 210\n  - *(s64 *)D_800BD2B8 = 0 (judge 20, saved): 20\n  - s64 zero local z = 0, stored: 20\n  - s64 store with do-while fence: 20\n  - two s32 zero locals, lo/hi at offsets 0/4 (order swapped): 805\n  - -O2 profile on the 64-bit store: 290\n  - gcc-2.8.1-pm -O2: 510\n  - sn-n64-272-0001 -G8 -mips2 -O2: 290\n\nFindings:\nSaved best now the 64-bit zero store (20): the target's two sw of $v0/$v1 are a DImode store; greg says the DI pseudo is spilled at reload (Spilling reg 6/7), reload takes $a2/$a3, target $v0/$v1. Remaining rows are register rows only.",
-  "by": "manual-9a41b952bbe24484",
-  "created_at": 1795707253.392608,
-  "score_before": 360,
-  "score_after": 20,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:3c35d464c297a3f872475e4da6a6d1d8dbdfa46df6b6f287bd89fb5457365810"
- },
- {
   "function": "dispatchPlayerRacerState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released: outside the 10-60 instruction range of this pass (90 instructions); claimed as the nearest function by mistake.",
   "by": "manual-07ebc2e5fe1a4983",
   "created_at": 1795707263.931767,
   "score_before": 1,
   "score_after": 1
- },
- {
-  "function": "func_80066548",
-  "text": "Best 20 (saved): *(s64 *)D_800BD2B8 = 0 gives the two sw of a DImode zero. The four remaining rows are registers: the DI value is spilled at reload (Spilling reg 6/7) and takes $a2/$a3, the target uses $v0/$v1. Tried: s64 locals, do-while fence, -O2 (290), gcc-2.8.1-pm (510), sn-n64-272-0001 (290), 32-bit zero locals (210/805). Blocker: register choice for a split DImode store; needs a repair that keeps the zero in a register pair.",
-  "by": "manual-9a41b952bbe24484",
-  "created_at": 1795707264.154913,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:3c35d464c297a3f872475e4da6a6d1d8dbdfa46df6b6f287bd89fb5457365810"
  },
  {
   "function": "multiplyRotationZ",
@@ -2701,14 +2683,6 @@
   "score_after": 220
  },
  {
-  "function": "func_80066548",
-  "text": "Small-model attempt at func_80066548: 7 tries.\n  best 20 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 20 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 180 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 290 under sn-n64-272-0001 -G8 -mips2 -O2\n  best 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 450 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nfunc_80066548 stays at 20 (own profile). Target keeps two zero copies (move $v0,$zero / move $v1,$zero, then sw $v0 / sw $v1); the copies are kept only in a s64 zero local (v4, a2/a3 instead of v0/v1) and folded to sw $zero otherwise (s32 locals, lo=hi=0, array view, block-scoped s64, initialised s64, void prototype of func_80065A08: all 20-210). Open: which allocation rule gives v0/v1 instead of a2/a3 for the two zero pseudos.",
-  "by": "manual-0d6a440de7d2414e",
-  "created_at": 1795721993.1784651,
-  "score_before": 20,
-  "score_after": 20
- },
- {
   "function": "minChildField4",
   "text": "mm-h13 (Haiku): twin of func_80049CA0 (field +6 instead of +4, same loop). 210 -> 5 with the same loop-bound local (u16 limit read right after the fence; while (temp_v0 < (s32) limit)). Left: the same addu $a0,$v0,$a0 operand-order row (target index first). Same spellings as the twin did not flip it.",
   "by": "manual-508f5f027cd94548",
@@ -2716,14 +2690,6 @@
   "score_before": 210,
   "score_after": 5,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:b2bf3b18503631eac308f261d80841dafce97153a4c1a82d83a01d4fd41b4a9d"
- },
- {
-  "function": "func_80066548",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80066548: 7 tries.\n  best 20 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 20 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 180 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 290 under sn-n64-272-0001 -G8 -mips2 -O2\n  best 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 450 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nfunc_80066548 stays at 20 (own profile). Target keeps two zero copies (move $v0,$zero / move $v1,$zero, then sw $v0 / sw $v1); the copies are kept only in a s64 zero local (v4, a2/a3 instead of v0/v1) and folded to sw $zero otherwise (s32 locals, lo=hi=0, array view, block-scoped s64, initialised s64, void prototype of func_80065A08: all 20-210). Open: which allocation rule gives v0/v1 instead of a2/a3 for the two zero pseudos.",
-  "by": "manual-0d6a440de7d2414e",
-  "created_at": 1795721995.7113972,
-  "score_before": 20,
-  "score_after": 20
  },
  {
   "function": "minChildField4",
@@ -4158,22 +4124,6 @@
   "created_at": 1795809258.6926908,
   "score_before": 15,
   "score_after": 15
- },
- {
-  "function": "func_80066548",
-  "text": "Small-model attempt at func_80066548: 4 tries.\n  best 20 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 450 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nStuck at 20 (twin-marked profile): the target zeroes the 64-bit global via v0/v1 (addu from $zero, then two sw), ours uses a2/a3 or sw of $zero. Tried u64 store (20), two s32 zero locals (210), s64 zero local (20), s64 extern (1500).",
-  "by": "manual-af99f52c0eb24f99",
-  "created_at": 1795809328.15682,
-  "score_before": 20,
-  "score_after": 20
- },
- {
-  "function": "func_80066548",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80066548: 4 tries.\n  best 20 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 450 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nStuck at 20 (twin-marked profile): the target zeroes the 64-bit global via v0/v1 (addu from $zero, then two sw), ours uses a2/a3 or sw of $zero. Tried u64 store (20), two s32 zero locals (210), s64 zero local (20), s64 extern (1500).",
-  "by": "manual-af99f52c0eb24f99",
-  "created_at": 1795809329.465495,
-  "score_before": 20,
-  "score_after": 20
  },
  {
   "function": "commitWideHudSlotTable",
@@ -7163,7 +7113,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:3f72bd62d885577cb1e26cb0511989560a430280357aa070380610877ec37316"
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "No useful function-specific handoff beyond the inherited best; current claim exhausted its improvement budget. Stored candidate revision 8aece560103cffd58bc3 (verified score 13008, 22.1%); current continuation revision 7bd76717694b6b304cc4 is worse (13588).",
   "by": "opencode-hungerg-free-1",
   "created_at": 1795914573.944152,
@@ -14135,7 +14085,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "Cannot get closer than saved best 13008 at this budget: the cleaned candidate measured 14206 with a 0x38 frame against the target's 0x48, so the arithmetic structure (multiply/divide sequence with repeated func_800753C0 calls) differs beyond register choice. Next step: re-derive the arithmetic from the target's mult/mflo order and the spilled $fp/s7 slots; do not tune registers on the current draft.",
   "by": "claude-haiku-3",
   "created_at": 1795931201.745801,
@@ -14789,7 +14739,7 @@
   "score_after": 685
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "Cannot get closer from here: the candidate's s64 `/` and `%` lower to unresolved __divdi3/__moddi3, while the target calls func_800753C0(hi,lo,hi,lo) for the 64-bit work. Next step: determine what func_800753C0 computes from its call sites, then express the sec/min/hour split through it. Do not tune registers on the current draft.",
   "by": "claude-haiku-6",
   "created_at": 1795932789.0813382,
@@ -15467,7 +15417,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0439d358848ad1e21692a5b0f67627ad3478ffd56603a01c4d31a0883e90066f"
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "Cannot get closer from here at this effort: the linker cannot resolve __divdi3/__moddi3 at this address, so the 64-bit / and % lower to unknown symbols, while the target calls func_800753C0(hi,lo,hi,lo). Nothing tuned on this draft is informative until that call is understood.\nNext step: identify func_800753C0 from its other call sites (its return pair and argument order), then express the sec/min/hour split through it, and re-measure. Do not tune registers on the current draft.",
   "by": "claude-haiku-1",
   "created_at": 1795933719.5087411,
@@ -15627,7 +15577,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6433618c17104769cf6dea9a06c6aef02cf1d1acd6f0e5959b3c181843221fbe"
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. Score 13065 saved; prior handoffs say the 64-bit / and % lower to unresolved __divdi3/__moddi3 while the target calls func_800753C0(hi,lo,hi,lo). Next step per prior agents: determine what func_800753C0 computes from its other call sites, then express the sec/min/hour split through it. Also the `hundreds >= 100` guard in the draft looks spurious; verify against the ROM before keeping it.",
   "by": "claude-haiku-4",
   "created_at": 1795934675.836776,
@@ -20009,7 +19959,7 @@
   "score_after": 8948
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "Decoded the algorithm: func_800753C0(s64 a, s64 b) is an s64 divide helper (wrapper around func_800753E0; v0=hi,v1=lo quotient). Target calls it 4x: q1=n/10 (spilled 0x18/0x1C), n=n-q1*10 (0x10/0x14), q2=q1/10, q1-=q2*10, q3=q2/10, q2-=q3*10, q4=q3/6, q3-=q4*6; then 32-bit magic /10 (CCCCCCCD) and /6 (AAAAAAAB) digit splits. Current C uses explicit s64-signature calls so the linker resolves them. Best 9202; frame -0x50 vs target -0x48, arg0 lands in $s4 instead of $s6, target uses sw/lw at 0x10/0x14 and 0x18/0x1C with t0/t1 while candidate uses different slots. Final two stores read [sp+0x1F] and [sp+0x17] (high bytes of spilled q1/n low words), not plain r1/r0.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795946653.2766469,
@@ -20173,7 +20123,7 @@
   "score_after": 22658
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "Stopping here: this 668-byte function needs a rewrite of the 64-bit divide chain as hi/lo pairs, which I did not get to in this session. Best remains 9202 (rev d6fc899b82528d50f714). Handoff notes are in the previous release.",
   "by": "claude-haiku-7",
   "created_at": 1795946915.726326,
@@ -20650,7 +20600,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "Stopping: the remaining gap needs a full rewrite of the s64 divide-by-10/6 chain as hi/lo shift-and-add pairs, which I did not get to at low effort. Best is 8900 at revision 0717e6b43fa48d8b172d (applied the handoff's volatile-split patch; from 9202). Next step: rewrite the x*10 / x*6 digit splits as explicit s64 shift-and-add so the target's sll/srl/or/sll sequence appears, then re-check whether the sub/sltu borrow chain and arg0 register ($s6 vs $s4) follow.",
   "by": "claude-haiku-5",
   "created_at": 1795947925.343955,
@@ -21641,7 +21591,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9beada3c8584ebbec356d176afd79c2657b84ea6b728471abeaf7b6f9dc57e0"
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "Releasing without the next-step compile: the handoff's next step (rewrite the s64 divide-by-10/6 chain as hi/lo shift-and-add) is a multi-line rewrite I did not write in this session, so there is no compiled result for it. Current best remains 8900 at revision 0717e6b43fa48d8b172d (rechecked: 46.7%, 167 target vs 149 ours). Next step: write the 64-bit divides inline (hi/lo pair, constant multiply-shift for /10 and /6) and compile_and_diff it before touching call args or registers.",
   "by": "claude-haiku-2",
   "created_at": 1795950407.3369222,
@@ -23326,7 +23276,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4b6c33ec014fa993bba699cebdc80c523e86acdb642610b10092953296b92c1e"
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "Best score 1720 (167 insns both, frame 0x48 matches). C is saved at revision d4ec5096f17136ef9435. Verified structure: pointer s has {s64 unk0; s64 unk8; s64 unk10; u8 out[8]} with out at 0x18. Three 64-bit divides by 10 then one divide by 6 truncated to u32; decimal quotients a1/a0/fp are u16 (the andi 0xFFFF after each magic divide). n and q1 must be volatile to spill at 0x10/0x14 and 0x18/0x1C. q3 -= (s64)(q4*6) (multiply in 32 bits first) removed the extra 8-byte spill. func_80065A08 takes one pointer arg. Remaining: register allocation only: target q2=$s4/$s5, q3=$s2/$s3, q4/d4=$s7, fp=$fp, d5=$s1, d6=$s0, and target loads (u8)q1/n with lbu 0x1F/0x17($sp); ours q2=$s2/$s3, q3=$s0/$s1, d4=$fp, d5=$s7, fp=$s5, d6=$s4, and emits lw pairs. Target also has move $s7,$v1 right after the 4th call. Tried and worse/neutral: non-volatile n/q1 (5521), 4-s32 call arity (2788), declaration_order field swap (2010), u64 unk0 (neutral), removing (u8) casts (neutral).",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795967570.872204,
@@ -25951,7 +25901,7 @@
   "score_after": 15
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "Low progress after 25 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 12; 100 differing rows (94 register, 2 reordered, 4 deleted; advisory).\nTarget: lw $t0, 8($s6)\nCandidate: lw $v0, 8($s6)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s0, 0x20($sp)\n  = move $s6, $a0\nr T: lw $t0, 8($s6) | C: lw $v0, 8($s6)\nr T: lw $t1, 0xc($s6) | C: lw $v1, 0xc($s6)\nr T: sw $t0, 0x10($sp) | C: sw $v0, 0x10($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 930 at revision 81763e1346f95dd49dc9 (current compiler gcc-2.8.1-pm-sn-as). Verified improvements from the inherited 1720 baseline: (1) `s->out[6] = ((u8 *)&q1)[7]; s->out[7] = ((u8 *)&n)[7];` emits target's `lbu 0x1F(sp)`/`lbu 0x17(sp)` (1720->1130); (2) replacing the first division with `{ s64 r = func_800753C0(n,10); q1 = r; n -= r*10; }` gives 1130->930 by keeping the callee's v0/v1 live for the multiply shift. Applying the same r-local trick to q2/q3/q4 divisions changed nothing (930). Volatile on n and q1 is required (removing either jumped to 5300+). Compiler-experiments: sn-n64-272-0004 gives 970 on the pre-r-local source, sn-n64-272-0001 980; worth re-testing those profiles on the 930 source. Remaining 100 diff rows are almost all register allocation: target keeps q2 in s4/s5 and q3 in s2/s3, ours uses s2/s3 and s0/s1; target also reloads q1 from sp18/sp1C after the second multiply's shifts, ours reloads before. Next step: find source that allocates two extra saved registers before q2 (e.g. live digit locals initialized earlier) or use a wrapper helper to shift register numbering.\n\nBest 930 at revision 81763e1346f95dd49dc9 (compiler gcc-2.8.1-pm-sn-as). Verified wins from inherited 1720: (1) `s->out[6]=((u8 *)&q1)[7]; s->out[7]=((u8 *)&n)[7];` gives target's `lbu 0x1F/0x17($sp)` (1720->1130); (2) first division as `{ s64 r = func_800753C0(n,10); q1 = r; n -= r*10; }` keeps return regs live for the multiply shift (1130->930). Removing volatile from n or q1 jumps to 5300+. Same r-local trick on q2/q3/q4 changes nothing. Declaration order, u64 types, volatile q2/q3, dummy live locals, digit type u32 all unchanged or worse. Compiler profiles: sn-n64-272-0004 = 770, sn-n64-272-0001 = 780, sn-n64-272-0006 = 770 on identical C (current profile 930); the function's profile is probably wrong, but suggest() requires an exact C first. Remaining 100 diff rows are nearly all register allocation: target q2 in s4/s5, q3 in s2/s3; ours q2 in s2/s3, q3 in s0/s1; target reloads q1 from sp18/sp1C after the second multiply's shifts, ours before.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795981183.5606568,
@@ -27102,7 +27052,7 @@
   "score_after": 15
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "Best 610 at rev 656ce67198c798406572 (was 840). Key fix: `n -= (r*4+q1)*2` with q1 volatile makes GCC reload q1 AFTER the shift, matching the target. Remaining: 70 register-allocation diffs, one missing `move $s7,$v1` (q4 kept in s7 but candidate leaves it in v1), and a delay-slot/nop ordering at the end. Flags are not the issue (search_flags all 610). Alternate compilers are closer: sn-n64-272-0004 and sn-n64-272-0006 both 450, sn-n64-272-0001 475; if an exact result is found under one of those, use suggest(). Tried and rejected: `n -= q1*10` (1040, reload too early), all locals non-volatile (1104, stack slots swapped 0x10/0x18), three try_local_repairs variants (1690/1708/1082, all worse).",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1795989004.77838,
@@ -30630,7 +30580,7 @@
   "score_after": 5764
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "Best 610 (score rechecked). Source is semantically correct; all 74 rows are register allocation (70 reg, 2 reordered, 2 deleted) plus one missing `move $s7,$v1` after the last jal. Kept baseline revision 656ce67198c798406572. This session: try_local_repairs (statement_group_order/local_weight_ladder/target_call_arity) all worse (915-1708); six declaration-order swaps via compile_variants were completely inert (610, 0 rows changed); try_compiler sn-n64-272-0004 scores 450 and removes the tail `jr $ra; addiu sp` vs `addiu sp; jr $ra; nop` rows but keeps all 70 register diffs \u2014 this target's tail suggests the 0004 assembler profile. Prior agent: 4960 local_weight_ladder trials, 3 tiny improvements, no exact.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1796010846.1422741,
@@ -31637,7 +31587,7 @@
   "score_after": 2485
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "Profile probe: this saved C scores 475 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (299 functions of this project were built with it), 610 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1796015558.120714,
@@ -32083,7 +32033,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "Saved best (rev d44c9f421dcd76978265, score 460 under project gcc-2.8.1-pm-sn-as) is semantically exact: 167 target vs 166 candidate insns, remaining diffs are almost entirely register allocation. Best alternative compilers: sn-n64-272-0004/0006 score 300 (60 regalloc diffs only), sn-n64-272-0001 and -as0004 score 325. Do not switch func_800753C0 to four s32 args (score 4842) \u2014 high word goes in a0, low in a1.\n\nBest C (rev d44c9f421dcd76978265) is semantically exact: target 167 insns, ours 166, 460 under project gcc-2.8.1-pm-sn-as; all remaining diffs are register allocation (target uses t0/t1 for stack reloads, v0/v1 for 64-bit multiply products, a0 for carry scratch; ours uses a0/a1 and v0/v1 differently). Compiler trials on the exact C: sn-n64-272-0004 and 0006 score 300 (60 regalloc diffs only; pointer s6 correct), sn-n64-272-0001 and -as0004 score 325 (pointer lands in s1), gcc-2.8.1-pm 780, gcc-2.7.2-kmc 1025. Flags -O2, -g, -fno-peephole, -fno-inline, -mips2, -fno-gcse did not help. Tried without gain: declaration permutations (only full reversal changed score, but it swapped n/q1 stack slots), u64 vs s64 types, u16 vs s16 digits, struct field types, initial-load rewrites (s32 halves, pointer casts, temporaries), first-call expression variants (q1*10, (q1*4+q1)*2, r/q1 operand swap), try_local_repairs families. Crucial ABI: keep `s64 func_800753C0(s64, s64)`; four s32 halves score 4842.",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1796017954.857218,
@@ -36442,7 +36392,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:cea873a2452e212b349d989ffd8bfbf6b632ffee9d62a1075381e317f7939f78"
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best source d44c9f421dcd76978265 scores 460 under the function profile (gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1) and 300 under sn-n64-272-0004 / 0006 (-G0 -mips3 -O1 -mgas -meb -mhard-float); under 0004 the diff is 60/60 pure regalloc (stack slots, instruction order and operations all match). Verified this session with compiler_experiments: baseline 460/300; removing volatile from n/q1 \u2192 1282 under 0004; replacing final byte extraction with `(u8)(q1 >> 56)` \u2192 1290; `s32 q4` \u2192 1590; simplifying first block to `q1 = func(n,10); n -= q1*10` \u2192 730; swapping declaration order of q2/q3 with volatile n/q1 \u2192 unchanged 300. The callee is really `s64 func_800753C0(s32,s32,s32,s32)` (exact-match source evidence); changing the prototype alone does not compile with the 2-arg calls. Target's early struct loads use t0/t1 while candidate uses v0/v1; target keeps q2/q3 in s4/s5, s2/s3 and q4 high word in s7.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1796043346.515063,
@@ -36964,7 +36914,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:8090a2b52640706ccba758627707b5abf808fb6581ff6fc9626e48cd56b9cd09"
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best C is byte-identical in operations and stack layout; 60 rows differ only in register choice. Target reloads volatile s64 n/q1 halves into $t0/$t1 and uses $a0/$a1/$a2 as multiply temporaries; ours uses $a0/$a1 for reloads and $s-regs elsewhere. Likely a global.c priority difference in the 0004/0006 profile; no compiler/flag/scope/type experiment lowered the score. This function may need an explicit source form that makes the reload pseudos outrank the call-argument pseudos; test only under sn-n64-272-0004/0006 (300) with try_compiler/compiler_experiments, since compile_and_diff uses the wrong assigned profile (460).",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1796047081.454825,
@@ -37156,7 +37106,7 @@
   "score_after": 795
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "[Released without compiling it once; notes not checked by a compile.] All measured source and compiler variants remain at score 300 (sn-n64-272-0004/0006) with 60/60 pure regalloc diffs; stack slots, order and operations already match. Nothing new learned this session; previous handoff is current.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1796048270.2362099,
@@ -39552,7 +39502,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:af66ca2e68268227a20074157f85075e77488d65dcef7d23d748a98d83bc97df"
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "Reverified 460 under applied profile (60 register mismatches, 2 order, 1 deleted). Widening the late arithmetic locals without casts lost the three masks (1290); explicit casts at each narrowing and wide remainder operands scored 615 on SN 0004 vs its earlier 300. Six local repairs did not improve baseline.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796412423.372788,
@@ -40854,7 +40804,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:05d0497e1914e77af82a6c1c05e0488f509f7e3748cfa519ab87be57310b5b5a"
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "Best stayed 460. In-place late remainder mutations either coalesce identically or introduce wrong masks. Early 64-bit reloads still use different scratch pairs; no evidence for changing the arithmetic.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796426266.332454,
@@ -41664,7 +41614,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e5f6e168723697058abaa394b902d9f3f87c86ed13f2ea38c99d096c6cfcda9c"
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "Input-copy hypothesis tested: passing unspilled input gives 660, explicit split 655/1260, and volatile source, unsigned stack objects or pointer alias tie 460. Fixed return-register diagnostic scores 710; frame pointer 912. First lw pair still differs, as do later scratch and saved registers.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796431492.0324101,
@@ -42885,7 +42835,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b5bf2ccf4e406c000dc882fc54a71c5ca9af4a1ea8a8ba18d1c13b90e780a71b"
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "Current 460 is mainly register differences (first 64-bit load pair v0/v1 vs t0/t1). Shift spelling ties; local carrier probes declined volatile objects. SN 272-0004 and 0006 at -O1 both scored 300 diagnostically, not exact.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796475772.6782851,
@@ -44267,7 +44217,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:4d47f4d06f0d1a9673fd31b7adfcd7af9fe0737fbf57cf6e5b7bd5bce5be3ee8"
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "Verified 460 baseline. Volatile output reads, compound q4 overwrite and reversed scalar declarations tie; split initial copy 655, widened /6 carrier 545 (385 under SN 0004 -O1). Explicit SN 0001 and 0001-as0004 -O1 both 325; dated 970404 -O1 1500. Historical 0004/0006 at 300 remain closest. Core computation is aligned, with scratch-pair differences and a missing epilogue nop under current profile.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796485446.733428,
@@ -45096,7 +45046,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "Reverified SN 0004/0006 -G0 -mips3 -O1 -mgas -meb -mhard-float at 300, only 60 register rows. Durable diagnostic c63c7ea1563f6fa9af58 uses volatile-qualified character lvalues for final two local stack accesses, tying 300. Volatile unions/array/struct of both stack slots tie 300 if order preserved, swapped slots 376. Direct pinned 0004 -da output unchanged; 64-bit scratch choices are local register allocation, with global allocation only persistent saved-register webs/HI. Callee verified actual 4 s32 formals; lifetimes splitting values into those four ABI words with alias-safe snapshots instead of two DImode arguments made the best 2680, no use. Destructive decimal remainder staging and named 64-bit load/scale stages tied or regressed. Live candidate and profile untouched.",
   "by": "manual-7bacede7948f4377",
   "created_at": 1796488598.798319,
@@ -46263,7 +46213,7 @@
   "score_after": 5157
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "Current profile reverified 460; explicit SN 0004 -O1 still 300. Local unary type/temp/lifetime trials did not improve. Reusing q4 for d4 with a temporary for the last remainder also ties 300 under SN 0004, byte d4/d5 320. Disabling caller saves or defer-pop ties 300; reserving v0/v1 worsens to 550. Early differences remain paired scratch selection on spilled 64-bit moves and arithmetic. Next step: inspect 0004 reload constraints around the first DImode copy and test a two-word C representation for the input load only.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796493589.944016,
@@ -46505,7 +46455,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "Active profile reverified 460 (60 register, 2 reordered, 1 deleted). SN 0004 remains 300 with shifted multiply or reversed addition; AS0004 is 325; 970404 is 1500; forcing frame pointer on 0004 is 752. Unsigned stack pairs and volatile source load are byte-neutral in the active profile.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796494702.7446349,
@@ -47586,7 +47536,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b58178acd9c13141eacca26a145388e925e31e128b638bb289bb27694e041c76"
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "Reverified 460. Independent shift/add expansions for factors 10 and 6, a named initial-load temp, and grouping the volatile slots are byte-neutral. Removing q1 volatile scores 690; widening the three divide quotient locals scores 1290 but improves a region. Still a systematic t0/t1 versus v0/v1 or a0/a1 choice on nearly all volatile paired accesses.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796504453.178622,
@@ -47658,7 +47608,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "The target's tail differs predominantly in quotient/remainder carriers, with fixed scratch pairs also differing in the early volatile copies. Individual width changes on SN0004/O1 show no improvement; explicit volatile byte reads are neutral and removing both volatile qualifiers worsens to 954 in the active profile.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796505082.2398689,
@@ -48171,7 +48121,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "Active 460 retained; SN0004/O1 300 reverified and unaffected by either schedule toggle. Isolating q1 update and changing d4 to an in-place subtraction were byte-neutral. Remaining allocation is systematic; next test the initial copy with a two-word volatile aggregate rather than scalar DI.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796508201.680135,
@@ -49367,7 +49317,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b58178acd9c13141eacca26a145388e925e31e128b638bb289bb27694e041c76"
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "460 active; two-word volatile aggregate made the initial copy worse (1240 active, 1080 SN0004), explicit word stores and volatile scalar source were neutral. SN0006 also reaches 300; 970404 is 1500. Main residual is allocation across DI arithmetic and tail quotient/remainder.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796514808.392479,
@@ -49536,7 +49486,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "Active score 460 reverified. SN0004/O1 full-width remainder scratch in divide-by-six scored 315 vs 300 baseline; final divide scratch was neutral. Active widening of both digit remainders was worse (500), early q2 narrowing worse (895), in-place q4 remainder neutral.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796515606.5438569,
@@ -51793,7 +51743,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:59f4cafd787ee9912288828d3909321725697900d1aff225555a57f3b0064fba"
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "[Released without compiling it once; notes not checked by a compile.] SN0004 remains 300 pure register rows after q2/q3 declaration reversal, unsigned q2/q3, or q4 destructive remainder assignment. Narrowing d4/d5 to u8 worsens to 320; full-width all digit temporaries loses target masks (1130). Frame pointer flag worsens to 752. No profile applied.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796526916.293628,
@@ -52493,7 +52443,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:064eccadf4c503b56b04e037db6c23d03d7bebb1ab373c04da5c5556e303c537"
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "SN0004 -O1 remains register-only at 300. Staged u32 quotients cast at the next use worsen to 485 even with a destructive q4 remainder; widening d4 alone ties 300, d5 worsens to 340, volatile source load and reversing the first mixed-width sum tie 300.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796529412.723249,
@@ -53707,7 +53657,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "Default reverified 460; SN0004 300 register-only. Explicit shifts, signed q4 product and operand flip gave 660/1730, 660 and 460. SN0004 fixing v0/v1 scored 550, marking t0/t1 call-used tied 300. Next step: test forcing non-overlap of the two volatile s64 lifetimes with sequential blocks in the 0004 diagnostic profile.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796533221.8586938,
@@ -54720,7 +54670,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ff044f8b73e609d2f365885b767dec963d46bea9699d9f8b8ab68a7646d49c05"
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "Normal 2.8.1 PM SN assembler baseline rechecked at 460; naming 64-bit intermediate results and marking q2/q3 register tied with zero row changes. SN0004 remains at 300 with reversed add operands or -fno-expensive-optimizations. SN970404 at 1500. Earliest mismatch is initial pair of word loads to v0/v1 instead of t0/t1.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796537569.599551,
@@ -55092,7 +55042,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:9bb924261f557d7f5fe24c93bdc38df6762f7da0353086d0a15a063c57bb70d8"
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "Current score 460. Initial aggregate assignment emits memcpy (1240); union packing, explicit word stores, and named DI temporary all regenerate the same 460. Destructively reusing q4 for its remainder changes the later allocator but worsens overall to 580.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796538624.737365,
@@ -55543,7 +55493,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "Best rechecked 460; overwhelmingly allocator changes plus epilogue. Six local repairs failed to improve. SN0004 O1 destructive first u32 remainder ties 300; hoisting volatile terminal byte loads worsens to 495. SN0006 O1 also scores 300 on baseline C. Next step: inspect allocation priorities for DI pair before the first call and compare whether SN0004/0006 fix only epilogue or also register mapping.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796540565.729069,
@@ -55745,7 +55695,7 @@
   "score_after": 10114
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "Rechecked 460: 60 register rows and epilogue. Aggregate union slot, volatile source load, destructive q4+copy, and register-qualified d4 tie. SN0004 with caller-saves or no-expensive-optimizations ties its 300; 970404 1500, SN281 460.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796541578.052948,
@@ -56124,7 +56074,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:6dc2018191b2fe7b26ec9a45162dcd47de7ffd716ff0f8bda8658826a6e3eca5"
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "Baseline reverified 460 (60 registers and epilogue); explicit low/high carry expression scored 2050, shift spelling tied; SN0004 O1 reverified 300, frame-pointer 752, O2 3830.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796543399.6090171,
@@ -56446,7 +56396,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:7de8025052636278e5cd70c020cd2b3f21b9c8dacc29f4ae44f60d2659216eba"
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "Current profile rechecked 460: 60 register rows and epilogue. Splitting q4's final remainder lifetime scored 610; merging fp into a1 tied. Prior SN0004 score 300 remains diagnostic. Next step: examine local/global allocation of the initial 64-bit load as a distinct temporary.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796544667.753914,
@@ -56852,7 +56802,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:80c9c7f2105de6a849f6b432692058621b13e4edabee8b77ff7f85b2661e9732"
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "Initial s64 temporary and volatile input alias tie at 460; forcing the temporary live across the call scored 1570. PM compiler driver does not support pass capture; the three suggested repair families generated no children. Target allocates t0/t1 for the first load pair versus v0/v1.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796546159.018105,
@@ -57130,7 +57080,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  },
  {
-  "function": "func_80065AD8",
+  "function": "splitTimeDigits",
   "text": "Baseline 460; direct volatile two-word aggregate copies score 1240, separate stores 868 (727 on SN0004 -O1); no permutation improvement. SN0006 -O1 reproduces diagnostic score 300; 970404 worsens to 1500.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796547421.115424,
@@ -57155,5 +57105,55 @@
   "score_before": 130,
   "score_after": 130,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
+ },
+ {
+  "function": "resetRaceStopwatch",
+  "text": "Hand-off of func_80066548: best 20 (4 differing rows) in /tmp/dd-mm-h12/cand/b1.c.\n\nRemaining rows (marker | target | candidate):\n  r | move $v0, $zero | move $a2, $zero\n  r | move $v1, $zero | move $a3, $zero\n  r | sw $v0, ($a0) | sw $a2, ($a0)\n  r | sw $v1, 4($a0) | sw $a3, 4($a0)\n\nRegister pairs (explain_regs.py):\n  $a2 where the target has $v0 (2 rows):\n  $a3 where the target has $v1 (2 rows):\n\nTried (approach: score):\n  - saved best, 32-bit zero locals and stores: 210\n  - *(s64 *)D_800BD2B8 = 0 (judge 20, saved): 20\n  - s64 zero local z = 0, stored: 20\n  - s64 store with do-while fence: 20\n  - two s32 zero locals, lo/hi at offsets 0/4 (order swapped): 805\n  - -O2 profile on the 64-bit store: 290\n  - gcc-2.8.1-pm -O2: 510\n  - sn-n64-272-0001 -G8 -mips2 -O2: 290\n\nFindings:\nSaved best now the 64-bit zero store (20): the target's two sw of $v0/$v1 are a DImode store; greg says the DI pseudo is spilled at reload (Spilling reg 6/7), reload takes $a2/$a3, target $v0/$v1. Remaining rows are register rows only.",
+  "by": "manual-9a41b952bbe24484",
+  "created_at": 1795707253.392608,
+  "score_before": 360,
+  "score_after": 20,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:3c35d464c297a3f872475e4da6a6d1d8dbdfa46df6b6f287bd89fb5457365810"
+ },
+ {
+  "function": "resetRaceStopwatch",
+  "text": "Best 20 (saved): *(s64 *)D_800BD2B8 = 0 gives the two sw of a DImode zero. The four remaining rows are registers: the DI value is spilled at reload (Spilling reg 6/7) and takes $a2/$a3, the target uses $v0/$v1. Tried: s64 locals, do-while fence, -O2 (290), gcc-2.8.1-pm (510), sn-n64-272-0001 (290), 32-bit zero locals (210/805). Blocker: register choice for a split DImode store; needs a repair that keeps the zero in a register pair.",
+  "by": "manual-9a41b952bbe24484",
+  "created_at": 1795707264.154913,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:3c35d464c297a3f872475e4da6a6d1d8dbdfa46df6b6f287bd89fb5457365810"
+ },
+ {
+  "function": "resetRaceStopwatch",
+  "text": "Small-model attempt at func_80066548: 7 tries.\n  best 20 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 20 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 180 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 290 under sn-n64-272-0001 -G8 -mips2 -O2\n  best 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 450 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nfunc_80066548 stays at 20 (own profile). Target keeps two zero copies (move $v0,$zero / move $v1,$zero, then sw $v0 / sw $v1); the copies are kept only in a s64 zero local (v4, a2/a3 instead of v0/v1) and folded to sw $zero otherwise (s32 locals, lo=hi=0, array view, block-scoped s64, initialised s64, void prototype of func_80065A08: all 20-210). Open: which allocation rule gives v0/v1 instead of a2/a3 for the two zero pseudos.",
+  "by": "manual-0d6a440de7d2414e",
+  "created_at": 1795721993.1784651,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "resetRaceStopwatch",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80066548: 7 tries.\n  best 20 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 20 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 180 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 290 under sn-n64-272-0001 -G8 -mips2 -O2\n  best 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 450 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nfunc_80066548 stays at 20 (own profile). Target keeps two zero copies (move $v0,$zero / move $v1,$zero, then sw $v0 / sw $v1); the copies are kept only in a s64 zero local (v4, a2/a3 instead of v0/v1) and folded to sw $zero otherwise (s32 locals, lo=hi=0, array view, block-scoped s64, initialised s64, void prototype of func_80065A08: all 20-210). Open: which allocation rule gives v0/v1 instead of a2/a3 for the two zero pseudos.",
+  "by": "manual-0d6a440de7d2414e",
+  "created_at": 1795721995.7113972,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "resetRaceStopwatch",
+  "text": "Small-model attempt at func_80066548: 4 tries.\n  best 20 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 450 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nStuck at 20 (twin-marked profile): the target zeroes the 64-bit global via v0/v1 (addu from $zero, then two sw), ours uses a2/a3 or sw of $zero. Tried u64 store (20), two s32 zero locals (210), s64 zero local (20), s64 extern (1500).",
+  "by": "manual-af99f52c0eb24f99",
+  "created_at": 1795809328.15682,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "resetRaceStopwatch",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80066548: 4 tries.\n  best 20 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 450 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nStuck at 20 (twin-marked profile): the target zeroes the 64-bit global via v0/v1 (addu from $zero, then two sw), ours uses a2/a3 or sw of $zero. Tried u64 store (20), two s32 zero locals (210), s64 zero local (20), s64 extern (1500).",
+  "by": "manual-af99f52c0eb24f99",
+  "created_at": 1795809329.465495,
+  "score_before": 20,
+  "score_after": 20
  }
 ]

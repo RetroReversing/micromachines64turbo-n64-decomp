@@ -94,7 +94,8 @@ void func_802321FC_code_8022EED0(void) {
         switch (SLOT(D_802468BD, u8, (u16)i * 20)) {
         case 1: {
             s32 off;
-            m = D_8024C2E0 + MODEL((u16)i * 20);
+            SceneryModel *m;
+            m = D_8024C2E0 + SLOT(D_802468BC, u8, (u16)i * 20 + 2);
             if (SPECIAL(m)) {
                 emitTextureLoadDl(0);
             }

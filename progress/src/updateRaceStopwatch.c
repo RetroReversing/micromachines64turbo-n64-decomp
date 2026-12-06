@@ -1,4 +1,4 @@
-void func_80065AD8(void *);
+void splitTimeDigits(void *);
 s32 func_800750F0(u64, u64);
 s64 doubleToFixed64(f64);
 f64 int64ToDouble(u64);
@@ -22,6 +22,6 @@ void updateRaceStopwatch(void *stopwatch) {
   elapsedFixed = doubleToFixed64(elapsed);
   *(s64 *)((char *)stopwatch + 8) = elapsedFixed;
   if (D_800BD389 == 0) {
-    func_80065AD8(stopwatch);
+    splitTimeDigits(stopwatch);
   }
 }
