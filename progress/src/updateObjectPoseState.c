@@ -19,25 +19,25 @@ M2C_UNK func_80069B4C(void *);              /* extern */
 M2C_UNK func_80069BF4(void *);              /* extern */
 M2C_UNK func_8006E9E4(void *, void *, void *);      /* extern */
 
-void func_800D4BE4(void *arg0) {
-    u16 sp10[3];
-    u16 temp_v0;
-    void *temp_a2;
+/* Dispatches on the object's state at 0x46: pushes the position into the pose slot for the states that use one, and forwards the other states to their handlers. */ void updateObjectPoseState(void *arg0) {
+    u16 pos[3];
+    u16 state;
+    void *poseSlot;
 
-    temp_v0 = M2C_FIELD(arg0, u16 *, 0x46);
-    switch (temp_v0) {
+    state = M2C_FIELD(arg0, u16 *, 0x46);
+    switch (state) {
     case 9:
-        sp10[0] = M2C_FIELD(arg0, u16 *, 0x12);
-        sp10[1] = M2C_FIELD(arg0, u16 *, 0x16);
-        sp10[2] = M2C_FIELD(arg0, u16 *, 0x1A) + ((s32) M2C_FIELD(arg0, s32 *, 0x64) >> 8);
-        func_800464BC(M2C_FIELD(arg0, s32 *, 0x58), sp10, arg0 + 0x4C);
+        pos[0] = M2C_FIELD(arg0, u16 *, 0x12);
+        pos[1] = M2C_FIELD(arg0, u16 *, 0x16);
+        pos[2] = M2C_FIELD(arg0, u16 *, 0x1A) + ((s32) M2C_FIELD(arg0, s32 *, 0x64) >> 8);
+        func_800464BC(M2C_FIELD(arg0, s32 *, 0x58), pos, arg0 + 0x4C);
         return;
     case 13:
-        sp10[0] = M2C_FIELD(arg0, u16 *, 0x12);
-        sp10[1] = M2C_FIELD(arg0, u16 *, 0x16);
-        sp10[2] = M2C_FIELD(arg0, u16 *, 0x1A);
-        temp_a2 = M2C_FIELD(arg0, M2C_UNK **, 0x4C);
-        setTransformSlotPose(M2C_FIELD(temp_a2, s32 *, 0x14), sp10, temp_a2);
+        pos[0] = M2C_FIELD(arg0, u16 *, 0x12);
+        pos[1] = M2C_FIELD(arg0, u16 *, 0x16);
+        pos[2] = M2C_FIELD(arg0, u16 *, 0x1A);
+        poseSlot = M2C_FIELD(arg0, M2C_UNK **, 0x4C);
+        setTransformSlotPose(M2C_FIELD(poseSlot, s32 *, 0x14), pos, poseSlot);
         return;
     case 15:
         func_80069AA4(arg0);

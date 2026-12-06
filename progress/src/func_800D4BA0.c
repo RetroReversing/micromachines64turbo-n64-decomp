@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800D4BE4(void *);                      /* extern */
+M2C_UNK updateObjectPoseState(void *);                      /* extern */
 extern void *gObjectListHead;
 
 void func_800D4BA0(void) {
@@ -21,7 +21,7 @@ void func_800D4BA0(void) {
     var_s0 = gObjectListHead;
     if (var_s0 != NULL) {
         do {
-            func_800D4BE4(var_s0);
+            updateObjectPoseState(var_s0);
             var_s0 = M2C_FIELD(var_s0, M2C_UNK **, 0x48);
         } while (var_s0 != NULL);
     }
