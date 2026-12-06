@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800FD000_code_800F784C(s32, s32, M2C_UNK, s16); /* extern */
+M2C_UNK drawRacerHudRow(s32, s32, M2C_UNK, s16); /* extern */
 extern s32 raceObjectCount;
 extern u8 D_8009328E;
 extern void *gameState;
@@ -35,7 +35,7 @@ extern void *gameState;
     racerIndex = 0;
     if (racerIndex < (s32) racerCount) {
         do {
-            func_800FD000_code_800F784C(panelBase, racerIndex, rowMode, rowValue);
+            drawRacerHudRow(panelBase, racerIndex, rowMode, rowValue);
             racerIndex += 1;
         } while (racerIndex < (s32) racerCount);
     }

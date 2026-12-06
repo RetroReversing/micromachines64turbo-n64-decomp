@@ -26,7 +26,7 @@ inline static void *inline_fn(s32 arg0, void *arg1)
   return (arg0 * 0x10) + arg1;
 }
 
-void func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
+void drawRacerHudRow(s32 arg0, s32 arg1, s32 arg2)
 {
   int named_sum;
   int truth;

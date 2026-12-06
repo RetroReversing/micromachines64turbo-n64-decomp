@@ -14,8 +14,8 @@ Want to start your own decompilation? Follow [RetroReversing's AI-assisted N64 d
 - **Compiler:** sn-n64-272-0001
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 1768 matching function(s), 86 best attempt(s)
-- **Completion:** 1,768 / 1,812 functions (97.6%). 121 set aside, excluded from completion.
+- **Progress:** 1771 matching function(s), 83 best attempt(s)
+- **Completion:** 1,771 / 1,812 functions (97.7%). 121 set aside, excluded from completion.
 <!-- decompdecomp:progress:end -->
 
 ## What's in this folder

@@ -52,39 +52,25 @@ void func_802341DC_code_8022EED0(s32 arg0)
   s32 var_v1;
   s32 idx_copy;
   void *temp_s0_2;
-  __base_D_802468BF = 0;
-  __base_D_802468BD = 0;
+  u8 i;
+  s32 cur;
   cameraOffsetIndex = arg0;
-  var_s1 = 0;
-  temp_s3 = arg0 & 0xFF;
+  i = 0;
   do
   {
-    var_v0 = var_s1 & 0xFF;
-    if (var_v0 != temp_s3)
+    if (i != (u8) arg0)
     {
-      var_v1 = (u8) var_s1;
-      if ((((u32) ((unsigned char) (arg0 - 2))) >= 2U) & (temp_s3 != 4))
+      if (((((u8) arg0 != 2) && ((u8) arg0 != 3)) & ((u8) arg0 != 4)) && !(((u8) arg0 == 5) || ((u8) arg0 == 6))
+          && ((((i == 2) || (i == 3)) | (i == 4)) || ((i == 5) || (i == 6))))
       {
-        var_a0 = var_v1 * 4;
-        if ((((u32) ((unsigned char) (arg0 - 5))) >= 2U) && ((((((u32) ((var_s1 - 2) & 0xFF)) < 2U) | (var_v0 == 4)) && ((var_v1 = var_s1, 1))) || ((var_v1 = var_s1 & 0xFF, var_a0 = var_v1 * 4, idx_copy = var_v1, ((u32) ((var_s1 - 5) & 0xFF)) < 2U))))
-        {
-          __base_D_802468BF = D_802468BF;
-          *(__base_D_802468BF + (var_v1 * 0x14)) = 0;
-          var_s1 += 1;
-        }
-        else
-        {
-          goto block_8;
-        }
+        temp_a0_2 = i * 0x14;
+        *(D_802468BF + temp_a0_2) = 0;
       }
       else
       {
-        var_a0 = var_v1 * 4;
-        block_8:
-        temp_a0 = (var_a0 + var_v1) * 4;
-
+        temp_a0 = i * 0x14;
         *(D_802468BF + temp_a0) = 0;
-        temp_s0_2 = ((((temp_a0 - var_v1) * 4) + var_v1) * 0x10) + D_8024C2E0;
+        temp_s0_2 = (i * 0x4D0) + D_8024C2E0;
         if ((*((s32 *) (D_802468C8 + temp_a0))) == D_3028070)
         {
           if ((*((s32 *) (((s8 *) temp_s0_2) + 0x3B0))) == D_E09E028)
@@ -93,32 +79,18 @@ void func_802341DC_code_8022EED0(s32 arg0)
           }
           if ((*((s32 *) (((s8 *) temp_s0_2) + 0x3B0))) == D_E09FA80)
           {
-            var_a1 = D_E09FB30;
-            {
-              setRacerSlotData(temp_s0_2, var_a1, 0);
-              goto block_16;
-            }
+            setRacerSlotData(temp_s0_2, D_E09FB30, 0);
           }
         }
-        else
-          if ((*((s32 *) (((s8 *) temp_s0_2) + 0x3B0))) == D_E09E230)
+        else if ((cur = (*((s32 *) (((s8 *) temp_s0_2) + 0x3B0)))) == D_E09E230)
         {
-          var_a1 = D_E09E2E0;
-          block_15:
-          setRacerSlotData(temp_s0_2, var_a1, 0);
-
+          setRacerSlotData(temp_s0_2, D_E09E2E0, 0);
         }
-        goto block_16;
       }
     }
-    else
-    {
-      block_16:
-      var_s1 += 1;
-
-    }
+    i++;
   }
-  while ((var_s1 & 0xFF) != 0x16);
+  while (i != 0x16);
   __repair_phase_temp_a0_3 = arg0 & 0xFF;
   temp_v1 = __repair_phase_temp_a0_3 * 0x14;
   *(D_802468BF + temp_v1) = 1;
@@ -143,22 +115,22 @@ void func_802341DC_code_8022EED0(s32 arg0)
   {
     setRacerSlotData(temp_s0_2, D_E09E230, 0);
   }
-  var_s1 = 0;
+  i = 0;
   loop_literal0 = 0x16;
   do
   {
     do
     {
-      var_v1 = var_s1 & 0xFF;
+      var_v1 = i & 0xFF;
       __repair_phase_temp_a0_3 = (var_v1 * 5) * 4;
       idx_copy = var_v1;
       if ((*(D_802468BC + __repair_phase_temp_a0_3)) == 0xFA)
       {
-        var_s1 += 1;
+        i += 1;
       }
       else
       {
-        temp_v0 = var_s1 & 0xFF;
+        temp_v0 = i & 0xFF;
         if (var_v1 == (arg0 & 0xFF))
         {
           var_a3 = 0;
@@ -215,7 +187,7 @@ void func_802341DC_code_8022EED0(s32 arg0)
                   }
                 }
                 while ((var_a3 & 0xFF) != (*((D_802458BD + 0x1000) + temp_a1)));
-                var_s1 += 1;
+                i += 1;
               }
               while (0);
             }
@@ -223,7 +195,7 @@ void func_802341DC_code_8022EED0(s32 arg0)
           }
           else
           {
-            var_s1 += 1;
+            i += 1;
           }
         }
         else
@@ -244,10 +216,10 @@ void func_802341DC_code_8022EED0(s32 arg0)
               goto loop_goto_1;
             }
           }
-          var_s1 += 1;
+          i += 1;
         }
       }
-      var_v1 = var_s1 & 0xFF;
+      var_v1 = i & 0xFF;
     }
     while (var_v1 != 0x16);
   }

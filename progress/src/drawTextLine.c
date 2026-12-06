@@ -6,13 +6,9 @@ extern s32 D_800CDC28;
 extern u16 menuWobbleTable[];
 extern s16 textCenterX;
 extern u8 D_80125430;
-void drawTextLine(u8 *str, s16 len, u32 width, s32 offset, u8 draw)
+void drawTextLine(u8 *str, s16 len, u16 width, u8 offset, u8 draw)
 {
-  struct 
-  {
-    u8 chr[15];
-    volatile u8 mode;
-  } text;
+  u8 chr[2];
   s32 rem;
   s32 diff;
   s32 xb;
@@ -26,8 +22,7 @@ void drawTextLine(u8 *str, s16 len, u32 width, s32 offset, u8 draw)
   s32 w;
   u8 ch;
   f32 zero;
-  text.mode = draw;
-  initial = measureTextLineWidth(str, len);
+    initial = measureTextLineWidth(str, len);
   prev = textCenterX;
   if (D_80125430)
   {
@@ -58,7 +53,7 @@ void drawTextLine(u8 *str, s16 len, u32 width, s32 offset, u8 draw)
   rem = initial;
   if (((s16) len) > 0)
   {
-    s32 off = offset;
+    u8 off = offset;
     zero = 0.0f;
     do
     {
@@ -77,20 +72,20 @@ void drawTextLine(u8 *str, s16 len, u32 width, s32 offset, u8 draw)
         glyph_half = (((s16) w) / 2) - 32;
       }
       {
-        s32 mode = text.mode;
+        
         if (1)
         {
         }
         y = pre_y + glyph_half;
-        if (mode)
+        if (draw)
         {
-          text.chr[0] = ch;
+          chr[0] = ch;
           if (1)
           {
-            text.chr[1] = 0;
+            chr[1] = 0;
           }
           setTextDrawParams(0, 0, 0, 0, 0, 0, 0);
-          addFormattedTextEntry(&D_800CDC28, x + 160, y + 120, zero, zero, zero, 0, 0, 0, text.chr);
+          addFormattedTextEntry(&D_800CDC28, x + 160, y + 120, zero, zero, zero, 0, 0, 0, chr);
         }
       }
       --len;
