@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 playSfxAtPosition(s32, s32, s32, s32); /* extern */
 s32 func_80066C7C(s32);                     /* extern */
-s32 func_80066C94(s32);                     /* extern */
+s32 setSlideBannerFlag(s32);                     /* extern */
 s32 setBannerSlotPos(s32, s32);                /* extern */
 s32 freeObjectNode(void *);                      /* extern */
 extern s32 sequenceState;
@@ -57,13 +57,13 @@ void updateSlideBanner(void *banner) {
                 if (!(frameCount & 7)) {
                     playSfxAtPosition(0x30, 0, 0x80, 0);
                 }
-                func_80066C94(0);
+                setSlideBannerFlag(0);
             } else {
                 func_80066C7C(0);
             }
         } else {
             if (frameCount == 0x78) {
-                func_80066C94(0);
+                setSlideBannerFlag(0);
                 newVel = -2U;
                 goto block_21;
             }

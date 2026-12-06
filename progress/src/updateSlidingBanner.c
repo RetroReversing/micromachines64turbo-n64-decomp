@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80066C7C(s32);                     /* extern */
-s32 func_80066C94(s32);                     /* extern */
+s32 setSlideBannerFlag(s32);                     /* extern */
 s32 setBannerSlotPos(s32, s32);                /* extern */
 s32 freeObjectNode(void *);                      /* extern */
 extern u8 D_8009418D;
@@ -52,13 +52,13 @@ extern s32 gBannerPhase;
             }
             (*(s16 *)((s8 *)banner + 0xE)) = (s16) ((u16) (*(s16 *)((s8 *)banner + 0xE)) + (posDelta >> 8));
             if (frame & 8) {
-                func_80066C94(3);
+                setSlideBannerFlag(3);
             } else {
                 func_80066C7C(3);
             }
         } else {
             if (frame == 0xA0) {
-                func_80066C94(3);
+                setSlideBannerFlag(3);
                 nextVelocity = -2U;
                 goto block_19;
             }

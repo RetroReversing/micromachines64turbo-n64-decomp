@@ -1,4 +1,4 @@
-void func_80066C94(s32);
+void setSlideBannerFlag(s32);
 void *popFreeObjectNode();
 extern s32 gBannerPhase;
 extern s32 updateSlideBanner;
@@ -12,7 +12,7 @@ extern s32 updateSlideBanner;
   banner = popFreeObjectNode();
   *((s16 *) (((char *) banner) + 0)) = 0x18;
   *((s32 **) (((char *) banner) + 4)) = &updateSlideBanner;
-  func_80066C94(0);
+  setSlideBannerFlag(0);
   *((s16 *) (((char *) banner) + 0xC)) = *((volatile u16 *) &bannerX);
   *((s16 *) (((char *) banner) + 0xE)) = *((volatile u16 *) &bannerY);
   *((s16 *) (((char *) banner) + 0x12)) = 0x800;
