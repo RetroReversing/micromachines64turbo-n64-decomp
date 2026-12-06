@@ -16,26 +16,26 @@ s32 __osRdbSend(M2C_UNK *, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSetEventMesg(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern s32 D_8009A500;
-extern M2C_UNK D_800C6A60;
-extern M2C_UNK D_800C6A78;
-extern s32 D_800C6A80;
-extern s32 D_800C6A84;
+extern s32 rdbInitialized;
+extern M2C_UNK rdbMesgQueue;
+extern M2C_UNK rdbMesgBuf;
+extern s32 rdbHostSize;
+extern s32 rdbHostAddr;
 
-void osReadHost(s32 arg0, s32 arg1) {
-    M2C_UNK sp10;
-    s32 var_s1;
+/* Stores a host read request in the RDB globals, sends it to the host until the send succeeds, then waits for the reply on the message queue. */ void osReadHost(s32 hostAddr, s32 hostSize) {
+    M2C_UNK sendBuf;
+    s32 sent;
 
-    var_s1 = 0;
-    if (D_8009A500 == 0) {
-        osCreateMesgQueue(&D_800C6A60, &D_800C6A78, 1);
-        osSetEventMesg(0xF, &D_800C6A60, 0);
-        D_8009A500 = 1;
+    sent = 0;
+    if (rdbInitialized == 0) {
+        osCreateMesgQueue(&rdbMesgQueue, &rdbMesgBuf, 1);
+        osSetEventMesg(0xF, &rdbMesgQueue, 0);
+        rdbInitialized = 1;
     }
-    D_800C6A84 = arg0;
-    D_800C6A80 = arg1;
+    rdbHostAddr = hostAddr;
+    rdbHostSize = hostSize;
     do {
-        var_s1 += __osRdbSend(&sp10, 1, 5);
-    } while (var_s1 == 0);
-    osRecvMesg(&D_800C6A60, 0, 1);
+        sent += __osRdbSend(&sendBuf, 1, 5);
+    } while (sent == 0);
+    osRecvMesg(&rdbMesgQueue, 0, 1);
 }
