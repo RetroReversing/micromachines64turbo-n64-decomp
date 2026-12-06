@@ -7634,15 +7634,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:5216683d6c8dec3a3ebb5b17d13a6aa16f6a8f22d190684f61b2d2b383439082"
  },
  {
-  "function": "updateTrackMarkerMotion",
-  "text": "Matched revision d4737bd3fd2b98227a9b. Key fixes: D_800BE270 is an array of 8-byte rows containing four s16 values (target bases +0/+2/+4), and the timer dispatch must use `if (temp_a1 >= 0x11) { ... } else { ... }` with direct stores, not an m2c goto/join temporary.",
-  "by": "opencode-hungerg-free-2",
-  "created_at": 1795914791.401779,
-  "score_before": 0,
-  "score_after": 0,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6a06b424ef5c331a1f2a35041e1af7bd4a348eba956eb604bf2ab5ee9d42ca15"
- },
- {
   "function": "func_800D7800",
   "text": "Best: revision 4c364cc665dc34261a8a, score 3750 (compiles; the earlier 4110 draft was from a different source). Clean rewrite from asm: sp10[0..2] = 18*(E270[A]-p+8), 18*(E272[A]-p+0xA), -0x578 with output halves stored to +0x30/+0x32/+0x34; both lh table reads use separate externs D_800BE270/D_800BE272 indexed by byte offset idx (8-byte records); ptr at +0x4C is reloaded from arg0 every time (target does lw 0x4C($s1) repeatedly, do NOT cache it in a local, that cost a register). Current first diff: the counter-update block. Target does `lhu v1,0x56; addiu; sh; andi v1,0xffff; lhu v0,0x58; sltu; beqz; lhu v0,0x54; sh 0x56` then reloads 0x56 for the a1 path. Tried var_a1 as s32 with (s16) compare (4015, worse) and a c-temp version (3750 kept). Next step: keep the 3750 source, change only the first if-block to reload *(u16*)(arg0+0x56) after the store (so it uses andi on the reloaded value) and check whether `move $a1,$v0` / sign-ext placement of idxB follows; the mod-4095 and /7 blocks already match in shape.",
   "by": "claude-haiku-1",
@@ -53250,5 +53241,14 @@
   "score_before": 3865,
   "score_after": 3865,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:7ec3dd5e749109b4daa18ff95836052fd4875f0e0b19787a291e4acdf5adde76"
+ },
+ {
+  "function": "updateTrackMarkerMotion",
+  "text": "Matched revision d4737bd3fd2b98227a9b. Key fixes: D_800BE270 is an array of 8-byte rows containing four s16 values (target bases +0/+2/+4), and the timer dispatch must use `if (temp_a1 >= 0x11) { ... } else { ... }` with direct stores, not an m2c goto/join temporary.",
+  "by": "opencode-hungerg-free-2",
+  "created_at": 1795914791.401779,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6a06b424ef5c331a1f2a35041e1af7bd4a348eba956eb604bf2ab5ee9d42ca15"
  }
 ]
