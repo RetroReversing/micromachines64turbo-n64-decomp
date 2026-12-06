@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80070588(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x24A) = 0;
+/* Clears the racer's effect-state field, the same as clearRacerEffectState, for effect state 8. */ void clearRacerEffectStateAlt(void *racer) {
+    M2C_FIELD(racer, s16 *, 0x24A) = 0;
 }
