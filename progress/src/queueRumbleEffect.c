@@ -4,7 +4,7 @@ extern char D_800B2628[];
 extern char D_800B262C[];
 extern char D_800B2630[];
 extern char rumbleChannelActive[];
-extern u8 D_800B2681;
+extern u8 rumbleActiveFlag;
 inline static int inline_fn(s32 arg0)
 {
   return arg0 == 0;
@@ -15,7 +15,7 @@ void queueRumbleEffect(s32 effectA, s32 effectB, s32 duration, s32 channel, u8 p
 {
   s32 channelOffset;
   s32 channelOffsetReload;
-  if ((((D_800B2681 != 0) && (!(inline_fn(effectA) & inline_fn(effectB)))) && (duration != 0)) && (((channelOffset = channel * 0x18, (*(rumbleChannelActive + channelOffset)) == 0)) || (((u32) (priority & 0xFF)) > ((u8) (*((rumbleChannelActive + 1) + channelOffset))))))
+  if ((((rumbleActiveFlag != 0) && (!(inline_fn(effectA) & inline_fn(effectB)))) && (duration != 0)) && (((channelOffset = channel * 0x18, (*(rumbleChannelActive + channelOffset)) == 0)) || (((u32) (priority & 0xFF)) > ((u8) (*((rumbleChannelActive + 1) + channelOffset))))))
   {
     channelOffsetReload = channel * 0x18;
     *((s32 *) (rumbleChannels + channelOffsetReload)) = duration;

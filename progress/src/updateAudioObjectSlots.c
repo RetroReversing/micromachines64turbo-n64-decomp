@@ -24,7 +24,7 @@ extern s32 raceObjectCount;
 extern char secondarySlotIds[];
 extern s32 D_80094190;
 extern char D_800941A8[];
-extern s32 D_800B28AC;
+extern s32 activeRacerCount;
 extern char transformSlots[];
 extern char D_802028D3[];
 extern char D_802028DC[];
@@ -42,7 +42,7 @@ extern char D_802028DC[];
     s32 slotScaled;
 
     if (raceObjectCount >= 2) {
-        if ((D_800B28AC == 1) || ((altSoundMode != 0) && (M2C_FIELD(audioObj, s16 *, 0x216) == 0))) {
+        if ((activeRacerCount == 1) || ((altSoundMode != 0) && (M2C_FIELD(audioObj, s16 *, 0x216) == 0))) {
             if (M2C_FIELD(audioObj, s16 *, 0x92) == -1) {
                 M2C_FIELD(audioObj, s16 *, 0x92) = spawnSceneObject(*(u16 *)(secondarySlotIds + (M2C_FIELD(audioObj, s16 *, 0x11E) * 2)), D_800941A8, D_800941A8, M2C_FIELD(audioObj, u16 *, 0x136), 0, 1);
             }
@@ -61,7 +61,7 @@ extern char D_802028DC[];
         } else {
             primaryState = 0;
         }
-        if (((((s32) (D_80094190 * 0x82) / 4096) < distanceThreshold) && (D_800B28AC >= 2)) || (primaryState == 0)) {
+        if (((((s32) (D_80094190 * 0x82) / 4096) < distanceThreshold) && (activeRacerCount >= 2)) || (primaryState == 0)) {
           
             func_80044A68(M2C_FIELD(audioObj, s16 *, 0x94), 1);
             func_80044A68(M2C_FIELD(audioObj, s16 *, 0x92), 0);

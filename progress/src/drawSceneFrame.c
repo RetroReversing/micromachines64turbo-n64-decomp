@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_8002B4BC();
-s32 func_80038600();
+s32 updateRacerLabels();
 s32 queueActiveSlotsForSort();
 s32 func_80046518();
 s32 appendLightSetupCommands();
@@ -63,7 +63,7 @@ void drawSceneFrame(void) {
     origin.originZ = origin.originZ;
     updateEnvVectors();
     appendLightSetupCommands();
-    func_80038600(origin.rotMatrix);
+    updateRacerLabels(origin.rotMatrix);
     func_800D4BA0();
     func_800E26A8();
     func_8012DFA0(origin.rotMatrix);
