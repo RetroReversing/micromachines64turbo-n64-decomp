@@ -11,55 +11,55 @@ extern s32 racerBoundaryZ;
 extern s16 D_800B854C;
 extern s16 racerAbsLineSlopeB;
 
-/* Intersects the racer's line with the track boundary along the steeper axis and stores the target point; falls back to resetRacerTargetPoint on overflow or a zero slope. */ void updateRacerTargetFromBoundary(void) {
-    s32 scaledDelta;
-    s32 overflowBits;
-    s32 slopeDelta;
-    s32 shiftedDelta;
+void updateRacerTargetFromBoundary(void) {
+    s32 a1;
+    s32 a0;
+    s32 t;
+    s32 t2;
 
     if (D_800B854C > racerAbsLineSlopeB) {
-        scaledDelta = racerLineSlopeB * (racerX - racerBoundaryX);
-        overflowBits = scaledDelta & 0xFF800000;
-        if ((overflowBits != 0) && (overflowBits != 0xFF800000)) {
+        a1 = racerLineSlopeB * (racerX - racerBoundaryX);
+        a0 = a1 & 0xFF800000;
+        if ((a0 != 0) && (a0 != 0xFF800000)) {
             resetRacerTargetPoint();
             return;
         }
-        shiftedDelta = scaledDelta >> 8;
-        scaledDelta = shiftedDelta + racerBoundaryZ - racerZ;
-        slopeDelta = racerLineSlopeA - racerLineSlopeB;
-        if (slopeDelta == 0) {
+        t2 = a1 >> 8;
+        a1 = t2 + racerBoundaryZ - racerZ;
+        t = racerLineSlopeA - racerLineSlopeB;
+        if (t == 0) {
             resetRacerTargetPoint();
             return;
         }
-        racerTargetX = ((scaledDelta << 8) / slopeDelta) + racerX;
-        scaledDelta = racerLineSlopeB * (racerTargetX - racerBoundaryX);
-        overflowBits = scaledDelta & 0xFF800000;
-        if ((overflowBits != 0) && (overflowBits != 0xFF800000)) {
+        racerTargetX = ((a1 << 8) / t) + racerX;
+        a1 = racerLineSlopeB * (racerTargetX - racerBoundaryX);
+        a0 = a1 & 0xFF800000;
+        if ((a0 != 0) && (a0 != 0xFF800000)) {
             resetRacerTargetPoint();
             return;
         }
-        racerTargetZ = (scaledDelta >> 8) + racerBoundaryZ;
+        racerTargetZ = (a1 >> 8) + racerBoundaryZ;
     } else {
-        scaledDelta = racerLineSlopeA * (racerBoundaryX - racerX);
-        overflowBits = scaledDelta & 0xFF800000;
-        if ((overflowBits != 0) && (overflowBits != 0xFF800000)) {
+        a1 = racerLineSlopeA * (racerBoundaryX - racerX);
+        a0 = a1 & 0xFF800000;
+        if ((a0 != 0) && (a0 != 0xFF800000)) {
             resetRacerTargetPoint();
             return;
         }
-        shiftedDelta = scaledDelta >> 8;
-        scaledDelta = shiftedDelta + racerZ - racerBoundaryZ;
-        slopeDelta = racerLineSlopeB - racerLineSlopeA;
-        if (slopeDelta == 0) {
+        t2 = a1 >> 8;
+        a1 = t2 + racerZ - racerBoundaryZ;
+        t = racerLineSlopeB - racerLineSlopeA;
+        if (t == 0) {
             resetRacerTargetPoint();
             return;
         }
-        racerTargetX = ((scaledDelta << 8) / slopeDelta) + racerBoundaryX;
-        scaledDelta = racerLineSlopeA * (racerTargetX - racerX);
-        overflowBits = scaledDelta & 0xFF800000;
-        if ((overflowBits != 0) && (overflowBits != 0xFF800000)) {
+        racerTargetX = ((a1 << 8) / t) + racerBoundaryX;
+        a1 = racerLineSlopeA * (racerTargetX - racerX);
+        a0 = a1 & 0xFF800000;
+        if ((a0 != 0) && (a0 != 0xFF800000)) {
             resetRacerTargetPoint();
             return;
         }
-        racerTargetZ = (scaledDelta >> 8) + racerZ;
+        racerTargetZ = (a1 >> 8) + racerZ;
     }
 }

@@ -10,7 +10,7 @@ extern s16 D_800B8540;
 extern s16 D_800B8542;
 extern s16 D_800B8544;
 extern s16 D_800B854C;
-extern s16 D_800B854E;
+extern s16 racerAbsLineSlopeB;
 
 s32 func_8004F7D4(void) {
     s32 var_v0_2;
@@ -26,7 +26,7 @@ s32 func_8004F7D4(void) {
             var_v0_2 = D_800B8530 < racerTargetX;
 block_5:
             if (var_v0_2 == 0) {
-                if (D_800B854E >= 0x100) {
+                if (racerAbsLineSlopeB >= 0x100) {
                     if (racerTargetZ >= D_800B8544) {
                         var_v0_3 = D_800B8538 < racerTargetZ;
                         goto block_11;

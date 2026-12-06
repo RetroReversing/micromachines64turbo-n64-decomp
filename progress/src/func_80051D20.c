@@ -8,7 +8,7 @@ extern s32 racerTargetZ;
 extern s8 D_800B84E0;
 extern s16 D_800B84E4;
 extern s32 racerZ;
-extern s32 D_800B84F8;
+extern s32 racerBoundaryX;
 extern s16 D_800B8532;
 extern s16 D_800B853E;
 extern s16 D_800B8540;
@@ -17,7 +17,7 @@ s32 func_80051D20(void)
   s32 var_v0;
   short var_v0_2;
   *((s32 *) (((char *) (&racerTargetX)) + 0)) = (s32) D_800B853E;
-  func_80050B80(&D_800B84F8);
+  func_80050B80(&racerBoundaryX);
   if (D_800B84E4 == 0x40)
   {
     var_v0_2 = racerZ < (*((s32 *) (((char *) (&racerTargetX)) + 4)));

@@ -98,7 +98,7 @@ void func_80241A88_code_8022EED0(void) {
     D_80247DCA = 0;
     var_s5 = 0;
     if ((u32)(*(u8 *)&slotMenuState - 3) < 2U) {
-        if (*(volatile u8 *)&slotMenuState == 3) {
+        if (*(u8 *)&slotMenuState == 3) {
             var_s6 = *(u8 *)((s8 *)&slotMenuState + 1);
             var_v1 = var_s6 - 1;
         } else {
