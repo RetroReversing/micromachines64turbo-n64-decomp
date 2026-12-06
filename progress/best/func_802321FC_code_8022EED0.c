@@ -168,6 +168,8 @@ void func_802321FC_code_8022EED0(void) {
             u32 k = 0;
             for (; (u16)k != 4; ++k) {
                 s32 caseOff = (u16)i * 20;
+                SceneryModel *m;
+                RenderMatrix *matrix;
                 m = D_8024C2E0 + MODEL(caseOff) + (u16)k;
                 if (SPECIAL(m)) {
                     emitTextureLoadDl(0);

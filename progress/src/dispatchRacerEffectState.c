@@ -23,7 +23,7 @@ M2C_UNK func_80070C6C(void *);                      /* extern */
 M2C_UNK func_80071278(void *);                      /* extern */
 M2C_UNK func_800713FC(void *);                      /* extern */
 M2C_UNK func_800716F0(void *);                      /* extern */
-M2C_UNK func_800719CC(void *);                      /* extern */
+M2C_UNK initRacerSpeedState(void *);                      /* extern */
 M2C_UNK func_80071AD8(void *);                      /* extern */
 M2C_UNK resolvePendingEvent(void *);                      /* extern */
 
@@ -63,7 +63,7 @@ M2C_UNK resolvePendingEvent(void *);                      /* extern */
         func_800716F0(racer);
         break;
     case 12:
-        func_800719CC(racer);
+        initRacerSpeedState(racer);
         break;
     case 4: break;
     default:

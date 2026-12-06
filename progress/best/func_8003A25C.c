@@ -7,7 +7,7 @@ s32 fixedSin12(s32);
 s32 fixedCos12(s32);
 s32 lookupSin12(s32);
 s32 spawnTableEffect(u16, s32, s32);
-s32 func_80071B70();
+s32 initEventFreeList();
 s32 findTrackCellById(void *, s32);
 extern s32 raceMode;
 extern u8 altSoundMode;
@@ -284,7 +284,7 @@ void func_8003A25C(void)
     }
     while (var_s2 < raceObjectCount);
   }
-  func_80071B70();
+  initEventFreeList();
   gridPlacementPending = 0;
   racePhysicsActive = 1;
   D_8009418D = 0;

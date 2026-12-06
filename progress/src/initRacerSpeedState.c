@@ -16,7 +16,7 @@ s32 loadRacerPhysicsParams();
 s32 approachHeadingSpeed();
 extern char slotAssetIds[];
 
-void func_800719CC(void *arg0) {
+void initRacerSpeedState(void *arg0) {
     M2C_FIELD(arg0, s16 *, 0x24A) = 0;
     M2C_FIELD(arg0, s32 *, 0x84) = (s32) M2C_FIELD(arg0, s32 *, 0x1DC);
     M2C_FIELD(arg0, u16 *, 0x11C) = (u16) *(u16 *)(slotAssetIds + (M2C_FIELD(arg0, s16 *, 0x11E) * 2));
