@@ -22,7 +22,7 @@ typedef struct {
 extern Record_D_8022E2A0 D_8022E2A0;
 
 void normalizeVec3();
-void func_80029BE8();
+void vec3Cross();
 extern f32 D_8022E2AC;
 extern f32 D_8022E2B0;
 extern f32 D_8022E2B4;
@@ -93,16 +93,16 @@ if (0) goto __repair_rows;
         f32 *p54;
         f32 *p60;
         f32 *p6C;
-        func_80029BE8(p3C, p30, repair_stack_record_.sp78);
+        vec3Cross(p3C, p30, repair_stack_record_.sp78);
         p48 = repair_stack_record.sp48;
-        func_80029BE8(p48, p3C, repair_stack_record_.sp84);
+        vec3Cross(p48, p3C, repair_stack_record_.sp84);
         p54 = repair_stack_record.sp54;
-        func_80029BE8(p54, p48, repair_stack_record_.sp90);
+        vec3Cross(p54, p48, repair_stack_record_.sp90);
         p60 = repair_stack_record.sp60;
-        func_80029BE8(p60, p54, repair_stack_record_.sp9C);
+        vec3Cross(p60, p54, repair_stack_record_.sp9C);
         p6C = repair_stack_record.sp6C;
-        func_80029BE8(p6C, p60, repair_stack_record_.spA8);
-        func_80029BE8(p30, p6C, repair_stack_record_.spB4);
+        vec3Cross(p6C, p60, repair_stack_record_.spA8);
+        vec3Cross(p30, p6C, repair_stack_record_.spB4);
     }
     sampleIndex = 0;
     do {
