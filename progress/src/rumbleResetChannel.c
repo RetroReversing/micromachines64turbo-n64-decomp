@@ -18,15 +18,15 @@ extern M2C_UNK gRumbleRequestQueue;
 extern M2C_UNK gRumbleReplyQueue;
 extern u8 D_800B25EC[];
 
-void rumbleResetChannel(s32 arg0, s8 arg1) {
-    M2C_UNK sp10;
+/* Sends a reset request for the rumble channel over the request queue, then waits for one reply, or two when mode is nonzero. */ void rumbleResetChannel(s32 channel, s8 mode) {
+    M2C_UNK reply;
 
-    M2C_FIELD(D_800B25EC, s8 *, 0) = arg1;
+    M2C_FIELD(D_800B25EC, s8 *, 0) = mode;
     M2C_FIELD(D_800B25EC, s32 *, -0xC) = 2;
-    M2C_FIELD(D_800B25EC, s32 *, -8) = arg0;
+    M2C_FIELD(D_800B25EC, s32 *, -8) = channel;
     osSendMesg(&gRumbleRequestQueue, D_800B25EC - 0xC, 1);
-    osRecvMesg(&gRumbleReplyQueue, &sp10, 1);
-    if (arg1 & 0xFF) {
-        osRecvMesg(&gRumbleReplyQueue, &sp10, 1);
+    osRecvMesg(&gRumbleReplyQueue, &reply, 1);
+    if (mode & 0xFF) {
+        osRecvMesg(&gRumbleReplyQueue, &reply, 1);
     }
 }
