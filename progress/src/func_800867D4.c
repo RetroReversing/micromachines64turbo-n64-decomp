@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 func_8008ADA8(u8);                               /* extern */
+u8 randomIntBelow(u8);                               /* extern */
 
 typedef struct {
     char pad0[0xBD];
@@ -26,7 +26,7 @@ typedef struct {
 
 u8 *func_800867D4(void *arg0, u8 *arg1) {
 
-    (((Rec_func_800866CC_arg0 *) arg0)->mB9) = func_8008ADA8(*arg1++);
+    (((Rec_func_800866CC_arg0 *) arg0)->mB9) = randomIntBelow(*arg1++);
     (((Rec_func_800866CC_arg0 *) arg0)->mB9) = (u8) ((((Rec_func_800866CC_arg0 *) arg0)->mB9) + *arg1++);
     return arg1;
 }
