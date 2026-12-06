@@ -63004,6 +63004,78 @@
    "unit": "room_verified_1236950582444",
    "mode": "rom"
   },
+  "initEventQueue": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "9672fa010a06adf01074c9720ee46031f5d9e101"
+   },
+   "symbols_sha256": "fabfaf6af0586518efaed172409fef755e780e2a8c065c3df5aaeca02545fd6e",
+   "recorded_at": 1796543394.7189848,
+   "attempt_id": 1236950655544,
+   "source_sha256": "fedd4666efa9b0b18bd493c50be666dcb40dc4ae9298dad2b2a9a12c97053adb",
+   "header_sha256": "c97b9f1cdb1aaf6fb6cd789b9c5646387365ae17d55d9f8183d4025624774f2d",
+   "context_version": 694,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O0",
+     "-g"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "5ef31522f566e75a574671e7fb34b3a19469a57d7db88f64cee3d41e5a942b25",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O0",
+      "-g"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "9672fa010a06adf01074c9720ee46031f5d9e101",
+     "game_code": "NV3E",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "room_verified_1236950582445",
+    "scoring_revision": "fa40ffae2e724e6ce8d22706624dee1f28e99880f0398aedf57b50ebe1d4711f",
+    "context_sha256": "c97b9f1cdb1aaf6fb6cd789b9c5646387365ae17d55d9f8183d4025624774f2d"
+   },
+   "target_sha256": "54ee2fc0258c2676afea7a991e2e9ee94270611b2b5250e0dffc525b58fedc00",
+   "relocations_sha256": "1394103429ff037102a896ca3fb2a547a0599468da711dd863e83cb60f20488b",
+   "vram": 2148043148,
+   "unit": "room_verified_1236950582445",
+   "mode": "rom"
+  },
   "drainEventQueue": {
    "format": 1,
    "verdict": "exact",
@@ -101988,6 +102060,7 @@
   "71595e462f5b74d583f344a059af0599c99dbeeb652e7be67506e253695e55f4": "typedef struct {\n    s32 count;\n    s32 field4;\n    s32 field8;\n    s32 flags;\n    s32 field10;\n    s32 *offset14;\n    struct Entry {\n        s32 offset;\n        s32 pad;\n    } offsets[1];\n} Rec;\n\nextern Rec *gVoiceRecQueue;\n\n/* Marks a voice record as loaded, makes it the queue head if none is set, and turns its offsets into absolute pointers. */ void relocateVoiceRecord(Rec *recBase)\n{\n    s32 i;\n    Rec *rec;\n\n    rec = recBase;\n    if (rec->flags & 1) {\n        return;\n    }\n    if (gVoiceRecQueue == NULL) {\n        gVoiceRecQueue = rec;\n    }\n    rec->flags = 1;\n    rec->field10 = 0;\n    rec->offset14 = (s32 *)((s32)recBase + (s32)rec->offset14);\n    i = 0;\n    while (i < rec->count) {\n        rec->offsets[i].offset =\n            (s32)((s32)recBase + rec->offsets[i].offset);\n        i++;\n    }\n}\n",
   "c462450c787158482243de7870bf377933391267dbc66d4fe248fe630c176af8": "extern s32 gObjectSlotCount;\nextern void *gObjectSlotPool;\n\ntypedef struct {\n    char pad_0[8];\n    s32 field_8;\n} Thing;\n\ntypedef struct {\n    char pad_0[0x44];\n    s32 field_44;\n    char pad_48[0x2C];\n    Thing *field_74;\n    Thing *field_78;\n    char pad_7C[0xB4];\n} Rec;\n\n/* Returns the value of the first object slot whose id matches objectId, taken from its first non-null sub-record; returns 0 if no slot matches. */ s32 getObjectSlotValue(s32 objectId)\n{\n    Rec *slot;\n    s32 index;\n    if (objectId == 0) return 0;\nstart:\n    index = 0;\n    slot = (Rec *)gObjectSlotPool;\n    while (index < gObjectSlotCount) {\n        if (slot->field_44 == objectId) {\n            if (slot->field_74 != NULL) {\n                return slot->field_74->field_8;\n            } else {\n                return slot->field_78->field_8;\n            }\n        }\n        index++;\n        slot++;\n    }\n    return 0;\n}\n",
   "8bb128fb8a170706079c3cc83f743b8dd7d6f1c8345bcdb3acd1fea591b97a82": "extern s32 gObjectSlotCount;\nextern void *gObjectSlotPool;\n\ntypedef struct {\n    char pad_0[0x44];\n    s32 field_44;\n    char pad_48[0x2C];\n    s32 *field_74;\n    s32 *field_78;\n    char pad_7C[0xB4];\n} Rec;\n\ntypedef struct {\n    char pad_0[0x14];\n    s32 field_14;\n    char pad_18[8];\n    s32 field_20;\n} Thing;\n\n/* Returns a value from the first object slot whose id matches objectId: field 0x20 of its first sub-record, or field 0x14 of the second; returns 0 if no slot matches. */ s32 getObjectSlotAltValue(s32 objectId)\n{\n    Rec *slot;\n    s32 index;\n    if (objectId == 0) return 0;\nstart:\n    index = 0;\n    slot = (Rec *)gObjectSlotPool;\n    while (index < gObjectSlotCount) {\n        if (slot->field_44 == objectId) {\n            if (slot->field_74 != NULL) {\n                return ((Thing *)slot->field_74)->field_20;\n            } else {\n                return ((Thing *)slot->field_78)->field_14;\n            }\n        }\n        index++;\n        slot++;\n    }\n    return 0;\n}\n",
+  "fedd4666efa9b0b18bd493c50be666dcb40dc4ae9298dad2b2a9a12c97053adb": "/* machine-generated by m2c: a starting point, not a match */\ns32 audioHeapAlloc(s32);                             /* extern */\nextern s32 gEventQueueRead;\nextern s32 gEventQueueWrite;\nextern s32 gEventQueueCapacity;\nextern s32 gEventQueueBuffer;\n\n/* Allocates the audio event queue buffer with capacity clamped to 64..1024 entries of 8 bytes, and resets the read and write indices. */ void initEventQueue(s32 capacity) {\n    if (capacity < 0x40) {\n        capacity = 0x40;\n    } else if (capacity >= 0x401) {\n        capacity = 0x400;\n    }\n    gEventQueueBuffer = audioHeapAlloc(capacity * 8);\n    gEventQueueCapacity = capacity;\n    gEventQueueWrite = 0;\n    gEventQueueRead = 0;\n}",
   "fd001bf20912233c557ff64cb9e077c3d2c94cbfaf11b0ab9d29fa67ee3eac63": "extern s32 gEventQueueRead;\nextern s32 gEventQueueWrite;\nextern s32 gEventQueueCapacity;\nextern s32 gEventQueueBuffer;\n\ns32 dispatchEventRecord(s32);\n\n/* Dispatches every pending record in the event ring buffer, wrapping the read index at capacity. */ void drainEventQueue(void) {\n    if (gEventQueueRead == gEventQueueWrite) return;\nstart:\n    while (gEventQueueRead != gEventQueueWrite) {\n        dispatchEventRecord(gEventQueueRead * 8 + gEventQueueBuffer);\n        gEventQueueRead++;\n        if (gEventQueueRead == gEventQueueCapacity) gEventQueueRead = 0;\n    }\n}\n",
   "10dff93423515039643882c27472a1d45020dc0b62c648ddd5ee9febe71e3d29": "s32 setSlotFlagsByOwner(s32, s32, s32);\ns32 loadSampleBankById(s32);\n\ntypedef struct {\n    u8 field_0;\n    char pad_1[3];\n    s32 field_4;\n} Rec;\n\n/* Handles one event record: type 0 and 1 turn a sound slot on or off, type 2 loads a sample bank. */ void dispatchEventRecord(void *record)\n{\n    switch (((Rec *)record)->field_0) {\n    case 0:\n        setSlotFlagsByOwner(((Rec *)record)->field_4, -2, 1);\n        break;\n    case 1:\n        setSlotFlagsByOwner(((Rec *)record)->field_4, -2, 0);\n        break;\n    case 2:\n        loadSampleBankById(((Rec *)record)->field_4);\n        break;\n    }\n}\n",
   "5a7ff3a15eaa6aac0c53f3b7bc7efe0bc92570eb58184e2e1be87404a4672cf0": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK memmoveBytes(s32, s32, M2C_UNK);           /* extern */\nextern s32 gEventQueueRead;\nextern s32 gEventQueueWrite;\nextern s32 gEventQueueCapacity;\nextern s32 gEventQueueBuffer;\n\n/* Copies one 8-byte event record into the ring buffer; returns 0 if the queue is full, otherwise 1. */ s32 enqueueEventRecord(s32 record) {\n    s32 nextWrite;\n\n    nextWrite = (s32) (gEventQueueWrite + 1) % (s32) gEventQueueCapacity;\n    if (nextWrite == gEventQueueRead) {\n        return 0;\n    }\n    memmoveBytes((gEventQueueWrite * 8) + gEventQueueBuffer, record, 8);\n    gEventQueueWrite = nextWrite;\n    return 1;\n}",
