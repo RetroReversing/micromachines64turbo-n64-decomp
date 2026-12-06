@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 M2C_UNK updateObjectPoseState(void *);                      /* extern */
 extern void *gObjectListHead;
 
-void updateAllObjectPoses(void) {
-    void *var_s0;
+/* Walks the global object list and updates the pose state of each object. */ void updateAllObjectPoses(void) {
+    void *object;
 
-    var_s0 = gObjectListHead;
-    if (var_s0 != NULL) {
+    object = gObjectListHead;
+    if (object != NULL) {
         do {
-            updateObjectPoseState(var_s0);
-            var_s0 = M2C_FIELD(var_s0, M2C_UNK **, 0x48);
-        } while (var_s0 != NULL);
+            updateObjectPoseState(object);
+            object = M2C_FIELD(object, M2C_UNK **, 0x48);
+        } while (object != NULL);
     }
 }
