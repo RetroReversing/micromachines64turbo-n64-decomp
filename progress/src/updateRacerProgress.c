@@ -46,54 +46,54 @@ extern M2C_UNK D_80125280;
 extern M2C_UNK func_8003EF4C;
 extern M2C_UNK func_800D17AC;
 
-void updateRacerProgress(void *arg0) {
+/* Updates one racer's checkpoint and lap progress each frame, then runs the lap-finish and race-end handling when the racer completes a lap. */ void updateRacerProgress(void *arg0) {
     s16 temp_v0;
-    s16 temp_v0_2;
-    s16 temp_v0_3;
-    s32 temp_a0_2;
-    s32 temp_a1;
-    s32 var_s1;
+    s16 positionRank;
+    s16 finishPos;
+    s32 checkpointDelta;
+    s32 checkpointIdx;
+    s32 placeNum;
     s32 var_v0;
-    u16 temp_a0;
-    u16 temp_a0_3;
-    u16 var_s2;
-    u8 temp_v0_4;
-    void *temp_a0_4;
+    u16 prevCheckpoint;
+    u16 lapCountNext;
+    u16 checkpointIndex;
+    u8 racerKind;
+    void *courseData;
 
-    temp_a0 = M2C_FIELD(arg0, u16 *, 0x142);
+    prevCheckpoint = M2C_FIELD(arg0, u16 *, 0x142);
     if (M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x110), u8 *, 6) != 0xE || M2C_FIELD(arg0, u8 *, 0x99) != 0) {
-        var_s2 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x110), u16 *, 4);
+        checkpointIndex = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x110), u16 *, 4);
     } else {
-        var_s2 = 0;
+        checkpointIndex = 0;
     }
-    temp_a1 = (s16)var_s2;
-    if ((temp_a1 != 0) && (M2C_FIELD(arg0, u16 *, 0x160) == 0) && (M2C_FIELD(arg0, u8 *, 0x131) != 0) && (D_8009418C != 0)) {
-        if (temp_a0 == 0) {
-            if (((s32) D_800B31B0 / 2) < temp_a1) {
+    checkpointIdx = (s16)checkpointIndex;
+    if ((checkpointIdx != 0) && (M2C_FIELD(arg0, u16 *, 0x160) == 0) && (M2C_FIELD(arg0, u8 *, 0x131) != 0) && (D_8009418C != 0)) {
+        if (prevCheckpoint == 0) {
+            if (((s32) D_800B31B0 / 2) < checkpointIdx) {
                 M2C_FIELD(arg0, u16 *, 0x13E) = (u16) (M2C_FIELD(arg0, u16 *, 0x13E) - 1);
             }
-        } else if ((s16) temp_a0 != (s16) var_s2) {
-            if ((s16) temp_a0 < (s16) var_s2) {
+        } else if ((s16) prevCheckpoint != (s16) checkpointIndex) {
+            if ((s16) prevCheckpoint < (s16) checkpointIndex) {
                 s32 temp_a0_2_a1;
-                temp_a0_2_a1 = (s16) var_s2 - (s16) temp_a0;
+                temp_a0_2_a1 = (s16) checkpointIndex - (s16) prevCheckpoint;
                 if (((s32) D_800B31B0 / 2) < temp_a0_2_a1) {
                     if (temp_a0_2_a1 < (D_800B31B0 - 0xA)) {
-                        var_s2 = 0x7FFF;
+                        checkpointIndex = 0x7FFF;
                     } else {
-                        M2C_FIELD(arg0, s16 *, 0x13C) = func_8003EF0C((s32) (s16) var_s2);
-                        temp_a0_3 = M2C_FIELD(arg0, u16 *, 0x13E) - 1;
-                        M2C_FIELD(arg0, u16 *, 0x13E) = temp_a0_3;
+                        M2C_FIELD(arg0, s16 *, 0x13C) = func_8003EF0C((s32) (s16) checkpointIndex);
+                        lapCountNext = M2C_FIELD(arg0, u16 *, 0x13E) - 1;
+                        M2C_FIELD(arg0, u16 *, 0x13E) = lapCountNext;
                         if (M2C_FIELD(arg0, s16 *, 0x216) < D_800AD208) {
-                            func_80066C60((s32) (s16) temp_a0_3);
+                            func_80066C60((s32) (s16) lapCountNext);
                         }
                     }
                 }
-            } else if ((temp_a0_2 = (s16) temp_a0 - (s16) var_s2, ((s32) D_800B31B0 / 2) < temp_a0_2)) {
+            } else if ((checkpointDelta = (s16) prevCheckpoint - (s16) checkpointIndex, ((s32) D_800B31B0 / 2) < checkpointDelta)) {
                 temp_v0 = M2C_FIELD(arg0, s16 *, 0x13C);
                 if ((temp_v0 < 0) || (*(u16 *) (D_800B3020 + temp_v0 * 4) != 0xFFFF)) {
-                    var_s2 = 0x7FFF;
+                    checkpointIndex = 0x7FFF;
                 } else {
-                    u16 checkpoint = func_8003EF0C((s16)var_s2);
+                    u16 checkpoint = func_8003EF0C((s16)checkpointIndex);
                     if (checkpoint != 0) {
                         M2C_FIELD(arg0, s16 *, 0x13C) = 0;
                     } else {
@@ -112,9 +112,9 @@ void updateRacerProgress(void *arg0) {
                                     func_80066D1C();
                                     M2C_FIELD(arg0, u8 *, 0x130) = 1U;
                                     func_8006EE30(arg0);
-                                    temp_v0_2 = func_8003F46C(arg0);
-                                    M2C_FIELD(arg0, s16 *, 0x248) = temp_v0_2;
-                                    if (temp_v0_2 == 1) {
+                                    positionRank = func_8003F46C(arg0);
+                                    M2C_FIELD(arg0, s16 *, 0x248) = positionRank;
+                                    if (positionRank == 1) {
                                         if (D_80093268 == 0) {
                                             func_800D0F68((s32) M2C_FIELD(arg0, s16 *, 0x216));
                                         }
@@ -139,13 +139,13 @@ void updateRacerProgress(void *arg0) {
                                 M2C_FIELD(arg0, u8 *, 0x130) = 1U;
                                 func_8006EE30(arg0);
                                 func_80040628(arg0);
-                                var_s1 = 2;
+                                placeNum = 2;
                                 if (raceObjectCount < 2) {
-                                    var_s1 = raceObjectCount;
+                                    placeNum = raceObjectCount;
                                 }
-                                temp_v0_3 = func_8003F46C(arg0);
-                                M2C_FIELD(arg0, s16 *, 0x248) = temp_v0_3;
-                                if (temp_v0_3 == var_s1) {
+                                finishPos = func_8003F46C(arg0);
+                                M2C_FIELD(arg0, s16 *, 0x248) = finishPos;
+                                if (finishPos == placeNum) {
                                     func_8003F5CC();
                                     func_800D07F8(0x136, (s32) &func_800D17AC, 0);
                                     func_800D07F8(0x140, (s32) &func_8003EF4C, 0);
@@ -156,10 +156,10 @@ void updateRacerProgress(void *arg0) {
                 }
             }
         }
-        if (!(func_8003E70C(arg0, var_s2 & 0xFFFF) & 0xFF)) {
-            M2C_FIELD(arg0, u16 *, 0x142) = var_s2;
-            temp_v0_4 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x110), u8 *, 6);
-            switch (temp_v0_4) {
+        if (!(func_8003E70C(arg0, checkpointIndex & 0xFFFF) & 0xFF)) {
+            M2C_FIELD(arg0, u16 *, 0x142) = checkpointIndex;
+            racerKind = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x110), u8 *, 6);
+            switch (racerKind) {
             case 2:
             case 5:
             case 8:
@@ -177,10 +177,10 @@ void updateRacerProgress(void *arg0) {
             case 10:
             case 11:
             case 15:
-                temp_a0_4 = M2C_FIELD(arg0, M2C_UNK **, 0x138);
-                M2C_FIELD(arg0, M2C_UNK **, 0x148) = temp_a0_4;
-                M2C_FIELD(arg0, s16 *, 0x14C) = (s16) ((s16) M2C_FIELD(arg0, s16 *, 0xF8) / (s32) M2C_FIELD(temp_a0_4, s32 *, 0x80));
-                M2C_FIELD(arg0, s16 *, 0x14E) = (s16) ((s16) M2C_FIELD(arg0, s16 *, 0xFA) / (s32) M2C_FIELD(temp_a0_4, s32 *, 0x84));
+                courseData = M2C_FIELD(arg0, M2C_UNK **, 0x138);
+                M2C_FIELD(arg0, M2C_UNK **, 0x148) = courseData;
+                M2C_FIELD(arg0, s16 *, 0x14C) = (s16) ((s16) M2C_FIELD(arg0, s16 *, 0xF8) / (s32) M2C_FIELD(courseData, s32 *, 0x80));
+                M2C_FIELD(arg0, s16 *, 0x14E) = (s16) ((s16) M2C_FIELD(arg0, s16 *, 0xFA) / (s32) M2C_FIELD(courseData, s32 *, 0x84));
                 M2C_FIELD(arg0, M2C_UNK **, 0x150) = (void *) M2C_FIELD(arg0, M2C_UNK **, 0x110);
                 M2C_FIELD(arg0, u16 *, 0x144) = (u16) M2C_FIELD(arg0, u16 *, 0x1CE);
                 M2C_FIELD(arg0, u16 *, 0x140) = (u16) M2C_FIELD(arg0, u16 *, 0x13E);

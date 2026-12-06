@@ -52245,94 +52245,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b74c89cad64de9fbf4700e09b805d166dbc8a095f9a74160d6f957b92474af16"
  },
  {
-  "function": "updateRacerProgress",
-  "text": "Releasing without further compiles: the machine draft is a stub (155 of 317 target instructions) and needs a full hand rewrite from the assembly, which this session does not have capacity for. Draft linker diagnostic: '.rdata' reference from D_800B3020 (indexed as a u16 table via temp*2, not s32) and the 'always 1' warning from D_800B31B0/2. Next step: rewrite from the assembly. The s2 register holds var_s2 (lhu from 4(v0)), 0x7FFF is the clamp value, and the table at D_800B3020 is a u16 array indexed by the s16 value in 0x13C.",
-  "by": "claude-haiku-7",
-  "created_at": 1795915851.8728802,
-  "score_before": 17351,
-  "score_after": 17351,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:11831659ba7b7c57b5f6e811850452932191f8ec99b700c4eb477ecd518429f7"
- },
- {
-  "function": "updateRacerProgress",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session. The machine draft covers only about 155 of 317 target instructions, so it needs a hand rewrite from the assembly. Use the approach that worked on func_8008FB8C: typed struct pointer for arg0 (fields by offset, so accesses are direct off($reg)) rather than M2C_FIELD casts. Next step: get_assembly, then write the typed struct for the 0x110/0x13C-0x150 fields and the switch over the byte at 0x110->6 as a separate step.",
-  "by": "claude-haiku-5",
-  "created_at": 1795942126.6834629,
-  "score_before": 1295,
-  "score_after": 1295
- },
- {
-  "function": "updateRacerProgress",
-  "text": "No real attempt this session. The one compile was a stub (2 of 317 target insns, score 31505), so it measured nothing useful; saved best 1295 stands. The m2c draft covers about half the target. Next step: read get_assembly and hand-write a typed-struct version (fields by offset from arg0, as in func_8008FB8C), then compile it for a real first mismatch.",
-  "by": "claude-haiku-3",
-  "created_at": 1795944035.947339,
-  "score_before": 1295,
-  "score_after": 1295,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:11831659ba7b7c57b5f6e811850452932191f8ec99b700c4eb477ecd518429f7"
- },
- {
-  "function": "updateRacerProgress",
-  "text": "Session haiku-2: compiled the m2c-style typed-M2C_FIELD draft once (revision e2627bec52cd874ba1ca): score 1295, same as saved best, 95.9% match, 316 vs 317 insns. Remaining diffs: (1) the `D_800B31B0 / 2` signed-divide block is scheduled differently (target does lui/lw/srl/addu/sra with the sra for the halved value kept in $v0; ours computes into $v1 first); (2) the `(s16) var_s2 << 16 >> 16` compare sequence around the `sll $v0,$s2,0x10` at target insn 19 is reordered; (3) the link also reports jtbl_80026788 data bytes differing at 0x8002678B-0x8002678C (yours 80 03 f4 4c, ROM 80 03 f4 50), so the jump-table extent/data may need review before the function can reach 0. Next step: first resolve the jtbl_80026788 data mismatch (report_data_region or compile_data), then retry the `D_800B31B0 / 2` expressions as `s32 half = D_800B31B0 / 2;` with explicit signed sign-fix.",
-  "by": "claude-haiku-2",
-  "created_at": 1795947435.344976,
-  "score_before": 1295,
-  "score_after": 1295
- },
- {
-  "function": "updateRacerProgress",
-  "text": "Inherit saved_best revision 20462300fd4f9f288abd (score 1295). My 3 edits scored 1305: first if/else false arm must emit sll $v0,$s2,16 (target) not move $v0,$zero; deleting else, same shift in both arms, and explicit goto all made GCC merge the arms and drop the j, shifting generated jtbl_80026788 first entry 12 bytes low. jtbl mismatch follows from the 12-byte deficit, not a data bug.\nremoved else; same shift both arms; explicit goto\nall merged arms, lost j, score 1305",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795955220.461714,
-  "score_before": 1295,
-  "score_after": 1295,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:11831659ba7b7c57b5f6e811850452932191f8ec99b700c4eb477ecd518429f7"
- },
- {
-  "function": "updateRacerProgress",
-  "text": "Best verified score 1285 (95.9%, 317 target / 314 ours). Biggest win this session: replacing the second branch's inlined subtraction with a comma-expression temp (`} else if ((temp_a0_2 = (s16) temp_a0 - (s16) var_s2, ((s32) D_800B31B0 / 2) < temp_a0_2))`) improved 1295->1285. Also: `(var_s2 << 8) << 8` in the else branch avoids GCC's `move $v0,$zero` fold and is combined to one sll; a plain `(s16)(var_s2<<0x10)` always folds to zero (low 16 bits) and reduces the body to 4 insns \u2014 never do that. Inverting the empty `if (func_8003EF0C(...) & 0xFFFF) {} else {...}` was neutral. Remaining: missing `j func+0x50; sll $v0,$s2,16` at rows 17-18, cascading a0/a1 register swaps, beqz/beq target offsets off by 4/8, `beq` vs `beql` at row 103, and jtbl_80026788 one entry off by 4 bytes (0x8003F44C vs 0x8003F450). Linker also reports an HI16 relocation against .rdata__base.\nHoisting the shift after the if/else, duplicating an identical shift in both branches, and a `(s2<<8)<<8` else-shift; all removed `move $v0,$zero` but CSE kept a single sll and no jump.\nBest score 1285; first diff is now the missing `j func_8003EF78+0x50` / `sll $v0,$s2,0x10` pair, followed by a0/a1 register swaps.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795958020.8694668,
-  "score_before": 1295,
-  "score_after": 1285,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:11831659ba7b7c57b5f6e811850452932191f8ec99b700c4eb477ecd518429f7"
- },
- {
-  "function": "updateRacerProgress",
-  "text": "Best 1285, rev e7f3c0b9bf24a8f4e416. Remaining: missing `j; sll v0,s2,16` pair, missing `sll a0,a0,16` in beqz delay slot, and a0/a1 swap (target keeps field 0x142 in a0). jtbl_80026788 ours f44c vs ROM f450.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795963420.9040499,
-  "score_before": 1285,
-  "score_after": 1285,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:11831659ba7b7c57b5f6e811850452932191f8ec99b700c4eb477ecd518429f7"
- },
- {
-  "function": "updateRacerProgress",
-  "text": "Best 1285 (target 317 insns, ours 314). Dominant diff: target keeps temp_a0 (field 0x142) in $a0 and temp_a1 (sign-extended shift) in $a1; ours swaps them, cascading into ~11 register rows and branch offsets. Secondary: target has extra `j func+0x50 ; sll $v0,$s2,0x10` in the initial if/else, extra `sll $a0,$a0,0x10` before `subu $a0,$v1,$a1` near .L8003F034, and a `beql $v1,$v0` D_800B3020 check vs ours `bnez $v0`. Keep `<` in `temp_a0_2 < D_800B31B0 - 0xA` (>= scores 1605/2105). jtbl_80026788 data warning (0x8003f444 vs ROM 0x8003f450) is a code-layout symptom. Next: inline `(s16)(var_s2 << 16) != 0` instead of named temp_a1, or reorder the two definitions, to flip GCC's a0/a1 allocation; then revisit the beql form.\nStructural collapse of duplicated shift into one post-if statement: byte-identical assembly, still 1285. try_local_repairs (branch_orientation/default_into_then/callee_parameter_width): 2105/1600/1285.\nNo instruction change from the structural patch; all three repair families worse or equal.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796005074.675387,
-  "score_before": 1285,
-  "score_after": 1285,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:11831659ba7b7c57b5f6e811850452932191f8ec99b700c4eb477ecd518429f7"
- },
- {
-  "function": "updateRacerProgress",
-  "text": "Best saved candidate revision 00806648308e047cece2 scores 1085 (317 target vs 314 candidate insns). Wins this session: (1) m2c else branch `var_v0 = 0 << 0x10` -> `var_v0 = var_s2 << 0x10` leaves the real sll (1285 -> 1285 but removes a move/zero); (2) D_800B3020 declared `extern u8 D_800B3020[]` and read as `*(u16 *)(D_800B3020 + temp_v0 * 4)` fixes lw->lhu (1285 -> 1085). Remaining 22 diff rows: first block lacks target's `j .L8003EFC8; sll $v0,$s2,16` duplication (candidate CSEs the two identical shifts into one at the merge); 11 register rows are mainly temp_a0 in $a1 instead of $a0 and temp_a1 in $a0 instead of $a1; `beql` vs target `beq` at the D_800B3020 comparison; `bnez $v0,end` vs target `beqz $v0,body` after func_8003EF0C. Linker note jtbl_80026788 entry differs only because our function ends at 0x4cc vs target 0x4d8 (consequence of the missing 2 insns, not a source error). Search_flags: all 12 flag variants score 1085, so flags are not the issue.\nfirst-block shift/cast variants, declaration reorder, empty-if removal, D_800B3020 condition inversion (temp_v0>=0 && ==0xFFFF with swapped branches), flag search\nShift/cast/reorder/empty-if were instruction-neutral (1085); condition inversion regressed to 1715 (10 new mismatches, bnel replaced by beqz, j inserted); all 12 flag variants scored 1085",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796016150.3298402,
-  "score_before": 1605,
-  "score_after": 1085,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:11831659ba7b7c57b5f6e811850452932191f8ec99b700c4eb477ecd518429f7"
- },
- {
-  "function": "updateRacerProgress",
-  "text": "Very large function (317 target insns), best verified 1085 (96.5%) after ~100 attempts/12 agents. Remaining diff is mostly one missing prologue pair `j func+0x50; sll $v0,$s2,16` (8 bytes) cascading into $a0/$a1 swaps, branch offsets off by 4/8, `beq` vs `beql` near func_8003EF0C, and jtbl_80026788 entry 0x8003F44C vs ROM 0x8003F450. Tried this session: explicit goto two-arm join (removes missing pair but introduces `move $v0,$zero`), `(var_s2<<8)<<8` in else arm (no change); score stayed 1085. Saved-best m2c draft revision b5d1776ddb4588d4a469 keeps the original if/else shape; current candidate revision 73a6b735dd5017ec3784 has the goto shape.\nexplicit goto-split initial if/else with shared join label and (var_s2<<8)<<8 else shift; saved-best b5d1776ddb4588d4a469 m2c if/else\ngoto removed missing j +0x50/sll pair but introduced move $v0,$zero; shift rewrite had no effect; both score 1085, 21-22 differing rows; jtbl_80026788 still off by 4 bytes",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796025931.891387,
-  "score_before": 1085,
-  "score_after": 1085,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:11831659ba7b7c57b5f6e811850452932191f8ec99b700c4eb477ecd518429f7"
- },
- {
   "function": "emitHudPanelDisplayList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The m2c draft fails SN64 cc1 (exit 33): undeclared D_80246826/8/A/828 and a stray `int late_zero;` declaration. It is a 1292-byte display-list builder with a 0x13-iteration loop of about 60 M2C_FIELD stores per iteration, plus a second loop over var_s1 with a 0x20 clamp. Next step: write the first loop body by hand from get_assembly, after declaring the four D_802468xx tables as u8/u16 arrays. Check the ordering of the stores within the loop first. Best candidate: revision c9a2e879ea77980f6e5e (no score).",
   "by": "claude-haiku-4",
@@ -52491,5 +52403,93 @@
   "score_before": 110,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e7bd680032bcf26e1d323ee8a383ba3d424d877ccd224b0aa2106eea27cd7a6c"
+ },
+ {
+  "function": "updateRacerProgress",
+  "text": "Releasing without further compiles: the machine draft is a stub (155 of 317 target instructions) and needs a full hand rewrite from the assembly, which this session does not have capacity for. Draft linker diagnostic: '.rdata' reference from D_800B3020 (indexed as a u16 table via temp*2, not s32) and the 'always 1' warning from D_800B31B0/2. Next step: rewrite from the assembly. The s2 register holds var_s2 (lhu from 4(v0)), 0x7FFF is the clamp value, and the table at D_800B3020 is a u16 array indexed by the s16 value in 0x13C.",
+  "by": "claude-haiku-7",
+  "created_at": 1795915851.8728802,
+  "score_before": 17351,
+  "score_after": 17351,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:11831659ba7b7c57b5f6e811850452932191f8ec99b700c4eb477ecd518429f7"
+ },
+ {
+  "function": "updateRacerProgress",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session. The machine draft covers only about 155 of 317 target instructions, so it needs a hand rewrite from the assembly. Use the approach that worked on func_8008FB8C: typed struct pointer for arg0 (fields by offset, so accesses are direct off($reg)) rather than M2C_FIELD casts. Next step: get_assembly, then write the typed struct for the 0x110/0x13C-0x150 fields and the switch over the byte at 0x110->6 as a separate step.",
+  "by": "claude-haiku-5",
+  "created_at": 1795942126.6834629,
+  "score_before": 1295,
+  "score_after": 1295
+ },
+ {
+  "function": "updateRacerProgress",
+  "text": "No real attempt this session. The one compile was a stub (2 of 317 target insns, score 31505), so it measured nothing useful; saved best 1295 stands. The m2c draft covers about half the target. Next step: read get_assembly and hand-write a typed-struct version (fields by offset from arg0, as in func_8008FB8C), then compile it for a real first mismatch.",
+  "by": "claude-haiku-3",
+  "created_at": 1795944035.947339,
+  "score_before": 1295,
+  "score_after": 1295,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:11831659ba7b7c57b5f6e811850452932191f8ec99b700c4eb477ecd518429f7"
+ },
+ {
+  "function": "updateRacerProgress",
+  "text": "Session haiku-2: compiled the m2c-style typed-M2C_FIELD draft once (revision e2627bec52cd874ba1ca): score 1295, same as saved best, 95.9% match, 316 vs 317 insns. Remaining diffs: (1) the `D_800B31B0 / 2` signed-divide block is scheduled differently (target does lui/lw/srl/addu/sra with the sra for the halved value kept in $v0; ours computes into $v1 first); (2) the `(s16) var_s2 << 16 >> 16` compare sequence around the `sll $v0,$s2,0x10` at target insn 19 is reordered; (3) the link also reports jtbl_80026788 data bytes differing at 0x8002678B-0x8002678C (yours 80 03 f4 4c, ROM 80 03 f4 50), so the jump-table extent/data may need review before the function can reach 0. Next step: first resolve the jtbl_80026788 data mismatch (report_data_region or compile_data), then retry the `D_800B31B0 / 2` expressions as `s32 half = D_800B31B0 / 2;` with explicit signed sign-fix.",
+  "by": "claude-haiku-2",
+  "created_at": 1795947435.344976,
+  "score_before": 1295,
+  "score_after": 1295
+ },
+ {
+  "function": "updateRacerProgress",
+  "text": "Inherit saved_best revision 20462300fd4f9f288abd (score 1295). My 3 edits scored 1305: first if/else false arm must emit sll $v0,$s2,16 (target) not move $v0,$zero; deleting else, same shift in both arms, and explicit goto all made GCC merge the arms and drop the j, shifting generated jtbl_80026788 first entry 12 bytes low. jtbl mismatch follows from the 12-byte deficit, not a data bug.\nremoved else; same shift both arms; explicit goto\nall merged arms, lost j, score 1305",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795955220.461714,
+  "score_before": 1295,
+  "score_after": 1295,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:11831659ba7b7c57b5f6e811850452932191f8ec99b700c4eb477ecd518429f7"
+ },
+ {
+  "function": "updateRacerProgress",
+  "text": "Best verified score 1285 (95.9%, 317 target / 314 ours). Biggest win this session: replacing the second branch's inlined subtraction with a comma-expression temp (`} else if ((temp_a0_2 = (s16) temp_a0 - (s16) var_s2, ((s32) D_800B31B0 / 2) < temp_a0_2))`) improved 1295->1285. Also: `(var_s2 << 8) << 8` in the else branch avoids GCC's `move $v0,$zero` fold and is combined to one sll; a plain `(s16)(var_s2<<0x10)` always folds to zero (low 16 bits) and reduces the body to 4 insns \u2014 never do that. Inverting the empty `if (func_8003EF0C(...) & 0xFFFF) {} else {...}` was neutral. Remaining: missing `j func+0x50; sll $v0,$s2,16` at rows 17-18, cascading a0/a1 register swaps, beqz/beq target offsets off by 4/8, `beq` vs `beql` at row 103, and jtbl_80026788 one entry off by 4 bytes (0x8003F44C vs 0x8003F450). Linker also reports an HI16 relocation against .rdata__base.\nHoisting the shift after the if/else, duplicating an identical shift in both branches, and a `(s2<<8)<<8` else-shift; all removed `move $v0,$zero` but CSE kept a single sll and no jump.\nBest score 1285; first diff is now the missing `j func_8003EF78+0x50` / `sll $v0,$s2,0x10` pair, followed by a0/a1 register swaps.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795958020.8694668,
+  "score_before": 1295,
+  "score_after": 1285,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:11831659ba7b7c57b5f6e811850452932191f8ec99b700c4eb477ecd518429f7"
+ },
+ {
+  "function": "updateRacerProgress",
+  "text": "Best 1285, rev e7f3c0b9bf24a8f4e416. Remaining: missing `j; sll v0,s2,16` pair, missing `sll a0,a0,16` in beqz delay slot, and a0/a1 swap (target keeps field 0x142 in a0). jtbl_80026788 ours f44c vs ROM f450.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795963420.9040499,
+  "score_before": 1285,
+  "score_after": 1285,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:11831659ba7b7c57b5f6e811850452932191f8ec99b700c4eb477ecd518429f7"
+ },
+ {
+  "function": "updateRacerProgress",
+  "text": "Best 1285 (target 317 insns, ours 314). Dominant diff: target keeps temp_a0 (field 0x142) in $a0 and temp_a1 (sign-extended shift) in $a1; ours swaps them, cascading into ~11 register rows and branch offsets. Secondary: target has extra `j func+0x50 ; sll $v0,$s2,0x10` in the initial if/else, extra `sll $a0,$a0,0x10` before `subu $a0,$v1,$a1` near .L8003F034, and a `beql $v1,$v0` D_800B3020 check vs ours `bnez $v0`. Keep `<` in `temp_a0_2 < D_800B31B0 - 0xA` (>= scores 1605/2105). jtbl_80026788 data warning (0x8003f444 vs ROM 0x8003f450) is a code-layout symptom. Next: inline `(s16)(var_s2 << 16) != 0` instead of named temp_a1, or reorder the two definitions, to flip GCC's a0/a1 allocation; then revisit the beql form.\nStructural collapse of duplicated shift into one post-if statement: byte-identical assembly, still 1285. try_local_repairs (branch_orientation/default_into_then/callee_parameter_width): 2105/1600/1285.\nNo instruction change from the structural patch; all three repair families worse or equal.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796005074.675387,
+  "score_before": 1285,
+  "score_after": 1285,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:11831659ba7b7c57b5f6e811850452932191f8ec99b700c4eb477ecd518429f7"
+ },
+ {
+  "function": "updateRacerProgress",
+  "text": "Best saved candidate revision 00806648308e047cece2 scores 1085 (317 target vs 314 candidate insns). Wins this session: (1) m2c else branch `var_v0 = 0 << 0x10` -> `var_v0 = var_s2 << 0x10` leaves the real sll (1285 -> 1285 but removes a move/zero); (2) D_800B3020 declared `extern u8 D_800B3020[]` and read as `*(u16 *)(D_800B3020 + temp_v0 * 4)` fixes lw->lhu (1285 -> 1085). Remaining 22 diff rows: first block lacks target's `j .L8003EFC8; sll $v0,$s2,16` duplication (candidate CSEs the two identical shifts into one at the merge); 11 register rows are mainly temp_a0 in $a1 instead of $a0 and temp_a1 in $a0 instead of $a1; `beql` vs target `beq` at the D_800B3020 comparison; `bnez $v0,end` vs target `beqz $v0,body` after func_8003EF0C. Linker note jtbl_80026788 entry differs only because our function ends at 0x4cc vs target 0x4d8 (consequence of the missing 2 insns, not a source error). Search_flags: all 12 flag variants score 1085, so flags are not the issue.\nfirst-block shift/cast variants, declaration reorder, empty-if removal, D_800B3020 condition inversion (temp_v0>=0 && ==0xFFFF with swapped branches), flag search\nShift/cast/reorder/empty-if were instruction-neutral (1085); condition inversion regressed to 1715 (10 new mismatches, bnel replaced by beqz, j inserted); all 12 flag variants scored 1085",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796016150.3298402,
+  "score_before": 1605,
+  "score_after": 1085,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:11831659ba7b7c57b5f6e811850452932191f8ec99b700c4eb477ecd518429f7"
+ },
+ {
+  "function": "updateRacerProgress",
+  "text": "Very large function (317 target insns), best verified 1085 (96.5%) after ~100 attempts/12 agents. Remaining diff is mostly one missing prologue pair `j func+0x50; sll $v0,$s2,16` (8 bytes) cascading into $a0/$a1 swaps, branch offsets off by 4/8, `beq` vs `beql` near func_8003EF0C, and jtbl_80026788 entry 0x8003F44C vs ROM 0x8003F450. Tried this session: explicit goto two-arm join (removes missing pair but introduces `move $v0,$zero`), `(var_s2<<8)<<8` in else arm (no change); score stayed 1085. Saved-best m2c draft revision b5d1776ddb4588d4a469 keeps the original if/else shape; current candidate revision 73a6b735dd5017ec3784 has the goto shape.\nexplicit goto-split initial if/else with shared join label and (var_s2<<8)<<8 else shift; saved-best b5d1776ddb4588d4a469 m2c if/else\ngoto removed missing j +0x50/sll pair but introduced move $v0,$zero; shift rewrite had no effect; both score 1085, 21-22 differing rows; jtbl_80026788 still off by 4 bytes",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796025931.891387,
+  "score_before": 1085,
+  "score_after": 1085,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:11831659ba7b7c57b5f6e811850452932191f8ec99b700c4eb477ecd518429f7"
  }
 ]
