@@ -1,33 +1,37 @@
-s32 getSlotTableEntry(s32 arg0, s16 arg1, s16 arg2, s32 arg3) {
-    s32 t0;
-    s32 t0_1;
-    s32 sel = arg3 & 0xFF;
+/* Returns the address of a slot table entry in the player's slot data. kind selects one
+ * of three byte tables in the object at +0x808, +0x828 or +0x848; the entry is picked by
+ * the byte at slot index (slot << 1) plus column, and each entry is 8 bytes past a 0x10
+ * header. An unknown kind returns an unset value. */
+s32 getSlotTableEntry(s32 obj, s16 slot, s16 column, s32 kind) {
+    s32 entry;
+    s32 offset;
+    s32 sel = kind & 0xFF;
 
     switch (sel) {
     case 0: {
-        s32 b = (s32)((u32)arg0 + (u32)(arg1 << 1));
+        s32 b = (s32)((u32)obj + (u32)(slot << 1));
         b = *(u8 *)(b + 0x828);
-        t0_1 = (b + arg2) * 8 + 0x10;
-        t0 = arg0 + t0_1;
+        offset = (b + column) * 8 + 0x10;
+        entry = obj + offset;
         break;
     }
     case 2: {
-        s32 b = (s32)((u32)arg0 + (u32)(arg1 << 1));
+        s32 b = (s32)((u32)obj + (u32)(slot << 1));
         b = *(u8 *)(b + 0x848);
-        t0_1 = (b + arg2) * 8 + 0x10;
-        t0 = arg0 + t0_1;
+        offset = (b + column) * 8 + 0x10;
+        entry = obj + offset;
         break;
     }
     case 1: {
-        s32 b = (s32)((u32)arg0 + (u32)(arg1 << 1));
+        s32 b = (s32)((u32)obj + (u32)(slot << 1));
         b = *(u8 *)(b + 0x808);
-        t0_1 = (b + arg2) * 8 + 0x10;
-        t0 = arg0 + t0_1;
+        offset = (b + column) * 8 + 0x10;
+        entry = obj + offset;
         break;
     }
     default:
         goto end;
     }
 end:
-    return t0;
+    return entry;
 }
