@@ -29,7 +29,7 @@ extern M2C_UNK *piDevMgrEvtQueue;
 extern M2C_UNK *piDevMgrAccessQueue;
 extern M2C_UNK *piDevMgrDma;
 extern M2C_UNK *piDevMgrEdma;
-extern s32 piThreadStack;
+extern s32 piAccessQueueEnabled;
 extern M2C_UNK piThread;
 extern M2C_UNK piEventQueue;
 extern M2C_UNK piEventMsgBuf;
@@ -53,7 +53,7 @@ void osCreatePiManager(s32 priority, M2C_UNK *cmdQueue, M2C_UNK *cmdBuf, M2C_UNK
         osCreateMesgQueue(cmdQueue, cmdBuf, cmdMsgCount);
         eventQueue = &piEventQueue;
         do { osCreateMesgQueue(eventQueue, &piEventMsgBuf, 1); } while (0);
-        if (piThreadStack == 0) {
+        if (piAccessQueueEnabled == 0) {
             func_80077D40();
         }
         osSetEventMesg(8, eventQueue, 0x22222222);
@@ -71,7 +71,7 @@ void osCreatePiManager(s32 priority, M2C_UNK *cmdQueue, M2C_UNK *cmdBuf, M2C_UNK
         piDevMgrThread = &piThread;
         piDevMgrCmdQueue = cmdQueue;
         piDevMgrEdma = &osEPiRawStartDma;
-        osCreateThread(&piThread, 0, &__osDevMgrMain, devMgrActive, (M2C_UNK *)((char *)&piThreadStack + 0x2C400), priority);
+        osCreateThread(&piThread, 0, &__osDevMgrMain, devMgrActive, (M2C_UNK *)((char *)&piAccessQueueEnabled + 0x2C400), priority);
         do { osStartThread(&piThread);
         __osRestoreInt(savedInt); } while (0);
         if (restorePriority != -1) {

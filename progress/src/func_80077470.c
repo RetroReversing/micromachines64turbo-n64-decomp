@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern s32 D_8009A2B0;
-extern M2C_UNK D_800C5510;
-extern M2C_UNK D_800C5520;
+extern s32 __osSiAccessQueueEnabled;
+extern M2C_UNK __osSiMesgBuf;
+extern M2C_UNK __osSiAccessQueue;
 
 void func_80077470(void) {
-    D_8009A2B0 = 1;
-    osCreateMesgQueue(&D_800C5520, &D_800C5510, 1);
-    osSendMesg(&D_800C5520, 0, 0);
+    __osSiAccessQueueEnabled = 1;
+    osCreateMesgQueue(&__osSiAccessQueue, &__osSiMesgBuf, 1);
+    osSendMesg(&__osSiAccessQueue, 0, 0);
 }
