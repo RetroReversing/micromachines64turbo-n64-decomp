@@ -16,7 +16,7 @@ M2C_UNK updateRacerPhase();                            /* extern */
 M2C_UNK updateRacerSoundState();                            /* extern */
 M2C_UNK updateRacerEffectCountdown();                            /* extern */
 M2C_UNK func_80070590();                            /* extern */
-M2C_UNK func_80070A30();                            /* extern */
+M2C_UNK updateRacerSoundVolume();                            /* extern */
 M2C_UNK updateRacerSceneEvent();                            /* extern */
 M2C_UNK updateRacerTimerEffect();                            /* extern */
 M2C_UNK tickRacerEffectCountdown();                            /* extern */
@@ -38,7 +38,7 @@ M2C_UNK updateRacerSlotFade();                            /* extern */
         updateRacerEffectCountdown();
         return;
     case 6:
-        func_80070A30();
+        updateRacerSoundVolume();
         return;
     case 7:
         updateRacerSceneEvent();

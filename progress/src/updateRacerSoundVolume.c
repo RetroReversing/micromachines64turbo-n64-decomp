@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK updateSoundChannelVolume(s16, void *, s16);            /* extern */
 
-void func_80070A30(void *arg0) {
-    updateSoundChannelVolume(M2C_FIELD(arg0, s16 *, 0x236), arg0 + 0xD4, M2C_FIELD(arg0, s16 *, 0x252));
+/* Updates the volume of this racer's sound channel, using the channel id and volume stored in the racer record. */ void updateRacerSoundVolume(void *racer) {
+    updateSoundChannelVolume(M2C_FIELD(racer, s16 *, 0x236), racer + 0xD4, M2C_FIELD(racer, s16 *, 0x252));
 }
