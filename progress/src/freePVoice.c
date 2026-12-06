@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK alLink(M2C_UNK, s32);                       /* extern */
 M2C_UNK alUnlink(M2C_UNK);                          /* extern */
 
-void _freePVoice(s32 arg0, M2C_UNK arg1) {
-    alUnlink(arg1);
-    alLink(arg1, arg0 + 0x14);
+/* Unlinks a physical voice from its list and links it onto the synth's free-voice list at offset 0x14. */ void freePVoice(s32 synth, M2C_UNK pVoice) {
+    alUnlink(pVoice);
+    alLink(pVoice, synth + 0x14);
 }
