@@ -18,7 +18,7 @@ extern s16 racerAbsLineSlopeB;
 s32 isRacerTargetWithinBounds(void);
 s32 isRacerZInRange(void);
 s32 updateRacerTargetFromBoundary(void);
-s32 func_80050F04(void);
+s32 resetRacerTargetAndCheckBounds(void);
 s32 stopAtSelectedCell(void);
 s32 updateRacerExitTarget(void);
 int abs(int);
@@ -41,7 +41,7 @@ int abs(int);
     overflowBits = scaledDelta & 0xFF800000u;
     if (overflowBits == 0) goto cont0;
     if (overflowBits == 0xFF800000u) goto cont0;
-    return func_80050F04() & 0xFF;
+    return resetRacerTargetAndCheckBounds() & 0xFF;
 cont0:
     scaledDelta = (scaledDelta >> 8) + racerBoundaryZ;
     if (D_800B84E4 == 0x40) {
@@ -49,14 +49,14 @@ cont0:
     } else if (scaledDelta < racerZ) {
         return stopAtSelectedCell() & 0xFF;
     }
-    if (racerLineSlope == racerLineSlopeB) return func_80050F04() & 0xFF;
+    if (racerLineSlope == racerLineSlopeB) return resetRacerTargetAndCheckBounds() & 0xFF;
     racerTargetX = racerX.v0 + (((scaledDelta - racerX.v1) << 8) / (racerLineSlope - racerLineSlopeB));
     if (racerLineSlopeB < racerLineSlope) {
         scaledDelta = racerLineSlopeB * (racerTargetX - racerBoundaryX);
         overflowBits = scaledDelta & 0xFF800000u;
         if (overflowBits == 0) goto cont1;
         if (overflowBits == 0xFF800000u) goto cont1;
-        return func_80050F04() & 0xFF;
+        return resetRacerTargetAndCheckBounds() & 0xFF;
 cont1:
         racerTargetZ = (scaledDelta >> 8) + racerBoundaryZ;
     } else {
@@ -64,7 +64,7 @@ cont1:
         overflowBits = scaledDelta & 0xFF800000u;
         if (overflowBits == 0) goto cont2;
         if (overflowBits == 0xFF800000u) goto cont2;
-        return func_80050F04() & 0xFF;
+        return resetRacerTargetAndCheckBounds() & 0xFF;
 cont2:
         racerTargetZ = (scaledDelta >> 8) + racerZ;
     }

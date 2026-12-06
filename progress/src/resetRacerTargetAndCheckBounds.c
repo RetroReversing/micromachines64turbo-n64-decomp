@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 isRacerTargetWithinBounds();                                /* extern */
 extern M2C_UNK racerTargetX;
 
-s32 func_80050F04(void) {
+/* Resets the racer target point to the far sentinel 0x7FFF on both axes, then returns whether it is within bounds. */ s32 resetRacerTargetAndCheckBounds(void) {
     M2C_FIELD(&racerTargetX, s32 *, 0) = 0x7FFF;
     M2C_FIELD(&racerTargetX, s32 *, 4) = 0x7FFF;
     return isRacerTargetWithinBounds() & 0xFF;
