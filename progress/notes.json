@@ -7951,7 +7951,7 @@
   "score_after": 880
  },
  {
-  "function": "func_8003C658",
+  "function": "updateRacerCamera",
   "text": "My rewrite (flat s16/s32 locals, plain pointer-offset field access, global addresses via direct symbol refs) scored 9025, worse than saved best 1140. Target stores to D_800B2710 use `lui/addiu` then `sw $v1,($v0)`, not `sw ...,%lo(sym)($at)`, so the globals are reached through a register holding the address. Also the target keeps `temp_s0 = dx` alive in $s0 across the second func call. Next step: start from saved_best (1140) and fix the D_800B2710 address-materialisation shape first.",
   "by": "claude-haiku-3",
   "created_at": 1795915319.6662688,
@@ -8124,6 +8124,14 @@
   "score_before": 2255,
   "score_after": 2255,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5e72f87ea2e289fbd8b230be12d304ae38f7fe4b819a03b4c32478e18ca5596b"
+ },
+ {
+  "function": "findFreeObjectSlot",
+  "text": "Matched and saved with function-local sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float. The record is 0x130 bytes with s32 at +0x04/+0x48/+0x78/+0x80 and a pointer-sized value at +0x74; arg0+0x0C is an s32 pointer indexed by arg1. The second scan intentionally advances only sp4, not sp0. Four unused labels with null statements (`block_7: ;`, `block_18: ;`, `block_23: ;`, `block_30: ;`) emit the target's join nops. Writing `sp0->unk48 <= sp8` (not `sp8 >= sp0->unk48`) gives the target load/slt order.",
+  "by": "opencode-hungerg-free-2",
+  "created_at": 1795915550.7922251,
+  "score_before": 19675,
+  "score_after": 0
  },
  {
   "function": "updateVehicleVisibility",
@@ -17774,7 +17782,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
  },
  {
-  "function": "func_8003C658",
+  "function": "updateRacerCamera",
   "text": "Tried a clean rewrite (s16 dx/dz/x/z locals, cam = *(s32**)(arg0+0x138), D_800B2710 assigned directly). Scored 11590 vs saved best 1140: worse. Target has 215 insns, the rewrite only 114. Differences start at the first load: target does `lw $v0,0x138($s1)` then `lh $v1,0xc($v0)` before `addiu $v0,$zero,0x800`, and the rewrite reorders those. Also the target re-loads 0x138 and uses lui/addiu for D_800B2710 six times rather than sw to %lo. Next step: start from saved best (1140) with its existing structure and fix the phase computation order (0x800 - cam[0xC]) - arg0[0xCE] first, then the branch that tests D_8009418C/arg0+0xA6. Do not use the clean rewrite as a base.",
   "by": "claude-haiku-6",
   "created_at": 1795938595.885227,
@@ -18602,7 +18610,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:57c5415fe4b978d2cd8f35723ab015890029782cb1271bba49c712f1526a93b0"
  },
  {
-  "function": "func_8003C658",
+  "function": "updateRacerCamera",
   "text": "Clean hand rewrite from the assembly (s32 s0 offset, s16 s2/s3/s4, inline abs, global writes via casts, D_800B2718 as u8* base) scores 5060 at best, worse than the saved 1140. Its first mismatches: the target keeps the 0x800 offset result in $s0 (subu $s0,$s0,$v0 after the rounding temp) while the rewrite puts it in $v1/$v0; the target's rounding uses bltzl+addiu delay-slot forms; the target keeps D_800B2710 addresses in $v0 via addiu (lui/addiu once) while the rewrite re-lui's six times. Tried: moving the rounding into one ternary expression (5350, worse). Next step: restore saved_best (1140) and try declaring the rounding temp as a separate s32 local and ordering the D_800B2710 writes through one pointer `s32 *g = &D_800B2710;` to get the single lui/addiu.",
   "by": "claude-haiku-7",
   "created_at": 1795940643.253825,
@@ -23490,7 +23498,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f8ce979e17b1c282982751b7d3cc6087a98892b23f4140449efe4eb76ade7c43"
  },
  {
-  "function": "func_8003C658",
+  "function": "updateRacerCamera",
   "text": "Best (1130) saved: first 117 instructions now match after replacing m2c's `temp_a0 = 0x800 - x; temp_s0 = temp_a0 - y;` with two assignments to temp_s0 (register fix, detailed in knowledge #4294967620). Remaining diff is localized to (a) target rows 118-135: `lui/addiu $a0,D_800B2710` computed once before `lw $v1,0x204($s1)`, `bgez`, `addu $a1,$a0,$zero`, then loads/adds/stores through $a0/$a1; candidate computes the same base twice, uses $v1 for the quotient and emits an extra lui/addiu; (b) target rows 203-212: `lui $v1,%hi(D_800B2710); addiu ...; lhu 6($v1); lhu 0xa($v1)` while candidate folds the base to D_800B2716 and uses offsets 0/4. Tried: `((u16*)&D_800B2710)[3]/[5]` and volatile u16 reads (score unchanged 1130, symbol still folds); volatile u8* local pointer (regressed 1490); `D_800B2710[0] += var_v0_4/0x1000` with `extern s32 D_800B2710[]` (regressed 1505: two base computations, `$a1` instead of `$a0`); folding the initial arithmetic into one expression (regressed 1585, loads reordered). Do not repeat these.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795953703.1526022,
@@ -25928,7 +25936,7 @@
   "score_after": 255
  },
  {
-  "function": "func_8003C658",
+  "function": "updateRacerCamera",
   "text": "Profile probe: this saved C scores 2860 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float -fforce-addr (the target reads offsets off a register holding a symbol's address), 3285 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795857560.44134,
@@ -26038,6 +26046,14 @@
   "created_at": 1795874062.3882198,
   "score_before": 20307,
   "score_after": 22746
+ },
+ {
+  "function": "findFreeObjectSlot",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 12045 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (another optimisation level of its compiler), the saved C scores 19855 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795875109.8554728,
+  "score_before": 19855,
+  "score_after": 12045
  },
  {
   "function": "updateActiveVoices",
@@ -27935,7 +27951,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a9c9a92885fd85f5efdbae681b60f676ae29da180a5ff634fd7c4949ab6556b"
  },
  {
-  "function": "func_8003C658",
+  "function": "updateRacerCamera",
   "text": "Best 1120 at revision 3868313eabc8d93c0517 (improved from inherited 1130). Winning change: replace the double-cast global RMW with a block-local pointer `{ s32 *p2710 = &D_800B2710; *p2710 = (s32) ((var_v0_4 / 0x1000) + *p2710); }`. All three cast variants scored identically 1120. Failed: plain scalar global RMW -> 1695 (address computed 3x via $v1); function-scope pointer hoisted before the multiplication -> 1415 (pointer landed in $s0, displaced temp_v0_3 into $s2, cascading 9 register diffs); function-scope declaration alone -> no effect. Remaining diff (target rows ~118-138): target computes lui/addiu $a0=&D_800B2710 right after the jal func_80049530 delay slot (sra $a0,$v0,16), then lw $v1,0x204($s1); mult; mflo; bgez $v0; addu $a1,$a0,$zero (delay slot); addiu $v0,$v0,0xFFF; sra $v0,$v0,12; lw $v1,0($a1); addu $v0,$v0,$v1; sw $v0,0($a0). Candidate emits the address computation at a different point/registers. Same shape repeats for D_800B2714 and appears to match already.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795984444.4019132,
@@ -29428,7 +29444,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:24ab5a3b3f6b8886f5fe554744d44aef1f9c162a1852deb484ff83494d25872d"
  },
  {
-  "function": "func_8003C658",
+  "function": "updateRacerCamera",
   "text": "Restored saved_best revision 3868313eabc8d93c0517 (score 1120) before release. Verified again: 1120, target 215 insns, ours 217, first diff row 118, 21 rows. Critical: keep the exact saved declarations `s32 func_800494A0();`, `s32 func_80049530(int);`, `extern s32 D_800B2714[];`, `extern u8 D_800B2718[];` \u2014 replacing them with typed prototypes/arrays causes compile errors or huge regressions. Remaining diffs: (1) target computes &D_800B2710 once into $a0 immediately after `jal func_80049530; sra $a0,$v0,16`, then `lw $v1,0x204($s1); mult; mflo; bgez $v0; addu $a1,$a0,$zero` (delay slot); `addiu $v0,$v0,0xFFF; sra $v0,$v0,12; lw $v1,0($a1); addu; sw 0($a0)`. Ours computes the base later, uses $v1 as the rounding temp and materializes a second base. (2) final `lhu` reads: target `lui $v1,%hi(D_800B2710); addiu; lhu 6($v1); lhu 0xa($v1)`, ours folds base to D_800B2716/offsets 0 and 4. This session tested 4 approaches, all worse: two pointer locals p/q (1505), u16* pairs pointer for final loads (1480), block-local pointer hoisted before the multiply (1415), inlining the multiply into the RMW expression (1700). Prior agents also tried array declaration with `D_800B2710[0] += ...` (1505) and function-scope pointer (1415); do not repeat.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795993713.4651158,
@@ -32820,7 +32836,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:88021c7d48b453cb09d7758d7cbb274998eac9289aec97d2f44c281b3bc14088"
  },
  {
-  "function": "func_8003C658",
+  "function": "updateRacerCamera",
   "text": "Extent is wrong: three routines were merged into this 215-instruction target (best score 1120). Boundary was previously reported to review; no C can match this extent until it is split. Do not tune registers here.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1796013745.298748,
@@ -33925,7 +33941,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
  },
  {
-  "function": "func_8003C658",
+  "function": "updateRacerCamera",
   "text": "Extent is CORRECT despite earlier handoff claiming \"three routines merged\": func_8003C73C and func_8003C900 resolve to internal labels inside func_8003C658; get_boundary_evidence shows a single clean jr $ra at 0x8003C7C4 and the next function func_8003C9B4 starts at 0x8003C9B4. Do not re-report a boundary problem.\n\nRemaining 21 diff rows at best=1120: (a) target computes &D_800B2710 early into $a0 right after `jal func_80049530` (before `lw $v1,0x204($s1)`/mult), candidate computes it after mflo; target keeps running value in $v0 and copies address to $a1 in the bgez delay slot, candidate copies value to $v1; (b) tail uses `lui $v1,%hi(D_800B2710)` + `lhu 0x6($v1)`/`lhu 0xa($v1)` while candidate uses `lui $v1,%hi(D_800B2716)` + offsets 0/4; (c) lhu regalloc swap in the D_800B2720 OR check.\n\nTried this session (all judged, none improved on 1120): `+=` for D_800B2710 -> 1695; direct double M2C_FIELD expression -> 1130; pointer declared before multiply -> 1415; `D_800B2710 = D_800B2710 + v/0x1000` -> 1695; removing D_800B2716 symbol via `((u16*)&D_800B2710)[3]` in temp_s3 -> identical diff (GCC still emits D_800B2716 base); full cleanup removing do-while(0), __repair_* vars and bogus 2nd arg to func_800494A0 -> 1495; do-while(0) wrapper around tail stores -> same 1120 but shifted diff (regressed one 16-instruction window).\n\nThe pointer-local `s32 *p2710` and the enclosing `do { } while (0)` are load-bearing workarounds; removing them is worse. saved_best revision 3868313eabc8d93c0517 restored.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1796019389.04193,
@@ -34532,7 +34548,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
  },
  {
-  "function": "func_8003C658",
+  "function": "updateRacerCamera",
   "text": "[Released without compiling it once; notes not checked by a compile.] Boundary evidence checked: extent 0x8003C658-0x8003C8C4 ends with jr $ra/nop and next symbol func_8003C9B4 at 0x8003C8C4. Prior handoff (opencode-hy4-flash-free-5) reports three routines were merged into this 215-instruction target and boundary was already sent to review; best score 1120 and register/source tuning cannot match until the split is resolved. No new compile attempted; not tuned.",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1796022102.270165,
@@ -41378,7 +41394,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ad91f6f5875076603b8a317482be87c1de29fe7fd35d7c57506fa024067cd28b"
  },
  {
-  "function": "func_8003C658",
+  "function": "updateRacerCamera",
   "text": "Boundary evidence contradicts the old merged-routine note: one prologue/epilogue, middle labels are reached by local branches; both candidate and ROM contain 215 instructions. Dropping the bogus second argument to func_800494A0 improved 1120\u21921060. Remaining differences are the D_800B2710/D_800B2714 read-modify-write division schedules and the shared base for the final halfword loads. Next step: try reconstructing D_800B2710 as a shared three-word vector with consistent typed accesses throughout this function.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796414662.7891479,
@@ -42616,7 +42632,7 @@
   "score_after": null
  },
  {
-  "function": "func_8003C658",
+  "function": "updateRacerCamera",
   "text": "Explicit signed bias and shift in the first D_800B2710 update improved 1060\u21921050. Final loads still materialize D_800B2710+6 rather than base+displacements; local pointer, nested record, and staged loads worsened score. Five local repairs identical. Next step: test whether modeling D_800B2710 as a full 3-word array changes constant folding of the final pair without affecting earlier accesses.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796427183.508642,
@@ -53120,19 +53136,21 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:fad7f2488c16a744e4692cc01712d18533ba901104af462b19e85afd392b98a4"
  },
  {
-  "function": "findFreeObjectSlot",
-  "text": "Matched and saved with function-local sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float. The record is 0x130 bytes with s32 at +0x04/+0x48/+0x78/+0x80 and a pointer-sized value at +0x74; arg0+0x0C is an s32 pointer indexed by arg1. The second scan intentionally advances only sp4, not sp0. Four unused labels with null statements (`block_7: ;`, `block_18: ;`, `block_23: ;`, `block_30: ;`) emit the target's join nops. Writing `sp0->unk48 <= sp8` (not `sp8 >= sp0->unk48`) gives the target load/slt order.",
-  "by": "opencode-hungerg-free-2",
-  "created_at": 1795915550.7922251,
-  "score_before": 19675,
-  "score_after": 0
+  "function": "func_80053EE0",
+  "text": "Reverified score 100: only missing nop after scriptSlotId bne, with shifted backedge displacement. GCC dbr confirms reorg moves the fallthrough sll into the slot. Explicit common-skip goto instead duplicates the taken-path slti into the slot (210); local key preload 340; alternate stack types add a base copy without restoring nop (250). Same -O1 on SN 0001-as0004 ties; other examined profiles worsen.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796525860.398654,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
  },
  {
-  "function": "findFreeObjectSlot",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 12045 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (another optimisation level of its compiler), the saved C scores 19855 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795875109.8554728,
-  "score_before": 19855,
-  "score_after": 12045
+  "function": "func_80241A88_code_8022EED0",
+  "text": "Best 6975 restored. f32 alone at 7095 still emits paired swc1 rather than sdc1. Rewriting menu case 20 to share the direct HUD draw tail scored 7220. Switch relocs and FP save still unresolved.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796525888.233197,
+  "score_before": 6975,
+  "score_after": 6975,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:cb2d8927bf55faf34fa592b0e7a50a58ea1a6a5b52009f95123e795d4701c144"
  }
 ]
