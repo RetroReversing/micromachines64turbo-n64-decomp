@@ -25,12 +25,12 @@ extern u16 D_800AD1D0;
 extern u8 D_800C2EB4;
 extern char cameraState[];
 
-void func_8002D950(void) {
-    s32 var_s0;
+/* Runs the per-frame race update for each pending frame, then the camera, draw and HUD passes. */ void updateRaceFrame(void) {
+    s32 frameIndex;
 /* Inferred frame reservation; original purpose unknown. */
 char __repair_stack_padding[8];
 
-    var_s0 = 0;
+    frameIndex = 0;
     if (D_800932A0 > 0) {
         do {
             func_8012DF4C();
@@ -45,10 +45,10 @@ char __repair_stack_padding[8];
             }
             updateCameraFocus(cameraState);
             updateCameraChannels(cameraState);
-            var_s0 += 1;
+            frameIndex += 1;
             func_80040C44();
             D_800AD1D0 += 1;
-        } while (var_s0 < D_800932A0);
+        } while (frameIndex < D_800932A0);
     }
     updateCameraAngles(cameraState);
     func_800E3E90(cameraState, D_800AD1B8);

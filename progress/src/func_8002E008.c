@@ -24,7 +24,7 @@ s32 updateTimedFadeLevel();
 s32 func_8002B698();
 s32 func_8002CF68();
 s32 resetGameSession();
-s32 func_8002D950();
+s32 updateRaceFrame();
 s32 drawSceneFrame();
 s32 func_8002DC54();
 s32 func_8002DD5C();
@@ -395,7 +395,7 @@ else
                 func_800DF074();
                 buildRdpSetupDisplayList();
                 osViBlack(0);
-                func_8002D950();
+                updateRaceFrame();
             }
             break;
         case 8:                                     /* switch 2 */
@@ -428,10 +428,10 @@ else
                 func_8002DF80();
                 if (cameraAssistSuppressed == 0)
                 {
-                    func_8002D950();
+                    updateRaceFrame();
                     if (cheatToggle6 != 0)
                     {
-                        func_8002D950();
+                        updateRaceFrame();
                     }
                 }
                 updateRumbleEffects();
