@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 playSfxAtPosition(s32, s32, s32, void *); /* extern */
 void queueSfxSlot(s32, s32, s32, s32, u8); /* extern */
 s32 findNearestObjectHit(void *, void *);           /* extern */
-s32 func_80048B50(void *, s32, s32);                /* extern */
+s32 isNeighbourTrackCellOpen(void *, s32, s32);                /* extern */
 void updateRecoveryTimer(void *);                      /* extern */
 s32 fixedSin12(s32);                             /* extern */
 s32 fixedCos12(s32);                             /* extern */
@@ -69,17 +69,17 @@ block_7:
             frontX = fixedCos12(angle) >> 0xC;
             frontZ = fixedSin12(angle);
         }
-        frontBlocked = func_80048B50(car, frontX, frontZ >> 0xC);
+        frontBlocked = isNeighbourTrackCellOpen(car, frontX, frontZ >> 0xC);
         if ((*(s16 *)((s8 *)car + 0x3E)) > 0) {
             angle = angleCopy;
             do { do { sideX = fixedSin12(angle) >> 0xC; } while (0); } while (0);
             sideZ = fixedCos12(angle + 0x800);
-            sideBlocked = func_80048B50(car, sideX, sideZ >> 0xC);
+            sideBlocked = isNeighbourTrackCellOpen(car, sideX, sideZ >> 0xC);
         } else {
             sideX = angleCopy;
             angle = (s32) -fixedSin12(sideX) >> 0xC;
             sideZ = fixedCos12(sideX);
-            sideBlocked = func_80048B50(car, angle, sideZ >> 0xC);
+            sideBlocked = isNeighbourTrackCellOpen(car, angle, sideZ >> 0xC);
         }
         if (((frontBlocked & 0xFF) != 0) & ((sideBlocked & 0xFF) == 0)) {
             (*(s16 *)((s8 *)car + 0x3E)) = (s16) ((s32) ((-(*(s16 *)((s8 *)car + 0x3E))) * 0xC80) / 4096);

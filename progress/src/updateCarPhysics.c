@@ -1,7 +1,7 @@
 s32 playSfxAtPosition(s32, s32, s32, void *);
 s32 queueSfxSlot(s32, s32, s32, s32, s32);
 s32 func_80047EBC(void *);
-s32 func_80048B50(void *, s32, s32);
+s32 isNeighbourTrackCellOpen(void *, s32, s32);
 s32 updateRecoveryTimer(void *);
 s32 fixedSin12(s32);
 s32 fixedCos12(s32);
@@ -43,14 +43,14 @@ block_7:
         *(s32 *)((s8 *)car + 4) = (s32) ((fixedSin12(heading) >> 4) + *(s32 *)((s8 *)car + 4));
         if ((u32) (((*(s16 *)((s8 *)car + 0x90) - heading) & 0xFFF) - 0x401) < 0x7FFU) {
             if (*(s16 *)((s8 *)car + 0x3C) > 0) {
-                probeX = func_80048B50(car, (-1), 0);
+                probeX = isNeighbourTrackCellOpen(car, (-1), 0);
             } else {
-                probeX = func_80048B50(car, 1, 0);
+                probeX = isNeighbourTrackCellOpen(car, 1, 0);
             }
             if (*(s16 *)((s8 *)car + 0x3E) > 0) {
-                probeY = func_80048B50(car, 0, -1);
+                probeY = isNeighbourTrackCellOpen(car, 0, -1);
             } else {
-                probeY = func_80048B50(car, 0, 1);
+                probeY = isNeighbourTrackCellOpen(car, 0, 1);
             }
             hitXOnly = ((probeX & 0xFF) != 0) & ((probeY & 0xFF) == 0);
             if (!hitXOnly) {
