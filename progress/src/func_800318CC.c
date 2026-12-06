@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_8002F9D0(M2C_UNK *, s8);                   /* extern */
 s32 func_80087950(M2C_UNK);                         /* extern */
-M2C_UNK func_80087A4C(s32, M2C_UNK);                /* extern */
+M2C_UNK setOwnedSlotState(s32, M2C_UNK);                /* extern */
 M2C_UNK func_80087C70(s32, M2C_UNK);                /* extern */
 M2C_UNK func_80087E34(s32, f32);                /* extern */
 extern s32 D_80093998;
@@ -24,7 +24,7 @@ void func_800318CC(s8 arg0) {
 
     if ((func_80087950(3) < 0x18) && (arg0 != -1)) {
         if (D_80093998 != 0) {
-            func_80087A4C(D_80093998, 0);
+            setOwnedSlotState(D_80093998, 0);
         }
         D_80093998 = func_8002F9D0(&D_801CE6C0, arg0);
         func_80087E34(D_80093998, 5.0f);

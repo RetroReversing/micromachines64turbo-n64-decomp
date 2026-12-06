@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80087A4C(s32, M2C_UNK);                /* extern */
+M2C_UNK setOwnedSlotState(s32, M2C_UNK);                /* extern */
 s32 func_80087BA4(s32);                             /* extern */
 extern s32 D_80093994;
 
 void func_800312AC(void) {
     if (D_80093994 != 0) {
-        func_80087A4C(D_80093994, 0);
+        setOwnedSlotState(D_80093994, 0);
         do {
 
         } while (func_80087BA4(D_80093994) != 0);

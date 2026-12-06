@@ -19,7 +19,7 @@ s32 func_80030AC0();
 s32 func_80030D1C();
 s16 func_80030ED8();
 s32 func_80087950();
-s32 func_80087A4C();
+s32 setOwnedSlotState();
 s32 func_80087C70();
 extern f32 D_80025E08;
 extern char D_800933C8[];
@@ -155,7 +155,7 @@ have_pos:
             }
             temp_a0 = *(s32 *)(D_800AD300 + ((s16) D_800936D8 * 4));
             if (temp_a0 != 0) {
-                func_80087A4C(temp_a0, 0);
+                setOwnedSlotState(temp_a0, 0);
             }
             temp_v0 = func_8002F9D0(*(s32 *)(D_800933C8 + (((s32)(arg0 << 0x10)) >> 0xE)), var_s1);
             *(s32 *)(D_800AD300 + ((s16) D_800936D8 * 4)) = temp_v0;

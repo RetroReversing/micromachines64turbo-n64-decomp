@@ -3,7 +3,7 @@ s32 func_8002FA20();
 s32 func_800312AC();
 s32 func_8003167C();
 s32 func_800870A4();
-s32 func_80087A4C();
+s32 setOwnedSlotState();
 s32 func_80087BA4();
 s32 func_80087C70();
 s32 func_80087E34(s32, f32);
@@ -30,7 +30,7 @@ void func_8003119C(s32 arg0, s32 arg1, s32 arg2) {
         func_8002FA20(arg0, D_800AD438, func_8003167C(arg0));
         func_800881C0(segmentLoadBase);
         if (D_80093994 != 0) {
-            func_80087A4C(D_80093994, 0);
+            setOwnedSlotState(D_80093994, 0);
             do {
 
             } while (func_80087BA4(D_80093994) != 0);

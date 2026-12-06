@@ -57645,6 +57645,78 @@
    "unit": "room_verified_1236950582418",
    "mode": "rom"
   },
+  "setOwnedSlotState": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "9672fa010a06adf01074c9720ee46031f5d9e101"
+   },
+   "symbols_sha256": "e7212cd7929b983f5c541d4062f117c6b383359aac39665d264df9928d42c6a8",
+   "recorded_at": 1796535621.043191,
+   "attempt_id": 1236950651126,
+   "source_sha256": "fbdce05dc18dc5fc6dc001d9bddf27932937b4fc064d624e12d521e869f42a03",
+   "header_sha256": "dc6189095b124fa1b61b7a1c0f7276859465e9a204674b3a82ba52ee9a02e950",
+   "context_version": 818,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O0",
+     "-g"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "5ef31522f566e75a574671e7fb34b3a19469a57d7db88f64cee3d41e5a942b25",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O0",
+      "-g"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "9672fa010a06adf01074c9720ee46031f5d9e101",
+     "game_code": "NV3E",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "room_verified_1236950582420",
+    "scoring_revision": "fa40ffae2e724e6ce8d22706624dee1f28e99880f0398aedf57b50ebe1d4711f",
+    "context_sha256": "dc6189095b124fa1b61b7a1c0f7276859465e9a204674b3a82ba52ee9a02e950"
+   },
+   "target_sha256": "ed5e8575ae144da91c1720f6e4ae7fd45320df0052a293b8b9a58ee3310dcfa5",
+   "relocations_sha256": "16d541e332013f68b0256a84104d5e0ff4c7ac255ee403ef61f3d452fd3b251c",
+   "vram": 2148039244,
+   "unit": "room_verified_1236950582420",
+   "mode": "rom"
+  },
   "func_80087E34": {
    "format": 1,
    "verdict": "exact",
@@ -90075,6 +90147,7 @@
   "96be8d20bd0aa2774f3096616614d62ee4e66b737e19e1849b736d70981043ac": "typedef struct {\n    s32 f00;\n    u8 *f04;\n    u8 pad08[4];\n    s32 f0C;\n    u8 pad10[0x24];\n    s32 f34;\n    s32 f38;\n    s32 f3C;\n    s32 f40;\n    s32 f44;\n    u8 pad48[0x2C];\n    void *f74;\n    u8 pad78[0x22];\n    u16 f9A;\n    u8 pad9C[0xE];\n    s16 fAA;\n    u16 fAC;\n    u8 padAE[9];\n    u8 fB7;\n    u8 padB8[3];\n    u8 fBB;\n    u8 padBC[0x16];\n    u8 fD2;\n    u8 fD3;\n    u8 padD4[0x5C];\n} RecF8;\n\ntypedef u8 *(*Handler)(void *, u8 *);\ntypedef struct { u32 p; } HandlerEnt;\nextern HandlerEnt D_8009A640[];\nextern s32 D_800CCF34;\nextern void *D_800CCF3C;\nextern s32 func_800883D8(s32);\nextern void func_8008A47C(void *);\nextern void func_8008A5EC(void *);\nextern s32 func_8008B7B8(void *);\n\n/* Advances the animation-script records bound to this vehicle, running opcodes until each record reaches a timed wait, then updates its timing and state. */ /* Advance animation-script records for this vehicle and update their timing and state. */ s32 advanceVehicleAnimationScript(void *vehicle, s32 scriptId)\n{\n    s32 vehicleSlot;\n    u8 opcodeByte;\n    u8 *scriptPtr;\n    s32 recordIndex;\n    s32 delayValue;\n    RecF8 *animRecord;\n\n    vehicleSlot = func_8008B7B8(vehicle);\n    recordIndex = 0;\n    animRecord = (RecF8 *)D_800CCF3C;\n    while (recordIndex < D_800CCF34) {\n        if ((animRecord->f44 == vehicleSlot) && (animRecord->f74 == vehicle) && (animRecord->f04 != NULL)) {\n            while (animRecord->f04 != NULL) {\n                scriptPtr = animRecord->f04;\n                if ((u8)*scriptPtr >= 0x80U) {\n                    if ((*scriptPtr == 0xAB) && (scriptPtr[1] == scriptId)) {\n                        break;\n                    }\n                    opcodeByte = *scriptPtr++;\n                    animRecord->f04 = ((Handler)D_8009A640[opcodeByte & 0x7F & 0xFF].p)(animRecord, scriptPtr);\n                    continue;\n                }\n                delayValue = *animRecord->f04++;\n                if (animRecord->fD2 != 0) {\n                    animRecord->fBB = *animRecord->f04++;\n                    if ((u8)animRecord->fBB >= 0x80U) {\n                        animRecord->fBB = animRecord->fBB & 0x7F;\n                        animRecord->fD2 = 0U;\n                        animRecord->fD3 = animRecord->fBB;\n                    }\n                } else {\n                    animRecord->fBB = animRecord->fD3;\n                }\n                if ((animRecord->fAC != 0) && (animRecord->fB7 == 0)) {\n                    animRecord->f9A = animRecord->fAC;\n                } else {\n                    animRecord->fB7 = 0U;\n                    opcodeByte = *animRecord->f04++;\n                    if (opcodeByte < 0x80U) {\n                        animRecord->f9A = opcodeByte;\n                    } else {\n                        animRecord->f9A = (u16)(((opcodeByte & 0x7F & 0xFF) << 8) + *animRecord->f04++);\n                    }\n                }\n                animRecord->f0C = animRecord->f0C + animRecord->f9A * 256;\n            }\n            animRecord->f3C = animRecord->f0C;\n            if (animRecord->f04 != NULL) {\n                scriptPtr = animRecord->f04 + 2;\n                delayValue = *scriptPtr++;\n                if (delayValue >= 0x80) {\n                    delayValue &= 0x7F;\n                    delayValue = delayValue << 8;\n                    delayValue = delayValue | *scriptPtr++;\n                }\n                animRecord->f0C = animRecord->f0C - delayValue * 256;\n                animRecord->fAA = 0;\n                animRecord->f9A = (u16)delayValue;\n                animRecord->f04 = scriptPtr;\n            }\n            animRecord->f40 = animRecord->f0C;\n            if (animRecord->f38 != 0) func_8008A47C(animRecord);\n            if (animRecord->f34 != 0) func_8008A5EC(animRecord);\n        }\n        recordIndex++;\n        animRecord++;\n    }\n    func_800883D8(vehicleSlot);\n    return vehicleSlot;\n}\n",
   "1b0f8e9b3d09114e693daf230d94d0ec5a4c2a3fb7cb0121702d06c41941c2ca": "typedef struct {\n    s32 value;\n    s32 other;\n} Voice_80087600;\n\ntypedef struct {\n    char pad0[0x10];\n    s32 m10;\n    char pad14[8];\n    Voice_80087600 voices[1];\n} Rec_80087600;\n\ntypedef struct {\n    char pad0[0x78];\n    void *m78;\n    char pad7C[0x2A];\n    u16 mA6;\n    char padA8[0x88];\n} ActorRec_80087600;\n\ns32 func_8008B51C(void *, void *, s32, s32, s32, s32);\ns32 func_8008B610(void *, s32, s32, s32, s32);\nextern s32 objectSlotCount;\nextern ActorRec_80087600 *dynamicSlotPool;\nextern s32 D_800CCF58;\nextern Rec_80087600 *gVoiceRecQueue;\nextern Rec_80087600 *gPendingVoiceRec;\n\n/* Starts a sound voice for a queued request: reuses the matching slot when asked, otherwise allocates one. */\ns32 requestSynVoice(s32 voiceIndex, s32 arg1, s32 arg2, s32 searchExisting, s32 requestedValue)\n{\n    s32 i;\n    ActorRec_80087600 *slotRec;\n    s32 result;\n    Rec_80087600 *voiceRec;\n\n    if (gPendingVoiceRec != NULL) {\n        voiceRec = gPendingVoiceRec;\n        gPendingVoiceRec = NULL;\n    } else {\n        voiceRec = gVoiceRecQueue;\n        if (voiceRec == NULL) {\n            D_800CCF58 = 0;\n            return 0;\n        }\n    }\n    if (D_800CCF58 == 0) {\n        D_800CCF58 = voiceRec->m10;\n    }\n    if (searchExisting != 0) {\n        i = 4;\n        slotRec = dynamicSlotPool;\n        while (i < objectSlotCount) {\n            if ((slotRec->mA6 == voiceIndex) && (slotRec->m78 == voiceRec)) {\n                if (requestedValue == -1) {\n                    requestedValue = voiceRec->voices[voiceIndex].value;\n                }\n                result = func_8008B51C(slotRec, voiceRec, voiceIndex, arg1, arg2, requestedValue);\n                D_800CCF58 = 0;\n                return result;\n            }\n            i++;\n            slotRec++;\n        }\n    }\n    result = func_8008B610(voiceRec, voiceIndex, arg1, arg2, requestedValue);\n    D_800CCF58 = 0;\n    return result;\n}\n",
   "dd7ac5fdc00d0244ce895284c6f083aca38e3f76e9ba8e3c671b830ea9e179e4": "extern s32 objectSlotCount;\nextern SlotRecord *fixedSlotPool;\n\n/* Completes pending requests in the fixed slot pool whose category matches categoryMask.\n * Bit 0 selects slots with a category, bit 1 selects slots without one. */\nvoid completePendingSlots(s32 categoryMask, s32 requestValue) {\n    s32 slotIndex;\n    s32 resultValue;\n    SlotRecord *slot;\n\n    resultValue = requestValue != 0 ? requestValue : 1;\n    slotIndex = 0;\n    slot = fixedSlotPool;\n    while (slotIndex < objectSlotCount) {\n        if ((slot->category != 0 && (categoryMask & 1)) ||\n            (slot->category == 0 && (categoryMask & 2))) {\n            if (slot->active != 0 && slot->requestState == -1) {\n                if (slot->flags & 1) {\n                    slot->result = 1;\n                    slot->requestState = 0;\n                    slot->flags &= ~1;\n                } else {\n                    slot->result = resultValue;\n                    slot->requestState = requestValue;\n                }\n            }\n        }\n        slotIndex++;\n        slot++;\n    }\n}",
+  "fbdce05dc18dc5fc6dc001d9bddf27932937b4fc064d624e12d521e869f42a03": "extern s32 objectSlotCount;\nextern void *fixedSlotPool;\n\ntypedef struct {\n    s32 flags;\n    s32 pad_4[3];\n    s32 state;\n    s32 pad_14[2];\n    s32 param;\n    s32 pad_20[9];\n    s32 ownerId;\n    char pad_48[0xE8];\n} FixedSlot;\n\n/* Sets the state of every idle pool slot owned by ownerId to newState. A slot whose flags bit 0 is set is reset to state 0 and its flag cleared instead. Returns the number of slots changed. */\ns32 setOwnedSlotState(s32 ownerId, s32 newState) {\n    s32 i;\n    s32 stateOrDefault;\n    s32 count;\n    FixedSlot *slot;\n\n    if (ownerId == 0) return 0;\n    stateOrDefault = newState ? newState : 1;\n    i = 0;\n    slot = fixedSlotPool;\n    count = 0;\n    while (i < objectSlotCount) {\n        if (slot->ownerId == ownerId && slot->state == -1) {\n            if (slot->flags & 1) {\n                slot->param = 1;\n                slot->state = 0;\n                slot->flags &= ~1;\n            } else {\n                slot->param = stateOrDefault;\n                slot->state = newState;\n            }\n            count++;\n        }\n        i++;\n        slot++;\n    }\n    return count;\n}",
   "8b17222b6745f0a5736fd8f9ec31e2d881de300c03b16ea8558b086cdf25bb33": "extern s32 D_800CCF34;\nextern void *D_800CCF3C;\n\ntypedef struct {\n    char pad_0[0x30];\n    f32 field_30;\n    char pad_34[0x10];\n    s32 field_44;\n    char pad_48[0x48];\n    f32 field_90;\n    char pad_94[0x9C];\n} Rec;\n\ns32 func_80087E34(s32 arg0, f32 arg1)\n{\n    Rec *sp0;\n    s32 sp4;\n    s32 sp8;\n    if (arg0 == 0) return 0;\nstart:\n    sp4 = 0;\n    sp0 = (Rec *)D_800CCF3C;\n    sp8 = 0;\n    while (sp4 < D_800CCF34) {\n        if (sp0->field_44 == arg0) {\n            sp0->field_30 = arg1 + sp0->field_90;\n            sp8++;\n        }\n        sp4++;\n        sp0++;\n    }\n    return sp8;\n}\n",
   "9b0c196b0aaeb6148b7b0a1e92ec5fe1b35bbb4de58bc2db7e771a6aaf910ab4": "typedef struct Voice{s32 f0,f4,f8;u32 fC;s32 f10;u32 f14,f18;u8 a[0x14];f32 f30;s32 f34,f38;u32 f3C;s32 f40;u8 b[0x50];u32 f94;u8 c[2];u16 f9A,f9C;u8 d[0xC];s16 fAA;u8 e[0x17];u8 fC3;u8 gC4[5];u8 fC9;u8 gCA[4];u8 fCE;u8 gCF[5];u8 fD4,fD5;u8 gD6[0x5A];}Voice;\nvoid alSynStopVoice(void*,void*);void func_80089838(void*,s32);s32 func_800852D0(void*,s32);void func_80088A2C(void);s32 func_80089060(void*,s32);s32 func_800898FC(void*,s32);void func_80089B4C(void*,s32,f32);s32 updateVoiceEnvelope(void*);s32 func_8008A1A4(void*);f32 func_8008A310(void*);f32 func_8008A3CC(void*);s32 func_8008A47C(void*);s32 func_8008A5EC(void*);\nextern s32 D_800CCF34;extern s32 D_800CCF38;extern Voice*D_800CCF3C;extern s32 D_800CCF48;extern s32 D_800CD1A0;\n/* Advances every active voice's events, playback state and pitch for one audio frame. */ /* Advance each active voice's events, playback state, and pitch. */ s32 updateActiveVoices(s32 frameCount){s32 voiceIndex;Voice*voice;f32 pitch;func_80088A2C();for(voiceIndex=-4,voice=D_800CCF3C;voiceIndex<D_800CCF34-4;voiceIndex++,voice++){if(voice->f4==0||(voice->f0&1))continue;if(voice->f8!=0)func_80089838(voice,voiceIndex);voice->fC=voice->fC+voice->f9C;if(voice->f9A!=0x7FFF){while(voice->f3C<voice->fC&&voice->f4!=0)func_80089060(voice,voiceIndex);if(voice->f4==0)continue;}if((voice->f38!=0)&&(voice->f14<voice->fC))func_8008A47C(voice);if((voice->f34!=0)&&(voice->f18<voice->fC))func_8008A5EC(voice);if(voice->f10!=-1){voice->f10--;if(voice->f10==-1){voice->f4=func_800852D0(voice,0);if(voice->fC9!=0){voice->fC9=0;alSynStopVoice(&D_800CD1A0,(void*)((voiceIndex*0x1C)+D_800CCF38));}}}if(voice->fC9!=0){if(voice->fC3!=0)updateVoiceEnvelope(voice);if((voice->fD4!=0)&&(voice->f94<voice->fC))func_8008A1A4(voice);pitch=voice->f30;if(voice->fD5!=0)pitch+=func_8008A3CC(voice);if(voice->fCE!=0)pitch+=func_8008A310(voice);if(voice->f8==0){func_80089B4C(voice,voiceIndex,pitch);func_800898FC(voice,voiceIndex);}}voice->fAA=(s16)((voice->fC-voice->f40)>>8);}return D_800CCF48;}\n",
   "838b69b8ebb4d48fdbb54c63582e25a0a31cf2ce9a067934d578a1bc59dcd0b1": "typedef struct { u16 instrument, patch; u8 pan, note; } SeqDrum;\ntypedef struct { char pad[0x18]; char (*patch)[7]; char pad1[4]; u16 *map; } SeqBank;\ntypedef struct { char pad[0x14]; u16 *map; } SeqMap;\ntypedef struct { char pad[0x28]; f32 *pitch; s32 *wave; } SeqWave;\ntypedef struct SeqVoice {\n char pad0[4]; u8 *cur; s32 wave, xC; char pad10[0x1C]; f32 pitch;\n char pad30[0xC]; s32 time, oldTime; char pad44[8]; f32 oldVol, vol; s32 x54;\n char pad58[0x1C]; SeqBank *bank; SeqMap *map; SeqWave *waves; char pad80[4]; SeqDrum *drums;\n char pad88[0x12]; u16 duration; char pad9C[4]; u16 xA0; char padA2[8]; u16 xAA, fixedDuration, instrument;\n char padB0[7]; u8 xB7, xB8, bend, bendDir, velocity, xBC, pan;\n char padBE[5]; u8 xC3,xC4,xC5; char padC6[3]; u8 active,mix,mixBase,oldMix,xCD,xCE,xCF,xD0,xD1,readVelocity,fixedVelocity,xD4,xD5,xD6,xD7;\n} SeqVoice;\nextern u8 *(*D_8009A640[])(SeqVoice *, u8 *);\nvoid func_80085478(); void func_80089838(); void func_80089D00(); void func_8008A154();\ns32 alSynStopVoice(s32 *, s32); s32 alSynSetVol(s32 *,s32,s32,s32); s32 alSynSetFXMix(s32 *,s32,u8);\nextern s32 D_800CCF38,D_800CCF48,D_800CD1A0;\nvoid func_80089060(SeqVoice *v, int voice) {\n u8 *p; u8 b; int note, index; SeqWave *waves; s32 wave;\n p=v->cur;\n while (p && (b=*p)>=0x80U) {\n  p=(*(u8 *(**)(SeqVoice *,u8 *))((u32)D_8009A640 + (({ ((u8)(b&0x7F)) * 4U; }))))(v,p+1);\n }\n v->cur=p;\n if(p) {\n  v->oldVol=v->vol;\n  note=*v->cur++;\n  if(v->readVelocity) {\n   v->velocity=*v->cur++;\n   if(v->velocity>=0x80U) {\n    v->velocity &= 0x7F;\n    v->readVelocity=0;\n    v->fixedVelocity=v->velocity;\n   }\n  } else v->velocity=v->fixedVelocity;\n  if(v->fixedDuration) {\n   if (!v->xB7) v->duration=v->fixedDuration;\n   else {\n    v->xB7=0;\n    b=*v->cur++;\n    if(b<0x80U) v->duration=b;\n    else v->duration=((u8)(b&0x7F)<<8)+*v->cur++;\n   }\n  } else {\n   b=*v->cur++;\n   if(b<0x80U) v->duration=b;\n   else v->duration=((u8)(b&0x7F)<<8)+*v->cur++;\n  }\n  v->oldTime=v->time;\n  v->time=v->time+(v->duration*256U);\n  v->xAA=0;\n  v->xD0=v->xCF;\n  v->xD1=0;\n  if(v->bank && !v->drums && v->bank->map[v->instrument]==0xFFFF) note=0x60;\n  if(note!=0x60) {\n   waves=v->waves;\n   if(v->drums) {\n    v->instrument=v->drums[note].instrument;\n    v->pan=v->drums[note].pan>>1;\n    func_80085478(v,v->bank->patch[v->drums[note].patch]);\n    note=v->drums[note].note;\n   }\n   if(!v->xD6) func_80089D00(v);\n   if(v->xD4) func_8008A154(v);\n   index=v->instrument;\n   if(v->bank) index=v->bank->map[index];\n   else index=v->map->map[index];\n   if(!v->xD7) {\n    wave=waves->wave[index];\n    v->wave=wave;\n    if(v->active && v->xA0) {\n     v->xA0=0;\n     alSynSetVol(&D_800CD1A0,voice*28+D_800CCF38,0,D_800CCF48);\n    } else func_80089838(v,voice);\n   }\n   v->pitch=(f32)note+waves->pitch[index];\n   b=v->bend*(1-v->bendDir);\n   v->pitch=v->pitch+((u8)(b&0x80) ? (f32)(b-0x100) : (f32)b);\n   if(v->mix!=v->oldMix) {\n    u8 mix=v->mixBase;\n    mix += ((0x80-mix)*v->mix)>>7;\n    v->oldMix=v->mix;\n    alSynSetFXMix(&D_800CD1A0,voice*28+D_800CCF38,mix);\n   }\n  } else if(v->xC3<4U) {\n   v->xC3=4; v->x54=v->xC; v->xC5=1; v->xCD=v->xC4;\n  }\n } else if(v->active) {\n  v->active=0;\n  alSynSetVol(&D_800CD1A0,voice*28+D_800CCF38,0,D_800CCF48);\n  alSynStopVoice(&D_800CD1A0,voice*28+D_800CCF38);\n }\n}\n\n",

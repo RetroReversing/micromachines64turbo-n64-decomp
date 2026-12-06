@@ -2,7 +2,7 @@
 s32 func_8002F9D0();
 s8 func_80031C14();
 s32 func_80087950();
-s32 func_80087A4C();
+s32 setOwnedSlotState();
 s32 func_80087C70();
 s32 func_80087E34(s32, f32);
 extern f32 D_80025E9C;
@@ -25,7 +25,7 @@ void playSfx(s32 arg0) {
         do { temp = idx * 4; } while (0);
         temp_a0 = *(s32 *)(D_800AD408 + temp);
         if (temp_a0 != 0) {
-            func_80087A4C(temp_a0, 0);
+            setOwnedSlotState(temp_a0, 0);
         }
         temp3 = idx * 6;
         temp2 = idx * 4;
