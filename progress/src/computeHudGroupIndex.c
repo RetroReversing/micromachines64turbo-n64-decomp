@@ -1,0 +1,20 @@
+typedef union { s64 q; struct { s32 hi; s32 lo; } w; } Mul;
+
+extern void *gameState;
+extern s8 hudGroupIndex;
+extern char D_801083B0[];
+
+/* Maps the current HUD value through a lookup table (values 16-17 use group 4, others divide by 10) and stores hudGroupIndex. */ void computeHudGroupIndex(void) {
+    u8 frame[8];
+    s32 hudValue;
+    s32 groupIndex;
+    hudValue = *(u8 *)(D_801083B0 + *(u8 *)((s8 *)gameState + 0x72));
+    if ((u32)(hudValue - 0x10) < 2U) {
+        groupIndex = 4;
+    } else {
+        Mul scaled;
+        scaled.q = (s64)hudValue * 0x66666667LL;
+        groupIndex = scaled.w.hi >> 2;
+    }
+    hudGroupIndex = groupIndex;
+}

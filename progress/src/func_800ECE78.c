@@ -33,7 +33,7 @@ s32 lookupHudGroupEntry();
 s32 func_800EB1AC();
 s32 func_800EB1F4();
 s32 isRaceEndState();
-void func_800ECD54();
+void computeHudGroupIndex();
 void updateRaceHudGroup();
 void func_800ECE14();
 void func_800ECE64();
@@ -139,7 +139,7 @@ s32 func_800ECE78(void) {
                 lookupHudGroupEntry(temp_v0_4, (s32) *(hudFoundEntry + temp_v0_4));
                 M2C_FIELD(gameState, u8 *, 0x72) = (u8) unset_v0;
                 func_800FEE54_code_800F784C();
-                func_800ECD54();
+                computeHudGroupIndex();
                 startMenuAnim(raceHudBase + 0x88D, 3, 0xF, 0, 0U, 0x140U, 1U);
                 startMenuAnim(raceHudBase + 0x88C, 3, 0xF, 0, 0U, -0x140U, 1U);
                 func_800FEEAC_code_800F784C();
@@ -168,7 +168,7 @@ s32 func_800ECE78(void) {
                 }
                 M2C_FIELD(gameState, u8 *, 0x72) = (u8) unset_v0;
                 func_800FEE54_code_800F784C();
-                func_800ECD54();
+                computeHudGroupIndex();
                 startMenuAnim(raceHudBase + 0x88D, 3, 0xF, 0, 0U, 0x140U, 1U);
                 startMenuAnim(raceHudBase + 0x88C, 3, 0xF, 0, 0U, -0x140U, 1U);
                 func_800FEEAC_code_800F784C();
@@ -232,7 +232,7 @@ s32 func_800ECE78(void) {
                 }
                 M2C_FIELD(gameState, u8 *, 0x72) = (u8) unset_v0;
                 func_800FEE54_code_800F784C();
-                func_800ECD54();
+                computeHudGroupIndex();
                 startMenuAnim(raceHudBase + 0x88D, 3, 0xF, 0, 0U, 0x140U, 1U);
                 startMenuAnim(raceHudBase + 0x88C, 3, 0xF, 0, 0U, 0x140U, 1U);
                 func_800FEEAC_code_800F784C();
@@ -257,7 +257,7 @@ s32 func_800ECE78(void) {
                 lookupHudGroupEntry(temp_v0_6, (s32) *(hudFoundEntry + temp_v0_6));
                 M2C_FIELD(gameState, u8 *, 0x72) = (u8) unset_v0;
                 func_800FEE54_code_800F784C();
-                func_800ECD54();
+                computeHudGroupIndex();
                 startMenuAnim(raceHudBase + 0x88D, 3, 0xF, 0, 0U, 0x140U, 1U);
                 startMenuAnim(raceHudBase + 0x88C, 3, 0xF, 0, 0U, 0x140U, 1U);
                 func_800FEEAC_code_800F784C();

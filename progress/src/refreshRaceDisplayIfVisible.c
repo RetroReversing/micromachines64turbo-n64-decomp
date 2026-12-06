@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_800EB9EC(M2C_UNK);                     /* extern */
-M2C_UNK func_800ECD54(void *);                      /* extern */
+M2C_UNK computeHudGroupIndex(void *);                      /* extern */
 M2C_UNK updateRaceHudGroup();                            /* extern */
 M2C_UNK func_800ECE14();                            /* extern */
 M2C_UNK func_800ECE64();                            /* extern */
@@ -23,7 +23,7 @@ extern void *gameState;
 /* Refreshes the race display state (four update steps) unless the game is in an excluded mode or the race-transition flag gates it off. */ void refreshRaceDisplayIfVisible(void) {
     func_800EB9EC(1);
     if (((D_8009328D != 0) || (M2C_FIELD(gameState, u8 *, 0x70) != 0xA)) && ((M2C_FIELD(gameState, u8 *, 0x71) != 1) || ((u32) (M2C_FIELD(gameState, u8 *, 0x70) - 3) >= 2U) || (M2C_FIELD(gameState, u8 *, 0x296D) == 0))) {
-        func_800ECD54(gameState);
+        computeHudGroupIndex(gameState);
         updateRaceHudGroup();
         func_800ECE14();
         func_800ECE64();
