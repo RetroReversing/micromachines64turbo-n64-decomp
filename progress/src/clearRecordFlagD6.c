@@ -21,7 +21,7 @@ typedef struct {
     s8 mD6;
 } Rec_func_80085DD0_arg0;
 
-s32 func_80085DD0(void *arg0, s32 arg1) {
-    (((Rec_func_80085DD0_arg0 *) arg0)->mD6) = 0;
-    return arg1;
+/* Clears the record's 0xD6 flag and returns value unchanged. */ s32 clearRecordFlagD6(void *record, s32 value) {
+    (((Rec_func_80085DD0_arg0 *) record)->mD6) = 0;
+    return value;
 }
