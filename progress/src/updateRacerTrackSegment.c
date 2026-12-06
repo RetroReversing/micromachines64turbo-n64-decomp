@@ -15,16 +15,16 @@ typedef s32 M2C_UNK32;
 s16 atan2Angle(s16, s16);                        /* extern */
 M2C_UNK updateVehicleMotion();                            /* extern */
 M2C_UNK func_80050A50(s32);                         /* extern */
-M2C_UNK func_80050AC4(s32);                         /* extern */
+M2C_UNK updateSegmentDamping(s32);                         /* extern */
 s16 func_80050B44(s16, s16);                        /* extern */
 extern u16 D_80095CC8[];
-extern s16 D_800B8448;
+extern s16 dampScale;
 extern u16 racerHeading;
 extern s16 lastSegmentIndex;
 extern M2C_UNK vehicleMoveDelta;
 extern void *bestSegment;
 extern u16 gDampLevel;
-extern u16 D_800B8520;
+extern u16 movingAgainstSegment;
 extern s16 moveHeading;
 extern u16 gDampVelocity;
 extern s16 segmentHeading;
@@ -52,10 +52,10 @@ extern s16 gDampDirection;
     if (headingDelta >= 0x800U) {
         racerHeading = headingDelta - 0x1000;
     }
-    D_800B8448 = func_80050B44(M2C_FIELD(&vehicleMoveDelta, s16 *, 0), M2C_FIELD(&vehicleMoveDelta, s16 *, 2));
+    dampScale = func_80050B44(M2C_FIELD(&vehicleMoveDelta, s16 *, 0), M2C_FIELD(&vehicleMoveDelta, s16 *, 2));
     func_80050A50((segmentHeading - moveHeading) & 0x7FF);
-    func_80050AC4((segmentHeading - moveHeading) & 0x7FF);
-    flagXor = D_800B8520 ^ D_800B8548;
+    updateSegmentDamping((segmentHeading - moveHeading) & 0x7FF);
+    flagXor = movingAgainstSegment ^ D_800B8548;
     gDampDirection = flagXor;
     if (flagXor != 0) {
         signedSpeed = gDampVelocity;

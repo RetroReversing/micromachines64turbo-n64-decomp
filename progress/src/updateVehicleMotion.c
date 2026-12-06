@@ -22,7 +22,7 @@ extern s32 vehicleMoveDelta;
 extern struct { u16 value; } D_800B84CA;
 extern s16 gDampLevel;
 extern s32 gRacerShadowX;
-extern s16 D_800B8520;
+extern s16 movingAgainstSegment;
 extern s16 gDampVelocity;
 extern u16 segmentHeading;
 extern s16 D_800B853A;
@@ -55,7 +55,7 @@ void updateVehicleMotion(void) {
     (*(s32 *)((s8 *)&gRacerShadowX + (-8))) = (s32) (*(s32 *)((s8 *)&bestTargetX + 0));
     (*(s32 *)((s8 *)&gRacerShadowX + (-4))) = (s32) (*(s32 *)((s8 *)&bestTargetX + 4));
     stepDampedSpring();
-    if (D_800B8520 != 0) {
+    if (movingAgainstSegment != 0) {
         steerHeading = segmentHeading ^ 0xF800;
     } else {
         steerHeading = segmentHeading;
