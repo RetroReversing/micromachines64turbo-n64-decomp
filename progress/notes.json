@@ -3774,6 +3774,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:2e685e393da4c6f091f54bd74e335400597dd6390f540374c7fbae1501345e58"
  },
  {
+  "function": "initRaceHudPanelRows",
+  "text": "Small-model attempt at func_800FE328_code_800F784C: 5 tries.\n  best 180 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 180 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 340 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 7012 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved C 425 -> 180: the loop computes var_s1 = var_s2 << 5 at the top of the body instead of before the loop and after it. Left: the first call's global load and sw zero ordering (target loads the base before the temp_s0 math; moving the base into the temp line scored 265).",
+  "by": "manual-ddf81a34eb9344f5",
+  "created_at": 1795776864.721232,
+  "score_before": 425,
+  "score_after": 180,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:fcfcae71c1cb4f838044f52e4f83082ebb80af3fe87d2553de0e7d5685d28337"
+ },
+ {
   "function": "playImpactSound",
   "text": "Small-model attempt at func_800523F4: 8 tries.\n  best 40 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 360 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 740 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1210 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 1295 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\nClean rewrite from 725 to 40 in 7 tries (own profile sn-n64-272-0001 -O1). Left: register rows only (the sum of the table base and the index takes v1, the index load v0; target is the swap). Tried: index as separate statement (50), base as left operand (40, no change), base declared before the divide (worse), base set after the index product (850). Scaffolding: the saved do-while fences were removed by the rewrite.",
   "by": "manual-610397add57245dd",
@@ -25971,6 +25980,15 @@
   "created_at": 1795975951.124087,
   "score_before": 915,
   "score_after": 915
+ },
+ {
+  "function": "initRaceHudPanelRows",
+  "text": "Best 60 (99.2%, 77/77 insns, only 2 reordered rows) at revision 254ce449794728dee755. Key win: hoist the global pointer load into a local `temp3 = D_80108220;` BEFORE computing temp_s0; this moved the `lui/lw D_80108220` ahead of the temp_s0 arithmetic (180 -> 60). Remaining diff: target emits `sw $zero, 0x10($sp)` (arg4 of first call) immediately after `lw $a0,%lo(D_80108220)($a0)` and BEFORE `sll $s0,$s2,3`; candidate emits it after `addiu $s0,$s0,-0x26` and before `sll $s0,$s0,0x10`. Tried and FAILED (score 60, identical instructions): swapping `temp + D_80108220` operand order; correcting callee prototype to `void *,s8,s8,s8,s32,s32,u16,u16` and D to `u8 *`; removing `(s32)` casts on arg5; changing prototype arg5 to s16; changing temp_s0 to s32 with `(s16)` casts at all three calls; swapping temp3/temp_s0 assignment order (back to 180); local-repair families call_weight_ladder/local_weight_ladder wrapping calls in do-while (906/3068). Inlining temp_s0 into all three calls = 1008; compiler -O2 = 6697, -fno-schedule-insns = 1260, sn-n64-272-0001 = 60. The m2c prototype is deliberately wrong but matches the already-matched neighbours, so keep it.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795976048.5859048,
+  "score_before": 180,
+  "score_after": 60,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fcfcae71c1cb4f838044f52e4f83082ebb80af3fe87d2553de0e7d5685d28337"
  },
  {
   "function": "spawnTrackMarker",
@@ -55159,23 +55177,5 @@
   "score_before": 941,
   "score_after": 941,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
- },
- {
-  "function": "initRaceHudPanelRows",
-  "text": "Small-model attempt at func_800FE328_code_800F784C: 5 tries.\n  best 180 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 180 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 340 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 7012 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved C 425 -> 180: the loop computes var_s1 = var_s2 << 5 at the top of the body instead of before the loop and after it. Left: the first call's global load and sw zero ordering (target loads the base before the temp_s0 math; moving the base into the temp line scored 265).",
-  "by": "manual-ddf81a34eb9344f5",
-  "created_at": 1795776864.721232,
-  "score_before": 425,
-  "score_after": 180,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:fcfcae71c1cb4f838044f52e4f83082ebb80af3fe87d2553de0e7d5685d28337"
- },
- {
-  "function": "initRaceHudPanelRows",
-  "text": "Best 60 (99.2%, 77/77 insns, only 2 reordered rows) at revision 254ce449794728dee755. Key win: hoist the global pointer load into a local `temp3 = D_80108220;` BEFORE computing temp_s0; this moved the `lui/lw D_80108220` ahead of the temp_s0 arithmetic (180 -> 60). Remaining diff: target emits `sw $zero, 0x10($sp)` (arg4 of first call) immediately after `lw $a0,%lo(D_80108220)($a0)` and BEFORE `sll $s0,$s2,3`; candidate emits it after `addiu $s0,$s0,-0x26` and before `sll $s0,$s0,0x10`. Tried and FAILED (score 60, identical instructions): swapping `temp + D_80108220` operand order; correcting callee prototype to `void *,s8,s8,s8,s32,s32,u16,u16` and D to `u8 *`; removing `(s32)` casts on arg5; changing prototype arg5 to s16; changing temp_s0 to s32 with `(s16)` casts at all three calls; swapping temp3/temp_s0 assignment order (back to 180); local-repair families call_weight_ladder/local_weight_ladder wrapping calls in do-while (906/3068). Inlining temp_s0 into all three calls = 1008; compiler -O2 = 6697, -fno-schedule-insns = 1260, sn-n64-272-0001 = 60. The m2c prototype is deliberately wrong but matches the already-matched neighbours, so keep it.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795976048.5859048,
-  "score_before": 180,
-  "score_after": 60,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fcfcae71c1cb4f838044f52e4f83082ebb80af3fe87d2553de0e7d5685d28337"
  }
 ]

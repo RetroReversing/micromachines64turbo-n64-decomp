@@ -2,7 +2,7 @@ s32 randomRoll32000();
 s32 copyString(u8 *, u8 *);
 s32 func_800593C0(u8 *, s32 *);
 s32 func_800E52A0(s32, void *, s32, s32 *);
-s32 func_8023037C_code_8022EED0(u8 *, u8 *, int, s32 *, s32, u8 *, s32 *);
+s32 writeSaveSlotRecord(u8 *, u8 *, int, s32 *, s32, u8 *, s32 *);
 s32 func_8023EA58_code_8022EED0(s8, void *, u8);
 s32 func_802400F0_code_8022EED0(u8 *, u8 *);
 s32 func_80243F00_code_80243F00(s32 *, void *, void *, u8);
@@ -99,7 +99,7 @@ inline static u8 *inline_fn(int arg0)
   { u8 *p = &slotMenuIndex; s32 product = *p * 0x134; u8 *offset = p - 0x7E5; copyString(offset + product + arg0 * 4, (&slotMenuIndex) + 0xF0);
   func_800E52A0(0, slotBase, w & 0xFFFF, &D_8025A7F0);
   sprintf((&slotMenuIndex) + 0xE, &D_8022E978, (s32 *) 3, *((u8 *) (((char *) slotBase) + 0xA)), slotBase + 1);
-  if (func_8023037C_code_8022EED0((&slotMenuIndex) + 0xD6, ((&slotMenuIndex) + 0xE) + 0xE2, (unsigned int) *p, &D_8025A7F0, (w + 0x7F) & 0xF80, (&slotMenuIndex) + 0xE, &D_80247BC4) & 0xFF)
+  if (writeSaveSlotRecord((&slotMenuIndex) + 0xD6, ((&slotMenuIndex) + 0xE) + 0xE2, (unsigned int) *p, &D_8025A7F0, (w + 0x7F) & 0xF80, (&slotMenuIndex) + 0xE, &D_80247BC4) & 0xFF)
   {
     { char *__repair_store_address = (char *)gameState; __repair_store_address += (arg0 * 0x510); *(s8 *)(__repair_store_address + 0xB3) = 1; }
   }
