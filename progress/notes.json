@@ -5449,7 +5449,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:e4243507586f6867e0f93757139d565c1b126e5c8adb744dfef7f0c2c4e642fe"
  },
  {
-  "function": "func_800EB974",
+  "function": "isRaceEndState",
   "text": "Best saved revision b7dada41edc019e75961 scores 610. Its first global-pointer load, reload, both range tests, and equality-test instruction sequence are otherwise close; the result is allocated to $a0 instead of $v0, the third early-exit constant is missing/reordered, and the final D_80093274 test is optimized to `slti $a0,$v0,5; move $v0,$a0` rather than the target branch with constant delay slots. A clean direct-return rewrite scored 730 (reloaded the global pointer and added andi operations); an explicit shared-goto rewrite scored 705 (25 instructions and result in $a1). Local declaration-order, signedness, and typed-temporary variants all stayed at 610.\nDirect early returns and a shared goto end label; both worsened the score. Declaration reordering and temporary width variants did not change assembly.\nDirect returns: 730. Shared goto: 705. Best remains 610 with result in $a0 and a folded final boolean return.",
   "by": "opencode-hungerg-free-2",
   "created_at": 1795901088.2190158,
@@ -9300,7 +9300,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1a228c90c69bb84f026009a021d2b9da16e6c100631ab16d3c79aab98da26e8b"
  },
  {
-  "function": "func_800EB974",
+  "function": "isRaceEndState",
   "text": "Session haiku-3: fresh C from assembly. Best still the inherited 610. Target: load D_80096A0C once, test byte +0x70 != 0, reload the byte, then (v-8)<2 and (v-3)<2 range tests, v==2||v==0xB test, then D_80093274<5. Tried: pointer local with early return 0 (1125, 930, 910). Best structure (910, rev 9aa1443b3106f304d157) matches the control flow but GCC emits andi/extra jumps for the u8 temp. Next step: use an s32 temp `s32 t = p[0x70];` for the range tests, or compile the inherited 610 revision and fix only the lui/lw register ($v1 for the global) and the final `bnez` vs `beqz` sense.",
   "by": "claude-haiku-3",
   "created_at": 1795917560.246887,
@@ -10032,7 +10032,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1d419dbb7f255242bfc1c782d685346d50be52aff1660a75f1711ce33d7ea377"
  },
  {
-  "function": "func_800EB974",
+  "function": "isRaceEndState",
   "text": "Matched C uses OR-chained early returns: `if (base[0x70] == 0) return 0; v = base[0x70]; if ((u32)(v-8) < 2 || (u32)(v-3) < 2) return 1; t = v & 0xFF; if (t == 2 || t == 0xB || D_80093274 < 5) return 1; return 0;` with `u8 *base = (u8 *)D_80096A0C;`. Separate `if (...) return 1;` statements score 300 because GCC folds the last one into a returned slti boolean.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795918690.5175838,

@@ -15,7 +15,7 @@ s32 func_8006D630();
 s32 startMenuTransition();
 s32 func_800EB0A0();
 s32 refreshRaceHudState();
-s32 func_800EB974();
+s32 isRaceEndState();
 s32 startRaceHudMenuAnims();
 s32 refreshRaceDisplayIfVisible();
 s32 func_800F211C();
@@ -245,7 +245,7 @@ char *__repair_phase___base_D_80108178;
                 startMenuTransition(5, 3);
               }
               else
-                if (func_800EB974() & 0xFF)
+                if (isRaceEndState() & 0xFF)
               {
                 startMenuTransition(5, 1);
               }
@@ -281,7 +281,7 @@ char *__repair_phase___base_D_80108178;
     if (var_s1 >= 4) goto finish_setup;
     goto loop_56;
   }
-  if ((((!(func_800EB974() & 0xFF)) || ((*((u8 *) (((char *) gameState) + 0x70))) == 0xA)) && (refreshRaceHudState(0) & 0xFF)) && (lastRaceHudPage != raceHudPage))
+  if ((((!(isRaceEndState() & 0xFF)) || ((*((u8 *) (((char *) gameState) + 0x70))) == 0xA)) && (refreshRaceHudState(0) & 0xFF)) && (lastRaceHudPage != raceHudPage))
   {
     startMenuTransition(6, 3);
   }
