@@ -17,7 +17,7 @@ extern Record_D_8011AE80 D_8011AE80;
 extern void *D_80093210[];
 extern int D_80093214;
 s32 gfxEmitClearFrame();
-s32 func_800DE0D0();
+s32 copyFilteredEntries();
 s32 updateViewVector();
 s32 buildCameraDisplayList();
 s32 func_800DE9C4();
@@ -127,7 +127,7 @@ void func_800DF074(void)
       temp_a1 = *((s32 *) (((s8 *) D_801004D4) + temp_v0));
       D_8011AE90 = temp_a1;
       D_8011AE8C = *((s32 *) (((s8 *) D_801004E0) + temp_v0));
-      if ((func_800DE0D0(temp_a0, temp_a1) & 0xFF) == 1)
+      if ((copyFilteredEntries(temp_a0, temp_a1) & 0xFF) == 1)
       {
         emitObjectMatrixCmd(var_s1, D_8011AE90, D_8011AE8C);
         *((u8 *) (((s8 *) D_8011AE60) + D_8011AE98)) = 1;
