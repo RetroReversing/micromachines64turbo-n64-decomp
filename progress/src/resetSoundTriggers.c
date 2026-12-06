@@ -11,7 +11,7 @@ extern char D_800BDEC8[];
 typedef struct { s32 f0; u8 pad[12]; } Slot_800BDED4;
 extern Slot_800BDED4 D_800BDED4[];
 extern char D_800BDED8[];
-extern s32 *D_800BE1E8;
+extern s32 *freeTriggerList;
 extern s32 activeTriggerList;
 extern s32 sideMarkerCount;
 
@@ -31,7 +31,7 @@ void resetSoundTriggers(void) {
         index += 1;
     } while (index < 0x31);
     D_800BDED4[index].f0 = 0;
-    D_800BE1E8 = D_800BDEC8;
+    freeTriggerList = D_800BDEC8;
     activeTriggerList = 0;
     if ((altSoundMode == 0) && (*((u8 *) ((s8 *) gameState + 0x74)) != 0)) {
         index = 0;

@@ -5234,6 +5234,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:7e82b4c34034827e519c14f2c0c34284d453ee4d542e94d5130426b518ef919b"
  },
  {
+  "function": "updateRaceSplitTime",
+  "text": "Best saved C (score 365, 35 insns) is the m2c-derived version using char* base pointers plus a __repair_addr intermediate; the four remaining diffs are all scheduling/register allocation: target loads D_800BD310 (a2) before D_800BD314 (a3), emits subu v1 before subu v0, and reloads v0/v1 (not v0/v0) after the call. Compiling a clean version with arrays/typed pointers scored 1070-1315 because GCC folds src[1]/dst[1] into direct symbol+4 addresses; keep the char* base form.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795896083.105611,
+  "score_before": 1315,
+  "score_after": 365,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:907215e3f8fc17bef4dff3c5ff54ce78773263382e80db243dcd7e02a1bf3955"
+ },
+ {
   "function": "func_8006862C",
   "text": "Rewrote the m2c draft using a typed helper-pointer and byte indexing. It scored 804 versus saved_best 375. The new build uses a 0x18 frame, keeps the helper return in a2, and computes the final D_800BD998 load in a0; target uses a 0x20 frame, a1, and v0. Saved_best revision remains the strongest continuation.\nTyped pointer/indexing rewrite: 804; worse than saved_best 375. Natural if/else return shape introduced an extra move and changed register allocation.\nTarget still needs 0x20 frame, addu a1/v0 after call, bnel loop backedge, and D_800BD998 result in v0.",
   "by": "opencode-hungerg-free-1",
@@ -9907,6 +9916,15 @@
   "score_before": 150,
   "score_after": 150,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3bd29ccc1b484aab8b8722a3eaaf5f14582e2836cfca95b828b127cd60bc0ae9"
+ },
+ {
+  "function": "updateRaceSplitTime",
+  "text": "Matched revision 32f52113db67ea28d967. Clean scalar formulation beat the repair scaffolding: declare destination base before source base; load both source words before the two global subtrahends; cache subtrahends in temp_a2/temp_a3; compute high and low results into temp_v1/temp_v0 before either store; after the call reload both source words into locals before storing the globals. This fixed all scheduling, address, and register differences.",
+  "by": "opencode-hungerg-free-2",
+  "created_at": 1795918459.9800901,
+  "score_before": 805,
+  "score_after": 0,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:907215e3f8fc17bef4dff3c5ff54ce78773263382e80db243dcd7e02a1bf3955"
  },
  {
   "function": "appendLightSetupCommands",
@@ -56638,21 +56656,12 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:a6b5b7769faa0694cda50966121e6cb6a1c830cd883f9e032c174c007bb1d5ed"
  },
  {
-  "function": "updateRaceSplitTime",
-  "text": "Best saved C (score 365, 35 insns) is the m2c-derived version using char* base pointers plus a __repair_addr intermediate; the four remaining diffs are all scheduling/register allocation: target loads D_800BD310 (a2) before D_800BD314 (a3), emits subu v1 before subu v0, and reloads v0/v1 (not v0/v0) after the call. Compiling a clean version with arrays/typed pointers scored 1070-1315 because GCC folds src[1]/dst[1] into direct symbol+4 addresses; keep the char* base form.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795896083.105611,
-  "score_before": 1315,
-  "score_after": 365,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:907215e3f8fc17bef4dff3c5ff54ce78773263382e80db243dcd7e02a1bf3955"
- },
- {
-  "function": "updateRaceSplitTime",
-  "text": "Matched revision 32f52113db67ea28d967. Clean scalar formulation beat the repair scaffolding: declare destination base before source base; load both source words before the two global subtrahends; cache subtrahends in temp_a2/temp_a3; compute high and low results into temp_v1/temp_v0 before either store; after the call reload both source words into locals before storing the globals. This fixed all scheduling, address, and register differences.",
-  "by": "opencode-hungerg-free-2",
-  "created_at": 1795918459.9800901,
-  "score_before": 805,
-  "score_after": 0,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:907215e3f8fc17bef4dff3c5ff54ce78773263382e80db243dcd7e02a1bf3955"
+  "function": "func_800FBB68_code_800F784C",
+  "text": "Saved 1380. Explicit gotos with three copies of the right-direction mask corrected that local delay-slot shape (v0 rather than s0), but 1550 overall and unmapped .rdata switch. Unifying the two list indices with the pad carrier scored 1475. Separate s16 inset temporary by itself tied; narrowing the computed coordinate scored 1710.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796544801.7666152,
+  "score_before": 1380,
+  "score_after": 1380,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
  }
 ]

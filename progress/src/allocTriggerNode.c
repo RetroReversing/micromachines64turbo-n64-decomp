@@ -12,15 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800BE1E8;
+extern void *freeTriggerList;
 extern void *activeTriggerList;
 
-void *func_80068E88(void) {
+void *allocTriggerNode(void) {
     void *temp_v1;
 
-    temp_v1 = D_800BE1E8;
+    temp_v1 = freeTriggerList;
     if (temp_v1 != NULL) {
-        D_800BE1E8 = M2C_FIELD(temp_v1, M2C_UNK **, 0xC);
+        freeTriggerList = M2C_FIELD(temp_v1, M2C_UNK **, 0xC);
         M2C_FIELD(temp_v1, M2C_UNK **, 0xC) = (void *) activeTriggerList;
         activeTriggerList = temp_v1;
         M2C_FIELD(temp_v1, s32 *, 4) = 0;
