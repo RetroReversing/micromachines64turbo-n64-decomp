@@ -1,17 +1,17 @@
 typedef struct Rec { u16 key; u16 pad; s32 pad2; struct Rec *next; } Rec;
 extern Rec *activeObjectList;
 
-void *findActiveObjectByKey(s32 arg0) {
-    Rec *p;
+/* Walks activeObjectList and returns the first node whose key matches, or NULL. */ void *findActiveObjectByKey(s32 wantedKey) {
+    Rec *current;
 
-    p = activeObjectList;
-    if (p != NULL) {
+    current = activeObjectList;
+    if (current != NULL) {
         do {
-            if (p->key == arg0) {
-                return p;
+            if (current->key == wantedKey) {
+                return current;
             }
-            p = p->next;
-        } while (p != NULL);
+            current = current->next;
+        } while (current != NULL);
     }
     return NULL;
 }
