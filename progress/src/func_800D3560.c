@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *func_800CE9D0();                              /* extern */
-extern M2C_UNK func_800D3490;
+extern M2C_UNK updateRaceHudFlags;
 
 void func_800D3560(void) {
     void *temp_v0;
 
     temp_v0 = func_800CE9D0();
     M2C_FIELD(temp_v0, s16 *, 0) = 0x1B;
-    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &func_800D3490;
+    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &updateRaceHudFlags;
 }
