@@ -2,7 +2,7 @@ extern int renderState;
 s32 buildTransformMatrix();
 s32 drawObjectParts();
 s32 isPointOnScreen();
-s32 getFlyCameraTarget();
+s32 getAiRacerSlotsPtr();
 s32 osVirtualToPhysical();
 extern char gfxCursor[];
 extern f32 D_8022E398;
@@ -168,7 +168,7 @@ extern s32 D_8024C2E0;
     entryIndex += 1;
   }
   while ((entryIndex & 0xFFFF) != 0xD);
-  getFlyCameraTarget();
+  getAiRacerSlotsPtr();
   }
 }
 

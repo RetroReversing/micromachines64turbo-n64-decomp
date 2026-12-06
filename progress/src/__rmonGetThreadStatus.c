@@ -36,7 +36,7 @@ typedef struct OSThread {
 } OSThread;
 
 extern u32 rmonReadRcpWord(u32);
-extern OSThread* func_800841C0(void);
+extern OSThread* getActiveThreadQueue(void);
 extern s32 __rmonRCPrunning(void);
 extern u8 gRmonBreakPending;
 
@@ -78,7 +78,7 @@ extern u8 gRmonBreakPending;
         }
         return 0;
     }
-    threadPtr = func_800841C0();
+    threadPtr = getActiveThreadQueue();
     while (threadPtr->priority != -1) {
         if (threadPtr->id == id) {
             break;

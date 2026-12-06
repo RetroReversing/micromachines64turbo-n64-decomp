@@ -57,7 +57,7 @@ typedef struct {
 } OSDevMgr;
 
 extern u16 viRetraceCountdown; extern u32 viRetraceCount,viLastOsCount; extern u64 viOsCountTotal;
-void *func_8007BA60(void); void __osViSwapContext(void); u32 osGetCount(void); void __osTimerInterrupt(void); void osRecvMesg(OSMesgQueue *,void*,s32);void osSendMesg(OSMesgQueue *,OSMesg,s32);
+void *getCurrentViContext(void); void __osViSwapContext(void); u32 osGetCount(void); void __osTimerInterrupt(void); void osRecvMesg(OSMesgQueue *,void*,s32);void osSendMesg(OSMesgQueue *,OSMesg,s32);
 
 /* VI manager thread. Blocks on the event queue; each VI retrace (message 13)
    applies the pending context and counts down the frame countdown viRetraceCountdown,
@@ -67,11 +67,11 @@ void viMgrMain(void *mgr_arg){
  OSDevMgr *mgr;
  u16 *msg=NULL; s32 first=0; u32 count; __OSViContext *ctx; OSDevMgr *q;
  mgr = mgr_arg;
- viRetraceCountdown = ((__OSViContext *)func_8007BA60())->retraceCount; if(!viRetraceCountdown)viRetraceCountdown=1;
+ viRetraceCountdown = ((__OSViContext *)getCurrentViContext())->retraceCount; if(!viRetraceCountdown)viRetraceCountdown=1;
  first=0;
  q=mgr;
  for(;;){osRecvMesg(q->evtQueue,&msg,1);switch(*msg){case 13:
- __osViSwapContext(); if(--viRetraceCountdown==0){ctx=func_8007BA60();if(ctx->msgq)osSendMesg(ctx->msgq,ctx->msg,0);viRetraceCountdown=ctx->retraceCount;}
+ __osViSwapContext(); if(--viRetraceCountdown==0){ctx=getCurrentViContext();if(ctx->msgq)osSendMesg(ctx->msgq,ctx->msg,0);viRetraceCountdown=ctx->retraceCount;}
  viRetraceCount++;if(first){first=0;count=osGetCount();viOsCountTotal=count;}
  count=viLastOsCount;viLastOsCount=osGetCount();count=viLastOsCount-count;viOsCountTotal+=count;break;
  case 14:__osTimerInterrupt();break;}}}

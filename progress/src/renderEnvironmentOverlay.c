@@ -3,7 +3,7 @@ s32 drawRaceHudPanel(s32, u32);
 s32 handleMenuPadInput(s32);
 s32 drawRaceEndIfFinished();
 s32 lookupTrackCell(f32, f32, u8 *, u8 *, u8 *, u8 *);
-void *getFlyCameraTarget();
+void *getAiRacerSlotsPtr();
 extern void *gfxCursor;
 extern f64 D_800CDEA0;
 extern f64 D_800CDEA8;
@@ -45,7 +45,7 @@ typedef struct
   void *cmd8;
   u32 envIndex;
   /* Selects an environment effect and emits its display-list state. */
-  cameraObj = getFlyCameraTarget();
+  cameraObj = getAiRacerSlotsPtr();
   lookupTrackCell(*((f32 *) (((char *) cameraObj) + 4)), *((f32 *) (((char *) cameraObj) + 0xC)), &envKind, &envId, &envFlagA, &envFlagB);
   tileXIndex = (s32) (((f64) (*((f32 *) (((char *) cameraObj) + 4)))) + D_800CDEA0);
   if (tileXIndex < 0)

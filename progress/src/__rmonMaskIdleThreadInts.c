@@ -18,12 +18,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_800841C0();                              /* extern */
+void *getActiveThreadQueue();                              /* extern */
 
 void __rmonMaskIdleThreadInts(void) {
     void *var_a0;
 
-    var_a0 = func_800841C0();
+    var_a0 = getActiveThreadQueue();
     if (M2C_FIELD(var_a0, s32 *, 4) != -1) {
 for (;;)
 {

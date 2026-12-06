@@ -3,7 +3,7 @@ s32 setCameraTarget(s32 *, s32, s32, s32);
 s32 setTweenDefaults(s32, s32);
 s32 stepCameraSway(s32 *);
 s32 loadCameraOffsetVector(f32 *);
-void *getFlyCameraTarget(void);
+void *getAiRacerSlotsPtr(void);
 s32 allAiPathsIdle();
 extern s8 sequenceTweenBusy;
 extern s8 cameraLeashEnabled;
@@ -73,7 +73,7 @@ inline static s8 *inline_fn()
         var_v1 += 0xFFF;
     }
     *((s32 *) (((char *) camera) + 0x6C)) = var_v1;
-    flyTarget = getFlyCameraTarget();
+    flyTarget = getAiRacerSlotsPtr();
     if (D_802440A4 == 0) {
         if ((*((f32 *) (((char *) flyTarget) + 4))) >= D_8022E21C) {
             cameraOffset[0] = 0x670;

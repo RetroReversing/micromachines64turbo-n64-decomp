@@ -14,7 +14,7 @@
 /* identical to func_8000CC60 in RIDGE RACER 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80286178 in SCARS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800764D0 in SCOOBY-DOO (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8007BA60 in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to getCurrentViContext in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800AADF0 in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sprintf in MAGICAL TETRIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sprintf in STARCRAFT 64 (local match library) (matched), with its names changed by decompdecomp */

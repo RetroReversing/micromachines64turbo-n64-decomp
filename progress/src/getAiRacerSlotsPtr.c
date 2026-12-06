@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK aiRacerSlots;
 
-M2C_UNK *getFlyCameraTarget(void) {
+/* Returns the address of the AI racer slot table. */ M2C_UNK *getAiRacerSlotsPtr(void) {
     return &aiRacerSlots;
 }

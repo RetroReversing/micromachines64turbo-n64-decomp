@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 M2C_UNK initCameraState(M2C_UNK *);                   /* extern */
 M2C_UNK initCameraChannels(M2C_UNK *, s16, s16, s16);    /* extern */
 M2C_UNK copyRecordTable();              /* extern */
-M2C_UNK getFlyCameraTarget();              /* extern */
+M2C_UNK getAiRacerSlotsPtr();              /* extern */
 extern M2C_UNK cameraState;
 extern M2C_UNK D_80125298;
 extern M2C_UNK D_80244042;
 
 /* Resets camera state and the record table, sets up the camera channels from the first source record, and stores three fixed values in the D_80125298 block. */ /* Resets the camera state and record table, then sets up camera channels from the first source record and clears the D_80125298 block. */ void initCameraSystem(void) {
-    getFlyCameraTarget();
+    getAiRacerSlotsPtr();
     copyRecordTable();
     initCameraState(&cameraState);
     initCameraChannels(&cameraState, M2C_FIELD(&D_80244042, s16 *, 0), M2C_FIELD(&D_80244042, s16 *, 2), M2C_FIELD(&D_80244042, s16 *, -2));

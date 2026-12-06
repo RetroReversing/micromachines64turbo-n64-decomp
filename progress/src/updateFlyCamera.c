@@ -2,7 +2,7 @@ void *getPadInput();
 f32 cosRadians(f32);
 f32 sinRadians(f32);
 f32 sampleTerrainHeight(f32, f32);
-void *getFlyCameraTarget();
+void *getAiRacerSlotsPtr();
 extern f32 gAuxOverlayRam;
 extern f32 D_8022E1B4;
 extern f32 D_8022E1B8;
@@ -76,7 +76,7 @@ void updateFlyCamera(void)
   {
     if (mode == 1)
     {
-      flyTarget = getFlyCameraTarget();
+      flyTarget = getAiRacerSlotsPtr();
       if ((*(const u16 *)((char *)padInput + 2)) & 4)
       {
         *((f32 *) (((char *) (&flyCamMode)) + 8)) = (f32) ((*((f32 *) (((char *) (&flyCamMode)) + 8))) - gAuxOverlayRam);
