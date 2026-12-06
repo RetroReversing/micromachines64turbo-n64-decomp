@@ -9,7 +9,7 @@ M2C_UNK drawHudText(M2C_UNK *, void *, M2C_UNK);
 M2C_UNK copyString(void *, M2C_UNK *);
 s32 getPadPressedBits();
 M2C_UNK startMenuTransition(M2C_UNK, M2C_UNK);
-s32 func_800E8B6C(s32);
+s32 getHudTableValue(s32);
 M2C_UNK *getHudString(M2C_UNK);
 M2C_UNK emitRacerDisplayList(s32 *, M2C_UNK, M2C_UNK);
 s32 updateBlinkPhase();
@@ -76,14 +76,14 @@ extern void *raceHudBase;
         } else {
             placeIndex = *(u8 *)(gameState + 0x2950);
         }
-        placeText = func_800E8B6C(placeIndex);
+        placeText = getHudTableValue(placeIndex);
         sprintf(raceHudBase + 6, &D_800CE454, placeText, getHudString(0x3F));
         break;
     case 0:
     case 1:
     case 2:
         textFormat = getHudString(0x45);
-        sprintf(raceHudBase + 6, textFormat, func_800E8B6C(*(u8 *)(gameState + 0x2950)));
+        sprintf(raceHudBase + 6, textFormat, getHudTableValue(*(u8 *)(gameState + 0x2950)));
         break;
     case 8:
         copyString(raceHudBase + 6, getHudString(0x44));

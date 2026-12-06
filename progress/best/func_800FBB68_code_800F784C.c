@@ -11,7 +11,7 @@ s32 getPadPressedBits(void *);
 s32 func_800E89D0();
 s32 sumGroupSlots(u8, s32);
 s32 getCurrentHudEntry();
-s32 *func_800E8B6C(s32);
+s32 *getHudTableValue(s32);
 s32 getRaceSlotTier(void *, s32, s32);
 s32 *getHudString(s32);
 s32 drawHudSpriteById(s32, s16, s16);
@@ -213,7 +213,7 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
       temp_s0_3 = (var_s1 * 56) + 0x54C;
       func_8022489C_code_80222D60(temp_s0_3 + raceHudBase, temp_s2 >> 16, 0);
       drawPulsingHighlight(temp_s0_3 + raceHudBase, var_s1 == (*((u8 *) (((s8 *) gameState) + 0x2950))), 0x1800);
-      drawMenuCursor(func_800E8B6C(var_s1), temp_s0_3 + raceHudBase, 0);
+      drawMenuCursor(getHudTableValue(var_s1), temp_s0_3 + raceHudBase, 0);
       var_s1 += 1;
       var_s0 = var_s1 * 8;
     }
@@ -247,7 +247,7 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
         }
         temp_s0_4 = inline_fn(var_s1_2) + 0x30C;
         setHudElementPos(temp_s0_4 + raceHudBase, (s16) saved.x, 0);
-        drawHudText(func_800E8B6C(var_s1_2), temp_s0_4 + raceHudBase, 0);
+        drawHudText(getHudTableValue(var_s1_2), temp_s0_4 + raceHudBase, 0);
         var_s2 = 0;
         temp_s4 = var_s1_2 * 0x14;
         loop_43:

@@ -8,7 +8,7 @@ s32 getRaceResultValue();
 s32 copyString(s32 *, s32 *);
 s32 drawHudSprite(s16, s16, s32, s32, s32, s32, s32);
 s32 updateMenuTransition();
-s32 func_800E8B6C(u8);
+s32 getHudTableValue(u8);
 s32 *func_800E909C(u8);
 s32 *getHudString(s32);
 s32 func_800EB0A8(s32, s32);
@@ -320,7 +320,7 @@ s32 func_800EE494(void)
           var_a0_5 = 0x23;
 
             temp_s0_2 = getHudString(var_a0_5);
-            sprintf(raceHudBase + 6, &D_800CE044, temp_s0_2, func_800E8B6C(*((u8 *) (((char *) gameState) + 0x2950))));
+            sprintf(raceHudBase + 6, &D_800CE044, temp_s0_2, getHudTableValue(*((u8 *) (((char *) gameState) + 0x2950))));
             break;
 
           case 0:
@@ -328,7 +328,7 @@ s32 func_800EE494(void)
           var_a0_5 = 0x24;
 
             temp_s0_2 = getHudString(var_a0_5);
-            sprintf(raceHudBase + 6, &D_800CE044, temp_s0_2, func_800E8B6C(*((u8 *) (((char *) gameState) + 0x2950))));
+            sprintf(raceHudBase + 6, &D_800CE044, temp_s0_2, getHudTableValue(*((u8 *) (((char *) gameState) + 0x2950))));
             break;
 
           case 3:
@@ -357,7 +357,7 @@ s32 func_800EE494(void)
 
             case 4:
               temp_s0_3 = getHudString(0x27);
-              sprintf(raceHudBase + 6, temp_s0_3, (s32 *) (*((u8 *) (((char *) gameState) + 0x6E))), func_800E8B6C(*((u8 *) (((char *) gameState) + 0x2950))), (void *) (*((u8 *) (((char *) gameState) + 0x6F))), raceHudBase + 0x6A);
+              sprintf(raceHudBase + 6, temp_s0_3, (s32 *) (*((u8 *) (((char *) gameState) + 0x6E))), getHudTableValue(*((u8 *) (((char *) gameState) + 0x2950))), (void *) (*((u8 *) (((char *) gameState) + 0x6F))), raceHudBase + 0x6A);
               break;
 
           }
@@ -369,7 +369,7 @@ s32 func_800EE494(void)
           formatRaceTime(getRaceResultValue(), raceHudBase + 0x6A);
 
             temp_s0_4 = getHudString(0x6D);
-            sprintf(raceHudBase + 6, temp_s0_4, func_800E8B6C(*((u8 *) (((char *) gameState) + 0x2950))), *((u8 *) (((char *) gameState) + 0x6F)), raceHudBase + 0x6A);
+            sprintf(raceHudBase + 6, temp_s0_4, getHudTableValue(*((u8 *) (((char *) gameState) + 0x2950))), *((u8 *) (((char *) gameState) + 0x6F)), raceHudBase + 0x6A);
             break;
 
           case 11:
@@ -408,7 +408,7 @@ s32 func_800EE494(void)
             sprintf(sp40, getHudString(var_a0_8), (s32 *) (*((u8 *) (((char *) gameState) + 0x6E))));
             temp_s0_5 = getHudString(0x71);
             sprintf(spA8, temp_s0_5, func_800E909C(*((u8 *) (((char *) gameState) + 0x2950))));
-            sprintf(raceHudBase + 6, &D_800CE04C, sp40, spA8, func_800E8B6C(*((u8 *) (((char *) gameState) + 0x2950))));
+            sprintf(raceHudBase + 6, &D_800CE04C, sp40, spA8, getHudTableValue(*((u8 *) (((char *) gameState) + 0x2950))));
             break;
 
           case 9:

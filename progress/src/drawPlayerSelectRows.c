@@ -4,7 +4,7 @@ s32 setHudElementPos(s32 *, s16, s32);
 s32 drawHudText(s32 *, s32 *, s32);
 u8 updateMenuTransition();
 s32 getCupRaceCount(s32);
-s32 *func_800E8B6C(s32);
+s32 *getHudTableValue(s32);
 s32 getRaceSlotTier(void *, s32, s32);
 s32 drawHudSpriteById(s32, s16, s16);
 s32 func_8022489C_code_80222D60(u8 *, s16, s16);
@@ -107,7 +107,7 @@ extern s32 gHeapBase;
         rowPtr = (void *)((u32)rowBase + (u32)(rowIndex * 0x38));
         func_8022489C_code_80222D60(rowPtr, temp_fp, 0);
         drawPulsingHighlight(rowPtr, (*((u8 *) (((char *) gameState) + 0x2950))) == rowIndex, 0x1800);
-        drawMenuCursor(func_800E8B6C(rowIndex), rowPtr, 1);
+        drawMenuCursor(getHudTableValue(rowIndex), rowPtr, 1);
         entryIndex = 0;
       }
       else
@@ -115,7 +115,7 @@ extern s32 gHeapBase;
         rowRecord = (rowIndex << 5) + ((u8 *)&menuItems);
         setHudPanelTint(rowRecord, 0x80, 0x80, 0x80, 0, 0x1000);
         ((s32 (*)(s32 *, s32, s32)) setHudElementPos)(rowRecord, labelX >> 0x10, 0);
-        drawHudText(func_800E8B6C(rowIndex), rowRecord, 1);
+        drawHudText(getHudTableValue(rowIndex), rowRecord, 1);
         entryIndex = 0;
       }
       rowY = (rowBaseY + (rowIndex * 0x14)) + 0x6F;

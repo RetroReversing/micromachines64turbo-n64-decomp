@@ -5440,15 +5440,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:624bf6166ca2ff78e211b2031b108fc579660ac71fe580b36a41848cedc82ae8"
  },
  {
-  "function": "func_800E8B6C",
-  "text": "Saved best c39ba77e74b7286ec3e9 scores 490 under assigned gcc-2.8.1-pm-sn-as -O1 and 500 under -O2/-O3. Only differences are the early `jr $ra` versus target jump to common return, plus else-block address setup order/register allocation. Plain typed array rewrite scored 915; common-return pointer temp scored 665; staged integer sum scored 910. KMC -O1/-O2 and SN64 -O1 probes were much worse. Do not repeat those source rewrites unchanged.",
-  "by": "opencode-hungerg-free-2",
-  "created_at": 1795900937.514123,
-  "score_before": 915,
-  "score_after": 490,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:e4243507586f6867e0f93757139d565c1b126e5c8adb744dfef7f0c2c4e642fe"
- },
- {
   "function": "isRaceEndState",
   "text": "Best saved revision b7dada41edc019e75961 scores 610. Its first global-pointer load, reload, both range tests, and equality-test instruction sequence are otherwise close; the result is allocated to $a0 instead of $v0, the third early-exit constant is missing/reordered, and the final D_80093274 test is optimized to `slti $a0,$v0,5; move $v0,$a0` rather than the target branch with constant delay slots. A clean direct-return rewrite scored 730 (reloaded the global pointer and added andi operations); an explicit shared-goto rewrite scored 705 (25 instructions and result in $a1). Local declaration-order, signedness, and typed-temporary variants all stayed at 610.\nDirect early returns and a shared goto end label; both worsened the score. Declaration reordering and temporary width variants did not change assembly.\nDirect returns: 730. Shared goto: 705. Best remains 610 with result in $a0 and a folded final boolean return.",
   "by": "opencode-hungerg-free-2",
@@ -9273,15 +9264,6 @@
   "score_after": 1430
  },
  {
-  "function": "func_800E8B6C",
-  "text": "Two attempts this claim, both no better than the saved 490: the 2-D-array form (1265) and the same with a single `ret` variable merged into both arms (1265, identical asm). Mismatch is control flow: the target moves $a1,$a0 before the 4/6 test and jumps to a shared epilogue; ours returns early with `jr $ra`. Next step: from the saved 490 source, keep the early returns but compute the else-block row address as in target order (sll $v0,$a1,2 applied to arg0 after lui/addiu of D_801009D0); not tested here.",
-  "by": "claude-haiku-2",
-  "created_at": 1795917546.415891,
-  "score_before": 1265,
-  "score_after": 1265,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e4243507586f6867e0f93757139d565c1b126e5c8adb744dfef7f0c2c4e642fe"
- },
- {
   "function": "snapRacerToScratchCell",
   "text": "Not matched. Best measured: 2215 (64.8%) at revision 5299b300030d8e43e278 under sn-n64-272-0001 (the saved 130 came from gcc-2.7.2-kmc and does not compile under this project's compiler). Tried: plain global version (2215), pointer locals e=&D_800B84EC and q=&D_800B84CA (2215, same asm), u16* reads of D_800B842C (2785, worse). Remaining difference: the target reloads D_800B842C and D_800B842A with lui+lhu after each sh, and keeps &D_800B84EC/&D_800B84CA in $a1/$a0 pointer registers. Ours reuses the value register and rebuilds addresses with lui per store. Next step: find a source form where the reload survives, e.g. write the store through a different-typed lvalue, or keep the pointer locals and declare D_800B84C8/84CA as one s16 pair array.",
   "by": "claude-haiku-1",
@@ -9853,15 +9835,6 @@
   "score_before": 520,
   "score_after": 455,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
- },
- {
-  "function": "func_800E8B6C",
-  "text": "Tried a single-exit form (idx = arg0; mode = *(u8 *)(D_80096A0C + 0x70); if (mode == 4 || mode == 6) ret = *(s32 *)(D_80100A70 + idx*4); else ret = *(s32 *)(D_801009D0 + idx*4 + D_80107EA8*0x18); return ret;). Scored 1395, worse than saved 490 (revision c39ba77e74b7286ec3e9). The target keeps the shared epilogue (j to the common jr $ra) and computes D_801009D0 address after the lh; my version uses a separate lui/addiu for D_801009D0 and a bnel. Next step: start from the saved 490 source and only change the else-arm to compute the row address as `(s32 *)(D_801009D0 + D_80107EA8 * 0x18 + arg0 * 4)` with the early returns kept; the stride is 0x18 as (v*2+v)*8.",
-  "by": "claude-haiku-3",
-  "created_at": 1795918494.60763,
-  "score_before": 1265,
-  "score_after": 1265,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e4243507586f6867e0f93757139d565c1b126e5c8adb744dfef7f0c2c4e642fe"
  },
  {
   "function": "swapPaletteRedBlue",
@@ -10641,15 +10614,6 @@
   "score_before": 982,
   "score_after": 982,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:72a30cfee54a387de7ef46bb73d7955f6193afe873ed3b86a3f9f25f8c9e99f6"
- },
- {
-  "function": "func_800E8B6C",
-  "text": "Best current source: revision 71b88e9646823c36a973 (score 715). Shape: `mode = *(u8*)((s8*)D_80096A0C+0x70); if (mode==4||mode==6) ret = D_80100A70[arg0]; else ret = *(s32*)(row + arg0*4)` with `row = D_801009D0 + D_80107EA8*24`, single ret. Remaining diffs: target copies arg0 to $a1 before the mode test (`move $a1,$a0`), uses $a1 as index in both arms, and ends the 4/6 arm with `j` to a shared `jr $ra`. The else arm in target loads D_801009D0 base into $a0 before the sll chain, then `sll $v0,$a1,2; addu` and `lw`. Tried: early-return form (990 with arg0 direct), idx=arg0 copy with inline expression (990, reordered base). Saved_best (490) is the m2c-based early-return draft and is still better.\nsingle ret variable with row=D_801009D0+D_80107EA8*24 then row+arg0*4 in else arm\n715 (from 990); remaining: arg0 copy to $a1 and base address load order",
-  "by": "claude-haiku-1",
-  "created_at": 1795919505.168301,
-  "score_before": 1265,
-  "score_after": 715,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e4243507586f6867e0f93757139d565c1b126e5c8adb744dfef7f0c2c4e642fe"
  },
  {
   "function": "shadeVertexColor",
@@ -13008,15 +12972,6 @@
   "score_before": 40,
   "score_after": 40,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:894d42ee2b1edf2739004479a67c7cfdce9868cd5b133f3c2950b60ce35e2335"
- },
- {
-  "function": "func_800E8B6C",
-  "text": "Saved best 490 (revision c39ba77e74b7286ec3e9 / d00774f0a6eb3c3a1028): m2c draft with `do { __base_D_801009D0 = D_801009D0; } while (0);` and nested do-while(0) around the address expression; this fence is what makes GCC emit the target's `addu a1,a0,$zero` in the beq delay slot and keep a0 as the D_801009D0 base. Removing it (plain `idx = arg0`, single-return ret, or `row = D_80107EA8*24`) drops to 935\u2013990 and loses the a1 copy. Remaining diffs at 490: (1) target's 4/6 arm ends with `j func_800E8B6C+0x68` to a shared `jr $ra` epilogue; ours emits `jr $ra` directly in that arm. (2) else-arm: target loads D_80107EA8 into v1 FIRST (`lui v1/lh v1`), then materializes D_801009D0 into a0 (`lui a0/addiu a0`), computes row offset in v0 (`sll 1; addu; sll 3; addu v0,v0,a0`), then `sll v1,a1,2; addu v1,v1,v0; lw v0,0(v1)`. Ours materializes D_801009D0 first, accumulates row into a0 (`addu a0,a0,v0`), index in v0, `lw v0,(a0)`. Swapping expression operand order left the diff unchanged (490); hoisting rowtmp before the base fence produced extra `subu/move` instructions (935).\nplain idx local and single-return variants (935-990); rowtmp hoisted before base fence (935); swapped expression operands (490 unchanged)\nsaved best 490 retained; target's v1-first load order and shared-epilogue j not reproduced",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795923949.5327601,
-  "score_before": 715,
-  "score_after": 490,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e4243507586f6867e0f93757139d565c1b126e5c8adb744dfef7f0c2c4e642fe"
  },
  {
   "function": "func_80030AC0",
@@ -24192,6 +24147,14 @@
   "score_after": 1085
  },
  {
+  "function": "readSoundBankCommand",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 310 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (12 of its 12 nearest matched neighbours were built with it), the saved C scores 1045 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795831782.975868,
+  "score_before": 1045,
+  "score_after": 310
+ },
+ {
   "function": "readRecordFromBytes",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2643 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (10 of its 12 nearest matched neighbours were built with it), 2980 under its own settings (the saved C: 2265); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -25161,15 +25124,6 @@
   "score_before": 205,
   "score_after": 120,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
- },
- {
-  "function": "func_800E8B6C",
-  "text": "28-insn lookup: mode = *(u8*)((char*)D_80096A0C+0x70); mode 4/6 -> D_80100A70[arg0], else -> *(s32*)(D_801009D0 + D_80107EA8*24 + arg0*4). Best 490: m2c fence form with do-while(0) around __base_D_801009D0 = D_801009D0 and nested fence around address expression; that fence is required for the target's `addu a1,a0,$zero` in the beq delay slot. Remaining diff (10 rows): target has shared `j func+0x68` epilogue (candidate inlines `jr $ra` in first arm), target loads D_80107EA8 before D_801009D0 (candidate reversed), target uses v0 for computed base and v1 for index (candidate uses a0 for both). Tried: single-return ret, switch with cases 4/6, natural direct-return switch (score 990, no a1 copy), reordering sum terms; all either unchanged 490 or worse. search_flags: all 10 flag variants score 490, so flags are not the issue.\nsaved_best fence form; single-return ret; switch cases 4/6; natural direct-return switch; reordered sum; search_flags 10 variants\n490 baseline unchanged by fence-preserving edits; natural direct-return switch 990 (loses addu a1,a0 delay-slot copy); all flags 490",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795973745.762948,
-  "score_before": 490,
-  "score_after": 490,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e4243507586f6867e0f93757139d565c1b126e5c8adb744dfef7f0c2c4e642fe"
  },
  {
   "function": "func_80237884_code_8022EED0",
@@ -27240,15 +27194,6 @@
   "score_before": 150,
   "score_after": 150,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3bd29ccc1b484aab8b8722a3eaaf5f14582e2836cfca95b828b127cd60bc0ae9"
- },
- {
-  "function": "func_800E8B6C",
-  "text": "Best 200 (92.8%) at rev e4211c93a59975daa400, restored. Only remaining diff: case arm emits `jr $ra` where target has `j func_800E8B6C+0x68` (shared epilogue); all 27 other instructions match. Wins: read D_80107EA8 into `row` before materializing base; accumulate `off = row*0x17+row; off += (s32)base`; final address `(arg0*4)+off` (operand order matters). Tried switch+returns, goto done, two-predecessor goto join, fence removal \u2014 all left this same single diff. Earlier 490 baseline lacked the reorder/off locals.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795989362.616143,
-  "score_before": 490,
-  "score_after": 200,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e4243507586f6867e0f93757139d565c1b126e5c8adb744dfef7f0c2c4e642fe"
  },
  {
   "function": "drawFillRect",
@@ -57050,13 +56995,5 @@
   "score_before": 6060,
   "score_after": 2675,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:fad7f2488c16a744e4692cc01712d18533ba901104af462b19e85afd392b98a4"
- },
- {
-  "function": "readSoundBankCommand",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 310 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (12 of its 12 nearest matched neighbours were built with it), the saved C scores 1045 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795831782.975868,
-  "score_before": 1045,
-  "score_after": 310
  }
 ]

@@ -17,24 +17,24 @@ extern char D_801009D0[];
 extern char D_80100A70[];
 extern s16 D_80107EA8;
 
-s32 func_800E8B6C(s32 arg0) {
+/* Returns the HUD table value at index: in game modes 4 and 6 it reads the fixed table, otherwise the entry in the current HUD row. */ s32 getHudTableValue(s32 index) {
     char *__base_D_801009D0;
-    u8 temp_v1;
-    s32 *temp;
-    s32 ret;
-    s32 row;
-    s32 off;
+    u8 mode;
+    s32 *entry;
+    s32 value;
+    s32 hudRow;
+    s32 rowOffset;
 
-    if (((temp_v1 = M2C_FIELD(gameState, u8 *, 0x70)) == 4) || (temp_v1 == 6)) {
-        ret = *(s32 *)(D_80100A70 + (arg0 * 4));
+    if (((mode = M2C_FIELD(gameState, u8 *, 0x70)) == 4) || (mode == 6)) {
+        value = *(s32 *)(D_80100A70 + (index * 4));
         goto done;
     }
-    row = D_80107EA8;
+    hudRow = D_80107EA8;
     do { __base_D_801009D0 = D_801009D0; } while (0);
-    off = (row * 0x17 + row);
-    off += (s32)__base_D_801009D0;
-    temp = (s32 *)((arg0 * 4) + off);
-    ret = *temp;
+    rowOffset = (hudRow * 0x17 + hudRow);
+    rowOffset += (s32)__base_D_801009D0;
+    entry = (s32 *)((index * 4) + rowOffset);
+    value = *entry;
 done:
-    return ret;
+    return value;
 }
