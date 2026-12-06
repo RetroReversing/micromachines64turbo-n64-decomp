@@ -1,19 +1,19 @@
 extern u8 textEntries[];
 extern u8 fontTable[];
 
-int getTextGlyphIndex(s32 arg0, s32 arg1) {
-    u8 *entry = textEntries + (arg0 & 0xFFFF) * 0x34;
-    u8 index;
+/* Returns the font glyph for the character at charPos in a text entry, reading backwards when the entry's reversed flag is set and clamping characters outside printable ASCII to space. */ int getTextGlyphIndex(s32 entryIndex, s32 charPos) {
+    u8 *textEntry = textEntries + (entryIndex & 0xFFFF) * 0x34;
+    u8 glyph;
 
-    do { if (entry[0x2F] == 1) {
-        index = *((u8 *)((s32)entry + (entry[0x23] - (arg1 & 0xFF) - 1)));
+    do { if (textEntry[0x2F] == 1) {
+        glyph = *((u8 *)((s32)textEntry + (textEntry[0x23] - (charPos & 0xFF) - 1)));
     } else {
-        index = *(u8 *)(entry + (arg1 & 0xFF));
+        glyph = *(u8 *)(textEntry + (charPos & 0xFF));
     }
-    { s32 t = index - 0x20;
+    { s32 t = glyph - 0x20;
     if ((u32)(t & 0xFF) >= 0x5FU) {
-        index = 0x20;
+        glyph = 0x20;
     }
-    index = index - 0x20; } } while (0);
-    return ((u8 *)*(s32 *)(fontTable + (entry[0x28] << 5)))[index];
+    glyph = glyph - 0x20; } } while (0);
+    return ((u8 *)*(s32 *)(fontTable + (textEntry[0x28] << 5)))[glyph];
 }
