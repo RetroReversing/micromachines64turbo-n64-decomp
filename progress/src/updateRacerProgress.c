@@ -20,7 +20,7 @@ s32 updateRacerSegmentProgress(void *, s32); /* matched callee */
 s32 findRacerSegmentIndex(s32); /* matched callee */
 void assignRacerPlaces(void); /* matched callee */
 void recordCheckpointSplit(void *); /* matched callee */
-void func_80040628(void *); /* matched callee */
+void saveRaceStopwatchToRacer(void *); /* matched callee */
 void updateLapDigit(s32); /* matched callee */
 void setPlacementSettled(void); /* matched callee */
 void releaseSecondaryFadeIfInactive(void *); /* matched callee */
@@ -127,7 +127,7 @@ extern M2C_UNK startRaceEndFade;
                                     scheduleObjectCallback(0x19A, (s32) &startRaceEndFade, 0);
                                     scheduleObjectCallback(0x1A4, (s32) &finishRacerPlacing, 0);
                                     setRacerTrackProbes(&cameraState, 0x190, 0x190, 0x200, 0x78);
-                                    func_80040628(arg0);
+                                    saveRaceStopwatchToRacer(arg0);
                                 }
                             } else {
                                 updateLapDigit((s32) (s16) M2C_FIELD(arg0, u16 *, 0x13E));
@@ -138,7 +138,7 @@ extern M2C_UNK startRaceEndFade;
                             if (((s16) M2C_FIELD(arg0, u16 *, 0x13E) >= D_8009326C) && (M2C_FIELD(arg0, u8 *, 0x130) == 0)) {
                                 M2C_FIELD(arg0, u8 *, 0x130) = 1U;
                                 releaseSecondaryFadeIfInactive(arg0);
-                                func_80040628(arg0);
+                                saveRaceStopwatchToRacer(arg0);
                                 placeNum = 2;
                                 if (raceObjectCount < 2) {
                                     placeNum = raceObjectCount;
