@@ -54,7 +54,7 @@
 s32 osPiGetCmdQueue();
 s32 osSendMesg();
 s32 osJamMesg();
-extern s32 D_8009A2C0;
+extern s32 piDevMgrActive;
 
 /* Fills in a PI DMA request message (type, priority, device and DRAM addresses, size, handle) and
  * queues it on the PI command queue: a jam for high-priority requests (priority 1), a sendRdbBytes
@@ -63,7 +63,7 @@ extern s32 D_8009A2C0;
 s32 osPiStartDma(u8 *mb, s32 priority, s32 direction, s32 devAddr, s32 dramAddr, s32 size, s32 handle) {
     s16 v;
 
-    if (D_8009A2C0 == 0) {
+    if (piDevMgrActive == 0) {
         return -1;
     }
     v = 0xC;

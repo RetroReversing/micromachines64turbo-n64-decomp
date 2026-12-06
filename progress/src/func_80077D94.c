@@ -15,17 +15,17 @@ typedef s32 M2C_UNK32;
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern s32 D_8009A2F0;
+extern s32 piThreadStack;
 extern M2C_UNK D_800C6800;
-extern M2C_UNK D_800C6810;
+extern M2C_UNK piAccessQueue;
 
 void func_80077D94(void) {
     M2C_UNK sp10;
 
-    if (D_8009A2F0 == 0) {
-        D_8009A2F0 = 1;
-        osCreateMesgQueue(&D_800C6810, &D_800C6800, 1);
-        osSendMesg(&D_800C6810, 0, 0);
+    if (piThreadStack == 0) {
+        piThreadStack = 1;
+        osCreateMesgQueue(&piAccessQueue, &D_800C6800, 1);
+        osSendMesg(&piAccessQueue, 0, 0);
     }
-    osRecvMesg(&D_800C6810, &sp10, 1);
+    osRecvMesg(&piAccessQueue, &sp10, 1);
 }

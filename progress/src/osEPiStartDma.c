@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 s32 osJamMesg();
 s32 osPiGetCmdQueue();
 s32 osSendMesg();
-extern s32 D_8009A2C0;
+extern s32 piDevMgrActive;
 
 s32 osEPiStartDma(s32 arg0, void *arg1, s32 arg2) {
     s16 var_v0;
 
-    if (D_8009A2C0 == 0) {
+    if (piDevMgrActive == 0) {
         return -1;
     }
     M2C_FIELD(arg1, s32 *, 0x14) = arg0;

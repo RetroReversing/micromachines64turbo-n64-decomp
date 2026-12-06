@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern M2C_UNK D_800C6810;
+extern M2C_UNK piAccessQueue;
 
 void func_80077E00(void) {
-    osSendMesg(&D_800C6810, 0, 0);
+    osSendMesg(&piAccessQueue, 0, 0);
 }

@@ -18,7 +18,10 @@ s32 randomRoll32000();                                /* extern */
 M2C_UNK func_800D3F68();                            /* extern */
 extern s32 D_80125298;
 
-void func_800D3D48(void *arg0) {
+/* Per-frame update for a looping sound object: when its countdown (+0x14) runs out, it picks
+ * new random pitch, pitch step, volume step and volume limit, then ramps the volume and pitch
+ * of its sound channel (+0x02) every frame. */
+void updateSoundVariation(void *soundObj) {
     s16 temp_v0_2;
     s16 temp_v0_4;
     s32 temp_s0;
@@ -28,8 +31,8 @@ void func_800D3D48(void *arg0) {
     s32 var_v0_2;
     void *temp_s1;
 
-    do { temp_s1 = arg0 + 0xC;
-    if (M2C_FIELD(arg0, s16 *, 0x14) <= 0) {
+    do { temp_s1 = soundObj + 0xC;
+    if (M2C_FIELD(soundObj, s16 *, 0x14) <= 0) {
         temp_v0 = randomRoll32000();
         var_v0 = temp_v0 - 0x4000;
         if (var_v0 < 0) {
