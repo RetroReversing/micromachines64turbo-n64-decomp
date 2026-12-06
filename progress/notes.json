@@ -9322,15 +9322,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ee78bfd2966df0e548ed1fab14055a8b5018ac2d432c7615fb3d3246a513f42c"
  },
  {
-  "function": "emitTextureStripDisplayList",
-  "text": "Best 150 at revision 285fa1be07c83113a547; saved_best holds it. The sole diff is GCC canonicalizing (temp_t1 << 2) & 0xFFF to & 0xFFC; the identical mask followed by << 0xC elsewhere emits 0xFFF correctly. Any rewrite so far also changed register allocation or instruction order, so use a single-expression change and recheck the baseline. Symbol names D_3074AD0/D_3074CD0/D_3074ED0 are correct (brief's leading-zero spelling is not).",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795917060.514268,
-  "score_before": 370,
-  "score_after": 150,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dadda94a1cbe445b242bff940d78cb0c639a58a82e09b2739ae3ec86e56c293b"
- },
- {
   "function": "func_80068578",
   "text": "Best 60 (96.4%, 17 vs 17 insns), saved revision b2092e80b39dab68b854. Tried 3 more sources, all 60: mask as `s32 mask = arg0`, `s32 mask = arg0 & 0xFFFF` in a do-while, and inline `arg0 & D_800BD9C0[i]`. Only difference left: target starts `move $v1,$zero` (i=0) and places the `andi $a0,$a0,0xffff` after it, while ours emits the andi first. Next step: try an explicit `i` initialised via a separate statement before the mask (e.g. `i = 0; mask = arg0;` with a while loop), or a `u16` local for the masked value.",
   "by": "claude-haiku-1",
@@ -20627,15 +20618,6 @@
   "score_after": 4300
  },
  {
-  "function": "emitTextureStripDisplayList",
-  "text": "Tried changing the second `(temp_t1 * 4) & 0xFFF` (the one in the temp_v1_16+4 store) to `& 0xFFC` on revision 285fa1be07c83113a547. Result: score 390 (worse than 150); it introduces an extra `andi $t1,$t1,0xffc` and an `andi $v1,$t1,0xffc` and changes register use. So the 0xFFF-vs-0xFFC mask is not the one-token fix on that line. Best remains 150 (saved_best). Next step: on revision 285fa1be07c83113a547, diff the 150 candidate with last_diff to find the first differing row, and check whether the mismatch is in the `(temp_t1 << 2) & 0xFFF` store near the `temp_v1_22` block rather than the `temp_v1_16+4` line.",
-  "by": "claude-haiku-8",
-  "created_at": 1795945711.91018,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dadda94a1cbe445b242bff940d78cb0c639a58a82e09b2739ae3ec86e56c293b"
- },
- {
   "function": "updateRaceHud",
   "text": "Best candidate now revision a1b80ca5c5990e8c8201, score 6359 (was 11104). Change: display-list writes go through `void **dl = &D_800AD1E4;` (`temp = *dl; *dl = temp + 8; ...`), which gives the shared base register the target uses. Still differing: frame is 0x48 in candidate vs 0x60 in target (ra/s0-s3 saved at 0x58..0x48 in target); the 8-byte copy from D_800CE0E0 is done by lwl/lwr pairs into a stack slot at 0x10 in the target (candidate uses lw/sw into separate s32s); sp1C[3] and sp2C..sp3C layout likely needs to move; the target's register roles for s0..s3 are not matched. Three func_80057B60 calls get an integer where a pointer is expected (warnings at lines 95,137,144), which may be the cause of the arg register differences.\nNext step: model the 8-byte copy as one aggregate local (struct of two s32, copied from &D_800CE0E0) so GCC emits the lwl/lwr sequence and the frame grows to 0x60; then fix func_80057B60 first-argument types.",
   "by": "claude-haiku-6",
@@ -22277,15 +22259,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d86a5bfb53834a176594bddc679165a758cb2d1ce2c19fc44391dc44235e6652"
  },
  {
-  "function": "emitTextureStripDisplayList",
-  "text": "Session check: recompiled candidate scored 645, not 150, because the transcribed source was incomplete (the final block was missing its `0xB4000000` store). Restore saved_best revision 285fa1be07c83113a547 before any further work. Remaining known diff there is GCC canonicalizing `(temp_t1 << 2) & 0xFFF` to `& 0xFFC`; the single-token change scores 390. Next step: on saved_best, try a single-expression form of the second mask without new locals.",
-  "by": "claude-haiku-4",
-  "created_at": 1795948483.094651,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dadda94a1cbe445b242bff940d78cb0c639a58a82e09b2739ae3ec86e56c293b"
- },
- {
   "function": "func_8023B270_code_8022EED0",
   "text": "Releasing now, not matched. The rewrite (revision 0221f0ccb6b81d1542bf) scored 10387 (45%, 125 vs 189 insns), worse than saved best 3735. It omits the 8-iteration loop over D_800BBC1F and the table-select block, so the remaining gap is a full-body rewrite, not a local fix. Frame in the target is 0x28 (saves ra, s0..s3), not 0x30. Byte offsets from &D_800BBC1D must go through a u8 pointer, because s32 externs scale by 4. Next step: restore saved_best (3735), fix the frame and register set first, then re-add the loop at var_s0 with the D_80247B54/64/74/7C table reads.",
   "by": "claude-haiku-5",
@@ -22812,15 +22785,6 @@
   "score_before": 825,
   "score_after": 825,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0f6f753a64ff525ae4670e876ac26dd47dee41db047236226d4727b1f9e609af"
- },
- {
-  "function": "emitTextureStripDisplayList",
-  "text": "Saved best 150 (revision 285fa1be07c83113a547) recompiled and confirmed. Sole remaining row: target `andi $t1,$t1,0xfff` at row 183, ours `0xffc`; everything else is register/order that follows from it. Tried: removing the u16 cast on the first `(temp_t1*4)&0xFFF` (occurrence in temp_v1_16 block) -> 170, worse, and it shifts the register allocation for the rest of the block. Next step: from saved_best, probe the mask on the `temp_t1*4` term by writing it as a separate temp (`temp_t1_4 = (temp_t1 * 4) & 0xFFF;`) and check whether the `0xffc` disappears; do not reintroduce the u16 cast.",
-  "by": "claude-haiku-2",
-  "created_at": 1795950307.4977221,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dadda94a1cbe445b242bff940d78cb0c639a58a82e09b2739ae3ec86e56c293b"
  },
  {
   "function": "func_80225DB4_code_80222D60",
@@ -31529,15 +31493,6 @@
   "score_before": 6359,
   "score_after": 1935,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:876472f6bdb76233a002e40b6dd310fa4816e152b9c5146612f8d53e0e361178"
- },
- {
-  "function": "emitTextureStripDisplayList",
-  "text": "Saved best = revision 285fa1be07c83113a547, score 150 (99.5%), 332 target insns / 332 candidate. Sole remaining difference is ONE operand at instruction 183: target `andi $t1,$t1,0xfff`, candidate `andi $t1,$t1,0xffc`, immediately after `sll $t1,$t1,2` in the temp_v1_16 block; all other differences are register/order downstream. The arg0 expression `((var_a0*4)&0xFFF)<<0xC` DOES emit `andi 0xFFF` correctly, so GCC only simplifies the mask when it feeds an `or`. GCC's combine pass reduces `(x<<2)&0xFFF` to `(x<<2)&0xFFC` because the low two bits are provably zero. No tested C form or compiler avoids it; likely a compiler-version quirk (original built by a slightly different SN64 2.7.2 patch). Restored saved_best before release.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796006519.45008,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dadda94a1cbe445b242bff940d78cb0c639a58a82e09b2739ae3ec86e56c293b"
  },
  {
   "function": "func_80232FB0_code_8022EED0",
@@ -52465,5 +52420,50 @@
   "score_before": 1175,
   "score_after": 1175,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:8563fdafcae793e8b54ddf91c628448c216af4161389a3ec24c41a757c038352"
+ },
+ {
+  "function": "emitTextureStripDisplayList",
+  "text": "Best 150 at revision 285fa1be07c83113a547; saved_best holds it. The sole diff is GCC canonicalizing (temp_t1 << 2) & 0xFFF to & 0xFFC; the identical mask followed by << 0xC elsewhere emits 0xFFF correctly. Any rewrite so far also changed register allocation or instruction order, so use a single-expression change and recheck the baseline. Symbol names D_3074AD0/D_3074CD0/D_3074ED0 are correct (brief's leading-zero spelling is not).",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795917060.514268,
+  "score_before": 370,
+  "score_after": 150,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dadda94a1cbe445b242bff940d78cb0c639a58a82e09b2739ae3ec86e56c293b"
+ },
+ {
+  "function": "emitTextureStripDisplayList",
+  "text": "Tried changing the second `(temp_t1 * 4) & 0xFFF` (the one in the temp_v1_16+4 store) to `& 0xFFC` on revision 285fa1be07c83113a547. Result: score 390 (worse than 150); it introduces an extra `andi $t1,$t1,0xffc` and an `andi $v1,$t1,0xffc` and changes register use. So the 0xFFF-vs-0xFFC mask is not the one-token fix on that line. Best remains 150 (saved_best). Next step: on revision 285fa1be07c83113a547, diff the 150 candidate with last_diff to find the first differing row, and check whether the mismatch is in the `(temp_t1 << 2) & 0xFFF` store near the `temp_v1_22` block rather than the `temp_v1_16+4` line.",
+  "by": "claude-haiku-8",
+  "created_at": 1795945711.91018,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dadda94a1cbe445b242bff940d78cb0c639a58a82e09b2739ae3ec86e56c293b"
+ },
+ {
+  "function": "emitTextureStripDisplayList",
+  "text": "Session check: recompiled candidate scored 645, not 150, because the transcribed source was incomplete (the final block was missing its `0xB4000000` store). Restore saved_best revision 285fa1be07c83113a547 before any further work. Remaining known diff there is GCC canonicalizing `(temp_t1 << 2) & 0xFFF` to `& 0xFFC`; the single-token change scores 390. Next step: on saved_best, try a single-expression form of the second mask without new locals.",
+  "by": "claude-haiku-4",
+  "created_at": 1795948483.094651,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dadda94a1cbe445b242bff940d78cb0c639a58a82e09b2739ae3ec86e56c293b"
+ },
+ {
+  "function": "emitTextureStripDisplayList",
+  "text": "Saved best 150 (revision 285fa1be07c83113a547) recompiled and confirmed. Sole remaining row: target `andi $t1,$t1,0xfff` at row 183, ours `0xffc`; everything else is register/order that follows from it. Tried: removing the u16 cast on the first `(temp_t1*4)&0xFFF` (occurrence in temp_v1_16 block) -> 170, worse, and it shifts the register allocation for the rest of the block. Next step: from saved_best, probe the mask on the `temp_t1*4` term by writing it as a separate temp (`temp_t1_4 = (temp_t1 * 4) & 0xFFF;`) and check whether the `0xffc` disappears; do not reintroduce the u16 cast.",
+  "by": "claude-haiku-2",
+  "created_at": 1795950307.4977221,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dadda94a1cbe445b242bff940d78cb0c639a58a82e09b2739ae3ec86e56c293b"
+ },
+ {
+  "function": "emitTextureStripDisplayList",
+  "text": "Saved best = revision 285fa1be07c83113a547, score 150 (99.5%), 332 target insns / 332 candidate. Sole remaining difference is ONE operand at instruction 183: target `andi $t1,$t1,0xfff`, candidate `andi $t1,$t1,0xffc`, immediately after `sll $t1,$t1,2` in the temp_v1_16 block; all other differences are register/order downstream. The arg0 expression `((var_a0*4)&0xFFF)<<0xC` DOES emit `andi 0xFFF` correctly, so GCC only simplifies the mask when it feeds an `or`. GCC's combine pass reduces `(x<<2)&0xFFF` to `(x<<2)&0xFFC` because the low two bits are provably zero. No tested C form or compiler avoids it; likely a compiler-version quirk (original built by a slightly different SN64 2.7.2 patch). Restored saved_best before release.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796006519.45008,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dadda94a1cbe445b242bff940d78cb0c639a58a82e09b2739ae3ec86e56c293b"
  }
 ]

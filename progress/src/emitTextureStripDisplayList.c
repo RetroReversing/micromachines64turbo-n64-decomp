@@ -23,14 +23,14 @@ extern u16 stripScrollOffset;
 extern u8 stripTint;
 extern u8 stripScrollStep;
 
-/* Emit RDP state and texture-rectangle commands for three stacked texture strips. */ void emitTextureStripDisplayList(s32 startY, s32 startX, s32 stripHeight) {
-    s32 temp_a1_3;
-    s32 temp_a2;
-    s32 temp_a3;
-    s32 temp_t0;
-    s32 temp_t1;
+/* Emits RDP state and texture-rectangle commands for three stacked texture strips, scrolling the strip texture each frame. */ /* Emit RDP state and texture-rectangle commands for three stacked texture strips. */ void emitTextureStripDisplayList(s32 stripStartY, s32 stripStartX, s32 stripHeight) {
+    s32 stripEndY;
+    s32 endRowBits;
+    s32 startRowBits;
+    s32 texFlagBits;
+    s32 startXMasked;
     u16 temp_t1_2;
-    u16 temp_v0;
+    u16 scrolledOffset;
     void *temp_a1;
     void *temp_v0_10;
     void *temp_v0_11;
@@ -104,9 +104,9 @@ extern u8 stripScrollStep;
     (gfxCursor.block) = temp_v1_8 + 8;
     (*(s32 *)((s8 *)temp_v1_8 + 0)) = 0xBA000E02;
     (*(s32 *)((s8 *)temp_v1_8 + 4)) = 0;
-    temp_v0 = (s8) stripScrollStep + stripScrollOffset;
-    stripScrollOffset = temp_v0;
-    if ((s16) temp_v0 < 0x64) {
+    scrolledOffset = (s8) stripScrollStep + stripScrollOffset;
+    stripScrollOffset = scrolledOffset;
+    if ((s16) scrolledOffset < 0x64) {
         stripScrollStep = 8;
     }
     if ((s16) stripScrollOffset >= 0xB5) {
@@ -147,14 +147,14 @@ extern u8 stripScrollStep;
     temp_v1_16 = (gfxCursor.block);
     (gfxCursor.block) = temp_v1_16 + 8;
     {
-    s32 var_a0 = startY & 0xFFFF;
-    temp_a3 = ((var_a0 * 4) & 0xFFF) << 0xC;
-    temp_t1 = startX & 0xFFFF;
-    temp = (temp_t1 + 0x20) * 4;
-    temp_t0 = (temp & 0xFFF) | 0xE4000000;
-    (*(s32 *)((s8 *)temp_v1_16 + 0)) = (s32) (temp_a3 | temp_t0);
+    s32 startYMasked = stripStartY & 0xFFFF;
+    startRowBits = ((startYMasked * 4) & 0xFFF) << 0xC;
+    startXMasked = stripStartX & 0xFFFF;
+    temp = (startXMasked + 0x20) * 4;
+    texFlagBits = (temp & 0xFFF) | 0xE4000000;
+    (*(s32 *)((s8 *)temp_v1_16 + 0)) = (s32) (startRowBits | texFlagBits);
 
-    (*(s32 *)((s8 *)temp_v1_16 + 4)) = (s32) (((((var_a0 - 0x20) * 4) & 0xFFF) << 0xC) | ((temp_t1 * 4) & 0xFFF));
+    (*(s32 *)((s8 *)temp_v1_16 + 4)) = (s32) (((((startYMasked - 0x20) * 4) & 0xFFF) << 0xC) | ((startXMasked * 4) & 0xFFF));
     }
     temp_v1_17 = (gfxCursor.block);
     (gfxCursor.block) = temp_v1_17 + 8;
@@ -194,10 +194,10 @@ extern u8 stripScrollStep;
     (*(s32 *)((s8 *)temp_v0_5 + 4)) = 0x7C07C;
     temp_v1_22 = (gfxCursor.block);
     (gfxCursor.block) = temp_v1_22 + 8;
-    temp_a1_3 = (startY & 0xFFFF) + (stripHeight & 0xFFFF);
-    temp_a2 = ((temp_a1_3 * 4) & 0xFFF) << 0xC;
-    (*(s32 *)((s8 *)temp_v1_22 + 0)) = (s32) (temp_a2 | temp_t0);
-    (*(s32 *)((s8 *)temp_v1_22 + 4)) = (s32) (temp_a3 | ((temp_t1 * 4) & 0xFFF));
+    stripEndY = (stripStartY & 0xFFFF) + (stripHeight & 0xFFFF);
+    endRowBits = ((stripEndY * 4) & 0xFFF) << 0xC;
+    (*(s32 *)((s8 *)temp_v1_22 + 0)) = (s32) (endRowBits | texFlagBits);
+    (*(s32 *)((s8 *)temp_v1_22 + 4)) = (s32) (startRowBits | ((startXMasked * 4) & 0xFFF));
     temp_v0_6 = (gfxCursor.block);
     (gfxCursor.block) = temp_v0_6 + 8;
     (*(s32 *)((s8 *)temp_v0_6 + 0)) = 0xB4000000;
@@ -236,8 +236,8 @@ extern u8 stripScrollStep;
     (*(s32 *)((s8 *)temp_v0_13 + 4)) = 0x7C07C;
     temp_v1_24 = (gfxCursor.block);
     (gfxCursor.block) = temp_v1_24 + 8;
-    (*(s32 *)((s8 *)temp_v1_24 + 0)) = (s32) (((((temp_a1_3 + 0x20) * 4) & 0xFFF) << 0xC) | temp_t0);
-    (*(s32 *)((s8 *)temp_v1_24 + 4)) = (s32) (temp_a2 | ((temp_t1 * 4) & 0xFFF));
+    (*(s32 *)((s8 *)temp_v1_24 + 0)) = (s32) (((((stripEndY + 0x20) * 4) & 0xFFF) << 0xC) | texFlagBits);
+    (*(s32 *)((s8 *)temp_v1_24 + 4)) = (s32) (endRowBits | ((startXMasked * 4) & 0xFFF));
     temp_v0_14 = (gfxCursor.block);
     (gfxCursor.block) = temp_v0_14 + 8;
     (*(s32 *)((s8 *)temp_v0_14 + 0)) = 0xB4000000;
