@@ -40,7 +40,7 @@ s32 func_8002FC0C();
 s32 func_800307D8();
 s32 func_800308C0();
 s32 func_80030D68();
-s32 func_80030FD0();
+s32 initSegmentTable();
 s32 func_8003130C();
 s32 func_800313F4();
 s32 func_8003155C();
@@ -96,7 +96,7 @@ extern u8 cheatToggle6;
 extern s32 D_800932A4;
 extern u8 D_800932B4;
 extern u8 D_800932B5;
-extern s32 D_800939A4;
+extern s32 segmentTable;
 extern void *D_80094254;
 extern void *D_80094260;
 extern void *D_80094264;
@@ -183,8 +183,8 @@ for (;;)
         func_80031CC0();
         func_80031DA8(0);
         func_8002FC0C();
-        func_80030FD0();
-        func_8003155C(D_800939A4);
+        initSegmentTable();
+        func_8003155C(segmentTable);
         func_80031594();
         func_80034938();
         break;
@@ -197,7 +197,7 @@ for (;;)
             func_80042044();
             func_80031DA8(0);
             func_8002FC0C();
-            func_80030FD0();
+            initSegmentTable();
             func_80031970();
             func_80030D68();
             var_s1 = (s32) D_800932B6;
@@ -345,7 +345,7 @@ else
         case 14:                                    /* switch 2 */
             var_s1 = 0xC;
             func_8002FB70();
-            func_80030FD0();
+            initSegmentTable();
             func_8002FC0C();
             func_80031970();
             func_800448E0();

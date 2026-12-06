@@ -12,7 +12,7 @@ void * getPadInput(void);
 void func_80033744(u8 *);
 s32 func_80034B90(s32);
 void func_80034C34(s32);
-s32 func_800364FC(s32);
+s32 checkPadState(s32);
 void func_800366C8(void);
 s32 func_800366F0(s32);
 void func_80036738(void);
@@ -104,7 +104,7 @@ loop_1:
         D_800AF8A6 = 0;
         D_80093B72 = 1;
         func_800366C8();
-        temp_v0 = func_800364FC(D_80093B74);
+        temp_v0 = checkPadState(D_80093B74);
         sp38 = temp_v0;
         if ((temp_v0 != 0) && (sp38 != 2)) {
             if (sp38 == 8) {
@@ -144,7 +144,7 @@ block_17:
         D_800AF8A6 = 0;
         D_80093B72 = 1;
         func_800366C8();
-        temp_v0_2 = func_800364FC(D_80093B74);
+        temp_v0_2 = checkPadState(D_80093B74);
         sp38 = temp_v0_2;
         if (temp_v0_2 != 1) {
             if (temp_v0_2 < 2) {
@@ -277,7 +277,7 @@ block_235:
         } else if (D_80093B67 == 2) {
             D_800AF8A4 = 0;
         } else {
-            temp_v0_3 = func_800364FC(D_80093B74);
+            temp_v0_3 = checkPadState(D_80093B74);
             sp38 = temp_v0_3;
             if (temp_v0_3 != 1) {
                 if (temp_v0_3 < 2) {
@@ -425,7 +425,7 @@ block_62:
     case 2:
         D_80093B72 = 1;
         D_80093B73 = 1;
-        temp_v0_4 = func_800364FC(D_80093B74);
+        temp_v0_4 = checkPadState(D_80093B74);
         sp38 = temp_v0_4;
         if (temp_v0_4 != 1) {
             if (temp_v0_4 < 2) {

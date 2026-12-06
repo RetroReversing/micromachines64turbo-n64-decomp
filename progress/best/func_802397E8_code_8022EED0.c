@@ -23,7 +23,7 @@ s32 isMenuAnimRunning(s32); /* matched callee */
 s32 getPadHeldButtons(void); /* matched callee */
 s32 getPadPressedBits(void); /* matched callee */
 void func_80238BB0_code_8022EED0(void); /* matched callee */
-s32 func_800364FC(u8);                              /* extern */
+s32 checkPadState(u8);                              /* extern */
 M2C_UNK startMenuAnim(); /* extern */
 s32 updateMenuTransition();                                /* extern */
 M2C_UNK startMenuTransition(M2C_UNK, M2C_UNK);            /* extern */
@@ -305,7 +305,7 @@ block_92:
         u8 *next = (u8 *)&D_800BBF06;
         for (; var_s1 != M2C_FIELD(temp_v1_2, u8 *, 0x84) - 1; var_s1++, temp_v1_2 = gameState) {
             temp_s0_2 = M2C_FIELD(temp_v1_2 + var_s1 * 5, u8 *, 0x2928);
-            if (func_800364FC(temp_s0_2) == 8) {
+            if (checkPadState(temp_s0_2) == 8) {
                 var_s4 = 1;
                 D_8025A7B4 = temp_s0_2;
                 menu->selection = 1;

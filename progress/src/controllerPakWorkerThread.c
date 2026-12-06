@@ -8,7 +8,7 @@ extern char D_800AF8B0[][16][32];
 extern u16 D_800AF8B8[][16][16];
 extern u32 D_800AF8B4[][16][8];
 extern s32 padPrimaryIndex[],D_800B00C8[][16],padTertiaryIndex[],padPakStatus[],padSecondaryIndex[];
-extern u8 D_800B00C0,padBuffers[][16];
+extern u8 padBlockedMask,padBuffers[][16];
 #define PFS (port*104 + D_800AF6C0)
 #define RES padPakStatus[port]
 #define FIND osPfsFindFile(PFS,D_800AF86C,D_800AF870,D_800AF880,D_800AF890,&D_800AF894)
@@ -27,7 +27,7 @@ void controllerPakWorkerThread(void) {
         switch(cmd) {
         case 0:
             RES=func_80034A4C(port);
-            if (RES==2 || RES==7 || RES==8 || RES==9 || RES==0) D_800B00C0 |= 1 << port;
+            if (RES==2 || RES==7 || RES==8 || RES==9 || RES==0) padBlockedMask |= 1 << port;
             break;
         case 1:
             err=0;
@@ -52,8 +52,8 @@ void controllerPakWorkerThread(void) {
             if (RES==0) padBuffers[port][D_800AF894]=0;
             break;
         case 3:
-            if (osPfsIsPlug(pfsHandle,&D_800B00C0)==0) {
-                if ((D_800B00C0 >> port)&1) RES=1;
+            if (osPfsIsPlug(pfsHandle,&padBlockedMask)==0) {
+                if ((padBlockedMask >> port)&1) RES=1;
                 else RES=0;
             } else RES=0;
             break;
@@ -79,7 +79,7 @@ void controllerPakWorkerThread(void) {
             break;
         case 9:
             RES=osPfsRepairId(PFS);
-            if (RES==0) D_800B00C0 |= 1 << port;
+            if (RES==0) padBlockedMask |= 1 << port;
             break;
         }
         func_80033928();

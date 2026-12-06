@@ -13,7 +13,7 @@ extern s32 D_801005A8;
 extern u8 D_80122521;
 extern u8 D_80122524;
 s32 func_8002B4CC(s32, s32, s32, s32, s32, s32);
-s32 func_800364FC(s32);
+s32 checkPadState(s32);
 s32 func_8004C9D8(s32, s32, s32, s32, s32, s32, s32);
 s32 func_8004CA54(s32, s32, s32, s32);
 s32 addFormattedTextEntry(char *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -44,7 +44,7 @@ s32 func_8006862C(s32);
     allPaksReady = 1;
     controllerIndex = 0;
     do {
-        pakStatus = func_800364FC(controllerIndex & 0xFF);
+        pakStatus = checkPadState(controllerIndex & 0xFF);
         pakStatuses[controllerIndex & 0xFF] = pakStatus;
         if ((pakStatus == 0) || (pakStatus == 2) || (pakStatus == 8)) {
             allPaksReady = 0;

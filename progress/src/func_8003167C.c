@@ -2,7 +2,7 @@
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
 #endif
-extern M2C_UNK D_800939A4;
+extern M2C_UNK segmentTable;
 extern M2C_UNK D_800939A8;
 
 s32 func_8003167C(s32 arg0) {
@@ -12,7 +12,7 @@ s32 func_8003167C(s32 arg0) {
     do { var_v1 = 0; } while (0);
     var_a1 = var_v1 * 8;
 loop_1:
-    if (arg0 != *((M2C_UNK *)((s8 *)&D_800939A4 + var_a1))) {
+    if (arg0 != *((M2C_UNK *)((s8 *)&segmentTable + var_a1))) {
         var_v1 += 1;
         var_a1 = var_v1 * 8;
         if (var_v1 >= 0xA) {

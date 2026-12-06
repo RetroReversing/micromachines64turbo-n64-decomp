@@ -14,7 +14,7 @@ extern s8 D_8009399C;
 extern s8 D_8009399D;
 extern f32 D_800AD3F4;
 extern s32 D_800AD438;
-extern s32 D_800AD43C;
+extern s32 segmentLoadBase;
 
 void func_8003119C(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
@@ -28,7 +28,7 @@ void func_8003119C(s32 arg0, s32 arg1, s32 arg2) {
     }
     if (arg0 != 0) {
         func_8002FA20(arg0, D_800AD438, func_8003167C(arg0));
-        func_800881C0(D_800AD43C);
+        func_800881C0(segmentLoadBase);
         if (D_80093994 != 0) {
             func_80087A4C(D_80093994, 0);
             do {

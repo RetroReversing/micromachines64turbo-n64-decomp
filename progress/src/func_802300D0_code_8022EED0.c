@@ -1,7 +1,7 @@
-s32 func_800364FC();                                /* extern */
+s32 checkPadState();                                /* extern */
 
 s32 func_802300D0_code_8022EED0(void) {
-    switch (func_800364FC()) {
+    switch (checkPadState()) {
         case 0:
             return 2;
         case 1:

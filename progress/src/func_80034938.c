@@ -1,5 +1,5 @@
 extern s32 padPrimaryIndex[];
-extern s8 D_800B00C0;
+extern s8 padBlockedMask;
 extern s32 padTertiaryIndex[];
 extern s8 padBuffers[4][0x10];
 extern s32 padSecondaryIndex[];
@@ -9,7 +9,7 @@ void func_80034938(void)
     s32 sp0;
     s32 sp4;
 
-    D_800B00C0 = 0;
+    padBlockedMask = 0;
     sp0 = 0;
     while (sp0 < 4) {
         padPrimaryIndex[sp0] = -1;

@@ -23,7 +23,7 @@ extern char D_800AD460[];
 extern s32 D_800AF660;
 extern s32 D_800AF664;
 extern char D_800AF670[];
-extern u8 D_800B00C0;
+extern u8 padBlockedMask;
 extern char padPakStatus[];
 
 s32 func_80034AC8(s32 arg0) {
@@ -35,7 +35,7 @@ s32 func_80034AC8(s32 arg0) {
     osSendMesg(D_800AD460, &D_800AF660, 1);
     osRecvMesg(D_800AF670, &sp10, 1);
     sp14 = *(s32 *)((arg0 * 4) + padPakStatus);
-    if (((s32) D_800B00C0 >> arg0) & 1) {
+    if (((s32) padBlockedMask >> arg0) & 1) {
         func_80034C34(arg0);
     }
     return sp14;

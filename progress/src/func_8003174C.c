@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern M2C_UNK *D_800AD438;
-extern M2C_UNK *D_800AD43C;
+extern M2C_UNK *segmentLoadBase;
 extern M2C_UNK D_801C8500;
 extern M2C_UNK D_801CB240;
 
 void func_8003174C(void) {
-    D_800AD43C = &D_801C8500;
+    segmentLoadBase = &D_801C8500;
     D_800AD438 = &D_801CB240;
 }
