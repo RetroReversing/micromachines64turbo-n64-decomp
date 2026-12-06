@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -23,11 +22,12 @@ extern M2C_UNK D_3004030;
 extern M2C_UNK gHudState;
 extern s32 hudPanelY;
 
+/* Draws the 176-pixel HUD panel at the panel Y base whenever the HUD state is not idle (mode 0xC) or its slot is animating. */
 void drawHudStatePanel(void) {
-    s32 temp_s0;
+    s32 panelY;
 
-    temp_s0 = hudPanelY;
+    panelY = hudPanelY;
     if ((M2C_FIELD(&gHudState, u8 *, 0) != 0xC) || (isMenuAnimRunning(M2C_FIELD(&gHudState, u8 *, 5)) & 0xFF)) {
-        drawTiledTextureRegion(0xB0, 0xB0, 0, temp_s0 + 0x48, &D_30003B0, &D_3004030, 1);
+        drawTiledTextureRegion(0xB0, 0xB0, 0, panelY + 0x48, &D_30003B0, &D_3004030, 1);
     }
 }
