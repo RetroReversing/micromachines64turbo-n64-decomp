@@ -27,7 +27,7 @@ void shadeVertexColor(s16 *normal, void *baseColor, void *outColor)
   s32 finalB;
   s32 lightG;
   s32 lightB;
-  func_8004BAEC(&normalMatrix, normal, transformed);
+  transformVec3ByMatrix(&normalMatrix, normal, transformed);
   transformVec3ByMatrix(&lightSpaceMatrix, transformed, lightDir);
   lightR = ((s32) (lightDir[0] + lightBiasX)) >> 4;
   clampTmp = lightR;
