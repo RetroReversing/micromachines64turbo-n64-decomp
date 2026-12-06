@@ -3,7 +3,7 @@ f32 sqrtf(f32); /* matched callee */
 f32 func_80029AC8();                                /* extern */
 
 f32 sqrtf(f32);
-f32 func_80029AEC(void) {
+f32 floatVec3Length(void) {
     f32 var_fa0;
     f32 var_fv0;
 

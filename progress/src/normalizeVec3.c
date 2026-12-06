@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80029AA0(f32, void *, void *); /* matched callee */
-f32 func_80029AEC();                                /* extern */
+f32 floatVec3Length();                                /* extern */
 
 void normalizeVec3(void *arg0, void *arg1) {
     f32 temp_fv0;
 
-    temp_fv0 = func_80029AEC();
+    temp_fv0 = floatVec3Length();
     if ((f64) temp_fv0 == 0.0) {
         M2C_FIELD(arg1, s32 *, 0) = 0;
         M2C_FIELD(arg1, s32 *, 4) = 0;

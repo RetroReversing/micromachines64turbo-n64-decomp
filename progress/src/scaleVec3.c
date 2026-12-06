@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80029A78(f32 arg0, void *arg1, void *arg2) {
+void scaleVec3(f32 arg0, void *arg1, void *arg2) {
     M2C_FIELD(arg2, f32 *, 0) = (f32) (arg0 * M2C_FIELD(arg1, f32 *, 0));
     M2C_FIELD(arg2, f32 *, 4) = (f32) (arg0 * M2C_FIELD(arg1, f32 *, 4));
     M2C_FIELD(arg2, f32 *, 8) = (f32) (arg0 * M2C_FIELD(arg1, f32 *, 8));

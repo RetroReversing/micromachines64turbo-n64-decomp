@@ -12,15 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80029A78(f32, M2C_UNK, void *);        /* extern */
-f32 func_80029AEC(M2C_UNK);                         /* extern */
+M2C_UNK scaleVec3(f32, M2C_UNK, void *);        /* extern */
+f32 floatVec3Length(M2C_UNK);                         /* extern */
 
 void func_80029C4C(f32 arg0, M2C_UNK arg1, void *arg2) {
     f32 temp_fv0;
 
-    temp_fv0 = func_80029AEC(arg1);
+    temp_fv0 = floatVec3Length(arg1);
     if (temp_fv0 > 0.0f) {
-        func_80029A78(arg0 / temp_fv0, arg1, arg2);
+        scaleVec3(arg0 / temp_fv0, arg1, arg2);
         return;
     }
     M2C_FIELD(arg2, s32 *, 0) = 0;
