@@ -16,7 +16,7 @@ extern void *gObjectListHead;
 s32 func_800607FC(s32 *, s32 *);
 s32 drawEffectSprite(void *, u8);
 s32 drawTexturedObject(void *);
-s32 func_800DA83C(void *);
+s32 emitSpriteTextureState(void *);
 s32 drawTexturedSprite(void *, u32);
 inline static char *inline_fn(void *arg0)
 {
@@ -92,7 +92,7 @@ void drawObjectsInDepthRange(s16 arg0, s16 arg1)
               GFX(gfxp, 0xFA000000, 0xFF9900FF);
             }
             GFX(gfxp, 0xE7000000, 0);
-            func_800DA83C(((char *) objNode) + 0x10);
+            emitSpriteTextureState(((char *) objNode) + 0x10);
             GFX(gfxp, 0xE7000000, 0);
             GFX(gfxp, 0xBA000E02, 0x8000);
             GFX(gfxp, 0xFCFFFFFF, 0xFFFCF279);

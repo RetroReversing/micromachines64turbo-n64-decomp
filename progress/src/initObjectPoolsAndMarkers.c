@@ -14,7 +14,7 @@ extern void *D_8010FB58;
 extern void *freeObjectList;
 extern s32 gObjectListHead;
 
-/* Links the object pool into a free list, resets blink state and object list head, and fills the track marker type table. */ void initObjectPoolsAndMarkers(void)
+void initObjectPoolsAndMarkers(void)
 {
     s32 i;
     for (i = 0; i < 0xDB; i++) {
