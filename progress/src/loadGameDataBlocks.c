@@ -26,55 +26,55 @@ extern s32 D_800B2D98;
 extern u32 *D_800B2D9C;
 extern s32 D_800B2E08;
 
-void loadGameDataBlocks(void) {
-    s32 sp10;
-    s32 temp_s0;
-    s32 temp_s1;
-    s32 i;
+/* Loads the game's data blocks into the heap in turn, aligning each to 16 bytes and recording the pointers and sizes that later code uses. */ void loadGameDataBlocks(void) {
+    s32 heapCursor;
+    s32 blockPtr;
+    s32 blockSize;
+    s32 blockIndex;
 
     func_800449BC(func_800E61EC(0x380, 0));
     func_800447C8();
     func_80044120(1);
-    sp10 = (D_800B2D88 + 0xF) & ~0xF;
-    temp_s1 = func_800E61EC(4, 0);
-    func_8004360C(sp10, temp_s1, 4);
-    D_800B2D6C = *(u32 *)temp_s1;
+    heapCursor = (D_800B2D88 + 0xF) & ~0xF;
+    blockSize = func_800E61EC(4, 0);
+    func_8004360C(heapCursor, blockSize, 4);
+    D_800B2D6C = *(u32 *)blockSize;
     func_800E6240(4);
-    sp10 += 4;
-    temp_s1 = func_800E61EC(4, 0);
-    func_8004360C(sp10, temp_s1, 4);
-    D_800B2D84 = *(u32 *)temp_s1;
+    heapCursor += 4;
+    blockSize = func_800E61EC(4, 0);
+    func_8004360C(heapCursor, blockSize, 4);
+    D_800B2D84 = *(u32 *)blockSize;
     func_800E6240(4);
-    sp10 += 4;
-    temp_s1 = D_800B2D6C * 12;
-    D_800B2D9C = func_800E61EC(temp_s1, 0);
-    func_80043928(D_800B2D9C, sp10, temp_s1);
-    sp10 = (sp10 + temp_s1 + 0xF) & ~0xF;
-    func_8004383C(&sp10, &D_800B2D80);
+    heapCursor += 4;
+    blockSize = D_800B2D6C * 12;
+    D_800B2D9C = func_800E61EC(blockSize, 0);
+    func_80043928(D_800B2D9C, heapCursor, blockSize);
+    heapCursor = (heapCursor + blockSize + 0xF) & ~0xF;
+    func_8004383C(&heapCursor, &D_800B2D80);
     if (D_800B2D94 == 5) {
-        temp_s0 = func_80043AB4();
-        func_800E6240(func_800E6270(1) - (temp_s0 += D_800B2D80));
+        blockPtr = func_80043AB4();
+        func_800E6240(func_800E6270(1) - (blockPtr += D_800B2D80));
     }
-    sp10 = (sp10 + 0xF) & ~0xF;
-    func_8004383C(&sp10, &D_800B2D98);
+    heapCursor = (heapCursor + 0xF) & ~0xF;
+    func_8004383C(&heapCursor, &D_800B2D98);
     if (D_800B2D94 == 5) {
-        temp_s0 = func_80043BFC();
-        func_800E6240(func_800E6270(1) - (temp_s0 += D_800B2D98));
+        blockPtr = func_80043BFC();
+        func_800E6240(func_800E6270(1) - (blockPtr += D_800B2D98));
     }
-    for (i = 0; i < D_800B2D6C; i++) {
-        func_80043728(i);
+    for (blockIndex = 0; blockIndex < D_800B2D6C; blockIndex++) {
+        func_80043728(blockIndex);
     }
-    sp10 = (sp10 + 0xF) & ~0xF;
-    temp_s1 = D_800B2D7C - sp10;
-    temp_s0 = (s32)func_800E61EC(temp_s1, 0);
-    func_80043928(temp_s0, sp10, temp_s1);
-    temp_s0 -= (sp10 - D_800B2E08);
-    D_80094254 = temp_s0;
+    heapCursor = (heapCursor + 0xF) & ~0xF;
+    blockSize = D_800B2D7C - heapCursor;
+    blockPtr = (s32)func_800E61EC(blockSize, 0);
+    func_80043928(blockPtr, heapCursor, blockSize);
+    blockPtr -= (heapCursor - D_800B2E08);
+    D_80094254 = blockPtr;
     D_80094258 = func_800E6270(1);
-    temp_s1 = func_80041734(0);
-    sp10 = ((u32)D_20575F0 & 0xFFFFFF) + (u32)D_B03E8320;
-    temp_s1 -= sp10;
-    D_80094260 = (s32)func_800E61EC(temp_s1, 0);
-    func_80043928((u32 *)D_80094260, sp10, temp_s1);
-    D_80094260 -= (sp10 - (u32)D_B03E8320);
+    blockSize = func_80041734(0);
+    heapCursor = ((u32)D_20575F0 & 0xFFFFFF) + (u32)D_B03E8320;
+    blockSize -= heapCursor;
+    D_80094260 = (s32)func_800E61EC(blockSize, 0);
+    func_80043928((u32 *)D_80094260, heapCursor, blockSize);
+    D_80094260 -= (heapCursor - (u32)D_B03E8320);
 }
