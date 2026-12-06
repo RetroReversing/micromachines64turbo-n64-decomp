@@ -25,7 +25,7 @@ M2C_UNK func_802248D4_code_80222D60(s32, s32, M2C_UNK, M2C_UNK, s32, s32, s32, s
 extern void *gameState;
 extern s32 raceHudBase;
 
-void func_800FE61C_code_800F784C(void) {
+void setupRaceHudPanels(void) {
     u8 temp_v0;
 
     temp_v0 = M2C_FIELD(gameState, u8 *, 0x70);

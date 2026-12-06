@@ -20,7 +20,7 @@ s32 isMenuAnimRunning(u8);                              /* extern */
 s16 getHudSlotValue(u8);                              /* extern */
 s32 getPadPressedBits();                                /* extern */
 s32 *getHudString(s32);                    /* extern */
-s32 func_800F8178_code_800F784C();                  /* extern */
+s32 updateRaceAwardState();                  /* extern */
 s32 func_800F8394_code_800F784C();                  /* extern */
 s32 func_800FEE54_code_800F784C(void);        /* extern */
 s32 func_8022489C_code_80222D60(void *, s32, s16); /* extern */
@@ -69,7 +69,7 @@ s32 updateRaceMenuChoice(s32 arg0) {
             if (((*(u8 *)((s8 *)raceHudBase + 0x977)) == 0) && (temp_s1 & 0x9000)) {
                 func_800FEE54_code_800F784C();
             }
-            return (func_800F8178_code_800F784C() & 0xFF) == 0;
+            return (updateRaceAwardState() & 0xFF) == 0;
         }
     }
     if (temp_s1 & 0x9000) {

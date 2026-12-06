@@ -6,7 +6,7 @@ typedef struct { u32 f0; u8 pad[16]; } Slot_801083E4;
 extern Slot_801083E4 D_801083E4[];
 extern Slot_801083E4 D_801083E8[];
 
-s32 func_800F7BEC_code_800F784C(void)
+s32 tryTimeThresholdAward(void)
 {
   s32 a1;
   s32 a2;

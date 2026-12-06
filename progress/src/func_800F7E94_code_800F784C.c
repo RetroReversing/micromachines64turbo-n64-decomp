@@ -1,4 +1,4 @@
-/* adapted from similar verified C in func_800F7E04_code_800F784C (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in tryFinalStageAward (matched), with its names changed by decompdecomp */
 s32 func_800E89D0();
 s32 func_800F64E0_code_800F4F08();
 extern void *gameState;

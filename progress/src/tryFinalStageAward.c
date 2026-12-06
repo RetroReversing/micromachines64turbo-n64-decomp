@@ -3,7 +3,7 @@ s32 func_800F64E0_code_800F4F08();
 extern void *gameState;
 extern u8 D_80108364[];
 
-s32 func_800F7E04_code_800F784C(void) {
+s32 tryFinalStageAward(void) {
     u8 temp_s0;
     void *temp_s1;
 
