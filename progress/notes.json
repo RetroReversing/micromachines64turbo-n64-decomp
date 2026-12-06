@@ -6978,6 +6978,15 @@
   "score_after": 11995
  },
  {
+  "function": "initAudioThread",
+  "text": "No match. Two measured results this session. (1) Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g the m2c-style scalar-local draft scores 3994; the mismatch is stack/regalloc (target keeps arg0 in $v0 and uses immediate field offsets, while the draft reloads arg0 from its frame). Not a match, and the O0 profile is only a probe. (2) Under the function's own profile (-O1), a `char *p = arg0` rewrite with `s32 sp20[12]` scores 10065, worse than the saved best 8238. Its first diff is the frame: target saves $fp at 0x50($sp) and spills a0/a1/a2 to 0x58/0x5c/0x60($fp), while the candidate uses $s0-$s2 and stores the args at 0x48-0x4c. The target also reloads arg0 from 0x58($fp) for every field, so arg0 is a stack-resident pointer, not a copy in a saved register. Next step: restart from the saved best (8238), keep the original `arg0` (void *) parameter with no p local, and first match the frame layout (fp-based, 0x58 frame); only then adjust the sp20 array and the D_800CD19x stores.",
+  "by": "claude-haiku-6",
+  "created_at": 1795913672.2613602,
+  "score_before": 10065,
+  "score_after": 10065,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:6ba42194c631b77cbf4bea2e036856183bb0390ba4f80516d6a7c494e2f45411"
+ },
+ {
   "function": "loadRacerPhysicsParams",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. The machine draft does not compile under the SN64 compiler (exit 33): it has a stray `void *__branch_p80096A0C;` declaration inside the if-block and undeclared D_80093268 / D_80093BA0 / D_800B285C at the top, so it needs a clean rewrite before any score. Its shape: a 0x510-stride table at D_80096A0C+0xA8 with per-entry byte fields copied into arg0 at 0x1EC/0x1DC/0x1D0/0x1D4/0x1E4/0x1D8/0x1E8/0x1F0, then a 0x14-stride table at D_800B285C scaled by /4096. Next step: rewrite the whole thing from the assembly, starting with the `D_802082DC`-selected branch.",
   "by": "claude-haiku-7",
@@ -7216,7 +7225,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:adf92169d832450e90f25e108530fe1449da8441758cd2c6e8659e3507b27d6a"
  },
  {
-  "function": "func_80056100",
+  "function": "handleMenuPickPress",
   "text": "Best is 745 (94.3%), the m2c-shaped source with goto clear/generic and the `((u8 *)D_80096A0C)[0x2964 + D_800BBC79 / 2]` store. Remaining diffs: the first-block pointer uses $at-style reg order (target lui $at / addu $at,$at,$s0 for D_800BBC70[temp_s0]); the `if (count > 0)` branch targets differ (0x150 vs 0x158), and in the 0x2964 store the target loads D_800BBC79 before the D_80096A0C base. Tried: routing the store index through the local i (score 890, worse). Next step: try the first-block load as `c = *(D_800BBC70 + temp_s0)` to move the address into $at, and leave the store as-is.",
   "by": "claude-haiku-3",
   "created_at": 1795914047.626629,
@@ -14671,6 +14680,14 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:57c5415fe4b978d2cd8f35723ab015890029782cb1271bba49c712f1526a93b0"
  },
  {
+  "function": "initAudioThread",
+  "text": "Not matched (low-effort pass). Clean rewrite (rev b3baa6bcb3e6d6590d94) scores 12988; saved best 8238 stands. Target frame is 0x58 with $fp (addiu $sp,-0x58; move $fp,$sp), and all incoming args (arg0/arg1/arg2) are spilled to $fp+0x58/0x5c/0x60, so the function has address-taken locals and the compiler keeps a frame pointer. My rewrite has a 0x30 frame with no $fp, which is the first mismatch. Next step: force the $fp frame by taking the address of a local array (&sp20 is passed to func_8008FB10, so a local s32 sp20[N] with a larger N is needed), then re-check row 0 before changing the loop. The for-loop with sp4C*4 stores is probably right but untested.\nClean rewrite with a 2-element sp20 array and separate scalar locals (rev b3baa6bcb3e6d6590d94, score 12988).\nFrame is 0x30 without $fp; first mismatch is the prologue, so the register and loop diffs are unreachable until the frame matches.",
+  "by": "claude-haiku-4",
+  "created_at": 1795930944.639189,
+  "score_before": 8213,
+  "score_after": 8213
+ },
+ {
   "function": "updateVoiceVolumeAndPan",
   "text": "Measured a cleaned -O1 source (no __repair artifacts, globals declared): 6450 (56.4%), worse than saved best 5259. The target is -O0 frame-pointer code (`sw $fp,0x18($sp); move $fp,$sp; sw $a0,0x20($fp)`, every field reloaded through $fp), so -O1 C cannot match its frame. Next step: profile review only (the -O0 draft scores 4965 under sn-n64-272-0001 -O0). Do not spend -O1 compiles here.",
   "by": "claude-haiku-3",
@@ -14742,7 +14759,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9de34cf9a5fbed1a0e168d3b90d103c91a60a2fa3e58d85e35c945568adbce0"
  },
  {
-  "function": "func_80056100",
+  "function": "handleMenuPickPress",
   "text": "Best 745 (94.3%) at revision d468601a3adafb629128: the 4df3d891 source plus `s32 pad[6];` (the pad restores the 0x30 frame; without it the frame is 0x18 and scores 751). Not matched. Remaining diffs: (1) `c = D_800BBC70[temp_s0]` loads the table base through `lui $at` in the target but `lui $a1` in ours; (2) the `count > 0` branches land at 0x150/0x1d4 in the target and 0x158/0x1dc in ours, so one block is 2 insns longer before the second loop; (3) the store at `0x2964 + D_800BBC79/2` is emitted as `lui $v1,%hi(D_80096A0C)` in the target, ours uses `lui $v0,%hi(D_800BBC79)` first. Tried this session: the pad change (above). Next step: write the first table read as `D_800BBC70[temp_s0]` with the index computed after the `count` load, and reorder the `D_800BBC79` loads so the `D_80096A0C` base is loaded first in the final store.",
   "by": "claude-haiku-5",
   "created_at": 1795931016.6958668,
@@ -15342,6 +15359,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:12bc2fb9ba4b762d37825399c152870bbfdf858b4109e63bdefcf58f32eb599f"
  },
  {
+  "function": "initAudioThread",
+  "text": "Not matched. Saved best 8238 stands (candidate 013deb420fe4dfb1bf4e). A plain rewrite with scalar locals (revision 0989f149ed0239731a15) scores 13223: its frame is 0x30 with $s-register saves, but the target is 0x58 with $fp, and all three incoming args are spilled to $fp+0x58/0x5c/0x60 (they are address-taken or the frame needs them). The target also has `lw $v1,4($v0)` then stores into 0x20/0x24 of the frame before the first call, so the local block must be an address-taken struct/array, not scalars. Next step: model the locals as one `s32 loc[N]` block whose address is passed to func_8008FB10 (the sp20 base), with arg0/arg1/arg2 kept live across calls, and check frame size first with try_compiler under gcc-2.7.2-kmc -O0 -g (that profile gave 3994 on the saved C, the closest lead).",
+  "by": "claude-haiku-8",
+  "created_at": 1795932509.126942,
+  "score_before": 11708,
+  "score_after": 11708,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6ba42194c631b77cbf4bea2e036856183bb0390ba4f80516d6a7c494e2f45411"
+ },
+ {
   "function": "initSynVoice",
   "text": "Not matched; saved best 7520 (-O1 flat C) still stands. -O0 with same source scored 11945. Target is -O0: arg0 spilled at 0x18($fp) and reloaded before each field store, which my char-offset stores do not reproduce (they emit addiu per store). Next step: type arg0 as a struct pointer with the field offsets, compile at -O0.",
   "by": "claude-haiku-4",
@@ -15377,7 +15403,7 @@
   "score_after": 5985
  },
  {
-  "function": "func_80056100",
+  "function": "handleMenuPickPress",
   "text": "Still 745 (94.3%), revision 9ccfddfe78ac364dff61. Tried this session: dropping the `count` temporary from the 0x2964 block (`if (D_800BBC79 > 0)`) gives 935 and turns `blez` into `beqz` (worse). Remaining diffs: (1) `D_800BBC70[temp_s0]` address is built in $at (`lui $at; addu $at,$at,$s0; lb $a1,%lo($at)`) in the target but in $a1 in ours; (2) the `count > 0` branch targets (0x150/0x1d4 target vs 0x158/0x1dc ours) need one block 2 insns shorter; (3) in the 0x2964 store, the target loads D_80096A0C into $v1 first, then D_800BBC79 via $v0, while ours loads D_800BBC79 first. Next step: attack (3) first, e.g. write the store as `((u8 *)D_80096A0C)[0x2964 + D_800BBC79 / 2]` with the D_80096A0C base in a local `u8 *tbl = D_80096A0C;` declared before the count check, then re-measure (1) and (2).",
   "by": "claude-haiku-8",
   "created_at": 1795932568.496215,
@@ -15994,7 +16020,7 @@
   "score_after": 13175
  },
  {
-  "function": "func_80056100",
+  "function": "handleMenuPickPress",
   "text": "Stuck at the saved 745 (94.3%); the recompile was unchanged and this source was already judged 7 times by 4 agents. Remaining: the table base for D_800BBC70[temp_s0] is built in $a1 rather than $at, and the count>0 branches land 8 bytes later (0x158 vs 0x150, 0x1dc vs 0x1d4). Next step: move the D_800BBC70 index into its own statement inside the if, or split the first do-while so one block is 2 instructions shorter.",
   "by": "claude-haiku-7",
   "created_at": 1795933534.703685,
@@ -16062,6 +16088,15 @@
   "score_before": 595,
   "score_after": 595,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f9a64a7e05367c68e7d90b47c85aebb9a09b0f202028bed8491d241ca13b114f"
+ },
+ {
+  "function": "initAudioThread",
+  "text": "Not matched; saved best 8635 stands. Best this session: revision 632c4a80058ca547f63b, score 9157. It adds `pa0 = &arg0;` and `*(s32 *)&arg1 = arg1;` to force the args into memory. Rewrites without this scored 12533 (plain) and 9342 (pa0 only). Changing sp20 to s32[4] had no effect. Remaining diff: target frame is 0x58 with $fp (addiu $sp,-0x58; move $fp,$sp); candidates use a 0x38 frame with no $fp. Also the target reloads args from 0x58/0x5c/0x60($fp) before each call, and it computes the float args through cvt.s.w into $f12/$f14 with mfc1 into $a2. Next step: find what makes GCC 2.7.2 -O1 choose frame_pointer_needed here (e.g. an address-taken local array of larger size, or a call with varargs-like shape). Test a struct sp20 with address-taken args, not the array form.\naddress-taken args (pa0 = &arg0; *(s32*)&arg1 = arg1;) and sp20[3] vs [4]\nscore 9157 (saved best 8635); frame still 0x38 without $fp",
+  "by": "claude-haiku-5",
+  "created_at": 1795933576.299665,
+  "score_before": 11708,
+  "score_after": 9157,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6ba42194c631b77cbf4bea2e036856183bb0390ba4f80516d6a7c494e2f45411"
  },
  {
   "function": "updateRaceTimeDisplay",
@@ -20000,7 +20035,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f69026c78720e755d4cfef92b6924ae4d0dac7bb0f7c5a23662d783392cb4f61"
  },
  {
-  "function": "func_80056100",
+  "function": "handleMenuPickPress",
   "text": "Near-match at score 60 (99.5%, 131 insns, revision 832b1c3b5b7beb990982). Only 12 register-allocation differences remain; instruction sequence is otherwise identical. Wins: rewriting the two store statements as `{ u8 *b = (u8 *)D_80096A0C; b[...] = temp_s0; }` (load base before index) dropped 745 \u2192 340 (0x297B block) then \u2192 60 (0x2964 block). Tried no effect: inline `if (D_800BBC70[temp_s0] == i)` instead of `c`; changing `extern char D_800BBC70[]` to `s8`. Local repairs (live_range_retarget on i, address-taken temp, count\u2192i) scored 60/170/75. Hoisting a single `u8 *base` to function scope was much worse (2334: stack grew to -0x38, 26 new mismatches). SN64 compiler scores 930; keep KMC. Remaining diffs: (1) `lui $at; addu $at,$at,$s0; lb $a1,%lo($at)` for D_800BBC70[temp_s0] target vs `lui $a1; addu $a1,$a1,$s0` candidate; (2) operand order `addu $v0,$a1,X` target vs `addu $v0,X,$a1` at rows 78/110/116; (3) target `addu $v1,$v1,$v0; sb $s0,0x2964($v1)` vs candidate `addu $v0,$v0,$v1; sb $s0,0x2964($v0)`; (4) target D_80096A0C base in $v0 and D_800BBC79 in $v1 at rows 117-120, candidate swapped.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795944577.255032,
@@ -20244,7 +20279,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
  },
  {
-  "function": "func_80056100",
+  "function": "handleMenuPickPress",
   "text": "Stuck at score 60 (best; 12 register diffs, same instruction sequence). This claim tried: `c = *(D_800BBC70 + temp_s0);` and `{ s32 idx = temp_s0; c = D_800BBC70[idx]; }`: both no effect (still lui $a1 / addu $a1 / lb $a1 vs target lui $at / addu $at / lb $a1,...($at)). Best candidate revision: b7badab0404d2fbb9cfa (equivalent to 832b1c3b5b7beb990982). Next step: the target puts the D_800BBC70 address in $at, which GCC does when the address temp is not also the loaded destination; try making c a u8-typed or s8 local, or move the `c` load into the loop-entry branch after the `count > 0` test as its own if-block, then check register swaps on the 0x2964/0x297B blocks.",
   "by": "claude-haiku-1",
   "created_at": 1795945693.613832,
@@ -21035,7 +21070,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e340bde93cb84f321ab7d8bd6bc0fff056c91788b084d09320124f2163e86e13"
  },
  {
-  "function": "func_80056100",
+  "function": "handleMenuPickPress",
   "text": "Score 60 (131 insns, 12 register-only diffs). This session tried: try_local_repairs families (masked_value_reuse, loop_counter_fresh, array_index_width, declaration_order, signedness, callee_return_width). Variants 1/3 worse (200/380); the rest equal to 60 with no change. Target computes &D_800BBC70 into $at (lui $at; addu $at,$at,$s0; lb $a1,lo($at)) where ours uses $a1 for the address. Next step: try a version where the first array access is written as a pointer temp (`u8 *p = (u8 *)D_800BBC70 + temp_s0; c = *p;`) so the address is a separate lifetime, and check whether GCC then picks $at.",
   "by": "claude-haiku-4",
   "created_at": 1795947110.3096519,
@@ -24134,7 +24169,7 @@
   "score_after": 220
  },
  {
-  "function": "func_80056100",
+  "function": "handleMenuPickPress",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest 15 at rev 84662e9ebea2c9b384b7; 3 register diffs remain on `c = D_800BBC70[temp_s0]` (target lui $at/addu $at/lb, ours $a1). Flags and compilers ruled out.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795967935.1826031,
@@ -25431,6 +25466,14 @@
   "created_at": 1795853094.985715,
   "score_before": 7370,
   "score_after": 290
+ },
+ {
+  "function": "initAudioThread",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 4254 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (another optimisation level of its compiler), the saved C scores 9723 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795853136.188363,
+  "score_before": 9723,
+  "score_after": 4254
  },
  {
   "function": "func_8008B610",
@@ -53796,46 +53839,12 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:7ec3dd5e749109b4daa18ff95836052fd4875f0e0b19787a291e4acdf5adde76"
  },
  {
-  "function": "initAudioThread",
-  "text": "No match. Two measured results this session. (1) Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g the m2c-style scalar-local draft scores 3994; the mismatch is stack/regalloc (target keeps arg0 in $v0 and uses immediate field offsets, while the draft reloads arg0 from its frame). Not a match, and the O0 profile is only a probe. (2) Under the function's own profile (-O1), a `char *p = arg0` rewrite with `s32 sp20[12]` scores 10065, worse than the saved best 8238. Its first diff is the frame: target saves $fp at 0x50($sp) and spills a0/a1/a2 to 0x58/0x5c/0x60($fp), while the candidate uses $s0-$s2 and stores the args at 0x48-0x4c. The target also reloads arg0 from 0x58($fp) for every field, so arg0 is a stack-resident pointer, not a copy in a saved register. Next step: restart from the saved best (8238), keep the original `arg0` (void *) parameter with no p local, and first match the frame layout (fp-based, 0x58 frame); only then adjust the sp20 array and the D_800CD19x stores.",
-  "by": "claude-haiku-6",
-  "created_at": 1795913672.2613602,
-  "score_before": 10065,
-  "score_after": 10065,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:6ba42194c631b77cbf4bea2e036856183bb0390ba4f80516d6a7c494e2f45411"
- },
- {
-  "function": "initAudioThread",
-  "text": "Not matched (low-effort pass). Clean rewrite (rev b3baa6bcb3e6d6590d94) scores 12988; saved best 8238 stands. Target frame is 0x58 with $fp (addiu $sp,-0x58; move $fp,$sp), and all incoming args (arg0/arg1/arg2) are spilled to $fp+0x58/0x5c/0x60, so the function has address-taken locals and the compiler keeps a frame pointer. My rewrite has a 0x30 frame with no $fp, which is the first mismatch. Next step: force the $fp frame by taking the address of a local array (&sp20 is passed to func_8008FB10, so a local s32 sp20[N] with a larger N is needed), then re-check row 0 before changing the loop. The for-loop with sp4C*4 stores is probably right but untested.\nClean rewrite with a 2-element sp20 array and separate scalar locals (rev b3baa6bcb3e6d6590d94, score 12988).\nFrame is 0x30 without $fp; first mismatch is the prologue, so the register and loop diffs are unreachable until the frame matches.",
-  "by": "claude-haiku-4",
-  "created_at": 1795930944.639189,
-  "score_before": 8213,
-  "score_after": 8213
- },
- {
-  "function": "initAudioThread",
-  "text": "Not matched. Saved best 8238 stands (candidate 013deb420fe4dfb1bf4e). A plain rewrite with scalar locals (revision 0989f149ed0239731a15) scores 13223: its frame is 0x30 with $s-register saves, but the target is 0x58 with $fp, and all three incoming args are spilled to $fp+0x58/0x5c/0x60 (they are address-taken or the frame needs them). The target also has `lw $v1,4($v0)` then stores into 0x20/0x24 of the frame before the first call, so the local block must be an address-taken struct/array, not scalars. Next step: model the locals as one `s32 loc[N]` block whose address is passed to func_8008FB10 (the sp20 base), with arg0/arg1/arg2 kept live across calls, and check frame size first with try_compiler under gcc-2.7.2-kmc -O0 -g (that profile gave 3994 on the saved C, the closest lead).",
-  "by": "claude-haiku-8",
-  "created_at": 1795932509.126942,
-  "score_before": 11708,
-  "score_after": 11708,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6ba42194c631b77cbf4bea2e036856183bb0390ba4f80516d6a7c494e2f45411"
- },
- {
-  "function": "initAudioThread",
-  "text": "Not matched; saved best 8635 stands. Best this session: revision 632c4a80058ca547f63b, score 9157. It adds `pa0 = &arg0;` and `*(s32 *)&arg1 = arg1;` to force the args into memory. Rewrites without this scored 12533 (plain) and 9342 (pa0 only). Changing sp20 to s32[4] had no effect. Remaining diff: target frame is 0x58 with $fp (addiu $sp,-0x58; move $fp,$sp); candidates use a 0x38 frame with no $fp. Also the target reloads args from 0x58/0x5c/0x60($fp) before each call, and it computes the float args through cvt.s.w into $f12/$f14 with mfc1 into $a2. Next step: find what makes GCC 2.7.2 -O1 choose frame_pointer_needed here (e.g. an address-taken local array of larger size, or a call with varargs-like shape). Test a struct sp20 with address-taken args, not the array form.\naddress-taken args (pa0 = &arg0; *(s32*)&arg1 = arg1;) and sp20[3] vs [4]\nscore 9157 (saved best 8635); frame still 0x38 without $fp",
-  "by": "claude-haiku-5",
-  "created_at": 1795933576.299665,
-  "score_before": 11708,
-  "score_after": 9157,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6ba42194c631b77cbf4bea2e036856183bb0390ba4f80516d6a7c494e2f45411"
- },
- {
-  "function": "initAudioThread",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 4254 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (another optimisation level of its compiler), the saved C scores 9723 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795853136.188363,
-  "score_before": 9723,
-  "score_after": 4254
+  "function": "func_80051E08",
+  "text": "180\u2192160: stage D_800B8514 pointer then load X before scale, fixes final multiply. Regional 01d1d1aea99ffa907e05 fixes ALL initial X and bounds rows by moving hi initialization before first comparison and reusing __repair_phase_temp_a0 for translated Z. Preheader vehicleMoveDelta becomes move s6,v1 instead of lui/addiu, and epilogue delay changes. PM GNU as identical score to SN as on hi-first variant; KMC worse.\nHoist hi and reuse first loop negative bound for Z.\nRegional trial 01d1d1aea99ffa907e05 fixes both blocks but scores 460.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796530215.2158349,
+  "score_before": 180,
+  "score_after": 160,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:88021c7d48b453cb09d7758d7cbb274998eac9289aec97d2f44c281b3bc14088"
  }
 ]

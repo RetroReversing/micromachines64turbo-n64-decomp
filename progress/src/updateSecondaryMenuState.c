@@ -13,7 +13,7 @@ extern s32 menuTransitionIndex;
 s32 isMenuAnimRunning(s32);
 void playSfx(s32);
 s32 updateSecondaryMenuDisplay(void);
-s32 func_80056100(void);
+s32 handleMenuPickPress(void);
 s32 getPadPressedBits(void);
 void startMenuAnim(u8 *, s32, s32, s16, u16, u16, u8);
 void runMenuTransition(s32);
@@ -63,7 +63,7 @@ s32 updateSecondaryMenuState(void)
             }
             playSfx(0xA);
         }
-        if (!(func_80056100() & 0xFF)) {
+        if (!(handleMenuPickPress() & 0xFF)) {
             return 0;
         }
         if ((((u8 *)gameState)[0x70] == 8) && (secondaryMenuState.selectedCount != 0)) {
