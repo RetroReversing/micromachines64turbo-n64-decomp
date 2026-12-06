@@ -5,7 +5,7 @@ extern s32 menuSpanAnimSlot;
 extern s8 menuTransitionParam;
 extern u32 menuTransitionState;
 extern s8 menuTransitionOffset;
-extern s32 menuTransitionSpan;
+extern s32 hudTextLength;
 
 /* Switches the menu transition to state, stores its parameter, resets the wobble table for that state, and starts the matching menu slide animations. */
 void startMenuTransition(u32 newState, s8 transitionParam)
@@ -51,5 +51,5 @@ void startMenuTransition(u32 newState, s8 transitionParam)
     default:
         break;
     }
-    startMenuAnim(&menuSpanAnimSlot, 0, 0xF, menuTransitionSpan, 0, 0, 1);
+    startMenuAnim(&menuSpanAnimSlot, 0, 0xF, hudTextLength, 0, 0, 1);
 }

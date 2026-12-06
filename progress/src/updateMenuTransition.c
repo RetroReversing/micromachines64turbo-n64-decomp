@@ -8,8 +8,8 @@ extern u8 menuSpanAnimSlot;
 extern u8 menuTransitionParam;
 extern u32 menuTransitionState;
 extern s8 menuTransitionOffset;
-extern char D_80125440[];
-extern s32 menuTransitionSpan;
+extern char hudTextBuffer[];
+extern s32 hudTextLength;
 extern s32 D_80125494;
 extern s32 D_80125498;
 
@@ -20,7 +20,7 @@ s32 updateMenuTransition(void)
     s32 index;
     s32 value;
 
-    drawWrappedText(D_80125440);
+    drawWrappedText(hudTextBuffer);
     drawMenuIconRow(D_80125498);
     emitMaskedTextureRects(D_80125494);
     getHudSlotValue(menuSpanAnimSlot);
@@ -33,29 +33,29 @@ s32 updateMenuTransition(void)
     case 4:
         return (isMenuAnimRunning(menuSpanAnimSlot) & 0xFF) == 0;
     case 5:
-        value = menuTransitionOffset + menuTransitionSpan;
+        value = menuTransitionOffset + hudTextLength;
         if (value == 0) {
             menuTransitionState = 4;
             break;
         }
         if (menuTransitionParam & 1) {
-            for (index = 0; index < menuTransitionSpan; index++) {
+            for (index = 0; index < hudTextLength; index++) {
                 value = menuTransitionOffset + index;
                 if (value >= 0) {
-                    s32 mirrorIndex = menuTransitionSpan - 1;
+                    s32 mirrorIndex = hudTextLength - 1;
                     ((s16 *)menuWobbleTable)[mirrorIndex - index] = (value * (value + 1)) / 2;
                 }
             }
         }
         break;
     case 6:
-        value = menuTransitionOffset + menuTransitionSpan + 15;
+        value = menuTransitionOffset + hudTextLength + 15;
         if (value == 0) {
             menuTransitionState = 4;
             break;
         }
         if (menuTransitionParam & 1) {
-            for (index = 0; index < menuTransitionSpan; index++) {
+            for (index = 0; index < hudTextLength; index++) {
                 value = menuTransitionOffset + index;
                 if (value <= 0) {
                     ((s16 *)menuWobbleTable)[index] = (value * (value - 1)) / 2;
