@@ -29,28 +29,28 @@ extern char D_8009B65A[];
 extern char D_8009B65B[];
 extern char racerSlotTable[];
 
-s32 *func_8002CBA0(void) {
-    s32 temp_v0;
-    u32 var_s0;
-    u32 temp;
+/* Advances the poll counter, refreshes each pad's current and previous state, and marks pads with no input as connected in contConnectedMask. */ s32 *updatePadStates(void) {
+    s32 padOffset;
+    u32 padIndex;
+    u32 padOffsetRaw;
     s32 current;
     s32 previous;
 
     contPollCount.delta = contPollCount.cur - contPollCount.prev;
     contPollCount.prev = contPollCount.cur;
     contPollCount.flag = 0;
-    var_s0 = 0;
+    padIndex = 0;
     do {
-        updateRacerSlotFlags(var_s0);
-        temp = var_s0 * 4;
-        temp_v0 = temp;
-        *(D_8009B65B + temp_v0) = *(D_8009B64B + temp_v0);
-        *(s16 *)(D_8009B658 + temp_v0) = *(u16 *)(D_8009B648 + temp_v0);
-        *(D_8009B65A + temp_v0) = *(D_8009B64A + temp_v0);
-        if (*(D_8009B64B + temp_v0) == 0) {
-            contConnectedMask.value |= 1 << var_s0;
+        updateRacerSlotFlags(padIndex);
+        padOffsetRaw = padIndex * 4;
+        padOffset = padOffsetRaw;
+        *(D_8009B65B + padOffset) = *(D_8009B64B + padOffset);
+        *(s16 *)(D_8009B658 + padOffset) = *(u16 *)(D_8009B648 + padOffset);
+        *(D_8009B65A + padOffset) = *(D_8009B64A + padOffset);
+        if (*(D_8009B64B + padOffset) == 0) {
+            contConnectedMask.value |= 1 << padIndex;
         }
-        var_s0 += 1;
-    } while (var_s0 < 4U);
+        padIndex += 1;
+    } while (padIndex < 4U);
     return racerSlotTable;
 }

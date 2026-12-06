@@ -5164,7 +5164,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:2d0fcbae8077f882339ea7d030f5587e04b4df6b0d0fa64b45c978cb102d014e"
  },
  {
-  "function": "func_8002CBA0",
+  "function": "updatePadStates",
   "text": "Best 625 has a wrong initial block: it dereferences D_8009B748 as a pointer; target uses its address with offsets -8/-4/0/+8. Direct scalar/array/struct rewrites scored 2598/2880/3098/1405. Best rewrite differed only in 12 initial-block rows because SN64 rematerialized adjacent symbols instead of keeping one base. KMC O1 scored 870. Saved best restored.",
   "by": "opencode-hungerg-free-1",
   "created_at": 1795894984.359156,
@@ -9305,7 +9305,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af241c77b11f9e9b1a10557bbeb5ad18ef4e5504571b3009cf19eb35d757d487"
  },
  {
-  "function": "func_8002CBA0",
+  "function": "updatePadStates",
   "text": "Stuck on the base-address shape, not on the loop. Best reachable so far is 1986 (plain C), 2197 with `one = 1` hoisted; the saved best (625) is still better. Measured facts: (1) with `extern u8 D_8009B748[]`, GCC folds `D_8009B748 - 8` / `- 4` into the symbol D_8009B740 / D_8009B744 and emits `lw a0,0(v0)`, `lw v1,4(v0)` instead of the target's `lui/addiu D_8009B748` followed by `lw a0,-8(v0)`, `lw v1,-4(v0)`, `sw v1,0(v0)`, `sw a0,-4(v0)`, `sb zero,8(v0)`. (2) A `u8 *base = D_8009B748;` local folds the same way (score 2652, worse). The target keeps the bare symbol address in a register and uses negative immediates, which suggests the real object is declared as a struct whose fields sit at -8/-4/0/+8 from a symbol at D_8009B748, not as an array. Also the target's loop keeps the constant 1 in $s2 before the loop, and the candidate's `one` variable is not placed the same way. Next step: declare D_8009B748 as a struct with fields at offsets -8, -4, 0, and a u8 at +8 (or as a `s32` plus helper), access the fields directly, and check whether the `lui/addiu D_8009B748` shape appears; then hoist the loop constant. Not compiled: the saved-best m2c approach.",
   "by": "claude-haiku-3",
   "created_at": 1795917357.12064,
@@ -9989,7 +9989,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:db5ce6a4e0a2fe491e22b3e5cddc6b64a967f8290a86965e1fef35a3f36231b1"
  },
  {
-  "function": "func_8002CBA0",
+  "function": "updatePadStates",
   "text": "Struct-typed base (D_8009B740 as 3 s32 words, &w2 as base) also folds: the compiler emits lui D_8009B740/+8 per access, scoring 1605. Saved best 625 stays. The loop body matches the target shape; the blocker is the initial block's single-base addressing. Next step: find a way to keep one base register across the -8/-4/0/+8 accesses (e.g. copy &D_8009B748 into a local that is used after the first store, or reorder the first stores so the base is reused).\nstruct-typed D_8009B740 base with &w2 pointer\n1605, unchanged from pointer version; folded into D_8009B740+8 per access",
   "by": "claude-haiku-5",
   "created_at": 1795918368.768901,
@@ -11230,7 +11230,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f761e84e7a4e5b1a0ad6757890f9193fd7bf56a882baf76c67e99cd792a420fa"
  },
  {
-  "function": "func_8002CBA0",
+  "function": "updatePadStates",
   "text": "Score 300 differs only in lw -8 vs 0 and sb +8 vs +4. Revision 83ec is semantically wrong and reported. Correct array revision af9 scored 1050; pointer local scored 1405. Loop matches.",
   "by": "opencode-hungerg-free-2",
   "created_at": 1795919973.6468558,
@@ -11966,7 +11966,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a9c9a92885fd85f5efdbae681b60f676ae29da180a5ff634fd7c4949ab6556b"
  },
  {
-  "function": "func_8002CBA0",
+  "function": "updatePadStates",
   "text": "Session 2 (low effort): tried a pointer-local form `base = &D_8009B748; base[-2]/base[-1]/base[0]`, loop with D_8009B64B-style char arrays indexed by i*4, and `*((char*)base+8)=0`. Scored 3052: the compiler still emits lui/addiu per array and recomputes lui D_8009B740 for each global, and the prologue/stack slots differ (target uses 0x1c/0x18/0x14/0x10 saves; ours 0x18..0x10). Nothing new beyond the saved best 300. Next step: keep the saved best (revision 0d895c0e4d2259b0e86f) and try a single struct global typed to cover 0x740..0x750 with the loop arrays inside the same struct so one lui serves all accesses.",
   "by": "claude-haiku-7",
   "created_at": 1795921090.974764,
