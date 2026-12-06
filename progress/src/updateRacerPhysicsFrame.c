@@ -21,7 +21,7 @@ M2C_UNK updateCarRespawnState(void *, s32);                 /* extern */
 M2C_UNK updateRacerCamera(void *);                      /* extern */
 M2C_UNK releaseObjectFade(void *);                      /* extern */
 s32 findNearestObjectHit(void *, void *);                  /* extern */
-s32 func_8003F7B8(void *, s32);                     /* extern */
+s32 advanceRacerState(void *, s32);                     /* extern */
 M2C_UNK advanceRacePhysicsAngle(s32, void *);                 /* extern */
 M2C_UNK updateRacerSurface(void *);                      /* extern */
 M2C_UNK updateRacerStateMachine(void *);                      /* extern */
@@ -207,7 +207,7 @@ block_34:
         }
         M2C_FIELD(racer, u8 *, 0x9C) = 0U;
         M2C_FIELD(racer, s8 *, 0x131) = 1;
-        temp_v1_4 = func_8003F7B8(racer, temp_a1) & 0xFFFF;
+        temp_v1_4 = advanceRacerState(racer, temp_a1) & 0xFFFF;
         switch (temp_v1_4) {
         case 26:
             M2C_FIELD(racer, s8 *, 0x131) = 0;

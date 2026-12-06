@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u16 func_8003F7B8(void *arg0) {
-    M2C_FIELD(arg0, u16 *, 0x162) = (u16) M2C_FIELD(arg0, u16 *, 0x11A);
-    return M2C_FIELD(arg0, u16 *, 0x162);
+/* Moves the racer's pending state code into its current state and returns the new state. */ u16 advanceRacerState(void *racer) {
+    M2C_FIELD(racer, u16 *, 0x162) = (u16) M2C_FIELD(racer, u16 *, 0x11A);
+    return M2C_FIELD(racer, u16 *, 0x162);
 }

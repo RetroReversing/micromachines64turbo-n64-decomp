@@ -17,7 +17,7 @@ s16 startPositionalSound(s16, s32, s32, s32, void *); /* extern */
 s32 updateSoundChannelVolume(s16, void *, s32);            /* extern */
 s32 decrementRacerCounter(void *, s32);                 /* extern */
 s32 approachHeadingSpeed(void *, void *, s32, s32); /* extern */
-s32 func_8003F7B8();                                /* extern */
+s32 advanceRacerState();                                /* extern */
 s32 releaseRacerFade(void *);                      /* extern */
 s32 applyCrashDamage(void *, s32);             /* extern */
 s32 stepObjectByHeading(void *, s32);             /* extern */
@@ -37,7 +37,7 @@ extern s32 raceHudPage;
 extern s16 D_800936DA;
 extern u8 racePhysicsActive;
 
-/* Runs the racer's per-frame state machine: dispatches on the state code from func_8003F7B8, sets the target speed and sound for each state, and respawns the racer when it has fallen off the track. */ void updateRacerStateMachine(void *arg0) {
+/* Runs the racer's per-frame state machine: dispatches on the state code from advanceRacerState, sets the target speed and sound for each state, and respawns the racer when it has fallen off the track. */ void updateRacerStateMachine(void *arg0) {
     s32 targetSpeed;
     s32 heading;
     s32 headingCopy;
@@ -56,7 +56,7 @@ extern u8 racePhysicsActive;
     s32 var_s1_2;
 
     (*(u16 *)((s8 *)arg0 + 0x164)) = (u16) (*(u16 *)((s8 *)arg0 + 0x162));
-    racerStateCmd = func_8003F7B8();
+    racerStateCmd = advanceRacerState();
     timer = (*(s16 *)((s8 *)arg0 + 0xAA));
     if (timer != 0) {
         (*(s16 *)((s8 *)arg0 + 0xAA)) = (s16) (timer - 1);
