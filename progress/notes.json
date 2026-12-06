@@ -7411,15 +7411,6 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:07a8ebe3d3571b3e2b9dfefe5baec248a38997b26c6c14238bacf5409847a314"
  },
  {
-  "function": "updateCarPhysics",
-  "text": "Best candidate 5df7c1e0d4438dd951f4 scores 600 under the effective gcc-2.8.1-pm-sn-as -O1 profile (171 target vs 169 candidate instructions). Five remaining semantic instructions all cluster in the two 0xFF collision tests after func_80048B50: target masks each result, derives two normalized booleans with sltu/sltiu, ANDs them, and branches; m2c bitwise masks eliminated these. Direct &&/|| forms compiled but were worse (1590). Narrowing func_80048B50 to u8 independently scored 1005; correcting func_80037FE4's prototype was neutral at 600. The same C scores 430 under sn-n64-272-0001. Next: recover the second byte result into a separate named local and test explicit boolean products in the target branch order, or inspect candidate assembly to reproduce GCC's delayed second-mask scheduling.",
-  "by": "opencode-hungerg-free-2",
-  "created_at": 1795914381.8589709,
-  "score_before": 1895,
-  "score_after": 600,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:7f082c1383a2b81cf9c04fa6d5ad84525e1a25d405b7080ccb03360924484b0f"
- },
- {
   "function": "func_800FEED8_code_800F784C",
   "text": "Byte state machine on the global pointer D_80096A0C (extern u8 *). Offsets: state 0x297D, count 0x297E, arrays at 0x2973/0x2974/0x2978/0x296B/0x296C, copy source 0x298A, extra 0x297A. Three state blocks: state 0 (store S[0x2974+i]=S[0x298A], loop copying from 0x296B with check 0x296C==0x80, then count==4 -> state 1), state 1 (store 0x2978+i, loop from 0x2973 with check 0x2974, count==2 -> state 2), state 2 (store 0x297A, reset count, state 3). Clean C with plain D_80096A0C[offset] indexing matches the control flow; best rechecked is 3095 (revision 7b2a7e568911549c563a), saved best 3000 (permuter). Differences left: target computes a pointer p = S + i once (addu a0,a0,v0) and reuses it for the store; my version recomputes S each access (reload of D_80096A0C in every block). Next step: rewrite with a local u8 *p = D_80096A0C + i for the store and check that the reloads disappear.",
   "by": "claude-haiku-8",
@@ -15077,15 +15068,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
  },
  {
-  "function": "updateCarPhysics",
-  "text": "Compiled the best candidate (revision 853e0125576e6a9ac4c5). Under its own profile it scores 310 (98.1%). Under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (try_compiler) the same source scores 140 (99.2%), not saved. Source: s32 in place of M2C_UNK; temp = ((temp_s0_2 & 0xFF) != 0) & ((temp_v0 & 0xFF) == 0); temp3 = ((temp_v0 & 0xFF) != 0) & ((temp_s0_2 & 0xFF) == 0); plain *(s16*)((s8*)arg0+off) accesses. The remaining diff is register allocation: the target keeps the second call result in $a0 (move $a0,$v0) and reuses it for the second mask; mine uses $v1. A swapped-operand variant scored 700 (worse). Next step: try_local_repairs on the 140-profile candidate, or write temp_v0 as an if/else assignment so its lifetime moves to $a0.",
-  "by": "claude-haiku-7",
-  "created_at": 1795931333.604168,
-  "score_before": 600,
-  "score_after": 310,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7f082c1383a2b81cf9c04fa6d5ad84525e1a25d405b7080ccb03360924484b0f"
- },
- {
   "function": "func_80065D74",
   "text": "Not matched. Best 115 under sn-n64-272-0001-as0004 (saved 275 under the function's own profile). Remaining diff is one register/copy in the else branch. The temp-doubling spelling did not change the output. Stopped at low effort, not at the budget limit.",
   "by": "claude-haiku-6",
@@ -15720,15 +15702,6 @@
   "score_before": 45,
   "score_after": 45,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af519c22d922a4101d5c54b98a9e1749c76a8d939e24c1e5cc5ca1cb7ab9d778"
- },
- {
-  "function": "updateCarPhysics",
-  "text": "Not matched. Best measured: saved candidate scores 310 under the function's own profile and 140 (99.2%) under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (try_compiler). Tried this session: (1) rewriting the two tests as a short-circuit && / else-if chain: 1230 under sn-n64-272-0001, worse, emits beqz/bnez chains instead of the and-of-bools. (2) swapping the operand order of the two `&` terms (`((temp_v0&0xFF)==0) & ((temp_s0_2&0xFF)!=0)`): 870 under its own profile, worse. Remaining diff in the 140 version: target computes `andi $v1,$s0,0xff` (the temp_s0_2 byte test) as an extra row that the candidate lacks, and the target reuses $a0 for the second byte test, so the and-of-bools tail is laid out differently. Next step: keep the saved temp/temp3 form and try try_local_repairs on the andi/sltu rows (operand order of the `&` only, not the test order), or try a u8 typed temp for the two func_80048B50 results.",
-  "by": "claude-haiku-1",
-  "created_at": 1795932871.477761,
-  "score_before": 310,
-  "score_after": 310,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7f082c1383a2b81cf9c04fa6d5ad84525e1a25d405b7080ccb03360924484b0f"
  },
  {
   "function": "func_8003FF48",
@@ -16606,15 +16579,6 @@
   "score_before": 635,
   "score_after": 635,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:181f74de7b20930b25490070fb558a5aab56600ed9b3bbcd21a83cbf5ffb911f"
- },
- {
-  "function": "updateCarPhysics",
-  "text": "Not matched. Best stays 310 under the own profile (revision 090de972c8df1a7d3055), 140 under sn-n64-272-0001 (8 regalloc, one missing `andi $v1,$s0,0xff` before the second `&` test). Tried: splitting the two `&` tests into separate s32 flags f0/f1 under sn-n64-272-0001: 1480, worse (the compiler emits bnez chains). Earlier: a short-circuit && / else-if rewrite was also worse (1230). Next step: under sn-n64-272-0001, keep the single `temp` expression but move the `goto block_19` path into the else branch of the first test, so the compiler sees one fewer shared value; or try_local_repairs on the 140 candidate for the operand order of the `andi $v1,$s0,0xff`.",
-  "by": "claude-haiku-3",
-  "created_at": 1795934779.760452,
-  "score_before": 310,
-  "score_after": 310,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7f082c1383a2b81cf9c04fa6d5ad84525e1a25d405b7080ccb03360924484b0f"
  },
  {
   "function": "startMenuAnim",
@@ -21421,15 +21385,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f69026c78720e755d4cfef92b6924ae4d0dac7bb0f7c5a23662d783392cb4f61"
  },
  {
-  "function": "updateCarPhysics",
-  "text": "From the agent whose compile_variants run improved this function's saved best from 310 to 170 (revision after variant 1/3): the deleted target instruction `andi $v1, $a0, 0xff` comes from GCC CSE of `(temp_v0 & 0xFF)` between the two direction tests. Writing the second test as `temp3 = ((u8)temp_v0 != 0) & ((temp_s0_2 & 0xFF) == 0);` (u8 cast instead of `& 0xFF`) restores the second mask and scores 170 under the function's own profile; `((u8)(temp_v0 & 0xFF) != 0)` also scores 170. Remaining diff after that: first differing row 14 `mfhi $t0` vs `mfhi $v1`, `sra $v1,$t0,1` vs `sra $v1,$v1,1`, plus register allocation in the direction-test block (target keeps unmasked result in $a0 and masks twice; ours keeps a masked value in $a0). sn-n64-272-0001 -G0 -mips3 -O1 scores 140 with the old source, so that profile is also worth trying with the u8-cast source.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795947315.932377,
-  "score_before": 310,
-  "score_after": 170,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7f082c1383a2b81cf9c04fa6d5ad84525e1a25d405b7080ccb03360924484b0f"
- },
- {
   "function": "computeTrackSegmentNormal",
   "text": "Session haiku-2 best: revision c8cc1b66e80aaf2f3f9d, score 1768 (was 2313). Change: flattened the do{}while(0) wrappers and copied D_8022E2B8 into an f64 local `scale` before the three `(f64)sp20[i] * scale` stores. Still differs: frame is 0xE0 (target 0xD8), target uses one ldc1 for D_8022E2B8 while ours does lwc1 x2 per multiply, and trunc.w.s/sb ordering differs. Tried: removing gap_2C[4] gives 1818 (worse; it shifts sp30 from 0x30 to 0x2c, so that gap is needed). Next step: keep the 1768 source and change only the stack layout: find which 8 bytes to drop from the frame (sp10/sp20 region or repair_stack_record_) so the frame becomes 0xD8 without moving sp30 off 0x30.",
   "by": "claude-haiku-2",
@@ -21463,15 +21418,6 @@
   "score_before": 190,
   "score_after": 190,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0439d358848ad1e21692a5b0f67627ad3478ffd56603a01c4d31a0883e90066f"
- },
- {
-  "function": "updateCarPhysics",
-  "text": "Compiled this session under the own profile: candidate rev 51482bb1835069a19767 scores 170 (99.0%); 171 target vs 170 ours. Remaining diffs: the target's `mfhi $t0` and `sra $v1,$t0,1` (ours uses $v1 for mfhi) and the trailing `jr $ra` placement (target has the jr after row 168 with a nop). Only register allocation and the final ordering differ; no structural mismatch. Under sn-n64-272-0001 the 140 source has only the andi/regalloc difference (see the earlier note). Next step: in the own-profile candidate, try a temporary for the divide result (`s32 q = ...; ` before the `/ 5`) to move mfhi onto $t0, or reorder the final `if` so the jr lands before the last instruction.",
-  "by": "claude-haiku-8",
-  "created_at": 1795947390.290498,
-  "score_before": 170,
-  "score_after": 170,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7f082c1383a2b81cf9c04fa6d5ad84525e1a25d405b7080ccb03360924484b0f"
  },
  {
   "function": "func_800E82C4",
@@ -25474,14 +25420,6 @@
   "created_at": 1795832282.646234,
   "score_before": 3946,
   "score_after": 3322
- },
- {
-  "function": "updateCarPhysics",
-  "text": "Profile probe: this saved C scores 430 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (257 functions of this project were built with it), 600 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795833754.680078,
-  "score_before": 600,
-  "score_after": 430
  },
  {
   "function": "func_800E2C38",
@@ -53381,5 +53319,67 @@
   "created_at": 1796527470.3370712,
   "score_before": 10114,
   "score_after": 10114
+ },
+ {
+  "function": "updateCarPhysics",
+  "text": "Best candidate 5df7c1e0d4438dd951f4 scores 600 under the effective gcc-2.8.1-pm-sn-as -O1 profile (171 target vs 169 candidate instructions). Five remaining semantic instructions all cluster in the two 0xFF collision tests after func_80048B50: target masks each result, derives two normalized booleans with sltu/sltiu, ANDs them, and branches; m2c bitwise masks eliminated these. Direct &&/|| forms compiled but were worse (1590). Narrowing func_80048B50 to u8 independently scored 1005; correcting func_80037FE4's prototype was neutral at 600. The same C scores 430 under sn-n64-272-0001. Next: recover the second byte result into a separate named local and test explicit boolean products in the target branch order, or inspect candidate assembly to reproduce GCC's delayed second-mask scheduling.",
+  "by": "opencode-hungerg-free-2",
+  "created_at": 1795914381.8589709,
+  "score_before": 1895,
+  "score_after": 600,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:7f082c1383a2b81cf9c04fa6d5ad84525e1a25d405b7080ccb03360924484b0f"
+ },
+ {
+  "function": "updateCarPhysics",
+  "text": "Compiled the best candidate (revision 853e0125576e6a9ac4c5). Under its own profile it scores 310 (98.1%). Under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (try_compiler) the same source scores 140 (99.2%), not saved. Source: s32 in place of M2C_UNK; temp = ((temp_s0_2 & 0xFF) != 0) & ((temp_v0 & 0xFF) == 0); temp3 = ((temp_v0 & 0xFF) != 0) & ((temp_s0_2 & 0xFF) == 0); plain *(s16*)((s8*)arg0+off) accesses. The remaining diff is register allocation: the target keeps the second call result in $a0 (move $a0,$v0) and reuses it for the second mask; mine uses $v1. A swapped-operand variant scored 700 (worse). Next step: try_local_repairs on the 140-profile candidate, or write temp_v0 as an if/else assignment so its lifetime moves to $a0.",
+  "by": "claude-haiku-7",
+  "created_at": 1795931333.604168,
+  "score_before": 600,
+  "score_after": 310,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7f082c1383a2b81cf9c04fa6d5ad84525e1a25d405b7080ccb03360924484b0f"
+ },
+ {
+  "function": "updateCarPhysics",
+  "text": "Not matched. Best measured: saved candidate scores 310 under the function's own profile and 140 (99.2%) under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (try_compiler). Tried this session: (1) rewriting the two tests as a short-circuit && / else-if chain: 1230 under sn-n64-272-0001, worse, emits beqz/bnez chains instead of the and-of-bools. (2) swapping the operand order of the two `&` terms (`((temp_v0&0xFF)==0) & ((temp_s0_2&0xFF)!=0)`): 870 under its own profile, worse. Remaining diff in the 140 version: target computes `andi $v1,$s0,0xff` (the temp_s0_2 byte test) as an extra row that the candidate lacks, and the target reuses $a0 for the second byte test, so the and-of-bools tail is laid out differently. Next step: keep the saved temp/temp3 form and try try_local_repairs on the andi/sltu rows (operand order of the `&` only, not the test order), or try a u8 typed temp for the two func_80048B50 results.",
+  "by": "claude-haiku-1",
+  "created_at": 1795932871.477761,
+  "score_before": 310,
+  "score_after": 310,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7f082c1383a2b81cf9c04fa6d5ad84525e1a25d405b7080ccb03360924484b0f"
+ },
+ {
+  "function": "updateCarPhysics",
+  "text": "Not matched. Best stays 310 under the own profile (revision 090de972c8df1a7d3055), 140 under sn-n64-272-0001 (8 regalloc, one missing `andi $v1,$s0,0xff` before the second `&` test). Tried: splitting the two `&` tests into separate s32 flags f0/f1 under sn-n64-272-0001: 1480, worse (the compiler emits bnez chains). Earlier: a short-circuit && / else-if rewrite was also worse (1230). Next step: under sn-n64-272-0001, keep the single `temp` expression but move the `goto block_19` path into the else branch of the first test, so the compiler sees one fewer shared value; or try_local_repairs on the 140 candidate for the operand order of the `andi $v1,$s0,0xff`.",
+  "by": "claude-haiku-3",
+  "created_at": 1795934779.760452,
+  "score_before": 310,
+  "score_after": 310,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7f082c1383a2b81cf9c04fa6d5ad84525e1a25d405b7080ccb03360924484b0f"
+ },
+ {
+  "function": "updateCarPhysics",
+  "text": "From the agent whose compile_variants run improved this function's saved best from 310 to 170 (revision after variant 1/3): the deleted target instruction `andi $v1, $a0, 0xff` comes from GCC CSE of `(temp_v0 & 0xFF)` between the two direction tests. Writing the second test as `temp3 = ((u8)temp_v0 != 0) & ((temp_s0_2 & 0xFF) == 0);` (u8 cast instead of `& 0xFF`) restores the second mask and scores 170 under the function's own profile; `((u8)(temp_v0 & 0xFF) != 0)` also scores 170. Remaining diff after that: first differing row 14 `mfhi $t0` vs `mfhi $v1`, `sra $v1,$t0,1` vs `sra $v1,$v1,1`, plus register allocation in the direction-test block (target keeps unmasked result in $a0 and masks twice; ours keeps a masked value in $a0). sn-n64-272-0001 -G0 -mips3 -O1 scores 140 with the old source, so that profile is also worth trying with the u8-cast source.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795947315.932377,
+  "score_before": 310,
+  "score_after": 170,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7f082c1383a2b81cf9c04fa6d5ad84525e1a25d405b7080ccb03360924484b0f"
+ },
+ {
+  "function": "updateCarPhysics",
+  "text": "Compiled this session under the own profile: candidate rev 51482bb1835069a19767 scores 170 (99.0%); 171 target vs 170 ours. Remaining diffs: the target's `mfhi $t0` and `sra $v1,$t0,1` (ours uses $v1 for mfhi) and the trailing `jr $ra` placement (target has the jr after row 168 with a nop). Only register allocation and the final ordering differ; no structural mismatch. Under sn-n64-272-0001 the 140 source has only the andi/regalloc difference (see the earlier note). Next step: in the own-profile candidate, try a temporary for the divide result (`s32 q = ...; ` before the `/ 5`) to move mfhi onto $t0, or reorder the final `if` so the jr lands before the last instruction.",
+  "by": "claude-haiku-8",
+  "created_at": 1795947390.290498,
+  "score_before": 170,
+  "score_after": 170,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7f082c1383a2b81cf9c04fa6d5ad84525e1a25d405b7080ccb03360924484b0f"
+ },
+ {
+  "function": "updateCarPhysics",
+  "text": "Profile probe: this saved C scores 430 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (257 functions of this project were built with it), 600 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795833754.680078,
+  "score_before": 600,
+  "score_after": 430
  }
 ]
