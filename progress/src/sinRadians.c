@@ -3503,10 +3503,10 @@ static const fu	zero = {0x00000000};
 /* Computes sin(angle) in single precision: small angles use a polynomial directly, larger ones are reduced by multiples of pi first */ float
 sinRadians ( float angle )
 {
-double	r, rSq, poly;
-double	quotient;
+double	reduced, reducedSq, polyValue;
+double	quotientValue;
 int	quadrant;
-double	sinValue;
+double	sinResult;
 int	bits, exponent;
 
 
@@ -3520,7 +3520,7 @@ int	bits, exponent;
 	{
 		 
 
-		r = angle;
+		reduced = angle;
 
 		if ( exponent >= 0xe6 )
 		{
@@ -3528,13 +3528,13 @@ int	bits, exponent;
 
 			 
 
-			rSq = r*r;
+			reducedSq = reduced*reduced;
 
-			poly = ((P[4].d*rSq + P[3].d)*rSq + P[2].d)*rSq + P[1].d;
+			polyValue = ((P[4].d*reducedSq + P[3].d)*reducedSq + P[2].d)*reducedSq + P[1].d;
 
-			sinValue = r + (r*rSq)*poly;
+			sinResult = reduced + (reduced*reducedSq)*polyValue;
 
-			return ( (float)sinValue );
+			return ( (float)sinResult );
 		}
 
 		return ( angle );
@@ -3544,32 +3544,32 @@ int	bits, exponent;
 	{
 		 
 
-		r = angle;
+		reduced = angle;
 
 		 
 
-		quotient = r*rpi.d;
+		quotientValue = reduced*rpi.d;
 
-		quadrant = (int)((( quotient ) >= 0.0) ? (( quotient ) + 0.5) : (( quotient ) - 0.5)) ;
-		quotient = quadrant;
+		quadrant = (int)((( quotientValue ) >= 0.0) ? (( quotientValue ) + 0.5) : (( quotientValue ) - 0.5)) ;
+		quotientValue = quadrant;
 
-		r = r - quotient*pihi.d;
-		r = r - quotient*pilo.d;	 
+		reduced = reduced - quotientValue*pihi.d;
+		reduced = reduced - quotientValue*pilo.d;	 
 
 		 
 
 
-		rSq = r*r;
+		reducedSq = reduced*reduced;
 
-		poly = ((P[4].d*rSq + P[3].d)*rSq + P[2].d)*rSq + P[1].d;
+		polyValue = ((P[4].d*reducedSq + P[3].d)*reducedSq + P[2].d)*reducedSq + P[1].d;
 
-		sinValue = r + (r*rSq)*poly;
+		sinResult = reduced + (reduced*reducedSq)*polyValue;
 
 
 		if ( (quadrant & 1) == 0 )
-			return ( (float)sinValue );
+			return ( (float)sinResult );
 
-		return ( -(float)sinValue );
+		return ( -(float)sinResult );
 	}
 
 	if ( angle != angle )
