@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8006E9E4(void *arg0, void *arg1) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, u16 *, 0) = (u16) M2C_FIELD(arg1, u16 *, 2);
-        M2C_FIELD(arg0, u16 *, 2) = (u16) M2C_FIELD(arg1, u16 *, 6);
-        M2C_FIELD(arg0, u16 *, 4) = (u16) M2C_FIELD(arg1, u16 *, 0xA);
+/* If dst is non-null, copies three 16-bit fields from src (offsets 2, 6, 10) into the first three 16-bit slots of dst (offsets 0, 2, 4). */ void copyPackedUShortFieldsHead(void *dst, void *src) {
+    if (dst != NULL) {
+        M2C_FIELD(dst, u16 *, 0) = (u16) M2C_FIELD(src, u16 *, 2);
+        M2C_FIELD(dst, u16 *, 2) = (u16) M2C_FIELD(src, u16 *, 6);
+        M2C_FIELD(dst, u16 *, 4) = (u16) M2C_FIELD(src, u16 *, 0xA);
     }
 }

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 lcgRandomMod(M2C_UNK);                         /* extern */
 M2C_UNK func_8006EA0C(s32, u8);                     /* extern */
-M2C_UNK func_8006EA60(s32, M2C_UNK, M2C_UNK);       /* extern */
+M2C_UNK addParticleOffset(s32, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK freeObject(void *);                      /* extern */
 
 /* Moves a particle by its velocity, updates its integer position, applies a signed drift and ages it, freeing it once its life counter drops below 15. */ void updateParticle(void *arg0) {
@@ -28,10 +28,10 @@ M2C_UNK freeObject(void *);                      /* extern */
     M2C_FIELD(arg0, s32 *, 0x18) = (s32) ((s32) M2C_FIELD(arg0, s32 *, 8) / 256);
     if (M2C_FIELD(arg0, u8 *, 0x52) != 0) {
         drift = -3;
-      func_8006EA60(M2C_FIELD(arg0, s32 *, 0x4C), 8, drift);
+      addParticleOffset(M2C_FIELD(arg0, s32 *, 0x4C), 8, drift);
     } else {
         drift = 3;
-      func_8006EA60(M2C_FIELD(arg0, s32 *, 0x4C), 8, drift);
+      addParticleOffset(M2C_FIELD(arg0, s32 *, 0x4C), 8, drift);
     }
     M2C_FIELD(arg0, u16 *, 0x50) = (u16) (M2C_FIELD(arg0, u16 *, 0x50) - (lcgRandomMod(6) + 6));
     func_8006EA0C(M2C_FIELD(arg0, s32 *, 0x4C), M2C_FIELD(arg0, u8 *, 0x51));

@@ -17,7 +17,7 @@ M2C_UNK updatePoseSlotVectors(s32, u16 *, void *);          /* extern */
 M2C_UNK updateObjectTransformSlot(void *);              /* extern */
 M2C_UNK updateObjectTransformSlotB(void *);              /* extern */
 M2C_UNK updateObjectTransformSlotC(void *);              /* extern */
-M2C_UNK func_8006E9E4(void *, void *, void *);      /* extern */
+M2C_UNK copyPackedUShortFieldsHead(void *, void *, void *);      /* extern */
 
 /* Dispatches on the object's state at 0x46: pushes the position into the pose slot for the states that use one, and forwards the other states to their handlers. */ void updateObjectPoseState(void *arg0) {
     u16 pos[3];
@@ -55,7 +55,7 @@ M2C_UNK func_8006E9E4(void *, void *, void *);      /* extern */
     case 20:
     case 21:
     case 28:
-        func_8006E9E4(M2C_FIELD(arg0, M2C_UNK **, 0x4C), arg0 + 0x10, arg0);
+        copyPackedUShortFieldsHead(M2C_FIELD(arg0, M2C_UNK **, 0x4C), arg0 + 0x10, arg0);
         /* fallthrough */
     case 1:
     case 2:
