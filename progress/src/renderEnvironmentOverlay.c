@@ -2,7 +2,7 @@ s32 func_8004DD60();
 s32 func_800686B4(s32, u32);
 s32 func_800E9160(s32);
 s32 func_800E9378();
-s32 func_80234648_code_8022EED0(f32, f32, u8 *, u8 *, u8 *, u8 *);
+s32 lookupTrackCell(f32, f32, u8 *, u8 *, u8 *, u8 *);
 void *getFlyCameraTarget();
 extern void *gfxCursor;
 extern f64 D_800CDEA0;
@@ -46,7 +46,7 @@ typedef struct
   u32 envIndex;
   /* Selects an environment effect and emits its display-list state. */
   cameraObj = getFlyCameraTarget();
-  func_80234648_code_8022EED0(*((f32 *) (((char *) cameraObj) + 4)), *((f32 *) (((char *) cameraObj) + 0xC)), &envKind, &envId, &envFlagA, &envFlagB);
+  lookupTrackCell(*((f32 *) (((char *) cameraObj) + 4)), *((f32 *) (((char *) cameraObj) + 0xC)), &envKind, &envId, &envFlagA, &envFlagB);
   tileXIndex = (s32) (((f64) (*((f32 *) (((char *) cameraObj) + 4)))) + D_800CDEA0);
   if (tileXIndex < 0)
   {

@@ -96,9 +96,9 @@ s32 func_80226920_code_80222D60(void) {
         var_s0 = func_800684FC(&playerCarIndex);
         temp_v1 = var_s0 ^ D_802286F0_code_80222D60;
     }
-    temp_v0 = var_s0 & 0xFFFF;
+    temp_v0 = (u16)var_s0;
     D_802286F0_code_80222D60 = temp_v0;
-    var_s0 = temp_v0 & temp_v1;
+    var_s0 = temp_v1 & temp_v0;
 #define temp_s0 var_s0
     if (D_800BBE0D != 0) {
         var_s1 = getPadHeldButtons();

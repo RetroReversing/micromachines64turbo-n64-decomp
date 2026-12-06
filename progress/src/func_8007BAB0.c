@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 
 s32 __osDisableInt();
 M2C_UNK __osRestoreInt(s32);
-extern void *D_80099120;
+extern void *__osViCurr;
 
 s32 func_8007BAB0(void) {
     s32 saved;

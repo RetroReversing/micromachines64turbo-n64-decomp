@@ -23,7 +23,7 @@ typedef struct Mode {
     u32 unk0, unk4, width, burst, vsync, hsync, leap, hvideo, xscale, unk24;
     struct { u32 origin, yscale, vvideo, vburst, vintr; } f[2];
 } Mode;
-extern ViContext *D_80099124, *D_80099120;
+extern ViContext *__osViNext, *__osViCurr;
 extern s32 D_800990BC;
 extern volatile u32 D_A4400000;
 extern s32 osVirtualToPhysical(s32);
@@ -53,7 +53,7 @@ void __osViSwapContext(void) {
     Mode *mode;
     s32 field, origin, hvideo, vvideo; u32 ctrl;
     u32 scaled;
-    ctx = D_80099124;
+    ctx = __osViNext;
     field = VI_CURRENT & 1;
     mode = ctx->mode;
     origin = osVirtualToPhysical(ctx->buffer) + mode->f[field].origin;
@@ -85,9 +85,9 @@ void __osViSwapContext(void) {
     VI_X_SCALE = ctx->xscale;
     VI_Y_SCALE = ctx->yscale;
     ctrl = ctx->control;
-    new_active_ctx = D_80099120;
-    D_80099120 = ctx;
-    D_80099124 = new_active_ctx;
+    new_active_ctx = __osViCurr;
+    __osViCurr = ctx;
+    __osViNext = new_active_ctx;
     VI_CONTROL = ctrl;
     __builtin_memcpy(new_active_ctx, ctx, sizeof(ViContext));
 }

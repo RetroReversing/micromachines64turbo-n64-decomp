@@ -89,7 +89,7 @@ typedef struct {
     __OSViScale y;
 } __OSViContext;
 
-extern __OSViContext *D_80099124;
+extern __OSViContext *__osViNext;
 u32 __osDisableInt(void);
 void __osRestoreInt(u32);
 
@@ -102,40 +102,40 @@ void osViSetSpecialFeatures(u32 func) {
     saveMask = __osDisableInt();
 
     if ((func & 0x0001) != 0) {
-        D_80099124->control |= 0x00008;
+        __osViNext->control |= 0x00008;
     }
 
     if ((func & 0x0002) != 0) {
-        D_80099124->control &= ~0x00008;
+        __osViNext->control &= ~0x00008;
     }
 
     if ((func & 0x0004) != 0) {
-        D_80099124->control |= 0x00004;
+        __osViNext->control |= 0x00004;
     }
 
     if ((func & 0x0008) != 0) {
-        D_80099124->control &= ~0x00004;
+        __osViNext->control &= ~0x00004;
     }
 
     if ((func & 0x0010) != 0) {
-        D_80099124->control |= 0x00010;
+        __osViNext->control |= 0x00010;
     }
 
     if ((func & 0x0020) != 0) {
-        D_80099124->control &= ~0x00010;
+        __osViNext->control &= ~0x00010;
     }
 
     if ((func & 0x0040) != 0) {
-        D_80099124->control |= 0x10000;
-        D_80099124->control &= ~0x00300;
+        __osViNext->control |= 0x10000;
+        __osViNext->control &= ~0x00300;
     }
 
     if ((func & 0x0080) != 0) {
-        D_80099124->control &= ~0x10000;
-        D_80099124->control |= D_80099124->modep->comRegs.ctrl & 0x00300;
+        __osViNext->control &= ~0x10000;
+        __osViNext->control |= __osViNext->modep->comRegs.ctrl & 0x00300;
     }
 
-    D_80099124->state |= 0x08;
+    __osViNext->state |= 0x08;
 
     __osRestoreInt(saveMask);
 }

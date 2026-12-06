@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80257AF0;
+extern M2C_UNK aiRacerSlots;
 
 M2C_UNK *getFlyCameraTarget(void) {
-    return &D_80257AF0;
+    return &aiRacerSlots;
 }

@@ -76,8 +76,8 @@ extern s32 D_800990C4;
 extern s16 D_800990F2;
 extern s32 D_800990F4;
 extern V *D_800990F8;
-extern u8 *D_80099120;
-extern V *D_80099124;
+extern u8 *__osViCurr;
+extern V *__osViNext;
 extern u8 D_8009A430[];
 extern u8 D_8009A480[];
 extern u8 D_8009A3E0[];
@@ -86,8 +86,8 @@ extern void bzero(void *, s32);
 
 /* Zeroes the VI context buffer, picks the per-TV-type context table, and resets the VI controller. */ void __osViInit(void) {
     bzero(D_800990C0, 0x60);
-    D_80099120 = D_800990C0;
-    D_80099124 = (V *)(D_800990C0 + 0x30);
+    __osViCurr = D_800990C0;
+    __osViNext = (V *)(D_800990C0 + 0x30);
     D_800990F2 = 1;
     D_800990C2 = 1;
     D_800990F4 = 0x80000000;
@@ -99,8 +99,8 @@ extern void bzero(void *, s32);
     } else {
         D_800990F8 = (V *)D_8009A3E0;
     }
-    D_80099124->unk0 = 0x20;
-    D_80099124->unkC = D_80099124->unk8->unk4;
+    __osViNext->unk0 = 0x20;
+    __osViNext->unkC = __osViNext->unk8->unk4;
     while (*(volatile u32 *)0xA4400010 >= 0xB) {}
     *(volatile u32 *)0xA4400000 = 0;
     __osViSwapContext();

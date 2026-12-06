@@ -31,11 +31,11 @@ s32 getPadPressedBits();
 s32 func_800E78E8();
 s32 func_800EA940();
 s32 func_802341DC_code_8022EED0();
-void *func_80234648_code_8022EED0(f32, f32, u8 *, u8 *, u8 *, u8 *);
+void *lookupTrackCell(f32, f32, u8 *, u8 *, u8 *, u8 *);
 s32 func_80236380_code_8022EED0();
 void *getFlyCameraTarget();
 s32 func_80236DE4_code_8022EED0();
-s32 func_802378B0_code_8022EED0();
+s32 updateAiRacers();
 s32 func_80237C54_code_8022EED0();
 extern s32 raceObjectCount;
 extern void *gameState;
@@ -141,7 +141,7 @@ void func_80234884_code_8022EED0(s32 arg0)
   if (1)
   {
     temp_v0_4 = getFlyCameraTarget();
-    func_80234648_code_8022EED0(*((f32 *) (((char *) temp_v0_4) + 4)), *((f32 *) (((char *) temp_v0_4) + 0xC)), &sp18, &D_80248124, &D_80248125, &D_80248126);
+    lookupTrackCell(*((f32 *) (((char *) temp_v0_4) + 4)), *((f32 *) (((char *) temp_v0_4) + 0xC)), &sp18, &D_80248124, &D_80248125, &D_80248126);
     var_v1 = (s32) (((f64) (*((f32 *) (((char *) temp_v0_4) + 4)))) + D_8022E3F0);
     if (var_v1 < 0)
     {
@@ -191,7 +191,7 @@ void func_80234884_code_8022EED0(s32 arg0)
         temp_s0 = getFlyCameraTarget();
         if (func_80236DE4_code_8022EED0() & 0xFF)
       {
-        D_80248120 = func_80234648_code_8022EED0(*((f32 *) (((char *) temp_s0) + 4)), *((f32 *) (((char *) temp_s0) + 0xC)), &sp18, &D_80248124, &D_80248125, &D_80248126);
+        D_80248120 = lookupTrackCell(*((f32 *) (((char *) temp_s0) + 4)), *((f32 *) (((char *) temp_s0) + 0xC)), &sp18, &D_80248124, &D_80248125, &D_80248126);
         switch (sp18)
         {
           case 0:
@@ -412,7 +412,7 @@ void func_80234884_code_8022EED0(s32 arg0)
 
       case 6:
         temp_v0_16 = getFlyCameraTarget();
-        func_80234648_code_8022EED0(*((f32 *) (((char *) temp_v0_16) + 4)), *((f32 *) (((char *) temp_v0_16) + 0xC)), &sp18, &D_80248124, &D_80248125, &D_80248126);
+        lookupTrackCell(*((f32 *) (((char *) temp_v0_16) + 4)), *((f32 *) (((char *) temp_v0_16) + 0xC)), &sp18, &D_80248124, &D_80248125, &D_80248126);
         if (sp18 != 1)
       {
         (*(u8 *)&D_8024611C) = 1;
@@ -425,7 +425,7 @@ void func_80234884_code_8022EED0(s32 arg0)
       case 7:
         func_800EA940(0);
         temp_v0_17 = getFlyCameraTarget();
-        func_80234648_code_8022EED0(*((f32 *) (((char *) temp_v0_17) + 4)), *((f32 *) (((char *) temp_v0_17) + 0xC)), &sp18, &D_80248124, &D_80248125, &D_80248126);
+        lookupTrackCell(*((f32 *) (((char *) temp_v0_17) + 4)), *((f32 *) (((char *) temp_v0_17) + 0xC)), &sp18, &D_80248124, &D_80248125, &D_80248126);
         var_a0 = D_80248126;
         block_101:
         var_a1 = 0;
@@ -511,7 +511,7 @@ void func_80234884_code_8022EED0(s32 arg0)
     {
       D_80246152 = 0;
     }
-    func_802378B0_code_8022EED0();
+    updateAiRacers();
     do
     {
       var_s2_5 = 0;

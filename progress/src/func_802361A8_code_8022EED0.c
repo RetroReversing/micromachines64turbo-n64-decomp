@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80234648_code_8022EED0(f32, f32, u8 *, u8 *, u8 *, u8 *); /* extern */
-extern char D_80257AF4[];
-extern char D_80257AFC[];
+void lookupTrackCell(f32, f32, u8 *, u8 *, u8 *, u8 *); /* extern */
+extern char aiPosX[];
+extern char aiPosZ[];
 extern u8 D_80257CD0[];
 extern char D_80257CD1[];
 extern char D_80257E10[];
@@ -47,7 +47,7 @@ void func_802361A8_code_8022EED0(s32 arg0, s32 arg1) {
     temp = arg0 & 0xFF;
     temp_s0 = temp;
     temp_v1 = temp_s0 * 0x3C;
-    func_80234648_code_8022EED0(*(f32 *)(D_80257AF4 + temp_v1),  *(f32 *)(D_80257AFC + temp_v1),  &sp18,  &sp19, &sp1A, &sp1B);
+    lookupTrackCell(*(f32 *)(aiPosX + temp_v1),  *(f32 *)(aiPosZ + temp_v1),  &sp18,  &sp19, &sp1A, &sp1B);
     loop_goto_1:
     {
  temp_v1 = (temp_s0 * 0x28);

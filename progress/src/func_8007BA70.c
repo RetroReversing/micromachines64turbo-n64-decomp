@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 
 s32 __osDisableInt();
 M2C_UNK __osRestoreInt(s32);
-extern void *D_80099120;
+extern void *__osViCurr;
 
 s32 func_8007BA70(void) {
     s32 saved;
     s32 temp_s0;
 
     saved = __osDisableInt();
-    temp_s0 = M2C_FIELD(D_80099120, s32 *, 4);
+    temp_s0 = M2C_FIELD(__osViCurr, s32 *, 4);
     __osRestoreInt(saved);
     return temp_s0;
 }

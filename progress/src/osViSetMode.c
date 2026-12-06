@@ -40,7 +40,7 @@
 /* adapted from similar verified C in osViSetMode in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 s32 __osDisableInt();
 s32 __osRestoreInt();
-extern void *D_80099124;
+extern void *__osViNext;
 
 /* Makes `mode` the current VI mode: stores it in the VI context (+8), flags the context for update
  * (+0), and copies the mode's control word (mode+4) into the context at +0xC. Restores the interrupt state. */
@@ -52,10 +52,10 @@ void osViSetMode(void *mode)
   s32 savedInt;
   void *temp_a1;
   savedInt = __osDisableInt();
-  ctx = (char *) D_80099124;
-  *((void **) (((char *) D_80099124) + 8)) = mode;
+  ctx = (char *) __osViNext;
+  *((void **) (((char *) __osViNext) + 8)) = mode;
   ;
-  modeSlot = (void **) (((char *) D_80099124) + 8);
+  modeSlot = (void **) (((char *) __osViNext) + 8);
   *((s16 *) (ctx + 0)) = 1;
   modePtr = *modeSlot;
   *((s32 *) (ctx + 0xC)) = (s32) (*((s32 *) (((char *) (*modeSlot)) + 4)));

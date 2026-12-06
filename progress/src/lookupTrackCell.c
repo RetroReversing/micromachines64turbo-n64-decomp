@@ -9,7 +9,7 @@ extern char D_80246AE7[];
 extern char D_80246AE8[];
 extern char D_80246AEC[];
 extern char D_80246AED[];
-s32 func_80234648_code_8022EED0(f32 arg0, f32 arg1, u8 *arg2, u8 *arg3, u8 *arg4, u8 *arg5)
+s32 lookupTrackCell(f32 arg0, f32 arg1, u8 *arg2, u8 *arg3, u8 *arg4, u8 *arg5)
 {
   s32 temp_v0;
   s32 temp_v1;

@@ -87,14 +87,14 @@ typedef s32 M2C_UNK32;
 /* Stores the retrace message and count into the VI state block, with interrupts off. */
 s32 __osDisableInt();                                /* extern */
 M2C_UNK __osRestoreInt(s32);                         /* extern */
-extern void *D_80099124;
+extern void *__osViNext;
 
 void osViSetEvent(s32 mq, s32 msg, s16 retraceCount) {
     s32 saved;
 
     saved = __osDisableInt();
-    M2C_FIELD(D_80099124, s32 *, 0x10) = mq;
-    M2C_FIELD(D_80099124, s32 *, 0x14) = msg;
-    M2C_FIELD(D_80099124, s16 *, 2) = retraceCount;
+    M2C_FIELD(__osViNext, s32 *, 0x10) = mq;
+    M2C_FIELD(__osViNext, s32 *, 0x14) = msg;
+    M2C_FIELD(__osViNext, s16 *, 2) = retraceCount;
     __osRestoreInt(saved);
 }

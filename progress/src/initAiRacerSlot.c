@@ -22,25 +22,25 @@ s32 func_80237C54_code_8022EED0();
 extern char D_30336E8[];
 extern s32 gameState;
 extern f32 D_8022E450;
-extern char D_80257AF4[];
+extern char aiPosX[];
 extern char D_80257AF8[];
-extern char D_80257AFC[];
+extern char aiPosZ[];
 extern char D_80257B00[];
 extern char D_80257B04[];
 extern char D_80257B08[];
-extern char D_80257B10[];
-extern char D_80257B14[];
-extern char D_80257B18[];
-extern char D_80257B1C[];
+extern char aiPathPtr[];
+extern char aiPathIndex[];
+extern char aiFramePtr[];
+extern char aiTimer[];
 extern char D_80257B1E[];
 extern char D_80257B20[];
 extern char D_80257B21[];
-extern char D_80257B22[];
-extern char D_80257B28[];
+extern char aiMode[];
+extern char aiActive[];
 extern char D_80257F68[];
 extern char D_E0B3618[];
 
-void func_80235680_code_8022EED0(s32 arg0) {
+void initAiRacerSlot(s32 arg0) {
     s32 temp_a1;
     s32 temp_v0;
     s32 temp_v1;
@@ -50,29 +50,29 @@ void func_80235680_code_8022EED0(s32 arg0) {
 
     do { temp_a1 = arg0 & 0xFF; } while (0);
     temp_v1 = temp_a1 * 0x3C;
-    do { *((f32 *)((s8 *)D_80257AF4 + temp_v1)) = M2C_FIELD(D_80257AF4, f32 *, 0);
+    do { *((f32 *)((s8 *)aiPosX + temp_v1)) = M2C_FIELD(aiPosX, f32 *, 0);
     temp = D_80257AF8 + temp_v1;
     *temp = 0;
-    *((f32 *)((s8 *)D_80257AFC + temp_v1)) = M2C_FIELD(D_80257AF4, f32 *, 8);
-    if ((temp_a1 != 0) && (M2C_FIELD(D_80257AF4, f32 *, 0) == D_8022E450)) {
+    *((f32 *)((s8 *)aiPosZ + temp_v1)) = M2C_FIELD(aiPosX, f32 *, 8);
+    if ((temp_a1 != 0) && (M2C_FIELD(aiPosX, f32 *, 0) == D_8022E450)) {
         f32 temp2;
         temp2 = (f32) (temp_a1 << 6);
-        *((f32 *)((s8 *)D_80257AF4 + temp_v1)) = *((f32 *)((s8 *)D_80257AF4 + temp_v1)) - temp2;
+        *((f32 *)((s8 *)aiPosX + temp_v1)) = *((f32 *)((s8 *)aiPosX + temp_v1)) - temp2;
     }
     var_s1 = arg0 & 0xFF;
     temp_v0 = var_s1 * 60;
     *((s32 *)((s8 *)D_80257B00 + temp_v0)) = 0;
     *((s32 *)((s8 *)D_80257B04 + temp_v0)) = 0;
     *((s32 *)((s8 *)D_80257B08 + temp_v0)) = 0; } while (0);
-    *((u8 *)((s8 *)D_80257B22 + temp_v0)) = 0;
-    *((s32 *)((s8 *)D_80257B10 + temp_v0)) = 0;
-    *((u8 *)((s8 *)D_80257B14 + temp_v0)) = 0;
-    *((s32 *)((s8 *)D_80257B18 + temp_v0)) = 0;
-    *((s16 *)((s8 *)D_80257B1C + temp_v0)) = 0;
+    *((u8 *)((s8 *)aiMode + temp_v0)) = 0;
+    *((s32 *)((s8 *)aiPathPtr + temp_v0)) = 0;
+    *((u8 *)((s8 *)aiPathIndex + temp_v0)) = 0;
+    *((s32 *)((s8 *)aiFramePtr + temp_v0)) = 0;
+    *((s16 *)((s8 *)aiTimer + temp_v0)) = 0;
     *((s16 *)((s8 *)D_80257B1E + temp_v0)) = 0;
     *((u8 *)((s8 *)D_80257B20 + temp_v0)) = 0;
     *((u8 *)((s8 *)D_80257B21 + temp_v0)) = 0;
-    *((u8 *)((s8 *)D_80257B28 + temp_v0)) = 0;
+    *((u8 *)((s8 *)aiActive + temp_v0)) = 0;
     temp_s0 = (void *)((var_s1 * 0x4D0)); temp_s0 = (void *)((char *)temp_s0 + (s32)(D_80257F68));
     func_800E76F4(temp_s0, D_30336E8, 0, 1);
     func_800E775C(temp_s0, D_E0B3618, 0);

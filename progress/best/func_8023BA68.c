@@ -57,7 +57,7 @@ s32 func_8023BA68(void) {
             do {
                 sp14 = s2;
                 sp18 = s1;
-                startMenuAnim((u8 *)(s3 + s0), 3, 0xF, (v0 - 1 - s0) << 2, sp10, sp14, sp18);
+                do { startMenuAnim((u8 *)(s3 + s0), 3, 0xF, (v0 - 1 - s0) << 2, sp10, sp14, sp18); } while (0);
                 s0++;
                 v0 = *(u8 *)((s8 *)gameState + 0x6E);
             } while (s0 < v0);
