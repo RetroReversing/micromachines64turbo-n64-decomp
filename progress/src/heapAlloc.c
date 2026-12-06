@@ -1,16 +1,16 @@
-extern s32 D_801253C0;
+extern s32 dmaHeapCursor;
 extern u32 dmaHeapFree;
 
-s32 heapAlloc(u32 arg0) {
-    s32 old;
-    s32 aligned;
+/* Bump-allocates size bytes (16-byte aligned) from the DMA heap, returning 0 when the free space is too small */ s32 heapAlloc(u32 size) {
+    s32 cursorBefore;
+    s32 alignedStart;
 
-    if (dmaHeapFree >= arg0) {
-        old = D_801253C0;
-        aligned = (old + 0xF) & ~0xF;
-        D_801253C0 = arg0 + aligned;
-        dmaHeapFree = dmaHeapFree - (D_801253C0 - old);
-        return aligned;
+    if (dmaHeapFree >= size) {
+        cursorBefore = dmaHeapCursor;
+        alignedStart = (cursorBefore + 0xF) & ~0xF;
+        dmaHeapCursor = size + alignedStart;
+        dmaHeapFree = dmaHeapFree - (dmaHeapCursor - cursorBefore);
+        return alignedStart;
     }
     return 0;
 }
