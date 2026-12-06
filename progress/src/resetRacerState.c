@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK clearObjectFadeSlot();                            /* extern */
 
-void func_80070AD4(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x24C) = 0;
-    M2C_FIELD(arg0, s16 *, 0x24A) = 0;
+/* Clears the racer's state and its 0x24C flag, then releases its object fade slot. */ void resetRacerState(void *racer) {
+    M2C_FIELD(racer, s8 *, 0x24C) = 0;
+    M2C_FIELD(racer, s16 *, 0x24A) = 0;
     clearObjectFadeSlot();
 }
