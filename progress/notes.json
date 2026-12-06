@@ -3749,7 +3749,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:19e60cff712115c4e2c4a83ac9d785283ee423cbfb5b7700f4eb68aa435e608b"
  },
  {
-  "function": "func_8004BD84",
+  "function": "shadeVertexColor",
   "text": "Small-model attempt at func_8004BD84: 8 tries.\n  best 1860 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 2020 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2020 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2460 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 2495 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nNot matched. Best faithful candidate 1860 under own profile (block-scoped t/out per byte clamp, sp10/sp18 arrays, u8 arg1/arg2). Saved best 345 is unfaithful: its second and third clamps read the first clamp's stored byte (inline_fn(var_v0)) instead of the lh at 0x1A/0x1C, so it was not submitted. Remaining diff: the target's clamp is bnez with the move in the delay slot (out = t in v0, sum in v0 and t in v1); ours is beql with registers swapped. Tried: out-variable with move-first form, if/else arms, direct stores per arm, operand order, named sum.",
   "by": "manual-a9552c71a3644ccd",
   "created_at": 1795776740.466696,
@@ -3757,7 +3757,7 @@
   "score_after": 345
  },
  {
-  "function": "func_8004BD84",
+  "function": "shadeVertexColor",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8004BD84: 8 tries.\n  best 1860 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 2020 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2020 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2460 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 2495 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nNot matched. Best faithful candidate 1860 under own profile (block-scoped t/out per byte clamp, sp10/sp18 arrays, u8 arg1/arg2). Saved best 345 is unfaithful: its second and third clamps read the first clamp's stored byte (inline_fn(var_v0)) instead of the lh at 0x1A/0x1C, so it was not submitted. Remaining diff: the target's clamp is bnez with the move in the delay slot (out = t in v0, sum in v0 and t in v1); ours is beql with registers swapped. Tried: out-variable with move-first form, if/else arms, direct stores per arm, operand order, named sum.",
   "by": "manual-a9552c71a3644ccd",
   "created_at": 1795776740.768331,
@@ -10980,7 +10980,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e4243507586f6867e0f93757139d565c1b126e5c8adb744dfef7f0c2c4e642fe"
  },
  {
-  "function": "func_8004BD84",
+  "function": "shadeVertexColor",
   "text": "Best faithful C reached score 1860 (revision 5715d234db21aee4065f, clean pre-assignment clamp `o=t; if(t>=0x100) o=0xFF;`). Everything matches except the six clamp branches: target is `slti $v0,$v1,0x100; bnez $v0,.L; move $v0,$v1 (delay slot); addiu $v0,$zero,0xFF; .L: sb $v0`, ours is `slti $v0,$v1,0x100; beql $v0,$zero,.L; addiu $v1,$zero,0xFF; sb $v1`. Tried and judged: (a) inline helper `>=` form -> 1860/beql; (b) inline helper `<` form -> 2520/beqz with different regs; (c) direct ternary-free pre-assignment -> 1860/beql; (d) m2c-style redundant copies `temp_v1_2; temp_v1; var_v0=temp_v1` -> 5475 (register allocation collapses, lh goes to $v1). Saved_best 345 (revision 7a9abf9adcdf08b7527a) is UNFAITHFUL: clamps 2 and 3 read `inline_fn(var_v0)` / previous temp instead of lh 0x1A/0x1C sp18[1]/sp18[2] \u2014 do not submit as-is. Sibling func_8004BCBC has the identical clamp pattern and its m2c-style candidate scores 350 with only $a0-vs-$v0 register differences; compare its source. Compiler profile confirmed correct (no special range at 0x8004BD84).\nfaithful source with `o = t; if (t >= 0x100) o = 0xFF;` pre-assignment clamp (no else); also helper and m2c-copy variants\nscore 1860; branch remains `beql $v0,$zero` with out in $v1, target wants `bnez $v0` with `move $v0,$v1` in delay slot and out in $v0",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795919505.461617,
@@ -11662,7 +11662,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8e60a3e1fe1b4d458eeb0476f7fb68cf1a3b578bf594183d722780b9fc67d97"
  },
  {
-  "function": "func_8004BD84",
+  "function": "shadeVertexColor",
   "text": "haiku-3 session, final release: the ternary clamp from proposal #4294967491 compiled to beql for all six clamps (score 2210), not the target's bnez-with-move-in-delay-slot. The saved best 345 remains the base. I could not find a clamp form that gives the target's bnez shape in this session, so there is no closer candidate to continue from. Next step for a fresh agent: from revision 5715d234db21aee4065f (score 1860), test whether a clamp written as `o = t; if (t >= 0x100) o = 0xFF;` with `t` held in $v1 rather than $v0 changes the branch polarity, and check the register order on the lh 0x18/0x1a loads.",
   "by": "claude-haiku-3",
   "created_at": 1795920456.057149,
@@ -12325,7 +12325,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:23eb2efdf7204e1dd3cb24dfc618ee8b34e07400aea1fce8cb4c95e39b604f7b"
  },
  {
-  "function": "func_8004BD84",
+  "function": "shadeVertexColor",
   "text": "Stalled on the clamp shape; further compiles will not change it. Clean C (calls, loads, mult, offsets all correct) scores 2010 at best (rev 3bc6ccb23813ef8de295; the goto variant rev 93c3ff0101d8bae915ca also 2010). Target clamp is `slti $v0,$v1,0x100; bnez $v0,L; move $v0,$v1 (delay slot); addiu $v0,$zero,0xFF; L: sb`. Every C clamp I tried (plain if, copy+if, ternary, goto) gives `beql $v0,$zero` with the 0xFF in the delay slot. Saved best 345 still stands. Next step: study the saved 345 candidate's clamp spelling (get_candidate(base=\"saved_best\")) or check a same-shape clamp in the matched functions with find_similar; do not repeat the if/goto/ternary forms.",
   "by": "claude-haiku-5",
   "created_at": 1795921452.306614,
@@ -12959,7 +12959,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b47a89d13dcff78ad2da95ef672f71bb8859eb2c5ea2c3fa0feea6d28276aaf4"
  },
  {
-  "function": "func_8004BD84",
+  "function": "shadeVertexColor",
   "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this claim. Released on the earlier agents' evidence: every C clamp form tried (plain if, copy+if, ternary, goto) compiles to beql where the target has slti + bnez with the move in the delay slot. Saved best 345 remains the base. Next step: test the clamp as a separate helper inline or a macro-level value select, not as a local if, and check whether the target was built at a different -O level via try_compiler.",
   "by": "claude-haiku-4",
   "created_at": 1795922383.171566,
@@ -54990,5 +54990,14 @@
   "score_before": 10250,
   "score_after": 10250,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:80c9c7f2105de6a849f6b432692058621b13e4edabee8b77ff7f85b2661e9732"
+ },
+ {
+  "function": "func_800FA810_code_800F784C",
+  "text": "Current profile splits FPR saves/loads where target uses paired ops; AS0004 explicit -O1 rechecked at 490 and is the better diagnostic base. Branch orientation variants scored 3761\u201310025 normal vs 3190; 0004/0006 at -O1 scored 20850. The profile cannot be suggested via receipt until exact.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796535890.056004,
+  "score_before": 3190,
+  "score_after": 3190,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:e08d8f5dc390ad38451c41c8ef9e2a5159d07b655e71930f52dd1c0d77ea84b9"
  }
 ]

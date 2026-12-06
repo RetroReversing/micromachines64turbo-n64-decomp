@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8004BAEC(void *arg0, void *arg1, void *arg2) {
+void transformVec3ByMatrix(void *arg0, void *arg1, void *arg2) {
     M2C_FIELD(arg2, s16 *, 0) = (s16) (((s32) ((M2C_FIELD(arg0, s16 *, 0) * M2C_FIELD(arg1, s16 *, 0)) + (M2C_FIELD(arg0, s16 *, 2) * M2C_FIELD(arg1, s16 *, 2)) + (M2C_FIELD(arg0, s16 *, 4) * M2C_FIELD(arg1, s16 *, 4))) >> 0xC) + M2C_FIELD(arg0, u16 *, 0x16));
     M2C_FIELD(arg2, s16 *, 2) = (s16) (((s32) ((M2C_FIELD(arg0, s16 *, 6) * M2C_FIELD(arg1, s16 *, 0)) + (M2C_FIELD(arg0, s16 *, 8) * M2C_FIELD(arg1, s16 *, 2)) + (M2C_FIELD(arg0, s16 *, 0xA) * M2C_FIELD(arg1, s16 *, 4))) >> 0xC) + M2C_FIELD(arg0, u16 *, 0x1A));
     M2C_FIELD(arg2, s16 *, 4) = (s16) (((s32) ((M2C_FIELD(arg0, s16 *, 0xC) * M2C_FIELD(arg1, s16 *, 0)) + (M2C_FIELD(arg0, s16 *, 0xE) * M2C_FIELD(arg1, s16 *, 2)) + (M2C_FIELD(arg0, s16 *, 0x10) * M2C_FIELD(arg1, s16 *, 4))) >> 0xC) + M2C_FIELD(arg0, u16 *, 0x1E));
