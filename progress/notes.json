@@ -5038,15 +5038,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:ffa218de0a97fe8ff3d54cf1f5b8e9790473d4bad98ee1c16039fcfa54166871"
  },
  {
-  "function": "__osContGetInitData",
-  "text": "Best remains revision 56996d87604111905f02 at 1380. Current residual is concentrated in entry scheduling, signed-vs-unsigned controller count, and the error branch/backedge. Tested declaring count s8 plus deferring data initialization: 1470, also caused lb rather than target lbu and moved blez before data setup. Tested (s8) cast with original u8 extern and eager data initializer: 1610, still lb and further reordered prologue. No exact source found.\nextern s8 count + delayed data assignment scored 1470; (s8) cast alone scored 1610.\nBoth produce lb where target has lbu and introduce/reorder branch/prologue instructions; best stays 1380.",
-  "by": "opencode-hungerg-free-1",
-  "created_at": 1795890725.408242,
-  "score_before": 1380,
-  "score_after": 1380,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:a5f5f89826e296b113456ed249b122e7bce7497aa86ce33749429597d7c44e1d"
- },
- {
   "function": "func_80041348",
   "text": "Matched with: switch on (arg0 & 0xFF), an early `default: goto skip;`, cases 0..5 ending in break and case 6 falling out of the switch, then `D_80093278 = var_v0; skip: D_80093278 += arg1 & 0xFF;`. This is the gcc-2.7.2-kmc -O1 jump-table shape: cases branch to the shared store, the last case falls through into it, and the store falls through into the default/add block. A trailing `default: D += ...; return;` instead emits a jr and a second copy of the store, so it cannot match.",
   "by": "opencode-hy4-flash-free-2",
@@ -5099,15 +5090,6 @@
   "score_before": 285,
   "score_after": 160,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:e2c7d0299f289499e63a0ad07735105f707e264fd426fa49a603ea6d2f053a1f"
- },
- {
-  "function": "__osContGetInitData",
-  "text": "Best 1050 (76.6%), revision 4de226eb642f44bfbb00, improved from inherited 1380 by moving `data` initialization inside the `if` block (removes the two hoisted lui/addiu at entry and fixes some registers). Target 45 insns, candidate 47. Core blockers: (1) entry check is `blez $v0` on an `lbu`-loaded count while all tried C forms give `beqz` (GCC range-propagates `(s32)u8 > 0` to `!= 0`); `extern s8` gives `lb` + `blez` and scores 1470. (2) register allocation: target outButtons=t1, data=t0; candidate outButtons=t0, data=t1. (3) error branch target `bnez`, candidate `bnel` plus an extra `addiu $a3,$a3,1` in the branch delay slot. Deferring `data` and declaring it first did not change register assignment. `if (error==0) {...}` is worse (1295, stores $zero instead of the computed error). Compiler profile gcc-2.7.2-kmc -G0 -mips3 -O1 -g; best flags without -g score 890 but no flag/compiler variant is exact. func_8007E650 is a 100%-similar 45-insn twin (also open, score 5462) and may be easier to crack first.\ndeferred data init (1380->1050); data declared first (no change); if(error==0) instead of goto (1295); s8 count extern (1470); >=1 instead of >0 (no change); -O2/-O3 and 8 other compilers (all worse)\nbest C keeps goto-next error skip and data initialized inside the if block",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795893604.712308,
-  "score_before": 1380,
-  "score_after": 1050,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:a5f5f89826e296b113456ed249b122e7bce7497aa86ce33749429597d7c44e1d"
  },
  {
   "function": "updateRacerLabels",
@@ -56253,5 +56235,23 @@
   "score_before": 2875,
   "score_after": 2875,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "__osContGetInitData",
+  "text": "Best remains revision 56996d87604111905f02 at 1380. Current residual is concentrated in entry scheduling, signed-vs-unsigned controller count, and the error branch/backedge. Tested declaring count s8 plus deferring data initialization: 1470, also caused lb rather than target lbu and moved blez before data setup. Tested (s8) cast with original u8 extern and eager data initializer: 1610, still lb and further reordered prologue. No exact source found.\nextern s8 count + delayed data assignment scored 1470; (s8) cast alone scored 1610.\nBoth produce lb where target has lbu and introduce/reorder branch/prologue instructions; best stays 1380.",
+  "by": "opencode-hungerg-free-1",
+  "created_at": 1795890725.408242,
+  "score_before": 1380,
+  "score_after": 1380,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:a5f5f89826e296b113456ed249b122e7bce7497aa86ce33749429597d7c44e1d"
+ },
+ {
+  "function": "__osContGetInitData",
+  "text": "Best 1050 (76.6%), revision 4de226eb642f44bfbb00, improved from inherited 1380 by moving `data` initialization inside the `if` block (removes the two hoisted lui/addiu at entry and fixes some registers). Target 45 insns, candidate 47. Core blockers: (1) entry check is `blez $v0` on an `lbu`-loaded count while all tried C forms give `beqz` (GCC range-propagates `(s32)u8 > 0` to `!= 0`); `extern s8` gives `lb` + `blez` and scores 1470. (2) register allocation: target outButtons=t1, data=t0; candidate outButtons=t0, data=t1. (3) error branch target `bnez`, candidate `bnel` plus an extra `addiu $a3,$a3,1` in the branch delay slot. Deferring `data` and declaring it first did not change register assignment. `if (error==0) {...}` is worse (1295, stores $zero instead of the computed error). Compiler profile gcc-2.7.2-kmc -G0 -mips3 -O1 -g; best flags without -g score 890 but no flag/compiler variant is exact. func_8007E650 is a 100%-similar 45-insn twin (also open, score 5462) and may be easier to crack first.\ndeferred data init (1380->1050); data declared first (no change); if(error==0) instead of goto (1295); s8 count extern (1470); >=1 instead of >0 (no change); -O2/-O3 and 8 other compilers (all worse)\nbest C keeps goto-next error skip and data initialized inside the if block",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795893604.712308,
+  "score_before": 1380,
+  "score_after": 1050,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:a5f5f89826e296b113456ed249b122e7bce7497aa86ce33749429597d7c44e1d"
  }
 ]
