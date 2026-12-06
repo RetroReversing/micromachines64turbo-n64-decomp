@@ -1,4 +1,4 @@
-s32 func_800CF12C();
+s32 resetRaceStartGate();
 extern u8 racePhysicsActive;
 extern s32 racerSlotCount;
 extern s8 D_80108740;
@@ -49,7 +49,7 @@ extern char D_802082D6[];
   if (((anyNearby > 0 & (*(const u8 *) ((s8 *) racerState + 0x34) == 0)) && !(foundSelf & 0xFF)) ||
       gRaceResetPending != 0)
   {
-    func_800CF12C(racerState);
+    resetRaceStartGate(racerState);
     gRaceResetPending = 0;
   }
   if ((foundOther & 0xFF) == 0 && *(const s32 *) ((s8 *) racerState + 0x2C) < *(const s32 *) ((s8 *) racerState + 0x28))

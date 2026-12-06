@@ -38,7 +38,7 @@ s32 __osDispatchThread();
 s32 __osDisableInt();
 s32 __osRestoreInt();
 s32 __osDequeueThread();
-extern void *D_8009A38C;
+extern void *__osActiveQueue;
 extern void *__osRunningThread;
 
 typedef struct OSThread
@@ -71,9 +71,9 @@ void osDestroyThread(void *thread)
     __osDequeueThread(((OSThread *)cur)->queue, cur);
   }
 
-  if (D_8009A38C == cur)
+  if (__osActiveQueue == cur)
   {
-    D_8009A38C = ((OSThread *)cur)->next;
+    __osActiveQueue = ((OSThread *)cur)->next;
     goto done;
   }
   goto walk;
@@ -81,7 +81,7 @@ unlink:
   prev->next = ((OSThread *)cur)->next;
   goto done;
 walk:
-  prev = D_8009A38C;
+  prev = __osActiveQueue;
   walk = prev->next;
   if (walk != NULL)
   {
