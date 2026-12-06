@@ -11,16 +11,16 @@ extern char raceEndPanel[];
 extern char D_800BBB90[];
 extern char D_800BBBC8[];
 extern char raceEndRows[];
-extern char menuAnimTable[];
+extern char menuAnimMode[];
 extern char D_800BD0A0[];
-extern s32 D_80228360;
+extern s32 menuPrevPadButtons;
 
 /* Sets up the race-end screen: resets the selection, builds the panels and rows, starts the menu animation, and shows the message for the current race mode. */ void initRaceEndScreen(void) {
     s32 row;
     s32 text;
     u8 raceMode;
 
-    D_80228360 = 0xFFFF;
+    menuPrevPadButtons = 0xFFFF;
     startMenuTransition(5, 3);
     playSfx(9);
     initHudPanel(slotTable, 3, 2, 1, -0xA0, -0x46, 0x130, 0xC);
@@ -30,9 +30,9 @@ extern s32 D_80228360;
     for (row = 0; row < 6; row++) {
         func_802248D4_code_80222D60(raceEndRows + row * 56, (s32)D_800BD0A0, 3, 0, 0, 0xAA, 0x50, (s16)(row * 0x14 - 0x20), 0x80, 0x10);
     }
-    menuAnimTable[0] = 0;
-    menuAnimTable[1] = 0;
-    startMenuAnim(menuAnimTable + 3, 2, 0x1E, 0, 0x140, 0, 1);
+    menuAnimMode[0] = 0;
+    menuAnimMode[1] = 0;
+    startMenuAnim(menuAnimMode + 3, 2, 0x1E, 0, 0x140, 0, 1);
     raceMode = *(u8 *)((s8 *)gameState + 0x70);
     switch (raceMode) {
     case 1:
