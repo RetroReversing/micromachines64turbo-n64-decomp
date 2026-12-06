@@ -1,7 +1,7 @@
 s32 atan2Angle(s32, s32);
 void func_8004AAC0(s16 *, char *);
 extern s16 trackMarkerTable;
-extern s16 D_800BE272;
+extern s16 trackMarkerParam0;
 extern s16 D_800BE274;
 
 void func_800D82B4(char *arg0)
@@ -23,7 +23,7 @@ void func_800D82B4(char *arg0)
         *(u16 *)(arg0 + 0x82) = *(u16 *)(arg0 + 0x80);
     }
     idx = *(u16 *)(arg0 + 0x82) * 8;
-    s2 = *(s16 *)((char *)&D_800BE272 + idx) - *(s16 *)(*(char **)(arg0 + 0x4C) + 0xA);
+    s2 = *(s16 *)((char *)&trackMarkerParam0 + idx) - *(s16 *)(*(char **)(arg0 + 0x4C) + 0xA);
     s1 = *(s16 *)((char *)&trackMarkerTable + idx) - *(s16 *)(*(char **)(arg0 + 0x4C) + 0x8);
     s3 = *(s16 *)((char *)&D_800BE274 + idx) - *(s16 *)(*(char **)(arg0 + 0x4C) + 0xC);
     s32 t = atan2Angle(-s2, s1) + 0xFFF;

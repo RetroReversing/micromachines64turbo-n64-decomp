@@ -16,7 +16,7 @@ u32 lcgRandomMod();
 s32 atan2Angle();
 s32 func_8004AAC0();
 extern char trackMarkerTable[];
-extern char D_800BE272[];
+extern char trackMarkerParam0[];
 extern char D_800BE274[];
 
 void func_800D7D10(void *arg0) {
@@ -45,7 +45,7 @@ u16 __repair_phase_temp2;
         (*(u16 *)((s8 *)arg0 + 0x7E)) = (u16) (*(u16 *)((s8 *)arg0 + 0x7C));
     }
     temp_v1_2 = (*(u16 *)((s8 *)arg0 + 0x7E)) * 8;
-    temp_s3 = *(s16 *)(D_800BE272 + temp_v1_2) - (*(s16 *)((s8 *)((*(s32 **)((s8 *)arg0 + 0x4C))) + 0xA));
+    temp_s3 = *(s16 *)(trackMarkerParam0 + temp_v1_2) - (*(s16 *)((s8 *)((*(s32 **)((s8 *)arg0 + 0x4C))) + 0xA));
     temp_s2 = *(s16 *)(trackMarkerTable + temp_v1_2) - (*(s16 *)((s8 *)((*(s32 **)((s8 *)arg0 + 0x4C))) + 8));
     temp_s4 = *(s16 *)(D_800BE274 + temp_v1_2) - (*(s16 *)((s8 *)((*(s32 **)((s8 *)arg0 + 0x4C))) + 0xC));
     sp20[0] = 0;

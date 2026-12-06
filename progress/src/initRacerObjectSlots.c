@@ -1,4 +1,4 @@
-s32 func_80069F94();
+s32 loadTrackMarkers();
 s32 func_800D7AB8();
 s32 createRacerObject();
 s32 initRacerSlotEntries();
@@ -32,7 +32,7 @@ extern char D_E0B4460[];
 
     racerSlotNext = 0;
     markerCount = 0;
-    func_80069F94();
+    loadTrackMarkers();
     node = collisionNodeList;
     while (node != NULL) {
         if (*(s32 *)((s8 *)node + 0x10) == 0x13) {

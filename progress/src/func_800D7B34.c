@@ -16,7 +16,7 @@ s32 updateRacerTrackTarget();
 s32 setPlayerSlotData();
 s32 updateHudAnimation();
 extern char trackMarkerTable[];
-extern char D_800BE272[];
+extern char trackMarkerParam0[];
 extern char D_800BE274[];
 extern char playerRacerSlot[];
 extern char D_E0B3EC8[];
@@ -35,7 +35,7 @@ void func_800D7B34(void *arg0) {
         M2C_FIELD(arg0, s16 *, 0x30) = 0;
         M2C_FIELD(arg0, s16 *, 0x32) = 0;
         M2C_FIELD(arg0, s32 *, 0) = (s32) (*(s16 *)(trackMarkerTable + (M2C_FIELD(arg0, u16 *, 0x56) * 8)) << 8);
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (*(s16 *)(D_800BE272 + (M2C_FIELD(arg0, u16 *, 0x56) * 8)) << 8);
+        M2C_FIELD(arg0, s32 *, 4) = (s32) (*(s16 *)(trackMarkerParam0 + (M2C_FIELD(arg0, u16 *, 0x56) * 8)) << 8);
         M2C_FIELD(arg0, s32 *, 8) = (s32) (*(s16 *)(D_800BE274 + (M2C_FIELD(arg0, u16 *, 0x56) * 8)) << 8);
     }
     temp_v1 = M2C_FIELD(arg0, u16 *, 0x50);
