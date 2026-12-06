@@ -4,8 +4,8 @@ s32 func_800E6688();
 s32 func_800E67EC();
 s32 func_800E68E0();
 extern char menuWobbleTable[];
-extern u8 D_80125423;
-extern u8 D_80125424;
+extern u8 menuSpanAnimSlot;
+extern u8 menuTransitionParam;
 extern u32 menuTransitionState;
 extern s8 menuTransitionOffset;
 extern char D_80125440[];
@@ -23,7 +23,7 @@ s32 updateMenuTransition(void)
     func_800E6688(D_80125440);
     func_800E68E0(D_80125498);
     func_800E67EC(D_80125494);
-    getHudSlotValue(D_80125423);
+    getHudSlotValue(menuSpanAnimSlot);
     switch (menuTransitionState) {
     case 0:
     case 1:
@@ -31,14 +31,14 @@ s32 updateMenuTransition(void)
     case 3:
         break;
     case 4:
-        return (isMenuAnimRunning(D_80125423) & 0xFF) == 0;
+        return (isMenuAnimRunning(menuSpanAnimSlot) & 0xFF) == 0;
     case 5:
         value = menuTransitionOffset + menuTransitionSpan;
         if (value == 0) {
             menuTransitionState = 4;
             break;
         }
-        if (D_80125424 & 1) {
+        if (menuTransitionParam & 1) {
             for (index = 0; index < menuTransitionSpan; index++) {
                 value = menuTransitionOffset + index;
                 if (value >= 0) {
@@ -54,7 +54,7 @@ s32 updateMenuTransition(void)
             menuTransitionState = 4;
             break;
         }
-        if (D_80125424 & 1) {
+        if (menuTransitionParam & 1) {
             for (index = 0; index < menuTransitionSpan; index++) {
                 value = menuTransitionOffset + index;
                 if (value <= 0) {

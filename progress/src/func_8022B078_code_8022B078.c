@@ -1,7 +1,7 @@
 typedef struct { void *next; s16 x,y,dx,dy; u8 frame, kind, colour; } Sprite;
 void func_800E5198(void *, void *);
 void drawFillRect(void *, s32,s32,s32);
-void func_8022AE98_code_8022AE98(s32,s32,s32,s32,s32);
+void emitSpriteDisplayList(s32,s32,s32,s32,s32);
 extern u8 *gameState;
 extern char D_8022B310[];
 extern void *D_8022E1A0;
@@ -17,7 +17,7 @@ void func_8022B078_code_8022B078(Sprite *p) {
    if (gameState[0x6c]) {
      drawFillRect(D_8022B310,0,(p->x >> 6)-160,(p->y >> 6)-120);
    } else {
-     func_8022AE98_code_8022AE98(p->x >> 6,p->y >> 6,p->colour,p->frame,p->kind);
+     emitSpriteDisplayList(p->x >> 6,p->y >> 6,p->colour,p->frame,p->kind);
    }
  }
 }

@@ -18,8 +18,8 @@ extern M2C_UNK D_80100870;
 extern M2C_UNK D_80100874;
 extern M2C_UNK D_80100880;
 extern u16 D_80125420;
-extern u8 D_80125422;
-extern u8 D_80125424;
+extern u8 menuMainAnimSlot;
+extern u8 menuTransitionParam;
 extern s32 menuTransitionState;
 
 void func_800E68E0(s32 arg0) {
@@ -31,8 +31,8 @@ void func_800E68E0(s32 arg0) {
 
     if (arg0 != -1) {
         var_s0 = 0;
-        if ((menuTransitionState != 4) && (D_80125424 & 2)) {
-            D_80125420 = getHudSlotValue(D_80125422);
+        if ((menuTransitionState != 4) && (menuTransitionParam & 2)) {
+            D_80125420 = getHudSlotValue(menuMainAnimSlot);
         }
         D_80100870_arg = &D_80100870;
 do {
