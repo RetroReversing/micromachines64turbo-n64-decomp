@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 void *popFreeObjectNode();                              /* extern */
 extern M2C_UNK updateEffectCycle;
 
-void func_800D3C70(s32 arg0) {
-    void *temp_v0;
+/* Takes a free object node, sets it up to run updateEffectCycle with initialValue, and clears its 0xC field. */ void spawnEffectCycle(s32 initialValue) {
+    void *node;
 
-    temp_v0 = popFreeObjectNode();
-    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &updateEffectCycle;
-    M2C_FIELD(temp_v0, s32 *, 0x10) = arg0;
-    M2C_FIELD(temp_v0, s8 *, 0xC) = 0;
+    node = popFreeObjectNode();
+    M2C_FIELD(node, M2C_UNK **, 4) = &updateEffectCycle;
+    M2C_FIELD(node, s32 *, 0x10) = initialValue;
+    M2C_FIELD(node, s8 *, 0xC) = 0;
 }

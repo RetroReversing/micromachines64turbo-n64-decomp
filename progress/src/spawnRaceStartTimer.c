@@ -16,12 +16,12 @@ void *popFreeObjectNode();                              /* extern */
 extern s8 racePhysicsActive;
 extern M2C_UNK updateRaceStartTimer;
 
-/* Takes a free object node, sets it up to run updateRaceStartTimer, and clears racePhysicsActive. */ void spawnRaceStartTimer(void) {
-    void *node;
+void spawnRaceStartTimer(void) {
+    void *temp_v0;
 
-    node = popFreeObjectNode();
-    M2C_FIELD(node, s16 *, 0) = 1;
-    M2C_FIELD(node, M2C_UNK **, 4) = &updateRaceStartTimer;
+    temp_v0 = popFreeObjectNode();
+    M2C_FIELD(temp_v0, s16 *, 0) = 1;
+    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &updateRaceStartTimer;
     racePhysicsActive = 0;
-    M2C_FIELD(node, s16 *, 0xC) = 0;
+    M2C_FIELD(temp_v0, s16 *, 0xC) = 0;
 }
