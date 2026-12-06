@@ -203,12 +203,13 @@ void func_80241164_code_8022EED0(unsigned int arg0)
         sprintf((s32 *) (((s8 *) (&slotMenuIndex)) + 0xE), &D_8022EA1C, inline_fn((*((u8 *) (((s8 *) (&slotMenuIndex)) + 0))) * 0x134, (var_v0_2 * 0xF) + ((&slotMenuIndex) - 0x8D5)) + 6);
         temp_s0_4 = temp_s0_3 + (&D_800BBE70);
         func_802247E0(temp_s0_4, var_s2 & 0xFF);
+        var_a0 = temp_s0_4;
         var_a1_5 = 0;
         if ((*((u8 *) (((s8 *) (&slotMenuIndex)) + 0xF5))) == 9)
         {
           var_a1_5 = var_v0_2 == (*((u8 *) (((s8 *) (&slotMenuIndex)) + 1)));
         }
-        func_80225034_code_80222D60(temp_s0_4, var_a1_5, 0x1000);
+        func_80225034_code_80222D60(var_a0, var_a1_5, 0x1000);
         var_s0_2 = inline_fn(var_s3 * 0x38, &D_800BBE70);
         func_8022489C_code_80222D60(var_s0_2, arg0, 0);
         var_a0_3 = (s32 *) (((s8 *) (&D_800BBE70)) + 0x1147);

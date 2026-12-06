@@ -21,7 +21,7 @@ s32 func_8004CA54(u8, u8, u8, s32);
 s32 func_80057620(s32, s32);
 s16 func_8005766C(s32, s32, u8 *);
 s16 func_800576E4(s32, s32, u8 *);
-s32 func_80057A4C(s32, s32, u8, void *, s32);
+s32 drawTextCharAndAdvance(s32, s32, u8, void *, s32);
 
 /* Draws a multi-line text string at the layout's origin: the block is aligned vertically by f09, and each
    line horizontally by f08, advancing one line per newline until the string ends. */
@@ -78,7 +78,7 @@ void drawHudText(u8 *arg0, void *arg1_in, s32 arg2_in)
             return;
         }
         while (*cursor != 0xA && *cursor != 0) {
-            lineX = func_80057A4C((s16)lineX, lineY, *cursor, layout, flags & 0xFFFF);
+            lineX = drawTextCharAndAdvance((s16)lineX, lineY, *cursor, layout, flags & 0xFFFF);
             cursor++;
         }
         lineY += func_80057620(originX & 0xFF, originY & 0xFF);
