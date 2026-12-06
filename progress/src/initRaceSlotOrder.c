@@ -1,5 +1,5 @@
 s32 randomRoll32000();
-s32 func_80059094();
+s32 sortRaceEntriesByByte9();
 extern s32 raceObjectCount;
 extern void *gameState;
 inline static s8 *inline_fn(s8 *arg0)
@@ -41,7 +41,7 @@ inline static int inline_fn2(int arg0)
     }
     while (__repair_phase_var_s0_4 < raceObjectCount);
   }
-  func_80059094();
+  sortRaceEntriesByByte9();
   __repair_phase_var_s0_4 = 0;
   do
   {

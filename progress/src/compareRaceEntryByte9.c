@@ -12,11 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sortElementsByCompare(s32, s32, M2C_UNK, M2C_UNK *); /* extern */
-extern s32 raceObjectCount;
-extern s32 gameState;
-extern M2C_UNK func_80058F00;
-
-void func_80059094(void) {
-    sortElementsByCompare(gameState + 0x2980, raceObjectCount, 0x10, &func_80058F00);
+s32 compareRaceEntryByte9(void *arg0, void *arg1) {
+    return M2C_FIELD(arg0, u8 *, 9) - M2C_FIELD(arg1, u8 *, 9);
 }

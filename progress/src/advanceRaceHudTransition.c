@@ -3,7 +3,7 @@ s32 startMenuAnim();
 s32 resetHudSlotStates();
 s32 func_80058CE4();
 s32 sortRaceEntriesByOrder();
-s32 func_80059094();
+s32 sortRaceEntriesByByte9();
 s32 startMenuTransition();
 s32 func_800F30A8();
 s32 setRaceHudPage();
@@ -157,7 +157,7 @@ s32 slotIndex;
     }
     sortRaceEntriesByOrder();
     updateRaceHudSlotQueue();
-    func_80059094();
+    sortRaceEntriesByByte9();
     if ((*((u8 *) (((s8 *) gameState) + 0x297D))) != 3)
     {
       return 1;

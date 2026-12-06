@@ -7,7 +7,7 @@ typedef struct
 } Record_80126070;
 extern Record_80126070 gRaceHudSavedStates[];
 void sortRaceEntriesByOrderDesc(void);
-void func_80059094(void);
+void sortRaceEntriesByByte9(void);
 void dispatchRaceObjectSort(void);
 s32 loadRaceTimes(s32 *, s32 *);
 void updateRaceHudStandings(s32, s32, s32, s32);
@@ -83,7 +83,7 @@ inline static int inline_fn(s32 arg0, int arg1)
         break;
 
       case 8:
-        func_80059094();
+        sortRaceEntriesByByte9();
         setRacePlaceHudEntry(3);
         break;
 
@@ -92,7 +92,7 @@ inline static int inline_fn(s32 arg0, int arg1)
         temp = (s32) hudSubState;
         if ((temp < 3) && inline_fn((s32) hudSubState, 0))
       {
-        func_80059094();
+        sortRaceEntriesByByte9();
       }
         setRacePlaceHudEntry(1);
         break;

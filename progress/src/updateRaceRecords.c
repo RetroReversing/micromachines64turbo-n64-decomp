@@ -1,5 +1,5 @@
 void *getRacerName(s32);
-void func_80059094(void);
+void sortRaceEntriesByByte9(void);
 void copyString(u8 *, u8 *);
 s32 func_800F55B8_code_800F4F08(void);
 extern void *gameState;
@@ -64,7 +64,7 @@ solo: {
     }
 }
 done:
-    func_80059094();
+    sortRaceEntriesByByte9();
 }
 #undef RECORD_SOLO
 #undef RECORD_PLAYER

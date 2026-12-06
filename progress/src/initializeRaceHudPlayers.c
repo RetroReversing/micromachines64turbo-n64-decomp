@@ -5,7 +5,7 @@ s32 getRacerName(s32);
 s32 getRacerPlace(s32);
 s32 assignRacerSlots();
 s32 randomRoll32000();
-s32 func_80059094();
+s32 sortRaceEntriesByByte9();
 s32 initEffectSlotPool();
 s32 initRacerHudEntry(void *, u8, u8);
 s32 initRaceLocalPlayer(void);
@@ -42,7 +42,7 @@ inline static void *inline_fn_r(s32 off, s32 base)
   void *playerHud;
   void *hudPanel;
   void *playerPosition;
-  func_80059094();
+  sortRaceEntriesByByte9();
   playerIndex = 0;
   assignRacerSlots();
   func_80044A90();

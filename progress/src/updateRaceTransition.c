@@ -24,7 +24,7 @@ s32 startMenuAnim(void *, s32, s32, s32, s32, s32, s32); /* extern */
 s32 resetHudSlotStates();                            /* extern */
 s32 initHudPanel(void *, s32, s32, s32, s32, s32, s32, s32); /* extern */
 s32 func_80058CE4();                            /* extern */
-s32 func_80059094();                            /* extern */
+s32 sortRaceEntriesByByte9();                            /* extern */
 s32 getPadPressedBits();                                /* extern */
 s32 startMenuTransition(s32, s32);            /* extern */
 s32 func_800EA940(s32);                     /* extern */
@@ -102,7 +102,7 @@ extern u16 transitionTimer;
         startMenuAnim(raceHudBase + 0x890, 4, 7, 0, -0x100, 0, 1);
         startMenuAnim(raceHudBase + 0x88F, 2, 7, 0, 0, 0x1000, 1);
         startMenuTransition(5, 3);
-        func_80059094();
+        sortRaceEntriesByByte9();
         initHudPanel(raceHudBase + 0xA8, 3, 2, 0, -0xA0, -0x46, 0x130, 0xC);
         initHudPanel(raceHudBase + 0xC8, 1, 1, 1, -0x88, 0x46, 0x110, 0x10);
         D_80107ED2 = 0;

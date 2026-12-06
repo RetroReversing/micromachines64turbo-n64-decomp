@@ -1,20 +1,20 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-void copyString(u8 *arg0, u8 *arg1) {
-    u8 *var_a0;
-    u8 *var_a1;
+/* Copies the NUL-terminated string src into dest; a NULL src writes an empty string. */ void copyString(u8 *dest, u8 *src) {
+    u8 *destCursor;
+    u8 *srcCursor;
 
-    var_a0 = arg0;
-    var_a1 = arg1;
-    if (var_a1 != NULL) {
-        if (*var_a1 != 0) {
+    destCursor = dest;
+    srcCursor = src;
+    if (srcCursor != NULL) {
+        if (*srcCursor != 0) {
             do {
-                do { *var_a0 = *var_a1; } while (0);
-                var_a1 += 1;
-                var_a0 += 1;
-            } while (*var_a1 != 0);
+                do { *destCursor = *srcCursor; } while (0);
+                srcCursor += 1;
+                destCursor += 1;
+            } while (*srcCursor != 0);
         }
-        *var_a0 = *var_a1;
+        *destCursor = *srcCursor;
     } else {
-        *var_a0 = 0;
+        *destCursor = 0;
     }
 }
