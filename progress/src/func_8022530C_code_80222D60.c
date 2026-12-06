@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8022517C_code_80222D60(s32);               /* extern */
+s32 getRacerSetupIndex(s32);               /* extern */
 extern void *gameState;
 
 s32 func_8022530C_code_80222D60(s32 arg0) {
@@ -25,7 +25,7 @@ s32 func_8022530C_code_80222D60(s32 arg0) {
     var_s0 = 0;
     if (var_s0 < (s32) M2C_FIELD(gameState, u8 *, 0x85)) {
 do {
-        if (!(func_8022517C_code_80222D60(var_s0) != arg0))
+        if (!(getRacerSetupIndex(var_s0) != arg0))
       break;
 
             var_s0 += 1;

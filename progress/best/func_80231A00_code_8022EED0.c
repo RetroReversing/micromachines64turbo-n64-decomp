@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK buildTransformMatrix(s32 *, s16 *, s16 *, s32);    /* extern */
-u8 func_8022FFB8_code_8022EED0(); /* extern */
+u8 isPointOnScreen(); /* extern */
 M2C_UNK buildGridSurfaceDisplayList(s32, s32);      /* extern */
 void *getFlyCameraTarget(void *, M2C_UNK); /* extern */
 s32 osVirtualToPhysical(s32);                       /* extern */
@@ -242,15 +242,15 @@ loop_6:
         spB0[0] = temp_s5;
         spB0[1] = 0;
         spB0[2] = temp_v1;
-        spC7 = func_8022FFB8_code_8022EED0((temp_v0_2 * 0x20), 0, temp);
-        spCF = func_8022FFB8_code_8022EED0(sp20[0], sp20[1], sp20[2]);
-        spD7 = func_8022FFB8_code_8022EED0(sp30[0], sp30[1], sp30[2]);
-        spDF = func_8022FFB8_code_8022EED0(sp40[0], sp40[1], sp40[2]);
-        spF7 = func_8022FFB8_code_8022EED0(sp70[0], sp70[1], sp70[2]);
-        temp_fp = func_8022FFB8_code_8022EED0(sp80[0], sp80[1], sp80[2]);
-        temp_s7 = func_8022FFB8_code_8022EED0(sp90[0], sp90[1], sp90[2]);
-        temp_s3 = func_8022FFB8_code_8022EED0(spA0[0], spA0[1], spA0[2]);
-        temp_a1 = func_8022FFB8_code_8022EED0(spB0[0], spB0[1], spB0[2]);
+        spC7 = isPointOnScreen((temp_v0_2 * 0x20), 0, temp);
+        spCF = isPointOnScreen(sp20[0], sp20[1], sp20[2]);
+        spD7 = isPointOnScreen(sp30[0], sp30[1], sp30[2]);
+        spDF = isPointOnScreen(sp40[0], sp40[1], sp40[2]);
+        spF7 = isPointOnScreen(sp70[0], sp70[1], sp70[2]);
+        temp_fp = isPointOnScreen(sp80[0], sp80[1], sp80[2]);
+        temp_s7 = isPointOnScreen(sp90[0], sp90[1], sp90[2]);
+        temp_s3 = isPointOnScreen(spA0[0], spA0[1], spA0[2]);
+        temp_a1 = isPointOnScreen(spB0[0], spB0[1], spB0[2]);
         var_a0 = 0;
         if ((spFC != 0) && ((temp_v0_2 < 0x11U) & (temp_s2 >= 0x18U))) {
             var_a0 = temp_s2 < 0x21U;

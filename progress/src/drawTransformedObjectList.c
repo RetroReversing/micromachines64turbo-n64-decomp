@@ -1,7 +1,7 @@
 extern int renderState;
 s32 buildTransformMatrix();
 s32 drawObjectParts();
-s32 func_8022FFB8_code_8022EED0();
+s32 isPointOnScreen();
 s32 getFlyCameraTarget();
 s32 osVirtualToPhysical();
 extern char gfxCursor[];
@@ -66,7 +66,7 @@ extern s32 D_8024C2E0;
   do
   {
     temp_s2 = (entryIndex & 0xFFFF) * 0x10;
-    if (func_8022FFB8_code_8022EED0(*((s16 *) (((s8 *) D_80246326) + temp_s2)), *((s16 *) (((s8 *) D_80246328) + temp_s2)), *((s16 *) (((s8 *) D_8024632A) + temp_s2))) & 0xFF)
+    if (isPointOnScreen(*((s16 *) (((s8 *) D_80246326) + temp_s2)), *((s16 *) (((s8 *) D_80246328) + temp_s2)), *((s16 *) (((s8 *) D_8024632A) + temp_s2))) & 0xFF)
     {
       if (!((*((u8 *) (((s8 *) D_80246324) + temp_s2))) != 0xFA))
       {

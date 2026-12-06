@@ -19,7 +19,7 @@ M2C_UNK buildTransformMatrix(s32 *, s16 *, s16 *, s32);
 M2C_UNK func_80031820(s8, u8, void *);
 M2C_UNK updateHudAnimation(void *);
 M2C_UNK drawObjectPartsWide(void *);
-s32 func_8022517C_code_80222D60(s32);
+s32 getRacerSetupIndex(s32);
 s32 osVirtualToPhysical(s32);
 extern M2C_UNK D_20CC580;
 extern M2C_UNK gfxCursor;
@@ -30,8 +30,8 @@ extern f64 D_80222D18;
 extern s32 D_802285A4;
 extern M2C_UNK D_802286C0;
 extern M2C_UNK D_802286E0;
-extern M2C_UNK D_80228734;
-extern M2C_UNK D_8024C2E8;
+extern M2C_UNK racerSetupEntries;
+extern M2C_UNK racerSlotBase;
 
 /* Draws one race-standings entry: updates its slot animation, then emits the transform matrix and either the icon texture or the wide-part draw. */ void drawRaceStandingsEntry(s16 posX, s16 posY, s16 posZ, f32 scaleX, f32 scaleY, f32 scaleZ, s32 slot) {
     s32 posFixed[3];
@@ -63,13 +63,13 @@ extern M2C_UNK D_8024C2E8;
     M2C_FIELD(temp_v1_2, s32 *, 0) = 0xBA001301;
     M2C_FIELD(temp_v1_2, s32 *, 4) = 0x80000;
     {
-    s32 raw = func_8022517C_code_80222D60(slot);
+    s32 raw = getRacerSetupIndex(slot);
     iconId = raw;
     if ((u8) raw >= 8) goto transform;
     {
         u8 *q;
-        slotData = (slot * 0xB80) + (u8 *)&D_8024C2E8;
-        { s32 row = iconId; u8 *base = (u8 *)&D_80228734; q = base + (row + row + row) * 16; }
+        slotData = (slot * 0xB80) + (u8 *)&racerSlotBase;
+        { s32 row = iconId; u8 *base = (u8 *)&racerSetupEntries; q = base + (row + row + row) * 16; }
         { u8 *abase = (u8 *)&D_802286C0; s32 aoff = slot * 2; slotPalEntry = abase + aoff; }
         if (M2C_FIELD(slotData, s32 *, 0x870) == *(s32 *)(q + (M2C_FIELD(slotPalEntry, s16 *, 0) * 4))) {
             if (M2C_FIELD(slotData, u8 *, 0x87B) != 0) {

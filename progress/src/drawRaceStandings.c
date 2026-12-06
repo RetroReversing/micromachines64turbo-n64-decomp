@@ -6,7 +6,7 @@ s32 func_800EABB0(s32, s32, s32, s32);
 s32 drawMenuCursor(s8 *, void *, s32);
 s32 drawPulsingHighlight(void *, u8, s32);
 s32 func_80225150_code_80222D60(u16);
-s32 func_8022517C_code_80222D60(s32);
+s32 getRacerSetupIndex(s32);
 s32 func_80225A84_code_80222D60(void);
 s32 drawRaceStandingsEntry(s32, s16, s32, f32, f32, f32, s32);
 s32 func_80227A24_code_80222D60(s32, s16, s32, f32, f32, f32, s32, s32);
@@ -82,7 +82,7 @@ s32 drawRaceStandings(void) {
             { s32 clipped = (~rowHeight >> 31) & rowHeight; rowHeight = clipped; }
             func_800EABB0(baseY - 2, 0, baseY + 0x52, rowHeight + 2);
             drawRaceStandingsEntry(spriteSlot, rowX, 0, rowScale, rowScale, rowScale, (s32) rowIndex);
-            func_80227A24_code_80222D60(spriteSlot, rowX, 0, rowScale, rowScale, rowScale, 0xB, func_8022517C_code_80222D60((s32) rowIndex));
+            func_80227A24_code_80222D60(spriteSlot, rowX, 0, rowScale, rowScale, rowScale, 0xB, getRacerSetupIndex((s32) rowIndex));
             dlCmd = *gfxCursorPtr;
             *gfxCursorPtr = (u8 *)dlCmd + 8;
             *(s32 *)dlCmd = 0xE7000000;
@@ -101,7 +101,7 @@ s32 drawRaceStandings(void) {
             rowIndex = nextIndex;
         } while (rowY < 0x78);
     }
-    tableIdx = func_8022517C_code_80222D60((s32) *((u16 *)((s8 *)&selectCursor)));
+    tableIdx = getRacerSetupIndex((s32) *((u16 *)((s8 *)&selectCursor)));
     if (raceMode == 5)
     {
         drawPulsingHighlight((s8 *)&selectCursor - 0x272, *((u8 *)((s8 *)&selectCursor + 0x11)) == 0, 0x1800);

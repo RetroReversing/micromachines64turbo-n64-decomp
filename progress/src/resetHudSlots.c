@@ -1,7 +1,7 @@
 s32 initPlayerSlotEntries();
 s32 setPlayerSlotData();
 s32 updateHudAnimation();
-s32 func_8022730C_code_80222D60();
+s32 setupRacerSlot();
 extern char D_20974B8[];
 extern char D_209D800[];
 extern char D_20A4398[];
@@ -38,7 +38,7 @@ extern char D_E0B0558[];
     slot = 0;
     do
     {
-      func_8022730C_code_80222D60(slot & 0xFF);
+      setupRacerSlot(slot & 0xFF);
       slot++;
     } while ((slot & 0xFF) != 0x10);
   }

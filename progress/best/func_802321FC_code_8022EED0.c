@@ -21,7 +21,7 @@ extern s32 osVirtualToPhysical(s32);
 extern void buildTransformMatrix(s32 *, s16 *, s16 *, RenderMatrix *);
 extern void emitTextureLoadDl(s32);
 extern void drawObjectParts(SceneryModel *);
-extern s32 func_8022FFB8_code_8022EED0();
+extern s32 isPointOnScreen();
 
 #define SLOT(sym, type, offset) (*(type *)((u8 *)&(sym) + (offset)))
 #define X(off) SLOT(D_802468C0, s16, off)
@@ -68,8 +68,8 @@ void func_802321FC_code_8022EED0(void) {
     for (; (u16)i != 22; ++i) {
         u32 index = i & 0xFFFF;
         off = index * 20;
-        visible = func_8022FFB8_code_8022EED0(X(off), Y(off), Z(off));
-        if (!(visible & 255) & !(func_8022FFB8_code_8022EED0(X(off), Y(off) + 40, Z(off)) & 255)) {
+        visible = isPointOnScreen(X(off), Y(off), Z(off));
+        if (!(visible & 255) & !(isPointOnScreen(X(off), Y(off) + 40, Z(off)) & 255)) {
             continue;
         }
         matrix = renderState->next;
