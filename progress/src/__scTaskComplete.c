@@ -1,8 +1,3 @@
-/* identical to func_80028348 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800AB978 in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800790D8 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __scTaskComplete in HERCULES (local match library) (matched), with its names changed by decompdecomp */
-/* adapted from similar verified C in __scTaskComplete in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef u64 OSTime;
 typedef struct OSScTask {
     /* 0x00 */ struct OSScTask* next;
@@ -30,7 +25,8 @@ extern void osViBlack(u8);
 extern void osViSwapBuffer(void*);
 extern s32 viBlackPending;
 
-/* Marks a graphics task complete once its RSP and RDP parts are done: adds its run time, sends its completion message, and swaps the framebuffer for a finished full-frame task. */ s32 __scTaskComplete(OSSched* sched, OSScTask* task) {
+/* Marks a graphics task complete once its RSP and RDP parts are done: adds its run time, sends its completion message, and swaps the framebuffer for a finished full-frame task. */
+s32 __scTaskComplete(OSSched* sched, OSScTask* task) {
     if ((task->state & 3) != 0) {
         return 0;
     }
