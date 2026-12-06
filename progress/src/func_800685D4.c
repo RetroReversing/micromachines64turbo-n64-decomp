@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800BD9A0;
+extern M2C_UNK gMappedPadButtons;
 
 M2C_UNK *func_800685D4(void) {
-    return &D_800BD9A0;
+    return &gMappedPadButtons;
 }

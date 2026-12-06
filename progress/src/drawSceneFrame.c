@@ -47,26 +47,28 @@ extern u8 D_800B8640;
 extern s16 D_80100670[2];
 extern s32 D_80125280;
 
-void func_8002DA88(void) {
-    typedef struct { char buf[0x14]; s32 a, b, c; } Work;
-    Work w;
-#define sp10 w.buf
+/* Draws one frame of the race scene: sets up the camera and scene transform,
+   draws the track, objects and HUD, then runs the camera-assist pass unless
+   it is suppressed. */
+void drawSceneFrame(void) {
+    typedef struct { char rotMatrix[0x14]; s32 originX, originY, originZ; } SceneOrigin;
+    SceneOrigin origin;
 
     setupSceneCamera(&D_80125280);
     func_800E4C68();
-    buildRotationMatrix(&D_800AD1B8, sp10);
-    func_8004AD28(sp10, &D_800AD1C0);
-    w.a += D_80100670[0];
-    w.b += D_80100670[1];
-    w.c = w.c;
+    buildRotationMatrix(&D_800AD1B8, origin.rotMatrix);
+    func_8004AD28(origin.rotMatrix, &D_800AD1C0);
+    origin.originX += D_80100670[0];
+    origin.originY += D_80100670[1];
+    origin.originZ = origin.originZ;
     func_800DC72C();
     func_80047250();
-    func_80038600(sp10);
+    func_80038600(origin.rotMatrix);
     func_800D4BA0();
     func_800E26A8();
-    func_8012DFA0(sp10);
+    func_8012DFA0(origin.rotMatrix);
     func_800DFA98();
-    func_80046518(sp10);
+    func_80046518(origin.rotMatrix);
     func_80045924();
     func_800E26C0();
     func_800E26F8();
@@ -89,7 +91,7 @@ block_7:
         func_8005E3C8();
     }
     func_80060FEC();
-    func_80067540(sp10, &D_80125280);
+    func_80067540(origin.rotMatrix, &D_80125280);
     func_80065018();
     func_8004DD60();
     return;

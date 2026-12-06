@@ -1,4 +1,4 @@
-extern u32 D_800BD9C0[];
+extern u32 gRawPadButtons[];
 
 s32 func_80068578(u16 arg0)
 {
@@ -7,7 +7,7 @@ s32 func_80068578(u16 arg0)
     s32 mask;
 
     i = 0;
-    table = D_800BD9C0;
+    table = gRawPadButtons;
     mask = arg0;
     do {
         if ((mask & table[i]) != 0) {

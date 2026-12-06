@@ -1,7 +1,7 @@
 s32 updateCheatCodeInput(s32);
 s32 playSfxAtPosition(s32, s32, s32, s32);
 s32 func_80040638();
-s32 func_800681C8(s32);
+s32 updatePadInput(s32);
 s32 getPadPressedBits();
 s16 func_8006862C(s32);
 extern s32 raceObjectCount;
@@ -11,7 +11,7 @@ extern u8 cheatToggle0;
 extern void *gameState;
 extern s32 D_800AD198;
 extern s8 D_800AD1B0;
-extern s32 D_800AD1B4;
+extern s32 gPadButtons;
 extern s16 D_800AD1D0;
 extern s16 D_800AD20C;
 extern s8 D_80125014;
@@ -33,8 +33,8 @@ extern Slot_802083F0 D_802083F0[];
     returnFlag = 0;
     updateCheatCodeInput(getPadPressedBits());
     D_800AD20C = func_8006862C((*(u8 *)((s8 *)gameState + 0x70)) == 9);
-    func_800681C8((*(u8 *)((s8 *)gameState + 0x70)) == 9);
-    padButtons = D_800AD1B4;
+    updatePadInput((*(u8 *)((s8 *)gameState + 0x70)) == 9);
+    padButtons = gPadButtons;
     newPresses = (padButtons ^ D_800AD198) & padButtons;
     D_800AD198 = padButtons;
     if (cheatToggle0 != 0) {

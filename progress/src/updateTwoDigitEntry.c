@@ -3,13 +3,13 @@ s32 playSfx(s32);
 s32 isMenuAnimRunning(u8);
 s32 startMenuAnim(u8 *, s32, s32, s32, s32, s32, s32);
 s32 copyString(void *, u8 *);
-s32 func_800681C8(s32);
+s32 updatePadInput(s32);
 s32 func_8023A524_code_8022EED0(s32);
 void drawHudEntryList(s32);
 typedef struct { u8 b0; u8 b1; u8 b2; u8 b3; } BC;
 extern void *gameState;
 extern BC D_800BC428;
-extern s32 D_800BD9C0[];
+extern s32 gRawPadButtons[];
 extern s32 D_80247AE0;
 inline static u16 inline_fn(s32 arg0, s32 arg1)
 {
@@ -28,7 +28,7 @@ inline static u16 inline_fn(s32 arg0, s32 arg1)
   s32 digitValue;
   u8 *digitPtr;
   int tensPlace;
-  func_800681C8(0);
+  updatePadInput(0);
   switch (D_800BC428.b2)
   {
   case 0:
@@ -44,7 +44,7 @@ inline static u16 inline_fn(s32 arg0, s32 arg1)
     }
     break;
   default:
-    pressedBits = D_800BD9C0[arg0];
+    pressedBits = gRawPadButtons[arg0];
     temp_v0 = pressedBits ^ D_80247AE0;
     D_80247AE0 = pressedBits;
     temp_s1_2 = temp_v0 & pressedBits;

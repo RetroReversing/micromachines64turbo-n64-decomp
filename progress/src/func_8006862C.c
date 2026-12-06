@@ -1,6 +1,6 @@
 s32 *getPadStatusTable(void);
 extern s32 gameState;
-extern s8 D_800BD998;
+extern s8 gActivePadCount;
 
 s32 func_8006862C(void) {
     s32 count;
@@ -24,7 +24,7 @@ s32 func_8006862C(void) {
         i += 1;
     } while (i < 4);
     if (count == 0) {
-        return D_800BD998;
+        return gActivePadCount;
     }
     return zeros;
 }

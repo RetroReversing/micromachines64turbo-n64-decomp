@@ -2,7 +2,7 @@ extern unsigned char raceScreenDone;
 s32 func_80031624();
 s32 func_8004DD60();
 s32 isMenuAnimRunning();
-s32 func_800681C8();
+s32 updatePadInput();
 s32 func_800EA940();
 s32 func_800F58E0_code_800F4F08();
 s32 func_800F6910();
@@ -26,7 +26,7 @@ extern u8 D_801260F1;
     s32 nextScreen;
 
     func_800EA940(0);
-    func_800681C8(0);
+    updatePadInput(0);
     if (raceScreenDone == 0) {
         buildScreenTextureDisplayList();
         if (raceScreenDone == 0) {

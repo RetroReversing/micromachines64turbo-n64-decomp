@@ -25,7 +25,7 @@ s32 func_8002B698();
 s32 func_8002CF68();
 s32 resetGameSession();
 s32 func_8002D950();
-s32 func_8002DA88();
+s32 drawSceneFrame();
 s32 func_8002DC54();
 s32 func_8002DD5C();
 s32 func_8002DDC4();
@@ -436,7 +436,7 @@ else
                 }
                 updateRumbleEffects();
                 func_800308C0();
-                func_8002DA88();
+                drawSceneFrame();
                 if (cameraAssistSuppressed != 0)
                 {
                     func_8002E9AC();
