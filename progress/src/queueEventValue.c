@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 s32 enqueueEventRecord();
 extern s32 gLastEventValue;
-s32 queueEventValue(volatile unsigned long arg0)
+/* Remembers value as the last event value and queues an event record carrying it; returns nonzero if the queue had room. */ s32 queueEventValue(volatile unsigned long value)
 {
   struct 
   {
@@ -20,8 +20,8 @@ s32 queueEventValue(volatile unsigned long arg0)
     s32 f14;
   } __repair_frame;
   __repair_frame.f10 = 2;
-  __repair_frame.f14 = arg0;
-  gLastEventValue = arg0;
+  __repair_frame.f14 = value;
+  gLastEventValue = value;
   return enqueueEventRecord(&__repair_frame);
 }
 
