@@ -1,5 +1,5 @@
 extern int rightRacerNode;
-s32 func_800D88E8();
+s32 spawnRacerNode();
 s32 initRacerSlotEntries();
 s32 setRacerSlotData();
 extern void *nodeDataTable;
@@ -53,6 +53,6 @@ void initRacerSlotsFromNodes(void)
     }
     *(s32 *)&rightRacerNode = 0;
     if ((*(s32 *)((s8 *)&rightRacerNode + (-4))) != 0) {
-        func_800D88E8((*(s32 *)((s8 *)&rightRacerNode + (-4))), 0xA, -0x64);
+        spawnRacerNode((*(s32 *)((s8 *)&rightRacerNode + (-4))), 0xA, -0x64);
     }
 }

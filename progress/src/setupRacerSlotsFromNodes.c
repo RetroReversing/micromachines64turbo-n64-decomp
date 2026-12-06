@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 initTrackMarkerTableAlt();
-s32 func_800D88E8();
+s32 spawnRacerNode();
 s32 spawnTrackMarkerNode();
 s32 initRacerSlotEntries();
 s32 setRacerSlotData();
@@ -66,7 +66,7 @@ extern char D_E0B4880[];
         } while (node != NULL);
     }
     if (leftRacerNode != NULL) {
-        func_800D88E8(leftRacerNode, 0xA, -0x64);
+        spawnRacerNode(leftRacerNode, 0xA, -0x64);
     }
     rightRacerNode = 0;
     spawnTrackMarkerNode(0, 0xB, 0xFFD8);

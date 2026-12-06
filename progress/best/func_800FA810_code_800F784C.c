@@ -342,7 +342,7 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
       switch ((s32) temp_v1_8)
       {
         case 2:
-          *((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x570)) = getHudSlotValue(*((u8 *) (((char *) raceHudBase) + 0x5CF)));
+          { s16 value = getHudSlotValue(((u8 *)raceHudBase)[0x5CF]); u8 *hud = raceHudBase; hud += hud[0x5D7] * 8; *(s16 *)(hud + 0x570) = value; }
           break;
 
         case 3:
