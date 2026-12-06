@@ -2,7 +2,7 @@ s32 fixedSin12();
 s32 fixedCos12();
 s32 atan2Angle();
 s32 respawnCarOnTrack();
-s32 func_800689B0();
+s32 vec2Length();
 extern s32 raceObjectCount;
 extern char raceObjects[];
 extern char D_802081E4[];
@@ -42,7 +42,7 @@ void updateRaceObjectCatchUp(void *targetPos, s32 distanceScale)
       {
         deltaX = (*((s32 *) (((char *) targetPos) + 0))) - (*((s32 *) (D_8020827C + recordOffset)));
         deltaZ = (*((s32 *) (((char *) targetPos) + 4))) - (*((s32 *) (D_80208280 + recordOffset)));
-        catchUpFactor = func_800689B0(deltaX, deltaZ) / distanceScale;
+        catchUpFactor = vec2Length(deltaX, deltaZ) / distanceScale;
         if (catchUpFactor == 0)
         {
           catchUpFactor = 0x3E8;

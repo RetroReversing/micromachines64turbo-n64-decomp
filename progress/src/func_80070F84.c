@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 playSfxAtPosition();
 s32 respawnCarOnTrack();
-s32 func_800689B0();
+s32 vec2Length();
 s32 func_80070E78();
 extern s32 raceObjectCount;
 extern char raceObjects[];
@@ -47,7 +47,7 @@ void func_80070F84(void *arg0) {
                 if (var_v0_2 < 0) {
                     var_v0_2 = -var_v0_2;
                 }
-                if ((var_v0_2 < 0x1E) && (func_800689B0(temp_s6 - *(s32 *)(D_8020827C + temp_s0), temp_s5 - *(s32 *)(D_80208280 + temp_s0)) < 0x1770) && (*(u16 *)(D_80208308 + temp_s0) == 0)) {
+                if ((var_v0_2 < 0x1E) && (vec2Length(temp_s6 - *(s32 *)(D_8020827C + temp_s0), temp_s5 - *(s32 *)(D_80208280 + temp_s0)) < 0x1770) && (*(u16 *)(D_80208308 + temp_s0) == 0)) {
                     do { playSfxAtPosition(0x13, 0, 0x80, arg0 + 0xD4); } while (0);
                     respawnCarOnTrack(temp_s3, 2);
                 }

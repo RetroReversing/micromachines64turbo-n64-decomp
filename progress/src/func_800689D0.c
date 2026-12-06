@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800689B0();
+s32 vec2Length();
 extern void *D_800BDB94;
 
 void func_800689D0(void *arg0, void *arg1, void *arg2) {
@@ -34,7 +34,7 @@ void func_800689D0(void *arg0, void *arg1, void *arg2) {
     temp_s4 = M2C_FIELD(arg0, s16 *, 0) + M2C_FIELD(arg2, s16 *, 0);
     temp_s3 = M2C_FIELD(arg0, s16 *, 2) + M2C_FIELD(arg2, s16 *, 2);
     while (var_s0 != NULL) {
-        temp_v0 = func_800689B0(M2C_FIELD(var_s0, s16 *, 4) - temp_s4, M2C_FIELD(var_s0, s16 *, 6) - temp_s3);
+        temp_v0 = vec2Length(M2C_FIELD(var_s0, s16 *, 4) - temp_s4, M2C_FIELD(var_s0, s16 *, 6) - temp_s3);
         temp_a1 = M2C_FIELD(var_s0, s32 *, 0x10);
         if (temp_v0 == 0) {
             temp_v0 = 0x64;
