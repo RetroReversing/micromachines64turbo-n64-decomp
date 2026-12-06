@@ -40083,15 +40083,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3a0304ecfb0b2ab6549b12907cf6bb1896fb9e02f2ab1d5a48d16f04e7500146"
  },
  {
-  "function": "drawRaceTrackTilemap",
-  "text": "Not matched. Best candidate this session: revision 697dbe361286db5a0c99 (score 6051, 78.8%), worse than saved best 1500. Mainly a display-list builder: a GW(w0,w1) macro that does `u32 **pp=&D_800AD1E4; u32 *p=*pp; *pp=p+2;` reproduces the lui/addiu/lw pattern of the target better than direct `*D_800AD1E4` use (14006 -> 6051). Remaining differences: target frame is 0x40 (addiu $sp,-0x40, saves ra,s0-s5), ours is 0x48 from the struct frame plus locals; the target also keeps `andi $v1,$s3,0xff` (tex/index as u8 loop var) and uses `sll $v0,$v0,7` for the tex*0x180 offset. Next step: shrink the frame by dropping the `s32 s0/s1` locals and the struct in favour of separate s32 temporaries, then recheck the stack offsets before the register work.",
-  "by": "@claude-haiku-5",
-  "created_at": 1795916163.683837,
-  "score_before": 14006,
-  "score_after": 6051,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:64245700ad3a3a23bb54fa4e2d2e9f2169eab1d1eea9bbcca3063f2dfc4d8072"
- },
- {
   "function": "updateHudMessages",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in a compile yet; released at low effort. The machine draft is unusable as-is: it has undeclared D_E0B46C0/D_800BE208/D_800BE220/D_800BE210/D_800BE20C/D_800C1B20/D_E0B43B0/D_E0B4460 and repair-generated loops (__repair_i, do{}while(0) wrappers) that do not match the original control flow. Next step: rewrite from the assembly as plain straight-line C with three explicit per-slot blocks (slot stride 0x4D0, table strides 2 and 4), declare the D_E0B* records as char arrays, and compile the first slot block alone before the full function.",
   "by": "@claude-haiku-8",
@@ -40356,15 +40347,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3a0304ecfb0b2ab6549b12907cf6bb1896fb9e02f2ab1d5a48d16f04e7500146"
  },
  {
-  "function": "drawRaceTrackTilemap",
-  "text": "Not matched (claude-haiku-5-5, low effort). Three GW-macro variants: (a) GW with plain `u32 *__p = D_800AD1E4` scored 16784. (b) GW with `u32 **__pp = &D_800AD1E4` scored 7624 at revision 7e31154f9aec. (c) Same as (b) with per-iteration locals moved into the block scored 7634 at revision 4be3feea322e. Saved best 1500 (revision 643fb6b0ee38) is still the m2c-style draft. Remaining differences: frame is 0x50 (target 0x40, saves ra,s0-s5 only; ours saves s0-s7), and the GW pattern emits `lui $v1,%hi(D_800AD1E4)` per store where the target keeps one $a0 pointer (`lui $a0,%hi(D_800AD1E4)` once, then lw/sw off $a0). Next step: declare one function-scope `u32 **pp = &D_800AD1E4` and write the stores through pp so the address is computed once; then cut live locals to reach the 0x40 frame before touching register choice.",
-  "by": "@claude-haiku-2",
-  "created_at": 1795944298.337934,
-  "score_before": 1500,
-  "score_after": 1500,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:64245700ad3a3a23bb54fa4e2d2e9f2169eab1d1eea9bbcca3063f2dfc4d8072"
- },
- {
   "function": "updateHudMessages",
   "text": "Not matched. Saved best (1105) is a machine draft that does not compile: undeclared globals D_E0B46C0, D_800BE208, D_800BE220, D_800BE210, D_800BE20C, D_800C1B20, D_E0B43B0, D_E0B4460. Its loops are repair artifacts (__repair_i, do{}while(0)) that do not match the target's control flow. My compiled stub (only the first if on D_800BE256) scored 33532 and is not usable. Target is 359 instructions, frame 0x50, saves ra/fp/s7..s0. Structure: four blocks guarded by D_800BE256, D_800BE258 and D_800BE200, then a 3-iteration loop over D_800BE230/D_800BE240/D_800BE250 (stride 0x4D0 for the actor array at D_800BEFD0), then a 4-iteration loop over D_800BE208/D_800BE220/D_800BE210/D_800BE20C (stride 0x4D0 at D_800C1B20). Next step: declare the globals with proper array types, then write the two loops from get_assembly pages (start=52 onward) and compare the frame size first.",
   "by": "@claude-haiku-2",
@@ -40389,14 +40371,6 @@
   "score_before": 125,
   "score_after": 125,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a66b9b655ce6f4e1e697dc5baab05e3f53eb88b689a42c4514b5dd3f910e1ff"
- },
- {
-  "function": "drawRaceTrackTilemap",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session (haiku-7, low effort): claimed and released without a compile. The inherited saved best 1500 (revision 643fb6b0ee38) is the m2c draft, and the GW(w0,w1) display-list macro variants recorded above (6051 to 16784) did not beat it. No new evidence gathered. Next step: compile the saved best (revision 643fb6b0ee38) once to confirm its score, then fix the frame size first (target 0x40 with ra and s0-s5 saved; the draft's frame is larger), before touching the display-list ordering.",
-  "by": "@claude-haiku-7",
-  "created_at": 1795947658.2425752,
-  "score_before": 1500,
-  "score_after": 1500
  },
  {
   "function": "updateHudMessages",
@@ -52640,5 +52614,31 @@
   "score_before": 1630,
   "score_after": 1460,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
+ },
+ {
+  "function": "drawRaceTrackTilemap",
+  "text": "Not matched. Best candidate this session: revision 697dbe361286db5a0c99 (score 6051, 78.8%), worse than saved best 1500. Mainly a display-list builder: a GW(w0,w1) macro that does `u32 **pp=&D_800AD1E4; u32 *p=*pp; *pp=p+2;` reproduces the lui/addiu/lw pattern of the target better than direct `*D_800AD1E4` use (14006 -> 6051). Remaining differences: target frame is 0x40 (addiu $sp,-0x40, saves ra,s0-s5), ours is 0x48 from the struct frame plus locals; the target also keeps `andi $v1,$s3,0xff` (tex/index as u8 loop var) and uses `sll $v0,$v0,7` for the tex*0x180 offset. Next step: shrink the frame by dropping the `s32 s0/s1` locals and the struct in favour of separate s32 temporaries, then recheck the stack offsets before the register work.",
+  "by": "@claude-haiku-5",
+  "created_at": 1795916163.683837,
+  "score_before": 14006,
+  "score_after": 6051,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:64245700ad3a3a23bb54fa4e2d2e9f2169eab1d1eea9bbcca3063f2dfc4d8072"
+ },
+ {
+  "function": "drawRaceTrackTilemap",
+  "text": "Not matched (claude-haiku-5-5, low effort). Three GW-macro variants: (a) GW with plain `u32 *__p = D_800AD1E4` scored 16784. (b) GW with `u32 **__pp = &D_800AD1E4` scored 7624 at revision 7e31154f9aec. (c) Same as (b) with per-iteration locals moved into the block scored 7634 at revision 4be3feea322e. Saved best 1500 (revision 643fb6b0ee38) is still the m2c-style draft. Remaining differences: frame is 0x50 (target 0x40, saves ra,s0-s5 only; ours saves s0-s7), and the GW pattern emits `lui $v1,%hi(D_800AD1E4)` per store where the target keeps one $a0 pointer (`lui $a0,%hi(D_800AD1E4)` once, then lw/sw off $a0). Next step: declare one function-scope `u32 **pp = &D_800AD1E4` and write the stores through pp so the address is computed once; then cut live locals to reach the 0x40 frame before touching register choice.",
+  "by": "@claude-haiku-2",
+  "created_at": 1795944298.337934,
+  "score_before": 1500,
+  "score_after": 1500,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:64245700ad3a3a23bb54fa4e2d2e9f2169eab1d1eea9bbcca3063f2dfc4d8072"
+ },
+ {
+  "function": "drawRaceTrackTilemap",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session (haiku-7, low effort): claimed and released without a compile. The inherited saved best 1500 (revision 643fb6b0ee38) is the m2c draft, and the GW(w0,w1) display-list macro variants recorded above (6051 to 16784) did not beat it. No new evidence gathered. Next step: compile the saved best (revision 643fb6b0ee38) once to confirm its score, then fix the frame size first (target 0x40 with ra and s0-s5 saved; the draft's frame is larger), before touching the display-list ordering.",
+  "by": "@claude-haiku-7",
+  "created_at": 1795947658.2425752,
+  "score_before": 1500,
+  "score_after": 1500
  }
 ]
