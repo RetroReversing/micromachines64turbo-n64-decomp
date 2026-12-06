@@ -12,7 +12,7 @@ extern u8 D_800275A0[];
     if (rl_ < m) { rl_ += (d); ql_--; if (rl_ >= (d)) { if (rl_ < m) { ql_--; rl_ += (d); } } } \
     (q) = (qh_ << 16) | ql_; (r) = rl_ - m; \
 } while (0)
-u64 func_800753E0(u64 n, u64 d, u32 *rp) {
+u64 unsignedDivMod64(u64 n, u64 d, u32 *rp) {
     union { u64 ll; struct { u32 high, low; } s; } nu, du;
     u32 n1, n0, d1, d0;
     u32 q1, q0, r1, r0;

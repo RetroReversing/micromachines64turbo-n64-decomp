@@ -8549,7 +8549,7 @@
   "score_after": 460
  },
  {
-  "function": "func_800753E0",
+  "function": "unsignedDivMod64",
   "text": "Not matched. Target is a 64-bit unsigned divide/shift helper (1596 bytes, 399 insns): normalises divisor via D_800275A0 leading-zero table (lbu at %lo), uses divu with a 16-bit-digit correction loop (two-step quotient digits, mflo/mfhi), and a dmult-style MULTU_HI tail; writes 64-bit result to arg4 when non-NULL (sw at offsets 0 and 4). The saved m2c draft (score 15263) has the right overall shape but is far from exact. A quick stub rewrite scored 39765 (only 2 insns), so it was discarded; saved best 15263 remains. Next step: rewrite the arg2==0 path first (u32 divide by arg3 with the same two-digit correction) and match it alone, then the arg2!=0 path; declare D_800275A0 as u8[] and replace MULTU_HI with ((u64)a*b)>>32.",
   "by": "claude-haiku-1",
   "created_at": 1795916555.9232361,
@@ -19853,7 +19853,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
-  "function": "func_800753E0",
+  "function": "unsignedDivMod64",
   "text": "Not matched. Saved best (rev 3d6554c11f68f971ba22, historical 15263) is the best candidate; it does not compile because D_800275A0 is undeclared in the project header (the extern in the candidate text is not seen by the compile). The stub I compiled (39765) was discarded.\nTarget: 399-insn 64-bit unsigned divide helper (leading-zero table normalise, 16-bit-digit divu correction loop, MULTU_HI tail, 64-bit result to arg4 when non-NULL).\nNext step: edit_context to declare D_800275A0 as a u8 table, recompile the saved draft to get a real score, then fix the frame (target `addiu $sp,-8`, draft has none) and the arg2==0 / arg2!=0 control-flow split before touching temporaries.",
   "by": "claude-haiku-4",
   "created_at": 1795945912.5363882,
@@ -21703,7 +21703,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:99a508a025723a3782bad61f954719a83184eb981bb259a02b3344505c994279"
  },
  {
-  "function": "func_800753E0",
+  "function": "unsignedDivMod64",
   "text": "Not matched. Recompiled saved candidate (rev e8d602bb2a9ee33ac6b5): score 14395, 368 vs 399 insns. The candidate compiles now that D_800275A0 is declared `extern u8 D_800275A0[];`. Main structural gaps: target has `addiu $sp,-8` (frame of 8 bytes, no calls) and loads the 5th arg from 0x18($sp); candidate has no frame. Target also has many `move $t1,$a3` and `addiu $a2,$a2,-1` (x10) that the candidate lacks, so the divide-correction loop is shaped differently. Ruled out: changing only the MULTU_HI form (no effect).\nNext step: find what needs the 8-byte frame (likely a u64 local or an address-taken s32 for the quotient, spilled by -O1) and restructure the normalise/shift block to match before touching temporaries.",
   "by": "claude-haiku-8",
   "created_at": 1795949334.138697,
@@ -22161,7 +22161,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:38ebda5503a1a88f7c893df1617dcf7de6f538bf0cc58284fabfbe7d58b96a60"
  },
  {
-  "function": "func_800753E0",
+  "function": "unsignedDivMod64",
   "text": "Best now 13975 (rev d0a1b15496b2b43e65f7): adds `volatile u64 frame_tmp = 0;` at the top, which gives the target's `addiu $sp,-8` and the `sw $s1,4($sp)` spill. Still 326 differing rows: the target's first instruction is `move $t1,$a3` and the arg0..arg3 copy order and the arg2==0 / arg2!=0 structure differ, and the target has about 24 more instructions. Next step: restructure so the first 12 target instructions (arg copies and the first sltu/ori/bnez) come out in the same order, then fix the normalise/shift block. Don't touch temporaries until the control-flow split matches.",
   "by": "claude-haiku-7",
   "created_at": 1795951844.3215559,
@@ -23168,7 +23168,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b50596668871b5b341d2a966f880a672f5bbc2241e3bb38ecf150eeb2511a8b"
  },
  {
-  "function": "func_800753E0",
+  "function": "unsignedDivMod64",
   "text": "Releasing now: can't get closer without a fresh draft. Rev d0a1b15496b2b43e65f7 = 13975 (64.9%), the saved best. The remaining diff is a restructured 64-bit normalize/divide sequence (target 399 insns, ours 375; 205 register rows, 12 branch targets), not a local repair. Next step: write a new draft from the assembly of the arg2 != 0 branch first (it has the `sltu $v0,$a1,$t1` compare on arg0 vs arg3 and the `move $t1,$a3` entry copy), then compile it as a whole rather than patching this one.",
   "by": "claude-haiku-5",
   "created_at": 1795960783.0129678,
@@ -30214,7 +30214,7 @@
   "score_after": 5215
  },
  {
-  "function": "func_800753E0",
+  "function": "unsignedDivMod64",
   "text": "[Released without compiling it once; notes not checked by a compile.] 399-insn inline 64/64 divide; D_800275A0 now declared as u8[] in header v310. Best 13975; compiler trials: current/as0004 13975, KMC -O1 -g 18725. Residual 426 diff rows are register allocation: target saves $s0/$s1, uses $t1/$t5; candidate uses $t8/$t9. Algorithm structure matches. Next step: re-draft the arg2!=0 block to steer GCC's allocator.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1796006984.7495492,
@@ -31896,7 +31896,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
  },
  {
-  "function": "func_800753E0",
+  "function": "unsignedDivMod64",
   "text": "[Released without compiling it once; notes not checked by a compile.] Long-stalled 399-insn inline 64/64 divide (best 13975, ~65%). Two prior agents exhausted ~30 attempts. Compiler map says this range looks like gcc-2.7.2-kmc -O1 -g, but a prior KMC -g trial scored 18725 vs 13975 for the current SN64 profile, so that lead is already tested and worse. The machine draft's undeclared-D_800275A0 error is stale: context.h v310 already has `extern u8 D_800275A0[];`. Residual diff is a fully restructured normalize/divide sequence (375 vs 399 insns, ~205 register rows, 12 branch targets), not a local repair. No compile this lease; context budget better spent on a fresh function.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1796015366.9676979,
@@ -32703,7 +32703,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:522c904fa1c83a4e8ed11061552c4476f3088b80439d47662ab1c8a81633578d"
  },
  {
-  "function": "func_800753E0",
+  "function": "unsignedDivMod64",
   "text": "399-insn unsigned 64/64 divide helper; saved best rev d0a1b15496b2b43e65f7 = 13975 (~65%). Target prologue: addiu sp,-8; move t1,a3; lw t9,0x18(sp) (5th arg); move t3,a1; move a1,a0; sw s1,4(sp); sw s0,0(sp). Target has 24 more insns than best (399 vs 375), including repeated move t1,a3 (~14x) and addiu a2,a2,-1 (~10x) in the divide-correction loop. Tried this session: hoisting arg4 to a local (14170), deleting volatile u64 frame_tmp (14395); both worse. The volatile local gives the saved best its frame and s1 spill. Prior KMC -O1 -g trial 18725 (worse). Residual is structural, not local repair.\nhoist arg4 to local; remove volatile frame local\n14170 and 14395, both worse than 13975",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1796019467.369334,
@@ -33319,7 +33319,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:2ae46f9424a698f420af60351da4e4bde71490b375cab5120ff691999231f357"
  },
  {
-  "function": "func_800753E0",
+  "function": "unsignedDivMod64",
   "text": "[Released without compiling it once; notes not checked by a compile.] 399-insn inline unsigned 64/64 divide helper. Best rev d0a1b15496b2b43e65f7 = 13975 (~65%); 41 attempts/7+ agents. Target 399 insns vs candidate 375: target repeats `move $t1,$a3` ~14x and `addiu $a2,$a2,-1` ~10x in the divide-correction loop; candidate uses a single var_t1 copy and lacks those. Tried and worse: hoist arg4 to local (14170), remove volatile u64 frame_tmp (14395), KMC -O1 -g (18725), changing MULTU_HI form (no effect). D_800275A0 is u8[] in header v310; no compile error now. Residual is structural, not register-only.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1796022429.780062,
@@ -34816,7 +34816,7 @@
   "score_after": 27067
  },
  {
-  "function": "func_800753E0",
+  "function": "unsignedDivMod64",
   "text": "399-insn inline unsigned 64/64 divide (clz table D_800275A0, 16-bit-digit divu correction). Saved best d0a1b15496b2b43e65f7 = 13975 (375 vs 399 insns); restored as current before release. This session: search_flags on SN64 showed all 12 flag variants score 13975; compiler_experiments on other compilers were all worse (KMC -O1 -g 18725, KMC -O2 -g 19018, sn-n64-281 15227, 0004 15070, 0006 15207, gcc-2.8.1-pm -O2 -g 20647). New hypothesis tested and REJECTED: change return type s32 -> u64 with `return ((u64)(u32)var_t4 << 32) | var_t2;` and remove the volatile frame local (rev 0e53a2b3cb34b75c40d9, score 14435). The isolated patches scored 14075 (signature only), 17145 (pair return only), 14395 (drop volatile); none improved. Target's epilogue `addu s1,t2; addu s0,t4; move v0,s0; move v1,s1; lw s1,4(sp); lw s0,0(sp)` is a two-word staging to s0/s1, but a u64 return in this profile does NOT create the target's frame/arg4 offset: that candidate had no `addiu sp,-8` and loaded arg4 at 0x10(sp) instead of 0x18(sp). Only the volatile u64 hack produces the frame. Residual: target has 24 extra insns, chiefly ~10x `move t1,a3` and ~10x `addiu a2,a2,-1` in the four digit-correction blocks; candidate keeps divisor low in a3 and quotient digits in different regs. Remaining diff is structural/register allocation (205 register rows, 12 branch targets), not a local repair.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1796030610.473415,
@@ -36462,7 +36462,7 @@
   "score_after": 1880
  },
  {
-  "function": "func_800753E0",
+  "function": "unsignedDivMod64",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best 13975 (375 insns vs target 399) rev d0a1b15496b2b43e65f7; 41+ attempts by 7 agents. Compiler-map lead tested and ruled out with compiler_experiments on the saved best: gcc-2.7.2-kmc -O2 -fno-expensive-optimizations = 14637, same + -g = 19917, KMC -O1 = 14100, KMC -O1 -g = 18725 (known), SN64 -O2 = 32248; current SN64 -O1 13975 remains best. Target repeats `move $t1,$a3` ~14x and `addiu $a2,$a2,-1` ~10x in the divide-correction loop; candidate has one var_t1 copy. No look-alike exists.",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1796041812.096875,
@@ -40553,7 +40553,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:981ece5bf46009208808419e725779037fc1747982c223e1708235e63a0cb819"
  },
  {
-  "function": "func_800753E0",
+  "function": "unsignedDivMod64",
   "text": "ROM returns full u64 quotient (v0=t4, v1=t2); saved 13975 source wrongly returns only high word. Compact corrected QR rewrite f283635e02ed2d3d7107 reached 17275 with nested correction guards and union result; disabling thread-jumps/CSE-follow/expensive optimizations/scheduling did not change score. Still short 32 instructions, lacks two saved regs, and differs in correction branching and register allocation. Reviewed semantic issue filed.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796421259.570383,
@@ -41530,7 +41530,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
  },
  {
-  "function": "func_800753E0",
+  "function": "unsignedDivMod64",
   "text": "Library set-aside proposed: compiler-runtime divide with optional remainder (caller ABI plus bit-length table and halfword normalization/correction). Improved 8550\u21926410 by using nested correction tests with an early remainder-subtract edge in the first narrow and wide high-digit blocks. Direct u64 multiply with cast/union extraction scored worse; -mips2 and -mips1 with that change were also worse than their baseline.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796428819.23139,
@@ -42285,7 +42285,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:549bb2ea44e56f1e03c144ac6a30f3a45a113407685e1c4f86e50f871d7b3cd5"
  },
  {
-  "function": "func_800753E0",
+  "function": "unsignedDivMod64",
   "text": "6410\u21925490 by moving dl=d&0xffff after first division/remainder in QR and wide block, following ROM. Both QR correction edge changes together worsened to 7135; second-digit-only QR alternate 6300. Union product extraction worsened at 6410 root but locally improved. Target keeps d0 in t1 across branches, candidate reuses a3; target multiply wants one multu with paired mflo/mfhi. Await existing SDK review; no new proposal.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796433192.465111,
@@ -44138,7 +44138,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:5216683d6c8dec3a3ebb5b17d13a6aa16f6a8f22d190684f61b2d2b383439082"
  },
  {
-  "function": "func_800753E0",
+  "function": "unsignedDivMod64",
   "text": "Pending SDK/runtime review on this long divide helper. Baseline 5490 retained; combined product via cast 6225 and either-endian-order operand union trials 6290, with regional differences but worse overall. SN 0006, 970404 and KMC default diagnostic scores 9784/6464/6004. Target copies d0 into t1 and keeps rp in t9, and normalizing shift first stages n1<<shift before modifying d0. Next: try immutable ABI inputs copied to working locals, retaining existing equations.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796483164.229619,
@@ -44364,7 +44364,7 @@
   "score_after": 725
  },
  {
-  "function": "func_800753E0",
+  "function": "unsignedDivMod64",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 1; 263 differing rows (4 opcode, 212 register, 8 branch target, 1 operand, 28 reordered, 6 inserted, 4 deleted; advisory).\nTarget: move $t1, $a3\nCandidate: sw $s1, 4($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $sp, $sp, -8\no T: move $t1, $a3 | C: sw $s1, 4($sp)\no T:  | C: sw $s0, ($sp)\nr T: lw $t9, 0x18($sp) | C: lw $t8, 0x18($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nFinal independent variant improved 4675\u21924660 (e0f7e5f41043aa572655) by separating WIDTH and CLZ-result temporaries in the d1==0, n1>=d0 arm. Other variants in that batch were not judged. Next step: test the same distinct width temporary in the d1!=0, n1>=d1 arm.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796484410.864712,
@@ -44683,7 +44683,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:03ed18fd62be62571fcbfd466fc7c2a452f1c2aeb05ee280e27013eaf5446e89"
  },
  {
-  "function": "func_800753E0",
+  "function": "unsignedDivMod64",
   "text": "4660\u21924555 by splitting wide WIDTH and CLZ result, then 4465 by reordering ABI operand assignments. Paired product union 5970, u64 remainder store 5052, and reused back in narrow normalization 4495. Existing SDK review remains relevant.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796485991.249027,
@@ -45361,7 +45361,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  },
  {
-  "function": "func_800753E0",
+  "function": "unsignedDivMod64",
   "text": "Pending SDK review. Rechecked 4465; fixing the uninitialized divisor gives 4555, and unified product gives 5675. Saved candidate issue recorded; do not treat it as behaviorally equivalent.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796488549.9663339,
@@ -45572,7 +45572,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:3844eabd6141b6f084f43313548d976ce96fd93e08acfb1b99e565933c32c206"
  },
  {
-  "function": "func_800753E0",
+  "function": "unsignedDivMod64",
   "text": "Restored defined divisor initialization; verified 4555, vs invalid saved-best 4465. Most differences are register allocation, including incoming argument copies. Yielding this unrelated recovered claim to resume func_80048D94.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796489224.061171,
@@ -46529,7 +46529,7 @@
   "score_after": 10114
  },
  {
-  "function": "func_800753E0",
+  "function": "unsignedDivMod64",
   "text": "Pending SDK review (multiword unsigned division helper). Defined low-word-first union initialization gave 4575, worse than defined high-first 4555. Split word arguments scored 4885 diagnostic. Saved 4465 is invalid (reads divisor before initializing it).\nDefined divisor union initialization before extraction, including low-first, and diagnostic split-word arguments.\nLow-first 4575 and split args 4885; target incoming divisor-low goes to t1, unlike those candidates.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796493552.541235,
@@ -47218,7 +47218,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
  },
  {
-  "function": "func_800753E0",
+  "function": "unsignedDivMod64",
   "text": "Multiword unsigned quotient/remainder runtime helper, directly used by signedDiv64 and unsignedMod64; SDK/library review already pending. Defined extraction using u64 casts and right shift scored 4675 and inserted srl a3,a2,0 in the prologue. Saved 4465 reads uninitialized divisor and is not a valid reconstruction.\nExplicit low-word cast and high-word shift instead of reading the divisor union.\n4675; prologue gained shift and mismatched argument copies. Defined high-first union version remains closer at 4555.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796497578.620863,
@@ -48126,7 +48126,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8f2b77da000f20d8d02259b4a4bee72747c9f9b70e81caff25330d7984955b66"
  },
  {
-  "function": "func_800753E0",
+  "function": "unsignedDivMod64",
   "text": "Pending runtime-library review; callers and adjacent runtime entries reconfirmed. Current 4465 still reads uninitialized du. Tested valid initialized u64/u32[2] unions read in prologue target order (4580); direct address views into args (5775 diagnostic). Do not optimize the undefined saved source as if correct.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796506215.392024,
@@ -48268,7 +48268,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:04b4a96870fd55f8b6404154be03abc3e59b2125962f9de188c08bfba717abc9"
  },
  {
-  "function": "func_800753E0",
+  "function": "unsignedDivMod64",
   "text": "[Released without compiling it once; notes not checked by a compile.] Runtime helper review pending. Permuted initialized union, unified full-width product, and full-width normalized correction; 4555 initialization-only was the best valid tested variant, with other variants 5525\u20138240. Saved 4465 is undefined and should not be retained as a valid reconstruction.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796507221.3305879,
@@ -48940,7 +48940,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
  },
  {
-  "function": "func_800753E0",
+  "function": "unsignedDivMod64",
   "text": "Pending runtime-library review. Casting/shifting the two u64 arguments into words fixes the uninitialized divisor read but scores 5080, introducing zeroing and shifts by zero in the prologue. The initialized union at 4555 remains the better valid base; do not tune the 4465 undefined candidate.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796510741.0527308,
@@ -49864,7 +49864,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:04b4a96870fd55f8b6404154be03abc3e59b2125962f9de188c08bfba717abc9"
  },
  {
-  "function": "func_800753E0",
+  "function": "unsignedDivMod64",
   "text": "Runtime-library review pending. Reverified 4555 for a correctly initialized operand union; reordering extracts scored 4555 or 4580. The saved 4465 still reads an uninitialized union and is not a valid base.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796515864.773288,
@@ -49978,7 +49978,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  },
  {
-  "function": "func_800753E0",
+  "function": "unsignedDivMod64",
   "text": "Pending runtime-library review. Diagnostic by-value word pairs scored 5145; callers support the existing u64 interface with stack argument at +0x10. Initialized divisor union reverified at 4555 (8bfa7f1248432da61ecd); saved 4465 is invalid. Next step: from initialized source replace adjacent quotient/remainder computations with quotient and subtraction of quotient\u00d7divisor in only the first digit block, then check divu/mflo/mfhi scheduling.\nBy-value word pair diagnostic and restored original interface with initialized union\n5145 diagnostic; 4555 initialized vs invalid 4465 inherited",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796516581.168017,
@@ -52741,7 +52741,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
  },
  {
-  "function": "func_800753E0",
+  "function": "unsignedDivMod64",
   "text": "Runtime proposal substantiated with quotient and remainder wrappers. Saved 4465 uses uninitialized divisor words; initialized union scores 4555. Extracting divisor with shifts scored 4785; four word args scored 4885 and is diagnostic-only. Next step: begin from a defined initialized union and test a single 64-bit product split with a union, rather than recomputing its high and low expressions.\nDivisor shifts and four-word arguments.\n4785 and 4885 versus initialized union 4555; no valid improvement.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796529135.117625,
@@ -53582,7 +53582,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  },
  {
-  "function": "func_800753E0",
+  "function": "unsignedDivMod64",
   "text": "Pending runtime helper review. Reverified initialized divisor variant at 4555; original saved 4465 is undefined. Reordering extraction or direct union arguments score 4580; union product scores 5970 at both mips2 and mips3. Default profiles of 0004/KMC worsen.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796531378.690264,
@@ -53760,7 +53760,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:a6b5b7769faa0694cda50966121e6cb6a1c830cd883f9e032c174c007bb1d5ed"
  },
  {
-  "function": "func_800753E0",
+  "function": "unsignedDivMod64",
   "text": "Existing runtime-library review remains appropriate: direct callers unsignedMod64 and signedDiv64 plus quotient-only wrapper at 800753C0; verified complete extent through jr/nop at 80075A14/18. Reverified defined divisor initialization at 4555 vs invalid inherited 4465. Do not tune using uninitialized divisor words.\nMoved du.ll assignment above divisor extraction.\nDefined divisor initialization reverified 4555, 90 above invalid saved best; entry still saves registers too early and allocates remainder pointer to t8 instead of t9.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796532467.8873138,
@@ -54399,7 +54399,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:46e68f6757c18eb97cbe35492b442759e30b551522bf5c0a3f97d3d520f69919"
  },
  {
-  "function": "func_800753E0",
+  "function": "unsignedDivMod64",
   "text": "Inherited 4465 is explicitly quality-flagged for uninitialized divisor. Valid 4555 confirmed again (8bfa7f1248432da61ecd). Explicit shift/casts 4675, initialized union low-before-high 4575, ABI-equivalent word parameter trial 4885. Width if/else and hoisted normalization numerator shift were identical; copied width lookup 4980. Runtime helper review already pending. Next step: on the valid base inspect the allocator around incoming divisor $a2 and split union lifetimes around the zero-divisor branch, without changing the public ABI.\nInitialized divisor union, extraction order, shift casts and word-parameter diagnostics\nValid baseline 4555; inherited flagged 4465 still saved.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796535140.68489,
@@ -55375,7 +55375,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:b74c89cad64de9fbf4700e09b805d166dbc8a095f9a74160d6f957b92474af16"
  },
  {
-  "function": "func_800753E0",
+  "function": "unsignedDivMod64",
   "text": "Runtime-helper review is already pending. Restored valid score-4555 source; historical 4465 uses an uninitialized divisor. The terminal multiply union shrank the frame from 8 to 0 and scored 5970; explicit shared correction label scored 4715. Target still uses t9 for the remainder pointer and differs in div-digit block scheduling.\nCombined terminal 32x32 product through a union; also tried an explicit shared correction label with separate product expressions.\n5970 and 4715 respectively versus valid 4555; restored 4555 continuation.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796538584.7662568,
@@ -56133,7 +56133,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:fad7f2488c16a744e4692cc01712d18533ba901104af462b19e85afd392b98a4"
  },
  {
-  "function": "func_800753E0",
+  "function": "unsignedDivMod64",
   "text": "Restored initialized 4555 continuation; quality warning on historical 4465 remains valid. Reordering initial union unpack scored 4580 (regional improvement); branching on du.s.high directly 4920; splitting normalization shift/low temp 4580. SDK/runtime-helper review already pending.\nReordered union unpack; branched on the union member; separated the first normalization right shift into a temp.\nNo overall improvement; reordered unpack improved some region and is available as a regional alternative.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796542159.814388,

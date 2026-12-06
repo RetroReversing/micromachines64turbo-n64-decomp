@@ -17,10 +17,10 @@ M2C_UNK addFormattedTextEntry(M2C_UNK *, s16, s16, M2C_UNK, s32, s32, s32, s32, 
 s16 getCenteredTextX();                                /* extern */
 extern M2C_UNK fmtPercentS;
 
-/* Draws str horizontally centered at row y using the default text params (font 2, scale 1). */ void drawCenteredText(s32 str, s16 y) {
-    s16 centerX;
+void drawCenteredText(s32 arg0, s16 arg1) {
+    s16 temp_s0;
 
-    centerX = getCenteredTextX();
+    temp_s0 = getCenteredTextX();
     setTextDrawParams(2, 1, 0, 0, 0, 0, 0);
-    addFormattedTextEntry(&fmtPercentS, centerX, y, 0, 0, 0, 0, 0, 0, str);
+    addFormattedTextEntry(&fmtPercentS, temp_s0, arg1, 0, 0, 0, 0, 0, 0, arg0);
 }
