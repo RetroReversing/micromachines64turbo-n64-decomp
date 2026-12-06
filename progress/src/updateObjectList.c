@@ -21,7 +21,7 @@ M2C_UNK updateParticle(void *);                      /* extern */
 M2C_UNK updateMissile(void *);                      /* extern */
 M2C_UNK updateBlastObject(void *);                      /* extern */
 M2C_UNK updateObjectMotion(void *);                      /* extern */
-M2C_UNK func_800D733C(void *);                      /* extern */
+M2C_UNK tickFadeOutObject(void *);                      /* extern */
 M2C_UNK updateExpiringObject(void *);                      /* extern */
 M2C_UNK updateObjectPhysics(void *);                      /* extern */
 M2C_UNK updateTrackMarkerPath(void *);                      /* extern */
@@ -134,7 +134,7 @@ void updateObjectList(void) {
                 obj = nextObj;
                 break;
             case 28:
-                func_800D733C(obj);
+                tickFadeOutObject(obj);
                 /* fallthrough */
             default:
                 obj = nextObj;
