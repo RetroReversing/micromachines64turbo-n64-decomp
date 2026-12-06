@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK loadSampleBankById(s32);                         /* extern */
-extern s32 D_800CCF60;
+extern s32 gEventState;
 
 u8 *func_80086B00(s32 arg0, u8 *arg1) {
     s32 sp10;
 
     sp10 = (s32) *arg1++;
-    if (D_800CCF60 == 1) {
+    if (gEventState == 1) {
         loadSampleBankById(sp10);
     }
     return arg1;

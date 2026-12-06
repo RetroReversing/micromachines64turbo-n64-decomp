@@ -11,8 +11,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 s32 enqueueEventRecord();
-extern s32 D_800CCF64;
-s32 func_80088430(volatile unsigned long arg0)
+extern s32 gLastEventValue;
+s32 queueEventValue(volatile unsigned long arg0)
 {
   struct 
   {
@@ -21,7 +21,7 @@ s32 func_80088430(volatile unsigned long arg0)
   } __repair_frame;
   __repair_frame.f10 = 2;
   __repair_frame.f14 = arg0;
-  D_800CCF64 = arg0;
+  gLastEventValue = arg0;
   return enqueueEventRecord(&__repair_frame);
 }
 

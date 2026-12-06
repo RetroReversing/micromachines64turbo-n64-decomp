@@ -64877,6 +64877,78 @@
    "unit": "room_verified_1236950582431",
    "mode": "rom"
   },
+  "setEventState": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "9672fa010a06adf01074c9720ee46031f5d9e101"
+   },
+   "symbols_sha256": "041e6912f7bbaadc94723725725f0fe0787f9874b3a6ff96753ae4e9f4c473a1",
+   "recorded_at": 1796546241.571906,
+   "attempt_id": 1236950657180,
+   "source_sha256": "4dc54cd752f418da54a209f8126618159622e03481abde67b7ddb49979f9eb71",
+   "header_sha256": "423031d3de04171fcf7dc92bb0de245a53ea6323a629f1bea79c29591fc8530d",
+   "context_version": 1190,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O0",
+     "-g"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "5ef31522f566e75a574671e7fb34b3a19469a57d7db88f64cee3d41e5a942b25",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O0",
+      "-g"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "9672fa010a06adf01074c9720ee46031f5d9e101",
+     "game_code": "NV3E",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "fa40ffae2e724e6ce8d22706624dee1f28e99880f0398aedf57b50ebe1d4711f",
+    "context_sha256": "423031d3de04171fcf7dc92bb0de245a53ea6323a629f1bea79c29591fc8530d"
+   },
+   "target_sha256": "28a38a89b211c7bf304d5a9ac3339d72448fe75a16bca369f111b301e34b2776",
+   "relocations_sha256": "ebc0764d95648903192f92abb77e3242b219d9134f170e957098d132cfe15ce5",
+   "vram": 2148041876,
+   "unit": "code_80062B8C_text_4E2B0_06362C",
+   "mode": "rom"
+  },
   "relocateVoiceRecord": {
    "format": 1,
    "verdict": "exact",
@@ -107277,6 +107349,7 @@
   "08035a586ab3f02b98ae8e31d391a898d10c5d2664eec7ac77d32e121a58a3da": "extern s32 objectSlotCount;\nextern void *fixedSlotPool;\ntypedef struct {\n    char pad_0[0x44]; s32 field_44; char pad_48[0x50];\n    u16 field_98; char pad_9A[2]; s16 field_9C; char pad_9E[0xA];\n    u16 field_A8; char pad_AA[0x86];\n} Rec;\n/* Sets the scale of every pool slot owned by owner (clamped to 1..256) and returns how many slots were updated. */ s32 setPoolSlotsScaleByOwner(s32 owner, s32 scale) {\n    Rec *slot; s32 index; s32 matchCount;\n    if (owner == 0) return 0;\n    if (scale <= 0) scale = 1;\n    else if (scale >= 0x101) scale = 0x100;\nstart: ;\n    index = 0; slot = (Rec *)fixedSlotPool; matchCount = 0;\n    while (index < objectSlotCount) {\n        if (slot->field_44 == owner) {\n            slot->field_98 = (u16)scale;\n            slot->field_9C = (slot->field_A8 * scale) >> 7;\n            matchCount++;\n        }\n        index++; slot++;\n    }\n    return matchCount;\n}",
   "245889a88cb771c323b081bca89247f82ea3857d6d1904d8e44dbd117a41b6eb": "extern s32 objectSlotCount;\nextern void *fixedSlotPool;\n\ntypedef struct {\n    char pad_0[0x44];\n    s32 field_44;\n    char pad_48[0x83];\n    u8 field_CB;\n    u8 field_CC;\n    char pad_CD[0x63];\n} Rec;\n\n/* Sets the level byte on every object slot that belongs to objectId, clamping level to 0..127, marks those slots, and returns how many matched. */ s32 setObjectSlotLevel(s32 objectId, s32 level)\n{\n    Rec *slot;\n    s32 index;\n    s32 matchCount;\n\n    if (objectId == 0) return 0;\n    if (level < 0) {\n        level = 0;\n    } else if (level >= 0x80) {\n        level = 0x7F;\n    }\nstart:\n    index = 0;\n    slot = (Rec *)fixedSlotPool;\n    matchCount = 0;\n    while (index < objectSlotCount) {\n        if (slot->field_44 == objectId) {\n            slot->field_CB = (u8)level;\n            slot->field_CC = 0xFF;\n            matchCount++;\n        }\n        index++;\n        slot++;\n    }\n    return matchCount;\n}\n",
   "fef1362e1e7f27704af0b419f722f9d61f60131cfaeaec7f06e738e0873d3d85": "extern s32 gObjectSlotCount;\nextern void *gObjectSlotPool;\n\ntypedef struct {\n    s32 m0;\n    u8 pad0[0x40];\n    s32 groupId;\n    u8 pad1[0x34];\n    s32 payload;\n    u8 pad2[0xB0];\n} Rec;\n\n// Returns the payload of the first object slot in the given group, or 0 when group 0 or no slot matches.\ns32 findObjectSlotPayload(s32 groupId) {\n    Rec *slot;\n    s32 index;\n    s32 unused;\n\n    if (groupId == 0) {\n        return 0;\n    }\nstart: ;\n    index = 0;\n    slot = gObjectSlotPool;\n    unused = 0;\n    while (index < gObjectSlotCount) {\n        if (slot->groupId == groupId) {\n            return slot->payload;\n        }\n        index++;\n        slot++;\n    }\n    return 0;\n}",
+  "4dc54cd752f418da54a209f8126618159622e03481abde67b7ddb49979f9eb71": "s32 queueEventValue(s32);\nextern s32 gEventState;\nextern s32 gLastEventValue;\n/* Stores newState as the event state; when newState is 0, first queues the last event value, and keeps the state only if queuing succeeded. Returns nonzero on success. */ s32 setEventState(volatile unsigned int newState)\n{\n  volatile unsigned int queued;\n  queued = 1;\n  if (newState == 0)\n  {\n    queued = queueEventValue(gLastEventValue);\n  }\n  if (queued != 0)\n  {\n    gEventState = newState;\n  }\n  return queued;\n}\n\n",
   "71595e462f5b74d583f344a059af0599c99dbeeb652e7be67506e253695e55f4": "typedef struct {\n    s32 count;\n    s32 field4;\n    s32 field8;\n    s32 flags;\n    s32 field10;\n    s32 *offset14;\n    struct Entry {\n        s32 offset;\n        s32 pad;\n    } offsets[1];\n} Rec;\n\nextern Rec *gVoiceRecQueue;\n\n/* Marks a voice record as loaded, makes it the queue head if none is set, and turns its offsets into absolute pointers. */ void relocateVoiceRecord(Rec *recBase)\n{\n    s32 i;\n    Rec *rec;\n\n    rec = recBase;\n    if (rec->flags & 1) {\n        return;\n    }\n    if (gVoiceRecQueue == NULL) {\n        gVoiceRecQueue = rec;\n    }\n    rec->flags = 1;\n    rec->field10 = 0;\n    rec->offset14 = (s32 *)((s32)recBase + (s32)rec->offset14);\n    i = 0;\n    while (i < rec->count) {\n        rec->offsets[i].offset =\n            (s32)((s32)recBase + rec->offsets[i].offset);\n        i++;\n    }\n}\n",
   "c462450c787158482243de7870bf377933391267dbc66d4fe248fe630c176af8": "extern s32 gObjectSlotCount;\nextern void *gObjectSlotPool;\n\ntypedef struct {\n    char pad_0[8];\n    s32 field_8;\n} Thing;\n\ntypedef struct {\n    char pad_0[0x44];\n    s32 field_44;\n    char pad_48[0x2C];\n    Thing *field_74;\n    Thing *field_78;\n    char pad_7C[0xB4];\n} Rec;\n\n/* Returns the value of the first object slot whose id matches objectId, taken from its first non-null sub-record; returns 0 if no slot matches. */ s32 getObjectSlotValue(s32 objectId)\n{\n    Rec *slot;\n    s32 index;\n    if (objectId == 0) return 0;\nstart:\n    index = 0;\n    slot = (Rec *)gObjectSlotPool;\n    while (index < gObjectSlotCount) {\n        if (slot->field_44 == objectId) {\n            if (slot->field_74 != NULL) {\n                return slot->field_74->field_8;\n            } else {\n                return slot->field_78->field_8;\n            }\n        }\n        index++;\n        slot++;\n    }\n    return 0;\n}\n",
   "8bb128fb8a170706079c3cc83f743b8dd7d6f1c8345bcdb3acd1fea591b97a82": "extern s32 gObjectSlotCount;\nextern void *gObjectSlotPool;\n\ntypedef struct {\n    char pad_0[0x44];\n    s32 field_44;\n    char pad_48[0x2C];\n    s32 *field_74;\n    s32 *field_78;\n    char pad_7C[0xB4];\n} Rec;\n\ntypedef struct {\n    char pad_0[0x14];\n    s32 field_14;\n    char pad_18[8];\n    s32 field_20;\n} Thing;\n\n/* Returns a value from the first object slot whose id matches objectId: field 0x20 of its first sub-record, or field 0x14 of the second; returns 0 if no slot matches. */ s32 getObjectSlotAltValue(s32 objectId)\n{\n    Rec *slot;\n    s32 index;\n    if (objectId == 0) return 0;\nstart:\n    index = 0;\n    slot = (Rec *)gObjectSlotPool;\n    while (index < gObjectSlotCount) {\n        if (slot->field_44 == objectId) {\n            if (slot->field_74 != NULL) {\n                return ((Thing *)slot->field_74)->field_20;\n            } else {\n                return ((Thing *)slot->field_78)->field_14;\n            }\n        }\n        index++;\n        slot++;\n    }\n    return 0;\n}\n",
