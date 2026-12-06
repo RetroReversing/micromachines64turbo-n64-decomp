@@ -20,7 +20,7 @@ s32 queueSfxSlot();
 s32 func_8003B0B0();
 s32 func_8003B9DC();
 s32 updateRaceObjectMotion();
-s32 func_8003BFA0();
+s32 updateRaceObjectMarker();
 s32 func_8003C9B4();
 s32 func_8003C9E8();
 s32 findNearestObjectHit();
@@ -85,7 +85,7 @@ extern u32 D_801E5280[][8];
                 func_8003B0B0(raceObject);
                 func_8003B9DC(raceObject);
                 updateRaceObjectMotion(raceObject);
-                func_8003BFA0(raceObject, raceObject + 0xF4);
+                updateRaceObjectMarker(raceObject, raceObject + 0xF4);
                 updateRacerProgress(raceObject);
                 func_8006EB18(raceObject);
             }
@@ -101,7 +101,7 @@ extern u32 D_801E5280[][8];
                     updateBobbingAnimation(raceObject);
                     objectTail = raceObject + 0xF4;
                     findNearestObjectHit(raceObject + 0xD4, objectTail);
-                    func_8003BFA0(raceObject, objectTail);
+                    updateRaceObjectMarker(raceObject, objectTail);
                     func_8006EB18(raceObject);
                     break;
                 case 5:

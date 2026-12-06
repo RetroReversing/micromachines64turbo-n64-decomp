@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK playSfxAtPosition(M2C_UNK, s16, M2C_UNK, void *); /* extern */
-M2C_UNK func_8003BFA0(void *, void *);              /* extern */
+M2C_UNK updateRaceObjectMarker(void *, void *);              /* extern */
 M2C_UNK func_8004817C(void *);                      /* extern */
 M2C_UNK func_80054190(void *);                      /* extern */
 M2C_UNK func_80060BE8(void *, M2C_UNK, M2C_UNK);    /* extern */
@@ -85,7 +85,7 @@ void func_80055E80(void *arg0) {
     temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0xEC);
     if (temp_v1 != NULL) {
         M2C_FIELD(temp_v1, u16 *, 0xC) = temp_v0_4;
-        func_8003BFA0(arg0, arg0 + 0xF4);
+        updateRaceObjectMarker(arg0, arg0 + 0xF4);
     }
     temp_v0_5 = M2C_FIELD(arg0, u16 *, 0x168) + 1;
     M2C_FIELD(arg0, u16 *, 0x168) = temp_v0_5;
