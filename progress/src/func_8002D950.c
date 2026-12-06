@@ -11,7 +11,7 @@ s32 updateRaceCountdownSfx();
 s32 updateHudMessages();
 s32 func_8006CA40();
 s32 func_800CEAB0();
-s32 func_800D4DD4();
+s32 updateObjectList();
 s32 func_800DC9C8();
 s32 updateCameraAngles();
 s32 func_800E3E90();
@@ -38,7 +38,7 @@ char __repair_stack_padding[8];
             func_8003CEE4();
             updateRaceSequence();
             func_800CEAB0();
-            func_800D4DD4();
+            updateObjectList();
             func_8005EA88();
             if (cameraAssistEnabled != 0) {
                 func_80047418();

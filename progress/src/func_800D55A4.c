@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern void *D_80117420;
-extern void *D_80117424;
+extern void *gObjectListHead;
 
 void *func_800D55A4(void) {
     void *var_v1;
@@ -27,8 +27,8 @@ void *func_800D55A4(void) {
     var_v1 = D_80117420;
     if (var_v1 != NULL) {
         D_80117420 = M2C_FIELD(var_v1, M2C_UNK **, 0x48);
-        M2C_FIELD(var_v1, M2C_UNK **, 0x48) = (void *) D_80117424;
-        D_80117424 = var_v1;
+        M2C_FIELD(var_v1, M2C_UNK **, 0x48) = (void *) gObjectListHead;
+        gObjectListHead = var_v1;
         M2C_FIELD(var_v1, s16 *, 0x46) = 0;
         M2C_FIELD(var_v1, s8 *, 0x45) = 0;
     }

@@ -31,114 +31,115 @@ M2C_UNK func_800D89B8(void *);                      /* extern */
 M2C_UNK func_800D8CB0(void *);                      /* extern */
 M2C_UNK func_800D960C(void *);                      /* extern */
 M2C_UNK updateRotatingMarker(void *);                      /* extern */
-extern u8 D_8010FB68;
-extern u8 D_8010FB69;
-extern void *D_80117424;
+extern u8 gBlinkPhase;
+extern u8 gBlinkCounter;
+extern void *gObjectListHead;
 
-void func_800D4DD4(void) {
-    u16 temp_v0;
+/* Runs one frame of the object list: advances the blink phase every few frames, then calls each object's type-specific update, following each object's next pointer. */
+void updateObjectList(void) {
+    u16 objType;
     u8 var_v0;
-    void *temp_s0;
-    void *var_a0;
-    int temp;
+    void *nextObj;
+    void *obj;
+    int phaseToggle;
 
-    if (D_8010FB69 == 0) {
-      u8 var_v0_1;
-        temp = 1 - D_8010FB68;
-        D_8010FB68 = temp;
-        var_v0_1 = 3;
-      D_8010FB69 = var_v0_1;
+    if (gBlinkCounter == 0) {
+      u8 newCounter;
+        phaseToggle = 1 - gBlinkPhase;
+        gBlinkPhase = phaseToggle;
+        newCounter = 3;
+      gBlinkCounter = newCounter;
     } else {
-      u8 var_v0_2;
-        var_v0_2 = D_8010FB69 - 1;
-      D_8010FB69 = var_v0_2;
+      u8 decrCounter;
+        decrCounter = gBlinkCounter - 1;
+      gBlinkCounter = decrCounter;
     }
     
-    var_a0 = D_80117424;
-    if (var_a0 != NULL) {
+    obj = gObjectListHead;
+    if (obj != NULL) {
         do {
-            temp_s0 = M2C_FIELD(var_a0, M2C_UNK **, 0x48);
-            temp_v0 = M2C_FIELD(var_a0, u16 *, 0x46);
-            switch (temp_v0) {
+            nextObj = M2C_FIELD(obj, M2C_UNK **, 0x48);
+            objType = M2C_FIELD(obj, u16 *, 0x46);
+            switch (objType) {
             case 1:
-                checkRacerProximity(var_a0);
-                var_a0 = temp_s0;
+                checkRacerProximity(obj);
+                obj = nextObj;
                 break;
             case 22:
-                updateProjectileHits(var_a0);
-                var_a0 = temp_s0;
+                updateProjectileHits(obj);
+                obj = nextObj;
                 break;
             case 2:
-                func_800D6040(var_a0);
-                var_a0 = temp_s0;
+                func_800D6040(obj);
+                obj = nextObj;
                 break;
             case 23:
-                func_800D6194(var_a0);
-                var_a0 = temp_s0;
+                func_800D6194(obj);
+                obj = nextObj;
                 break;
             case 6:
-                func_800D672C(var_a0);
-                var_a0 = temp_s0;
+                func_800D672C(obj);
+                obj = nextObj;
                 break;
             case 9:
-                func_800D6A90(var_a0);
-                var_a0 = temp_s0;
+                func_800D6A90(obj);
+                obj = nextObj;
                 break;
             case 10:
-                func_800D74EC(var_a0);
-                var_a0 = temp_s0;
+                func_800D74EC(obj);
+                obj = nextObj;
                 break;
             case 12:
-                func_800D6D90(var_a0);
-                var_a0 = temp_s0;
+                func_800D6D90(obj);
+                obj = nextObj;
                 break;
             case 13:
-                func_800D7B34(var_a0);
-                var_a0 = temp_s0;
+                func_800D7B34(obj);
+                obj = nextObj;
                 break;
             case 15:
-                updateTrackMarkerMotion(var_a0);
-                var_a0 = temp_s0;
+                updateTrackMarkerMotion(obj);
+                obj = nextObj;
                 break;
             case 14:
-                updateVehicleMotionEffect(var_a0);
-                var_a0 = temp_s0;
+                updateVehicleMotionEffect(obj);
+                obj = nextObj;
                 break;
             case 18:
-                func_800D89B8(var_a0);
-                var_a0 = temp_s0;
+                func_800D89B8(obj);
+                obj = nextObj;
                 break;
             case 19:
-                func_800D8CB0(var_a0);
-                var_a0 = temp_s0;
+                func_800D8CB0(obj);
+                obj = nextObj;
                 break;
             case 16:
-                func_800D7064(var_a0);
-                var_a0 = temp_s0;
+                func_800D7064(obj);
+                obj = nextObj;
                 break;
             case 17:
-                func_800D6380(var_a0);
-                var_a0 = temp_s0;
+                func_800D6380(obj);
+                obj = nextObj;
                 break;
             case 20:
-                func_800D76EC(var_a0);
-                var_a0 = temp_s0;
+                func_800D76EC(obj);
+                obj = nextObj;
                 break;
             case 21:
-                updateRotatingMarker(var_a0);
-                var_a0 = temp_s0;
+                updateRotatingMarker(obj);
+                obj = nextObj;
                 break;
             case 25:
-                func_800D960C(var_a0);
-                var_a0 = temp_s0;
+                func_800D960C(obj);
+                obj = nextObj;
                 break;
             case 28:
-                func_800D733C(var_a0);
+                func_800D733C(obj);
                 /* fallthrough */
             default:
-                var_a0 = temp_s0;
+                obj = nextObj;
                 break;
             }
-        } while (var_a0 != NULL);
+        } while (obj != NULL);
     }
 }

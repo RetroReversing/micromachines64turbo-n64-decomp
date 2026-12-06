@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_800D4BE4(void *);                      /* extern */
-extern void *D_80117424;
+extern void *gObjectListHead;
 
 void func_800D4BA0(void) {
     void *var_s0;
 
-    var_s0 = D_80117424;
+    var_s0 = gObjectListHead;
     if (var_s0 != NULL) {
         do {
             func_800D4BE4(var_s0);

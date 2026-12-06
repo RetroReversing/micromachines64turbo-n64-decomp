@@ -44,7 +44,7 @@ extern s16 D_8010FB84;
 extern u16 D_8010FB8A;
 extern u16 D_8010FB8E;
 extern u16 D_8010FB92;
-extern void *D_80117424;
+extern void *gObjectListHead;
 
 void func_800DAF6C(void) {
     s32 sp10[3];
@@ -128,7 +128,7 @@ void func_800DAF6C(void) {
     M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v0 + 8);
     M2C_FIELD(temp_v0, s32 *, 0) = 0xE7000000;
     M2C_FIELD(temp_v0, s32 *, 4) = 0;
-    var_a2 = D_80117424;
+    var_a2 = gObjectListHead;
     temp_v1_4 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
     M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v1_4 + 8);
     M2C_FIELD(temp_v1_4, s32 *, 0) = 0xFD500000;

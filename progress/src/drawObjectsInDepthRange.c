@@ -9,10 +9,10 @@ typedef union
   long long force_structure_alignment;
 } Gfx;
 extern Gfx *gfxCursor;
-extern u8 D_8010FB68;
+extern u8 gBlinkPhase;
 extern s32 spriteAxisU;
 extern s32 spriteAxisV;
-extern void *D_80117424;
+extern void *gObjectListHead;
 s32 func_800607FC(s32 *, s32 *);
 s32 drawEffectSprite(void *, u8);
 s32 drawTexturedObject(void *);
@@ -55,7 +55,7 @@ void drawObjectsInDepthRange(s16 arg0, s16 arg1)
       packet->words.w1 = 0;
     }
   }
-  objNode = D_80117424;
+  objNode = gObjectListHead;
   if (objNode != NULL)
   {
     Gfx **gfxp;
@@ -72,7 +72,7 @@ void drawObjectsInDepthRange(s16 arg0, s16 arg1)
       {
         if ((*((u16 *) (((char *) objNode) + 0x46))) == 0x16)
         {
-          drawEffectSprite(objNode, D_8010FB68);
+          drawEffectSprite(objNode, gBlinkPhase);
         }
         else
           if ((*((u16 *) (((char *) objNode) + 0x46))) == 2)
@@ -83,7 +83,7 @@ void drawObjectsInDepthRange(s16 arg0, s16 arg1)
             GFX(gfxp, 0xE7000000, 0);
             GFX(gfxp, 0xBA000E02, 0);
             GFX(gfxp, 0xFCFFFFFF, 0xFFFDF2F9);
-            if (D_8010FB68 == 0)
+            if (gBlinkPhase == 0)
             {
               GFX(gfxp, 0xFA000000, 0xFFD924FF);
             }

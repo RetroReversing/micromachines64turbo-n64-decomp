@@ -6,13 +6,13 @@ extern u8 D_8010FBD0[];
 extern u8 D_8010FB60[];
 extern u8 D_800FFCD0;
 extern u16 D_8010FB6A;
-extern u8 D_8010FB68;
-extern u8 D_8010FB69;
+extern u8 gBlinkPhase;
+extern u8 gBlinkCounter;
 extern void *D_8010FB50;
 extern void *D_8010FB54;
 extern void *D_8010FB58;
 extern void *D_80117420;
-extern s32 D_80117424;
+extern s32 gObjectListHead;
 
 void func_800D4CD0(void)
 {
@@ -24,9 +24,9 @@ void func_800D4CD0(void)
     D_8010FB6A = 0;
     D_8010FC18[i].a = 0;
     D_80117420 = D_8010FBD0;
-    D_80117424 = 0;
-    D_8010FB69 = 3;
-    D_8010FB68 = 0;
+    gObjectListHead = 0;
+    gBlinkCounter = 3;
+    gBlinkPhase = 0;
     D_8010FB50 = D_20640A0;
     D_8010FB54 = D_20640A0 + 0x400;
     D_8010FB58 = D_20640A0 + 0x800;

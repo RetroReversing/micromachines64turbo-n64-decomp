@@ -1,5 +1,5 @@
 extern void *D_80117420;
-extern void *D_80117424;
+extern void *gObjectListHead;
 void func_80068BF8(void *arg0);
 void func_8006D748(void *arg0);
 
@@ -29,9 +29,9 @@ void func_800D5600(void *arg0) {
         case 0:
             break;
         }
-        var_a0_2 = D_80117424;
+        var_a0_2 = gObjectListHead;
         if (var_a0_2 == arg0) {
-            D_80117424 = *(void **)((s8 *)arg0 + 0x48);
+            gObjectListHead = *(void **)((s8 *)arg0 + 0x48);
         } else {
             while (*(s32 *)((s8 *)var_a0_2 + 0x48) != (s32) arg0 && var_a0_2 != NULL) {
                 var_a0_2 = *(void **)((s8 *)var_a0_2 + 0x48);
