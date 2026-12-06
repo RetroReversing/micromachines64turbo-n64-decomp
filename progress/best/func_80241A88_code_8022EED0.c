@@ -1,7 +1,7 @@
 void setHudElementPos(void *, s16, s16);
 s32 *getHudString(s16);
 #define TEXT(id) getHudString(id)
-void func_802247E0(char *, int);
+void setMenuItemValue(char *, int);
 void setMenuHudPos(void *, s16, s16);
 s32 hasSlotWithId(s32);
 void drawHudLabelOnce(s32, s32);
@@ -183,7 +183,7 @@ block_14:
                     }
                     var_v0 = (-((hasSlotWithId(var_s3_2) & 0xFF) == 0) & 0xFF) | 0x7F;
                     temp_s0_2 = (var_s3_2 * 0x38) + (s8 *)&D_800BC210;
-                    func_802247E0((char *)temp_s0_2, var_v0);
+                    setMenuItemValue((char *)temp_s0_2, var_v0);
                     drawPulsingHighlight(temp_s0_2, var_s2_3 & 0xFF, 0x1000);
                     drawMenuCursor((s32 *)((var_s3_2 * 0x510) + (s8 *)gameState + 0xA9), temp_s0_2, 0);
                 }
@@ -211,7 +211,7 @@ block_14:
                 sprintf((char *)((s8 *)&D_800BCFB6 + 1), (char *)&D_8022EA70, textBF, *(u16 *)((s8 *)temp_s0_3 + 0x36C), textC0, *(u16 *)((s8 *)temp_s0_3 + 0x368), textC1, *(u16 *)((s8 *)temp_s0_3 + 0x36A));
             }
             drawHudText((s32 *)((s8 *)&D_800BCFB6 + 1), (u8 *)&D_800BCFB6 - 0xBE6, 0xFFFF);
-            func_802247E0((char *)((s8 *)&D_800BCFB6 - 0xBC6), getHudSlotValue(*(u8 *)((s8 *)&D_800BCFB6 - 8)) & 0xFF);
+            setMenuItemValue((char *)((s8 *)&D_800BCFB6 - 0xBC6), getHudSlotValue(*(u8 *)((s8 *)&D_800BCFB6 - 8)) & 0xFF);
             drawPulsingHighlight((s8 *)((s8 *)&D_800BCFB6 - 0xBC6), *(u8 *)((s8 *)&D_800BCFB6 + 0xE8) == 0xF, 0x1000);
             drawMenuCursor(TEXT(0xA4), (s8 *)&D_800BCFB6 - 0xBC6, 0xFFFF);
             var_a0 = 0xDE;

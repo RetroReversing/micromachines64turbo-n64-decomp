@@ -5,7 +5,7 @@ s32 setHudElementPos();
 s32 drawHudText();
 s32 *getHudString();
 s32 drawFillRect();
-s32 func_802247E0();
+s32 setMenuItemValue();
 s32 setMenuHudPos(void *, s16, s32);
 s32 drawMenuCursor();
 s32 drawPulsingHighlight();
@@ -202,7 +202,7 @@ void func_80241164_code_8022EED0(unsigned int arg0)
         *((&D_800BBE8C) + temp_s0_3) = 1;
         sprintf((s32 *) (((s8 *) (&slotMenuIndex)) + 0xE), &D_8022EA1C, inline_fn((*((u8 *) (((s8 *) (&slotMenuIndex)) + 0))) * 0x134, (var_v0_2 * 0xF) + ((&slotMenuIndex) - 0x8D5)) + 6);
         temp_s0_4 = temp_s0_3 + (&D_800BBE70);
-        func_802247E0(temp_s0_4, var_s2 & 0xFF);
+        setMenuItemValue(temp_s0_4, var_s2 & 0xFF);
         var_a0 = temp_s0_4;
         var_a1_5 = 0;
         if ((*((u8 *) (((s8 *) (&slotMenuIndex)) + 0xF5))) == 9)
@@ -222,7 +222,7 @@ void func_80241164_code_8022EED0(unsigned int arg0)
         do
         {
           *((&D_800BBE8C) + temp_s0_2) = 1; temp_s0_6 = temp_s0_2 + (&D_800BBE70);
-          func_802247E0(temp_s0_6, 0x7F);
+          setMenuItemValue(temp_s0_6, 0x7F);
           var_a0 = temp_s0_6;
           var_a1_5 = 0;
           if ((*((u8 *) (((s8 *) (&slotMenuIndex)) + 0xF5))) == 9)
