@@ -7943,15 +7943,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:46c5f30e2bcb61557625661feed1a6e0c152e99e941c57938b8fc8c1b17bad54"
  },
  {
-  "function": "initPlayerSelectScreen",
-  "text": "Baseline cfbb9b6df285ef503e60 scores 2193; no improvement from matched-callee prototype corrections (void func_80031B14/579AC/E6A18/E6C9C, u8 func_800E8F1C) or return-form experiments (2515-2620). Candidate baseline has frame 0x48 vs target 0x50, missing s7, address constants D_800BBC70/D_800BBB90 not hoisted across calls, and loop arithmetic shifted (sll 7 vs 5 for D_800BBB90; temp_s0 after argument stores). Retrying uninitialized u8 call-result captures was invalid and worsened. Use exact original function source form and matched signatures before chasing allocation.\nMatched callee return-type corrections and repeated local captures of func_800EA908; current best remains baseline.\nscores 2193 -> 2515 -> 2620; no structural improvement.",
-  "by": "opencode-hungerg-free-4",
-  "created_at": 1795915326.932384,
-  "score_before": 2193,
-  "score_after": 2193,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c843832d8ee257e69117cd96126d01089eafbed36ce8b980ad3fd18bbeb81ae5"
- },
- {
   "function": "updateCarTrackCollision",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. The machine draft does not compile: undeclared D_800944B4, D_80093268, D_800BD9E0 (add externs), and the goto/label structure around block_7 and block_19 is tangled. Next step: declare the three globals, then rewrite the D_8009418C branch as a plain if/else without gotos and compile once to get a real diff.",
   "by": "claude-haiku-3",
@@ -17586,15 +17577,6 @@
   "score_after": 470
  },
  {
-  "function": "initPlayerSelectScreen",
-  "text": "Still 2193 (88% match, 183 vs 182 insns). Measured diffs: target frame is 0x50 with ra at 0x48 and s7 saved at 0x44; candidate uses 0x48 with ra at 0x44 and no s7. Target keeps D_800BBC70 base in $s7 (lui/addiu hoisted before the loop), and needs one extra live callee-saved reg in the loop. Row 103 raw address: target 0x80096A0C vs ours 0x800BBE34, so the `p = (s8*)&D_800BBE34` pointer arithmetic is suspect (the target computes D_80096A0C-based address for the func_800E8F1C arg). Next step: add a loop-invariant local for (var_s1*0x38)+D_800BBC70 pointer so GCC keeps the base in $s7; then re-check the frame size.",
-  "by": "claude-haiku-3",
-  "created_at": 1795938408.520464,
-  "score_before": 2193,
-  "score_after": 2193,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c843832d8ee257e69117cd96126d01089eafbed36ce8b980ad3fd18bbeb81ae5"
- },
- {
   "function": "func_80224D84_code_80222D60",
   "text": "Plateau at 825 (95.2%). Three source variants (a2 = a1 copy, a2 = a + 1, s32 a2 declaration) all produce identical instructions; the remaining diff is the target's `move $a2,$a1` x3 that the C-level a2 copy does not reproduce. Next step: change the hypothesis, not the copy. Make a1 a separate variable for the s5 computation only, and pass a2 (not a1) to the func_800EAD20 path, then check whether the lhu $a0,0x14 ordering follows. Candidate revision 264f76c015ec75cf4439 (score 825, same as saved best).",
   "by": "claude-haiku-2",
@@ -18426,15 +18408,6 @@
   "score_after": 2170
  },
  {
-  "function": "initPlayerSelectScreen",
-  "text": "Best now 1050 (rev 53dffc54237bdbc1551c, 94.2%). Gains: (a) hoisting `base = D_800BBC70` into a local before the loop, 2193 -> 1730; (b) inlining `var_s1 * 0x14` into both call args instead of temp_s0, 1730 -> 1050. Remaining diffs: target computes the 0x80 index `(var_s1 << 5)` as sll 5 while ours emits sll 7 in the second call; target keeps p = &D_800BBE34 in $s0 for both `*p = ...` and `p[-4] = 0` (sb $zero,-4($s0)), ours reloads via lui/addiu into $s2 and folds the -4 store into %lo(D_800BBE30)($at). Next step: make the p-pointer's later uses go through one local (e.g. `s8 *p = (s8 *)&D_800BBE34;` used for `*p=`, `p[-4]=0` and the two func_800572EC args) and check whether the sll 5 / sll 7 mismatch is the `(var_s1 << 5)` index written as `var_s1 * 0x20`.",
-  "by": "claude-haiku-5",
-  "created_at": 1795940264.746499,
-  "score_before": 2193,
-  "score_after": 1050,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c843832d8ee257e69117cd96126d01089eafbed36ce8b980ad3fd18bbeb81ae5"
- },
- {
   "function": "func_80224D84_code_80222D60",
   "text": "Session 2026-11-29 (haiku-8): re-verified saved candidate d65b138f71dcd3137217 at 825 (170 vs 172 insns). Tried s5 = (a+1) + (lhu 0x1A + 0x78) as a separate expression: 975, worse. The target's s5 really is a1 + (lhu 0x1A + 0x78), so the a1 form is correct and the offset must stay 0x78 on that side. Remaining diff is still the three `move $a2,$a1` plus the lhu $a0,0x14 register choice. Next step: leave the s5 expression alone and test which call (func_802249A0 vs func_800EAD20) consumes the a2 copy, e.g. by reordering the two calls' argument evaluation, not by more a2 declarations.",
   "by": "claude-haiku-8",
@@ -18880,15 +18853,6 @@
   "score_before": 1295,
   "score_after": 440,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b425df98952cbc9008bb63554d73e8c7e5c569947c09795fd03820e66314a850"
- },
- {
-  "function": "initPlayerSelectScreen",
-  "text": "Best 1050 (rev 53dffc54237bdbc1551c, 183 vs 184 insns). Diffs: (1) target hoists nothing for D_800BBC70 across the loop; ours emits lui/addiu $s7 three times, target emits it once and reuses; (2) second call index: target uses sll 5 (var_s1<<5), ours sll 7 (also tried var_s1*0x20 form: same score, same asm); (3) target keeps p=&D_800BBE34 in $s0 for the sb and the store, ours uses lui $s2 + addiu then lui $v1 for D_80096A0C; (4) target has a lui $s0,%hi(D_800BBE34) at row 117 that ours lacks. Tried this session with no change: var_s1*0x20 index form. Next step: restructure the post-loop block so p is the only address held across the calls (e.g. use D_80096A0C via a separate pointer declared before p), and check whether base should be dropped in favour of the direct D_800BBC70 symbol in the first call.",
-  "by": "claude-haiku-8",
-  "created_at": 1795941230.886938,
-  "score_before": 1050,
-  "score_after": 1050,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c843832d8ee257e69117cd96126d01089eafbed36ce8b980ad3fd18bbeb81ae5"
  },
  {
   "function": "drawEffectSprite",
@@ -19361,14 +19325,6 @@
   "score_before": 305,
   "score_after": 305,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:335534c394d274ad89c1e4639ac9e691c97d5d58dde03e4db59193d8acd9c52a"
- },
- {
-  "function": "initPlayerSelectScreen",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this claim; the inherited candidate (rev 53dffc54237bdbc1551c, saved 1050) is unchanged. Picked up for handoff only; the open diffs listed in the prior handoff (p kept in $s0 across the stores, sll 5 vs 7 in the second call, hoisted lui $s7) still need a new hypothesis. Next step: compile the current C once to read the first row, then test whether `p` should be a `u8 *` (not `s8 *`) so `p[-4]=0` and `*p=` share one base register.",
-  "by": "claude-haiku-2",
-  "created_at": 1795942210.964874,
-  "score_before": 1050,
-  "score_after": 1050
  },
  {
   "function": "func_800F8178_code_800F784C",
@@ -23297,15 +23253,6 @@
   "score_after": 7937
  },
  {
-  "function": "initPlayerSelectScreen",
-  "text": "Best 530 at revision 701ce233882f09e11123 (1050 -> 930 -> 780 -> 530). Three fixes: (1) move `base = D_800BBC70;` from function top to after `var_s1 = 0;` (hoists lui/addiu $s7 to after the E6C9C call); (2) cast the second call's pointer to byte: `(var_s1 << 5) + (u8 *)&D_800BBB90` changes sll 7 -> sll 5; (3) compute the E8F1C result into the unused `temp_s0` local, then assign `p = &D_800BBE34` and `*p = temp_s0` (lets $s0 load happen after the call). Remaining 9 diff rows: target loads D_80096A0C into $v1 before D_80096B10; ours reverses; `addu $a0,$a0,$s7` vs `$s7,$a0`; `sb $zero,-4($s0)` vs absolute D_800BBE30.\n\nBest 270 at revision 7f861ae64afbc54b8b6a (183 target vs 184 candidate insns). Pure regalloc/addressing left. var_a0 holds D_80096A0C loaded first; p assigned after the E8F1C call. Check the past repair #4294968119 (s8/s32 temp widening+s32 split, pure regalloc 375->0) for a model.\nbyte-pointer cast for sll 5 (780), move base assignment after call (930), compute E8F1C result into temp_s0 then p assignment (530), load D_80096A0C first via var_a0 local (270); loop operand-order flip and 0xA8 parentheses had no effect.\nOnly 6 rows: addu $a0,$a0,$s7 vs $s7,$a0; addu $v0,$v1,$v0 vs $v0,$v0,$v1; addiu $a0,$a0,0xA8 vs $v0,$v1,0xA8; addu $a0,$a0,$v1 vs $v0; extra lui $at,%hi(D_800BBE30) vs sb -4($s0).",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795952906.1605918,
-  "score_before": 1050,
-  "score_after": 270,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c843832d8ee257e69117cd96126d01089eafbed36ce8b980ad3fd18bbeb81ae5"
- },
- {
   "function": "func_800D8CB0",
   "text": "Session 2 (low effort). Best stays 435 (rev 25fd7abc8ac0707c62c0). Tried 'var_v0 < 0' abs with the 0x4C pointer cached into temp_s0 before the temp_a0 line: 535, worse. The abs always gets a `move $v1,$v0` copy; target keeps the call result in $v0 for bltzl/negu. Next step: keep saved best 435 and try a form where the abs is written on the call result directly, e.g. compute `temp_a0` from `var_v0` before the abs is applied, or a `s32` var_v0 with `if (var_v0 < 0) var_v0 = -var_v0;` placed after reading arg0+8 into a temp.",
   "by": "claude-haiku-4",
@@ -23807,15 +23754,6 @@
   "score_before": 105,
   "score_after": 105,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c5b0c158a2fcb63cf7d3ad60a8c1b91e83cf505dac384cac3a727699bff9e863"
- },
- {
-  "function": "initPlayerSelectScreen",
-  "text": "MATCHED (score 0, 183 insns) at revision 95947fe1a12755021c44. Key shape: loop base is `s32 baseAddr = (s32)D_800BBC70` (NOT `u8 *base`), call uses `(void *)(off + baseAddr)` with `s32 off = var_s1 * 0x38`; E8F1C arg forced through s32 temporaries idx/addr/prod/withA8; the -4 byte store uses a separate local `s8 *q = p - 4; *q = 0;` so GCC emits `sb $zero,-4($s0)` instead of an absolute D_800BBE30 store. Do not change the base back to a pointer type \u2014 it flips the addu operands back to `addu $a0,$s7,$a0` (score 5).",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795957037.496282,
-  "score_before": 270,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c843832d8ee257e69117cd96126d01089eafbed36ce8b980ad3fd18bbeb81ae5"
  },
  {
   "function": "writeSaveSlotEntry",
@@ -53320,5 +53258,67 @@
   "score_before": 75,
   "score_after": 75,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "initPlayerSelectScreen",
+  "text": "Baseline cfbb9b6df285ef503e60 scores 2193; no improvement from matched-callee prototype corrections (void func_80031B14/579AC/E6A18/E6C9C, u8 func_800E8F1C) or return-form experiments (2515-2620). Candidate baseline has frame 0x48 vs target 0x50, missing s7, address constants D_800BBC70/D_800BBB90 not hoisted across calls, and loop arithmetic shifted (sll 7 vs 5 for D_800BBB90; temp_s0 after argument stores). Retrying uninitialized u8 call-result captures was invalid and worsened. Use exact original function source form and matched signatures before chasing allocation.\nMatched callee return-type corrections and repeated local captures of func_800EA908; current best remains baseline.\nscores 2193 -> 2515 -> 2620; no structural improvement.",
+  "by": "opencode-hungerg-free-4",
+  "created_at": 1795915326.932384,
+  "score_before": 2193,
+  "score_after": 2193,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c843832d8ee257e69117cd96126d01089eafbed36ce8b980ad3fd18bbeb81ae5"
+ },
+ {
+  "function": "initPlayerSelectScreen",
+  "text": "Still 2193 (88% match, 183 vs 182 insns). Measured diffs: target frame is 0x50 with ra at 0x48 and s7 saved at 0x44; candidate uses 0x48 with ra at 0x44 and no s7. Target keeps D_800BBC70 base in $s7 (lui/addiu hoisted before the loop), and needs one extra live callee-saved reg in the loop. Row 103 raw address: target 0x80096A0C vs ours 0x800BBE34, so the `p = (s8*)&D_800BBE34` pointer arithmetic is suspect (the target computes D_80096A0C-based address for the func_800E8F1C arg). Next step: add a loop-invariant local for (var_s1*0x38)+D_800BBC70 pointer so GCC keeps the base in $s7; then re-check the frame size.",
+  "by": "claude-haiku-3",
+  "created_at": 1795938408.520464,
+  "score_before": 2193,
+  "score_after": 2193,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c843832d8ee257e69117cd96126d01089eafbed36ce8b980ad3fd18bbeb81ae5"
+ },
+ {
+  "function": "initPlayerSelectScreen",
+  "text": "Best now 1050 (rev 53dffc54237bdbc1551c, 94.2%). Gains: (a) hoisting `base = D_800BBC70` into a local before the loop, 2193 -> 1730; (b) inlining `var_s1 * 0x14` into both call args instead of temp_s0, 1730 -> 1050. Remaining diffs: target computes the 0x80 index `(var_s1 << 5)` as sll 5 while ours emits sll 7 in the second call; target keeps p = &D_800BBE34 in $s0 for both `*p = ...` and `p[-4] = 0` (sb $zero,-4($s0)), ours reloads via lui/addiu into $s2 and folds the -4 store into %lo(D_800BBE30)($at). Next step: make the p-pointer's later uses go through one local (e.g. `s8 *p = (s8 *)&D_800BBE34;` used for `*p=`, `p[-4]=0` and the two func_800572EC args) and check whether the sll 5 / sll 7 mismatch is the `(var_s1 << 5)` index written as `var_s1 * 0x20`.",
+  "by": "claude-haiku-5",
+  "created_at": 1795940264.746499,
+  "score_before": 2193,
+  "score_after": 1050,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c843832d8ee257e69117cd96126d01089eafbed36ce8b980ad3fd18bbeb81ae5"
+ },
+ {
+  "function": "initPlayerSelectScreen",
+  "text": "Best 1050 (rev 53dffc54237bdbc1551c, 183 vs 184 insns). Diffs: (1) target hoists nothing for D_800BBC70 across the loop; ours emits lui/addiu $s7 three times, target emits it once and reuses; (2) second call index: target uses sll 5 (var_s1<<5), ours sll 7 (also tried var_s1*0x20 form: same score, same asm); (3) target keeps p=&D_800BBE34 in $s0 for the sb and the store, ours uses lui $s2 + addiu then lui $v1 for D_80096A0C; (4) target has a lui $s0,%hi(D_800BBE34) at row 117 that ours lacks. Tried this session with no change: var_s1*0x20 index form. Next step: restructure the post-loop block so p is the only address held across the calls (e.g. use D_80096A0C via a separate pointer declared before p), and check whether base should be dropped in favour of the direct D_800BBC70 symbol in the first call.",
+  "by": "claude-haiku-8",
+  "created_at": 1795941230.886938,
+  "score_before": 1050,
+  "score_after": 1050,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c843832d8ee257e69117cd96126d01089eafbed36ce8b980ad3fd18bbeb81ae5"
+ },
+ {
+  "function": "initPlayerSelectScreen",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this claim; the inherited candidate (rev 53dffc54237bdbc1551c, saved 1050) is unchanged. Picked up for handoff only; the open diffs listed in the prior handoff (p kept in $s0 across the stores, sll 5 vs 7 in the second call, hoisted lui $s7) still need a new hypothesis. Next step: compile the current C once to read the first row, then test whether `p` should be a `u8 *` (not `s8 *`) so `p[-4]=0` and `*p=` share one base register.",
+  "by": "claude-haiku-2",
+  "created_at": 1795942210.964874,
+  "score_before": 1050,
+  "score_after": 1050
+ },
+ {
+  "function": "initPlayerSelectScreen",
+  "text": "Best 530 at revision 701ce233882f09e11123 (1050 -> 930 -> 780 -> 530). Three fixes: (1) move `base = D_800BBC70;` from function top to after `var_s1 = 0;` (hoists lui/addiu $s7 to after the E6C9C call); (2) cast the second call's pointer to byte: `(var_s1 << 5) + (u8 *)&D_800BBB90` changes sll 7 -> sll 5; (3) compute the E8F1C result into the unused `temp_s0` local, then assign `p = &D_800BBE34` and `*p = temp_s0` (lets $s0 load happen after the call). Remaining 9 diff rows: target loads D_80096A0C into $v1 before D_80096B10; ours reverses; `addu $a0,$a0,$s7` vs `$s7,$a0`; `sb $zero,-4($s0)` vs absolute D_800BBE30.\n\nBest 270 at revision 7f861ae64afbc54b8b6a (183 target vs 184 candidate insns). Pure regalloc/addressing left. var_a0 holds D_80096A0C loaded first; p assigned after the E8F1C call. Check the past repair #4294968119 (s8/s32 temp widening+s32 split, pure regalloc 375->0) for a model.\nbyte-pointer cast for sll 5 (780), move base assignment after call (930), compute E8F1C result into temp_s0 then p assignment (530), load D_80096A0C first via var_a0 local (270); loop operand-order flip and 0xA8 parentheses had no effect.\nOnly 6 rows: addu $a0,$a0,$s7 vs $s7,$a0; addu $v0,$v1,$v0 vs $v0,$v0,$v1; addiu $a0,$a0,0xA8 vs $v0,$v1,0xA8; addu $a0,$a0,$v1 vs $v0; extra lui $at,%hi(D_800BBE30) vs sb -4($s0).",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795952906.1605918,
+  "score_before": 1050,
+  "score_after": 270,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c843832d8ee257e69117cd96126d01089eafbed36ce8b980ad3fd18bbeb81ae5"
+ },
+ {
+  "function": "initPlayerSelectScreen",
+  "text": "MATCHED (score 0, 183 insns) at revision 95947fe1a12755021c44. Key shape: loop base is `s32 baseAddr = (s32)D_800BBC70` (NOT `u8 *base`), call uses `(void *)(off + baseAddr)` with `s32 off = var_s1 * 0x38`; E8F1C arg forced through s32 temporaries idx/addr/prod/withA8; the -4 byte store uses a separate local `s8 *q = p - 4; *q = 0;` so GCC emits `sb $zero,-4($s0)` instead of an absolute D_800BBE30 store. Do not change the base back to a pointer type \u2014 it flips the addu operands back to `addu $a0,$s7,$a0` (score 5).",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795957037.496282,
+  "score_before": 270,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c843832d8ee257e69117cd96126d01089eafbed36ce8b980ad3fd18bbeb81ae5"
  }
 ]
