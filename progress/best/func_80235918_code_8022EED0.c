@@ -49,9 +49,9 @@ void func_80235918_code_8022EED0(u8 id,s32 pos) {
   if ((id==0x38)&((u8)pos!=0)) rows[2].len+=(u8)pos*2;
   if ((id==0x3d)&((u8)pos!=0)) rows[1].len+=(u8)pos*2;
   --n; left=(u8)pos*2;
-  if((u8)pos) do { SeqPair *row=rows+n; if (row->len>1) --((volatile SeqPair *)row)->len; else --n; } while(--left);
+  if((u8)pos) do { volatile SeqPair *row=rows+n; if (row->len<2) --n; else row->len=row->len-1; } while(--left);
+  if((u8)pos) { ++n; rows[n].code=10; rows[n].len=1; }
   ++n;
-  if((u8)pos) ADD(10,1);
   goto done;
  case 4:
   n=0;

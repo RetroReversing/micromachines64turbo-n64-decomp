@@ -20,27 +20,27 @@ extern signed char gSlotMenuState;
 s32 hasSlotWithId();
 extern u8 gCurrentSlotIndex;
 
-void func_8023E3D4_code_8022EED0(void) {
-    s32 var_s0;
+/* Walks back from the current slot to find the nearest lower slot with no matching entry, then selects it and sets the slot-menu state to 0xA. */ void selectPrevFreeSlot(void) {
+    s32 slotIndex;
     int temp;
     signed char *__base_D_800BD09E;
 
 
-    if ((var_s0 = gCurrentSlotIndex) != 0) {
-        s8 val = 0xA;
+    if ((slotIndex = gCurrentSlotIndex) != 0) {
+        s8 menuState = 0xA;
         __base_D_800BD09E = &gSlotMenuState;
-        var_s0 -= 1;
+        slotIndex -= 1;
 for (;;)
 {
-        if (!(hasSlotWithId(var_s0) & 0xFF)) {
-            (*__base_D_800BD09E) = val;
-            M2C_FIELD(__base_D_800BD09E, s8 *, -0xF3) = var_s0;
+        if (!(hasSlotWithId(slotIndex) & 0xFF)) {
+            (*__base_D_800BD09E) = menuState;
+            M2C_FIELD(__base_D_800BD09E, s8 *, -0xF3) = slotIndex;
             return;
         }
-        if (var_s0 == 0) {
+        if (slotIndex == 0) {
             break;
         }
-        var_s0 -= 1;
+        slotIndex -= 1;
 }
     }
 }

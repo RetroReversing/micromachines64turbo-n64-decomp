@@ -1,6 +1,6 @@
 s32 playSfx(s32);
 s32 func_800366F0(s32);
-s32 func_8023E3D4_code_8022EED0();
+s32 selectPrevFreeSlot();
 s32 stepSlotMenuCursor(void *);
 extern void *gameState;
 extern u8 slotCapacity;
@@ -28,7 +28,7 @@ void handleSlotMenuState(void *menuContext)
     case 10:
       stateCopy = stateValue & 0xFF;
       prevSlotIndex = gCurrentSlotIndex[0] & 0xFF;
-      func_8023E3D4_code_8022EED0();
+      selectPrevFreeSlot();
       stateValue = stateCopy;
       if (prevSlotIndex != gCurrentSlotIndex[0])
     {
@@ -44,7 +44,7 @@ void handleSlotMenuState(void *menuContext)
       if ((*((u8 *) (((char *) gameState) + 0x84))) != 0)
       {
         *((u8 *) (((char *) (((char *) (&D_800BCFB4)) + 1)) + (-0xA))) = (u8) (*((u8 *) (((char *) gameState) + 0x84)));
-        func_8023E3D4_code_8022EED0((void *) cursorAddr);
+        selectPrevFreeSlot((void *) cursorAddr);
         stateCopy = stateValue & 0xFF;
     stateValue = stateCopy;
       }
