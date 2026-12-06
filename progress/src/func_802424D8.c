@@ -38,7 +38,7 @@ extern M2C_UNK D_800BC807;
 extern M2C_UNK D_800BCFA8;
 extern M2C_UNK D_800BCFAE;
 extern M2C_UNK D_800BD0A0;
-extern s32 D_80247DC4;
+extern s32 lastPadPressed;
 extern s16 D_80247DC8;
 extern M2C_UNK D_8025C140;
 
@@ -62,7 +62,7 @@ void func_802424D8(u8 arg0, s32 arg1) {
 
     var_fp = arg1;
     sp2F = arg0;
-    D_80247DC4 = 0xFFFF;
+    lastPadPressed = 0xFFFF;
     D_80247DC8 = 0;
     if (var_fp & 0x80) {
         var_fp = *((u8 *)gameState + 0x84) - 1;

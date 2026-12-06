@@ -26,7 +26,7 @@ s32 getPadHeldButtons(void); /* matched callee */
 s32 getPadPressedBits(void); /* matched callee */
 void func_8022489C_code_80222D60(void *, s16, s16); /* matched callee */
 s32 func_8023EB80_code_8022EED0(void); /* matched callee */
-void func_80240FB8_code_8022EED0(void); /* matched callee */
+void dispatchMenuButtons(void); /* matched callee */
 s16 getHudSlotValue(u8);                              /* extern */
 void startMenuAnim(u8 *, s32, s32, s16, s16, s16, u8);
 s32 updateMenuTransition();                                /* extern */
@@ -60,7 +60,7 @@ extern u8 slotMenuState;
 extern u8 D_800BD09F;
 extern u8 D_80247BC0;
 extern u8 D_80247BC1;
-extern s32 D_80247DC4;
+extern s32 lastPadPressed;
 
 s32 func_80242BBC(void) {
     M2C_UNK sp20;
@@ -97,9 +97,9 @@ s32 func_80242BBC(void) {
     if (state < 0x1A) goto skip_input;
     }
     var_s0 = getPadPressedBits();
-    temp_v1 = var_s0 ^ D_80247DC4;
+    temp_v1 = var_s0 ^ lastPadPressed;
     temp_v0 = var_s0 & 0xFFFF;
-    D_80247DC4 = temp_v0;
+    lastPadPressed = temp_v0;
     var_s0 = temp_v0 & temp_v1;
     var_s1 = getPadHeldButtons();
 skip_input:
@@ -444,7 +444,7 @@ block_119:
             startMenuAnim(var_a0_5, 3, 0x1E, 0, 0, 0x100, 1);
         }
 block_finish:
-        func_80240FB8_code_8022EED0();
+        dispatchMenuButtons();
         return 0;
     case 16:
         if (func_8023EB80_code_8022EED0() & 0xFF) {

@@ -11,8 +11,8 @@ typedef struct {
     u32 *breakAddress;
     u32 oldInstruction;
 } BREAKINFO;
-extern BREAKINFO D_800C72C0[];
-extern BREAKINFO D_800C7340;
+extern BREAKINFO sTempBreakpoint[];
+extern BREAKINFO sFallThroughBreakpoint;
 
 static __inline__ int IsJump(u32 inst) {
     switch (inst >> 26) {
@@ -32,18 +32,18 @@ static __inline__ int IsJump(u32 inst) {
 }
 
 static __inline__ void SetTempBreakpoint(u32 *addr1, u32 *addr2) {
-    D_800C72C0[0].oldInstruction = *addr1;
+    sTempBreakpoint[0].oldInstruction = *addr1;
     *addr1 = 0x40D;
     osWritebackDCache(addr1, 4);
     osInvalICache(addr1, 4);
-    D_800C72C0[0].breakAddress = addr1;
+    sTempBreakpoint[0].breakAddress = addr1;
 
     if (addr2 != NULL) {
-        D_800C7340.oldInstruction = *addr2;
+        sFallThroughBreakpoint.oldInstruction = *addr2;
         *addr2 = 0x40D;
         osWritebackDCache(addr2, 4);
         osInvalICache(addr2, 4);
-        D_800C7340.breakAddress = addr2;
+        sFallThroughBreakpoint.breakAddress = addr2;
     }
 }
 

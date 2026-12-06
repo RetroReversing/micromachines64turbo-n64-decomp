@@ -22,31 +22,31 @@ M2C_UNK __rmonStopUserThreads(M2C_UNK);             /* extern */
 M2C_UNK osInvalICache(s32 *, M2C_UNK);              /* extern */
 M2C_UNK osWritebackDCache(s32 *, M2C_UNK);          /* extern */
 M2C_UNK rmonFindFaultedThreads();                   /* extern */
-extern s32 *D_800C72C0;
+extern s32 *sTempBreakpoint;
 extern s32 D_800C72C4;
-extern s32 *D_800C7340;
+extern s32 *sFallThroughBreakpoint;
 extern s32 D_800C7344;
 
 /* On a breakpoint hit, restores the original instructions at the breakpoint addresses (if still BREAK), then stops user threads and finds the faulted ones. */ void __rmonHitBreak(void) {
     u32 insn;
 
-    if (D_800C72C0 != NULL) {
-        insn = *D_800C72C0;
+    if (sTempBreakpoint != NULL) {
+        insn = *sTempBreakpoint;
         if ((insn & 0xFC00003F) == 0xD) {
-            *D_800C72C0 = D_800C72C4;
-            osWritebackDCache(D_800C72C0, 4);
-            osInvalICache(D_800C72C0, 4);
+            *sTempBreakpoint = D_800C72C4;
+            osWritebackDCache(sTempBreakpoint, 4);
+            osInvalICache(sTempBreakpoint, 4);
         }
-        D_800C72C0 = NULL;
+        sTempBreakpoint = NULL;
     }
-    if (D_800C7340 != NULL) {
-        insn = *D_800C7340;
+    if (sFallThroughBreakpoint != NULL) {
+        insn = *sFallThroughBreakpoint;
         if ((insn & 0xFC00003F) == 0xD) {
-            *D_800C7340 = D_800C7344;
-            osWritebackDCache(D_800C7340, 4);
-            osInvalICache(D_800C7340, 4);
+            *sFallThroughBreakpoint = D_800C7344;
+            osWritebackDCache(sFallThroughBreakpoint, 4);
+            osInvalICache(sFallThroughBreakpoint, 4);
         }
-        D_800C7340 = NULL;
+        sFallThroughBreakpoint = NULL;
     }
     __rmonStopUserThreads(0);
     rmonFindFaultedThreads();
