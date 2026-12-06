@@ -8224,34 +8224,34 @@ f32 _doModFunc(ALDelay *d, s32 count);
 
 /* Queues the Acmd commands that DMA one read window of an ALFx ring buffer into the audio * command list. If the window wraps past the end of the buffer, it is split into two DMAs. * Returns the advanced command pointer. */ Acmd *_loadBuffer(ALFx *fx, s16 *curr, s32 dram_addr, s32 count, Acmd *cmd_list)
 {
-    Acmd    *cmdp = cmd_list;
-    s32     after_wrap, before_wrap;
-    s16     *next_ptr, *buf_end;
+    Acmd    *cmdPtr = cmd_list;
+    s32     afterWrapBytes, beforeWrapBytes;
+    s16     *nextPtr, *bufEnd;
 
 
-    buf_end = &fx->base[fx->length];
+    bufEnd = &fx->base[fx->length];
 
 
     if (curr < fx->base)
     curr += fx->length;
-    next_ptr = curr + count;
+    nextPtr = curr + count;
 
-    if (next_ptr > buf_end) {
-        after_wrap = next_ptr - buf_end;
-        before_wrap = buf_end - curr;
+    if (nextPtr > bufEnd) {
+        afterWrapBytes = nextPtr - bufEnd;
+        beforeWrapBytes = bufEnd - curr;
 
-        {	Acmd *_a = (Acmd *) cmdp++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   dram_addr  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   before_wrap<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
-        {	Acmd *_a = (Acmd *) cmdp++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 4  ) & ((0x01 << (  8 )) - 1)) << (  24 ))) ;	_a->words.w1 = (unsigned int)(  osVirtualToPhysical(curr) );	} ;
-        {	Acmd *_a = (Acmd *) cmdp++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   dram_addr+(before_wrap<<1)  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   after_wrap<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
-        {	Acmd *_a = (Acmd *) cmdp++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 4  ) & ((0x01 << (  8 )) - 1)) << (  24 ))) ;	_a->words.w1 = (unsigned int)(  osVirtualToPhysical(fx->base) );	} ;
+        {	Acmd *_a = (Acmd *) cmdPtr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   dram_addr  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   beforeWrapBytes<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
+        {	Acmd *_a = (Acmd *) cmdPtr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 4  ) & ((0x01 << (  8 )) - 1)) << (  24 ))) ;	_a->words.w1 = (unsigned int)(  osVirtualToPhysical(curr) );	} ;
+        {	Acmd *_a = (Acmd *) cmdPtr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   dram_addr+(beforeWrapBytes<<1)  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   afterWrapBytes<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
+        {	Acmd *_a = (Acmd *) cmdPtr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 4  ) & ((0x01 << (  8 )) - 1)) << (  24 ))) ;	_a->words.w1 = (unsigned int)(  osVirtualToPhysical(fx->base) );	} ;
     } else {
-        {	Acmd *_a = (Acmd *) cmdp++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   dram_addr  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   count<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
-        {	Acmd *_a = (Acmd *) cmdp++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 4  ) & ((0x01 << (  8 )) - 1)) << (  24 ))) ;	_a->words.w1 = (unsigned int)(  osVirtualToPhysical(curr) );	} ;
+        {	Acmd *_a = (Acmd *) cmdPtr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   dram_addr  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   count<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
+        {	Acmd *_a = (Acmd *) cmdPtr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 4  ) & ((0x01 << (  8 )) - 1)) << (  24 ))) ;	_a->words.w1 = (unsigned int)(  osVirtualToPhysical(curr) );	} ;
     }
 
-    {	Acmd *_a = (Acmd *) cmdp++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   count<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
+    {	Acmd *_a = (Acmd *) cmdPtr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   count<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
 
 
-    return cmdp;
+    return cmdPtr;
 
 }
