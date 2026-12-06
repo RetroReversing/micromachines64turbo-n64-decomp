@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 func_8003E70C(void *, s32); /* matched callee */
 s32 func_8003EF0C(s32); /* matched callee */
-void func_8003F5CC(void); /* matched callee */
+void assignRacerPlaces(void); /* matched callee */
 void func_800405FC(void *); /* matched callee */
 void func_80040628(void *); /* matched callee */
 void func_80066C60(s32); /* matched callee */
@@ -146,7 +146,7 @@ extern M2C_UNK func_800D17AC;
                                 finishPos = insertRacerRank(arg0);
                                 M2C_FIELD(arg0, s16 *, 0x248) = finishPos;
                                 if (finishPos == placeNum) {
-                                    func_8003F5CC();
+                                    assignRacerPlaces();
                                     func_800D07F8(0x136, (s32) &func_800D17AC, 0);
                                     func_800D07F8(0x140, (s32) &func_8003EF4C, 0);
                                 }

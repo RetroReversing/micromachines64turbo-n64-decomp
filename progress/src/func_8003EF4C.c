@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003F5CC();                            /* extern */
+M2C_UNK assignRacerPlaces();                            /* extern */
 extern s8 D_80093285;
 
 void func_8003EF4C(void) {
-    func_8003F5CC();
+    assignRacerPlaces();
     D_80093285 = 1;
 }
