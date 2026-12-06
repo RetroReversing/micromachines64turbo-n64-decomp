@@ -16,9 +16,9 @@ M2C_UNK requestSegmentGroupSwitch();                            /* extern */
 extern s32 activeSegmentGroup;
 extern s32 pendingSegmentGroup;
 
-void setPendingSegmentGroup(s32 arg0) {
-    pendingSegmentGroup = arg0;
-    if (arg0 != activeSegmentGroup) {
+/* Stores groupId as the pending segment group and requests a switch if it differs from the active group. */ void setPendingSegmentGroup(s32 groupId) {
+    pendingSegmentGroup = groupId;
+    if (groupId != activeSegmentGroup) {
         requestSegmentGroupSwitch();
     }
 }
