@@ -2,7 +2,7 @@ s32 func_8002FA20();
 s32 func_8003155C();
 s32 func_80031594();
 s32 func_80087044();
-s32 func_800877E4();
+s32 completePendingSlots();
 s32 func_80087950();
 s32 func_80088164();
 extern s32 D_80093994;
@@ -36,7 +36,7 @@ extern char D_B02D57A0[];
     s32 prevSize;
 
     func_80087044(2, 0x7FFF);
-    func_800877E4(2, 0);
+    completePendingSlots(2, 0);
     do {
     } while (func_80087950(2) != 0);
     func_8002FA20((s32)D_B02D2AA0, segmentLoadBase, (s32)D_B02D57A0 - (s32)D_B02D2AA0);

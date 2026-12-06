@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800877E4(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK completePendingSlots(M2C_UNK, M2C_UNK);            /* extern */
 s32 func_80087950(M2C_UNK);                         /* extern */
 
 void func_8002FB70(void) {
-    func_800877E4(3, 0);
+    completePendingSlots(3, 0);
     do {
 
     } while (func_80087950(3) != 0);

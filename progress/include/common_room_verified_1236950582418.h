@@ -25,3 +25,16 @@ typedef int s32_bool;
 s32 func_80030AC0(s16, s32);
 
 typedef struct { s32 f[8]; } CopyStruct32x8;
+
+/* One fixed-pool slot. Records with requestState == -1 are waiting for completion. */
+typedef struct SlotRecord {
+    s32 flags;          /* 0x00: bit 0 marks a one-shot slot */
+    s32 active;         /* 0x04 */
+    char pad08[8];
+    s32 requestState;   /* 0x10: -1 while a request is pending */
+    char pad14[8];
+    s32 result;         /* 0x1C */
+    char pad20[0x58];
+    s32 category;       /* 0x78 */
+    char pad7C[0xB4];
+} SlotRecord;
