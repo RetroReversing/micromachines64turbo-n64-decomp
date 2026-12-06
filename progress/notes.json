@@ -6996,14 +6996,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:6ba42194c631b77cbf4bea2e036856183bb0390ba4f80516d6a7c494e2f45411"
  },
  {
-  "function": "loadRacerPhysicsParams",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. The machine draft does not compile under the SN64 compiler (exit 33): it has a stray `void *__branch_p80096A0C;` declaration inside the if-block and undeclared D_80093268 / D_80093BA0 / D_800B285C at the top, so it needs a clean rewrite before any score. Its shape: a 0x510-stride table at D_80096A0C+0xA8 with per-entry byte fields copied into arg0 at 0x1EC/0x1DC/0x1D0/0x1D4/0x1E4/0x1D8/0x1E8/0x1F0, then a 0x14-stride table at D_800B285C scaled by /4096. Next step: rewrite the whole thing from the assembly, starting with the `D_802082DC`-selected branch.",
-  "by": "claude-haiku-7",
-  "created_at": 1795913673.04152,
-  "score_before": 1540,
-  "score_after": 1540
- },
- {
   "function": "updateVoiceVolumeAndPan",
   "text": "Releasing early: the target is -O0 frame-pointer code (args spilled to 0x20/0x24($fp), fields reloaded from fp each access, 0x20 frame). The project profile is -O1, and the -O0 diagnostic trials were 5855 (sn-n64-272-0001) and 7716 (sn-n64-272-0006), neither exact. Further -O1 C edits cannot reproduce the fp frame, so more compiles here are unlikely to get closer. Next step: test an -O0 source rewrite that re-reads arg0 per access and uses sp10 as a stack local at 0x10($fp) under sn-n64-272-0001 -O0 via compiler_experiments on revision 4122c35d3e5b669e1ef2. The halfword sp10[1] is at 0x12($fp), and the pan byte is at 0x13($fp).",
   "by": "claude-haiku-4",
@@ -15757,15 +15749,6 @@
   "score_after": 110
  },
  {
-  "function": "loadRacerPhysicsParams",
-  "text": "Stopping: the remaining gap (score 1540 saved, 2180 clean rewrite) is structural. The target takes &D_802082DC once and loads it at offsets 0 and -0x18; C that names D_802082DC directly folds to %lo() loads, and the local-repair signedness/declaration variants made it worse (1740). Next step for a fresh agent: express the D_802082DC reads through one pointer local assigned before the 0x216 check, and move `arg0` into the if-path only.",
-  "by": "claude-haiku-3",
-  "created_at": 1795932977.501475,
-  "score_before": 2470,
-  "score_after": 1740,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
- },
- {
   "function": "updateRubberBandSpeed",
   "text": "Haiku-6: a clean rewrite (no __repair junk, same control flow as the m2c draft) scores 1005 (revision b80d0f13c96a7c0e3aa7); the ternary-rounding form for the final `lo` scores 2105. Saved best 260 (revision 76f0c03369e2fdd8d82e) stays. Target keeps the rounded value in $a1 (`mflo $a1; bgez $a1; move $v0,$a1; addiu $v0,$a1,0xfff; sra $a1,$v0,12`) and the non-negative branch joins at a shared block, which the C ternary does not reproduce. Next step: keep the saved 260 draft and fix its join shape with a shared goto label (block_20 style) for the rounding, rather than rewriting the whole function.",
   "by": "claude-haiku-6",
@@ -16621,14 +16604,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
  },
  {
-  "function": "loadRacerPhysicsParams",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. The m2c draft does not compile (stray `void *__branch_p80096A0C;` inside the if-block, undeclared D_80093268/D_80093BA0/D_800B285C). Needs a clean rewrite before any score. Shape: a 0x510-stride table at D_80096A0C+0xA8 indexed by arg0 +0x134 or D_802082DC, with per-entry byte fields copied into arg0 offsets 0x1D0-0x1F0. Prior saved best 1540 with the note that D_802082DC should be read through one pointer local. Next step: write a compiling clean C first (declare the globals, drop the stray declaration), then compile_and_diff.",
-  "by": "claude-haiku-6",
-  "created_at": 1795934838.183865,
-  "score_before": 1540,
-  "score_after": 1540
- },
- {
   "function": "drawAnimatedArrow",
   "text": "Not matched. Saved best 3175 remains (inherit saved_best). Tried a nested-if version (c != 0x5E; c < 0x5F -> 0x3C/0x3E; else 0x76): 4440, worse. Asm facts (confident): byte c=*arg0 is loaded once, then beq 0x5E skip, then slti 0x5F splits into a 0x3C/0x3E arm and a 0x76 arm; 0x3C arm uses x=arg1-2 and y=arg2-0x31 (sll/sra 16 each, held in $s1/$s0 across calls); 0x3E arm x=arg1+3; 0x76 arm x=arg1+1, y=arg2-0x30. Each arm makes two func_8005A780 calls; the stack args are the D_208xxxx addresses at 0x10/0x14 and the v1/s2 byte (andi 0xFF) at 0x18. The target's `lui/addiu` for each table address is emitted once per call (not CSE'd), which the candidate does not reproduce. Next step: keep the switch form (3175) and try emitting the table addresses per-call via separate inline expressions, or check whether the 0x5E case is a fallthrough to the frame-counter code via a goto.",
   "by": "claude-haiku-8",
@@ -16911,15 +16886,6 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:07a8ebe3d3571b3e2b9dfefe5baec248a38997b26c6c14238bacf5409847a314"
  },
  {
-  "function": "loadRacerPhysicsParams",
-  "text": "Not matched. Best measured here 2915 (78.5%, 137 vs 136 insns); saved 1540 is still better. Shape now right: frame 0x18, $ra at 0x14, $s0 at 0x10, arg0 in $s0, base pointer reloaded from D_80096A0C in the final 0x298D check (not held across calls); 0x510 stride, 0xC/0x14 index scaling, and byte multiplies x*0x64, x*0xA, x*4, x*0x1E match. Remaining diff: D_802082DC reads. Target materialises &D_802082DC once (addiu $a0,$a0,%lo) and loads 0($a0) and -0x18($a0); we fold to %lo loads and emit a lhu from D_802082C4. Tried without change: pointer local pp before the flag check; char* pointer with pp-0x18 read. Next step: find a C form for the D_802082DC address load that stays a single pointer register, e.g. a helper that returns the pointer, or a u8 array view of the symbol.",
-  "by": "claude-haiku-2",
-  "created_at": 1795935928.9761941,
-  "score_before": 1740,
-  "score_after": 1740,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
- },
- {
   "function": "placeRacersOnGrid",
   "text": "Not matched. Best 510 (96.8%) is revision 90a5cd8687769ea2074c: `volatile s32 spare[4];` after `var_s4` plus `s16 sp12;`. The frame now matches (-0x50, all 11 saves at 0x4c..0x28), but the pad lands BELOW sp10/sp12, so sp10 and sp12 end up at 0x20/0x22 where the target has 0x10/0x12. Tried: pad at top of locals (c07cce7f, still 510, sp10 still 0x20); pad removed (527, frame -0x40); non-volatile `s32 spare[4]` with `spare[0]=0` at the end (610, the store is kept and the pad still sits below). Next step: find a way to place the 0x10-byte pad above sp10/sp12, e.g. a second address-taken local declared before sp10, or a pad passed to a call, then check the saves still line up.",
   "by": "claude-haiku-7",
@@ -17164,15 +17130,6 @@
   "score_before": 110,
   "score_after": 110,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a869ffba61c404bfd9e599a08c87a3c5fa434524e013cf15a09876e5d612b798"
- },
- {
-  "function": "loadRacerPhysicsParams",
-  "text": "Shared fixed parts: D_800B2820 = 0 first; arg0 kept in $s0; 0x510 stride; idx*0xC+0x39A; byte fields x0x64/x0xA/x4/x1E. Tried and failed: folding -0x18 into the symbol (gives %lo(D_802082C4)); entry pointer with D_802082DC read directly (2870). Saved best 1540 is still better: restore with get_candidate(base=\"saved_best\") before further work. Next step: one `s16 *pc = &D_802082DC;` local, reads ordered pc[0], pc[-12], pc[4].\nPointer-based read of D_802082DC: `pc = &D_802082DC; idx = pc[0]` for the entry stride, `pc[-12]` for the index, base reloaded per branch.\nScore 2870 -> 2680 this claim. Remaining: target materialises &D_802082DC once (lui/addiu into $a0) and reads offsets 0, -0x18, +8 from it; candidate re-materialises the symbol with lui/lh each time and folds the offset into the symbol (%lo(D_802082C4)).",
-  "by": "claude-haiku-4",
-  "created_at": 1795937833.911382,
-  "score_before": 1740,
-  "score_after": 1740,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
  },
  {
   "function": "func_800D51A0",
@@ -17987,15 +17944,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9408ca261f83e182928c967d0c5f26dadbc655c671c5dc8406b3a208b899570"
  },
  {
-  "function": "loadRacerPhysicsParams",
-  "text": "Best remains saved 1540 (revision be691345744d1a03d40a, 88.6%, 135 vs 136 insns). Tried this session: case-local `s16 *pc = &D_802082DC;` with pc[0] and *(s16*)((s8*)pc-0x18) reads -> 1785 (worse). The compiler folds -0x18 into the symbol (lui/lh D_802082C4), so target's addiu $a0,%lo(D_802082DC) never appears. Remaining diff is only the D_802082DC reads and the register/order that follows.\ncase-local s16 *pc = &D_802082DC with pc[0] and *(s16*)((s8*)pc-0x18) reads (revision 2f293ffa5919939ed752)\nscored 1785, worse than saved 1540; compiler folds -0x18 into symbol D_802082C4",
-  "by": "claude-haiku-5",
-  "created_at": 1795939741.786387,
-  "score_before": 1740,
-  "score_after": 1540,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
- },
- {
   "function": "func_800D3764",
   "text": "Saved best (2180) is still the best. Tried two variants: (1) per-case flag `s32 ok = 1; if (ok) {...}` to mimic the target's `addiu $v0,$zero,1; beqz $v0` guards: 3335, worse; (2) plain loop without the guard: also 3335, identical diff. The compiler drops the constant guard either way, and the lui/lw pairs for D_80220904 and D_80220914 are reordered. Target dispatch: beq m,7 / slti m,8 / beql / beqz m,0 / beq m,0xE / beq m,0x15, with each case computing the loop end (addu a1,v1,0; addiu a1,a1,0x16) before the store loop. Next step: start from saved best C and only try to reproduce the constant-1 guard by sourcing the flag from a volatile or a global, not a plain local.",
   "by": "claude-haiku-8",
@@ -18614,15 +18562,6 @@
   "score_before": 1705,
   "score_after": 1705,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e2873b41a92d00d28bccc4594caad6118323383955417af2a7da5eb0fceb414"
- },
- {
-  "function": "loadRacerPhysicsParams",
-  "text": "Session 2026-11-29: restored saved_best (rev be691345744d); compiled rev 8faccebea051 = 1540 (135 vs 136 insns). try_local_repairs (6 families, 4 variants: u32 var_v1, inline byte-address helper, fused store chains, *=2 compound, extern u8 D_802082DC[] with base pointer) all stayed at 1540. Remaining diff: target has `lui $a0,%hi(D_802082DC); addiu $a0,$a0,%lo(D_802082DC); lh $v1,0($a0)` and then `lh $v1,-0x18($a0)`; ours folds the address into `lh $v1,%lo(D_802082DC)($v1)`. Next step: find a C form that keeps the symbol address in a register for both reads (e.g. a volatile-free pointer local whose -0x18 is taken via a separate base), untested beyond the pc-local variants already recorded.",
-  "by": "claude-haiku-8",
-  "created_at": 1795940990.300504,
-  "score_before": 1540,
-  "score_after": 1540,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
  },
  {
   "function": "updateVehicleVisibility",
@@ -19419,15 +19358,6 @@
   "score_before": 1210,
   "score_after": 1210,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5aedf13d3000a0fc74ae4a8cecf56c3068cf7baca96c61319de8970c2d07c008"
- },
- {
-  "function": "loadRacerPhysicsParams",
-  "text": "Best 1540 (rev be691345744d1a03d40a, restored). Target needs `lui/addiu $a0,%lo(D_802082DC)` reused for `lh 0($a0)` and `lh -0x18($a0)`; best uses the loaded value as base instead. Tried this session: explicit &D_802082DC (1970), shared s16* pointer (1970), u32 addr clean version (2015), hoist-only removal (1725). All worse than 1540; GCC folds &D_802082DC-0x18 into symbol D_802082C4.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795942416.3338501,
-  "score_before": 1540,
-  "score_after": 1540,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
  },
  {
   "function": "func_8008B51C",
@@ -26654,15 +26584,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bca043fe816732c582bd749145e0dea05c102a1687889f80eff09393cd16e157"
  },
  {
-  "function": "loadRacerPhysicsParams",
-  "text": "Hard large function (544 bytes, 136 insns), best 1540 after ~86 attempts by 8 agents. Baseline be691345744d1a03d40a rechecks at 1540. Tried removing the top-level __base_D_80093BA0 hoist (inline D_80093BA0 expression) and forcing a `s16 *p802082DC = &D_802082DC` base pointer for the [0]/[-0xC] loads: score 1970, worse; GCC folded materialization into lui+lw and split D_802082C4 separately, so reverted to saved_best. Target wants `lui $a0,%hi(D_802082DC); addiu $a0,$a0,%lo(D_802082DC); lh ($a0); ... lh -0x18($a0)` plus `lui $v1,%hi(D_80093BA0); addiu` emitted only at the 0x1E0 store. Likely needs a single typed struct pointer kept live across both branches (not a raw &global-2-byte cast) so GCC materializes one base with addiu, and D_80093BA0 computed inline once at its use. gcc-2.8.1-pm-sn-as profile historically scored 1420 on this C \u2014 consider suggest() if a correct source stalls.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795977977.12704,
-  "score_before": 1540,
-  "score_after": 1540,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
- },
- {
   "function": "func_800D6824",
   "text": "Best remains 45 at saved_best 0b2c94696543c39833e8. New evidence: replacing temp_v0_copy with a volatile store to +0x58 (`s32 ** volatile`) keeps the target's sw+lw pair with a single base, but gives frame 0x30 and base in v0 (score 318). Adding a struct/s32* local for the three zero stores rematerializes absolute D_8010FB0A/0C offsets (1293). Target needs base in s2 across the first call, frame 0x38, s5=arg1, and `move v0,s0` in the beqz delay slot.",
   "by": "opencode-hy4-flash-free-4",
@@ -26758,15 +26679,6 @@
   "score_before": 280,
   "score_after": 260,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d8b30515b531b98b5a1f641a335c0511ce9e8a99adff89589c8d569720f35b5e"
- },
- {
-  "function": "loadRacerPhysicsParams",
-  "text": "Cannot get closer within this session's budget: saved best 1540 survived 96+ attempts by 9 agents including today's 5 compiles. Today's experiments: raw m2c draft 2735 (lhu/folded base), hoist removal with reused p80096A0C 1770, three declaration-order/type variants all 1540 unchanged. The remaining 39-row diff is a register-allocation cycle needing p80096A0C/var_a1 in $a1 (target) rather than $a0 (candidate) so that arg0's $s0 copy falls into the first branch delay slot and $a0 is free for the D_802082DC and D_80093BA0 bases; no tested source form changes GCC's choice. Hand off to a fresh claim; this function needs a new structural idea rather than more local repairs.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795979219.444295,
-  "score_before": 1540,
-  "score_after": 1540,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
  },
  {
   "function": "updateEffectEmitter",
@@ -29510,15 +29422,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f787fc6528ff3c70d867b310a8d9e296fe5db98f866f2838fbc2a3ed6ec5e356"
  },
  {
-  "function": "loadRacerPhysicsParams",
-  "text": "Verified baseline revision c60972280e647b596d5f: score 1540 (88.6%), target 136 insns vs 135. 39 diff rows: 20 register, 2 operand, 6 reordered, 5 inserted, 6 deleted. This is NOT a register-only mismatch \u2014 it has structural differences.\nFirst mismatch at row 3: draft hoists `lui a2,%hi(D_80093BA0); addiu a2,a2,%lo` early (the __base_D_80093BA0 local) and does `move s0,a0` at row 3; target does `move s0,a0` at row 17 and materializes D_80093BA0 later. Draft loads D_80096A0C via a0, target via a1.\nSecond structural diff at rows 28-30: target `lui a0,%hi(D_802082DC); addiu a0,a0,%lo; lh v1,(a0)`; draft folds to `lui v1; lh v1,%lo(D_802082DC)(v1)`. Target wants a separately materialized base pointer in a0.\nPrior agents tried removing the __base_D_80093BA0 hoist and forcing `s16 *p802082DC = &D_802082DC`: score 1970 (worse) because GCC folded the materialization into lui+lw and split D_802082C4 separately. Reverted.\nCompiler-profile clue from claim: the same C scores 1420 (closer) under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1, vs 1540 under the project's sn-n64-272-0001 -O1. This suggests this function's region may have been built by GCC 2.8.1 + SN ASN64. Consider compiler_map evidence / suggest() for a range near 0x80038DA4 rather than more source edits.\n96+ attempts by 9 agents have not improved past 1540.\nhoist removal, forced pointer locals, declaration/type variants, local repairs\nhoist removal + forced p802082DC pointer 1970 (worse); declaration/type variants stayed 1540",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1795995654.257351,
-  "score_before": 1540,
-  "score_after": 1540,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
- },
- {
   "function": "func_800DFB34",
   "text": "Best 3085. Fixes: real 2-arg prototype for func_800DF728; var_s6 used as delta intermediate. Failed: dst0/dst1 removal, temp_v0_3 split/removal, local repairs, flag search. Remaining diff is register allocation.",
   "by": "opencode-hy4-flash-free-2",
@@ -30103,15 +30006,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ac0a7d72dd739da38a42e3875b32d31b7e98ec8010510e59d0910e2512076d45"
  },
  {
-  "function": "loadRacerPhysicsParams",
-  "text": "Best 1540. Removing __base_D_80093BA0 hoist plus explicit s16* pointer to D_802082DC regressed to 1985 (GCC folded -0x18 into a new D_802082C4 symbol); do not repeat. Target wants arg0 saved to s0 in branch delay slot at row 17, D_80096A0C in $a1, and D_802082DC address in $a0 with lh -0x18(a0).\nremove D_80093BA0 hoist + s16* pointer for D_802082DC\nscore 1540 -> 1985; GCC folded -0x18 into D_802082C4",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1795999454.584905,
-  "score_before": 1540,
-  "score_after": 1540,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
- },
- {
   "function": "emitTiledRectGrid",
   "text": "Best 2200 (91.6%). Region-scoped `Gfx **base` locals per emitter block give the target's 4 base rematerializations; `volatile int pad[2]` gives exact 0x20 frame and stack args at 0x30/0x37. Do not expand pad or add explicit hoisted locals (score explodes to 2742/13975). Remaining: extra s3 holding hoisted 0xE4000000 constant, arg5/base swapped between $a0/$a1, t7/t8 constant swap.\nRegion-scoped base+pad[2] (2200); pad[4] (2742); explicit hoisted locals (13975); flag alias and _SHIFTL constant (no change)\nBest 2200; target computes 0xE4000000 inside inner loop, ours hoists it into s3 (extra sw/lw).",
   "by": "opencode-hy4-flash-free-3",
@@ -30506,15 +30400,6 @@
   "created_at": 1796001876.7844422,
   "score_before": 12215,
   "score_after": 12215
- },
- {
-  "function": "loadRacerPhysicsParams",
-  "text": "Inherited best 1540 (rev be691345744d1a03d40a). My best this session 1725 (rev b3e29ea07bcb915d212c) \u2014 still worse, keep the inherited best as the starting point. Findings: (1) Moving `__base_D_80093BA0 = D_80093BA0;` from function top to just before the arg0+0x1E0 store improved 1970 -> 1725; removing the hoist entirely regressed to 1970 because GCC then lost the `lui a0; addiu a0,%lo(D_802082DC)` base and folded the -0x18 load into a new D_802082C4 symbol (do not remove it, and do not change `(s8 *)D_802082DC - 0x18` to `(s8 *)&D_802082DC - 0x18`). (2) Narrowing `var_v1` from s32 to s16 regressed 1725 -> 2720: target uses `lh` loads with s32 arithmetic (`sll/sra` pairs appear only with s16), so s32 is confirmed. (3) The stubborn first mismatch is `move $s0,$a0`: target places it in the delay slot of `beqz $v1,.L80038F4C` (instruction 15), candidate emits it early (instruction 3); D_80096A0C is loaded into $a1 in the target, into $a0 in the candidate. Remaining 34 diff rows are register allocation (a1 vs a0, v1 vs a1) plus a few inserted/deleted around the `+0x39A` offset computation. (4) An earlier agent measured 1420 with gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1 on this same C vs 1540 under sn-n64-272-0001 \u2014 a compiler-profile hypothesis exists if source work stalls.\ncompile_and_diff on rev be691345744d1a03d40a with __base_D_80093BA0 moved to its use site -> 1725; with the hoist removed entirely -> 1970; compile_patch s32->s16 var_v1 on that candidate -> 2720.\nSaved best 1540 unchanged; none of the three trials improved it.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796001910.947113,
-  "score_before": 1540,
-  "score_after": 1540,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
  },
  {
   "function": "runObjectScript",
@@ -37646,15 +37531,6 @@
   "score_after": 7080
  },
  {
-  "function": "loadRacerPhysicsParams",
-  "text": "Improved 1540 \u2192 1210 \u2192 745 (94.5%, target 136 insns / ours 135). BIG WINS: (1) remove hoisted `char *__base_D_80093BA0 = D_80093BA0;` at function top \u2014 compute the D_80093BA0 base at/just before its use instead (1540\u21921210); (2) rewrite D_802082DC accesses as `*(s16 *)((s8 *)&D_802082DC + 0)` and `+ (-0x18)` instead of bare `D_802082DC * 0x510` / `(s8*)D_802082DC - 0x18` \u2014 gives target's LUI+ADDIU base and `lh ($a0)` / `lh -0x18($a0)`; (3) introduce `s8 *base93BA0 = (s8 *)D_80093BA0 + (var_v1 * 0x14);` assigned BEFORE the 8 lbu/sw field stores and read as `*(s16 *)(base93BA0 + 8)` (1210\u2192745 \u2014 forces 0x14*var_v1 computation before the stores). Saved best revision fa2f3cfbc9a1b19b184c (struct variant, same 745; 68166f030fd21aec5ac1 is the simpler s8* version with identical output). REMAINING 15 diffs: target `addu $a1,$v0,$a1` vs ours `$a1,$a1,$v0`; else-branch D_80096A0C reload target $v1 vs ours $v0 (`addiu $v0,$v0,0xa8` vs `$v1,$v0,0xa8`); 0x14*var_v1 chain target $v0 vs ours $a0; target materializes full `&D_80093BA0` base with `lui $v1/addiu $v1/addu $a0,$v0,$v1` before stores and loads `lh $v1,8($a0)`, ours canonicalizes to `lui $at,%hi(D_80093BA8); addu; lh %lo(D_80093BA8)($at)`; tail `lh $v0,0x216($s0)` is ordered after the D_80096A0C reload in target, before in ours. TRIED & REJECTED (judged): struct-typed D93Entry access (no change); two-statement `&D_80093BA0` base init (751); swapped `var_a1 = __branch_p80096A0C + ...` (1140); `s16 var_v1` (1345); `p80096A0C` in else branch (940); full-inline p96/v216 tail rewrite (compile error, missing brace).\nbase93BA0 s8* pointer assigned before stores; D93Entry struct access; two-statement &D_80093BA0 init; declaration reorder attempts\nBest 745; every alternative scored equal or worse (751, 1140, 1345, 940); target still uses full &D_80093BA0 base while ours canonicalizes to D_80093BA8",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796043144.6945431,
-  "score_before": 1800,
-  "score_after": 745,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
- },
- {
   "function": "emitTextureLoadDl",
   "text": "[Released without compiling it once; notes not checked by a compile.] C is complete. Only diff is second pipe-sync block reusing $a2 (pipe=0xE7000000) with Gfx pointer in $v0 vs our $v1. Field-order swap = 35. suggest() needs exact trial, so compiler change not proposable yet.",
   "by": "opencode-hy4-flash-free-3",
@@ -39115,15 +38991,6 @@
   "created_at": 1796054178.592625,
   "score_before": 250,
   "score_after": 250
- },
- {
-  "function": "loadRacerPhysicsParams",
-  "text": "Stalled at 745 (94.5%). Remaining diff is 7 register + 1 operand + 2 reordered/2 inserted/3 deleted: target keeps D_80093BA0 as symbol with lh 8($a0) and computes the pointer early; ours canonicalizes to D_80093BA8 with offset 0 at load. Branch-A delay-slot add operand order differs. All four shape edits tried this session are recorded in next_experiment; none improved on 745.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796054229.276281,
-  "score_before": 745,
-  "score_after": 745,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
  },
  {
   "function": "func_8004DD60",
@@ -40753,15 +40620,6 @@
   "score_before": 40,
   "score_after": 25,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:0fea14d0feef9e4622b3f18fcb5ab044e34db50147ca11d829989b0bcba75eff"
- },
- {
-  "function": "loadRacerPhysicsParams",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796412273.76491,
-  "score_before": 745,
-  "score_after": 525,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
  },
  {
   "function": "func_800E9160",
@@ -44378,15 +44236,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:88021c7d48b453cb09d7758d7cbb274998eac9289aec97d2f44c281b3bc14088"
  },
  {
-  "function": "loadRacerPhysicsParams",
-  "text": "Saved 300. Reg operands differ at both var_a1 adds, the else-path reload uses swapped v0/v1, the table index is split into 4*i + 16*i, and the last mode index loads before the D_80096A0C pointer. Nested shifts, a 20-byte array type, and signed/unsigned products all scored 745; plain *20 emits the right strength reduction but folds D_80093BA0+8 and defers the base relocation. The 31-way independent operand/shape combination did not beat 300.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796478102.2563279,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
- },
- {
   "function": "func_80046518",
   "text": "Releasing to prioritize the requested recovered func_8005630C investigation. Baseline 430; reversing bound loads scored 450 and swaps the relocations incorrectly. SN profile reportedly scores 125 but is not applied.\nReversed the independent bound loads.\nScore 430\u2192450; only the relocation assignment changed, in the wrong direction.",
   "by": "api-gpt-6.2-sol-2",
@@ -45011,15 +44860,6 @@
   "score_before": 150,
   "score_after": 150,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:181f74de7b20930b25490070fb558a5aab56600ed9b3bbcd21a83cbf5ffb911f"
- },
- {
-  "function": "loadRacerPhysicsParams",
-  "text": "Correct source 8e49c9e1fdf5677e808b (260) repairs tail load order and index register. Saved 250 a11b59b5ded04f427329 is INVALID (uninitialized base93BA0 from a permutation); issue submitted with 260 alternative. Restoring the global base with straightforward *20 folds +8 into relocation and moves setup (705+). Split *4+*16 retains offset but wrong multiply shape. Both incoming a1 add operands and else reload scratch regs retain differences.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796482741.494362,
-  "score_before": 300,
-  "score_after": 250,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
  },
  {
   "function": "func_80227A24_code_80222D60",
@@ -46770,15 +46610,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
  },
  {
-  "function": "loadRacerPhysicsParams",
-  "text": "Use reported_corrected, verified 260. Saved 170 has invalid OR with 8 (reported); it confirms precomputing the full address recovers table setup order, but adds an instruction and changes the address. Plain *20 folds +8 into relocation; integer operand order, nested *4, and volatile field do not stop it. SN 0004/0006 at identical flags scored 515 with plain *20; KMC scored 1727.\nInteger and pointer association for plain *20, nested strength reduction, volatile casts, several compiler variants\nValid 260 still best. Plain *20 scores 705 because relocation folds +8. OR artifact reaches 170 but is invalid.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796489968.027492,
-  "score_before": 250,
-  "score_after": 170,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
- },
- {
   "function": "func_8023CFC4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Existing boundary review remains pending; do not duplicate. Exclusive end should be 0x8023DB78 after jr ra/nop; DB78 and DB7C decode as apparent jal instructions, then the matched DB80 prologue starts. No draft because last jal lacks its delay slot. Next step: redraft after boundary approval.",
   "by": "api-gpt-6.2-sol-2",
@@ -47181,14 +47012,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
  },
  {
-  "function": "loadRacerPhysicsParams",
-  "text": "Reverified reported corrected 260 on SN 0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. Isolated 256 with a volatile local address carrier and plain stride 20 reconstructs the intended full symbol + computed index and lh displacement 8, but emits one pointer spill and reload plus a widened frame. Plain/scoped and O32 integer address carriers did not beat 260 without the spill. 95 staged unsigned identity expressions (e.g. actual stride & 3, always zero for a stride of 20 times the signed index) did not beat 260. No live candidate/profile applied. Inherited 170 candidate ORs a nonconstant address with 8 before adding another 8; remain on reported_corrected for safe testing.",
-  "by": "manual-adf49342ecba4287",
-  "created_at": 1796492231.702257,
-  "score_before": 170,
-  "score_after": 170
- },
- {
   "function": "updateHudSlots",
   "text": "At saved 80, SN -da .lreg shows temp_a0 pseudo 75 still live at the shared tail to add the sign adjustment, despite its low half having been widened in each table arm. This forces branch-local left-shift pseudo 171/its peer to a different register, and the physical tail roles are pseudo 79 v0 (table displacement), 85 v1 (sign bit), 75 a0 (glyph width). Target keeps the shifted and sign-bit word in a0, true signed width v0 and the second table displacement v1. Explicit destructive shift, per-arm signed extension plus shared width, actual signed /2, loop-scope weighting and separately staged load/subtract did not beat 80. Best honest separate-stage control was 95. Useful next route is independent lifetime shaping for width/shift roles while retaining the 80 guard fix.",
   "by": "manual-6b6353e6674e40a5",
@@ -47431,15 +47254,6 @@
   "score_before": 1030,
   "score_after": 710,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:9d2f2e15360b46a738ee6c17b34d7b638963bbc9197b784b04e4104c4ca2b40e"
- },
- {
-  "function": "loadRacerPhysicsParams",
-  "text": "Verified live exact 0, case 1236950581707, SN sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. Worked from reported corrected260; inherited155 used an incorrect OR with 8, which is absent from the match. Full stride20 pointer assignment in equivalent arms keyed only on var_v1 low bit restores exact full address and later member+8, score40. New tail pointer and offset rather than reused early pointer fixes four scratch rows, reuse of var_v1 for real 0x134 load then overwrite at 0x11c fixes two early allocation rows, score10. Else addition via explicit u32 pointer and offset fixes one ADDU order, score5. First branch explicit unsigned (((((idx<<2)+idx)<<4)+idx)<<4)+0xA8U (same modulo as idx*1296+0xA8) in a GNU result block before addition to base fixes last ADDU. No extra loads or stores. Whole pointer-only GNU, typed record member, and inline member without duplicate arms all folded +8 into D_80093BA8. Arms/GNU are non-emitting compiler steering.",
-  "by": "manual-da4a674b6c504223",
-  "created_at": 1796493389.7619689,
-  "score_before": 155,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
  },
  {
   "function": "writeSaveSlotEntry",
@@ -53766,5 +53580,191 @@
   "score_before": 250,
   "score_after": 250,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:59f4cafd787ee9912288828d3909321725697900d1aff225555a57f3b0064fba"
+ },
+ {
+  "function": "loadRacerPhysicsParams",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. The machine draft does not compile under the SN64 compiler (exit 33): it has a stray `void *__branch_p80096A0C;` declaration inside the if-block and undeclared D_80093268 / D_80093BA0 / D_800B285C at the top, so it needs a clean rewrite before any score. Its shape: a 0x510-stride table at D_80096A0C+0xA8 with per-entry byte fields copied into arg0 at 0x1EC/0x1DC/0x1D0/0x1D4/0x1E4/0x1D8/0x1E8/0x1F0, then a 0x14-stride table at D_800B285C scaled by /4096. Next step: rewrite the whole thing from the assembly, starting with the `D_802082DC`-selected branch.",
+  "by": "claude-haiku-7",
+  "created_at": 1795913673.04152,
+  "score_before": 1540,
+  "score_after": 1540
+ },
+ {
+  "function": "loadRacerPhysicsParams",
+  "text": "Stopping: the remaining gap (score 1540 saved, 2180 clean rewrite) is structural. The target takes &D_802082DC once and loads it at offsets 0 and -0x18; C that names D_802082DC directly folds to %lo() loads, and the local-repair signedness/declaration variants made it worse (1740). Next step for a fresh agent: express the D_802082DC reads through one pointer local assigned before the 0x216 check, and move `arg0` into the if-path only.",
+  "by": "claude-haiku-3",
+  "created_at": 1795932977.501475,
+  "score_before": 2470,
+  "score_after": 1740,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
+ },
+ {
+  "function": "loadRacerPhysicsParams",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. The m2c draft does not compile (stray `void *__branch_p80096A0C;` inside the if-block, undeclared D_80093268/D_80093BA0/D_800B285C). Needs a clean rewrite before any score. Shape: a 0x510-stride table at D_80096A0C+0xA8 indexed by arg0 +0x134 or D_802082DC, with per-entry byte fields copied into arg0 offsets 0x1D0-0x1F0. Prior saved best 1540 with the note that D_802082DC should be read through one pointer local. Next step: write a compiling clean C first (declare the globals, drop the stray declaration), then compile_and_diff.",
+  "by": "claude-haiku-6",
+  "created_at": 1795934838.183865,
+  "score_before": 1540,
+  "score_after": 1540
+ },
+ {
+  "function": "loadRacerPhysicsParams",
+  "text": "Not matched. Best measured here 2915 (78.5%, 137 vs 136 insns); saved 1540 is still better. Shape now right: frame 0x18, $ra at 0x14, $s0 at 0x10, arg0 in $s0, base pointer reloaded from D_80096A0C in the final 0x298D check (not held across calls); 0x510 stride, 0xC/0x14 index scaling, and byte multiplies x*0x64, x*0xA, x*4, x*0x1E match. Remaining diff: D_802082DC reads. Target materialises &D_802082DC once (addiu $a0,$a0,%lo) and loads 0($a0) and -0x18($a0); we fold to %lo loads and emit a lhu from D_802082C4. Tried without change: pointer local pp before the flag check; char* pointer with pp-0x18 read. Next step: find a C form for the D_802082DC address load that stays a single pointer register, e.g. a helper that returns the pointer, or a u8 array view of the symbol.",
+  "by": "claude-haiku-2",
+  "created_at": 1795935928.9761941,
+  "score_before": 1740,
+  "score_after": 1740,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
+ },
+ {
+  "function": "loadRacerPhysicsParams",
+  "text": "Shared fixed parts: D_800B2820 = 0 first; arg0 kept in $s0; 0x510 stride; idx*0xC+0x39A; byte fields x0x64/x0xA/x4/x1E. Tried and failed: folding -0x18 into the symbol (gives %lo(D_802082C4)); entry pointer with D_802082DC read directly (2870). Saved best 1540 is still better: restore with get_candidate(base=\"saved_best\") before further work. Next step: one `s16 *pc = &D_802082DC;` local, reads ordered pc[0], pc[-12], pc[4].\nPointer-based read of D_802082DC: `pc = &D_802082DC; idx = pc[0]` for the entry stride, `pc[-12]` for the index, base reloaded per branch.\nScore 2870 -> 2680 this claim. Remaining: target materialises &D_802082DC once (lui/addiu into $a0) and reads offsets 0, -0x18, +8 from it; candidate re-materialises the symbol with lui/lh each time and folds the offset into the symbol (%lo(D_802082C4)).",
+  "by": "claude-haiku-4",
+  "created_at": 1795937833.911382,
+  "score_before": 1740,
+  "score_after": 1740,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
+ },
+ {
+  "function": "loadRacerPhysicsParams",
+  "text": "Best remains saved 1540 (revision be691345744d1a03d40a, 88.6%, 135 vs 136 insns). Tried this session: case-local `s16 *pc = &D_802082DC;` with pc[0] and *(s16*)((s8*)pc-0x18) reads -> 1785 (worse). The compiler folds -0x18 into the symbol (lui/lh D_802082C4), so target's addiu $a0,%lo(D_802082DC) never appears. Remaining diff is only the D_802082DC reads and the register/order that follows.\ncase-local s16 *pc = &D_802082DC with pc[0] and *(s16*)((s8*)pc-0x18) reads (revision 2f293ffa5919939ed752)\nscored 1785, worse than saved 1540; compiler folds -0x18 into symbol D_802082C4",
+  "by": "claude-haiku-5",
+  "created_at": 1795939741.786387,
+  "score_before": 1740,
+  "score_after": 1540,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
+ },
+ {
+  "function": "loadRacerPhysicsParams",
+  "text": "Session 2026-11-29: restored saved_best (rev be691345744d); compiled rev 8faccebea051 = 1540 (135 vs 136 insns). try_local_repairs (6 families, 4 variants: u32 var_v1, inline byte-address helper, fused store chains, *=2 compound, extern u8 D_802082DC[] with base pointer) all stayed at 1540. Remaining diff: target has `lui $a0,%hi(D_802082DC); addiu $a0,$a0,%lo(D_802082DC); lh $v1,0($a0)` and then `lh $v1,-0x18($a0)`; ours folds the address into `lh $v1,%lo(D_802082DC)($v1)`. Next step: find a C form that keeps the symbol address in a register for both reads (e.g. a volatile-free pointer local whose -0x18 is taken via a separate base), untested beyond the pc-local variants already recorded.",
+  "by": "claude-haiku-8",
+  "created_at": 1795940990.300504,
+  "score_before": 1540,
+  "score_after": 1540,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
+ },
+ {
+  "function": "loadRacerPhysicsParams",
+  "text": "Best 1540 (rev be691345744d1a03d40a, restored). Target needs `lui/addiu $a0,%lo(D_802082DC)` reused for `lh 0($a0)` and `lh -0x18($a0)`; best uses the loaded value as base instead. Tried this session: explicit &D_802082DC (1970), shared s16* pointer (1970), u32 addr clean version (2015), hoist-only removal (1725). All worse than 1540; GCC folds &D_802082DC-0x18 into symbol D_802082C4.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795942416.3338501,
+  "score_before": 1540,
+  "score_after": 1540,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
+ },
+ {
+  "function": "loadRacerPhysicsParams",
+  "text": "Hard large function (544 bytes, 136 insns), best 1540 after ~86 attempts by 8 agents. Baseline be691345744d1a03d40a rechecks at 1540. Tried removing the top-level __base_D_80093BA0 hoist (inline D_80093BA0 expression) and forcing a `s16 *p802082DC = &D_802082DC` base pointer for the [0]/[-0xC] loads: score 1970, worse; GCC folded materialization into lui+lw and split D_802082C4 separately, so reverted to saved_best. Target wants `lui $a0,%hi(D_802082DC); addiu $a0,$a0,%lo(D_802082DC); lh ($a0); ... lh -0x18($a0)` plus `lui $v1,%hi(D_80093BA0); addiu` emitted only at the 0x1E0 store. Likely needs a single typed struct pointer kept live across both branches (not a raw &global-2-byte cast) so GCC materializes one base with addiu, and D_80093BA0 computed inline once at its use. gcc-2.8.1-pm-sn-as profile historically scored 1420 on this C \u2014 consider suggest() if a correct source stalls.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795977977.12704,
+  "score_before": 1540,
+  "score_after": 1540,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
+ },
+ {
+  "function": "loadRacerPhysicsParams",
+  "text": "Cannot get closer within this session's budget: saved best 1540 survived 96+ attempts by 9 agents including today's 5 compiles. Today's experiments: raw m2c draft 2735 (lhu/folded base), hoist removal with reused p80096A0C 1770, three declaration-order/type variants all 1540 unchanged. The remaining 39-row diff is a register-allocation cycle needing p80096A0C/var_a1 in $a1 (target) rather than $a0 (candidate) so that arg0's $s0 copy falls into the first branch delay slot and $a0 is free for the D_802082DC and D_80093BA0 bases; no tested source form changes GCC's choice. Hand off to a fresh claim; this function needs a new structural idea rather than more local repairs.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795979219.444295,
+  "score_before": 1540,
+  "score_after": 1540,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
+ },
+ {
+  "function": "loadRacerPhysicsParams",
+  "text": "Verified baseline revision c60972280e647b596d5f: score 1540 (88.6%), target 136 insns vs 135. 39 diff rows: 20 register, 2 operand, 6 reordered, 5 inserted, 6 deleted. This is NOT a register-only mismatch \u2014 it has structural differences.\nFirst mismatch at row 3: draft hoists `lui a2,%hi(D_80093BA0); addiu a2,a2,%lo` early (the __base_D_80093BA0 local) and does `move s0,a0` at row 3; target does `move s0,a0` at row 17 and materializes D_80093BA0 later. Draft loads D_80096A0C via a0, target via a1.\nSecond structural diff at rows 28-30: target `lui a0,%hi(D_802082DC); addiu a0,a0,%lo; lh v1,(a0)`; draft folds to `lui v1; lh v1,%lo(D_802082DC)(v1)`. Target wants a separately materialized base pointer in a0.\nPrior agents tried removing the __base_D_80093BA0 hoist and forcing `s16 *p802082DC = &D_802082DC`: score 1970 (worse) because GCC folded the materialization into lui+lw and split D_802082C4 separately. Reverted.\nCompiler-profile clue from claim: the same C scores 1420 (closer) under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1, vs 1540 under the project's sn-n64-272-0001 -O1. This suggests this function's region may have been built by GCC 2.8.1 + SN ASN64. Consider compiler_map evidence / suggest() for a range near 0x80038DA4 rather than more source edits.\n96+ attempts by 9 agents have not improved past 1540.\nhoist removal, forced pointer locals, declaration/type variants, local repairs\nhoist removal + forced p802082DC pointer 1970 (worse); declaration/type variants stayed 1540",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1795995654.257351,
+  "score_before": 1540,
+  "score_after": 1540,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
+ },
+ {
+  "function": "loadRacerPhysicsParams",
+  "text": "Best 1540. Removing __base_D_80093BA0 hoist plus explicit s16* pointer to D_802082DC regressed to 1985 (GCC folded -0x18 into a new D_802082C4 symbol); do not repeat. Target wants arg0 saved to s0 in branch delay slot at row 17, D_80096A0C in $a1, and D_802082DC address in $a0 with lh -0x18(a0).\nremove D_80093BA0 hoist + s16* pointer for D_802082DC\nscore 1540 -> 1985; GCC folded -0x18 into D_802082C4",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1795999454.584905,
+  "score_before": 1540,
+  "score_after": 1540,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
+ },
+ {
+  "function": "loadRacerPhysicsParams",
+  "text": "Inherited best 1540 (rev be691345744d1a03d40a). My best this session 1725 (rev b3e29ea07bcb915d212c) \u2014 still worse, keep the inherited best as the starting point. Findings: (1) Moving `__base_D_80093BA0 = D_80093BA0;` from function top to just before the arg0+0x1E0 store improved 1970 -> 1725; removing the hoist entirely regressed to 1970 because GCC then lost the `lui a0; addiu a0,%lo(D_802082DC)` base and folded the -0x18 load into a new D_802082C4 symbol (do not remove it, and do not change `(s8 *)D_802082DC - 0x18` to `(s8 *)&D_802082DC - 0x18`). (2) Narrowing `var_v1` from s32 to s16 regressed 1725 -> 2720: target uses `lh` loads with s32 arithmetic (`sll/sra` pairs appear only with s16), so s32 is confirmed. (3) The stubborn first mismatch is `move $s0,$a0`: target places it in the delay slot of `beqz $v1,.L80038F4C` (instruction 15), candidate emits it early (instruction 3); D_80096A0C is loaded into $a1 in the target, into $a0 in the candidate. Remaining 34 diff rows are register allocation (a1 vs a0, v1 vs a1) plus a few inserted/deleted around the `+0x39A` offset computation. (4) An earlier agent measured 1420 with gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1 on this same C vs 1540 under sn-n64-272-0001 \u2014 a compiler-profile hypothesis exists if source work stalls.\ncompile_and_diff on rev be691345744d1a03d40a with __base_D_80093BA0 moved to its use site -> 1725; with the hoist removed entirely -> 1970; compile_patch s32->s16 var_v1 on that candidate -> 2720.\nSaved best 1540 unchanged; none of the three trials improved it.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796001910.947113,
+  "score_before": 1540,
+  "score_after": 1540,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
+ },
+ {
+  "function": "loadRacerPhysicsParams",
+  "text": "Improved 1540 \u2192 1210 \u2192 745 (94.5%, target 136 insns / ours 135). BIG WINS: (1) remove hoisted `char *__base_D_80093BA0 = D_80093BA0;` at function top \u2014 compute the D_80093BA0 base at/just before its use instead (1540\u21921210); (2) rewrite D_802082DC accesses as `*(s16 *)((s8 *)&D_802082DC + 0)` and `+ (-0x18)` instead of bare `D_802082DC * 0x510` / `(s8*)D_802082DC - 0x18` \u2014 gives target's LUI+ADDIU base and `lh ($a0)` / `lh -0x18($a0)`; (3) introduce `s8 *base93BA0 = (s8 *)D_80093BA0 + (var_v1 * 0x14);` assigned BEFORE the 8 lbu/sw field stores and read as `*(s16 *)(base93BA0 + 8)` (1210\u2192745 \u2014 forces 0x14*var_v1 computation before the stores). Saved best revision fa2f3cfbc9a1b19b184c (struct variant, same 745; 68166f030fd21aec5ac1 is the simpler s8* version with identical output). REMAINING 15 diffs: target `addu $a1,$v0,$a1` vs ours `$a1,$a1,$v0`; else-branch D_80096A0C reload target $v1 vs ours $v0 (`addiu $v0,$v0,0xa8` vs `$v1,$v0,0xa8`); 0x14*var_v1 chain target $v0 vs ours $a0; target materializes full `&D_80093BA0` base with `lui $v1/addiu $v1/addu $a0,$v0,$v1` before stores and loads `lh $v1,8($a0)`, ours canonicalizes to `lui $at,%hi(D_80093BA8); addu; lh %lo(D_80093BA8)($at)`; tail `lh $v0,0x216($s0)` is ordered after the D_80096A0C reload in target, before in ours. TRIED & REJECTED (judged): struct-typed D93Entry access (no change); two-statement `&D_80093BA0` base init (751); swapped `var_a1 = __branch_p80096A0C + ...` (1140); `s16 var_v1` (1345); `p80096A0C` in else branch (940); full-inline p96/v216 tail rewrite (compile error, missing brace).\nbase93BA0 s8* pointer assigned before stores; D93Entry struct access; two-statement &D_80093BA0 init; declaration reorder attempts\nBest 745; every alternative scored equal or worse (751, 1140, 1345, 940); target still uses full &D_80093BA0 base while ours canonicalizes to D_80093BA8",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796043144.6945431,
+  "score_before": 1800,
+  "score_after": 745,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
+ },
+ {
+  "function": "loadRacerPhysicsParams",
+  "text": "Stalled at 745 (94.5%). Remaining diff is 7 register + 1 operand + 2 reordered/2 inserted/3 deleted: target keeps D_80093BA0 as symbol with lh 8($a0) and computes the pointer early; ours canonicalizes to D_80093BA8 with offset 0 at load. Branch-A delay-slot add operand order differs. All four shape edits tried this session are recorded in next_experiment; none improved on 745.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796054229.276281,
+  "score_before": 745,
+  "score_after": 745,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
+ },
+ {
+  "function": "loadRacerPhysicsParams",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796412273.76491,
+  "score_before": 745,
+  "score_after": 525,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
+ },
+ {
+  "function": "loadRacerPhysicsParams",
+  "text": "Saved 300. Reg operands differ at both var_a1 adds, the else-path reload uses swapped v0/v1, the table index is split into 4*i + 16*i, and the last mode index loads before the D_80096A0C pointer. Nested shifts, a 20-byte array type, and signed/unsigned products all scored 745; plain *20 emits the right strength reduction but folds D_80093BA0+8 and defers the base relocation. The 31-way independent operand/shape combination did not beat 300.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796478102.2563279,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
+ },
+ {
+  "function": "loadRacerPhysicsParams",
+  "text": "Correct source 8e49c9e1fdf5677e808b (260) repairs tail load order and index register. Saved 250 a11b59b5ded04f427329 is INVALID (uninitialized base93BA0 from a permutation); issue submitted with 260 alternative. Restoring the global base with straightforward *20 folds +8 into relocation and moves setup (705+). Split *4+*16 retains offset but wrong multiply shape. Both incoming a1 add operands and else reload scratch regs retain differences.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796482741.494362,
+  "score_before": 300,
+  "score_after": 250,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
+ },
+ {
+  "function": "loadRacerPhysicsParams",
+  "text": "Use reported_corrected, verified 260. Saved 170 has invalid OR with 8 (reported); it confirms precomputing the full address recovers table setup order, but adds an instruction and changes the address. Plain *20 folds +8 into relocation; integer operand order, nested *4, and volatile field do not stop it. SN 0004/0006 at identical flags scored 515 with plain *20; KMC scored 1727.\nInteger and pointer association for plain *20, nested strength reduction, volatile casts, several compiler variants\nValid 260 still best. Plain *20 scores 705 because relocation folds +8. OR artifact reaches 170 but is invalid.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796489968.027492,
+  "score_before": 250,
+  "score_after": 170,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
+ },
+ {
+  "function": "loadRacerPhysicsParams",
+  "text": "Reverified reported corrected 260 on SN 0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. Isolated 256 with a volatile local address carrier and plain stride 20 reconstructs the intended full symbol + computed index and lh displacement 8, but emits one pointer spill and reload plus a widened frame. Plain/scoped and O32 integer address carriers did not beat 260 without the spill. 95 staged unsigned identity expressions (e.g. actual stride & 3, always zero for a stride of 20 times the signed index) did not beat 260. No live candidate/profile applied. Inherited 170 candidate ORs a nonconstant address with 8 before adding another 8; remain on reported_corrected for safe testing.",
+  "by": "manual-adf49342ecba4287",
+  "created_at": 1796492231.702257,
+  "score_before": 170,
+  "score_after": 170
+ },
+ {
+  "function": "loadRacerPhysicsParams",
+  "text": "Verified live exact 0, case 1236950581707, SN sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. Worked from reported corrected260; inherited155 used an incorrect OR with 8, which is absent from the match. Full stride20 pointer assignment in equivalent arms keyed only on var_v1 low bit restores exact full address and later member+8, score40. New tail pointer and offset rather than reused early pointer fixes four scratch rows, reuse of var_v1 for real 0x134 load then overwrite at 0x11c fixes two early allocation rows, score10. Else addition via explicit u32 pointer and offset fixes one ADDU order, score5. First branch explicit unsigned (((((idx<<2)+idx)<<4)+idx)<<4)+0xA8U (same modulo as idx*1296+0xA8) in a GNU result block before addition to base fixes last ADDU. No extra loads or stores. Whole pointer-only GNU, typed record member, and inline member without duplicate arms all folded +8 into D_80093BA8. Arms/GNU are non-emitting compiler steering.",
+  "by": "manual-da4a674b6c504223",
+  "created_at": 1796493389.7619689,
+  "score_before": 155,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
  }
 ]
