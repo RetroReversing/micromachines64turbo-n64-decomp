@@ -18,13 +18,15 @@ inline static s8 *inline_fn(s16 *arg0)
   return (s8 *) arg0;
 }
 
-void runObjectScript(s16 arg0, s32 arg1)
+/* Runs one object's script: applies each command from the script list (initial
+   placement, table setup, velocity) until its end marker, then records the
+   script's timing in the slot table. */
+void runObjectScript(s16 objIndex, s32 scriptId)
 {
-  
-s32 __repair_phase___index_D_800B8594;
-  
-  u16 sp10[3];
-  s32 sp18[4];
+  s32 __repair_phase___index_D_800B8594;
+
+  u16 inputVec[3];
+  s32 outVec[4];
   s16 sp2E;
   u16 sp36;
   s32 a0x;
@@ -34,27 +36,27 @@ s32 __repair_phase___index_D_800B8594;
   s16 temp_v0;
   s16 temp_v1;
   s32 var_s4;
-  
+
   s32 temp_v1_2;
   s32 var_s2;
-  
+
   s32 var_v0;
   void *temp_s0;
   int temp;
   int temp2;
-  sp2E = arg0;
-  sp36 = (arg1 & 0xFFFF);
+  sp2E = objIndex;
+  sp36 = (scriptId & 0xFFFF);
   var_s2 = 0;
   do
   {
     do
     {
-      var_s4 = *((s16 *) (D_800964E8 + (((s32) ((arg1 & 0xFFFF) << 0x10)) >> 0xF)));
+      var_s4 = *((s16 *) (D_800964E8 + (((s32) ((scriptId & 0xFFFF) << 0x10)) >> 0xF)));
     }
     while (0);
   }
   while (0);
-  key = arg0;
+  key = objIndex;
   var_v0 = var_s4 * 4;
   do
   {
@@ -86,14 +88,14 @@ s32 __repair_phase___index_D_800B8594;
 
       case 5:
         { u8 *bp = data_802081A8; temp_s0 = bp + key * 0x270; }
-        sp10[0] = (u16) (*((s16 *) (inline_fn(temp_s1) + 2)));
-        sp10[1] = (u16) (*((s16 *) (inline_fn(temp_s1) + 4)));
-        sp10[2] = (u16) (*((s16 *) (inline_fn(temp_s1) + 6)));
+        inputVec[0] = (u16) (*((s16 *) (inline_fn(temp_s1) + 2)));
+        inputVec[1] = (u16) (*((s16 *) (inline_fn(temp_s1) + 4)));
+        inputVec[2] = (u16) (*((s16 *) (inline_fn(temp_s1) + 6)));
         __repair_phase___index_D_800B8594 = key * 0x18;
-        func_80055CB4(temp_s0, *(s32 *)(D_800B8594 + __repair_phase___index_D_800B8594), sp10, sp18);
-        *((s32 *) (inline_fn(temp_s0) + 0)) = (s32) (sp18[0] << 8);
-        *((s32 *) (inline_fn(temp_s0) + 4)) = (s32) (sp18[1] << 8);
-        *((s32 *) (inline_fn(temp_s0) + 8)) = (s32) (sp18[2] << 8);
+        func_80055CB4(temp_s0, *(s32 *)(D_800B8594 + __repair_phase___index_D_800B8594), inputVec, outVec);
+        *((s32 *) (inline_fn(temp_s0) + 0)) = (s32) (outVec[0] << 8);
+        *((s32 *) (inline_fn(temp_s0) + 4)) = (s32) (outVec[1] << 8);
+        *((s32 *) (inline_fn(temp_s0) + 8)) = (s32) (outVec[2] << 8);
         *((s32 *) (inline_fn(temp_s0) + 0xC)) = (s32) (*((s32 *) (inline_fn(temp_s0) + 0)));
         *((s32 *) (inline_fn(temp_s0) + 0x10)) = (s32) (*((s32 *) (inline_fn(temp_s0) + 4)));
         *((s32 *) (inline_fn(temp_s0) + 0x14)) = (s32) (*((s32 *) (inline_fn(temp_s0) + 8)));
@@ -170,4 +172,3 @@ scan_repeat:
     func_80053EE0((s16) sp36);
   }
 }
-

@@ -8555,15 +8555,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
  },
  {
-  "function": "runObjectScript",
-  "text": "Structure is largely right (candidate bd5bce62623517dce032, score 9397; saved best 3843 is a different source). Switch on rec[0] (records 10 bytes, idx*5 s16). Case order matters for the jump table: order cases 2,3,5,6, then 0/1/4/7 group (s2 += rec[4]) last, with 8..15 explicit so sltiu bound is 0x10. Case 5 (func_80055CB4 call) jumps to the same group. Remaining: frame is 0x70 vs target 0x68 (8 extra bytes of locals), register allocation for arg0/arg1 spills (target sh a0->0x2E(sp), sh a1->0x36(sp)), and jtbl entry 0 / one entry still differ by 0x10 (DB8 vs DB0 layout). Next step: shrink locals (try dropping `out`/`in` declared order or using a single s32 local) and check whether 8..15 cases should be a default instead.",
-  "by": "claude-haiku-2",
-  "created_at": 1795916213.039223,
-  "score_before": 24029,
-  "score_after": 9397,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
- },
- {
   "function": "func_80222D60_code_80222D60",
   "text": "Not matched. Cleaned rewrite (for-loops instead of do{}while(0)/goto) scored 5647; saved best 2370. The first-differing region is the start of the function: target computes the sp24 pointer and calls in a different order, and the stack slots (sp1F/sp2C/sp24) are placed differently. Next step: restore saved_best, keep its structure, and fix the stack-slot layout before touching the inner switch.",
   "by": "claude-haiku-6",
@@ -19548,15 +19539,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:90c2bcc30bcc278fb2c773dfb165a0a11daa12a6dd02ff9703fce8af375653c3"
  },
  {
-  "function": "runObjectScript",
-  "text": "Not matched. Restored saved best (rev bd6021e8b2953b17cbca, score 3843); nothing new compiled after that. My stub rewrite (rev a09ed62105eddfd592a3, score 26743) was worse and is discarded. Target is 294 insns; the candidate frame is 0x30 vs target 0x68, and the switch jump table (jtbl_80026D68) data differs from the ROM, so case set and order must be fixed first. Next step: rebuild the case set from the target jump-table entries, then fix the 0x68 frame before touching registers.",
-  "by": "claude-haiku-7",
-  "created_at": 1795942384.055936,
-  "score_before": 9397,
-  "score_after": 9397,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
- },
- {
   "function": "appendTextureStripCommands",
   "text": "Session haiku-6 (low effort): rewrite with per-packet gfx local scored 2044, worse than saved 1035. Target keeps a 0x20 frame with s0-s2 saved; the rewrite has a 0x10 frame with s0-s1 only, and the register assignment differs across ~184 rows, so the rewrite direction does not get closer. Releasing without further compiles. Next step: get_candidate(base=\"saved_best\") to restore the 1035 candidate, then find what forces the third callee-saved register (s2) live across the loop body; the target loads D_802082DF/D_8020854F before the first packet and keeps var_t3 live through the loop.",
   "by": "claude-haiku-6",
@@ -20100,15 +20082,6 @@
   "score_before": 17973,
   "score_after": 16946,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bb90f5fd22fcd9d24a234108351ebc03ec9310a36925c9d3183bf3d3325a9be3"
- },
- {
-  "function": "runObjectScript",
-  "text": "Session 2 (claude-haiku-6): restored saved_best rev bd6021e8b2953b17cbca (score 3843). A stripped rewrite scored 22635 and was discarded \u2014 the switch body with its per-case stores is required, not optional. Not attempted further this session; no new matches. Still open: target frame 0x68 vs candidate 0x50/0x70; jump table jtbl_80026D68 data must agree with case order.",
-  "by": "claude-haiku-6",
-  "created_at": 1795944219.141044,
-  "score_before": 9397,
-  "score_after": 9397,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
  },
  {
   "function": "func_80055848",
@@ -30287,15 +30260,6 @@
   "score_after": 1134
  },
  {
-  "function": "runObjectScript",
-  "text": "Improved best 3391 -> 3105, revision 10bd88673f929d2ec57e. Kept: word load `*(s32*)(D_800B8594+idx)`; `s32 sp18[4]` (leave out-of-range sp18[9] ref) fixes frame 0x80->0x68; empty cases 8..15 give the 16-entry jump table. Discarded as worse: sp18[3]+sp3C split (4112/4007), case 5 reusing sp18[9] (4012). ROM jtbl_80026D68: cases 0,1,4,7 -> +0x368; 2 -> +0xE0; 3 -> +0x15C; 5 -> +0x1A0; 6 -> +0x254; 8..15 -> +0x370. Remaining: 303 vs 294 insns; repeated sll/sra sign-extension of arg0; jtbl entry 0 at 0x80053DCC vs ROM 0x80053DB0.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795997944.534504,
-  "score_before": 3391,
-  "score_after": 3105,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
- },
- {
   "function": "func_8023B270_code_8022EED0",
   "text": "Improved inherited 3620 -> 3260, best revision 62db29e72fb134853479. Winning edits: `unsigned int temp_a1;` -> `s32 temp_a1;` (3620->3530; target uses `sra $a1,$a1,0x10`, candidate had `andi $a1,$a1,0xffff`), then `s16 var_a1_2;` -> `s32 var_a1_2;` (3530->3260). Remaining 66 diff rows, mostly register allocation in the loop. First mismatch: target `addiu $a1,$s1,-0xcd` (s1 = &D_800BBC1D), candidate `addiu $a1,$s0,-0xc8` (s0 = &D_800BBC1D-5); GCC factored the -5 base into too many calls. Also target `lh` vs candidate `lhu` loads, `bnel` vs `beq` branch polarity, 0xD/0xE block order, and temp_a2 sign-bit chain register choices. Tried and worse: handoff's temp_a2/temp_a1 restructure (4170), branch reorder removing goto/do-while (3885), `s16 var_v1` (3830), `s32 temp_a0` (3680), p54/p74 assignment swap (3660), `s32 temp` (3410). `(u8*)((s8*)&D_800BBC1D - 0xCD)` cast form and -5 cast change had no effect on the -0xCD row.",
   "by": "opencode-hy4-flash-free-5",
@@ -30568,15 +30532,6 @@
   "score_before": 2005,
   "score_after": 2005,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a2e3c3f6e30797e2b55f375ad8830e06b746b7184982bd9b0141181c70187a17"
- },
- {
-  "function": "runObjectScript",
-  "text": "Best C revision 7bf283f996dd313753e8, score 1774 (started at 2920). Verified improvements: (1) assign `a0x = arg0` AFTER the D_800964E8 table load, not at function top - moves the sign extension into the target's position; (2) declare loop index `var_s4` as s32, not s16 - removes extra `sll/sra 16` pair; (3) `s32 sp18[6]` gives target frame 0x68 (sp18[4] gives 0x60), but shifts sp2E/sp36 to 0x36/0x3E instead of 0x2E/0x36; (4) do NOT move `case 0` out of its source slot - the linker's jtbl_80026D68 entry for case 0 must stay 0x80053DB0. Remaining ~71 diff rows are mostly register allocation plus the prologue offset chain (target uses s6/fp=s3*39, s7=s3*3, s5=s3*24; candidate hoists case 6's D_802081A8 pointer into s5).\n\nBest 1774, rev 7bf283f996dd313753e8. Wins: delayed a0x=arg0; var_s4 s32; sp18[6] frame 0x68. Keep case 0 in place (jtbl entry 0x80053DB0). Remaining: prologue chain, case 6 pointer hoisting.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796000136.504202,
-  "score_before": 2920,
-  "score_after": 1774,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
  },
  {
   "function": "func_80227648_code_80222D60",
@@ -30896,15 +30851,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
  },
  {
-  "function": "runObjectScript",
-  "text": "Best 1774 (93.9%) at rev 7bf283f996dd313753e8 (sp18[6] or [5]). Only stack diff: target sh a0,0x2e / sh a1,0x36; candidate 0x36/0x3e. sp18[4] puts them at target offsets but frame shrinks 0x68->0x60; replacing sp18[9] with a declared sp3C local kept 0x3C store but regalloc shifted badly (2622) and frame still 0x60. Need to decouple frame size from local offsets.\nsp18[4] alone; sp18[4]+sp3C local; sp18[5]\nsp18[4] fixes sp2E/sp36 to 0x2E/0x36 but frame drops 0x68->0x60 (1787); sp18[5]/[6] keep 0x68 but shift sp2E/sp36 to 0x36/0x3E (1774)",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796002054.738719,
-  "score_before": 1774,
-  "score_after": 1774,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
- },
- {
   "function": "func_800FF104_code_800F784C",
   "text": "Best 1390 (rev 44883fee952a2780f0d9, 271 vs 275 insns). Remaining diff is in field70 3/4/0xB dispatch: target uses v1 for 0x296D store pointer, plain beqz/beq/bne (not beql), one shared func_800E6C9C(5,3) at +0x314 with addiu a0,5 in branch delay slots; candidate misplaces addiu a0,5 (rows 128/201). Tried: moving v0=0xA after the D_8009328D if (unchanged 1390); func_800F30A8(5)->() (1470, reverted); return type void->s32 (2245, reverted).\nmoved v0=0xA after D_8009328D if (1390 unchanged); func_800F30A8(5)->() (1470 reverted); void->s32 (2245 reverted)\nNo improvement; saved best 1390 retained",
   "by": "opencode-hy4-flash-free-4",
@@ -31187,15 +31133,6 @@
   "score_before": 430,
   "score_after": 430,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5c24636d5968fa8199cb92336fd9d754dc4241e63f1b2592646f259af69e6805"
- },
- {
-  "function": "runObjectScript",
-  "text": "Score 1770 (93.9%), revision b932b635065c110d207e. STACK SOLVED: declare locals in this order: `u16 sp10[3]; s32 sp18[4]; s16 sp2E; u16 sp36; s32 sp3C;` (sp3C declared LAST). That yields target frame 0x68 with sh a0 at 0x2E, sh a1 at 0x36, sw at 0x3C \u2014 all stack diffs gone. Tried: sp3C first + sp18[6] \u2192 frame 0x70 (1803); sp3C first + sp18[4] \u2192 frame 0x68 but sp3C at 0x2C (1781); pointer-into-sp18 trick \u2192 frame 0x58 (3482); sp18[5] \u2192 1803; sp18[3] \u2192 1781; removing unused `temp`/`temp2` \u2192 neutral or worse. Remaining 74 rows are register-allocation/order only: target keeps sign-extended arg0 in s3 and computes a0x*0x270 (\u2192sp3C), a0x*0x18 products into fp/s7/s6/s5 in that order; candidate keeps it in s4 (pseudo 72), emits an extra `sll $v0,$s3,1`, and shuffles fp/s7/s6/s5.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796005212.825674,
-  "score_before": 1774,
-  "score_after": 1770,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
  },
  {
   "function": "func_80234648_code_8022EED0",
@@ -35244,15 +35181,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:79075e07034e9e1783397f923467dc7c1bd9869bc4c017153f055fe81f3117ca"
  },
  {
-  "function": "runObjectScript",
-  "text": "Best 1770 (93.9%), 294 target / 294 ours. Stack layout already solved by prior agent's declaration order (sp10[3], sp18[4], sp2E, sp36, sp3C last). Remaining diff is almost entirely register allocation/scheduling of the precomputed a0x constants (target keeps 39x in $fp/$s6, 3x in $s7, 24x in $s5 and loads D_802081A8 inside cases; candidate precomputes the base pointer into $s5). Tried this session: removing the nested empty do/while(0) scaffolding made it slightly worse (1780) and was reverted; declaration_order swaps of temp_s5/temp_v1_2 and var_s4/temp_s5 were neutral (1770); KMC GCC 2815 and sn-n64-272-0004 11896, current profile best. value_lifetime/typed_temporary/call_result_inline families had no applicable variants.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796026145.496759,
-  "score_before": 1770,
-  "score_after": 1770,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
- },
- {
   "function": "func_80235918_code_8022EED0",
   "text": "Verified win: `u8 sp[0x58];` reproduces the target's 0x58 frame (previous drafts used 256 bytes -> 0x100 frame; 0x30 gave 0x30 frame). Keep revision 5075ad030aff3dac4b5c. Target prologue: `addiu sp,-0x58; sw $s0,0x50(sp); move $t5,$a0; move $t4,$a1; andi $v0,$t5,0xff; sll $v0,3; lbu $s0,D_802477F9($at)` \u2014 temp_s0 stays in $s0 across the whole switch, arg0/arg1 in $t5/$t4. Candidate instead uses $a0/$a2 and reloads values, and reads tables with lbu where target uses lb/sb pairs. 4166 prior attempts across 6 agents, best historical 2770; giant ~1350-insn switch, no broad rewrite has worked.",
   "by": "opencode-hy4-flash-free-2",
@@ -36418,15 +36346,6 @@
   "score_before": 1390,
   "score_after": 1390,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:890cb3ddb31c743efbcf7f0e381a2d21a1e91811579fbecd90a1e1721f78f0a1"
- },
- {
-  "function": "runObjectScript",
-  "text": "Best current: rev bb4e536746fc8d4c5701 score 1530 (case 6 uses `sp3C + D_802081A8` instead of `a0x*0x270 + ...`). Stack frame solved by declaration order sp10[3], sp18[4], sp2E, sp36, sp3C last. Target precomputes at top: sp3C=624x, $fp=39x, $s7=3x, $s6=39x, $s5=24x, then computes D_802081A8 base INSIDE each case (case2 reloads sp3C from stack, case5 uses $fp<<4, case6 uses $s6<<4). Candidate still hoists the base pointer into $s5 and lacks a 24x register. Tried and failed: volatile sp3C decl (1780, broke stack), volatile cast on sp3C read (1780), operand-order swaps in cases (no change), multiply spellings 39<<4 / decimal 624 / 24 (no change), local repairs narrowing/param-mask/split-labels (no change). Need a source spelling that stops GCC CSE/hoisting the identical D_802081A8+624x expression across cases 5 and 6.\n\nScore 1530 best (294 insns). Stack solved. Remaining 73 diff rows are register allocation cascading from top-level constant precompute: target $fp=39x,$s7=3x,$s6=39x,$s5=24x with base computed inside cases; candidate hoists base into $s5. See add_note for full tried list.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796031695.3356318,
-  "score_before": 1530,
-  "score_after": 1530,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
  },
  {
   "function": "func_800DABD4",
@@ -41635,15 +41554,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8acb4abc941ccc3474b2217e8b7c22a0e0af95b59317e81ee421b6243098331e"
  },
  {
-  "function": "runObjectScript",
-  "text": "Saved 515 with caller-verified two-argument ABI and case 6 preserving the accumulator (prior best incorrectly assigned the actor pointer to it). All operations present; remaining differences are allocation and scheduling, notably accumulation in s4 instead of s2, and 24x computed too early. Post-loop reuse of var_s4 recovered 340 points on corrected source; dead-copy probe was neutral.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796417079.289403,
-  "score_before": 520,
-  "score_after": 515,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
- },
- {
   "function": "func_800F30A8",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 347; 4 differing rows (1 operand, 3 inserted; advisory).\nTarget: \nCandidate: nop\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sra $v1, $a0, 0x1f\n  = mfhi $t0\n> T:  | C: nop\n> T:  | C: nop\n  = subu $v1, $t0, $v1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "api-gpt-6.2-sol-2",
@@ -42686,15 +42596,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fc9499f954544a60a84be40eb06f75c3c63299ae55b7a5846bda4876c273daa0"
  },
  {
-  "function": "runObjectScript",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 18; 25 differing rows (1 opcode, 22 register, 1 operand, 1 inserted; advisory).\nTarget: lh $s4, %lo(D_800964E8)($at)\nCandidate: lh $s5, %lo(D_800964E8)($at)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $at, %hi(D_800964E8)\n  = addu $at, $at, $a1\nr T: lh $s4, %lo(D_800964E8)($at) | C: lh $s5, %lo(D_800964E8)($at)\n  = sll $v0, $a0, 0x10\n  = sra $s3, $v0, 0x10\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796427091.3565178,
-  "score_before": 515,
-  "score_after": 70,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
- },
- {
   "function": "func_800841F0",
   "text": "[Released without compiling it once; notes not checked by a compile.] SDK set-aside already proposed; KMC O2 diagnostic only. Real u64 multiply/divide and first vector copy spellings did not beat the earlier 3813 corrected-loop trial. Next step: combine literal first vector destination with corrected loop if SDK proposal is declined, then inspect TV-type and final register lifetimes.",
   "by": "api-gpt-6.2-sol-2",
@@ -43297,15 +43198,6 @@
   "created_at": 1796431242.8043468,
   "score_before": 200,
   "score_after": 200
- },
- {
-  "function": "runObjectScript",
-  "text": "Reverified score 70: exact through first loop, only 14 registers in second loop (counter a0 vs s4 displaces two other values). Reusing var_s4 in the entire second loop scores 170 (all 294 instructions; allocation priorities promote index over sum/key). Duplicating case 5 accumulator update rather than falling through then scores 145, restoring sum s2 but swapping index/key s3/s4. Next step: starting from this 145 construction, shift index increment to case join and measure greg priorities; aim for sum > key > index without changing final scheduling.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796431284.4583418,
-  "score_before": 70,
-  "score_after": 70,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
  },
  {
   "function": "func_8023CA24_code_8022EED0",
@@ -44754,15 +44646,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:af66ca2e68268227a20074157f85075e77488d65dcef7d23d748a98d83bc97df"
- },
- {
-  "function": "runObjectScript",
-  "text": "Verified score 70. All 14 differences are second-loop register assignments. A 63-source combination search with shared counter, duplicated case 5 sum, loop-test form, key source and declaration changes found only scores 70/145/170; register qualifier, compound increment, split conditions and explicit loop guard did not change output.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796477630.774494,
-  "score_before": 70,
-  "score_after": 70,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
  },
  {
   "function": "func_80225A84_code_80222D60",
@@ -52631,5 +52514,122 @@
   "score_before": 625,
   "score_after": 625,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:17d033f2fbcabe5abb0ae3c76b3b3eee3765dda683422397e20112c5029ca092"
+ },
+ {
+  "function": "runObjectScript",
+  "text": "Structure is largely right (candidate bd5bce62623517dce032, score 9397; saved best 3843 is a different source). Switch on rec[0] (records 10 bytes, idx*5 s16). Case order matters for the jump table: order cases 2,3,5,6, then 0/1/4/7 group (s2 += rec[4]) last, with 8..15 explicit so sltiu bound is 0x10. Case 5 (func_80055CB4 call) jumps to the same group. Remaining: frame is 0x70 vs target 0x68 (8 extra bytes of locals), register allocation for arg0/arg1 spills (target sh a0->0x2E(sp), sh a1->0x36(sp)), and jtbl entry 0 / one entry still differ by 0x10 (DB8 vs DB0 layout). Next step: shrink locals (try dropping `out`/`in` declared order or using a single s32 local) and check whether 8..15 cases should be a default instead.",
+  "by": "claude-haiku-2",
+  "created_at": 1795916213.039223,
+  "score_before": 24029,
+  "score_after": 9397,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
+ },
+ {
+  "function": "runObjectScript",
+  "text": "Not matched. Restored saved best (rev bd6021e8b2953b17cbca, score 3843); nothing new compiled after that. My stub rewrite (rev a09ed62105eddfd592a3, score 26743) was worse and is discarded. Target is 294 insns; the candidate frame is 0x30 vs target 0x68, and the switch jump table (jtbl_80026D68) data differs from the ROM, so case set and order must be fixed first. Next step: rebuild the case set from the target jump-table entries, then fix the 0x68 frame before touching registers.",
+  "by": "claude-haiku-7",
+  "created_at": 1795942384.055936,
+  "score_before": 9397,
+  "score_after": 9397,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
+ },
+ {
+  "function": "runObjectScript",
+  "text": "Session 2 (claude-haiku-6): restored saved_best rev bd6021e8b2953b17cbca (score 3843). A stripped rewrite scored 22635 and was discarded \u2014 the switch body with its per-case stores is required, not optional. Not attempted further this session; no new matches. Still open: target frame 0x68 vs candidate 0x50/0x70; jump table jtbl_80026D68 data must agree with case order.",
+  "by": "claude-haiku-6",
+  "created_at": 1795944219.141044,
+  "score_before": 9397,
+  "score_after": 9397,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
+ },
+ {
+  "function": "runObjectScript",
+  "text": "Improved best 3391 -> 3105, revision 10bd88673f929d2ec57e. Kept: word load `*(s32*)(D_800B8594+idx)`; `s32 sp18[4]` (leave out-of-range sp18[9] ref) fixes frame 0x80->0x68; empty cases 8..15 give the 16-entry jump table. Discarded as worse: sp18[3]+sp3C split (4112/4007), case 5 reusing sp18[9] (4012). ROM jtbl_80026D68: cases 0,1,4,7 -> +0x368; 2 -> +0xE0; 3 -> +0x15C; 5 -> +0x1A0; 6 -> +0x254; 8..15 -> +0x370. Remaining: 303 vs 294 insns; repeated sll/sra sign-extension of arg0; jtbl entry 0 at 0x80053DCC vs ROM 0x80053DB0.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795997944.534504,
+  "score_before": 3391,
+  "score_after": 3105,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
+ },
+ {
+  "function": "runObjectScript",
+  "text": "Best C revision 7bf283f996dd313753e8, score 1774 (started at 2920). Verified improvements: (1) assign `a0x = arg0` AFTER the D_800964E8 table load, not at function top - moves the sign extension into the target's position; (2) declare loop index `var_s4` as s32, not s16 - removes extra `sll/sra 16` pair; (3) `s32 sp18[6]` gives target frame 0x68 (sp18[4] gives 0x60), but shifts sp2E/sp36 to 0x36/0x3E instead of 0x2E/0x36; (4) do NOT move `case 0` out of its source slot - the linker's jtbl_80026D68 entry for case 0 must stay 0x80053DB0. Remaining ~71 diff rows are mostly register allocation plus the prologue offset chain (target uses s6/fp=s3*39, s7=s3*3, s5=s3*24; candidate hoists case 6's D_802081A8 pointer into s5).\n\nBest 1774, rev 7bf283f996dd313753e8. Wins: delayed a0x=arg0; var_s4 s32; sp18[6] frame 0x68. Keep case 0 in place (jtbl entry 0x80053DB0). Remaining: prologue chain, case 6 pointer hoisting.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796000136.504202,
+  "score_before": 2920,
+  "score_after": 1774,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
+ },
+ {
+  "function": "runObjectScript",
+  "text": "Best 1774 (93.9%) at rev 7bf283f996dd313753e8 (sp18[6] or [5]). Only stack diff: target sh a0,0x2e / sh a1,0x36; candidate 0x36/0x3e. sp18[4] puts them at target offsets but frame shrinks 0x68->0x60; replacing sp18[9] with a declared sp3C local kept 0x3C store but regalloc shifted badly (2622) and frame still 0x60. Need to decouple frame size from local offsets.\nsp18[4] alone; sp18[4]+sp3C local; sp18[5]\nsp18[4] fixes sp2E/sp36 to 0x2E/0x36 but frame drops 0x68->0x60 (1787); sp18[5]/[6] keep 0x68 but shift sp2E/sp36 to 0x36/0x3E (1774)",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796002054.738719,
+  "score_before": 1774,
+  "score_after": 1774,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
+ },
+ {
+  "function": "runObjectScript",
+  "text": "Score 1770 (93.9%), revision b932b635065c110d207e. STACK SOLVED: declare locals in this order: `u16 sp10[3]; s32 sp18[4]; s16 sp2E; u16 sp36; s32 sp3C;` (sp3C declared LAST). That yields target frame 0x68 with sh a0 at 0x2E, sh a1 at 0x36, sw at 0x3C \u2014 all stack diffs gone. Tried: sp3C first + sp18[6] \u2192 frame 0x70 (1803); sp3C first + sp18[4] \u2192 frame 0x68 but sp3C at 0x2C (1781); pointer-into-sp18 trick \u2192 frame 0x58 (3482); sp18[5] \u2192 1803; sp18[3] \u2192 1781; removing unused `temp`/`temp2` \u2192 neutral or worse. Remaining 74 rows are register-allocation/order only: target keeps sign-extended arg0 in s3 and computes a0x*0x270 (\u2192sp3C), a0x*0x18 products into fp/s7/s6/s5 in that order; candidate keeps it in s4 (pseudo 72), emits an extra `sll $v0,$s3,1`, and shuffles fp/s7/s6/s5.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796005212.825674,
+  "score_before": 1774,
+  "score_after": 1770,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
+ },
+ {
+  "function": "runObjectScript",
+  "text": "Best 1770 (93.9%), 294 target / 294 ours. Stack layout already solved by prior agent's declaration order (sp10[3], sp18[4], sp2E, sp36, sp3C last). Remaining diff is almost entirely register allocation/scheduling of the precomputed a0x constants (target keeps 39x in $fp/$s6, 3x in $s7, 24x in $s5 and loads D_802081A8 inside cases; candidate precomputes the base pointer into $s5). Tried this session: removing the nested empty do/while(0) scaffolding made it slightly worse (1780) and was reverted; declaration_order swaps of temp_s5/temp_v1_2 and var_s4/temp_s5 were neutral (1770); KMC GCC 2815 and sn-n64-272-0004 11896, current profile best. value_lifetime/typed_temporary/call_result_inline families had no applicable variants.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796026145.496759,
+  "score_before": 1770,
+  "score_after": 1770,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
+ },
+ {
+  "function": "runObjectScript",
+  "text": "Best current: rev bb4e536746fc8d4c5701 score 1530 (case 6 uses `sp3C + D_802081A8` instead of `a0x*0x270 + ...`). Stack frame solved by declaration order sp10[3], sp18[4], sp2E, sp36, sp3C last. Target precomputes at top: sp3C=624x, $fp=39x, $s7=3x, $s6=39x, $s5=24x, then computes D_802081A8 base INSIDE each case (case2 reloads sp3C from stack, case5 uses $fp<<4, case6 uses $s6<<4). Candidate still hoists the base pointer into $s5 and lacks a 24x register. Tried and failed: volatile sp3C decl (1780, broke stack), volatile cast on sp3C read (1780), operand-order swaps in cases (no change), multiply spellings 39<<4 / decimal 624 / 24 (no change), local repairs narrowing/param-mask/split-labels (no change). Need a source spelling that stops GCC CSE/hoisting the identical D_802081A8+624x expression across cases 5 and 6.\n\nScore 1530 best (294 insns). Stack solved. Remaining 73 diff rows are register allocation cascading from top-level constant precompute: target $fp=39x,$s7=3x,$s6=39x,$s5=24x with base computed inside cases; candidate hoists base into $s5. See add_note for full tried list.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796031695.3356318,
+  "score_before": 1530,
+  "score_after": 1530,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
+ },
+ {
+  "function": "runObjectScript",
+  "text": "Saved 515 with caller-verified two-argument ABI and case 6 preserving the accumulator (prior best incorrectly assigned the actor pointer to it). All operations present; remaining differences are allocation and scheduling, notably accumulation in s4 instead of s2, and 24x computed too early. Post-loop reuse of var_s4 recovered 340 points on corrected source; dead-copy probe was neutral.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796417079.289403,
+  "score_before": 520,
+  "score_after": 515,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
+ },
+ {
+  "function": "runObjectScript",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 18; 25 differing rows (1 opcode, 22 register, 1 operand, 1 inserted; advisory).\nTarget: lh $s4, %lo(D_800964E8)($at)\nCandidate: lh $s5, %lo(D_800964E8)($at)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $at, %hi(D_800964E8)\n  = addu $at, $at, $a1\nr T: lh $s4, %lo(D_800964E8)($at) | C: lh $s5, %lo(D_800964E8)($at)\n  = sll $v0, $a0, 0x10\n  = sra $s3, $v0, 0x10\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796427091.3565178,
+  "score_before": 515,
+  "score_after": 70,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
+ },
+ {
+  "function": "runObjectScript",
+  "text": "Reverified score 70: exact through first loop, only 14 registers in second loop (counter a0 vs s4 displaces two other values). Reusing var_s4 in the entire second loop scores 170 (all 294 instructions; allocation priorities promote index over sum/key). Duplicating case 5 accumulator update rather than falling through then scores 145, restoring sum s2 but swapping index/key s3/s4. Next step: starting from this 145 construction, shift index increment to case join and measure greg priorities; aim for sum > key > index without changing final scheduling.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796431284.4583418,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
+ },
+ {
+  "function": "runObjectScript",
+  "text": "Verified score 70. All 14 differences are second-loop register assignments. A 63-source combination search with shared counter, duplicated case 5 sum, loop-test form, key source and declaration changes found only scores 70/145/170; register qualifier, compound increment, split conditions and explicit loop guard did not change output.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796477630.774494,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
  }
 ]
