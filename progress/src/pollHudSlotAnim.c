@@ -22,14 +22,14 @@ M2C_UNK func_8022489C_code_80222D60(void *, s16, M2C_UNK); /* extern */
 extern void *gameState;
 extern u8 D_800BCFAD;
 
-s32 func_8023EB80_code_8022EED0(void) {
-    u8 *__base_D_800BCFAD;
+/* Returns 1 once the HUD slot's menu animation has finished; otherwise queues the slot update and returns 0 */ s32 pollHudSlotAnim(void) {
+    u8 *menuAnimFlagPtr;
 
-    __base_D_800BCFAD = &D_800BCFAD;
-    if (!(isMenuAnimRunning(*__base_D_800BCFAD) & 0xFF)) {
+    menuAnimFlagPtr = &D_800BCFAD;
+    if (!(isMenuAnimRunning(*menuAnimFlagPtr) & 0xFF)) {
         return 1;
     }
-    func_8022489C_code_80222D60((M2C_FIELD(gameState, u8 *, 0x84) * 0x38) + ((&D_800BCFAD) - 0xDD5), getHudSlotValue(*__base_D_800BCFAD), 0);
+    func_8022489C_code_80222D60((M2C_FIELD(gameState, u8 *, 0x84) * 0x38) + ((&D_800BCFAD) - 0xDD5), getHudSlotValue(*menuAnimFlagPtr), 0);
     return 0;
 }
 

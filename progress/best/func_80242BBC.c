@@ -25,7 +25,7 @@ void raiseMenuConfirmFlag(void); /* matched callee */
 s32 getPadHeldButtons(void); /* matched callee */
 s32 getPadPressedBits(void); /* matched callee */
 void func_8022489C_code_80222D60(void *, s16, s16); /* matched callee */
-s32 func_8023EB80_code_8022EED0(void); /* matched callee */
+s32 pollHudSlotAnim(void); /* matched callee */
 void dispatchMenuButtons(void); /* matched callee */
 s16 getHudSlotValue(u8);                              /* extern */
 void startMenuAnim(u8 *, s32, s32, s16, s16, s16, u8);
@@ -447,7 +447,7 @@ block_finish:
         dispatchMenuButtons();
         return 0;
     case 16:
-        if (func_8023EB80_code_8022EED0() & 0xFF) {
+        if (pollHudSlotAnim() & 0xFF) {
             refreshSlotEntryFlags();
             findFreeMenuSlot(1);
             return 0;
@@ -455,7 +455,7 @@ block_finish:
         /* Duplicate return node #154. Try simplifying control flow for better match */
         return 0;
     case 17:
-        if (func_8023EB80_code_8022EED0() & 0xFF) {
+        if (pollHudSlotAnim() & 0xFF) {
             refreshSlotEntryFlags();
             if ((s32) M2C_FIELD(&slotMenuCursor, u8 *, 0) < (*((u8 *)&slotEntryCount + (M2C_FIELD(&slotMenuCursor, u8 *, -1) * 0x134)) - 1)) {
                 M2C_FIELD(&slotMenuCursor, u8 *, 0) = (u8) (M2C_FIELD(&slotMenuCursor, u8 *, 0) + 1);
