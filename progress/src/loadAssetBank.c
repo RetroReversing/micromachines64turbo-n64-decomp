@@ -2,7 +2,7 @@ void func_8004360C(s32, s32 *, s32);
 void func_800E6240(s32);
 s32 func_800E6270(s32);
 void func_80042568(s32 *);
-void func_8004383C(s32 *, s32 **);
+void loadRomBlockToHeap(s32 *, s32 **);
 s32 *heapAlloc(s32, s32);
 extern s32 *D_8009425C;
 extern s32 D_800B2DA0;
@@ -34,7 +34,7 @@ extern s32 D_800B2DA0;
     }
     *((s32 *) sp10) = (((bankCount * 4) + 0x13) & ~0xF) + D_800B2DA0 + paddedBytes;
     D_8009425C = heapAlloc((sizeTable[entryCount] + 1) & ~1, 0);
-    func_8004383C((s32 *) sp10, &D_8009425C);
+    loadRomBlockToHeap((s32 *) sp10, &D_8009425C);
     func_80042568(D_8009425C);
     func_800E6240((s32) func_800E6270(0) - (s32) D_8009425C);
 }

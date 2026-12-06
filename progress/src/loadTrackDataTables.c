@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 s32 loadTrackGrids();                            /* extern */
 s32 func_8004360C(s32, s32 *, s32);         /* extern */
-s32 func_8004383C(s32 *, s32 *);                /* extern */
+s32 loadRomBlockToHeap(s32 *, s32 *);                /* extern */
 s32 func_80043928(s32 *, s32, s32);             /* extern */
 s32 *heapAlloc(s32, s32);                   /* extern */
 s32 func_800E6240(s32);                         /* extern */
 s32 func_800E6270(s32);                         /* extern */
-extern s32 gDefaultTrackGrid;
+extern s32 gTrackGridStream;
 extern s32 *gTrackGridSelect;
 extern s32 gTrackGridCursor;
 extern s32 gTrackGridCount;
@@ -57,8 +57,8 @@ extern s32 *D_800B2F50;
     gTrackGridSelect = heapAlloc(byteCount, 0);
     func_80043928(gTrackGridSelect, dataCursor, byteCount);
     dataCursor = (dataCursor + byteCount + 0xF) & ~0xF;
-    func_8004383C(&dataCursor, &gDefaultTrackGrid);
-    gTrackGridCursor = gDefaultTrackGrid + 0xB;
+    loadRomBlockToHeap(&dataCursor, &gTrackGridStream);
+    gTrackGridCursor = gTrackGridStream + 0xB;
     loadTrackGrids();
     func_800E6240((s32)func_800E6270(0) - (s32)gTrackGridSelect);
     gTrackDataEnd = dataCursor;

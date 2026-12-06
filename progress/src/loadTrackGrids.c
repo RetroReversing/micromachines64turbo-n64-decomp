@@ -1,6 +1,6 @@
 s32 func_800476F0();
 s32 readTrackGrid();
-extern s32 gDefaultTrackGrid;
+extern s32 gTrackGridStream;
 extern s32 gTrackGridSelect;
 extern s32 gTrackGridCursor;
 extern u32 gTrackGridCount;
@@ -29,7 +29,7 @@ extern char D_80209528[];
             if (*(u8 *)(gTrackGridSelect + selectIndex) != 0) {
                 streamPos = readTrackGrid(streamPos, gridSlot);
             } else {
-                readTrackGrid(gDefaultTrackGrid, gridSlot);
+                readTrackGrid(gTrackGridStream, gridSlot);
             }
             selectIndex += 1;
             loadedCount += 1;

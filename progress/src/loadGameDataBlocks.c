@@ -1,7 +1,7 @@
 s32 func_80041734();
 s32 func_8004360C();
 s32 initHudSlotEntry();
-s32 func_8004383C();
+s32 loadRomBlockToHeap();
 s32 func_80043928();
 s32 loadRaceHudPage();
 s32 loadRaceHudPageAlt();
@@ -50,13 +50,13 @@ extern s32 gTrackDataBase;
     hudSlotTable = heapAlloc(blockSize, 0);
     func_80043928(hudSlotTable, heapCursor, blockSize);
     heapCursor = (heapCursor + blockSize + 0xF) & ~0xF;
-    func_8004383C(&heapCursor, &sHudBufferBase);
+    loadRomBlockToHeap(&heapCursor, &sHudBufferBase);
     if (gSoundTableMode == 5) {
         blockPtr = loadRaceHudPage();
         func_800E6240(func_800E6270(1) - (blockPtr += sHudBufferBase));
     }
     heapCursor = (heapCursor + 0xF) & ~0xF;
-    func_8004383C(&heapCursor, &gRecordTable);
+    loadRomBlockToHeap(&heapCursor, &gRecordTable);
     if (gSoundTableMode == 5) {
         blockPtr = loadRaceHudPageAlt();
         func_800E6240(func_800E6270(1) - (blockPtr += gRecordTable));
