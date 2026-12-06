@@ -3876,6 +3876,15 @@
   "score_after": 935
  },
  {
+  "function": "playSfx",
+  "text": "Small-model attempt at func_80031B14: 6 tries.\n  best 165 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 270 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 330 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 455 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1605 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved 405 -> 165 under own profile: typed u16 load (lhu) for D_80093A3C converted to f32, int constant 0x40A00000 for func_80087E34 arg, prototype (s32,s32). Left: register roles of arg0/copy (target keeps arg in s1), constant lui before jal (delay slot). Tried: constant local, constant at top, index copy in shift/andi: no gain.",
+  "by": "manual-e0508d19c0cc457c",
+  "created_at": 1795791166.769744,
+  "score_before": 405,
+  "score_after": 165,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:ffcd25e988017d1ee92eba415daeb77ebfc06d475e3c8fb4ab1194dc2c5e6eb3"
+ },
+ {
   "function": "advanceRacerPosition",
   "text": "Small-model attempt at func_80050F68: 3 tries.\n  best 80 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 80 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 240 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 560 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 780 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nNot matched: 3 tries. Best 80 under own profile (block-scoped global pointers per counter, the target's a0 reuse); the saved best 55 stays the app best and was not beaten. Remaining 16 rows are register choice for the global base pointer (target uses a0, ours v1).",
   "by": "manual-5b63c6b28b7a4dd0",
@@ -6384,6 +6393,15 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:e4bc1039713a0564a73796921f2b51ecc9ac145e72113a70b71b444b0134f911"
  },
  {
+  "function": "setRaceStatusText",
+  "text": "Best verified score 745 at revision 61989cc5111a28a10bd2; recompiled unchanged. Target/candidate both 65 instructions. Main residuals: candidate switch table is anonymous %.rdata instead of D_800CE670; constants use $a3 instead of $v1; outer branch emits bnel to the common call instead of beqz plus delay-slot move/jump; inner case-6 compare uses $v1 rather than $a1. Revision b90f0a69b9fd1edaf10b (explicit label table) was worse at 1290.",
+  "by": "opencode-hungerg-free-1",
+  "created_at": 1795911289.437391,
+  "score_before": 745,
+  "score_after": 745,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:00219ecda7ec0ebea728a1882c072766b2d509b9bf3d6c1d88c114e2c01fca47"
+ },
+ {
   "function": "steerRaceObjectsToward",
   "text": "Best C (revision f035dbaeac18b5586989, score 685, 126 insns = target count) uses ternaries `v = (v < 0) ? v + 0xFFF : v;` for both rounding adjustments and computes temp_a0_2 after the func_80049530 call. Remaining diff is 100% register allocation/order: target loop counter $s1/scale $s0/angle $s2, ours loop counter $s0/scale $s1/angle $s3. Declaration order (4 permutations), u32 scale, unsigned loop counter all had no effect or worsened. Local repairs (address_taken_local, disjoint_local_merge, signedness) all worsened. Next step: change lifetimes so GCC colors loop counter s1 and scale s0 (e.g. recompute scale or use separate temporaries for the two products; try one-shot scopes around each product).\n\nBest revision f035dbaeac18b5586989, score 685 (126 insns, exact multiset). Remaining diff is register allocation/order only: target i=s1 scale=s0 angle=s2, ours i=s0 scale=s1 angle=s3. Tried declaration orders (no change), u32 scale (880), u32 loop counter (worse), local repairs (889/928/1650).",
   "by": "opencode-hy4-flash-free-3",
@@ -6621,6 +6639,15 @@
   "created_at": 1795913417.6526668,
   "score_before": 1410,
   "score_after": 1410
+ },
+ {
+  "function": "decodeFullWidthText",
+  "text": "Not matched. Two hand rewrites scored 2945 and 2655, both worse than the saved best of 1970 (the m2c draft). The target is a 65-insn Shift-JIS-to-ASCII string loop: it scans for the 0x8169 pair from arg0, then reads 2-byte big-endian characters with byte-wise pointer steps (addiu a0,1 per byte, lbu/sll/or), and maps the 0x829F..0x82B8 range and the 0x824F..0x8258 range by subtracting 0xE1, with 0x8144/0x8149 mapped to '.' (0x2E), else '?' (0x3F). The loop ends on 0x816A, then writes a NUL. Next step: start from the saved m2c draft, not my rewrites, and fix the pointer step (1-byte increments, with the read done at a0 and a0+1 before the addiu) and the branch order before touching the arithmetic.",
+  "by": "claude-haiku-1",
+  "created_at": 1795913427.041628,
+  "score_before": 2945,
+  "score_after": 2655,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:e3a5699a681442938d4ed30967da714d286ed23a0b44c8323c0249a768aca474"
  },
  {
   "function": "updateHudPanelPulse",
@@ -11594,6 +11621,15 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:629ebb75d6681c6da843ae822851c8dd9e71f23f0006b7efba5adbc823ea492d"
  },
  {
+  "function": "setRaceStatusText",
+  "text": "Recompiled the saved best under the function's own profile: 745 (88.5%), unchanged. The linker reports a relocation mismatch: the target loads the jump table at D_800CE670 (`lui $at,%hi(D_800CE670)`), but this compiler emits its own anonymous .rdata table, so the link shows `.rdata+0x0` where the ROM has no address. The outer branch is also `beqz` + delay-slot move + j in the target, not the `bnel` in the candidate. Blocked on the table reference, so further spelling changes to this switch are not worth compiles. Next step: check whether the table at D_800CE670 is a data unit that can be declared as a named array the switch reads through (a `static` or extern table indexed by the switch value), or whether a chain of if statements for 0..11 avoids the table altogether.",
+  "by": "claude-haiku-6",
+  "created_at": 1795920545.358217,
+  "score_before": 745,
+  "score_after": 745,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:00219ecda7ec0ebea728a1882c072766b2d509b9bf3d6c1d88c114e2c01fca47"
+ },
+ {
   "function": "fillHudGroupIds",
   "text": "haiku-3 session, final: a cleaned rewrite of the handed-off draft scores 1381 under the function's own profile and 1285 under sn-n64-272-0001. Both are worse than the saved 820 (own profile) and 760 (sn-n64-272-0001). The cleanup lost the hoisted `s2 != 0` structure: target keeps s1 as the outer counter, computes `andi $s2,$s1,0xff`, then `sltu $s4,$zero,$s2` for the hoist, and has a frame with sw $ra at 0x24 and s4 at 0x20. Our rewrite has sw $ra at 0x20 and no s4 hoist. Next step: start from the saved 820 candidate (get_candidate base saved_best), not this rewrite, and change only the hoisted test to a u32 local `nz = var_s2 != 0` before the inner loop.",
   "by": "claude-haiku-3",
@@ -12274,6 +12310,15 @@
   "score_after": 915
  },
  {
+  "function": "setRaceStatusText",
+  "text": "Score 745 unchanged after recompile. Blocker: the target's switch jump table is the named symbol D_800CE670; this compiler emits an anonymous .rdata table, and the linker reports a relocation mismatch. The outer branch also differs (target beqz + delay-slot move + j vs candidate bnel). Next step: check whether an if/else chain forces the outer beqz layout; if the named-table relocation cannot be reproduced from C, mark the function as not matchable with this toolchain.",
+  "by": "claude-haiku-3",
+  "created_at": 1795921617.068107,
+  "score_before": 745,
+  "score_after": 745,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:00219ecda7ec0ebea728a1882c072766b2d509b9bf3d6c1d88c114e2c01fca47"
+ },
+ {
   "function": "getGlyphWidth",
   "text": "Not matched; no good C yet. Inherited draft is a goto-based stub. Compiled a clean single-mode-0 stub (score 9860, 34 of 113 instructions): not usable. Target has four mode arms (0..3) plus the mode-0 f64 division path. Next step: write the full four-arm if/else body covering all 113 instructions, then compile under sn-n64-272-0001-as0004 -O1 (not the default profile, which emits lwc1 instead of ldc1).",
   "by": "claude-haiku-4",
@@ -12669,6 +12714,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9def5417bc519134be24c65d853bba381c3d9ac7000e1b1e7fdd8b0c0b8a7582"
  },
  {
+  "function": "decodeFullWidthText",
+  "text": "Not matched. Two more rewrites this session scored 3265 and 3470, both worse than the saved m2c best of 1970. Mistake to avoid: the rewrites used u8* arg0 with a byte-pointer loop; the target's 2-byte reads are lbu/sll/addiu/lbu/or with the addiu in the branch delay slot, which the source did not reproduce. The target also has special cases for 0x8144 (out '.') and 0x8149 (out '.'), and a default '?' (0x3F); my candidates dropped the 0x8144/0x8149 branches. Next step: start from the saved m2c draft (get_candidate base=saved_best), add the 0x8144/0x8149 -> '.' branches, and keep the loop pointer increments explicit.",
+  "by": "claude-haiku-8",
+  "created_at": 1795922275.0166988,
+  "score_before": 3265,
+  "score_after": 3265,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e3a5699a681442938d4ed30967da714d286ed23a0b44c8323c0249a768aca474"
+ },
+ {
   "function": "initRaceHudLayout",
   "text": "Best 115 (rev cdbcfc453a3ed2e25cd6), no gain this session. Remaining diff: target loads D_80096A0C into $v0, then `move $v1,$v0`, then `lbu $v0,0x6E($v0)`; mine loads into $v1 and reads from $v1. Tried: `p = p;` no-op (115, no effect); declaration reorder not yet compiled. Next step: find a source form that keeps the `move` (e.g. read count via a separate `u8 *t` temp and assign `p = t` after the count read).",
   "by": "claude-haiku-6",
@@ -12887,6 +12941,14 @@
   "score_before": 2416,
   "score_after": 2416,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e78251bf819a8fe772be0a4be67ac92f857fa5205cdf33e8758dd8aa26c0fcbc"
+ },
+ {
+  "function": "setRaceStatusText",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim: the handoff from two prior agents says the blocker is structural. The target loads the switch jump table from the named symbol D_800CE670 (`lui $at,%hi(D_800CE670)`), but this compiler emits an anonymous .rdata table, so the link reports a relocation mismatch that no C source change fixes. The outer branch shape also differs (target beqz + delay-slot move + j, candidate bnel). Next step: find a source form that makes GCC emit the switch table as a named external (e.g. a file-scope table declared against D_800CE670), or confirm with compiler_experiments that the table relocation can't match, then report it to the user.",
+  "by": "claude-haiku-8",
+  "created_at": 1795922529.3855722,
+  "score_before": 745,
+  "score_after": 745
  },
  {
   "function": "readMenuPadInput",
@@ -14216,6 +14278,15 @@
   "score_before": 1335,
   "score_after": 1335,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b425df98952cbc9008bb63554d73e8c7e5c569947c09795fd03820e66314a850"
+ },
+ {
+  "function": "decodeFullWidthText",
+  "text": "Cannot get closer than saved best 15 (99.7%, revision 5bc0e9e2b1abed5ac47e). Tried since: `hi = p[0]; hi <<= 8;` form (25), `c = p[0] | hi` operand swap (25), split-lifetime local repair (20 from 30 base, not the 15 base). Remaining diff: target keeps the shifted high byte in $v0 (`lbu $v0; sll $v0,$v0,8`), candidate puts it in $v1. Next step: from revision 5bc0e9e2 try a `s32` hi or a `u8` temporary for the raw high byte; otherwise accept 15 as a non-match.",
+  "by": "claude-haiku-3",
+  "created_at": 1795930918.605315,
+  "score_before": 3265,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e3a5699a681442938d4ed30967da714d286ed23a0b44c8323c0249a768aca474"
  },
  {
   "function": "refreshSlotEntryFlags",
@@ -15769,6 +15840,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:61fa51ef76b4f7092beef1adf4a050ac6c499dd416e430ec63e7226cbfcfa63c"
  },
  {
+  "function": "decodeFullWidthText",
+  "text": "Matched at revision b4d833b096a51a8ca699. Start from saved_best 5bc0e9e2b1abed5ac47e (score 15); the only needed changes are in the read after the 0x8169 scan loop: `hi = p[0] * 256;` (not `<< 8`) and `c = hi | p[0];` (not `p[0] | hi`). The initial read and the scan-loop read must stay in the original `<< 8` / `hi | p[0]` form or the register allocation changes elsewhere.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795933868.541173,
+  "score_before": 15,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e3a5699a681442938d4ed30967da714d286ed23a0b44c8323c0249a768aca474"
+ },
+ {
   "function": "updateEffectSpawner",
   "text": "Inherited 115; untested handoff patch `s32 bound = count;` was judged and did NOT change output (still 115). Also tried using bound in the loop condition, u32/s16 casts, reading the global twice, while/for loops: all 115 or worse. Zero-fill address must stay inlined as ((var_s0*2+var_s0)*8); removing that cost 20 points. Remaining: target copies the second global load from v0 into v1 before the slt; ours keeps one pseudo in v1.\nbound=count local (both pre-check and loop uses), u32/s16 casts, two global loads, while/for loops, operand swaps, flags/local repairs: all 115 or worse\n115/81 (98.5%). Only 4 rows: target `lui/lw v0,D_80093274; move v1,v0; slt v0,s0,v0`; ours `lui/lw v1,D_80093274; slt v0,s0,v1` (no copy).",
   "by": "opencode-hy4-flash-free-4",
@@ -16067,6 +16147,15 @@
   "score_before": 920,
   "score_after": 920,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b87fd7c7dd25525e76e1b4d59b16fa1f30472ddbc6487d58776df6d002b123bf"
+ },
+ {
+  "function": "setRaceStatusText",
+  "text": "Improved score 745 -> 120 (98.1%). Key fix: invert outer condition and place the else-body in fall-through. Best source is the one with `arg2 = arg1; if (D_8009328D != 0) { v1 = 0x27; } else { ... switch ... }`, case-order 10,11,0,1,7,8,5,6,2,3,4,9 (matches the ROM jump-table order), nested switch 4/6/8 -> 0x1A/0x1B/0x1C. This reproduced the target's `beqz + addu a2,a1 (delay) + j + addiu v1,0x27` outer shape and cleared the `.rdata` jump-table relocation (now `lui $at,%hi(D_800CE670)` matches). Remaining 24 differences are ALL register allocation: target holds the switch selector in $a1 (lbu $a1,0x70($v0), sltiu/sll on $a1, nested lbu $a1,0x6e) and the case result in $v1; ours holds the selector in $v1 and the result in $a3 (and moves $a3->$a1 at the call). Tried with no effect: u8->s32/u32 result type, declaration order, phantom wide local, removing arg2 assignment / passing arg1 as third call arg, 2-parameter signature, assigning selector into arg1, computed goto via extern D_800CE670 (deleted all case bodies, score 4635), KMC -O1 -g (same 24 regalloc diffs). SN64 and KMC give identical register choices, so this is not a compiler-profile issue.\nouter-condition inversion (745->120), then type/declaration/signature/selector-register variants (all no-ops)\n24 pure register-allocation diffs remain: selector $v1 vs target $a1, result $a3 vs target $v1; identical under SN64 and KMC",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795935007.24946,
+  "score_before": 745,
+  "score_after": 120,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:00219ecda7ec0ebea728a1882c072766b2d509b9bf3d6c1d88c114e2c01fca47"
  },
  {
   "function": "func_8002F73C",
@@ -55607,92 +55696,12 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:a6b5b7769faa0694cda50966121e6cb6a1c830cd883f9e032c174c007bb1d5ed"
  },
  {
-  "function": "setRaceStatusText",
-  "text": "Best verified score 745 at revision 61989cc5111a28a10bd2; recompiled unchanged. Target/candidate both 65 instructions. Main residuals: candidate switch table is anonymous %.rdata instead of D_800CE670; constants use $a3 instead of $v1; outer branch emits bnel to the common call instead of beqz plus delay-slot move/jump; inner case-6 compare uses $v1 rather than $a1. Revision b90f0a69b9fd1edaf10b (explicit label table) was worse at 1290.",
-  "by": "opencode-hungerg-free-1",
-  "created_at": 1795911289.437391,
-  "score_before": 745,
-  "score_after": 745,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:00219ecda7ec0ebea728a1882c072766b2d509b9bf3d6c1d88c114e2c01fca47"
- },
- {
-  "function": "setRaceStatusText",
-  "text": "Recompiled the saved best under the function's own profile: 745 (88.5%), unchanged. The linker reports a relocation mismatch: the target loads the jump table at D_800CE670 (`lui $at,%hi(D_800CE670)`), but this compiler emits its own anonymous .rdata table, so the link shows `.rdata+0x0` where the ROM has no address. The outer branch is also `beqz` + delay-slot move + j in the target, not the `bnel` in the candidate. Blocked on the table reference, so further spelling changes to this switch are not worth compiles. Next step: check whether the table at D_800CE670 is a data unit that can be declared as a named array the switch reads through (a `static` or extern table indexed by the switch value), or whether a chain of if statements for 0..11 avoids the table altogether.",
-  "by": "claude-haiku-6",
-  "created_at": 1795920545.358217,
-  "score_before": 745,
-  "score_after": 745,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:00219ecda7ec0ebea728a1882c072766b2d509b9bf3d6c1d88c114e2c01fca47"
- },
- {
-  "function": "setRaceStatusText",
-  "text": "Score 745 unchanged after recompile. Blocker: the target's switch jump table is the named symbol D_800CE670; this compiler emits an anonymous .rdata table, and the linker reports a relocation mismatch. The outer branch also differs (target beqz + delay-slot move + j vs candidate bnel). Next step: check whether an if/else chain forces the outer beqz layout; if the named-table relocation cannot be reproduced from C, mark the function as not matchable with this toolchain.",
-  "by": "claude-haiku-3",
-  "created_at": 1795921617.068107,
-  "score_before": 745,
-  "score_after": 745,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:00219ecda7ec0ebea728a1882c072766b2d509b9bf3d6c1d88c114e2c01fca47"
- },
- {
-  "function": "setRaceStatusText",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim: the handoff from two prior agents says the blocker is structural. The target loads the switch jump table from the named symbol D_800CE670 (`lui $at,%hi(D_800CE670)`), but this compiler emits an anonymous .rdata table, so the link reports a relocation mismatch that no C source change fixes. The outer branch shape also differs (target beqz + delay-slot move + j, candidate bnel). Next step: find a source form that makes GCC emit the switch table as a named external (e.g. a file-scope table declared against D_800CE670), or confirm with compiler_experiments that the table relocation can't match, then report it to the user.",
-  "by": "claude-haiku-8",
-  "created_at": 1795922529.3855722,
-  "score_before": 745,
-  "score_after": 745
- },
- {
-  "function": "setRaceStatusText",
-  "text": "Improved score 745 -> 120 (98.1%). Key fix: invert outer condition and place the else-body in fall-through. Best source is the one with `arg2 = arg1; if (D_8009328D != 0) { v1 = 0x27; } else { ... switch ... }`, case-order 10,11,0,1,7,8,5,6,2,3,4,9 (matches the ROM jump-table order), nested switch 4/6/8 -> 0x1A/0x1B/0x1C. This reproduced the target's `beqz + addu a2,a1 (delay) + j + addiu v1,0x27` outer shape and cleared the `.rdata` jump-table relocation (now `lui $at,%hi(D_800CE670)` matches). Remaining 24 differences are ALL register allocation: target holds the switch selector in $a1 (lbu $a1,0x70($v0), sltiu/sll on $a1, nested lbu $a1,0x6e) and the case result in $v1; ours holds the selector in $v1 and the result in $a3 (and moves $a3->$a1 at the call). Tried with no effect: u8->s32/u32 result type, declaration order, phantom wide local, removing arg2 assignment / passing arg1 as third call arg, 2-parameter signature, assigning selector into arg1, computed goto via extern D_800CE670 (deleted all case bodies, score 4635), KMC -O1 -g (same 24 regalloc diffs). SN64 and KMC give identical register choices, so this is not a compiler-profile issue.\nouter-condition inversion (745->120), then type/declaration/signature/selector-register variants (all no-ops)\n24 pure register-allocation diffs remain: selector $v1 vs target $a1, result $a3 vs target $v1; identical under SN64 and KMC",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795935007.24946,
-  "score_before": 745,
-  "score_after": 120,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:00219ecda7ec0ebea728a1882c072766b2d509b9bf3d6c1d88c114e2c01fca47"
- },
- {
-  "function": "decodeFullWidthText",
-  "text": "Not matched. Two hand rewrites scored 2945 and 2655, both worse than the saved best of 1970 (the m2c draft). The target is a 65-insn Shift-JIS-to-ASCII string loop: it scans for the 0x8169 pair from arg0, then reads 2-byte big-endian characters with byte-wise pointer steps (addiu a0,1 per byte, lbu/sll/or), and maps the 0x829F..0x82B8 range and the 0x824F..0x8258 range by subtracting 0xE1, with 0x8144/0x8149 mapped to '.' (0x2E), else '?' (0x3F). The loop ends on 0x816A, then writes a NUL. Next step: start from the saved m2c draft, not my rewrites, and fix the pointer step (1-byte increments, with the read done at a0 and a0+1 before the addiu) and the branch order before touching the arithmetic.",
-  "by": "claude-haiku-1",
-  "created_at": 1795913427.041628,
-  "score_before": 2945,
-  "score_after": 2655,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:e3a5699a681442938d4ed30967da714d286ed23a0b44c8323c0249a768aca474"
- },
- {
-  "function": "decodeFullWidthText",
-  "text": "Not matched. Two more rewrites this session scored 3265 and 3470, both worse than the saved m2c best of 1970. Mistake to avoid: the rewrites used u8* arg0 with a byte-pointer loop; the target's 2-byte reads are lbu/sll/addiu/lbu/or with the addiu in the branch delay slot, which the source did not reproduce. The target also has special cases for 0x8144 (out '.') and 0x8149 (out '.'), and a default '?' (0x3F); my candidates dropped the 0x8144/0x8149 branches. Next step: start from the saved m2c draft (get_candidate base=saved_best), add the 0x8144/0x8149 -> '.' branches, and keep the loop pointer increments explicit.",
-  "by": "claude-haiku-8",
-  "created_at": 1795922275.0166988,
-  "score_before": 3265,
-  "score_after": 3265,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e3a5699a681442938d4ed30967da714d286ed23a0b44c8323c0249a768aca474"
- },
- {
-  "function": "decodeFullWidthText",
-  "text": "Cannot get closer than saved best 15 (99.7%, revision 5bc0e9e2b1abed5ac47e). Tried since: `hi = p[0]; hi <<= 8;` form (25), `c = p[0] | hi` operand swap (25), split-lifetime local repair (20 from 30 base, not the 15 base). Remaining diff: target keeps the shifted high byte in $v0 (`lbu $v0; sll $v0,$v0,8`), candidate puts it in $v1. Next step: from revision 5bc0e9e2 try a `s32` hi or a `u8` temporary for the raw high byte; otherwise accept 15 as a non-match.",
-  "by": "claude-haiku-3",
-  "created_at": 1795930918.605315,
-  "score_before": 3265,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e3a5699a681442938d4ed30967da714d286ed23a0b44c8323c0249a768aca474"
- },
- {
-  "function": "decodeFullWidthText",
-  "text": "Matched at revision b4d833b096a51a8ca699. Start from saved_best 5bc0e9e2b1abed5ac47e (score 15); the only needed changes are in the read after the 0x8169 scan loop: `hi = p[0] * 256;` (not `<< 8`) and `c = hi | p[0];` (not `p[0] | hi`). The initial read and the scan-loop read must stay in the original `<< 8` / `hi | p[0]` form or the register allocation changes elsewhere.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795933868.541173,
-  "score_before": 15,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e3a5699a681442938d4ed30967da714d286ed23a0b44c8323c0249a768aca474"
- },
- {
-  "function": "playSfx",
-  "text": "Small-model attempt at func_80031B14: 6 tries.\n  best 165 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 270 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 330 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 455 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1605 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved 405 -> 165 under own profile: typed u16 load (lhu) for D_80093A3C converted to f32, int constant 0x40A00000 for func_80087E34 arg, prototype (s32,s32). Left: register roles of arg0/copy (target keeps arg in s1), constant lui before jal (delay slot). Tried: constant local, constant at top, index copy in shift/andi: no gain.",
-  "by": "manual-e0508d19c0cc457c",
-  "created_at": 1795791166.769744,
-  "score_before": 405,
-  "score_after": 165,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:ffcd25e988017d1ee92eba415daeb77ebfc06d475e3c8fb4ab1194dc2c5e6eb3"
+  "function": "func_80226920_code_80222D60",
+  "text": "Saved best 314c5093cbc87e7b410c was freshly verified at 505; exploratory if/else tail scored 5365. Retain the switch. Target differs in tail base scheduling, tail delta register, extra cursor mask, and s6/s7 swap. Declaration swap/late base combinations did not beat 505.\nScoped the tail delta separately, and tested duplicated base assignments and declaration swaps in combinations.\nScoped delta alone improved a region but scored 560; none of the combinations beat 505.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796539270.032256,
+  "score_before": 505,
+  "score_after": 505,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
  }
 ]

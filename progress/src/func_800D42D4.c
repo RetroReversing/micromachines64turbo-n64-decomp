@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_80031DB8();
+s32 updateSoundLevelByDistance();
 
 void func_800D42D4(void *arg0) {
     void *arg0_plus_10;
@@ -38,5 +38,5 @@ void func_800D42D4(void *arg0) {
         temp = temp_a1 + 0xF;
         var_a2 = temp;
     }
-    func_80031DB8(arg0_plus_10, temp_a1, var_a2 >> 4);
+    updateSoundLevelByDistance(arg0_plus_10, temp_a1, var_a2 >> 4);
 }
