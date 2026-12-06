@@ -18,8 +18,8 @@ typedef struct {
     char padA8[0x88];
 } ActorRec_80087600;
 
-s32 func_8008B51C(void *, void *, s32, s32, s32, s32);
-s32 func_8008B610(void *, s32, s32, s32, s32);
+s32 initDynamicSlot(void *, void *, s32, s32, s32, s32);
+s32 allocateDynamicSlot(void *, s32, s32, s32, s32);
 extern s32 objectSlotCount;
 extern ActorRec_80087600 *dynamicSlotPool;
 extern s32 D_800CCF58;
@@ -55,7 +55,7 @@ s32 requestSynVoice(s32 voiceIndex, s32 arg1, s32 arg2, s32 searchExisting, s32 
                 if (requestedValue == -1) {
                     requestedValue = voiceRec->voices[voiceIndex].value;
                 }
-                result = func_8008B51C(slotRec, voiceRec, voiceIndex, arg1, arg2, requestedValue);
+                result = initDynamicSlot(slotRec, voiceRec, voiceIndex, arg1, arg2, requestedValue);
                 D_800CCF58 = 0;
                 return result;
             }
@@ -63,7 +63,7 @@ s32 requestSynVoice(s32 voiceIndex, s32 arg1, s32 arg2, s32 searchExisting, s32 
             slotRec++;
         }
     }
-    result = func_8008B610(voiceRec, voiceIndex, arg1, arg2, requestedValue);
+    result = allocateDynamicSlot(voiceRec, voiceIndex, arg1, arg2, requestedValue);
     D_800CCF58 = 0;
     return result;
 }

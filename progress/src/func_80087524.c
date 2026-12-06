@@ -1,4 +1,4 @@
-s32 func_8008B610(void *, s32, s32, s32, s32);
+s32 allocateDynamicSlot(void *, s32, s32, s32, s32);
 extern s32 D_800CCF58;
 extern void *gVoiceRecQueue;
 extern void *gPendingVoiceRec;
@@ -25,7 +25,7 @@ s32 func_80087524(s32 arg0) {
     if (D_800CCF58 == 0) {
         D_800CCF58 = ((Rec *)sp1C)->m10;
     }
-    sp18 = func_8008B610(sp1C, arg0, 0x80, 0x80, -1);
+    sp18 = allocateDynamicSlot(sp1C, arg0, 0x80, 0x80, -1);
     D_800CCF58 = 0;
     return sp18;
 }

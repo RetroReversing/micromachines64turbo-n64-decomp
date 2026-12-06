@@ -14,7 +14,7 @@ typedef struct {
 
 extern s32 objectSlotCount;
 extern void *fixedSlotPool;
-extern s32 func_8008B610(s32, s32, s16, s16, s32);
+extern s32 allocateDynamicSlot(s32, s32, s16, s16, s32);
 
 u8 *func_800868A4(void *arg0, u8 *arg1)
 {
@@ -28,7 +28,7 @@ u8 *func_800868A4(void *arg0, u8 *arg1)
         sp1C = ((sp1C & 0x7F) << 8) + *arg1++;
     }
     ++((Rec_800868A4 *)arg0)->field48;
-    sp24 = func_8008B610(
+    sp24 = allocateDynamicSlot(
         ((Rec_800868A4 *)arg0)->field78,
         sp1C,
         ((Rec_800868A4 *)arg0)->field9E,
