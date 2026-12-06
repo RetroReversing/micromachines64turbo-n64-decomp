@@ -267,7 +267,7 @@ block_56:
                     if (D_80096B14 == 1) {
                         D_80125590 = 0;
                         var_v0_5 = 4;
-                    } else if (M2C_FIELD(*(void * volatile *)&gameState, u8 *, 0x70) == 3) {
+                    } else if (M2C_FIELD((gameState), u8 *, 0x70) == 3) {
                         var_v0_5 = 0xC;
                     } else if (M2C_FIELD(*(void * volatile *)&gameState, u8 *, 0x70) == 4) {
                         var_v0_5 = 8;

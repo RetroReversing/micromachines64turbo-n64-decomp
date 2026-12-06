@@ -12,29 +12,29 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8003E8D0();       /* extern */
+s32 placeTrackObject();       /* extern */
 
 void func_8003EE04(void *arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
     s32 var_v0;
     s32 var_v0_2;
     s32 var_v0_3;
 
-    var_v0 = func_8003E8D0() - M2C_FIELD(arg0, s32 *, 0xDC);
+    var_v0 = placeTrackObject() - M2C_FIELD(arg0, s32 *, 0xDC);
     if (var_v0 < 0) {
         var_v0 = -var_v0;
     }
     if (var_v0 >= 0x65) {
-        do { var_v0_2 = func_8003E8D0(arg0, arg1, arg2, -arg3) - M2C_FIELD(arg0, s32 *, 0xDC); } while (0);
+        do { var_v0_2 = placeTrackObject(arg0, arg1, arg2, -arg3) - M2C_FIELD(arg0, s32 *, 0xDC); } while (0);
         if (var_v0_2 < 0) {
             var_v0_2 = -var_v0_2;
         }
         if (var_v0_2 >= 0x65) {
-            var_v0_3 = func_8003E8D0(arg0, arg1, -arg2, arg3) - M2C_FIELD(arg0, s32 *, 0xDC);
+            var_v0_3 = placeTrackObject(arg0, arg1, -arg2, arg3) - M2C_FIELD(arg0, s32 *, 0xDC);
             if (var_v0_3 < 0) {
                 var_v0_3 = -var_v0_3;
             }
             if (var_v0_3 >= 0x65) {
-                func_8003E8D0(arg0, arg1, 0, 0);
+                placeTrackObject(arg0, arg1, 0, 0);
             }
         }
     }
