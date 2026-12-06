@@ -1,0 +1,20 @@
+extern s32 raceMode;
+extern s32 racersFinished;
+extern s32 raceObjectCount;
+extern s32 D_800AD1A4;
+extern s32 gActiveRacerCount;
+extern s32 racerSlotCount;
+/* Sets the racer slot count from the race mode (object count in mode 1, finished count otherwise), copies it to gActiveRacerCount, and records racersFinished in D_800AD1A4. */
+void updateRacerSlotCount(void) {
+    if (raceMode == 1) {
+        s32 objectCount;
+        objectCount = raceObjectCount;
+        racerSlotCount = objectCount;
+    } else {
+        s32 finishedCount;
+        finishedCount = racersFinished;
+        racerSlotCount = finishedCount;
+    }
+    gActiveRacerCount = racerSlotCount;
+    D_800AD1A4 = racersFinished;
+}
