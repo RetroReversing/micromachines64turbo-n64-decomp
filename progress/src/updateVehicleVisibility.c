@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 buildTrackVisibilityBounds(s32 *, s16, void *);      /* extern */
 s32 func_80049A2C(void *);                      /* extern */
 s32 isObjectOffScreen(s32 *, void *);               /* extern */
-s32 func_8004A964(s32 *, s32 *, void *); /* extern */
+s32 applyViewportTransform(s32 *, s32 *, void *); /* extern */
 s32 func_8004AA6C(void *);                      /* extern */
 s32 loadTransformMatrix();              /* extern */
 s32 setTransformOrigin(s32 *);                   /* extern */
@@ -87,7 +87,7 @@ extern s32 D_8013289C;
                 if (((*(s16 *)((s8 *)nearbyObject + 8)) >= 0x14) && ((*(s16 *)((s8 *)nearbyObject + 0xA)) >= 0x14))
                 {
                     nearbyObjectCount += 1;
-                    func_8004A964(&vehicleScreenMatrix, &objectScreenMatrix, nearbyObject);
+                    applyViewportTransform(&vehicleScreenMatrix, &objectScreenMatrix, nearbyObject);
                     initMapProjection((*(s16 *)((s8 *)nearbyObject + 8)), (*(s16 *)((s8 *)nearbyObject + 0xA)), 0x100, D_8013289C);
                     loadTransformMatrix(&objectScreenMatrix);
                     setTransformOrigin(&objectScreenMatrix);
