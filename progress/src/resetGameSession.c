@@ -31,7 +31,7 @@ M2C_UNK func_80044738();                            /* extern */
 M2C_UNK func_80044A40();                            /* extern */
 M2C_UNK func_80044A90();                            /* extern */
 M2C_UNK func_80044E8C();                            /* extern */
-M2C_UNK func_80046164();                            /* extern */
+M2C_UNK initSlotDataPool();                            /* extern */
 M2C_UNK func_80047674(M2C_UNK *);                   /* extern */
 M2C_UNK scanObjectGrids();                            /* extern */
 M2C_UNK initResourceSlotTable();                            /* extern */
@@ -119,7 +119,7 @@ void resetGameSession(void) {
     func_80031DA8(1);
     func_8002FC0C();
     func_80030D40();
-    func_80046164();
+    initSlotDataPool();
     func_80044A40();
     func_80068C80();
     func_8012C910();

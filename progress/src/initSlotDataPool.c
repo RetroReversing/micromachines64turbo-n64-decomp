@@ -1,7 +1,7 @@
 extern s32 D_80094430;
-extern s32 *D_800B2FF4;
+extern s32 *slotPoolHeaderPtr;
 extern s32 collisionNodeList;
-extern char D_801D9220[];
+extern char slotPoolHeader[];
 extern char slotDataPool[];
 extern char D_801D9238[];
 extern char D_801D9240[];
@@ -9,7 +9,8 @@ extern char D_801D9292[];
 extern char D_801D9294[];
 extern char D_801D9298[];
 
-void func_80046164(void) {
+/* Initializes the 150 slot data entries as a free list, resets the slot pool header pointer, and clears the collision node list. */
+void initSlotDataPool(void) {
     s32 i;
     s32 off;
 
@@ -28,7 +29,7 @@ void func_80046164(void) {
         j = (i - 1) * 0x78;
         *(s32 *)(D_801D9240 + j) = 0;
     }
-    D_800B2FF4 = (s32 *)D_801D9220;
+    slotPoolHeaderPtr = (s32 *)slotPoolHeader;
     collisionNodeList = 0;
     D_80094430 = 0;
 }

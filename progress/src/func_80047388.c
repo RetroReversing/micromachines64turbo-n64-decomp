@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_801D9220;
+extern M2C_UNK slotPoolHeader;
 s32 func_80047388(s32 arg0) {
-    return (s32) (((arg0 - (s32) &D_801D9220) * -0x11111111) << 13) >> 16;
+    return (s32) (((arg0 - (s32) &slotPoolHeader) * -0x11111111) << 13) >> 16;
 }

@@ -3,7 +3,7 @@ typedef struct Node {
     struct Node *next;
 } Node;
 extern Node *collisionNodeList;
-extern Node *D_800B2FF4;
+extern Node *slotPoolHeaderPtr;
 void func_8004624C(Node *arg0) {
     Node *cur;
     cur = collisionNodeList;
@@ -15,6 +15,6 @@ void func_8004624C(Node *arg0) {
         }
         cur->next = arg0->next;
     }
-    arg0->next = D_800B2FF4;
-    D_800B2FF4 = arg0;
+    arg0->next = slotPoolHeaderPtr;
+    slotPoolHeaderPtr = arg0;
 }
