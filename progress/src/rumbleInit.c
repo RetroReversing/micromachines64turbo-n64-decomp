@@ -26,7 +26,7 @@ extern s8 rumbleDisabled;
 extern s8 rumbleStopped;
 extern M2C_UNK rumbleThreadMain;
 
-void func_80037F24(void) {
+/* Sets up the rumble message queues and starts the rumble thread, then clears the disabled and stopped flags. */ void rumbleInit(void) {
     func_80037B80();
     osCreateMesgQueue(&gRumbleRequestQueue, &D_800B0258, 1);
     osCreateMesgQueue(&gRumbleReplyQueue, &D_800B0278, 1);
