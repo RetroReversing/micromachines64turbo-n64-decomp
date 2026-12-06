@@ -5,7 +5,7 @@ s32 updateRaceSlotsForState();
 s32 updateMenuTransition();
 s32 setRaceHudScreen(s32, s32, s32);
 s32 updateGameOverHud();
-s32 func_800F9708_code_800F784C(void *);
+s32 updateRaceFinishHud(void *);
 s32 updateGameOverScreen(s32, s16, s16);
 s32 updateRaceEndHud(s32, s16, s16);
 s32 func_800FA810_code_800F784C(s32, s16, s16);
@@ -243,7 +243,7 @@ extern u16 D_8010824A;
     {
       if ((*((u8 *) (((s8 *) raceHudBase) + 0x977))) != 6)
       {
-        func_800F9708_code_800F784C(raceHudBase);
+        updateRaceFinishHud(raceHudBase);
         goto block_38;
       }
     }

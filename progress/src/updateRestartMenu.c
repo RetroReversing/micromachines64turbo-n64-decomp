@@ -41,15 +41,15 @@ extern s16 cameraAssistTimer;
 extern s8 D_800AD20E;
 extern s16 racerNameBank;
 
-/* Runs the race-end restart prompt each frame: shows the restart options, moves the selection with the d-pad, and closes the prompt on a confirm press. */ void updateRestartMenu(void) {
+void updateRestartMenu(void) {
     s32 buttons;
     s32 held;
     s32 pressed;
-    s32 bannerColor;
-    void *titleText;
-    s16 titleX;
-    u8 gameStateClass;
-    u16 blinkFrame;
+    s32 value;
+    void *var_a0;
+    s16 var_a1;
+    u8 temp_s0;
+    u16 temp_v0;
 
     buttons = getPadHeldButtons();
     held = getPadPressedBits();
@@ -63,12 +63,12 @@ extern s16 racerNameBank;
         D_8009328A = 1;
         if (((u8 *)gameState)[0x70] == 3) {
             D_800AD188 = 0x83;
-            bannerColor = 0x55;
+            value = 0x55;
         } else {
             D_800AD188 = 0x97;
-            bannerColor = 0x41;
+            value = 0x41;
         }
-        D_800AD18C = bannerColor;
+        D_800AD18C = value;
         D_800AD144 = 1;
         D_800AD148 = 0xA0;
         D_800AD14C = D_800AD188 + 0x31;
@@ -88,33 +88,33 @@ extern s16 racerNameBank;
             drawCenteredText(getHudString(0x5E), (s16)(D_800AD18A[0] + 4));
             switch (racerNameBank) {
             case 0:
-                titleText = getHudString(0x5F);
-                titleX = 0x58;
-                addFormattedTextEntry(titleText, titleX, (s16)(D_800AD18A[0] + 0x1D), 0, 0, 0, 0, 0, 0, 0);
+                var_a0 = getHudString(0x5F);
+                var_a1 = 0x58;
+                addFormattedTextEntry(var_a0, var_a1, (s16)(D_800AD18A[0] + 0x1D), 0, 0, 0, 0, 0, 0, 0);
                 break;
             case 2:
-                titleText = getHudString(0x5F);
-                titleX = 0x40;
-                addFormattedTextEntry(titleText, titleX, (s16)(D_800AD18A[0] + 0x1D), 0, 0, 0, 0, 0, 0, 0);
+                var_a0 = getHudString(0x5F);
+                var_a1 = 0x40;
+                addFormattedTextEntry(var_a0, var_a1, (s16)(D_800AD18A[0] + 0x1D), 0, 0, 0, 0, 0, 0, 0);
                 break;
             case 1:
-                titleText = getHudString(0x5F);
-                titleX = 0x50;
-                addFormattedTextEntry(titleText, titleX, (s16)(D_800AD18A[0] + 0x1D), 0, 0, 0, 0, 0, 0, 0);
+                var_a0 = getHudString(0x5F);
+                var_a1 = 0x50;
+                addFormattedTextEntry(var_a0, var_a1, (s16)(D_800AD18A[0] + 0x1D), 0, 0, 0, 0, 0, 0, 0);
                 break;
             case 3:
             case 4:
-                titleText = getHudString(0x5F);
-                titleX = 0x28;
-                addFormattedTextEntry(titleText, titleX, (s16)(D_800AD18A[0] + 0x1D), 0, 0, 0, 0, 0, 0, 0);
+                var_a0 = getHudString(0x5F);
+                var_a1 = 0x28;
+                addFormattedTextEntry(var_a0, var_a1, (s16)(D_800AD18A[0] + 0x1D), 0, 0, 0, 0, 0, 0, 0);
                 break;
             }
             addFormattedTextEntry(getHudString(2), 0xB4, (s16)(D_800AD18A[0] + 0x1D), 0, 0, 0, 0, 0, 0, 0);
             addFormattedTextEntry(getHudString(3), 0xB4, (s16)(D_800AD18A[0] + 0x31), 0, 0, 0, 0, 0, 0, 0);
-            gameStateClass = ((u8 *)gameState)[0x70];
-            if (gameStateClass == 3) {
+            temp_s0 = ((u8 *)gameState)[0x70];
+            if (temp_s0 == 3) {
                 addFormattedTextEntry(&D_80025D9C, 0xB4, (s16)(D_800AD18A[0] + 0x45), 0, 0, 0, 0, 0, 0, 0);
-                D_800AD140 = gameStateClass;
+                D_800AD140 = temp_s0;
             } else {
                 D_800AD140 = 2;
             }
@@ -134,9 +134,9 @@ extern s16 racerNameBank;
             if (D_800AD150 != 0) {
                 addFormattedTextEntry(&D_80025DA4, D_800AD14A, D_800AD14E, 0, 0, 0, 0, 0, 0, 0);
             }
-            blinkFrame = D_800932BC;
-            D_800932BC = blinkFrame + 1;
-            if (blinkFrame & 4) {
+            temp_v0 = D_800932BC;
+            D_800932BC = temp_v0 + 1;
+            if (temp_v0 & 4) {
                 D_800AD150 = 1;
             } else {
                 D_800AD150 = 0;

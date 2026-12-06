@@ -12,7 +12,7 @@ s32 getHudString();
 s32 drawHudTiledSpriteById();
 s32 updateBlinkPhase();
 s32 resetRaceHudState();
-s32 func_800F9044_code_800F784C();
+s32 drawRotatingHudRing();
 s32 osVirtualToPhysical();
 s32 sprintf();
 extern char gfxCursor[];
@@ -25,7 +25,7 @@ extern char D_80108210[];
 extern void *raceHudBase;
 extern f32 D_80125FE4;
 extern char transformSlots[];
-void func_800F9708_code_800F784C(void)
+/* Steps the race-finish HUD state machine (stored at raceHudBase+0x977), then draws the rotating ring and its display list while the state needs them. */ void updateRaceFinishHud(void)
 {
   volatile s32 sp20[3];
   s16 sp30[3];
@@ -119,7 +119,7 @@ void func_800F9708_code_800F784C(void)
   temp_v1_2 = *((u8 *) (((s8 *) raceHudBase) + 0x977));
   if ((((u32) (temp_v1_2 - 1)) < 2U) || (((u32) (temp_v1_2 - 3)) < 2U))
   {
-    func_800F9044_code_800F784C(*((s16 *) (((s8 *) raceHudBase) + 0x94C)), *((s32 *) (((s8 *) raceHudBase) + 0x950)));
+    drawRotatingHudRing(*((s16 *) (((s8 *) raceHudBase) + 0x94C)), *((s32 *) (((s8 *) raceHudBase) + 0x950)));
     *((u16 *) (((s8 *) raceHudBase) + 0xC0)) += 0x16;
     *((s16 *) (((s8 *) raceHudBase) + 0x94C)) = (s16) (((u16) (*((s16 *) (((s8 *) raceHudBase) + 0x94C)))) - 1);
   }

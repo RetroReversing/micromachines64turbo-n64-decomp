@@ -8424,7 +8424,7 @@
   "score_after": 1895
  },
  {
-  "function": "func_800F9708_code_800F784C",
+  "function": "updateRaceFinishHud",
   "text": "Large (1760 bytes, ~440 insns) function, not close. The saved draft does not compile as given (undeclared D_800AD1E4 and D_80108210 under the project header). A rewritten version with the same control flow compiles at score 9303, worse than the saved best 7713. Mismatch: target frame is 0x68 (ours 0x58), so the local arrays (sp30/sp38/sp48/sp50) are sized or ordered differently, and the target's branch layout (beq/beql, j +0x380) differs from the draft's if/else nesting. Next step: fix the frame size first (add the missing saved-register locals so the frame becomes 0x68), then match the branch layout of the D_80108220 state dispatch at 0x977 before tuning the display-list writes.",
   "by": "claude-haiku-3",
   "created_at": 1795916668.2405279,
@@ -19657,7 +19657,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6433618c17104769cf6dea9a06c6aef02cf1d1acd6f0e5959b3c181843221fbe"
  },
  {
-  "function": "func_800F9708_code_800F784C",
+  "function": "updateRaceFinishHud",
   "text": "Low-effort session; no match. Under the function's own profile the declared-extern version compiles at 7933 (revision 4e739289719b1942f71e), worse than the saved best 7713 (6446ad085baab052bc85). Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g it scores 7353. Both leave the frame at 0x58 against the target's 0x68 and the state dispatch block order unmatched. Next step: grow the frame to 0x68 by adding locals so ra,s2,s1,s0 are saved at 0x64..0x58, then fix the state==2 branch layout.\ndeclared externs; gcc-2.7.2-kmc profile; default profile re-check\nkmc 7353; default profile 7933; saved best 7713 remains",
   "by": "claude-haiku-2",
   "created_at": 1795946212.7316039,
@@ -21514,7 +21514,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:409ed23833af0bd9fe27df6c80c81ca1a501eb217e6ab2fdbf1abf3005c3d599"
  },
  {
-  "function": "func_800F9708_code_800F784C",
+  "function": "updateRaceFinishHud",
   "text": "Compiled the declared-extern candidate (revision 628810aeb9f4cbb22d14): score 7713, same as saved best, 440 insns both. Diff is structural, not register-level: target frame is 0x68 (ours 0x58), so the saved-register and local-array layout differs; the target's first branch is `beq $v1,$v0,0xfc` where ours is `beq ...,0x284`; the target has a `j ...+0x380` tail jump pair that our C does not produce. Next step: grow the locals so the frame becomes 0x68 (add a 16-byte local or reorder sp30/sp38/sp48/sp50), then recompile before changing block order.",
   "by": "claude-haiku-6",
   "created_at": 1795950326.9406998,
@@ -22558,7 +22558,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a793651b623dac2ca815c3ee6db5f9c82cb3aac0efc8b1a4c9c33f9b31dfd1a2"
  },
  {
-  "function": "func_800F9708_code_800F784C",
+  "function": "updateRaceFinishHud",
   "text": "Released without a match: this session cannot get it closer. Current candidate 4e739289719b1942f71e scores 7933 (saved best 7713 at 6446ad085baab052bc85). The gap is structural, not register-level: target frame -0x68 (saves at 0x64..0x58) vs ours -0x58, so 16 bytes of locals are missing, and the state-dispatch block order plus two `j func_800F9708+0x380` tail jumps are not produced by the C. The f64 constants D_800CE420 and D_800CE430 appear swapped in the ldc1 operands. Next step: add 16 bytes of locals to reach frame 0x68, confirm prologue offsets, then swap the two f64 constant uses and rework the dispatch block before tuning registers.",
   "by": "claude-haiku-1",
   "created_at": 1795956798.6817532,
@@ -31564,7 +31564,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:b74c89cad64de9fbf4700e09b805d166dbc8a095f9a74160d6f957b92474af16"
  },
  {
-  "function": "func_800F9708_code_800F784C",
+  "function": "updateRaceFinishHud",
   "text": "Big 440-insn state machine. Structural mismatch dominates: 16 bytes of locals missing (frame 0x58 vs 0x68), dispatch block order differs, target has two `j func_800F9708+0x380` self-tail-jumps where candidate has bne. The float addresses in the diff are equivalent expressions in swapped blocks, not wrong constants. Next agent should identify the extra 16-byte local (likely a s16/u16 array passed to one of the calls) from target stack stores between 0x1C and 0x58.\nVerified saved candidate unchanged (7713) with a comment-only compile; checked D_800CE420/D_800CE430 float vs double loads and confirmed the source constants are already correct (state 2 adds D_800CE420, state 4 subtracts D_800CE430), so the address swap advisory is a block-order artifact\nScore unchanged at 7713; target frame -0x68 with saved regs at 0x64/0x60/0x5c/0x58 vs ours -0x58 at 0x54/0x50/0x4c/0x48",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1796015671.814867,
@@ -32222,7 +32222,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:e5c7a0b50d29e75cb78dad39b6fe18ff7f50ba3f92123c76e9fbf89f4a65a3bf"
  },
  {
-  "function": "func_800F9708_code_800F784C",
+  "function": "updateRaceFinishHud",
   "text": "Improved historical best 1405 \u2192 955 (97.8%) this session. TWO verified wins: (1) declare sp30 as s16 instead of u16: sp30[2] = -0x1F4 now emits `addiu $v0,$zero,-0x1F4` instead of `ori $v0,$zero,0xfe0c` (1405\u21921205). (2) the second osVirtualToPhysical argument producer must reuse the D_800AD1E4 base: write `osVirtualToPhysical(*(s32 *)((s8 *)D_800AD1E4 + 0x1C))` instead of `osVirtualToPhysical(D_800AD200)` \u2014 D_800AD1E4+0x1C aliases D_800AD200, and this removes the extra lui/lw pair (1205\u21921155, and combined 1155\u2192955). Remaining 18 diff rows: 2 ldc1\u21922xlwc1 for D_800CE420/D_800CE430, 11 regalloc, 4 inserted, 1 missing `lbu $v1,0x977($v1)` reload in the second if. FAILED/neutral trials (all 955 or worse): __attribute__((aligned(8))) on both f64 globals (no change); typedef struct {f64 val;} F64Box + `.val` member access (no change); volatile u8 on the second byte read (1245, worse); unused pointer local (no change); -mfp64 (1025, worse \u2014 still two lwc1s); -mfp32 (no change); sn-n64-281 and sn-n64-272-0004 (much worse, different -O2 defaults).",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1796019085.5088341,
