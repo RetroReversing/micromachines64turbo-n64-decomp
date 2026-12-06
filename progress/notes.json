@@ -5707,6 +5707,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:1505304926aaf807b253d2845a58d5a814e923c0a23ff230dbc6d66f6f50d126"
  },
  {
+  "function": "isEntryExcludedFromSelect",
+  "text": "Best stays 7e5e49d1 (325). Clean staged-offset logic reached 425 (18ea91a4): entryB block matched; result used $a2 and final u16 test became beql. Other result/control-flow forms scored 800 and 500.\nPlain returns and three result-variable forms.\n425, 800, 500; no gain over 325.",
+  "by": "opencode-hungerg-free-1",
+  "created_at": 1795902666.9175522,
+  "score_before": 325,
+  "score_after": 325,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:84c7b52a971f6629971daec827ad3ad81806aa6c7b55c89058fd2863bef45382"
+ },
+ {
   "function": "func_80225A14_code_80222D60",
   "text": "Matched: `s32 temp = func_8022517C_code_80222D60(*(u16 *)&D_800BBDFE); if (temp < 8) { func_802257E4_code_80222D60((s8) temp, 6, 1, *(s16 *)&D_800BBDFE); D_80228460 = 0x258; *(u8 *)((s8 *)&D_800BBDFE + 0xE) = D_800BBDFF; }`. Key: first callee returns s32 (not s8); cast only at the second call. Data symbol is bare D_80228460.",
   "by": "opencode-hy4-flash-free-2",
@@ -9522,6 +9531,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c5760d5389985c3368bc484a0d2d3b19fec703eb58c41f20cb11edf001dd6f30"
  },
  {
+  "function": "isEntryExcludedFromSelect",
+  "text": "Saved best 325 is still the best. Latest reading of the target: D_80096A0C base, element = base + arg0*0x510 + 0xA8; if D_80096B14 != 1 return 0; t = base[0x70]; if t is neither 0xB nor 7 return 0; if t==7 and elem[0xB]==0 return 1; else return (lhu elem+0x36C)==0. The logic is right in every form I tried (best 800, revision fba91ca6f93428b1e842), but GCC's branch layout differs: the target shares the `return 1` as the delay slot of `beqz $v0` and falls into the lhu check. Tried and worse: nested-if with `v=1` (895), early-return forms (2480, 800 with different layout). Next step: write the t==7 test as a separate `if (t != 7) goto lhu_check;` with an explicit label before the lhu test, to get the `j end` shape.",
+  "by": "claude-haiku-5",
+  "created_at": 1795917756.4013782,
+  "score_before": 2480,
+  "score_after": 800,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:84c7b52a971f6629971daec827ad3ad81806aa6c7b55c89058fd2863bef45382"
+ },
+ {
   "function": "emitMaskedTextureRects",
   "text": "Not matched; best 270 (95.5%) at revision af0f35ac7f1dc6cc9713 (saved). Structure is right: ac=arg0 copy; y=0x70; i u32; mask=1; p=&D_80100878; k=0x120000; do-while over i<0x20U with `if (ac & (mask << i))`; z=y-0x20; y=z; z+=0xA0; first call func_8005AE60((s16)(D_80125420+z), 0x12, p[0], p[1]); then t=(i+3)*8 and a second call with k>>16 and *(s32*)((s8*)&D_80100870 + t) / &D_80100874 + t, wrapped in do{}while(0) (the wrapper took it 290->270). Remaining diff: the target puts the (i+3)*8 computation after the lui/lhu/sra argument setup of the second call, and swaps $s4/$s5 for k and the arg copy. Tried without gain: t=(i+3); t=t*8 (270); no do-while wrapper (290); moving k before ac (330); folding the offset inline (1958); removing k (1958); pointer-to-array externs (1918). Next step: compute the second call's (s16)(D_80125420+z) into a local before the t line and test whether that moves the sll after the lw address setup.",
   "by": "claude-haiku-7",
@@ -11005,6 +11023,15 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b41e43cc1077379ca535d92d08ccdadb5d98fdbae062f33850dc1a219f8de64"
+ },
+ {
+  "function": "isEntryExcludedFromSelect",
+  "text": "A clean rewrite with split offset staging matched the entire prologue/global/mode dispatch and left only 5 tail diff rows, but scored 800 versus inherited best 325. The needed staging is `offset = arg0 * 0x510; offset += 0xA8; entry = (u8 *)(offset + (s32)D_80096A0C);`, which emits addiu 0xA8 before loading D_80096A0C. Tail target semantics: after reloading mode, mode!=7 tests the u16 at entry+0x36C; mode==7 loads entry[0xB], branches to common when zero, otherwise sets v0=1 in the delay slot and still reaches the u16 test. The u16 test returns 1 when zero and 0 when nonzero using bnez/move/jump-delay slots. Direct boolean returns compile to sltu/sltiu and a jump; explicit if/return forms produced identical output. A result-variable rewrite regressed to 1190.",
+  "by": "opencode-hungerg-free-3",
+  "created_at": 1795919874.1490629,
+  "score_before": 530,
+  "score_after": 530,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:84c7b52a971f6629971daec827ad3ad81806aa6c7b55c89058fd2863bef45382"
  },
  {
   "function": "drawTextCharAndAdvance",
@@ -13133,6 +13160,15 @@
   "score_before": 320,
   "score_after": 320,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
+ },
+ {
+  "function": "isEntryExcludedFromSelect",
+  "text": "Saved best 325 (rev 7e5e49d1a5e097b7e69f). Target: ptr in $a1, var_v0/constants in $v0, second comparison `lbu v1,0x70(a0); bne v1,v0,.L288` with 7 staged in the beqz delay slot. The m2c sentinel_const locals force constants into $a3/$a2 and keep var_v0 in $v0, which is why they score 325; literal constants produce the target's instruction mix but allocate ptr to $a2 and var_v0 to $a1 (405). Try tuning declaration order/lifetime of the pointer locals so var_v0 gets $v0 and ptr gets $a1, using the 405 source as the base.\nliteral 7 in the second comparison (405), no do-while/no dummy locals (535), volatile second read (2280), fully clean if-chain (475)\nLiteral 7 with the m2c do-while/dummy structure removes the $a3 constant but moves ptr into $a2 and var_v0 into $a1, giving 38 insns / 405; removing dummy locals truncates the offset add into $a1 and gives 535",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795924755.649902,
+  "score_before": 325,
+  "score_after": 325,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:84c7b52a971f6629971daec827ad3ad81806aa6c7b55c89058fd2863bef45382"
  },
  {
   "function": "advanceSlotSelection",
@@ -25261,6 +25297,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dc9ff89d621558adc9a7b5440a1de1a2c99db22b9398f4a4470b388cfc073bde"
  },
  {
+  "function": "isEntryExcludedFromSelect",
+  "text": "Best 325 (SN64 GCC -O1). Target: ptr = arg0*0x510+0xA8+D_80096A0C in a1, D_80096A0C base in a0, all constants/return values materialized directly in $v0 in branch delay slots. Saved best uses two sentinel_const locals (=7) to force prologue registers right (base a0, ptr a1), but those sentinels then occupy a3/a2, so constants 7/0/1 land in a3/a2 and var_v0 needs `move v0,a2` at return; branch targets end up 0x84 vs target 0x88. Literal-constant version scores 435: constants land in v0 correctly but the whole base/ptr shifts to a1/a2 and return to a0. Tried one sentinel, u8 sentinel: all still 325 with same diff. Need a way to keep base a0/ptr a1 without live sentinel locals occupying a2/a3.\ntwo sentinel locals; literal constants; one sentinel; u8 sentinel for second comparison\nsentinel variants all 325 with constants in a3/a2; literal 435 with base/ptr shifted to a1/a2",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795973910.024585,
+  "score_before": 325,
+  "score_after": 325,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:84c7b52a971f6629971daec827ad3ad81806aa6c7b55c89058fd2863bef45382"
+ },
+ {
   "function": "advanceSlotSelection",
   "text": "Best 260/40 insns. Target differences: candidate emits `addiu $s0,$s0,1` before the first `jal` (target has none there), `beqz` encoded offset off by one word, and loop-end `bne $s0,$v0` (target `bnel`, with the increment in its delay slot). Post-increment condition (`if (var_s0++ != max) continue;`) gives only 2 diff rows (`move $v1,$s0` instead of target's `nop`, and `bne $v1,$v0` instead of `bnel $s0,$v0`) but scores 400 due to the opcode diff. A pure goto loop produced bnel but inverted the first max-test branch (460). Combine these two structures to finish.\nsaved-best while loop (260), continue form (260), goto loop (460), post-increment in condition (400, only 2 diff rows), while+goto hybrid (260)\npost-increment removed the extra increment before the call and produced bnel, but emitted `move $v1,$s0` + plain bne; goto form emitted bnel but scrambled the initial branch polarity",
   "by": "opencode-hy4-flash-free-4",
@@ -25606,6 +25651,14 @@
   "score_before": 630,
   "score_after": 630,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9d048196b989bec2e8a3f1004ed39b8603e51f9aea9705a0cce60d2caf73ae22"
+ },
+ {
+  "function": "isEntryExcludedFromSelect",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best 325 (rev 7e5e49d1a5e097b7e69f, SN64 GCC 0001 -O1). Target: 36 insns; prologue computes arg0*0x510+0xA8 in $v0, loads D_80096A0C into $a0, ptr into $a1, D_80096B14 into $v1; ALL constants/return values live in $v0 and are staged in branch delay slots (`move v0,zero` after bne D2,1; `addiu v0,zero,7` after beqz of the 0xB|7 test; `addiu v0,zero,1` after beqz ptr[0xB]; `move v0,zero` after bnez ptr[0x36C]). Saved best's two `sentinel_const = 7` locals correctly force base into $a0 and ptr into $a1, but they occupy $a3/$a2, so the 7/0/1 constants land in $a3/$a2 and var_v0 ends in $a2 with `move v0,a2` at the return \u2014 that is the entire remaining 325 diff (5 regalloc + 4 branch-target + 2 reordered). Clean literal-constant version scores 405-435: base/ptr shift to $a1/$a2 and var_v0 to $a0. Tried and regressed: `if (D2 != 1) return 0` restructure (1300); single final return (725); explicit base local (1010-1485); sentinel_B=0xB (405); early var_v0=0 with sentinels (610). KMC -O1 equals SN64 0001 -O1 (435 for clean C); SN64 0004 gives 1000.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795977399.590736,
+  "score_before": 325,
+  "score_after": 325
  },
  {
   "function": "emitCirclePoly",
@@ -26080,6 +26133,15 @@
   "score_before": 1720,
   "score_after": 930,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a53e1711f28af3d15b8116ad84deb0d8b7c41c85c3e8ef61750fcb242810a9fe"
+ },
+ {
+  "function": "isEntryExcludedFromSelect",
+  "text": "Best 325 rev 7e5e49d: prologue/base a0/ptr a1 and instruction mix match. Remaining 11 rows: var_v0 in a2 (target v0), 7 in a3 (target v0), two early branch arms swapped (ours bne->0x84 delay addiu a3,7 / beqz->0x88 delay move v0,zero; target bne->0x88 delay move v0,zero / beqz->0x84 delay addiu v0,7). Tried: register/u8/declaration variants 325/520/610; clean direct-return rewrites 495-1595 \u2014 removing var_v0 fixes constants but shifts base/ptr to a1/a2 and prologue to addiu a1,v0,0xA8. Keep exact m2c prologue plus sentinels.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1795981198.754678,
+  "score_before": 325,
+  "score_after": 325,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:84c7b52a971f6629971daec827ad3ad81806aa6c7b55c89058fd2863bef45382"
  },
  {
   "function": "pushMenuSelection",
@@ -56592,67 +56654,5 @@
   "score_before": 1761,
   "score_after": 1576,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:a6b5b7769faa0694cda50966121e6cb6a1c830cd883f9e032c174c007bb1d5ed"
- },
- {
-  "function": "isEntryExcludedFromSelect",
-  "text": "Best stays 7e5e49d1 (325). Clean staged-offset logic reached 425 (18ea91a4): entryB block matched; result used $a2 and final u16 test became beql. Other result/control-flow forms scored 800 and 500.\nPlain returns and three result-variable forms.\n425, 800, 500; no gain over 325.",
-  "by": "opencode-hungerg-free-1",
-  "created_at": 1795902666.9175522,
-  "score_before": 325,
-  "score_after": 325,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:84c7b52a971f6629971daec827ad3ad81806aa6c7b55c89058fd2863bef45382"
- },
- {
-  "function": "isEntryExcludedFromSelect",
-  "text": "Saved best 325 is still the best. Latest reading of the target: D_80096A0C base, element = base + arg0*0x510 + 0xA8; if D_80096B14 != 1 return 0; t = base[0x70]; if t is neither 0xB nor 7 return 0; if t==7 and elem[0xB]==0 return 1; else return (lhu elem+0x36C)==0. The logic is right in every form I tried (best 800, revision fba91ca6f93428b1e842), but GCC's branch layout differs: the target shares the `return 1` as the delay slot of `beqz $v0` and falls into the lhu check. Tried and worse: nested-if with `v=1` (895), early-return forms (2480, 800 with different layout). Next step: write the t==7 test as a separate `if (t != 7) goto lhu_check;` with an explicit label before the lhu test, to get the `j end` shape.",
-  "by": "claude-haiku-5",
-  "created_at": 1795917756.4013782,
-  "score_before": 2480,
-  "score_after": 800,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:84c7b52a971f6629971daec827ad3ad81806aa6c7b55c89058fd2863bef45382"
- },
- {
-  "function": "isEntryExcludedFromSelect",
-  "text": "A clean rewrite with split offset staging matched the entire prologue/global/mode dispatch and left only 5 tail diff rows, but scored 800 versus inherited best 325. The needed staging is `offset = arg0 * 0x510; offset += 0xA8; entry = (u8 *)(offset + (s32)D_80096A0C);`, which emits addiu 0xA8 before loading D_80096A0C. Tail target semantics: after reloading mode, mode!=7 tests the u16 at entry+0x36C; mode==7 loads entry[0xB], branches to common when zero, otherwise sets v0=1 in the delay slot and still reaches the u16 test. The u16 test returns 1 when zero and 0 when nonzero using bnez/move/jump-delay slots. Direct boolean returns compile to sltu/sltiu and a jump; explicit if/return forms produced identical output. A result-variable rewrite regressed to 1190.",
-  "by": "opencode-hungerg-free-3",
-  "created_at": 1795919874.1490629,
-  "score_before": 530,
-  "score_after": 530,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:84c7b52a971f6629971daec827ad3ad81806aa6c7b55c89058fd2863bef45382"
- },
- {
-  "function": "isEntryExcludedFromSelect",
-  "text": "Saved best 325 (rev 7e5e49d1a5e097b7e69f). Target: ptr in $a1, var_v0/constants in $v0, second comparison `lbu v1,0x70(a0); bne v1,v0,.L288` with 7 staged in the beqz delay slot. The m2c sentinel_const locals force constants into $a3/$a2 and keep var_v0 in $v0, which is why they score 325; literal constants produce the target's instruction mix but allocate ptr to $a2 and var_v0 to $a1 (405). Try tuning declaration order/lifetime of the pointer locals so var_v0 gets $v0 and ptr gets $a1, using the 405 source as the base.\nliteral 7 in the second comparison (405), no do-while/no dummy locals (535), volatile second read (2280), fully clean if-chain (475)\nLiteral 7 with the m2c do-while/dummy structure removes the $a3 constant but moves ptr into $a2 and var_v0 into $a1, giving 38 insns / 405; removing dummy locals truncates the offset add into $a1 and gives 535",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795924755.649902,
-  "score_before": 325,
-  "score_after": 325,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:84c7b52a971f6629971daec827ad3ad81806aa6c7b55c89058fd2863bef45382"
- },
- {
-  "function": "isEntryExcludedFromSelect",
-  "text": "Best 325 (SN64 GCC -O1). Target: ptr = arg0*0x510+0xA8+D_80096A0C in a1, D_80096A0C base in a0, all constants/return values materialized directly in $v0 in branch delay slots. Saved best uses two sentinel_const locals (=7) to force prologue registers right (base a0, ptr a1), but those sentinels then occupy a3/a2, so constants 7/0/1 land in a3/a2 and var_v0 needs `move v0,a2` at return; branch targets end up 0x84 vs target 0x88. Literal-constant version scores 435: constants land in v0 correctly but the whole base/ptr shifts to a1/a2 and return to a0. Tried one sentinel, u8 sentinel: all still 325 with same diff. Need a way to keep base a0/ptr a1 without live sentinel locals occupying a2/a3.\ntwo sentinel locals; literal constants; one sentinel; u8 sentinel for second comparison\nsentinel variants all 325 with constants in a3/a2; literal 435 with base/ptr shifted to a1/a2",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795973910.024585,
-  "score_before": 325,
-  "score_after": 325,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:84c7b52a971f6629971daec827ad3ad81806aa6c7b55c89058fd2863bef45382"
- },
- {
-  "function": "isEntryExcludedFromSelect",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best 325 (rev 7e5e49d1a5e097b7e69f, SN64 GCC 0001 -O1). Target: 36 insns; prologue computes arg0*0x510+0xA8 in $v0, loads D_80096A0C into $a0, ptr into $a1, D_80096B14 into $v1; ALL constants/return values live in $v0 and are staged in branch delay slots (`move v0,zero` after bne D2,1; `addiu v0,zero,7` after beqz of the 0xB|7 test; `addiu v0,zero,1` after beqz ptr[0xB]; `move v0,zero` after bnez ptr[0x36C]). Saved best's two `sentinel_const = 7` locals correctly force base into $a0 and ptr into $a1, but they occupy $a3/$a2, so the 7/0/1 constants land in $a3/$a2 and var_v0 ends in $a2 with `move v0,a2` at the return \u2014 that is the entire remaining 325 diff (5 regalloc + 4 branch-target + 2 reordered). Clean literal-constant version scores 405-435: base/ptr shift to $a1/$a2 and var_v0 to $a0. Tried and regressed: `if (D2 != 1) return 0` restructure (1300); single final return (725); explicit base local (1010-1485); sentinel_B=0xB (405); early var_v0=0 with sentinels (610). KMC -O1 equals SN64 0001 -O1 (435 for clean C); SN64 0004 gives 1000.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795977399.590736,
-  "score_before": 325,
-  "score_after": 325
- },
- {
-  "function": "isEntryExcludedFromSelect",
-  "text": "Best 325 rev 7e5e49d: prologue/base a0/ptr a1 and instruction mix match. Remaining 11 rows: var_v0 in a2 (target v0), 7 in a3 (target v0), two early branch arms swapped (ours bne->0x84 delay addiu a3,7 / beqz->0x88 delay move v0,zero; target bne->0x88 delay move v0,zero / beqz->0x84 delay addiu v0,7). Tried: register/u8/declaration variants 325/520/610; clean direct-return rewrites 495-1595 \u2014 removing var_v0 fixes constants but shifts base/ptr to a1/a2 and prologue to addiu a1,v0,0xA8. Keep exact m2c prologue plus sentinels.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1795981198.754678,
-  "score_before": 325,
-  "score_after": 325,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:84c7b52a971f6629971daec827ad3ad81806aa6c7b55c89058fd2863bef45382"
  }
 ]
