@@ -1,6 +1,6 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 func_8002F9D0();
-s8 func_80031C14();
+s8 mapSfxIdToSlot();
 s32 countSlotsByFilter();
 s32 setOwnedSlotState();
 s32 setSlotLevelByObjectId();
@@ -30,7 +30,7 @@ extern char overlayDataRam[];
         entryOffset6 = slotIndex * 6;
         slotOffset4 = slotIndex * 4;
         entryOffset = entryOffset6;
-        newSlot = func_8002F9D0(overlayDataRam, func_80031C14(*(D_80093A39 + entryOffset)));
+        newSlot = func_8002F9D0(overlayDataRam, mapSfxIdToSlot(*(D_80093A39 + entryOffset)));
         slotPtr = slotOffset4 + D_800AD408;
         *slotPtr = newSlot;
         setSlotLevelByObjectId(newSlot, (s32) ((f32) *(u16 *)(D_80093A3C + entryOffset) * D_80025E9C));

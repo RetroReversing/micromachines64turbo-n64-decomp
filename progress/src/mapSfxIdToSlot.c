@@ -1,9 +1,9 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_80031C14(s32 arg0) {
-    s32 temp_a0;
+/* Maps a sound effect id to its sound slot index, or -1 for ids with no slot. */ s32 mapSfxIdToSlot(s32 sfxId) {
+    s32 id;
 
-    temp_a0 = arg0 & 0xFF;
-    switch (temp_a0) {
+    id = sfxId & 0xFF;
+    switch (id) {
     case 0xD:
         return 0;
     case 0xE:

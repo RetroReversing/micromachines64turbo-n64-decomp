@@ -16,7 +16,7 @@ s32 func_8002F9D0();
 s32 func_80030A10();
 s32 func_80030D1C();
 s16 lookupSoundTableValue();
-s8 func_80031C14();
+s8 mapSfxIdToSlot();
 s32 countSlotsByFilter();
 s32 setSlotLevelByObjectId();
 s32 setOwnedSlotOffset(s32, f32);                    /* extern */
@@ -167,7 +167,7 @@ block_14:
                             var_a0_4 = temp_v0;
                           setOwnedSlotOffset(var_a0_4, var_a1_2);
                         } else {
-                            var_s2_2 = func_8002F9D0(overlayDataRam, (s16) func_80031C14(arg0 & 0xFF));
+                            var_s2_2 = func_8002F9D0(overlayDataRam, (s16) mapSfxIdToSlot(arg0 & 0xFF));
 block_37:
                             var_a1 = (s32) ((f32) var_s1 * D_80025E04);
                             var_a0_3 = var_s2_2;
