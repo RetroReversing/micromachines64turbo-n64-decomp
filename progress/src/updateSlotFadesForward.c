@@ -5,15 +5,15 @@ extern s8 slotFadeActive;
 extern s8 slotFadeReverse;
 extern u8 slotFadeEnabled[];
 
-void func_8003084C(void) {
-    s32 i;
+/* Same as updateSlotFades, but enabled slots set the fade to run forward (reverse flag cleared). */ void updateSlotFadesForward(void) {
+    s32 slot;
 
-    for (i = 0; i < 0x18; i++) {
-        if (slotFadeEnabled[i] != 0) {
+    for (slot = 0; slot < 0x18; slot++) {
+        if (slotFadeEnabled[slot] != 0) {
             slotFadeActive = 1;
             slotFadeReverse = 0;
         } else {
-            releaseSlotFade((s16) i);
+            releaseSlotFade((s16) slot);
         }
     }
 }

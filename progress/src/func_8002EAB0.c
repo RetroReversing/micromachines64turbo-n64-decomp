@@ -1,6 +1,6 @@
 s32 playSfxAtPosition(s32, s32, s32, s32);
 void updateSlotFades(void);
-void func_8003084C(void);
+void updateSlotFadesForward(void);
 void setTextDrawParams(s8, s8, s8, s8, u8, u8, u8);
 s32 addFormattedTextEntry(void *, s16, s16, s32, s32, s32, s32, s32, s32, s32);
 s32 drawCenteredText(s32, s16);
@@ -185,7 +185,7 @@ check_exit:
                 }
             }
         } else {
-            func_8003084C();
+            updateSlotFadesForward();
         }
         playSfxAtPosition(0x15, 0, 0x80, 0);
     }
