@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 
 s32 osVirtualToPhysical(s32);
 extern s32 D_80094254;
-extern s32 gDmaRamBase;
+extern s32 dmaRamBase;
 extern s32 D_80094264;
 extern u8 D_80094280;
 extern void *gfxCursor;
@@ -39,7 +39,7 @@ extern void *gfxCursor;
     gfx2 = (*__base_D_800AD1E4);
     (*__base_D_800AD1E4) = gfx2 + 8;
     M2C_FIELD(gfx2, s32 *, 0) = 0xBC000806;
-    M2C_FIELD(gfx2, s32 *, 4) = osVirtualToPhysical(gDmaRamBase);
+    M2C_FIELD(gfx2, s32 *, 4) = osVirtualToPhysical(dmaRamBase);
 
     gfx3 = (*__base_D_800AD1E4);
     (*__base_D_800AD1E4) = gfx3 + 8;

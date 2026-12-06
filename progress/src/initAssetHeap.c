@@ -4,26 +4,26 @@ s32 resetSlotFadeState();
 s32 loadSecondaryAssetSegments();
 s32 loadOverlaySegments();
 s32 func_80041734();
-extern s32 gDmaRamBase;
+extern s32 dmaRamBase;
 extern void *segmentDRamBase;
 extern s32 *segmentCRamBase;
 extern void *groupSlotTable;
 extern void *groupTable;
 extern s32 gHeapEnd;
-extern char gHeapBase[];
+extern char overlayHeapBase[];
 extern char romOverlayDataEnd[];
 inline static s32 inline_fn()
 {
   return func_80041734(0);
 }
 
-/* Carves the asset heap out of gHeapBase into its fixed-size pools, then DMAs the code/data image from ROM into RAM at the aligned end of the pools and records the heap end. */ void initAssetHeap(void)
+/* Carves the asset heap out of overlayHeapBase into its fixed-size pools, then DMAs the code/data image from ROM into RAM at the aligned end of the pools and records the heap end. */ void initAssetHeap(void)
 {
   char *heapPtr;
   s32 dmaSize;
   s32 alignMask;
   alignMask = -8;
-  heapPtr = gHeapBase;
+  heapPtr = overlayHeapBase;
   resetSlotFadeState();
   loadOverlaySegments();
   segmentCRamBase = (s32 *) heapPtr;
@@ -38,9 +38,9 @@ inline static s32 inline_fn()
   loadAssetSegmentPair(groupTable, groupSlotTable);
   dmaSize = inline_fn();
   heapPtr = (char *) ((((s32) heapPtr) + 7) & alignMask);
-  gDmaRamBase = (s32) heapPtr;
+  dmaRamBase = (s32) heapPtr;
   dmaSize = dmaSize - ((s32) romOverlayDataEnd);
   dmaRomToRam(romOverlayDataEnd, heapPtr, dmaSize);
-  gHeapEnd = ((dmaSize + gDmaRamBase) + 7) & alignMask;
+  gHeapEnd = ((dmaSize + dmaRamBase) + 7) & alignMask;
 }
 

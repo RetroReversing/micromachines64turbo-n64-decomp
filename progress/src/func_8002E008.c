@@ -98,7 +98,7 @@ extern u8 D_800932B4;
 extern u8 D_800932B5;
 extern s32 segmentIdTable;
 extern void *D_80094254;
-extern void *gDmaRamBase;
+extern void *dmaRamBase;
 extern void *D_80094264;
 extern void *D_8009426C;
 extern u8 D_80094280;
@@ -226,7 +226,7 @@ for (;;)
     temp_s0_2 = M2C_FIELD(((char *)base), s32 **, -0x1C);
     M2C_FIELD(((char *)base), s32 **, -0x1C) = (void *) (temp_s0_2 + 8);
     ((__repair_field_0 *)temp_s0_2)->value = 0xBC000806;
-    M2C_FIELD(temp_s0_2, s32 *, 4) = osVirtualToPhysical(gDmaRamBase);
+    M2C_FIELD(temp_s0_2, s32 *, 4) = osVirtualToPhysical(dmaRamBase);
     temp_s0_3 = M2C_FIELD(((char *)base), s32 **, -0x1C);
     M2C_FIELD(((char *)base), s32 **, -0x1C) = (void *) (temp_s0_3 + 8);
     ((__repair_field_0 *)temp_s0_3)->value = (s32) ((D_80094280 << 0xA) | 0xBC000006);
