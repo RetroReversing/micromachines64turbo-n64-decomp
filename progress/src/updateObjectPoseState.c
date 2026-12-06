@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK setTransformSlotPose(s32, u16 *, void *);          /* extern */
 M2C_UNK func_800464BC(s32, u16 *, void *);          /* extern */
 M2C_UNK updateObjectTransformSlot(void *);              /* extern */
-M2C_UNK func_80069B4C(void *);              /* extern */
+M2C_UNK updateObjectTransformSlotB(void *);              /* extern */
 M2C_UNK func_80069BF4(void *);              /* extern */
 M2C_UNK func_8006E9E4(void *, void *, void *);      /* extern */
 
@@ -43,7 +43,7 @@ M2C_UNK func_8006E9E4(void *, void *, void *);      /* extern */
         updateObjectTransformSlot(arg0);
         return;
     case 14:
-        func_80069B4C(arg0);
+        updateObjectTransformSlotB(arg0);
         return;
     case 18:
     case 19:
