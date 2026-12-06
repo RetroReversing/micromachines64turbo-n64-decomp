@@ -58,7 +58,7 @@ s32 func_800353A0();
 s32 rumbleStopAllChannels();
 s32 updateRumbleEffects();
 s32 loadBootAssets();
-s32 func_80044588();
+s32 loadAuxOverlay();
 s32 func_80044618();
 s32 func_800446A8();
 s32 initAssetHeap();
@@ -174,7 +174,7 @@ for (;;)
         var_s1 = 0;
         func_8002FB70();
         func_800446A8();
-        func_80044588();
+        loadAuxOverlay();
         func_800E90D8();
         func_8003174C();
         func_80031D70();

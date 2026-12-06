@@ -3,7 +3,7 @@ f32 cosRadians(f32);
 f32 sinRadians(f32);
 f32 sampleTerrainHeight(f32, f32);
 void *getFlyCameraTarget();
-extern f32 D_8022E1B0;
+extern f32 gAuxOverlayRam;
 extern f32 D_8022E1B4;
 extern f32 D_8022E1B8;
 extern f32 D_8022E1BC;
@@ -79,7 +79,7 @@ void updateFlyCamera(void)
       flyTarget = getFlyCameraTarget();
       if ((*(const u16 *)((char *)padInput + 2)) & 4)
       {
-        *((f32 *) (((char *) (&flyCamMode)) + 8)) = (f32) ((*((f32 *) (((char *) (&flyCamMode)) + 8))) - D_8022E1B0);
+        *((f32 *) (((char *) (&flyCamMode)) + 8)) = (f32) ((*((f32 *) (((char *) (&flyCamMode)) + 8))) - gAuxOverlayRam);
       }
       else
         if ((*(const u16 *)((char *)padInput + 2)) & 8)

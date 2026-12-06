@@ -13,7 +13,7 @@ extern char gRaceOverlayRomEnd[];
 extern s32 func_800CE950;
 extern s32 updateRaceRecords;
 
-/* Loads the race overlay: invalidates its code cache, DMAs it from ROM into gRaceOverlayRam, and clears its BSS range. */ void loadRaceOverlay(void) {
+void loadRaceOverlay(void) {
     s32 *__base_func_800FF7E8_code_800F784C;
     char *__base_D_801086C1;
     s32 *temp;

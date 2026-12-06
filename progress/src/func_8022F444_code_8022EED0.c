@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 
 M2C_UNK getPadInput();                            /* extern */
 M2C_UNK updateFlyCamera();              /* extern */
-extern s8 D_80247E40;
+extern s8 gAuxOverlayBssStart;
 
 void func_8022F444_code_8022EED0(s32 arg0) {
     getPadInput();
     if ((arg0 & 0xFF) == 2) {
-        D_80247E40 = 1;
+        gAuxOverlayBssStart = 1;
         updateFlyCamera();
     }
 }
