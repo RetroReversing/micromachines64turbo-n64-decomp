@@ -7150,15 +7150,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:e339f051c9a57556ec7f222e5b789235ff9d5695882a73836de7a3d49bdef180"
  },
  {
-  "function": "loadRaceScene",
-  "text": "Two more attempts this session, both at 595 (no improvement). (1) Current saved C, as before. (2) Variant that seeds temp_s0 = arg0 and temp_s2 = temp_s0 before the copies: same score, same diff (no effect). Remaining diff: target starts with `move $s0,$a0`, then `move $s2,$s0`; the 8-byte copies from D_8022E88C/D_8022E894 use $v0/$v1 in the target but $t0/$t1 with base $t3 in ours, and the target has `andi $a3,$s0,0xffff` before the final call, which we lack. Next step: make the 4th argument of func_80044D48 an explicit `(u16)arg0_copy` where arg0_copy is a separate s16 local kept live across the func_80041E88 call (so GCC keeps it in $s0 rather than reusing temp_s0), and check whether temp_s0 is actually the copy of arg0 that the call consumes.",
-  "by": "claude-haiku-1",
-  "created_at": 1795914054.684899,
-  "score_before": 595,
-  "score_after": 595,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:d8b30515b531b98b5a1f641a335c0511ce9e8a99adff89589c8d569720f35b5e"
- },
- {
   "function": "drawHudText",
   "text": "Best saved 4090 (own profile). Rewrite without gotos scored 4621; the kmc -O1 profile of the same source scored 4781. Both fail on the frame and register assignment: the target keeps arg0 in $s4, arg1 in $s3, arg2 in $s7 and saves $ra at 0x40 with no $fp, but my source makes the compiler save $fp and copy args into $s5/$fp (and adds a sw $ra at 0x44). The switch on the byte at +9 is also laid out differently (target: slti/beql/beqz/j chain; mine: beq chain). Why I'm stopping: the remaining gap needs the argument-to-register mapping fixed first, and I have not found a source form that changes it after 2 attempts. Next step: declare arg1 as u8 * and reread via arg1[0x1E]/arg1[0x1F] so the loads use $s3 directly; then retry the switch with the +9 byte as a local s32.",
   "by": "claude-haiku-6",
@@ -13055,14 +13046,6 @@
   "score_after": 2575
  },
  {
-  "function": "loadRaceScene",
-  "text": "Not matched. Best stays the saved 595 candidate (rev e6a9b6cac8e48b9b17be). Tried this session: copy-order swap (1447), declaration-order swap (1445). Both are worse; the saved candidate is still the reference. Observation from the last compile: with sp20 declared first, the D_8022E894 copy lands at 0x18 and the D_8022E88C copy at 0x20, while the target has the D_8022E88C copy at 0x18 and the D_8022E894 copy at 0x20 (sp18 holds D_8022E88C). So the saved declaration order is the right stack layout, and the remaining gap is the register/order of the 8-byte copies. Next step: start from the saved 595 candidate and change only the `temp_s0` computation chain (it lives in $s0 in the target after `move $s0,$a0`), leaving the sp18/sp20 declarations alone.",
-  "by": "claude-haiku-6",
-  "created_at": 1795922521.344673,
-  "score_before": 595,
-  "score_after": 595
- },
- {
   "function": "collectPadRecordEntries",
   "text": "No improvement over saved best 475. Clean rewrite (char sp10[0x10], s32 sp20, do-while over i<0x16 loop, count re-read via *(u16*)(arg1+0x40)) scored 1978 with frame 0x50 vs target 0x48: it spills extra fp/s7 registers. Using a base pointer `base = D_800B01D8 + arg0*0x10` scored 2583 (worse, the table load moved). A version with `count` as a local scored 3076 (frame 0x58). Target: the frame is 0x48 with s0..s6 saved, the byte test `lbu` is on D_800B01D8 + arg0*16 + i, the loop index s3 and the copies s1=i<<5, s5=arg0<<9. Next step: start from saved_best 475 and fix the frame size first (drop one of the stack-address-taken or extra temporaries so the frame drops to 0x48), then order of the two func_80036250 calls.",
   "by": "claude-haiku-8",
@@ -14365,14 +14348,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8b8f49abafead31605de43133e6a70dd2c793315f6142b8545955129641adda8"
  },
  {
-  "function": "loadRaceScene",
-  "text": "Best stays 595 (rev e6a9b6cac8e48b9b17be). Target keeps arg0 in $s0 across func_80044A90 (`move $s0,$a0`, then `move $s2,$s0`) and passes `andi $a3,$s0,0xffff` at the final call. Our compiles always emit `move $s2,$a0` with no s0 copy. Tried this session, all 595 with the same diff: `s16 v = arg0; temp_s2 = v; func_80041E88(v,3)`; and a `(u16)` cast on the final temp_s0. Previous agents' copy-order and declaration-order swaps were worse. Why I'm stopping: the remaining diff is a callee-saved register choice for arg0, and no source shape I tried changed it. Next step: keep rev e6a9b6cac8e48b9b17be and try a compiler_experiments flag probe, or a variant where the first copy of arg0 is taken through a u16 local used in the andi.",
-  "by": "claude-haiku-2",
-  "created_at": 1795930785.278348,
-  "score_before": 595,
-  "score_after": 595
- },
- {
   "function": "func_8023E6F0_code_8022EED0",
   "text": "Not matched. Saved best stays 630 (rev 97d83254ad5f51ec3876, goto structure). A clean rewrite as a goto-based translation of the asm reached 765 (rev 8ac158d1b0603edebb6b) once the two data bases were held in pointer locals (`u8 *pa = &D_800BCFAA; u8 *pb = &D_800BCFA9;`, `pb[0xF5]=9; pa[0]=a1;`) with the row offset `off = *pb * 308` and `D_800BC805[off]` / `D_800BC6D4[off + a0*15]`. Remaining diffs there: register allocation (target keeps a3 as the outer counter and a1 as the var; the draft moves the counter into a2/a1), and the 308-multiply order (target: 5v, <<2, -v, <<2, +v, <<2). Putting `v0 = a3+1` before each bltz (to mirror its delay slot) scored 840, worse. Next step: from 8ac158, keep a3 as the outer loop variable with a `s32` (not s8) type and try the multiply written as `(*pb*5)*4 ...` only if the order diff stays; try `nxt` as a separate local instead of reusing v0.",
   "by": "claude-haiku-5",
@@ -15068,15 +15043,6 @@
   "score_before": 1305,
   "score_after": 1305,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:223d2b88f65bcb3a93089f5a8e4dc601b13dccd1239ab8fe18b92c3c71b41e5d"
- },
- {
-  "function": "loadRaceScene",
-  "text": "No match. Saved best 595 (rev e6a9b6cac8e48b9b17be). Tried s32 temp_s2: 1200. Target copies arg0 to $s0 at entry and reuses it for $s2 and the sll/sra pair; ours uses $a0 directly.\ns32 temp_s2\n1200, worse",
-  "by": "claude-haiku-3",
-  "created_at": 1795932399.645261,
-  "score_before": 595,
-  "score_after": 595,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d8b30515b531b98b5a1f641a335c0511ce9e8a99adff89589c8d569720f35b5e"
  },
  {
   "function": "refreshSlotEntryFlags",
@@ -17601,15 +17567,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e78251bf819a8fe772be0a4be67ac92f857fa5205cdf33e8758dd8aa26c0fcbc"
  },
  {
-  "function": "loadRaceScene",
-  "text": "Best 395 (from 595). KEY WIN: declare func_80044D48's 4th param as s32 instead of s16 -> emits target `andi $a3,$s0,0xffff`. temp_s0 must stay u16 (s32->665, u8->725). All of these gave identical 395 output: arg0 s16/s32/u16, explicit (s16)/(s32) casts, intermediate locals, removing temp_s2 and storing arg0 directly. Flags and 6 compilers don't help. Remaining 31 diff rows all likely cascade from missing second arg0 register.\narg0 type changes, explicit casts, intermediate locals, direct store, temp_s0 type changes, alternate compilers/flags\nOnly arg3 s32 improved (595->395); all arg0 experiments were byte-identical 395",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795939556.423441,
-  "score_before": 595,
-  "score_after": 395,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d8b30515b531b98b5a1f641a335c0511ce9e8a99adff89589c8d569720f35b5e"
- },
- {
   "function": "updateRaceEndMenu",
   "text": "Improved inherited best 2020 -> 600 (93.1%); only 3 opcode diffs remain, all in case 2's return path. Target: `bnez $v0,0x148` (x2) and `addiu $v0,$zero,1` in the second branch's delay slot. Candidate: `bnel $v0,$zero,0x148`, then `j func+0x148` / `sltu $v0,$zero,$v0`. Key fixes that produced the gain (saved best revision 1a700674449fb4c42a2e): (1) reuse `s0` for the func_800684A0 call result, then overwrite `s0 = y & m;` BEFORE `func_80068454()` \u2014 puts x in $s0, y in $v0, m in $v1, s0var in $s0, s1var in $s1; (2) case 0 reuses `s0 = (s32)&D_800BBBA9`, `func_800570B8(*(u8*)s0)`, `*(u8*)(s0-1)=1` \u2014 a separate function-scope `u8 *p` adds an $s2 spill (score 1895); (3) case 1 declares `u8 *q;` in the case block, `q=&D_800BBBA8; *q=2; func_800572EC(q+1,...)` \u2014 gives target's `sb $v0,($a0)` / `addiu $a0,$a0,1`. Tried and REJECTED (no change, still 3 diffs): case2 as explicit `if(res) return 0; if(s1&0xff) return 1; return 0;`, as `(s1&0xff)!=0` return expression, with `s32 ret` in if/else-if/else, and m2c `var_v0` nesting (1110). `&D_800BBBA8+1` instead of q+1 produced identical output. Local repair width families gave no improvement.\ncase2 spellings: explicit if/else returns, != 0 comparisons, s32 ret in if/else-if/else, m2c var_v0 nesting, local repair width families\nall produced identical 3 opcode diffs (bnel/j/sltu vs bnez/bnez/addiu) or regressed; saved best remains 600",
   "by": "opencode-hy4-flash-free-2",
@@ -18094,14 +18051,6 @@
   "score_before": 1235,
   "score_after": 595,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:72d683c848d2fd37e4cb2237c678d8bebafc80abf7653547503d25c49a5bcb37"
- },
- {
-  "function": "loadRaceScene",
-  "text": "No match. Score 395 (saved best, unchanged). Remaining diff: target does `move $s0,$a0` at entry (arg0 held in $s0 across func_80044A90), then `move $s2,$s0`; the candidate emits `move $s2,$a0` and loads the record base into a different temp. Also the 8-byte struct copies (sp18/sp20) use $t0/$t1 in the candidate but $v0/$v1 in the target (lwl/lwr pairs via $a1). Tried this session: `temp_s0 = arg0; temp_s2 = temp_s0;` gives the same 395 with the same diff. Next step: make arg0 live across the first call by reading it after func_80044A90 (e.g. pass a copied local u16 into the final call and the record store), rather than copying at entry.",
-  "by": "claude-haiku-5",
-  "created_at": 1795940590.717309,
-  "score_before": 395,
-  "score_after": 395
  },
  {
   "function": "updateRacerSlotFlags",
@@ -18726,15 +18675,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:99a508a025723a3782bad61f954719a83184eb981bb259a02b3344505c994279"
  },
  {
-  "function": "loadRaceScene",
-  "text": "Best 395 (rev b50174a626f6079fe1fb, s16 arg0). Remaining diff: target has `move $s0,$a0` at entry and `move $s2,$s0`; ours emits `move $s2,$a0`. Also the 8-byte struct copies (sp18/sp20) use $v0/$v1 via lwl/lwr through $a1 in target but $t0/$t1 via $t3 in ours. Tried this claim: s16 arg0 variant (395, same), s32 x/temp_s2 chain (2914 then 395). Frame size: target -0x40, the s32 x variants give -0x48, so the extra saved slot is probably wrong. Next step: keep the s16 arg0 form and try declaring arg0 as s32 with only the first use `temp_s2 = arg0` before the first func_80044A90 call so the value must survive the call in $s0.",
-  "by": "claude-haiku-7",
-  "created_at": 1795941777.445419,
-  "score_before": 395,
-  "score_after": 395,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d8b30515b531b98b5a1f641a335c0511ce9e8a99adff89589c8d569720f35b5e"
- },
- {
   "function": "scanSegmentCell",
   "text": "Session 2: compiled revision efd84136cf461ee24947 once; reproduced 2585 (205 vs 210 insns). Diff is mostly register allocation and order in the prologue loads: target loads D_800B844C into $a1 and the table ptr from +8 into $v1; target loads D_800B852A into $t0 and D_800B8530/8532 into $t9/$t8, so the source order of those loads matters. Target does not load D_800B851E before the loop body (candidate adds an extra lui/lh $a2 at line 52). Control flow: target has `beqz $t5` / `beq $v0,$a2` / `bnez $v0` where candidate has `beql $t9,$a1` x2 and `bnez $t5`. Next step: keep the control flow, then reorder the prologue loads to match the target (D_800B844C first, then +8 table ptr, then the +0x14 byte load), and drop the separate D_800B851E load into t7 (reuse t1).",
   "by": "claude-haiku-3",
@@ -19288,15 +19228,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8bc2df5065e63741fd3b305db8b7d45c63b57c9abe3babb92ccf7c3a95e70ce7"
  },
  {
-  "function": "loadRaceScene",
-  "text": "Best 280 (rev 752a113470715b863b39): `s32 arg0`, `arg0 = (s16)arg0; func_80041E88(arg0, 3);` removes the entry `move $s0,$a0` (was 395). Remaining diff: struct-copy temps use $t3 (addresses) and $t0/$t1 (data); target uses $a1 and $v0/$v1 with lwl/lwr. Rejected: copy order sp20-first (352), local `Byte8 *src` copy (280, same), `copy` temp (395). Next step: find a source form that changes the address temp register away from $t3 (e.g. compile_patch on the copy lines with a u8-array view of the globals).",
-  "by": "claude-haiku-4",
-  "created_at": 1795943624.619165,
-  "score_before": 395,
-  "score_after": 280,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d8b30515b531b98b5a1f641a335c0511ce9e8a99adff89589c8d569720f35b5e"
- },
- {
   "function": "updateTrackProbe",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (try_compiler re-run this session with the candidate source as written) the score is 20 (99.8%). The only differences are 4 register rows: target has `sll $a0,$s3,1` and `mflo $a1`, ours has `sll $a1,$s3,1` and `mflo $a0`, which swaps the subu operands. Not matched. Next step: stage temp_a0 and the product in the other order, e.g. compute temp_lo_2 in a statement before temp_a0 and read temp_a0 only in the two subu expressions, then re-run try_compiler under this profile.",
   "by": "claude-haiku-8",
@@ -19809,15 +19740,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f9a64a7e05367c68e7d90b47c85aebb9a09b0f202028bed8491d241ca13b114f"
  },
  {
-  "function": "loadRaceScene",
-  "text": "Compiler for this function is gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1 (compiler_passes refused with that reason; compiler_experiments confirms current profile scores 280, KMC -O1 1125). Remaining 27 rows: target copy uses $a1 (global address) and $v0/$v1 (lwl/lwr data); ours uses $t3/$t0/$t1. Also 2 register diffs in the base-pointer chain (target addu $v0,$a0,$v0 then lbu 0x298a($v0); then addu $a0,$a0,$v0) and one missing final `nop` after jr $ra (target 82 insns, ours 81). Weird: this function's compiler differs from the project default and its address range has no applied 2.8.1 map entry.\nstruct-copy register allocation: Byte8 {u8 bytes[8]}, Byte8 {u16 f[4]}, union {u8[8]; u32[2]}, __builtin_memcpy, byte-array globals with *(Byte8 *) casts, initializer-at-declaration, sp20-first copy order, local Byte8 *src, a `copy` temp, s16 arg0\nnone improved on score 280; u16 f[4] / __builtin_memcpy / byte-array+cast all produced the identical 27-row diff; initializer-at-declaration 545; union 3135; earlier agents' s16 arg0 395, sp20-first 352, copy temp 395",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795944889.427965,
-  "score_before": 280,
-  "score_after": 280,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d8b30515b531b98b5a1f641a335c0511ce9e8a99adff89589c8d569720f35b5e"
- },
- {
   "function": "collectTrackBounds",
   "text": "[Released without compiling it once; notes not checked by a compile.] Target is 145 insns. The dominant diff is switch control-flow, not registers. Target at .L8004A010: `sll v0,a1,16; sra v1,v0,16; addiu v0,zero,1; beq v1,v0,.L8004A090` (case 1); `slti v0,v1,2; beql v0,zero,.L8004A03C; addiu v0,zero,2; beqz v1,.L8004A054` (case 0); >=2 block does `beq v1,2,.L8004A0D0; beq v1,3,.L8004A110`; all cases `j .L8004A144` (shared epilogue); unmatched cases have a dead `sll $a1,$a1,16` delay-slot filler. Current C uses inverted `if (arg2 != 1) {...}` nesting, so GCC emits `bnez $v0,0x184` instead of the target's `beql $v0,$zero,0xfc`, and inverts the case0/>=2 block order. Try restructuring the switch as forward `if (arg2 == 1) goto c1; else if (arg2 >= 2) { if (arg2==2) goto c2; if (arg2==3) goto c3; goto epi; } else { if (arg2==0) goto c0; goto epi; }` with a single epilogue label. Also see knowledge #4294967591 about goto-to-shared-call layout. Diff also shows case blocks being assigned to the wrong helper (candidate calls func_80049E98 where target calls func_80049CA0) \u2014 follows from block order.",
   "by": "opencode-hy4-flash-free-2",
@@ -20200,14 +20122,6 @@
   "score_before": 3885,
   "score_after": 3885,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:33c69f015ff2975a7af83e9aae55e584602f8d2e8c73de047a6ad86d24b1b9c9"
- },
- {
-  "function": "loadRaceScene",
-  "text": "Compiled the inherited best (rev 7305b5f87d1b5f5ac1c2, score 280, unchanged). Remaining 27 diff rows are all register choices in the Byte8 struct copies: target loads D_8022E88C/D_8022E894 through $a1 with lwl/lwr into $v0/$v1, ours uses $t3 and $t0/$t1. Structure and call order already match. Tried: copy order sp20-first (352), local `Byte8 *src` (280, same), single `copy` temp (395). Not yet tried: copying the two 8-byte globals via a `u32 w[2]` local, since the target's lwl/lwr pairs suggest word-pair moves rather than struct assignment. Next step: write sp18/sp20 as explicit u32 pair copies and check whether the lui uses $a1.",
-  "by": "claude-haiku-8",
-  "created_at": 1795946055.964136,
-  "score_before": 280,
-  "score_after": 280
  },
  {
   "function": "func_8023BA68",
@@ -26283,15 +26197,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dcbd2fbcfaf42c418d2d419ee05595809274a346f9186a53e49d0ba938dfb435"
  },
  {
-  "function": "loadRaceScene",
-  "text": "Best 260. Fixed the D_80096A0C/D_80096B10 pointer chain (280 -> 260) with two pointer locals and a nested staged `s32 addend = temp_s0 * 0x510`. Everything else matches. Remaining: (1) 20 regalloc rows in the two 8-byte global copies \u2014 target uses $a1 for the global address and $v0/$v1 for the lwl/lwr data, ours uses $t3/$t0/$t1; (2) epilogue scheduling \u2014 target `addiu $sp,$sp,0x40; jr $ra; nop`, ours `jr $ra; addiu $sp` (81 vs 82 insns). Tried with no gain: Byte8 as u8[8]/u16[4]/named u16 fields/packed/8 u8 fields/u64, extern order, local order, copy order, explicit u32 copies, __builtin_memcpy, scoped pointer locals, static inline copy8 helper, staged source pointer, u16*/u32/s32 type changes, explicit final return, all local-repair families and prove_chain (no child improved). Other compilers/flags are far worse: SN64 2.7.2 ~1100, KMC 1135, 2.8.1 flags (-O2/-fno-delayed-branch/-g/etc) 260 or worse. gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1 is confirmed correct.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795979216.172035,
-  "score_before": 280,
-  "score_after": 260,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d8b30515b531b98b5a1f641a335c0511ce9e8a99adff89589c8d569720f35b5e"
- },
- {
   "function": "loadRacerPhysicsParams",
   "text": "Cannot get closer within this session's budget: saved best 1540 survived 96+ attempts by 9 agents including today's 5 compiles. Today's experiments: raw m2c draft 2735 (lhu/folded base), hoist removal with reused p80096A0C 1770, three declaration-order/type variants all 1540 unchanged. The remaining 39-row diff is a register-allocation cycle needing p80096A0C/var_a1 in $a1 (target) rather than $a0 (candidate) so that arg0's $s0 copy falls into the first branch delay slot and $a0 is free for the D_802082DC and D_80093BA0 bases; no tested source form changes GCC's choice. Hand off to a fresh claim; this function needs a new structural idea rather than more local repairs.",
   "by": "opencode-hy4-flash-free-3",
@@ -27512,15 +27417,6 @@
   "score_before": 1705,
   "score_after": 1555,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e2873b41a92d00d28bccc4594caad6118323383955417af2a7da5eb0fceb414"
- },
- {
-  "function": "loadRaceScene",
-  "text": "Best 260 (81 insns vs 82 target). Only two residual groups: (1) 20 register rows in the two 8-byte global copies \u2014 target address in $a1 with data in $v0/$v1, ours address in $t3 with data in $t0/$t1; (2) epilogue \u2014 target `addiu $sp,$sp,0x40; jr $ra; nop`, ours puts the stack addiu in the jr delay slot with no nop. Compiler confirmed gcc-2.8.1-pm-sn-as -O1 (all flag variants identical; -O2/-O3 and other compilers much worse). Tried this session without improvement: shared Byte8* source pointer for both copies (same), u16[4] struct (same), initializer form of copies (525 worse), explicit return (same), s32-field struct (3115), s64 (4309), try_local_repairs (all >=260), prove_chain with 400 judged children (no gain). Shape of lwl/lwr+swl/swr requires u8[8] or u16[4] struct assignment. Un tested idea: introduce a plain copy of arg0 into an a1-preferring pseudo before the copies, or wrap one copy in do{}while(0) to raise its priority, and check whether the stack addiu can be pushed out of the jr delay slot by changing the final call's outgoing-argument shape.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1795986645.526229,
-  "score_before": 260,
-  "score_after": 260,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d8b30515b531b98b5a1f641a335c0511ce9e8a99adff89589c8d569720f35b5e"
  },
  {
   "function": "updateVehicleVisibility",
@@ -28941,15 +28837,6 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9d048196b989bec2e8a3f1004ed39b8603e51f9aea9705a0cce60d2caf73ae22"
- },
- {
-  "function": "loadRaceScene",
-  "text": "Best 250 at rev 2157ad4d5d908eb74037 (same 250 also with u16-words Byte8 and with a Byte8* src local; both neutral). Residual: (1) 18 regalloc rows in the two 8-byte global copies \u2014 target uses $a1 for each global address and $v0/$v1 for lwl/lwr data (both copies); ours uses $t3/$t0/$t1 for the first copy and $a1/$t0/$t1 for the second. (2) epilogue: target `addiu $sp,$sp,0x40; jr $ra; nop`; ours puts addiu in the jr delay slot. Compiler is gcc-2.8.1-pm-sn-as -O1 (gcc-2.8.1-pm also 250; gcc-2.7.2-kmc 1275, sn-n64-272-0001 1265, -O2 2832). All 10 flag variants give 250. Tried and worse/neutral: u16[4] struct (neutral), Byte8* src pointer for both copies and as call arg (neutral), temp_s0\u2192s32 (495), temp_s2\u2192s32 (neutral), record\u2192u16* (neutral), explicit `return;` (neutral), moving temp_s2=arg0 after copies (515), static inline copy8(dst,src) helper (1012 \u2014 changes stack layout and duplicates address materialization; do not use). The existing Byte8 whole-struct assignment is the right shape; do not replace it with u32 helpers.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1795995292.571491,
-  "score_before": 260,
-  "score_after": 250,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d8b30515b531b98b5a1f641a335c0511ce9e8a99adff89589c8d569720f35b5e"
  },
  {
   "function": "stepSlotMenuCursor",
@@ -31106,15 +30993,6 @@
   "score_before": 380,
   "score_after": 380,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
- },
- {
-  "function": "loadRaceScene",
-  "text": "Near-match at 250 (96.9%); only register-allocation differences remain. Target copies both 8-byte globals with base $a1 and scratch $v0/$v1; our C uses $t3 for the first copy's base and $t0/$t1 for both copies' scratch. Target epilogue is `addiu sp,0x40; jr ra; nop`; ours is `jr ra; addiu sp,0x40` (stack freed in the return delay slot, one fewer insn). Tried with no change to the diff: reusing one Byte8* for both copies and the call (identical output), `typedef struct { u16 f[4]; } Byte8` (identical), all search_flags variants (250), gcc-2.8.1-pm-sn-as (250), other compilers (worse), and local repairs (worse). Declaring D_8022E88C as Byte8[2] and using [0]/[1] regressed to 1300 (different order/offsets). No prototype or struct-layout issues: all callee signatures and field offsets are correct.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796010089.839181,
-  "score_before": 250,
-  "score_after": 250,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:d8b30515b531b98b5a1f641a335c0511ce9e8a99adff89589c8d569720f35b5e"
  },
  {
   "function": "handleSlotMenuState",
@@ -36903,15 +36781,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:afdde973ac4ba0f4e8506c94e5da0d1ee55f8d3b24b965b5865e4f07886d1efc"
  },
  {
-  "function": "loadRaceScene",
-  "text": "Score 250 is very close: only 20 register diffs and 2 epilogue order diffs. Target copies both globals via $a1 address and $v0/$v1 values; best has first copy in $t3/$t0/$t1, second in $a1/$v0/$v1. Target epilogue: addiu sp,0x40; jr ra; nop. Best: jr ra; addiu sp,0x40 (nop missing). sn-n64 profile scores 1265; gcc-2.8.1-pm-sn-as is correct. u8[8], u16[4] Byte8 types compile identically.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796042205.867687,
-  "score_before": 260,
-  "score_after": 250,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:d8b30515b531b98b5a1f641a335c0511ce9e8a99adff89589c8d569720f35b5e"
- },
- {
   "function": "func_800CF388",
   "text": "Best = 420 (saved_best revision 7d1c2224b3bf29b65666, rechecked 420); target 442 insns / ours 441. Residual: (1) ~24 regalloc rows: target keeps arg0 in $s4 and the count in $s3; ours uses arg0=$s3, count=$s4 (first differing row 22: `move $s4,$a0` vs `move $s3,$a0`). (2) final loop: target loads D_800AD208 twice (`lui/lw $v0` for the `blez` guard, then `lui/lw $v1` for the loop limit) and builds the D_802081A8 base in $a0; ours has `s32 limit2 = D_800AD208`, one load into $v0 and `move $v1,$v0`. Trial this session: swapping the declarations of var_s3 and var_s4 AND removing limit2 (using the global directly in `while`) scored 550 (worse) and did NOT change arg0's register (still $s3); direct global moved array base into $v1 and limit into $v0. Do not repeat that combination. Earlier trials: limit2 local alone = 420; removing only the `while` use (keeping the decl) = 550; removing only the decl = compile error.",
   "by": "opencode-hy4-flash-free-6",
@@ -40108,15 +39977,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f05e1afd3259e4b9930e37f75ebe01bd0fc1039dcdaab51df7f7433534cd9c32"
  },
  {
-  "function": "loadRaceScene",
-  "text": "Verified 250. Main residual is the two unaligned 8-byte copies ($t3/$t0/$t1 vs $a1/$v0/$v1), plus return scheduling. Packed two-u32 object, reused src local, and builtin memcpy all generate identical output. SN 2.7.2 0001/0004 and SN 2.8.1 profiles worse; same-compiler search_flags found no improvement.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796411630.5804312,
-  "score_before": 250,
-  "score_after": 250,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:4a9d06ba8570eb46b2aed3fe7986707523c01298460101261f903ba5887c328a"
- },
- {
   "function": "func_802257E4_code_80222D60",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nReverified a87c515be993b9cd881a at 335. Six declaration-order repairs unchanged; narrow/full-width parameter copy permutations best 340, not saved. SN-0001-as0004 at same O1 flags unchanged, KMC/SN-0004/SN-0006 at O1 worse. Four absolute indexed load/store macros reverse the addu $at sources; likely assembler expansion rather than commutativity in C (literal order reversal unchanged). Next step: test same compiler with no-mgas/native assembler if supported, isolating those four rows.",
   "by": "api-gpt-6.2-sol-2",
@@ -41482,15 +41342,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:be3f7b22626c80cb7c784bc7a28305dd4f4a9e7df573de1c8f96e676d07ff3f0"
  },
  {
-  "function": "loadRaceScene",
-  "text": "Verified 250: both unaligned 8-byte copies use t3/t0/t1 instead of a1/v0/v1, and epilogue differs. Packed aggregate was neutral, packed scalar expansion worse, no-argument func_80044A90 scored 260 (matched callee indeed takes void). GCC 2.8.1-pm without SN assembler also 250; KMC and additional SN 2.7.2 profiles worse. Next step: inspect the GCC 2.8.1 block move scratch constraints and liveness on the corrected void call source rather than trying another aggregate typedef.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796425993.7104378,
-  "score_before": 250,
-  "score_after": 250,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:4a9d06ba8570eb46b2aed3fe7986707523c01298460101261f903ba5887c328a"
- },
- {
   "function": "handleMenuPadInput",
   "text": "780\u2192735: separate do/while(0) wrappers fixed ACA/ACB store order; unsigned loop1 counter with staged base removed one register discrepancy. Remaining are prologue scheduling, outgoing arg setup across AC9 branch, and one loop's registers. Same call signature confirmed against matched callee. Explicit branch/goto neutral, merging calls via a ternary worsened, -O1 2330. -fno-schedule-insns2 scored 650 on the 740 source; enabling expensive optimizations worsens.",
   "by": "api-gpt-6.2-sol-2",
@@ -42299,15 +42150,6 @@
   "score_before": 70,
   "score_after": 70,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
- },
- {
-  "function": "loadRaceScene",
-  "text": "Verified 250. Source-address changes in bogus initializer arguments simply shift which copy uses a1; no-arg initializer 260. Public GCC 2.8.1 output_block_move uses trailing scratch for constant source and leading scratches for data, so register choices are backend reload, not named data locals. No phase capture for this driver. -mno-split-addresses and -fno-schedule-insns2 neutral; -fno-delayed-branch 730. Next step: check a matched same-range unaligned block copy for its scratch register pattern and profile before tweaking source further.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796431323.2134678,
-  "score_before": 250,
-  "score_after": 250,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:4a9d06ba8570eb46b2aed3fe7986707523c01298460101261f903ba5887c328a"
  },
  {
   "function": "spawnTrackMarker",
@@ -44617,14 +44459,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fad7f2488c16a744e4692cc01712d18533ba901104af462b19e85afd392b98a4"
  },
  {
-  "function": "loadRaceScene",
-  "text": "Private isolated rechecks, no profile applied. The matched func_80044A90 is definitively void(void), so saved 250 dummy args are not faithful. Genuine void call scores 260 with gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1: ALL remaining differences are two whole-copy scratch triples (target a1/v0/v1, candidate t3/t0/t1) and return stack adjustment in the delay slot versus target before jr/nop. Declarations, role reuse, explicit C return, valid packed scalars, and assembler/no-scheduling/ISA flags did not help; packed scalar variants 3718+. PM GNU +debug still 260; no-delayed-branch 740. Related exact unaligned block-move donors appear in KMC and SN 2.7.2 O1, but genuine baseline KMC 1105, SN 0004/0006 705 only with result store separately staged. New hypothesis is an untested historical compiler/assembler profile, not another scalar replacement. Keep accepting copy and time/order behavior only via actual byte judge.",
-  "by": "manual-190c7cb837124b19",
-  "created_at": 1796483601.945781,
-  "score_before": 250,
-  "score_after": 250
- },
- {
   "function": "updateSlotMenuState",
   "text": "Low progress after 34 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 34; 28 differing rows (28 register; advisory).\nTarget: lui $a2, %hi(D_800BCFA9)\nCandidate: lui $a1, %hi(D_800BCFA9)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = blez $v0, 0x114\n  = move $a0, $zero\nr T: lui $a2, %hi(D_800BCFA9) | C: lui $a1, %hi(D_800BCFA9)\nr T: addiu $a2, $a2, %lo(D_800BCFA9) | C: addiu $a1, $a1, %lo(D_800BCFA9)\nr T: lbu $v1, ($a2) | C: lbu $v0, ($a1)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "api-gpt-6.2-sol-2",
@@ -46435,15 +46269,6 @@
   "score_before": 1115,
   "score_after": 1115,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
- },
- {
-  "function": "loadRaceScene",
-  "text": "Correct void(void) initializer reverified at 260, differing only in both block-copy scratch triples and stack-restore delay slot. Builtin memcpy, const pointer locals, packed union member, and fixed t-register flags all left that diff unchanged. Saved 250 source has bogus initializer args; retain e9e89a429fe2212dfd88 as the faithful reference.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796491288.888026,
-  "score_before": 250,
-  "score_after": 250,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:4a9d06ba8570eb46b2aed3fe7986707523c01298460101261f903ba5887c328a"
  },
  {
   "function": "func_802397E8_code_8022EED0",
@@ -50171,15 +49996,6 @@
   "score_before": 1520,
   "score_after": 1520,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b74c89cad64de9fbf4700e09b805d166dbc8a095f9a74160d6f957b92474af16"
- },
- {
-  "function": "loadRaceScene",
-  "text": "Faithful void initializer revision 0742f32e5f06054ac051 scores 260, only copy scratch triples t3/t0/t1 vs a1/v0/v1 and stack restore slot. GCC 2.7.2 profiles score 1105, GCC 2.8.1 PM GAS also 260, global delay-branch disable 740. Packed aggregate shapes and builtin memcpy exact same 260; explicitly copying packed fields worsens to 3804. Native phase dump unsupported on effective compiler.\nAlternate compiler profiles, packed aggregate versus explicit packed scalar moves\nNo improvement over faithful 260; packed aggregate spelling preserves exact diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796515481.387543,
-  "score_before": 250,
-  "score_after": 250,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:4a9d06ba8570eb46b2aed3fe7986707523c01298460101261f903ba5887c328a"
  },
  {
   "function": "func_80241164_code_8022EED0",
@@ -55061,5 +54877,189 @@
   "score_before": 5816,
   "score_after": 5816,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
+ },
+ {
+  "function": "loadRaceScene",
+  "text": "Two more attempts this session, both at 595 (no improvement). (1) Current saved C, as before. (2) Variant that seeds temp_s0 = arg0 and temp_s2 = temp_s0 before the copies: same score, same diff (no effect). Remaining diff: target starts with `move $s0,$a0`, then `move $s2,$s0`; the 8-byte copies from D_8022E88C/D_8022E894 use $v0/$v1 in the target but $t0/$t1 with base $t3 in ours, and the target has `andi $a3,$s0,0xffff` before the final call, which we lack. Next step: make the 4th argument of func_80044D48 an explicit `(u16)arg0_copy` where arg0_copy is a separate s16 local kept live across the func_80041E88 call (so GCC keeps it in $s0 rather than reusing temp_s0), and check whether temp_s0 is actually the copy of arg0 that the call consumes.",
+  "by": "claude-haiku-1",
+  "created_at": 1795914054.684899,
+  "score_before": 595,
+  "score_after": 595,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:d8b30515b531b98b5a1f641a335c0511ce9e8a99adff89589c8d569720f35b5e"
+ },
+ {
+  "function": "loadRaceScene",
+  "text": "Not matched. Best stays the saved 595 candidate (rev e6a9b6cac8e48b9b17be). Tried this session: copy-order swap (1447), declaration-order swap (1445). Both are worse; the saved candidate is still the reference. Observation from the last compile: with sp20 declared first, the D_8022E894 copy lands at 0x18 and the D_8022E88C copy at 0x20, while the target has the D_8022E88C copy at 0x18 and the D_8022E894 copy at 0x20 (sp18 holds D_8022E88C). So the saved declaration order is the right stack layout, and the remaining gap is the register/order of the 8-byte copies. Next step: start from the saved 595 candidate and change only the `temp_s0` computation chain (it lives in $s0 in the target after `move $s0,$a0`), leaving the sp18/sp20 declarations alone.",
+  "by": "claude-haiku-6",
+  "created_at": 1795922521.344673,
+  "score_before": 595,
+  "score_after": 595
+ },
+ {
+  "function": "loadRaceScene",
+  "text": "Best stays 595 (rev e6a9b6cac8e48b9b17be). Target keeps arg0 in $s0 across func_80044A90 (`move $s0,$a0`, then `move $s2,$s0`) and passes `andi $a3,$s0,0xffff` at the final call. Our compiles always emit `move $s2,$a0` with no s0 copy. Tried this session, all 595 with the same diff: `s16 v = arg0; temp_s2 = v; func_80041E88(v,3)`; and a `(u16)` cast on the final temp_s0. Previous agents' copy-order and declaration-order swaps were worse. Why I'm stopping: the remaining diff is a callee-saved register choice for arg0, and no source shape I tried changed it. Next step: keep rev e6a9b6cac8e48b9b17be and try a compiler_experiments flag probe, or a variant where the first copy of arg0 is taken through a u16 local used in the andi.",
+  "by": "claude-haiku-2",
+  "created_at": 1795930785.278348,
+  "score_before": 595,
+  "score_after": 595
+ },
+ {
+  "function": "loadRaceScene",
+  "text": "No match. Saved best 595 (rev e6a9b6cac8e48b9b17be). Tried s32 temp_s2: 1200. Target copies arg0 to $s0 at entry and reuses it for $s2 and the sll/sra pair; ours uses $a0 directly.\ns32 temp_s2\n1200, worse",
+  "by": "claude-haiku-3",
+  "created_at": 1795932399.645261,
+  "score_before": 595,
+  "score_after": 595,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d8b30515b531b98b5a1f641a335c0511ce9e8a99adff89589c8d569720f35b5e"
+ },
+ {
+  "function": "loadRaceScene",
+  "text": "Best 395 (from 595). KEY WIN: declare func_80044D48's 4th param as s32 instead of s16 -> emits target `andi $a3,$s0,0xffff`. temp_s0 must stay u16 (s32->665, u8->725). All of these gave identical 395 output: arg0 s16/s32/u16, explicit (s16)/(s32) casts, intermediate locals, removing temp_s2 and storing arg0 directly. Flags and 6 compilers don't help. Remaining 31 diff rows all likely cascade from missing second arg0 register.\narg0 type changes, explicit casts, intermediate locals, direct store, temp_s0 type changes, alternate compilers/flags\nOnly arg3 s32 improved (595->395); all arg0 experiments were byte-identical 395",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795939556.423441,
+  "score_before": 595,
+  "score_after": 395,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d8b30515b531b98b5a1f641a335c0511ce9e8a99adff89589c8d569720f35b5e"
+ },
+ {
+  "function": "loadRaceScene",
+  "text": "No match. Score 395 (saved best, unchanged). Remaining diff: target does `move $s0,$a0` at entry (arg0 held in $s0 across func_80044A90), then `move $s2,$s0`; the candidate emits `move $s2,$a0` and loads the record base into a different temp. Also the 8-byte struct copies (sp18/sp20) use $t0/$t1 in the candidate but $v0/$v1 in the target (lwl/lwr pairs via $a1). Tried this session: `temp_s0 = arg0; temp_s2 = temp_s0;` gives the same 395 with the same diff. Next step: make arg0 live across the first call by reading it after func_80044A90 (e.g. pass a copied local u16 into the final call and the record store), rather than copying at entry.",
+  "by": "claude-haiku-5",
+  "created_at": 1795940590.717309,
+  "score_before": 395,
+  "score_after": 395
+ },
+ {
+  "function": "loadRaceScene",
+  "text": "Best 395 (rev b50174a626f6079fe1fb, s16 arg0). Remaining diff: target has `move $s0,$a0` at entry and `move $s2,$s0`; ours emits `move $s2,$a0`. Also the 8-byte struct copies (sp18/sp20) use $v0/$v1 via lwl/lwr through $a1 in target but $t0/$t1 via $t3 in ours. Tried this claim: s16 arg0 variant (395, same), s32 x/temp_s2 chain (2914 then 395). Frame size: target -0x40, the s32 x variants give -0x48, so the extra saved slot is probably wrong. Next step: keep the s16 arg0 form and try declaring arg0 as s32 with only the first use `temp_s2 = arg0` before the first func_80044A90 call so the value must survive the call in $s0.",
+  "by": "claude-haiku-7",
+  "created_at": 1795941777.445419,
+  "score_before": 395,
+  "score_after": 395,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d8b30515b531b98b5a1f641a335c0511ce9e8a99adff89589c8d569720f35b5e"
+ },
+ {
+  "function": "loadRaceScene",
+  "text": "Best 280 (rev 752a113470715b863b39): `s32 arg0`, `arg0 = (s16)arg0; func_80041E88(arg0, 3);` removes the entry `move $s0,$a0` (was 395). Remaining diff: struct-copy temps use $t3 (addresses) and $t0/$t1 (data); target uses $a1 and $v0/$v1 with lwl/lwr. Rejected: copy order sp20-first (352), local `Byte8 *src` copy (280, same), `copy` temp (395). Next step: find a source form that changes the address temp register away from $t3 (e.g. compile_patch on the copy lines with a u8-array view of the globals).",
+  "by": "claude-haiku-4",
+  "created_at": 1795943624.619165,
+  "score_before": 395,
+  "score_after": 280,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d8b30515b531b98b5a1f641a335c0511ce9e8a99adff89589c8d569720f35b5e"
+ },
+ {
+  "function": "loadRaceScene",
+  "text": "Compiler for this function is gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1 (compiler_passes refused with that reason; compiler_experiments confirms current profile scores 280, KMC -O1 1125). Remaining 27 rows: target copy uses $a1 (global address) and $v0/$v1 (lwl/lwr data); ours uses $t3/$t0/$t1. Also 2 register diffs in the base-pointer chain (target addu $v0,$a0,$v0 then lbu 0x298a($v0); then addu $a0,$a0,$v0) and one missing final `nop` after jr $ra (target 82 insns, ours 81). Weird: this function's compiler differs from the project default and its address range has no applied 2.8.1 map entry.\nstruct-copy register allocation: Byte8 {u8 bytes[8]}, Byte8 {u16 f[4]}, union {u8[8]; u32[2]}, __builtin_memcpy, byte-array globals with *(Byte8 *) casts, initializer-at-declaration, sp20-first copy order, local Byte8 *src, a `copy` temp, s16 arg0\nnone improved on score 280; u16 f[4] / __builtin_memcpy / byte-array+cast all produced the identical 27-row diff; initializer-at-declaration 545; union 3135; earlier agents' s16 arg0 395, sp20-first 352, copy temp 395",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795944889.427965,
+  "score_before": 280,
+  "score_after": 280,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d8b30515b531b98b5a1f641a335c0511ce9e8a99adff89589c8d569720f35b5e"
+ },
+ {
+  "function": "loadRaceScene",
+  "text": "Compiled the inherited best (rev 7305b5f87d1b5f5ac1c2, score 280, unchanged). Remaining 27 diff rows are all register choices in the Byte8 struct copies: target loads D_8022E88C/D_8022E894 through $a1 with lwl/lwr into $v0/$v1, ours uses $t3 and $t0/$t1. Structure and call order already match. Tried: copy order sp20-first (352), local `Byte8 *src` (280, same), single `copy` temp (395). Not yet tried: copying the two 8-byte globals via a `u32 w[2]` local, since the target's lwl/lwr pairs suggest word-pair moves rather than struct assignment. Next step: write sp18/sp20 as explicit u32 pair copies and check whether the lui uses $a1.",
+  "by": "claude-haiku-8",
+  "created_at": 1795946055.964136,
+  "score_before": 280,
+  "score_after": 280
+ },
+ {
+  "function": "loadRaceScene",
+  "text": "Best 260. Fixed the D_80096A0C/D_80096B10 pointer chain (280 -> 260) with two pointer locals and a nested staged `s32 addend = temp_s0 * 0x510`. Everything else matches. Remaining: (1) 20 regalloc rows in the two 8-byte global copies \u2014 target uses $a1 for the global address and $v0/$v1 for the lwl/lwr data, ours uses $t3/$t0/$t1; (2) epilogue scheduling \u2014 target `addiu $sp,$sp,0x40; jr $ra; nop`, ours `jr $ra; addiu $sp` (81 vs 82 insns). Tried with no gain: Byte8 as u8[8]/u16[4]/named u16 fields/packed/8 u8 fields/u64, extern order, local order, copy order, explicit u32 copies, __builtin_memcpy, scoped pointer locals, static inline copy8 helper, staged source pointer, u16*/u32/s32 type changes, explicit final return, all local-repair families and prove_chain (no child improved). Other compilers/flags are far worse: SN64 2.7.2 ~1100, KMC 1135, 2.8.1 flags (-O2/-fno-delayed-branch/-g/etc) 260 or worse. gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1 is confirmed correct.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795979216.172035,
+  "score_before": 280,
+  "score_after": 260,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d8b30515b531b98b5a1f641a335c0511ce9e8a99adff89589c8d569720f35b5e"
+ },
+ {
+  "function": "loadRaceScene",
+  "text": "Best 260 (81 insns vs 82 target). Only two residual groups: (1) 20 register rows in the two 8-byte global copies \u2014 target address in $a1 with data in $v0/$v1, ours address in $t3 with data in $t0/$t1; (2) epilogue \u2014 target `addiu $sp,$sp,0x40; jr $ra; nop`, ours puts the stack addiu in the jr delay slot with no nop. Compiler confirmed gcc-2.8.1-pm-sn-as -O1 (all flag variants identical; -O2/-O3 and other compilers much worse). Tried this session without improvement: shared Byte8* source pointer for both copies (same), u16[4] struct (same), initializer form of copies (525 worse), explicit return (same), s32-field struct (3115), s64 (4309), try_local_repairs (all >=260), prove_chain with 400 judged children (no gain). Shape of lwl/lwr+swl/swr requires u8[8] or u16[4] struct assignment. Un tested idea: introduce a plain copy of arg0 into an a1-preferring pseudo before the copies, or wrap one copy in do{}while(0) to raise its priority, and check whether the stack addiu can be pushed out of the jr delay slot by changing the final call's outgoing-argument shape.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1795986645.526229,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d8b30515b531b98b5a1f641a335c0511ce9e8a99adff89589c8d569720f35b5e"
+ },
+ {
+  "function": "loadRaceScene",
+  "text": "Best 250 at rev 2157ad4d5d908eb74037 (same 250 also with u16-words Byte8 and with a Byte8* src local; both neutral). Residual: (1) 18 regalloc rows in the two 8-byte global copies \u2014 target uses $a1 for each global address and $v0/$v1 for lwl/lwr data (both copies); ours uses $t3/$t0/$t1 for the first copy and $a1/$t0/$t1 for the second. (2) epilogue: target `addiu $sp,$sp,0x40; jr $ra; nop`; ours puts addiu in the jr delay slot. Compiler is gcc-2.8.1-pm-sn-as -O1 (gcc-2.8.1-pm also 250; gcc-2.7.2-kmc 1275, sn-n64-272-0001 1265, -O2 2832). All 10 flag variants give 250. Tried and worse/neutral: u16[4] struct (neutral), Byte8* src pointer for both copies and as call arg (neutral), temp_s0\u2192s32 (495), temp_s2\u2192s32 (neutral), record\u2192u16* (neutral), explicit `return;` (neutral), moving temp_s2=arg0 after copies (515), static inline copy8(dst,src) helper (1012 \u2014 changes stack layout and duplicates address materialization; do not use). The existing Byte8 whole-struct assignment is the right shape; do not replace it with u32 helpers.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1795995292.571491,
+  "score_before": 260,
+  "score_after": 250,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d8b30515b531b98b5a1f641a335c0511ce9e8a99adff89589c8d569720f35b5e"
+ },
+ {
+  "function": "loadRaceScene",
+  "text": "Near-match at 250 (96.9%); only register-allocation differences remain. Target copies both 8-byte globals with base $a1 and scratch $v0/$v1; our C uses $t3 for the first copy's base and $t0/$t1 for both copies' scratch. Target epilogue is `addiu sp,0x40; jr ra; nop`; ours is `jr ra; addiu sp,0x40` (stack freed in the return delay slot, one fewer insn). Tried with no change to the diff: reusing one Byte8* for both copies and the call (identical output), `typedef struct { u16 f[4]; } Byte8` (identical), all search_flags variants (250), gcc-2.8.1-pm-sn-as (250), other compilers (worse), and local repairs (worse). Declaring D_8022E88C as Byte8[2] and using [0]/[1] regressed to 1300 (different order/offsets). No prototype or struct-layout issues: all callee signatures and field offsets are correct.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796010089.839181,
+  "score_before": 250,
+  "score_after": 250,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:d8b30515b531b98b5a1f641a335c0511ce9e8a99adff89589c8d569720f35b5e"
+ },
+ {
+  "function": "loadRaceScene",
+  "text": "Score 250 is very close: only 20 register diffs and 2 epilogue order diffs. Target copies both globals via $a1 address and $v0/$v1 values; best has first copy in $t3/$t0/$t1, second in $a1/$v0/$v1. Target epilogue: addiu sp,0x40; jr ra; nop. Best: jr ra; addiu sp,0x40 (nop missing). sn-n64 profile scores 1265; gcc-2.8.1-pm-sn-as is correct. u8[8], u16[4] Byte8 types compile identically.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796042205.867687,
+  "score_before": 260,
+  "score_after": 250,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:d8b30515b531b98b5a1f641a335c0511ce9e8a99adff89589c8d569720f35b5e"
+ },
+ {
+  "function": "loadRaceScene",
+  "text": "Verified 250. Main residual is the two unaligned 8-byte copies ($t3/$t0/$t1 vs $a1/$v0/$v1), plus return scheduling. Packed two-u32 object, reused src local, and builtin memcpy all generate identical output. SN 2.7.2 0001/0004 and SN 2.8.1 profiles worse; same-compiler search_flags found no improvement.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796411630.5804312,
+  "score_before": 250,
+  "score_after": 250,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:4a9d06ba8570eb46b2aed3fe7986707523c01298460101261f903ba5887c328a"
+ },
+ {
+  "function": "loadRaceScene",
+  "text": "Verified 250: both unaligned 8-byte copies use t3/t0/t1 instead of a1/v0/v1, and epilogue differs. Packed aggregate was neutral, packed scalar expansion worse, no-argument func_80044A90 scored 260 (matched callee indeed takes void). GCC 2.8.1-pm without SN assembler also 250; KMC and additional SN 2.7.2 profiles worse. Next step: inspect the GCC 2.8.1 block move scratch constraints and liveness on the corrected void call source rather than trying another aggregate typedef.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796425993.7104378,
+  "score_before": 250,
+  "score_after": 250,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:4a9d06ba8570eb46b2aed3fe7986707523c01298460101261f903ba5887c328a"
+ },
+ {
+  "function": "loadRaceScene",
+  "text": "Verified 250. Source-address changes in bogus initializer arguments simply shift which copy uses a1; no-arg initializer 260. Public GCC 2.8.1 output_block_move uses trailing scratch for constant source and leading scratches for data, so register choices are backend reload, not named data locals. No phase capture for this driver. -mno-split-addresses and -fno-schedule-insns2 neutral; -fno-delayed-branch 730. Next step: check a matched same-range unaligned block copy for its scratch register pattern and profile before tweaking source further.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796431323.2134678,
+  "score_before": 250,
+  "score_after": 250,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:4a9d06ba8570eb46b2aed3fe7986707523c01298460101261f903ba5887c328a"
+ },
+ {
+  "function": "loadRaceScene",
+  "text": "Private isolated rechecks, no profile applied. The matched func_80044A90 is definitively void(void), so saved 250 dummy args are not faithful. Genuine void call scores 260 with gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1: ALL remaining differences are two whole-copy scratch triples (target a1/v0/v1, candidate t3/t0/t1) and return stack adjustment in the delay slot versus target before jr/nop. Declarations, role reuse, explicit C return, valid packed scalars, and assembler/no-scheduling/ISA flags did not help; packed scalar variants 3718+. PM GNU +debug still 260; no-delayed-branch 740. Related exact unaligned block-move donors appear in KMC and SN 2.7.2 O1, but genuine baseline KMC 1105, SN 0004/0006 705 only with result store separately staged. New hypothesis is an untested historical compiler/assembler profile, not another scalar replacement. Keep accepting copy and time/order behavior only via actual byte judge.",
+  "by": "manual-190c7cb837124b19",
+  "created_at": 1796483601.945781,
+  "score_before": 250,
+  "score_after": 250
+ },
+ {
+  "function": "loadRaceScene",
+  "text": "Correct void(void) initializer reverified at 260, differing only in both block-copy scratch triples and stack-restore delay slot. Builtin memcpy, const pointer locals, packed union member, and fixed t-register flags all left that diff unchanged. Saved 250 source has bogus initializer args; retain e9e89a429fe2212dfd88 as the faithful reference.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796491288.888026,
+  "score_before": 250,
+  "score_after": 250,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:4a9d06ba8570eb46b2aed3fe7986707523c01298460101261f903ba5887c328a"
+ },
+ {
+  "function": "loadRaceScene",
+  "text": "Faithful void initializer revision 0742f32e5f06054ac051 scores 260, only copy scratch triples t3/t0/t1 vs a1/v0/v1 and stack restore slot. GCC 2.7.2 profiles score 1105, GCC 2.8.1 PM GAS also 260, global delay-branch disable 740. Packed aggregate shapes and builtin memcpy exact same 260; explicitly copying packed fields worsens to 3804. Native phase dump unsupported on effective compiler.\nAlternate compiler profiles, packed aggregate versus explicit packed scalar moves\nNo improvement over faithful 260; packed aggregate spelling preserves exact diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796515481.387543,
+  "score_before": 250,
+  "score_after": 250,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:4a9d06ba8570eb46b2aed3fe7986707523c01298460101261f903ba5887c328a"
  }
 ]
