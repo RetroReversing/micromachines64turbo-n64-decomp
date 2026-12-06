@@ -1,27 +1,27 @@
-void buildFieldIndex(u8 *arg0, s16 *arg1) {
-    s16 k;
-    u8 c;
-    u8 flag;
-    s16 *out;
+/* Scans a record from offset 2 up to the 0x2A terminator and writes the offset of each field start into the index array. */ void buildFieldIndex(u8 *record, s16 *fieldIndex) {
+    s16 pos;
+    u8 byte;
+    u8 atFieldStart;
+    s16 *outEntry;
 
-    k = 2;
-    out = arg1;
-    c = arg0[2];
-    flag = 1;
-    if (c == 0x2A) {
+    pos = 2;
+    outEntry = fieldIndex;
+    byte = record[2];
+    atFieldStart = 1;
+    if (byte == 0x2A) {
         return;
     }
     do {
-        if (flag) {
-            *out = k;
-            out++;
-            flag = 0;
+        if (atFieldStart) {
+            *outEntry = pos;
+            outEntry++;
+            atFieldStart = 0;
         }
-        if (c == 0) {
-            k += 2;
-            flag = 1;
+        if (byte == 0) {
+            pos += 2;
+            atFieldStart = 1;
         }
-        k += 1;
-        c = arg0[k];
-    } while (c != 0x2A);
+        pos += 1;
+        byte = record[pos];
+    } while (byte != 0x2A);
 }
