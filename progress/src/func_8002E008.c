@@ -43,7 +43,7 @@ s32 loadAssetSegments();
 s32 initSegmentTable();
 s32 respawnEmptyGroupSlot();
 s32 rampValueTowardTarget();
-s32 func_8003155C();
+s32 setPendingSegmentGroup();
 s32 updateSegmentGroup();
 s32 func_8003174C();
 s32 loadSoundBank();
@@ -184,7 +184,7 @@ for (;;)
         func_80031DA8(0);
         resetSlotFadeState();
         initSegmentTable();
-        func_8003155C(segmentIdTable);
+        setPendingSegmentGroup(segmentIdTable);
         updateSegmentGroup();
         resetPadState();
         break;

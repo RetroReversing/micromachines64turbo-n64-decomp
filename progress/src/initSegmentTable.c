@@ -1,5 +1,5 @@
 s32 dmaRomToRam();
-s32 func_8003155C();
+s32 setPendingSegmentGroup();
 s32 updateSegmentGroup();
 s32 setMasterVolumes();
 s32 completePendingSlots();
@@ -69,6 +69,6 @@ extern char D_B02D57A0[];
         }
         entryIndex += 1;
     } while (entryIndex < 10);
-    func_8003155C(0);
+    setPendingSegmentGroup(0);
     updateSegmentGroup();
 }

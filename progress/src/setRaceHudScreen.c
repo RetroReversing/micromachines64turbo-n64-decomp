@@ -1,4 +1,4 @@
-s32 func_8003155C(s32);
+s32 setPendingSegmentGroup(s32);
 s32 startMenuAnim(void *, s32, s32, s32, s32, s32, s32);
 s32 startMenuTransition(s32, s32);
 s32 getHudString(s32);
@@ -58,18 +58,18 @@ extern s8 D_80108338;
         handleRaceHudPageChange();
         if ((*((u8 *) (((s8 *) gameState) + 0x2952))) == 1)
       {
-        func_8003155C(0);
+        setPendingSegmentGroup(0);
         return;
       }
       {
-        func_8003155C(D_800939C4);
+        setPendingSegmentGroup(D_800939C4);
         return;
       }
 
       case 5:
         handleRaceHudPageChange();
         startMenuTransition(6, 3);
-        func_8003155C(D_800939E4);
+        setPendingSegmentGroup(D_800939E4);
         return;
 
       case 2:
@@ -107,7 +107,7 @@ extern s8 D_80108338;
 
       case 7:
         block_23:
-      func_8003155C(D_800939C4);
+      setPendingSegmentGroup(D_800939C4);
 
         return;
 

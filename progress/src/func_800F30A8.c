@@ -1,4 +1,4 @@
-s32 func_8003155C();
+s32 setPendingSegmentGroup();
 s32 updateSegmentGroup();
 s32 fillRaceObjectRecords();
 s32 initAssetHeaps();
@@ -82,7 +82,7 @@ char *__repair_phase___base_D_80108178;
   resetHudSlotStates();
   if (((((u32) ((*((u8 *) (((char *) gameState) + 0x70))) - 3)) < 2U) && ((*((u8 *) (((char *) gameState) + 0x71))) == 1)) && ((*((u8 *) (((char *) gameState) + 0x296C))) != ((*((u8 *) (((char *) gameState) + 0x6E))) - 1)))
   {
-    func_8003155C(D_800939BC);
+    setPendingSegmentGroup(D_800939BC);
     updateSegmentGroup();
   }
   if (((*((u8 *) (((char *) gameState) + 0x70))) == 8) || (lastRaceHudPage != raceHudPage))
@@ -124,7 +124,7 @@ char *__repair_phase___base_D_80108178;
         {
           var_a0 = D_800939BC;
         }
-        func_8003155C(var_a0);
+        setPendingSegmentGroup(var_a0);
         updateSegmentGroup();
       }
         break;

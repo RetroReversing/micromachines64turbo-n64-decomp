@@ -20,7 +20,7 @@ s32 drainRacerEffectState();
 s32 freeObjectNode();
 s32 setCameraTarget();
 s32 func_800E4950();
-s32 func_800E5900();
+s32 resetSegmentGroupToDefault();
 extern s32 raceMode;
 extern u8 altSoundMode;
 extern s32 D_80094190;
@@ -59,7 +59,7 @@ extern char D_802083F0[];
             (*(u16 *)((s8 *)message + 0xC)) = 0xBFU;
         } else if ((((*(s16 *)(D_802083F0 + (currentRacerIndex * 0x270)) == 1) || (raceMode == 1)) && (altSoundMode == 0)) || ((altSoundMode != 0) && (D_802083EC < getRaceResultValue()))) {
             beginRacerStartSequence((currentRacerIndex * 0x270) + raceObjects);
-            func_800E5900((getRacerPlace(currentRacerIndex) & 0xFF) + 8);
+            resetSegmentGroupToDefault((getRacerPlace(currentRacerIndex) & 0xFF) + 8);
         }
     }
     D_801252EC.value -= 0x14;
