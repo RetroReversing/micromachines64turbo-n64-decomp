@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002C3A0();                            /* extern */
+M2C_UNK loadProjectionParams();                            /* extern */
 M2C_UNK func_8002D560();                            /* extern */
 M2C_UNK setupRomSegmentBuffers();                            /* extern */
 M2C_UNK initResourceSlotTable();                            /* extern */
@@ -34,7 +34,7 @@ void func_800E90D8(void) {
     func_8002D560();
     setupRomSegmentBuffers();
     func_800E90B0();
-    func_8002C3A0();
+    loadProjectionParams();
     initTrackObjects();
     buildAllFieldIndexes();
     initResourceSlotTable();

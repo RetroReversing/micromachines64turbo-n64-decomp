@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK setSoundCue(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-M2C_UNK func_8002C3A0();                            /* extern */
+M2C_UNK loadProjectionParams();                            /* extern */
 M2C_UNK func_8002F6E0();                            /* extern */
 M2C_UNK func_8002FB70();                            /* extern */
 M2C_UNK resetSlotFadeState();                            /* extern */
@@ -114,7 +114,7 @@ void resetGameSession(void) {
     loadSessionOverlay();
     func_800E61C0();
     func_800316C4();
-    func_8002C3A0();
+    loadProjectionParams();
     func_80031970();
     func_80031DA8(1);
     resetSlotFadeState();
