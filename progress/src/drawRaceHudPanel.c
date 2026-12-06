@@ -10,16 +10,16 @@ extern void *gfxCursor;
 extern s32 D_800BD930;
 extern s32 D_800BD950;
 extern s32 D_800BD970;
-s32 func_800686B4(s32 arg0_in)
+/* Draws the race HUD panel and its text, with the count from the game state; when suppressGfx is zero it also emits the display list for the panel background. */ s32 drawRaceHudPanel(s32 suppressGfxIn)
 {
-  s32 arg0;
+  s32 suppressGfx;
   void **__base_D_800AD1E4;
-  s32 temp_a0;
-  s32 var_s4;
-  short var_v0;
-  u32 temp_v1;
-  u32 var_s3;
-  u32 temp_v0;
+  s32 countA;
+  s32 visible;
+  short visibleFlag;
+  u32 gfxPtr;
+  u32 hudCount;
+  u32 modeByte;
   void *temp_v0_2;
   void *temp_v1_2;
   void *temp_v1_3;
@@ -29,84 +29,84 @@ s32 func_800686B4(s32 arg0_in)
   void *temp_v1_7;
   void *temp_v1_8;
   void *temp_v1_9;
-  arg0 = arg0_in;
-  arg0_in = 0;
+  suppressGfx = suppressGfxIn;
+  suppressGfxIn = 0;
   {
-    var_s4 = 1;
+    visible = 1;
   }
-  temp_a0 = func_8006862C(0);
-  temp_v0 = *((u8 *) (((s8 *) gameState) + 0x70));
-  switch (temp_v0)
+  countA = func_8006862C(0);
+  modeByte = *((u8 *) (((s8 *) gameState) + 0x70));
+  switch (modeByte)
   {
     case 2:
-      var_s3 = 1;
+      hudCount = 1;
       break;
 
     case 3:
-      var_s3 = 1;
+      hudCount = 1;
       break;
 
     case 4:
-      var_s3 = 1;
+      hudCount = 1;
       break;
 
     case 11:
-      var_s3 = 1;
+      hudCount = 1;
       break;
 
     case 8:
-      var_s3 = 2;
+      hudCount = 2;
       break;
 
     case 9:
-      var_s3 = ((u8) (*((u8 *) (((s8 *) gameState) + 0x6E)))) >> 1;
+      hudCount = ((u8) (*((u8 *) (((s8 *) gameState) + 0x6E)))) >> 1;
       break;
 
     default:
-      var_s3 = (u32) (*((u8 *) (((s8 *) gameState) + 0x6E)));
+      hudCount = (u32) (*((u8 *) (((s8 *) gameState) + 0x6E)));
       break;
 
   }
 
-  temp_v1 = var_s3 & 0xFF;
-  if (var_s4 & 0xFF)
+  gfxPtr = hudCount & 0xFF;
+  if (visible & 0xFF)
   {
     {
       s32 mask;
-      mask = -((u32) ((temp_a0 & 0xFF) >= temp_v1)); var_s4 = var_s4 & mask;
+      mask = -((u32) ((countA & 0xFF) >= gfxPtr)); visible = visible & mask;
     }
   }
   else
-    if (((u32) (temp_a0 & 0xFF)) >= temp_v1)
+    if (((u32) (countA & 0xFF)) >= gfxPtr)
   {
     {
-      var_s4 = 1;
+      visible = 1;
     }
   }
   {
-    var_v0 = var_s4 & 0xFF;
+    visibleFlag = visible & 0xFF;
   }
-  if (var_v0 == 0)
+  if (visibleFlag == 0)
   {
     initHudPanel(&D_800BD930, 1, 1, 1, -0xA0, -0x66, 0x140, 0x90);
     initHudPanel(&D_800BD950, 3, 1, 2, -0xA0, -0x84, 0x140, 0x90);
-    if ((var_s3 & 0xFF) == 1)
+    if ((hudCount & 0xFF) == 1)
     {
       copyString(&D_800BD970, &D_800271D0);
     }
     else
     {
-      sprintf(&D_800BD970, getHudString(0x4A), var_s3 & 0xFF);
-      if (arg0 & 0xFF)
+      sprintf(&D_800BD970, getHudString(0x4A), hudCount & 0xFF);
+      if (suppressGfx & 0xFF)
       {
         drawHudText(getHudString(0x4B), &D_800BD950, 0);
       }
     }
     drawHudText(&D_800BD970, &D_800BD930, 0);
     {
-      var_v0 = var_s4 & 0xFF;
+      visibleFlag = visible & 0xFF;
     }
-    if (!(arg0 & 0xFF))
+    if (!(suppressGfx & 0xFF))
     {
       __base_D_800AD1E4 = &gfxCursor;
       {
@@ -154,10 +154,10 @@ s32 func_800686B4(s32 arg0_in)
       *((s32 *) (((s8 *) temp_v1_9) + 0)) = 0xB900031D;
       *((s32 *) (((s8 *) temp_v1_9) + 4)) = 0x552078;
       {
-        var_v0 = var_s4 & 0xFF;
+        visibleFlag = visible & 0xFF;
       }
     }
   }
-  return var_s4 & 0xFF;
+  return visible & 0xFF;
 }
 

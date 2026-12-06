@@ -1,5 +1,5 @@
 s32 func_8004DD60();
-s32 func_800686B4(s32, u32);
+s32 drawRaceHudPanel(s32, u32);
 s32 func_800E9160(s32);
 s32 func_800E9378();
 s32 lookupTrackCell(f32, f32, u8 *, u8 *, u8 *, u8 *);
@@ -84,11 +84,11 @@ typedef struct
     {
       if (((((s16) tileX) == 4) & (((s16) tileZ) == 0x17)) || (((envId == 0x13) | (envId == 0))) || (envKind == 3))
       {
-        drawFlag = func_800686B4(0, tileX);
+        drawFlag = drawRaceHudPanel(0, tileX);
       }
       else
       {
-        drawFlag = func_800686B4(1, tileX);
+        drawFlag = drawRaceHudPanel(1, tileX);
       }
     }
     goto join_block;
