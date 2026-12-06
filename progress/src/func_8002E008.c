@@ -26,7 +26,7 @@ s32 func_8002CF68();
 s32 resetGameSession();
 s32 updateRaceFrame();
 s32 drawSceneFrame();
-s32 func_8002DC54();
+s32 loadRaceStateGlobals();
 s32 func_8002DD5C();
 s32 buildRdpSetupDisplayList();
 s32 func_8002DF80();
@@ -312,7 +312,7 @@ for (;;)
                         var_s1 = 0xF;
                         D_800932B6 = five;
                         setSoundCue(0, 0, 0);
-                        func_8002DC54();
+                        loadRaceStateGlobals();
                         func_8006CBF0();
                     }
                     else if (var_v0_2 == 4)
@@ -365,7 +365,7 @@ else
                 {
                     D_800932B6 = five;
                     var_s1 = 0xF;
-                    func_8002DC54();
+                    loadRaceStateGlobals();
                     func_8006CBF0();
                 }
             }
