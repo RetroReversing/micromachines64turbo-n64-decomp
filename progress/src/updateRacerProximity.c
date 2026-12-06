@@ -6,7 +6,7 @@ extern s32 racerPairDistance[][8];
 extern s32 D_8020827C[];
 extern s32 D_80208280[];
 
-/* Counts down this racer's reaction timer, then for each other race object at about targetDist whose timer is idle, checks its heading against that racer and sets the reaction timer when the angle is outside the cone. */ void updateRacerProximity(void *racer, s32 targetDist) {
+/* Counts down this racer's reaction timer; when it is idle, checks each other race object at about targetDist and, if the bearing to it is outside a cone around the racer's heading, starts a new reaction timer. */ /* Counts down this racer's reaction timer, then for each other race object at about targetDist whose timer is idle, checks its heading against that racer and sets the reaction timer when the angle is outside the cone. */ void updateRacerProximity(void *racer, s32 targetDist) {
     s32 otherIndex;
     s32 playerIndex;
     s32 pairDist;
