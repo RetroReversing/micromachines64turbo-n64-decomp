@@ -46,12 +46,12 @@ void func_8008C490(void *);
 
 /* Writes one field of effect parameter slot (id - 2): id picks the slot
  * (8 fields per slot), and the field index picks what is stored. */
-/* Writes one field of an effect parameter slot selected by slotId, converting the raw value per field. */ s32 alFxParamHdl(AlFxBank *bank, s32 slotId, s32 *valuePtr) {
-    s32 slotField = slotId - 2;
-    s32 fieldIndex = slotField % 8;
+/* Writes one field of an effect parameter slot selected by slotId, converting the raw value per field. */ /* Writes one field of an effect parameter slot selected by slotId, converting the raw value per field. */ s32 alFxParamHdl(AlFxBank *bank, s32 slotId, s32 *valuePtr) {
+    s32 paramIndex = slotId - 2;
+    s32 fieldIndex = paramIndex % 8;
     s32 value;
 
-    slotId = slotField / 8;
+    slotId = paramIndex / 8;
     value = *valuePtr;
     switch (fieldIndex) {
     case 0:
