@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_80030AC0(s16, s16);                    /* extern */
 M2C_UNK updateSoundChannelVolume(s16, M2C_UNK, s16);           /* extern */
 s32 randomRoll32000();                                /* extern */
-M2C_UNK func_800D3F68();                            /* extern */
+M2C_UNK releaseKey17Object();                            /* extern */
 extern s32 D_80125298;
 
 /* Per-frame update for a looping sound object: when its countdown (+0x14) runs out, it picks
@@ -60,6 +60,6 @@ void updateSoundVariation(void *soundObj) {
     }
     M2C_FIELD(temp_s1, s16 *, 4) = (s16) ((u16) M2C_FIELD(temp_s1, s16 *, 4) + M2C_FIELD(temp_s1, u16 *, 6));
     if (D_80125298 < 0x2EE0) {
-        func_800D3F68();
+        releaseKey17Object();
     }
 }

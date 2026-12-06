@@ -16,7 +16,7 @@ M2C_UNK releaseSlotFade(s16);                         /* extern */
 M2C_UNK freeObjectNode(void *);                      /* extern */
 void *findActiveObjectByKey(M2C_UNK);                       /* extern */
 
-void func_800D3F68(void) {
+void releaseKey17Object(void) {
     void *temp_v0;
 
     temp_v0 = findActiveObjectByKey(0x17);

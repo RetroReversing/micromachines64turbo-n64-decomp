@@ -8,7 +8,7 @@ s32 func_8006CA2C();
 s32 createEffectSpawner(s16, s16, s16);
 s32 func_800D3BD0();
 s32 spawnSoundVariation();
-s32 func_800D3F68();
+s32 releaseKey17Object();
 s32 setRacerTrackProbes(s32 *, s16, s16, s16, s32);
 s32 initCameraChannels(s32 *, s16, s16, s16);
 s32 startSequenceTween();
@@ -289,7 +289,7 @@ void runSequenceStep(void)
         if (D_800B8640 != 0)
         {
           D_800B8640 = 0;
-          func_800D3F68();
+          releaseKey17Object();
           return;
         }
       }
