@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8023013C_code_8022EED0(s32, M2C_UNK, M2C_UNK); /* extern */
+s32 resolveSlotSelection(s32, M2C_UNK, M2C_UNK); /* extern */
 
 s32 func_802301F0_code_8022EED0(s32 arg0) {
-    return (u32) (func_8023013C_code_8022EED0(arg0 & 0xFFFF, 0, 0) - 1) < 2U;
+    return (u32) (resolveSlotSelection(arg0 & 0xFFFF, 0, 0) - 1) < 2U;
 }

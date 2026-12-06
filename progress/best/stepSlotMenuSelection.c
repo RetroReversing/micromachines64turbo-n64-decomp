@@ -1,4 +1,4 @@
-s8 func_8023013C_code_8022EED0(u8, s32, void *);
+s8 resolveSlotSelection(u8, s32, void *);
 extern s32 slotCapacity;
 extern s32 D_800BC806;
 extern u8 D_800BB807[];
@@ -33,7 +33,7 @@ volatile unsigned short stepSlotMenuSelection(s32 arg0, s8 *arg1)
   {
     temp_v0 = (*((u8 *) (((s8 *) inline_fn2()) + 0))) * 0x134;
     *((s8 *) (((s8 *) (&D_800BC806)) + temp_v0)) = *(D_800BC807 + temp_v0);
-    *(D_800BC807 + ((*((u8 *) (((s8 *) inline_fn2()) + 0))) * 0x134)) = func_8023013C_code_8022EED0(*((u8 *) (((s8 *) inline_fn2()) + 0)), 0, ((s8 *) inline_fn2()) - 0x205);
+    *(D_800BC807 + ((*((u8 *) (((s8 *) inline_fn2()) + 0))) * 0x134)) = resolveSlotSelection(*((u8 *) (((s8 *) inline_fn2()) + 0)), 0, ((s8 *) inline_fn2()) - 0x205);
     temp_v1 = *((D_800BB807 + 0x1000) + ((*((u8 *) (((s8 *) inline_fn2()) + 0))) * 0x134));
     if (temp_v1 != 4)
     {
@@ -83,7 +83,7 @@ volatile unsigned short stepSlotMenuSelection(s32 arg0, s8 *arg1)
   {
     var_v1 = (*((u8 *) (((s8 *) inline_fn2()) + 0))) * 0x134;
     *((s8 *) (((s8 *) (&D_800BC806)) + var_v1)) = *(D_800BC807 + var_v1);
-    *((D_800BC007 + 0x800) + ((*((u8 *) (((s8 *) inline_fn2()) + 0))) * 0x134)) = func_8023013C_code_8022EED0(*((u8 *) (((s8 *) inline_fn2()) + 0)), 0, ((s8 *) inline_fn2()) - 0x205);
+    *((D_800BC007 + 0x800) + ((*((u8 *) (((s8 *) inline_fn2()) + 0))) * 0x134)) = resolveSlotSelection(*((u8 *) (((s8 *) inline_fn2()) + 0)), 0, ((s8 *) inline_fn2()) - 0x205);
     temp_v1_2 = *(D_800BC807 + ((*((u8 *) (((s8 *) inline_fn2()) + 0))) * 0x134));
     if (temp_v1_2 != 4)
     {
