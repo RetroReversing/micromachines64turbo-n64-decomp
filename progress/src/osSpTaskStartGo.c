@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 __osSpDeviceBusy();                                /* extern */
 M2C_UNK writeSpStatus(M2C_UNK);                     /* extern */
 
-void osSpTaskStartGo(void) {
+/* Waits for the RSP to go idle, then writes SP status to clear halt and start the task. */ void osSpTaskStartGo(void) {
     do {
 
     } while (__osSpDeviceBusy() != 0);
