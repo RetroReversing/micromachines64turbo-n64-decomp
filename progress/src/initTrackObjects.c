@@ -14,7 +14,7 @@ extern Record_D_80248130 D_80248130;
 s32 normalizeVec3();
 s32 initRacerSlotEntries();
 s32 setRacerSlotData();
-s32 func_8022EED0_code_8022EED0();
+s32 initCameraSystem();
 s32 func_80230C30_code_8022EED0();
 s32 computeTrackSegmentNormal();
 s32 initAiRacers();
@@ -92,7 +92,7 @@ inline static int inline_fn(s16 arg0)
   D_802440C4 = 0xFFFF;
   D_80100AC4 = 8;
   initAiRacers();
-  func_8022EED0_code_8022EED0();
+  initCameraSystem();
   do {
     col = 0;
     do {

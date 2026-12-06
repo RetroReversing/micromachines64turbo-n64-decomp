@@ -10,7 +10,7 @@ extern char gAuxOverlayBssStart[];
 extern char gAuxOverlayBssEnd[];
 extern char gAuxOverlayRom[];
 extern char gAuxOverlayRomEnd[];
-extern s32 func_8022EED0_code_8022EED0;
+extern s32 initCameraSystem;
 extern s32 func_80243F00_code_80243F00;
 
 /* Loads the auxiliary overlay: invalidates its code and data caches, DMAs it from ROM into gAuxOverlayRam, and clears its BSS range. */ void loadAuxOverlay(void) {
@@ -19,7 +19,7 @@ extern s32 func_80243F00_code_80243F00;
     s32 *temp;
     __base_func_80243F00_code_80243F00 = &func_80243F00_code_80243F00;
     temp = __base_func_80243F00_code_80243F00 + 0x3;
-    osInvalICache(&func_8022EED0_code_8022EED0, (s32) temp - (s32) &func_8022EED0_code_8022EED0);
+    osInvalICache(&initCameraSystem, (s32) temp - (s32) &initCameraSystem);
     __base_D_80247DE4 = D_80247DE4;
     osInvalDCache(D_80243F70, (s32) __base_D_80247DE4 - (s32) &D_80243F70);
     dmaRomToRam(gAuxOverlayRom, gAuxOverlayRam, (s32) gAuxOverlayRomEnd - (s32) &gAuxOverlayRom);

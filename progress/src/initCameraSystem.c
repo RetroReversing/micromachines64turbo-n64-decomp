@@ -20,7 +20,7 @@ extern M2C_UNK cameraState;
 extern M2C_UNK D_80125298;
 extern M2C_UNK D_80244042;
 
-void func_8022EED0_code_8022EED0(void) {
+/* Resets the camera state and record table, then sets up camera channels from the first source record and clears the D_80125298 block. */ void initCameraSystem(void) {
     getFlyCameraTarget();
     copyRecordTable();
     initCameraState(&cameraState);
