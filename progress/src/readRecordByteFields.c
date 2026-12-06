@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #endif
 
 typedef struct { unsigned char pad_0[206]; unsigned char field_CE; unsigned char field_CF; unsigned char pad_D0[8]; unsigned char field_D8; } __repair_record_arg0;
-u8 *func_8008620C(void *arg0, u8 *arg1) {
+/* Reads three bytes from the stream into the record's fields at 0xD8, 0xCE and 0xCF, and returns the advanced stream pointer. */ u8 *readRecordByteFields(void *record, u8 *stream) {
 
-    ((__repair_record_arg0*)arg0)->field_D8 = (u8) *arg1++;
-    ((__repair_record_arg0*)arg0)->field_CE = (u8) *arg1++;
-    ((__repair_record_arg0*)arg0)->field_CF = (u8) *arg1++;
-    return arg1;
+    ((__repair_record_arg0*)record)->field_D8 = (u8) *stream++;
+    ((__repair_record_arg0*)record)->field_CE = (u8) *stream++;
+    ((__repair_record_arg0*)record)->field_CF = (u8) *stream++;
+    return stream;
 }
