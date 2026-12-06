@@ -2923,12 +2923,30 @@
   "score_after": 5
  },
  {
+  "function": "storeRacerBufferVec3",
+  "text": "mm-h15 (Haiku): 3 rows of a byte-indexed pointer table (B[12*a0] selects a row of pointers), gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2. Best 5 (saved 280): off = a0*12; idx = B[off]*4 (u8 load then scale, statement order matters); base = D_A8 + off; three u16 stores through *(s32*)(base + B[off]*4). Remaining 1 row: the first row's addu operand order (addu v0,a2,v0 where the target has addu v0,v0,a2): cse canonicalises the sum for all spellings tried (base+idx, idx+base, integer base, u8 idx). Not solved.",
+  "by": "manual-4254ab6099b04ce7",
+  "created_at": 1795722914.143223,
+  "score_before": 330,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:dc79a351be5df36330e12df0a6563e4c6d17e8f54023804df8047b62695cadb7"
+ },
+ {
   "function": "minChildField4",
   "text": "Hand-off of func_80049D48: best 5 (1 differing rows) in /tmp/dd-mm-h16/v/twin_clean.c.\n\nRemaining rows (marker | target | candidate):\n  r | addu $a0, $v0, $a0 | addu $a0, $a0, $v0\n\nRegister pairs (explain_regs.py):\n  $a0 where the target has $v0 (1 row):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 86 (2.00), pseudo 87 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0).\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  $v0 where the target has $a0 (1 row):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 72 (0.60), pseudo 80 (0.73)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 72 (0.60), pseudo 80 (0.73)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 72 (0.60), pseudo 80 (0.73)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0).\n\nTried (approach: score):\n  - saved best (field +6, lh +4 walk): 5, the same single addu row as func_80049CA0\n  - (arg1 * 3) << 3 in place of arg1 * 0x18: 10\n  - index term as (arg0 + 0xC) instead of temp_a0 in the if: 160\n  - (s8 *) cast on the base assignment: 5\n\nFindings:\nTwin of func_80049CA0 (same loop, same addu row). See the note there: GCC canonicalises the base+index sum; source order and casts do not move it.",
   "by": "manual-ea6e083508cd422e",
   "created_at": 1795722922.75824,
   "score_before": 5,
   "score_after": 5
+ },
+ {
+  "function": "storeRacerBufferVec3",
+  "text": "Best 5 (saved 280): one register row, the first sum's operand order; cse canonicalises the commutative add in every spelling tried.",
+  "by": "manual-4254ab6099b04ce7",
+  "created_at": 1795722922.772405,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:dc79a351be5df36330e12df0a6563e4c6d17e8f54023804df8047b62695cadb7"
  },
  {
   "function": "minChildField2",
@@ -56837,23 +56855,5 @@
   "score_before": 270,
   "score_after": 260,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:064eccadf4c503b56b04e037db6c23d03d7bebb1ab373c04da5c5556e303c537"
- },
- {
-  "function": "storeRacerBufferVec3",
-  "text": "mm-h15 (Haiku): 3 rows of a byte-indexed pointer table (B[12*a0] selects a row of pointers), gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2. Best 5 (saved 280): off = a0*12; idx = B[off]*4 (u8 load then scale, statement order matters); base = D_A8 + off; three u16 stores through *(s32*)(base + B[off]*4). Remaining 1 row: the first row's addu operand order (addu v0,a2,v0 where the target has addu v0,v0,a2): cse canonicalises the sum for all spellings tried (base+idx, idx+base, integer base, u8 idx). Not solved.",
-  "by": "manual-4254ab6099b04ce7",
-  "created_at": 1795722914.143223,
-  "score_before": 330,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:dc79a351be5df36330e12df0a6563e4c6d17e8f54023804df8047b62695cadb7"
- },
- {
-  "function": "storeRacerBufferVec3",
-  "text": "Best 5 (saved 280): one register row, the first sum's operand order; cse canonicalises the commutative add in every spelling tried.",
-  "by": "manual-4254ab6099b04ce7",
-  "created_at": 1795722922.772405,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:dc79a351be5df36330e12df0a6563e4c6d17e8f54023804df8047b62695cadb7"
  }
 ]

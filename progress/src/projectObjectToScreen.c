@@ -2,7 +2,7 @@ void buildRotationMatrix(void *, void *);
 void loadTransformMatrix(void *);
 void setTransformOrigin(void *);
 void transformPointByMatrix(void *, void *);
-void *func_8004B194(void *, void *);
+void *multiplyViewTransform(void *, void *);
 extern s32 viewCamera;
 extern s32 D_800B2690;
 extern s32 D_800B26B0;
@@ -31,7 +31,7 @@ s32 projectObjectToScreen(u16 *screenPos, u16 *screenOffset, s8 *visibleFlag, u8
     localPos[1] = -(*((u16 *) (objRec + 0x24)));
     localPos[2] = 0;
     buildRotationMatrix(localPos, &D_800B2690);
-    func_8004B194(&D_800B2690, &D_800B26B0);
+    multiplyViewTransform(&D_800B2690, &D_800B26B0);
     localPos[0] = *((u16 *) (objRec + 0x22));
     localPos[1] = *((u16 *) (objRec + 0x24));
     localPos[2] = 0;
