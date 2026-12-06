@@ -4,15 +4,15 @@ extern s8 slotFadeActive;
 extern s8 slotFadeReverse;
 extern u8 slotFadeEnabled[];
 
-void func_800307D8(void) {
-    s32 i;
+/* Walks all 24 fade slots: an enabled slot sets the global fade-active and fade-reverse flags, a disabled one is released. */ void updateSlotFades(void) {
+    s32 slot;
 
-    for (i = 0; i < 0x18; i++) {
-        if (slotFadeEnabled[i] != 0) {
+    for (slot = 0; slot < 0x18; slot++) {
+        if (slotFadeEnabled[slot] != 0) {
             slotFadeActive = 1;
             slotFadeReverse = 1;
         } else {
-            releaseSlotFade(i);
+            releaseSlotFade(slot);
         }
     }
 }

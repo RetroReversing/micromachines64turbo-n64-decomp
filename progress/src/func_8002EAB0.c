@@ -1,5 +1,5 @@
 s32 playSfxAtPosition(s32, s32, s32, s32);
-void func_800307D8(void);
+void updateSlotFades(void);
 void func_8003084C(void);
 void setTextDrawParams(s8, s8, s8, s8, u8, u8, u8);
 s32 addFormattedTextEntry(void *, s16, s16, s32, s32, s32, s32, s32, s32, s32);
@@ -58,7 +58,7 @@ void func_8002EAB0(void) {
     pressed &= held;
 
     if (D_8009328A == 0) {
-        func_800307D8();
+        updateSlotFades();
         playSfxAtPosition(0x14, 0, 0x80, 0);
         D_8009328A = 1;
         if (((u8 *)gameState)[0x70] == 3) {

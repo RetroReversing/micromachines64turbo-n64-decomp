@@ -37,7 +37,7 @@ s32 copyRacerResultsToState();
 s32 func_8002FB70();
 s32 func_8002FBA4();
 s32 resetSlotFadeState();
-s32 func_800307D8();
+s32 updateSlotFades();
 s32 updateSlotFadeLevels();
 s32 loadAssetSegments();
 s32 initSegmentTable();
@@ -151,7 +151,7 @@ for (;;)
     {
         var_s1 = 0x11;
         setSoundCue(0, 0, 0);
-        func_800307D8();
+        updateSlotFades();
         func_8002FB70();
     }
     switch (var_s1) {                               /* switch 1; irregular */

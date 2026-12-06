@@ -1,4 +1,4 @@
-/* adapted from similar verified C in func_800307D8 in MICROMACHINES64TURBO (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in updateSlotFades in MICROMACHINES64TURBO (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s16 releaseSlotFade(s16 arg0);
 extern s8 slotFadeActive;

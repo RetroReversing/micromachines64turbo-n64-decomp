@@ -3,7 +3,7 @@ extern unsigned char D_801005C9;
 s32 func_8002B4BC();
 s32 func_8002B4CC();
 s32 func_8002FB70();
-s32 func_800307D8();
+s32 updateSlotFades();
 s32 setTextDrawParams();
 s32 func_8004CA54(u8, u8, s32, s32);
 s32 func_800604C4();
@@ -62,7 +62,7 @@ extern char D_E0B6058[];
     newPresses &= pressedButtons;
     pressedButtons = newPresses;
     if ((pressedButtons & 0x9000) && (D_80122526 == 1)) {
-        func_800307D8();
+        updateSlotFades();
         func_8002FB70();
         D_8011EB88 = 1;
         return 4;
@@ -108,7 +108,7 @@ extern char D_E0B6058[];
             countdownFrames = 0xC9;
             setupRaceStartSlots();
         } else if (pressedButtons & 0x9000) {
-            func_800307D8();
+            updateSlotFades();
             func_8002FB70();
             func_8002B4CC(0, 0x3F800000, 0, 0, 0, 8);
             D_8011EB6D = 1;
@@ -160,7 +160,7 @@ extern char D_E0B6058[];
                 D_8011EB72 = 3;
             }
             if ((pressedButtons & 0x9000) || ((s16) countdownFrames >= 0x119)) {
-                func_800307D8();
+                updateSlotFades();
                 func_8002FB70();
                 func_8002B4CC(0, 0x3F800000, 0, 0, 0, 8);
                 D_8011EB6D = 1;
