@@ -4,7 +4,7 @@ extern s32 dmaHeapFree;
 extern char overlayHeapBase[];
 extern char ramHeapEnd[];
 
-void func_800E61C0(void) {
+/* Resets the DMA heap to span the whole overlay region, up to the end of RAM, with the cursor at its base. */ void resetDmaHeap(void) {
     dmaHeapFree = ramHeapEnd - (s32) &overlayHeapBase;
     dmaHeapCursor = overlayHeapBase;
 }

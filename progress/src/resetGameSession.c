@@ -58,7 +58,7 @@ M2C_UNK initObjectPoolsAndMarkers();                            /* extern */
 M2C_UNK resetDrawLists();                            /* extern */
 M2C_UNK initCameraState(M2C_UNK *);                   /* extern */
 M2C_UNK setDefaultViewport();                            /* extern */
-M2C_UNK func_800E61C0();                            /* extern */
+M2C_UNK resetDmaHeap();                            /* extern */
 M2C_UNK func_8012C910();                            /* extern */
 M2C_UNK func_8012CA88();                            /* extern */
 M2C_UNK func_8012D944();                            /* extern */
@@ -112,7 +112,7 @@ void resetGameSession(void) {
     drainPendingSlots();
     releaseCurrentGroupSlot();
     loadSessionOverlay();
-    func_800E61C0();
+    resetDmaHeap();
     initSegmentBuffers();
     loadProjectionParams();
     func_80031970();
