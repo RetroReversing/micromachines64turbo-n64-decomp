@@ -17,7 +17,7 @@ M2C_UNK func_80061338();                            /* extern */
 void *popFreeObjectNode();                              /* extern */
 extern M2C_UNK updateSwayTask;
 
-/* Allocates a task node from the free pool and sets it up to run updateSwayTask each frame, with its phase starting at 0, then restarts the two audio calls it needs. */ void startSwayTask(void) {
+/* Allocates a task node from the free pool and sets it up to run updateSwayTask each frame, with its phase starting at 0, then makes the two follow-up calls. */ /* Allocates a task node from the free pool and sets it up to run updateSwayTask each frame, with its phase starting at 0, then restarts the two audio calls it needs. */ void startSwayTask(void) {
     void *task;
 
     task = popFreeObjectNode();
