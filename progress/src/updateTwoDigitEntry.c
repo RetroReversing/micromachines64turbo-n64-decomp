@@ -16,7 +16,7 @@ inline static u16 inline_fn(s32 arg0, s32 arg1)
   return *((u16 *) (((s8 *) (getPadInput() + (((arg0 << 1) + arg1) << 3))) + 0xA));
 }
 
-/* Runs one frame of the two-digit number entry: the player moves between tens and ones digits, and confirming with A or B sends the value to the menu. */ s32 updateTwoDigitEntry(s32 arg0)
+/* Runs one frame of the two-digit number entry: the D-pad changes the tens and ones digits, and A or Start confirms the value. */ /* Runs one frame of the two-digit number entry: the player moves between tens and ones digits, and confirming with A or B sends the value to the menu. */ s32 updateTwoDigitEntry(s32 arg0)
 {
   s32 pressedBits;
   s32 temp_s1_2;
