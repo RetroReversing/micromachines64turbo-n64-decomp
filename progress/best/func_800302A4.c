@@ -28,7 +28,7 @@ extern char D_80093448[];
 extern u16 D_800936D8;
 extern s16 D_800936DA;
 extern u16 segmentBTableIndex;
-extern u16 D_800936DE;
+extern u16 segmentDTableIndex;
 extern char slotAssetIdCopies[];
 extern char D_800936F0[];
 extern char D_80093710[];
@@ -82,7 +82,7 @@ s16 func_800302A4(s16 arg0, s16 arg1, s32 arg2, s16 arg3, void *arg4_in) {
                 arg0 = (s16) segmentBTableIndex;
             } else {
                 func_80030D1C(2);
-                arg0 = (s16) D_800936DE;
+                arg0 = (s16) segmentDTableIndex;
             }
         }
         switch (D_800AD448) {
@@ -92,7 +92,7 @@ s16 func_800302A4(s16 arg0, s16 arg1, s32 arg2, s16 arg3, void *arg4_in) {
                 break;
             case 1:
                 if ((gSoundTableMode == 2) && (((u32) ((u16)((u16)arg1 - 0x18)) < 6U) != 0)) {
-                    arg0 = (s16) D_800936DE;
+                    arg0 = (s16) segmentDTableIndex;
                     func_80030D1C(2);
                     var_s1 = (s16) *(u16 *)(D_80093958 + ((s32)((u32)(u16)arg1 << 16) >> 15));
                 } else {

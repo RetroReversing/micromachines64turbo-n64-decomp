@@ -16,7 +16,7 @@ M2C_UNK func_8002FB70(s32);                         /* extern */
 M2C_UNK func_80030A40(s32);                         /* extern */
 extern s16 D_800936DA;
 extern s16 segmentBTableIndex;
-extern s16 D_800936DE;
+extern s16 segmentDTableIndex;
 
 void func_8002FBA4(void) {
     s32 var_a0;
@@ -32,5 +32,5 @@ void func_8002FBA4(void) {
     func_8002FB70(var_a0);
     D_800936DA = -0x63;
     segmentBTableIndex = -1;
-    D_800936DE = -1;
+    segmentDTableIndex = -1;
 }

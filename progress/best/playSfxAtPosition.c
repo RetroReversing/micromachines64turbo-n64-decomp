@@ -33,7 +33,7 @@ extern char D_80093446[];
 extern char D_80093448[];
 extern s16 D_800936D8;
 extern u16 segmentBTableIndex;
-extern u16 D_800936DE;
+extern u16 segmentDTableIndex;
 extern char D_80093710[];
 extern s16 D_80093756;
 extern char D_80093958[];
@@ -76,7 +76,7 @@ void playSfxAtPosition(s16 arg0, s16 arg1, s16 arg2, void *arg3) {
             var_fs0 = D_80025DE0;
             if (arg0 < 0x32) {
                 if ((gSoundTableMode == 2) && ((u32) ((unsigned short)(arg0 - 0x18)) < 6U)) {
-                    var_s3 = D_800936DE;
+                    var_s3 = segmentDTableIndex;
                     func_80030D1C(2);
                     var_s2 = *(u16 *)(D_80093958 + (arg0 * 2));
                     var_v0 = var_s2 << 0x10;
@@ -96,7 +96,7 @@ void playSfxAtPosition(s16 arg0, s16 arg1, s16 arg2, void *arg3) {
                     func_80030D1C(1);
                     var_s2 = 4;
                 } else {
-                    var_s3 = D_800936DE;
+                    var_s3 = segmentDTableIndex;
                     func_80030D1C(2);
                     var_s2 = lookupSoundTableValue(arg0);
                 }

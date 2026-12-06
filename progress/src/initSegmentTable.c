@@ -24,7 +24,7 @@ extern char D_805FE5F0[];
 extern char D_805FE8A0[];
 extern char D_805FF810[];
 extern char D_805FFC5C[];
-extern char D_B01F5720[];
+extern char segmentDRomEnd[];
 extern char D_B02D2AA0[];
 extern char D_B02D57A0[];
 
@@ -40,7 +40,7 @@ extern char D_B02D57A0[];
     do {
     } while (countSlotsByFilter(2) != 0);
     dmaRomToRam((s32)D_B02D2AA0, segmentLoadBase, (s32)D_B02D57A0 - (s32)D_B02D2AA0);
-    func_80088164(segmentLoadBase, (s32)D_B01F5720);
+    func_80088164(segmentLoadBase, (s32)segmentDRomEnd);
     currentGroupSlot = 0;
     D_8009399C = 0;
     D_8009399D = 0;

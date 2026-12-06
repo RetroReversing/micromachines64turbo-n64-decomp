@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK loadAssetSegments();                            /* extern */
-M2C_UNK func_80030E20();                            /* extern */
+M2C_UNK loadSecondaryAssetSegments();                            /* extern */
 
 void func_80030D40(void) {
     loadAssetSegments();
-    func_80030E20();
+    loadSecondaryAssetSegments();
 }
