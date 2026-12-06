@@ -18,23 +18,23 @@ extern f32 m2c_fbits;
 
 M2C_UNK updateRacerModeHandler(void *);         /* extern */
 
-void func_80054F68(void *arg0) {
-    s16 temp_a0;
-    s32 temp_v1;
-    u16 temp_v0_2;
-    void *temp_v0;
+/* Advances a racer's countdown timer and eases its value toward 150; when the countdown reaches zero it calls updateRacerModeHandler. */ void updateRacerCountdown(void *arg0) {
+    s16 easedValue;
+    s32 timerValue;
+    u16 countdown;
+    void *timerObject;
 
-    temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x168);
-    temp_v1 = M2C_FIELD(arg0, s16 *, 0x16C) + M2C_FIELD(temp_v0, s32 *, 0x10);
-    M2C_FIELD(temp_v0, s32 *, 0x10) = temp_v1;
-    if (temp_v1 >= 0x65) {
+    timerObject = M2C_FIELD(arg0, M2C_UNK **, 0x168);
+    timerValue = M2C_FIELD(arg0, s16 *, 0x16C) + M2C_FIELD(timerObject, s32 *, 0x10);
+    M2C_FIELD(timerObject, s32 *, 0x10) = timerValue;
+    if (timerValue >= 0x65) {
         M2C_FIELD(arg0, s16 *, 0x16C) = -2;
     }
-    temp_a0 = M2C_FIELD(arg0, s16 *, 0x170);
-    M2C_FIELD(arg0, s16 *, 0x170) = (s16) (temp_a0 + (((s32) 0x96 - (s32) temp_a0) / 10));
-    temp_v0_2 = M2C_FIELD(arg0, u16 *, 0x16E) - 1;
-    M2C_FIELD(arg0, u16 *, 0x16E) = temp_v0_2;
-    if ((temp_v0_2 << 0x10) == 0) {
+    easedValue = M2C_FIELD(arg0, s16 *, 0x170);
+    M2C_FIELD(arg0, s16 *, 0x170) = (s16) (easedValue + (((s32) 0x96 - (s32) easedValue) / 10));
+    countdown = M2C_FIELD(arg0, u16 *, 0x16E) - 1;
+    M2C_FIELD(arg0, u16 *, 0x16E) = countdown;
+    if ((countdown << 0x10) == 0) {
         updateRacerModeHandler(arg0);
     }
 }

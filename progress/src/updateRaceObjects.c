@@ -31,7 +31,7 @@ s32 updateRacerSkidSound();
 s32 updateCarTrackCollision();
 s32 updateRacerStartPhase();
 s32 updateEffectEmitter();
-s32 func_80054F68();
+s32 updateRacerCountdown();
 s32 updateRaceObjectAnim();
 s32 updateRacerBobEffect();
 s32 updateRacerIntroPhase();
@@ -92,7 +92,7 @@ extern u32 racerPairDistance[][8];
             } else {
                 switch (objectType) {
                 case 1:
-                    func_80054F68(raceObject);
+                    updateRacerCountdown(raceObject);
                     break;
                 case 2:
                     updateRacerStartPhase(raceObject);
