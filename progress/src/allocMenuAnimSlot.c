@@ -1,9 +1,9 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 typedef struct { u8 f0; u8 pad[35]; } Slot_80096574;
 extern Slot_80096574 gHudSlots[];
-extern u8 D_800969F4;
+extern u8 gMenuAnimCursor;
 
-u8 func_8005704C(void) {
+u8 allocMenuAnimSlot(void) {
     s32 temp_v1;
     s32 var_a1;
     s32 var_v0;
@@ -12,14 +12,14 @@ u8 func_8005704C(void) {
     var_a1 = 0;
 for (;;)
 {
-    if (gHudSlots[D_800969F4].f0 != 5) {
-        temp_v1 = D_800969F4 + 1;
+    if (gHudSlots[gMenuAnimCursor].f0 != 5) {
+        temp_v1 = gMenuAnimCursor + 1;
         var_v0 = temp_v1;
         if (temp_v1 < 0) {
-            do { var_v0 = D_800969F4 + 0x20; } while (0);
+            do { var_v0 = gMenuAnimCursor + 0x20; } while (0);
         }
         temp = temp_v1 - (var_v0 & 0x1E0);
-        D_800969F4 = temp;
+        gMenuAnimCursor = temp;
         var_a1 += 1;
         if (var_a1 < 0x20) {
             continue;
@@ -27,5 +27,5 @@ for (;;)
     }
 break;
 }
-    return D_800969F4;
+    return gMenuAnimCursor;
 }

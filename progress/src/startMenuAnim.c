@@ -1,5 +1,5 @@
 s8 func_80057010();
-u8 func_8005704C();
+u8 allocMenuAnimSlot();
 extern char gHudSlots[];
 extern const char D_80096588[];
 extern char D_80096590[];
@@ -30,7 +30,7 @@ void startMenuAnim(u8 *slotIdPtr, s32 animMode, s32 frames, s16 holdFrames, u16 
       }
     }
   }
-  *slotIdPtr = func_8005704C();
+  *slotIdPtr = allocMenuAnimSlot();
   entry = ((*slotIdPtr) * 0x24) + gHudSlots;
   switch (animMode)
   {

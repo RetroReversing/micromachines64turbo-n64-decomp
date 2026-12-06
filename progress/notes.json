@@ -2517,7 +2517,7 @@
   "score_after": 2
  },
  {
-  "function": "func_80043A48",
+  "function": "commitWideHudSlotTable",
   "text": "Hand-off of func_80043A48: best 25 (5 differing rows) in /tmp/dd-mm-h8/f3/v1.c.\n\nRemaining rows (marker | target | candidate):\n  r | move $a3, $zero | move $a2, $zero\n  r | sll $v0, $a3, 1 | sll $v0, $a2, 1\n  r | addu $v0, $v0, $a3 | addu $v0, $v0, $a2\n  r | addiu $a3, $a3, 1 | addiu $a2, $a2, 1\n  r | slti $v0, $a3, 0x60 | slti $v0, $a2, 0x60\n\nRegister pairs (explain_regs.py):\n  $a2 where the target has $a3 (5 rows):\n  why not $a3: $a3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n\nTried (approach: score):\n  - clean loop, base read per iteration, s32 counter: 555 -> 260 -> 185 (separate tail temporaries)\n  - tail stores: last store volatile: 185 -> 25\n  - counter fences do{i=0;}while(0), do{i++;}while(0), declaration orders, i*3<<2, u32 and s16 counter: no change\n\nFindings:\nglobal.c gives the single global counter (pseudo 72, 11 refs, priority 2.06) $a2 where the target has $a3; both are free in its conflicts; the one remaining row. The volatile last store is scaffolding: the target keeps its last store before jr (no delay-slot fill) and the volatile reproduces that.",
   "by": "manual-07ebc2e5fe1a4983",
   "created_at": 1795706829.0513952,
@@ -2542,7 +2542,7 @@
   "score_after": 20
  },
  {
-  "function": "func_80043A48",
+  "function": "commitWideHudSlotTable",
   "text": "Best 25 (5 rows, all the one global counter): global.c gives the counter $a2 where the target has $a3; both are free in its conflicts. The volatile last store is scaffolding that reproduces the target jr/store order. Tried: clean loop (555 -> 260 -> 185), volatile tail store (25), counter fences and declaration orders (no change).",
   "by": "manual-07ebc2e5fe1a4983",
   "created_at": 1795706840.300692,
@@ -2559,7 +2559,7 @@
   "score_after": 20
  },
  {
-  "function": "func_80043A48",
+  "function": "commitWideHudSlotTable",
   "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 25 (5144dd1193cf88c3a5cf). Register-only: the loop counter i takes $a2 where the target has $a3; explain_regs: global.c picks the first free register in allocation order (a2) for the counter (priority 2.06). Tried: u32 counter (220), base not reloaded (355), non-volatile tail store (185). prove_chain all, children 80: no improving child. Needs an allocation-order rule for a loop counter that is global with a second caller-saved register free.",
   "by": "manual-51ac0ae1df544a07",
   "created_at": 1795707098.20679,
@@ -2775,7 +2775,7 @@
   "score_after": 25
  },
  {
-  "function": "func_80043A48",
+  "function": "commitWideHudSlotTable",
   "text": "Small-model attempt at func_80043A48: 4 tries.\n  best 185 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 185 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 185 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 185 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2835 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nfunc_80043A48 stays at 25 (own profile, saved with a volatile last store). Without volatile it is 185: the last sw (0x734) fills the jr delay slot, the target keeps a nop there (the volatile store is what keeps it out). Register rows remain: the loop counter is $a3 in the target and $a2 in ours (for loop, counter declared last: same). Open: a non-volatile way to keep a final store out of the delay slot, and the counter register.",
   "by": "manual-ecf1f038c8f04aa7",
   "created_at": 1795722093.379256,
@@ -2783,7 +2783,7 @@
   "score_after": 25
  },
  {
-  "function": "func_80043A48",
+  "function": "commitWideHudSlotTable",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80043A48: 4 tries.\n  best 185 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 185 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 185 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 185 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2835 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nfunc_80043A48 stays at 25 (own profile, saved with a volatile last store). Without volatile it is 185: the last sw (0x734) fills the jr delay slot, the target keeps a nop there (the volatile store is what keeps it out). Register rows remain: the loop counter is $a3 in the target and $a2 in ours (for loop, counter declared last: same). Open: a non-volatile way to keep a final store out of the delay slot, and the counter register.",
   "by": "manual-ecf1f038c8f04aa7",
   "created_at": 1795722105.621048,
@@ -4208,7 +4208,7 @@
   "score_after": 20
  },
  {
-  "function": "func_80043A48",
+  "function": "commitWideHudSlotTable",
   "text": "Small-model attempt at func_80043A48: 2 tries.\n  best 25 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 185 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2835 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nStuck at 25: only the loop counter register differs (target a3, ours a2). Dropping the volatile store scores 185 (it is load-bearing); moving the counter declaration last still gives a2.",
   "by": "manual-ea4b877607214e89",
   "created_at": 1795809377.347883,
@@ -4216,7 +4216,7 @@
   "score_after": 25
  },
  {
-  "function": "func_80043A48",
+  "function": "commitWideHudSlotTable",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80043A48: 2 tries.\n  best 25 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 185 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2835 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nStuck at 25: only the loop counter register differs (target a3, ours a2). Dropping the volatile store scores 185 (it is load-bearing); moving the counter declaration last still gives a2.",
   "by": "manual-ea4b877607214e89",
   "created_at": 1795809379.39787,
@@ -23843,7 +23843,7 @@
   "score_after": 606
  },
  {
-  "function": "func_8005704C",
+  "function": "allocMenuAnimSlot",
   "text": "Profile probe: this saved C scores 200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (11 of its 12 nearest matched neighbours were built with it), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795826389.54118,
@@ -57003,5 +57003,14 @@
   "created_at": 1796546725.302334,
   "score_before": 20,
   "score_after": 20
+ },
+ {
+  "function": "func_8004C0B8",
+  "text": "Rechecked best 260 (12 displayed rows): swapped width/height registers, $a0 instead of $v0 in low-Z arm, and a nop instead of the first stride shift in the loop backedge. Merely hoisting halves scored 645; separate typed low-Z pointer 360; explicit duplicate-test mask 1485; swapping half declarations produced identical 260. Alternate compiler defaults were much worse; no untried applicable scratch/backedge repair.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796546799.4575691,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:064eccadf4c503b56b04e037db6c23d03d7bebb1ab373c04da5c5556e303c537"
  }
 ]
