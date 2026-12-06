@@ -6207,15 +6207,6 @@
   "score_after": 0
  },
  {
-  "function": "rumbleThreadMain",
-  "text": "Best under the assigned profile (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations -g): score 1150 at revision 104aef95fcb421729010. Key C shape: switch(temp_s1) with cases 1,2,0; shared motor-base expression `D_800B2430 + temp_s0*0x68` (hoisted to $fp by GCC); distinct mask locals var_s5_1/var_s5_2; do-while(0) fences on `var_s2 = D_800B25D1;` and `D_800B25D1 = var_s2;` \u2014 these were needed to get exact callee-saved allocation ($s2=var_s2, $s3=var_s3, $s5=mask). prove_chain families local_web_split then local_weight_ladder took 1230\u21921150. IMPORTANT: identical C scores 350 under the same flags plus `-fno-schedule-insns2` (trial 325b7720db311d439320 / search_flags), with only 2 differing instructions: target `bne $s1,$v0,D74; sllv $s5,$s6,$s0; j common` vs candidate `beq $s1,$v0,common; sllv $s5,$s6,$s0; j end`. suggest() needs an exact trial, so flag change cannot be proposed yet. Failed: if/else cascade (2380 fixed / 1580 with flag), fallthrough case 0\u21922 (615 with flag), default case, redundant `if (temp_s1 != 2) break`, case-order swaps, declaration-order swaps, -O1 (710 with flag), -fno-schedule-insns. Next: find a C form that flips the case-2 stub branch polarity to `bne ...,end` + `j common` (likely a switch/CSE block-layout trick) under -fno-schedule-insns2, then an exact result would allow suggesting the flag.\n\nScore 1150 assigned profile / 350 with -fno-schedule-insns2. Best source and full findings in add_note. Only 2 instructions differ under the better flag (case-2 branch polarity); flag change cannot be suggested without an exact trial.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795906578.850819,
-  "score_before": 3325,
-  "score_after": 1150,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:9f34aac172ee1cd753094940aeb27f94c71e5eedeee25284ec1e7e809a57c804"
- },
- {
   "function": "releaseSlot",
   "text": "func_80044B70 moves slot arg0 to the tail of the D_802028E0 linked list: D_800B2FE0 is the head, D_800B2FE8 the tail, and each 0x54-byte Slot54 record's f0 is the next index. The linked-list walk `while (D_802028E0[v1].f0 != arg0) v1 = D_802028E0[v1].f0;` compiles to the target's two loads per iteration. Matched with gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1 using the exact source in revision 81e48d8ff652dc9bd449.",
   "by": "opencode-hy4-flash-free-3",
@@ -10498,15 +10489,6 @@
   "score_before": 1650,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:36ba9b592ce0baec09b5c19346d96d3a8df7c437ee5b175c9ecda988f29faa4c"
- },
- {
-  "function": "rumbleThreadMain",
-  "text": "Compiled the held candidate (revision 104aef95fcb421729010): score 1150 under the function's own profile, no improvement. The 350 profile (-fno-schedule-insns2) is still the best closer result. Tried this session: swapping var_s2/var_s3 declaration order under the 350 profile (still 350), and an if/else-if chain instead of the switch (1380, worse). Remaining diff: case-2 branch sense (target bne $s1,$v0,0x158; ours beq $s1,$v0,0x108), plus the prologue register and spill order. Next step: under the 350 profile, try the switch with case 2 written before case 1, or flip the branch sense of `osMotorInit(...) == 0` in case 2 with `!= 0` and an empty then-branch.",
-  "by": "claude-haiku-3",
-  "created_at": 1795918827.012488,
-  "score_before": 1150,
-  "score_after": 1150,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9f34aac172ee1cd753094940aeb27f94c71e5eedeee25284ec1e7e809a57c804"
  },
  {
   "function": "func_80045924",
@@ -54170,5 +54152,23 @@
   "created_at": 1796531597.410717,
   "score_before": 725,
   "score_after": 725
+ },
+ {
+  "function": "rumbleThreadMain",
+  "text": "Best under the assigned profile (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations -g): score 1150 at revision 104aef95fcb421729010. Key C shape: switch(temp_s1) with cases 1,2,0; shared motor-base expression `D_800B2430 + temp_s0*0x68` (hoisted to $fp by GCC); distinct mask locals var_s5_1/var_s5_2; do-while(0) fences on `var_s2 = D_800B25D1;` and `D_800B25D1 = var_s2;` \u2014 these were needed to get exact callee-saved allocation ($s2=var_s2, $s3=var_s3, $s5=mask). prove_chain families local_web_split then local_weight_ladder took 1230\u21921150. IMPORTANT: identical C scores 350 under the same flags plus `-fno-schedule-insns2` (trial 325b7720db311d439320 / search_flags), with only 2 differing instructions: target `bne $s1,$v0,D74; sllv $s5,$s6,$s0; j common` vs candidate `beq $s1,$v0,common; sllv $s5,$s6,$s0; j end`. suggest() needs an exact trial, so flag change cannot be proposed yet. Failed: if/else cascade (2380 fixed / 1580 with flag), fallthrough case 0\u21922 (615 with flag), default case, redundant `if (temp_s1 != 2) break`, case-order swaps, declaration-order swaps, -O1 (710 with flag), -fno-schedule-insns. Next: find a C form that flips the case-2 stub branch polarity to `bne ...,end` + `j common` (likely a switch/CSE block-layout trick) under -fno-schedule-insns2, then an exact result would allow suggesting the flag.\n\nScore 1150 assigned profile / 350 with -fno-schedule-insns2. Best source and full findings in add_note. Only 2 instructions differ under the better flag (case-2 branch polarity); flag change cannot be suggested without an exact trial.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795906578.850819,
+  "score_before": 3325,
+  "score_after": 1150,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:9f34aac172ee1cd753094940aeb27f94c71e5eedeee25284ec1e7e809a57c804"
+ },
+ {
+  "function": "rumbleThreadMain",
+  "text": "Compiled the held candidate (revision 104aef95fcb421729010): score 1150 under the function's own profile, no improvement. The 350 profile (-fno-schedule-insns2) is still the best closer result. Tried this session: swapping var_s2/var_s3 declaration order under the 350 profile (still 350), and an if/else-if chain instead of the switch (1380, worse). Remaining diff: case-2 branch sense (target bne $s1,$v0,0x158; ours beq $s1,$v0,0x108), plus the prologue register and spill order. Next step: under the 350 profile, try the switch with case 2 written before case 1, or flip the branch sense of `osMotorInit(...) == 0` in case 2 with `!= 0` and an empty then-branch.",
+  "by": "claude-haiku-3",
+  "created_at": 1795918827.012488,
+  "score_before": 1150,
+  "score_after": 1150,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9f34aac172ee1cd753094940aeb27f94c71e5eedeee25284ec1e7e809a57c804"
  }
 ]
