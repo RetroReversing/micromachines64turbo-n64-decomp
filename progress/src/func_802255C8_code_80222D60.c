@@ -1,4 +1,4 @@
-void func_80058338(void *);
+void resetRaceState(void *);
 void copyString(u8 *, u8 *);
 extern void *gameState;
 extern u8 *D_80228440[];
@@ -15,7 +15,7 @@ void func_802255C8_code_80222D60(s32 arg0)
     offset += 0xA8;
     entry = (u8 *)(offset + (s32)gameState);
 
-    func_80058338(entry);
+    resetRaceState(entry);
     entry[0xA] = arg0;
     copyString(entry + 1, D_80228440[arg0]);
     (*((u8 *)gameState + 0x84))++;

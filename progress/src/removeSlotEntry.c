@@ -10,7 +10,7 @@ extern u8 currentSlotIndex;
 extern s8 slotMenuState;
 extern u16 D_80247DC8;
 
-void func_80058338(void *);
+void resetRaceState(void *);
 void func_8022489C_code_80222D60(void *, s16, s16);
 s32 hasSlotWithId(s32);
 void refreshSlotEntryFlags(void);
@@ -74,7 +74,7 @@ void removeSlotEntry(void) {
     } while ((s8)__repair_v_1 < 8);
     __repair_phase_p80096A0C = gameState;
     __repair_phase_p80096A0C[0x84] = __repair_phase_p80096A0C[0x84] - 1;
-    func_80058338(gameState + (gameState[0x84] * 0x510 + 0xA8));
+    resetRaceState(gameState + (gameState[0x84] * 0x510 + 0xA8));
     __repair___repair_v_1_2 = gameState[0x84];
     if (__repair___repair_v_1_2 == 0 || currentSlotIndex == __repair___repair_v_1_2) {
         __repair_phase_v = 0xD;

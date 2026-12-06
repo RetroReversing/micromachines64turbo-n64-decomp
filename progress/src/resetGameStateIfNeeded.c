@@ -1,5 +1,5 @@
 s32 func_80058250();
-s32 func_80058338(void *);
+s32 resetRaceState(void *);
 s32 copyString(void *, s32 *);
 s32 func_800593C0(void *, s32 *);
 extern s32 gameStateSignature;
@@ -109,7 +109,7 @@ skipPlayers:
       copyString(inline_fn2(recordStateOffset + gameState, 1), *((s32 *) (&D_80096A14[index])));
       ((s8 *) (((u32) gameState) + recordOffset))[0xA8] = 3;
       *((s8 *) inline_fn2((s8 *) inline_fn2(gameState, recordOffset), 0xB2)) = index;
-      func_80058338(recordStateOffset + gameState);
+      resetRaceState(recordStateOffset + gameState);
       index += 1;
     }
     while (index < 8);

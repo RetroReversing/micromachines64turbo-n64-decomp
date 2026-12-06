@@ -1,14 +1,14 @@
-extern u8 D_80026FA8[12];
+extern u8 emptyRecord[12];
 extern void *memcpy(void *, const void *, unsigned int);
 
-void func_80058338(void *arg0) {
+void resetRaceState(void *arg0) {
     u8 sp[12];
     s32 i;
     s8 *temp_v0;
     s8 *temp_v1;
     s8 *temp_v0_2;
 
-    memcpy(sp, D_80026FA8, 12);
+    memcpy(sp, emptyRecord, 12);
     *(s8 *)((s8 *)arg0 + 0xB) = 0;
     *(s16 *)((s8 *)arg0 + 0x36E) = 0;
     *(s16 *)((s8 *)arg0 + 0x370) = 0;
