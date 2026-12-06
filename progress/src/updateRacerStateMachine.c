@@ -37,32 +37,32 @@ extern s32 raceHudPage;
 extern s16 D_800936DA;
 extern u8 racePhysicsActive;
 
-void updateRacerStateMachine(void *arg0) {
-    s32 var_a2;
-    s32 temp_s2;
-    s32 temp_s2_2;
-    s16 temp_v0;
-    s32 temp_a1;
-    s32 temp_s1;
-    s32 temp_s1_2;
+/* Runs the racer's per-frame state machine: dispatches on the state code from func_8003F7B8, sets the target speed and sound for each state, and respawns the racer when it has fallen off the track. */ void updateRacerStateMachine(void *arg0) {
+    s32 targetSpeed;
+    s32 heading;
+    s32 headingCopy;
+    s16 timer;
+    s32 racerStateCmd;
+    s32 volumeStep;
+    s32 speedValue;
     s32 temp_s1_3;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-    s32 temp_v1;
-    s32 temp_v1_16;
-    s32 temp_v1_2;
-    s32 var_a2_2;
-    s32 var_s1;
+    s32 speed;
+    s32 stateCode;
+    s32 maxSpeed;
+    s32 boostSpeed;
+    s32 cappedSpeed;
+    s32 forwardSpeed;
+    s32 clampedSpeed;
     s32 var_s1_2;
 
     (*(u16 *)((s8 *)arg0 + 0x164)) = (u16) (*(u16 *)((s8 *)arg0 + 0x162));
-    temp_a1 = func_8003F7B8();
-    temp_v0 = (*(s16 *)((s8 *)arg0 + 0xAA));
-    if (temp_v0 != 0) {
-        (*(s16 *)((s8 *)arg0 + 0xAA)) = (s16) (temp_v0 - 1);
+    racerStateCmd = func_8003F7B8();
+    timer = (*(s16 *)((s8 *)arg0 + 0xAA));
+    if (timer != 0) {
+        (*(s16 *)((s8 *)arg0 + 0xAA)) = (s16) (timer - 1);
     }
-    temp_v0_2 = (*(s32 *)((s8 *)arg0 + 0x1D0));
-    (*(s32 *)((s8 *)arg0 + 0x200)) = (s32) (temp_v0_2 * temp_v0_2);
+    speed = (*(s32 *)((s8 *)arg0 + 0x1D0));
+    (*(s32 *)((s8 *)arg0 + 0x200)) = (s32) (speed * speed);
     (*(s32 *)((s8 *)arg0 + 0x204)) = (s32) (*(s32 *)((s8 *)arg0 + 0x1D4));
     (*(s8 *)((s8 *)arg0 + 0x9A)) = 0;
     (*(s8 *)((s8 *)arg0 + 0x9E)) = 0;
@@ -71,10 +71,10 @@ void updateRacerStateMachine(void *arg0) {
     if ((*(u8 *)((s8 *)arg0 + 0x99)) != 0) {
         (*(s32 *)((s8 *)arg0 + 0xAC)) = 0x1ADB0;
     }
-    temp_v0_3 = temp_a1 & 0xFFFF;
-    switch (temp_v0_3) {
+    stateCode = racerStateCmd & 0xFFFF;
+    switch (stateCode) {
     case 1:
-        updateCarTrackCollision(arg0, temp_a1);
+        updateCarTrackCollision(arg0, racerStateCmd);
         break;
     case 2:
         if ((*(u8 *)((s8 *)arg0 + 0x99)) != 0) {
@@ -86,7 +86,7 @@ void updateRacerStateMachine(void *arg0) {
     case 3:
     case 17:
         if ((*(u8 *)((s8 *)arg0 + 0x99)) != 0) {
-            if ((*(u16 *)((s8 *)arg0 + 0x164)) != (temp_a1 & 0xFFFF)) {
+            if ((*(u16 *)((s8 *)arg0 + 0x164)) != (racerStateCmd & 0xFFFF)) {
                 playSfxAtPosition(5, 0, 0x80, arg0 + 0xD4);
             }
             (*(s32 *)((s8 *)arg0 + 0x1CC)) = 2;
@@ -99,9 +99,9 @@ void updateRacerStateMachine(void *arg0) {
     case 4:
         if ((*(u8 *)((s8 *)arg0 + 0x99)) != 0) {
             (*(s32 *)((s8 *)arg0 + 0x1CC)) = 3;
-            var_a2 = 0xBB8;
+            targetSpeed = 0xBB8;
 block_95:
-            approachHeadingSpeed(arg0, arg0 + 0x3C, var_a2, 0x3E8);
+            approachHeadingSpeed(arg0, arg0 + 0x3C, targetSpeed, 0x3E8);
         }
         break;
     case 6:
@@ -126,37 +126,37 @@ block_95:
             (*(s32 *)((s8 *)arg0 + 0x1CC)) = 6;
         }
         approachHeadingSpeed(arg0, arg0 + 0x3C, 0x3E8, 0x190);
-        var_a2_2 = (*(s32 *)((s8 *)arg0 + 0x88));
-        if (var_a2_2 < 0) {
-            var_a2_2 += 0xF;
+        forwardSpeed = (*(s32 *)((s8 *)arg0 + 0x88));
+        if (forwardSpeed < 0) {
+            forwardSpeed += 0xF;
         }
-        temp_s1 = var_a2_2 >> 4;
+        volumeStep = forwardSpeed >> 4;
         if ((*(s16 *)((s8 *)arg0 + 0x22E)) != 4) {
             releaseRacerFade(arg0);
             (*(s16 *)((s8 *)arg0 + 0x22E)) = 4;
-            (*(s16 *)((s8 *)arg0 + 0x230)) = startPositionalSound(D_800936DA, 0x4E, 0, temp_s1, arg0 + 0xD4);
+            (*(s16 *)((s8 *)arg0 + 0x230)) = startPositionalSound(D_800936DA, 0x4E, 0, volumeStep, arg0 + 0xD4);
         } else {
-            updateSoundChannelVolume((*(s16 *)((s8 *)arg0 + 0x230)), arg0 + 0xD4, temp_s1 << 7);
+            updateSoundChannelVolume((*(s16 *)((s8 *)arg0 + 0x230)), arg0 + 0xD4, volumeStep << 7);
         }
         break;
     case 11:
-        temp_s1_2 = (*(s32 *)((s8 *)arg0 + 0x88));
-        if (temp_s1_2 >= 0x7D1) {
+        speedValue = (*(s32 *)((s8 *)arg0 + 0x88));
+        if (speedValue >= 0x7D1) {
             if ((*(u16 *)((s8 *)arg0 + 0x164)) != 0xB) {
                 playSfxAtPosition(4, 0, 0x80, arg0 + 0xD4);
             }
-            var_s1 = temp_s1_2 + 0x2BC;
-            if (var_s1 >= 0x3A99) {
-                var_s1 = 0x3A98;
+            clampedSpeed = speedValue + 0x2BC;
+            if (clampedSpeed >= 0x3A99) {
+                clampedSpeed = 0x3A98;
             }
-            temp_s2 = (*(s16 *)((s8 *)arg0 + 0x90));
-            (*(s16 *)((s8 *)arg0 + 0x3C)) = (s16) ((s32) (var_s1 * fixedCos12(temp_s2)) / 4096);
-            (*(s16 *)((s8 *)arg0 + 0x3E)) = (s16) ((s32) (var_s1 * fixedSin12(temp_s2)) / 4096);
-            temp_v1 = (*(s32 *)((s8 *)arg0 + 0x1DC));
-            if (temp_v1 < var_s1) {
-                (*(s32 *)((s8 *)arg0 + 0x84)) = temp_v1;
+            heading = (*(s16 *)((s8 *)arg0 + 0x90));
+            (*(s16 *)((s8 *)arg0 + 0x3C)) = (s16) ((s32) (clampedSpeed * fixedCos12(heading)) / 4096);
+            (*(s16 *)((s8 *)arg0 + 0x3E)) = (s16) ((s32) (clampedSpeed * fixedSin12(heading)) / 4096);
+            maxSpeed = (*(s32 *)((s8 *)arg0 + 0x1DC));
+            if (maxSpeed < clampedSpeed) {
+                (*(s32 *)((s8 *)arg0 + 0x84)) = maxSpeed;
             } else {
-                (*(s32 *)((s8 *)arg0 + 0x84)) = var_s1;
+                (*(s32 *)((s8 *)arg0 + 0x84)) = clampedSpeed;
             }
         }
         break;
@@ -182,21 +182,21 @@ block_95:
         break;
     case 16:
         if ((*(u16 *)((s8 *)arg0 + 0x160)) == 0) {
-            temp_v1_16 = (*(s32 *)((s8 *)arg0 + 0x88));
+            boostSpeed = (*(s32 *)((s8 *)arg0 + 0x88));
             
-            if (temp_v1_16 >= 6) {
-      temp_v1_16 = temp_v1_16 + 0x12C;
-                if (temp_v1_16 >= 0x1389) {
-                    temp_v1_16 = 0x1388;
+            if (boostSpeed >= 6) {
+      boostSpeed = boostSpeed + 0x12C;
+                if (boostSpeed >= 0x1389) {
+                    boostSpeed = 0x1388;
                 }
-                temp_s2_2 = (*(s16 *)((s8 *)arg0 + 0x90));
-                (*(s16 *)((s8 *)arg0 + 0x3C)) = (s16) ((s32) (temp_v1_16 * fixedCos12(temp_s2_2, temp_a1)) / 4096);
-                (*(s16 *)((s8 *)arg0 + 0x3E)) = (s16) ((s32) (temp_v1_16 * fixedSin12(temp_s2_2)) / 4096);
-                temp_v1_2 = (*(s32 *)((s8 *)arg0 + 0x1DC));
-                if (temp_v1_2 < temp_v1_16) {
-                    (*(s32 *)((s8 *)arg0 + 0x84)) = temp_v1_2;
+                headingCopy = (*(s16 *)((s8 *)arg0 + 0x90));
+                (*(s16 *)((s8 *)arg0 + 0x3C)) = (s16) ((s32) (boostSpeed * fixedCos12(headingCopy, racerStateCmd)) / 4096);
+                (*(s16 *)((s8 *)arg0 + 0x3E)) = (s16) ((s32) (boostSpeed * fixedSin12(headingCopy)) / 4096);
+                cappedSpeed = (*(s32 *)((s8 *)arg0 + 0x1DC));
+                if (cappedSpeed < boostSpeed) {
+                    (*(s32 *)((s8 *)arg0 + 0x84)) = cappedSpeed;
                 } else {
-                    (*(s32 *)((s8 *)arg0 + 0x84)) = temp_v1_16;
+                    (*(s32 *)((s8 *)arg0 + 0x84)) = boostSpeed;
                 }
             }
             if ((*(u8 *)((s8 *)arg0 + 0x9F)) == 0) {
@@ -213,7 +213,7 @@ block_95:
     case 19:
         if (((*(u8 *)((s8 *)arg0 + 0x99)) != 0) && ((altSoundMode == 0) || ((*(s16 *)((s8 *)arg0 + 0x216)) <= 0))) {
             if ((*(u16 *)((s8 *)arg0 + 0x24A)) != 5) {
-                queueRacerEvent(arg0, temp_a1);
+                queueRacerEvent(arg0, racerStateCmd);
                 dispatchRacerEffectState(arg0);
                 startActorEventSequence(arg0);
                 (*(s16 *)((s8 *)arg0 + 0x258)) = 0x5A;
@@ -225,7 +225,7 @@ block_95:
     case 20:
         if (((*(u8 *)((s8 *)arg0 + 0x99)) != 0) && ((altSoundMode == 0) || ((*(s16 *)((s8 *)arg0 + 0x216)) <= 0))) {
             if ((*(u16 *)((s8 *)arg0 + 0x24A)) != 6) {
-                queueRacerEvent(arg0, temp_a1);
+                queueRacerEvent(arg0, racerStateCmd);
                 dispatchRacerEffectState(arg0);
                 startRacerEffect(arg0);
                 (*(s16 *)((s8 *)arg0 + 0x258)) = 0xF0;
@@ -271,9 +271,9 @@ block_95:
         (*(s32 *)((s8 *)arg0 + 0x204)) = (s32) ((s32) (*(s32 *)((s8 *)arg0 + 0x204)) / 4);
         goto block_94;
 block_94:
-        var_a2 = 0x7D0;
+        targetSpeed = 0x7D0;
         {
-        approachHeadingSpeed(arg0, arg0 + 0x3C, var_a2, 0x3E8);break;}
+        approachHeadingSpeed(arg0, arg0 + 0x3C, targetSpeed, 0x3E8);break;}
         break;
     case 30:
         if (((*(u8 *)((s8 *)arg0 + 0x99)) != 0) && ((*(u8 *)((s8 *)arg0 + 0x12F)) == 0) && (racePhysicsActive != 0)) {
@@ -286,7 +286,7 @@ block_94:
         }
         break;
     case 32:
-        updateCarPhysics(arg0, temp_a1);
+        updateCarPhysics(arg0, racerStateCmd);
         break;
     case 33:
         if ((*(u8 *)((s8 *)arg0 + 0x12F)) == 0) {
@@ -326,10 +326,10 @@ block_116:
     case 43:
     case 44:
         if (((*(u8 *)((s8 *)arg0 + 0x99)) != 0) && ((*(u8 *)((s8 *)arg0 + 0x9D)) == 0) && ((*(u8 *)((s8 *)arg0 + 0x12F)) == 0)) {
-            if ((temp_a1 & 0xFFFF) == 0x2C) {
+            if ((racerStateCmd & 0xFFFF) == 0x2C) {
                 handleVehicleCollision(arg0, 0xE);
             } else {
-                handleVehicleCollision(arg0, (temp_a1 & 0xFFFF) - 0x28);
+                handleVehicleCollision(arg0, (racerStateCmd & 0xFFFF) - 0x28);
             }
         }
         break;
@@ -344,7 +344,7 @@ block_116:
         break;
     case 46:
         if (((*(s16 *)((s8 *)arg0 + 0x120)) != 0) && ((*(u8 *)((s8 *)arg0 + 0x99)) != 0)) {
-            decrementRacerCounter(arg0, temp_a1);
+            decrementRacerCounter(arg0, racerStateCmd);
             (*(s8 *)((s8 *)arg0 + 0xA0)) = 1;
         }
         break;
