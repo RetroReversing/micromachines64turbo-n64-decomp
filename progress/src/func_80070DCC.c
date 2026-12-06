@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
 M2C_UNK func_80047588(M2C_UNK);                     /* extern */
 M2C_UNK dispatchRacerEffectState(void *);                      /* extern */
-M2C_UNK func_80070F84(void *);                      /* extern */
+M2C_UNK respawnNearbyRacers(void *);                      /* extern */
 
 void func_80070DCC(void *arg0) {
     u16 temp_v0;
@@ -28,7 +28,7 @@ void func_80070DCC(void *arg0) {
         playSfxAtPosition(0x23, 0, 0x80, arg0 + 0xD4);
         M2C_FIELD(arg0, u16 *, 0x25E) = (u16) -(s32) M2C_FIELD(arg0, u16 *, 0x25E);
         func_80047588(0x708);
-        func_80070F84(arg0);
+        respawnNearbyRacers(arg0);
     }
     if (M2C_FIELD(temp_s1, s16 *, 4) >= 0x259) {
         M2C_FIELD(temp_s1, s16 *, 4) = 0x258;

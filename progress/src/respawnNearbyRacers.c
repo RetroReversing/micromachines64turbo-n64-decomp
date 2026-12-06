@@ -1,0 +1,59 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+s32 playSfxAtPosition();
+s32 respawnCarOnTrack();
+s32 vec2Length();
+s32 func_80070E78();
+extern s32 raceObjectCount;
+extern char raceObjects[];
+extern char D_8020827C[];
+extern char D_80208280[];
+extern char D_80208284[];
+extern char D_80208308[];
+
+/* For each other race object close to the car in height and distance (and not already flagged), plays a sound at the car and respawns that object on the track. */ void respawnNearbyRacers(void *car) {
+    s32 carY;
+    s32 carZ;
+    s32 carX;
+    s32 objOffset;
+    s32 i;
+    s32 var_v0;
+    s32 dy;
+    void *other;
+
+    func_80070E78();
+    carX = M2C_FIELD(car, s16 *, 0x260);
+    carZ = M2C_FIELD(car, s16 *, 0x262);
+    carY = M2C_FIELD(car, s16 *, 0x264);
+    i = 0;
+    if (i < raceObjectCount) {
+        do {
+            do { objOffset = ((((i * 4) + i) * 8) - i) * 0x10; } while (0);
+            other = objOffset + raceObjects;
+            if (other != car) {
+                do { do { do { dy = carY - *(s32 *)(D_80208284 + objOffset); } while (0); } while (0); } while (0);
+                if (dy < 0) {
+                    dy = -dy;
+                }
+                if ((dy < 0x1E) && (vec2Length(carX - *(s32 *)(D_8020827C + objOffset), carZ - *(s32 *)(D_80208280 + objOffset)) < 0x1770) && (*(u16 *)(D_80208308 + objOffset) == 0)) {
+                    do { playSfxAtPosition(0x13, 0, 0x80, car + 0xD4); } while (0);
+                    respawnCarOnTrack(other, 2);
+                }
+            }
+            i += 1;
+            
+        } while (i < raceObjectCount);
+    }
+}

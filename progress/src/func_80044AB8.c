@@ -1,4 +1,4 @@
-extern s32 D_800B2FDC;
+extern s32 freeSlotListHead;
 extern s32 activeSlotHead;
 extern s32 freeSlotHead;
 extern s32 D_80206A2C;
@@ -17,7 +17,7 @@ void func_80044AB8(void) {
         D_802028CC[i].f0 = 0;
     }
     D_80206A2C = -1;
-    D_800B2FDC = 0;
+    freeSlotListHead = 0;
     activeSlotHead = -1;
     freeSlotHead = -1;
     for (j = 0; j < 0x96; j++) {

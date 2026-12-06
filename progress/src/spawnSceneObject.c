@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 buildRotationMatrix();
-extern s32 D_800B2FDC;
+extern s32 freeSlotListHead;
 extern s32 activeSlotHead;
 extern char transformSlots[];
 extern char D_802028E0[];
@@ -23,12 +23,12 @@ extern char D_802028E0[];
     s32 slotIndex;
     void *slot;
 
-    slotIndex = D_800B2FDC;
+    slotIndex = freeSlotListHead;
     if (slotIndex == -1) {
         return -1;
     }
     slotOffset = slotIndex * 0x54;
-    D_800B2FDC = *(s32 *)(D_802028E0 + slotOffset);
+    freeSlotListHead = *(s32 *)(D_802028E0 + slotOffset);
     *(s32 *)(D_802028E0 + slotOffset) = activeSlotHead;
     activeSlotHead = slotIndex;
     slot = slotOffset + transformSlots;
