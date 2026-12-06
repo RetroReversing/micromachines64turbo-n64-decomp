@@ -3,8 +3,8 @@ extern s8 sequenceTweenBusy;
 extern s32 tweenDefaultFrames;
 extern s32 tweenDefaultEase;
 
-void func_800E4950(s32 arg0, s32 arg1) {
+/* Sets the default ease and frame count for the next tween and marks the sequence tween as busy. */ void setTweenDefaults(s32 ease, s32 frames) {
     sequenceTweenBusy = 1;
-    tweenDefaultEase = arg0;
-    tweenDefaultFrames = arg1;
+    tweenDefaultEase = ease;
+    tweenDefaultFrames = frames;
 }

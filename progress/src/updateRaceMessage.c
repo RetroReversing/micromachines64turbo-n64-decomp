@@ -19,7 +19,7 @@ s32 getRaceResultValue();
 s32 drainRacerEffectState();
 s32 freeObjectNode();
 s32 setCameraTarget();
-s32 func_800E4950();
+s32 setTweenDefaults();
 s32 resetSegmentGroupToDefault();
 extern s32 raceMode;
 extern u8 altSoundMode;
@@ -40,7 +40,7 @@ extern char D_802083F0[];
 
     racer = (currentRacerIndex * 0x270) + raceObjects;
     if (((*(u16 *)((s8 *)racer + 0x160)) == 0) && ((*(u8 *)((s8 *)message + 0xE)) == 0) && ((*(s16 *)((s8 *)message + 0x10)) == 1)) {
-        func_800E4950(0, 0x3C);
+        setTweenDefaults(0, 0x3C);
         posX = (*(s32 *)((s8 *)racer + 0));
         if (posX < 0) {
             posX += 0xFF;

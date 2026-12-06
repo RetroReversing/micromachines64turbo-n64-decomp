@@ -14,7 +14,7 @@ void *findActiveObjectByKey(s32);
 s32 findTrackCellById(s32 *, s32);
 s32 initCameraChannels(void *, s16, s16, s16);
 s32 setCameraTarget(s32 *, s32, s32, s32);
-s32 func_800E4950(s32, s32);
+s32 setTweenDefaults(s32, s32);
 extern s32 raceObjectCount;
 extern s32 raceHudPage;
 extern u8 D_8009328E;
@@ -67,7 +67,7 @@ void func_800CF388(void *arg0) {
     temp_s0 = (currentRacerIndex * 0x270) + (u8 *)&raceObjects;
     var_s4 = arg0;
     if (((*(u16 *)((s8 *)temp_s0 + 0x160)) == 0) && ((*(u8 *)((s8 *)var_s4 + 0x14)) == 0)) {
-        func_800E4950(0, 0x3C);
+        setTweenDefaults(0, 0x3C);
         var_a1 = (*(s32 *)((s8 *)temp_s0 + 0)) / 0x100;
         var_a2 = (*(s32 *)((s8 *)temp_s0 + 4)) / 0x100;
         var_a3 = (*(s32 *)((s8 *)temp_s0 + 8));
@@ -181,7 +181,7 @@ void func_800CF388(void *arg0) {
         updateLapDigit((s16) var_s6);
         if (vec3Length((*(s32 *)((s8 *)&D_80125298 + 0)) - racerPosX, (*(s32 *)((s8 *)&D_80125298 + 4)) - racerPosZ, (*(s32 *)((s8 *)&D_80125298 + 8)) - racerPosY, (*(s32 *)((s8 *)&D_80125298 + 0))) <= 0x1869F) {
             cameraLeashEnabled = 1;
-            func_800E4950(1, 0x1E);
+            setTweenDefaults(1, 0x1E);
         } else {
             (*(s16 *)((s8 *)&D_801252F4 + 0)) = 0x3E8;
             (*(s8 *)((s8 *)&D_801252F4 + (-0xC))) = 1;

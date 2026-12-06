@@ -1,6 +1,6 @@
 s32 setRacerTrackProbes(s32 *, s16, s16, s16, s32);
 s32 setCameraTarget(s32 *, s32, s32, s32);
-s32 func_800E4950(s32, s32);
+s32 setTweenDefaults(s32, s32);
 s32 stepCameraSway(s32 *);
 s32 loadCameraOffsetVector(f32 *);
 void *getFlyCameraTarget(void);
@@ -101,7 +101,7 @@ inline static s8 *inline_fn()
         leashRadius = 0x14;
         setCameraTarget(camera, cameraOffset[0], cameraOffset[1], cameraOffset[2]);
     } else if (D_802440A4 == 2) {
-        func_800E4950(1, 1);
+        setTweenDefaults(1, 1);
         sequenceTweenBusy = 0;
         cameraLeashEnabled = 1;
         D_8010066A = 1;
@@ -111,7 +111,7 @@ inline static s8 *inline_fn()
     } else {
         temp_a0 = 0x1E;
         if (D_802440B4 == 0) {
-            func_800E4950(1, temp_a0);
+            setTweenDefaults(1, temp_a0);
             setCameraTarget(camera, cameraOffset[0], cameraOffset[1], cameraOffset[2]);
         } else {
             if (D_802440A8.f0 == targetPos[0]) {
@@ -121,13 +121,13 @@ inline static s8 *inline_fn()
                         goto block_21;
                     }
                 } else {
-                    func_800E4950(1, temp_a0_b1);
+                    setTweenDefaults(1, temp_a0_b1);
                     setCameraTarget(camera, cameraOffset[0], cameraOffset[1], cameraOffset[2]);
                 }
             } else {
                 block_21:
                 temp_a0 = 0xA;
-                func_800E4950(1, temp_a0);
+                setTweenDefaults(1, temp_a0);
                 setCameraTarget(camera, cameraOffset[0], cameraOffset[1], cameraOffset[2]);
             }
         }
