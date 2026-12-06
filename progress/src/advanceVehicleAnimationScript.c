@@ -33,7 +33,7 @@ extern s32 objectSlotCount;
 extern void *fixedSlotPool;
 extern s32 func_800883D8(s32);
 extern void func_8008A47C(void *);
-extern void func_8008A5EC(void *);
+extern void stepVoiceEnvelope(void *);
 extern s32 spawnObjectGroup(void *);
 
 /* Advances the animation-script records bound to this vehicle, running opcodes until each record reaches a timed wait, then updates its timing and state. */ /* Advance animation-script records for this vehicle and update their timing and state. */ s32 advanceVehicleAnimationScript(void *vehicle, s32 scriptId)
@@ -100,7 +100,7 @@ extern s32 spawnObjectGroup(void *);
             }
             animRecord->f40 = animRecord->f0C;
             if (animRecord->f38 != 0) func_8008A47C(animRecord);
-            if (animRecord->f34 != 0) func_8008A5EC(animRecord);
+            if (animRecord->f34 != 0) stepVoiceEnvelope(animRecord);
         }
         recordIndex++;
         animRecord++;
