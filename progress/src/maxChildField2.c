@@ -1,28 +1,28 @@
 /* adapted from similar verified C in maxChildField4 (matched), with its names changed by decompdecomp */
-s16 maxChildField2(void *arg0, s16 arg1) {
-    s16 temp_v0;
-    s16 temp_v1;
-    s16 var_a2;
+/* Returns the larger of the node's field at +0 and the s16 field at +2 of each sub-entry under child `index`. */ s16 maxChildField2(void *node, s16 index) {
+    s16 nextJ;
+    s16 value;
+    s16 j;
     s32 var_v0;
-    u16 var_a3;
-    void *temp_a0;
-    void *temp_a0_2;
-    u16 limit;
+    u16 maxValue;
+    void *children;
+    void *child;
+    u16 subCount;
 
-    var_a3 = *(u16 *)((s8 *)arg0 + 0);
-    temp_a0 = arg0 + 0xC;
-    var_a2 = 0;
-    if (*(u16 *)((s8 *)((arg1 * 0x18) + temp_a0) + 0x16) != 0) {
-        { void *__fence_temp_a0; s32 sum; do { __fence_temp_a0 = temp_a0; } while (0); sum = (arg1 * 0x18) + (s32)__fence_temp_a0; temp_a0_2 = (void *)sum; }
-        limit = *(u16 *)((s8 *)temp_a0_2 + 0x16);
+    maxValue = *(u16 *)((s8 *)node + 0);
+    children = node + 0xC;
+    j = 0;
+    if (*(u16 *)((s8 *)((index * 0x18) + children) + 0x16) != 0) {
+        { void *__fence_temp_a0; s32 sum; do { __fence_temp_a0 = children; } while (0); sum = (index * 0x18) + (s32)__fence_temp_a0; child = (void *)sum; }
+        subCount = *(u16 *)((s8 *)child + 0x16);
         do {
-            temp_v1 = *(s16 *)((s8 *)(temp_a0_2 + ((var_a2 << 0x10) >> 0xE)) + 2);
-            if (temp_v1 > (s16)var_a3) {
-                var_a3 = (u16)temp_v1;
+            value = *(s16 *)((s8 *)(child + ((j << 0x10) >> 0xE)) + 2);
+            if (value > (s16)maxValue) {
+                maxValue = (u16)value;
             }
-            temp_v0 = var_a2 + 1;
-            var_a2 = temp_v0;
-        } while (temp_v0 < (s32)limit);
+            nextJ = j + 1;
+            j = nextJ;
+        } while (nextJ < (s32)subCount);
     }
-    return (s16)var_a3;
+    return (s16)maxValue;
 }
