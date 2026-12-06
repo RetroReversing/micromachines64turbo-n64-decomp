@@ -2534,7 +2534,7 @@
   "score_after": 35
  },
  {
-  "function": "func_80237884_code_8022EED0",
+  "function": "hasActiveAiPath",
   "text": "[Released without compiling it once; notes not checked by a compile.] mm-h11 (Haiku): saved best 205 (-O1 draft). Target loads the global into $v1 for the null test and reloads it into $v0 for the deref; the return value takes $v0 and the zero-init sits in beqz's delay slot. Tried: a do/while(0) fence before the reload (reload appears, but the temp and return swap registers: 225); a null-test local with and without fences in either declaration order (225, 205); volatile pointer (380); early return for NULL (410); logical-and forms (205); -O2 probe and compiler trials gcc-2.7.2-kmc -O2, sn-n64-272-0001/-0004, sn-n64-281 (205/205/215/215). Open: why the null-test temporary outranks the return value for $v1. Not a boundary or SDK problem.",
   "by": "manual-cbb2ea85f89b4b06",
   "created_at": 1795707180.093426,
@@ -5627,7 +5627,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:4b261c130977e786d2038398e2cac8806564d709f204700d517b8da1a826b409"
  },
  {
-  "function": "func_80237884_code_8022EED0",
+  "function": "hasActiveAiPath",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 0; 6 differing rows (1 opcode, 5 register; advisory).\nTarget: lui $v1, %hi(D_80257B10)\nCandidate: lui $v0, %hi(D_80257B10)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\nr T: lui $v1, %hi(D_80257B10) | C: lui $v0, %hi(D_80257B10)\nr T: lw $v1, %lo(D_80257B10)($v1) | C: lw $v0, %lo(D_80257B10)($v0)\nr T: beqz $v1, 0x24 | C: beqz $v0, 0x24\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nTarget (14 insns) null-checks D_80257B10 into $v1, sets $v0=0 in beqz delay slot, then RELOADS the same global into $v0 (lui/lw) before `lbu $v0,($v0); xori 4; sltiu 1`. Best C (score 205) is `var_v0=0; if (D_80257B10 != NULL) var_v0 = *D_80257B10 == 4; return var_v0;` which CSEs the pointer into $v1 and emits only `lbu $v0,($v1)`. Every attempt to force a second load failed: volatile global (380/525), volatile deref (525), early-return forms (410, emit beql instead of beqz), ternary (410), type-punned `*(u8**)&D_80257B10` (205 but still one load), volatile pointer reload via `*(u8*)(*(u32 volatile*)&D_80257B10)` (475), -O2/-O3/-fno-gcse and other compilers (all 205). prove_chain: no child of 28 known proposals improves on 205. Next step: find a C spelling where GCC 2.7.2 -O1 emits a *second* lui/lw of the global into $v0 after the beqz while keeping the `var_v0=0; if(...)` shape (which is required for the correct beqz + `move $v0,$zero` delay slot). Consider a distinct extern alias declared at the same address, or inspect osPiGetCmdQueue (matched, similar first 6 insns but with two DIFFERENT globals).",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795903302.646712,
@@ -9281,7 +9281,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8790ba5f379b587effeb4d86c6d2ff99a8246032f154a95e4cec42a465c9af67"
  },
  {
-  "function": "func_80237884_code_8022EED0",
+  "function": "hasActiveAiPath",
   "text": "Target loads D_80257B10 into $v1 for the null test, then reloads it into $v0 for the deref (two lw of the global). Non-volatile rewrites never reload (saved 205 keeps one load). `extern u8 * volatile D_80257B10` gives two loads but a worse frame of ops (380). Early-return form (if NULL return 0) gives 410 with beql. Next step: try a return of the form `return (D_80257B10 != NULL) ? (*D_80257B10 == 4) : 0;` or a volatile pointer local copy in the deref only.",
   "by": "claude-haiku-8",
   "created_at": 1795917686.9526982,
@@ -9899,7 +9899,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1f915a63b2afaf33f7b2b782eaf19fcdcda07b31df1a8b3aea15c94022d8f017"
  },
  {
-  "function": "func_80237884_code_8022EED0",
+  "function": "hasActiveAiPath",
   "text": "Session haiku-2: target is a null-guarded deref with two loads of D_80257B10: lui $v1/lw $v1 -> beqz $v1 with `move $v0,$zero` in the delay slot, then lui $v0/lw $v0 -> lbu -> xori -> sltiu. Tried (3 compiles): unguarded `return *D == 4` (560, no null test); ternary `(D != NULL) ? (*D == 4) : 0` (410, best this claim; one load in the if, the test uses beql not beqz); volatile-cast test `*(u8 * volatile *)&D != NULL` then normal deref (625, worse). Saved best 205 was from another agent. Next step: keep the ternary form and try a null test that compares the value to 0 as s32 (`(s32)D_80257B10 != 0`) with a separate `u8 *p` local for the deref, to get the beqz + second lw.",
   "by": "claude-haiku-2",
   "created_at": 1795918690.711308,
@@ -11847,7 +11847,7 @@
   "score_after": 35
  },
  {
-  "function": "func_80237884_code_8022EED0",
+  "function": "hasActiveAiPath",
   "text": "Saved best c75de2d1150bc6e096eb (score 15, rechecked). This session: `s32 r = 0; if (D != NULL) r = (*D == 4); return r;` scored 380 (extra `move $v1,$zero` at the top, guard uses beqz $v0 instead of $v1); try_local_repairs families guard_shape, guard_tail_return_hoist, equality_operand_swap gave no verified gain (one stopped on a progress change). Next step: the target's null test runs on the first load in $v1 and the delay slot holds `addu $v0,$zero,$zero`; try a version where the first read is `u8 * volatile p = D_80257B10;` declared at function scope and only the second read goes through the global, to keep the $v1 load separate.",
   "by": "claude-haiku-6",
   "created_at": 1795921560.4341152,
@@ -12611,7 +12611,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6b378c6643f892b2b658006c74f06a7f7a25160cc343e6aee9e7c21f854cde5d"
  },
  {
-  "function": "func_80237884_code_8022EED0",
+  "function": "hasActiveAiPath",
   "text": "Session haiku-7 (score 15 stuck): best remains score 15 `if (D != NULL) return *D == 4; return 0;` (also the `u8 *p = D` staging and `(s32)D != 0` variants reach 15, same 3 register rows). Target loads D into $v1 for the null test (beqz $v1) with `addu $v0,$zero,$zero` in the delay slot, then reloads into $v0 for the deref; ours tests in $v0. Tried: `== NULL` early return (210), if/else into s32 r (210), r=0 + nested if (380), try_local_repairs 4 families (no gain), search_flags: all 12 flag variants also 15. Next step: needs a source form where the null-test value gets a distinct register from the return value without extra moves; untested idea: a volatile-qualified local for the first read.",
   "by": "claude-haiku-7",
   "created_at": 1795922641.27415,
@@ -12948,7 +12948,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d35c57006483160d14f8eafb7c8019a62ae233f3814d46304e1f322e568cf76d"
  },
  {
-  "function": "func_80237884_code_8022EED0",
+  "function": "hasActiveAiPath",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 0; 3 differing rows (3 register; advisory).\nTarget: lui $v1, %hi(D_80257B10)\nCandidate: lui $v0, %hi(D_80257B10)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\nr T: lui $v1, %hi(D_80257B10) | C: lui $v0, %hi(D_80257B10)\nr T: lw $v1, %lo(D_80257B10)($v1) | C: lw $v0, %lo(D_80257B10)($v0)\nr T: beqz $v1, 0x24 | C: beqz $v0, 0x24\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795924942.8920178,
@@ -12984,7 +12984,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
  },
  {
-  "function": "func_80237884_code_8022EED0",
+  "function": "hasActiveAiPath",
   "text": "Score 15, pure register-allocation difference: target loads the volatile pointer into $v1 for the NULL check (`lui $v1; lw $v1; beqz $v1`) then reloads into $v0 for the byte; my best candidate uses $v0 for both. Everything else (delay-slot `move $v0,$zero`, `lbu`, `xori 4`, `sltiu 1`) matches. Tried without improvement: u8* local, reversed if, ternary, `&&`, result temp local, explicit xor compare, u32/s32/void* declaration variants, `!ptr`, local-pointer variants. search_flags: all 12 flag variants score 15, so flags are not the cause.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795925152.834381,
@@ -13533,7 +13533,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
  },
  {
-  "function": "func_80237884_code_8022EED0",
+  "function": "hasActiveAiPath",
   "text": "Additional trials this session, all still score 15 with the same $v0-for-both register diff: `(u32) D_80257B10 != 0` guard. Earlier: truthiness form (15), `s32 r` accumulator (210), reversed NULL guard (380). Next step: try a different volatile type on the global (e.g. `u32 volatile` with a `(u8 *)` cast at the deref) or compiler_experiments with a debug flag, since source-level guards have been exhausted.",
   "by": "claude-haiku-4",
   "created_at": 1795930417.688664,
@@ -24987,7 +24987,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
  },
  {
-  "function": "func_80237884_code_8022EED0",
+  "function": "hasActiveAiPath",
   "text": "Best 15/14 insns: `extern u8 * volatile D_80257B10; if (D_80257B10 != NULL) return *D_80257B10 == 4; return 0;` produces all target instructions except the guard load uses $v0 instead of target's $v1 (3 register diff rows). Extensively explored by many agents: result temp, pointer locals, ternary/early return, cast guards, union alias (260), other compilers/flags \u2014 none improve. Matters little (15/1000 scale). osPiGetCmdQueue is a matched twin with two DISTINCT globals that naturally allocates guard to $v1; the target here reuses one symbol, so a distinct-typed alias might be needed.\nvolatile u8* global guard (best 15), result-local, pointer-local, volatile pointer-local, cast guards, union overlapped-type global (260), six other compilers, all flag variants\nunion/typed-alias experiments produce an extra addiu and worse scores; no source shape found that puts the guard load in $v1",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795973766.067989,
@@ -25844,7 +25844,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c91dab04b83a6f1873fb5b305b1de10731f638ef722ac52d2b6ca0180935706a"
  },
  {
-  "function": "func_80237884_code_8022EED0",
+  "function": "hasActiveAiPath",
   "text": "[Released without compiling it once; notes not checked by a compile.] Hard register block at score 15 (3 rows). Target has two volatile loads of D_80257B10: guard in $v1 (with `addu $v0,$zero,$zero` in the beqz delay slot) and deref in $v0; compiled C puts both loads in $v0. Structurally identical otherwise. Explicit result temps make it much worse (380/475) by adding `move $v1,$zero` and a final `move $v0,$v1`; non-volatile global collapses to one load (610); volatile deref cast (115) and ternary (210) also worse. Saved best c75de2d1150bc6e096eb retained.",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1795981130.7101371,
@@ -26065,7 +26065,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5ec4dfba2d9daff7c10d25393d6dee8e904b3998783a2722f6589d8db03b1e74"
  },
  {
-  "function": "func_80237884_code_8022EED0",
+  "function": "hasActiveAiPath",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 0; 3 differing rows (1 opcode, 2 register; advisory).\nTarget: lui $v1, %hi(D_80257B10)\nCandidate: lui $v0, %hi(D_80257B10)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\nr T: lui $v1, %hi(D_80257B10) | C: lui $v0, %hi(D_80257B10)\nr T: lw $v1, %lo(D_80257B10)($v1) | C: lw $v0, %lo(D_80257B10)($v0)\n| T: beqz $v1, 0x24 | C: beql $v0, $zero, 0x24\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nResidual 15 = 3 regalloc rows: target `lui/lw/beqz $v1` guard, draft uses $v0. Pass dumps explain it: matched donor osPiGetCmdQueue has a NON-volatile guard load with REG_EQUIV and a distinct result symbol, so GCC emits `set v0,0` before the branch (block 0); guard pseudo then conflicts with hard v0 and is allocated $v1. Our same-symbol VOLATILE pointer forces the zero-return into the branch target block, so guard pseudo has no conflict and gets $v0. Tried without improvement: all 6 local repairs; guard-shape swaps (==/NULL/ternary/else) score 210 via `beql $v0,$zero`; non-volatile pointer or s32 source scores 410/610 (second load CSE'd away); vu32 alias, struct view, array view, register local, ret local all 15; search_flags no difference; compilers 0001/0004/0006/2.8.1/kmc all >=15. Untried next step: force the zero-return insn ahead of the branch with a nonvolatile guard symbol that CSE cannot merge with the volatile result load (e.g. a different-typed alias of the same address), or test KMC -O1 -g flags for this unit.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1795982308.106299,
@@ -27258,7 +27258,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8790ba5f379b587effeb4d86c6d2ff99a8246032f154a95e4cec42a465c9af67"
  },
  {
-  "function": "func_80237884_code_8022EED0",
+  "function": "hasActiveAiPath",
   "text": "11-insn null check: `return D_80257B10 ? *D_80257B10 == 4 : 0;` with `extern u8 * volatile D_80257B10;`. Exact instruction stream matches except first pointer load is $v0 instead of $v1. Pure allocation tie; 6 agents hit score 15 35 times. Next: find a declaration type/lifetime that reserves $v0 for the return value before the null check.\nsaved best 15; ret-local, guard-shape, operand swap all 15; -g/-O2 and 6 compilers all 15 or worse\nBest remains 15; only 3 register rows differ: target lui/lw/beqz on $v1, candidate on $v0",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1795990905.663161,
@@ -27609,7 +27609,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d93dd8b3d7df9540b1b806dc491b50f2ad747b4bfba0e9cbe08c893c54c084a"
  },
  {
-  "function": "func_80237884_code_8022EED0",
+  "function": "hasActiveAiPath",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nScore 15, 3 register-only diff rows: target guard `lui/lw $v1,D_80257B10; beqz $v1` + `addu $v0,$zero,$zero` delay slot, then deref via $v0; compiled C puts guard load in $v0. Tried: all 6 try_local_repairs variants (guard_shape, terminal_guard_layout, equality_operand_swap, guard_tail_return_hoist) \u2014 best stayed 15 or degraded to 210; compile_variants on ternary, guard local (u8*/u32), && and cast-to-u32 forms \u2014 210 or beql opcode, no match. Next step: find a source shape that makes GCC allocate the guard pointer in $v1 (e.g. compute a distinct volatile guard value used only in the branch, or inspect register allocation across a call); plain if/ternary shapes all keep $v0.",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1795992387.0566442,
@@ -29955,7 +29955,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
  },
  {
-  "function": "func_80237884_code_8022EED0",
+  "function": "hasActiveAiPath",
   "text": "Best stays score 15 (revision c75de2d1150bc6e096eb, `extern u8 * volatile D_80257B10; if (D != NULL) return *D == 4; return 0;`). Only 3 register rows differ: target's guard load uses $v1 (`lui/lw/beqz $v1`), ours uses $v0. Every source variant I tried (ret local, s32/u32 guard cast, void* compare, dummy local, u8* nonvolatile global, NULL forms) was score-neutral or much worse (210-710); try_local_repairs guard_shape/terminal_guard_layout/equality_operand_swap found no better. Prior agents report 68 explicit patches and 21 local repairs also stuck at 15. Looks like a hard allocator preference for this compiler.\nNext step: try declaring D_80257B10 in the shared context with a different type that still forces two volatile pointer loads but changes allocation (e.g. `vu32` alias read for the guard plus `u8*` volatile for deref), or accept score 15.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1796007850.730777,
@@ -30738,7 +30738,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
  },
  {
-  "function": "func_80237884_code_8022EED0",
+  "function": "hasActiveAiPath",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nNear-match stuck at score 15, 3 register-only diff rows: target guard uses $v1 for `lui/lw D_80257B10; beqz`, candidate uses $v0; rest of body matches exactly (body reloads D into $v0, lbu, xori 4, sltiu 1, delay-slot move $v0,$zero).\nTried with no improvement (all score 15 or worse): source variants with `s32 ret` (ret assigned in both branches gives beql instead of beqz -> 210), ternary return (210), `s32 g = (s32)(D != NULL)` guard, `u8 *p = D` used only for guard, `(u8 *)D` casts, `u8` cast on deref, `extern u32 volatile D`; all 6 try_local_repairs families (guard_shape, guard_tail_return_hoist), search_flags (all flag variants score 15), and 6 alternate compilers (best other 115). The measured `s32 ret` variant changed beqz->beql, not register choice.\nNext step: try to make the guard pseudo live past the branch or prefer $v1 via a differently typed local/comparison (e.g. `u32 g = (u32)(D_80257B10 != NULL);`), or inspect compiler passes (rtl/lreg/greg) on revision c75de2d1150bc6e096eb to see why the volatile guard load coalesces into $v0; this may need a project-level compiler/flag change (suggest).",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1796011700.5462599,
@@ -32419,7 +32419,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:33c69f015ff2975a7af83e9aae55e584602f8d2e8c73de047a6ad86d24b1b9c9"
  },
  {
-  "function": "func_80237884_code_8022EED0",
+  "function": "hasActiveAiPath",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest 15 (rev c75de2d1150bc6e096eb). Target assembly: first `lui/lw` of volatile D_80257B10 uses $v1 and `beqz $v1`; candidate uses $v0 for those 3 rows; remaining 11 insns (including `addu $v0,$zero,$zero` in beqz delay slot, second load/deref, `xori 4`, `sltiu 1`) match exactly. Tried 4 local guard-shape/equality variants + 5 source variants (local void*/s32 pointer, local u8 deref, ternary, pointer for deref): all produced byte-identical candidate output (score 15, 0 rows changed). osPiGetCmdQueue (matched, similar) uses $v0 for its test load, so a plain `if (D==0) return 0;` form is not the answer. Next step: investigate compiler flag/profile (e.g. -O2 vs -O1) or a source form that keeps $v0 occupied at the NULL test (e.g. an extra live value used after the branch) to force the first pointer load into $v1.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1796019984.247134,
@@ -33448,7 +33448,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:f3c8a7c51abbe1afb6ea24f2488fb85433ed7f7a179bb15f7cc74a682165f695"
  },
  {
-  "function": "func_80237884_code_8022EED0",
+  "function": "hasActiveAiPath",
   "text": "Score 15/14 insns: guard lui/lw/beqz uses $v0, target uses $v1; rest identical including delay-slot addu $v0,$zero,$zero and second reload. All five forms tested this session were no better.\nFive source forms: early-return-null, ret local, if/else, ternary, pointer local.\nBest stays 15 (only guard load register $v0 vs target $v1). Early-return/ternary/pointer-local 210, ret local 380, if/else 15.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1796026070.8594,
@@ -33603,7 +33603,7 @@
   "score_after": 1150
  },
  {
-  "function": "func_80237884_code_8022EED0",
+  "function": "hasActiveAiPath",
   "text": "Score 15 (98.6%), only 3 register rows: target's first volatile global-pointer guard load is in $v1, ours in $v0. This session recompiled baseline (15) and tested 5 new source forms via compile_variants (struct-field pointer, (u32) cast, volatile pointee, cond local, volatile u32 + cast): scores 15/15/710/15/15 \u2014 only the volatile-pointee form changed anything, and it was much worse. compiler_experiments: gcc-2.7.2-kmc 15, -O2 15; gcc-2.8.1-pm 430, sn-n64-272-0004/0006 370, sn-n64-281 530. search_flags: all 12 profiles 15. try_local_repairs(compare=true) families guard_shape/terminal_guard_layout/guard_tail_return_hoist all 210 (worse). Proposed reusable finding #4294967942.\n5 source variants, 6 compiler/flag profiles, 12 search_flags profiles, 3 local-repair families\nbest stays 15 with the same 3-row $v0/$v1 diff",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1796026618.522032,
@@ -33952,7 +33952,7 @@
   "score_after": 48315
  },
  {
-  "function": "func_80237884_code_8022EED0",
+  "function": "hasActiveAiPath",
   "text": "59 explicit patches and 30 local repairs already stuck at 15: only rows 0-2 differ (guard lui/lw/beqz register $v0 vs target $v1). Flags/compilers do not help.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1796028139.034336,
@@ -34889,7 +34889,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
  },
  {
-  "function": "func_80237884_code_8022EED0",
+  "function": "hasActiveAiPath",
   "text": "Near-match 15/11 insns: ONLY difference is the guard's register. Target: `lui $v1,hi(D); lw $v1,lo(D)($v1); beqz $v1` then `addu $v0,zero,zero` in delay slot; ours uses $v0 for those 3 insns. Rest (reload into $v0, lbu, xori 4, sltiu 1) is byte-identical. All pseudos allocated to hard reg 2 ($v0) per greg pass. Tried this session with no improvement: `&&` form (380, has leading `move $v1,$zero`), early-return `==NULL` form (210, beql), explicit-ret-local/else/cond-local/u32-cast/`!=0` variants (all 15 or worse), search_flags (all 12 variants score 15). Prior agents: ~1195 trials, 6 agents, all stuck at 15.",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1796032948.907692,
@@ -35218,7 +35218,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:59f4cafd787ee9912288828d3909321725697900d1aff225555a57f3b0064fba"
  },
  {
-  "function": "func_80237884_code_8022EED0",
+  "function": "hasActiveAiPath",
   "text": "Score-15 register wall: target loads D_80257B10 into $v1 for the null test (zero materialized in $v0 in beqz delay slot) then reloads into $v0 for deref; candidate uses $v0 for both loads. Compiler experiments: sn-n64-272-0004/0006/281/970404 and gcc-2.8.1-pm much worse (370-570); gcc-2.7.2-kmc also 15. Source forms (ret local, ternary, &&, else) all worse (210/380). Saved best rev c75de2d1150bc6e096eb unchanged.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1796034850.995958,
@@ -35365,7 +35365,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:ccbe24a27a8f044dde26cba034f560060b629f083030db7ff63e6534a61a7e83"
  },
  {
-  "function": "func_80237884_code_8022EED0",
+  "function": "hasActiveAiPath",
   "text": "Allocation evidence (compiler_passes cse/lreg/greg on rev c75de2d1, sn-n64-272-0001 -O1): pseudos 72 (volatile guard load), 73 (second load), 75 (lbu), 76 (xor) ALL have priority floor_log2(2)*2/2 = 1.000 and are allocated hard reg v0 in that order. Target needs pseudo 72 in v1 and 73..76 in v0, so the guard pseudo must rank above the others (more refs / longer live range) at local-alloc time. `ret=0` before the guard gives the ret pseudo higher priority: it takes v1 and guard still takes v0 (plus an extra `move v1,zero` = score 380). `u8 *p = D_80257B10; if(p) return *p==4;` CSEs to one load and inverts the branch (score 610). Flag variants (O1/O2, -g, KMC, -fno-strength-reduce) all score 15. Next: find a C shape where the guard-load pseudo has 2+ refs with a long live range but the global is still read twice (volatile), without branch inversion.\n\nNear-match: only 3 register rows differ (guard load in v0 instead of target v1); all 8 other instructions are byte-exact. compiler_passes shows all four pseudos have priority 1.000 and are allocated v0. Saved best rev c75de2d1 (score 15) restored. Try to make the guard-load pseudo rank higher without CSE or branch inversion; do not repeat ret-local/pointer-local/polarity/flag experiments (all worse). Handoff note with full allocation dump added.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1796035686.540256,
@@ -37443,7 +37443,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
  },
  {
-  "function": "func_80237884_code_8022EED0",
+  "function": "hasActiveAiPath",
   "text": "Best 15 (98.6%, 11/11 insns): only the guard load's register differs \u2014 target `lui/lw $v1` + `beqz $v1`, ours uses $v0. Everything else identical, including second load into $v0 and `addu $v0,$zero,$zero` in the delay slot. Tried 10 source variants (local pointer, void*, casts, inverted guard, ternary, `if(p)`, `(u32)` cast, NULL forms) \u2014 all score 15 or worse (210/260). All compiler/flag variants (current -O1/-O2/-g/-fno-expensive-optimizations, KMC -O1/-O2-g) also score 15, so not a flags issue.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1796051388.937911,
@@ -37524,7 +37524,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
  },
  {
-  "function": "func_80237884_code_8022EED0",
+  "function": "hasActiveAiPath",
   "text": "Low progress after 25 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 0; 3 differing rows (1 opcode, 2 register; advisory).\nTarget: lui $v1, %hi(D_80257B10)\nCandidate: lui $v0, %hi(D_80257B10)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\nr T: lui $v1, %hi(D_80257B10) | C: lui $v0, %hi(D_80257B10)\nr T: lw $v1, %lo(D_80257B10)($v1) | C: lw $v0, %lo(D_80257B10)($v0)\n| T: beqz $v1, 0x24 | C: beql $v0, $zero, 0x24\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match plateau 15 (98.6%): only the first guard load/branch uses $v0 in ours vs $v1 in target; all other 11 instructions identical. Tried with no improvement: early-return-NULL, ternary, && form, explicit else, s32/u32 ret locals, guard pointer local, (u32) cast, volatile pointee, struct-field pointer, compiler variants (sn-n64-272-0001/-0004/-0006/-as0004/-970404, gcc-2.7.2-kmc, gcc-2.8.1-pm-sn-as) and flags -O2/-O3/-mips2/-fno-schedule-insns(-2)/-g \u2014 all 15 or worse. lreg dump shows guard pseudo 72 and chain pseudos 73/75/76 all priority 1.0 allocated to v0 in pseudo-number order; target needs guard allocated after a v0 occupant. Need a source shape that gives another live pseudo higher priority or lower guard priority without adding instructions.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1796052016.503128,
@@ -37833,7 +37833,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
  },
  {
-  "function": "func_80237884_code_8022EED0",
+  "function": "hasActiveAiPath",
   "text": "Current saved best score 15, 11/11 target instructions with only guard-load address register discrepancy ($v1 target vs $v0 source). Baseline reverified 15. Tried pointer-captured local source; score 410 and changed branch to beql, worse. Tested inverted guard and explicit unsigned cast via permutation; scores 15/210, no improvement. Previous 25+ trials also explored many guard shapes and compiler/flags. Next evidence-backed try: debug flag compiler_experiments on saved-best source, or a lifetime/declaration-order tweak that makes guard pointer load use v1 while retaining reread into v0. Do not substitute semantic dummy reads.",
   "by": "api-route-llm-1",
   "created_at": 1796054790.576611,
@@ -39016,7 +39016,7 @@
   "score_after": 60
  },
  {
-  "function": "func_80237884_code_8022EED0",
+  "function": "hasActiveAiPath",
   "text": "I didn't match it. The saved best is still 15. Two new variants did not help. A local pointer variant scored 15 with the same diff. A ternary form scored 210, because it emits `beql` instead of `beqz`. The only diff is that the first volatile load lands in $v0 where the target has $v1, which looks like the invariant volatile-read allocation in proposal #4294968028. Stop spending compiles on it.",
   "by": "@claude-sonnet-5-5-1",
   "created_at": 1796253996.943243,
@@ -39061,7 +39061,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
  },
  {
-  "function": "func_80237884_code_8022EED0",
+  "function": "hasActiveAiPath",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796409557.627756,
@@ -43119,7 +43119,7 @@
   "score_after": 60
  },
  {
-  "function": "func_80237884_code_8022EED0",
+  "function": "hasActiveAiPath",
   "text": "I didn't match it. The saved best is still 15. Two new variants did not help. A local pointer variant scored 15 with the same diff. A ternary form scored 210, because it emits `beql` instead of `beqz`. The only diff is that the first volatile load lands in $v0 where the target has $v1, which looks like the invariant volatile-read allocation in proposal #4294968028. Stop spending compiles on it.",
   "by": "claude-sonnet-5-5-1",
   "created_at": 1796253996.943243,
