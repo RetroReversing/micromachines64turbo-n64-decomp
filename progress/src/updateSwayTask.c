@@ -21,7 +21,7 @@ extern s8 D_8010066B;
 extern M2C_UNK cameraState;
 extern s32 D_80125298;
 
-/* Per-frame task callback: advances its phase counter, applies two sine-driven sway values to the sound channel, and toggles the sway flag depending on the speed threshold. */ void updateSwayTask(void *arg0) {
+/* Per-frame task callback: advances its phase counter, passes two sine-driven values to func_80061320, and sets or clears the sway flag depending on the speed threshold. */ /* Per-frame task callback: advances its phase counter, applies two sine-driven sway values to the sound channel, and toggles the sway flag depending on the speed threshold. */ void updateSwayTask(void *arg0) {
     s32 nextPhase;
     s32 swayStep;
     s32 phase;
