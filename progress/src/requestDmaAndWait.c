@@ -1,4 +1,4 @@
-s32 func_8007A110(s32);
+s32 getDmaRequestQueue(s32);
 s32 osRecvMesg(s32, s32, s32);
 s32 osSendMesg(s32, s32 *, s32);
 extern s32 D_80071DE0;
@@ -13,7 +13,7 @@ typedef struct {
     s32 fc;
 } Rec80090B7C;
 
-void func_80090B7C(void *arg0) {
+/* Builds a DMA request from the four words of request, sends it to the DMA queue, and waits for the reply. */ void requestDmaAndWait(void *request) {
     s32 sp10;
     s32 pad14;
     s32 sp18;
@@ -46,14 +46,14 @@ void func_80090B7C(void *arg0) {
     sp60 = D_800CCFD4 + 0x30;
     sp64 = sp78;
     sp18 = 2;
-    sp50 = ((Rec80090B7C *)arg0)->f0;
-    sp54 = ((Rec80090B7C *)arg0)->f4;
+    sp50 = ((Rec80090B7C *)request)->f0;
+    sp54 = ((Rec80090B7C *)request)->f4;
     sp20 = 2;
     sp28 = &D_80071DE0;
     sp2C = (s32)&D_80071EB0 - (s32)&D_80071DE0;
     sp24 = 0;
-    sp30 = ((Rec80090B7C *)arg0)->f8;
-    sp38 = ((Rec80090B7C *)arg0)->fc;
+    sp30 = ((Rec80090B7C *)request)->f8;
+    sp38 = ((Rec80090B7C *)request)->fc;
     sp34 = 0x1000;
     sp3C = 0x800;
     sp40 = 0;
@@ -62,6 +62,6 @@ void func_80090B7C(void *arg0) {
     sp4C = 0;
     sp58 = 0;
     sp5C = 0;
-    osSendMesg(func_8007A110(D_800CCFD0), &sp10, 1);
+    osSendMesg(getDmaRequestQueue(D_800CCFD0), &sp10, 1);
     osRecvMesg(D_800CCFD4 + 0x30, 0, 1);
 }
