@@ -40,9 +40,9 @@ s32 func_80055E80();
 s32 func_80068F50();
 s32 func_8006EB18();
 extern u8 D_80093268;
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern s32 D_800BD9E0[];
-extern char D_802081A8[];
+extern char raceObjects[];
 extern char D_802081AC[];
 extern char D_802081B0[];
 extern char D_802081E4[];
@@ -57,78 +57,78 @@ extern char D_8020824A[];
 
 extern u32 D_801E5280[][8];
 
-void updateRaceObjects(void) {
+/* Runs per-frame logic for each race object, saves and restores each object's snapshot around the pairwise distance pass, and advances its timers. */ void updateRaceObjects(void) {
     volatile u64 scratch[3];
-    s32 temp_v0;
-    s32 temp_v0_3;
-    s32 temp_v0_4;
-    s32 temp_v0_5;
-    s32 var_s1;
-    s32 var_s2;
+    s32 objectCount;
+    s32 saveOffset;
+    s32 objectCountCheck;
+    s32 restoreOffset;
+    s32 otherIndex;
+    s32 objectIndex;
     s32 var_v0;
     s32 var_v0_2;
     s32 var_v0_3;
-    s32 temp_v0_2;
-    void *temp_s0;
-    void *temp_s1;
+    s32 objectType;
+    void *objectTail;
+    void *raceObject;
 
-    var_s2 = 0;
-    temp_v0 = D_80093274;
-    if (temp_v0 > 0) {
+    objectIndex = 0;
+    objectCount = raceObjectCount;
+    if (objectCount > 0) {
         for (;;)
         {
         {
-            temp_s1 = (((((var_s2 * 4) + var_s2) * 8) - var_s2) * 0x10) + D_802081A8;
-            temp_v0_2 = (*(u16 *)((s8 *)temp_s1 + 0x160));
-            if (temp_v0_2 == 0) {
-                if ((*(u8 *)((s8 *)temp_s1 + 0x12C)) == 0) {
-                func_8003B0B0(temp_s1);
-                func_8003B9DC(temp_s1);
-                updateRaceObjectMotion(temp_s1);
-                func_8003BFA0(temp_s1, temp_s1 + 0xF4);
-                func_8003EF78(temp_s1);
-                func_8006EB18(temp_s1);
+            raceObject = (((((objectIndex * 4) + objectIndex) * 8) - objectIndex) * 0x10) + raceObjects;
+            objectType = (*(u16 *)((s8 *)raceObject + 0x160));
+            if (objectType == 0) {
+                if ((*(u8 *)((s8 *)raceObject + 0x12C)) == 0) {
+                func_8003B0B0(raceObject);
+                func_8003B9DC(raceObject);
+                updateRaceObjectMotion(raceObject);
+                func_8003BFA0(raceObject, raceObject + 0xF4);
+                func_8003EF78(raceObject);
+                func_8006EB18(raceObject);
             }
             } else {
-                switch (temp_v0_2) {
+                switch (objectType) {
                 case 1:
-                    func_80054F68(temp_s1);
+                    func_80054F68(raceObject);
                     break;
                 case 2:
-                    func_80054228(temp_s1);
+                    func_80054228(raceObject);
                     break;
                 case 3:
-                    func_80055848(temp_s1);
-                    temp_s0 = temp_s1 + 0xF4;
-                    findNearestObjectHit(temp_s1 + 0xD4, temp_s0);
-                    func_8003BFA0(temp_s1, temp_s0);
-                    func_8006EB18(temp_s1);
+                    func_80055848(raceObject);
+                    objectTail = raceObject + 0xF4;
+                    findNearestObjectHit(raceObject + 0xD4, objectTail);
+                    func_8003BFA0(raceObject, objectTail);
+                    func_8006EB18(raceObject);
                     break;
                 case 5:
-                    func_80054B5C(temp_s1);
+                    func_80054B5C(raceObject);
                     break;
                 case 6:
-                    func_80055130(temp_s1);
+                    func_80055130(raceObject);
                     break;
                 case 7:
-                    func_800553BC(temp_s1);
+                    func_800553BC(raceObject);
                     break;
                 case 8:
-                    func_800555F4(temp_s1);
+                    func_800555F4(raceObject);
                     break;
                 case 9:
-                    func_80055E80(temp_s1);
-                    func_8006EB18(temp_s1);
+                    func_80055E80(raceObject);
+                    func_8006EB18(raceObject);
                     break;
                 }
-                func_8003C9B4(temp_s1);
-                func_8003C9E8(temp_s1);
+                func_8003C9B4(raceObject);
+                func_8003C9E8(raceObject);
             }
-            func_80040D04(temp_s1);
-            func_8004100C(temp_s1);
-            var_s2 += 1;
+            func_80040D04(raceObject);
+            func_8004100C(raceObject);
+            objectIndex += 1;
         }
-        if (var_s2 < D_80093274)
+        if (objectIndex < raceObjectCount)
         {
             continue;
         }
@@ -136,77 +136,77 @@ void updateRaceObjects(void) {
         }
     }
     
-    for (var_s2 = 0; var_s2 < D_80093274; var_s2 += 1) {
+    for (objectIndex = 0; objectIndex < raceObjectCount; objectIndex += 1) {
 
-            temp_v0_3 = ((((var_s2 * 4) + var_s2) * 8) - var_s2) * 0x10;
-            *(u16 *)(D_802081EC + temp_v0_3) = *(u16 *)(D_802081E4 + temp_v0_3);
-            *(u16 *)(D_802081EC + 2 + temp_v0_3) = *(u16 *)(D_802081E6 + temp_v0_3);
-            *(u16 *)(D_802081F0 + temp_v0_3) = *(u16 *)(D_802081E8 + temp_v0_3);
-            *(s32 *)(D_802081F4 + temp_v0_3) = *(s32 *)(D_802081A8 + temp_v0_3);
-            *(s32 *)(D_802081F8 + temp_v0_3) = *(s32 *)(D_802081AC + temp_v0_3);
-            *(s32 *)(D_802081FC + temp_v0_3) = *(s32 *)(D_802081B0 + temp_v0_3);
-            *(D_8020824A + temp_v0_3) = 0;
+            saveOffset = ((((objectIndex * 4) + objectIndex) * 8) - objectIndex) * 0x10;
+            *(u16 *)(D_802081EC + saveOffset) = *(u16 *)(D_802081E4 + saveOffset);
+            *(u16 *)(D_802081EC + 2 + saveOffset) = *(u16 *)(D_802081E6 + saveOffset);
+            *(u16 *)(D_802081F0 + saveOffset) = *(u16 *)(D_802081E8 + saveOffset);
+            *(s32 *)(D_802081F4 + saveOffset) = *(s32 *)(raceObjects + saveOffset);
+            *(s32 *)(D_802081F8 + saveOffset) = *(s32 *)(D_802081AC + saveOffset);
+            *(s32 *)(D_802081FC + saveOffset) = *(s32 *)(D_802081B0 + saveOffset);
+            *(D_8020824A + saveOffset) = 0;
 }
-    var_s2 = 0;
-    temp_v0_4 = D_80093274;
-    if (temp_v0_4 > 0) {
+    objectIndex = 0;
+    objectCountCheck = raceObjectCount;
+    if (objectCountCheck > 0) {
         do {
-            func_80068F50((((((var_s2 * 4) + var_s2) * 8) - var_s2) * 0x10) + D_802081A8);
+            func_80068F50((((((objectIndex * 4) + objectIndex) * 8) - objectIndex) * 0x10) + raceObjects);
             if (D_80093268 == 0) {
-                var_s1 = var_s2;
-                if (var_s2 < D_80093274) {
+                otherIndex = objectIndex;
+                if (objectIndex < raceObjectCount) {
                     do {
-                        if (var_s2 != var_s1) {
-                            D_801E5280[var_s2][var_s1] = func_8003E29C((var_s2 * 0x270) + D_802081A8, (var_s1 * 0x270) + D_802081A8);
+                        if (objectIndex != otherIndex) {
+                            D_801E5280[objectIndex][otherIndex] = func_8003E29C((objectIndex * 0x270) + raceObjects, (otherIndex * 0x270) + raceObjects);
                         }
-                        var_s1 += 1;
-                    } while (var_s1 < D_80093274);
+                        otherIndex += 1;
+                    } while (otherIndex < raceObjectCount);
                 }
             }
-            var_s2 += 1;
-        } while (var_s2 < D_80093274);
+            objectIndex += 1;
+        } while (objectIndex < raceObjectCount);
     }
-    var_s2 = 0;
-    if (D_80093274 > 0) {
+    objectIndex = 0;
+    if (raceObjectCount > 0) {
         do {
-            temp_v0_5 = ((((var_s2 * 4) + var_s2) * 8) - var_s2) * 0x10;
-            *(u16 *)(D_802081E4 + temp_v0_5) = *(u16 *)(D_802081EC + temp_v0_5);
-            *(u16 *)(D_802081E6 + temp_v0_5) = *(u16 *)(D_802081EC + 2 + temp_v0_5);
-            *(u16 *)(D_802081E8 + temp_v0_5) = *(u16 *)(D_802081F0 + temp_v0_5);
-            *(s32 *)(D_802081A8 + temp_v0_5) = *(s32 *)(D_802081F4 + temp_v0_5);
-            *(s32 *)(D_802081AC + temp_v0_5) = *(s32 *)(D_802081F8 + temp_v0_5);
-            *(s32 *)(D_802081B0 + temp_v0_5) = *(s32 *)(D_802081FC + temp_v0_5);
-            temp_s1 = temp_v0_5 + D_802081A8;
-            (*(u16 *)((s8 *)temp_s1 + 0xC0)) += 1;
-            if ((*(u8 *)((s8 *)temp_s1 + 0xA2)) != 0) {
-                (*(s32 *)((s8 *)temp_s1 + 0xD4)) = (s32) ((s32) (*(s32 *)((s8 *)temp_s1 + 0)) >> 8);
-                (*(s32 *)((s8 *)temp_s1 + 0xD8)) = (s32) ((s32) (*(s32 *)((s8 *)temp_s1 + 4)) >> 8);
-                (*(s32 *)((s8 *)temp_s1 + 0xDC)) = (s32) ((s32) (*(s32 *)((s8 *)temp_s1 + 8)) >> 8);
-                findNearestObjectHit(temp_s1 + 0xD4, temp_s1 + 0xF4);
-                if ((*(u16 *)((s8 *)temp_s1 + 0x11A)) == 1) {
-                    func_80048D94(temp_s1);
+            restoreOffset = ((((objectIndex * 4) + objectIndex) * 8) - objectIndex) * 0x10;
+            *(u16 *)(D_802081E4 + restoreOffset) = *(u16 *)(D_802081EC + restoreOffset);
+            *(u16 *)(D_802081E6 + restoreOffset) = *(u16 *)(D_802081EC + 2 + restoreOffset);
+            *(u16 *)(D_802081E8 + restoreOffset) = *(u16 *)(D_802081F0 + restoreOffset);
+            *(s32 *)(raceObjects + restoreOffset) = *(s32 *)(D_802081F4 + restoreOffset);
+            *(s32 *)(D_802081AC + restoreOffset) = *(s32 *)(D_802081F8 + restoreOffset);
+            *(s32 *)(D_802081B0 + restoreOffset) = *(s32 *)(D_802081FC + restoreOffset);
+            raceObject = restoreOffset + raceObjects;
+            (*(u16 *)((s8 *)raceObject + 0xC0)) += 1;
+            if ((*(u8 *)((s8 *)raceObject + 0xA2)) != 0) {
+                (*(s32 *)((s8 *)raceObject + 0xD4)) = (s32) ((s32) (*(s32 *)((s8 *)raceObject + 0)) >> 8);
+                (*(s32 *)((s8 *)raceObject + 0xD8)) = (s32) ((s32) (*(s32 *)((s8 *)raceObject + 4)) >> 8);
+                (*(s32 *)((s8 *)raceObject + 0xDC)) = (s32) ((s32) (*(s32 *)((s8 *)raceObject + 8)) >> 8);
+                findNearestObjectHit(raceObject + 0xD4, raceObject + 0xF4);
+                if ((*(u16 *)((s8 *)raceObject + 0x11A)) == 1) {
+                    func_80048D94(raceObject);
                 }
                 if (D_80093268 == 0) {
-                    if ((*(s16 *)((s8 *)temp_s1 + 0x120)) != 0) {
-                        var_s2 += 1;
+                    if ((*(s16 *)((s8 *)raceObject + 0x120)) != 0) {
+                        objectIndex += 1;
                     } else {
                         goto block_43;
                     }
                 } else {
-                    if ((*(s16 *)((s8 *)temp_s1 + 0x216)) == 0) {
+                    if ((*(s16 *)((s8 *)raceObject + 0x216)) == 0) {
 block_43:
-                        if ((s16) (*(u16 *)((s8 *)temp_s1 + 0xC0)) >= 0xB) {
-                            func_80037FE4(2, 0, 1, D_800BD9E0[*(s16 *)((s8 *)temp_s1 + 0x216)], 0xB);
-                            (*(u16 *)((s8 *)temp_s1 + 0xC0)) = 0U;
+                        if ((s16) (*(u16 *)((s8 *)raceObject + 0xC0)) >= 0xB) {
+                            func_80037FE4(2, 0, 1, D_800BD9E0[*(s16 *)((s8 *)raceObject + 0x216)], 0xB);
+                            (*(u16 *)((s8 *)raceObject + 0xC0)) = 0U;
                         }
                     }
                     goto block_45;
                 }
             } else {
 block_45:
-                var_s2 += 1;
+                objectIndex += 1;
             }
             
-        } while (var_s2 < D_80093274);
+        } while (objectIndex < raceObjectCount);
     }
 }
