@@ -50,10 +50,11 @@ extern char D_B09431D0[];
 extern char D_B09DA0A0[];
 extern char D_D078780[];
 
-void enterGameMode(s32 arg0, s32 arg1) {
-    __typeof__(D_80093278) mode;
-    s32 temp_s0;
-    s32 temp_v0;
+/* Switches to a new game mode and sub-mode: loads its asset table, resets mode counters, and clears per-mode state. */
+void enterGameMode(s32 modeId, s32 subModeId) {
+    __typeof__(D_80093278) screenMode;
+    s32 modeIdx;
+    s32 modeOffset;
     u8 temp_v0_2;
     s32 temp_v1;
     s32 var_v0;
@@ -70,18 +71,18 @@ void enterGameMode(s32 arg0, s32 arg1) {
     (*(s32 **)((s8 *)D_80094298 + 0x30)) = (void *) (((s32) &D_906FD60 & 0xFFFFFF) + D_B08CE670);
     (*(s32 **)((s8 *)D_80094298 + 0x3C)) = (void *) (((s32) &D_A08C010 & 0xFFFFFF) + D_B09431D0);
     (*(s32 **)((s8 *)D_80094298 + 0x48)) = (void *) (((s32) &D_D078780 & 0xFFFFFF) + D_B09DA0A0);
-    temp_s0 = arg0 & 0xFF;
-    temp_v0 = temp_s0 * 0xC;
-    *(s32 *)(D_80094294 + temp_v0) = *(s32 *)(D_80094298 + temp_v0);
-    D_800B2E08 = *(s32 *)(D_80094290 + temp_v0);
-    D_800B2D7C = *(s32 *)(D_80094294 + temp_v0);
-    D_800B2DA0 = *(s32 *)(D_80094298 + temp_v0);
-    D_80094280 = *(D_800942E4 + temp_s0);
-    D_800B2D94 = arg0;
+    modeIdx = modeId & 0xFF;
+    modeOffset = modeIdx * 0xC;
+    *(s32 *)(D_80094294 + modeOffset) = *(s32 *)(D_80094298 + modeOffset);
+    D_800B2E08 = *(s32 *)(D_80094290 + modeOffset);
+    D_800B2D7C = *(s32 *)(D_80094294 + modeOffset);
+    D_800B2DA0 = *(s32 *)(D_80094298 + modeOffset);
+    D_80094280 = *(D_800942E4 + modeIdx);
+    D_800B2D94 = modeId;
     func_800418C4(0xFFFFFF, D_80094298);
-    func_80041770(arg1 & 0xFF);
+    func_80041770(subModeId & 0xFF);
     func_80041A94();
-    if (temp_s0 == 6)
+    if (modeIdx == 6)
     {
         D_80094284 = 1;
         D_8009428C = D_800B2D6C - 1;
@@ -92,41 +93,41 @@ void enterGameMode(s32 arg0, s32 arg1) {
         D_8009428C = 0;
     }
     func_8012FE58();
-    if ((arg0 & 0xFF) == 1)
+    if ((modeId & 0xFF) == 1)
     {
-        temp_v0_2 = arg1 & 0xFF;
+        temp_v0_2 = subModeId & 0xFF;
         if (((temp_v0_2 == 2) | (temp_v0_2 == 4)) != 0)
         {
             func_8004362C();
         }
     }
-    if (((arg0 & 0xFF) == 1) & ((arg1 & 0xFF) == 4))
+    if (((modeId & 0xFF) == 1) & ((subModeId & 0xFF) == 4))
     {
         D_801DD9E8 = 0;
     }
-    if (((arg0 & 0xFF) == 6) & ((arg1 & 0xFF) == 5))
+    if (((modeId & 0xFF) == 6) & ((subModeId & 0xFF) == 5))
     {
         D_801DD940.value -= 1;
     }
-    if (((arg0 & 0xFF) == 6) & ((arg1 & 0xFF) == 6))
+    if (((modeId & 0xFF) == 6) & ((subModeId & 0xFF) == 6))
     {
         D_801DD940.value -= 1;
     }
-    var_v1_4 = arg0 & 0xFF;
-    if ((var_v1_4 == 6) & ((arg1 & 0xFF) == 1))
+    var_v1_4 = modeId & 0xFF;
+    if ((var_v1_4 == 6) & ((subModeId & 0xFF) == 1))
     {
         D_801DE136.value -= 1;
     }
     else
     {
     }
-    var_v1_5 = arg0 & 0xFF;
-    if ((var_v1_5 == 6) & ((arg1 & 0xFF) == 4))
+    var_v1_5 = modeId & 0xFF;
+    if ((var_v1_5 == 6) & ((subModeId & 0xFF) == 4))
     {
         D_801DD940.value -= 1;
     }
-    mode = D_80093278;
-    D_80094288 = (mode == 0x21) ? 0xAC : -1;
+    screenMode = D_80093278;
+    D_80094288 = (screenMode == 0x21) ? 0xAC : -1;
     
     if (D_80093278 == 0x37)
     {

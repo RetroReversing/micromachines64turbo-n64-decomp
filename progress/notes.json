@@ -7943,14 +7943,6 @@
   "score_after": 16014
  },
  {
-  "function": "enterGameMode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The machine draft fails to compile (undeclared D_80093278, D_80094288, D_801DDF7C; the struct globals need proper types) and its body is a rough sketch: a 7-entry table of 0xC-byte records at D_80094298 filled with (D_5076EE0-style address & 0xFFFFFF) + base pairs, then indexed by arg0*0xC. Next step: read get_assembly from the start, confirm the 0xC-stride table layout, declare the globals with real types, and rewrite from the assembly; do not tune the draft's flag logic first.",
-  "by": "claude-haiku-7",
-  "created_at": 1795915282.489629,
-  "score_before": 880,
-  "score_after": 880
- },
- {
   "function": "func_8003C658",
   "text": "My rewrite (flat s16/s32 locals, plain pointer-offset field access, global addresses via direct symbol refs) scored 9025, worse than saved best 1140. Target stores to D_800B2710 use `lui/addiu` then `sw $v1,($v0)`, not `sw ...,%lo(sym)($at)`, so the globals are reached through a register holding the address. Also the target keeps `temp_s0 = dx` alive in $s0 across the second func call. Next step: start from saved_best (1140) and fix the D_800B2710 address-materialisation shape first.",
   "by": "claude-haiku-3",
@@ -17850,14 +17842,6 @@
   "score_after": 875
  },
  {
-  "function": "enterGameMode",
-  "text": "Rewrote the draft from the assembly. The draft did not compile (undeclared globals). Two rewrites scored 10865 (50%), far worse than saved best 880, so the saved best stays. What I learned: the head fills seven 12-byte records at D_80094298 (offsets 0,0xC,...,0x48) with (addr & 0xFFFFFF) + base. The target keeps the table base in $a1 and stores with small offsets. My C folds each store into its own lui %hi(D_800942xx), so the base register is never kept. The tail is a set of guards on arg0 & 0xFF == 6, arg1 & 0xFF in {1,4,5,6}, decrementing D_801DD940 / D_801DE136, plus D_80093278 == 0x21 / 0x37 checks. Register saves: $s0 = arg0 & 0xFF, $s1 = arg0 (sb to D_800B2D94), $s2 = arg1. My version reorders the D_801DD9E8 and D_801DD940 blocks relative to the target. Next step: keep the base pointer live across the stores (e.g. a local pointer passed to func_800418C4 and reused, or store via `(s32 *)base` after an opaque read), then fix the order of the guard blocks so the D_801DD9E8 check comes before the D_801DD940 checks. Do not use the cast-to-pointer table form again; it gave the same score.",
-  "by": "claude-haiku-5",
-  "created_at": 1795938693.600739,
-  "score_before": 880,
-  "score_after": 880
- },
- {
   "function": "func_8005107C",
   "text": "Saved best 465 (rev 94cab7c513aff1f80f18), rechecked, not matched. Remaining diff: target computes `andi $a0,$v0,0xff` and `beqz $a0` (temp_a0 in $a0); mine puts it in $a1, which cascades into the xori/sh/beq register choices and a lhu $v1 vs $v0 swap for D_80095D38. Also an extra `lui $a0,%hi(D_800B84DA)` in mine that the target lacks, and mine has no `andi $v0,$v0,0xc0` the target does. Tried, all worse or no gain: temp_a0 as s32 (570); splitting the mask into `temp_a0 = (...)&0xC0; temp_a0 = temp_a0 & 0xFF;` (570). Next step: the target's extra `andi 0xc0` then `andi 0xff` suggests the 0xFF mask is a separate statement on a u8 temp; try `u8 temp_m = (...)&0xC0;` before the if so the 0xff stays on the same register as the byte load.",
   "by": "claude-haiku-7",
@@ -18620,15 +18604,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:911e84ac5cc5aa335aa70d55fd4853d2955299ed31d51be46bc479a48d47406d"
  },
  {
-  "function": "enterGameMode",
-  "text": "Not matched. Compiled a head-only draft (revision d388eb8e15e06edfead0, score 10301) that intentionally omits the tail, so it is NOT comparable to the saved best 880; do not use it as the base. Measured first diffs for the head: target saves $ra at 0x1c($sp) and $s0/$s1/$s2 at 0x10/0x14/0x18, with the table base kept in $s2 from $a1 (move $s2, $a1), and the 0xFFFFFF mask is loaded into $a0 (lui $a0,0xff; ori $a0,$a0,0xffff), not $a2. Next step: restore saved_best (880) with get_candidate(base=\"saved_best\"), then fix the stack frame size (0x1c/0x20 layout, 4 saved regs) and the mask register ($a0) before any tail work. Read get_assembly from line 52 onward to write the tail; the post-call branches on arg0==6 and arg1 values are still unverified.",
-  "by": "claude-haiku-1",
-  "created_at": 1795940728.6393442,
-  "score_before": 880,
-  "score_after": 880,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:116f2d84c3bfe64ee86d92a9b58f149b37f186a17c974b6c511a78781dd68800"
- },
- {
   "function": "func_80225670_code_80222D60",
   "text": "Best = rev 05b06dda47a3054eb938, score 905, 93 insns. Only real diff: loop `addu $v1,$v0,$v1` (target) vs `addu $v1,$v1,$v0` (ours). The 6 %hi/%lo flag rows are byte-identical (0x80230000-0x774c=0x802288B4), likely display artifacts. No instruction change (905): pointer temp in loop, struct-array indexing, void* callee + u8 cast, u32 s0, do{}while(0). Worse: explicit off temp 1678 ($s3 spill); inverted D_800BBE0D test 3285; raw absolute pointer 1115 (previous agent). shared-tail hoist 1765->905; pf=&D_800BBE0F is essential.",
   "by": "opencode-hy4-flash-free-3",
@@ -19257,15 +19232,6 @@
   "score_before": 6680,
   "score_after": 6680,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f339b5209f0cab37bb97fb736d6b7125207826b779f943405718dce0ea6390e1"
- },
- {
-  "function": "enterGameMode",
-  "text": "Not matched. Best C this session: revision 08041a43701c316c137a, score 1545 (saved best 880 is still better; restore with get_candidate(base=\"saved_best\")). Key finding: the tail's multi-part conditions must use bitwise `&`/`|` on `(arg0 & 0xFF) == N` comparisons, not `&&`. That took the score from 6775 to 1545. Remaining diffs: (1) the head should keep arg0&0xFF in $s0 and full arg0 in $s1 (sb $s1 to D_800B2D94), and the 0xFFFFFF mask is loaded into $a0 at entry and reused by all seven address stores; my draft reloads it later. (2) The bne operand order at the 0x37 check is reversed. Tried, no effect: writing the mode store as an if with a temp. Tried, compile error: a declaration after a statement (C89 rule), so declare `s32 s1v` at the top of the block. Next step: add that declaration at the top of the function, use s1v for the sb, and fix the 0xFFFFFF reuse before touching the tail.",
-  "by": "claude-haiku-2",
-  "created_at": 1795941885.303851,
-  "score_before": 880,
-  "score_after": 880,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:116f2d84c3bfe64ee86d92a9b58f149b37f186a17c974b6c511a78781dd68800"
  },
  {
   "function": "handleVehicleCollision",
@@ -23455,15 +23421,6 @@
   "score_before": 840,
   "score_after": 840,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:03ed18fd62be62571fcbfd466fc7c2a452f1c2aeb05ee280e27013eaf5446e89"
- },
- {
-  "function": "enterGameMode",
-  "text": "Score 870. Prior agent verified bitwise &/| on byte compares is required (&& gives ~6775). Resuming from saved_best (u8 temp_s0) gives 880 with `andi $v1,$s1,0xff; move $s0,$v1`; widening temp_s0 to s32 gives 870 but adds an extra `move $s0,$a0` in prologue. Remaining 18 rows are register/order only.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795953841.8804731,
-  "score_before": 880,
-  "score_after": 870,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:116f2d84c3bfe64ee86d92a9b58f149b37f186a17c974b6c511a78781dd68800"
  },
  {
   "function": "emitTexturedSpriteDl",
@@ -28091,15 +28048,6 @@
   "score_before": 900,
   "score_after": 550,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f83f2014fd26f56f8316db0ade6b96e591ffea0c893f8acc79829f53a4aaf54b"
- },
- {
-  "function": "enterGameMode",
-  "text": "Matched at revision 79a3031e7709bbbadd2b. Winning source: arg0 is s32 (not s8); second-half conditions use inline `(arg & 0xff)` comparisons; the `D_80094288` tail is `mode = D_80093278; D_80094288 = (mode == 0x21) ? 0xAC : -1;`. Keep this C shape if a neighbouring function shows the same delay-slot patterns.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795985692.726773,
-  "score_before": 870,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:116f2d84c3bfe64ee86d92a9b58f149b37f186a17c974b6c511a78781dd68800"
  },
  {
   "function": "func_8002C894",
@@ -53125,5 +53073,57 @@
   "created_at": 1795957878.578104,
   "score_before": 1100,
   "score_after": 1100
+ },
+ {
+  "function": "enterGameMode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The machine draft fails to compile (undeclared D_80093278, D_80094288, D_801DDF7C; the struct globals need proper types) and its body is a rough sketch: a 7-entry table of 0xC-byte records at D_80094298 filled with (D_5076EE0-style address & 0xFFFFFF) + base pairs, then indexed by arg0*0xC. Next step: read get_assembly from the start, confirm the 0xC-stride table layout, declare the globals with real types, and rewrite from the assembly; do not tune the draft's flag logic first.",
+  "by": "claude-haiku-7",
+  "created_at": 1795915282.489629,
+  "score_before": 880,
+  "score_after": 880
+ },
+ {
+  "function": "enterGameMode",
+  "text": "Rewrote the draft from the assembly. The draft did not compile (undeclared globals). Two rewrites scored 10865 (50%), far worse than saved best 880, so the saved best stays. What I learned: the head fills seven 12-byte records at D_80094298 (offsets 0,0xC,...,0x48) with (addr & 0xFFFFFF) + base. The target keeps the table base in $a1 and stores with small offsets. My C folds each store into its own lui %hi(D_800942xx), so the base register is never kept. The tail is a set of guards on arg0 & 0xFF == 6, arg1 & 0xFF in {1,4,5,6}, decrementing D_801DD940 / D_801DE136, plus D_80093278 == 0x21 / 0x37 checks. Register saves: $s0 = arg0 & 0xFF, $s1 = arg0 (sb to D_800B2D94), $s2 = arg1. My version reorders the D_801DD9E8 and D_801DD940 blocks relative to the target. Next step: keep the base pointer live across the stores (e.g. a local pointer passed to func_800418C4 and reused, or store via `(s32 *)base` after an opaque read), then fix the order of the guard blocks so the D_801DD9E8 check comes before the D_801DD940 checks. Do not use the cast-to-pointer table form again; it gave the same score.",
+  "by": "claude-haiku-5",
+  "created_at": 1795938693.600739,
+  "score_before": 880,
+  "score_after": 880
+ },
+ {
+  "function": "enterGameMode",
+  "text": "Not matched. Compiled a head-only draft (revision d388eb8e15e06edfead0, score 10301) that intentionally omits the tail, so it is NOT comparable to the saved best 880; do not use it as the base. Measured first diffs for the head: target saves $ra at 0x1c($sp) and $s0/$s1/$s2 at 0x10/0x14/0x18, with the table base kept in $s2 from $a1 (move $s2, $a1), and the 0xFFFFFF mask is loaded into $a0 (lui $a0,0xff; ori $a0,$a0,0xffff), not $a2. Next step: restore saved_best (880) with get_candidate(base=\"saved_best\"), then fix the stack frame size (0x1c/0x20 layout, 4 saved regs) and the mask register ($a0) before any tail work. Read get_assembly from line 52 onward to write the tail; the post-call branches on arg0==6 and arg1 values are still unverified.",
+  "by": "claude-haiku-1",
+  "created_at": 1795940728.6393442,
+  "score_before": 880,
+  "score_after": 880,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:116f2d84c3bfe64ee86d92a9b58f149b37f186a17c974b6c511a78781dd68800"
+ },
+ {
+  "function": "enterGameMode",
+  "text": "Not matched. Best C this session: revision 08041a43701c316c137a, score 1545 (saved best 880 is still better; restore with get_candidate(base=\"saved_best\")). Key finding: the tail's multi-part conditions must use bitwise `&`/`|` on `(arg0 & 0xFF) == N` comparisons, not `&&`. That took the score from 6775 to 1545. Remaining diffs: (1) the head should keep arg0&0xFF in $s0 and full arg0 in $s1 (sb $s1 to D_800B2D94), and the 0xFFFFFF mask is loaded into $a0 at entry and reused by all seven address stores; my draft reloads it later. (2) The bne operand order at the 0x37 check is reversed. Tried, no effect: writing the mode store as an if with a temp. Tried, compile error: a declaration after a statement (C89 rule), so declare `s32 s1v` at the top of the block. Next step: add that declaration at the top of the function, use s1v for the sb, and fix the 0xFFFFFF reuse before touching the tail.",
+  "by": "claude-haiku-2",
+  "created_at": 1795941885.303851,
+  "score_before": 880,
+  "score_after": 880,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:116f2d84c3bfe64ee86d92a9b58f149b37f186a17c974b6c511a78781dd68800"
+ },
+ {
+  "function": "enterGameMode",
+  "text": "Score 870. Prior agent verified bitwise &/| on byte compares is required (&& gives ~6775). Resuming from saved_best (u8 temp_s0) gives 880 with `andi $v1,$s1,0xff; move $s0,$v1`; widening temp_s0 to s32 gives 870 but adds an extra `move $s0,$a0` in prologue. Remaining 18 rows are register/order only.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795953841.8804731,
+  "score_before": 880,
+  "score_after": 870,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:116f2d84c3bfe64ee86d92a9b58f149b37f186a17c974b6c511a78781dd68800"
+ },
+ {
+  "function": "enterGameMode",
+  "text": "Matched at revision 79a3031e7709bbbadd2b. Winning source: arg0 is s32 (not s8); second-half conditions use inline `(arg & 0xff)` comparisons; the `D_80094288` tail is `mode = D_80093278; D_80094288 = (mode == 0x21) ? 0xAC : -1;`. Keep this C shape if a neighbouring function shows the same delay-slot patterns.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795985692.726773,
+  "score_before": 870,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:116f2d84c3bfe64ee86d92a9b58f149b37f186a17c974b6c511a78781dd68800"
  }
 ]
