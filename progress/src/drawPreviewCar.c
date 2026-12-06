@@ -28,23 +28,23 @@ extern f32 D_800CE114;
 extern f32 D_800CE118;
 extern u8 D_80107EC0[];
 
-void drawPreviewCar(s32 arg0, s32 arg1, f32 arg2, s32 arg3, u8 arg4) {
+/* Draws the preview car: appends its display-list commands to the gfx cursor, with the transform matrices, the texture picked by texIndex, and render-state resets. */ void drawPreviewCar(s32 rotation, s32 carObject, f32 scale, s32 texIndex, u8 shadeLevel) {
     s16 __repair_narrow_0;
     s16 __repair_narrow_1;
     s16 __repair_narrow_2;
-    s16 sp10[3];
-    s16 sp18[3];
-    s32 sp20[3];
-    char sp30[0x20];
-    f32 temp_fs0;
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 temp_s4;
+    s16 translation[3];
+    s16 scaleVec[3];
+    s32 rotVec[3];
+    char objMatrixBuf[0x20];
+    f32 scaledFloat;
+    s32 physAddr;
+    s32 physAddr2;
+    s32 matrixOffset;
     s32 temp_s4_2;
     
-    s32 var_v0;
-    void *temp_s1;
-    void *temp_s2;
+    s32 scaleFixed;
+    void *dlCmdPtr2;
+    void *dlCmdPtr;
     void *temp_v0;
     void *temp_v1;
     void *temp_v1_10;
@@ -84,47 +84,47 @@ void drawPreviewCar(s32 arg0, s32 arg1, f32 arg2, s32 arg3, u8 arg4) {
     (*(s32 *)((s8 *)temp_v1_6 + 0)) = 0xB7000000;
     (*(s32 *)((s8 *)temp_v1_6 + 4)) = 0x20205;
     func_800EA940(1);
-    func_8002C12C(arg4 & 0xFF);
-    temp_s4 = (*(s32 *)((s8 *)renderState + 0x11308));
-    (*(s32 *)((s8 *)renderState + 0x11308)) = (s32) (temp_s4 + 0x40);
-    func_8004AAC0(arg1, sp30);
-    func_8004AD28(sp30, arg0);
-    buildObjectMatrix(sp30, temp_s4);
-    temp_s2 = (*(s32 **)((s8 *)&gfxCursor + 0));
-    (*(s32 **)((s8 *)&gfxCursor + 0)) = temp_s2 + 8;
-    (*(s32 *)((s8 *)temp_s2 + 0)) = 0x01040040;
-    temp_s0 = osVirtualToPhysical(temp_s4);
-    (*(s32 *)((s8 *)temp_s2 + 4)) = (s32) ((temp_s0 - osVirtualToPhysical((*(s32 *)((s8 *)&gfxCursor + 0x1C)))) + 0x01000000);
-    temp_s4 = (*(s32 *)((s8 *)renderState + 0x11308));
-    (*(s32 *)((s8 *)renderState + 0x11308)) = (s32) (temp_s4 + 0x40);
-    sp10[1] = 0;
-    sp10[2] = 0;
-    sp10[0] = 0;
-    sp20[2] = 0;
-    sp20[1] = 0;
-    sp20[0] = 0;
-    temp_fs0 = arg2 * D_800CE114;
-    sp20[2] = 0;
-    var_v0 = (u32)temp_fs0;
-    sp18[0] = sp18[1] = sp18[2] = var_v0;
-    buildTransformMatrix(sp20, sp10, sp18, temp_s4);
-    temp_s1 = (*(s32 **)((s8 *)&gfxCursor + 0));
-    (*(s32 **)((s8 *)&gfxCursor + 0)) = temp_s1 + 8;
-    (*(s32 *)((s8 *)temp_s1 + 0)) = 0x01040040;
-    temp_s0_2 = osVirtualToPhysical(temp_s4);
-    (*(s32 *)((s8 *)temp_s1 + 4)) = (s32) ((temp_s0_2 - osVirtualToPhysical((*(s32 *)((s8 *)&gfxCursor + 0x1C)))) + 0x01000000);
-    if (!(arg3 & 0xFF)) {
+    func_8002C12C(shadeLevel & 0xFF);
+    matrixOffset = (*(s32 *)((s8 *)renderState + 0x11308));
+    (*(s32 *)((s8 *)renderState + 0x11308)) = (s32) (matrixOffset + 0x40);
+    func_8004AAC0(carObject, objMatrixBuf);
+    func_8004AD28(objMatrixBuf, rotation);
+    buildObjectMatrix(objMatrixBuf, matrixOffset);
+    dlCmdPtr = (*(s32 **)((s8 *)&gfxCursor + 0));
+    (*(s32 **)((s8 *)&gfxCursor + 0)) = dlCmdPtr + 8;
+    (*(s32 *)((s8 *)dlCmdPtr + 0)) = 0x01040040;
+    physAddr = osVirtualToPhysical(matrixOffset);
+    (*(s32 *)((s8 *)dlCmdPtr + 4)) = (s32) ((physAddr - osVirtualToPhysical((*(s32 *)((s8 *)&gfxCursor + 0x1C)))) + 0x01000000);
+    matrixOffset = (*(s32 *)((s8 *)renderState + 0x11308));
+    (*(s32 *)((s8 *)renderState + 0x11308)) = (s32) (matrixOffset + 0x40);
+    translation[1] = 0;
+    translation[2] = 0;
+    translation[0] = 0;
+    rotVec[2] = 0;
+    rotVec[1] = 0;
+    rotVec[0] = 0;
+    scaledFloat = scale * D_800CE114;
+    rotVec[2] = 0;
+    scaleFixed = (u32)scaledFloat;
+    scaleVec[0] = scaleVec[1] = scaleVec[2] = scaleFixed;
+    buildTransformMatrix(rotVec, translation, scaleVec, matrixOffset);
+    dlCmdPtr2 = (*(s32 **)((s8 *)&gfxCursor + 0));
+    (*(s32 **)((s8 *)&gfxCursor + 0)) = dlCmdPtr2 + 8;
+    (*(s32 *)((s8 *)dlCmdPtr2 + 0)) = 0x01040040;
+    physAddr2 = osVirtualToPhysical(matrixOffset);
+    (*(s32 *)((s8 *)dlCmdPtr2 + 4)) = (s32) ((physAddr2 - osVirtualToPhysical((*(s32 *)((s8 *)&gfxCursor + 0x1C)))) + 0x01000000);
+    if (!(texIndex & 0xFF)) {
         temp_v1_7 = (*(s32 **)((s8 *)&gfxCursor + 0));
         (*(s32 **)((s8 *)&gfxCursor + 0)) = temp_v1_7 + 8;
         (*(s32 *)((s8 *)temp_v1_7 + 0)) = 0x06000000;
         (*(s32 **)((s8 *)temp_v1_7 + 4)) = &D_20DA9C0;
     } else {
-        if ((u8)arg3 == 1) {
+        if ((u8)texIndex == 1) {
             temp_v1_9 = (*(s32 **)((s8 *)&gfxCursor + 0));
             (*(s32 **)((s8 *)&gfxCursor + 0)) = temp_v1_9 + 8;
             (*(s32 *)((s8 *)temp_v1_9 + 0)) = 0x06000000;
             (*(s32 **)((s8 *)temp_v1_9 + 4)) = &D_20DFC80;
-        } else if ((u8)arg3 == 2) {
+        } else if ((u8)texIndex == 2) {
             temp_v1_10 = (*(s32 **)((s8 *)&gfxCursor + 0));
             (*(s32 **)((s8 *)&gfxCursor + 0)) = temp_v1_10 + 8;
             (*(s32 *)((s8 *)temp_v1_10 + 0)) = 0x06000000;
