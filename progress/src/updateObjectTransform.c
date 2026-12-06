@@ -1,6 +1,6 @@
 s32 setTransformSlotPose(s32, void *, void *);
 s32 updateTransformSlot(s16, s32 *);
-s32 func_8004613C(s16, s32);
+s32 setTransformSlotWord0(s16, s32);
 s32 buildRotationMatrix(u16 *, s32 *);
 s32 loadTransformMatrix(s32 *);
 s32 setTransformOrigin(s32 *);
@@ -57,5 +57,5 @@ void updateObjectTransform(void *obj) {
     setTransformSlotPose(slot, f.viewPos, f.objAngles);
     updateTransformSlot(slot, posSlot);
     updateTransformSlot(slot, f.baseMatrix);
-    func_8004613C(slot, *(s32 *)((s8 *)obj + 0x138));
+    setTransformSlotWord0(slot, *(s32 *)((s8 *)obj + 0x138));
 }
