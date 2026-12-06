@@ -1,5 +1,5 @@
 s32 atan2Angle12(f32, f32);
-s32 func_8007B520(void *, s32, f32, f32, f32, f32, f32, f32, s32, f32, s32);
+s32 guLookAtReflect(void *, s32, f32, f32, f32, f32, f32, f32, s32, f32, s32);
 s32 osVirtualToPhysical(void *);
 s32 guPerspective(void *, u16 *, f32, f32, f32, f32, f32);
 extern u32 gfxCursor[];
@@ -39,7 +39,7 @@ extern void *viewMatrix;
     DLP = dlPtr + 8;
     *(u32 *)dlPtr = 0xBC00000E;
     *(u32 *)(dlPtr + 4) = perspNormal;
-    func_8007B520(viewMatrix, gfxCursor[3], -76.0f, 104.0f, D_800CD910, D_800CD914, D_800CD918, D_800CD91C, 0, nearPlane, 0);
+    guLookAtReflect(viewMatrix, gfxCursor[3], -76.0f, 104.0f, D_800CD910, D_800CD914, D_800CD918, D_800CD91C, 0, nearPlane, 0);
     dlPtr = DLP;
     DLP = dlPtr + 8;
     *(u32 *)dlPtr = 0x03840010;

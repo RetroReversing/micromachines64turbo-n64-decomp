@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8007B520(s32 *, s32, s32, s32, f32, s32, s32, s32, s32); /* extern */
+s32 guLookAtReflect(s32 *, s32, s32, s32, f32, s32, s32, s32, s32); /* extern */
 s32 guLookAt(s32 *, s32, s32, f32, s32, s32, s32, f32); /* extern */
 s32 guOrtho(s32 *, f32, f32, f32, f32, f32, f32, s32); /* extern */
 s32 osVirtualToPhysical(s32 *);                 /* extern */
@@ -60,7 +60,7 @@ s32 *__repair_cached_pointer = D_80125FD8;
 
         sp24[0] = temp_f20;
         sp24[1] = 0;
-        func_8007B520(__repair_cached_pointer, (*(s32 *)((s8 *)&D_800AD1F0 + 0)), sp24[1], sp24[1], D_800CDF00, 0, 0, 0, 0);
+        guLookAtReflect(__repair_cached_pointer, (*(s32 *)((s8 *)&D_800AD1F0 + 0)), sp24[1], sp24[1], D_800CDF00, 0, 0, 0, 0);
         temp_v1 = (*(s32 **)((s8 *)&D_800AD1F0 + (-0xC)));
         (*(s32 **)((s8 *)&D_800AD1F0 + (-0xC))) = (void *) (temp_v1 + 8);
         (*(s32 *)((s8 *)temp_v1 + 0)) = 0x03840010;
