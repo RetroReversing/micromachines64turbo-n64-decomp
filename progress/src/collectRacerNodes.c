@@ -20,7 +20,7 @@ extern void *nodeDataTable;
 extern void *collisionNodeList;
 extern char aiRacerSlotUsed[];
 extern char aiRacerSlotNodes[];
-extern s32 D_800BE264;
+extern s32 sequenceObject;
 extern u8 racerSlotNext;
 extern char aiRacerSlotArray[];
 extern char racerSlots[];
@@ -71,7 +71,7 @@ extern char D_E0B4530[];
         spawnRacerNode((*(s32 *)(D_800C2E6C - 0xC)), 0xA, -0x64);
     }
     if ((*(s32 * volatile *)((s8 *)rightRacerNode + 0)) != NULL) {
-        D_800BE264 = allocRacerSlot((*(s32 **)((s8 *)rightRacerNode + 0)), (*(s32 **)((s8 *)rightRacerNode + 4)), 0x12C, 0, (s32) racerSlotNext, (unsigned char)(racerSlotNext + 1));
+        sequenceObject = allocRacerSlot((*(s32 **)((s8 *)rightRacerNode + 0)), (*(s32 **)((s8 *)rightRacerNode + 4)), 0x12C, 0, (s32) racerSlotNext, (unsigned char)(racerSlotNext + 1));
         node = (*(s32 **)((s8 *)rightRacerNode + 0));
         initRacerSlotEntries((racerSlotNext * 0x4D0) + racerSlots, *(s32 *)(((*(s32 *)((s8 *)node + 0x10)) * 4) + nodeDataTable), 0, 2);
         setRacerSlotData((racerSlotNext * 0x4D0) + racerSlots, D_E0B3BF0, 0);

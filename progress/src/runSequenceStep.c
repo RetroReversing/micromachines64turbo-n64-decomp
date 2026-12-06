@@ -4,7 +4,7 @@ s32 fixedCos12(s32);
 s32 setRaceHudPageCodesAlt();
 s32 setRaceHudPageCodes();
 s32 transformPointByPose(void *, s32, u16 *, s32 *);
-s32 func_8006CA2C();
+s32 setSequenceDelay();
 s32 createEffectSpawner(s16, s16, s16);
 s32 spawnScriptAdvanceNode();
 s32 spawnSoundVariation();
@@ -263,7 +263,7 @@ extern s32 raceObjects;
         return;
 
       case 13:
-        func_8006CA2C();
+        setSequenceDelay();
         return;
 
       case 14:

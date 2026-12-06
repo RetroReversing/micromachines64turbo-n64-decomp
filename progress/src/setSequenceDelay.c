@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800BE264;
+extern void *sequenceObject;
 
-void func_8006CA2C(void) {
-    M2C_FIELD(D_800BE264, s16 *, 0x76) = 0x12D;
+/* Sets the +0x76 field of sequenceObject to 301, the delay used by the race sequence step. */ void setSequenceDelay(void) {
+    M2C_FIELD(sequenceObject, s16 *, 0x76) = 0x12D;
 }
