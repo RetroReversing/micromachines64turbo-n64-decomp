@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80044AB8();                            /* extern */
+M2C_UNK initSlotPools();                            /* extern */
 M2C_UNK func_800475D8();                            /* extern */
 
 void func_80044A90(void) {
-    func_80044AB8();
+    initSlotPools();
     func_800475D8();
 }

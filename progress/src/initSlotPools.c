@@ -3,17 +3,17 @@ extern s32 activeSlotHead;
 extern s32 freeSlotHead;
 extern s32 D_80206A2C;
 typedef struct { u32 f0; u8 pad[80]; } Slot54;
-extern Slot54 gSlotPool[], D_802028E4[], D_802028C8[], D_802028CC[];
+extern Slot54 gSlotPool[], slotLinksB[], slotLinksA[], D_802028CC[];
 typedef struct { u32 f0; u8 pad[116]; } Slot78;
-extern Slot78 D_801D9234[];
+extern Slot78 slotDataPool[];
 
-void func_80044AB8(void) {
+void initSlotPools(void) {
     s32 i, j;
 
     for (i = 0; i < 0xC8; i++) {
         gSlotPool[i].f0 = i + 1;
-        D_802028E4[i].f0 = -1;
-        D_802028C8[i].f0 = -1;
+        slotLinksB[i].f0 = -1;
+        slotLinksA[i].f0 = -1;
         D_802028CC[i].f0 = 0;
     }
     D_80206A2C = -1;
@@ -21,6 +21,6 @@ void func_80044AB8(void) {
     activeSlotHead = -1;
     freeSlotHead = -1;
     for (j = 0; j < 0x96; j++) {
-        D_801D9234[j].f0 = -1;
+        slotDataPool[j].f0 = -1;
     }
 }

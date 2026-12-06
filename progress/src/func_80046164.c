@@ -2,7 +2,7 @@ extern s32 D_80094430;
 extern s32 *D_800B2FF4;
 extern s32 collisionNodeList;
 extern char D_801D9220[];
-extern char D_801D9234[];
+extern char slotDataPool[];
 extern char D_801D9238[];
 extern char D_801D9240[];
 extern char D_801D9292[];
@@ -17,7 +17,7 @@ void func_80046164(void) {
     do {
         off = (i * 0x10 - i) * 8;
         *(s32 *)(D_801D9240 + off) = (s32)D_801D9298 + off;
-        *(s32 *)(D_801D9234 + off) = -1;
+        *(s32 *)(slotDataPool + off) = -1;
         *(u8 *)(D_801D9294 + off) = 0xFF;
         *(u8 *)(D_801D9292 + off) = 0;
         *(s32 *)(D_801D9238 + off) = 0x190;

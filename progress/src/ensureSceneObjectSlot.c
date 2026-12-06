@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 spawnSceneObject();
-extern char D_802028CC[];
+extern char slotCounts[];
 extern char D_802028D0[];
 extern char D_802028D9[];
 extern char D_802028DC[];
@@ -25,7 +25,7 @@ extern char D_802028DC[];
         slot = spawnSceneObject((*(s32 *)((s8 *)entry + 0x10)), entry + 8, entry, 0, 0, 0);
         (*(volatile s32 *)((s8 *)entry + 0x14)) = slot;
         *(s32 *)(D_802028DC + (slot * 0x54)) = (*(volatile s32 *)((s8 *)entry + 0x68));
-        *(s32 *)(D_802028CC + ((*(s32 *)((s8 *)entry + 0x14)) * 0x54)) = (s32) (*(s16 *)((s8 *)entry + 0x6C));
+        *(s32 *)(slotCounts + ((*(s32 *)((s8 *)entry + 0x14)) * 0x54)) = (s32) (*(s16 *)((s8 *)entry + 0x6C));
         *(D_802028D9 + ((*(s32 *)((s8 *)entry + 0x14)) * 0x54)) = (*(u8 *)((s8 *)entry + 0x6F));
         *(u16 *)(D_802028D0 + ((*(s32 *)((s8 *)entry + 0x14)) * 0x54)) = 1;
     }

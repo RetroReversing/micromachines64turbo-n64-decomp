@@ -2,7 +2,7 @@ s32 releaseSlot(), spawnSceneObject(), func_80047388(), func_800473BC(), loadTra
 extern s32 raceHudPage, D_80094430, D_80094450, D_80094454, D_80094458, D_80132834;
 extern char viewCamera[];
 extern void *collisionNodeList;
-extern char D_802028C4[], D_802028CC[], D_802028D0[], D_802028D9[], D_802028DC[], D_802028E8[];
+extern char D_802028C4[], slotCounts[], D_802028D0[], D_802028D9[], D_802028DC[], D_802028E8[];
 #define W(p,o) (*(s32 *)((s8 *)(p)+(o)))
 #define H(p,o) (*(s16 *)((s8 *)(p)+(o)))
 #define B(p,o) (*(u8 *)((s8 *)(p)+(o)))
@@ -54,7 +54,7 @@ try_create:
               s32 i = spawnSceneObject(KIND,obj+8,obj,0,0,0);
               INDEX = i;
               ENTRY(D_802028DC,s32,i*0x54) = W(obj,0x68);
-              ENTRY(D_802028CC,s32,INDEX*0x54) = H(obj,0x6c);
+              ENTRY(slotCounts,s32,INDEX*0x54) = H(obj,0x6c);
               ENTRY(D_802028D9,u8,INDEX*0x54) = B(obj,0x6f);
               ENTRY(D_802028E8,u8,INDEX*0x54) = B(obj,0x74);
               if (raceHudPage == 0x20) {
