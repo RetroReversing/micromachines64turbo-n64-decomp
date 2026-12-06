@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80087524(s32);                             /* extern */
+s32 allocateVoiceRecSlot(s32);                             /* extern */
 s32 func_80088610();                                /* extern */
 M2C_UNK func_80088674(s32);                         /* extern */
 
@@ -23,7 +23,7 @@ s32 func_8002F9D0(s32 arg0, s32 arg1) {
     if (arg1 < func_80088610(arg0))
     {
     func_80088674(arg0);
-    var_v0 = func_80087524(arg1);
+    var_v0 = allocateVoiceRecSlot(arg1);
     return var_v0;
     }
     return var_v0;

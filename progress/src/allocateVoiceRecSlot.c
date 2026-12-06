@@ -8,7 +8,7 @@ typedef struct {
     s32 m10;
 } Rec;
 
-s32 func_80087524(s32 arg0) {
+s32 allocateVoiceRecSlot(s32 arg0) {
     s32 sp18;
     void *sp1C;
 
