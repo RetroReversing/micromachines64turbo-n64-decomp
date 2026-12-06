@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void playSfx(s32); /* matched callee */
 s32 getPadPakStatusForChannel(s32); /* matched callee */
 void func_800366C8(void); /* matched callee */
-s32 func_800366F0(s32); /* matched callee */
+s32 lookupMenuSlot(s32); /* matched callee */
 s32 isMenuAnimRunning(s32); /* matched callee */
 void raiseMenuConfirmFlag(void); /* matched callee */
 s32 getPadHeldButtons(void); /* matched callee */
@@ -140,7 +140,7 @@ skip_input:
         }
         if (M2C_FIELD(&D_800BCFB5, u8 *, 0) == 0) {
             if (((M2C_FIELD(&D_800BCFB5, u8 *, 0xEA) == 0x14) | (M2C_FIELD(&D_800BCFB5, u8 *, 0xEA) == 0x1A)) != 0) {
-                if ((*((u8 *)&slotCapacity + ((s8) temp_s2 * 0x134)) != 0) && (func_800366F0((s32) (s8) temp_s2) >= 8)) {
+                if ((*((u8 *)&slotCapacity + ((s8) temp_s2 * 0x134)) != 0) && (lookupMenuSlot((s32) (s8) temp_s2) >= 8)) {
                     startMenuAnim((s8 *)&D_800BCFB5 - 7, 0, 0xF, 0, 0xFF, 0x7F, 1);
                     return 0;
 block_132:
@@ -160,7 +160,7 @@ block_132:
         M2C_FIELD(&slotMenuIndex, u8 *, 0xF5) = 3U;
         startMenuAnim((s8 *)&slotMenuIndex + 3, 2, 0x1E, 0, -0x100, 0, 1);
         playSfx(9);
-        if ((M2C_FIELD(&slotMenuIndex, u8 *, 0xC) == 0) && (*((u8 *)&slotCapacity + (M2C_FIELD(&slotMenuIndex, u8 *, 0) * 0x134)) != 0) && (func_800366F0((s32) M2C_FIELD(&slotMenuIndex, u8 *, 0)) >= 8)) {
+        if ((M2C_FIELD(&slotMenuIndex, u8 *, 0xC) == 0) && (*((u8 *)&slotCapacity + (M2C_FIELD(&slotMenuIndex, u8 *, 0) * 0x134)) != 0) && (lookupMenuSlot((s32) M2C_FIELD(&slotMenuIndex, u8 *, 0)) >= 8)) {
             startMenuAnim((s8 *)&slotMenuIndex + 5, 0, 0xF, 0, 0x7F, 0xFF, 1);
             return 0;
         }

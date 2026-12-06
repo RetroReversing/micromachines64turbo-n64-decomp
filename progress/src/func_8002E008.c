@@ -96,7 +96,7 @@ extern u8 cheatToggle6;
 extern s32 D_800932A4;
 extern u8 D_800932B4;
 extern u8 D_800932B5;
-extern s32 segmentTable;
+extern s32 segmentIdTable;
 extern void *D_80094254;
 extern void *gDmaRamBase;
 extern void *D_80094264;
@@ -184,7 +184,7 @@ for (;;)
         func_80031DA8(0);
         resetSlotFadeState();
         initSegmentTable();
-        func_8003155C(segmentTable);
+        func_8003155C(segmentIdTable);
         updateSegmentGroup();
         resetPadState();
         break;

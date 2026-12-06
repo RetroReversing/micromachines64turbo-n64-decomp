@@ -11,7 +11,7 @@ extern char D_80026240[]; extern char D_80026254[];
 extern u8 D_80093B60; extern s32 D_80093B74; extern u16 D_80093B7C;
 extern u8 D_80093B7D; extern s8 D_80093B7E;
 extern s32 D_800AF898; extern s32 D_800AF89C; extern s32 D_800AF8A0;
-extern u8 D_800AF8A5; extern Word4 D_800AF8B0[][128]; extern s32 D_800B00C8[][16]; extern char padTertiaryIndex[];
+extern u8 D_800AF8A5; extern Word4 D_800AF8B0[][128]; extern s32 D_800B00C8[][16]; extern char menuSlotLookup[];
 
 s32 func_800356E8(void) {
     s32 sp28; s32 sp2C; u32 sp30; s32 sp34; s8 sp38[24]; s8 sp50[32];
@@ -50,8 +50,8 @@ s32 func_800356E8(void) {
         sp28++;
     }
     func_8004CA54(0xFF, 0xFF, 0xFF, 0xFF);
-    addFormattedTextEntry(D_800261E8, 0x19, 0x96, 0, 0, 0, *(s32 *)((D_80093B74 * 4) + padTertiaryIndex), 0, 0, NULL);
-    addFormattedTextEntry(D_800261F8, 0x19, 0xA2, 0, 0, 0, *(s32 *)((D_80093B74 * 4) + padTertiaryIndex), 0, 0, NULL);
+    addFormattedTextEntry(D_800261E8, 0x19, 0x96, 0, 0, 0, *(s32 *)((D_80093B74 * 4) + menuSlotLookup), 0, 0, NULL);
+    addFormattedTextEntry(D_800261F8, 0x19, 0xA2, 0, 0, 0, *(s32 *)((D_80093B74 * 4) + menuSlotLookup), 0, 0, NULL);
     func_8004CA54(0xFF, 0x80, 0xFF, 0xFF);
     if (D_800B00C8[D_80093B74][D_800AF8A0] == 0) {
         if (D_800AF8A5 != 0) {

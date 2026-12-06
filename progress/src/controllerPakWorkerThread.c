@@ -7,7 +7,7 @@ extern u16 D_800AF86C;
 extern char D_800AF8B0[][16][32];
 extern u16 D_800AF8B8[][16][16];
 extern u32 D_800AF8B4[][16][8];
-extern s32 padPrimaryIndex[],D_800B00C8[][16],padTertiaryIndex[],padPakStatus[],padSecondaryIndex[];
+extern s32 padPrimaryIndex[],D_800B00C8[][16],menuSlotLookup[],padPakStatus[],padSecondaryIndex[];
 extern u8 padBlockedMask,padBuffers[][16];
 #define PFS (port*104 + pfsPakHandles)
 #define RES padPakStatus[port]
@@ -38,13 +38,13 @@ void controllerPakWorkerThread(void) {
                 if (D_800B00C8[port][i]==0) padBuffers[port][i]=1;
                 else padBuffers[port][i]=0;
             }
-            RES=osPfsFreeBlocks(PFS,&padTertiaryIndex[port]);
+            RES=osPfsFreeBlocks(PFS,&menuSlotLookup[port]);
             if (RES!=0) err=1;
-            padTertiaryIndex[port]=padTertiaryIndex[port]>>8;
+            menuSlotLookup[port]=menuSlotLookup[port]>>8;
             if (err) {
                 padSecondaryIndex[port]=-1;
                 padPrimaryIndex[port]=-1;
-                padTertiaryIndex[port]=-1;
+                menuSlotLookup[port]=-1;
             }
             break;
         case 2:

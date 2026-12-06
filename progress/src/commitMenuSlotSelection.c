@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK playSfx(M2C_UNK);                     /* extern */
-s32 func_800366F0(u8);                              /* extern */
+s32 lookupMenuSlot(u8);                              /* extern */
 M2C_UNK startMenuAnim(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
 M2C_UNK resetMenuSlotSelection();              /* extern */
 s32 tryMenuSlotSelection(M2C_UNK, M2C_UNK *); /* extern */
@@ -32,7 +32,7 @@ void commitMenuSlotSelection(void) {
     M2C_FIELD(D_800BCFB4, s8 *, 0) = 1;
     resetMenuSlotSelection();
     if (tryMenuSlotSelection(0, &pollResult) & 0xFF) {
-        if ((M2C_FIELD(D_800BCFB4, u8 *, 1) == 0) && (*((u8 *)((s8 *)&slotCapacity + (M2C_FIELD(D_800BCFB4, u8 *, -0xB) * 0x134))) != 0) && (func_800366F0(M2C_FIELD(D_800BCFB4, u8 *, -0xB)) >= 8)) {
+        if ((M2C_FIELD(D_800BCFB4, u8 *, 1) == 0) && (*((u8 *)((s8 *)&slotCapacity + (M2C_FIELD(D_800BCFB4, u8 *, -0xB) * 0x134))) != 0) && (lookupMenuSlot(M2C_FIELD(D_800BCFB4, u8 *, -0xB)) >= 8)) {
             startMenuAnim(D_800BCFB4 - 6, 0, 0xF, 0, 0xFF, 0x7F, 1);
         }
         M2C_FIELD(menuStates, u8 *, 0) = (u8) M2C_FIELD(menuStates, u8 *, 1);

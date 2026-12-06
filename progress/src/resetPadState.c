@@ -1,6 +1,6 @@
 extern s32 padPrimaryIndex[];
 extern s8 padBlockedMask;
-extern s32 padTertiaryIndex[];
+extern s32 menuSlotLookup[];
 extern s8 padBuffers[4][0x10];
 extern s32 padSecondaryIndex[];
 
@@ -14,7 +14,7 @@ extern s32 padSecondaryIndex[];
     while (pad < 4) {
         padPrimaryIndex[pad] = -1;
         padSecondaryIndex[pad] = -1;
-        padTertiaryIndex[pad] = -1;
+        menuSlotLookup[pad] = -1;
         byteIndex = 0;
         while (byteIndex < 0x10) {
             padBuffers[pad][byteIndex] = 0;

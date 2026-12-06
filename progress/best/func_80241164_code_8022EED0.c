@@ -1,4 +1,4 @@
-s32 func_800366F0();
+s32 lookupMenuSlot();
 s32 getHudSlotValue();
 s32 func_800577C0();
 s32 setHudElementPos();
@@ -146,7 +146,7 @@ void func_80241164_code_8022EED0(unsigned int arg0)
       {
         s32 trackIndex = ((u8 *) (&gSlotMenuState))[-0xF5];
         temp_v1_2 = trackIndex * 0x134;
-        if ((((u32) ((*((&D_800BC807) + temp_v1_2)) - 1)) < 2U) && (((*((&slotCapacity) + temp_v1_2)) == 0) || (func_800366F0(*((u8 *) (((s8 *) (&gSlotMenuState)) + (-0xF5)))) < 8)))
+        if ((((u32) ((*((&D_800BC807) + temp_v1_2)) - 1)) < 2U) && (((*((&slotCapacity) + temp_v1_2)) == 0) || (lookupMenuSlot(*((u8 *) (((s8 *) (&gSlotMenuState)) + (-0xF5)))) < 8)))
         {
           var_s0 = 1;
         }

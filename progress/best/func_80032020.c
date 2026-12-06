@@ -14,7 +14,7 @@ s32 getPadPakStatusForChannel(s32);
 void refreshPadPak(s32);
 s32 checkPadState(s32);
 void func_800366C8(void);
-s32 func_800366F0(s32);
+s32 lookupMenuSlot(s32);
 void drawControllerPakWarning(void);
 void drawRepairStatusScreen(void);
 void setTextDrawParams(s8, s8, s8, s8, u8, u8, u8);
@@ -399,7 +399,7 @@ block_62:
             } else if (M2C_FIELD(sp2C, u16 *, 6) & 0x1000 & 0xFFFF) {
                 D_800AF8A4 = 7;
             }
-        } else if ((*(s32 *)((D_80093B74 * 4) + &padPrimaryIndex) < 0x10) && (func_800366F0(D_80093B74) >= 8)) {
+        } else if ((*(s32 *)((D_80093B74 * 4) + &padPrimaryIndex) < 0x10) && (lookupMenuSlot(D_80093B74) >= 8)) {
             if (D_80093A90 != 0) {
                 D_800AF8A4 = 2;
             }
@@ -462,7 +462,7 @@ block_152:
                     D_80093B71 = 0;
                     D_800AF8A4 = 0;
                 }
-            } else if ((*(s32 *)((D_80093B74 * 4) + &padPrimaryIndex) < 0x10) && (func_800366F0(D_80093B74) >= 8)) {
+            } else if ((*(s32 *)((D_80093B74 * 4) + &padPrimaryIndex) < 0x10) && (lookupMenuSlot(D_80093B74) >= 8)) {
                 D_80093A90 = 0;
             } else {
                 D_80093B71 = 0;
@@ -504,7 +504,7 @@ block_175:
                         D_80093B71 = 0;
                         D_800AF8A4 = 0;
                     }
-                } else if ((*(s32 *)((D_80093B74 * 4) + &padPrimaryIndex) < 0x10) && (func_800366F0(D_80093B74) >= 8)) {
+                } else if ((*(s32 *)((D_80093B74 * 4) + &padPrimaryIndex) < 0x10) && (lookupMenuSlot(D_80093B74) >= 8)) {
                     D_80093A90 = 0;
                 } else {
                     D_80093B71 = 0;

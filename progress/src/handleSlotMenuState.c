@@ -1,5 +1,5 @@
 s32 playSfx(s32);
-s32 func_800366F0(s32);
+s32 lookupMenuSlot(s32);
 s32 selectPrevFreeSlot();
 s32 stepSlotMenuCursor(void *);
 extern void *gameState;
@@ -65,7 +65,7 @@ void handleSlotMenuState(void *menuContext)
       if (((*((u8 *) (((s8 *) (&D_800BC807)) + offs))) != 4) && ((*((u8 *) (((s8 *) (&slotCapacity)) + offs))) != 0))
       {
         stateValue = stateValue & 0xFF;
-        if (func_800366F0(idx) >= 8)
+        if (lookupMenuSlot(idx) >= 8)
         {
           *((s8 *) (((char *) (&slotMenuIndex)) + 0xF5)) = 0xF;
         }
