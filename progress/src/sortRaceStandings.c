@@ -18,14 +18,14 @@ extern void *gameState;
 extern M2C_UNK compareRaceEntryWord0;
 extern M2C_UNK compareRaceEntryWord4;
 
-void sortRaceStandings(void) {
-    M2C_UNK *var_a3;
+/* Sorts the race standings entries by the comparator chosen from the race mode flag at gameState+0x6F. */ void sortRaceStandings(void) {
+    M2C_UNK *compare;
 
     if (M2C_FIELD(gameState, u8 *, 0x6F) == 1) {
-        var_a3 = &compareRaceEntryWord0;
-      sortElementsByCompare(gameState + 0x2980, raceObjectCount, 0x10, var_a3);
+        compare = &compareRaceEntryWord0;
+      sortElementsByCompare(gameState + 0x2980, raceObjectCount, 0x10, compare);
     } else {
-        var_a3 = &compareRaceEntryWord4;
-      sortElementsByCompare(gameState + 0x2980, raceObjectCount, 0x10, var_a3);
+        compare = &compareRaceEntryWord4;
+      sortElementsByCompare(gameState + 0x2980, raceObjectCount, 0x10, compare);
     }
 }
