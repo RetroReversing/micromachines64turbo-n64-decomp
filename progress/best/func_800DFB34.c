@@ -4,9 +4,9 @@ extern s16 D_80094434[2];
 s32 func_8005E520();
 void emitQuadBatch(s32, s32);
 extern char D_20899F0[];
-extern s32 D_800C2E98;
-extern s32 D_800C2EA4;
-extern s32 D_800C2EB0;
+extern s32 wobbleScale;
+extern s32 wobbleOffsetX;
+extern s32 wobbleOffsetY;
 extern u8 D_800C2EB4;
 extern s16 D_8011AEA0;
 extern s16 D_8011AEA2;
@@ -78,16 +78,16 @@ void func_800DFB34(s32 arg0)
 
     if (D_800C2EB4 != 0)
     {
-      var_s6 = D_800C2E98 - 0x1000;
+      var_s6 = wobbleScale - 0x1000;
       var_v0 = var_s6;
       if (var_s6 < 0)
       {
-        var_v0 = D_800C2E98 - 0xFE1;
+        var_v0 = wobbleScale - 0xFE1;
       }
       temp_v0_7 = (var_v0 >> 5) * 2; var_s6 = temp_v0_7 + 0x14C;
-      sp1C = ((s32) D_800C2EA4) / 2;
+      sp1C = ((s32) wobbleOffsetX) / 2;
       sp1C += D_80094434[0];
-      sp24 = ((s32) D_800C2EB0) / 2;
+      sp24 = ((s32) wobbleOffsetY) / 2;
       sp24 += D_80094434[1];
     }
     else
