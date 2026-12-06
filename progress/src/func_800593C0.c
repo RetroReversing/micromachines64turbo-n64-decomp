@@ -1,4 +1,4 @@
-s32 func_8005939C();
+s32 stringLength();
 s32 func_800593C0(u8 *arg0, u8 *arg1)
 {
   s32 temp_s0;
@@ -16,8 +16,8 @@ s32 func_800593C0(u8 *arg0, u8 *arg1)
   }
   while (0);
   var_s3 = 1;
-  temp_s0 = func_8005939C();
-  if (temp_s0 != func_8005939C(var_s2))
+  temp_s0 = stringLength();
+  if (temp_s0 != stringLength(var_s2))
   {
     return 0;
   }

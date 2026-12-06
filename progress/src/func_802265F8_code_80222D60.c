@@ -1,4 +1,4 @@
-void func_80059360(void *, void *);
+void copyString(void *, void *);
 void startMenuAnim(void *, s32, s32, s32, s32, s32, s32);
 u8 func_80068578(s32);
 s32 func_800EA908(s32);
@@ -37,7 +37,7 @@ void func_802265F8_code_80222D60(void) {
     if ((D_800BBE0B[2] != 0) || !((mask = 1u << D_800BBE0B[0]) & (u32)*(s32 *)(D_800BBE0B - 0xB))) {
         if (temp_s1 == 1) {
             if (((u8 *)gameState)[0x84] == 8) {
-                func_80059360(D_800BBC64, (void *)func_800EA908(0xDB));
+                copyString(D_800BBC64, (void *)func_800EA908(0xDB));
                 return;
             }
             { u8 *base = gameState; u32 pos = base[0x86] * 16; *(base + pos + 0x298a) = base[0x84]; }

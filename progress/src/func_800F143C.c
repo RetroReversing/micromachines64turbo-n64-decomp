@@ -1,7 +1,7 @@
 s16 func_80057108(u8);
 s32 func_800578C4(void *, s16, s16);
 s32 func_80057B60(void *, void *, s32);
-s32 func_80059360(void *, s32);
+s32 copyString(void *, s32);
 void *func_800EA908(s32);
 s32 func_800EAF64(s16, s16, s16, s16, s32);
 s32 func_800F12FC(s32);
@@ -147,7 +147,7 @@ void func_800F143C(void) {
     if ((u8) (*(u8 *)((s8 *)gameState + 0x297D)) < 2U) {
         sprintf(raceHudBase + 6, func_800EA908(0x1E), *((s32 *)((s8 *)&D_80125F90 + ((*(u8 *)((s8 *)gameState + 0x297D)) * 4))), (*(u8 *)((s8 *)gameState + 0x297E)) + 1);
     } else {
-        func_80059360(raceHudBase + 6, *((s32 *)((s8 *)&D_80125F90 + ((*(u8 *)((s8 *)gameState + 0x297D)) * 4))));
+        copyString(raceHudBase + 6, *((s32 *)((s8 *)&D_80125F90 + ((*(u8 *)((s8 *)gameState + 0x297D)) * 4))));
     }
     func_800578C4(raceHudBase + 0xA8, temp_s7, 0);
     func_80057B60(raceHudBase + 6, raceHudBase + 0xA8, 1);

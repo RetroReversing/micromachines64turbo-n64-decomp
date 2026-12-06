@@ -8,7 +8,7 @@ s32 func_80224D84_code_80222D60(s32 *, u8 *, s32);
 s32 func_80225034_code_80222D60(u8 *, u8, s32);
 s32 sprintf();
 extern s32 gameState;
-extern s32 D_800BBB50;
+extern s32 slotTable;
 extern u8 D_800BBB6F[];
 extern s32 D_800BBBB0;
 extern s32 D_800BBBD0;
@@ -81,8 +81,8 @@ void func_80238C30_code_8022EED0(void)
       case 0:
 
       case 8:
-        func_800578C4(&D_800BBB50, temp_a1, 0);
-        func_80057B60(func_800EA908(0xF6), &D_800BBB50, 0x7FD);
+        func_800578C4(&slotTable, temp_a1, 0);
+        func_80057B60(func_800EA908(0xF6), &slotTable, 0x7FD);
         func_8022489C_code_80222D60(&D_800BBD58, temp_a1, 0);
         func_8022489C_code_80222D60(&D_800BBD90, temp_a1, 0);
         func_80225034_code_80222D60((&D_800BBF07.unk6) - 0x1B5, D_800BBF07.unk6, 0x1800);
@@ -95,7 +95,7 @@ void func_80238C30_code_8022EED0(void)
         return;
 
       case 9:
-        func_800578C4(&D_800BBB50, temp_a1, 0);
+        func_800578C4(&slotTable, temp_a1, 0);
         *((s8 *) (((s8 *) D_800BBB6F) + 0)) = 0;
         sprintf(sp10, &D_8022E5E0, D_8025A7B4 + 1);
         func_80057B60(sp10, D_800BBB6F - 0x1F, 0x7FD);
@@ -134,7 +134,7 @@ void func_80238C30_code_8022EED0(void)
         return;
 
       case 16:
-        func_800578C4(&D_800BBB50, temp_a1, 0);
+        func_800578C4(&slotTable, temp_a1, 0);
         *((s8 *) (((s8 *) D_800BBB6F) + 0)) = 0;
         sprintf(sp10, &D_8022E670);
         func_80057B60(sp10, D_800BBB6F - 0x1F, 0x7FD);
@@ -167,43 +167,43 @@ void func_80238C30_code_8022EED0(void)
         return;
 
       case 10:
-        func_800578C4(&D_800BBB50, temp_a1, 0);
-        var_a1_2 = &D_800BBB50;
+        func_800578C4(&slotTable, temp_a1, 0);
+        var_a1_2 = &slotTable;
         var_a0_4 = func_800EA908(0x9B);
         func_80057B60(var_a0_4, var_a1_2, 0x7FD);
         return;
 
       case 11:
-        func_800578C4(&D_800BBB50, temp_a1, 0);
+        func_800578C4(&slotTable, temp_a1, 0);
         var_a0_4 = &D_8022E6C0;
-        var_a1_2 = &D_800BBB50;
+        var_a1_2 = &slotTable;
         func_80057B60(var_a0_4, var_a1_2, 0x7FD);
         return;
 
       case 12:
-        func_800578C4(&D_800BBB50, temp_a1, 0);
+        func_800578C4(&slotTable, temp_a1, 0);
         var_a0_4 = &D_8022E6D0;
-        var_a1_2 = &D_800BBB50;
+        var_a1_2 = &slotTable;
         func_80057B60(var_a0_4, var_a1_2, 0x7FD);
         return;
 
       case 13:
-        func_800578C4(&D_800BBB50, temp_a1, 0);
+        func_800578C4(&slotTable, temp_a1, 0);
         var_a0_4 = &D_8022E6DC;
-        var_a1_2 = &D_800BBB50;
+        var_a1_2 = &slotTable;
         func_80057B60(var_a0_4, var_a1_2, 0x7FD);
         return;
 
       case 15:
-        func_800578C4(&D_800BBB50, temp_a1, 0);
+        func_800578C4(&slotTable, temp_a1, 0);
         var_a0_4 = &D_8022E6EC;
-        var_a1_2 = &D_800BBB50;
+        var_a1_2 = &slotTable;
         func_80057B60(var_a0_4, var_a1_2, 0x7FD);
         return;
 
       case 1:
-        func_800578C4(&D_800BBB50, temp_a1, 0);
-        func_80057B60(func_800EA908(0xB5), &D_800BBB50, 0x7FD);
+        func_800578C4(&slotTable, temp_a1, 0);
+        func_80057B60(func_800EA908(0xB5), &slotTable, 0x7FD);
         func_8022489C_code_80222D60(&D_800BBBD0, temp_a1, 0);
         func_8022489C_code_80222D60(&D_800BBC08, temp_a1, 0);
         func_80225034_code_80222D60((&D_800BBF07.unk6) - 0x33D, D_800BBF07.unk6, 0x1800);
@@ -240,22 +240,22 @@ void func_80238C30_code_8022EED0(void)
       }
 
       case 3:
-        func_800578C4(&D_800BBB50, temp_a1, 0);
-        var_a1_2 = &D_800BBB50;
+        func_800578C4(&slotTable, temp_a1, 0);
+        var_a1_2 = &slotTable;
         var_a0_4 = func_800EA908(0x4E);
         func_80057B60(var_a0_4, var_a1_2, 0x7FD);
         return;
 
       case 14:
-        func_800578C4(&D_800BBB50, temp_a1, 0);
-        var_a1_2 = &D_800BBB50;
+        func_800578C4(&slotTable, temp_a1, 0);
+        var_a1_2 = &slotTable;
         var_a0_4 = func_800EA908(0xF8);
         func_80057B60(var_a0_4, var_a1_2, 0x7FD);
         return;
 
-    default: func_800578C4(&D_800BBB50, temp_a1, 0);
+    default: func_800578C4(&slotTable, temp_a1, 0);
     func_800578C4(&D_800BBBB0, temp_a1, 0);
-    func_80057B60(func_800EA908(0xB6), &D_800BBB50, 0x7FD);
+    func_80057B60(func_800EA908(0xB6), &slotTable, 0x7FD);
     var_a0_4 = temp_s3 + 1;
     var_a1_2 = &D_800BBBB0;
     func_80057B60(var_a0_4, var_a1_2, 0x7FD); break; }

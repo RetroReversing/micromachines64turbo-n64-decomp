@@ -5,7 +5,7 @@ s32 func_80057B60(s32 *, void *, s32);
 s32 func_80059160(s32, void *);
 s32 func_800591A0(s32, void *);
 s32 func_80059264();
-s32 func_80059360(s32 *, s32 *);
+s32 copyString(s32 *, s32 *);
 s32 func_80059EE0(s16, s16, s32, s32, s32, s32, s32);
 s32 func_800E6A94();
 s32 func_800E8B6C(u8);
@@ -260,23 +260,23 @@ s32 func_800EE494(void)
         switch (D_80107EA8)
         {
           case 0:
-            func_80059360((s32 *) sp20, &D_800CDFFC);
+            copyString((s32 *) sp20, &D_800CDFFC);
             break;
 
           case 1:
-            func_80059360((s32 *) sp20, &D_800CE008);
+            copyString((s32 *) sp20, &D_800CE008);
             break;
 
           case 2:
-            func_80059360((s32 *) sp20, &D_800CE014);
+            copyString((s32 *) sp20, &D_800CE014);
             break;
 
           case 3:
-            func_80059360((s32 *) sp20, &D_800CE028);
+            copyString((s32 *) sp20, &D_800CE028);
             break;
 
           default:
-            func_80059360((s32 *) sp20, &D_800CE034);
+            copyString((s32 *) sp20, &D_800CE034);
             break;
 
         }

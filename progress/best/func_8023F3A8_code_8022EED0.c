@@ -1,5 +1,5 @@
 s8 func_8023013C_code_8022EED0(u8, s32, void *);
-extern s32 D_800BC804;
+extern s32 slotCapacity;
 extern s32 D_800BC806;
 extern u8 D_800BB807[];
 extern u8 D_800BC007[];
@@ -17,7 +17,7 @@ inline static s32 *inline_fn2()
 
 volatile unsigned short func_8023F3A8_code_8022EED0(s32 arg0, s8 *arg1)
 {
-    u8 * const __base_D_800BC804 = (u8 *)&D_800BC804;
+    u8 * const __base_D_800BC804 = (u8 *)&slotCapacity;
   s32 __repair_temp_v1_2_wide_;
   s32 __repair_temp_v1_2_wide;
   s32 __repair_temp_v1_wide_;
@@ -57,7 +57,7 @@ volatile unsigned short func_8023F3A8_code_8022EED0(s32 arg0, s8 *arg1)
       else {
         goto block_9;
       }}
-    __base_D_800BC804 = &D_800BC804;
+    __base_D_800BC804 = &slotCapacity;
     *((s8 *) (((s8 *) (__base_D_800BC804)) + ((*((u8 *) (((s8 *) inline_fn2()) + 0))) * 0x134))) = 0;
     var_v0_2 = 4;
     goto block_27;

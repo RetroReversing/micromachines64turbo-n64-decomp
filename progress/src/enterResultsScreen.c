@@ -25,7 +25,7 @@ s32 startMenuAnim(s32 *, s32, s32, s32, s32, s32, s32); /* extern */
 s32 func_8006862C(s32);                         /* extern */
 s32 func_800E6C9C(s32, s32);            /* extern */
 extern void *gameState;
-extern s32 D_800BBB50;
+extern s32 slotTable;
 extern s32 D_800BBB70;
 extern s32 D_800BBBA8;
 extern s32 D_800BBBE0;
@@ -73,7 +73,7 @@ extern OffsetRowTable D_800BBC24;
     D_80247B50 = 0xFFFF;
     func_800E6C9C(5, 3);
     playSfx(9);
-    initHudPanel(&D_800BBB50, 3, 2, 1, -0xA0, -0x46, 0x130U, 0xCU);
+    initHudPanel(&slotTable, 3, 2, 1, -0xA0, -0x46, 0x130U, 0xCU);
     func_802248D4_code_80222D60(&D_800BBB70, (s32) &D_800BD0A0, 3, 0, 0U, 0xAAU, 0x4A, 0x5D, 0x18, 0x18);
     func_802248D4_code_80222D60(&D_800BBBA8, (s32) &D_800BD0A0, 3, 0, 0U, 0xAAU, 0x6A, 0x58, 0x14, 0x14);
     func_802248D4_code_80222D60(&D_800BBBE0, (s32) &D_800BD0A0, 3, 0, 0U, 0xAAU, 0x81, 0x5D, 0x18, 0x18);

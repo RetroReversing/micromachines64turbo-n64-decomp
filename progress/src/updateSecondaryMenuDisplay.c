@@ -2,7 +2,7 @@ s32 func_80057108(u8);
 void func_800578C4(void *, s16, s16);
 void func_80057B60(u8 *, void *, s32);
 s32 func_80057DF0(s32);
-void func_80059360(u8 *, u8 *);
+void copyString(u8 *, u8 *);
 s32 func_800E6A94(void);
 s32 func_800EA908(s32);
 s32 func_800EFF40(s32 *, s32 *, f32, s32, s32);
@@ -116,7 +116,7 @@ inline static s32 inline_fn(u8 arg0)
       sprintf(&D_800BBBA8, stringBufC, func_80057DF0(unitIndex & 0xFF));
       break;
     case 3: case 4: case 10:
-      func_80059360(&D_800BBBA8, (u8 *)func_800EA908(0x5B));
+      copyString(&D_800BBBA8, (u8 *)func_800EA908(0x5B));
       break;
     default:
       sprintf(&D_800BBBA8, func_800EA908(0xD7), (u8)paramB);

@@ -1,7 +1,7 @@
 extern u8 D_80125370[];
 extern u8 D_80125380[];
 void func_800E5580(s32, s8 *, s8 *);
-void func_80059360(u8 *, u8 *);
+void copyString(u8 *, u8 *);
 
 void func_800E55A8(u8 *arg0, s32 arg1, u8 *arg2) {
     u8 buf[16];
@@ -71,5 +71,5 @@ s32 __repair_phase_s3;
         }
         s0++;
     } while (s0 < 0x32);
-    func_80059360(arg2, D_80125380);
+    copyString(arg2, D_80125380);
 }

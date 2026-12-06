@@ -1,8 +1,8 @@
 s32 playSfx();
 s32 func_8023E564_code_8022EED0();
 s32 func_8023E81C_code_8022EED0();
-extern s8 D_800BC6D4[];
-extern s32 D_800BC805;
+extern s8 slotEntryPresent[];
+extern s32 slotEntryCount;
 extern s32 D_800BC807;
 extern s32 D_800BCFA9;
 extern s32 D_800BD09E;
@@ -34,7 +34,7 @@ void func_80240BDC_code_8022EED0(s32 arg0, s32 arg1, s32 *arg2, s32 arg3)
       var_a0 = 0;
       do
     {
-      temp = (s32) (*((u8 *) (((s8 *) (&D_800BC805)) + ((*((u8 *) (((char *) (&D_800BCFA9)) + 0))) * 0x134))));
+      temp = (s32) (*((u8 *) (((s8 *) (&slotEntryCount)) + ((*((u8 *) (((char *) (&D_800BCFA9)) + 0))) * 0x134))));
     }
     while (0);
       if (temp > 0)
@@ -61,10 +61,10 @@ void func_80240BDC_code_8022EED0(s32 arg0, s32 arg1, s32 *arg2, s32 arg3)
       __repair_rows:
       {
         var_v0 = var_a0 * 0x10;
- do { do { if ((*((u8 *) (((s8 *) D_800BC6D4) + ((var_v0 - var_a0) + var_a1)))) == 0) { ((s8 *) var_a2)[0xF5] = (s8) var_a3; } } while (0); do { do { do { var_a0 += 1; } while(0); } while(0); } while(0); } while (0);
+ do { do { if ((*((u8 *) (((s8 *) slotEntryPresent) + ((var_v0 - var_a0) + var_a1)))) == 0) { ((s8 *) var_a2)[0xF5] = (s8) var_a3; } } while (0); do { do { do { var_a0 += 1; } while(0); } while(0); } while(0); } while (0);
       }
 
-      if (var_a0 < ((s32) (*((u8 *) (((s8 *) (&D_800BC805)) + ((*((u8 *) (((char *) (&D_800BCFA9)) + 0))) * 0x134))))))
+      if (var_a0 < ((s32) (*((u8 *) (((s8 *) (&slotEntryCount)) + ((*((u8 *) (((char *) (&D_800BCFA9)) + 0))) * 0x134))))))
       {
         goto __repair_rows;
       }
@@ -86,9 +86,9 @@ void func_80240BDC_code_8022EED0(s32 arg0, s32 arg1, s32 *arg2, s32 arg3)
       if (((*((u8 *) (0 + ((char *) (&D_800BD09E))))) == 9) && ((*((u8 *) (((char *) (&D_800BD09E)) + (-0xE9)))) != 0))
     {
       temp_v1 = 7 * ((*((u8 *) (((char *) (&D_800BD09E)) + (-0xF5)))) * 44);
-      if ((*((u8 *) (((s8 *) (&D_800BC805)) - (-temp_v1)))) != 0)
+      if ((*((u8 *) (((s8 *) (&slotEntryCount)) - (-temp_v1)))) != 0)
       {
-        *((s8 *) (((char *) (&D_800BD09E)) + (-0xF4))) = (s8) ((s8) ((*((u8 *) (((s8 *) (&D_800BC805)) + temp_v1))) + 1));
+        *((s8 *) (((char *) (&D_800BD09E)) + (-0xF4))) = (s8) ((s8) ((*((u8 *) (((s8 *) (&slotEntryCount)) + temp_v1))) + 1));
         func_8023E564_code_8022EED0();
       }
       else
@@ -112,7 +112,7 @@ void func_80240BDC_code_8022EED0(s32 arg0, s32 arg1, s32 *arg2, s32 arg3)
     case 11: {
       var_a0 = (s32)&D_800BD09E;
       if ((*((u8 *) (((char *) (&D_800BD09E)) + (-0xE9)))) != 0) {
-        if ((*((u8 *) (((s8 *) (&D_800BC805)) + ((*((u8 *) (((char *) (&D_800BD09E)) + (-0xF5)))) * 0x134)))) != 0) {
+        if ((*((u8 *) (((s8 *) (&slotEntryCount)) + ((*((u8 *) (((char *) (&D_800BD09E)) + (-0xF5)))) * 0x134)))) != 0) {
           goto c11_fourteen;
         }
       }

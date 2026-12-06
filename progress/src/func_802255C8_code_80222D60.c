@@ -1,5 +1,5 @@
 void func_80058338(void *);
-void func_80059360(u8 *, u8 *);
+void copyString(u8 *, u8 *);
 extern void *gameState;
 extern u8 *D_80228440[];
 extern u8 D_802288C0[];
@@ -17,7 +17,7 @@ void func_802255C8_code_80222D60(s32 arg0)
 
     func_80058338(entry);
     entry[0xA] = arg0;
-    func_80059360(entry + 1, D_80228440[arg0]);
+    copyString(entry + 1, D_80228440[arg0]);
     (*((u8 *)gameState + 0x84))++;
     D_802288C0[*((u8 *)gameState + 0x85)] = *((u8 *)gameState + 0x84);
 }

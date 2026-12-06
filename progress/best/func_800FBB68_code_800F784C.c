@@ -5,7 +5,7 @@ s32 setHudPanelTint();
 s32 func_800578C4(void *, s16, s16);
 s32 func_80057B60(s32 *, void *, s32);
 s32 func_80059160(s32, void *);
-s32 func_8005939C(void *);
+s32 stringLength(void *);
 s32 func_80068454();
 s32 func_800684A0(void *);
 s32 func_800E89D0();
@@ -182,7 +182,7 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
     {
       sprintf(raceHudBase + 6, &D_800CE4F0, func_800EA908(0x38));
       temp_s0_2 = func_800E8A8C() * 0x14;
-      func_80059160(*((s32 *) (((s8 *) (&D_801083DC)) + temp_s0_2)), (func_8005939C(raceHudBase + 6) + 6) + raceHudBase);
+      func_80059160(*((s32 *) (((s8 *) (&D_801083DC)) + temp_s0_2)), (stringLength(raceHudBase + 6) + 6) + raceHudBase);
       setHudPanelTint(raceHudBase + 0x18C, 0xFF, 0xFF, 0xFF, 0, 0x1000);
       *((s8 *) (((s8 *) raceHudBase) + 0x1AB)) = 0;
       var_a0_2 = raceHudBase;

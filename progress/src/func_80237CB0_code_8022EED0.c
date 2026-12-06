@@ -11,7 +11,7 @@ s32 sprintf(s32 *, s32 *, s32 *, s32);
 extern void *gameState;
 extern s32 gfxCursor;
 extern void *renderState;
-extern s32 D_800BBB50;
+extern s32 slotTable;
 extern s32 D_800BBB70;
 typedef struct { s16 f0; u8 pad[42]; } Slot_800BBB88;
 extern Slot_800BBB88 D_800BBB88[];
@@ -56,9 +56,9 @@ s32 func_80237CB0_code_8022EED0(void) {
     {
       var_fp = 0;
     }
-    { func_800578C4(&D_800BBB50, temp_s1, 0);
+    { func_800578C4(&slotTable, temp_s1, 0);
     sprintf(sp30, &D_8022E530, &D_8022E538, (*(s16 *)((s8 *)gameState + 0x34C0)) + 1);
-    func_80057B60(sp30, &D_800BBB50, 1); }
+    func_80057B60(sp30, &slotTable, 1); }
     var_s4 = 0;
     do
     {

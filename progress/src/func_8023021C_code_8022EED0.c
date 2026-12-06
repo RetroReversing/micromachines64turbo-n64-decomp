@@ -1,5 +1,5 @@
 s32 func_80036250();
-s32 func_80059360();
+s32 copyString();
 extern char D_800AF8B0[];
 extern char D_800AF8B4[];
 extern char D_800AF8B8[];
@@ -33,7 +33,7 @@ void func_8023021C_code_8022EED0(s32 arg0, void *arg1)
       var_v0 = temp_s6 + var_s3;
       loop_goto_1:
       {
- do { do { do { do { do { do {  } while (0); } while (0); } while (0); } while (0); } while (0); do { do { do { if (temp_s6[var_s3] != 0) { __base_D_800AF8B0 = D_800AF8B0; temp_s1_2 = ((var_s3 << 5) + __base_D_800AF8B0); temp_s0 = temp_s5 + temp_s1_2; func_80036250(temp_s0 + 0xE, sp10); func_80036250(temp_s0 + 0xA, sp20p); func_80059360(arg1 + (((*((u16 *) (((char *) arg1) + 0x40))) * 0x16) + 0x62), sp10); func_80059360(arg1 + (((*((u16 *) (((char *) arg1) + 0x40))) * 4) + 0x1C2), sp20p); ; *((s32 *) (((*((u16 *) (((char *) arg1) + 0x40))) * 4) + arg1)) = *((s32 *) (D_800AF8B4 + ((var_s3 << 5) + temp_s5))); *((u16 *) (((char *) (((*((u16 *) (((char *) arg1) + 0x40))) * 2) + arg1)) + 0x42)) = (u16) (*((u16 *) (D_800AF8B8 + ((var_s3 << 5) + temp_s5)))); *((u16 *) (((char *) arg1) + 0x40)) += 1; } } while (0); } while (0); } while (0); do { do { do { var_s3 += 1; } while (0); } while (0); } while (0); } while (0);
+ do { do { do { do { do { do {  } while (0); } while (0); } while (0); } while (0); } while (0); do { do { do { if (temp_s6[var_s3] != 0) { __base_D_800AF8B0 = D_800AF8B0; temp_s1_2 = ((var_s3 << 5) + __base_D_800AF8B0); temp_s0 = temp_s5 + temp_s1_2; func_80036250(temp_s0 + 0xE, sp10); func_80036250(temp_s0 + 0xA, sp20p); copyString(arg1 + (((*((u16 *) (((char *) arg1) + 0x40))) * 0x16) + 0x62), sp10); copyString(arg1 + (((*((u16 *) (((char *) arg1) + 0x40))) * 4) + 0x1C2), sp20p); ; *((s32 *) (((*((u16 *) (((char *) arg1) + 0x40))) * 4) + arg1)) = *((s32 *) (D_800AF8B4 + ((var_s3 << 5) + temp_s5))); *((u16 *) (((char *) (((*((u16 *) (((char *) arg1) + 0x40))) * 2) + arg1)) + 0x42)) = (u16) (*((u16 *) (D_800AF8B8 + ((var_s3 << 5) + temp_s5)))); *((u16 *) (((char *) arg1) + 0x40)) += 1; } } while (0); } while (0); } while (0); do { do { do { var_s3 += 1; } while (0); } while (0); } while (0); } while (0);
         var_v0 = temp_s6 + var_s3;
       }
 

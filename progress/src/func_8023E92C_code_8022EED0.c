@@ -1,7 +1,7 @@
 s32 playSfx(s32);
 s32 func_8023E4E8_code_8022EED0(void);
-extern u8 D_800BC6D4[];
-extern u8 D_800BC805[];
+extern u8 slotEntryPresent[];
+extern u8 slotEntryCount[];
 extern s8 D_800BCFA9;
 extern u8 D_800BCFAA;
 extern s8 D_800BD09E;
@@ -27,10 +27,10 @@ void func_8023E92C_code_8022EED0(s32 arg0, s8 arg1) {
             temp_v0_32 = var_v0_web - ((var_v0 >>= 4) * 0x10);
             arg0 = (s8)temp_v0_32;
             var_v0_web = (*(u8 *)((s8 *)&D_800BCFA9 + 0)); temp_v1_2 = var_v0_web * 0x134;
-            if (arg0 < (s32) *(D_800BC805 + temp_v1_2)) {
+            if (arg0 < (s32) *(slotEntryCount + temp_v1_2)) {
                 s32 var_v0_web_a1;
                 var_v0_web_a1 = (arg0 * 0xF); temp2 = var_v0_web_a1 + temp_v1_2;
-                if (*(D_800BC6D4 + temp2) == 0) {
+                if (*(slotEntryPresent + temp2) == 0) {
                     playSfx(0);
                     (*(s8 *)((s8 *)&D_800BCFA9 + 0xF5)) = 9;
                     do { do { (*(s8 *)((s8 *)&D_800BCFA9 + 1)) = temp_v0_32; } while (0); } while (0);

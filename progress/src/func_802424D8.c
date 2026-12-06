@@ -32,8 +32,8 @@ extern M2C_UNK D_800BC5EC;
 extern M2C_UNK D_800BC624;
 extern M2C_UNK D_800BC65C;
 extern M2C_UNK D_800BC694;
-extern M2C_UNK D_800BC804;
-extern M2C_UNK D_800BC805;
+extern M2C_UNK slotCapacity;
+extern M2C_UNK slotEntryCount;
 extern M2C_UNK D_800BC807;
 extern M2C_UNK D_800BCFA8;
 extern M2C_UNK D_800BCFAE;
@@ -108,8 +108,8 @@ void func_802424D8(u8 arg0, s32 arg1) {
     do {
         var_v0 = var_s1 << 0x18;
         temp_v1_3 = (var_v0 >> 0x18) * 0x134;
-        *((s8 *)&D_800BC804 + temp_v1_3) = 0x10;
-        *((s8 *)&D_800BC805 + temp_v1_3) = 0;
+        *((s8 *)&slotCapacity + temp_v1_3) = 0x10;
+        *((s8 *)&slotEntryCount + temp_v1_3) = 0;
         *((s8 *)&D_800BC807 + temp_v1_3) = 3;
         temp_v0_3 = var_s1 + 1;
         var_s1 = temp_v0_3;

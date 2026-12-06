@@ -1,6 +1,6 @@
 void *func_800588E4(s32);
 void func_80059094(void);
-void func_80059360(u8 *, u8 *);
+void copyString(u8 *, u8 *);
 s32 func_800F55B8_code_800F4F08(void);
 extern void *gameState;
 extern u8 D_8010824C;
@@ -45,8 +45,8 @@ group:
     playerIndex = 0;
     do {
         switch (playerBase[0x6F]) {
-            case 1: RECORD_PLAYER(0x2980,0xB4,0x364,0x2A00); func_80059360(recordDst,recordName); break;
-            case 3: RECORD_PLAYER(0x2984,0x160,0x38F,0x2A10); func_80059360(recordDst,recordName); break;
+            case 1: RECORD_PLAYER(0x2980,0xB4,0x364,0x2A00); copyString(recordDst,recordName); break;
+            case 3: RECORD_PLAYER(0x2984,0x160,0x38F,0x2A10); copyString(recordDst,recordName); break;
             default: goto next;
         }
     next:
@@ -58,8 +58,8 @@ group:
 solo: {
     u8 *playerBase;
     switch (GAME_STATE[0x6F]) {
-        case 1: RECORD_SOLO(0x2980,0x20C,0x3BA,0x2A20); func_80059360(recordDst,recordName); break;
-        case 3: RECORD_SOLO(0x2984,0x2B8,0x3E5,0x2A30); func_80059360(recordDst,recordName); break;
+        case 1: RECORD_SOLO(0x2980,0x20C,0x3BA,0x2A20); copyString(recordDst,recordName); break;
+        case 3: RECORD_SOLO(0x2984,0x2B8,0x3E5,0x2A30); copyString(recordDst,recordName); break;
         default: goto done;
     }
 }

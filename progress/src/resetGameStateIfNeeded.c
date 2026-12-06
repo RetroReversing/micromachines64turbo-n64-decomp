@@ -1,6 +1,6 @@
 s32 func_80058250();
 s32 func_80058338(void *);
-s32 func_80059360(void *, s32 *);
+s32 copyString(void *, s32 *);
 s32 func_800593C0(void *, s32 *);
 extern s32 gameStateSignature;
 extern void *gameState;
@@ -33,7 +33,7 @@ inline static s8 *inline_fn2(s8 *arg0, int arg1)
   if ((arg0 != 0) || ((func_800593C0(gameState, &gameStateSignature) & 0xFF) == 0))
   {
     index = 0;
-    func_80059360(gameState, &gameStateSignature);
+    copyString(gameState, &gameStateSignature);
     *((s32 *) inline_fn2((s8 *) gameState, 0x64)) = 0;
     *((s8 *) inline_fn2((s8 *) gameState, 0x68)) = 0;
     for (; index < 5; index++)
@@ -106,7 +106,7 @@ skipPlayers:
     {
       recordOffset = ((((index * 4) + index) * 0x10) + index) * 0x10;
       recordStateOffset = recordOffset + 0xA8;
-      func_80059360(inline_fn2(recordStateOffset + gameState, 1), *((s32 *) (&D_80096A14[index])));
+      copyString(inline_fn2(recordStateOffset + gameState, 1), *((s32 *) (&D_80096A14[index])));
       ((s8 *) (((u32) gameState) + recordOffset))[0xA8] = 3;
       *((s8 *) inline_fn2((s8 *) inline_fn2(gameState, recordOffset), 0xB2)) = index;
       func_80058338(recordStateOffset + gameState);

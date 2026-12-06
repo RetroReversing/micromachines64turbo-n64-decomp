@@ -11,7 +11,7 @@ extern u16 D_80247DC8;
 void func_80058338(void *);
 void func_8022489C_code_80222D60(void *, s16, s16);
 s32 func_802252A8_code_80222D60(s32);
-void func_8023E1F8_code_8022EED0(void);
+void refreshSlotEntryFlags(void);
 void func_8023E448_code_8022EED0(void);
 
 void func_8023ED14_code_8022EED0(void) {
@@ -92,5 +92,5 @@ s32 __repair_phase_s1;
     D_800BD09E = __repair_phase_v;
 skip:
     D_80247DC8 = D_80247DC8 - 1;
-    func_8023E1F8_code_8022EED0();
+    refreshSlotEntryFlags();
 }

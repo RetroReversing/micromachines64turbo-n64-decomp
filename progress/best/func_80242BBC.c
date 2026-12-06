@@ -31,10 +31,10 @@ s16 func_80057108(u8);                              /* extern */
 void startMenuAnim(u8 *, s32, s32, s16, s16, s16, u8);
 s32 func_800E6A94();                                /* extern */
 M2C_UNK func_800E6C9C(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_8023E1F8_code_8022EED0();              /* extern */
+M2C_UNK refreshSlotEntryFlags();              /* extern */
 M2C_UNK func_8023E6F0_code_8022EED0(M2C_UNK);       /* extern */
 M2C_UNK func_8023ED14_code_8022EED0();              /* extern */
-void func_8023EF94_code_8022EED0(s32);            /* extern */
+void loadSlotEntries(s32);            /* extern */
 s32 func_8023F3A8_code_8022EED0(M2C_UNK, M2C_UNK *); /* extern */
 s32 func_8023F690_code_8022EED0(M2C_UNK, M2C_UNK *); /* extern */
 M2C_UNK addHighScoreEntry(s8, M2C_UNK *); /* extern */
@@ -44,8 +44,8 @@ extern void *gameState;
 extern s8 D_80096B18;
 extern M2C_UNK D_800BC210;
 extern s32 D_800BC5E8;
-extern M2C_UNK D_800BC804;
-extern M2C_UNK D_800BC805;
+extern M2C_UNK slotCapacity;
+extern M2C_UNK slotEntryCount;
 extern M2C_UNK D_800BC806;
 extern M2C_UNK D_800BC807;
 extern u8 D_800BCFA9;
@@ -140,7 +140,7 @@ skip_input:
         }
         if (M2C_FIELD(&D_800BCFB5, u8 *, 0) == 0) {
             if (((M2C_FIELD(&D_800BCFB5, u8 *, 0xEA) == 0x14) | (M2C_FIELD(&D_800BCFB5, u8 *, 0xEA) == 0x1A)) != 0) {
-                if ((*((u8 *)&D_800BC804 + ((s8) temp_s2 * 0x134)) != 0) && (func_800366F0((s32) (s8) temp_s2) >= 8)) {
+                if ((*((u8 *)&slotCapacity + ((s8) temp_s2 * 0x134)) != 0) && (func_800366F0((s32) (s8) temp_s2) >= 8)) {
                     startMenuAnim((s8 *)&D_800BCFB5 - 7, 0, 0xF, 0, 0xFF, 0x7F, 1);
                     return 0;
 block_132:
@@ -161,7 +161,7 @@ block_153:
         M2C_FIELD(&D_800BCFA9, u8 *, 0xF5) = 3U;
         startMenuAnim((s8 *)&D_800BCFA9 + 3, 2, 0x1E, 0, -0x100, 0, 1);
         playSfx(9);
-        if ((M2C_FIELD(&D_800BCFA9, u8 *, 0xC) == 0) && (*((u8 *)&D_800BC804 + (M2C_FIELD(&D_800BCFA9, u8 *, 0) * 0x134)) != 0) && (func_800366F0((s32) M2C_FIELD(&D_800BCFA9, u8 *, 0)) >= 8)) {
+        if ((M2C_FIELD(&D_800BCFA9, u8 *, 0xC) == 0) && (*((u8 *)&slotCapacity + (M2C_FIELD(&D_800BCFA9, u8 *, 0) * 0x134)) != 0) && (func_800366F0((s32) M2C_FIELD(&D_800BCFA9, u8 *, 0)) >= 8)) {
             startMenuAnim((s8 *)&D_800BCFA9 + 5, 0, 0xF, 0, 0x7F, 0xFF, 1);
         }
         /* Duplicate return node #154. Try simplifying control flow for better match */
@@ -450,7 +450,7 @@ block_finish:
         return 0;
     case 16:
         if (func_8023EB80_code_8022EED0() & 0xFF) {
-            func_8023E1F8_code_8022EED0();
+            refreshSlotEntryFlags();
             func_8023E6F0_code_8022EED0(1);
             return 0;
         }
@@ -458,8 +458,8 @@ block_finish:
         return 0;
     case 17:
         if (func_8023EB80_code_8022EED0() & 0xFF) {
-            func_8023E1F8_code_8022EED0();
-            if ((s32) M2C_FIELD(&D_800BCFAA, u8 *, 0) < (*((u8 *)&D_800BC805 + (M2C_FIELD(&D_800BCFAA, u8 *, -1) * 0x134)) - 1)) {
+            refreshSlotEntryFlags();
+            if ((s32) M2C_FIELD(&D_800BCFAA, u8 *, 0) < (*((u8 *)&slotEntryCount + (M2C_FIELD(&D_800BCFAA, u8 *, -1) * 0x134)) - 1)) {
                 M2C_FIELD(&D_800BCFAA, u8 *, 0) = (u8) (M2C_FIELD(&D_800BCFAA, u8 *, 0) + 1);
                 if (M2C_FIELD(gameState, u8 *, 0x84) == 8) {
                     M2C_FIELD(&D_800BCFAA, s8 *, 0xF4) = 0xE;
@@ -498,7 +498,7 @@ block_finish:
         func_8023ED14_code_8022EED0();
         return 0;
     case 21:
-        func_8023EF94_code_8022EED0(M2C_FIELD(&D_800BCFA9, u8 *, 0));
+        loadSlotEntries(M2C_FIELD(&D_800BCFA9, u8 *, 0));
         M2C_FIELD(&D_800BCFA9, u8 *, 0xF4) = (u8) M2C_FIELD(&D_800BCFA9, u8 *, 0xF5);
         M2C_FIELD(&D_800BCFA9, u8 *, 0xF5) = 4U;
         M2C_FIELD(&D_800BCFA9, s8 *, 0xF6) = 6;
@@ -509,8 +509,8 @@ block_finish:
         if (M2C_FIELD(&D_800BCFB5, u8 *, 0) != 0) {
             *((u8 *)&D_800BC806 + (M2C_FIELD(&D_800BCFB5, u8 *, -0xC) * 0x134)) = 2;
             *((u8 *)&D_800BC807 + (M2C_FIELD(&D_800BCFB5, u8 *, -0xC) * 0x134)) = 2;
-            *((u8 *)&D_800BC804 + (M2C_FIELD(&D_800BCFB5, u8 *, -0xC) * 0x134)) = 0x10;
-            *((u8 *)&D_800BC805 + (M2C_FIELD(&D_800BCFB5, u8 *, -0xC) * 0x134)) = 0;
+            *((u8 *)&slotCapacity + (M2C_FIELD(&D_800BCFB5, u8 *, -0xC) * 0x134)) = 0x10;
+            *((u8 *)&slotEntryCount + (M2C_FIELD(&D_800BCFB5, u8 *, -0xC) * 0x134)) = 0;
             M2C_FIELD(&D_800BCFB5, u8 *, 0xEA) = 6U;
         } else {
             M2C_FIELD(&D_800BD09F, s8 *, 0) = 8;

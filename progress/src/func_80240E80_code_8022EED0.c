@@ -1,6 +1,6 @@
 s32 playSfx(s32);
 s32 func_8023E92C_code_8022EED0();
-extern u8 D_800BC805[];
+extern u8 slotEntryCount[];
 extern u8 D_800BC807[];
 extern u8 D_800BCFA9;
 extern u8 D_800BD09E[];
@@ -22,7 +22,7 @@ void func_80240E80_code_8022EED0(void)
   case 0xC:
     do { base = D_800BD09E; } while (0);
     if (base[-0xE9] == 0) goto fallback;
-    if (D_800BC805[base[-0xF5] * 0x134] != 0) goto write_e;
+    if (slotEntryCount[base[-0xF5] * 0x134] != 0) goto write_e;
 fallback:
     if (D_800BC807[D_800BCFA9 * 0x134] != 4) goto write_b;
 write_e:

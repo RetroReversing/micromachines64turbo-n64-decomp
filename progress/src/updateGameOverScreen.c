@@ -4,7 +4,7 @@ s32 startMenuAnim();
 s32 func_800578C4();
 s32 func_80057B60();
 s32 func_800588E4();
-s32 func_80059360();
+s32 copyString();
 s32 func_800E6C9C();
 s32 func_800EA908();
 s32 func_800EABB0();
@@ -92,9 +92,9 @@ inline static s32 inline_fn(u8 arg0) { return (s32)arg0; }
   {
     switch (*((u8 *) (((char *) gameState) + 0x70)))
     {
-    case 0: func_80059360(raceHudBase + 6, func_800EA908(0x46)); break;
-    case 1: func_80059360(raceHudBase + 6, func_800EA908(0x47)); break;
-    case 2: func_80059360(raceHudBase + 6, func_800EA908(0x48)); break;
+    case 0: copyString(raceHudBase + 6, func_800EA908(0x46)); break;
+    case 1: copyString(raceHudBase + 6, func_800EA908(0x47)); break;
+    case 2: copyString(raceHudBase + 6, func_800EA908(0x48)); break;
     }
     func_80057B60(raceHudBase + 6, raceHudBase + 0x54C, 0);
     if (func_800F557C_code_800F4F08() != 0)

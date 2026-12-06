@@ -1,10 +1,10 @@
-s32 func_8005939C(u8 *);
+s32 stringLength(u8 *);
 inline static int inline_fn(u8 arg0, u8 *arg1)
 {
   return -(arg0 == (*arg1));
 }
 
-s32 func_8005944C(u8 *arg0, u8 *arg1, s32 arg2)
+s32 stringsEqualUpTo(u8 *arg0, u8 *arg1, s32 arg2)
 {
   u8 *s1;
   u8 *s2;
@@ -19,8 +19,8 @@ s32 func_8005944C(u8 *arg0, u8 *arg1, s32 arg2)
   limit = arg2;
   do { result = 1; } while (0);
   i = 0;
-  len1 = func_8005939C(s1);
-  len2 = func_8005939C(s2);
+  len1 = stringLength(s1);
+  len2 = stringLength(s2);
   if ((len1 < limit) | (len2 < limit))
   {
     if (len1 != len2)

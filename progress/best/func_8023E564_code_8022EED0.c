@@ -1,5 +1,5 @@
-extern u8 D_800BC805[];
-extern u8 D_800BC6D4[];
+extern u8 slotEntryCount[];
+extern u8 slotEntryPresent[];
 extern u8 D_800BD09E;
 extern u8 D_800BCFA9;
 extern u8 D_800BCFAA;
@@ -31,7 +31,7 @@ s32 __repair_phase_off;
   {
     s32 index = *pb;
     off = index * 308;
-    if (D_800BC805[off] & 1)
+    if (slotEntryCount[off] & 1)
     {
       v0_b1 = pb[1];
       __repair_phase_s0 = v0_b1 - 1;
@@ -59,9 +59,9 @@ s32 __repair_phase_off;
   }
   while (0);
   s32 scaled; scaled = (u32)a0 << 4;
-  if (a0 < D_800BC805[off])
+  if (a0 < slotEntryCount[off])
   {
-    if (D_800BC6D4[(scaled-a0)+off] == 0)
+    if (slotEntryPresent[(scaled-a0)+off] == 0)
     {
       playSfx(0);
       pb[0xF5] = nine;
@@ -76,7 +76,7 @@ s32 __repair_phase_off;
     goto L6BC;
   }
   __repair_phase_off = inline_fn();
-  if (__repair_phase_a0 < D_800BC805[__repair_phase_off])
+  if (__repair_phase_a0 < slotEntryCount[__repair_phase_off])
   {
     v0 = __repair_phase_s0 - 2;
     goto L5F0;

@@ -3,7 +3,7 @@ inline static u8 __repair_inline(u8 a)
   return a;
 }
 
-s32 func_8005939C(u8 *);
+s32 stringLength(u8 *);
 s32 func_802388E0_code_8022EED0(u8);
 void *func_802389F8_code_8022EED0(u8 *arg0, void *arg1)
 {
@@ -17,7 +17,7 @@ void *func_802389F8_code_8022EED0(u8 *arg0, void *arg1)
   var_s1 = arg1;
   var_s2 = 0;
   loop_1:
-  if (var_s2 < func_8005939C(arg0))
+  if (var_s2 < stringLength(arg0))
   {
     temp = *var_s3;
     temp = __repair_inline(temp);

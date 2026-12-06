@@ -3,8 +3,8 @@ s32 func_800366F0(s32);
 s32 func_8023E3D4_code_8022EED0();
 s32 func_8023E564_code_8022EED0(void *);
 extern void *gameState;
-extern u8 D_800BC804;
-extern u8 D_800BC805;
+extern u8 slotCapacity;
+extern u8 slotEntryCount;
 extern u8 D_800BC807;
 extern u8 D_800BCFA9;
 extern u8 D_800BCFAB[];
@@ -61,7 +61,7 @@ void func_8024093C_code_8022EED0(void *arg0)
       s32 idx = (*((u8 *) (((char *) (&D_800BCFA9)) + 0)));
       s32 offs = idx * 0x134;
       var_v1 = var_v1 & 0xFF;
-      if (((*((u8 *) (((s8 *) (&D_800BC807)) + offs))) != 4) && ((*((u8 *) (((s8 *) (&D_800BC804)) + offs))) != 0))
+      if (((*((u8 *) (((s8 *) (&D_800BC807)) + offs))) != 4) && ((*((u8 *) (((s8 *) (&slotCapacity)) + offs))) != 0))
       {
         var_v1 = var_v1 & 0xFF;
         if (func_800366F0(idx) >= 8)
@@ -90,7 +90,7 @@ void func_8024093C_code_8022EED0(void *arg0)
         while (0);
  do { temp_v1 = (*((u8 *) (((char *) __fence_var_a0) + (-0xC)))) * 0x134; } while (0);
       }
-      if ((*((u8 *) (((s8 *) (&D_800BC805)) + temp_v1))) != 0)
+      if ((*((u8 *) (((s8 *) (&slotEntryCount)) + temp_v1))) != 0)
       {
         {
           void *__fence_var_a0;
@@ -99,7 +99,7 @@ void func_8024093C_code_8022EED0(void *arg0)
             __fence_var_a0 = var_a0;
           }
           while (0);
-          *((s8 *) (((char *) __fence_var_a0) + (-0xB))) = (s8) ((*((u8 *) (((s8 *) (&D_800BC805)) + temp_v1))) + 1);
+          *((s8 *) (((char *) __fence_var_a0) + (-0xB))) = (s8) ((*((u8 *) (((s8 *) (&slotEntryCount)) + temp_v1))) + 1);
         }
         case 9:
           func_8023E564_code_8022EED0(var_a0);

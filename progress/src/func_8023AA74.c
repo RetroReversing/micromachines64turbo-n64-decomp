@@ -2,7 +2,7 @@ s32 getPadInput();
 s32 playSfx(s32);
 s32 isMenuAnimRunning(u8);
 s32 startMenuAnim(u8 *, s32, s32, s32, s32, s32, s32);
-s32 func_80059360(void *, u8 *);
+s32 copyString(void *, u8 *);
 s32 func_800681C8(s32);
 s32 func_8023A524_code_8022EED0(s32);
 void func_8023A608_code_8022EED0(s32);
@@ -94,7 +94,7 @@ s32 func_8023AA74(s32 arg0)
       {
         if (*((u8 *)&D_800BC428 - 1) != 0)
         {
-          func_80059360((((*(u8 *)((s8 *)gameState + 0x84)) * 0x510) + (s8 *)gameState) - 0x467, (s8 *)&D_800BC428 - 0x10);
+          copyString((((*(u8 *)((s8 *)gameState + 0x84)) * 0x510) + (s8 *)gameState) - 0x467, (s8 *)&D_800BC428 - 0x10);
         }
         D_800BC428.b2 = 2;
         startMenuAnim(&D_800BC428.b3, 3, 0xF, 0, 0, -0xA0, 1);

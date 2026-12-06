@@ -1,5 +1,5 @@
 s32 func_80058C94();
-s32 func_80059360(u8 *, u8 *);
+s32 copyString(u8 *, u8 *);
 s32 func_800593C0(u8 *, s32 *);
 s32 func_800E52A0(s32, void *, s32, s32 *);
 s32 func_8023037C_code_8022EED0(u8 *, u8 *, int, s32 *, s32, u8 *, s32 *);
@@ -8,12 +8,12 @@ s32 func_802400F0_code_8022EED0(u8 *, u8 *);
 s32 func_80243F00_code_80243F00(s32 *, void *, void *, u8);
 s32 sprintf();
 extern s32 gameState;
-extern u8 D_800BCE06[];
-extern u8 D_800BCF66[];
+extern u8 pakEntryNames[];
+extern u8 pakEntryIds[];
 extern u8 D_800BCFA9;
 extern u8 D_800BD07F;
 extern u8 D_800BD099;
-extern s32 D_8022E950;
+extern s32 pakEntryTag;
 extern s32 D_8022E958;
 extern s32 D_8022E960;
 extern u8 D_8022E974;
@@ -46,12 +46,12 @@ void func_802401D4_code_8022EED0(s8 arg0)
     temp_s1 = (0x2928 + gameState) + (arg0 * 5); } while (0);
   }
   while (0);
-  func_80059360(&D_800BD099, &D_8022E974);
+  copyString(&D_800BD099, &D_8022E974);
   { u8 *__repair_byte_address = &D_800BD099; *__repair_byte_address -= 1; }
   do
   {
     (*(u8 *)((s8 *)&D_800BCFA9 + 0xF0)) += 1;
-    sprintf(&D_800BD07F, &D_8022E958, &D_8022E950, temp_s5 + 1);
+    sprintf(&D_800BD07F, &D_8022E958, &pakEntryTag, temp_s5 + 1);
   }
   while (!(func_802400F0_code_8022EED0(&D_800BD07F, ((u8 *) ((u8 *) &D_800BCFA9 + 0xF0))) & 0xFF));
   do
@@ -65,13 +65,13 @@ void func_802401D4_code_8022EED0(s8 arg0)
         var_v0 = temp_v1 + 0xFF;
       }
       *((u8 *) (((char *) temp_s1) + 4)) = (u8) (temp_v1 - (((var_v0 >> 8) << 5) << 3));
-      *((u8 *) (((char *) temp_s1) + 0)) = (u8) (*(u8 *)((s8 *)D_800BCF66 + 0x43));
+      *((u8 *) (((char *) temp_s1) + 0)) = (u8) (*(u8 *)((s8 *)pakEntryIds + 0x43));
       do { do { func_8023EA58_code_8022EED0(arg0, temp_s1 + 1, *((u8 *) (((char *) temp_s1) + 4))); } while (0); } while (0);
-      do { sprintf(&D_80247C08, &D_8022E960, &D_8022E950, *((u8 *) (((char *) temp_s1) + 1)), (void *) (*((u8 *) (((char *) temp_s1) + 2))), (s32) (*((u8 *) (((char *) temp_s1) + 3))), (s32) (*((u8 *) (((char *) temp_s1) + 4)))); } while (0);
+      do { sprintf(&D_80247C08, &D_8022E960, &pakEntryTag, *((u8 *) (((char *) temp_s1) + 1)), (void *) (*((u8 *) (((char *) temp_s1) + 2))), (s32) (*((u8 *) (((char *) temp_s1) + 3))), (s32) (*((u8 *) (((char *) temp_s1) + 4)))); } while (0);
       var_s2 = 0; var_s0 = 0;
       for (;;)
       {
-        if (!(func_80243F00_code_80243F00(sp38_arg, ((((var_s0 * 2) + var_s0) * 4 - var_s0) * 2) + D_800BCE06, (4 * var_s0) + D_800BCF66, *((u8 *) (((char *) D_800BCE06) + 0x1A3))) & 0xFF))
+        if (!(func_80243F00_code_80243F00(sp38_arg, ((((var_s0 * 2) + var_s0) * 4 - var_s0) * 2) + pakEntryNames, (4 * var_s0) + pakEntryIds, *((u8 *) (((char *) pakEntryNames) + 0x1A3))) & 0xFF))
         {
           var_s0 += 1;
           goto block_13;
@@ -96,7 +96,7 @@ void func_802401D4_code_8022EED0(s8 arg0)
     while (0);
   }
   while (var_s2 & 0xFF);
-  { u8 *p = &D_800BCFA9; s32 product = *p * 0x134; u8 *offset = p - 0x7E5; func_80059360(offset + product + arg0 * 4, (&D_800BCFA9) + 0xF0);
+  { u8 *p = &D_800BCFA9; s32 product = *p * 0x134; u8 *offset = p - 0x7E5; copyString(offset + product + arg0 * 4, (&D_800BCFA9) + 0xF0);
   func_800E52A0(0, temp_s5, w & 0xFFFF, &D_8025A7F0);
   sprintf((&D_800BCFA9) + 0xE, &D_8022E978, (s32 *) 3, *((u8 *) (((char *) temp_s5) + 0xA)), temp_s5 + 1);
   if (func_8023037C_code_8022EED0((&D_800BCFA9) + 0xD6, ((&D_800BCFA9) + 0xE) + 0xE2, (unsigned int) *p, &D_8025A7F0, (w + 0x7F) & 0xF80, (&D_800BCFA9) + 0xE, &D_80247BC4) & 0xFF)

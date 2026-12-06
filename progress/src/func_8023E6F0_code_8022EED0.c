@@ -1,5 +1,5 @@
-extern u8 D_800BC805[];
-extern u8 D_800BC6D4[];
+extern u8 slotEntryCount[];
+extern u8 slotEntryPresent[];
 extern u8 D_800BD09E;
 extern u8 D_800BCFA9;
 extern u8 D_800BCFAA;
@@ -41,8 +41,8 @@ s32 __repair_phase_a0;
     if (a0 < 0) goto L6BC;
     do {
         off = (*pb) * 308;
-        if (a0 < D_800BC805[off]) {
-            if (D_800BC6D4[off + (a0 * 15)] == 0) {
+        if (a0 < slotEntryCount[off]) {
+            if (slotEntryPresent[off + (a0 * 15)] == 0) {
                 do { do { do { do { pb[0xF5] = nine; } while (0); } while (0); } while (0); } while (0);
                 do { do { do { do { pb[1] = v0_1; } while (0); } while (0); } while (0); } while (0);
                 return;
@@ -53,7 +53,7 @@ s32 __repair_phase_a0;
     } while (0);
     if (__repair_phase_a0 < 0) goto L6BC;
     __repair_phase_off = (*pb) * 308;
-    if (__repair_phase_a0 < D_800BC805[__repair_phase_off]) goto L72B;
+    if (__repair_phase_a0 < slotEntryCount[__repair_phase_off]) goto L72B;
  L6BC:
     v0 = a3 + 1; a3 = v0; if ((s8)a3 < 2) goto L720;
     v0=14; D_800BD09E=v0;

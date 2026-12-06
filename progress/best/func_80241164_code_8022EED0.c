@@ -18,13 +18,13 @@ extern u8 D_800BBE70;
 extern s32 D_800BBE84;
 extern volatile unsigned short D_800BBE86;
 extern u8 D_800BBE8C;
-extern u8 D_800BC6D4;
-extern u8 D_800BC6D6;
-extern u8 D_800BC6D7;
-extern u8 D_800BC6D8;
-extern u8 D_800BC6D9;
-extern u8 D_800BC804;
-extern u8 D_800BC805;
+extern u8 slotEntryPresent;
+extern u8 slotEntryId3;
+extern u8 slotEntryId0;
+extern u8 slotEntryId1;
+extern u8 slotEntryId2;
+extern u8 slotCapacity;
+extern u8 slotEntryCount;
 extern u8 D_800BC806;
 extern u8 D_800BC807;
 extern u8 D_800BCFA9;
@@ -146,7 +146,7 @@ void func_80241164_code_8022EED0(unsigned int arg0)
       {
         s32 trackIndex = ((u8 *) (&D_800BD09E))[-0xF5];
         temp_v1_2 = trackIndex * 0x134;
-        if ((((u32) ((*((&D_800BC807) + temp_v1_2)) - 1)) < 2U) && (((*((&D_800BC804) + temp_v1_2)) == 0) || (func_800366F0(*((u8 *) (((s8 *) (&D_800BD09E)) + (-0xF5)))) < 8)))
+        if ((((u32) ((*((&D_800BC807) + temp_v1_2)) - 1)) < 2U) && (((*((&slotCapacity) + temp_v1_2)) == 0) || (func_800366F0(*((u8 *) (((s8 *) (&D_800BD09E)) + (-0xF5)))) < 8)))
         {
           var_s0 = 1;
         }
@@ -165,9 +165,9 @@ void func_80241164_code_8022EED0(unsigned int arg0)
       temp_v0_2 = __repair_phase_temp_s0_2 * 0x38;
       drawFillRect(&D_80247E1C, 0, (s16) ((*((u16 *) (((u8 *) (&D_800BBE84)) + temp_v0_2))) + (arg0 + 0xA0)), (s16) ((*((u16 *) (((u8 *) (&D_800BBE86)) + temp_v0_2))) + 0x79));
       temp_v1_3 = (*((u8 *) (((s8 *) (&D_800BCFA9)) + 0))) * 0x134;
-      if (__repair_phase_temp_s0_2 < ((s32) (*((&D_800BC805) + temp_v1_3))))
+      if (__repair_phase_temp_s0_2 < ((s32) (*((&slotEntryCount) + temp_v1_3))))
       {
-        if (((*(((u8 *) (&D_800BCFA9)) + 0xC)) && ((temp_s1 = (__repair_phase_temp_s0_2 * 15) + temp_v1_3, (&D_800BC6D4)[temp_s1]))) || D_8025A7E0)
+        if (((*(((u8 *) (&D_800BCFA9)) + 0xC)) && ((temp_s1 = (__repair_phase_temp_s0_2 * 15) + temp_v1_3, (&slotEntryPresent)[temp_s1]))) || D_8025A7E0)
         {
           var_s2 = 0x7F;
         }
@@ -187,7 +187,7 @@ void func_80241164_code_8022EED0(unsigned int arg0)
             track = ((u8 *) (&D_800BD09E))[-0xF3];
             temp_a2 = inline_fn2(track);
             temp_a1 = trackData + temp_a2;
-            if ((((((&D_800BC6D7)[temp_a0_2] == ((u8 *) temp_a1)[0x2929]) && ((&D_800BC6D8)[temp_a0_2] == ((u8 *) temp_a1)[0x292A])) && ((&D_800BC6D9)[temp_a0_2] == ((u8 *) temp_a1)[0x292B])) && ((&D_800BC6D6)[temp_a0_2] == ((u8 *) temp_a1)[0x292C])) && trackData[(track * 0x510) + 0xB3])
+            if ((((((&slotEntryId0)[temp_a0_2] == ((u8 *) temp_a1)[0x2929]) && ((&slotEntryId1)[temp_a0_2] == ((u8 *) temp_a1)[0x292A])) && ((&slotEntryId2)[temp_a0_2] == ((u8 *) temp_a1)[0x292B])) && ((&slotEntryId3)[temp_a0_2] == ((u8 *) temp_a1)[0x292C])) && trackData[(track * 0x510) + 0xB3])
             {
               do
               {
@@ -215,7 +215,7 @@ void func_80241164_code_8022EED0(unsigned int arg0)
         func_80224D84_code_80222D60(var_a0_3, var_s0_2, 0xFFFF);
       }
       else
-        if (temp_s1 = var_s3, temp_v1_3 = (*((u8 *) (((s8 *) (&D_800BCFA9)) + 0))) * 0x134, temp_s1 < (16 - (&D_800BC804)[temp_v1_3]))
+        if (temp_s1 = var_s3, temp_v1_3 = (*((u8 *) (((s8 *) (&D_800BCFA9)) + 0))) * 0x134, temp_s1 < (16 - (&slotCapacity)[temp_v1_3]))
       {
         temp_s0_2 = var_s3 * 0x38;
         do
@@ -247,7 +247,7 @@ void func_80241164_code_8022EED0(unsigned int arg0)
     func_8022489C_code_80222D60((&D_800BD09E) - 0xC3E, arg0, 0);
     if ((*((u8 *) (((s8 *) (&D_800BD09E)) + (-0xE9)))) != 0)
     {
-      if ((*((u8 *) (((u8 *) (&D_800BC805)) + ((*((u8 *) (((s8 *) (&D_800BD09E)) + (-0xF5)))) * 0x134)))) == 0)
+      if ((*((u8 *) (((u8 *) (&slotEntryCount)) + ((*((u8 *) (((s8 *) (&D_800BD09E)) + (-0xF5)))) * 0x134)))) == 0)
       {
         if (((u32) D_80247E18) < 0xFU)
         {
@@ -281,7 +281,7 @@ void func_80241164_code_8022EED0(unsigned int arg0)
       func_8023E0A0_code_8022EED0(var_a0_4, 0);
       return;
     }
-    sprintf((s32 *) (((s8 *) (&D_800BCFA9)) + 0xE), func_800EA908(0x52), (void *) (*((u8 *) (((u8 *) (&D_800BC804)) + ((*((u8 *) (((s8 *) (&D_800BCFA9)) + 0))) * 0x134)))));
+    sprintf((s32 *) (((s8 *) (&D_800BCFA9)) + 0xE), func_800EA908(0x52), (void *) (*((u8 *) (((u8 *) (&slotCapacity)) + ((*((u8 *) (((s8 *) (&D_800BCFA9)) + 0))) * 0x134)))));
     var_a0 = (s32 *) (((s8 *) (&D_800BCFA9)) + 0xE);
     var_a1_2 = (&D_800BCFA9) - 0xB35;
     var_a2 = 0xFFFF;

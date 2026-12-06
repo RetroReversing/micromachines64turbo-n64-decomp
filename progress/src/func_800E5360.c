@@ -1,4 +1,4 @@
-s32 func_8005939C(u8 *);
+s32 stringLength(u8 *);
 
 void func_800E5360(u8 arg0, u8 *arg1, u8 *arg2, s32 arg3, u8 *arg4) {
     volatile u64 scratch;
@@ -8,7 +8,7 @@ void func_800E5360(u8 arg0, u8 *arg1, u8 *arg2, s32 arg3, u8 *arg4) {
     s32 j;
 
     n = arg3 & 0xFFFF;
-    len = func_8005939C(arg1);
+    len = stringLength(arg1);
     j = 0;
     i = 0;
     if (n != 0) {

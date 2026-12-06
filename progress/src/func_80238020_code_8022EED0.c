@@ -5,7 +5,7 @@ s32 func_800E6A18(s32 *, s32, s32);
 s32 func_800E6C9C(s32, s32, s32 *);
 extern s32 D_305A3A0;
 extern void *gameState;
-extern s32 D_800BBB50;
+extern s32 slotTable;
 extern s32 D_800BBB70;
 extern s32 D_800BBB74;
 extern s32 D_800BBB78;
@@ -49,7 +49,7 @@ void func_80238020_code_8022EED0(void) {
         var_v1 += 1;
     } while (var_v1 != 5);
     func_800E6C9C(5, 3, __base_D_305A3A0);
-    initHudPanel(&D_800BBB50, 1, 1, 1, -0xA0, -0x30, 0x140, 0x40);
+    initHudPanel(&slotTable, 1, 1, 1, -0xA0, -0x30, 0x140, 0x40);
     p = &D_800BBC4C;
     *p = 0;
     startMenuAnim(p + 1, 2, 0xF, 0, 0x140, 0, 1);

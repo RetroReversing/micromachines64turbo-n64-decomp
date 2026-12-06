@@ -10,7 +10,7 @@ M2C_UNK func_800EFB58(void *, M2C_UNK, M2C_UNK);
 void func_8022489C_code_80222D60(void *, s16, s16);
 void func_80224D84_code_80222D60(s32, void *, M2C_UNK);
 void func_80225034_code_80222D60(void *, s32, s32);
-extern M2C_UNK D_800BBB50;
+extern M2C_UNK slotTable;
 extern M2C_UNK D_800BBC00;
 extern M2C_UNK D_800BBD88;
 extern M2C_UNK D_800BBD8C;
@@ -58,7 +58,7 @@ s32 func_80223D2C_code_80222D60(void) {
                 var_s1 = D_800BBE0C == 5;
             }
             temp_v1 = var_s1 * 0x2C;
-            temp_v0 = (void *)((s8 *)&D_800BBB50 + temp_v1);
+            temp_v0 = (void *)((s8 *)&slotTable + temp_v1);
             *(s32 *)((s8 *)temp_v0 + 0x244) = a0_val;
             *(s32 *)((s8 *)temp_v0 + 0x240) = a0_val;
             *(s32 *)((s8 *)&D_800BBD8C + temp_v1) = a0_val;
@@ -83,8 +83,8 @@ s32 func_80223D2C_code_80222D60(void) {
             var_a1 = temp_s3 << 0x10;
         }
     }
-    func_800578C4(&D_800BBB50, var_a1 >> 0x10, 0);
-    func_80057B60(func_800EA908(0xC5), &D_800BBB50, 0x7FD);
+    func_800578C4(&slotTable, var_a1 >> 0x10, 0);
+    func_80057B60(func_800EA908(0xC5), &slotTable, 0x7FD);
     var_s1 = 0;
     for (; var_s1 < 7; var_s1++) {
         temp_s0 = (void *)((s8 *)&D_800BBC00 + (((var_s1 * 8) - var_s1) * 8));

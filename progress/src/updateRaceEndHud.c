@@ -6,7 +6,7 @@ s32 func_80057108();
 M2C_UNK startMenuAnim(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
 M2C_UNK func_800578C4(void *, M2C_UNK, s16);
 M2C_UNK func_80057B60(M2C_UNK *, void *, M2C_UNK);
-M2C_UNK func_80059360(void *, M2C_UNK *);
+M2C_UNK copyString(void *, M2C_UNK *);
 s32 func_800684A0();
 M2C_UNK func_800E6C9C(M2C_UNK, M2C_UNK);
 s32 func_800E8B6C(s32);
@@ -86,7 +86,7 @@ extern void *raceHudBase;
         sprintf(raceHudBase + 6, textFormat, func_800E8B6C(*(u8 *)(gameState + 0x2950)));
         break;
     case 8:
-        func_80059360(raceHudBase + 6, func_800EA908(0x44));
+        copyString(raceHudBase + 6, func_800EA908(0x44));
         break;
     case 3:
     case 5:

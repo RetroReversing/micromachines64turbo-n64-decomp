@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80059360(s32, M2C_UNK *, s32);         /* extern */
+M2C_UNK copyString(s32, M2C_UNK *, s32);         /* extern */
 M2C_UNK func_800E5360(M2C_UNK, M2C_UNK *, M2C_UNK *, M2C_UNK, s32); /* extern */
 M2C_UNK sprintf(M2C_UNK *, M2C_UNK *, s32);         /* extern */
 extern M2C_UNK D_800CDB80;
@@ -30,19 +30,19 @@ void func_800E542C(s32 arg0, s32 arg1) {
     temp_v1 = arg1 & 0xFF;
     switch (temp_v1) {
     case 0:
-        func_80059360(arg0, &D_800CDB80, arg1);
+        copyString(arg0, &D_800CDB80, arg1);
         return;
     case 1:
-        func_80059360(arg0, &D_800CDB88, arg1);
+        copyString(arg0, &D_800CDB88, arg1);
         return;
     case 2:
-        func_80059360(arg0, &D_800CDB90, arg1);
+        copyString(arg0, &D_800CDB90, arg1);
         return;
     case 3:
-        func_80059360(arg0, &D_800CDB9C, arg1);
+        copyString(arg0, &D_800CDB9C, arg1);
         return;
     case 4:
-        func_80059360(arg0, &D_800CDBA8, arg1);
+        copyString(arg0, &D_800CDBA8, arg1);
         return;
     default:
         sprintf(&sp18, &D_800CDBB0, arg1 & 0xFF);

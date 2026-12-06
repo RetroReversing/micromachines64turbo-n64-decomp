@@ -16,15 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80059360(s32, M2C_UNK *);              /* extern */
-s32 func_802304B0_code_8022EED0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
+M2C_UNK copyString(s32, M2C_UNK *);              /* extern */
+s32 findPakEntry(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
 
 s32 func_80243F00_code_80243F00(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
     u8 buf[512];
 
-    if (!(!(func_802304B0_code_8022EED0(arg1, arg2, arg3, 0, 0, (M2C_UNK *)buf) & 0xFF)))
+    if (!(!(findPakEntry(arg1, arg2, arg3, 0, 0, (M2C_UNK *)buf) & 0xFF)))
     {
-    func_80059360(arg0, (M2C_UNK *)(buf + 0x44));
+    copyString(arg0, (M2C_UNK *)(buf + 0x44));
     return 1;
     }
     return 0;

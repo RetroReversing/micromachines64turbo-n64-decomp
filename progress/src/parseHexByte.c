@@ -1,4 +1,4 @@
-s32 func_8023EAEC_code_8022EED0(s32 arg0) {
+s32 parseHexByte(s32 arg0) {
  s32 val, shifted;
  s8 i;
  val = 0;

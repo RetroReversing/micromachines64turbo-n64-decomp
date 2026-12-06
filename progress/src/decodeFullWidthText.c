@@ -1,4 +1,4 @@
-s8 *func_80238AA8_code_8022EED0(u8 *arg0, s8 *arg1) {
+s8 *decodeFullWidthText(u8 *arg0, s8 *arg1) {
     u8 *p;
     s8 *out;
     u16 c;

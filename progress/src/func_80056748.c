@@ -9,7 +9,7 @@ s32 func_802248D4_code_80222D60(s32 *, s32 *, s32, s32, s32, s32, s32, s32, s32,
 s32 func_80237BBC_code_8022EED0(u8);
 extern s32 D_80096520;
 extern void *gameState;
-extern s32 D_800BBB50;
+extern s32 slotTable;
 extern s32 D_800BBB70;
 extern s32 D_800BBBA8;
 extern u8 secondaryMenuState;
@@ -28,7 +28,7 @@ void func_80056748(void)
     char unused[8];
 
     D_80096520 = 0xFFFF;
-    initHudPanel(&D_800BBB50, 3, 2, 1, -0xA0, -0x46, 0x130, 0xC);
+    initHudPanel(&slotTable, 3, 2, 1, -0xA0, -0x46, 0x130, 0xC);
     func_802248D4_code_80222D60(&D_800BBB70, &D_800BD0A0, 3, 0, 0, 0xAA, 0, 0x58, 0xC0, 0x18);
     *((s8 *)(&secondaryMenuState) + 0) = 0;
     *((s8 *)(&secondaryMenuState) + 1) = 0;

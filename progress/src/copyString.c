@@ -1,5 +1,5 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-void func_80059360(u8 *arg0, u8 *arg1) {
+void copyString(u8 *arg0, u8 *arg1) {
     u8 *var_a0;
     u8 *var_a1;
 

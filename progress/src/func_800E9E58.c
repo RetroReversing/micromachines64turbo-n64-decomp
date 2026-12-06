@@ -6,7 +6,7 @@ s32 func_800E6A18();
 s32 func_800E6C9C();
 s32 func_800EA908();
 s32 func_802248D4_code_80222D60();
-extern char D_800BBB50[];
+extern char slotTable[];
 extern char D_800BBB70[];
 extern char D_800BBB90[];
 extern char D_800BBBB0[];
@@ -31,7 +31,7 @@ void func_800E9E58(void) {
 
     prevButtons = 0xFFFF;
     func_800E6C9C(5, 3);
-    initHudPanel(D_800BBB50, 1, 1, 1, -0x18, -0x38, 0x50, 0x10);
+    initHudPanel(slotTable, 1, 1, 1, -0x18, -0x38, 0x50, 0x10);
     initHudPanel(D_800BBB70, 1, 1, 1, 0x40, -0x38, 0x50, 0x10);
     initHudPanel(D_800BBB90, 3, 2, 0, -0xA0, -0x46, 0x130, 0xC);
     func_802248D4_code_80222D60(D_800BBD30, D_800BD0A0, 3, 0, 0, 0xAA, 0x4A, 0x65, 0x18, 0x18);

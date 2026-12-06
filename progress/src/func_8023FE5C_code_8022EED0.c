@@ -1,4 +1,4 @@
-s32 func_80059360();
+s32 copyString();
 s32 func_800593C0();
 s32 func_800E52A0();
 s32 func_802301F0_code_8022EED0();
@@ -13,7 +13,7 @@ extern char D_800BCFB4[];
 extern char D_800BD07F[];
 extern u8 data_800BD099;
 extern u8 D_800BD099;
-extern char D_8022E950[];
+extern char pakEntryTag[];
 extern char D_8022E958[];
 extern char D_8022E960[];
 extern char D_8022E974[];
@@ -40,9 +40,9 @@ u8 *__repair_phase_p;
     s2 = (u8 *)(gameState + 0x2928 + arg0 * 5);
     size = 0x510;
     s3 = s2[0];
-    sprintf(sp38, D_8022E960, D_8022E950, s2[1], s2[2], s2[3], s2[4]);
-    sprintf(D_800BD07F, D_8022E958, D_8022E950, s6 + 1);
-    func_80059360(&D_800BD099, D_8022E974);
+    sprintf(sp38, D_8022E960, pakEntryTag, s2[1], s2[2], s2[3], s2[4]);
+    sprintf(D_800BD07F, D_8022E958, pakEntryTag, s6 + 1);
+    copyString(&D_800BD099, D_8022E974);
     p = &data_800BD099;
     var_s5 = 0;
     *p -= 1;
@@ -69,7 +69,7 @@ u8 *__repair_phase_p;
     }
     func_802305E4_code_8022EED0(D_800BD07F, D_800BD07F + 0x1A, s3);
     func_8023EA58_code_8022EED0((s8) arg0, s2 + 1, s2[4]);
-    sprintf(D_80247C08, D_8022E960, D_8022E950, s2[1], s2[2], s2[3], s2[4]);
+    sprintf(D_80247C08, D_8022E960, pakEntryTag, s2[1], s2[2], s2[3], s2[4]);
     func_800E52A0(0, s6, (u16) size, D_8025A7F0);
     sprintf(D_800BCFB4 + 3, D_8022E978, 3, s6[0xA], s6 + 1);
     while (func_802301F0_code_8022EED0(s3) & 0xFF) {

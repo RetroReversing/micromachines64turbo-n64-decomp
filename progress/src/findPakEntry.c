@@ -5,7 +5,7 @@ inline static int inline_fn(s32 arg0, s32 arg1, s32 arg2, s32 *arg3, int arg4, i
   return func_800350B0(arg0, arg1, arg2, arg3, arg4, arg5) == arg6;
 }
 
-s32 func_802304B0_code_8022EED0(s32 arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4, s32 *arg5)
+s32 findPakEntry(s32 arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4, s32 *arg5)
 {
   s32 *var_s1;
   s32 var_v0;

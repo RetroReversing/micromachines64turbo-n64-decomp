@@ -1,7 +1,7 @@
 extern u8 D_800BBDE8[];
 extern s32 gameState;
 extern s16 D_80096B10;
-extern u8 D_800BBB50[];
+extern u8 slotTable[];
 extern u8 D_800BBD18[];
 extern u8 D_800CDC70[];
 extern u8 D_800BBB90[];
@@ -45,7 +45,7 @@ body:
     base = gameState;
     sprintf(D_800BBD18, D_800CDC70, p, ((struct { u8 pad[0x2980]; struct { u8 p0[0xA]; u8 ma; u8 pb[5]; } e[1]; } *)base)->e[D_80096B10].ma * 0x510 + base + 0xA9);
     
-    func_800578C4(D_800BBB50, temp_s3, 0);
+    func_800578C4(slotTable, temp_s3, 0);
     func_80057B60(D_800BBD18, D_800BBD18 - 0x1C8, 0);
     i = 0;
     do {
