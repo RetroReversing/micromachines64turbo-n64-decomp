@@ -1,5 +1,5 @@
 s32 func_800476F0();
-s32 func_800477F8();
+s32 readTrackGrid();
 extern s32 D_800B2D54;
 extern s32 D_800B2D58;
 extern s32 D_800B2D5C;
@@ -27,9 +27,9 @@ s32 func_8004351C(void) {
             temp_a1 = (D_800B3004 * 0x18) + D_80209528;
             D_800B3004 += 1;
             if (*(u8 *)(D_800B2D58 + var_s0) != 0) {
-                var_s2 = func_800477F8(var_s2, temp_a1);
+                var_s2 = readTrackGrid(var_s2, temp_a1);
             } else {
-                func_800477F8(D_800B2D54, temp_a1);
+                readTrackGrid(D_800B2D54, temp_a1);
             }
             var_s0 += 1;
             var_s1 += 1;
