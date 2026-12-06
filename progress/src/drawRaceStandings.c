@@ -18,7 +18,7 @@ extern s8 D_800BBC04;
 extern s8 D_800BBC43;
 extern s8 D_800BBD2C;
 extern s16 D_800BBDFC;
-extern s32 D_800BBDFE;
+extern s32 selectCursor;
 extern s8 D_80222CC0;
 extern f32 D_80222CD0;
 extern s32 D_80228440;
@@ -51,8 +51,8 @@ s32 drawRaceStandings(void) {
 
     racerCountU16 = *((u8 *)gameState + 0x85);
     raceMode = func_80225A84_code_80222D60();
-    rowIndex = *((u16 *)((s8 *)&D_800BBDFE));
-    rowY = getHudSlotValue(*((u8 *)((s8 *)&D_800BBDFE + 7))) - 0x44;
+    rowIndex = *((u16 *)((s8 *)&selectCursor));
+    rowY = getHudSlotValue(*((u8 *)((s8 *)&selectCursor + 7))) - 0x44;
     if (rowY >= -0x77)
     {
         do
@@ -101,41 +101,41 @@ s32 drawRaceStandings(void) {
             rowIndex = nextIndex;
         } while (rowY < 0x78);
     }
-    tableIdx = func_8022517C_code_80222D60((s32) *((u16 *)((s8 *)&D_800BBDFE)));
+    tableIdx = func_8022517C_code_80222D60((s32) *((u16 *)((s8 *)&selectCursor)));
     if (raceMode == 5)
     {
-        func_80225034_code_80222D60((s8 *)&D_800BBDFE - 0x272, *((u8 *)((s8 *)&D_800BBDFE + 0x11)) == 0, 0x1800);
-        func_80225034_code_80222D60((s8 *)&D_800BBDFE - 0x2AA, *((u8 *)((s8 *)&D_800BBDFE + 0x11)), 0x1800);
-        drawHudText(getHudString(0x55), (s8 *)&D_800BBDFE - 0x23A, 0);
-        func_80224D84_code_80222D60(getHudString(3), (s8 *)&D_800BBDFE - 0x272, 0);
-        func_80224D84_code_80222D60(getHudString(2), (s8 *)&D_800BBDFE - 0x2AA, 0);
+        func_80225034_code_80222D60((s8 *)&selectCursor - 0x272, *((u8 *)((s8 *)&selectCursor + 0x11)) == 0, 0x1800);
+        func_80225034_code_80222D60((s8 *)&selectCursor - 0x2AA, *((u8 *)((s8 *)&selectCursor + 0x11)), 0x1800);
+        drawHudText(getHudString(0x55), (s8 *)&selectCursor - 0x23A, 0);
+        func_80224D84_code_80222D60(getHudString(3), (s8 *)&selectCursor - 0x272, 0);
+        func_80224D84_code_80222D60(getHudString(2), (s8 *)&selectCursor - 0x2AA, 0);
         {
             u8 *base = gameState;
-            if ((base + *(u16 *)&D_800BBDFE)[0x8F] & 0x80)
+            if ((base + *(u16 *)&selectCursor)[0x8F] & 0x80)
                 { s32 off = base[0x84] * 0x510; drawHudText(off + (s8 *)gameState - 0x467, &D_800BBC04, 0); }
             else
                 {
-                u8 index = (base + *(u16 *)&D_800BBDFE)[0x8F];
-                drawHudText((s8 *)(index * 0x510 + (u32)base + 0xA9), (s8 *)&D_800BBDFE - 0x1FA, 0);
+                u8 index = (base + *(u16 *)&selectCursor)[0x8F];
+                drawHudText((s8 *)(index * 0x510 + (u32)base + 0xA9), (s8 *)&selectCursor - 0x1FA, 0);
                 }
         }
     } else {
-    caseKind = func_80225150_code_80222D60(*((u16 *)((s8 *)&D_800BBDFE)));
+    caseKind = func_80225150_code_80222D60(*((u16 *)((s8 *)&selectCursor)));
     if (caseKind == 1) goto table_case;
     switch (caseKind)
     {
       case 0:
                 {
                     s8 *base = gameState;
-                    u16 id = *(u16 *)&D_800BBDFE;
+                    u16 id = *(u16 *)&selectCursor;
                     u8 index = ((u8 *)base + id)[0x8F];
                     racerData = index * 0x510 + 0xA8 + (s8 *)gameState;
                 }
                 strA = getHudString(0xBF);
                 strB = getHudString(0xC0);
-                sprintf((s8 *)&D_800BBDFE - 0xD2, &D_80222CC0, strA, *((u16 *)((s8 *)racerData + 0x36C)), strB, (s32) *((u16 *)((s8 *)racerData + 0x368)), getHudString(0xC1), (s32) *((u16 *)((s8 *)racerData + 0x36A)));
-                drawHudText((s8 *)racerData + 1, (s8 *)&D_800BBDFE - 0x1FA, 0);
-                drawHudText((s8 *)&D_800BBDFE - 0xD2, (s8 *)&D_800BBDFE - 0x1BA, 0);
+                sprintf((s8 *)&selectCursor - 0xD2, &D_80222CC0, strA, *((u16 *)((s8 *)racerData + 0x36C)), strB, (s32) *((u16 *)((s8 *)racerData + 0x368)), getHudString(0xC1), (s32) *((u16 *)((s8 *)racerData + 0x36A)));
+                drawHudText((s8 *)racerData + 1, (s8 *)&selectCursor - 0x1FA, 0);
+                drawHudText((s8 *)&selectCursor - 0xD2, (s8 *)&selectCursor - 0x1BA, 0);
                 break;
       case 2:
                 drawHudText(getHudString(0x90), &D_800BBC04, 0);

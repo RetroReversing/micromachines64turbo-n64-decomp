@@ -36,7 +36,7 @@ s32 func_80225670_code_80222D60();                  /* extern */
 M2C_UNK func_80225A14_code_80222D60();              /* extern */
 s32 drawRaceStandings();                  /* extern */
 M2C_UNK func_8022650C_code_80222D60(M2C_UNK);       /* extern */
-M2C_UNK func_802265F8_code_80222D60();              /* extern */
+M2C_UNK confirmPlayerSelect();              /* extern */
 M2C_UNK func_80237BBC_code_8022EED0(u8);            /* extern */
 s32 func_8023AA74(u8);                              /* extern */
 M2C_UNK func_802424D8(M2C_UNK, u8);                 /* extern */
@@ -46,9 +46,9 @@ extern s32 D_80096B14;
 extern M2C_UNK D_800BBB54;
 extern M2C_UNK D_800BBB8C;
 extern M2C_UNK D_800BBBC4;
-extern M2C_UNK D_800BBC64;
-extern s8 D_800BBDF4;
-extern u16 D_800BBDFE;
+extern M2C_UNK messageBuf;
+extern s8 playerCarIndex;
+extern u16 selectCursor;
 extern M2C_UNK D_800BBE04;
 extern M2C_UNK D_800BBE08;
 extern u8 D_800BBE09;
@@ -93,7 +93,7 @@ s32 func_80226920_code_80222D60(void) {
         var_s0 = getPadPressedBits();
         temp_v1 = var_s0 ^ D_802286F0_code_80222D60;
     } else {
-        var_s0 = func_800684FC(&D_800BBDF4);
+        var_s0 = func_800684FC(&playerCarIndex);
         temp_v1 = var_s0 ^ D_802286F0_code_80222D60;
     }
     temp_v0 = var_s0 & 0xFFFF;
@@ -103,7 +103,7 @@ s32 func_80226920_code_80222D60(void) {
     if (D_800BBE0D != 0) {
         var_s1 = getPadHeldButtons();
     } else {
-        var_s1 = func_800683A0(&D_800BBDF4);
+        var_s1 = func_800683A0(&playerCarIndex);
     }
     if ((u32) (D_800BBE09 - 6) >= 2U) {
         var_s2 = drawRaceStandings();
@@ -119,7 +119,7 @@ s32 func_80226920_code_80222D60(void) {
                 func_802424D8(1, 0);
                 break;
             case 7:
-                func_802424D8(0, *(&D_802288C0_code_80222D60 + D_800BBDFE));
+                func_802424D8(0, *(&D_802288C0_code_80222D60 + selectCursor));
                 break;
             case 11:
                 D_80228460_code_80222D60 = 6;
@@ -145,21 +145,21 @@ s32 func_80226920_code_80222D60(void) {
     case 11:
         if (temp_s0 & 0x9000) {
             playSfx(6);
-            func_802265F8_code_80222D60();
+            confirmPlayerSelect();
         } else if ((temp_s0 & 0x400) || (var_s1 & 2)) {
             playSfx(0);
-            var_s0 = (s32)&D_800BBC64;
+            var_s0 = (s32)&messageBuf;
             M2C_FIELD(var_s0, s8 *, 0) = 0;
-            M2C_FIELD(&D_800BBC64, s8 *, 0x1A6) = 9;
-            M2C_FIELD(&D_800BBC64, s8 *, 0x1A5) = 0;
+            M2C_FIELD(&messageBuf, s8 *, 0x1A6) = 9;
+            M2C_FIELD(&messageBuf, s8 *, 0x1A5) = 0;
             startMenuAnim((s32 *)(var_s0 + 0x1A1), 0, 7, 0, 0, -0x44, 0);
             goto case11_setup;
         } else if ((temp_s0 & 0x800) || (var_s1 & 1)) {
             playSfx(0);
-            var_s0 = (s32)&D_800BBC64;
+            var_s0 = (s32)&messageBuf;
             M2C_FIELD(var_s0, s8 *, 0) = 0;
-            M2C_FIELD(&D_800BBC64, s8 *, 0x1A6) = 0xA;
-            M2C_FIELD(&D_800BBC64, s8 *, 0x1A5) = 0;
+            M2C_FIELD(&messageBuf, s8 *, 0x1A6) = 0xA;
+            M2C_FIELD(&messageBuf, s8 *, 0x1A5) = 0;
             startMenuAnim((s32 *)(var_s0 + 0x1A1), 0, 7, 0, 0, 0x44, 0);
 case11_setup:
             startMenuAnim((s32 *)(var_s0 + 0x1A0), 3, 7, 0, 0, -0xA0, 0);
@@ -250,7 +250,7 @@ block_56:
                     do {
                         u8 *dst = (u8 *)gameState;
                         s32 idx = var_a0_2;
-                        (idx + dst)[0x79] = (u8) (&D_800BBDF4)[idx];
+                        (idx + dst)[0x79] = (u8) (&playerCarIndex)[idx];
                         temp_v0_2 = var_a0_2 + 1;
                         var_a0_2 = temp_v0_2;
                     } while (temp_v0_2 < 8);
@@ -295,7 +295,7 @@ tail_loaded:
         state = (u8 *)&D_800BBE08;
         switch (temp_v1_2) {
         case 9: {
-            volatile u16 *index = &D_800BBDFE;
+            volatile u16 *index = &selectCursor;
             *index = *index == temp_s6 ? 0 : *index + 1;
         }
             state[0] = state[1];
@@ -305,7 +305,7 @@ tail_loaded:
             break;
         case 10:
             {
-                volatile u16 *index = &D_800BBDFE;
+                volatile u16 *index = &selectCursor;
                 *index = *index == 0 ? temp_s6 : *index - 1;
             }
             state[0] = state[1];

@@ -7,7 +7,7 @@ s32 func_802273C8_code_80222D60();
 s32 func_8023E110();
 extern void *gameState;
 extern s32 D_80096B14;
-extern char D_800BBDFE[];
+extern char selectCursor[];
 extern char D_802288C0[];
 void func_802253FC_code_80222D60(void)
 {
@@ -19,11 +19,11 @@ void func_802253FC_code_80222D60(void)
   u8 temp_v1;
   u8 temp_v1_2;
   *((u8 *) (((s8 *) gameState) + 0x85)) = 0U;
-  *((s16 *) D_800BBDFE) = 0;
-  *((s8 *) (D_800BBDFE + 0xC)) = 2;
-  *((s8 *) (D_800BBDFE + 0xB)) = 0;
-  startMenuAnim(D_800BBDFE + 6, 1, 0xF, 0, -0x15E, 0, 1);
-  startMenuAnim(D_800BBDFE + 7, 0, 1, 0, 0, 0, 0);
+  *((s16 *) selectCursor) = 0;
+  *((s8 *) (selectCursor + 0xC)) = 2;
+  *((s8 *) (selectCursor + 0xB)) = 0;
+  startMenuAnim(selectCursor + 6, 1, 0xF, 0, -0x15E, 0, 1);
+  startMenuAnim(selectCursor + 7, 0, 1, 0, 0, 0, 0);
   var_s0 = 0;
   func_8023E110();
   count = *((u8 *) (((s8 *) gameState) + 0x84));

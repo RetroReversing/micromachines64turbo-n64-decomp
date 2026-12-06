@@ -30,7 +30,7 @@ extern M2C_UNK D_800BBBB4;
 extern M2C_UNK D_800BBBD4;
 extern M2C_UNK D_800BBBF4;
 extern M2C_UNK D_800BBC2C;
-extern M2C_UNK D_800BBC64;
+extern M2C_UNK messageBuf;
 extern M2C_UNK D_800BBC9C;
 extern M2C_UNK D_800BD0A0;
 extern u8 D_80125590;
@@ -47,7 +47,7 @@ void func_8023CD20(void) {
     initHudPanel(&D_800BBBD4, 1, 1, 0, -0xA0, -0x28, 0x140, 0xF0);
     func_802248D4_code_80222D60(&D_800BBBF4, &D_800BD0A0, 3, 0, 0, 0xAA, 0x3D, 0x5D, 0x18, 0x18);
     func_802248D4_code_80222D60(&D_800BBC2C, &D_800BD0A0, 3, 0, 0, 0xAA, 0x60, 0x58, 0x14, 0x10);
-    func_802248D4_code_80222D60(&D_800BBC64, &D_800BD0A0, 3, 0, 0, 0xAA, 0x7B, 0x5D, 0x18, 0x18);
+    func_802248D4_code_80222D60(&messageBuf, &D_800BD0A0, 3, 0, 0, 0xAA, 0x7B, 0x5D, 0x18, 0x18);
     func_802248D4_code_80222D60(&D_800BBC9C, &D_800BD0A0, 3, 0, 0, 0xAA, 0, 0x58, 0x38, 0x18);
     if (D_80125590 != 0) {
         var_a0 = getHudString(0x8D);
