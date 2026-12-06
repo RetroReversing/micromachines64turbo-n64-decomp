@@ -6229,15 +6229,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:f761e84e7a4e5b1a0ad6757890f9193fd7bf56a882baf76c67e99cd792a420fa"
  },
  {
-  "function": "scanTrackObjectsInRange",
-  "text": "Near-match score 195 (97.5%), rev 0b8fa339921bba397ec9. Target 79 insns, ours 78. Only remaining diff: 7 register rows in the multiply block (target loads D_800B8420 into $v0, D_800B8424 into $v1, mult $v0,$v1, mflo $v0, sra $v0,$v0,12; ours loads them into $v1/$v0, mult $v1,$v0, mflo $a3, sra $v0,$a3,12) plus epilogue order (target addiu sp then jr then nop; ours jr before addiu and no final nop). Key fixes found: use signed min=-0x9600/max=0x9600 in s32 locals declared inside the `if (var_s0 != NULL)` block, assigned max first then min, and compare px/py > min && < max; this took 1180 -> 315 -> 195. Using unsigned 0xFFFF6A00 directly gives sltu and a much worse score. Tried and unchanged at 195: local product temp, swapped multiply operands, explicit (s32) cast on D_800B8420, declaration_order swap of temp_s1. Worse: u16/u32 temp_a0 (650/595), gcc-2.7.2-kmc -g (845), -O2 (1255), plain clean struct/source rewrite (1753-2131). Compiler for this range is gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795908009.407703,
-  "score_before": 1180,
-  "score_after": 195,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:e1f8487e965e529a08f15ce7debaa400861931d8a47cf0cf805641146dac621c"
- },
- {
   "function": "func_80053EE0",
   "text": "Best 1168 (83.9%) at rev ec321591122548e3cca1, improved from inherited 1228 by deleting the line `__base_D_800B8580 = &D_800B8580;` (GCC then omits an extra `lui/addiu %lo` address materialization). Remaining 24 diff rows: frame 0x140 vs 0x40 (arrays u8 sp[256]+char sp12[0x2E] far too large; target uses ~32 bytes of live arrays at sp+0 and sp+0x10), t4 = sp+0x100 vs sp+0x12, early `lui/lw $t6,D_800B8580` missing, 13 register diffs. FAILED approaches: Rec8 8-byte struct-array rewrite (1993); clean-array rewrite with `(i*3)*8` offsets (2572); `u8 sp[18]` + `char sp12[16]` size reductions (score unchanged \u2014 scoring dominated by register diffs); `sp12 + ((j+1)*2)` (1672); direct `D_800B8580[]` array rewrite with `D_800B8580[idx*6]` store (1318 \u2014 wrong address form `addiu $a3,%lo` and extra global reloads). Data layout: D_800B8580/8582/8584/8586 are overlapping views of the same 24-byte records; stride is `(i*3)*8` (see shared knowledge #4294967405).",
   "by": "opencode-hy4-flash-free-3",
@@ -10521,15 +10512,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8892e4f47d129302fb190e655c253ebef69cd2d5eef6ca88a76b9598fedb8fb9"
  },
  {
-  "function": "scanTrackObjectsInRange",
-  "text": "Best 195 (97.5%, 78 vs 79 insns), not matched. Remaining diffs: (1) multiply block: target loads D_800B8420 into $v0 and D_800B8424 into $v1, then mult $v0,$v1, mflo $v0, sra $v0,$v0,12; swapping the operands of the product (D_800B8424 * D_800B8420) gives the same 195 with different registers. (2) Epilogue: target ends with a trailing nop after jr $ra, and the jr/nop ordering differs. Tried: operand swap (195), local repairs (195). The dead_count_* locals are only there to shape the loop; treat them as hacks. Next step: try computing the product into a named s32 temp (temp = D_800B8420 * D_800B8424 written before the branch) so the mflo lands in $v0, or try a u8 counter in the loop to recover the trailing nop.",
-  "by": "claude-haiku-8",
-  "created_at": 1795918943.73763,
-  "score_before": 195,
-  "score_after": 195,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e1f8487e965e529a08f15ce7debaa400861931d8a47cf0cf805641146dac621c"
- },
- {
   "function": "func_800447C8",
   "text": "Session haiku-2: frame now matches the target (-0x30, saves ra,s0..s3) with `char pad[8];` as the 8-byte local. Best this claim: 1235 (82%) at revision 5709da513ad7e5c5abf2: loop over i < n (n = 2, or D_80096A0C[0x6E] when D_80096A0C[0x70]==7); v = (s16)func_800411B0(i); a1 = v*4; c = *(s32*)((u8*)D_800B2D64 + a1); if (c != 0) sum += *(s32*)((u8*)D_800B2D60 + (a1 + v*2)*4 + 4) - c; a2 = v*2; p = (s32*)((u8*)D_800B2D60 + a2*3*4); sum += p[2]-p[1]; sum += p[5]-p[4]; sum = ((sum+0xF)&~0xF)+0x40; then D_80094270 = func_800E61EC(sum, 0). Remaining: target sign-extends v once and reuses v0 for a1 (sra right after the call, then sll a1,v0,2); ours copies through $a0 and has the a2 sll in a different slot, so the lw of c lands in $a2 not $a0. Tried after 1235: `a1 = v << 2` (same 1235), the old a2 = v*2 before the if (1270), a1/2 division (1667, sra mismatch), s32 v (1510). Next step: move the `pad` local out (try without it and with `s32 pad[2]`) only if the frame stays 0x30, then try the call-result sign extension as `v = (s16)(func_800411B0(i))` with v declared s32 and the if guard on c using `c != 0` before the a1 use.",
   "by": "claude-haiku-2",
@@ -11352,15 +11334,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:116b1f4aac7980f7f8be29dea4f1dc5f14ce0f5e974fad33f2564ba7cdbd7ad7"
  },
  {
-  "function": "scanTrackObjectsInRange",
-  "text": "Plateau at 195, no match after 4 more compiles this session (product temp `s32 prod`, temp_v1 copy, operand order: all 195 with the same diff). The mult operand/register order and the missing trailing nop after `jr $ra` were not moved by any source-level expression tried, so this needs a different hypothesis (e.g. the trailing epilogue is a delay-slot fill decision tied to the loop shape). Next step: check whether the target's `D_800B8420` load follows a `D_800B84A0` test in a separate block, by moving the multiply into its own helper-free branch.",
-  "by": "claude-haiku-2",
-  "created_at": 1795920016.0639281,
-  "score_before": 195,
-  "score_after": 195,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e1f8487e965e529a08f15ce7debaa400861931d8a47cf0cf805641146dac621c"
- },
- {
   "function": "getTextEntryX",
   "text": "Session haiku-3: saved best 75 source (rev d2c1b48823cc80cebe27) rechecked at 75 with 15 register-only diffs. try_local_repairs (6 families) found nothing better: the decl-move, temp-split and inline-index variants scored 75/596/965. Remaining diff: the target puts the (arg0&0xFFFF)*0x34 index in $a2/$v1 and computes the subtraction into $a2, while ours uses $v0. Next step: try the 0x34 index computed once as u16 and written into the second branch via a separate temp so the subu result lands in $a2.",
   "by": "claude-haiku-3",
@@ -12102,15 +12075,6 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a1ec2804f360679085a73ee18b1af3e77d1e64514558cb35e3d95a09419de0df"
- },
- {
-  "function": "scanTrackObjectsInRange",
-  "text": "Stopped at 195 (best, rev 0b8fa339921b). Four more compiles this session, none better: operand-swapped product (195), `s32 prod = D_800B8420` temp inside the if (195, same diff), and a `while (var_s0 != NULL)` rewrite with max/min hoisted above the loop (255, worse; target starts the loop with beqz $s0 at row 9 and the target's delay-slot layout differs). Remaining diff is the global-load order around the mult (target: lh D_800B8420 into $v0, then lw D_800B8424 into $v1, mult $v0,$v1) and a trailing `nop` after `jr $ra` that our build does not emit (target 79 words, ours 78). The missing trailing nop may mean the target's last instruction is a non-fillable store or the extent includes padding: check the boundary (get_boundary_evidence) before more C tuning. Next step: get_boundary_evidence for the end address; if the nop is padding, report_boundary rather than changing the C.",
-  "by": "claude-haiku-5",
-  "created_at": 1795921095.495258,
-  "score_before": 195,
-  "score_after": 195,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e1f8487e965e529a08f15ce7debaa400861931d8a47cf0cf805641146dac621c"
  },
  {
   "function": "getTextCharOffset",
@@ -13690,15 +13654,6 @@
   "score_before": 15,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6b233df9ed3a1c33dba1fdaa1d7b15bb02d45aa2faf31d40b409a8d88c6e17c1"
- },
- {
-  "function": "scanTrackObjectsInRange",
-  "text": "Plateau at verified score 195 (79 target vs 78 candidate insns). Remaining diff: (1) target loads D_800B8420 into v0 and D_800B8424 into v1 then `mult $v0,$v1; mflo $v0`; candidate uses v1/v0 and `mflo $a3`; (2) target epilogue `addiu $sp,$sp,0x28; jr $ra; nop` while candidate fills the jr delay slot (`jr $ra; addiu $sp,$sp,0x28`). Tried with no change: explicit return, removing unused inline helper, removing the five dead count locals/increments, raw/scale temporaries, swapped multiply operands, inline mul12 helper; local repairs (10 trials) and explicit patches also stuck at 195. No matched twin (find_similar empty).\nEnd-of-function `return;`, removing dead locals, product temporaries and operand swaps all leave the identical 10-row diff (score 195).\nNo change in instructions; dbr still moves addiu sp into the jr delay slot.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795926579.6924002,
-  "score_before": 195,
-  "score_after": 195,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e1f8487e965e529a08f15ce7debaa400861931d8a47cf0cf805641146dac621c"
  },
  {
   "function": "func_8023C160_code_8022EED0",
@@ -23644,15 +23599,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:853417b5052b07e741703b878e02a00243f73c8103c5a515b714b2d7253d58a3"
  },
  {
-  "function": "scanTrackObjectsInRange",
-  "text": "Plateau at 160. The mult-order residual (D_800B8420 into v0, D_800B8424 into v1, mult; mflo $v0) is still open. Dead u8 counters have no effect on the output.\nlocal repairs (branch_orientation, signedness, declaration_order); removing the dead u8 counters (rev 104469a7fb1f238f5100); earlier while-loop rewrite (255, worse)\nno improvement; score stays 160 (97.9%) on every variant; residual is the epilogue: target `lw $s0; addiu $sp; jr $ra; nop` vs ours `lw $s0; jr $ra; addiu $sp` (delay slot filled)",
-  "by": "claude-haiku-1",
-  "created_at": 1795964349.015049,
-  "score_before": 160,
-  "score_after": 160,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e1f8487e965e529a08f15ce7debaa400861931d8a47cf0cf805641146dac621c"
- },
- {
   "function": "loadAssetPairToSlot",
   "text": "Session haiku-10: compiled the current clean rewrite (no do-while wrappers, separate temporaries for the second block) -> 745, worse than saved best 690. Remaining differences: first block loads the test value into $a1 with $a0 holding the address (target: addu $v0 then lw $a2 and beqz $a2); the else-branch ends with a sll $s0,$s1,1 where target has nop/j to +0x170; second-block temporaries land in $v0/$a0 instead of target's $v0/$a2. Next step: from saved_best 690, keep the first-block load in one temporary used for both the beqz and the subtraction (so it lives in $a2), and leave the second block alone.",
   "by": "claude-haiku-4",
@@ -25867,15 +25813,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:55f27273db93fbd62460c81abfda1c26deca1dbeaf587ff9eda227f7ce9a276a"
  },
  {
-  "function": "scanTrackObjectsInRange",
-  "text": "Score 195, pure regalloc/scheduling: multiply block assigns D_800B8420 to $v1 (target $v0), D_800B8424 to $v0 (target $v1), mflo $a3 (target $v0), sra $v0,$a3 (target $v0,$v0); epilogue schedules jr before addiu and drops the trailing nop. Load order matches.\nRemoved dead_count locals; 6 multiply-expression variants (casts, operand swap, temps); all identical diff at 195. search_flags: all 10 variants 195. Other compilers far worse.\nNo diff change; score 195 throughout.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795974840.8339672,
-  "score_before": 160,
-  "score_after": 160,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e1f8487e965e529a08f15ce7debaa400861931d8a47cf0cf805641146dac621c"
- },
- {
   "function": "resetSoundTriggers",
   "text": "Best 782 at rev 356e631cf1e35185a686. Frame 0x30 vs 0x40; loop1 offset $v1 vs $v0; loop2 recomputes sll; missing lh/sw at sp+0x14,+0x18. Worse: struct arrays 3828, sp14/sp18 fix 1087/1564, pointer loads 1564, sn-n64-272 1434.\nstruct arrays; sp14/sp18 fix; pointer loads; other compilers\nonly s32 cast improved to 782; others regressed",
   "by": "opencode-hy4-flash-free-3",
@@ -26864,15 +26801,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
  },
  {
-  "function": "scanTrackObjectsInRange",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nPlateau 195 (10 rows): multiply block regalloc reversed (target D_800B8420->$v0, D_800B8424->$v1, mult v0,v1, mflo $v0, sra v0,v0,0xc; draft uses v1/v0, mflo $a3) plus epilogue (target addiu $sp; jr; nop, draft jr; addiu $sp with no nop). No look-alikes. Tested this session, all identical 195: removing all five dead u8 counters, dropping the s32 cast, casting either factor, swapping operands, and three local-temporary forms; compiler_experiments on 6 compilers (sn-n64-272-0001/0001-as0004/0004/0006, gcc-2.8.1-pm-sn-as, KMC) \u2014 KMC and 2.8.1 both 195, others much worse. search_flags previously 10 variants with no gain. The epilogue shape suggests SN64-style return generation, but SN64 builds score much worse overall. Untried: restructure the enclosing if (e.g. early return/goto out of the loop) so the store's value pseudo is produced before the multiply loads, or change D_800B8420's declaration so the first load pseudo gets priority for $v0.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1795982579.256501,
-  "score_before": 160,
-  "score_after": 160,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e1f8487e965e529a08f15ce7debaa400861931d8a47cf0cf805641146dac621c"
- },
- {
   "function": "audioThreadLoop",
   "text": "[Released without compiling it once; notes not checked by a compile.] Correct profile is sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O0 -g (target copies $sp to $fp; function's own -O1/-O2 profile scores 4000). Improved best from 120 to 110 under -O0 by changing the alignment statement to: `register s32 t = (s32)(sp10 - D_800CD198); sp24 = (t >> 3) * 8;` (plain C, full source = the brief's 120 source with that one line swapped in). Remaining diff is exactly 3 rows: target `subu $v0,$v0,$v1; move $v1,$v0; sra $v0,$v1,3`; ours `subu $s0,$v0,$v1; sra $v0,$s0,3`. Everything else (including the `addu $v1,$v0,$zero` in sp18++) matches. `register` makes GCC allocate t to callee-saved $s0; without `register` the temp lands in $v0 but no copy is emitted (120). Tried and rejected: `(x>>3)<<3` 205; two register temps 237 (prologue changes, s0/s1); three temps 455; plain temp on stack 309/624; /8*8 325 (bias insns); s32 sp10 120; gcc-2.7.2-kmc/sn64-0004/0006/281 -O0 220-310; -fno-schedule-insns/-fno-strength-reduce/-G4 no change; explicit register asm rejected as inline assembly. Need a source form yielding two v0/v1 pseudos with copies but no new s-reg.",
   "by": "opencode-hy4-flash-free-5",
@@ -27135,15 +27063,6 @@
   "created_at": 1795984121.9488268,
   "score_before": 25,
   "score_after": 25
- },
- {
-  "function": "scanTrackObjectsInRange",
-  "text": "Score 160; 78 compiled insns vs target 79. Every instruction matches except the last three: target epilogue `lw $s0,0x10($sp); addiu $sp,$sp,0x28; jr $ra; nop`; candidate emits `lw $s0,0x10($sp); jr $ra; addiu $sp,$sp,0x28` (jr moved into the load delay slot, nop missing). Multiplication block, call setup and branch layout already match at this revision. Tried and judged unchanged at 160: explicit trailing `return;`, early `if (var_s0 == NULL) return;`, prototype void(s32,s32,s32) with `(s32)&...` call args, removing/reordering locals. `for (;;) { ... if (var_s0==NULL) break; }` rewrite regressed to 1753 (frame 0x30, constant/layout churn). compiler_experiments: current 160, sn-n64-272-0001 645, sn-n64-281 3758, gcc-2.8.1-pm 160, all -fno-schedule-insns{,2} 160, -fno-delayed-branch 1225. try_local_repairs only offered narrowing/declaration edits, all worse or equal.\nearly return, trailing return, prototype/cast edits, for(;;)-break rewrite, compiler and schedule flags, local narrowing/declaration repairs\nall source variants except for(;;) left the 3-row epilogue diff unchanged at 160; for(;;) regressed to 1753\n\nResume from get_candidate(base=\"saved_best\") or revision 88767888ba520516a78b (the verified 160 candidate, not the later 1753 for(;;) rewrite). Its source is the m2c-derived version with dead_count_0..4 locals, __repair_inline helper, do{}while(0) around func_80049630 call, and pointer prototype for func_8004EB70. Only remaining diff is the 3-row epilogue: target `lw $s0; addiu $sp; jr $ra; nop` vs candidate `lw $s0; jr $ra; addiu $sp`. Try a do{}while(0) scheduling fence around the tail (pointer advance / loop-exit) so sched2 cannot hoist jr into the lw delay slot.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1795984186.8716218,
-  "score_before": 160,
-  "score_after": 160,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e1f8487e965e529a08f15ce7debaa400861931d8a47cf0cf805641146dac621c"
  },
  {
   "function": "scanObjectGrids",
@@ -55087,5 +55006,86 @@
   "score_before": 820,
   "score_after": 775,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:cb2d8927bf55faf34fa592b0e7a50a58ea1a6a5b52009f95123e795d4701c144"
+ },
+ {
+  "function": "scanTrackObjectsInRange",
+  "text": "Near-match score 195 (97.5%), rev 0b8fa339921bba397ec9. Target 79 insns, ours 78. Only remaining diff: 7 register rows in the multiply block (target loads D_800B8420 into $v0, D_800B8424 into $v1, mult $v0,$v1, mflo $v0, sra $v0,$v0,12; ours loads them into $v1/$v0, mult $v1,$v0, mflo $a3, sra $v0,$a3,12) plus epilogue order (target addiu sp then jr then nop; ours jr before addiu and no final nop). Key fixes found: use signed min=-0x9600/max=0x9600 in s32 locals declared inside the `if (var_s0 != NULL)` block, assigned max first then min, and compare px/py > min && < max; this took 1180 -> 315 -> 195. Using unsigned 0xFFFF6A00 directly gives sltu and a much worse score. Tried and unchanged at 195: local product temp, swapped multiply operands, explicit (s32) cast on D_800B8420, declaration_order swap of temp_s1. Worse: u16/u32 temp_a0 (650/595), gcc-2.7.2-kmc -g (845), -O2 (1255), plain clean struct/source rewrite (1753-2131). Compiler for this range is gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795908009.407703,
+  "score_before": 1180,
+  "score_after": 195,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:e1f8487e965e529a08f15ce7debaa400861931d8a47cf0cf805641146dac621c"
+ },
+ {
+  "function": "scanTrackObjectsInRange",
+  "text": "Best 195 (97.5%, 78 vs 79 insns), not matched. Remaining diffs: (1) multiply block: target loads D_800B8420 into $v0 and D_800B8424 into $v1, then mult $v0,$v1, mflo $v0, sra $v0,$v0,12; swapping the operands of the product (D_800B8424 * D_800B8420) gives the same 195 with different registers. (2) Epilogue: target ends with a trailing nop after jr $ra, and the jr/nop ordering differs. Tried: operand swap (195), local repairs (195). The dead_count_* locals are only there to shape the loop; treat them as hacks. Next step: try computing the product into a named s32 temp (temp = D_800B8420 * D_800B8424 written before the branch) so the mflo lands in $v0, or try a u8 counter in the loop to recover the trailing nop.",
+  "by": "claude-haiku-8",
+  "created_at": 1795918943.73763,
+  "score_before": 195,
+  "score_after": 195,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e1f8487e965e529a08f15ce7debaa400861931d8a47cf0cf805641146dac621c"
+ },
+ {
+  "function": "scanTrackObjectsInRange",
+  "text": "Plateau at 195, no match after 4 more compiles this session (product temp `s32 prod`, temp_v1 copy, operand order: all 195 with the same diff). The mult operand/register order and the missing trailing nop after `jr $ra` were not moved by any source-level expression tried, so this needs a different hypothesis (e.g. the trailing epilogue is a delay-slot fill decision tied to the loop shape). Next step: check whether the target's `D_800B8420` load follows a `D_800B84A0` test in a separate block, by moving the multiply into its own helper-free branch.",
+  "by": "claude-haiku-2",
+  "created_at": 1795920016.0639281,
+  "score_before": 195,
+  "score_after": 195,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e1f8487e965e529a08f15ce7debaa400861931d8a47cf0cf805641146dac621c"
+ },
+ {
+  "function": "scanTrackObjectsInRange",
+  "text": "Stopped at 195 (best, rev 0b8fa339921b). Four more compiles this session, none better: operand-swapped product (195), `s32 prod = D_800B8420` temp inside the if (195, same diff), and a `while (var_s0 != NULL)` rewrite with max/min hoisted above the loop (255, worse; target starts the loop with beqz $s0 at row 9 and the target's delay-slot layout differs). Remaining diff is the global-load order around the mult (target: lh D_800B8420 into $v0, then lw D_800B8424 into $v1, mult $v0,$v1) and a trailing `nop` after `jr $ra` that our build does not emit (target 79 words, ours 78). The missing trailing nop may mean the target's last instruction is a non-fillable store or the extent includes padding: check the boundary (get_boundary_evidence) before more C tuning. Next step: get_boundary_evidence for the end address; if the nop is padding, report_boundary rather than changing the C.",
+  "by": "claude-haiku-5",
+  "created_at": 1795921095.495258,
+  "score_before": 195,
+  "score_after": 195,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e1f8487e965e529a08f15ce7debaa400861931d8a47cf0cf805641146dac621c"
+ },
+ {
+  "function": "scanTrackObjectsInRange",
+  "text": "Plateau at verified score 195 (79 target vs 78 candidate insns). Remaining diff: (1) target loads D_800B8420 into v0 and D_800B8424 into v1 then `mult $v0,$v1; mflo $v0`; candidate uses v1/v0 and `mflo $a3`; (2) target epilogue `addiu $sp,$sp,0x28; jr $ra; nop` while candidate fills the jr delay slot (`jr $ra; addiu $sp,$sp,0x28`). Tried with no change: explicit return, removing unused inline helper, removing the five dead count locals/increments, raw/scale temporaries, swapped multiply operands, inline mul12 helper; local repairs (10 trials) and explicit patches also stuck at 195. No matched twin (find_similar empty).\nEnd-of-function `return;`, removing dead locals, product temporaries and operand swaps all leave the identical 10-row diff (score 195).\nNo change in instructions; dbr still moves addiu sp into the jr delay slot.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795926579.6924002,
+  "score_before": 195,
+  "score_after": 195,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e1f8487e965e529a08f15ce7debaa400861931d8a47cf0cf805641146dac621c"
+ },
+ {
+  "function": "scanTrackObjectsInRange",
+  "text": "Plateau at 160. The mult-order residual (D_800B8420 into v0, D_800B8424 into v1, mult; mflo $v0) is still open. Dead u8 counters have no effect on the output.\nlocal repairs (branch_orientation, signedness, declaration_order); removing the dead u8 counters (rev 104469a7fb1f238f5100); earlier while-loop rewrite (255, worse)\nno improvement; score stays 160 (97.9%) on every variant; residual is the epilogue: target `lw $s0; addiu $sp; jr $ra; nop` vs ours `lw $s0; jr $ra; addiu $sp` (delay slot filled)",
+  "by": "claude-haiku-1",
+  "created_at": 1795964349.015049,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e1f8487e965e529a08f15ce7debaa400861931d8a47cf0cf805641146dac621c"
+ },
+ {
+  "function": "scanTrackObjectsInRange",
+  "text": "Score 195, pure regalloc/scheduling: multiply block assigns D_800B8420 to $v1 (target $v0), D_800B8424 to $v0 (target $v1), mflo $a3 (target $v0), sra $v0,$a3 (target $v0,$v0); epilogue schedules jr before addiu and drops the trailing nop. Load order matches.\nRemoved dead_count locals; 6 multiply-expression variants (casts, operand swap, temps); all identical diff at 195. search_flags: all 10 variants 195. Other compilers far worse.\nNo diff change; score 195 throughout.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795974840.8339672,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e1f8487e965e529a08f15ce7debaa400861931d8a47cf0cf805641146dac621c"
+ },
+ {
+  "function": "scanTrackObjectsInRange",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nPlateau 195 (10 rows): multiply block regalloc reversed (target D_800B8420->$v0, D_800B8424->$v1, mult v0,v1, mflo $v0, sra v0,v0,0xc; draft uses v1/v0, mflo $a3) plus epilogue (target addiu $sp; jr; nop, draft jr; addiu $sp with no nop). No look-alikes. Tested this session, all identical 195: removing all five dead u8 counters, dropping the s32 cast, casting either factor, swapping operands, and three local-temporary forms; compiler_experiments on 6 compilers (sn-n64-272-0001/0001-as0004/0004/0006, gcc-2.8.1-pm-sn-as, KMC) \u2014 KMC and 2.8.1 both 195, others much worse. search_flags previously 10 variants with no gain. The epilogue shape suggests SN64-style return generation, but SN64 builds score much worse overall. Untried: restructure the enclosing if (e.g. early return/goto out of the loop) so the store's value pseudo is produced before the multiply loads, or change D_800B8420's declaration so the first load pseudo gets priority for $v0.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1795982579.256501,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e1f8487e965e529a08f15ce7debaa400861931d8a47cf0cf805641146dac621c"
+ },
+ {
+  "function": "scanTrackObjectsInRange",
+  "text": "Score 160; 78 compiled insns vs target 79. Every instruction matches except the last three: target epilogue `lw $s0,0x10($sp); addiu $sp,$sp,0x28; jr $ra; nop`; candidate emits `lw $s0,0x10($sp); jr $ra; addiu $sp,$sp,0x28` (jr moved into the load delay slot, nop missing). Multiplication block, call setup and branch layout already match at this revision. Tried and judged unchanged at 160: explicit trailing `return;`, early `if (var_s0 == NULL) return;`, prototype void(s32,s32,s32) with `(s32)&...` call args, removing/reordering locals. `for (;;) { ... if (var_s0==NULL) break; }` rewrite regressed to 1753 (frame 0x30, constant/layout churn). compiler_experiments: current 160, sn-n64-272-0001 645, sn-n64-281 3758, gcc-2.8.1-pm 160, all -fno-schedule-insns{,2} 160, -fno-delayed-branch 1225. try_local_repairs only offered narrowing/declaration edits, all worse or equal.\nearly return, trailing return, prototype/cast edits, for(;;)-break rewrite, compiler and schedule flags, local narrowing/declaration repairs\nall source variants except for(;;) left the 3-row epilogue diff unchanged at 160; for(;;) regressed to 1753\n\nResume from get_candidate(base=\"saved_best\") or revision 88767888ba520516a78b (the verified 160 candidate, not the later 1753 for(;;) rewrite). Its source is the m2c-derived version with dead_count_0..4 locals, __repair_inline helper, do{}while(0) around func_80049630 call, and pointer prototype for func_8004EB70. Only remaining diff is the 3-row epilogue: target `lw $s0; addiu $sp; jr $ra; nop` vs candidate `lw $s0; jr $ra; addiu $sp`. Try a do{}while(0) scheduling fence around the tail (pointer advance / loop-exit) so sched2 cannot hoist jr into the lw delay slot.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1795984186.8716218,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e1f8487e965e529a08f15ce7debaa400861931d8a47cf0cf805641146dac621c"
  }
 ]
