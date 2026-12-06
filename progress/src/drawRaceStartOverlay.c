@@ -36,8 +36,8 @@ extern u8 D_8011EB6E;
 extern u8 D_8011EB72;
 extern s16 D_8011EB74;
 extern u8 D_8011EB88;
-extern char D_8011EBA0[];
-extern char D_801219A0[];
+extern char sRacerSlot0[];
+extern char sRacerSlot4[];
 extern u8 D_80122520;
 
 /* Draws the race-start countdown graphic for raceStartPhase and queues the RDP setup and object parts into the display list. */ void drawRaceStartOverlay(void) {
@@ -108,7 +108,7 @@ extern u8 D_80122520;
         (*(s32 *)((s8 *)dlCmd7 + 0)) = 0x03880010;
         (*(s32 **)((s8 *)dlCmd7 + 4)) = (void *) (D_801004F8 - 8);
         emitTextureLoadDl(5);
-        drawObjectPartsWide(D_8011EBA0);
+        drawObjectPartsWide(sRacerSlot0);
         break;
     case 4:
         func_800DC72C();
@@ -142,7 +142,7 @@ extern u8 D_80122520;
         (*(s32 *)((s8 *)dlCmd14 + 0)) = 0x03880010;
         (*(s32 **)((s8 *)dlCmd14 + 4)) = (void *) (D_801004F8 - 8);
         if (D_8011EB88 == 0) if (D_8011EB72 != 2) if (D_8011EB72 >= 3) {
-            drawObjectPartsWide(D_801219A0);
+            drawObjectPartsWide(sRacerSlot4);
             drawTiledTextureRegionAlt(0x70, 0x40, 0x68, D_8011EB74, D_20557F0, D_20573F0, 0);
         }
         break;

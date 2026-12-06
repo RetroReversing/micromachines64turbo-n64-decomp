@@ -48,8 +48,8 @@ extern s16 D_8011EB8C;
 extern s32 D_8011EB90;
 extern s32 D_8011EB94;
 extern s32 D_8011EB98;
-extern M2C_UNK D_8011EBA0;
-extern M2C_UNK D_801219A0;
+extern M2C_UNK sRacerSlot0;
+extern M2C_UNK sRacerSlot4;
 extern s8 D_80122520;
 extern s8 D_80122521;
 extern s16 countdownFinalStep;
@@ -95,8 +95,8 @@ block_10:
         goto block_11;
     case 2:
         raceStartPhase = 4;
-        initPlayerSlotEntries(&D_801219A0, &D_2049DC0, &D_E0B6058, 2);
-        setPlayerSlotData(&D_801219A0, &D_E0B6058, 0);
+        initPlayerSlotEntries(&sRacerSlot4, &D_2049DC0, &D_E0B6058, 2);
+        setPlayerSlotData(&sRacerSlot4, &D_E0B6058, 0);
         D_8011EB72 = 3;
         countdownFrames = 0xCB;
         break;
@@ -119,8 +119,8 @@ block_11:
     initResourceSlotTable();
     func_8006D630();
     resetDrawLists();
-    initPlayerSlotEntries(&D_8011EBA0, &D_20557B0, &D_E0B6178, 2);
-    setPlayerSlotData(&D_8011EBA0, &D_E0B6178, 0);
+    initPlayerSlotEntries(&sRacerSlot0, &D_20557B0, &D_E0B6178, 2);
+    setPlayerSlotData(&sRacerSlot0, &D_E0B6178, 0);
     func_80044A90();
     startPos[0] = 0x1A0;
     startPos[1] = 0;

@@ -8,7 +8,7 @@ s32 func_8004C9D8();
 s32 func_8004CA54(u8, u8, s32, s32);
 s32 func_800604C4();
 s32 getPadPressedBits();
-s32 func_800E0D64();
+s32 setupRaceStartSlots();
 s32 updateRaceCountdownStep();
 s32 initPlayerSlotEntries();
 s32 setPlayerSlotData();
@@ -25,8 +25,8 @@ extern u16 countdownFrames;
 extern s8 D_8011EB72;
 extern s16 D_8011EB74;
 extern s8 D_8011EB88;
-extern char D_8011EBA0[];
-extern char D_801219A0[];
+extern char sRacerSlot0[];
+extern char sRacerSlot4[];
 extern s16 countdownFinalStep;
 extern u8 D_80122525;
 extern u8 D_80122526;
@@ -102,28 +102,28 @@ extern char D_E0B6058[];
         updateRaceCountdownStep();
         break;
     case 3:
-        if ((updateHudAnimation(D_8011EBA0) & 0xFF) == 1) {
+        if ((updateHudAnimation(sRacerSlot0) & 0xFF) == 1) {
             raceStartPhase = 4;
             D_8011EB72 = 3;
             countdownFrames = 0xC9;
-            func_800E0D64();
+            setupRaceStartSlots();
         } else if (pressedButtons & 0x9000) {
             func_800307D8();
             func_8002FB70();
             func_8002B4CC(0, 0x3F800000, 0, 0, 0, 8);
             D_8011EB6D = 1;
             raceStartPhase = 4;
-            func_800E0D64();
+            setupRaceStartSlots();
         }
         break;
     case 4:
         if (D_80122526 == 2) {
-            updateHudAnimation(D_801219A0);
+            updateHudAnimation(sRacerSlot4);
         } else {
             {
                 u8 __repair_i;
                 for (__repair_i = 0; __repair_i < 5; __repair_i++) {
-                    updateHudAnimation((__repair_i * 0xB80) + D_8011EBA0);
+                    updateHudAnimation((__repair_i * 0xB80) + sRacerSlot0);
                 }
             }
         }
@@ -147,8 +147,8 @@ extern char D_E0B6058[];
             if ((s16) newCountdown == 0x7E) {
                 func_800604C4(0, 0xA, 0);
             } else if ((s16) countdownFrames == 0xCA) {
-                initPlayerSlotEntries(D_801219A0, D_2049DC0, D_E0B6058, 2);
-                setPlayerSlotData(D_801219A0, D_E0B6058, 0);
+                initPlayerSlotEntries(sRacerSlot4, D_2049DC0, D_E0B6058, 2);
+                setPlayerSlotData(sRacerSlot4, D_E0B6058, 0);
             }
             if ((s16) countdownFrames >= 0xC6) {
                 D_8011EB72 = 2;
