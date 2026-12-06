@@ -1,7 +1,7 @@
 s32 setRaceHudPageCodes();
 s32 spawnRaceStartGate(s32 *, s32, s32, s32, s32, s32, s32, s32);
 s32 func_800D3560();
-s32 func_800D3688();
+s32 startSwayTask();
 s32 func_800D38EC();
 s32 func_800D3C70(s32);
 extern s32 raceMode;
@@ -69,7 +69,7 @@ extern s32 D_801DDED0;
       return;
 
     case 0x21:
-      func_800D3688();
+      startSwayTask();
       func_800D38EC();
       func_800D3C70(0);
       *((s16 *) (((s8 *) (&D_8012509A)) + 0)) = 0x12CU;
