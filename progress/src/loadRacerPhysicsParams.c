@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 extern short D_802082DC;
 s16 getRacerRankValue();
 s32 applyPhysicsTuning();
-s32 func_80039454();
+s32 scaleRacerPhysicsValues();
 extern u8 altSoundMode;
 extern char D_80093BA0[];
 extern void *gameState;
@@ -64,7 +64,7 @@ extern s32 D_800B285C;
     (*(s16 *)((s8 *)arg0 + 0x122)) = getRacerRankValue(arg0);
     applyPhysicsTuning(arg0);
     if ((*(s16 *)((s8 *)arg0 + 0x120)) != 0) {
-        func_80039454(arg0, (*(s16 *)((s8 *)arg0 + 0x122)));
+        scaleRacerPhysicsValues(arg0, (*(s16 *)((s8 *)arg0 + 0x122)));
     }
     (*(s32 *)((s8 *)arg0 + 0x204)) = (s32) (*(s32 *)((s8 *)arg0 + 0x1D4));
     { u8 *last = gameState; s32 offset=(*(s16 *)((s8 *)arg0 + 0x216)); u8 *row=(u8 *)((u32)last + (u32)offset*16U);

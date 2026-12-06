@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80039454(void *, s32); /* matched callee */
+void scaleRacerPhysicsValues(void *, s32); /* matched callee */
 s32 applyPhysicsTuning(void *); /* extern */
 extern s32 raceObjectCount;
 extern s32 D_80094024;
@@ -127,7 +127,7 @@ block_20: ;
             {
                 var_a1 = var_a0 + 0xFFF;
             }
-            func_80039454(temp_s2, var_a1 >> 0xC);
+            scaleRacerPhysicsValues(temp_s2, var_a1 >> 0xC);
         }
     }
 }

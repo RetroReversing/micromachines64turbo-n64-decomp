@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80039454();
+s32 scaleRacerPhysicsValues();
 extern s32 raceObjectCount;
 extern char raceObjects[];
 
@@ -28,7 +28,7 @@ char __repair_stack_padding[8];
         do {
             temp_v1 = (((((var_s0 * 4) + var_s0) * 8) - var_s0) * 0x10) + raceObjects;
             if (M2C_FIELD(temp_v1, s16 *, 0x120) != 0) {
-                func_80039454(temp_v1, M2C_FIELD(temp_v1, s16 *, 0x122));
+                scaleRacerPhysicsValues(temp_v1, M2C_FIELD(temp_v1, s16 *, 0x122));
             }
             var_s0 += 1;
             
