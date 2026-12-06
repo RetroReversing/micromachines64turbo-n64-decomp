@@ -6670,15 +6670,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:6582270227324a14ce8ba05cb3dfefe450918e01b4404a3e7f81c279d4f5fc33"
  },
  {
-  "function": "bounceOffSurfaceHit",
-  "text": "Not matched after 3 variants (1880, 2355, 1 more). Saved best 1020 is better than all mine. Control flow decoded in earlier notes. Next step: start from saved_best and fix argument-register order and null-branch constant loads, not the arithmetic.",
-  "by": "claude-haiku-2",
-  "created_at": 1795913061.434696,
-  "score_before": 1020,
-  "score_after": 1020,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
- },
- {
   "function": "tryTimeThresholdAward",
   "text": "Best 1420 (revision 2141cf32e4fbbfcbacaa). Remaining diffs: block layout of the loop-found call path (target jumps to a shared call block at +0x... then returns 1), and base-pointer reuse in $a1 instead of re-loading D_80096A0C. Ptr is 1296*idx (shift-add form matched). Released after 2 non-improving compiles.",
   "by": "claude-haiku-8",
@@ -12703,15 +12694,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
  },
  {
-  "function": "bounceOffSurfaceHit",
-  "text": "Not matched. Best 1265 (saved under this session's revision 2f6531cfb0a7f315ad20): the m2c draft with its stores typed u16 for the 0x30/0x32 negations and the first condition written as bitwise `((s3 & 0xFF) != 0) & ((a0 & 0xFF) == 0)`. Target computes that condition as values (andi, sltu, sltiu, and) and then branches; the bitwise form gets part of the way there. Assigning it to a temp `v` scored 1400 (worse). Remaining diff: NULL path should load `a0 = 1` (addiu $a0,$zero,1) and the s0 = s5 move copies in both branches; the target keeps s5 live as the base for the second call pair.\nbitwise & condition on the first if (kept), temp-assign of the condition (worse)\n1265 best; temp-assign variant 1400; remaining diff is the a0=1 constant path and move-copy placement",
-  "by": "claude-haiku-5",
-  "created_at": 1795921888.186795,
-  "score_before": 1880,
-  "score_after": 1265,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
- },
- {
   "function": "audioThreadLoop",
   "text": "Session check (low effort): under the -O0 -g profile (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g) the clean source scores 2985 (75.7%), not a match. Under the default -O1 profile the same source scores 7994 (not comparable; the target looks like -O0 frame layout: 0x40 frame, $fp frame pointer, globals loaded via lui/addiu into frame slots). Mismatches under -O0: the target keeps the modulo/divide chain in fewer temporaries; yours recomputes `arg0 = sp18/3` and `sp18%3` with extra moves and stores `sp24`/`sp20` to frame slots the target does not write; the loop-head jumps differ (target has two `j func_80090EB0+0x64/+0x1d0`). Next step: under -O0 -g, rewrite the loop so `sp18 / 3` and `sp18 % 3` are computed once into locals and remove the `sp24` store unless the target writes 0x40($fp); re-run try_compiler with the same profile.",
   "by": "claude-haiku-4",
@@ -14396,15 +14378,6 @@
   "score_before": 690,
   "score_after": 690,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b3810e5090ede3828e9f98293d88fe17a185dce041fa5c873af5430382ec4c99"
- },
- {
-  "function": "bounceOffSurfaceHit",
-  "text": "Best now 1150 (was 1265): revision 4775b2e903ac355e3689. Change vs the saved best: in the 0x30 else-arm add `s0 = s5;` before its calls, and add `s0 = s5;` after the first func_800D5364 call, before the 0x32 test. Target has `move $s0,$s5` in both spots. Still differs: register assignment (target keeps arg1 in $s4, we put it in $s5; target a0=1 is a constant in the NULL arm, we emit move $a0,$s4) and the s3/a0 value-test `sltu/sltiu/and` sequence instead of a bnez branch. try_local_repairs (6 families) found nothing better than 1150. Tried and rejected: declaring a temp v in each arm (1635/1560), splitting the repair store into temporaries (1560), reordering locals.",
-  "by": "claude-haiku-7",
-  "created_at": 1795930630.3223329,
-  "score_before": 1265,
-  "score_after": 1150,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
  },
  {
   "function": "drawGridLine",
@@ -16989,15 +16962,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
  },
  {
-  "function": "bounceOffSurfaceHit",
-  "text": "Best 545; all 22 diffs are register allocation/order plus one nop. Target: arg0->s2, arg1->s4, saved angle->s5, result1->s3; candidate swaps arg1/saved-angle/result1. Same C scores 320 under sn-n64-272-0001. Tried m2c draft (3124, worse), six local repairs (equal or worse), no declaration_order targets. Saved best restored.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795937871.7167711,
-  "score_before": 545,
-  "score_after": 545,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
- },
- {
   "function": "updateEffectEmitter",
   "text": "Not matched. The clean rewrite shown on the claim (revision 7f58996d254268ebf688) scores 1065 (93.7%) under the function's own profile, and I compiled it once: frame is 0x30 vs the target's 0x38, and the first row-loop base pointer lands in $v0 where the target keeps it in $s2 (`addu $s2,$v0,$s1` then `lw $a0,0x168($s2)`). Don't start from it. The saved 465 goto/loop draft (the one with `__repair_rows_` labels) is the better starting point; the handoff says it is the one to fix. Next step: start from the 465 draft, and add a named pointer local for the row base so GCC keeps it in $s2 and reserves the extra 8 bytes of frame.",
   "by": "claude-haiku-1",
@@ -17668,15 +17632,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5e72f87ea2e289fbd8b230be12d304ae38f7fe4b819a03b4c32478e18ca5596b"
  },
  {
-  "function": "bounceOffSurfaceHit",
-  "text": "Re-checked at saved best 545 (own profile) / 320 (sn-n64-272-0001). Remaining diff is register assignment plus one constant: target keeps arg1 in $s4 (move $s4,$a1) and sets $s3=1 with $a0=1 in the NULL arm (addiu $a0,$zero,1); ours emits move $a0,$s4 there. Declaration reorder and local arg copies made no change. Next step: in the NULL arm, make a0 a literal 1 distinct from s3's 1 (e.g. separate flag variable), then re-check the $s4/$s5 swap by moving the arg1 copy to the start of the function.",
-  "by": "claude-haiku-8",
-  "created_at": 1795938878.7878962,
-  "score_before": 545,
-  "score_after": 545,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
- },
- {
   "function": "drawObjectsInDepthRange",
   "text": "Not solved. I compiled an empty stub to get a measured compile, so the live candidate is now a stub (score 22800); the saved best 4075 (per the claim) is the one to restore with get_candidate(base=\"saved_best\"). The inherited candidate (fbbb801d1407) does not compile: undeclared D_800AD1E4 (declared Gfx*, used as Gfx**), scope errors in var_a0/temp_s2/temp_v1_10, D_8010FB68 used as a pointer. Next step: rewrite from the assembly as a clean display-list emitter (Gfx* cursor local, one helper per gDP word pair). The target's prologue saves s7..s0 with frame 0x38 and sw $ra at 0x30; the earlier variant saved only s0..s3 (frame 0x30), which is wrong.",
   "by": "claude-haiku-8",
@@ -17844,14 +17799,6 @@
   "score_before": 2520,
   "score_after": 2520,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6d5984a18ea822e9a42b162ab2654094d786e05bc78d23faa587055e5d81c65f"
- },
- {
-  "function": "bounceOffSurfaceHit",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float the saved C scores 320 (97.2%), not matched. Diff is 44 register rows plus one missing `move $s4,$a1` at the top; the target keeps arg1 in $s4 and arg0 in $s2, which our build does not. Tried local copies `obj = arg0; e = arg1;` at entry: identical 320, the copies are optimized away. Next step: a copy that the optimizer cannot drop may be needed (e.g. the arg1 pointer read through a separate `p = arg1` declared before the null test, or a struct pointer typed local). Try that one change, then leave register numbering for last.",
-  "by": "claude-haiku-4",
-  "created_at": 1795939830.034695,
-  "score_before": 545,
-  "score_after": 545
  },
  {
   "function": "refreshRaceHudState",
@@ -18366,15 +18313,6 @@
   "score_before": 1165,
   "score_after": 1165,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5a76604bae334493069bf07c168c37fe3b41af0ed9b6e8d6a0abae4854a4607e"
- },
- {
-  "function": "bounceOffSurfaceHit",
-  "text": "Not matched. Recompiled saved C under its own profile: 545 (95.1%); under sn-n64-272-0001 it is 320. Remaining diff is register assignment (arg1 should be $s4, arg0 $s2, s5 holds s0&0xc00) plus the missing `addiu $s3,$zero,1` on the NULL arm. This exact source was already judged 7 times by 3 agents, so do not resubmit it. Next step: change only the local declaration order (s5 before s3) or try a separate flag variable for the NULL arm; avoid variants that drop the `s0 = s5` copies.",
-  "by": "claude-haiku-1",
-  "created_at": 1795940902.065875,
-  "score_before": 545,
-  "score_after": 545,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
  },
  {
   "function": "func_8004FCA0",
@@ -26193,15 +26131,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
  },
  {
-  "function": "bounceOffSurfaceHit",
-  "text": "Best saved e2bad7d6e8a605867c57: 545 under this range's gcc-2.8.1-pm-sn-as (22 diff rows), 320 under sn-n64-272-0001 (44 regalloc rows + missing move s4,a1). sn-n64-272 keeps NULL-arm addiu s3,1 / addiu a0,1 separate like target; gcc-2.8.1 merges second into move a0,s3. Remaining diff is a pure callee-saved register rotation; no source or flag edit changed it. Target: arg0->0x30 and 0x32 tested with lh/blez, 0x32 negated with lhu/negu/sh; base=(u16)word+0x200 & 0xC00.\nDiagnostic under sn-n64-272-0001: declaration permutations 320, explicit pointer copies 320, inlined base expression 325, NULL-arm swap 325, struct params 715, flag variants 320/no compile. Own profile 545. Local repairs 1150/1025/545.\nNo variant improved. Target roles: arg1 s4, arg0 s2, base s0, base-copy s5, mid s1, result1 s3. Candidate: arg1 s5, arg0 s1, base-copy s3, mid s2, result1 s4.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795976630.976133,
-  "score_before": 545,
-  "score_after": 545,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
- },
- {
   "function": "buildRotatedQuadVerts",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
   "by": "opencode-hy4-flash-free-2",
@@ -26361,15 +26290,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:19e60cff712115c4e2c4a83ac9d785283ee423cbfb5b7700f4eb68aa435e608b"
  },
  {
-  "function": "bounceOffSurfaceHit",
-  "text": "#1 Copy angle into s1 before the second-block else calls (`s1 = s5; func_800494A0(s1); func_80049530(s1)`) instead of calling with s5 directly: 545 -> 435. Keep this. Other tried, no gain: removing the u32 t temp (550), swapping s3/a0 = 1 order (545), moving void *p decl first (545), decl orders s5,s3,... and s3,s5,... (545).\n\nMoved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795978293.625095,
-  "score_before": 545,
-  "score_after": 435,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
- },
- {
   "function": "updateCameraFocus",
   "text": "Score 325 near-match; only 7 diff rows. Target has `addu $a0,$v0,$zero` after jal func_8003C528 (p in a0), candidate branches on $v0; branch offsets shift by 4. Rest of body byte-identical. `if (p == NULL)` polarity is correct (p != NULL scores 1130); u16 a1 already gives the target andi/sltiu.",
   "by": "opencode-hy4-flash-free-2",
@@ -26403,14 +26323,6 @@
   "score_before": 1535,
   "score_after": 1535,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:57c5415fe4b978d2cd8f35723ab015890029782cb1271bba49c712f1526a93b0"
- },
- {
-  "function": "bounceOffSurfaceHit",
-  "text": "Score 40 is the best (sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float); the identical C scores only 435 under the function's assigned gcc-2.8.1-pm-sn-as profile. All remaining rows are s3/s5 regalloc: target keeps the flag (set to 1 in the NULL arm, from func_800D5364 in the else arm) in $s3 and the angle copy in $s5; ours has them swapped. No gain from: declaration reorder/types of s3,s5,t; dead s3=0 hoist; u16 t or direct expression (55); inverted if and goto block layouts (740); extra condition operand (160); -O2/-g/-fno-schedule-insns/-fno-cse-* / as0004 (40 or worse); other compilers 0004/0006=275, gcc-2.8.1-pm=435, sn-n64-281=425, 970404=1625. suggest() refuses non-exact trials, so no profile change can be proposed yet.\nsn-n64-272-0001 with `t += 0x200; s0 = t & 0xC00;` (score 40), plus declaration/type/lifetime/branch-layout permutations\nAll instructions match except 8 rows where $s3 and $s5 hold the flag and angle respectively; no experiment lowered the score below 40",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795978913.6121368,
-  "score_before": 435,
-  "score_after": 435
  },
  {
   "function": "func_80240E80_code_8022EED0",
@@ -28761,15 +28673,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:63ddd96eea8f5f61b51a490fe3edfe0f66418b0607529c5a4de7828e775aba75"
  },
  {
-  "function": "bounceOffSurfaceHit",
-  "text": "Handoff: best score 435 under assigned gcc-2.8.1-pm-sn-as; identical C scores 40 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. The remaining 8 diffs are a pure s3<->s5 swap: target allocates callee-saved regs in order s0,s1,arg0,sentinel(result of func_800D5364 + NULL sentinel 1),arg1,staging(angle copy); our C allocates s0,s1,arg0,staging,arg1,sentinel. Do not spend more compiles on flags/types/declaration order: -g, -O2, -mgp32/-mfp32, -fno-expensive-optimizations, -fno-cse-follow-jumps, -fno-peephole, KMC/0004/0006/970404/281 all keep or worsen the swap. Adding back `void *p` (the 435 C) changes allocation to arg0=$s1, arg1=$s5, sentinel=$s4, staging=$s3 and also changes instruction order (score 225), so it is not the answer. Need a source form that raises the sentinel pseudo's allocation priority (weighted refs / live length) above the staging pseudo's while keeping arg0=$s2 and arg1=$s4.\n\nScore 40 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, only s3<->s5 regalloc swap left. Assigned gcc-2.8.1 profile scores 435. Flags, types, declaration order, goto forms all failed. Need source raising sentinel pseudo priority. When exact under SN64 0001, suggest() that compiler to save the match.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1795993546.494275,
-  "score_before": 435,
-  "score_after": 435,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
- },
- {
   "function": "func_80238510_code_8022EED0",
   "text": "Saved best revision 040366969a4a7f968af9 score 60 (48 insns): only difference is target `sb $zero,-0x3A($s1)` at row 31 before `jal func_800EA908`, candidate's same store at row 38 after `func_80057B60`. Moving the volatile store earlier in C causes GCC CSE ($s0 = D_800BBBA9-0x3A; `addiu $a1,$s0,-0x1f`), dropping to 250; dropping volatile deletes the store as dead (100, 47 insns); comma-embedding in the func_800EA908 arg also 250. Untried: declare D_800BBBA9 with struct fields at -0x3A/-0x59 so addresses are computed separately, or a different volatile alias that still uses the D_800BBBA9 base.",
   "by": "opencode-hy4-flash-free-5",
@@ -29001,15 +28904,6 @@
   "created_at": 1795994938.69077,
   "score_before": 13060,
   "score_after": 13060
- },
- {
-  "function": "bounceOffSurfaceHit",
-  "text": "Best under assigned gcc-2.8.1-pm-sn-as: 425 (revision db61e9fb16a685796c77, source without the m2c `void *p` temp; the inherited 435 source had that temp). Key finding: this exact C scores 40 under BOTH gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g and sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (try_compiler / compiler_experiments receipts), with the SAME 8 pure register diffs: target $s3=sentinel (NULL-arm constant 1 / first func_800D5364 result), $s5=angle staging copy; ours swaps them. The matched neighbour func_800D5158 uses KMC -O1 -g, so the assigned gcc-2.8.1 range may be wrong, but no compiler removes the 8 rows. Tried and judged (all under KMC/SN64 -O1): declaration order and type/u32 variants (unchanged 40), NULL-arm statement swap (45/65), do{}while(0) around s3 set or the final condition chain (40 / 2055), register qualifier (40), operand-order swaps in the final conditions (445), removing/aliasing staging reads (200/300), s3=s3 self-copy (40). search_flags on SN64: -O1 default 40, all other variants >=865. Candidate kept at 425.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1795994990.557568,
-  "score_before": 435,
-  "score_after": 425,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
  },
  {
   "function": "func_80230C30_code_8022EED0",
@@ -29792,14 +29686,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:57c5415fe4b978d2cd8f35723ab015890029782cb1271bba49c712f1526a93b0"
  },
  {
-  "function": "bounceOffSurfaceHit",
-  "text": "[Released without compiling it once; notes not checked by a compile.] SN64 -O1 score 40 = 8 pure register diffs, a clean s3<->s5 swap: target puts the sentinel (first func_800D5364 result / NULL-arm constant 1) in s3 and the angle staging copy in s5; our C puts staging in s3 and sentinel in s5. Everything else is byte-identical. Assigned profile gcc-2.8.1 scores 425 (13 regalloc + 1 opcode: target `addiu $a0,$zero,1` vs ours `move $a0,$s4`).\n\nTried this session (all judged, no improvement over 40 under SN64):\n- declaration order swap s3/s5, u32 sentinel, u32 staging (compiler_experiments, all 40)\n- -O2 under SN64 (3840)\n- born-at-join restructure with arm-local r1/r2 assigned to s3/a0 after the if/else (300, adds `move $a1,$s5` + branch-target shift)\n- dead-store initializer `s3 = 0;` at function top (still 40)\n- m2c draft structure (3304; wrong shape, no staging copy)\n- SN64 variants 0001-as0004 (40), 0004/0006 (265), 970404 (1615), sn-n64-281 (425)\n- prove_chain with allocation_lever/row_subscript/disjoint_local_merge/later_operation_reuse/single_use_inline/reassigned_local_inline: no child improved 425.\n\nGCC heuristic (local-alloc.c qty_compare): priority ~ (log2(refs)*refs)/live_range; shorter-lived, more-referenced pseudos get lower-numbered callee-saved regs. Staging has 3 refs (s0=s5 twice, s1=s5 once); sentinel has 2 refs at the join. Need to raise sentinel priority or lower staging priority without adding instructions.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1795999892.500215,
-  "score_before": 425,
-  "score_after": 425
- },
- {
   "function": "loadSampleBankTable",
   "text": "Target is -O0 code (frame pointer, repeated $fp reloads, unfilled delay slots). Best C is candidate revision 1da6a8a1ade380e394e9; under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g it scores 2650 vs 20047 under project -O1. Correct struct layouts are in that source (Rec_Entry stride 0x28: s16 at 8/0xA/0xC, f32 at 0x10..0x1C, pointers 0x20/0x24; Rec_Global scale at 0x44). Blocker: we save f20+f22 (frame 0x38, a0 at 0x38($fp)); target saves only f20 (frame 0x30, a0 at 0x30($fp)). Next: try x+x instead of 2.0*x or a single reused f64 temp so the two f64 values never live at once; recheck KMC -O0 -g; if exact, call suggest() with that source and flags. Do not chase -O1 register repairs.\nFixed Rec_Entry/Rec_Global padding; KMC -O0 -g with if=3061, ternary=2650, reused register f64=3294, no -g=3330, SN64 -O0=4170, project -O1=24574\nStruct fixes cut KMC score 5761->2650; every variant still saves f22 at 0x30 and uses frame 0x38. Target keeps the f64 division result in caller-saved f0.",
   "by": "opencode-hy4-flash-free-2",
@@ -30186,14 +30072,6 @@
   "score_before": 1145,
   "score_after": 1145,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b4d91f5f7e2a8b57f0a687641f13f9ab3630d3ede36ede9325241d0c3e4e32db"
- },
- {
-  "function": "bounceOffSurfaceHit",
-  "text": "Profile probe: this saved C scores 40 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (602 functions of this project were built with it), 425 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1796002765.798228,
-  "score_before": 425,
-  "score_after": 40
  },
  {
   "function": "func_8023F3A8_code_8022EED0",
@@ -36939,15 +36817,6 @@
   "score_after": 3802
  },
  {
-  "function": "bounceOffSurfaceHit",
-  "text": "Complete C scores 40 under sn-n64-272-0001 (and gcc-2.7.2-kmc -g), only an s3/s5 regalloc swap: target keeps flag/constant in s3, angle copy in s5. Range profile gcc-2.8.1-pm-sn-as merges NULL-arm addiu a0,1 into move a0,s3 and stalls at 360. Renames, declaration/type reorder, early defs, inverted if, flags and allocation repair families did not flip it.\nrenames, declaration/type reorder, early defs, a0=s3, inverted if, -O2, flag probes, local_weight_ladder; all stay 40 under sn-n64-272-0001 or 360 under range profile\n40 under sn-n64-272-0001 / 425 under gcc-2.8.1; 8 register rows only",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796041557.5049758,
-  "score_before": 425,
-  "score_after": 425,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
- },
- {
   "function": "drawRaceRankPanel",
   "text": "[Released without compiling it once; notes not checked by a compile.] Large HUD/text display-list builder (1688 bytes, 422 insns). Score stalled 6853 after 107 attempts/6 agents. Two big if-branches plus ~30 repeated display-list appends dominate; raw-offset globals D_80108220 (+0x510/+0x520) and D_800AD200+0x11308 likely need a real record layout. m2c draft and saved best agree on data flow; mismatch is structural register allocation / block layout, not expression-level.",
   "by": "opencode-hy4-flash-free-7",
@@ -37750,14 +37619,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:afdde973ac4ba0f4e8506c94e5da0d1ee55f8d3b24b965b5865e4f07886d1efc"
  },
  {
-  "function": "bounceOffSurfaceHit",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Pure global.c callee-saved register swap remains. sn-n64-272-0001 is the correct profile (40); assigned gcc-2.8.1-pm-sn-as gives 425. Target order: s0 angle base, s1 temp, s2 arg0, s3 sentinel, s4 arg1, s5 angle copy. Need a source form making the sentinel pseudo outrank staging/arg1; test with try_compiler under sn-n64-272-0001. suggest() refuses non-exact trials, so profile cannot be proposed until score 0 there.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796046700.313801,
-  "score_before": 360,
-  "score_after": 360
- },
- {
   "function": "formatIntDigits",
   "text": "True target codegen is sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (score 15/99.8%), not the profile assigned to this function. Current best C at revision 5f00c5531a2c322adddd: only 3 diffs remain, all the global base register (target `lui/addiu $t6` + `addu $t2,$v0,$t6`, ours `$a2`). Reusing var_v1 for the loop-entry comparison and `tail_sign &= tail_cond` are required for the other blocks.",
   "by": "opencode-hy4-flash-free-3",
@@ -37942,14 +37803,6 @@
   "created_at": 1796048127.030122,
   "score_before": 31837,
   "score_after": 31837
- },
- {
-  "function": "bounceOffSurfaceHit",
-  "text": "Best under sn-n64-272-0001: score 40 with clean form (call after both arms) \u2014 remaining diff is s3<->s5 (target s3=sentinel/flag, s5=angle copy; ours reversed). Arm-local-call form (call inside each arm) scores 45: angle fixed in s5, remaining diff s3<->s4 (target s3=sentinel, s4=arg1 copy; ours reversed). Own profile gcc-2.8.1 best 360. Failed: do-while(0) around final if-chain (2030, changes branch polarity), do-while(0) around sentinel calls (no change, 45), declaration order swap (no change, 45), a1c local + hoisted sentinel init (760, changes bnez to beqz). Wrapper around whole if-chain disturbs allocation massively.\n\n[Released without compiling it once; notes not checked by a compile.] Target allocation s2=arg0, s3=sentinel/flag, s4=arg1 copy, s5=angle copy. Clean form gets s5=angle correct but swaps sentinel/angle (40); arm-local form gets s5=angle correct but swaps sentinel/arg1-copy (45). Allocating lower s3 to the sentinel requires lowering arg1-copy/angle priority or raising sentinel refs; do-while wrappers overshoot and change branch polarity. Try compiler_passes allocation table under sn-n64 to find the exact ref-count lever.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796048166.648879,
-  "score_before": 360,
-  "score_after": 360
  },
  {
   "function": "func_80065018",
@@ -40221,14 +40074,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c3750dab636249166b7f206b3fd53bd058a62831064c6a3ed54be33896211c2a"
  },
  {
-  "function": "bounceOffSurfaceHit",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Arm-local-call C still scores 45 under both SN272 O1 and KMC O1, with s3/s4 exchanged per prior handoff. Declaration order, u8 flag and parameter copy tied; straightforward hoist using current temporaries scored 65. Own profile remains much worse.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796411217.742282,
-  "score_before": 360,
-  "score_after": 360
- },
- {
   "function": "updateModeProgress",
   "text": "Recovered exact nested loop layout (380\u2192260), then direct switch expression stopped lifetime reuse and corrected s3 placement (\u2192230). Only arg0/limit s4/s5 swap and epilogue stack restore scheduling remain. Width changes and declaration order failed; tested alternate SN272, SN281 and PM profiles without improvement.",
   "by": "api-gpt-6.2-sol-2",
@@ -41604,14 +41449,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
  },
  {
-  "function": "bounceOffSurfaceHit",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Current profile 360; SN272 0001 and as0004 O1 remain 45 with arm-local call (s3/s4 swapped). SN272 0004 and 0006 are 200 with same flags. Unwrapped angle load or signed/unsigned first-result types tie 45; init 555; straightforward call hoist 65.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796425825.6704729,
-  "score_before": 360,
-  "score_after": 360
- },
- {
   "function": "func_800E05AC",
   "text": "Low progress after 26 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 11; 20 differing rows (17 register, 1 operand, 1 inserted, 1 deleted; advisory).\nTarget: \nCandidate: addiu $fp, $zero, 0x8c\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x14($sp)\n  = sw $s0, 0x10($sp)\n> T:  | C: addiu $fp, $zero, 0x8c\nr T: lui $v0, %hi(D_8011EB86) | C: lui $s2, %hi(D_8011EB86)\nr T: lhu $v0, %lo(D_8011EB86)($v0) | C: lhu $s2, %lo(D_8011EB86)($s2)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "api-gpt-6.2-sol-2",
@@ -42467,15 +42304,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:af519c22d922a4101d5c54b98a9e1749c76a8d939e24c1e5cc5ca1cb7ab9d778"
  },
  {
-  "function": "bounceOffSurfaceHit",
-  "text": "Current GCC 2.8.1 profile output with original two defaults of 1 is exact except CSE of the two constants and epilogue delay slot; 0x101 is equivalent at all uses (low byte) and isolates the immediate difference but is diagnostic, not an original-source hypothesis. SN272 O1 with merged first call and scoped second positive-arm angle scored 320, versus 45 using the arm-local baseline. SN281 O1 matches the applied profile's 360 on the original defaults.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796431420.689567,
-  "score_before": 360,
-  "score_after": 310,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
- },
- {
   "function": "drawMenuCursor",
   "text": "Baseline 85, 17 register mismatches. Union of X-coordinate copy and fifth packet exactly ties; Y-copy union gets 11 differing rows but 150 due to structural changes. Reusing one pointer across packets scored 160. Separating alpha from coordinate flag, splitting its mask steps and changing OR operands in 31 combinations did not beat 85.",
   "by": "api-gpt-6.2-sol-2",
@@ -42892,15 +42720,6 @@
   "score_before": 22095,
   "score_after": 21218,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b283c9ee02d3d2289c691c02baa752738adc86da56150e40b1b911e41bccdd9a"
- },
- {
-  "function": "bounceOffSurfaceHit",
-  "text": "Typing the first flag u8 prevents the two fallback constants (both 1) merging, improving applied GCC 2.8.1 to 160 (only epilogue). SN272 O1 is 45 from s3/s4 allocation; signed byte, aliasing arg1, caller-saves and explicit gp32/fp32 did not fix it; changing the callee prototype to u8 worsens. The GCC -fno-delayed-branch test broadly disrupted the body.\nNarrowed only first flag and restored true fallback constant; retested SN272 O1 and targeted profile variants.\n310 to 160 applied; SN272 O1 still 45; current profile matches through the final saved-register load.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796434105.638332,
-  "score_before": 310,
-  "score_after": 160,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
  },
  {
   "function": "handleMenuPadInput",
@@ -54269,5 +54088,186 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "bounceOffSurfaceHit",
+  "text": "Not matched after 3 variants (1880, 2355, 1 more). Saved best 1020 is better than all mine. Control flow decoded in earlier notes. Next step: start from saved_best and fix argument-register order and null-branch constant loads, not the arithmetic.",
+  "by": "claude-haiku-2",
+  "created_at": 1795913061.434696,
+  "score_before": 1020,
+  "score_after": 1020,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
+ },
+ {
+  "function": "bounceOffSurfaceHit",
+  "text": "Not matched. Best 1265 (saved under this session's revision 2f6531cfb0a7f315ad20): the m2c draft with its stores typed u16 for the 0x30/0x32 negations and the first condition written as bitwise `((s3 & 0xFF) != 0) & ((a0 & 0xFF) == 0)`. Target computes that condition as values (andi, sltu, sltiu, and) and then branches; the bitwise form gets part of the way there. Assigning it to a temp `v` scored 1400 (worse). Remaining diff: NULL path should load `a0 = 1` (addiu $a0,$zero,1) and the s0 = s5 move copies in both branches; the target keeps s5 live as the base for the second call pair.\nbitwise & condition on the first if (kept), temp-assign of the condition (worse)\n1265 best; temp-assign variant 1400; remaining diff is the a0=1 constant path and move-copy placement",
+  "by": "claude-haiku-5",
+  "created_at": 1795921888.186795,
+  "score_before": 1880,
+  "score_after": 1265,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
+ },
+ {
+  "function": "bounceOffSurfaceHit",
+  "text": "Best now 1150 (was 1265): revision 4775b2e903ac355e3689. Change vs the saved best: in the 0x30 else-arm add `s0 = s5;` before its calls, and add `s0 = s5;` after the first func_800D5364 call, before the 0x32 test. Target has `move $s0,$s5` in both spots. Still differs: register assignment (target keeps arg1 in $s4, we put it in $s5; target a0=1 is a constant in the NULL arm, we emit move $a0,$s4) and the s3/a0 value-test `sltu/sltiu/and` sequence instead of a bnez branch. try_local_repairs (6 families) found nothing better than 1150. Tried and rejected: declaring a temp v in each arm (1635/1560), splitting the repair store into temporaries (1560), reordering locals.",
+  "by": "claude-haiku-7",
+  "created_at": 1795930630.3223329,
+  "score_before": 1265,
+  "score_after": 1150,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
+ },
+ {
+  "function": "bounceOffSurfaceHit",
+  "text": "Best 545; all 22 diffs are register allocation/order plus one nop. Target: arg0->s2, arg1->s4, saved angle->s5, result1->s3; candidate swaps arg1/saved-angle/result1. Same C scores 320 under sn-n64-272-0001. Tried m2c draft (3124, worse), six local repairs (equal or worse), no declaration_order targets. Saved best restored.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795937871.7167711,
+  "score_before": 545,
+  "score_after": 545,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
+ },
+ {
+  "function": "bounceOffSurfaceHit",
+  "text": "Re-checked at saved best 545 (own profile) / 320 (sn-n64-272-0001). Remaining diff is register assignment plus one constant: target keeps arg1 in $s4 (move $s4,$a1) and sets $s3=1 with $a0=1 in the NULL arm (addiu $a0,$zero,1); ours emits move $a0,$s4 there. Declaration reorder and local arg copies made no change. Next step: in the NULL arm, make a0 a literal 1 distinct from s3's 1 (e.g. separate flag variable), then re-check the $s4/$s5 swap by moving the arg1 copy to the start of the function.",
+  "by": "claude-haiku-8",
+  "created_at": 1795938878.7878962,
+  "score_before": 545,
+  "score_after": 545,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
+ },
+ {
+  "function": "bounceOffSurfaceHit",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float the saved C scores 320 (97.2%), not matched. Diff is 44 register rows plus one missing `move $s4,$a1` at the top; the target keeps arg1 in $s4 and arg0 in $s2, which our build does not. Tried local copies `obj = arg0; e = arg1;` at entry: identical 320, the copies are optimized away. Next step: a copy that the optimizer cannot drop may be needed (e.g. the arg1 pointer read through a separate `p = arg1` declared before the null test, or a struct pointer typed local). Try that one change, then leave register numbering for last.",
+  "by": "claude-haiku-4",
+  "created_at": 1795939830.034695,
+  "score_before": 545,
+  "score_after": 545
+ },
+ {
+  "function": "bounceOffSurfaceHit",
+  "text": "Not matched. Recompiled saved C under its own profile: 545 (95.1%); under sn-n64-272-0001 it is 320. Remaining diff is register assignment (arg1 should be $s4, arg0 $s2, s5 holds s0&0xc00) plus the missing `addiu $s3,$zero,1` on the NULL arm. This exact source was already judged 7 times by 3 agents, so do not resubmit it. Next step: change only the local declaration order (s5 before s3) or try a separate flag variable for the NULL arm; avoid variants that drop the `s0 = s5` copies.",
+  "by": "claude-haiku-1",
+  "created_at": 1795940902.065875,
+  "score_before": 545,
+  "score_after": 545,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
+ },
+ {
+  "function": "bounceOffSurfaceHit",
+  "text": "Best saved e2bad7d6e8a605867c57: 545 under this range's gcc-2.8.1-pm-sn-as (22 diff rows), 320 under sn-n64-272-0001 (44 regalloc rows + missing move s4,a1). sn-n64-272 keeps NULL-arm addiu s3,1 / addiu a0,1 separate like target; gcc-2.8.1 merges second into move a0,s3. Remaining diff is a pure callee-saved register rotation; no source or flag edit changed it. Target: arg0->0x30 and 0x32 tested with lh/blez, 0x32 negated with lhu/negu/sh; base=(u16)word+0x200 & 0xC00.\nDiagnostic under sn-n64-272-0001: declaration permutations 320, explicit pointer copies 320, inlined base expression 325, NULL-arm swap 325, struct params 715, flag variants 320/no compile. Own profile 545. Local repairs 1150/1025/545.\nNo variant improved. Target roles: arg1 s4, arg0 s2, base s0, base-copy s5, mid s1, result1 s3. Candidate: arg1 s5, arg0 s1, base-copy s3, mid s2, result1 s4.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795976630.976133,
+  "score_before": 545,
+  "score_after": 545,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
+ },
+ {
+  "function": "bounceOffSurfaceHit",
+  "text": "#1 Copy angle into s1 before the second-block else calls (`s1 = s5; func_800494A0(s1); func_80049530(s1)`) instead of calling with s5 directly: 545 -> 435. Keep this. Other tried, no gain: removing the u32 t temp (550), swapping s3/a0 = 1 order (545), moving void *p decl first (545), decl orders s5,s3,... and s3,s5,... (545).\n\nMoved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795978293.625095,
+  "score_before": 545,
+  "score_after": 435,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
+ },
+ {
+  "function": "bounceOffSurfaceHit",
+  "text": "Score 40 is the best (sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float); the identical C scores only 435 under the function's assigned gcc-2.8.1-pm-sn-as profile. All remaining rows are s3/s5 regalloc: target keeps the flag (set to 1 in the NULL arm, from func_800D5364 in the else arm) in $s3 and the angle copy in $s5; ours has them swapped. No gain from: declaration reorder/types of s3,s5,t; dead s3=0 hoist; u16 t or direct expression (55); inverted if and goto block layouts (740); extra condition operand (160); -O2/-g/-fno-schedule-insns/-fno-cse-* / as0004 (40 or worse); other compilers 0004/0006=275, gcc-2.8.1-pm=435, sn-n64-281=425, 970404=1625. suggest() refuses non-exact trials, so no profile change can be proposed yet.\nsn-n64-272-0001 with `t += 0x200; s0 = t & 0xC00;` (score 40), plus declaration/type/lifetime/branch-layout permutations\nAll instructions match except 8 rows where $s3 and $s5 hold the flag and angle respectively; no experiment lowered the score below 40",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795978913.6121368,
+  "score_before": 435,
+  "score_after": 435
+ },
+ {
+  "function": "bounceOffSurfaceHit",
+  "text": "Handoff: best score 435 under assigned gcc-2.8.1-pm-sn-as; identical C scores 40 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. The remaining 8 diffs are a pure s3<->s5 swap: target allocates callee-saved regs in order s0,s1,arg0,sentinel(result of func_800D5364 + NULL sentinel 1),arg1,staging(angle copy); our C allocates s0,s1,arg0,staging,arg1,sentinel. Do not spend more compiles on flags/types/declaration order: -g, -O2, -mgp32/-mfp32, -fno-expensive-optimizations, -fno-cse-follow-jumps, -fno-peephole, KMC/0004/0006/970404/281 all keep or worsen the swap. Adding back `void *p` (the 435 C) changes allocation to arg0=$s1, arg1=$s5, sentinel=$s4, staging=$s3 and also changes instruction order (score 225), so it is not the answer. Need a source form that raises the sentinel pseudo's allocation priority (weighted refs / live length) above the staging pseudo's while keeping arg0=$s2 and arg1=$s4.\n\nScore 40 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, only s3<->s5 regalloc swap left. Assigned gcc-2.8.1 profile scores 435. Flags, types, declaration order, goto forms all failed. Need source raising sentinel pseudo priority. When exact under SN64 0001, suggest() that compiler to save the match.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1795993546.494275,
+  "score_before": 435,
+  "score_after": 435,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
+ },
+ {
+  "function": "bounceOffSurfaceHit",
+  "text": "Best under assigned gcc-2.8.1-pm-sn-as: 425 (revision db61e9fb16a685796c77, source without the m2c `void *p` temp; the inherited 435 source had that temp). Key finding: this exact C scores 40 under BOTH gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g and sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (try_compiler / compiler_experiments receipts), with the SAME 8 pure register diffs: target $s3=sentinel (NULL-arm constant 1 / first func_800D5364 result), $s5=angle staging copy; ours swaps them. The matched neighbour func_800D5158 uses KMC -O1 -g, so the assigned gcc-2.8.1 range may be wrong, but no compiler removes the 8 rows. Tried and judged (all under KMC/SN64 -O1): declaration order and type/u32 variants (unchanged 40), NULL-arm statement swap (45/65), do{}while(0) around s3 set or the final condition chain (40 / 2055), register qualifier (40), operand-order swaps in the final conditions (445), removing/aliasing staging reads (200/300), s3=s3 self-copy (40). search_flags on SN64: -O1 default 40, all other variants >=865. Candidate kept at 425.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1795994990.557568,
+  "score_before": 435,
+  "score_after": 425,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
+ },
+ {
+  "function": "bounceOffSurfaceHit",
+  "text": "[Released without compiling it once; notes not checked by a compile.] SN64 -O1 score 40 = 8 pure register diffs, a clean s3<->s5 swap: target puts the sentinel (first func_800D5364 result / NULL-arm constant 1) in s3 and the angle staging copy in s5; our C puts staging in s3 and sentinel in s5. Everything else is byte-identical. Assigned profile gcc-2.8.1 scores 425 (13 regalloc + 1 opcode: target `addiu $a0,$zero,1` vs ours `move $a0,$s4`).\n\nTried this session (all judged, no improvement over 40 under SN64):\n- declaration order swap s3/s5, u32 sentinel, u32 staging (compiler_experiments, all 40)\n- -O2 under SN64 (3840)\n- born-at-join restructure with arm-local r1/r2 assigned to s3/a0 after the if/else (300, adds `move $a1,$s5` + branch-target shift)\n- dead-store initializer `s3 = 0;` at function top (still 40)\n- m2c draft structure (3304; wrong shape, no staging copy)\n- SN64 variants 0001-as0004 (40), 0004/0006 (265), 970404 (1615), sn-n64-281 (425)\n- prove_chain with allocation_lever/row_subscript/disjoint_local_merge/later_operation_reuse/single_use_inline/reassigned_local_inline: no child improved 425.\n\nGCC heuristic (local-alloc.c qty_compare): priority ~ (log2(refs)*refs)/live_range; shorter-lived, more-referenced pseudos get lower-numbered callee-saved regs. Staging has 3 refs (s0=s5 twice, s1=s5 once); sentinel has 2 refs at the join. Need to raise sentinel priority or lower staging priority without adding instructions.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1795999892.500215,
+  "score_before": 425,
+  "score_after": 425
+ },
+ {
+  "function": "bounceOffSurfaceHit",
+  "text": "Profile probe: this saved C scores 40 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (602 functions of this project were built with it), 425 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1796002765.798228,
+  "score_before": 425,
+  "score_after": 40
+ },
+ {
+  "function": "bounceOffSurfaceHit",
+  "text": "Complete C scores 40 under sn-n64-272-0001 (and gcc-2.7.2-kmc -g), only an s3/s5 regalloc swap: target keeps flag/constant in s3, angle copy in s5. Range profile gcc-2.8.1-pm-sn-as merges NULL-arm addiu a0,1 into move a0,s3 and stalls at 360. Renames, declaration/type reorder, early defs, inverted if, flags and allocation repair families did not flip it.\nrenames, declaration/type reorder, early defs, a0=s3, inverted if, -O2, flag probes, local_weight_ladder; all stay 40 under sn-n64-272-0001 or 360 under range profile\n40 under sn-n64-272-0001 / 425 under gcc-2.8.1; 8 register rows only",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796041557.5049758,
+  "score_before": 425,
+  "score_after": 425,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
+ },
+ {
+  "function": "bounceOffSurfaceHit",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Pure global.c callee-saved register swap remains. sn-n64-272-0001 is the correct profile (40); assigned gcc-2.8.1-pm-sn-as gives 425. Target order: s0 angle base, s1 temp, s2 arg0, s3 sentinel, s4 arg1, s5 angle copy. Need a source form making the sentinel pseudo outrank staging/arg1; test with try_compiler under sn-n64-272-0001. suggest() refuses non-exact trials, so profile cannot be proposed until score 0 there.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796046700.313801,
+  "score_before": 360,
+  "score_after": 360
+ },
+ {
+  "function": "bounceOffSurfaceHit",
+  "text": "Best under sn-n64-272-0001: score 40 with clean form (call after both arms) \u2014 remaining diff is s3<->s5 (target s3=sentinel/flag, s5=angle copy; ours reversed). Arm-local-call form (call inside each arm) scores 45: angle fixed in s5, remaining diff s3<->s4 (target s3=sentinel, s4=arg1 copy; ours reversed). Own profile gcc-2.8.1 best 360. Failed: do-while(0) around final if-chain (2030, changes branch polarity), do-while(0) around sentinel calls (no change, 45), declaration order swap (no change, 45), a1c local + hoisted sentinel init (760, changes bnez to beqz). Wrapper around whole if-chain disturbs allocation massively.\n\n[Released without compiling it once; notes not checked by a compile.] Target allocation s2=arg0, s3=sentinel/flag, s4=arg1 copy, s5=angle copy. Clean form gets s5=angle correct but swaps sentinel/angle (40); arm-local form gets s5=angle correct but swaps sentinel/arg1-copy (45). Allocating lower s3 to the sentinel requires lowering arg1-copy/angle priority or raising sentinel refs; do-while wrappers overshoot and change branch polarity. Try compiler_passes allocation table under sn-n64 to find the exact ref-count lever.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796048166.648879,
+  "score_before": 360,
+  "score_after": 360
+ },
+ {
+  "function": "bounceOffSurfaceHit",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Arm-local-call C still scores 45 under both SN272 O1 and KMC O1, with s3/s4 exchanged per prior handoff. Declaration order, u8 flag and parameter copy tied; straightforward hoist using current temporaries scored 65. Own profile remains much worse.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796411217.742282,
+  "score_before": 360,
+  "score_after": 360
+ },
+ {
+  "function": "bounceOffSurfaceHit",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Current profile 360; SN272 0001 and as0004 O1 remain 45 with arm-local call (s3/s4 swapped). SN272 0004 and 0006 are 200 with same flags. Unwrapped angle load or signed/unsigned first-result types tie 45; init 555; straightforward call hoist 65.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796425825.6704729,
+  "score_before": 360,
+  "score_after": 360
+ },
+ {
+  "function": "bounceOffSurfaceHit",
+  "text": "Current GCC 2.8.1 profile output with original two defaults of 1 is exact except CSE of the two constants and epilogue delay slot; 0x101 is equivalent at all uses (low byte) and isolates the immediate difference but is diagnostic, not an original-source hypothesis. SN272 O1 with merged first call and scoped second positive-arm angle scored 320, versus 45 using the arm-local baseline. SN281 O1 matches the applied profile's 360 on the original defaults.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796431420.689567,
+  "score_before": 360,
+  "score_after": 310,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
+ },
+ {
+  "function": "bounceOffSurfaceHit",
+  "text": "Typing the first flag u8 prevents the two fallback constants (both 1) merging, improving applied GCC 2.8.1 to 160 (only epilogue). SN272 O1 is 45 from s3/s4 allocation; signed byte, aliasing arg1, caller-saves and explicit gp32/fp32 did not fix it; changing the callee prototype to u8 worsens. The GCC -fno-delayed-branch test broadly disrupted the body.\nNarrowed only first flag and restored true fallback constant; retested SN272 O1 and targeted profile variants.\n310 to 160 applied; SN272 O1 still 45; current profile matches through the final saved-register load.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796434105.638332,
+  "score_before": 310,
+  "score_after": 160,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
  }
 ]
