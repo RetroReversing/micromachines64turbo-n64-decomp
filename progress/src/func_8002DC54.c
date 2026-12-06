@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 resetGameStateIfNeeded();
-extern s32 D_80093264;
+extern s32 raceMode;
 extern s8 altSoundMode;
 extern s32 D_8009326C;
-extern s32 D_80093270;
+extern s32 racersFinished;
 extern s32 raceHudPage;
 extern s8 D_8009328D;
 extern s8 D_8009328E;
@@ -28,7 +28,7 @@ void func_8002DC54(void) {
     u8 temp_v1;
 
     resetGameStateIfNeeded(0);
-    D_80093270 = (s32) M2C_FIELD(gameState, u8 *, 0x6E);
+    racersFinished = (s32) M2C_FIELD(gameState, u8 *, 0x6E);
     D_8009326C = (s32) M2C_FIELD(gameState, u8 *, 0x6F);
     raceHudPage = (s32) *(D_801083B0 + M2C_FIELD(gameState, u8 *, 0x72));
     D_8009328D = M2C_FIELD(gameState, s8 *, 0x68) > 0;
@@ -39,12 +39,12 @@ void func_8002DC54(void) {
     case 4:
     case 11:
         altSoundMode = 1;
-        D_80093264 = 0;
+        raceMode = 0;
         break;
     case 0:
     case 10:
         altSoundMode = 0;
-        D_80093264 = 0;
+        raceMode = 0;
         break;
     case 1:
     case 5:
@@ -53,7 +53,7 @@ void func_8002DC54(void) {
     case 8:
     case 9:
         altSoundMode = 0;
-        D_80093264 = 1;
+        raceMode = 1;
         break;
     }
     var_a1 = 0;

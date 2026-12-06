@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 freeObjectNode();
-extern s32 D_80093264;
+extern s32 raceMode;
 extern s32 raceObjectCount;
 extern u8 scriptSlotActive[];
 extern char D_800B8590[];
@@ -49,7 +49,7 @@ scan_done:
             M2C_FIELD(M2C_FIELD(*(s32 *)(D_800B8590 + temp_a0), s32 **, 0x4C), s8 *, 0x19) = 1;
             do { var_s0 += 1; } while (0);
         }
-        if ((var_s0 == raceObjectCount) || (D_80093264 != 1)) {
+        if ((var_s0 == raceObjectCount) || (raceMode != 1)) {
             freeObjectNode(arg0);
         }
         M2C_FIELD(arg0, s16 *, 0x1C) = 0;

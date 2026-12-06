@@ -9,9 +9,9 @@ s32 func_800495C0(s32);
 s32 func_8006D8A8(u16, s32, s32);
 s32 func_80071B70();
 s32 func_800CEE1C(void *, s32);
-extern s32 D_80093264;
+extern s32 raceMode;
 extern u8 altSoundMode;
-extern s32 D_80093270;
+extern s32 racersFinished;
 extern s32 raceObjectCount;
 extern u8 D_80093284;
 extern s32 D_80094010;
@@ -32,8 +32,8 @@ extern void *gameState;
 extern s32 D_800974B0;
 extern s32 D_800974B4;
 extern s32 currentRacerIndex;
-extern s8 D_800B2829;
-extern s32 D_800B282C;
+extern s8 inputLocked;
+extern s32 inputLockTimer;
 extern s32 D_800B2850;
 extern s32 D_800B2854;
 extern s32 D_800B285C;
@@ -115,7 +115,7 @@ void func_8003A25C(void)
         *((s16 *) (((char *) ((s8 *) var_s1)) + 0x134)) = 0;
         goto block_13;
       }
-      if (var_s2 < D_80093270)
+      if (var_s2 < racersFinished)
       {
         *((s16 *) (((char *) ((s8 *) var_s1)) + 0x120)) = 0;
         *((s16 *) (((char *) ((s8 *) var_s1)) + 0x134)) = (s16) ((struct __rows_D_80096A0C_10 *) gameState)->e[var_s2].ma;
@@ -151,7 +151,7 @@ void func_8003A25C(void)
       else
       {
         s16 *var_a2_a2;
-        if (D_80093264 == 1)
+        if (raceMode == 1)
         {
           var_a0_3 = (var_s2 << 2) + var_s2;
           var_a0_3 <<= 3;
@@ -288,7 +288,7 @@ void func_8003A25C(void)
   D_800B8656 = 0;
   racePhysicsActive = 1;
   D_8009418D = 0;
-  if (D_80093264 == 1)
+  if (raceMode == 1)
   {
     currentRacerIndex = -1;
   }
@@ -310,7 +310,7 @@ void func_8003A25C(void)
   D_800B2854 = ((s32) ((-temp_s0_2) * 0xC)) / func_800495C0(var_s1);
   D_800B2CE8 = 0;
   gridRotation = 0;
-  D_800B2829 = 1;
-  D_800B282C = 0;
+  inputLocked = 1;
+  inputLockTimer = 0;
 }
 

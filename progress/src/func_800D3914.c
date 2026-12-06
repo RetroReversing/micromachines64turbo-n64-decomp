@@ -1,6 +1,6 @@
 s32 freeObjectNode();
 s32 func_800D759C(void *arg0, s32 arg1);
-extern s32 D_80093264;
+extern s32 raceMode;
 extern s32 raceObjectCount;
 extern char scriptSlotActive[];
 extern char D_800B8590[];
@@ -39,7 +39,7 @@ void func_800D3914(void *arg0)
 block_6:
   *(s32 *) (D_800B8590 + (var_s0 * 0x18)) = func_800D759C(var_a0, var_s0);
   var_s0 += 1;
-  if (var_s0 == raceObjectCount || D_80093264 != 1)
+  if (var_s0 == raceObjectCount || raceMode != 1)
   {
     for (; var_s0 < raceObjectCount; var_s0++) {
       *(s32 *) ((u32)D_800B8590 + ((var_s0 * 2 + var_s0) << 3)) = 0;

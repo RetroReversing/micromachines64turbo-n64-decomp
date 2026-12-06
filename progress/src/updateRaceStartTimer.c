@@ -19,7 +19,7 @@ s32 freeObjectNode();
 s32 func_800E4120();
 s32 func_800E4540();
 s32 func_800E4624();
-extern s32 D_80093270;
+extern s32 racersFinished;
 extern s32 raceHudPage;
 extern u8 D_80093284;
 extern s8 racePhysicsActive;
@@ -92,7 +92,7 @@ static inline short __repair_store_halfword(int x){x=(unsigned int)x<<16;x=(int)
     isPastStart = frameTimerS16 < 0x81;
     if (isPastStart == 0) {
         objectIndex = 0;
-        if (D_80093270 > (0)) {
+        if (racersFinished > (0)) {
             do {
                 objectPtr = (((((objectIndex * 4) + objectIndex) * 8) - objectIndex) * 0x10) + raceObjects;
                 if (frameTimerS16 & 8) {
@@ -102,7 +102,7 @@ static inline short __repair_store_halfword(int x){x=(unsigned int)x<<16;x=(int)
                 }
                 objectIndex += 1;
                 
-            } while (objectIndex < D_80093270);
+            } while (objectIndex < racersFinished);
         }
     }
     if ((frameTimerS16 >= 0x67) && (D_80093284 == 0)) {

@@ -2,7 +2,7 @@ s32 playSfxAtPosition(s32, s32, s32, s32);
 s32 updateRaceStopwatch(s32 *);
 s32 sortRacerPositions();
 s32 tickSfxCooldowns();
-extern s32 D_80093264;
+extern s32 raceMode;
 extern u8 altSoundMode;
 extern s32 raceStopwatch;
 extern s32 raceStopwatchHi;
@@ -71,7 +71,7 @@ inline static int inline_fn(int arg0)
     }
   }
   tickSfxCooldowns();
-  if (D_80093264 != 1)
+  if (raceMode != 1)
   {
     if (inline_fn(0) || ((raceStopwatchHi == 0) && (((u32) raceStopwatchLo) > 0x0225509BU)))
     {

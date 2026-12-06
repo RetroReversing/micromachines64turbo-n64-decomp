@@ -9,7 +9,7 @@ s32 checkPlayerRaceResult(s32 *);             /* extern */
 s32 func_800F5B88_code_800F4F08(s32);               /* extern */
 s32 func_800F5C2C_code_800F4F08(s32);               /* extern */
 extern u8 altSoundMode;
-extern s32 D_80093270;
+extern s32 racersFinished;
 extern s32 raceObjectCount;
 extern u8 D_8009328E;
 extern void *gameState;
@@ -137,11 +137,11 @@ loop_35:
             temp_v1_4 = (*(u8 *)((char *)(gameState) + 0x70));
             if ((temp_v1_4 == 3) || (((*(u8 *)((char *)(gameState) + 0x70))) == 5)) {
                 __repair_phase_var_s0_3 = 0;
-                if (__repair_phase_var_s0_3 < D_80093270) {
+                if (__repair_phase_var_s0_3 < racersFinished) {
 loop_40:
                     (*(s32 *)((char *)(((__repair_phase_var_s0_3 * 4) + raceHudBase)) + 0x52C)) = func_800F5B88_code_800F4F08(__repair_phase_var_s0_3);
                     __repair_phase_var_s0_3 += 1;
-                    if (__repair_phase_var_s0_3 < D_80093270) {
+                    if (__repair_phase_var_s0_3 < racersFinished) {
                         goto loop_40;
                     }
                 }

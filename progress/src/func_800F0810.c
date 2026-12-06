@@ -41,7 +41,7 @@ M2C_UNK drawCenteredGrid(u32);
 M2C_UNK drawHudSpriteById(M2C_UNK, s16, s16);
 M2C_UNK func_80227A24_code_80222D60(s16, s16, M2C_UNK, f32, f32, f32, s32, s32);
 M2C_UNK sprintf(s32, M2C_UNK, s32);
-extern s32 D_80093270;
+extern s32 racersFinished;
 extern void *gameState;
 extern M2C_UNK gfxCursor;
 extern void *renderState;
@@ -114,7 +114,7 @@ u8 func_800F0810(u32 arg0, s32 arg1) {
     void *temp_v1_9;
 
     sp74 = arg1;
-    sp7F = arg0 < (u32) ((D_80093270 << 7) + (raceHudBase + 0x320));
+    sp7F = arg0 < (u32) ((racersFinished << 7) + (raceHudBase + 0x320));
     { typedef struct { s32 f[4]; } Copy16;
       *(Copy16 *)sp28 = *(Copy16 *)&D_800CDF3C; }
     sp38 = *(Copy8 *)&D_800CE0E0;

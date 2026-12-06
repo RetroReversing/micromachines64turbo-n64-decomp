@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_800E430C(s16, void *, s32);        /* extern */
 s32 updateTrackProbe(s16, void *, s32);        /* extern */
-extern s32 D_80093264;
+extern s32 raceMode;
 extern u8 D_8010066B;
 extern s16 D_80125028;
 extern s16 D_8012502A;
@@ -28,7 +28,7 @@ s32 __repair_phase_temp_s0;
   u16 var_a0;
   void *var_a1;
   var_a0 = arg1;
-  if (((u32) (var_a0 & 0xFFFF) >= 0x32U) && (D_80093264 == 0))
+  if (((u32) (var_a0 & 0xFFFF) >= 0x32U) && (raceMode == 0))
   {
     var_a0 = arg1 - 0x32;
   }

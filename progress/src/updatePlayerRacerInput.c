@@ -17,7 +17,7 @@ extern u8 D_8009400E;
 extern u8 racePhysicsActive;
 extern void *gameState;
 extern u8 D_800AD1A0;
-extern u8 D_800B2829;
+extern u8 inputLocked;
 extern s32 D_800B28B0;
 extern s32 engineSfxTable;
 extern s16 D_80125284;
@@ -37,7 +37,7 @@ inline static s32 inline_fn23(s32 arg0)
   return (s32) (arg0 << 0xC);
 }
 
-void func_8003D068(void *arg0)
+void updatePlayerRacerInput(void *arg0)
 {
   u16 sp10[2];
   s32 temp_a0_2;
@@ -97,7 +97,7 @@ void func_8003D068(void *arg0)
     sp10[0] = *((u16 *) (((char *) temp_v0) + 0x12));
     sp10[1] = *((u16 *) (((char *) temp_v0) + 0x16));
   }
-  var_s3 = (-(D_800B2829 == 0)) & func_800685BC(*((s16 *) (((char *) arg0) + 0x216)));
+  var_s3 = (-(inputLocked == 0)) & func_800685BC(*((s16 *) (((char *) arg0) + 0x216)));
   if (altSoundMode != 0)
   {
     if ((*((s16 *) (((char *) arg0) + 0x216))) == 0)

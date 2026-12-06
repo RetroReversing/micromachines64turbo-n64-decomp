@@ -22,7 +22,7 @@ M2C_UNK func_80066548();                            /* extern */
 M2C_UNK func_800668D0(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_800D188C();                            /* extern */
 s32 func_800E89D0(u8);                              /* extern */
-extern s32 D_80093264;
+extern s32 raceMode;
 extern u8 altSoundMode;
 extern u16 D_8009326E;
 extern u8 D_80093284;
@@ -82,12 +82,12 @@ extern s64 D_800BD2F8_S64;
             func_80065AD8(&D_800BD2F0);
         }
     }
-    if (D_80093264 == 1) {
+    if (raceMode == 1) {
         func_80066350();
         if (D_80097430 != 2) {
             func_80066444();
         }
-        if (D_80093264 != 1) {
+        if (raceMode != 1) {
             goto block_11;
         }
     } else {

@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_80065F30();                            /* extern */
 void *func_800CE9D0();                              /* extern */
 void *func_800CEB10(M2C_UNK);                       /* extern */
-extern s32 D_80093264;
+extern s32 raceMode;
 extern M2C_UNK func_800D06F4;
 
 void func_800D0740(void) {
     void *var_v1;
 
-    if (D_80093264 != 1) {
+    if (raceMode != 1) {
         var_v1 = func_800CEB10(4);
         if (var_v1 == NULL) {
             var_v1 = func_800CE9D0();

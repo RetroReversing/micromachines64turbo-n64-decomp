@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_800E4540(void *);                      /* extern */
 M2C_UNK func_800E4624(void *, M2C_UNK);             /* extern */
-extern s32 D_80093264;
+extern s32 raceMode;
 extern s8 D_80100669;
 extern s8 D_8010066A;
 extern s8 D_8010066B;
@@ -45,7 +45,7 @@ void func_800E3B00(void *arg0) {
     func_800E4624(arg0 + 0xA8, 0);
     D_80100669 = 0;
     D_8010066A = 0;
-    if (D_80093264 == 1) {
+    if (raceMode == 1) {
         D_80125014 = 1;
     } else {
         D_80125014 = 0;

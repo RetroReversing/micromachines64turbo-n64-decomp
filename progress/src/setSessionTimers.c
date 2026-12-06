@@ -4,7 +4,7 @@ s32 func_800D3560();
 s32 func_800D3688();
 s32 func_800D38EC();
 s32 func_800D3C70(s32);
-extern s32 D_80093264;
+extern s32 raceMode;
 extern u16 D_80125026;
 extern s32 D_8012509A;
 extern s32 D_8012509C;
@@ -23,7 +23,7 @@ extern s32 D_801DDED0;
       func_800D3560();
       *((s16 *) (((s8 *) (&D_8012509E)) + 0)) = 0x320;
       *((s16 *) (((s8 *) (&D_8012509E)) + (-4))) = 0x12C;
-      if (D_80093264 == 1)
+      if (raceMode == 1)
     {
       cameraSmoothingEnabled = 1;
       cameraAngleDelta = 0x12C;
@@ -76,7 +76,7 @@ extern s32 D_801DDED0;
       return;
 
     case 0x23:
-      if (D_80093264 == 1)
+      if (raceMode == 1)
     {
       cameraSmoothingEnabled = 1;
       cameraAngleDelta = (s32) ((s16) (*((s16 *) (((s8 *) (&D_8012509A)) + 0))));
@@ -133,7 +133,7 @@ extern s32 D_801DDED0;
 
     case 0x48:
 common:
-      if (D_80093264 == 1)
+      if (raceMode == 1)
     {
       cameraSmoothingEnabled = 1;
       cameraAngleDelta = (s32) ((s16) (*((s16 *) (((s8 *) (&D_8012509A)) + 0))));

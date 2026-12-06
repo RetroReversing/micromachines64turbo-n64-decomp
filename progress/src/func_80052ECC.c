@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80093264;
+extern s32 raceMode;
 extern s32 sequenceState;
 extern char scriptSlotFlag[];
 extern s32 settleTarget;
 
 void func_80052ECC(void *arg0) {
-    if ((sequenceState == 1) || (D_80093264 != 1)) {
+    if ((sequenceState == 1) || (raceMode != 1)) {
         *(scriptSlotFlag + (M2C_FIELD(arg0, s16 *, 0x216) * 0x18)) = 1;
         settleTarget += 1;
     }

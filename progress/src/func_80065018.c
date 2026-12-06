@@ -17,7 +17,7 @@ extern char D_205C828[];
 extern char D_205C900[];
 extern char D_80027154[];
 extern char D_80027160[];
-extern s32 D_80093264;
+extern s32 raceMode;
 extern u8 altSoundMode;
 extern u8 D_80093277[];
 extern u8 D_80093284;
@@ -145,7 +145,7 @@ void func_80065018(void)
   {
     func_80063698(D_800BD33E, (s16) (fadeLevel * 0xE));
   }
-  if (D_80093264 != 1)
+  if (raceMode != 1)
   {
     drawRaceTimeHud(raceStopwatch, 0xAF, 0x14);
     var_s1 = 0x2D;
@@ -153,7 +153,7 @@ void func_80065018(void)
     {
       func_80063120(D_800BD2D0);
     }
-    if (D_80093264 == 1)
+    if (raceMode == 1)
     {
       goto block_6;
     }
@@ -199,7 +199,7 @@ void func_80065018(void)
   temp_v0_3 = (*((M2CCommandPair **) (&gfxCursor)))++;
   *((s32 *) (((s8 *) temp_v0_3) + 0)) = 0xE7000000;
   *((s32 *) (((s8 *) temp_v0_3) + 4)) = 0;
-  if (D_80093264 == 1)
+  if (raceMode == 1)
   {
     if (D_80097430 == 2)
     {
@@ -291,7 +291,7 @@ void func_80065018(void)
       }
     }
     reload_mode:
-    if (D_80093264 != 1)
+    if (raceMode != 1)
     {
       goto block_46;
     }

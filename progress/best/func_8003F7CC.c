@@ -27,7 +27,7 @@ extern f64 D_800267C8;
 extern f64 D_800267D0;
 extern f32 D_800267D8;
 extern f64 D_800267E0;
-extern s32 D_80093264;
+extern s32 raceMode;
 extern s32 D_80094028;
 extern u8 raceStartInProgress;
 extern s32 viewCamera;
@@ -257,11 +257,11 @@ block_54:
                 D_80094028 += 1;
             }
             if (((((var_s6 < 0x3C) | (var_s5 >= 0x1A5)) != 0) || (((var_fp < 0x3C) | (var_s7 >= 0x245)) != 0) || (D_800B2864 < (spAC - spA4))) && ((sp9C < 8) || (D_80094028 >= 3))) {
-                temp_v1_6 = D_80093264;
+                temp_v1_6 = raceMode;
                 if (temp_v1_6 == 1) {
                     checkRaceFinish();
                 }
-                if (D_80093264 == 2) {
+                if (raceMode == 2) {
                     func_800D041C();
                 }
             }

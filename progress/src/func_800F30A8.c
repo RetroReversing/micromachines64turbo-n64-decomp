@@ -24,9 +24,9 @@ s32 func_800F2F94();
 s32 func_800F2F9C();
 s32 func_800FEEAC_code_800F784C();
 s32 resetHudSlots();
-extern s32 D_80093264;
+extern s32 raceMode;
 extern u8 altSoundMode;
-extern s32 D_80093270;
+extern s32 racersFinished;
 extern s32 raceObjectCount;
 extern s32 raceHudPage;
 extern u8 D_8009328D;
@@ -225,7 +225,7 @@ char *__repair_phase___base_D_80108178;
             if ((*((u8 *) (((char *) gameState) + 0x70))) == 9)
           {
             raceObjectCount = 2;
-            D_80093270 = 2;
+            racersFinished = 2;
           }
             break;
 
@@ -268,9 +268,9 @@ char *__repair_phase___base_D_80108178;
     var_s1 = 0;
     temp_s0_3 = randomRoll32000();
     startMenuTransition(6, 3);
-    D_80093270 = 0;
+    racersFinished = 0;
     raceObjectCount = 4;
-    D_80093264 = 0;
+    raceMode = 0;
     altSoundMode = 0;
     *((s8 *) (((char *) gameState) + 0x6F)) = 1;
     loop_56:;

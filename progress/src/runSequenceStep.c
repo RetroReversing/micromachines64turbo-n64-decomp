@@ -12,7 +12,7 @@ s32 func_800D3F68();
 s32 func_800E4120(s32 *, s16, s16, s16, s32);
 s32 func_800E428C(s32 *, s16, s16, s16);
 s32 startSequenceTween();
-extern s32 D_80093264[];
+extern s32 raceMode[];
 extern u8 altSoundMode;
 extern s32 raceHudPage;
 extern s32 D_80095ED0;
@@ -92,7 +92,7 @@ void runSequenceStep(void)
         var_s2 = 0;
         for (; var_s2 < 8; var_s2++)
       {
-        if ((scriptSlotActive[(var_s2 * 2) + var_s2].f0 != 0) && (D_80093264[0] == 1))
+        if ((scriptSlotActive[(var_s2 * 2) + var_s2].f0 != 0) && (raceMode[0] == 1))
         {
           var_s4_2 = (u32) ((var_s2 * 0x270) + ((u8 *) (&raceObjects)));
           *((u16 *) (((char *) ((void *) var_s4_2)) + 0xCE)) = (u16) (*((s16 *) (((char *) temp_s3) + 8)));
@@ -133,7 +133,7 @@ void runSequenceStep(void)
       {
         s32 guard3;
         var_s2 = 0;
-        guard3 = D_80093264[0];
+        guard3 = raceMode[0];
         for (; var_s2 < 8; var_s2++)
       {
         if (!scriptSlotActive[(var_s2 * 2) + var_s2].f0)
@@ -172,7 +172,7 @@ void runSequenceStep(void)
             sp18[1] = (u16) (*((s16 *) (((char *) temp_s3) + 4)));
             sp18[2] = (u16) (*((s16 *) (((char *) temp_s3) + 6)));
             func_80055CB4(temp_s0_4, *((s32 *) (((s8 *) (&D_800B8594)) + temp_a1)), sp18, sp20);
-            if (D_80093264[0] == 1)
+            if (raceMode[0] == 1)
             {
               *((s32 *) (((char *) temp_s0_4) + 0)) = (s32) (sp20[0] << 8);
               *((s32 *) (((char *) temp_s0_4) + 4)) = (s32) (sp20[1] << 8);
@@ -213,7 +213,7 @@ void runSequenceStep(void)
 
       case 6:
         var_s2 = 0;
-        temp = D_80093264[0];
+        temp = raceMode[0];
         for (; var_s2 < 8; var_s2++)
       {
         if (!scriptSlotActive[(var_s2 * 2) + var_s2].f0)

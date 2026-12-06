@@ -5,7 +5,7 @@ void runObjectScript(s32,s32);
 void func_8005401C(void);
 void checkRaceFinish(void);
 void func_800D1730(void);
-extern s32 D_80093264, raceObjectCount, raceHudPage, currentRacerIndex;
+extern s32 raceMode, raceObjectCount, raceHudPage, currentRacerIndex;
 extern s32 sequenceState, sequenceCursor, sequenceTick, raceStage, activeScriptCount, settleTarget, settleTimer;
 extern s32 scriptSlotTimers[];
 extern u8 scriptSlotActive[], scriptSlotFlag[];
@@ -22,7 +22,7 @@ void updateRaceSequence(void) {
     s32 i, slotOff, slotOff2, objOff, settledCount;
     u8 *objects;
     s32 *timers;
-    s32 mode = D_80093264;
+    s32 mode = raceMode;
     if (mode == 1) {
         switch (sequenceState) {
         case 1:

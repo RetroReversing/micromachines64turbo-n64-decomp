@@ -58,7 +58,7 @@ s32 func_800FEEAC_code_800F784C();
 s32 func_802257E4_code_80222D60();
 s32 func_8022596C_code_80222D60();
 extern u8 altSoundMode;
-extern s32 D_80093270;
+extern s32 racersFinished;
 extern s32 raceObjectCount;
 extern u8 D_8009328D;
 extern u8 D_8009328E;
@@ -574,7 +574,7 @@ block_153:
             if (M2C_FIELD(gameState, u8 *, 0x70) == 9) {
                 temp_v0_5 = M2C_FIELD(gameState, u8 *, 0x6E);
                 raceObjectCount = (s32) temp_v0_5;
-                D_80093270 = (s32) temp_v0_5;
+                racersFinished = (s32) temp_v0_5;
                 assignRacerSlots(gameState);
             }
             var_s0_8 = 0;

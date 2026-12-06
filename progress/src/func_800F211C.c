@@ -20,7 +20,7 @@ s32 func_800FEE80_code_800F784C();              /* extern */
 s32 func_800FEEAC_code_800F784C();              /* extern */
 s32 updateRaceHudSlotQueue(void);        /* extern */
 s32 func_802248D4_code_80222D60(void *, void *, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
-extern s32 D_80093270;
+extern s32 racersFinished;
 extern s32 raceObjectCount;
 extern void *gameState;
 extern void *raceHudBase;
@@ -182,7 +182,7 @@ do {
         (*(s32 **)((s8 *)raceHudBase + 0x48C)) = temp_v1_3;
     }
     raceObjectCount = 2;
-    D_80093270 = 2;
+    racersFinished = 2;
     if (*(u8 *)((s8 *)gameState + 0x6E) < 5U) {
         if ((*(s32 *)((s8 *)gameState + 0x297C) & 0xFFFF00) == 0x10000) goto block_61;
         goto block_62;

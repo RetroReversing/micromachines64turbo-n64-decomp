@@ -1,5 +1,5 @@
-extern s32 D_80093264;
-extern s32 D_80093270;
+extern s32 raceMode;
+extern s32 racersFinished;
 extern s32 raceHudPage;
 extern s32 sequenceState;
 extern s32 sequenceCursor;
@@ -38,8 +38,8 @@ half:
     var_a0 = var_a0 / 2;
 skip:
     ;
-    if ((D_80093264 == 1) && (D_80093270 >= 4)) {
-        D_800B8570 = (s32) (var_a0 * 3) / (s32) D_80093270;
+    if ((raceMode == 1) && (racersFinished >= 4)) {
+        D_800B8570 = (s32) (var_a0 * 3) / (s32) racersFinished;
         return;
     }
     D_800B8570 = var_a0;

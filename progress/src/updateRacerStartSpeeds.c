@@ -14,88 +14,90 @@ typedef s32 M2C_UNK32;
 s32 playSfxAtPosition();
 s32 func_800D07F8();
 s32 func_800D1954();
-extern s32 D_80093264;
+extern s32 raceMode;
 extern u8 altSoundMode;
 extern s32 raceObjectCount;
 extern s32 raceHudPage;
 extern char raceObjects[];
 extern s32 func_8003D7D4;
 
+/* Keeps each racer's speed inside its start band (42x to 48x its base value);
+ * racers above the band are reset and play a sound, others are capped. */
 void updateRacerStartSpeeds(void) {
-  s32 temp_v1;
-  
-  s32 prod2A;
-  s32 prod30;
-  s32 var_s2;
-  s32 var_v0_2;
-  void *temp_s0;
-  void *temp_s1;
+  s32 speedBase;
 
-  var_s2 = 0;
-  if (var_s2 < raceObjectCount) {
+  s32 minSpeed;
+  s32 maxSpeed;
+  s32 index;
+  s32 newSpeed;
+  void *racerPos;
+  void *racer;
+
+  index = 0;
+  if (index < raceObjectCount) {
     do {
-      temp_s1 = (((((var_s2 * 4) + var_s2) * 8) - var_s2) * 0x10) + raceObjects;
-      if ((*(s16 *)((s8 *)temp_s1 + 0x120)) == 0) {
-        temp_v1 = (*(s32 *)((s8 *)temp_s1 + 0x1EC));
+      racer = (((((index * 4) + index) * 8) - index) * 0x10) + raceObjects;
+      if ((*(s16 *)((s8 *)racer + 0x120)) == 0) {
+        speedBase = (*(s32 *)((s8 *)racer + 0x1EC));
         {
           s32 t5;
-          t5 = (temp_v1 << 2) + temp_v1;
-          t5 = ((t5 << 2) + temp_v1) << 1;
-          prod2A = t5;
+          t5 = (speedBase << 2) + speedBase;
+          t5 = ((t5 << 2) + speedBase) << 1;
+          minSpeed = t5;
         }
         {
           s32 t3;
-          t3 = (temp_v1 << 1) + temp_v1;
-          prod30 = t3 << 4;
+          t3 = (speedBase << 1) + speedBase;
+          maxSpeed = t3 << 4;
         }
-        if (((*(s32 *)((s8 *)temp_s1 + 0x84))) >= prod2A) {
-          if (prod30 >= (*(s32 *)((s8 *)temp_s1 + 0x84))) {
+        if (((*(s32 *)((s8 *)racer + 0x84))) >= minSpeed) {
+          if (maxSpeed >= (*(s32 *)((s8 *)racer + 0x84))) {
             if (raceHudPage == 7) goto double_it;
             if (raceHudPage < 7) goto div_it;
             if (raceHudPage >= 0x10) goto div_it;
             if (raceHudPage < 0xE) goto div_it;
           double_it:
-            var_v0_2 = (*(s32 *)((s8 *)temp_s1 + 0x1DC)) * 2;
+            newSpeed = (*(s32 *)((s8 *)racer + 0x1DC)) * 2;
             goto store_it;
           div_it:
-            var_v0_2 = ((*(s32 *)((s8 *)temp_s1 + 0x1DC)) * 4) / 3;
+            newSpeed = ((*(s32 *)((s8 *)racer + 0x1DC)) * 4) / 3;
           store_it:
-            (*(s32 *)((s8 *)temp_s1 + 0x84)) = var_v0_2;
-            temp_s0 = temp_s1 + 0xD4;
-            playSfxAtPosition(4, -3, 0x80, temp_s0);
-            playSfxAtPosition(4, 0, 0x80, temp_s0);
-            playSfxAtPosition(4, 3, 0x80, temp_s0);
-            if ((D_80093264 == 0) && ((altSoundMode == 0) || ((*(s16 *)((s8 *)temp_s1 + 0x216)) == 0))) {
-              func_800D1954(temp_s1);
-              var_s2 += 1;
+            (*(s32 *)((s8 *)racer + 0x84)) = newSpeed;
+            racerPos = racer + 0xD4;
+            playSfxAtPosition(4, -3, 0x80, racerPos);
+            playSfxAtPosition(4, 0, 0x80, racerPos);
+            playSfxAtPosition(4, 3, 0x80, racerPos);
+            if ((raceMode == 0) && ((altSoundMode == 0) || ((*(s16 *)((s8 *)racer + 0x216)) == 0))) {
+              func_800D1954(racer);
+              index += 1;
             } else {
               goto block_20;
             }
           } else {
             goto block_16;
           }
-        } else if (prod30 < (*(s32 *)((s8 *)temp_s1 + 0x84))) {
+        } else if (maxSpeed < (*(s32 *)((s8 *)racer + 0x84))) {
           block_16:
-          (*(s32 *)((s8 *)temp_s1 + 0x1D0)) = 0;
-          (*(s32 *)((s8 *)temp_s1 + 0x1D4)) = 0xF;
-          func_800D07F8(0x32, &func_8003D7D4, (*(s16 *)((s8 *)temp_s1 + 0x216)));
-          var_s2 += 1;
+          (*(s32 *)((s8 *)racer + 0x1D0)) = 0;
+          (*(s32 *)((s8 *)racer + 0x1D4)) = 0xF;
+          func_800D07F8(0x32, &func_8003D7D4, (*(s16 *)((s8 *)racer + 0x216)));
+          index += 1;
         } else {
           goto block_20;
         }
       } else {
-        prod2A = (*(s32 *)((s8 *)temp_s1 + 0x1EC)) * 0x2A;
+        minSpeed = (*(s32 *)((s8 *)racer + 0x1EC)) * 0x2A;
         {
-          s32 temp_v1_3;
-          temp_v1_3 = (*(s32 *)((s8 *)temp_s1 + 0x20C));
-          if (temp_v1_3 < prod2A) {
-            prod2A = temp_v1_3;
+          s32 capSpeed;
+          capSpeed = (*(s32 *)((s8 *)racer + 0x20C));
+          if (capSpeed < minSpeed) {
+            minSpeed = capSpeed;
           }
         }
-        (*(s32 *)((s8 *)temp_s1 + 0x84)) = prod2A;
+        (*(s32 *)((s8 *)racer + 0x84)) = minSpeed;
         block_20:
-        var_s2 += 1;
+        index += 1;
       }
-    } while (var_s2 < raceObjectCount);
+    } while (index < raceObjectCount);
   }
 }

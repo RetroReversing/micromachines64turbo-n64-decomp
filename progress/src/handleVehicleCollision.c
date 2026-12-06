@@ -8,7 +8,7 @@ extern void func_80055340(void *);
 extern void func_80055578(void *);
 extern void func_8006EFE8(void *);
 extern void func_800D3D00(void *);
-extern s32 D_80093264;
+extern s32 raceMode;
 extern s32 currentRacerIndex;
 extern s32 sequenceState;
 extern s32 sequenceTick;
@@ -38,8 +38,8 @@ extern IndexedRow scriptSlotTimers[];
     playerIndex = *(s16 *)((s8 *)vehicle + 0x216);
     func_80071AD8();
     collisionKind = collisionType;
-    if (D_80093264 == 1) {
-        if ((sequenceState >= 2) || ((sequenceState == D_80093264) && (collisionKind != raceStage))) {
+    if (raceMode == 1) {
+        if ((sequenceState >= 2) || ((sequenceState == raceMode) && (collisionKind != raceStage))) {
             respawnCarOnTrack(vehicle, 1);
             return;
         }
@@ -140,7 +140,7 @@ extern IndexedRow scriptSlotTimers[];
     }
     func_8003C9B4(vehicle);
     func_8003C9E8(vehicle);
-    if ((D_80093264 == 1) || (currentRacerIndex == *(s16 *)((s8 *)vehicle + 0x216))) {
+    if ((raceMode == 1) || (currentRacerIndex == *(s16 *)((s8 *)vehicle + 0x216))) {
         D_80100669 = 1;
     }
 }

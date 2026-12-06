@@ -1,5 +1,5 @@
 s32 startSoundTrigger();
-extern s32 D_80093264;
+extern s32 raceMode;
 extern u8 altSoundMode;
 extern void *gameState;
 typedef struct { u16 f0; u8 pad[14]; } Slot_800BDBA0;
@@ -43,7 +43,7 @@ void resetSoundTriggers(void) {
                 triggerArgs.f1 = (s32) *((s16 *) ((s8 *) entry + 2));
                 triggerArgs.f2 = (s32) *((s16 *) ((s8 *) entry + 4));
                 soundId = (s32) D_800BDBA0[index].f0;
-                if ((D_80093264 != 1) & (soundId >= 0xC)) {
+                if ((raceMode != 1) & (soundId >= 0xC)) {
                     switch (soundId) {
                     case 0xC:
                       soundId = 1;

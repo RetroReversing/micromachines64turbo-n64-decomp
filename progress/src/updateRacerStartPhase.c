@@ -19,7 +19,7 @@ s32 func_800546D0(void *);                          /* extern */
 s32 func_80068BF8(void *);                      /* extern */
 s32 func_800D07F8(s32, s32 *, s16);     /* extern */
 s32 func_800E4640(s32 *, s32, s32, s32);    /* extern */
-extern s32 D_80093264;
+extern s32 raceMode;
 extern s32 currentRacerIndex;
 extern s32 racerSlotCount;
 extern u8 D_800B8656;
@@ -58,7 +58,7 @@ extern s32 func_80054B20;
                 (*(s16 *)((s8 *)racer + 0x132)) = 0;
                 goto block_15;
             }
-            if (D_80093264 == 1) {
+            if (raceMode == 1) {
                 (*(u16 *)((s8 *)racer + 0x16E)) = 2U;
                 D_800B8656 = 1;
             } else {

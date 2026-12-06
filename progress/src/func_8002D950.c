@@ -1,7 +1,7 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 s32 updateRaceObjects();
 s32 updateCameraFocus();
-s32 func_8003CEE4();
+s32 updateAllRacers();
 s32 func_80040AD0();
 s32 func_80040C44();
 s32 func_80047418();
@@ -35,7 +35,7 @@ char __repair_stack_padding[8];
         do {
             func_8012DF4C();
             updateRaceObjects();
-            func_8003CEE4();
+            updateAllRacers();
             updateRaceSequence();
             func_800CEAB0();
             updateObjectList();
