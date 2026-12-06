@@ -1,13 +1,14 @@
-extern u16 D_800B3022;
+extern u16 gRacerSegmentEnds;
 
-s32 findRacerSegmentIndex(s32 arg0) {
-    s32 var_v1;
+/* Returns the index of the first racer segment whose end value is at least progress, walking the table with a 4-byte stride. */
+s32 findRacerSegmentIndex(s32 progress) {
+    s32 index;
 
-    var_v1 = 0;
-    if ((s32) D_800B3022 < arg0) {
+    index = 0;
+    if ((s32) gRacerSegmentEnds < progress) {
         do {
-            var_v1 += 1;
-        } while ((s32) *(u16 *)((u8 *)&D_800B3022 + ((var_v1 & 0xFFFF) << 2)) < arg0);
+            index += 1;
+        } while ((s32) *(u16 *)((u8 *)&gRacerSegmentEnds + ((index & 0xFFFF) << 2)) < progress);
     }
-    return var_v1 & 0xFFFF;
+    return index & 0xFFFF;
 }
