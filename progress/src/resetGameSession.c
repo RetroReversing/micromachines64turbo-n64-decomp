@@ -20,7 +20,7 @@ M2C_UNK resetSlotFadeState();                            /* extern */
 M2C_UNK loadAllAssetSegments();                            /* extern */
 M2C_UNK releaseCurrentGroupSlot();                            /* extern */
 M2C_UNK initSegmentBuffers();                            /* extern */
-M2C_UNK func_80031970();                            /* extern */
+M2C_UNK resetKeypadState();                            /* extern */
 M2C_UNK func_80031DA8(M2C_UNK);                     /* extern */
 M2C_UNK func_80037FC4(s32);                         /* extern */
 M2C_UNK func_8003A25C();                            /* extern */
@@ -115,7 +115,7 @@ void resetGameSession(void) {
     resetDmaHeap();
     initSegmentBuffers();
     loadProjectionParams();
-    func_80031970();
+    resetKeypadState();
     func_80031DA8(1);
     resetSlotFadeState();
     loadAllAssetSegments();

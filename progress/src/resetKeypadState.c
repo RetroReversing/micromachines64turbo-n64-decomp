@@ -3,7 +3,7 @@ extern s8 keypadCharIndex;
 extern s8 keypadChar;
 extern s32 trackedSlotObject;
 
-void func_80031970(void) {
+/* Clears the keypad character and its index to their idle values, and clears the tracked slot object. */ void resetKeypadState(void) {
     keypadChar = 0;
     keypadCharIndex = -1;
     trackedSlotObject = 0;

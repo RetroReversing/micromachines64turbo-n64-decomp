@@ -1,7 +1,7 @@
 extern void freeObject(void *);
 extern void recycleListNode(void *);
 extern void clearRacerSoundState(void *);
-extern void func_80038B58(void *);
+extern void enableAudioObjectMode(void *);
 extern void func_800603A8(s16, s16, s16, s32);
 extern s32 spawnEffectParticle(void *, void *, s16, u8);
 
@@ -87,7 +87,7 @@ extern s32 spawnEffectParticle(void *, void *, s16, u8);
     }
     if ((s16)*(u16 *)((char *)arg0 + 0x1BE) == 0x30) {
         func_800603A8(*(s16 *)((char *)arg0 + 0xD6), *(s16 *)((char *)arg0 + 0xDA), *(s16 *)((char *)arg0 + 0xDE), 3);
-        func_80038B58(arg0);
+        enableAudioObjectMode(arg0);
         for (slotIndex = 0; slotIndex < *(s16 *)((char *)arg0 + 0x1C0); slotIndex++) {
             loopChild = *(void **)((char *)arg0 + slotIndex * 4 + 0x168);
             if (loopChild != 0) {

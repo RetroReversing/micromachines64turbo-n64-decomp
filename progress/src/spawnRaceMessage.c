@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80038B58();
+s32 enableAudioObjectMode();
 s32 drainRacerEffectState();
 void *popFreeObjectNode();
 s32 setRacerTrackProbes();
@@ -40,6 +40,6 @@ extern s32 updateRaceMessage;
     racer = (currentRacerIndex * 0x270) + raceObjects;
     M2C_FIELD(racer, s32 *, 0x28) = 0;
     drainRacerEffectState(racer);
-    func_80038B58(racer);
+    enableAudioObjectMode(racer);
     D_8009328C = 1;
 }

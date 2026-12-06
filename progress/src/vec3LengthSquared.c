@@ -1,3 +1,3 @@
-f32 vec3LengthSquared(f32 *arg0) {
-    return arg0[0] * arg0[0] + arg0[1] * arg0[1] + arg0[2] * arg0[2];
+/* Returns the squared length of the 3-float vector v. */ f32 vec3LengthSquared(f32 *v) {
+    return v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
 }

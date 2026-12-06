@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80038B58();
+s32 enableAudioObjectMode();
 s32 beginRacerStartSequence();
 s32 getRacerPlace();
 s32 getRaceResultValue();
@@ -50,7 +50,7 @@ extern char D_802083F0[];
         drainRacerEffectState(racer);
         (*(s32 *)((s8 *)racer + 0x1F4)) = (s32) D_80094190;
         (*(u8 *)((s8 *)message + 0xE)) = 1U;
-        func_80038B58(racer);
+        enableAudioObjectMode(racer);
     }
     timer = (*(u16 *)((s8 *)message + 0xC)) - 1;
     (*(u16 *)((s8 *)message + 0xC)) = timer;

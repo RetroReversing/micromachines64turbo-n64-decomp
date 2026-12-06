@@ -1,5 +1,5 @@
 s32 playSfxAtPosition(s32, s32, s32, void *);
-s32 func_80038B58(void *);
+s32 enableAudioObjectMode(void *);
 s32 vec3Length(s32, s32, s32, s32);
 s32 maybeSwapRacerBuffer(void *, s32);
 s32 placeObjectNearTrackPoint(void *, s32 *, int, s16);
@@ -75,7 +75,7 @@ void func_800CF388(void *arg0) {
         drainRacerEffectState(temp_s0);
         (*(s32 *)((s8 *)temp_s0 + 0x1F4)) = (s32) D_80094190;
         (*(u8 *)((s8 *)var_s4 + 0x14)) = 1U;
-        func_80038B58(temp_s0);
+        enableAudioObjectMode(temp_s0);
     }
     temp_v0 = (*(u16 *)((s8 *)var_s4 + 0xC)) - 1;
     (*(u16 *)((s8 *)var_s4 + 0xC)) = temp_v0;
@@ -146,7 +146,7 @@ void func_800CF388(void *arg0) {
                     placeObjectNearTrackPoint(temp_s0_4, sp10, *(s16 *)(((((s32) (i + gridRotation) % var_s3) & 7) * 2) + (u8 *)&gridOffsetX), *((s16 *)((s8 *)&gridOffsetZ + ((((s32) (i + gridRotation) % var_s3) & 7) * 2))));
                     updateRacerStateMachine(temp_s0_4);
                     maybeSwapRacerBuffer(temp_s0_4, (*(s32 *)((s8 *)temp_s0_4 + 0x1CC)));
-                    func_80038B58(temp_s0_4);
+                    enableAudioObjectMode(temp_s0_4);
                     (*(s32 *)((s8 *)temp_s0_4 + 0x1F4)) = (s32) D_80094190;
                     sp20[0] = D_80094190;
                     sp20[1] = (*(s32 *)((s8 *)temp_s0_4 + 0x1F4));

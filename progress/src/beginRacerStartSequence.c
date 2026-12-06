@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 playSfxAtPosition(s32, s16, s32, void *); /* extern */
-s32 func_80038B58(void *);                      /* extern */
+s32 enableAudioObjectMode(void *);                      /* extern */
 s32 spawnRacerJitterEffect(void *);                      /* extern */
 s32 setRacerTrackProbes(s32 *, s32, s32, s32, s32); /* extern */
 extern s32 cameraState;
@@ -57,5 +57,5 @@ static inline short __repair_store_halfword(int x){x=(unsigned int)x<<16;x=(int)
     (*(s16 *)((s8 *)racer + 0xCC)) = 0;
     (*(s8 *)((s8 *)racer + 0x98)) = 1;
     (*(s8 *)((s8 *)racer + 0x24C)) = 0;
-    func_80038B58(racer);
+    enableAudioObjectMode(racer);
 }
