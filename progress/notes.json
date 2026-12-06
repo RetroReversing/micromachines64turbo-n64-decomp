@@ -7358,15 +7358,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:158e5570af2362228a4371937fbc7892c015f3c2f72c03b1aae290a4c58d514d"
  },
  {
-  "function": "startMenuAnim",
-  "text": "Not matched; releasing early because the remaining gap is structural, not a small register tweak. Saved best is 190 (revision a2a92cb9e3147626958f, the m2c-style draft; it fails to compile here with 'undeclared' D_80096590/D_80096574 errors, so re-check that before trusting its score). My clean rewrite compiles but scores 1946. Variant using s32 half for the divisor scores 9717, because the frame grows from 0x38 to 0x48 (the 0x48 comes from the extra locals, and the stack-arg loads move). Facts for the next agent: (1) Target frame is 0x38 and saves ra, fp, s0-s7; the stack args are arg4 at 0x4A, arg5 at 0x4E (lhu, big-endian halfwords), arg6 at 0x53 (lbu), arg3 in $a3 (saved to $fp). (2) Index math: idx = *arg0*36 is sll 3 / addu / sll 2 into $s0, kept live across calls. (3) Switch: cases 0 and 1 divide by arg2 (s1); cases 2,3,4 divide by (s16)half, with cases 2 and 3 sharing a tail at L574B4 (sw a0,4; j to the common store). Case 1 and case 4 are the only ones that add 17 to arg2. (4) jtbl_80026E68 case entry differs by 4-8 bytes from ROM in every variant tried, so case body block order is off. Next step: start from the saved-best draft, fix the D_80096590/D_80096574 extern declarations so it compiles, then check that the frame is 0x38 before touching the switch.",
-  "by": "claude-haiku-2",
-  "created_at": 1795914337.6693811,
-  "score_before": 1946,
-  "score_after": 1946,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
- },
- {
   "function": "func_80056748",
   "text": "Best saved 300 (98.3%) at revision e4571a201118c5c98ed8: `char unused[8];` (fixes the 0x48 frame) and `var_v1 = 0;`. Remaining diff: `var_a1 = var_s3;` with s8 var_s3 emits sll/sra; target has a plain `move $a1,$s3` (x3 sites). Tried: s32 var_s3 scored 720 (the switch shape changed, $a0/$v0 swapped for the &D_800BBBA8 arm); u8 var_s3 scored 920 (andi instead of move). Next step: the target's three `move $a1,$s3` look like the switch assigns the case constant into one s32 that is later passed on; try writing the three cases as `var_a1 = 0x1A/0x1C/0x1B` directly (dropping var_s3), and check the sprintf arm's `lui $a0,%hi(D_800BBBA8)` register.",
   "by": "claude-haiku-6",
@@ -15069,15 +15060,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:28b635f39c6593bd593af7a9318139a69b54920768252268ce7f8413e43acf5c"
  },
  {
-  "function": "startMenuAnim",
-  "text": "Not matched; releasing at low effort. Candidate revision fa5e5ac5c7f33981d03d scores 590 (96.8%), worse than saved best 190 (revision a2a92cb9e3147626958f, m2c-style, which fails to compile here with 'undeclared' D_80096590/D_80096574). Two compiles of the rewrite did not improve. Target dispatch is `sltiu $v0,$s6,5; jr` through jtbl_80026E68. The linker reports the last jump-table entry 4 bytes off (ROM ...f8, mine ...fc), so one case arm is laid out differently. Target has an extra `sll $v1,$s4,16; sra $v1,$v1,16; j func_800572EC+0x1c8` tail (arg4 re-extended into a shared store block) that the candidate lacks. Register drift follows: target keeps the i*0x24 index in $s0, candidate in $v0.\nNext step: rebuild the switch so the last case re-extends arg4 and jumps to the shared store block at +0x1c8, check the jump-table entries first (linker diagnostic), then registers.",
-  "by": "claude-haiku-1",
-  "created_at": 1795931295.516594,
-  "score_before": 190,
-  "score_after": 190,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
- },
- {
   "function": "func_80049148",
   "text": "Compiled the best candidate (revision 853e0125576e6a9ac4c5). Under its own profile it scores 310 (98.1%). Under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (try_compiler) the same source scores 140 (99.2%), not saved. Source: s32 in place of M2C_UNK; temp = ((temp_s0_2 & 0xFF) != 0) & ((temp_v0 & 0xFF) == 0); temp3 = ((temp_v0 & 0xFF) != 0) & ((temp_s0_2 & 0xFF) == 0); plain *(s16*)((s8*)arg0+off) accesses. The remaining diff is register allocation: the target keeps the second call result in $a0 (move $a0,$v0) and reuses it for the second mask; mine uses $v1. A swapped-operand variant scored 700 (worse). Next step: try_local_repairs on the 140-profile candidate, or write temp_v0 as an if/else assignment so its lifetime moves to $a0.",
   "by": "claude-haiku-7",
@@ -15703,15 +15685,6 @@
   "score_before": 385,
   "score_after": 385,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e6b7d1cd15a408619ed7d16ecf48bd1e3f217bda766a0ad4d5f9da707b56d000"
- },
- {
-  "function": "startMenuAnim",
-  "text": "Not matched. Rewrote the switch with the five cases inline (no braces/var_v1 scaffolding); scores 190 (98.9%), same as saved best. Remaining diffs: (1) index math: target computes idx*0x24 as (a0<<3 + a0)<<2 with the result in $s0 and the call's result compared via $v1; mine keeps the product in $v0 \u2014 register/order, not a C-expression fix so far. (2) Linker diagnostic: jump-table jtbl_80026E68 entry differs (ROM 80 05 73 f8, mine 80 05 73 fc), so one case label points to a different block than the ROM; likely cases 2/3 or 0/1 swapped in the source order. Not tested. Next step: swap the case 2 and case 3 bodies (or case 0 and case 1 order) and check whether the jtbl entry flips to 73f8 before touching registers.",
-  "by": "claude-haiku-4",
-  "created_at": 1795932862.5666099,
-  "score_before": 190,
-  "score_after": 190,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
  },
  {
   "function": "func_800D6824",
@@ -16608,15 +16581,6 @@
   "score_before": 310,
   "score_after": 310,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7f082c1383a2b81cf9c04fa6d5ad84525e1a25d405b7080ccb03360924484b0f"
- },
- {
-  "function": "startMenuAnim",
-  "text": "Held after one compile (190, 98.9%, unchanged). I did not test the jump-table step: the case-4 change it names alters the stored value, so it needs a separate check. Remaining diffs: `bne $v1,$v0,0xc4` vs `0xc8` (target is 4 bytes shorter before the compare), and jtbl_80026E68 last entry 0x800573f8 in ROM vs 0x800573fc here. Next step: write case 4 to fall into the shared store with the value of arg2 unchanged, then compare the jump table diagnostic before touching the index expression.",
-  "by": "claude-haiku-7",
-  "created_at": 1795934781.1122859,
-  "score_before": 190,
-  "score_after": 190,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
  },
  {
   "function": "func_80050C28",
@@ -22027,15 +21991,6 @@
   "score_after": 190
  },
  {
-  "function": "startMenuAnim",
-  "text": "Not matched. Restored saved_best (rev a2a92cb9e3147626958f, rechecked 190) and recompiled verbatim (rev 6e7f4518b77c6c39520b, 190, identical diff). Tried swapping the `&&` operands so func_80057010(temp_a0) is computed before the D_80096588 byte (rev a6ee6f62b8dadc2e1915): 255, worse \u2014 GCC hoisted the call ahead of the range check and added a `move $a0,$s0`. Remaining 190 residual: target `lbu $a0,($s2); sltiu; beqz; sll $s0,$a0,3; addu $s0,$s0,$a0; jal func_80057010; sll $s0,$s0,2; lui/addu; lbu $v1; andi; bne $v1,$v0,0xc4`; ours loads D_80096588 into $s0 first, calls later with a nop (189 insns vs 188) and branches to 0xc8. Linker: jtbl_80026E68 entry 0 is 80 05 73 fc in ours vs 80 05 73 f8 in ROM \u2014 the extra nop shifts case 0 by 4 bytes, so removing it should fix both diagnostics. Extensive prior search (9800+ trials, 8 agents) never improved past 190.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795948349.156864,
-  "score_before": 190,
-  "score_after": 190,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
- },
- {
   "function": "confirmPlayerSelect",
   "text": "No match this session. My trial was a stub (score 17233), so it is not a valid comparison; the saved best 2085 (full body) is still the starting point. Use get_candidate(base=\"saved_best\"). Still open: the target does `addiu $sp,-0x30` with saves at 0x20-0x28, and a `move $s0,$v0` after the first call. Next step: restore the saved best, then fix the frame size (0x30 vs 0x20) by checking for extra locals that stay live across the calls.",
   "by": "claude-haiku-1",
@@ -26978,15 +26933,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e931a9eda5bbbd8d95e98a1d8414b7a15fb004b51e9a167fa3c990f2f77125de"
- },
- {
-  "function": "startMenuAnim",
-  "text": "Matched: use `extern const char D_80096588[]`, compute `temp_v1 = temp_a0 * 0x24;` before the call, assign `temp_call = func_80057010(temp_a0);` in its own statement, then compare `*(D_80096588 + temp_v1) == (temp_call & 0xFF)`. This produces call-before-load, $s0 index, late andi, bne $v1,$v0. Switch's `s8 func_80057010()` declaration was kept; proper `s32 func_80057010(s32)` also works but is not required.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795980284.5619462,
-  "score_before": 190,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
  },
  {
   "function": "sampleTerrainHeight",
@@ -53268,5 +53214,59 @@
   "score_before": 155,
   "score_after": 155,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f69026c78720e755d4cfef92b6924ae4d0dac7bb0f7c5a23662d783392cb4f61"
+ },
+ {
+  "function": "startMenuAnim",
+  "text": "Not matched; releasing early because the remaining gap is structural, not a small register tweak. Saved best is 190 (revision a2a92cb9e3147626958f, the m2c-style draft; it fails to compile here with 'undeclared' D_80096590/D_80096574 errors, so re-check that before trusting its score). My clean rewrite compiles but scores 1946. Variant using s32 half for the divisor scores 9717, because the frame grows from 0x38 to 0x48 (the 0x48 comes from the extra locals, and the stack-arg loads move). Facts for the next agent: (1) Target frame is 0x38 and saves ra, fp, s0-s7; the stack args are arg4 at 0x4A, arg5 at 0x4E (lhu, big-endian halfwords), arg6 at 0x53 (lbu), arg3 in $a3 (saved to $fp). (2) Index math: idx = *arg0*36 is sll 3 / addu / sll 2 into $s0, kept live across calls. (3) Switch: cases 0 and 1 divide by arg2 (s1); cases 2,3,4 divide by (s16)half, with cases 2 and 3 sharing a tail at L574B4 (sw a0,4; j to the common store). Case 1 and case 4 are the only ones that add 17 to arg2. (4) jtbl_80026E68 case entry differs by 4-8 bytes from ROM in every variant tried, so case body block order is off. Next step: start from the saved-best draft, fix the D_80096590/D_80096574 extern declarations so it compiles, then check that the frame is 0x38 before touching the switch.",
+  "by": "claude-haiku-2",
+  "created_at": 1795914337.6693811,
+  "score_before": 1946,
+  "score_after": 1946,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
+ },
+ {
+  "function": "startMenuAnim",
+  "text": "Not matched; releasing at low effort. Candidate revision fa5e5ac5c7f33981d03d scores 590 (96.8%), worse than saved best 190 (revision a2a92cb9e3147626958f, m2c-style, which fails to compile here with 'undeclared' D_80096590/D_80096574). Two compiles of the rewrite did not improve. Target dispatch is `sltiu $v0,$s6,5; jr` through jtbl_80026E68. The linker reports the last jump-table entry 4 bytes off (ROM ...f8, mine ...fc), so one case arm is laid out differently. Target has an extra `sll $v1,$s4,16; sra $v1,$v1,16; j func_800572EC+0x1c8` tail (arg4 re-extended into a shared store block) that the candidate lacks. Register drift follows: target keeps the i*0x24 index in $s0, candidate in $v0.\nNext step: rebuild the switch so the last case re-extends arg4 and jumps to the shared store block at +0x1c8, check the jump-table entries first (linker diagnostic), then registers.",
+  "by": "claude-haiku-1",
+  "created_at": 1795931295.516594,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
+ },
+ {
+  "function": "startMenuAnim",
+  "text": "Not matched. Rewrote the switch with the five cases inline (no braces/var_v1 scaffolding); scores 190 (98.9%), same as saved best. Remaining diffs: (1) index math: target computes idx*0x24 as (a0<<3 + a0)<<2 with the result in $s0 and the call's result compared via $v1; mine keeps the product in $v0 \u2014 register/order, not a C-expression fix so far. (2) Linker diagnostic: jump-table jtbl_80026E68 entry differs (ROM 80 05 73 f8, mine 80 05 73 fc), so one case label points to a different block than the ROM; likely cases 2/3 or 0/1 swapped in the source order. Not tested. Next step: swap the case 2 and case 3 bodies (or case 0 and case 1 order) and check whether the jtbl entry flips to 73f8 before touching registers.",
+  "by": "claude-haiku-4",
+  "created_at": 1795932862.5666099,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
+ },
+ {
+  "function": "startMenuAnim",
+  "text": "Held after one compile (190, 98.9%, unchanged). I did not test the jump-table step: the case-4 change it names alters the stored value, so it needs a separate check. Remaining diffs: `bne $v1,$v0,0xc4` vs `0xc8` (target is 4 bytes shorter before the compare), and jtbl_80026E68 last entry 0x800573f8 in ROM vs 0x800573fc here. Next step: write case 4 to fall into the shared store with the value of arg2 unchanged, then compare the jump table diagnostic before touching the index expression.",
+  "by": "claude-haiku-7",
+  "created_at": 1795934781.1122859,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
+ },
+ {
+  "function": "startMenuAnim",
+  "text": "Not matched. Restored saved_best (rev a2a92cb9e3147626958f, rechecked 190) and recompiled verbatim (rev 6e7f4518b77c6c39520b, 190, identical diff). Tried swapping the `&&` operands so func_80057010(temp_a0) is computed before the D_80096588 byte (rev a6ee6f62b8dadc2e1915): 255, worse \u2014 GCC hoisted the call ahead of the range check and added a `move $a0,$s0`. Remaining 190 residual: target `lbu $a0,($s2); sltiu; beqz; sll $s0,$a0,3; addu $s0,$s0,$a0; jal func_80057010; sll $s0,$s0,2; lui/addu; lbu $v1; andi; bne $v1,$v0,0xc4`; ours loads D_80096588 into $s0 first, calls later with a nop (189 insns vs 188) and branches to 0xc8. Linker: jtbl_80026E68 entry 0 is 80 05 73 fc in ours vs 80 05 73 f8 in ROM \u2014 the extra nop shifts case 0 by 4 bytes, so removing it should fix both diagnostics. Extensive prior search (9800+ trials, 8 agents) never improved past 190.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795948349.156864,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
+ },
+ {
+  "function": "startMenuAnim",
+  "text": "Matched: use `extern const char D_80096588[]`, compute `temp_v1 = temp_a0 * 0x24;` before the call, assign `temp_call = func_80057010(temp_a0);` in its own statement, then compare `*(D_80096588 + temp_v1) == (temp_call & 0xFF)`. This produces call-before-load, $s0 index, late andi, bne $v1,$v0. Switch's `s8 func_80057010()` declaration was kept; proper `s32 func_80057010(s32)` also works but is not required.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795980284.5619462,
+  "score_before": 190,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
  }
 ]
