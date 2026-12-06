@@ -7004,15 +7004,6 @@
   "score_after": 1540
  },
  {
-  "function": "updateVoiceVolumeAndPan",
-  "text": "Releasing early: the target is -O0 frame-pointer code (args spilled to 0x20/0x24($fp), fields reloaded from fp each access, 0x20 frame). The project profile is -O1, and the -O0 diagnostic trials were 5855 (sn-n64-272-0001) and 7716 (sn-n64-272-0006), neither exact. Further -O1 C edits cannot reproduce the fp frame, so more compiles here are unlikely to get closer. Next step: test an -O0 source rewrite that re-reads arg0 per access and uses sp10 as a stack local at 0x10($fp) under sn-n64-272-0001 -O0 via compiler_experiments on revision 4122c35d3e5b669e1ef2. The halfword sp10[1] is at 0x12($fp), and the pan byte is at 0x13($fp).",
-  "by": "claude-haiku-4",
-  "created_at": 1795913675.619049,
-  "score_before": 6698,
-  "score_after": 6698,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:44f2e6e9e494ed55ad7ac3455d4dd116d1aeedf52700819bfe89066abf789023"
- },
- {
   "function": "getCachedRomBlock",
   "text": "Not matched. My -O1-style rewrite scores 14124 (saved best 9759). The target is clearly -O0 code: a $fp frame of 0x30 bytes, every argument and local spilled and reloaded from 0x10-0x34($fp), with the unit's -O1 flags producing a 0x18 frame instead. So the -O1 profile cannot match; the handoff's -O0 -g profile (draft score 8259) is the lead.\nStructure (from the assembly): if ((arg0&0xFF000000)==0xFF000000) {sp20=D_800CD22C; arg0=(arg0&0xFFFFFF)+0x140000;} else {if (D_800CCF8C&1) return NULL; sp20=D_800CD228;} sp1C=arg0+arg1; sp18=NULL; sp10=D_800CD1F0; while (sp10 && !(arg0 < (u32)sp10[3])) { if ((u32)(sp10[3]+D_800CD204) >= sp1C) return sp10; sp18=sp10; sp10=sp10[1]; } then take sp14=D_800CD1F4 (return D_800CD1F0 if NULL), unlink it, insert it after sp18 (or at the head), set key=arg0&~1, +8=2, fill the DMA descriptor at D_800CD1FC+idx*0x18 with D_800CD208++, and call osEPiStartDma(sp20, desc, 0).\nNext step: try_compiler(function, compiler=\"gcc-2.7.2-kmc\", flags=\"-G0 -mips3 -mgp32 -mfp32 -O0 -g\") with the handoff draft; then fix the first stack/frame differences only after that is exact or closer.",
   "by": "claude-haiku-1",
@@ -14767,15 +14758,6 @@
   "created_at": 1795930944.639189,
   "score_before": 8213,
   "score_after": 8213
- },
- {
-  "function": "updateVoiceVolumeAndPan",
-  "text": "Measured a cleaned -O1 source (no __repair artifacts, globals declared): 6450 (56.4%), worse than saved best 5259. The target is -O0 frame-pointer code (`sw $fp,0x18($sp); move $fp,$sp; sw $a0,0x20($fp)`, every field reloaded through $fp), so -O1 C cannot match its frame. Next step: profile review only (the -O0 draft scores 4965 under sn-n64-272-0001 -O0). Do not spend -O1 compiles here.",
-  "by": "claude-haiku-3",
-  "created_at": 1795930959.740809,
-  "score_before": 6450,
-  "score_after": 6450,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:44f2e6e9e494ed55ad7ac3455d4dd116d1aeedf52700819bfe89066abf789023"
  },
  {
   "function": "func_80240E80_code_8022EED0",
@@ -25594,14 +25576,6 @@
   "created_at": 1795850629.051988,
   "score_before": 12215,
   "score_after": 9350
- },
- {
-  "function": "updateVoiceVolumeAndPan",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 4965 under sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float (another optimisation level of its compiler), the saved C scores 6593 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795850704.650704,
-  "score_before": 6593,
-  "score_after": 4965
  },
  {
   "function": "func_8008876C",
@@ -53660,5 +53634,31 @@
   "score_before": 6975,
   "score_after": 6810,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:cb2d8927bf55faf34fa592b0e7a50a58ea1a6a5b52009f95123e795d4701c144"
+ },
+ {
+  "function": "updateVoiceVolumeAndPan",
+  "text": "Releasing early: the target is -O0 frame-pointer code (args spilled to 0x20/0x24($fp), fields reloaded from fp each access, 0x20 frame). The project profile is -O1, and the -O0 diagnostic trials were 5855 (sn-n64-272-0001) and 7716 (sn-n64-272-0006), neither exact. Further -O1 C edits cannot reproduce the fp frame, so more compiles here are unlikely to get closer. Next step: test an -O0 source rewrite that re-reads arg0 per access and uses sp10 as a stack local at 0x10($fp) under sn-n64-272-0001 -O0 via compiler_experiments on revision 4122c35d3e5b669e1ef2. The halfword sp10[1] is at 0x12($fp), and the pan byte is at 0x13($fp).",
+  "by": "claude-haiku-4",
+  "created_at": 1795913675.619049,
+  "score_before": 6698,
+  "score_after": 6698,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:44f2e6e9e494ed55ad7ac3455d4dd116d1aeedf52700819bfe89066abf789023"
+ },
+ {
+  "function": "updateVoiceVolumeAndPan",
+  "text": "Measured a cleaned -O1 source (no __repair artifacts, globals declared): 6450 (56.4%), worse than saved best 5259. The target is -O0 frame-pointer code (`sw $fp,0x18($sp); move $fp,$sp; sw $a0,0x20($fp)`, every field reloaded through $fp), so -O1 C cannot match its frame. Next step: profile review only (the -O0 draft scores 4965 under sn-n64-272-0001 -O0). Do not spend -O1 compiles here.",
+  "by": "claude-haiku-3",
+  "created_at": 1795930959.740809,
+  "score_before": 6450,
+  "score_after": 6450,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:44f2e6e9e494ed55ad7ac3455d4dd116d1aeedf52700819bfe89066abf789023"
+ },
+ {
+  "function": "updateVoiceVolumeAndPan",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 4965 under sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float (another optimisation level of its compiler), the saved C scores 6593 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795850704.650704,
+  "score_before": 6593,
+  "score_after": 4965
  }
 ]
