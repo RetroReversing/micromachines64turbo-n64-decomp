@@ -1,6 +1,5 @@
 s32 updateRumbleOscillator();
 extern u8 racePhysicsActive;
-
 /* Eases a rumble object's X and Y offsets toward their targets by a fixed step, capping a runaway value first; while racing it drifts by a constant instead. */
 void smoothRumbleOffset(void *rumble) {
     s32 targetX;
