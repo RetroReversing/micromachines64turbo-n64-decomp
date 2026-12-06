@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 osVirtualToPhysical();                   /* extern */
-M2C_UNK func_800D9E04(M2C_UNK *, M2C_UNK, M2C_UNK, s32); /* extern */
+M2C_UNK buildSpriteVertices(M2C_UNK *, M2C_UNK, M2C_UNK, s32); /* extern */
 extern M2C_UNK D_2062260;
 extern M2C_UNK D_2062460;
 extern M2C_UNK D_2062480;
@@ -155,7 +155,7 @@ extern M2C_UNK D_8010FB40;
     M2C_FIELD(&D_8010FB40, s32 *, 0) = (s32) M2C_FIELD(sprite, s32 *, 0x10);
     M2C_FIELD(&D_8010FB40, s32 *, 4) = (s32) M2C_FIELD(sprite, s32 *, 0x14);
     M2C_FIELD(&D_8010FB40, s32 *, 8) = (s32) (M2C_FIELD(sprite, s32 *, 0x18) - 0xA);
-    func_800D9E04(&D_8010FB40, 0x1E, 0x20, dlStart);
+    buildSpriteVertices(&D_8010FB40, 0x1E, 0x20, dlStart);
     cmd20 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
     M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = cmd20 + 8;
     M2C_FIELD(cmd20, s32 *, 0) = 0x0400103F;
