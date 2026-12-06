@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_80049CA0(void *arg0, s16 arg1) {
+s16 minChildField2(void *arg0, s16 arg1) {
     s16 temp_v0;
     s16 temp_v1;
     s16 var_a2;

@@ -1,6 +1,6 @@
 s32 updateRadarBlips();
 s32 collectTrackBounds();
-s32 func_8004A158();
+s32 expandSiblingBounds();
 extern void *D_800B3320;
 extern void *pendingObjectList;
 
@@ -30,7 +30,7 @@ void func_80049884(s32 arg0, s16 arg1, s32 arg2) {
                 *(s16 *)((s8 *)(temp_s0) + 4) = -0x2710;
                 *(s16 *)((s8 *)(temp_s0) + 6) = -0x2710;
                 collectTrackBounds(arg2, temp_s0, var_s3);
-                func_8004A158(arg2, temp_s0, var_s3);
+                expandSiblingBounds(arg2, temp_s0, var_s3);
                 var_v1 = 0;
                 do
                 {

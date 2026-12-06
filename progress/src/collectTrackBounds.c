@@ -1,7 +1,7 @@
-extern s16 func_80049CA0(void *, s16);
-extern s16 func_80049D48(void *, s16);
-extern s16 func_80049DF0(void *, s16);
-extern s16 func_80049E98(void *, s16);
+extern s16 minChildField2(void *, s16);
+extern s16 minChildField4(void *, s16);
+extern s16 maxChildField2(void *, s16);
+extern s16 maxChildField4(void *, s16);
 
 /* Walks the four track boundary edges in ring order, copying each edge's start into the bounds box and widening the box by the edge's extreme; recurses into the next unvisited edge. */ void collectTrackBounds(void *ringData, void *bounds, s16 edge) {
     u8 *edgeRecords = (u8 *)ringData + 0xC;
@@ -24,7 +24,7 @@ extern s16 func_80049E98(void *, s16);
         case 0:
             *(u16 *)((u8 *)bounds + 0) = *(u16 *)((u8 *)ringData + 0);
             *(u16 *)((u8 *)bounds + 2) = *(u16 *)((u8 *)ringData + 2);
-            extent = func_80049CA0(ringData, edge);
+            extent = minChildField2(ringData, edge);
             if (extent > (s16)*(u16 *)((u8 *)bounds + 4)) {
                 *(u16 *)((u8 *)bounds + 4) = extent;
             }
@@ -32,7 +32,7 @@ extern s16 func_80049E98(void *, s16);
         case 1:
             *(u16 *)((u8 *)bounds + 4) = *(u16 *)((u8 *)ringData + 4);
             *(u16 *)((u8 *)bounds + 2) = *(u16 *)((u8 *)ringData + 2);
-            extent = func_80049D48(ringData, edge);
+            extent = minChildField4(ringData, edge);
             if (extent > (s16)*(u16 *)((u8 *)bounds + 6)) {
                 *(u16 *)((u8 *)bounds + 6) = extent;
             }
@@ -40,7 +40,7 @@ extern s16 func_80049E98(void *, s16);
         case 2:
             *(u16 *)((u8 *)bounds + 4) = *(u16 *)((u8 *)ringData + 4);
             *(u16 *)((u8 *)bounds + 6) = *(u16 *)((u8 *)ringData + 6);
-            extent = func_80049DF0(ringData, edge);
+            extent = maxChildField2(ringData, edge);
             if (extent < (s16)*(u16 *)((u8 *)bounds + 0)) {
                 *(u16 *)((u8 *)bounds + 0) = extent;
             }
@@ -48,7 +48,7 @@ extern s16 func_80049E98(void *, s16);
         case 3:
             *(u16 *)((u8 *)bounds + 0) = *(u16 *)((u8 *)ringData + 0);
             *(u16 *)((u8 *)bounds + 6) = *(u16 *)((u8 *)ringData + 6);
-            extent = func_80049E98(ringData, edge);
+            extent = maxChildField4(ringData, edge);
             if (extent < (s16)*(u16 *)((u8 *)bounds + 2)) {
                 *(u16 *)((u8 *)bounds + 2) = extent;
             }
