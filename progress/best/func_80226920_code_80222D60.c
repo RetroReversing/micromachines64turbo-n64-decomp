@@ -24,7 +24,7 @@ void raiseMenuConfirmFlag(void); /* matched callee */
 u8 getMenuConfirmFlag(void); /* matched callee */
 s32 getPadHeldButtons(void); /* matched callee */
 s32 getPadPressedBits(void); /* matched callee */
-s32 func_800684FC(s8 *); /* matched callee */
+s32 getUnassignedPadButtons(s8 *); /* matched callee */
 void setHudText(s32, s32, s32); /* matched callee */
 s32 getHudString(s16); /* matched callee */
 void initCenteredHudPanel(void *, s32, s8, s8, u8, u8, s32, s32, s32, s32); /* matched callee */
@@ -93,7 +93,7 @@ s32 func_80226920_code_80222D60(void) {
         var_s0 = getPadPressedBits();
         temp_v1 = var_s0 ^ D_802286F0_code_80222D60;
     } else {
-        var_s0 = func_800684FC(&playerCarIndex);
+        var_s0 = getUnassignedPadButtons(&playerCarIndex);
         temp_v1 = var_s0 ^ D_802286F0_code_80222D60;
     }
     temp_v0 = (u16)var_s0;
