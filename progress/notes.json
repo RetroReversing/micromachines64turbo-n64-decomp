@@ -8204,14 +8204,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
  },
  {
-  "function": "updateAiRacers",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under sn-n64-272-0001-as0004 -O2 (try_compiler) the candidate scores 5903 (69.7%). Target frame is 0x38 (sw $ra at 0x30); candidate uses 0x40, so the stack layout is the first thing to fix. Target has 5 `andi $v1,$a0,0xff` and 3 `addu $at` where the candidate recomputes less. The goto/block_23/block_28 structure is a guess and may be wrong. Next step: fix the frame size with fewer locals (drop __repair_entry_sp18, __base_D_80257AF0, temp_a1 and var_v1_3_a* temporaries), then re-check the branch structure with compile_and_diff under as0004.",
-  "by": "claude-haiku-1",
-  "created_at": 1795915742.066855,
-  "score_before": 1525,
-  "score_after": 1525
- },
- {
   "function": "computeTrackSegmentNormal",
   "text": "No match. My clean rewrite (revision a009217026570ecfd4d4) scores 5535; the saved best 3523 is better, so restore it with get_candidate(base=\"saved_best\") first. Main gap: target frame is 0xD8 and saves $ra/$s0-$s4 at 0xD4..0xC0, while ours is 0xF8 because the six f32[3] locals plus the r[6][3] array are laid out separately. Target also uses addu pointer arithmetic (t0 = a0+a2, lh with offsets from $t0 and $a3), not the D_80244056 index expression I wrote. Next step: from the saved best, shrink the stack by merging sp30..sp6C into one f32 array of 6x3 and keep r as a separate 6x3 block, then compare the frame size before touching the arithmetic.",
   "by": "claude-haiku-4",
@@ -19145,14 +19137,6 @@
   "score_after": 3923
  },
  {
-  "function": "updateAiRacers",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session 2: claimed and released without a compile. The draft is a goto/block_23/block_28 guess and does not reflect the target's control flow. Carry forward the earlier handoff: target frame is 0x38 (sw $ra at 0x30) and the candidate uses 0x40. Under sn-n64-272-0001-as0004 -O2, the saved C scores 6494 (ldc1 needs the 0004 assembler). Next step: try the saved C under sn-n64-272-0001-as0004 with try_compiler before rewriting the control flow.",
-  "by": "claude-haiku-2",
-  "created_at": 1795941620.1785579,
-  "score_before": 1525,
-  "score_after": 1525
- },
- {
   "function": "emitRacerDisplayList",
   "text": "Measured: 1890 (92.4%) under its own profile (rev 4c8ba43f98f78f561c8f); 1080 (95.7%) under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. Not matched. Remaining diffs: (1) float clamp: target emits `lui $v0,0x8000` before `mfc1` and `or $a0,$a0,$v0` three times, while mine has no lui/or; fix with three ordered statements (`f32 t = ...; s32 sign = 0x80000000; sp20[i] = (s16)((s32)t | sign);`). (2) the `if (temp_a0 != 0x32)` block: target has a nop where mine has `addiu $s1,$s4,0x1c`, and target uses `addiu $a1,$s4,0x1c` at the func_8004AD28 call, mine `move $a1,$s1`. (3) the D_800AD200 + 0x11308 read/write: target uses `lui $at,1; addu $at,$v1,$at; lw $s3,0x1308($at)` while mine uses `lui $s3`. Next step: rewrite the clamp block first (it is the largest remaining diff), then recompile under the own profile before touching the register rows.",
   "by": "claude-haiku-4",
@@ -19854,15 +19838,6 @@
   "score_before": 6575,
   "score_after": 6575,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d46b7c4b3ec0541a0a587d43c8d56c3fc5f4fd730b3a66ef6ac1e7835e30393f"
- },
- {
-  "function": "updateAiRacers",
-  "text": "Session result: I compiled a stub rewrite (revision 135a270e300ef039190a, score 14583, 57 of 195 insns). It is worse and should not be used. The saved best is 1525 (the earlier goto candidate, reached via get_candidate(base=\"saved_best\")). Target frame is 0x38 with sw $ra at 0x30; saved candidates use 0x40. Next step: start from the saved best, fix the frame to 0x38 first, then rebuild the 8-iteration loop body from the target assembly (lui D_80257AF4 x23 indicates per-iteration table indexing with 0x3C stride).",
-  "by": "claude-haiku-6",
-  "created_at": 1795943792.2995572,
-  "score_before": 1525,
-  "score_after": 1525,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bca8148f0d226d2116eee4fdd344bdf83f48e691cb31aee693eaabbd99ca9a5d"
  },
  {
   "function": "func_80225A84_code_80222D60",
@@ -23612,15 +23587,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5e72f87ea2e289fbd8b230be12d304ae38f7fe4b819a03b4c32478e18ca5596b"
  },
  {
-  "function": "updateAiRacers",
-  "text": "Improved 1525 (verified baseline) -> 1340 -> 1140 on current revision bcc93b7dcda00c50ceac. Wins: sp19/sp1A/sp1B changed s32->u8 and callee prototype to (f32,f32,u8*,u8*,u8*,u8*) fixed frame 0x40->0x38 and the sp+0x18..0x1B layout; removed extra __repair_entry_sp18 (target reads sp18 at 0x18 directly); `var_v1=(s32)((f64)*(f32*)(D_80257AF4+temp_s0)+D_8022E520)` gave cvt.d.s/add.d/trunc.w.d; s16 cast on the D_80257B1C ==0 check gave -200. Failed this session: moving var_s1=1 into the `temp_v1 != 1` arm (1370, worse); (u32) compare spelling, 1U, removing u16 cast on var_v1_2, second s16 cast for the -1 expression: all score-neutral. Remaining 23 diffs: first at row 16 target `addiu $v0,$zero,1` vs ours `addiu $s1,$zero,1` (GCC CSEs the two constant ones), target `ldc1 $f2,D_8022E520` vs ours two lwc1, and downstream register allocation.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795954834.3700402,
-  "score_before": 1525,
-  "score_after": 1140,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bca8148f0d226d2116eee4fdd344bdf83f48e691cb31aee693eaabbd99ca9a5d"
- },
- {
   "function": "computeTrackSegmentNormal",
   "text": "Best 985 at revision c97a4a49ca1764decf66. Two verified wins from saved 1768: (1) replace the six direct func_80029BE8 array-lvalue calls with explicit pointer locals p30/p3C/p48/p54/p60/p6C, assigning each new pointer immediately before its call \u2014 drops the 4th live pointer, removes saved $s5, frame becomes 0xd8 (1768->1405). (2) declare sp30 and sp54 as f32 not s32 \u2014 removes 4 extra trunc.w.s (1405->985). Remaining: 19 regalloc + 4 order + 2 extra/1 missing in the index computation: target keeps base D_80244056 in $a2 from the start (lui/addiu at [19]/[20]), row offset in $a0, temp pointer in $a3, and loads the first lh before computing base+0x72; candidate recomputes base late into $a2 and uses $t0/$a1. Also target ldc1 $f2 for D_8022E2B8 reused by 3 mul.d; candidate loads two lwc1 halves. Failed: removing scale local and using D_8022E2B8 directly (1262/1295/1315).\n\nBest 985 at revision c97a4a49ca1764decf66 (from 1768). Verified wins: explicit rotating pointer locals for the six func_80029BE8 calls (removed saved $s5, frame 0xe0->0xd8, 1768->1405); sp30/sp54 declared f32 not s32 (removed 4 trunc.w.s, ->985). Remaining: 19 regalloc, 4 reordered, 2 extra/1 missing in the index computation \u2014 target loads D_80244056 base into $a2 first, row offset in $a0, temp pointer in $a3, first lh before base+0x72; candidate uses $t0/$a1 and late base reload. Also target ldc1 $f2 for D_8022E2B8 reused across 3 mul.d; candidate uses two lwc1 halves. Failed: removing scale local and using D_8022E2B8 directly (1262/1295/1315).",
   "by": "opencode-hy4-flash-free-3",
@@ -23851,14 +23817,6 @@
   "score_before": 670,
   "score_after": 355,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0f6f753a64ff525ae4670e876ac26dd47dee41db047236226d4727b1f9e609af"
- },
- {
-  "function": "updateAiRacers",
-  "text": "Very hard 195-insn function. Best 1140 across 78 attempts / 8 agents; 11 compiles at this best, 1 distinct diff. First mismatch is register allocation of constant 1: target keeps it in $v0 across both comparisons (addiu $v0,$zero,1 / beq $v1,$v0 / sb / addiu $v0,$zero,1 / beq $v1,$v0) while candidate puts it in $s1 (beq $v1,$s1,0x6c). Adding an `one` local did NOT change score (stays 1140); 7 other source variants produced identical output. Thousands of local-repair trials (local_weight_ladder 4814, run_weight_scope 2147, temporary_hoist 573) gave 0 improvements. STRONGEST LEAD: the identical C scores 835 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (see brief \"Closer attempt\"), suggesting the real assembler differs from the project's default. If an exact match is reached under that profile, use suggest(function, compiler=sn-n64-272-0001-as0004, flags=..., source=..., text=...) to save it.\nAdded `one` local (score unchanged 1140); local-weight/run-weight/temporary-hoist repair sweeps (0 improvements); tried 7 other source variants (identical output).\nScore stayed 1140 under current profile; the same C scored 835 under sn-n64-272-0001-as0004. No match achieved.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795957829.793503,
-  "score_before": 1140,
-  "score_after": 1140
  },
  {
   "function": "drawStandingsRows",
@@ -24819,14 +24777,6 @@
   "created_at": 1795688365.234145,
   "score_before": 6370,
   "score_after": 3600
- },
- {
-  "function": "updateAiRacers",
-  "text": "Profile probe: this saved C scores 6494 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 10354 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795689033.2785332,
-  "score_before": 10354,
-  "score_after": 6494
  },
  {
   "function": "func_800E34A4",
@@ -29721,15 +29671,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b425df98952cbc9008bb63554d73e8c7e5c569947c09795fd03820e66314a850"
  },
  {
-  "function": "updateAiRacers",
-  "text": "Exhausted: 85 attempts / 9 agents, ~7000+ trials with 0 improvements. Best 1140 (revision bcc93b7dcda00c50ceac, restored as current this session). Compiler sensitivity is the strongest lead: compiler_experiments on that revision gave sn-n64-272-0001-as0004 = 870, gcc-2.8.1-pm-sn-as = 1795, current sn-n64-272-0001 = 1140; 0004/0006/970404 are 10k+. Target FP block uses `ldc1 $fv1, %lo(D_8022E520)` + `cvt.d.s`/`add.d`/`trunc.w.d`, ours emits `lwc1 $f3,%lo(D_8022E520)` + `lwc1 $f2,%lo(D_8022E524)`; this looks like an assembler/profile difference, not a source error. Remaining source-level diffs: constant 1 in $v0 (target) vs $s1 (ours), `var_s1 = 1` placement (target's addiu $s1,1 follows the beq; ours precedes it, giving 12 extra/2 fewer insns), `bltzl $v1,0xe8` vs `$a1,0xec`, and `bne $v1,$v0,0x258` vs `0x268`. Tried and failed: moving var_s1=1 inside if (1781), before if (1140), temp-lifetime ladders (7061 trials), weight-scope (2840), temporary-hoist (850).",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795995461.374162,
-  "score_before": 1140,
-  "score_after": 1140,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bca8148f0d226d2116eee4fdd344bdf83f48e691cb31aee693eaabbd99ca9a5d"
- },
- {
   "function": "updateActiveVoices",
   "text": "Saved score-100 C as current candidate revision 9c69709979a5c16fdec9 (its score under the assigned -O1 profile is 26876; use try_compiler with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g to see the real ~100 score). Target has a $fp frame, so -O1 can never match: -O1 gave 26876-ish, -O0 without -g gave 3080, -O0 -g is correct. Key win: remove the `else` keyword \u2014 write `if (sp14->f9A != 0x7FFF) { while(...)...; if (sp14->f4 == 0) continue; } block_17: ...` so the target's `beq f9A,0x7FFF,block_17` and direct fall-through into the else body are reproduced. That took 200 to 100. Only ONE diff remains: an extra nop right after `j func+0x370; nop` (before the loop bottom .L80089010). Failed to remove it: goto forms (510/455), moving the f4 check outside the if (110), collapsing braces/lines onto one line (100, unchanged), empty-statement label, splitting the || into two ifs (760), -O0 without -g (3080), -O1 (26876), gcc-2.8.1 profiles. Next: try to find the -O0 -g line-marker/source-shape that suppresses that single nop; once exact, use suggest(function, compiler=gcc-2.7.2-kmc, flags='-G0 -mips3 -mgp32 -mfp32 -O0 -g', source=<score-0 C>) to save the per-function override.",
   "by": "opencode-hy4-flash-free-4",
@@ -30975,15 +30916,6 @@
   "score_before": 1005,
   "score_after": 1005,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6e0f5b396ffb8c6ecc9ceafe4f2b8ec31d61aec8c373320e278b2e2073114d37"
- },
- {
-  "function": "updateAiRacers",
-  "text": "Best 1140 current profile; as0004 profile gives 835 and matches the ldc1 FP block. Target likely built with as0004. Moving var_s1=1 into the if hurt (1370, bnel). 85+ attempts, no match.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796004467.379863,
-  "score_before": 1140,
-  "score_after": 1140,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bca8148f0d226d2116eee4fdd344bdf83f48e691cb31aee693eaabbd99ca9a5d"
  },
  {
   "function": "func_800E78E8",
@@ -33165,15 +33097,6 @@
   "score_before": 7713,
   "score_after": 7713,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:054392d36119f7818b355fd4ce18a18cbd1622ef4ef05c4a932e95572bed5e3e"
- },
- {
-  "function": "updateAiRacers",
-  "text": "Best C saved at revision 475ddcfea15dfbeb4b13: as0004 score 100 (default profile 400). IMPORTANT: judge this function with sn-n64-272-0001-as0004 flags -G0 -mips3 -O1 -mgas -meb -mhard-float, because the target has ldc1/cvt.d.s (default 0001 assembler emits two lwc1). Target 195 insns, candidate 197. Only remaining diff: candidate has one extra `addiu $s1,$zero,1` at target instruction 35 (from the comma `(var_s1 = 1, ...)` in the first func_80234648 argument), which also shifts bne bytes 1462ffb7 vs target 1462ffb9. Key fixes already applied: hoist `temp_v1_shift = ((u32)var_v1) >> 5` right after the sign-adjust; `s32 temp_a0_4` (not u16); merge the goto/block_23 into one `temp_a0_4 = (var_s1 & 0xFF)*0x3C` after the if/else; `var_s1 = 1` before the second loop and again via the comma; s32 loop counter (three separate counters gives $s4). Tried and worse: removing var_v0 entirely with no comma (clean version) avoids the extra instruction but introduces a 5th callee-saved $s4 because &sp1B is hoisted (score 471); u8 array of four outputs (471); &sp1A+1 / &sp18+3 for the last call argument (471); moving `var_s1 = 1` after the call (360); moving comma into the var_v1 expression (320); -O2/-O3 (4010); -g/-fno-inline (no change).",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796015724.651823,
-  "score_before": 1120,
-  "score_after": 400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:bca8148f0d226d2116eee4fdd344bdf83f48e691cb31aee693eaabbd99ca9a5d"
  },
  {
   "function": "func_800F87FC_code_800F784C",
@@ -53205,5 +53128,82 @@
   "score_before": 690,
   "score_after": 690,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:5216683d6c8dec3a3ebb5b17d13a6aa16f6a8f22d190684f61b2d2b383439082"
+ },
+ {
+  "function": "updateAiRacers",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under sn-n64-272-0001-as0004 -O2 (try_compiler) the candidate scores 5903 (69.7%). Target frame is 0x38 (sw $ra at 0x30); candidate uses 0x40, so the stack layout is the first thing to fix. Target has 5 `andi $v1,$a0,0xff` and 3 `addu $at` where the candidate recomputes less. The goto/block_23/block_28 structure is a guess and may be wrong. Next step: fix the frame size with fewer locals (drop __repair_entry_sp18, __base_D_80257AF0, temp_a1 and var_v1_3_a* temporaries), then re-check the branch structure with compile_and_diff under as0004.",
+  "by": "claude-haiku-1",
+  "created_at": 1795915742.066855,
+  "score_before": 1525,
+  "score_after": 1525
+ },
+ {
+  "function": "updateAiRacers",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session 2: claimed and released without a compile. The draft is a goto/block_23/block_28 guess and does not reflect the target's control flow. Carry forward the earlier handoff: target frame is 0x38 (sw $ra at 0x30) and the candidate uses 0x40. Under sn-n64-272-0001-as0004 -O2, the saved C scores 6494 (ldc1 needs the 0004 assembler). Next step: try the saved C under sn-n64-272-0001-as0004 with try_compiler before rewriting the control flow.",
+  "by": "claude-haiku-2",
+  "created_at": 1795941620.1785579,
+  "score_before": 1525,
+  "score_after": 1525
+ },
+ {
+  "function": "updateAiRacers",
+  "text": "Session result: I compiled a stub rewrite (revision 135a270e300ef039190a, score 14583, 57 of 195 insns). It is worse and should not be used. The saved best is 1525 (the earlier goto candidate, reached via get_candidate(base=\"saved_best\")). Target frame is 0x38 with sw $ra at 0x30; saved candidates use 0x40. Next step: start from the saved best, fix the frame to 0x38 first, then rebuild the 8-iteration loop body from the target assembly (lui D_80257AF4 x23 indicates per-iteration table indexing with 0x3C stride).",
+  "by": "claude-haiku-6",
+  "created_at": 1795943792.2995572,
+  "score_before": 1525,
+  "score_after": 1525,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bca8148f0d226d2116eee4fdd344bdf83f48e691cb31aee693eaabbd99ca9a5d"
+ },
+ {
+  "function": "updateAiRacers",
+  "text": "Improved 1525 (verified baseline) -> 1340 -> 1140 on current revision bcc93b7dcda00c50ceac. Wins: sp19/sp1A/sp1B changed s32->u8 and callee prototype to (f32,f32,u8*,u8*,u8*,u8*) fixed frame 0x40->0x38 and the sp+0x18..0x1B layout; removed extra __repair_entry_sp18 (target reads sp18 at 0x18 directly); `var_v1=(s32)((f64)*(f32*)(D_80257AF4+temp_s0)+D_8022E520)` gave cvt.d.s/add.d/trunc.w.d; s16 cast on the D_80257B1C ==0 check gave -200. Failed this session: moving var_s1=1 into the `temp_v1 != 1` arm (1370, worse); (u32) compare spelling, 1U, removing u16 cast on var_v1_2, second s16 cast for the -1 expression: all score-neutral. Remaining 23 diffs: first at row 16 target `addiu $v0,$zero,1` vs ours `addiu $s1,$zero,1` (GCC CSEs the two constant ones), target `ldc1 $f2,D_8022E520` vs ours two lwc1, and downstream register allocation.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795954834.3700402,
+  "score_before": 1525,
+  "score_after": 1140,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bca8148f0d226d2116eee4fdd344bdf83f48e691cb31aee693eaabbd99ca9a5d"
+ },
+ {
+  "function": "updateAiRacers",
+  "text": "Very hard 195-insn function. Best 1140 across 78 attempts / 8 agents; 11 compiles at this best, 1 distinct diff. First mismatch is register allocation of constant 1: target keeps it in $v0 across both comparisons (addiu $v0,$zero,1 / beq $v1,$v0 / sb / addiu $v0,$zero,1 / beq $v1,$v0) while candidate puts it in $s1 (beq $v1,$s1,0x6c). Adding an `one` local did NOT change score (stays 1140); 7 other source variants produced identical output. Thousands of local-repair trials (local_weight_ladder 4814, run_weight_scope 2147, temporary_hoist 573) gave 0 improvements. STRONGEST LEAD: the identical C scores 835 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (see brief \"Closer attempt\"), suggesting the real assembler differs from the project's default. If an exact match is reached under that profile, use suggest(function, compiler=sn-n64-272-0001-as0004, flags=..., source=..., text=...) to save it.\nAdded `one` local (score unchanged 1140); local-weight/run-weight/temporary-hoist repair sweeps (0 improvements); tried 7 other source variants (identical output).\nScore stayed 1140 under current profile; the same C scored 835 under sn-n64-272-0001-as0004. No match achieved.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795957829.793503,
+  "score_before": 1140,
+  "score_after": 1140
+ },
+ {
+  "function": "updateAiRacers",
+  "text": "Profile probe: this saved C scores 6494 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 10354 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795689033.2785332,
+  "score_before": 10354,
+  "score_after": 6494
+ },
+ {
+  "function": "updateAiRacers",
+  "text": "Exhausted: 85 attempts / 9 agents, ~7000+ trials with 0 improvements. Best 1140 (revision bcc93b7dcda00c50ceac, restored as current this session). Compiler sensitivity is the strongest lead: compiler_experiments on that revision gave sn-n64-272-0001-as0004 = 870, gcc-2.8.1-pm-sn-as = 1795, current sn-n64-272-0001 = 1140; 0004/0006/970404 are 10k+. Target FP block uses `ldc1 $fv1, %lo(D_8022E520)` + `cvt.d.s`/`add.d`/`trunc.w.d`, ours emits `lwc1 $f3,%lo(D_8022E520)` + `lwc1 $f2,%lo(D_8022E524)`; this looks like an assembler/profile difference, not a source error. Remaining source-level diffs: constant 1 in $v0 (target) vs $s1 (ours), `var_s1 = 1` placement (target's addiu $s1,1 follows the beq; ours precedes it, giving 12 extra/2 fewer insns), `bltzl $v1,0xe8` vs `$a1,0xec`, and `bne $v1,$v0,0x258` vs `0x268`. Tried and failed: moving var_s1=1 inside if (1781), before if (1140), temp-lifetime ladders (7061 trials), weight-scope (2840), temporary-hoist (850).",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795995461.374162,
+  "score_before": 1140,
+  "score_after": 1140,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bca8148f0d226d2116eee4fdd344bdf83f48e691cb31aee693eaabbd99ca9a5d"
+ },
+ {
+  "function": "updateAiRacers",
+  "text": "Best 1140 current profile; as0004 profile gives 835 and matches the ldc1 FP block. Target likely built with as0004. Moving var_s1=1 into the if hurt (1370, bnel). 85+ attempts, no match.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796004467.379863,
+  "score_before": 1140,
+  "score_after": 1140,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bca8148f0d226d2116eee4fdd344bdf83f48e691cb31aee693eaabbd99ca9a5d"
+ },
+ {
+  "function": "updateAiRacers",
+  "text": "Best C saved at revision 475ddcfea15dfbeb4b13: as0004 score 100 (default profile 400). IMPORTANT: judge this function with sn-n64-272-0001-as0004 flags -G0 -mips3 -O1 -mgas -meb -mhard-float, because the target has ldc1/cvt.d.s (default 0001 assembler emits two lwc1). Target 195 insns, candidate 197. Only remaining diff: candidate has one extra `addiu $s1,$zero,1` at target instruction 35 (from the comma `(var_s1 = 1, ...)` in the first func_80234648 argument), which also shifts bne bytes 1462ffb7 vs target 1462ffb9. Key fixes already applied: hoist `temp_v1_shift = ((u32)var_v1) >> 5` right after the sign-adjust; `s32 temp_a0_4` (not u16); merge the goto/block_23 into one `temp_a0_4 = (var_s1 & 0xFF)*0x3C` after the if/else; `var_s1 = 1` before the second loop and again via the comma; s32 loop counter (three separate counters gives $s4). Tried and worse: removing var_v0 entirely with no comma (clean version) avoids the extra instruction but introduces a 5th callee-saved $s4 because &sp1B is hoisted (score 471); u8 array of four outputs (471); &sp1A+1 / &sp18+3 for the last call argument (471); moving `var_s1 = 1` after the call (360); moving comma into the var_v1 expression (320); -O2/-O3 (4010); -g/-fno-inline (no change).",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796015724.651823,
+  "score_before": 1120,
+  "score_after": 400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:bca8148f0d226d2116eee4fdd344bdf83f48e691cb31aee693eaabbd99ca9a5d"
  }
 ]
