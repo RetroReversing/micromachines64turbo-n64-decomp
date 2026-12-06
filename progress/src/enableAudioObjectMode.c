@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK applyAudioObjectMode();                            /* extern */
 
-void enableAudioObjectMode(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x98) = 1;
+/* Sets the mode flag at offset 0x98 of object to 1, then applies the audio object mode. */ void enableAudioObjectMode(void *object) {
+    M2C_FIELD(object, s8 *, 0x98) = 1;
     applyAudioObjectMode();
 }
