@@ -25,7 +25,7 @@ s32 assignRacerSlots();
 s32 func_80058CE4();
 s32 func_800595E0(u8, s32 (**)(), s32 *);
 s32 getMenuConfirmFlag();
-s32 func_800681C8();
+s32 updatePadInput();
 s32 getPadHeldButtons();
 s32 getPadPressedBits();
 s32 func_800E78E8();
@@ -129,7 +129,7 @@ void func_80234884_code_8022EED0(s32 arg0)
   void *temp_v0_4;
   s32 temp;
   var_s1 = 0;
-  func_800681C8(0);
+  updatePadInput(0);
   temp_s3 = getPadPressedBits();
   temp_v0_2 = temp_s3 ^ D_802440C4;
   temp_v1 = temp_s3 & 0xFFFF;

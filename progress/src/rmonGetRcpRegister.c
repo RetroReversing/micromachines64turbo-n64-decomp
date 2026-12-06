@@ -8,9 +8,9 @@ s32 __rmonRCPrunning(void);
 void __rmonStepRCP(void);
 u32 __rmonReadWordAt(u32 *addr);
 void __rmonWriteWordTo(u32 *addr, u32 data);
-extern u32 D_800CB710;
-extern u32 D_800CB714;
-extern u32 D_800CB718[4];
+extern u32 rmonSavedSpPc;
+extern u32 rmonSavedSpImemWord;
+extern u32 rmonSavedSpDmem0[4];
 
 typedef union {
     u32 everything;
@@ -41,25 +41,25 @@ static inline void LoadStoreSU(int opcode, int regno) {
 }
 
 static inline void SetUpForRCPop(int isVector) {
-    D_800CB710 = __rmonReadWordAt((u32 *) 0x04080000);
-    D_800CB714 = __rmonReadWordAt((u32 *) 0x04001000);
-    D_800CB718[0] = __rmonReadWordAt((u32 *) 0x04000000);
+    rmonSavedSpPc = __rmonReadWordAt((u32 *) 0x04080000);
+    rmonSavedSpImemWord = __rmonReadWordAt((u32 *) 0x04001000);
+    rmonSavedSpDmem0[0] = __rmonReadWordAt((u32 *) 0x04000000);
     if (isVector) {
-        D_800CB718[1] = __rmonReadWordAt((u32 *) (0x04000000 + 0x4));
-        D_800CB718[2] = __rmonReadWordAt((u32 *) (0x04000000 + 0x8));
-        D_800CB718[3] = __rmonReadWordAt((u32 *) (0x04000000 + 0xC));
+        rmonSavedSpDmem0[1] = __rmonReadWordAt((u32 *) (0x04000000 + 0x4));
+        rmonSavedSpDmem0[2] = __rmonReadWordAt((u32 *) (0x04000000 + 0x8));
+        rmonSavedSpDmem0[3] = __rmonReadWordAt((u32 *) (0x04000000 + 0xC));
     }
 }
 
 static inline void CleanupFromRCPop(int isVector) {
-    __rmonWriteWordTo((u32 *) 0x04000000, D_800CB718[0]);
+    __rmonWriteWordTo((u32 *) 0x04000000, rmonSavedSpDmem0[0]);
     if (isVector) {
-        __rmonWriteWordTo((u32 *) (0x04000000 + 0x4), D_800CB718[1]);
-        __rmonWriteWordTo((u32 *) (0x04000000 + 0x8), D_800CB718[2]);
-        __rmonWriteWordTo((u32 *) (0x04000000 + 0xC), D_800CB718[2]);
+        __rmonWriteWordTo((u32 *) (0x04000000 + 0x4), rmonSavedSpDmem0[1]);
+        __rmonWriteWordTo((u32 *) (0x04000000 + 0x8), rmonSavedSpDmem0[2]);
+        __rmonWriteWordTo((u32 *) (0x04000000 + 0xC), rmonSavedSpDmem0[2]);
     }
-    __rmonWriteWordTo((u32 *) 0x04001000, D_800CB714);
-    __rmonWriteWordTo((u32 *) 0x04080000, D_800CB710);
+    __rmonWriteWordTo((u32 *) 0x04001000, rmonSavedSpImemWord);
+    __rmonWriteWordTo((u32 *) 0x04080000, rmonSavedSpPc);
 }
 
 /* Reads register regNumber through the RCP scalar unit: saves the SP state and DMEM words,

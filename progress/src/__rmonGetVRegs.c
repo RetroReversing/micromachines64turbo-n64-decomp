@@ -43,58 +43,58 @@ extern void __rmonSendHeader(KKHeader*, s32, s32);
 extern void __rmonSendData(char*, u32);
 extern s32 __rmonRCPrunning(void);
 extern void __rmonStepRCP(void);
-extern u32 D_800CB710;
-extern u32 D_800CB714;
-extern u32 D_800CB718;
-extern u32 D_800CB71C;
-extern u32 D_800CB720;
-extern u32 D_800CB724;
+extern u32 rmonSavedSpPc;
+extern u32 rmonSavedSpImemWord;
+extern u32 rmonSavedSpDmem0;
+extern u32 rmonSavedSpDmem1;
+extern u32 rmonSavedSpDmem2;
+extern u32 rmonSavedSpDmem3;
 
-/* Debug monitor request: saves the RSP state, dumps the 32 vector registers one at a time by executing a store instruction in IMEM, then restores the saved state. */ s32 __rmonGetVRegs(KKObjectRequest* req) {
-    KKObjectEvent replyHdr;
-    u8 vregBuf[0x200];
+/* Debug monitor request: saves the RSP state, dumps the 32 vector registers one at a time by executing a store instruction in IMEM, then restores the saved state. */ /* Debug monitor request: saves the RSP state, dumps the 32 vector registers one at a time by executing a store instruction in IMEM, then restores the saved state. */ s32 __rmonGetVRegs(KKObjectRequest* request) {
+    KKObjectEvent replyHeader;
+    u8 vregBuffer[0x200];
     s32 i;
-    s32 sentBytes;
+    s32 bytesSent;
     s32 size;
-    u8* sizeBytes;
-    u32 instr;
+    u8* sizeBytePtr;
+    u32 instrWord;
 
     if (__rmonRCPrunning() != 0) {
         return -4;
     }
-    replyHdr.object = req->object;
-    replyHdr.header.code = req->header.code;
-    replyHdr.header.error = 0;
-    replyHdr.header.length = 0x210;
+    replyHeader.object = request->object;
+    replyHeader.header.code = request->header.code;
+    replyHeader.header.error = 0;
+    replyHeader.header.length = 0x210;
     size = 0x210;
-    sizeBytes = (u8*)&size;
-    sentBytes = 0;
+    sizeBytePtr = (u8*)&size;
+    bytesSent = 0;
     do {
-        sentBytes += __osRdbSend(sizeBytes + sentBytes, 4 - sentBytes, 8);
-    } while (sentBytes < 4);
-    __rmonSendHeader(&replyHdr.header, 0x10, 1);
-    D_800CB710 = __rmonReadWordAt(0x04080000);
-    D_800CB714 = __rmonReadWordAt(0x04001000);
-    D_800CB718 = __rmonReadWordAt(0x04000000);
-    D_800CB71C = __rmonReadWordAt(0x04000004);
-    D_800CB720 = __rmonReadWordAt(0x04000008);
-    D_800CB724 = __rmonReadWordAt(0x0400000C);
+        bytesSent += __osRdbSend(sizeBytePtr + bytesSent, 4 - bytesSent, 8);
+    } while (bytesSent < 4);
+    __rmonSendHeader(&replyHeader.header, 0x10, 1);
+    rmonSavedSpPc = __rmonReadWordAt(0x04080000);
+    rmonSavedSpImemWord = __rmonReadWordAt(0x04001000);
+    rmonSavedSpDmem0 = __rmonReadWordAt(0x04000000);
+    rmonSavedSpDmem1 = __rmonReadWordAt(0x04000004);
+    rmonSavedSpDmem2 = __rmonReadWordAt(0x04000008);
+    rmonSavedSpDmem3 = __rmonReadWordAt(0x0400000C);
     for (i = 0; i < 32; i++) {
-        instr = 0xE8000000;
-        instr |= (i & 0x1F) << 16;
-        instr &= 0xFFFF07FF;
-        instr |= 0x2000;
-        __rmonWriteWordTo(0x04001000, instr);
+        instrWord = 0xE8000000;
+        instrWord |= (i & 0x1F) << 16;
+        instrWord &= 0xFFFF07FF;
+        instrWord |= 0x2000;
+        __rmonWriteWordTo(0x04001000, instrWord);
         __rmonWriteWordTo(0x04080000, 0);
         __rmonStepRCP();
         __rmonSendData((char*)0x04000000, 0x10);
     }
-    __rmonWriteWordTo(0x04000000, D_800CB718);
-    __rmonWriteWordTo(0x04000004, D_800CB71C);
-    __rmonWriteWordTo(0x04000008, D_800CB720);
-    __rmonWriteWordTo(0x0400000C, D_800CB720);
-    __rmonWriteWordTo(0x04001000, D_800CB714);
-    __rmonWriteWordTo(0x04080000, D_800CB710);
+    __rmonWriteWordTo(0x04000000, rmonSavedSpDmem0);
+    __rmonWriteWordTo(0x04000004, rmonSavedSpDmem1);
+    __rmonWriteWordTo(0x04000008, rmonSavedSpDmem2);
+    __rmonWriteWordTo(0x0400000C, rmonSavedSpDmem2);
+    __rmonWriteWordTo(0x04001000, rmonSavedSpImemWord);
+    __rmonWriteWordTo(0x04080000, rmonSavedSpPc);
     return 0;
 }
 

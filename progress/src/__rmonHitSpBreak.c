@@ -27,9 +27,9 @@ extern u32 __rmonReadWordAt(u32);
 extern void __rmonWriteWordTo(u32, u32);
 extern s32 __rmonGetThreadStatus(s32, s32, KKStatusEvent*);
 extern void __rmonSendReply(KKHeader*, s32, s32);
-extern u8 D_800C73D0;
+extern u8 gRmonBreakPending;
 
-/* Handles an RSP break hit for the debugger: backs up the breakpoint PC by one instruction, reports the thread as stopped with a break-fault status to the host, and sets D_800C73D0. */ void __rmonHitSpBreak(void) {
+/* Handles an RSP break hit for the debugger: backs up the breakpoint PC by one instruction, reports the thread as stopped with a break-fault status to the host, and sets gRmonBreakPending. */ void __rmonHitSpBreak(void) {
     KKStatusEvent event;
 
     __rmonWriteWordTo(0x04080000, __rmonReadWordAt(0x04080000) - 4);
@@ -44,5 +44,5 @@ extern u8 D_800C73D0;
     event.header.error = 0;
     event.header.length = 0x4C;
     __rmonSendReply(&event.header, 0x4C, 2);
-    D_800C73D0 = 1;
+    gRmonBreakPending = 1;
 }

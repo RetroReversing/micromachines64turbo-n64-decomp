@@ -30,7 +30,7 @@ s32 assignRacerSlots();
 s32 randomRoll32000();
 s32 func_80059264();
 s32 func_80068150();
-s32 func_800681C8();
+s32 updatePadInput();
 s32 getPadPressedBits();
 s32 func_800685BC();
 s32 clearMenuPickSlots();
@@ -149,7 +149,7 @@ s32 func_800F3998(void) {
         ((volatile typeof(rect) *)&rect)->w = 0x140;
         ((volatile typeof(rect) *)&rect)->h = 0xF0;
         bounds = &rect;
-        func_800681C8(M2C_FIELD(gameState, u8 *, 0x70) == 9);
+        updatePadInput(M2C_FIELD(gameState, u8 *, 0x70) == 9);
         M2C_FIELD(raceHudBase, u16 *, 4) += 1;
         buildScreenTextureDisplayList();
         if (M2C_FIELD(raceHudBase, u16 *, 0x898) != 0) {

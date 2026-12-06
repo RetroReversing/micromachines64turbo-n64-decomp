@@ -38,9 +38,9 @@ void __rmonWriteWordTo(u32 *addr, u32 val);
 int __rmonRCPrunning(void);
 void __rmonStepRCP(void);
 void __rmonSendReply(KKHeader *const block, u32 blockSize, u32 replyType);
-extern u32 D_800CB710;
-extern u32 D_800CB714;
-extern u32 D_800CB718;
+extern u32 rmonSavedSpPc;
+extern u32 rmonSavedSpImemWord;
+extern u32 rmonSavedSpDmem0;
 
 /* Debug monitor request: reads all 32 RSP scalar registers (by storing each via a temporary SW instruction in IMEM) and the SP control registers, then sends them as a reply. Fails with -4 if the RSP is running. */ s32 __rmonGetSRegs(KKHeader *req) {
     register KKObjectRequest *request = (KKObjectRequest *)req;
@@ -56,9 +56,9 @@ extern u32 D_800CB718;
     reply.header.code = request->header.code;
     reply.header.error = 0;
 
-    D_800CB710 = __rmonReadWordAt((u32 *)0x04080000);
-    D_800CB714 = __rmonReadWordAt((u32 *)0x04001000);
-    D_800CB718 = __rmonReadWordAt((u32 *)0x04000000);
+    rmonSavedSpPc = __rmonReadWordAt((u32 *)0x04080000);
+    rmonSavedSpImemWord = __rmonReadWordAt((u32 *)0x04001000);
+    rmonSavedSpDmem0 = __rmonReadWordAt((u32 *)0x04000000);
     for (regno = 0; regno < 32; regno++) {
         inst = 0xAC000000;
         inst |= (regno & 0x1F) << 16;
@@ -67,9 +67,9 @@ extern u32 D_800CB718;
         __rmonStepRCP();
         reply.registers.sregs[regno] = __rmonReadWordAt((u32 *)0x04000000);
     }
-    __rmonWriteWordTo((u32 *)0x04000000, D_800CB718);
-    __rmonWriteWordTo((u32 *)0x04001000, D_800CB714);
-    __rmonWriteWordTo((u32 *)0x04080000, D_800CB710);
+    __rmonWriteWordTo((u32 *)0x04000000, rmonSavedSpDmem0);
+    __rmonWriteWordTo((u32 *)0x04001000, rmonSavedSpImemWord);
+    __rmonWriteWordTo((u32 *)0x04080000, rmonSavedSpPc);
 
     reply.registers.sp_dram_addr = __rmonReadWordAt((u32 *)0x04040004);
     reply.registers.sp_mem_addr = __rmonReadWordAt((u32 *)0x04040000);

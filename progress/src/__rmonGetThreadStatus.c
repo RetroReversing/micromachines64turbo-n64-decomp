@@ -38,7 +38,7 @@ typedef struct OSThread {
 extern u32 __rmonReadWordAt(u32);
 extern OSThread* func_800841C0(void);
 extern s32 __rmonRCPrunning(void);
-extern u8 D_800C73D0;
+extern u8 gRmonBreakPending;
 
 /* Fills a KKThreadStatus reply for the RSP (method 1) or a libultra thread, reporting its priority, state, PC and the instruction there. */ s32 __rmonGetThreadStatus(s32 method, s32 id, KKStatusEvent* reply) {
     OSThread* thread;
@@ -69,7 +69,7 @@ extern u8 D_800C73D0;
             if ((insn & 0xFC00003F) == 0xD) {
                 insn = 0xD;
             }
-            if (D_800C73D0 != 0) {
+            if (gRmonBreakPending != 0) {
                 reply->status.why = 2;
                 reply->status.info.major = 2;
                 reply->status.info.minor = 4;

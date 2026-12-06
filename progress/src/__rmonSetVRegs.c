@@ -41,12 +41,12 @@ extern void __rmonWriteWordTo(u32, u32);
 extern void __rmonCopyWords(u32, void*, s32);
 extern s32 __rmonRCPrunning(void);
 extern void __rmonStepRCP(void);
-extern u32 D_800CB710;
-extern u32 D_800CB714;
-extern u32 D_800CB718;
-extern u32 D_800CB71C;
-extern u32 D_800CB720;
-extern u32 D_800CB724;
+extern u32 rmonSavedSpPc;
+extern u32 rmonSavedSpImemWord;
+extern u32 rmonSavedSpDmem0;
+extern u32 rmonSavedSpDmem1;
+extern u32 rmonSavedSpDmem2;
+extern u32 rmonSavedSpDmem3;
 
 /* Debug monitor: loads the 32 RSP vector registers from the request via LWC2, then restores the saved RSP state and sends a reply. */ s32 __rmonSetVRegs(KKObjectRequest* request) {
     KKObjectEvent reply;
@@ -56,12 +56,12 @@ extern u32 D_800CB724;
     if (__rmonRCPrunning() != 0) {
         return -4;
     }
-    D_800CB710 = __rmonReadWordAt(0x04080000);
-    D_800CB714 = __rmonReadWordAt(0x04001000);
-    D_800CB718 = __rmonReadWordAt(0x04000000);
-    D_800CB71C = __rmonReadWordAt(0x04000004);
-    D_800CB720 = __rmonReadWordAt(0x04000008);
-    D_800CB724 = __rmonReadWordAt(0x0400000C);
+    rmonSavedSpPc = __rmonReadWordAt(0x04080000);
+    rmonSavedSpImemWord = __rmonReadWordAt(0x04001000);
+    rmonSavedSpDmem0 = __rmonReadWordAt(0x04000000);
+    rmonSavedSpDmem1 = __rmonReadWordAt(0x04000004);
+    rmonSavedSpDmem2 = __rmonReadWordAt(0x04000008);
+    rmonSavedSpDmem3 = __rmonReadWordAt(0x0400000C);
     for (vreg = 0; vreg < 32; vreg++) {
         __rmonCopyWords(0x04000000, (u8*)request + 0x10 + vreg * 4, 4);
         lwc2Word = 0xC8000000;
@@ -72,12 +72,12 @@ extern u32 D_800CB724;
         __rmonWriteWordTo(0x04080000, 0);
         __rmonStepRCP();
     }
-    __rmonWriteWordTo(0x04000000, D_800CB718);
-    __rmonWriteWordTo(0x04000004, D_800CB71C);
-    __rmonWriteWordTo(0x04000008, D_800CB720);
-    __rmonWriteWordTo(0x0400000C, D_800CB720);
-    __rmonWriteWordTo(0x04001000, D_800CB714);
-    __rmonWriteWordTo(0x04080000, D_800CB710);
+    __rmonWriteWordTo(0x04000000, rmonSavedSpDmem0);
+    __rmonWriteWordTo(0x04000004, rmonSavedSpDmem1);
+    __rmonWriteWordTo(0x04000008, rmonSavedSpDmem2);
+    __rmonWriteWordTo(0x0400000C, rmonSavedSpDmem2);
+    __rmonWriteWordTo(0x04001000, rmonSavedSpImemWord);
+    __rmonWriteWordTo(0x04080000, rmonSavedSpPc);
     reply.object = request->object;
     reply.header.code = request->header.code;
     reply.header.error = 0;
