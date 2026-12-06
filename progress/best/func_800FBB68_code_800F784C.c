@@ -4,7 +4,7 @@ s32 startMenuAnim(void *, s32, s32, s32, s32, s32, s32);
 s32 setHudPanelTint();
 s32 setHudElementPos(void *, s16, s16);
 s32 drawHudText(s32 *, void *, s32);
-s32 func_80059160(s32, void *);
+s32 copyStringReplacingControlChars(s32, void *);
 s32 stringLength(void *);
 s32 getPadHeldButtons();
 s32 getPadPressedBits(void *);
@@ -186,7 +186,7 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
     {
       sprintf(raceHudBase + 6, &D_800CE4F0, getHudString(0x38));
       temp_s0_2 = getCurrentHudEntry() * 0x14;
-      func_80059160(*((s32 *) (((s8 *) (&D_801083DC)) + temp_s0_2)), (stringLength(raceHudBase + 6) + 6) + raceHudBase);
+      copyStringReplacingControlChars(*((s32 *) (((s8 *) (&D_801083DC)) + temp_s0_2)), (stringLength(raceHudBase + 6) + 6) + raceHudBase);
       setHudPanelTint(raceHudBase + 0x18C, 0xFF, 0xFF, 0xFF, 0, 0x1000);
       *((s8 *) (((s8 *) raceHudBase) + 0x1AB)) = 0;
       var_a0_2 = raceHudBase;

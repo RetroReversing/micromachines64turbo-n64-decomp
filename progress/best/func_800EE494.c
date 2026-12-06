@@ -2,7 +2,7 @@ s32 isMenuAnimRunning(u8);
 s16 getHudSlotValue(u8);
 s32 setHudElementPos(void *, s16, s16);
 s32 drawHudText(s32 *, void *, s32);
-s32 func_80059160(s32, void *);
+s32 copyStringReplacingControlChars(s32, void *);
 s32 formatRaceTime(s32, void *);
 s32 getRaceResultValue();
 s32 copyString(s32 *, s32 *);
@@ -242,7 +242,7 @@ s32 func_800EE494(void)
       {
         s32 offset = lookupHudGroupEntry(hudFoundGroup, ((u8 *) (&hudFoundEntry))[hudFoundGroup]);
         offset = offset * 5; offset <<= 2;
-        func_80059160(*((s32 *) (((u8 *) (&D_801083DC)) + offset)), raceHudBase + 6);
+        copyStringReplacingControlChars(*((s32 *) (((u8 *) (&D_801083DC)) + offset)), raceHudBase + 6);
       }
       drawHudText(raceHudBase + 6, raceHudBase + 0xC8, 1);
       *((s8 *) (((char *) raceHudBase) + 0xD0)) = 1;
