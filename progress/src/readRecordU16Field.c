@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #endif
 
 typedef struct { unsigned char pad_0[178]; unsigned short field_B2; short field_B4; } __repair_record_arg0;
-u8 *func_80085854(void *arg0, u8 *arg1) {
-    u16 sp0;
+/* Reads a big-endian u16 from the byte stream into the record's field at 0xB2, clears the field at 0xB4, and returns the advanced stream pointer. */ u8 *readRecordU16Field(void *record, u8 *stream) {
+    u16 value;
 
-    sp0 = (*arg1++ << 8);
-    sp0 = sp0 | *arg1++;
-    ((__repair_record_arg0*)arg0)->field_B2 = sp0;
-    ((__repair_record_arg0*)arg0)->field_B4 = 0;
-    return arg1;
+    value = (*stream++ << 8);
+    value = value | *stream++;
+    ((__repair_record_arg0*)record)->field_B2 = value;
+    ((__repair_record_arg0*)record)->field_B4 = 0;
+    return stream;
 }
