@@ -1,26 +1,13 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-s16 func_800302A4(s16, s32, s32, s32, s32);      /* extern */
-s32 func_80030B88(s16, void *, s32);            /* extern */
-s32 func_80040FD8();                 /* extern */
-s32 func_800603A8(s16, s16, s16, s32);      /* extern */
-s32 func_800D63F4(void *);                      /* extern */
+s16 func_800302A4(s16, s32, s32, s32, s32);
+s32 func_80030B88(s16, void *, s32);
+s32 func_80040FD8();
+s32 func_800603A8(s16, s16, s16, s32);
+s32 func_800D63F4(void *);
 extern u8 altSoundMode;
 extern s16 D_800936DA;
 
-/* Chooses the engine, skid or rev sound for a racer from its current sound state and speed, and starts or updates the matching sound handle. */ void updateRacerEngineSound(void *racer) {
+/* Chooses the engine, skid or rev sound for a racer from its current sound state and speed, and starts or updates the matching sound handle. */
+void updateRacerEngineSound(void *racer) {
     s32 sfxId;
     s32 speedUnits;
     s32 soundState;
