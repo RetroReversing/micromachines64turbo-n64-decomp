@@ -8118,15 +8118,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:a2e3c3f6e30797e2b55f375ad8830e06b746b7184982bd9b0141181c70187a17"
  },
  {
-  "function": "func_800E05AC",
-  "text": "Not matched. Candidate da640de1e2012c2abe6a (my rewrite with a flat u32 array writing each display-list command) scores 27487, worse than saved best 3710. It is a stub (137 of 339 insns). The target writes each command through D_800AD1E4.block with `addiu $v0,$v1,8` then `sw ...,($a0)` pairs (48 sw to ($a0), 26 addiu +8), so the flat-array rewrite is the wrong shape. The target frame is 0x38 (ra at 0x34, fp 0x30, s7..s4 at 0x2c..0x20); the candidate uses 0x28. Next step: restore the GW-style macro from the earlier attempt (block pointer read and written through &D_800AD1E4, with the 8-byte write as two sw), then add the loop over 5 entries and the D_8011EB7C == 4/5/>=6 branches before touching registers.",
-  "by": "claude-haiku-5",
-  "created_at": 1795916330.872939,
-  "score_before": 27487,
-  "score_after": 27487,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
- },
- {
   "function": "drawMenuPanels",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile yet against target. The m2c draft (rev 357e57daad2589b81fb7) fails SN64 cc1 with exit 33 and undeclared D_800BBB90, D_800BBDD8, D_80096B10 in the draft's extern list. Its structure is messy: nested gotos into block_18, mixed s16/s32 temps, and M2C_FIELD casts. Next step: rewrite from the assembly by hand rather than tuning the draft. Start with the three func_8022489C/func_80224D84/func_80225034 loops over D_800BBF6A and D_800BBF68 (-0x23A, -0x202, -0x1CA offsets), get a compiling skeleton, then fix the nested per-index loop over D_800BBBB0 (stride 0x60).",
   "by": "claude-haiku-4",
@@ -19090,14 +19081,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  },
  {
-  "function": "func_800E05AC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. The current candidate (rev 1c7d66f2a6c59daa2e8c) is a messy draft: stray do{}while(0) wrappers, mismatched braces around the first D_800AD1E4 block, and a flat u32 array rewrite scores 27487 against the saved best 3710. The target emits each display-list command as `D_800AD1E4.block` load, `addiu +8`, store, then `sw` pairs to ($a0)/4(...). Next step: rewrite as one local `Gfx *gfx = D_800AD1E4.block;` advancing `gfx++` and writing words.w0/w1 directly, then write back once at the end. Do not use a flat array. Early branch on D_8011EB7C==5 returns after two func_800E0300 calls; the >=6 branch is a second early return.",
-  "by": "claude-haiku-3",
-  "created_at": 1795945484.564814,
-  "score_before": 3710,
-  "score_after": 3710
- },
- {
   "function": "emitTextureLoadDl",
   "text": "Current candidate revision c2b1c1ed80ace5aea2a6 (the pipe/g-local version) scores 2005 under the range-assigned gcc-2.8.1-pm-sn-as (better than the inherited 2330, so it is the saved best) and 25 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. Compiler map says KMC/SN 2.7.2; sn-n64 is the right profile \u2014 all its flags (-g, -mgp32/-mfp32, -fno-schedule-insns/-insns2, -fno-expensive-optimizations) give 25, as do 0001-as0004/0004-variants of the profile; gcc-2.7.2-kmc gives 40 (adds 3 diffs on the D_800931D0 address register), sn-n64-272-0006/970404 and sn-n64-281 much worse. Remaining 5 register diffs are ALL in the FIRST pipe-sync block: target `lw $v0,($a0); addiu $v1,$v0,8; sw $v1,($a0); sw $a2,($v0); sw $zero,4($v0)`; candidate has $v1/$v0 swapped in exactly those five positions. Every later block has `lw $v1; addiu $v0; sw $v0` and matches. Tried, all judged under sn-n64-272-0001: explicit `*base = g+1`, `*base += 1`, separate gnext local, separate g0 for the first block, declaring g/pipe/tex in every order, scope changes, postincrement vs explicit, `(u32*)g` stores, swapping the two store statements, moving pipe before the load, literal constants instead of pipe, direct `g = D_800AD1E4` (adds lui), and initializing __base at function top (shifts all $a0 to $a1). They stay at 25 or get worse. Next: the first block must somehow assign its loaded pointer to $v0 and the increment to $v1 while the identical later blocks keep the reverse assignment \u2014 likely a source-level difference between the first block and the rest (e.g. a distinct macro/temporary or an inlined helper) that changes pseudo birth order only there.",
   "by": "opencode-hy4-flash-free-3",
@@ -20503,14 +20486,6 @@
   "score_before": 21455,
   "score_after": 21455,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f4629359cae2fc8e0e593c48a1e93c70eefce8ae864e81bfc8a7b69552d36d95"
- },
- {
-  "function": "func_800E05AC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released to avoid holding the claim. The inherited candidate (saved 3710) has stray do{}while(0) wrappers and a broken brace around the first D_800AD1E4 block, and the flat u32-array rewrite (27487) is the wrong shape. Next step: write a fresh draft from get_assembly, keeping each display-list command as load D_800AD1E4.block, addiu +8, store, then sw pairs through the saved pointer.",
-  "by": "claude-haiku-6",
-  "created_at": 1795948206.926691,
-  "score_before": 3710,
-  "score_after": 3710
  },
  {
   "function": "scanSegmentCell",
@@ -29185,15 +29160,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8563fdafcae793e8b54ddf91c628448c216af4161389a3ec24c41a757c038352"
  },
  {
-  "function": "func_800E05AC",
-  "text": "Low progress after 25 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 13; 23 differing rows (23 register; advisory).\nTarget: addiu $s4, $v0, 0x14\nCandidate: addiu $s3, $v0, 0x14\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $v0, %hi(D_8011EB86)\n  = lhu $v0, %lo(D_8011EB86)($v0)\nr T: addiu $s4, $v0, 0x14 | C: addiu $s3, $v0, 0x14\n  = lui $a0, %hi(D_800AD1E4)\n  = addiu $a0, $a0, %lo(D_800AD1E4)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nProgress: best verified score 115 (99.7% match, 339 insns exact; 20-23 register-only diffs). Key repairs found in this session: (1) add a local `s32 var_t = D_8011EB7C;` after the ==4 branch and use it for BOTH `if (==5)` checks \u2014 removes 2 extra reload instructions (340 -> 175); (2) split the `D_80122525 * 4` phase into a dedicated local (`s32 __repair_phase_temp;` declared inside the function) instead of reusing `temp` (175 -> 115). Remaining diffs are pure regalloc: target var_s4 (s16, pseudo 73) in $s4, candidate puts it in $s3; target var_s0/i in $s0, candidate's var_s0 in $s4; target DL base in $s1, candidate's ==5-branch base in $s0; target mask in $s3, candidate's in $s4. `register` hints, declaration reorder, `temp = D_8011EB7E` variants all scored equal or worse. A greg dump shows allocation order: pseudo76->$s4 (8 refs/33 live), pseudo72->$s0 (i), pseudo80->$v1, pseudo189->$s1 (base), pseudo74->$a0, pseudo192->$s2, pseudo73->$s3 (var_s4, 7 refs/129 live), pseudo200->$s4 (var_s0). Likely next: make pseudo73 (var_s4) outrank pseudo76 (find/increase its ref count or shorten pseudo76's live range), or split more temporary lifetimes.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796006584.999153,
-  "score_before": 340,
-  "score_after": 115,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
- },
- {
   "function": "func_80034CAC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Symbol spans several functions (445 target insns / 1780 bytes); the first body is only ~35 insns, so no C for it can match this extent. split_end to 0x80034D38 was already proposed by earlier agents; do not retry until that split is applied.",
   "by": "opencode-hy4-flash-free-3",
@@ -30720,15 +30686,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:409ed23833af0bd9fe27df6c80c81ca1a501eb217e6ab2fdbf1abf3005c3d599"
  },
  {
-  "function": "func_800E05AC",
-  "text": "Near-match 105 (99.6%), 339/339 insns, only 21 register rows. Saved best rev c01fdfde2306e1c97954 = m2c display-list code + 4 nested do{}while(0) around `var_s0 = D_8011EB7E*0x10;` (fence_statement_deep, 115->105). Target register map: s0=var_s0/i, s1=D_800AD1E4 base, s2=0xFFFFFF00, s3=color, s4=var_s4/0xFA000000(shared), s5=D_8010055C base, s6=var_s6, s7=-1, fp=var_fp. Candidate: s4=var_s0, s0=base, s1=0xFA const, s3=var_s4. Call contract func_800E0300(s32*,s32*,s16,s16). Compiler confirmed SN64 GCC 2.7.2 0001 -O1 (flags/compiler variants ruled out). Deeper fences, declaration permutations, type changes, prove_chain 640 children: no gain.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796014668.8479,
-  "score_before": 115,
-  "score_after": 105,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
- },
- {
   "function": "updateRaceStartSequence",
   "text": "Very large 373-instruction switch-based driver (frame 0x60 target vs 0x48 candidate). Best 1963 after 97 attempts/9 agents; extensive local-repair search exhausted (631 local_weight_ladder, 242 debug_statement_boundary, 216 run_weight_scope, 3830 auto trials) with at most tiny gains. First diff is frame/spill layout (ra @0x58, s3@0x54, s2@0x50); then register-pressure diffs around func_8004CA54 calls and D_801005CC xor. Note masked_value_reuse and address_taken_local once gave exact sub-repairs. m2c draft's D_801005C8_stage double-assign is a known wrong shape; D_801005C8 is volatile u8 and D_8011EB70 is u16.",
   "by": "opencode-hy4-flash-free-2",
@@ -31557,15 +31514,6 @@
   "score_before": 1065,
   "score_after": 1065,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:219c53f36682ba4f0f3e44eff8465aeb597f77a1724e62a35a2b9eff6a82f547"
- },
- {
-  "function": "func_800E05AC",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 13; 21 differing rows (21 register; advisory).\nTarget: addiu $s4, $v0, 0x14\nCandidate: addiu $s3, $v0, 0x14\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $v0, %hi(D_8011EB86)\n  = lhu $v0, %lo(D_8011EB86)($v0)\nr T: addiu $s4, $v0, 0x14 | C: addiu $s3, $v0, 0x14\n  = lui $a0, %hi(D_800AD1E4)\n  = addiu $a0, $a0, %lo(D_800AD1E4)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nRegalloc-only stall at score 105 (21 register rows; all non-register instructions match). Tested with no effect or worse: 6 declaration-order permutations; moving `var_s4 = D_8011EB86 + 0x14` to 5 other positions; for/while loop rewrites; `register` keyword on each of 6 locals; all 12 search_flags variants; compiler experiments -O2/-O3 (19730), as0004 (105), 0004/0006 (14380), KMC GCC 2.7.2 -O1 -g (150, extra address-mode diffs). compiler_passes(greg): pseudo 76 (i, 10 refs/31 insns, priority 0.968) has an lreg preference for hard reg 20 ($s4) and is allocated first; target needs i/var_s0 in $s0 and var_s4 in $s4. Next step: change how `i` is first defined so lreg gives it $s0 (e.g. initialise i together with var_s0 before the branches, or restructure the pointer-to-D_800AD1E4 local that currently takes $s0), then re-check the greg disposition order.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796019222.679063,
-  "score_before": 105,
-  "score_after": 105,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
  },
  {
   "function": "drawMenuCursor",
@@ -33368,15 +33316,6 @@
   "score_after": 40927
  },
  {
-  "function": "func_800E05AC",
-  "text": "Score 105, 339 insns, 21 register-only diffs. Target: var_s4 in s4, var_s0 in s0, D_800AD1E4 ptr in s1, var_a0 in s3, 0xFA000000 in s2/s4. Ours: var_s4 in s3, var_s0 in s4, ptr in s0, var_a0 in s4. compiler_passes(lreg/greg) priority table shows allocation order; per guide, floor_log2(refs)*refs/live_length decides saved regs. Removing the 4 nested do{}while(0) around var_s0's set gave 115 and moved the D_8011EB7E load into s4; adding 2 wrappers around var_s4's init gave 110 and moved var_s4 to s2. Next: try 1-3 wrappers on var_s4 init together with 2-3 on var_s0 set, combine via compile_variants(combine=true); target is var_s4=s4, var_s0=s0.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796029421.883435,
-  "score_before": 105,
-  "score_after": 105,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
- },
- {
   "function": "func_802321FC_code_8022EED0",
   "text": "[Released without compiling it once; notes not checked by a compile.] ~877 insns, best 44435 (as0004) / 48315 (own profile). Draft is raw m2c with M2C_FIELD/M2C_UNK and void* arithmetic (not real C); needs ground-up typed rewrite. No compile this session.",
   "by": "opencode-hy4-flash-free-3",
@@ -34796,15 +34735,6 @@
   "score_before": 2030,
   "score_after": 1175,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
- },
- {
-  "function": "func_800E05AC",
-  "text": "Near-match: fresh verified score 105, 21 differing rows, ALL register allocation (no missing/extra/operand/stack differences). Target 350 insns. Baseline rev c01fdfde2306e1c97954.\n\nFull register mapping target -> candidate: $s0 (color var_s0 before loop, then loop counter i) -> $s4; $s1 (D_800AD1E4 pointer) -> $s0; $s3 (0xC8C8C800|color loop constant) -> $s4; $s4 (var_s4, sign-extended into a2 for func_800E0300 and +=0x37) -> $s3; $s2 (-0x100) is the same in both; 0xFA000000 constant is $s2 in-loop / $s4 before loop in target vs $s1 in candidate. $fp, $s5, $s6, $s7 already match. m2c's names var_s0/var_s4/var_fp reflect the target registers, so use that naming as evidence.\n\nTried this session (all on c01fdfde2306e1c97954, none improved): declaration-order permutations of the 4 locals (23 orders all 105); type swaps var_s0->s16 (540), var_s4->s32 (325), i->s32 (2235), var_s6->s16 (105 identical); statement swaps of var_fp/var_s4 init (105 identical), moving var_s0=0 earlier (105 identical), removing nested do/while fence around var_s0 (115), moving var_s4 init down to before the loop (400), removing var_s0=0 (310); search_flags says all 12 flag variants score 105, so settings are not the issue; try_local_repairs families branch_orientation/array_index_width/local_weight_ladder all worse (775/1680/585). The m2c redraft uses a separate `temp_s0 = var_s0 & 0xFF` and `s16 var_s0_2` for the loop counter \u2014 candidate's in-place `var_s0 &= 0xFF` and `s16 i` match the target instructions better.\n\nNext step: change how GCC perceives live ranges so var_s0/i's pseudo outranks the pointer and var_s4 \u2014 try making the color variable and loop counter a SINGLE s16 local (target reuses $s0 for both, m2c split them only because of type), or restructure the var_t==5 branch so var_s0's last use is later; verify each candidate against the 21-row register diff, since a wrong change costs hundreds of points.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796038903.695044,
-  "score_before": 625,
-  "score_after": 105,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
  },
  {
   "function": "getGlyphWidth",
@@ -36466,15 +36396,6 @@
   "score_before": 350,
   "score_after": 350,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
- },
- {
-  "function": "func_800E05AC",
-  "text": "HARD register-allocation wall. Score 105, 21/21 diffs register-only; C is semantically exact. Target register map: var_s4(D_8011EB86+0x14)=$s4; var_s0 and loop i=$s0 (reused); var_s6=$s6; var_fp(0x8C)=$fp; D_800AD1E4 base=$s1 in ==5 branch/loop but $a0 in tail; 0xFA000000=$s4(==5 branch)/$s2(loop); -0x100=$s2; (var_a0&0xFF)|0xC8C8C800=$s3; D_8010055C base=$s5; -1=$s7. First diff: `addiu $s4,$v0,0x14` target vs `$s3` candidate. Judged this session (rev 30568d0177f7078f6d94): var_s4 s16->s32=325 worse; var_s0 s32->s16=540 worse; declaring var_s4 first=105 byte-identical; declaring var_fp first=105 byte-identical; removing temp/inlining D_8011EB7E reads=270 worse; removing __repair_phase_temp via D_8010055C[D_80122525]=105 byte-identical; try_local_repairs(branch_orientation)=831 worse. Declaration order and extra locals do NOT drive allocation; type changes hurt. Prior: 4169 auto trials, 8 agents, best 105; local_weight_ladder 3696 trials 2 improvements 0 exact.\ncompile_variants(6 decl/type/lifetime patches), try_local_repairs(split_integer_phase,branch_orientation)\nAll 105 or worse; decl reorders and __repair_phase_temp removal byte-identical; type changes and branch_orientation regressed. First diff unchanged (var_s4 $s3 vs $s4).",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796052771.016076,
-  "score_before": 105,
-  "score_after": 105,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
  },
  {
   "function": "findNearestObjectHit",
@@ -38204,15 +38125,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
  },
  {
-  "function": "func_800E05AC",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 13; 21 differing rows (21 register; advisory).\nTarget: addiu $s4, $v0, 0x14\nCandidate: addiu $s3, $v0, 0x14\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $v0, %hi(D_8011EB86)\n  = lhu $v0, %lo(D_8011EB86)($v0)\nr T: addiu $s4, $v0, 0x14 | C: addiu $s3, $v0, 0x14\n  = lui $a0, %hi(D_800AD1E4)\n  = addiu $a0, $a0, %lo(D_800AD1E4)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796412648.325919,
-  "score_before": 105,
-  "score_after": 105,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
- },
- {
   "function": "setupRaceObject",
   "text": "Score 150 retained. Case 7 quarter quotient lives in a2 instead of a1, and its final bnez delay slot lacks constant 1. Case 8 materializes 9 in a1 rather than a2; a shared s16 local did not change it.",
   "by": "api-gpt-6.2-sol-2",
@@ -39291,15 +39203,6 @@
   "score_after": 360
  },
  {
-  "function": "func_800E05AC",
-  "text": "Low progress after 26 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 11; 20 differing rows (17 register, 1 operand, 1 inserted, 1 deleted; advisory).\nTarget: \nCandidate: addiu $fp, $zero, 0x8c\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x14($sp)\n  = sw $s0, 0x10($sp)\n> T:  | C: addiu $fp, $zero, 0x8c\nr T: lui $v0, %hi(D_8011EB86) | C: lui $s2, %hi(D_8011EB86)\nr T: lhu $v0, %lo(D_8011EB86)($v0) | C: lhu $s2, %lo(D_8011EB86)($s2)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796425888.630177,
-  "score_before": 105,
-  "score_after": 75,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
- },
- {
   "function": "updateStatusFlags",
   "text": "Verified score 75 with 15 register differences; first is base D_80125FA0 in s5 instead of s3, with case mask pointer showing reverse assignment. Six loop-weight wrappers were neutral; direct symbol and removed pointer fences regressed. Next step: inspect greg allocation for both saved-register quantities and look for a safe lifetime/priority adjustment.",
   "by": "api-gpt-6.2-sol-2",
@@ -40021,15 +39924,6 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:89d1427411a2a2ab4ccd09f3be277c3ec609e397cc4ace7aa958950f8f872128"
- },
- {
-  "function": "func_800E05AC",
-  "text": "Rechecked score 75, only 15 register rows. greg shows phase alpha must avoid s0 because local phase constant pseudo 152 already took it; local phase command/mask/index are s2/s0/s3. Reusing phase alpha for loop index gets 235; removing its wrappers gets 85; assigning full OR result 105; s32 row coordinate 295. Moving initial 0x8C past coordinate load is unchanged.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796431166.930346,
-  "score_before": 75,
-  "score_after": 75,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
  },
  {
   "function": "updateRacerTrackTarget",
@@ -41709,15 +41603,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:486395d211a9e39a9a55d451752268cfd45ce224b191e6d706cce1311c276da9"
  },
  {
-  "function": "func_800E05AC",
-  "text": "Rechecked 75: all 15 rows are register-only. Phase-5 alpha needs s0 but local mask already uses s0; command should move s2\u2192s4, mask s0\u2192s2, row coordinate s3\u2192s4. Single and combined do-while fences around phase commands/calls did not beat 75 (best 105); explicit cursor staging and natural array indexing unchanged. Other SN/KMC compilers at same flags were all >4000.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796480683.699925,
-  "score_before": 75,
-  "score_after": 75,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
- },
- {
   "function": "func_80226920_code_80222D60",
   "text": "Duplicating case-11 first func_800572EC call with literal \u00b10x44 recovered early arg-5 stores (9728\u21929153). s8 signature for func_8022650C was neutral. Case-4 plain pointer folds offsets, loses spill, and exposes an unmapped .rdata relocation (9230). Direct timer references resolve but produce worse code (9723). 0x80222CD8 is not readable in the current ROM map. Next: keep a shared case-11 base pointer live through all three calls.",
   "by": "api-gpt-6.2-sol-2",
@@ -42303,15 +42188,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:062db94d4034c51ed5b222b45e66928cd0ed5d78c6ddaed721ef7973c1348485"
  },
  {
-  "function": "func_800E05AC",
-  "text": "Rechecked 75, all 15 register rows. Named white/prim scored 530; row init fence 80; combining row/alpha/command/loop fences (31 combinations) did not improve 75. greg ranks loop row pseudo 73 before faded RGB pseudo 203; target wants s3/s4 swapped. Phase alpha's local mask competition is distinct.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796484780.079262,
-  "score_before": 75,
-  "score_after": 75,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
- },
- {
   "function": "initBootHardware",
   "text": "SDK review already pending. Improved 3305\u21923260 by reading the MMIO status before flag store and staging last two vector patch loads. First-vector Words12 copy and split direct stores scored 3625 and 4710. Target source traversal updates pointer before each absolute patch store; explicit load/increment/store moved the region in the right direction but worsened overall.",
   "by": "api-gpt-6.2-sol-2",
@@ -42468,15 +42344,6 @@
   "created_at": 1796485765.8916218,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "func_800E05AC",
-  "text": "Rechecked 75, 15 register-only rows. Reusing alpha as loop counter with s16 casts, changing row width, and reversing default assignments (31 combinations) did not beat 75. In greg row pseudo 73 ranks 0.109, faded color 201 ranks 0.077; phase mask and command are locally allocated before greg. Explicit two-step final phase alpha OR worsened to 105.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796485827.848403,
-  "score_before": 75,
-  "score_after": 75,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
  },
  {
   "function": "drawRaceStartOverlay",
@@ -42776,14 +42643,6 @@
   "score_before": 4792,
   "score_after": 4792,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:673b43992740b2a06d2187635aae1bdb642b97c02fe3db7c7eac68f516f2c6b5"
- },
- {
-  "function": "func_800E05AC",
-  "text": "Stalled at 75 (15 register-only rows under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float). prove_chain --families all (400 variants) and flag probes (-g/-g1/-g2/-fomit-frame-pointer/-fno-schedule-insns/-fno-schedule-insns2) all stayed at 75. Root blockers: (1) in block 6 (var_t==5), lreg allocates local call-crossing pseudos 152(-0x100)/147(&D_800AD1E4)/150(0xFA000000)/157(0x82) to $s0-$s3 before greg, forcing var_s0 into $s4 instead of $s0; (2) in loop, greg ranks var_s4 (0.109) above hoisted faded-color (0.077), swapping $s3/$s4.",
-  "by": "manual-d4034fd8f6a84ec0",
-  "created_at": 1796487376.6420789,
-  "score_before": 75,
-  "score_after": 75
  },
  {
   "function": "func_800EDE28",
@@ -43385,14 +43244,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
  },
  {
-  "function": "func_800E05AC",
-  "text": "Reverified linked 75 with the saved SN 0001 source. Named phase cursor or phase y copy tied 75. Sharing the cursor, command, mask or y carriers across phase and normal loop regressed to 510\u20131115; sharing all packet roles scored 2595\u20133010. Staging the existing cursor/command/mask materializations at their original load/write positions, including together in both declaration orders, normalized to the same 75. Splitting the packet-and-call pair with the same already-loaded phase predicate also normalized to 75. No new saved source or compiler profile.",
-  "by": "manual-fc28684e741b472a",
-  "created_at": 1796489535.829956,
-  "score_before": 75,
-  "score_after": 75
- },
- {
   "function": "func_800DF074",
   "text": "Do not tune the invalid saved best; recover reported_corrected 59c0d3aae2a50b183d25. Rechecked 1449, or 1126 with as0004 and unused sp[] removed. Correct source hoists stack base in s5 where ROM makes store address with addiu sp,0x10 and load address with sp+index then uses lw +0x10. Inline wrapper, volatile access, and integer pointer add unchanged; typed indexing worse. -fno-loop-optimize unsupported. Next step: look for the loop pass hoist in compiler_passes and test a control-flow shape with separately emitted producer and consumer address expressions.",
   "by": "api-gpt-6.2-sol-2",
@@ -43568,15 +43419,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d21f7814f9487c082f25885b27bc190fc15833410c7af56156e41be38453a8eb"
  },
  {
-  "function": "func_800E05AC",
-  "text": "Verified baseline 75, 15 register-only differences. Phase mask takes s0, forcing phase alpha into s4; loop row takes s3 rather than s4. Named command at first phase packet regressed to 310; reversing prologue initializers and unsigned row type did not change score.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796490213.9497821,
-  "score_before": 75,
-  "score_after": 75,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
- },
- {
   "function": "func_800FBB68_code_800F784C",
   "text": "Improved 4675 to 4660 via shift16_short_local. Flattening the row-state tests into explicit early gotos scored 4722; staging yMinus8 tied. 0001-as0004 at O1 tied 4675, reconstructed 970404 at O1 scored 21887. SN judge reported unbound .rdata+0x0 for the switch; ROM table is D_800CE530.",
   "by": "api-gpt-6.2-sol-2",
@@ -43701,15 +43543,6 @@
   "score_before": 3055,
   "score_after": 3055,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
- },
- {
-  "function": "func_800E05AC",
-  "text": "75 verified, all 15 differences register-only. Final alpha OR assignment scores 105, first named alpha packet word 505, shared phase/index carrier 235 and loses loop zero instruction. greg shows phase alpha pseudo 76 already conflicts with hard s0-s3 before global allocation.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796491242.782397,
-  "score_before": 75,
-  "score_after": 75,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
  },
  {
   "function": "loadRaceScene",
@@ -44236,14 +44069,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
  },
  {
-  "function": "func_800E05AC",
-  "text": "Reverified live 75 under SN 0001 O1, 15 register-only rows. Local phase mask/command occupy s0/s2 and global alpha s4; target phase alpha/mask/command s0/s2/s4. Loop faded and row are separately swapped s4/s3. Equivalent arms around the original real first draw or second display packet changed branch layout and scored 630 or worse in phase; explicit ordered first w0/w1 with named actual constants and pure equivalent value arms ties 75 if eliminated early and regresses otherwise (best changed 97). Prebranch pure command initialization was 197+ and named faded initialization or loop weighting did not fix swap. No live attempt or profile mutation. Compiler dumps confirm hard saved-register assignments built by the local allocator before global on phase; no distinct useful phase or loop control identified.",
-  "by": "manual-7e86ebaf13774ea7",
-  "created_at": 1796494115.432488,
-  "score_before": 75,
-  "score_after": 75
- },
- {
   "function": "func_802321FC_code_8022EED0",
   "text": "12502\u219211337 with wide induction counters masked at selected uses. Switch-site recomputation alone scored 11457 from 11512, exact combined patch not yet tried. AS0004 at explicit -O1 scored 7762 on the preceding 11512 revision; 0004 and 970404 scored >57000. Ordinary build still has paired FP saves and a frame 8 bytes too short.",
   "by": "api-gpt-6.2-sol-2",
@@ -44646,15 +44471,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
  },
  {
-  "function": "func_800E05AC",
-  "text": "Rechecked score 75 (15 register rows). Row and faded loop color swap s3/s4, while phase alpha/mask/command rotate among s0/s2/s4. Explicit array indexing of the phase sources and reversing the loop increments are byte-neutral; changing row to s32 reached 295, masking alpha inside the second if 280, u8 alpha 995. Precomputing the faded word with an assignment before the loop scored 97.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796496662.531212,
-  "score_before": 75,
-  "score_after": 75,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
- },
- {
   "function": "func_800EDE28",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released on restart to resume explicitly requested func_80232FB0_code_8022EED0.",
   "by": "api-gpt-6.2-sol-2",
@@ -44908,15 +44724,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:2b55bca140d036e504c785a3e02361710f7cd7146adabe9c4ca1d467319a54c1"
  },
  {
-  "function": "func_800E05AC",
-  "text": "Reverified 75, all 15 differing rows are register-only. Local repairs did not improve. Using the loop's s16 i for phase alpha scored 495; overwriting var_a0 with the packed fade word scored 2622; separate local alpha copy 105. Reversing initial row/x assignments or using ++i in the loop condition was byte-neutral.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796499380.67454,
-  "score_before": 75,
-  "score_after": 75,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
- },
- {
   "function": "drawHudSprite",
   "text": "Live SN 0001 -G0 -mips3 -O1 -mgas -meb -mhard-float 590\u2192570, attempt 1236950640547, 552 target instructions. Keep same formal integer widths and copy actual X, Y, signed width, signed height in ABI order before command generation. This fixes four entry register/move rows. First height raw direct roles tie; true nested sign extension or equal input arms worsen. The two extra instructions at current570 are sra v0,v0,16 immediately before X end-coordinate sum and andi a2,v0,0xffff after Y end-coordinate sum. Target adds raw preserved s5/s7 to coordinate, then uses only masked low bits. Rebinding raw s32 formals with explicit original s16 consumers was diagnostic and scored1424\u20131812, no ABI change saved. Same-width modular endpoint variants 600\u20131534. Matched callers pass exactly signed halfword-loaded dimensions or small constants. In global.c the two current width chain result pseudos93/95 (12 refs/34 live each) favor a1 rather than target v0 due earlier allocation; cursor131 uses a3 (17 refs/88 live), intended a0 for first phase and a1 later. Mirrored localization of existing full width result into GNU store RHS and actual typed cursor claims grouped per command phase tied570 or regressed; no inserted/duplicate writes. Remaining large allocation and two endpoint insertions need a new real lifetime lever.",
   "by": "manual-3489bf6439134403",
@@ -45144,15 +44951,6 @@
   "created_at": 1796503748.072226,
   "score_before": 10114,
   "score_after": 10114
- },
- {
-  "function": "func_800E05AC",
-  "text": "Best remains verified 75 (15 register-only rows). 64 declaration permutations were byte-neutral. Wrapping only the second phase-5 packet in do/while(0) corrected the initial row register but scored 160 (12 register rows and one missing instruction); combining with packed color precompute or a wrapped row increment did not help. Sharing the phase alpha's s32 with the narrowed loop index scored 235 and removed a target move.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796503824.797293,
-  "score_before": 75,
-  "score_after": 75,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
  },
  {
   "function": "func_8023CFC4",
@@ -46054,15 +45852,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:7ec3dd5e749109b4daa18ff95836052fd4875f0e0b19787a291e4acdf5adde76"
  },
  {
-  "function": "func_800E05AC",
-  "text": "Still 75, 15 register-only rows. Explicit phase-5 pointer capture and register qualifiers were byte-neutral. Replacing default+conditional alpha assignment with if/else or ternary scored 385; assigning the packed second word to alpha scored 105. Scope/loop-fade combinations did not beat 75. Next step: reuse the otherwise dead var_s6 on the phase-5 return path for alpha, testing whether the allocator changes its coalescing.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796510422.4089432,
-  "score_before": 75,
-  "score_after": 75,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
- },
- {
   "function": "func_802321FC_code_8022EED0",
   "text": "Active 9052 verified. Explicit scalar dispatch combination did not beat 9052; as0004 with uniformly enlarged transform arrays still 5167. FP pair saves are profile-dependent and 8 bytes still need accounting for above the known transform/table locals.\nScalar if/goto dispatch combinations under the active profile; transform arrays pos/rotation/scale all widened to 4 under as0004 -O1.\nNo exact-judge improvement on active profile; arrays all widened tied as0004 5167.",
   "by": "api-gpt-6.2-sol-2",
@@ -46096,15 +45885,6 @@
   "score_before": 10360,
   "score_after": 10360,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f204a27a6ce5e9f78a123715c8dec317b7c6c815d8850f6db91ae69a27c5aae8"
- },
- {
-  "function": "func_800E05AC",
-  "text": "Verified 75, all 15 differing rows register-only: target row and phase opcode share s4; candidate row s3, opcode s2. Alpha target s0 vs candidate s4; mask target s2 vs s0; loop color target s3 vs s4. 63 single-iteration scope combinations did not beat 75.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796510729.6909282,
-  "score_before": 75,
-  "score_after": 75,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
  },
  {
   "function": "unsignedDivMod64",
@@ -46327,15 +46107,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:66164dd9a98de967726f39920aab4d367e02326be86fce7966d3199cf9b558f6"
  },
  {
-  "function": "func_800E05AC",
-  "text": "Verified 75, all 15 differing rows register-only. 31 combinations of row/opcode s32 carrier reuse and truncation could only tie; swapping phase-4 arithmetic scores 325; declaration swaps tie.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796512468.810401,
-  "score_before": 75,
-  "score_after": 75,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
- },
- {
   "function": "getGlyphWidth",
   "text": "[Released without compiling it once; notes not checked by a compile.] Archived AS0004 -O1 score 10 still strongest: second mfc1 and corresponding shift input use v1 rather than v0. Fresh scoped s32 conversion tail-merges both FP truncations (500); reusing arg0 prevents merge but puts conversion in a0 and disrupts entry/narrow dispatch (175).",
   "by": "api-gpt-6.2-sol-2",
@@ -46484,15 +46255,6 @@
   "score_before": 1520,
   "score_after": 1520,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b74c89cad64de9fbf4700e09b805d166dbc8a095f9a74160d6f957b92474af16"
- },
- {
-  "function": "func_800E05AC",
-  "text": "Reverified 75 with 15 register-only differences. Moving the alpha mask inside the second phase-5 condition removes the target's zero initialization and scores 280; splitting row load/add scores 120. 36 scratch/carrier/allocation/call family proposals did not improve.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796513730.5209181,
-  "score_before": 75,
-  "score_after": 75,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
  },
  {
   "function": "getGlyphWidth",
@@ -48486,15 +48248,6 @@
   "score_after": 0
  },
  {
-  "function": "func_800E05AC",
-  "text": "Reverified 75 with 15 register-only mismatches. u8 fade and u16 row each tie, s32 row 295; 31 combinations of single-iteration block scopes around row init/increment, draw, phase mask and second phase packet did not improve. Wrapping second phase packet alone measured 160 with 13 mismatch rows, but deleted/reordered instructions.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796524821.507415,
-  "score_before": 75,
-  "score_after": 75,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
- },
- {
   "function": "__osDevMgrMain",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by baseline drift, not by naming. get_candidate rechecks revision 4ce2ff317fd758e65d66 at score 5145 (historical 0), and try_local_repairs refuses it as already matched. Nothing was edited. Next step: recompile the saved source against the current context.h and compiler profile to find what changed.\n\n[Released without compiling it once; notes not checked by a compile.] Second claim, same result: claim_readable returned __osDevMgrMain again. Still blocked by baseline drift (rechecked score 5145 vs historical 0). Nothing edited. Needs someone to recompile the saved source against the current context.h and compiler profile.",
   "by": "claude-haiku-5-5-25",
@@ -48844,15 +48597,6 @@
   "created_at": 1796526916.293628,
   "score_before": 460,
   "score_after": 460
- },
- {
-  "function": "func_800E05AC",
-  "text": "Saved score 75, 15 register-only differences. Local fences/order/balanced-call probes and explicit phase/loop color variables did not improve. Greg allocates row pseudo 73 before packed color pseudo 201; phase alpha pseudo 76 is globally assigned s4 due to hard conflicts with s0\u2013s3 from earlier allocation.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796527015.122581,
-  "score_before": 75,
-  "score_after": 75,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
  },
  {
   "function": "setHudSlotEntry",
@@ -50777,15 +50521,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:e7ddb8b494e46b0f066011e626b9eb8771f23674b48063bfca2b28a215ba9141"
  },
  {
-  "function": "func_800E05AC",
-  "text": "Reverified 75 (15 register rows). Loop counter widening/unsigned regressed to 2205/1480; unsigned row and reversing loop increments tied; separating phase XOR was 300. Exhaustively combined 6 single-iteration scopes near phase and loop (best 80). GCC dumps show phase pseudos 147/150/152 already local in s1/s2/s0, while loop ordering is driven by global priorities/conflicts. Next step: test distinct narrow row input plus a full-width loop carrier, truncating only the actual draw argument and increment.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796534105.1077619,
-  "score_before": 75,
-  "score_after": 75,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
- },
- {
   "function": "setHudSlotEntry",
   "text": "Stable 335: first guard/prologue registers, reversed source operands on four absolute indexed assembler macros, D_80228734 pair. Struct displacement tied; no -mgas tied; 0006 and 970404 were worse. Exact repair #1236950581652 in same overlay fixed reversed addu by using symbol, but bare overlay symbol here scores 630. Address lookup does not recognize the target's overlay-suffixed names. Next step: explicitly declare and try the suffixed symbol in one access and check linked immediate bytes.",
   "by": "api-gpt-6.2-sol-2",
@@ -52123,15 +51858,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:c7d294eaa3cd4398f1e98b328ad133f9e4211894452b5ec59cadabed04379fec"
  },
  {
-  "function": "func_800E05AC",
-  "text": "75 reverified; all 15 rows are register choices. Narrow copy of row, explicit cast on increment, and swapping initial row and y assignments unchanged. Loop != scores 495; non-mutating XOR 105; moving mask into phase branch 280.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796540333.495015,
-  "score_before": 75,
-  "score_after": 75,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
- },
- {
   "function": "func_800EA940",
   "text": "[Released without compiling it once; notes not checked by a compile.] Existing boundary split at 0x800EABA4 is pending; mapped first routine and independent leaf cannot be judged as one C function. No new compile while split is under review.",
   "by": "api-gpt-6.2-sol-2",
@@ -52304,15 +52030,6 @@
   "score_before": 2455,
   "score_after": 2455,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:75c857e5c8ed694304ed8fb6b62f3c15972417358e235348bced7eeb907eb87d"
- },
- {
-  "function": "func_800E05AC",
-  "text": "75 reverified. Staged display-list cursor per phase/loop command and combined six neutral/source-lifetime alternatives (63 variants each); neither improved. Naming phase command and mask in local declarations scored 540; preassigning loop color to var_a0 was 97.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796541434.6725261,
-  "score_before": 75,
-  "score_after": 75,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
  },
  {
   "function": "func_800DBB9C",
@@ -54875,15 +54592,6 @@
   "score_before": 337,
   "score_after": 337,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
- },
- {
-  "function": "func_800E05AC",
-  "text": "Reverified 75, all 15 rows register-only. greg shows alpha allocated first globally but conflicts with hard s0\u2013s3, so raising its priority alone cannot fix it. Fewer do scopes scored 75/85; swapped phase OR operands, unsigned alpha and loop y fences in 63 combinations had no improvement.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796553335.549224,
-  "score_before": 75,
-  "score_after": 75,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
  },
  {
   "function": "func_800DF074",
@@ -58434,5 +58142,324 @@
   "score_before": 95,
   "score_after": 40,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "Not matched. Candidate da640de1e2012c2abe6a (my rewrite with a flat u32 array writing each display-list command) scores 27487, worse than saved best 3710. It is a stub (137 of 339 insns). The target writes each command through D_800AD1E4.block with `addiu $v0,$v1,8` then `sw ...,($a0)` pairs (48 sw to ($a0), 26 addiu +8), so the flat-array rewrite is the wrong shape. The target frame is 0x38 (ra at 0x34, fp 0x30, s7..s4 at 0x2c..0x20); the candidate uses 0x28. Next step: restore the GW-style macro from the earlier attempt (block pointer read and written through &D_800AD1E4, with the 8-byte write as two sw), then add the loop over 5 entries and the D_8011EB7C == 4/5/>=6 branches before touching registers.",
+  "by": "claude-haiku-5",
+  "created_at": 1795916330.872939,
+  "score_before": 27487,
+  "score_after": 27487,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. The current candidate (rev 1c7d66f2a6c59daa2e8c) is a messy draft: stray do{}while(0) wrappers, mismatched braces around the first D_800AD1E4 block, and a flat u32 array rewrite scores 27487 against the saved best 3710. The target emits each display-list command as `D_800AD1E4.block` load, `addiu +8`, store, then `sw` pairs to ($a0)/4(...). Next step: rewrite as one local `Gfx *gfx = D_800AD1E4.block;` advancing `gfx++` and writing words.w0/w1 directly, then write back once at the end. Do not use a flat array. Early branch on D_8011EB7C==5 returns after two func_800E0300 calls; the >=6 branch is a second early return.",
+  "by": "claude-haiku-3",
+  "created_at": 1795945484.564814,
+  "score_before": 3710,
+  "score_after": 3710
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released to avoid holding the claim. The inherited candidate (saved 3710) has stray do{}while(0) wrappers and a broken brace around the first D_800AD1E4 block, and the flat u32-array rewrite (27487) is the wrong shape. Next step: write a fresh draft from get_assembly, keeping each display-list command as load D_800AD1E4.block, addiu +8, store, then sw pairs through the saved pointer.",
+  "by": "claude-haiku-6",
+  "created_at": 1795948206.926691,
+  "score_before": 3710,
+  "score_after": 3710
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "Low progress after 25 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 13; 23 differing rows (23 register; advisory).\nTarget: addiu $s4, $v0, 0x14\nCandidate: addiu $s3, $v0, 0x14\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $v0, %hi(D_8011EB86)\n  = lhu $v0, %lo(D_8011EB86)($v0)\nr T: addiu $s4, $v0, 0x14 | C: addiu $s3, $v0, 0x14\n  = lui $a0, %hi(D_800AD1E4)\n  = addiu $a0, $a0, %lo(D_800AD1E4)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nProgress: best verified score 115 (99.7% match, 339 insns exact; 20-23 register-only diffs). Key repairs found in this session: (1) add a local `s32 var_t = D_8011EB7C;` after the ==4 branch and use it for BOTH `if (==5)` checks \u2014 removes 2 extra reload instructions (340 -> 175); (2) split the `D_80122525 * 4` phase into a dedicated local (`s32 __repair_phase_temp;` declared inside the function) instead of reusing `temp` (175 -> 115). Remaining diffs are pure regalloc: target var_s4 (s16, pseudo 73) in $s4, candidate puts it in $s3; target var_s0/i in $s0, candidate's var_s0 in $s4; target DL base in $s1, candidate's ==5-branch base in $s0; target mask in $s3, candidate's in $s4. `register` hints, declaration reorder, `temp = D_8011EB7E` variants all scored equal or worse. A greg dump shows allocation order: pseudo76->$s4 (8 refs/33 live), pseudo72->$s0 (i), pseudo80->$v1, pseudo189->$s1 (base), pseudo74->$a0, pseudo192->$s2, pseudo73->$s3 (var_s4, 7 refs/129 live), pseudo200->$s4 (var_s0). Likely next: make pseudo73 (var_s4) outrank pseudo76 (find/increase its ref count or shorten pseudo76's live range), or split more temporary lifetimes.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796006584.999153,
+  "score_before": 340,
+  "score_after": 115,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "Near-match 105 (99.6%), 339/339 insns, only 21 register rows. Saved best rev c01fdfde2306e1c97954 = m2c display-list code + 4 nested do{}while(0) around `var_s0 = D_8011EB7E*0x10;` (fence_statement_deep, 115->105). Target register map: s0=var_s0/i, s1=D_800AD1E4 base, s2=0xFFFFFF00, s3=color, s4=var_s4/0xFA000000(shared), s5=D_8010055C base, s6=var_s6, s7=-1, fp=var_fp. Candidate: s4=var_s0, s0=base, s1=0xFA const, s3=var_s4. Call contract func_800E0300(s32*,s32*,s16,s16). Compiler confirmed SN64 GCC 2.7.2 0001 -O1 (flags/compiler variants ruled out). Deeper fences, declaration permutations, type changes, prove_chain 640 children: no gain.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796014668.8479,
+  "score_before": 115,
+  "score_after": 105,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 13; 21 differing rows (21 register; advisory).\nTarget: addiu $s4, $v0, 0x14\nCandidate: addiu $s3, $v0, 0x14\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $v0, %hi(D_8011EB86)\n  = lhu $v0, %lo(D_8011EB86)($v0)\nr T: addiu $s4, $v0, 0x14 | C: addiu $s3, $v0, 0x14\n  = lui $a0, %hi(D_800AD1E4)\n  = addiu $a0, $a0, %lo(D_800AD1E4)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nRegalloc-only stall at score 105 (21 register rows; all non-register instructions match). Tested with no effect or worse: 6 declaration-order permutations; moving `var_s4 = D_8011EB86 + 0x14` to 5 other positions; for/while loop rewrites; `register` keyword on each of 6 locals; all 12 search_flags variants; compiler experiments -O2/-O3 (19730), as0004 (105), 0004/0006 (14380), KMC GCC 2.7.2 -O1 -g (150, extra address-mode diffs). compiler_passes(greg): pseudo 76 (i, 10 refs/31 insns, priority 0.968) has an lreg preference for hard reg 20 ($s4) and is allocated first; target needs i/var_s0 in $s0 and var_s4 in $s4. Next step: change how `i` is first defined so lreg gives it $s0 (e.g. initialise i together with var_s0 before the branches, or restructure the pointer-to-D_800AD1E4 local that currently takes $s0), then re-check the greg disposition order.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796019222.679063,
+  "score_before": 105,
+  "score_after": 105,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "Score 105, 339 insns, 21 register-only diffs. Target: var_s4 in s4, var_s0 in s0, D_800AD1E4 ptr in s1, var_a0 in s3, 0xFA000000 in s2/s4. Ours: var_s4 in s3, var_s0 in s4, ptr in s0, var_a0 in s4. compiler_passes(lreg/greg) priority table shows allocation order; per guide, floor_log2(refs)*refs/live_length decides saved regs. Removing the 4 nested do{}while(0) around var_s0's set gave 115 and moved the D_8011EB7E load into s4; adding 2 wrappers around var_s4's init gave 110 and moved var_s4 to s2. Next: try 1-3 wrappers on var_s4 init together with 2-3 on var_s0 set, combine via compile_variants(combine=true); target is var_s4=s4, var_s0=s0.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796029421.883435,
+  "score_before": 105,
+  "score_after": 105,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "Near-match: fresh verified score 105, 21 differing rows, ALL register allocation (no missing/extra/operand/stack differences). Target 350 insns. Baseline rev c01fdfde2306e1c97954.\n\nFull register mapping target -> candidate: $s0 (color var_s0 before loop, then loop counter i) -> $s4; $s1 (D_800AD1E4 pointer) -> $s0; $s3 (0xC8C8C800|color loop constant) -> $s4; $s4 (var_s4, sign-extended into a2 for func_800E0300 and +=0x37) -> $s3; $s2 (-0x100) is the same in both; 0xFA000000 constant is $s2 in-loop / $s4 before loop in target vs $s1 in candidate. $fp, $s5, $s6, $s7 already match. m2c's names var_s0/var_s4/var_fp reflect the target registers, so use that naming as evidence.\n\nTried this session (all on c01fdfde2306e1c97954, none improved): declaration-order permutations of the 4 locals (23 orders all 105); type swaps var_s0->s16 (540), var_s4->s32 (325), i->s32 (2235), var_s6->s16 (105 identical); statement swaps of var_fp/var_s4 init (105 identical), moving var_s0=0 earlier (105 identical), removing nested do/while fence around var_s0 (115), moving var_s4 init down to before the loop (400), removing var_s0=0 (310); search_flags says all 12 flag variants score 105, so settings are not the issue; try_local_repairs families branch_orientation/array_index_width/local_weight_ladder all worse (775/1680/585). The m2c redraft uses a separate `temp_s0 = var_s0 & 0xFF` and `s16 var_s0_2` for the loop counter \u2014 candidate's in-place `var_s0 &= 0xFF` and `s16 i` match the target instructions better.\n\nNext step: change how GCC perceives live ranges so var_s0/i's pseudo outranks the pointer and var_s4 \u2014 try making the color variable and loop counter a SINGLE s16 local (target reuses $s0 for both, m2c split them only because of type), or restructure the var_t==5 branch so var_s0's last use is later; verify each candidate against the 21-row register diff, since a wrong change costs hundreds of points.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796038903.695044,
+  "score_before": 625,
+  "score_after": 105,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "HARD register-allocation wall. Score 105, 21/21 diffs register-only; C is semantically exact. Target register map: var_s4(D_8011EB86+0x14)=$s4; var_s0 and loop i=$s0 (reused); var_s6=$s6; var_fp(0x8C)=$fp; D_800AD1E4 base=$s1 in ==5 branch/loop but $a0 in tail; 0xFA000000=$s4(==5 branch)/$s2(loop); -0x100=$s2; (var_a0&0xFF)|0xC8C8C800=$s3; D_8010055C base=$s5; -1=$s7. First diff: `addiu $s4,$v0,0x14` target vs `$s3` candidate. Judged this session (rev 30568d0177f7078f6d94): var_s4 s16->s32=325 worse; var_s0 s32->s16=540 worse; declaring var_s4 first=105 byte-identical; declaring var_fp first=105 byte-identical; removing temp/inlining D_8011EB7E reads=270 worse; removing __repair_phase_temp via D_8010055C[D_80122525]=105 byte-identical; try_local_repairs(branch_orientation)=831 worse. Declaration order and extra locals do NOT drive allocation; type changes hurt. Prior: 4169 auto trials, 8 agents, best 105; local_weight_ladder 3696 trials 2 improvements 0 exact.\ncompile_variants(6 decl/type/lifetime patches), try_local_repairs(split_integer_phase,branch_orientation)\nAll 105 or worse; decl reorders and __repair_phase_temp removal byte-identical; type changes and branch_orientation regressed. First diff unchanged (var_s4 $s3 vs $s4).",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796052771.016076,
+  "score_before": 105,
+  "score_after": 105,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 13; 21 differing rows (21 register; advisory).\nTarget: addiu $s4, $v0, 0x14\nCandidate: addiu $s3, $v0, 0x14\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $v0, %hi(D_8011EB86)\n  = lhu $v0, %lo(D_8011EB86)($v0)\nr T: addiu $s4, $v0, 0x14 | C: addiu $s3, $v0, 0x14\n  = lui $a0, %hi(D_800AD1E4)\n  = addiu $a0, $a0, %lo(D_800AD1E4)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796412648.325919,
+  "score_before": 105,
+  "score_after": 105,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "Low progress after 26 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 11; 20 differing rows (17 register, 1 operand, 1 inserted, 1 deleted; advisory).\nTarget: \nCandidate: addiu $fp, $zero, 0x8c\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x14($sp)\n  = sw $s0, 0x10($sp)\n> T:  | C: addiu $fp, $zero, 0x8c\nr T: lui $v0, %hi(D_8011EB86) | C: lui $s2, %hi(D_8011EB86)\nr T: lhu $v0, %lo(D_8011EB86)($v0) | C: lhu $s2, %lo(D_8011EB86)($s2)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796425888.630177,
+  "score_before": 105,
+  "score_after": 75,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "Rechecked score 75, only 15 register rows. greg shows phase alpha must avoid s0 because local phase constant pseudo 152 already took it; local phase command/mask/index are s2/s0/s3. Reusing phase alpha for loop index gets 235; removing its wrappers gets 85; assigning full OR result 105; s32 row coordinate 295. Moving initial 0x8C past coordinate load is unchanged.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796431166.930346,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "Rechecked 75: all 15 rows are register-only. Phase-5 alpha needs s0 but local mask already uses s0; command should move s2\u2192s4, mask s0\u2192s2, row coordinate s3\u2192s4. Single and combined do-while fences around phase commands/calls did not beat 75 (best 105); explicit cursor staging and natural array indexing unchanged. Other SN/KMC compilers at same flags were all >4000.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796480683.699925,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "Rechecked 75, all 15 register rows. Named white/prim scored 530; row init fence 80; combining row/alpha/command/loop fences (31 combinations) did not improve 75. greg ranks loop row pseudo 73 before faded RGB pseudo 203; target wants s3/s4 swapped. Phase alpha's local mask competition is distinct.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796484780.079262,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "Rechecked 75, 15 register-only rows. Reusing alpha as loop counter with s16 casts, changing row width, and reversing default assignments (31 combinations) did not beat 75. In greg row pseudo 73 ranks 0.109, faded color 201 ranks 0.077; phase mask and command are locally allocated before greg. Explicit two-step final phase alpha OR worsened to 105.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796485827.848403,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "Stalled at 75 (15 register-only rows under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float). prove_chain --families all (400 variants) and flag probes (-g/-g1/-g2/-fomit-frame-pointer/-fno-schedule-insns/-fno-schedule-insns2) all stayed at 75. Root blockers: (1) in block 6 (var_t==5), lreg allocates local call-crossing pseudos 152(-0x100)/147(&D_800AD1E4)/150(0xFA000000)/157(0x82) to $s0-$s3 before greg, forcing var_s0 into $s4 instead of $s0; (2) in loop, greg ranks var_s4 (0.109) above hoisted faded-color (0.077), swapping $s3/$s4.",
+  "by": "manual-d4034fd8f6a84ec0",
+  "created_at": 1796487376.6420789,
+  "score_before": 75,
+  "score_after": 75
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "Reverified linked 75 with the saved SN 0001 source. Named phase cursor or phase y copy tied 75. Sharing the cursor, command, mask or y carriers across phase and normal loop regressed to 510\u20131115; sharing all packet roles scored 2595\u20133010. Staging the existing cursor/command/mask materializations at their original load/write positions, including together in both declaration orders, normalized to the same 75. Splitting the packet-and-call pair with the same already-loaded phase predicate also normalized to 75. No new saved source or compiler profile.",
+  "by": "manual-fc28684e741b472a",
+  "created_at": 1796489535.829956,
+  "score_before": 75,
+  "score_after": 75
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "Verified baseline 75, 15 register-only differences. Phase mask takes s0, forcing phase alpha into s4; loop row takes s3 rather than s4. Named command at first phase packet regressed to 310; reversing prologue initializers and unsigned row type did not change score.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796490213.9497821,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "75 verified, all 15 differences register-only. Final alpha OR assignment scores 105, first named alpha packet word 505, shared phase/index carrier 235 and loses loop zero instruction. greg shows phase alpha pseudo 76 already conflicts with hard s0-s3 before global allocation.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796491242.782397,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "Reverified live 75 under SN 0001 O1, 15 register-only rows. Local phase mask/command occupy s0/s2 and global alpha s4; target phase alpha/mask/command s0/s2/s4. Loop faded and row are separately swapped s4/s3. Equivalent arms around the original real first draw or second display packet changed branch layout and scored 630 or worse in phase; explicit ordered first w0/w1 with named actual constants and pure equivalent value arms ties 75 if eliminated early and regresses otherwise (best changed 97). Prebranch pure command initialization was 197+ and named faded initialization or loop weighting did not fix swap. No live attempt or profile mutation. Compiler dumps confirm hard saved-register assignments built by the local allocator before global on phase; no distinct useful phase or loop control identified.",
+  "by": "manual-7e86ebaf13774ea7",
+  "created_at": 1796494115.432488,
+  "score_before": 75,
+  "score_after": 75
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "Rechecked score 75 (15 register rows). Row and faded loop color swap s3/s4, while phase alpha/mask/command rotate among s0/s2/s4. Explicit array indexing of the phase sources and reversing the loop increments are byte-neutral; changing row to s32 reached 295, masking alpha inside the second if 280, u8 alpha 995. Precomputing the faded word with an assignment before the loop scored 97.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796496662.531212,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "Reverified 75, all 15 differing rows are register-only. Local repairs did not improve. Using the loop's s16 i for phase alpha scored 495; overwriting var_a0 with the packed fade word scored 2622; separate local alpha copy 105. Reversing initial row/x assignments or using ++i in the loop condition was byte-neutral.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796499380.67454,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "Best remains verified 75 (15 register-only rows). 64 declaration permutations were byte-neutral. Wrapping only the second phase-5 packet in do/while(0) corrected the initial row register but scored 160 (12 register rows and one missing instruction); combining with packed color precompute or a wrapped row increment did not help. Sharing the phase alpha's s32 with the narrowed loop index scored 235 and removed a target move.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796503824.797293,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "Still 75, 15 register-only rows. Explicit phase-5 pointer capture and register qualifiers were byte-neutral. Replacing default+conditional alpha assignment with if/else or ternary scored 385; assigning the packed second word to alpha scored 105. Scope/loop-fade combinations did not beat 75. Next step: reuse the otherwise dead var_s6 on the phase-5 return path for alpha, testing whether the allocator changes its coalescing.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796510422.4089432,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "Verified 75, all 15 differing rows register-only: target row and phase opcode share s4; candidate row s3, opcode s2. Alpha target s0 vs candidate s4; mask target s2 vs s0; loop color target s3 vs s4. 63 single-iteration scope combinations did not beat 75.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796510729.6909282,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "Verified 75, all 15 differing rows register-only. 31 combinations of row/opcode s32 carrier reuse and truncation could only tie; swapping phase-4 arithmetic scores 325; declaration swaps tie.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796512468.810401,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "Reverified 75 with 15 register-only differences. Moving the alpha mask inside the second phase-5 condition removes the target's zero initialization and scores 280; splitting row load/add scores 120. 36 scratch/carrier/allocation/call family proposals did not improve.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796513730.5209181,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "Reverified 75 with 15 register-only mismatches. u8 fade and u16 row each tie, s32 row 295; 31 combinations of single-iteration block scopes around row init/increment, draw, phase mask and second phase packet did not improve. Wrapping second phase packet alone measured 160 with 13 mismatch rows, but deleted/reordered instructions.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796524821.507415,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "Saved score 75, 15 register-only differences. Local fences/order/balanced-call probes and explicit phase/loop color variables did not improve. Greg allocates row pseudo 73 before packed color pseudo 201; phase alpha pseudo 76 is globally assigned s4 due to hard conflicts with s0\u2013s3 from earlier allocation.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796527015.122581,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "Reverified 75 (15 register rows). Loop counter widening/unsigned regressed to 2205/1480; unsigned row and reversing loop increments tied; separating phase XOR was 300. Exhaustively combined 6 single-iteration scopes near phase and loop (best 80). GCC dumps show phase pseudos 147/150/152 already local in s1/s2/s0, while loop ordering is driven by global priorities/conflicts. Next step: test distinct narrow row input plus a full-width loop carrier, truncating only the actual draw argument and increment.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796534105.1077619,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "75 reverified; all 15 rows are register choices. Narrow copy of row, explicit cast on increment, and swapping initial row and y assignments unchanged. Loop != scores 495; non-mutating XOR 105; moving mask into phase branch 280.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796540333.495015,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "75 reverified. Staged display-list cursor per phase/loop command and combined six neutral/source-lifetime alternatives (63 variants each); neither improved. Naming phase command and mask in local declarations scored 540; preassigning loop color to var_a0 was 97.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796541434.6725261,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "Reverified 75, all 15 rows register-only. greg shows alpha allocated first globally but conflicts with hard s0\u2013s3, so raising its priority alone cannot fix it. Fewer do scopes scored 75/85; swapped phase OR operands, unsigned alpha and loop y fences in 63 combinations had no improvement.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796553335.549224,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "Verified 75, all allocation. Reusing alpha and loop index along with named phase packet constants scored 97 or worse in combinations. Moving phase alpha mask inside draw arm scored 280; widening/splitting row init scored 295.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796555099.972141,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "Verified score 75, all register-only; explicit alpha complement-result writebacks scored 105 or worse. Adding dead row overwrite in phase arm was neutral; scratch repair unavailable with body macros. Next step: use compiler dumps to test whether an explicit unsigned scratch reused for phase opcode and other path's row, with casts at row uses, yields desired cross-arm allocation.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796557165.203244,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "func_800E05AC",
+  "text": "Verified 75 (15 allocation rows). Unsigned phase index/row staging was neutral; joint i/alpha/row/opcode variants did not improve. -g and AS0004 were neutral; frame pointer 775. Scratch repair could not analyze body macros.\nUnsigned staging and combined i/alpha reuse and phase opcode in row scratch.\nNo improvement from 75; row still $s3 instead of $s4.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796571593.884833,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
  }
 ]

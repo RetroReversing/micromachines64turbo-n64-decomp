@@ -68,14 +68,15 @@ s32 __repair_phase_temp;
   var_t = D_8011EB7C;
   var_s0 = 0;
   if (var_t == 5) {
-    do { do { do { do { var_s0 = D_8011EB7E * 0x10; } while (0); } while (0); } while (0); } while (0);
+    do { var_s0 = D_8011EB7E * 0x10; } while (0);
   }
-  var_s0 &= 0xFF;
+  i = 0;
   if (var_t == 5) {
-    gRawWords(gfxCursor[0]++, 0xFA000000, var_s0 | ~0xFF);
+    s32 a;
+    gRawWords(gfxCursor[0]++, 0xFA000000, (a = var_s0 & 0xFF) | ~0xFF);
     __repair_phase_temp = D_80122525 * 4;
     func_800E0300(*(s32 *)((s8 *)&D_8010055C + __repair_phase_temp), *(s32 *)((s8 *)&D_80100584 + __repair_phase_temp), 0x82, var_fp);
-    gRawWords(gfxCursor[0]++, 0xFA000000, (var_s0 ^= 0xFF) | ~0xFF);
+    gRawWords(gfxCursor[0]++, 0xFA000000, (a ^= 0xFF) | ~0xFF);
     func_800E0300((s32 *)D_201BA60, &D_2020A60, 0x82, var_fp);
     return;
   }
