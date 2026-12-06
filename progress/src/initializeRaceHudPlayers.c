@@ -3,7 +3,7 @@ s32 setHudPanelTint(void *, s32, s32, s32, s32, s32);
 s32 initHudPanel(void *, s32, s32, s32, s32, s32, s32, s32);
 s32 getRacerName(s32);
 s32 func_800589B0(s32);
-s32 func_80058A58();
+s32 assignRacerSlots();
 s32 func_80058C94();
 s32 func_80059094();
 s32 func_8006D630();
@@ -44,7 +44,7 @@ inline static void *inline_fn_r(s32 off, s32 base)
   void *playerPosition;
   func_80059094();
   playerIndex = 0;
-  func_80058A58();
+  assignRacerSlots();
   func_80044A90();
   func_8006D630();
   __repair_literal = 0;

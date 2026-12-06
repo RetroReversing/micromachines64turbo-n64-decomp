@@ -21,7 +21,7 @@ s32 playSfx();
 s32 func_80031F0C();
 s32 func_80031F38();
 s32 func_800575DC();
-s32 func_80058A58();
+s32 assignRacerSlots();
 s32 func_80058CE4();
 s32 func_800595E0(u8, s32 (**)(), s32 *);
 s32 getMenuConfirmFlag();
@@ -369,7 +369,7 @@ void func_80234884_code_8022EED0(s32 arg0)
           while (0);
           if ((((u32) (D_80248124 - 0x10)) >= 2U) && (D_80248124 != 0x12))
           {
-            func_80058A58();
+            assignRacerSlots();
             do {
               func_80237C54_code_8022EED0(var_s2_4, ((u8 *)gameState)[0x298B + var_s2_4 * 16]);
               ((u8 *)gameState)[0xA0 + var_s2_4] = ((u8 *)gameState)[0x298B + var_s2_4 * 16];

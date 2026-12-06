@@ -26,7 +26,7 @@ s16 getHudSlotValue();
 s32 startMenuAnim();
 s32 getRacerName();
 s8 func_800589B0();
-s32 func_80058A58();
+s32 assignRacerSlots();
 s32 func_80058C94();
 s32 func_80059264();
 s32 func_80068150();
@@ -575,7 +575,7 @@ block_153:
                 temp_v0_5 = M2C_FIELD(gameState, u8 *, 0x6E);
                 raceObjectCount = (s32) temp_v0_5;
                 D_80093270 = (s32) temp_v0_5;
-                func_80058A58(gameState);
+                assignRacerSlots(gameState);
             }
             var_s0_8 = 0;
             if (raceObjectCount > 0) {
