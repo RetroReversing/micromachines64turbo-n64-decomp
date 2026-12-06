@@ -17,7 +17,7 @@ s32 buildRotationMatrix(s16 *, s32 *);            /* extern */
 s32 loadTransformMatrix(s32 *);                   /* extern */
 s32 setTransformOrigin(s32 *);                   /* extern */
 s32 transformPointByMatrix(u16 *, s32);                  /* extern */
-s32 func_8004B0A0(s32 *, void *, s32);      /* extern */
+s32 multiplyMatrix3x3Fixed(s32 *, void *, s32);      /* extern */
 extern s32 viewCamera;
 extern s32 viewportOffset;
 
@@ -37,7 +37,7 @@ extern s32 viewportOffset;
     rotAngles[1] = -angle;
     rotAngles[2] = 0;
     buildRotationMatrix(rotAngles, matrix);
-    func_8004B0A0(matrix, arg0, arg1);
+    multiplyMatrix3x3Fixed(matrix, arg0, arg1);
     point[0] = M2C_FIELD(arg0, u16 *, 0x16);
     point[1] = M2C_FIELD(arg0, u16 *, 0x1A);
     point[2] = (*(u16 *)((s8 *)arg0 + 0x1E));

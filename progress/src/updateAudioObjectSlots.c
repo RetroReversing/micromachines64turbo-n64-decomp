@@ -16,7 +16,7 @@ s32 func_80044A68();
 s32 releaseSlot();
 s16 spawnSceneObject();
 s32 setTransformSlotPose();
-s32 func_8004B0A0();
+s32 multiplyMatrix3x3Fixed();
 s32 func_8006EA90();
 s32 func_8006F098();
 extern u8 altSoundMode;
@@ -81,7 +81,7 @@ extern char D_802028DC[];
         *(s32 *)(D_802028DC + slotOffset) = M2C_FIELD(audioObj, s32 *, 0x138);
         setTransformSlotPose(activeSlot, param, audioObj + 0xCA);
         slotEntry = slotOffset + transformSlots;
-        func_8004B0A0(slotEntry, audioObj + 0x5C, slotEntry);
+        multiplyMatrix3x3Fixed(slotEntry, audioObj + 0x5C, slotEntry);
     } else {
         func_80044A68(M2C_FIELD(audioObj, s16 *, 0x94), 0);
         oldSlot = M2C_FIELD(audioObj, s16 *, 0x92);

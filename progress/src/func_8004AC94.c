@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 fixedSin12();                                /* extern */
 s16 fixedCos12(s32);                             /* extern */
-M2C_UNK func_8004B0A0(s16 *, s32, s32);             /* extern */
+M2C_UNK multiplyMatrix3x3Fixed(s16 *, s32, s32);             /* extern */
 
 s32 func_8004AC94(s32 arg0, s32 arg1) {
     s16 sp10[13];
@@ -33,6 +33,6 @@ s32 func_8004AC94(s32 arg0, s32 arg1) {
     sp10[6] = 0;
     sp10[7] = 0;
     sp10[8] = 0x1000;
-    func_8004B0A0(sp10, arg1, arg1);
+    multiplyMatrix3x3Fixed(sp10, arg1, arg1);
     return arg1;
 }

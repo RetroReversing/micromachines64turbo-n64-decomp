@@ -24,7 +24,7 @@ s32 func_8004AA6C(void *);                      /* extern */
 s32 loadTransformMatrix();              /* extern */
 s32 setTransformOrigin(s32 *);                   /* extern */
 s32 transformPointByMatrix(s16 *, s32 *);            /* extern */
-s32 func_8004B0A0(s32 *, s32, s32 *);   /* extern */
+s32 multiplyMatrix3x3Fixed(s32 *, s32, s32 *);   /* extern */
 s32 initMapProjection(s16, s16, s32, s32);      /* extern */
 s32 func_8004C0B8(void *, void *, void *, void *, s32 *); /* extern */
 s32 pushSortQueueEntry(void *, s32 *, s32);      /* extern */
@@ -66,7 +66,7 @@ extern s32 D_8013289C;
         (*(u16 *)((s8 *)&viewportOffset + 0)) = (u16) (*(s16 *)((s8 *)&viewportSize + 0));
         (*(u16 *)((s8 *)&viewportOffset + 2)) = (u16) (*(s16 *)((s8 *)&viewportSize + 2));
     }
-    func_8004B0A0(vehicleTransform, vehicle + 0x58, &vehicleScreenMatrix);
+    multiplyMatrix3x3Fixed(vehicleTransform, vehicle + 0x58, &vehicleScreenMatrix);
     screenPoints[0] = (*(u16 *)((s8 *)vehicleTransform + 0x16)) + (*(u16 *)((s8 *)vehicle + 0));
     screenPoints[1] = (*(u16 *)((s8 *)vehicleTransform + 0x1A)) + (*(u16 *)((s8 *)vehicle + 2));
     screenPoints[2] = (*(u16 *)((s8 *)vehicleTransform + 0x1E)) + (*(u16 *)((s8 *)vehicle + 4));
