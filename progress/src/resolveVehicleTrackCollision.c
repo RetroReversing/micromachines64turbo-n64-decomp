@@ -30,7 +30,8 @@ inline static s32 inline_fn(s32 arg0)
   return arg0 >> 4;
 }
 
-void func_80051E08(void *arg0)
+/* Moves a vehicle by its pending delta, pushing it out of any track collision nodes and segment grid cells it overlaps; sets the impact sound and bounce when it hits. */
+void resolveVehicleTrackCollision(void *vehicle)
 {
   s16 *__base_D_800B8402;
   s32 temp_a1_2;
@@ -44,44 +45,42 @@ void func_80051E08(void *arg0)
   s32 temp_s4_2;
   s32 temp_v1;
   void *temp_v0;
-  void *var_s0;
+  void *node;
   s32 temp;
-  void *entity = arg0;
-#define arg0 entity
-  *((u16 *) (((s8 *) (&vehicleMoveDelta)) + 0)) = (u16) (*((u16 *) (((s8 *) arg0) + 0x30)));
-  *((u16 *) (((s8 *) (&vehicleMoveDelta)) + 2)) = (u16) (*((u16 *) (((s8 *) arg0) + 0x32)));
-  scratchPosX = *((s32 *) (((s8 *) arg0) + 0));
-  scratchPosZ = *((s32 *) (((s8 *) arg0) + 4));
+  *((u16 *) (((s8 *) (&vehicleMoveDelta)) + 0)) = (u16) (*((u16 *) (((s8 *) vehicle) + 0x30)));
+  *((u16 *) (((s8 *) (&vehicleMoveDelta)) + 2)) = (u16) (*((u16 *) (((s8 *) vehicle) + 0x32)));
+  scratchPosX = *((s32 *) (((s8 *) vehicle) + 0));
+  scratchPosZ = *((s32 *) (((s8 *) vehicle) + 4));
   gDampedValue = 0;
   D_800B8536 = 0;
-  var_s0 = collisionNodeList;
-  if (var_s0 != NULL)
+  node = collisionNodeList;
+  if (node != NULL)
   {
     do
     {
 #define __base_D_800B8402 ((s16 *)&D_800B8400 + 1)
-      if ((((*((s32 *) (((s8 *) arg0) + 0x40))) == (*((s32 *) (((s8 *) var_s0) + 0x68)))) && (((*((s32 *) (((s8 *) arg0) + 0x18))) - (*((s16 *) (((s8 *) var_s0) + 0xC)))) >= (-0x9F))) && ((*((u8 *) (((s8 *) var_s0) + 0x73))) != 0))
+      if ((((*((s32 *) (((s8 *) vehicle) + 0x40))) == (*((s32 *) (((s8 *) node) + 0x68)))) && (((*((s32 *) (((s8 *) vehicle) + 0x18))) - (*((s16 *) (((s8 *) node) + 0xC)))) >= (-0x9F))) && ((*((u8 *) (((s8 *) node) + 0x73))) != 0))
       {
         trackInRangeFlag = 0;
-        temp_s4 = (*((s16 *) (((s8 *) var_s0) + 8))) << 8;
+        temp_s4 = (*((s16 *) (((s8 *) node) + 8))) << 8;
         temp = scratchPosX - temp_s4;
         temp_a2 = temp;
         scratchPosX = temp_a2;
-        temp_a0 = (*((s16 *) (((s8 *) var_s0) + 0xA))) << 8;
+        temp_a0 = (*((s16 *) (((s8 *) node) + 0xA))) << 8;
         temp_a1 = scratchPosZ - temp_a0;
         scratchPosZ = temp_a1;
-        temp_v1 = (*((s32 *) (((s8 *) var_s0) + 0x18))) << 8;
+        temp_v1 = (*((s32 *) (((s8 *) node) + 0x18))) << 8;
         __repair_phase_temp_a0 = -temp_v1;
         if (__repair_phase_temp_a0 < temp_a2) if (temp_a2 < temp_v1) if (__repair_phase_temp_a0 < temp_a1) if (temp_a1 < temp_v1)
         {
-          temp_v0 = ((*((s32 *) (((s8 *) var_s0) + 0x10))) * 0x18) + ((u8 *)&D_80209528);
+          temp_v0 = ((*((s32 *) (((s8 *) node) + 0x10))) * 0x18) + ((u8 *)&D_80209528);
           segmentGrid = temp_v0;
           if ((*((s32 *) (((s8 *) temp_v0) + 0x14))) != 0)
           {
             *((s16 *) (((s8 *) (&D_800B8400)) + 0)) = (s16) inline_fn(temp_a2);
             *((s16 *) (((s8 *) (&D_800B8400)) + 2)) = (s16) inline_fn(temp_a1);
             setTransformOrigin(&viewCamera, temp_a1, temp_a2);
-            loadTransformMatrix(var_s0 + 0x24);
+            loadTransformMatrix(node + 0x24);
             transformPointByMatrix(&D_800B8400, &D_800B8410);
             scratchPosX = (((*((s16 *) (((s8 *) segmentGrid) + 4))) * 8) + (*((s32 *) (((s8 *) (&D_800B8410)) + 0)))) * 0x10;
             scratchPosZ = (((*((s16 *) (((s8 *) segmentGrid) + 6))) * 8) + (*((s32 *) (((s8 *) (&D_800B8410)) + 4)))) * 0x10;
@@ -103,7 +102,7 @@ void func_80051E08(void *arg0)
               *((s16 *) (((s8 *) (&D_800B8400)) + 0)) = (s16) (((s32) ((s16)temp_a1_2 * 0x1064)) / 4096);
               *__base_D_800B8402 = (s16) (((s32) ((*__base_D_800B8402) * 0x1064)) / 4096);
             }
-            loadTransformMatrix(var_s0 + 0x44, temp_a1_2);
+            loadTransformMatrix(node + 0x44, temp_a1_2);
             transformPointByMatrix(&D_800B8400, &D_800B8410);
             { s32 p = *((s32 *) (((s8 *) (&D_800B8410)) + 0)) * 16; p *= *((s32 *) (((s8 *) segmentGrid) + 0x10)); p >>= 12; scratchPosX = p; }
             { s32 p = *((s32 *) (((s8 *) (&D_800B8410)) + 4)) * 16; p *= *(s32 *)((u8 *)segmentGrid + 0x10); p >>= 12; scratchPosZ = p; }
@@ -114,28 +113,28 @@ void func_80051E08(void *arg0)
           if (trackInRangeFlag != 0)
           {
             s32 p;
-            lastCollidedNode = var_s0;
+            lastCollidedNode = node;
             p = lateralDampSpeed;
-            p *= *(s32 *)((s8 *)var_s0 + 0x1C);
+            p *= *(s32 *)((s8 *)node + 0x1C);
             D_800B8550 = p >> 12;
           }
         }
         scratchPosX += temp_s4;
         scratchPosZ += temp_a0;
       }
-      var_s0 = *((s32 **) (((s8 *) var_s0) + 0x20));
+      node = *((s32 **) (((s8 *) node) + 0x20));
     }
-    while (var_s0 != NULL);
+    while (node != NULL);
   }
 #define temp_s4_2 temp_s4
-#define temp_v0 var_s0
+#define temp_v0 node
 #define __repair_phase_temp_s3 temp_a1
   temp_v0 = trackObjectList;
   if (temp_v0 != NULL)
   {
     do
     {
-      if (((*((s32 *) (((s8 *) arg0) + 0x18))) - (*((s16 *) (((s8 *) temp_v0) + 4)))) >= (-0x63))
+      if (((*((s32 *) (((s8 *) vehicle) + 0x18))) - (*((s16 *) (((s8 *) temp_v0) + 4)))) >= (-0x63))
       {
         trackInRangeFlag = 0;
         temp_s4_2 = (*((s16 *) (((s8 *) temp_v0) + 0))) << 8;
@@ -166,20 +165,19 @@ void func_80051E08(void *arg0)
   }
   if (D_800B8536 != 0)
   {
-    *((s32 *) (((s8 *) arg0) + 0)) = (s32) scratchPosX;
-    *((s32 *) (((s8 *) arg0) + 4)) = (s32) scratchPosZ;
+    *((s32 *) (((s8 *) vehicle) + 0)) = (s32) scratchPosX;
+    *((s32 *) (((s8 *) vehicle) + 4)) = (s32) scratchPosZ;
   }
   else
   {
-    *((s32 *) (((s8 *) arg0) + 0)) = (s32) (((s16) (*((u16 *) (((s8 *) (&vehicleMoveDelta)) + 0)))) + (*((s32 *) (((s8 *) arg0) + 0))));
-    *((s32 *) (((s8 *) arg0) + 4)) = (s32) (((s16) (*((u16 *) (((s8 *) (&vehicleMoveDelta)) + 2)))) + (*((s32 *) (((s8 *) arg0) + 4))));
+    *((s32 *) (((s8 *) vehicle) + 0)) = (s32) (((s16) (*((u16 *) (((s8 *) (&vehicleMoveDelta)) + 0)))) + (*((s32 *) (((s8 *) vehicle) + 0))));
+    *((s32 *) (((s8 *) vehicle) + 4)) = (s32) (((s16) (*((u16 *) (((s8 *) (&vehicleMoveDelta)) + 2)))) + (*((s32 *) (((s8 *) vehicle) + 4))));
   }
   if (D_800B8536 != 0)
   {
-    playImpactSound(arg0 + 0x10, 0xC00);
-    *((s16 *) (((s8 *) arg0) + 0x34)) = -0x4B0;
+    playImpactSound(vehicle + 0x10, 0xC00);
+    *((s16 *) (((s8 *) vehicle) + 0x34)) = -0x4B0;
   }
-  *((u16 *) (((s8 *) arg0) + 0x30)) = (u16) (*((u16 *) (((s8 *) (&vehicleMoveDelta)) + 0)));
-  *((u16 *) (((s8 *) arg0) + 0x32)) = (u16) (*((u16 *) (((s8 *) (&vehicleMoveDelta)) + 2)));
+  *((u16 *) (((s8 *) vehicle) + 0x30)) = (u16) (*((u16 *) (((s8 *) (&vehicleMoveDelta)) + 0)));
+  *((u16 *) (((s8 *) vehicle) + 0x32)) = (u16) (*((u16 *) (((s8 *) (&vehicleMoveDelta)) + 2)));
 }
-

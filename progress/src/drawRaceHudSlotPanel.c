@@ -31,12 +31,14 @@ typedef struct { s32 * v; } Field_s32;
 static inline u32 packRect(u32 cmd,u32 x,s32 y) { return (((y*4)&0xFFF)|cmd)|x; }
 static inline u32 packX(s32 x,s32 off) { return (x + off) << 14; }
 #define packX(x, off) ((u32)((x) + (off)) << 14)
-void func_80063F94(s32 arg0, u8 arg1, s32 arg2, u8 arg3)
+
+/* Appends the display-list commands that draw one race HUD slot: the icon sprite, then either a single highlight bar (arg3 == 0) or arg1 stacked entry bars, all at the slot's row. */
+void drawRaceHudSlotPanel(s32 iconIndex, u8 entryCount, s32 slotIndex, u8 listMode)
 {
     int named_sum;
   s32 unksp36;
-  u16 sp2E;
-  s32 sp34;
+  u16 rowY16;
+  s32 rowYFull;
   s32 temp_s0;
   s32 __repair_phase_temp_s0;
   void *temp_a0;
@@ -80,11 +82,11 @@ void func_80063F94(s32 arg0, u8 arg1, s32 arg2, u8 arg3)
   void *temp_v1_9;
   do
   {
-    __repair_phase_temp_s0 = (arg2 & 0xFF) * 0xE;
+    __repair_phase_temp_s0 = (slotIndex & 0xFF) * 0xE;
   }
   while (0);
-  sp34 = __repair_phase_temp_s0 + 0x19;
-  sp2E = (u16)sp34;
+  rowYFull = __repair_phase_temp_s0 + 0x19;
+  rowY16 = (u16)rowYFull;
   temp_v1 = gfxCursor[0];
   gfxCursor[0] = temp_v1 + 8;
   (((Field_s32 *) (((s8 *) temp_v1) + 0))->v) = 0xFD100000;
@@ -110,7 +112,7 @@ void func_80063F94(s32 arg0, u8 arg1, s32 arg2, u8 arg3)
   *((s32 *) (((s8 *) temp_v1_6) + 0)) = 0xE7000000;
   *((s32 *) (((s8 *) temp_v1_6) + 4)) = 0;
   drawSpriteRect(&D_2059390, 0x20, __repair_phase_temp_s0 + 0x24, 0x20, 0x12);
-  drawIndexedSprite(0x26, __repair_phase_temp_s0 + 0x29, arg0 & 0xFF);
+  drawIndexedSprite(0x26, __repair_phase_temp_s0 + 0x29, iconIndex & 0xFF);
   temp_v1_7 = gfxCursor[0];
   gfxCursor[0] = temp_v1_7 + 8;
   *((s32 *) (((s8 *) temp_v1_7) + 0)) = 0xFD100000;
@@ -174,7 +176,7 @@ void func_80063F94(s32 arg0, u8 arg1, s32 arg2, u8 arg3)
   temp_v1_14 = gfxCursor[0];
   gfxCursor[0] = temp_v1_14 + 8;
   { u32 x = 0x10C000;
-    s32 y = (((temp_s0 = (s16)sp2E) + 0x10) * 4) & 0xFFF;
+    s32 y = (((temp_s0 = (s16)rowY16) + 0x10) * 4) & 0xFFF;
     u32 cmd = 0xE4000000;
     *((s32 *) (((s8 *) temp_v1_14) + 0)) = (y | cmd) | x; }
   *((s32 *) (((s8 *) temp_v1_14) + 4)) = 0xCC0C4;
@@ -202,14 +204,14 @@ void func_80063F94(s32 arg0, u8 arg1, s32 arg2, u8 arg3)
   {
     gDPPipeSync(gfxCursor[0]++);
     { u8 i;
-    if (arg3 == 0)
+    if (listMode == 0)
     {
       Gfx *pkt = gfxCursor[0]++;
       u32 xhi = 0xDC000;
       u32 xlo;
       pkt->words.w0 = packRect(0xE4000000, xhi, temp_s0 + 0xB);
       xlo = 0xD4000;
-      pkt->words.w1 = (((temp_s0 - (s16)(arg1 - 0xB)) * 4) & 0xFFF) | xlo;
+      pkt->words.w1 = (((temp_s0 - (s16)(entryCount - 0xB)) * 4) & 0xFFF) | xlo;
       gRawWords(gfxCursor[0]++, 0xB4000000, 0);
       gRawWords(gfxCursor[0]++, 0xB3000000, 0x04000400);
     }
@@ -217,7 +219,7 @@ void func_80063F94(s32 arg0, u8 arg1, s32 arg2, u8 arg3)
     {
       s32 sp34;
       u8 left = 20;
-      for (i = 0; i < arg1; i++)
+      for (i = 0; i < entryCount; i++)
 #define temp_s0 i
       {
         temp_a0 = gfxCursor[0];
@@ -225,10 +227,10 @@ void func_80063F94(s32 arg0, u8 arg1, s32 arg2, u8 arg3)
         sp34 = (temp_s0 & 0xFF) * 4;
         { s32 off = sp34 - 0xB;
           u32 x = (left + 35) << 14;
-          u32 y = ((((s16)sp2E - off) * 4) & 0xFFF) | 0xE4000000;
+          u32 y = ((((s16)rowY16 - off) * 4) & 0xFFF) | 0xE4000000;
           *((s32 *) (((s8 *) temp_a0) + 0)) = x | y; }
         { s32 off = sp34 - 8;
-          *((s32 *) (((s8 *) temp_a0) + 4)) = ((left + 33) << 14) | ((((s16) sp2E - off) * 4) & 0xFFF); }
+          *((s32 *) (((s8 *) temp_a0) + 4)) = ((left + 33) << 14) | ((((s16) rowY16 - off) * 4) & 0xFFF); }
         temp_v1_22 = gfxCursor[0];
         gfxCursor[0] = temp_v1_22 + 8;
         *((s32 *) (((s8 *) temp_v1_22) + 0)) = 0xB4000000;

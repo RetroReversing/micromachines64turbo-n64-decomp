@@ -9,7 +9,7 @@ s32 func_80061AD4();
 s32 drawRaceTimeHud();
 s32 drawTextureVariant();
 s32 func_800638D4();
-s32 func_80063F94();
+s32 drawRaceHudSlotPanel();
 u32 getRacerSlotPackedValue();
 s32 func_80064668();
 s32 appendTextureStripCommands();
@@ -225,7 +225,7 @@ typedef struct
       {
         var_t1_2 = 0xC;
       }
-      func_80063F94(var_t1_2 & 0xFF, var_t0_2 & 0xFF, 8, (var_t0_2 >> 8) & 0xFF);
+      drawRaceHudSlotPanel(var_t1_2 & 0xFF, var_t0_2 & 0xFF, 8, (var_t0_2 >> 8) & 0xFF);
     }
     else
     {
