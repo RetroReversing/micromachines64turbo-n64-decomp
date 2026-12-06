@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800B37F4;
+extern M2C_UNK gTransformOrigin;
 
-void setTransformOrigin(void *arg0) {
-    M2C_FIELD(&D_800B37F4, s32 *, 0) = (s32) M2C_FIELD(arg0, s32 *, 0x14);
-    M2C_FIELD(&D_800B37F4, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 0x18);
-    M2C_FIELD(&D_800B37F4, s32 *, 8) = (s32) M2C_FIELD(arg0, s32 *, 0x1C);
+/* Copies the camera's three origin words (offsets 0x14-0x1C) into gTransformOrigin. */ void setTransformOrigin(void *camera) {
+    M2C_FIELD(&gTransformOrigin, s32 *, 0) = (s32) M2C_FIELD(camera, s32 *, 0x14);
+    M2C_FIELD(&gTransformOrigin, s32 *, 4) = (s32) M2C_FIELD(camera, s32 *, 0x18);
+    M2C_FIELD(&gTransformOrigin, s32 *, 8) = (s32) M2C_FIELD(camera, s32 *, 0x1C);
 }
