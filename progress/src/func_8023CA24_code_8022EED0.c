@@ -42,7 +42,7 @@ void func_8023CA24_code_8022EED0(s32 arg0)
     temp_s2 = arg0;
     sp18 = D_8022E88C;
     sp20 = D_8022E894;
-    func_80044A90(arg0, &D_8022E894);
+    func_80044A90();
     D_80093274 = 1;
     arg0 = (s16)arg0;
     func_80041E88(arg0, 3);
@@ -56,9 +56,9 @@ void func_8023CA24_code_8022EED0(s32 arg0)
         }
     }
     record = &D_802082C6;
-    record[0] = 3;
-    record[0xC] = temp_s0;
-    record[-1] = temp_s2;
+    *record = 3;
+    (&D_802082C6)[12] = temp_s0;
+    (&D_802082C6)[-1] = temp_s2;
     func_80043E4C();
     func_80043E70();
     D_800B2D78 = 0;
