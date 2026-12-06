@@ -1,4 +1,4 @@
-void func_802247E8_code_80222D60(void *, u8, u8, u8, s32, s32, s32, s32);
+void drawHighlightPanelTint(void *, u8, u8, u8, s32, s32, s32, s32);
 extern u8 pulseRising;
 extern u16 pulseLevel;
 extern u8 pulseColour;
@@ -25,9 +25,9 @@ extern u8 pulseColour;
             }
         }
         colour = pulseColour;
-        func_802247E8_code_80222D60(object, colour, colour, colour, 0xFF, 0, 0, 0x1000);
+        drawHighlightPanelTint(object, colour, colour, colour, 0xFF, 0, 0, 0x1000);
     } else {
         *((u8 *)object + 0x36) = 0;
-        func_802247E8_code_80222D60(object, 0xC8, 0xC8, 0xC8, 0xFF, 0, 0, 0x1000);
+        drawHighlightPanelTint(object, 0xC8, 0xC8, 0xC8, 0xFF, 0, 0, 0x1000);
     }
 }

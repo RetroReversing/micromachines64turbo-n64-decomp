@@ -1,0 +1,11 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
+s32 func_80034CAC();
+s32 callPakAndCheck();
+
+/* Runs the controller-pak check and, if it reports a nonzero status in its low byte, passes the result to the pak error handler. */ void checkPakAndReportResult(s32 slot, s32 pakArg, s32 context) {
+    s32 pakResult;
+
+    if (callPakAndCheck(slot, pakArg, context, &pakResult) & 0xFF) {
+        func_80034CAC(context, pakResult);
+    }
+}
