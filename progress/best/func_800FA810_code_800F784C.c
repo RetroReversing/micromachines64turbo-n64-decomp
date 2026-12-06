@@ -30,7 +30,7 @@ s32 func_800F676C_code_800F4F08();
 s32 setRaceHudScreen(s32, s32, s32);
 s32 updateRaceMenuChoice(s32);
 s32 drawRaceRankPanel(s32, s16);
-s32 func_800FA710_code_800F784C();
+s32 advanceRaceHudPage();
 s32 func_800FEEAC_code_800F784C();
 s32 osVirtualToPhysical(s32);
 s32 sprintf(s32 *, s32, s32 *);
@@ -264,7 +264,7 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
     case 4:
       if (!(isMenuAnimRunning(*((u8 *) (((char *) raceHudBase) + 0x5C8))) & 0xFF))
     {
-      func_800FA710_code_800F784C();
+      advanceRaceHudPage();
     }
       break;
 
@@ -299,7 +299,7 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
     case 7:
       if (!(isMenuAnimRunning(*((u8 *) (((char *) raceHudBase) + 0x5CA))) & 0xFF))
     {
-      func_800FA710_code_800F784C();
+      advanceRaceHudPage();
     }
       break;
 

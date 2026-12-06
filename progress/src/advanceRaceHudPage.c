@@ -22,10 +22,11 @@ extern s8 D_80093277;
 extern void *gameState;
 extern void *raceHudBase;
 
-void func_800FA710_code_800F784C(void) {
-  char wide_sum;
-    wide_sum = M2C_FIELD(raceHudBase, u8 *, 0x5D7) + (D_80093277 - 1);
-    M2C_FIELD(raceHudBase, u8 *, 0x5D7) = (u8) wide_sum;
+/* Moves the race HUD page counter by the page step. Past the last page it switches the HUD into its page-change state and starts the two menu animations; otherwise it just marks the HUD as moving. */
+void advanceRaceHudPage(void) {
+  char pageSum;
+    pageSum = M2C_FIELD(raceHudBase, u8 *, 0x5D7) + (D_80093277 - 1);
+    M2C_FIELD(raceHudBase, u8 *, 0x5D7) = (u8) pageSum;
     if ((u8) M2C_FIELD(raceHudBase, u8 *, 0x5D7) < (u8) M2C_FIELD(gameState, u8 *, 0x6E)) {
         M2C_FIELD(raceHudBase, s8 *, 0x5D6) = 1;
         return;
