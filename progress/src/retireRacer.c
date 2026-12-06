@@ -19,7 +19,7 @@ extern s32 gRacerCount;
 extern s32 D_800AD1AC;
 extern s8 D_80100669;
 
-void func_800D0308(s32 arg0) {
+void retireRacer(s32 arg0) {
     resetRacerRespawn();
     if (gRacerCount != 2) {
         assignStartGridSlot(arg0);

@@ -21,7 +21,7 @@ s32 func_80071AD8();
 void *func_800CE9D0();
 s32 findLeaderAndLastPlace();
 s32 assignStartGridSlot();
-s32 func_800D0308();
+s32 retireRacer();
 s32 resetRacerRespawn();
 s32 func_800D065C();
 s32 showRacerNameBanner();
@@ -51,7 +51,7 @@ void checkRaceFinish(void) {
 
     if ((racePhysicsActive != 0) && (findLeaderAndLastPlace(placings, &placings[1], 1) & 0xFF)) {
         if (D_800AD1AC >= 3) {
-            func_800D0308(placings[1]);
+            retireRacer(placings[1]);
         } else {
             func_800531E8(placings[1]);
             func_800531E8(placings[0]);

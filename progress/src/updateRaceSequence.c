@@ -2,7 +2,7 @@ void setupRaceObject(void *, s32);
 void startSequence(s32);
 void runSequenceStep(void);
 void runObjectScript(s32,s32);
-void func_8005401C(void);
+void retireIdleRacers(void);
 void checkRaceFinish(void);
 void func_800D1730(void);
 extern s32 raceMode, raceObjectCount, raceHudPage, currentRacerIndex;
@@ -44,7 +44,7 @@ void updateRaceSequence(void) {
                 }
                 if (settleTimer != 120) break;
                 if (raceStage != 4 || raceHudPage == 5) {
-                    func_8005401C();
+                    retireIdleRacers();
                     break;
                 }
             }
