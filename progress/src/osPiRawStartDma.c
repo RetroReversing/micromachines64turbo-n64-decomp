@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 osVirtualToPhysical();
-extern s32 D_80000308;
+extern s32 osRomBase;
 extern s32 D_A4600000;
 
-s32 func_800778B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 *var_v1;
+/* Waits until the PI bus is idle, then programs the DRAM address, cart address and transfer length; returns -1 for an invalid direction. */ s32 osPiRawStartDma(s32 direction, s32 devAddr, s32 dramAddr, s32 size) {
+    s32 *lenReg;
 
     while (*(volatile s32 *)0xA4600010 & 3)
     {
@@ -30,18 +30,18 @@ s32 func_800778B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
           }
  
     }
-    *(volatile s32 *)0xA4600000 = osVirtualToPhysical(arg2);
-    *(volatile s32 *)0xA4600004 = (D_80000308 | arg1) & 0x1FFFFFFF;
-    switch (arg0) {
+    *(volatile s32 *)0xA4600000 = osVirtualToPhysical(dramAddr);
+    *(volatile s32 *)0xA4600004 = (osRomBase | devAddr) & 0x1FFFFFFF;
+    switch (direction) {
     case 0:
-        var_v1 = (s32 *)0xA460000C;
+        lenReg = (s32 *)0xA460000C;
         break;
     case 1:
-        var_v1 = (s32 *)0xA4600008;
+        lenReg = (s32 *)0xA4600008;
         break;
     default:
         return -1;
     }
-    *var_v1 = arg3 - 1;
+    *lenReg = size - 1;
     return 0;
 }

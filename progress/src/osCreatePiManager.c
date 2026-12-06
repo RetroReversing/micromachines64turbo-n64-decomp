@@ -35,7 +35,7 @@ extern M2C_UNK piEventQueue;
 extern M2C_UNK piEventMsgBuf;
 extern M2C_UNK piAccessQueue;
 extern M2C_UNK __osDevMgrMain;
-extern M2C_UNK func_800778B0;
+extern M2C_UNK osPiRawStartDma;
 extern M2C_UNK osEPiRawStartDma;
 
 /* Initializes the PI device manager once: creates its command and event queues, starts the
@@ -66,7 +66,7 @@ void osCreatePiManager(s32 priority, M2C_UNK *cmdQueue, M2C_UNK *cmdBuf, M2C_UNK
         savedInt = __osDisableInt();
         (*devMgrActive) = 1;
         piDevMgrAccessQueue = &piAccessQueue;
-        piDevMgrDma = &func_800778B0;
+        piDevMgrDma = &osPiRawStartDma;
         piDevMgrEvtQueue = eventQueue;
         piDevMgrThread = &piThread;
         piDevMgrCmdQueue = cmdQueue;

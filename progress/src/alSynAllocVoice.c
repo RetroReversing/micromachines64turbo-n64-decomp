@@ -2620,7 +2620,7 @@ extern u32		osGetCount(void);
 
 
 extern s32 	osRomType;	 
-extern void 	*D_80000308;	 
+extern void 	*osRomBase;	 
 extern s32 	D_80000300;	 
 extern s32 	osResetType;	 
 extern s32 	osCicId;
