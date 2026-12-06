@@ -24166,7 +24166,7 @@
    "unit": "code_8004351C_01F680",
    "mode": "rom"
   },
-  "func_800442FC": {
+  "toggleRacerBufferDirty": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -24176,12 +24176,12 @@
     "platform": "n64",
     "rom_sha1": "9672fa010a06adf01074c9720ee46031f5d9e101"
    },
-   "symbols_sha256": "620fc2c778225c88c9cc1803f5dcb4784da858c53439e8dd7d9e94191d77d113",
-   "recorded_at": 1796437773.20634,
-   "attempt_id": 1236950621485,
-   "source_sha256": "967b5d966401827b58ed212f7d0fc9c70c0b0b20f25afb2bf3626c23fe3c44b5",
-   "header_sha256": "79a72b853d8838a137aee7b3d5d12d86bcc9242b6cd200528ebfd7925a1dfdfa",
-   "context_version": 270,
+   "symbols_sha256": "2cabe5f5b644e02314c11d4791309b217a78a419fb0b1f6ae94c2c1d89e1b3af",
+   "recorded_at": 1796551213.861664,
+   "attempt_id": 1236950660233,
+   "source_sha256": "80b7e45b7cfc4579dc196972bf7bc49313a59cd044c36e6575d75b7d4e28f150",
+   "header_sha256": "504187d70e36a4da210d37cbf0a144e4c4647a3e4f18ef56defab1fa84341e64",
+   "context_version": 1277,
    "compiler": {
     "toolchain": "gcc-2.8.1-pm-sn-as",
     "flags": [
@@ -24216,7 +24216,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -24225,30 +24225,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/python",
-     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
-     "--gcc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.8.1-pm-sn-as/gcc",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0001/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O1"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "fa40ffae2e724e6ce8d22706624dee1f28e99880f0398aedf57b50ebe1d4711f",
-    "context_sha256": "79a72b853d8838a137aee7b3d5d12d86bcc9242b6cd200528ebfd7925a1dfdfa"
+    "context_sha256": "504187d70e36a4da210d37cbf0a144e4c4647a3e4f18ef56defab1fa84341e64"
    },
    "target_sha256": "bd3ca9db9b3b00d4c9cc7c3cdc4692e6a34f98dc147215bdbc2ce415eb328278",
    "relocations_sha256": "442088c2d335a2ffc893ee99a26d2bdf3d5dde54dd9f7027ba6bc4e73a4452fa",
@@ -121222,7 +121201,7 @@
   "55811238206c123e66081002f1ff09ce9971207a3d8a48da37eb605ac0fa7599": "s32 func_8002FAD4(s32, s32);\ns16 func_8002FC9C(s32);\ns16 func_800411B0(s32);\ns32 loadAssetPairToSlot(s16, s32);\nextern s32 slotAltIds;\nextern s32 slotAssetIdCopies;\nextern void *gameState;\nextern s32 D_800AD44C;\nextern s32 D_800AD450;\nextern s32 slotAssetIds;\n\n/* Loads the asset pair for each active slot (2 slots, or gameState's count when state is 7) and records its id; if reload is set, the first four slots also fill the alt-id tables. */ void loadSlotAssetTable(u8 reload) {\n    s16 *idEntry;\n    s16 assetId;\n    s32 byteOffset;\n    s32 slot;\n    s32 slotCount;\n    s32 wantAlt;\n    u8 *altIds;\n    u8 *idCopies;\n    u8 *idBase;\n\n    if (reload & 0xFF) {\n        func_8002FAD4(D_800AD450, D_800AD44C);\n    }\n    slotCount = 2;\n    if ((*(u8 *)((s8 *)gameState + 0x70)) == 7) {\n        slotCount = (*(u8 *)((s8 *)gameState + 0x6E));\n    }\n    { slot = 0; if (slotCount > slot) {\n        do {\n            idBase = (u8 *)&slotAssetIds;\n            wantAlt = (reload & 0xFF) != 0;\n            assetId = func_800411B0(slot);\n            byteOffset = slot * 2;\n            idEntry = (s16 *)((u8 *)(byteOffset + (int) idBase));\n            *idEntry = assetId;\n            loadAssetPairToSlot(assetId, slot);\n            if (wantAlt && (slot < 4)) {\n                altIds = (u8 *)&slotAltIds;\n                idCopies = (u8 *)&slotAssetIdCopies;\n                *(s16 *)((u8 *)(byteOffset + (int) altIds)) = func_8002FC9C(D_800AD44C);\n                *(s16 *)((u8 *)(byteOffset + (int) idCopies)) = *idEntry;\n            }\n            slot += 1;\n        } while (slot < slotCount);\n    } }\n}\n",
   "b5bd4edc7f74d8b6594329dc697de804ec3fc54b711a1473af6c3cfd4b16e985": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ntypedef struct { u16 f0; u8 pad[6]; } Slot_800B2868;\nextern Slot_800B2868 soundSlotTable[];\nextern M2C_UNK D_800B286A;\nextern M2C_UNK D_800B286C;\n\n/* Copies a sound entry's three u16 fields from record into the slot table at slotId. */ void setSoundSlotParams(s32 slotId, void *record) {\n    s32 slotByteOffset;\n    s32 slotOffset;\n\n    slotOffset = slotId * 8;\n    slotByteOffset = slotOffset;\n    do { soundSlotTable[slotId].f0 = M2C_FIELD(record, u16 *, 0x10); } while (0);\n    *((s16 *)((s8 *)&D_800B286A + slotByteOffset)) = M2C_FIELD(record, u16 *, 0x12);\n    *((s16 *)((s8 *)&D_800B286C + slotByteOffset)) = M2C_FIELD(record, u16 *, 0x14);\n}\n",
   "28179ebbdc680fb383a4256135d924b14e53b49cf00c5183a56c8a8e4f9d9d8d": "extern u8 racerBufferDirty[];\nextern char racerBufferPtrs[];\n\n/* Writes a racer's three s16 vector components into its active racer buffer slot. */ /* Writes a racer's three s16 vector components into the back buffer of its double buffer. */ void storeRacerBufferVec3(s32 racerIndex, u16 *vec) {\n    s32 entryOffset;\n    s32 bufferSlot;\n    char *entryBase;\n\n    entryOffset = racerIndex * 12;\n    bufferSlot = racerBufferDirty[entryOffset];\n    entryBase = racerBufferPtrs;\n    bufferSlot = bufferSlot * 4;\n    entryBase = entryBase + entryOffset;\n    *(u16 *)(*(s32 *)(bufferSlot + (s32) entryBase) + 0x10) = vec[0];\n    *(u16 *)(*(s32 *)(racerBufferDirty[entryOffset] * 4 + (s32) entryBase) + 0x12) = vec[1];\n    *(u16 *)(*(s32 *)(racerBufferDirty[entryOffset] * 4 + (s32) entryBase) + 0x14) = vec[2];\n}\n",
-  "967b5d966401827b58ed212f7d0fc9c70c0b0b20f25afb2bf3626c23fe3c44b5": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nextern char D_800B2DB2[];\n\nvoid func_800442FC(s32 arg0) {\n    s32 temp_v0;\n\n    temp_v0 = arg0 * 0xC;\n    *(D_800B2DB2 + temp_v0) = 1 - *(D_800B2DB2 + temp_v0);\n}\n",
+  "80b7e45b7cfc4579dc196972bf7bc49313a59cd044c36e6575d75b7d4e28f150": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nextern char racerBufferDirty[];\n\n/* Flips the dirty flag of one race object's buffer record (12 bytes per record). */ void toggleRacerBufferDirty(s32 raceIndex) {\n    s32 offset;\n\n    offset = raceIndex * 0xC;\n    *(racerBufferDirty + offset) = 1 - *(racerBufferDirty + offset);\n}\n",
   "cd555ceb5460c7044c401f206c8154471225a8e294bf1af8060600b174c9cf9f": "/* Copies size bytes from srcBase to dstBase, moving aligned halfwords first and any odd tail byte last. */ void copyHalfwordBuffer(u16 *srcBase, u16 *dstBase, u32 size) {\n    u16 *srcPtr = srcBase;\n    u16 *dstPtr = dstBase;\n    u32 halfCount = size >> 1;\n    u32 i;\n\n    for (i = 0; i < halfCount; i++) {\n        *dstPtr = *srcPtr;\n        dstPtr++;\n        srcPtr++;\n    }\n    {\n        u32 tailBytes = size - halfCount * 2;\n        u8 *srcBytes = (u8 *)srcPtr;\n        u8 *dstBytes = (u8 *)dstPtr;\n        for (i = 0; i < tailBytes; i++) {\n            *dstBytes = *srcBytes;\n            dstBytes++;\n            srcBytes++;\n        }\n    }\n}\n",
   "e2c04131adee7b11b14785bfdd442acff47d8c4ec385a9a0583a0dcbbadacae6": "typedef struct { s32 f0; s32 f4; u16 f8; u16 fA; } Rec12B;\nextern s32 sHudBufferBase;\nextern Rec12B *hudSlotTable;\nvoid func_80044330(u16 *, u16 *, u32);\n\n/* Copies a HUD slot's image from srcSlot into the HUD buffer as dstSlot, using dstOffset if nonzero, and returns the offset just past it. */ s32 loadHudSlot(s16 srcSlot, s16 dstSlot, s32 dstOffset) {\n    s32 size;\n    s32 offset;\n    s32 srcPtr;\n\n    size = ((s32)hudSlotTable[srcSlot].fA * hudSlotTable[srcSlot].f8) / 2;\n    srcPtr = sHudBufferBase + hudSlotTable[srcSlot].f0;\n    if (dstOffset != 0) {\n        offset = dstOffset;\n        hudSlotTable[dstSlot].f0 = offset;\n    } else {\n        offset = hudSlotTable[dstSlot].f0;\n    }\n    hudSlotTable[dstSlot].f8 = hudSlotTable[srcSlot].f8;\n    hudSlotTable[dstSlot].fA = hudSlotTable[srcSlot].fA;\n    func_80044330((u16 *)srcPtr, (u16 *)(offset + sHudBufferBase), size);\n    return offset + size;\n}\n",
   "df0897c415420dbea7f8bf4d66220ffb0488c606f3204779c0dd01a55a427921": "typedef struct { s32 f0; s32 f4; s32 f8; } Rec12;\nextern void *gRecordTable;\nextern Rec12 *hudSlotTable;\n\n/* Copies a 0x20-byte HUD slot header to another slot and returns the offset after it; a nonzero newOffset resets the destination offset first. */ s32 copyHudSlotHeader(s16 srcSlot, s16 dstSlot, s32 newOffset) {\n    s32 dstOffset;\n    s32 headerSize = 0x20;\n    u16 *srcHeader = (u16 *)((char *)gRecordTable + hudSlotTable[srcSlot].f4);\n    if (newOffset != 0) {\n        dstOffset = newOffset;\n        hudSlotTable[dstSlot].f4 = dstOffset;\n    } else {\n        dstOffset = hudSlotTable[dstSlot].f4;\n    }\n    func_80044330(srcHeader, (u16 *)((char *)gRecordTable + dstOffset), headerSize);\n    return dstOffset + headerSize;\n}\n",
