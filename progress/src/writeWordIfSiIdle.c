@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 s32 __osSiDeviceBusy();                                /* extern */
 extern M2C_UNK D_A0000000;
 
-s32 writeWordIfSiIdle(s32 arg0, s32 arg1) {
+/* Writes value to the uncached address if the SI device is idle; returns -1 without writing when it is busy, otherwise 0. */ s32 writeWordIfSiIdle(s32 address, s32 value) {
     if (__osSiDeviceBusy() != 0) {
         return -1;
     }
-    *(volatile u32 *)(arg0 | 0xA0000000U) = arg1;
+    *(volatile u32 *)(address | 0xA0000000U) = value;
     return 0;
 }
