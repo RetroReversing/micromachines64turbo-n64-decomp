@@ -4121,7 +4121,7 @@ typedef struct ALMainBus_s {
 
 void    alMainBusNew(ALMainBus *m, void *ptr, s32 len);
 Acmd    *alMainBusPull(void *f, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
-s32     func_8008E6F0(void *filter, s32 paramID, void *param);
+s32     appendBusEntry(void *filter, s32 paramID, void *param);
 
 
 
@@ -4312,7 +4312,7 @@ s32 alTimeToSamples(ALSynth *synth, s32 micros);
     if (config->fxType != 0 ){
         alSynAllocFX(drvr, 0, config, heap);
     } else
-    	func_8008E6F0(drvr->mainBus, AL_FILTER_ADD_SOURCE, &drvr->auxBus[0]);
+    	appendBusEntry(drvr->mainBus, AL_FILTER_ADD_SOURCE, &drvr->auxBus[0]);
 
     drvr->pFreeList.next = 0;
     drvr->pFreeList.prev = 0;

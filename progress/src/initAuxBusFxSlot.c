@@ -1,4 +1,4 @@
-s32 func_8008E6F0(void *, s32, s32);
+s32 appendBusEntry(void *, s32, s32);
 s32 func_8008ED44(s32 *, s32, s32);
 s32 initSoundFxState(s32, s32, s32);
 
@@ -13,7 +13,7 @@ typedef struct {
     initSoundFxState((s32)((Rec *)auxBus)->field_34 + slotIndex * 0x4C + 0x20, fxArg2, fxArg3);
     func_8008ED44((s32 *)((s32)((Rec *)auxBus)->field_34 + slotIndex * 0x4C + 0x20), 1,
                   (s32)((Rec *)auxBus)->field_34 + slotIndex * 0x4C);
-    func_8008E6F0(((Rec *)auxBus)->field_30, 2,
+    appendBusEntry(((Rec *)auxBus)->field_30, 2,
                   (s32)((Rec *)auxBus)->field_34 + slotIndex * 0x4C + 0x20);
     return (s32)((Rec *)auxBus)->field_34 + slotIndex * 0x4C + 0x20;
 }

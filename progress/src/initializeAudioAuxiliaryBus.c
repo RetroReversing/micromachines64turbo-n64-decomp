@@ -9,7 +9,7 @@ s32 alSaveNew(s32);
 s32 alLoadParam(void *,s32,s32);
 s32 appendAuxBusEntry(s32,s32,void *);
 s32 alEnvmixerParam(void *,s32,void *);
-s32 func_8008E6F0(s32,s32,s32);
+s32 appendBusEntry(s32,s32,s32);
 s32 alResampleParam(void *,s32,void *);
 s32 alSaveParam(s32,s32,s32);
 s32 initAuxBusFxSlot(void *,s32,void *,s32);
@@ -63,7 +63,7 @@ typedef struct { s32 f0,f4,f8,f12,f16,f20,f24; s32 f28; s32 f32,f36,f40,f44,f48,
  busBuffer = alHeapDBAlloc(0,0,heap,W(busConfig,4),4);
  alMainBusNew(W(auxBus,0x30),busBuffer,W(busConfig,4));
  if (((struct { s32 fields[7]; u8 effectType; } *)busConfig)->effectType) initAuxBusFxSlot(auxBus,0,busConfig,heap);
- else func_8008E6F0(W(auxBus,0x30),2,W(auxBus,0x34));
+ else appendBusEntry(W(auxBus,0x30),2,W(auxBus,0x34));
  W(auxBus,4)=0;
  W(auxBus,8)=0;
  W(auxBus,0x14)=0;
