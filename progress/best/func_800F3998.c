@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 u8 lcgRandomMod();
-s32 func_8002AFA0();
+s32 emitRdpInitCommands();
 s32 getPadInput();
 s32 fillRaceObjectRecords();
 s32 updateRaceObjectSounds();
@@ -129,7 +129,7 @@ s32 func_800F3998(void) {
     void *var_v0_3;
 
     func_800EA940(0);
-    func_8002AFA0(gfxCursor);
+    emitRdpInitCommands(gfxCursor);
     if (D_801081AA != 0) {
         func_800F30A8();
         func_80068150();
