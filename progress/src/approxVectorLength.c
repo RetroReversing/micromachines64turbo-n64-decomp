@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,12 +13,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK scaleByLogTable(s32);                         /* extern */
 
-void approxVectorLength(s32 arg0, s32 arg1) {
-    s32 var_a0;
+/* Approximates the length of the vector (x, y) by summing its squared components scaled down by 256 and passing the sum to scaleByLogTable. */
+void approxVectorLength(s32 x, s32 y) {
+    s32 squaredX;
 
-    var_a0 = arg0 * arg0;
-    if (var_a0 < 0) {
-        var_a0 += 0xFF;
+    squaredX = x * x;
+    if (squaredX < 0) {
+        squaredX += 0xFF;
     }
-    scaleByLogTable((var_a0 >> 8) + ((s32) (arg1 * arg1) / 256));
+    scaleByLogTable((squaredX >> 8) + ((s32) (y * y) / 256));
 }
