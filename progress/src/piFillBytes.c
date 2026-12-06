@@ -19,7 +19,7 @@ void piWriteByte(u8 *, u8);
 
 /* Fills n bytes at dst with value c. Unaligned head and tail bytes go through
  * piWriteByte; the aligned middle is written a word at a time with piWriteWord. */
-void piFillBytes(u8 *dst, u8 value, u32 count) {
+/* Fills count bytes at dst with value: unaligned head and tail bytes go through piWriteByte, and the aligned middle is written a word at a time with piWriteWord. */ void piFillBytes(u8 *dst, u8 value, u32 count) {
     u32 word;
 
     while (count != 0 && ((u32) dst & 3) != 0) {
@@ -27,8 +27,8 @@ void piFillBytes(u8 *dst, u8 value, u32 count) {
         count--;
     }
     if (count >= 4) {
-        {u32 t = value & 0xFF;
-        word = (t << 24) | (t << 16) | (t << 8) | t;}
+        {u32 fillByte = value & 0xFF;
+        word = (fillByte << 24) | (fillByte << 16) | (fillByte << 8) | fillByte;}
         do {
             piWriteWord(dst, word);
             count -= 4;
