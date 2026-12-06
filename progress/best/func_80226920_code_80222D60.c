@@ -39,7 +39,7 @@ M2C_UNK pushMenuSelection(M2C_UNK);       /* extern */
 M2C_UNK confirmPlayerSelect();              /* extern */
 M2C_UNK cloneHudTemplate(u8);            /* extern */
 s32 updateTwoDigitEntry(u8);                              /* extern */
-M2C_UNK func_802424D8(M2C_UNK, u8);                 /* extern */
+M2C_UNK initSlotSelectMenu(M2C_UNK, u8);                 /* extern */
 s32 func_80242BBC();                                /* extern */
 extern void *gameState;
 extern s32 selectMode;
@@ -116,10 +116,10 @@ s32 func_80226920_code_80222D60(void) {
             M2C_FIELD(&D_800BBE04, u8 *, 5) = (u8) M2C_FIELD(&D_800BBE04, u8 *, 6);
             switch (M2C_FIELD(&D_800BBE04, u8 *, 5)) {
             case 6:
-                func_802424D8(1, 0);
+                initSlotSelectMenu(1, 0);
                 break;
             case 7:
-                func_802424D8(0, *(&D_802288C0_code_80222D60 + selectCursor));
+                initSlotSelectMenu(0, *(&D_802288C0_code_80222D60 + selectCursor));
                 break;
             case 11:
                 D_80228460_code_80222D60 = 6;

@@ -8407,6 +8407,15 @@
   "score_after": 31837
  },
  {
+  "function": "drawRotatingHudRing",
+  "text": "Compiled candidate under own profile: score 3463 (92.0%), 433 target vs 426 mine. The 2.7.2-kmc profile gave 3107. Main gap is the frame: target is addiu $sp,-0xb8 with saved ra/s0-s4 at 0xa4..0x90 and sdc1 f20/f22 at 0xa8/0xb0. Mine is -0x88 with a single f32 spill area. Target uses doubles (ldc1 from D_800CE408) and has 4 extra lui/lw $v1,%lo(D_80108220) reloads that my code folds. Next step: make the sp78 scratch a f64-sized area and add a 0x30-byte local so the frame is 0xb8; check the stack rows before touching registers.",
+  "by": "claude-haiku-4",
+  "created_at": 1795916667.321723,
+  "score_before": 3463,
+  "score_after": 3463,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d71cd89caa0272cbab5da8bfd7e996662e9c4478cc6637ce42d673b208993d7f"
+ },
+ {
   "function": "updatePlayerRacerInput",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted beyond the machine draft, which fails to compile (undeclared D_8009418C, D_8009400E, D_80125284 need extern declarations; the draft has broken repair-phase temporaries and dead `do{}while(0)` wrappers). 1816-byte function with heavy branching and calls to func_8006EC00/EE30/EE64/EFB0, func_8003D780, func_80049630, func_800685BC. Next step: declare the three data symbols as extern in context, strip the __repair_phase/loop_goto artifacts, then compile the draft and fix block structure first.",
   "by": "claude-haiku-1",
@@ -8511,7 +8520,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8383a1df738cfefd6c1096a6f0506728f1e41598a79ec1809fca78305a95bacb"
  },
  {
-  "function": "func_802424D8",
+  "function": "initSlotSelectMenu",
   "text": "Best revision 7eab150f5c207c497998, score 3750 (91.4%, 445 vs 441 insns). Gains so far: (1) `unset_v0 = func_800EA908(var_a0_2)` with s32 return type (fixes frame 0x60->0x58 region and the a0 arg to func_800E6A18); (2) byte stores to D_800BBE8C+temp_s0 and D_800BC804/805/807 table written as s8 lvalues instead of M2C_UNK (sb not sw). Still differs: arg1 must live in $fp (target `addu $fp,$a1,$zero` then `andi $v0,$fp,0x80`; ours uses $a1 directly, first differing row 18); the loop address computations (`addiu $a1,$a0,-0x8d7` etc. \u2014 target forms the pointer from $a0 with the constant offsets, ours uses move $a1,$zero / sra forms); the prologue stores sp2F via sb at 0x2F and the 0x7F/1 stack args are already right. Next step: try making var_fp a separate s8 declared before sp2F with `var_fp = arg1` kept live across the first call (e.g. use it in an earlier expression), then re-measure row 18.",
   "by": "claude-haiku-2",
   "created_at": 1795916802.559345,
@@ -19622,6 +19631,15 @@
   "score_after": 11160
  },
  {
+  "function": "drawRotatingHudRing",
+  "text": "Held claim released after one compile of the saved best (3463). Not matched. Remaining difference is the stack frame (-0xb8 vs -0x88) and float width: the target saves f20/f22 with sdc1 and reads D_800CE408 with ldc1, so the sp78 scratch and the row math are probably double. The goto-based __repair_rows loop should stay. Do not use for-loops: earlier attempt scored 8817.\nRecompiled the saved best source (score 3463, 92% match). Frame and float temporaries are the only blocking difference.\nUnchanged at 3463. Target frame is addiu $sp,-0xb8 with sw ra/s0-s4 at 0xa4..0x90 and sdc1 f20/f22 at 0xa8/0xb0; candidate uses -0x88 with swc1 spills, and loads D_800CE408 with lwc1 where target uses ldc1.",
+  "by": "claude-haiku-3",
+  "created_at": 1795946190.460511,
+  "score_before": 3463,
+  "score_after": 3463,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d71cd89caa0272cbab5da8bfd7e996662e9c4478cc6637ce42d673b208993d7f"
+ },
+ {
   "function": "func_80238C30_code_8022EED0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; the inherited draft is structurally off (case 4 base offsets come out as -0xb1c/-0xa3c instead of -0x2c7/-0x28f, so the D_800BBF07/D_80096A0C base model is wrong). Best stays 2910 under the function's profile. Next step: derive the entry-condition layout from the assembly (D_8022E710 needs an extern), then rebuild the bases from D_800BBF07 offsets before tuning the switch. gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g gave 2810 for an earlier candidate; check that via try_compiler.",
   "by": "claude-haiku-5",
@@ -21380,6 +21398,14 @@
   "score_after": 3305
  },
  {
+  "function": "drawRotatingHudRing",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping here because of the session budget. The inherited saved best (3463, 92.0%) is the best measured candidate. The 2.7.2-kmc profile scored 3107 per an earlier record, but it is not verified here, so check that first with try_compiler. The main gap is the frame: target is addiu $sp,-0xb8 with ra/s0-s4 saved at 0xa4..0x90 and sdc1 f20/f22 at 0xa8/0xb0, while mine is -0x88. The target uses doubles (ldc1 from D_800CE408), so the sp78 scratch and row math are probably f64. Keep the goto-based __repair_rows loop; a for-loop version scored 8817. Next step: make the sp78 scratch and the row math double, then re-check the frame size.",
+  "by": "claude-haiku-5",
+  "created_at": 1795949396.449892,
+  "score_before": 3107,
+  "score_after": 3107
+ },
+ {
   "function": "loadSlotEntries",
   "text": "Releasing without further progress: the saved draft mixes repair-view casts with a goto to block_13, and a rewrite from the assembly is needed before compiles show anything useful. Best remains 785 (rev 31b755cfe8fc40e572ee). Next step: rewrite the loop body from get_assembly without the repair-view casts, keeping the D_800BCE06 base in $s5 (target `lui $s5,%hi(D_800BCE06)`), then compile under the function's own profile and read the first diff row.",
   "by": "claude-haiku-2",
@@ -21882,7 +21908,7 @@
   "score_after": 1891
  },
  {
-  "function": "func_802424D8",
+  "function": "initSlotSelectMenu",
   "text": "Saved best rev 7eab150f5c207c497998 stays at 3750 (91.4%). Tried moving `var_fp = arg1;` after the first func_800579AC call (rev 804304dfef16fdf9bd00): worse, 5702. Frame now 0x50 instead of target 0x58 (target saves $ra at 0x54, $fp at 0x50, $s7..$s0 below), so the extra saved register count is the problem, not just the arg1 move. Next step: restore saved_best and get the 0x58 frame first (one more live callee-saved local across the calls, e.g. a second s32 used after the loops), before touching arg1 placement.",
   "by": "claude-haiku-7",
   "created_at": 1795952290.51548,
@@ -22820,6 +22846,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:522c904fa1c83a4e8ed11061552c4476f3088b80439d47662ab1c8a81633578d"
  },
  {
+  "function": "drawRotatingHudRing",
+  "text": "433 insns, 93 attempts, best 3410 here (2670 under gcc-2.7.2-kmc -O1 per brief). Structural gap: sp78 scratch and row math likely f64, not f32; keep goto __repair_rows loop (for-loop scored 8817). f64 locals around first expression failed; try converting sp78 and trig intermediates to f64 next.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795961368.407428,
+  "score_before": 3410,
+  "score_after": 3410,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d71cd89caa0272cbab5da8bfd7e996662e9c4478cc6637ce42d673b208993d7f"
+ },
+ {
   "function": "updatePlayerRacerInput",
   "text": "Huge (~600-line) driver-style update function. Best verified score 1895 after 100 attempts / 4 agents; current revision 8cb5ca2862c4c08470e5 rechecks to 1895 (two other sources also 1895; two rewrites 10548). Candidate is heavily repaired m2c output with `__repair_phase_*` temporaries and nested do/while(0) wrappers, almost certainly not the original C shape. First mismatch (row 87): target `andi $v0,$s3,0x4000`, candidate `andi $a1,$s3,0x4000`, followed by swapped lw registers: target `lw $a0,0x84($s0)` / `lw $v1,0x1dc($s0)`, candidate `lw $v1,0x84` / `lw $a0,0x1dc`. 60 differing rows in that advisory window (mostly register allocation). 88+ local-repair proposals remain ungenerated (discovery paused at budget), cached stages resume.\nFull m2c-derived rewrite with repair-phase temps and nested do/while(0); 100 attempts / 4 agents; best 1895 unchanged. try_local_repairs at this revision has 88+ known proposals paused.\nScore remains 1895; first mismatch unchanged (andi result $a1 vs $v0, plus swapped lw $a0/$v1 at offsets 0x84 and 0x1dc).",
   "by": "opencode-hy4-flash-free-3",
@@ -22828,7 +22863,7 @@
   "score_after": 1895
  },
  {
-  "function": "func_802424D8",
+  "function": "initSlotSelectMenu",
   "text": "Matched (score 0). Key: three loop counters merged into one s8 var_s1; byte-pointer casts for D_800BC428/460/498/508, D_800BBE70, D_800BC210; arg1/var_fp widened to s32 so the value lives in $fp; duplicate func_800EA908 call in both if arms to force a beqz; inline temp_a0 into the func_802248D4 call args to schedule the stack stores first.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795961611.3018749,
@@ -23101,6 +23136,14 @@
   "created_at": 1795966389.913915,
   "score_before": 2637,
   "score_after": 2637
+ },
+ {
+  "function": "drawRotatingHudRing",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Inherited candidate (rev 6976c2e44ac9f1241732, historical best 3410 under SN64 0001 / 2670 under gcc-2.7.2-kmc -O1) not compiled this session; claim released to pursue nearer-match functions. Known structural gaps from handoffs: frame should be -0xb8; sp78 scratch and the sin/cos intermediates are likely f64, not f32; keep the goto `__repair_rows` loop (a for-loop scored 8817). A `Big big` struct version exists in the brief's 2670 candidate.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795966412.973079,
+  "score_before": 3107,
+  "score_after": 3107
  },
  {
   "function": "updateRacerStateMachine",
@@ -31602,6 +31645,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
  },
  {
+  "function": "drawRotatingHudRing",
+  "text": "Big display-list builder (433 insns). Structural gaps solved: exact frame (-0xB8, locals 0x10..0x8C, saved regs 0x90..0xB4, sdc1 f20/f22) and ldc1 loads for D_800CE408/410 are reproduced with (a) one LocalFrame struct with explicit 0x24 pad and volatile dead fields, (b) explicit f64 temporaries instead of inline cast, (c) no extra sign-correction after `/360`. Tried and judged under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -g: old m2c source 1931; struct+f64 2370; adding a0v/a1v copies and cached angle local 2270; volatile D_80108220 2685 (extra reloads); moving the whole angle block to function top 6165 under own profile (worse, do not repeat). Own profile -0001 scores ~4170 for the same source, so as0004 is almost certainly the correct compiler for this file; once exact, use suggest(function, compiler=sn-n64-272-0001-as0004, flags=..., source=<exact C>, text=...). Remaining mismatch is ~34 register + 20 reordered + 7 extra/missing: target uses $s4 for arg1 and $s3 for arg0/angle, $v1 for the D_80108220 base and $v0 for loaded data; ours swaps these. Target loads angle once at row-loop top (`lhu $s3,0x14($sp)`) and sign-extends inside loop.\nstruct LocalFrame + explicit f64 temporaries + non-volatile D_80108220 (as0004 score 2370); also tried a0v/a1v copies with cached angle local (as0004 2270) and moving angle block to top (own profile 6165)\nFrame, stack offsets, ldc1 loads and division all now match; only callee-saved register assignment and instruction order differ. Cached `angle` declared before the early calls made GCC keep it in $s1 across calls, which is wrong.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796016187.207944,
+  "score_before": 3727,
+  "score_after": 3727,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:d71cd89caa0272cbab5da8bfd7e996662e9c4478cc6637ce42d673b208993d7f"
+ },
+ {
   "function": "updateTableFillPhase",
   "text": "Score 120, 98 vs 98 insns; 24 pure register diffs. Target: v (D_802209xx load) in $a0, end (i+0x16) in $a1; candidate has them swapped. All else matches. compiler_passes(lreg) shows prio floor_log2(refs)*refs/live: pseudo72 i=5.0->$v1, pseudo73=1.818->$a0, pseudo75=1.2->$v1, pseudo74=0.75->$a1; need v pseudo to take $a0. Keep two-step `end=i; end+=0x16` (target `addu $a1,$v1,$zero; addiu $a1,$a1,0x16`).\ndeclaration reorders, u32 for v/end, case-0 statement reorder, local repairs\nAll neutral or worse (120 kept; u32 end 900, case-0 reorder 150). Separate s32 decls and u32 v changed 37 diff rows at same score 120 - different wrong reg config.",
   "by": "opencode-hy4-flash-free-7",
@@ -36027,6 +36079,14 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:4c5484f18a401d1c6e15482db54c528e562cb59a43998c0df4faead8b1508032"
  },
  {
+  "function": "drawRotatingHudRing",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 433 insns; best 3371 own profile, 1931 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -g (from brief). Inherited C has repair artifacts (__repair_frame, __repair_operand, __repair_rows) and likely wrong frame (target -0xb8 with ra/s0-s4, sdc1 fs0/fs1). Dozens of prior attempts. m2c draft also available.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796041855.329199,
+  "score_before": 3107,
+  "score_after": 3107
+ },
+ {
   "function": "drawRaceStandingsEntry",
   "text": "Profile probe: this saved C scores 1565 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (599 functions of this project were built with it), 3245 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -36535,6 +36595,14 @@
   "score_after": 41819
  },
  {
+  "function": "drawRotatingHudRing",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 433-insn display-list/vertex builder, best 3107 own profile (sn-n64-272-0001 -O1), 1931 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -g. Inherited candidate rev 6976c2e44ac9f1241732 has repair artifacts (__repair_frame, __repair_operand, __repair_rows). Known structural gaps from handoffs: target frame -0xb8 with ra/s0-s4 and sdc1 fs0/fs1; sp78 scratch and sin/cos intermediates likely f64 not f32; __repair_rows uses a goto loop where target likely uses for. Dozens of prior attempts; released without compiling this session to pursue tractable functions.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796045052.268748,
+  "score_before": 3107,
+  "score_after": 3107
+ },
+ {
   "function": "drawRaceRankPanel",
   "text": "Large HUD/text display-list builder (422 insns). Baseline 6853 after 107 attempts/6 agents; I rechecked 6853. Found a real semantic bug and fixed it, but score did not improve (6898) because register allocation dominates: target saves s0-s5 plus callee-saved FP fs0 (sdc1 $fs0,0x80($sp) / ldc1 at exit) and uses `swc1 $fv0,0x10/0x14($sp)` for float args; candidate saves only s0-s5 with no FP save and emits `sw` after a spill through a temp. Frame slots differ by 8 (target ra@0x78, candidate @0x80). Target register map: s5=arg0, s0=arg1, s2=arg2, s3=arg2+0xA0, s4=player index (from byte D_80096A0C+0x298A). Concrete discovered bug (PATCH IS CORRECT SEMANTICALLY, kept under revision 5e6039bfc6509b5b93d4 but score 6898; saved_best b9de360b96a3cff8ccb0 restored): in the else arm after func_800EABB0, target tests D_8009328E with `beqz` -> D_8009328E==0 takes .L800F8C74 and makes TWO func_80227A24 calls using D_800CE3DC into fs0 (first call a3=mfc1(fs0), stack 0x10/0x14=fs0 bits, 0x18=D_801081E4, 0x1C=0; second call a3=0x3F4CCCCD, 0x18=0xB, 0x1C=D_801081E4); D_8009328E!=0 falls through and makes ONE call: a3=0x3F4CCCCD, stack 0x10/0x14=D_800CE3D8 bits, 0x18=byte(D_80096A0C+0x2962)+0xC, 0x1C=0. Saved best has this inverted (empty if arm, D_800CE3DC in else, unconditional second call). Also D_800CE3E0 is correct for the later call. My two small patches: add `extern f32 D_800CE3D8;` alone = no score change; full branch rewrite = 6898 (3 target mismatch sites fixed, 0 introduced, but 19 extra insns). Move-on budget exhausted.",
   "by": "opencode-hy4-flash-free-6",
@@ -36839,6 +36907,14 @@
   "score_before": 3802,
   "score_after": 3802,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:b74c89cad64de9fbf4700e09b805d166dbc8a095f9a74160d6f957b92474af16"
+ },
+ {
+  "function": "drawRotatingHudRing",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Hard 433-insn display-list builder. 106+ attempts / 9 agents; saved best revision 6976c2e44ac9f1241732 rechecked 3727 (historical 3371). 77+ deep local-repair proposals and broad rewrites produced no improvement. A separate recorded candidate scores 1931 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -g, far better than under the function's default profile, so the remaining gap strongly suggests a different assembler/compiler profile for this file rather than more C permutations. Untried: drive that candidate to 0 under as0004 and call suggest() to get the profile changed. Also note the m2c draft differs from the saved best at sp14 (`/ 5760` vs `>>4 / 360`) and its first func_800F8FC8 call has 3 args; re-check those two against the target before trusting the saved best.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796047572.8764338,
+  "score_before": 3107,
+  "score_after": 3107
  },
  {
   "function": "func_800F0810",
@@ -40104,6 +40180,15 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e7ddb8b494e46b0f066011e626b9eb8771f23674b48063bfca2b28a215ba9141"
  },
  {
+  "function": "drawRotatingHudRing",
+  "text": "Saved 2710 vs rechecked 3727. Combined stack layout exactly matches -0xb8 and all local offsets; recovered missing zero rotation/translation stores and removed double signed-division correction; hoisted angle load at loop entry. Best diagnostic 910: c911e828c8a50bf05914, as0004 with the SAME default flags exactly fixes ldc1/sdc1 saving and constant loads. Under as0004 remaining: arg0/arg1 s3/s4 swap, row loop regs, 4 missing scene pointer reloads in vertex loop. Volatile scene global or just one explicit volatile reload regressed; %64 for first access also regressed. Suggest tool requires score 0.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796421582.475507,
+  "score_before": 3727,
+  "score_after": 2710,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:9359e047090f71c347b2cada6c1ced8f6923914b7289d571c91ca2f72c72fa45"
+ },
+ {
   "function": "drawRaceRankPanel",
   "text": "Recovered frame, typed float calls and missing D_8009328E!=0 path; 6802 to 1835. Main remaining gaps are split FPR save/restore vs sdc1/ldc1 and -78 rematerialized vs s4 live through alternate HUD branch. Default flag survey tied, -mfp64 unchanged, KMC/0004/0006 regressed. Next step: inspect GCC MIPS prologue save-mode selection (save_restore_insns) for the FP pair to identify a specific profile or C-mode difference.",
   "by": "api-gpt-6.2-sol-2",
@@ -41063,6 +41148,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:5b8f9f71bc7da20af65f70bec9a9acef8057c6457cb08461f1e6f802691717f3"
  },
  {
+  "function": "drawRotatingHudRing",
+  "text": "Saved 2710 and alternate as0004 score 910 unchanged. Target re-loads D_80108220 before each wrapped coordinate. Explicit signed %64 with fresh base regressed to 2910 and still CSEs the following loads. A single volatile cast reload yielded 2765 (as0004 965); the statement-expression version emitted extra address addiu (2770). Globally volatile pointer yielded 1125 on as0004.\nSingle volatile cast reload, globally volatile declaration, and explicit signed remainder.\nAll worse; the cast creates indirect addressing rather than the target direct %lo relocation.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796428987.210907,
+  "score_before": 2710,
+  "score_after": 2710,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:9359e047090f71c347b2cada6c1ced8f6923914b7289d571c91ca2f72c72fa45"
+ },
+ {
   "function": "func_800EDE28",
   "text": "Frame remains -8 vs -16, absent s1/s2. SN0001 diagnostic 2962 vs KMC 2977, not decisive. Explicit signed arg1 shift pair before/inside loop regresses to 4120 and loses jump-table relocation; u16 pre-mask 3152; arg2 type change and explicit cursor rebasing at loop entry unchanged. Next step: stage the special texture and switch result through a common pointer local and postdominating store, watching whether GCC collapses case 4 into the special arm.",
   "by": "api-gpt-6.2-sol-2",
@@ -41719,6 +41813,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:5b8f9f71bc7da20af65f70bec9a9acef8057c6457cb08461f1e6f802691717f3"
  },
  {
+  "function": "drawRotatingHudRing",
+  "text": "2710\u21921845 normal, 910\u219245 as0004 with explicit default -O1 flags (trial 2f9ba3216ca7bcc76b57, equivalent in score to saved source). Fixed all expected D_80108220 reloads and pointer math via separate nonvolatile assignments and scoped base/offset locals. Under as0004 only nine register rows remain: prologue argument $s3/$s4 swap and early angle $a0 instead of $s3 with in-place shifts. Register keyword, re-expanding angle at all calls, explicit signed shift and local depth alias all leave 45. Alternate 0004/0006/970404 much worse. Next: examine allocation dumps for arg pseudo priorities and which uses make the angle load pseudo stay in a0.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796432741.450975,
+  "score_before": 2710,
+  "score_after": 1845,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:9359e047090f71c347b2cada6c1ced8f6923914b7289d571c91ca2f72c72fa45"
+ },
+ {
   "function": "func_8006DD14",
   "text": "5415\u21925355 with s16 negated width, then 5355\u21922550 by moving the 0x26 range into fall-through and retaining the shared address store. Remaining: beql vs beqz, duplicated D_800AD1E4 base loads, and repeated pipe-sync constant materialization rather than shared $a2. A named constant in one block emitted identical code; globally routing the symbol through dl worsened to 6565.",
   "by": "api-gpt-6.2-sol-2",
@@ -42113,6 +42216,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:0acb89d1f432650f8141d563422c68a289f169853b04b2b26b6844e91460ab7f"
  },
  {
+  "function": "drawRotatingHudRing",
+  "text": "Rechecked 1845 normal vs 45 as0004 (c076dc279b2321bd59fe). Angle self-assignment 70, s16 multiplication 45, inline shifts/division 75, named incoming argument and height-offset copies unchanged at 45. Normal repair batch did not improve. Focus on register birth order under as0004, not load widths.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796435670.320966,
+  "score_before": 1845,
+  "score_after": 1845,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:9359e047090f71c347b2cada6c1ced8f6923914b7289d571c91ca2f72c72fa45"
+ },
+ {
   "function": "func_80236590_code_8022EED0",
   "text": "2475\u21922415 ordinary by saving hit[0] before D4 FP default. Literal trial 4a465be5c4b52da101bf reaches 100 (8 v0/v1 rows) on as0004, but varied guesses score identically: literals NOT validated, and read_data can't see the overlay pool. Named preheader loads score 500 as0004.",
   "by": "api-gpt-6.2-sol-2",
@@ -42296,6 +42408,14 @@
   "created_at": 1796437124.8243892,
   "score_before": 5157,
   "score_after": 5157
+ },
+ {
+  "function": "drawRotatingHudRing",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Normal compiler rechecked at 1845. Explicit -O1 as0004 still 45 with named double height conversion, separate left/right shifts, or register-parameter hints; mutating arg0 before the right shift gives 55. Alternate diagnostic trials require explicit -O1 (defaulted to -O2 in this session). Next step: inspect pseudo lifetimes and register allocation around the incoming arg copies and angle shifts; the late loop body already matches under as0004.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796437175.516872,
+  "score_before": 1845,
+  "score_after": 1845
  },
  {
   "function": "func_8003F7CC",
@@ -43526,6 +43646,15 @@
   "score_before": 600,
   "score_after": 600,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b58178acd9c13141eacca26a145388e925e31e128b638bb289bb27694e041c76"
+ },
+ {
+  "function": "drawRotatingHudRing",
+  "text": "1845 normal (split FPR saves), 45 as0004 explicit -O1. Angle register copy and split shifts unchanged; s16 signature 90, ternary clamp 460, 0004 and 0006 profiles 10617.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796482491.4058182,
+  "score_before": 1845,
+  "score_after": 1845,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:9359e047090f71c347b2cada6c1ced8f6923914b7289d571c91ca2f72c72fa45"
  },
  {
   "function": "func_800ECE78",
@@ -57984,134 +58113,5 @@
   "score_before": 215,
   "score_after": 0,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:186808b73669bb5a8c446b68eeacbb3b0f4a01222a21c66bf18eb628c56bd1e0"
- },
- {
-  "function": "drawRotatingHudRing",
-  "text": "Compiled candidate under own profile: score 3463 (92.0%), 433 target vs 426 mine. The 2.7.2-kmc profile gave 3107. Main gap is the frame: target is addiu $sp,-0xb8 with saved ra/s0-s4 at 0xa4..0x90 and sdc1 f20/f22 at 0xa8/0xb0. Mine is -0x88 with a single f32 spill area. Target uses doubles (ldc1 from D_800CE408) and has 4 extra lui/lw $v1,%lo(D_80108220) reloads that my code folds. Next step: make the sp78 scratch a f64-sized area and add a 0x30-byte local so the frame is 0xb8; check the stack rows before touching registers.",
-  "by": "claude-haiku-4",
-  "created_at": 1795916667.321723,
-  "score_before": 3463,
-  "score_after": 3463,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d71cd89caa0272cbab5da8bfd7e996662e9c4478cc6637ce42d673b208993d7f"
- },
- {
-  "function": "drawRotatingHudRing",
-  "text": "Held claim released after one compile of the saved best (3463). Not matched. Remaining difference is the stack frame (-0xb8 vs -0x88) and float width: the target saves f20/f22 with sdc1 and reads D_800CE408 with ldc1, so the sp78 scratch and the row math are probably double. The goto-based __repair_rows loop should stay. Do not use for-loops: earlier attempt scored 8817.\nRecompiled the saved best source (score 3463, 92% match). Frame and float temporaries are the only blocking difference.\nUnchanged at 3463. Target frame is addiu $sp,-0xb8 with sw ra/s0-s4 at 0xa4..0x90 and sdc1 f20/f22 at 0xa8/0xb0; candidate uses -0x88 with swc1 spills, and loads D_800CE408 with lwc1 where target uses ldc1.",
-  "by": "claude-haiku-3",
-  "created_at": 1795946190.460511,
-  "score_before": 3463,
-  "score_after": 3463,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d71cd89caa0272cbab5da8bfd7e996662e9c4478cc6637ce42d673b208993d7f"
- },
- {
-  "function": "drawRotatingHudRing",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping here because of the session budget. The inherited saved best (3463, 92.0%) is the best measured candidate. The 2.7.2-kmc profile scored 3107 per an earlier record, but it is not verified here, so check that first with try_compiler. The main gap is the frame: target is addiu $sp,-0xb8 with ra/s0-s4 saved at 0xa4..0x90 and sdc1 f20/f22 at 0xa8/0xb0, while mine is -0x88. The target uses doubles (ldc1 from D_800CE408), so the sp78 scratch and row math are probably f64. Keep the goto-based __repair_rows loop; a for-loop version scored 8817. Next step: make the sp78 scratch and the row math double, then re-check the frame size.",
-  "by": "claude-haiku-5",
-  "created_at": 1795949396.449892,
-  "score_before": 3107,
-  "score_after": 3107
- },
- {
-  "function": "drawRotatingHudRing",
-  "text": "433 insns, 93 attempts, best 3410 here (2670 under gcc-2.7.2-kmc -O1 per brief). Structural gap: sp78 scratch and row math likely f64, not f32; keep goto __repair_rows loop (for-loop scored 8817). f64 locals around first expression failed; try converting sp78 and trig intermediates to f64 next.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795961368.407428,
-  "score_before": 3410,
-  "score_after": 3410,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d71cd89caa0272cbab5da8bfd7e996662e9c4478cc6637ce42d673b208993d7f"
- },
- {
-  "function": "drawRotatingHudRing",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Inherited candidate (rev 6976c2e44ac9f1241732, historical best 3410 under SN64 0001 / 2670 under gcc-2.7.2-kmc -O1) not compiled this session; claim released to pursue nearer-match functions. Known structural gaps from handoffs: frame should be -0xb8; sp78 scratch and the sin/cos intermediates are likely f64, not f32; keep the goto `__repair_rows` loop (a for-loop scored 8817). A `Big big` struct version exists in the brief's 2670 candidate.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795966412.973079,
-  "score_before": 3107,
-  "score_after": 3107
- },
- {
-  "function": "drawRotatingHudRing",
-  "text": "Big display-list builder (433 insns). Structural gaps solved: exact frame (-0xB8, locals 0x10..0x8C, saved regs 0x90..0xB4, sdc1 f20/f22) and ldc1 loads for D_800CE408/410 are reproduced with (a) one LocalFrame struct with explicit 0x24 pad and volatile dead fields, (b) explicit f64 temporaries instead of inline cast, (c) no extra sign-correction after `/360`. Tried and judged under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -g: old m2c source 1931; struct+f64 2370; adding a0v/a1v copies and cached angle local 2270; volatile D_80108220 2685 (extra reloads); moving the whole angle block to function top 6165 under own profile (worse, do not repeat). Own profile -0001 scores ~4170 for the same source, so as0004 is almost certainly the correct compiler for this file; once exact, use suggest(function, compiler=sn-n64-272-0001-as0004, flags=..., source=<exact C>, text=...). Remaining mismatch is ~34 register + 20 reordered + 7 extra/missing: target uses $s4 for arg1 and $s3 for arg0/angle, $v1 for the D_80108220 base and $v0 for loaded data; ours swaps these. Target loads angle once at row-loop top (`lhu $s3,0x14($sp)`) and sign-extends inside loop.\nstruct LocalFrame + explicit f64 temporaries + non-volatile D_80108220 (as0004 score 2370); also tried a0v/a1v copies with cached angle local (as0004 2270) and moving angle block to top (own profile 6165)\nFrame, stack offsets, ldc1 loads and division all now match; only callee-saved register assignment and instruction order differ. Cached `angle` declared before the early calls made GCC keep it in $s1 across calls, which is wrong.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796016187.207944,
-  "score_before": 3727,
-  "score_after": 3727,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:d71cd89caa0272cbab5da8bfd7e996662e9c4478cc6637ce42d673b208993d7f"
- },
- {
-  "function": "drawRotatingHudRing",
-  "text": "[Released without compiling it once; notes not checked by a compile.] 433 insns; best 3371 own profile, 1931 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -g (from brief). Inherited C has repair artifacts (__repair_frame, __repair_operand, __repair_rows) and likely wrong frame (target -0xb8 with ra/s0-s4, sdc1 fs0/fs1). Dozens of prior attempts. m2c draft also available.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796041855.329199,
-  "score_before": 3107,
-  "score_after": 3107
- },
- {
-  "function": "drawRotatingHudRing",
-  "text": "[Released without compiling it once; notes not checked by a compile.] 433-insn display-list/vertex builder, best 3107 own profile (sn-n64-272-0001 -O1), 1931 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -g. Inherited candidate rev 6976c2e44ac9f1241732 has repair artifacts (__repair_frame, __repair_operand, __repair_rows). Known structural gaps from handoffs: target frame -0xb8 with ra/s0-s4 and sdc1 fs0/fs1; sp78 scratch and sin/cos intermediates likely f64 not f32; __repair_rows uses a goto loop where target likely uses for. Dozens of prior attempts; released without compiling this session to pursue tractable functions.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796045052.268748,
-  "score_before": 3107,
-  "score_after": 3107
- },
- {
-  "function": "drawRotatingHudRing",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Hard 433-insn display-list builder. 106+ attempts / 9 agents; saved best revision 6976c2e44ac9f1241732 rechecked 3727 (historical 3371). 77+ deep local-repair proposals and broad rewrites produced no improvement. A separate recorded candidate scores 1931 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -g, far better than under the function's default profile, so the remaining gap strongly suggests a different assembler/compiler profile for this file rather than more C permutations. Untried: drive that candidate to 0 under as0004 and call suggest() to get the profile changed. Also note the m2c draft differs from the saved best at sp14 (`/ 5760` vs `>>4 / 360`) and its first func_800F8FC8 call has 3 args; re-check those two against the target before trusting the saved best.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796047572.8764338,
-  "score_before": 3107,
-  "score_after": 3107
- },
- {
-  "function": "drawRotatingHudRing",
-  "text": "Saved 2710 vs rechecked 3727. Combined stack layout exactly matches -0xb8 and all local offsets; recovered missing zero rotation/translation stores and removed double signed-division correction; hoisted angle load at loop entry. Best diagnostic 910: c911e828c8a50bf05914, as0004 with the SAME default flags exactly fixes ldc1/sdc1 saving and constant loads. Under as0004 remaining: arg0/arg1 s3/s4 swap, row loop regs, 4 missing scene pointer reloads in vertex loop. Volatile scene global or just one explicit volatile reload regressed; %64 for first access also regressed. Suggest tool requires score 0.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796421582.475507,
-  "score_before": 3727,
-  "score_after": 2710,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:9359e047090f71c347b2cada6c1ced8f6923914b7289d571c91ca2f72c72fa45"
- },
- {
-  "function": "drawRotatingHudRing",
-  "text": "Saved 2710 and alternate as0004 score 910 unchanged. Target re-loads D_80108220 before each wrapped coordinate. Explicit signed %64 with fresh base regressed to 2910 and still CSEs the following loads. A single volatile cast reload yielded 2765 (as0004 965); the statement-expression version emitted extra address addiu (2770). Globally volatile pointer yielded 1125 on as0004.\nSingle volatile cast reload, globally volatile declaration, and explicit signed remainder.\nAll worse; the cast creates indirect addressing rather than the target direct %lo relocation.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796428987.210907,
-  "score_before": 2710,
-  "score_after": 2710,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:9359e047090f71c347b2cada6c1ced8f6923914b7289d571c91ca2f72c72fa45"
- },
- {
-  "function": "drawRotatingHudRing",
-  "text": "2710\u21921845 normal, 910\u219245 as0004 with explicit default -O1 flags (trial 2f9ba3216ca7bcc76b57, equivalent in score to saved source). Fixed all expected D_80108220 reloads and pointer math via separate nonvolatile assignments and scoped base/offset locals. Under as0004 only nine register rows remain: prologue argument $s3/$s4 swap and early angle $a0 instead of $s3 with in-place shifts. Register keyword, re-expanding angle at all calls, explicit signed shift and local depth alias all leave 45. Alternate 0004/0006/970404 much worse. Next: examine allocation dumps for arg pseudo priorities and which uses make the angle load pseudo stay in a0.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796432741.450975,
-  "score_before": 2710,
-  "score_after": 1845,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:9359e047090f71c347b2cada6c1ced8f6923914b7289d571c91ca2f72c72fa45"
- },
- {
-  "function": "drawRotatingHudRing",
-  "text": "Rechecked 1845 normal vs 45 as0004 (c076dc279b2321bd59fe). Angle self-assignment 70, s16 multiplication 45, inline shifts/division 75, named incoming argument and height-offset copies unchanged at 45. Normal repair batch did not improve. Focus on register birth order under as0004, not load widths.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796435670.320966,
-  "score_before": 1845,
-  "score_after": 1845,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:9359e047090f71c347b2cada6c1ced8f6923914b7289d571c91ca2f72c72fa45"
- },
- {
-  "function": "drawRotatingHudRing",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Normal compiler rechecked at 1845. Explicit -O1 as0004 still 45 with named double height conversion, separate left/right shifts, or register-parameter hints; mutating arg0 before the right shift gives 55. Alternate diagnostic trials require explicit -O1 (defaulted to -O2 in this session). Next step: inspect pseudo lifetimes and register allocation around the incoming arg copies and angle shifts; the late loop body already matches under as0004.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796437175.516872,
-  "score_before": 1845,
-  "score_after": 1845
- },
- {
-  "function": "drawRotatingHudRing",
-  "text": "1845 normal (split FPR saves), 45 as0004 explicit -O1. Angle register copy and split shifts unchanged; s16 signature 90, ternary clamp 460, 0004 and 0006 profiles 10617.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796482491.4058182,
-  "score_before": 1845,
-  "score_after": 1845,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:9359e047090f71c347b2cada6c1ced8f6923914b7289d571c91ca2f72c72fa45"
  }
 ]

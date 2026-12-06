@@ -42,7 +42,7 @@ extern s32 lastPadPressed;
 extern s16 D_80247DC8;
 extern M2C_UNK D_8025C140;
 
-void func_802424D8(u8 arg0, s32 arg1) {
+/* Resets and lays out the slot-select menu panels, sets the menu slot state, and shows the matching header text; plays the entry animation unless menuMode is 0. */ void initSlotSelectMenu(u8 menuMode, s32 selectedSlot) {
     s32 unset_v0;
     u8 sp2F;
     s16 var_a0_2;
@@ -57,15 +57,15 @@ void func_802424D8(u8 arg0, s32 arg1) {
     s8 temp_v0;
     s8 temp_v0_2;
     s8 temp_v0_3;
-    s32 var_fp;
+    s32 slotIndex;
     s8 var_s1;
 
-    var_fp = arg1;
-    sp2F = arg0;
+    slotIndex = selectedSlot;
+    sp2F = menuMode;
     lastPadPressed = 0xFFFF;
     D_80247DC8 = 0;
-    if (var_fp & 0x80) {
-        var_fp = *((u8 *)gameState + 0x84) - 1;
+    if (slotIndex & 0x80) {
+        slotIndex = *((u8 *)gameState + 0x84) - 1;
     }
     initHudPanel(&D_8025C140, 3, 1, 1, -0x64, -0x28, 0xC8U, 0x64U);
     initHudPanel(&selectGridPanels, 1, 1, 1, -0xA0, -0x70, 0x140U, 0x20U);
@@ -123,7 +123,7 @@ void func_802424D8(u8 arg0, s32 arg1) {
     *((s16 *)((s8 *)&slotMenuHistory + 8)) = 0;
     *((s16 *)((s8 *)&slotMenuHistory + 0xA)) = 0;
     *((s8 *)&slotMenuHistory + 0xC) = 0;
-    *((s8 *)&slotMenuHistory + 0xE) = var_fp;
+    *((s8 *)&slotMenuHistory + 0xE) = slotIndex;
     *((u8 *)&slotMenuHistory + 0xD) = sp2F;
     *((s8 *)&slotMenuHistory + 0xF6) = 0;
     if (*((u8 *)&slotMenuHistory + 0xD) != 0) {
