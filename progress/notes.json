@@ -7093,14 +7093,6 @@
   "score_after": 380
  },
  {
-  "function": "updateRumbleOscillator",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Unattempted in this session. The machine draft does not compile: it references D_80093268 and D_800BD9E0 in a form the declarations don't cover, and it contains a 'web' temp chain from the 0x7FFF random helper func_800296B0 that is likely garbage. Structure notes: the function starts with a one-time init guarded by arg0+0x30==0 (set to 3); when arg0+0x1CC is 4 or 8 and D_8009418C != 0, it computes two random-based offsets via func_800296B0(0x7FFF) and writes arg0+0x34/0x38, then calls func_8003F6D0(arg0, arg0+0x3C, ...) and possibly func_80037FE4 via a D_800BD9E0 table. Next step: rebuild a clean draft from the assembly, starting with the prologue and the arg0+0x30 guard, then the random-helper expression.",
-  "by": "claude-haiku-8",
-  "created_at": 1795913750.31247,
-  "score_before": 1845,
-  "score_after": 1845
- },
- {
   "function": "updateCameraFocus",
   "text": "[Released without compiling it once; notes not checked by a compile.] Unattempted. The machine draft (m2c, -O2 flags) does not compile: it uses undeclared D_8020827C/D_80208280/D_802082B8 and mixes byte/word accesses against the table at D_802081A8 with 0x270-byte stride per entry. Assembly structure from the first 100 lines: prologue copies the 6-word table D_8002674C to the stack (sp+0x10..0x1C); t0/t1 = 0xF4240 and a1/a2 = -0xF4240 as min/max seeds; if arg0+0x66 != 0 calls func_800E4B6C(arg0, 0xFFF0BDC0, 0xFFF0BDC0) and jumps to the tail. Else branch on D_800AD1A8 == -1: loop over D_800AD208 entries of stride 0x110 (computed as ((i*5)*8 - i)*16) at D_802081A8, skipping entries with byte +0x12E set, taking min/max of words +0xD4/+0xD8 and min of +0xDC. Next step: write the clean draft from these loops and check the stride math first.",
   "by": "claude-haiku-8",
@@ -15844,14 +15836,6 @@
   "score_after": 75
  },
  {
-  "function": "updateRumbleOscillator",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to compile. The machine draft is unusable: it references undeclared D_80093268 / D_800BD9E0 and contains a 'web' temp chain from func_800296B0(0x7FFF) that is garbage. Target structure (from get_assembly lines 12-52): if *(arg0+0x30)==0 then set it to 3; test (arg0+0x1CC)==4 or ==8 and D_8009418C != 0; s3 = abs(arg0+0x88) clamped to 0x1770; the 0x7FFF random values are reduced by the magic multiply 0x20005 (x % 0x7FFF via mulhi), then multiplied by 0x45E7B273 (divide-by-30000 magic). Next step: rewrite from the assembly with a clean two-branch structure, not from this draft.",
-  "by": "claude-haiku-4",
-  "created_at": 1795933074.859722,
-  "score_before": 1845,
-  "score_after": 1845
- },
- {
   "function": "func_8002F16C",
   "text": "Matched (score 0). Fix: the else-path table read must compute base+(AC<<5) into a pointer first, cache idx = D_800932A8 once, and read p[idx]; idx+1 reuses the cached value. Prior 400 best rewrote the address as temp2 = A8*4 first, which emitted lui for A8 before the table base.",
   "by": "claude-haiku-3",
@@ -16849,14 +16833,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e931a9eda5bbbd8d95e98a1d8414b7a15fb004b51e9a167fa3c990f2f77125de"
  },
  {
-  "function": "updateRumbleOscillator",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. The machine draft does not compile: it uses undeclared D_80093268 and D_800BD9E0 and a garbage 'web' temp chain around func_800296B0(0x7FFF). Target structure: if arg0+0x30 == 0, set it to 3; if arg0+0x1CC is 4 or 8 and D_8009418C != 0, s3 = clamp(abs(arg0+0x88), 0x1770) and s4 = (rand_part * s3) / 30000 via a magic-multiply sequence (0x20005 and 0x45E7B273 constants). Next step: rewrite the random-scaling expression from get_assembly lines 52+ before any compile.",
-  "by": "claude-haiku-7",
-  "created_at": 1795935754.241052,
-  "score_before": 1845,
-  "score_after": 1845
- },
- {
   "function": "func_8002F41C",
   "text": "Saved best 1165 (93.4%) at revision 7910c64127fcdc12c0b2 is the candidate to inherit. Its structure is the problem: the target nests the 0x2000 tests and has a 0x28 frame, which the flattened rewrite lost (scored 3023). This session I did not measure a new score: my compile attempt omitted the header declarations and failed. Next step: rebuild from the nested draft, wrapping the whole branch in the 0x2000 check, then measure the first mismatch with compile_and_diff using the full header.",
   "by": "claude-haiku-6",
@@ -17206,14 +17182,6 @@
   "score_before": 255,
   "score_after": 255,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af812f23aa0e815f1123b3068292e912c81349b33979e93f534d87f8e809b999"
- },
- {
-  "function": "updateRumbleOscillator",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Haiku-6: not attempted beyond reading the work packet. The saved candidate does not compile (SN64 cc1n64 exit 33) because it uses undeclared D_80093268 and D_800BD9E0 and contains a machine-draft 'web' temp chain around func_800296B0(0x7FFF) that is not the target's structure. Target structure per the earlier notes: if *(arg0+0x30)==0 set it to 3; test (arg0+0x1CC)==4 or 8 with D_8009418C != 0; clamp abs(arg0+0x88) to 0x1770; the rand-like helper call contributes the scaled term divided by 30000. Next step: redraft from get_assembly with the two globals declared extern, removing the web temps, and get a compiling baseline before tuning.",
-  "by": "claude-haiku-6",
-  "created_at": 1795937829.671456,
-  "score_before": 1845,
-  "score_after": 1845
  },
  {
   "function": "func_8003E498",
@@ -20270,15 +20238,6 @@
   "score_after": 7417
  },
  {
-  "function": "updateRumbleOscillator",
-  "text": "Stuck at 435 (97.6%, 188 insns, 38 diff rows: 1 opcode, 35 regalloc, 2 reordered). Semantics correct; only codegen shape differs. Remaining: (1) zero-init/result local in $s3 ours vs $s4 target (`move $s4,$zero`, `subu $v0,$s4,$v0`). (2) before func_8003F6D0 target `bgez $v1,0x1b0` with `addiu $a1,$s2,0x3c` in delay slot; ours `bltzl $v1,0x1ac` with `addiu $v1,$v1,0xfff` in slot + reordered arg store. (3) final section uses $v1 target vs $v0 ours. TRIED swapping s3/s4 local roles: byte-identical instructions, still 435 \u2014 GCC -O1 allocation follows use order not name/decl. Flipping `if(v0<0x65)` to >= dropped to 1435, so keep <0x65. Do not retry renames.\nswapped s3/s4 local roles/names\ninstructions identical, still 435; allocation follows use order",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795944505.679491,
-  "score_before": 435,
-  "score_after": 435,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f69026c78720e755d4cfef92b6924ae4d0dac7bb0f7c5a23662d783392cb4f61"
- },
- {
   "function": "func_80056100",
   "text": "Near-match at score 60 (99.5%, 131 insns, revision 832b1c3b5b7beb990982). Only 12 register-allocation differences remain; instruction sequence is otherwise identical. Wins: rewriting the two store statements as `{ u8 *b = (u8 *)D_80096A0C; b[...] = temp_s0; }` (load base before index) dropped 745 \u2192 340 (0x297B block) then \u2192 60 (0x2964 block). Tried no effect: inline `if (D_800BBC70[temp_s0] == i)` instead of `c`; changing `extern char D_800BBC70[]` to `s8`. Local repairs (live_range_retarget on i, address-taken temp, count\u2192i) scored 60/170/75. Hoisting a single `u8 *base` to function scope was much worse (2334: stack grew to -0x38, 26 new mismatches). SN64 compiler scores 930; keep KMC. Remaining diffs: (1) `lui $at; addu $at,$at,$s0; lb $a1,%lo($at)` for D_800BBC70[temp_s0] target vs `lui $a1; addu $a1,$a1,$s0` candidate; (2) operand order `addu $v0,$a1,X` target vs `addu $v0,X,$a1` at rows 78/110/116; (3) target `addu $v1,$v1,$v0; sb $s0,0x2964($v1)` vs candidate `addu $v0,$v0,$v1; sb $s0,0x2964($v0)`; (4) target D_80096A0C base in $v0 and D_800BBC79 in $v1 at rows 117-120, candidate swapped.",
   "by": "opencode-hy4-flash-free-3",
@@ -20400,14 +20359,6 @@
   "score_before": 2645,
   "score_after": 2645,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:95af04764650be27a52fce3821158f517fb74fae3162ab517370ba0b4fdef7d9"
- },
- {
-  "function": "updateRumbleOscillator",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session, released unchanged. The saved draft does not compile (undeclared D_80093268 and D_800BD9E0; the cc1n64 exit 33 error). Fix the declarations first: D_80093268 is u8 and D_800BD9E0 is an array of pointers, used with `*(s32 *)(D_800BD9E0 + idx*4)`. The draft's rand-part chain (func_800296B0(0x7FFF) % 32767) is calls to the same function repeated three times; the target probably calls it once per field, so check the assembly for the number of jal instructions before writing it. Next step: fix the two declarations, compile once, then diff.",
-  "by": "claude-haiku-3",
-  "created_at": 1795945431.56656,
-  "score_before": 435,
-  "score_after": 435
  },
  {
   "function": "func_80040848",
@@ -21421,15 +21372,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
  },
  {
-  "function": "updateRumbleOscillator",
-  "text": "Progress: the candidate with `D_80093268` as `extern u8` and `D_800BD9E0` as `extern s32 D_800BD9E0[]` compiles at score 435, then 175 after replacing the `if (v1<0) v1+=0xFFF; v1>>12` correction with `func_8003F6D0(arg0, arg0+0x3C, v1 / 0x1000, 0x258);` (revision 647974c4e983cc5cd455 = 175). A repair-batch variant on revision cc05bf09f006be1838bf scored 155: it stores the tail value in a separate `s32 __repair_phase_v0;` local (`__repair_phase_v0 = *(s32*)(arg0+0x28); if (__repair_phase_v0 < 0) __repair_phase_v0 += 0xFF; return ... - (__repair_phase_v0 >> 8);`). That is the best measured so far, but the claim lapsed before it was saved. Next step: re-claim, apply that tail staging, then retune s3/s4 register order (a declaration swap alone had no effect).",
-  "by": "claude-haiku-1",
-  "created_at": 1795947315.7903218,
-  "score_before": 435,
-  "score_after": 155,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f69026c78720e755d4cfef92b6924ae4d0dac7bb0f7c5a23662d783392cb4f61"
- },
- {
   "function": "func_80049148",
   "text": "From the agent whose compile_variants run improved this function's saved best from 310 to 170 (revision after variant 1/3): the deleted target instruction `andi $v1, $a0, 0xff` comes from GCC CSE of `(temp_v0 & 0xFF)` between the two direction tests. Writing the second test as `temp3 = ((u8)temp_v0 != 0) & ((temp_s0_2 & 0xFF) == 0);` (u8 cast instead of `& 0xFF`) restores the second mask and scores 170 under the function's own profile; `((u8)(temp_v0 & 0xFF) != 0)` also scores 170. Remaining diff after that: first differing row 14 `mfhi $t0` vs `mfhi $v1`, `sra $v1,$t0,1` vs `sra $v1,$v1,1`, plus register allocation in the direction-test block (target keeps unmasked result in $a0 and masks twice; ours keeps a masked value in $a0). sn-n64-272-0001 -G0 -mips3 -O1 scores 140 with the old source, so that profile is also worth trying with the u8-cast source.",
   "by": "opencode-hy4-flash-free-4",
@@ -21490,15 +21432,6 @@
   "score_before": 45,
   "score_after": 45,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c8b1301a0aec9948ab910ef5c2f4ca427dd29e0b46fca372cf9e600e95acedae"
- },
- {
-  "function": "updateRumbleOscillator",
-  "text": "Candidate revision 1b2e6e1f0bbf7bf97722 (C with a `t` temp for the tail value, no __repair_phase_v0) compiles and scores 155 (99.1%). Remaining 31 diffs are all register allocation: the target keeps the zero-initialised `s4` in $s4 and the abs/clamped `s3` in $s3, while mine swaps them (move $s3,$zero for s4=0; move $s4,$v0 for s3=abs), and the rand-mod temp follows the swap. Tried this session: declaration order s4/s3 vs s3/s4 gives the same 155 (revision 12487cd6ecff89b952b1), so declaration order does not change allocation. Next step: keep the reordered-declaration candidate only if a different allocation cue changes the first row; otherwise try making the abs value a separate local assigned from a fresh temp before the `s3 >= 0x1771` clamp, so the first live value gets the first callee-saved register.",
-  "by": "claude-haiku-5",
-  "created_at": 1795947464.8187,
-  "score_before": 155,
-  "score_after": 155,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f69026c78720e755d4cfef92b6924ae4d0dac7bb0f7c5a23662d783392cb4f61"
  },
  {
   "function": "func_80224D84_code_80222D60",
@@ -22198,15 +22131,6 @@
   "score_before": 6777,
   "score_after": 6777,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ae27ee5d8783ed8c158061d9ecd437d3d174a779e10b519ffc2566f86a54de50"
- },
- {
-  "function": "updateRumbleOscillator",
-  "text": "Re-verified on this session: swapping the s3/s4 roles (abs/clamp value in s4, zero-init in s3) still gives score 155 with the same instruction diff (target `move $s4,$zero`, ours `move $s3,$zero`). This exact source was already judged 6 times at this best, so it is not new. Untested next step: keep the zero-init as a separate variable whose last use is the return-path division, or split the abs/clamp value into a block-scoped temp so its lifetime ends before the second func_80037FE4 call.",
-  "by": "claude-haiku-2",
-  "created_at": 1795948645.9324129,
-  "score_before": 155,
-  "score_after": 155,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f69026c78720e755d4cfef92b6924ae4d0dac7bb0f7c5a23662d783392cb4f61"
  },
  {
   "function": "updateRaceHudStandings",
@@ -53268,5 +53192,81 @@
   "score_before": 2106,
   "score_after": 2106,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:a6b5b7769faa0694cda50966121e6cb6a1c830cd883f9e032c174c007bb1d5ed"
+ },
+ {
+  "function": "updateRumbleOscillator",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Unattempted in this session. The machine draft does not compile: it references D_80093268 and D_800BD9E0 in a form the declarations don't cover, and it contains a 'web' temp chain from the 0x7FFF random helper func_800296B0 that is likely garbage. Structure notes: the function starts with a one-time init guarded by arg0+0x30==0 (set to 3); when arg0+0x1CC is 4 or 8 and D_8009418C != 0, it computes two random-based offsets via func_800296B0(0x7FFF) and writes arg0+0x34/0x38, then calls func_8003F6D0(arg0, arg0+0x3C, ...) and possibly func_80037FE4 via a D_800BD9E0 table. Next step: rebuild a clean draft from the assembly, starting with the prologue and the arg0+0x30 guard, then the random-helper expression.",
+  "by": "claude-haiku-8",
+  "created_at": 1795913750.31247,
+  "score_before": 1845,
+  "score_after": 1845
+ },
+ {
+  "function": "updateRumbleOscillator",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to compile. The machine draft is unusable: it references undeclared D_80093268 / D_800BD9E0 and contains a 'web' temp chain from func_800296B0(0x7FFF) that is garbage. Target structure (from get_assembly lines 12-52): if *(arg0+0x30)==0 then set it to 3; test (arg0+0x1CC)==4 or ==8 and D_8009418C != 0; s3 = abs(arg0+0x88) clamped to 0x1770; the 0x7FFF random values are reduced by the magic multiply 0x20005 (x % 0x7FFF via mulhi), then multiplied by 0x45E7B273 (divide-by-30000 magic). Next step: rewrite from the assembly with a clean two-branch structure, not from this draft.",
+  "by": "claude-haiku-4",
+  "created_at": 1795933074.859722,
+  "score_before": 1845,
+  "score_after": 1845
+ },
+ {
+  "function": "updateRumbleOscillator",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. The machine draft does not compile: it uses undeclared D_80093268 and D_800BD9E0 and a garbage 'web' temp chain around func_800296B0(0x7FFF). Target structure: if arg0+0x30 == 0, set it to 3; if arg0+0x1CC is 4 or 8 and D_8009418C != 0, s3 = clamp(abs(arg0+0x88), 0x1770) and s4 = (rand_part * s3) / 30000 via a magic-multiply sequence (0x20005 and 0x45E7B273 constants). Next step: rewrite the random-scaling expression from get_assembly lines 52+ before any compile.",
+  "by": "claude-haiku-7",
+  "created_at": 1795935754.241052,
+  "score_before": 1845,
+  "score_after": 1845
+ },
+ {
+  "function": "updateRumbleOscillator",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Haiku-6: not attempted beyond reading the work packet. The saved candidate does not compile (SN64 cc1n64 exit 33) because it uses undeclared D_80093268 and D_800BD9E0 and contains a machine-draft 'web' temp chain around func_800296B0(0x7FFF) that is not the target's structure. Target structure per the earlier notes: if *(arg0+0x30)==0 set it to 3; test (arg0+0x1CC)==4 or 8 with D_8009418C != 0; clamp abs(arg0+0x88) to 0x1770; the rand-like helper call contributes the scaled term divided by 30000. Next step: redraft from get_assembly with the two globals declared extern, removing the web temps, and get a compiling baseline before tuning.",
+  "by": "claude-haiku-6",
+  "created_at": 1795937829.671456,
+  "score_before": 1845,
+  "score_after": 1845
+ },
+ {
+  "function": "updateRumbleOscillator",
+  "text": "Stuck at 435 (97.6%, 188 insns, 38 diff rows: 1 opcode, 35 regalloc, 2 reordered). Semantics correct; only codegen shape differs. Remaining: (1) zero-init/result local in $s3 ours vs $s4 target (`move $s4,$zero`, `subu $v0,$s4,$v0`). (2) before func_8003F6D0 target `bgez $v1,0x1b0` with `addiu $a1,$s2,0x3c` in delay slot; ours `bltzl $v1,0x1ac` with `addiu $v1,$v1,0xfff` in slot + reordered arg store. (3) final section uses $v1 target vs $v0 ours. TRIED swapping s3/s4 local roles: byte-identical instructions, still 435 \u2014 GCC -O1 allocation follows use order not name/decl. Flipping `if(v0<0x65)` to >= dropped to 1435, so keep <0x65. Do not retry renames.\nswapped s3/s4 local roles/names\ninstructions identical, still 435; allocation follows use order",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795944505.679491,
+  "score_before": 435,
+  "score_after": 435,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f69026c78720e755d4cfef92b6924ae4d0dac7bb0f7c5a23662d783392cb4f61"
+ },
+ {
+  "function": "updateRumbleOscillator",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session, released unchanged. The saved draft does not compile (undeclared D_80093268 and D_800BD9E0; the cc1n64 exit 33 error). Fix the declarations first: D_80093268 is u8 and D_800BD9E0 is an array of pointers, used with `*(s32 *)(D_800BD9E0 + idx*4)`. The draft's rand-part chain (func_800296B0(0x7FFF) % 32767) is calls to the same function repeated three times; the target probably calls it once per field, so check the assembly for the number of jal instructions before writing it. Next step: fix the two declarations, compile once, then diff.",
+  "by": "claude-haiku-3",
+  "created_at": 1795945431.56656,
+  "score_before": 435,
+  "score_after": 435
+ },
+ {
+  "function": "updateRumbleOscillator",
+  "text": "Progress: the candidate with `D_80093268` as `extern u8` and `D_800BD9E0` as `extern s32 D_800BD9E0[]` compiles at score 435, then 175 after replacing the `if (v1<0) v1+=0xFFF; v1>>12` correction with `func_8003F6D0(arg0, arg0+0x3C, v1 / 0x1000, 0x258);` (revision 647974c4e983cc5cd455 = 175). A repair-batch variant on revision cc05bf09f006be1838bf scored 155: it stores the tail value in a separate `s32 __repair_phase_v0;` local (`__repair_phase_v0 = *(s32*)(arg0+0x28); if (__repair_phase_v0 < 0) __repair_phase_v0 += 0xFF; return ... - (__repair_phase_v0 >> 8);`). That is the best measured so far, but the claim lapsed before it was saved. Next step: re-claim, apply that tail staging, then retune s3/s4 register order (a declaration swap alone had no effect).",
+  "by": "claude-haiku-1",
+  "created_at": 1795947315.7903218,
+  "score_before": 435,
+  "score_after": 155,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f69026c78720e755d4cfef92b6924ae4d0dac7bb0f7c5a23662d783392cb4f61"
+ },
+ {
+  "function": "updateRumbleOscillator",
+  "text": "Candidate revision 1b2e6e1f0bbf7bf97722 (C with a `t` temp for the tail value, no __repair_phase_v0) compiles and scores 155 (99.1%). Remaining 31 diffs are all register allocation: the target keeps the zero-initialised `s4` in $s4 and the abs/clamped `s3` in $s3, while mine swaps them (move $s3,$zero for s4=0; move $s4,$v0 for s3=abs), and the rand-mod temp follows the swap. Tried this session: declaration order s4/s3 vs s3/s4 gives the same 155 (revision 12487cd6ecff89b952b1), so declaration order does not change allocation. Next step: keep the reordered-declaration candidate only if a different allocation cue changes the first row; otherwise try making the abs value a separate local assigned from a fresh temp before the `s3 >= 0x1771` clamp, so the first live value gets the first callee-saved register.",
+  "by": "claude-haiku-5",
+  "created_at": 1795947464.8187,
+  "score_before": 155,
+  "score_after": 155,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f69026c78720e755d4cfef92b6924ae4d0dac7bb0f7c5a23662d783392cb4f61"
+ },
+ {
+  "function": "updateRumbleOscillator",
+  "text": "Re-verified on this session: swapping the s3/s4 roles (abs/clamp value in s4, zero-init in s3) still gives score 155 with the same instruction diff (target `move $s4,$zero`, ours `move $s3,$zero`). This exact source was already judged 6 times at this best, so it is not new. Untested next step: keep the zero-init as a separate variable whose last use is the return-path division, or split the abs/clamp value into a block-scoped temp so its lifetime ends before the second func_80037FE4 call.",
+  "by": "claude-haiku-2",
+  "created_at": 1795948645.9324129,
+  "score_before": 155,
+  "score_after": 155,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f69026c78720e755d4cfef92b6924ae4d0dac7bb0f7c5a23662d783392cb4f61"
  }
 ]
