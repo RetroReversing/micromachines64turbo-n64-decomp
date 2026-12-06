@@ -5636,15 +5636,6 @@
   "score_after": 1058
  },
  {
-  "function": "setRacePlaceHudEntry",
-  "text": "Matched revision c844c3039dacbfe4d5c0. Key findings: func_800589B0 returns s32 (not s8); explicit (s8) casts produce the target sll/sra sign extension. Explicit forward-goto dispatch in test order 1,0,3,4 with bodies ordered 0,1,3,4 reproduces the branch tree. Calling func_802257E4_code_80222D60 directly in each non-mode-1 branch lets GCC cross-jump to one common call while keeping the returned byte in a0; only mode 1 needs an s0 local across func_800296B0. A shared temp_s0 for every case scored 240 because GCC unnecessarily used s0 in all branches.",
-  "by": "opencode-hungerg-free-2",
-  "created_at": 1795901715.921377,
-  "score_before": 3045,
-  "score_after": 0,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:da9abe9d5d5f7010f44fb78a4a485582f8f7aeae3d243e426276b4f24462aaa8"
- },
- {
   "function": "insertDrawListEntry",
   "text": "Target shape decoded from full assembly (59 insns): early `if (D_80117439 == 0x32) return 0xFD` must emit `bne $v1,$v0,body` with 0xFD materialized in the delay slot then `j epilogue`; `old` (D_80117430) stays in $a2 whole function and every `return old` is `andi $v0,$a2,0xff`; loop bottom is `addiu a0,1; andi v1,a0,0xff; sltiu v0,v1,0x32; bnez loop; sll v0,v1,3` (a do/while with index cached in a0 and byte index in v1). Tried a clean source with s32 old + explicit (u8) casts + break-on-loop-exit: fresh score 1950 (better than inherited 2105, worse than saved_best 1310). It still inverts the first branch to `beq` and puts old in a1. ~5000 prior trials exist; do not repeat them.\nClean rewrite at revision 421cb1b864def3c02285 with s32 old, (u8)old returns, u8[] table, for(;;) with break on (u8)idx >= 0x32\nscore 1950; first branch still beq not target bne, old in a1 not a2, missing move a0,v0 / move v1,v0, extra jump at loop exit",
   "by": "opencode-hy4-flash-free-3",
@@ -56022,5 +56013,14 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "setRacePlaceHudEntry",
+  "text": "Matched revision c844c3039dacbfe4d5c0. Key findings: func_800589B0 returns s32 (not s8); explicit (s8) casts produce the target sll/sra sign extension. Explicit forward-goto dispatch in test order 1,0,3,4 with bodies ordered 0,1,3,4 reproduces the branch tree. Calling func_802257E4_code_80222D60 directly in each non-mode-1 branch lets GCC cross-jump to one common call while keeping the returned byte in a0; only mode 1 needs an s0 local across func_800296B0. A shared temp_s0 for every case scored 240 because GCC unnecessarily used s0 in all branches.",
+  "by": "opencode-hungerg-free-2",
+  "created_at": 1795901715.921377,
+  "score_before": 3045,
+  "score_after": 0,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:da9abe9d5d5f7010f44fb78a4a485582f8f7aeae3d243e426276b4f24462aaa8"
  }
 ]
