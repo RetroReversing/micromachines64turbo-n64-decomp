@@ -92,7 +92,7 @@ extern u8 D_80093286;
 extern u8 D_80093287;
 extern u8 D_80093288;
 extern u8 D_8009328D;
-extern u8 D_80093294;
+extern u8 cheatToggle6;
 extern s32 D_800932A4;
 extern u8 D_800932B4;
 extern u8 D_800932B5;
@@ -429,7 +429,7 @@ else
                 if (D_80093288 == 0)
                 {
                     func_8002D950();
-                    if (D_80093294 != 0)
+                    if (cheatToggle6 != 0)
                     {
                         func_8002D950();
                     }

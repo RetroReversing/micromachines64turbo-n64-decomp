@@ -1,5 +1,5 @@
 s32 fixedSin12(s32);
-extern u8 D_80093290;
+extern u8 cheatToggle2;
 extern s32 D_80094434;
 extern s16 D_80094436;
 extern s16 D_80094438;
@@ -15,7 +15,7 @@ void func_80047418(void) {
     s32 temp_v0;
     s32 var_v0_2;
 
-    if (D_80093290 != 0) {
+    if (cheatToggle2 != 0) {
         D_80094444 = fixedSin12(D_800B2FE4 << 5) - 0x7D00;
     } else {
         s32 *q = &D_80094444;

@@ -16,7 +16,7 @@ s32 func_80039454();
 extern s32 raceObjectCount;
 extern char raceObjects[];
 
-void func_80038D1C(void) {
+void flushRaceObjectQueue(void) {
     s32 var_s0;
     s32 var_v0;
     void *temp_v1;

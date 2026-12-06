@@ -9,7 +9,7 @@ inline static int inline_fn(u32 arg0)
   return (*(D_80202840 + arg0)) != 0;
 }
 
-void func_8004077C(void)
+void advanceRaceObjectFrame(void)
 {
   volatile u64 scratch;
   s32 var_a0;

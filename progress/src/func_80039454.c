@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u8 D_80093292;
+extern u8 cheatToggle4;
 
 void func_80039454(void *arg0, s32 arg1) {
     s32 temp_a1;
@@ -20,7 +20,7 @@ void func_80039454(void *arg0, s32 arg1) {
     s32 var_v0_2;
 
     temp_a1 = arg1;
-    if (D_80093292 != 0) {
+    if (cheatToggle4 != 0) {
         temp_a1 = temp_a1 / 2;
     }
     M2C_FIELD(arg0, s32 *, 0x1E0) = (s32) ((s32) (temp_a1 * M2C_FIELD(arg0, s32 *, 0x1E0)) / 4096);

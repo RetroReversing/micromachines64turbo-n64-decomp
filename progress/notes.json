@@ -4644,7 +4644,7 @@
   "score_after": 654
  },
  {
-  "function": "func_8004077C",
+  "function": "advanceRaceObjectFrame",
   "text": "Small-model attempt at func_8004077C: 3 tries.\n  best 475 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 635 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 3140 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nNear-miss 475 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g kept as compiler trial 2cf3523a0bd42bb63474 (not applied).\nStart: saved best 475 (profile gcc-2.7.2-kmc -O1 -g). Tried: flag table as extern u8 (the target's lbu, was lb): no change in score. Byte-pointer form and counter read directly: no change. Remaining rows: the target loads the table's address (lui/addu/lbu) at the loop end, ours hoists lui+addiu of D_80202840 into a1 before the outer loop, and the first loop's address build differs. Not matched.",
   "by": "manual-fb8f6abfd9fa44d1",
   "created_at": 1795810145.9146519,
@@ -4652,7 +4652,7 @@
   "score_after": 475
  },
  {
-  "function": "func_8004077C",
+  "function": "advanceRaceObjectFrame",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8004077C: 3 tries.\n  best 475 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 635 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 3140 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nNear-miss 475 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g kept as compiler trial 2cf3523a0bd42bb63474 (not applied).\nStart: saved best 475 (profile gcc-2.7.2-kmc -O1 -g). Tried: flag table as extern u8 (the target's lbu, was lb): no change in score. Byte-pointer form and counter read directly: no change. Remaining rows: the target loads the table's address (lui/addu/lbu) at the loop end, ours hoists lui+addiu of D_80202840 into a1 before the outer loop, and the first loop's address build differs. Not matched.",
   "by": "manual-fb8f6abfd9fa44d1",
   "created_at": 1795810147.423411,
@@ -7145,7 +7145,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:e931a9eda5bbbd8d95e98a1d8414b7a15fb004b51e9a167fa3c990f2f77125de"
  },
  {
-  "function": "func_8002F16C",
+  "function": "updateCheatCodeInput",
   "text": "Best saved score 400 (97.6%) at revision 08e0debfe2f02bc76f21, the inherited C unchanged. Three measured variants, none better: (a) temp2 = D_800932AC<<5 with D_800932C0+temp2+D_800932A8*4 scored 1005; (b) D_800932C0+(D_800932AC<<5)+(D_800932A8<<2) scored 870; (c) full rewrite with a single temp scored 1005. Remaining diff: target computes the table address first (lui/addiu of D_800932C0 then addu with the <<5 term) and loads D_800932A8 late; the compiler keeps the array base in $at instead. Also the switch jump table jtbl_80025DC0 differs by one entry (ROM 0x80025DC4 vs ours), so case block sizes/order differ, which may be the real blocker. Untested next step: reorder the switch cases (e.g. case 1 body placed last, or case 2 before case 0) and check jtbl_80025DC0 before changing the address math.",
   "by": "claude-haiku-6",
   "created_at": 1795913806.794862,
@@ -15843,7 +15843,7 @@
   "score_after": 1845
  },
  {
-  "function": "func_8002F16C",
+  "function": "updateCheatCodeInput",
   "text": "Matched (score 0). Fix: the else-path table read must compute base+(AC<<5) into a pointer first, cache idx = D_800932A8 once, and read p[idx]; idx+1 reuses the cached value. Prior 400 best rewrote the address as temp2 = A8*4 first, which emitted lui for A8 before the table base.",
   "by": "claude-haiku-3",
   "created_at": 1795933097.5671418,
@@ -53358,6 +53358,14 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:f204a27a6ce5e9f78a123715c8dec317b7c6c815d8850f6db91ae69a27c5aae8"
  },
  {
+  "function": "initRaceNodes",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started. It walks the collision node list and dispatches on node type 0x32/0x2C/0x22 (racer slot setup via func_800E76F4/func_800E775C, with the racerSlotNext counter). Its do-while fence wrappers need to be kept. Renaming needs the globals D_800BE200..D_800BE220 and D_800C2E60 read first.",
+  "by": "claude-haiku-5-5-25",
+  "created_at": 1796527360.333406,
+  "score_before": null,
+  "score_after": null
+ },
+ {
   "function": "func_800FA810_code_800F784C",
   "text": "Saved 3190 from 4385 rechecked starting C: compute object address before scale stores, compute float ratio before indexed HUD read, and reuse temp_s5. as0004 diagnostic reached 495 (89829f52955ab8efb4c9, prior revision with temp_s5 patch), resolving the paired FPU op mismatch but not exact. Current profile still has FPU saves/loads and .rdata jump-table relocation; global volatile renderState scored 4665 on earlier C; localized volatile cast added an address materialization. Attempt to schedule the zero store with goto did not compile (missing label).",
   "by": "api-gpt-6.2-sol-2",
@@ -53367,11 +53375,11 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:e08d8f5dc390ad38451c41c8ef9e2a5159d07b655e71930f52dd1c0d77ea84b9"
  },
  {
-  "function": "initRaceNodes",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started. It walks the collision node list and dispatches on node type 0x32/0x2C/0x22 (racer slot setup via func_800E76F4/func_800E775C, with the racerSlotNext counter). Its do-while fence wrappers need to be kept. Renaming needs the globals D_800BE200..D_800BE220 and D_800C2E60 read first.",
-  "by": "claude-haiku-5-5-25",
-  "created_at": 1796527360.333406,
-  "score_before": null,
-  "score_after": null
+  "function": "func_800EA940",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary split already pending: mapped extent still spans both the framed routine through 0x800EABA4 and independent scissor leaf at 0x800EABA4\u20130x800EAD20. After approval, fix float/stack argument reconstruction in the first function; matching its candidate against the merged extent cannot resolve the extra leaf.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796527470.3370712,
+  "score_before": 10114,
+  "score_after": 10114
  }
 ]

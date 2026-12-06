@@ -9,9 +9,9 @@ s32 func_800F7B2C_code_800F784C();
 s32 func_800F7BAC_code_800F784C();
 s32 func_800F844C_code_800F784C(s32);
 s32 func_800F87FC_code_800F784C(s32, s16);
-extern u8 D_80093296;
-extern u8 D_80093297;
-extern u8 D_8009329A;
+extern u8 cheatPending0;
+extern u8 cheatPending2;
+extern u8 cheatPending5;
 extern void *gameState;
 extern void *raceHudBase;
 extern u8 D_8010824C;
@@ -25,7 +25,7 @@ void func_800FCC34_code_800F784C(s32 arg0, s16 arg1)
   s32 temp_v1;
   u8 var_v1;
   var_v1 = 0;
-  if (((D_80093297 != 0) || (D_80093296 != 0)) || (D_8009329A != 0))
+  if (((cheatPending2 != 0) || (cheatPending0 != 0)) || (cheatPending5 != 0))
   {
     var_v1 = 1;
   }

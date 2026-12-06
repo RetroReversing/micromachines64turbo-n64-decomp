@@ -16,9 +16,9 @@ s32 func_8022B2C4();
 extern s8 D_80093260;
 extern u8 altSoundMode;
 extern u8 D_8009328D;
-extern u8 D_80093296;
-extern u8 D_80093297;
-extern u8 D_8009329A;
+extern u8 cheatPending0;
+extern u8 cheatPending2;
+extern u8 cheatPending5;
 extern void *gameState;
 extern u8 D_800AD1B0;
 extern s32 D_801081E8;
@@ -49,7 +49,7 @@ s32 slotIndex;
   D_801081E8 = 0xFFFF;
   D_80093260 = 0;
   anyRaceFlagSet = 0;
-  if (((D_80093297 != 0) || (D_80093296 != 0)) || (D_8009329A != 0))
+  if (((cheatPending2 != 0) || (cheatPending0 != 0)) || (cheatPending5 != 0))
   {
     anyRaceFlagSet = 1;
   }

@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
-extern u8 D_80093293;
+extern u8 cheatToggle5;
 
 void func_8003D780(void *arg0) {
     u16 var_v0;
 
-    if (D_80093293 != 0) {
+    if (cheatToggle5 != 0) {
         var_v0 = M2C_FIELD(arg0, u16 *, 0x40) - 0x1450;
     } else {
         var_v0 = M2C_FIELD(arg0, u16 *, 0x40) - 0xA28;

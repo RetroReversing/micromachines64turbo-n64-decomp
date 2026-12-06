@@ -27,7 +27,7 @@ s32 func_800D065C();
 s32 func_800D0F68();
 s32 func_800D1240();
 extern u8 D_8009328E;
-extern u8 D_80093295;
+extern u8 cheatToggle7;
 extern u8 racePhysicsActive;
 extern u8 D_8009418D;
 extern s32 D_80097430;
@@ -69,7 +69,7 @@ void checkRaceFinish(void) {
                 M2C_FIELD(event, s32 **, 4) = &func_800CF388;
                 M2C_FIELD(event, s32 **, 0x10) = (void *) ((placings[0] * 0x270) + raceObjects);
                 M2C_FIELD(event, s16 *, 0xC) = 0xFA;
-                if (D_80093295 != 0) {
+                if (cheatToggle7 != 0) {
                     M2C_FIELD(event, s16 *, 0xC) = 0x65;
                 }
                 M2C_FIELD(event, s8 *, 0x14) = 0;

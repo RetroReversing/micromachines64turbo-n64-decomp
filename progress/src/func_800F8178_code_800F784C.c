@@ -7,11 +7,11 @@ s32 func_800F7E94_code_800F784C(void);
 s32 func_800F7F24_code_800F784C(void);
 s32 func_800F7FB4_code_800F784C();
 s32 func_800F8098_code_800F784C(void);
-extern u8 D_80093296;
-extern u8 D_80093297;
-extern u8 D_80093298;
-extern u8 D_80093299;
-extern u8 D_8009329A;
+extern u8 cheatPending0;
+extern u8 cheatPending2;
+extern u8 cheatPending3;
+extern u8 cheatPending4;
+extern u8 cheatPending5;
 extern s32 D_800939EC;
 extern void *gameState;
 extern void *raceHudBase;
@@ -28,7 +28,7 @@ s32 func_800F8178_code_800F784C(void)
     u8 *p;
 
     v = func_800F5A64_code_800F4F08(&sp10);
-    flag = (D_80093298 != 0) || (D_80093299 != 0) || (D_80093297 != 0) || (D_80093296 != 0) || (D_8009329A != 0);
+    flag = (cheatPending3 != 0) || (cheatPending4 != 0) || (cheatPending2 != 0) || (cheatPending0 != 0) || (cheatPending5 != 0);
     D_8010824C = flag;
     if (D_8010824C) {
         return 0;

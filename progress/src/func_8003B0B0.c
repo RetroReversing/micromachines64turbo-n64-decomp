@@ -34,7 +34,7 @@ M2C_UNK func_8006D3E4(void *);                      /* extern */
 s32 func_8012DDF0(void *, s32);                     /* extern */
 extern u8 altSoundMode;
 extern s32 raceObjectCount;
-extern u8 D_80093290;
+extern u8 cheatToggle2;
 extern u8 racePhysicsActive;
 extern s32 D_80094194;
 extern s32 D_800941E4;
@@ -107,7 +107,7 @@ void func_8003B0B0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xC) = (s32) M2C_FIELD(arg0, s32 *, 0);
     M2C_FIELD(arg0, s32 *, 0x10) = (s32) M2C_FIELD(arg0, s32 *, 4);
     M2C_FIELD(arg0, s32 *, 0x14) = (s32) M2C_FIELD(arg0, s32 *, 8);
-    if (D_80093290 == 0) {
+    if (cheatToggle2 == 0) {
         updateVehicleCollisionState(arg0);
     } else {
         M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s16 *, 0x3C) + M2C_FIELD(arg0, s32 *, 0));
