@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK __osContGetInitData(M2C_UNK *, s32);              /* extern */
 
-void osContGetQuery(s32 arg0) {
-    M2C_UNK sp10;
+/* Fills status with the controller query result by calling the shared init-data routine with a local pattern buffer. */ void osContGetQuery(s32 status) {
+    M2C_UNK pattern;
 
-    __osContGetInitData(&sp10, arg0);
+    __osContGetInitData(&pattern, status);
 }
