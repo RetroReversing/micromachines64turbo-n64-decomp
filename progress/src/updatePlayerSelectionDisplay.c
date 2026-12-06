@@ -8,7 +8,7 @@ s32 func_800F6230_code_800F4F08();
 s32 func_800F6910();
 s32 func_800F784C_code_800F784C();
 s32 func_800FD614_code_800F784C();
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern void *gameState;
 extern void *D_80108220;
 inline static u32 inline_fn(s8 *arg0)
@@ -16,20 +16,20 @@ inline static u32 inline_fn(s8 *arg0)
   return *((u8 *) (arg0 + 0x70));
 }
 
-/* Advance selection-menu animation and render each player's selection highlights. */ void updatePlayerSelectionDisplay(s32 arg0, s16 arg1, s16 arg2)
+/* Advances the selection-menu animation and renders each player's selection highlights. */ /* Advance selection-menu animation and render each player's selection highlights. */ void updatePlayerSelectionDisplay(s32 arg0, s16 arg1, s16 arg2)
 {
-  s32 var_s0;
-  s32 var_s2;
-  u32 var_s1;
-  s16 var_s5;
-  s8 temp_v0;
-  s8 temp_v1_4;
-  s32 var_s0_2;
-  s32 temp2;
-  var_s5 = arg2;
+  s32 shownCount;
+  s32 objectIndex;
+  u32 highlightAmount;
+  s16 baseY;
+  s8 blinkTimer;
+  s8 selectedPlayer;
+  s32 highlightOffset;
+  s32 selectionPhase;
+  baseY = arg2;
   func_80057108(*((u8 *) (((s8 *) D_80108220) + 0x84C)));
-  temp2 = *((u8 *) (((s8 *) D_80108220) + 0x850));
-  switch (temp2)
+  selectionPhase = *((u8 *) (((s8 *) D_80108220) + 0x850));
+  switch (selectionPhase)
   {
     case 0:
       if (!(isMenuAnimRunning(*((u8 *) (((s8 *) D_80108220) + 0xFCD))) & 0xFF) && !(isMenuAnimRunning(*((u8 *) (((s8 *) D_80108220) + 0xFCE))) & 0xFF))
@@ -48,21 +48,21 @@ inline static u32 inline_fn(s8 *arg0)
       break;
 
     case 2:
-      temp_v0 = *((s8 *) (((s8 *) D_80108220) + 0x84F));
-      if (temp_v0 > 0)
+      blinkTimer = *((s8 *) (((s8 *) D_80108220) + 0x84F));
+      if (blinkTimer > 0)
       {
-        *((s8 *) (((s8 *) D_80108220) + 0x84F)) = (s8) (temp_v0 - 1);
+        *((s8 *) (((s8 *) D_80108220) + 0x84F)) = (s8) (blinkTimer - 1);
       }
       else
       {
-        var_s0 = 0;
+        shownCount = 0;
         if (*((s32 *) (((s8 *) D_80108220) + 0x52C + (*((s8 *) (((s8 *) D_80108220) + 0x84E)) * 4))) != 0)
         {
           do
           {
             if (*((s32 *) (((s8 *) D_80108220) + 0x52C + (*((s8 *) (((s8 *) D_80108220) + 0x84E)) * 4))) != 0)
             {
-              if (var_s0 == 0)
+              if (shownCount == 0)
               {
                 func_800F5CD0_code_800F4F08(*((s8 *) (((s8 *) D_80108220) + 0x84E)), 1, 1);
               }
@@ -70,16 +70,16 @@ inline static u32 inline_fn(s8 *arg0)
               {
                 func_800F5CD0_code_800F4F08(*((s8 *) (((s8 *) D_80108220) + 0x84E)), 1, 0);
               }
-              var_s0 += 1;
+              shownCount += 1;
               *((s8 *) (((s8 *) D_80108220) + 0x84F)) = 3;
               *((s32 *) (((s8 *) D_80108220) + 0x52C + (*((s8 *) (((s8 *) D_80108220) + 0x84E)) * 4))) -= 1;
             }
             else
             {
-              ++var_s0;
+              ++shownCount;
             }
           }
-          while (var_s0 != 2);
+          while (shownCount != 2);
         }
         else
         {
@@ -98,7 +98,7 @@ inline static u32 inline_fn(s8 *arg0)
           func_800F784C_code_800F784C(5, 0, 0);
           func_800F6910();
           startMenuAnim((s8 *) D_80108220 + 0xFCE, 0, 1, 0, 0, 0, 1);
-          func_800FD614_code_800F784C((s8 *) D_80108220 + 0x20C, 5, var_s5);
+          func_800FD614_code_800F784C((s8 *) D_80108220 + 0x20C, 5, baseY);
           return;
         }
         startMenuAnim((s8 *) D_80108220 + 0x84D, 0, 1, 0, 0, 0, 1);
@@ -109,33 +109,33 @@ inline static u32 inline_fn(s8 *arg0)
 
   if ((arg0 == 3) && ((inline_fn((s8 *) gameState) == 1) || (((inline_fn((s8 *) gameState) != 0) && (((s32) inline_fn((s8 *) gameState)) < 8)) && (((s32) inline_fn((s8 *) gameState)) >= 6))))
   {
-    var_s5 += 0x10;
+    baseY += 0x10;
   }
 
-  for (var_s2 = 0; var_s2 < D_80093274; ++var_s2)
+  for (objectIndex = 0; objectIndex < raceObjectCount; ++objectIndex)
   {
-    temp_v1_4 = (s8) (*((s8 *) (((s8 *) D_80108220) + 0x84E)));
-    var_s1 = 0xC8;
-    if ((temp_v1_4 >= var_s2) && ((var_s1 = 0, var_s2 == temp_v1_4)))
+    selectedPlayer = (s8) (*((s8 *) (((s8 *) D_80108220) + 0x84E)));
+    highlightAmount = 0xC8;
+    if ((selectedPlayer >= objectIndex) && ((highlightAmount = 0, objectIndex == selectedPlayer)))
     {
-      var_s0_2 = var_s2 << 5;
-      var_s1 = func_80057108(*((u8 *) (((s8 *) D_80108220) + 0x84D)));
+      highlightOffset = objectIndex << 5;
+      highlightAmount = func_80057108(*((u8 *) (((s8 *) D_80108220) + 0x84D)));
     }
     else
     {
-      var_s0_2 = var_s2 << 5;
+      highlightOffset = objectIndex << 5;
     }
-    func_800578C4((var_s0_2 + 0x54C) + D_80108220, arg1, var_s1);
-    func_800578C4((var_s0_2 + 0x64C) + D_80108220, arg1, var_s1);
-    func_800578C4((var_s0_2 + 0x74C) + D_80108220, arg1, var_s1);
-    func_800578C4((var_s0_2 + 0x20C) + D_80108220, var_s5, 0);
-    func_800578C4((var_s0_2 + 0x30C) + D_80108220, var_s5, 0);
-    var_s0_2 += 0x40C;
-    func_800578C4(var_s0_2 + D_80108220, var_s5, 0);
+    func_800578C4((highlightOffset + 0x54C) + D_80108220, arg1, highlightAmount);
+    func_800578C4((highlightOffset + 0x64C) + D_80108220, arg1, highlightAmount);
+    func_800578C4((highlightOffset + 0x74C) + D_80108220, arg1, highlightAmount);
+    func_800578C4((highlightOffset + 0x20C) + D_80108220, baseY, 0);
+    func_800578C4((highlightOffset + 0x30C) + D_80108220, baseY, 0);
+    highlightOffset += 0x40C;
+    func_800578C4(highlightOffset + D_80108220, baseY, 0);
   }
 
   func_800FD614_code_800F784C((s8 *) D_80108220 + 0x54C, 3, arg1);
   func_800F6230_code_800F4F08();
-  func_800FD614_code_800F784C((s8 *) D_80108220 + 0x20C, 5, var_s5);
+  func_800FD614_code_800F784C((s8 *) D_80108220 + 0x20C, 5, baseY);
   func_800F5E14_code_800F4F08(0);
 }

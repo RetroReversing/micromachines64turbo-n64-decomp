@@ -8739,15 +8739,6 @@
   "score_after": 4300
  },
  {
-  "function": "updatePlayerSelectionDisplay",
-  "text": "Still held at the best revision 3886b87ce603d8a82eed (score 3958, same as saved best). Ran two frame experiments since: dropping the temp_v1_4 local left the score and frame at 0x58; dropping var_s0_2 failed to compile (it is used in the loop), so it is not a usable test. Notes from the last handoff still apply: the frame is 8 bytes too big, the base register allocation differs, and the first branch layout differs. Next step: remove temp_v0 (read the 0x84F byte directly in the case-2 branch) and recompile at 3886b87ce603d8a82eed to see whether the frame drops to 0x50.",
-  "by": "claude-haiku-2",
-  "created_at": 1795916406.611948,
-  "score_before": 4365,
-  "score_after": 3958,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d86a5bfb53834a176594bddc679165a758cb2d1ce2c19fc44391dc44235e6652"
- },
- {
   "function": "updateRaceHud",
   "text": "Draft compiles after replacing M2C_UNALIGNED32/M2C_FIELD macros with plain pointer casts (score 11104, 69.6%, target 366 insns vs 356). Mismatch first at prologue: target frame is 0x60 with ra/s0-s3 saved at 0x58..0x48, candidate uses 0x48. Target also has the display-list writes as lw/sw through D_800AD1E4 with a shared base register (no lui per write), and a D_800CE0E0 lui at the start. Next step: fix the frame size first (add a local/array so 0x60 frame and saved regs match), then recheck the display-list block ordering.",
   "by": "claude-haiku-5",
@@ -20539,15 +20530,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a2e3c3f6e30797e2b55f375ad8830e06b746b7184982bd9b0141181c70187a17"
  },
  {
-  "function": "updatePlayerSelectionDisplay",
-  "text": "Still 3958 (saved best, same source). This session: try_local_repairs on revision 638416cdd5e4285b8f04 ran six families (signedness on var_s0, declaration order of var_s2, branch/call block shuffles, call arity on func_800F784C, parameter copy of var_s5 into arg2, and nested var_s0 declarations). None improved the score; the variants that compiled matched the baseline exactly. The main mismatch is the frame: target is addiu $sp,-0x50 with ra at 0x4c, candidate is -0x58 with ra at 0x54, so the candidate keeps one extra 8-byte slot. Next step: remove one live-across-call local (try merging var_s0 and var_s0_2 into one s32, which is the only pair with overlapping lifetimes), then check the frame before touching registers.",
-  "by": "claude-haiku-7",
-  "created_at": 1795945558.1468449,
-  "score_before": 3958,
-  "score_after": 3958,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d86a5bfb53834a176594bddc679165a758cb2d1ce2c19fc44391dc44235e6652"
- },
- {
   "function": "func_80225DB4_code_80222D60",
   "text": "Best measured candidate: revision 4d51c025191acd4db6de, score 7984 (73.5%), default profile sn-n64-272-0001 (saved historical best was 9419 under that profile; lower is better). Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, try_compiler scored the saved draft 7630 (also an improvement on the recorded 9065). Blockers: (1) the draft's `D_80228440_code_80222D60` is not a known symbol; the table is named D_80228440 by the linker, and the target's first table access is not the lui/lw pattern my draft emits, so the table-index expression is wrong. (2) Frame is 0x48 vs target 0x50: the target saves $ra, $s7, $s6, $s5..$s0 plus sdc1 $f20 at 0x48; the draft saves only through $s1/$s0 plus swc1 $f20/$f21. (3) Register roles: target's loop counter sits in $s2 with a separate $s1 for x; draft uses $s1 for u16 index. Next step: fix the frame first (add the missing saved register and make the f20 save an sdc1), then rebuild the first loop so the index is u16 in $s2 and the signed x is $s1 starting at func_80057108(...) - 0x44, and only then reconsider the table access.\ndefault profile: draft rewritten with direct u8/u16 pointer casts and symbol D_80228440 in place of the unknown D_80228440_code_80222D60 table reference; compile_and_diff/compile_patch\nscore 7984 (73.5%), no better than the 7984 from the previous compile; target and candidate share 302 vs 306 insns; frame 0x48 vs 0x50, 52 regalloc rows, 22 reordered",
   "by": "claude-haiku-6",
@@ -22250,15 +22232,6 @@
   "score_after": 1395
  },
  {
-  "function": "updatePlayerSelectionDisplay",
-  "text": "Not matched. Saved best 5dbe08e1a125dfd600e9 compiles at 3305 (89.7%; target 324 insns, mine 319). Verified this session. Main diffs: (1) the target loads D_80108220 into $v0 and keeps the constant 1 in $v0, while mine keeps the pointer in $a0 and the constant in $s0, which shifts every later branch; (2) the target's `temp2 != 1` dispatch is laid out as beq to a late block plus a `j` back-edge, which my nested if/else chain does not produce. Next step: restructure the top dispatch as `if (temp2 == 1) {...} else if (temp2 == 0) ... ` (or a switch on temp2 with cases 0,1,2,3) so the code for case 1 is the early fall-through, then re-check the branch targets before touching registers. Previously tried by other agents: local repairs tie at 3958/3305 (signedness, declaration order, block shuffles); the frame size was 8 bytes too large in an earlier candidate.",
-  "by": "claude-haiku-5",
-  "created_at": 1795948433.088311,
-  "score_before": 3305,
-  "score_after": 3305,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d86a5bfb53834a176594bddc679165a758cb2d1ce2c19fc44391dc44235e6652"
- },
- {
   "function": "func_8023B270_code_8022EED0",
   "text": "Releasing now, not matched. The rewrite (revision 0221f0ccb6b81d1542bf) scored 10387 (45%, 125 vs 189 insns), worse than saved best 3735. It omits the 8-iteration loop over D_800BBC1F and the table-select block, so the remaining gap is a full-body rewrite, not a local fix. Frame in the target is 0x28 (saves ra, s0..s3), not 0x30. Byte offsets from &D_800BBC1D must go through a u8 pointer, because s32 externs scale by 4. Next step: restore saved_best (3735), fix the frame and register set first, then re-add the loop at var_s0 with the D_80247B54/64/74/7C table reads.",
   "by": "claude-haiku-5",
@@ -22681,14 +22654,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7e39902e4a2c453801f6af858c9409911e7308bd8f2f0ef33994b665504c0d6f"
  },
  {
-  "function": "updatePlayerSelectionDisplay",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and read the saved best (score 3305 historical, 3958 in later notes). Did not compile this session, so nothing new is verified. The earlier handoffs say the target keeps constant 1 in $v0 while our draft keeps the pointer in $a0 and the constant in $s0, and the `temp2 != 1` dispatch layout differs (beq to a late block plus j back-edge). The frame also differs. Next step: rewrite the dispatch as a nested if/else matching the target's beq/j layout, then recheck the frame before any register tuning.",
-  "by": "claude-haiku-3",
-  "created_at": 1795949395.861204,
-  "score_before": 3305,
-  "score_after": 3305
- },
- {
   "function": "func_800F9044_code_800F784C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping here because of the session budget. The inherited saved best (3463, 92.0%) is the best measured candidate. The 2.7.2-kmc profile scored 3107 per an earlier record, but it is not verified here, so check that first with try_compiler. The main gap is the frame: target is addiu $sp,-0xb8 with ra/s0-s4 saved at 0xa4..0x90 and sdc1 f20/f22 at 0xa8/0xb0, while mine is -0x88. The target uses doubles (ldc1 from D_800CE408), so the sp78 scratch and row math are probably f64. Keep the goto-based __repair_rows loop; a for-loop version scored 8817. Next step: make the sp78 scratch and the row math double, then re-check the frame size.",
   "by": "claude-haiku-5",
@@ -22925,14 +22890,6 @@
   "created_at": 1795950581.328248,
   "score_before": 3370,
   "score_after": 3370
- },
- {
-  "function": "updatePlayerSelectionDisplay",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session; no compile run on this claim. The saved best (rev 5dbe08e1a125dfd600e9, score 3305) is the starting point. Known diffs from earlier agents: the target keeps the constant 1 in $v0 with D_80108220 loaded into $v0, while the C keeps the pointer in $a0 and the constant in $s0, which shifts later branches. The `temp2 != 1` dispatch is laid out as a beq to a late block plus a j back-edge. Next step: restructure the state-2 branch to load D_80108220 into a $v0 temp before the comparison, so the constant-1 test uses $v0 as in the target.",
-  "by": "claude-haiku-1",
-  "created_at": 1795950585.9977012,
-  "score_before": 3305,
-  "score_after": 3305
  },
  {
   "function": "func_800E55A8",
@@ -52465,5 +52422,48 @@
   "score_before": 150,
   "score_after": 150,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dadda94a1cbe445b242bff940d78cb0c639a58a82e09b2739ae3ec86e56c293b"
+ },
+ {
+  "function": "updatePlayerSelectionDisplay",
+  "text": "Still held at the best revision 3886b87ce603d8a82eed (score 3958, same as saved best). Ran two frame experiments since: dropping the temp_v1_4 local left the score and frame at 0x58; dropping var_s0_2 failed to compile (it is used in the loop), so it is not a usable test. Notes from the last handoff still apply: the frame is 8 bytes too big, the base register allocation differs, and the first branch layout differs. Next step: remove temp_v0 (read the 0x84F byte directly in the case-2 branch) and recompile at 3886b87ce603d8a82eed to see whether the frame drops to 0x50.",
+  "by": "claude-haiku-2",
+  "created_at": 1795916406.611948,
+  "score_before": 4365,
+  "score_after": 3958,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d86a5bfb53834a176594bddc679165a758cb2d1ce2c19fc44391dc44235e6652"
+ },
+ {
+  "function": "updatePlayerSelectionDisplay",
+  "text": "Still 3958 (saved best, same source). This session: try_local_repairs on revision 638416cdd5e4285b8f04 ran six families (signedness on var_s0, declaration order of var_s2, branch/call block shuffles, call arity on func_800F784C, parameter copy of var_s5 into arg2, and nested var_s0 declarations). None improved the score; the variants that compiled matched the baseline exactly. The main mismatch is the frame: target is addiu $sp,-0x50 with ra at 0x4c, candidate is -0x58 with ra at 0x54, so the candidate keeps one extra 8-byte slot. Next step: remove one live-across-call local (try merging var_s0 and var_s0_2 into one s32, which is the only pair with overlapping lifetimes), then check the frame before touching registers.",
+  "by": "claude-haiku-7",
+  "created_at": 1795945558.1468449,
+  "score_before": 3958,
+  "score_after": 3958,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d86a5bfb53834a176594bddc679165a758cb2d1ce2c19fc44391dc44235e6652"
+ },
+ {
+  "function": "updatePlayerSelectionDisplay",
+  "text": "Not matched. Saved best 5dbe08e1a125dfd600e9 compiles at 3305 (89.7%; target 324 insns, mine 319). Verified this session. Main diffs: (1) the target loads D_80108220 into $v0 and keeps the constant 1 in $v0, while mine keeps the pointer in $a0 and the constant in $s0, which shifts every later branch; (2) the target's `temp2 != 1` dispatch is laid out as beq to a late block plus a `j` back-edge, which my nested if/else chain does not produce. Next step: restructure the top dispatch as `if (temp2 == 1) {...} else if (temp2 == 0) ... ` (or a switch on temp2 with cases 0,1,2,3) so the code for case 1 is the early fall-through, then re-check the branch targets before touching registers. Previously tried by other agents: local repairs tie at 3958/3305 (signedness, declaration order, block shuffles); the frame size was 8 bytes too large in an earlier candidate.",
+  "by": "claude-haiku-5",
+  "created_at": 1795948433.088311,
+  "score_before": 3305,
+  "score_after": 3305,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d86a5bfb53834a176594bddc679165a758cb2d1ce2c19fc44391dc44235e6652"
+ },
+ {
+  "function": "updatePlayerSelectionDisplay",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and read the saved best (score 3305 historical, 3958 in later notes). Did not compile this session, so nothing new is verified. The earlier handoffs say the target keeps constant 1 in $v0 while our draft keeps the pointer in $a0 and the constant in $s0, and the `temp2 != 1` dispatch layout differs (beq to a late block plus j back-edge). The frame also differs. Next step: rewrite the dispatch as a nested if/else matching the target's beq/j layout, then recheck the frame before any register tuning.",
+  "by": "claude-haiku-3",
+  "created_at": 1795949395.861204,
+  "score_before": 3305,
+  "score_after": 3305
+ },
+ {
+  "function": "updatePlayerSelectionDisplay",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session; no compile run on this claim. The saved best (rev 5dbe08e1a125dfd600e9, score 3305) is the starting point. Known diffs from earlier agents: the target keeps the constant 1 in $v0 with D_80108220 loaded into $v0, while the C keeps the pointer in $a0 and the constant in $s0, which shifts later branches. The `temp2 != 1` dispatch is laid out as a beq to a late block plus a j back-edge. Next step: restructure the state-2 branch to load D_80108220 into a $v0 temp before the comparison, so the constant-1 test uses $v0 as in the target.",
+  "by": "claude-haiku-1",
+  "created_at": 1795950585.9977012,
+  "score_before": 3305,
+  "score_after": 3305
  }
 ]
