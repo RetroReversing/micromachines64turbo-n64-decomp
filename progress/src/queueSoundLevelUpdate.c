@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 void *popFreeObjectNode();                              /* extern */
 extern M2C_UNK updateSoundNodeLevel;
 
-void queueSoundLevelUpdate(s16 arg0, void *arg1) {
-    void *temp_v0;
+/* Takes a free object node and queues a sound level update for the channel, copying the position vector into the node. */ void queueSoundLevelUpdate(s16 channel, void *pos) {
+    void *node;
 
-    temp_v0 = popFreeObjectNode();
-    M2C_FIELD(temp_v0, s16 *, 0) = 0x16;
-    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &updateSoundNodeLevel;
-    M2C_FIELD(temp_v0, s16 *, 0xC) = arg0;
-    M2C_FIELD(temp_v0, s32 *, 0x10) = (s32) M2C_FIELD(arg1, s32 *, 0);
-    M2C_FIELD(temp_v0, s32 *, 0x14) = (s32) M2C_FIELD(arg1, s32 *, 4);
-    M2C_FIELD(temp_v0, s32 *, 0x18) = (s32) M2C_FIELD(arg1, s32 *, 8);
+    node = popFreeObjectNode();
+    M2C_FIELD(node, s16 *, 0) = 0x16;
+    M2C_FIELD(node, M2C_UNK **, 4) = &updateSoundNodeLevel;
+    M2C_FIELD(node, s16 *, 0xC) = channel;
+    M2C_FIELD(node, s32 *, 0x10) = (s32) M2C_FIELD(pos, s32 *, 0);
+    M2C_FIELD(node, s32 *, 0x14) = (s32) M2C_FIELD(pos, s32 *, 4);
+    M2C_FIELD(node, s32 *, 0x18) = (s32) M2C_FIELD(pos, s32 *, 8);
 }
