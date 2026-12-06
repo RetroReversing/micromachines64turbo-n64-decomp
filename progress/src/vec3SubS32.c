@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void vec3_add(void *arg0, void *arg1, void *arg2) {
-    M2C_FIELD(arg2, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + M2C_FIELD(arg1, s32 *, 0));
-    M2C_FIELD(arg2, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) + M2C_FIELD(arg1, s32 *, 4));
-    M2C_FIELD(arg2, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 8) + M2C_FIELD(arg1, s32 *, 8));
+/* Subtracts two 3-component integer vectors (lhs - rhs) and writes the result to dst. */ void vec3SubS32(void *lhs, void *rhs, void *dst) {
+    M2C_FIELD(dst, s32 *, 0) = (s32) (M2C_FIELD(lhs, s32 *, 0) - M2C_FIELD(rhs, s32 *, 0));
+    M2C_FIELD(dst, s32 *, 4) = (s32) (M2C_FIELD(lhs, s32 *, 4) - M2C_FIELD(rhs, s32 *, 4));
+    M2C_FIELD(dst, s32 *, 8) = (s32) (M2C_FIELD(lhs, s32 *, 8) - M2C_FIELD(rhs, s32 *, 8));
 }
