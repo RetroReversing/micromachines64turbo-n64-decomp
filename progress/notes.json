@@ -8256,7 +8256,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:99a508a025723a3782bad61f954719a83184eb981bb259a02b3344505c994279"
  },
  {
-  "function": "func_80227648_code_80222D60",
+  "function": "drawRaceStandingsEntry",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted beyond the m2c draft this session; no compile was run after claim. The draft uses raw M2C_FIELD offsets for the display-list pointer (D_800AD1E4 with +8 advance), D_800AD200 at 0x11308, and D_8024C2E8 at stride 0xB80 (+0x870 / +0x87B fields). Best known: 4860 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (try_compiler), 6680 under the function's own profile. Next step: replace the raw offsets with a struct for the display-list state and the per-slot struct (guess_struct on arg6 slots), then compile once to find the first mismatch in the stack layout (sp10/sp20/sp28 arrays).",
   "by": "claude-haiku-4",
   "created_at": 1795915795.6453261,
@@ -19258,7 +19258,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e1eb4c2614cfc039f551c7b21943c41275ad509389a76013fb38dae065cae99b"
  },
  {
-  "function": "func_80227648_code_80222D60",
+  "function": "drawRaceStandingsEntry",
   "text": "Compiled the draft (score 6680, 62 differing rows). Linker fails on D_802286C0_code_80222D60, D_80228734_code_80222D60, D_802286E0_code_80222D60, D_802285A4_code_80222D60: rename to the address names (D_802286C0, D_80228734, D_802286E0, D_802285A4) before judging. Main structural mismatch: target keeps f20/f22/f24 as doubles (sdc1/ldc1 at 0x50/0x58/0x60($sp)), draft uses f32 temporaries (swc1/lwc1 $f25). Next step: make the sp10 and sp28 scale computations double-precision, then recheck row 8 (sdc1 $f24 at 0x60($sp)).",
   "by": "claude-haiku-1",
   "created_at": 1795941885.12563,
@@ -20000,7 +20000,7 @@
   "score_after": 280
  },
  {
-  "function": "func_80227648_code_80222D60",
+  "function": "drawRaceStandingsEntry",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tried this session under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (try_compiler): (1) current m2c draft: 4860 (80.3%). (2) same with func_8022517C returning u8, temp_v0 u8, `temp_v0 < 8U`, and `(s8) temp_v0` passed to func_80031820: 5950 (worse; regalloc spreads over more temps). Remaining differences in (1): target computes the arg6 term as `sll $v0,$s0,1; subu $v0,$v0,$s0; sll $v0,$v0,7` (arg6*0x80), ours uses sll 9; target keeps arg6 in $s4 (`move $s4,$a2`) and moves the func_8022517C return into $a0 before andi/sltiu; the (s8) narrowing is `sll $v0,$a0,0x18; sra $a1,$v0,0x18` in target, which the draft lacks. Target also has `lui $v0,0x8023` x6 with `sb $v0,-0x7920($at)` x2 (writes into the D_802286E0 area) that the draft expresses differently. Next step: re-derive the 0xB80 index expression as arg6*0x80 plus a separate term (two statements), and make the (s8) narrowing an explicit s8 local before the call to func_80031820.",
   "by": "claude-haiku-2",
   "created_at": 1795944002.633536,
@@ -29970,7 +29970,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6d5984a18ea822e9a42b162ab2654094d786e05bc78d23faa587055e5d81c65f"
  },
  {
-  "function": "func_80227648_code_80222D60",
+  "function": "drawRaceStandingsEntry",
   "text": "247 insns, best 5910. m2c globals declared M2C_UNK (s32) make `int + &D_global` scale by 4; casting base to (u8*) recovers target shifts. KMC GCC 2.7.2 -mgp32 -mfp32 -O1 -g is a much better profile candidate.\nu8 temp_v0 (worse); byte-pointer casts on D_8024C2E8/D_802286C0/D_80228734; compiler/flag matrix\n6200->5910 with (u8*)&D_8024C2E8; gcc-2.7.2-kmc -mgp32 -mfp32 -O1 -g scores 4235 and removes the sdc1 prologue mismatch",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795996525.629785,
@@ -30526,7 +30526,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
  },
  {
-  "function": "func_80227648_code_80222D60",
+  "function": "drawRaceStandingsEntry",
   "text": "Compiler identified: this function is built by sn-n64-272-0001-as0004 (0001 compiler + 0004 assembler). Evidence: under base 0001 the prologue stores f20..f25 with six swc1 (score 4500); under as0004 -O1 the three target `sdc1 $f20/$f22/$f24` prologue/epilogue saves match byte-for-byte and score drops to 2100. No other profile tried came close (0006/0004/gcc-2.8.1/KMC/970404 >= 4773; -O2 10725; base -mfp64 4630). Remaining 2100-point gap is a register-allocation swap (target $s4=arg2, $s5=func_8022517C result saved in beqz delay slot; candidate $s5=arg2, $s4=result) plus address-load order and operand spellings (symbolic %hi/%lo vs raw lui 0x8023/addiu). Ideas that did NOT change the score: fixing func_80031820 to its matched 2-arg signature, moving/casting temp_v0, reordering declarations, adding dummy locals, -fno-gcse/-fno-schedule-insns/-fno-expensive-optimizations. suggest(compiler=\"sn-n64-272-0001-as0004\", source=<candidate C>, text=<sdc1 prologue evidence>) is the likely way to get the profile changed once C matches.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1796000171.704787,
@@ -30817,7 +30817,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5c24636d5968fa8199cb92336fd9d754dc4241e63f1b2592646f259af69e6805"
  },
  {
-  "function": "func_80227648_code_80222D60",
+  "function": "drawRaceStandingsEntry",
   "text": "Compiler is sn-n64-272-0001-as0004 (0001+0004 assembler): target sdc1/ldc1 FP prologue, as0004 score 2100 vs base 4500 on identical C. Under as0004 remaining diffs: arg2 in $s5 not $s4, func result copied to $s4 not $a0->$s5, 10 operand diffs from address relocations. Raw address literals scored 1675 (other agent) but emitted lui 0x8022/ori instead of target lui 0x8023/addiu. Early `s16 temp_a1 = arg2` copy had no effect on regalloc. Need exact score 0 trial before suggest() can propose compiler change.\ntemp_a1=arg2 early copy; compiler matrix; raw literals (other agent, 1675)\nown profile 4500; as0004 2100; early copy no effect",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1796001872.359694,
@@ -31083,7 +31083,7 @@
   "score_after": 990
  },
  {
-  "function": "func_80227648_code_80222D60",
+  "function": "drawRaceStandingsEntry",
   "text": "Best rev 8d4aa7fd35d66203a2dc: project 3245, as0004 845. Right profile is sn-n64-272-0001-as0004 (same flags): fixes sdc1/ldc1 float-pair prologue/epilogue and double loads; base project compiler cannot reach 0. Wins this session: D_802286E0 byte accesses as raw *((u8*)0x802286E0+arg6) (2100->1215 as0004), D_802285A4 as *(s32*)0x802285A4 (->915), temp_a2 base-first with `u8 *abase=&D_802286C0; s32 aoff=arg6*2; temp_a2=abase+aoff` (->845). Keeping D_80228734/D_802286C0 symbolic is better than raw (raw gave 2320/2860). No gain from u8/s32 temp_v0, declaration reorder, array types, q-index locals, operand swaps, local repairs (3567/4187/unchanged). Remaining: s4/s5 allocation swap (target arg2 in s4, call result in s5), D_80228734 base computed before index, addu operand order. Next step: try a struct-typed 0x30-stride view of D_80228734 records under as0004.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1796004808.432075,
@@ -33056,7 +33056,7 @@
   "score_after": 13060
  },
  {
-  "function": "func_80227648_code_80222D60",
+  "function": "drawRaceStandingsEntry",
   "text": "[Released without compiling it once; notes not checked by a compile.] Huge 988-byte function, long history. Rechecked as0004: baseline 845 (9 regalloc, 2 operand, 2 inserted, 3 deleted). compiler_experiments: raw q address only -> 935; raw q + raw abase -> 1480 (both worse). Target materializes D_80228734/D_802286C0 as literal lui/addiu; named externs emit %hi/%lo. Shared this as proposal #4294967873. Project compiler cannot match (3245).",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1796014848.940532,
@@ -35001,7 +35001,7 @@
   "score_after": 16095
  },
  {
-  "function": "func_80227648_code_80222D60",
+  "function": "drawRaceStandingsEntry",
   "text": "[Released without compiling it once; notes not checked by a compile.] Own-profile best 3245; as0004 profile rechecked 845 (9 regalloc, 3 missing, 2 extra, 2 operand). as0004 diff essentials: target `move $s4,$a2` / `move $a0,$v0; andi $v0,$a0,0xff` / `move $s5,$a0` (inside if) vs candidate $s4 everywhere; target `addu $at,$at,$s0` vs candidate `addu $at,$s0,$at` in the D_802286E0 accesses. The target's literal `lui $v0,0x8023; addiu $v0,$v0,-0x78cc` is byte-equivalent to `%hi/%lo(D_80228734)` (low 0x8734 >= 0x8000), so those two 'operand' rows are likely display-only. No matched twin (find_similar empty). Compiler experiments this session (as0004, diagnostic): baseline 845; move temp_v0 declaration to top 845; `s32 temp_v0` 2275 (worse); flip 0x802286E0 operand order 845; raw q address 935; flip var_s3 operand order 845; raw q + raw abase 1480.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1796025683.6054862,
@@ -37787,7 +37787,7 @@
   "score_after": 3107
  },
  {
-  "function": "func_80227648_code_80222D60",
+  "function": "drawRaceStandingsEntry",
   "text": "Profile probe: this saved C scores 1565 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (599 functions of this project were built with it), 3245 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1796041901.333046,
@@ -41547,7 +41547,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b5bf2ccf4e406c000dc882fc54a71c5ca9af4a1ea8a8ba18d1c13b90e780a71b"
  },
  {
-  "function": "func_80227648_code_80222D60",
+  "function": "drawRaceStandingsEntry",
   "text": "Normal profile still 3245 (paired f32 saves vs sdc1, other scheduling); as0004 with explicit -O1 flags confirmed 845. Hardcoding just 80228734 with a base temp improved diagnostic to 795; hardcoding 802286C0 independently worsened to 1370. as0004 remaining key differences: preservation of selector via $a0/$s5 vs $s4 (prologue $s4/$s5 swap), materialization timing of 80228734, $at addition operand order for flag bytes. Changing selector local to s32 worsens. Do not apply the diagnostic profile as matched.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796416391.28048,
@@ -42695,7 +42695,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
  },
  {
-  "function": "func_80227648_code_80222D60",
+  "function": "drawRaceStandingsEntry",
   "text": "as0004 -O1 trial 0a76ab4823c5db95c46a scores 795 using the matched callee's u8 prototype and hardcoded q base. Symbolic flag table worsened to 2145. Normal profile -mfp64 worsened, -mgp32 -mfp32 unchanged. As0004 still allocates raw selector directly to s4 instead of a0 then delay-slot copy to s5.\nHardcoded q base while spelling index first; tried symbolic flag bytes and FP mode flags.\nDiagnostic 795 retained; symbolic table 2145; no normal-profile improvement.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796427545.17359,
@@ -43497,7 +43497,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
  },
  {
-  "function": "func_80227648_code_80222D60",
+  "function": "drawRaceStandingsEntry",
   "text": "Normal assembler still expands FP pairs (3245); as0004 -O1 with u8/u32 selector locals worsened to 2060/2080, s8 q index temp and hardcoded base 850, sn-0004 6658. Historical as0004 795 remains best. Next step: try separate raw selector value and an explicitly signed nested-block cast shared between lookup and call.\nDiagnostic -O1 selector widths and alternate assembler\nWorse than saved diagnostic 795; normal 3245 unchanged.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796432579.7443268,
@@ -45745,7 +45745,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
  },
  {
-  "function": "func_80227648_code_80222D60",
+  "function": "drawRaceStandingsEntry",
   "text": "Retained 3245 normal and 795 alternative. Widening the selector local worsens to 4675 normal and 1980\u20132080 with alternate assembler and widened prototypes; widen return alone gave 935 alternate. Target final comparison explicitly sign-extends the saved raw result, so separate raw and signed uses rather than promoting an s8 early.\nDifferent selector return/local widths and hardcoded row addressing.\nNo improvement; width change sign-extends before the first branch and loses the target mask and delay-slot copy.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796484725.6718972,
@@ -46899,7 +46899,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:9bb924261f557d7f5fe24c93bdc38df6762f7da0353086d0a15a063c57bb70d8"
  },
  {
-  "function": "func_80227648_code_80222D60",
+  "function": "drawRaceStandingsEntry",
   "text": "Symbolic base placed in a local and row as (row+row+row)*16 improve normal 3245\u21923145 and as0004 -O1 795\u2192745. Normal assembler still expands MIPS III FP pairs. Target copies raw selector v0\u2192a0, tests its low byte, and copies a0\u2192s5 in branch slot; saved C keeps raw in s4 and lacks slot copy. Assignment in condition did not help. Next: separate selector into block-local raw return and saved byte, use a labeled jump for the out-of-range path.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796489264.2084339,

@@ -8,7 +8,7 @@ s32 func_80225034_code_80222D60(void *, u8, s32);
 s32 func_80225150_code_80222D60(u16);
 s32 func_8022517C_code_80222D60(s32);
 s32 func_80225A84_code_80222D60(void);
-s32 func_80227648_code_80222D60(s32, s16, s32, f32, f32, f32, s32);
+s32 drawRaceStandingsEntry(s32, s16, s32, f32, f32, f32, s32);
 s32 func_80227A24_code_80222D60(s32, s16, s32, f32, f32, f32, s32, s32);
 s32 sprintf();
 extern void *gameState;
@@ -81,7 +81,7 @@ s32 drawRaceStandings(void) {
                 rowHeight = 0xF0;
             { s32 clipped = (~rowHeight >> 31) & rowHeight; rowHeight = clipped; }
             func_800EABB0(baseY - 2, 0, baseY + 0x52, rowHeight + 2);
-            func_80227648_code_80222D60(spriteSlot, rowX, 0, rowScale, rowScale, rowScale, (s32) rowIndex);
+            drawRaceStandingsEntry(spriteSlot, rowX, 0, rowScale, rowScale, rowScale, (s32) rowIndex);
             func_80227A24_code_80222D60(spriteSlot, rowX, 0, rowScale, rowScale, rowScale, 0xB, func_8022517C_code_80222D60((s32) rowIndex));
             dlCmd = *gfxCursorPtr;
             *gfxCursorPtr = (u8 *)dlCmd + 8;

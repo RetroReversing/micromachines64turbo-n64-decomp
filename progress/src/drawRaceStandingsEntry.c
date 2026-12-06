@@ -33,15 +33,15 @@ extern M2C_UNK D_802286E0;
 extern M2C_UNK D_80228734;
 extern M2C_UNK D_8024C2E8;
 
-void func_80227648_code_80222D60(s16 arg0, s16 arg1, s16 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6) {
-    s32 sp10[3];
-    s16 sp20[3];
-    s16 sp28[3];
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s8 temp_v0;
-    void *temp_a2;
-    void *temp_s1;
+/* Draws one race-standings entry: updates its slot animation, then emits the transform matrix and either the icon texture or the wide-part draw. */ void drawRaceStandingsEntry(s16 posX, s16 posY, s16 posZ, f32 scaleX, f32 scaleY, f32 scaleZ, s32 slot) {
+    s32 posFixed[3];
+    s16 rotFixed[3];
+    s16 scaleFixed[3];
+    s32 matrixAddr;
+    s32 matrixPhysAddr;
+    s8 iconId;
+    void *slotPalEntry;
+    void *cmdA;
     void *temp_v1;
     void *temp_v1_10;
     void *temp_v1_2;
@@ -52,7 +52,7 @@ void func_80227648_code_80222D60(s16 arg0, s16 arg1, s16 arg2, f32 arg3, f32 arg
     void *temp_v1_7;
     void *temp_v1_8;
     void *temp_v1_9;
-    void *var_s3;
+    void *slotData;
 
     temp_v1 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
     M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v1 + 8);
@@ -63,46 +63,46 @@ void func_80227648_code_80222D60(s16 arg0, s16 arg1, s16 arg2, f32 arg3, f32 arg
     M2C_FIELD(temp_v1_2, s32 *, 0) = 0xBA001301;
     M2C_FIELD(temp_v1_2, s32 *, 4) = 0x80000;
     {
-    s32 raw = func_8022517C_code_80222D60(arg6);
-    temp_v0 = raw;
+    s32 raw = func_8022517C_code_80222D60(slot);
+    iconId = raw;
     if ((u8) raw >= 8) goto transform;
     {
         u8 *q;
-        var_s3 = (arg6 * 0xB80) + (u8 *)&D_8024C2E8;
-        { s32 row = temp_v0; u8 *base = (u8 *)&D_80228734; q = base + (row + row + row) * 16; }
-        { u8 *abase = (u8 *)&D_802286C0; s32 aoff = arg6 * 2; temp_a2 = abase + aoff; }
-        if (M2C_FIELD(var_s3, s32 *, 0x870) == *(s32 *)(q + (M2C_FIELD(temp_a2, s16 *, 0) * 4))) {
-            if (M2C_FIELD(var_s3, u8 *, 0x87B) != 0) {
-                if (*((u8 *)&D_802286E0 + arg6) == 0) {
-                    *((u8 *)&D_802286E0 + arg6) = 1;
-                    func_80031820(temp_v0, M2C_FIELD(temp_a2, u8 *, 1), temp_a2);
+        slotData = (slot * 0xB80) + (u8 *)&D_8024C2E8;
+        { s32 row = iconId; u8 *base = (u8 *)&D_80228734; q = base + (row + row + row) * 16; }
+        { u8 *abase = (u8 *)&D_802286C0; s32 aoff = slot * 2; slotPalEntry = abase + aoff; }
+        if (M2C_FIELD(slotData, s32 *, 0x870) == *(s32 *)(q + (M2C_FIELD(slotPalEntry, s16 *, 0) * 4))) {
+            if (M2C_FIELD(slotData, u8 *, 0x87B) != 0) {
+                if (*((u8 *)&D_802286E0 + slot) == 0) {
+                    *((u8 *)&D_802286E0 + slot) = 1;
+                    func_80031820(iconId, M2C_FIELD(slotPalEntry, u8 *, 1), slotPalEntry);
                 }
             } else {
-                *((u8 *)&D_802286E0 + arg6) = 0;
+                *((u8 *)&D_802286E0 + slot) = 0;
             }
         }
-        updateHudAnimation(var_s3);
+        updateHudAnimation(slotData);
     }
     }
 transform:
-    temp_s0 = M2C_FIELD(renderState, s32 *, 0x11308);
-    M2C_FIELD(renderState, s32 *, 0x11308) = (s32) (temp_s0 + 0x40);
-    sp20[1] = 0;
-    sp20[2] = 0;
-    sp20[0] = 0;
-    sp10[0] = (s32) ((f32) arg0 * D_80222D08);
-    sp10[1] = (s32) ((f32) arg1 * D_80222D08);
-    sp10[2] = (s32) ((f32) arg2 * D_80222D08);
-    sp28[0] = (s16) (s32) (((f64) arg3 / D_80222D10) * D_80222D18);
-    sp28[1] = (s16) (s32) (((f64) arg4 / D_80222D10) * D_80222D18);
-    sp28[2] = (s16) (s32) (((f64) arg5 / D_80222D10) * D_80222D18);
-    buildTransformMatrix(sp10, sp20, sp28, temp_s0);
-    temp_s1 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
-    M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_s1 + 8);
-    M2C_FIELD(temp_s1, s32 *, 0) = 0x01040040;
-    temp_s0_2 = osVirtualToPhysical(temp_s0);
-    M2C_FIELD(temp_s1, s32 *, 4) = (s32) ((temp_s0_2 - osVirtualToPhysical(M2C_FIELD(&gfxCursor, s32 *, 0x1C))) + 0x01000000);
-    if (temp_v0 == 8) {
+    matrixAddr = M2C_FIELD(renderState, s32 *, 0x11308);
+    M2C_FIELD(renderState, s32 *, 0x11308) = (s32) (matrixAddr + 0x40);
+    rotFixed[1] = 0;
+    rotFixed[2] = 0;
+    rotFixed[0] = 0;
+    posFixed[0] = (s32) ((f32) posX * D_80222D08);
+    posFixed[1] = (s32) ((f32) posY * D_80222D08);
+    posFixed[2] = (s32) ((f32) posZ * D_80222D08);
+    scaleFixed[0] = (s16) (s32) (((f64) scaleX / D_80222D10) * D_80222D18);
+    scaleFixed[1] = (s16) (s32) (((f64) scaleY / D_80222D10) * D_80222D18);
+    scaleFixed[2] = (s16) (s32) (((f64) scaleZ / D_80222D10) * D_80222D18);
+    buildTransformMatrix(posFixed, rotFixed, scaleFixed, matrixAddr);
+    cmdA = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
+    M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (cmdA + 8);
+    M2C_FIELD(cmdA, s32 *, 0) = 0x01040040;
+    matrixPhysAddr = osVirtualToPhysical(matrixAddr);
+    M2C_FIELD(cmdA, s32 *, 4) = (s32) ((matrixPhysAddr - osVirtualToPhysical(M2C_FIELD(&gfxCursor, s32 *, 0x1C))) + 0x01000000);
+    if (iconId == 8) {
         temp_v1_3 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
         M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v1_3 + 8);
         M2C_FIELD(temp_v1_3, s32 *, 0) = 0xFD100000;
@@ -132,7 +132,7 @@ transform:
         M2C_FIELD(temp_v1_9, s32 *, 0) = 0x06000000;
         M2C_FIELD(temp_v1_9, M2C_UNK **, 4) = &D_20CC580;
     } else {
-        drawObjectPartsWide(var_s3);
+        drawObjectPartsWide(slotData);
     }
     temp_v1_10 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
     M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v1_10 + 8);
