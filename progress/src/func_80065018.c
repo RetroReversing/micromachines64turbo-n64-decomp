@@ -1,6 +1,6 @@
 void func_8004C9D8();
 void drawLapCounterHud();
-void func_80063120();
+void drawRacerHudBadge();
 void func_80063270();
 void func_80063698();
 s32 addFormattedTextEntry();
@@ -151,7 +151,7 @@ void func_80065018(void)
     var_s1 = 0x2D;
     if (D_800BD2A2 == 1)
     {
-      func_80063120(D_800BD2D0);
+      drawRacerHudBadge(D_800BD2D0);
     }
     if (raceMode == 1)
     {
