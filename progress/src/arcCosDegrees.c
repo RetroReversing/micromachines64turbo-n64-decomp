@@ -2,6 +2,6 @@
 f32 arcSinDegrees();                                /* extern */
 extern f32 D_80025CA8;
 
-f32 func_80029810(void) {
+/* Returns the arc cosine in degrees, computed as 90 minus arcSinDegrees(). */ f32 arcCosDegrees(void) {
     return D_80025CA8 - arcSinDegrees();
 }
