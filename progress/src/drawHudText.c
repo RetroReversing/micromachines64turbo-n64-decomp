@@ -20,7 +20,7 @@ s32 setTextDrawParams(s32, s32, s32, s32, s32, s32, s32);
 s32 func_8004CA54(u8, u8, u8, s32);
 s32 func_80057620(s32, s32);
 s16 func_8005766C(s32, s32, u8 *);
-s16 func_800576E4(s32, s32, u8 *);
+s16 measureTextWidth(s32, s32, u8 *);
 s32 drawTextCharAndAdvance(s32, s32, u8, void *, s32);
 
 /* Draws a multi-line text string at the layout's origin: the block is aligned vertically by f09, and each
@@ -63,7 +63,7 @@ void drawHudText(u8 *arg0, void *arg1_in, s32 arg2_in)
     }
     if (*cursor == 0) return;
     while (1) {
-        lineWidth = func_800576E4(originX & 0xFF, originY & 0xFF, cursor);
+        lineWidth = measureTextWidth(originX & 0xFF, originY & 0xFF, cursor);
         switch (layout->f08) {
         case 0:
             lineX = layout->f00 + layout->f12;

@@ -30,7 +30,7 @@ s32 osVirtualToPhysical(s32);
 M2C_UNK buildTransformMatrix(s32 *, s16 *, s16 *, s32);
 M2C_UNK emitObjectDisplayList(void *);
 M2C_UNK addFormattedTextEntry(M2C_UNK *, s16, s16, M2C_UNK, s32, s32, s32, s32, s32, s32);
-s16 func_800576E4(M2C_UNK, M2C_UNK, s32);
+s16 measureTextWidth(M2C_UNK, M2C_UNK, s32);
 M2C_UNK drawHudText(M2C_UNK *, s32, M2C_UNK);
 s32 getRacerPlace(s32);
 M2C_UNK appendDefaultRdpState();
@@ -282,9 +282,9 @@ u8 func_800F0810(u32 arg0, s32 arg1) {
         if (M2C_FIELD(gameState, u8 *, 0x71) == 2) {
             u32 obj;
             sprintf(raceHudBase + 6, getHudString(0x11), (((s32) ((obj = arg0 - 0x320) - (u32)raceHudBase) >> 7) & 1) + 1);
-            addFormattedTextEntry(&D_800CE130, (s16) (sp9E + ((s32) (0x44 - func_800576E4(3, 0, raceHudBase + 6)) / 2)), (s16) (spA6 - 6), 0, 0, 0, 0, 0, 0, raceHudBase + 6);
+            addFormattedTextEntry(&D_800CE130, (s16) (sp9E + ((s32) (0x44 - measureTextWidth(3, 0, raceHudBase + 6)) / 2)), (s16) (spA6 - 6), 0, 0, 0, 0, 0, 0, raceHudBase + 6);
         } else {
-            addFormattedTextEntry(&D_800CE130, (s16) ((sp9E + ((s32) (0x44 - func_800576E4(3, 0, M2C_FIELD(arg0, s32 *, 0x48))) / 2)) - 1), (s16) (spA6 - 6), 0, 0, 0, 0, 0, 0, M2C_FIELD(arg0, s32 *, 0x48));
+            addFormattedTextEntry(&D_800CE130, (s16) ((sp9E + ((s32) (0x44 - measureTextWidth(3, 0, M2C_FIELD(arg0, s32 *, 0x48))) / 2)) - 1), (s16) (spA6 - 6), 0, 0, 0, 0, 0, 0, M2C_FIELD(arg0, s32 *, 0x48));
         }
         if (M2C_FIELD(arg0, u8 *, 0x78) != 0) {
             drawHudText(&D_800CE134, arg0 + 0x28, 0);
