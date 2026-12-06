@@ -26,7 +26,7 @@ extern u8 gridPlacementPending;
 extern s8 cameraLeashEnabled;
 extern s32 cameraState;
 extern s32 D_801252F4;
-extern s32 func_80054B20;
+extern s32 initRaceObjectByIndex;
 
 /* Advances a racer's start phase each frame: counts down the phase, runs the phase-specific action (grid placement, race-start or countdown handling), and clears the phase timer when done. */ void updateRacerStartPhase(void *racer) {
     s32 phaseValue;
@@ -88,7 +88,7 @@ block_15:
     }
     if ((s16) (*(u16 *)((s8 *)racer + 0x16E)) <= 0) {
         if ((*(u8 *)((s8 *)racer + 0x12E)) == 0) {
-            scheduleObjectCallback(2, &func_80054B20, (*(s16 *)((s8 *)racer + 0x216)));
+            scheduleObjectCallback(2, &initRaceObjectByIndex, (*(s16 *)((s8 *)racer + 0x216)));
             (*(s16 *)((s8 *)racer + 0x160)) = 0;
             return;
         }

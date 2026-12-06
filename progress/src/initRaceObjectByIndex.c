@@ -2,6 +2,6 @@
 s32 initRaceObject();
 extern char raceObjects[];
 
-void func_80054B20(s32 arg0) {
+void initRaceObjectByIndex(s32 arg0) {
     initRaceObject((arg0 * 0x270) + raceObjects);
 }
