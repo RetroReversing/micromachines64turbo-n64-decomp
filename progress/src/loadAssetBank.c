@@ -1,5 +1,5 @@
 void func_8004360C(s32, s32 *, s32);
-void func_800E6240(s32);
+void popDmaHeapBlock(s32);
 s32 func_800E6270(s32);
 void func_80042568(s32 *);
 void loadRomBlockToHeap(s32 *, s32 **);
@@ -20,7 +20,7 @@ extern s32 D_800B2DA0;
     headerBuf = heapAlloc(4, 0);
     func_8004360C(D_800B2DA0, headerBuf, 4);
     bankCount = *headerBuf;
-    func_800E6240(4);
+    popDmaHeapBlock(4);
     tableBytes = bankCount * 4;
     sizeTable = heapAlloc(tableBytes, 0);
     func_8004360C(D_800B2DA0 + 4, sizeTable, tableBytes);
@@ -36,5 +36,5 @@ extern s32 D_800B2DA0;
     D_8009425C = heapAlloc((sizeTable[entryCount] + 1) & ~1, 0);
     loadRomBlockToHeap((s32 *) sp10, &D_8009425C);
     func_80042568(D_8009425C);
-    func_800E6240((s32) func_800E6270(0) - (s32) D_8009425C);
+    popDmaHeapBlock((s32) func_800E6270(0) - (s32) D_8009425C);
 }

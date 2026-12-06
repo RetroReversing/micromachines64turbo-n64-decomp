@@ -17,7 +17,7 @@ s32 func_8004360C(s32, s32 *, s32);         /* extern */
 s32 loadRomBlockToHeap(s32 *, s32 *);                /* extern */
 s32 func_80043928(s32 *, s32, s32);             /* extern */
 s32 *heapAlloc(s32, s32);                   /* extern */
-s32 func_800E6240(s32);                         /* extern */
+s32 popDmaHeapBlock(s32);                         /* extern */
 s32 func_800E6270(s32);                         /* extern */
 extern s32 gTrackGridStream;
 extern s32 *gTrackGridSelect;
@@ -38,7 +38,7 @@ extern s32 *D_800B2F50;
     headerPtr = heapAlloc(4, 0);
     func_8004360C(dataCursor, headerPtr, 4);
     gNodeTableCount = *headerPtr;
-    func_800E6240(4);
+    popDmaHeapBlock(4);
     dataCursor += 4;
     byteCount = gNodeTableCount * 4;
     nodeDataTable = heapAlloc(byteCount, 0);
@@ -51,7 +51,7 @@ extern s32 *D_800B2F50;
     headerPtr = heapAlloc(4, 0);
     func_8004360C(dataCursor, headerPtr, 4);
     gTrackGridCount = *headerPtr;
-    func_800E6240(4);
+    popDmaHeapBlock(4);
     dataCursor += 4;
     byteCount = gTrackGridCount;
     gTrackGridSelect = heapAlloc(byteCount, 0);
@@ -60,6 +60,6 @@ extern s32 *D_800B2F50;
     loadRomBlockToHeap(&dataCursor, &gTrackGridStream);
     gTrackGridCursor = gTrackGridStream + 0xB;
     loadTrackGrids();
-    func_800E6240((s32)func_800E6270(0) - (s32)gTrackGridSelect);
+    popDmaHeapBlock((s32)func_800E6270(0) - (s32)gTrackGridSelect);
     gTrackDataEnd = dataCursor;
 }
