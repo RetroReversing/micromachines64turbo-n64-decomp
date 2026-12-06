@@ -16,7 +16,7 @@ extern void *gameState;
 extern u8 D_80100A48[];
 extern u8 D_80100A8C[];
 
-s32 func_800E8A18(s32 arg0, s32 arg1) {
+s32 sumGroupSlots(s32 arg0, s32 arg1) {
     s32 temp_v0;
     u8 var_a3;
     s32 var_v1;

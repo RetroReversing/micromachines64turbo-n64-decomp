@@ -5,7 +5,7 @@ s32 drawHudText(s32 *, s32 *, s32);
 u8 updateMenuTransition();
 s32 func_800E89D0(s32);
 s32 *func_800E8B6C(s32);
-s32 func_800E8BDC(void *, s32, s32);
+s32 getSlotTier(void *, s32, s32);
 s32 drawHudSpriteById(s32, s16, s16);
 s32 func_8022489C_code_80222D60(u8 *, s16, s16);
 s32 drawMenuCursor(s32 *, u8 *, s32);
@@ -123,7 +123,7 @@ extern s32 D_80222C30;
       {
         if (entryIndex < func_800E89D0(rowIndex))
         {
-          entryState = func_800E8BDC(racerStatePtr, rowIndex, entryIndex);
+          entryState = getSlotTier(racerStatePtr, rowIndex, entryIndex);
           drawHudSpriteById(0, (s16) (((entryIndex << 5) + entryBaseX) + 0x98), rowY);
           var_v1 = 0;
           if (entryState != 3)

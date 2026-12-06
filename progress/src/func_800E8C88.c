@@ -1,8 +1,8 @@
-s32 func_800E8A18(s32 arg0, s32 arg1);
+s32 sumGroupSlots(s32 arg0, s32 arg1);
 extern void *gameState;
 
 void func_800E8C88(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 temp = func_800E8A18(arg1, arg2);
+    s32 temp = sumGroupSlots(arg1, arg2);
     s32 mode = *(u8 *)((s8 *)gameState + 0x70);
 
     switch (mode) {

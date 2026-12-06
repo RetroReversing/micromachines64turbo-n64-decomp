@@ -1,5 +1,5 @@
 s32 func_800E89D0();
-s32 func_800E8BDC();
+s32 getSlotTier();
 s32 func_800F64E0_code_800F4F08();
 extern void *gameState;
 extern u8 D_80108384[];
@@ -16,7 +16,7 @@ s32 tryAllStagesAward(void)
         return 0;
     }
     for (temp_s0 = 0; temp_s0 < func_800E89D0(*(u8 *)((s8 *)gameState + 0x2950)); temp_s0++) {
-        if (func_800E8BDC(temp_s1, *(u8 *)((s8 *)gameState + 0x2950), temp_s0) != 0) {
+        if (getSlotTier(temp_s1, *(u8 *)((s8 *)gameState + 0x2950), temp_s0) != 0) {
             return 0;
         }
     }

@@ -75,8 +75,8 @@ void func_80241A88_code_8022EED0(void) {
     s32 var_s5;
     s32 temp_a2;
     s32 var_a2;
-    u8 var_s2_2;
-    u8 var_s2_3;
+#define var_s2_2 var_s2
+#define var_s2_3 var_s2
     s32 var_v0;
     s8 *temp_s0_2;
     s8 *var_a0_4;
@@ -92,8 +92,8 @@ void func_80241A88_code_8022EED0(void) {
     s32 var_s6;
     void *temp_s0_3;
 
-    var_s2 = 0;
     var_s1 = 0;
+    var_s2 = 0;
     var_s6 = *(u8 *)&slotMenuState;
     D_80247DCA = 0;
     var_s5 = 0;
@@ -108,9 +108,9 @@ void func_80241A88_code_8022EED0(void) {
         switch (var_v1) {
         case 1:
             var_s5 = -getHudSlotValue(*(u8 *)&D_800BCFAC);
-            var_s2 = var_s5;
-            var_s6 = *(u8 *)((s8 *)&D_800BCFAC + 0xF1);
             var_s1 = var_s5;
+            var_s6 = *(u8 *)((s8 *)&D_800BCFAC + 0xF1);
+            var_s2 = var_s5;
 block_14:
             var_a2 = var_s2 << 0x10;
             break;
@@ -161,8 +161,9 @@ block_14:
         var_s2_2 = 1;
 block_22:
         func_80225034_code_80222D60((s8 *)&D_800BC508, var_s2_2 & 0xFF, 0x1000);
-        if (D_800BCFB5 != 0) {
-            drawHudText(TEXT(0x8C), (u8 *)&D_800BCFB5 - 0xDC5, 0);
+        var_a1 = &D_800BCFB5;
+        if (*var_a1 != 0) {
+            drawHudText(TEXT(0x8C), var_a1 - 0xDC5, 0);
             var_s3_2 = 0;
             do {
                 drawFillRect(&D_80247E24, 0xFFFF, (s16)(*(u16 *)&D_800BC1F0 + *(u16 *)((s8 *)&D_800BC1F0 + 0x12) + 0xA0), (s16)(D_800BC210[var_s3_2].y + 0x79));
@@ -210,11 +211,7 @@ block_22:
         switch (var_s6) {
         case 41:
             var_a0_2 = &D_8022EA80;
-block_76:
-            var_a1 = (u8 *)&D_800BBE30;
-block_77:
-            drawHudText(var_a0_2, var_a1, 0);
-            return;
+            goto block_76;
         case 30:
             var_a0_2 = &D_8022EAA0;
             goto block_76;
@@ -224,9 +221,7 @@ block_77:
         case 36:
         case 37:
             var_a0_3 = 0xF8;
-block_75:
-            var_a0_2 = TEXT(var_a0_3);
-            goto block_76;
+            goto block_75;
         case 39:
             var_a0_3 = 0xF9;
             goto block_75;
@@ -234,16 +229,12 @@ block_75:
             var_a0_2 = &D_8022EAC4;
             goto block_76;
         case 20:
+            var_a1 = &D_800BCFB5;
             var_a0_3 = 0x99;
-            {
-                u8 *p = &D_800BCFB5;
-                var_a1 = p - 0x1185;
-            }
-            if (!*(&D_800BCFB5) && D_80107EA8 == 0) {
-                var_a0_2 = &D_8022EAD4;
-            } else {
-                goto block_75;
-            }
+            if (*var_a1 != 0) goto block_75;
+            if (D_80107EA8 != 0) goto block_75;
+            var_a1 -= 0x1185;
+            var_a0_2 = &D_8022EAD4;
             goto block_77;
         case 27:
         case 28:
@@ -253,23 +244,20 @@ block_75:
             *(s8 *)&D_800BBE4F = 1;
             func_80225034_code_80222D60((s8 *)((s8 *)&D_800BBE4F + 0x79D), 0, 0x1800);
             func_80225034_code_80222D60((s8 *)((s8 *)&D_800BBE4F + 0x7D5), 0, 0x1800);
-            if (*(s32 *)((s8 *)&D_800BBE4F + 0x799) != 0) {
-                if (*(s32 *)((s8 *)&D_800BBE4F + 0x799) != 1) {
-                } else {
-                    var_a0_4 = (s8 *)&D_800BC624;
-                    goto block_47;
-                }
-            } else {
-                var_a0_4 = (s8 *)&D_800BC5EC;
+            switch (*(s32 *)((s8 *)&D_800BBE4F + 0x799)) {
+            case 0:
+                var_a0_4 = &D_800BC5EC;
+                goto block_47;
+            case 1:
+                var_a0_4 = &D_800BC624;
 block_47:
                 func_80225034_code_80222D60(var_a0_4, 1, 0x1800);
+                break;
             }
             drawMenuCursor(&D_8022EB7C, (s32 *)&D_800BC5EC, 1);
             var_a0_5 = &D_8022EB80;
             var_a1_2 = (s8 *)&D_800BC624;
-block_70:
-            drawMenuCursor(var_a0_5, (s32 *)var_a1_2, 1);
-            return;
+            goto block_70;
         case 26:
             if (D_80247BC1 != 0) {
                 *(s8 *)&D_800BBE4F = 0;
@@ -303,7 +291,9 @@ block_70:
                 var_a0_5 = &D_8022EB80;
                 var_a1_2 = (s8 *)&D_800BC694;
             }
-            goto block_70;
+block_70:
+            drawMenuCursor(var_a0_5, var_a1_2, 1);
+            return;
         case 25:
             func_8023E0A0_code_8022EED0((s32)&D_8022EA20, 1);
             return;
@@ -315,8 +305,15 @@ block_70:
             goto block_75;
         case 23:
             var_a0_3 = 0x53;
-            goto block_75;
+block_75:
+            var_a0_2 = TEXT(var_a0_3);
+block_76:
+            var_a1 = &D_800BBE30;
+block_77:
+            drawHudText(var_a0_2, var_a1, 0);
+            return;
         default:
+        case 1: case 42:
             func_80241164_code_8022EED0(var_s5);
         switch_2_2:
             return;

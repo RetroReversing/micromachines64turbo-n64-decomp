@@ -1,4 +1,4 @@
-s32 func_800E8A18(s32 arg0, s32 arg1);
+s32 sumGroupSlots(s32 arg0, s32 arg1);
 s32 findHudEntry(s32 arg0);
 extern u8 *gameState;
 extern u8 D_80100A50[];
@@ -13,7 +13,7 @@ s32 func_800E8A8C(void)
     return findHudEntry((gameState + gameState[0x2951])[0x2954]);
   }
 
-  temp_a0 = func_800E8A18(gameState[0x2950], gameState[0x2951]);
+  temp_a0 = sumGroupSlots(gameState[0x2950], gameState[0x2951]);
 
   switch (gameState[0x70])
   {

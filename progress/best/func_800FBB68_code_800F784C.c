@@ -9,10 +9,10 @@ s32 stringLength(void *);
 s32 getPadHeldButtons();
 s32 getPadPressedBits(void *);
 s32 func_800E89D0();
-s32 func_800E8A18(u8, s32);
+s32 sumGroupSlots(u8, s32);
 s32 func_800E8A8C();
 s32 *func_800E8B6C(s32);
-s32 func_800E8BDC(void *, s32, s32);
+s32 getSlotTier(void *, s32, s32);
 s32 *getHudString(s32);
 s32 drawHudSpriteById(s32, s16, s16);
 s32 updateBlinkPhase();
@@ -250,7 +250,7 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
         loop_43:
         if (var_s2 < func_800E89D0(var_s1_2))
         {
-          var_s3 = func_800E8BDC(temp_fp, var_s1_2, var_s2);
+          var_s3 = getSlotTier(temp_fp, var_s1_2, var_s2);
           var_s0_2 = inline_fn(var_s2);
           if (var_s1_2 == (*((u8 *) (((s8 *) gameState) + 0x2950))))
           {
@@ -405,7 +405,7 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
             loop_89:
             if (var_s1_3 < func_800E89D0(*((u8 *) (((s8 *) gameState) + 0x2950))))
             {
-              temp_ret = func_800E8A18(*((u8 *) (((s8 *) gameState) + 0x2950)), var_s1_3); temp_a1_2 = temp_fp + (temp_ret / 10);
+              temp_ret = sumGroupSlots(*((u8 *) (((s8 *) gameState) + 0x2950)), var_s1_3); temp_a1_2 = temp_fp + (temp_ret / 10);
               *((u8 *) (((s8 *) temp_a1_2) + 0x392)) = (u8) ((*((u8 *) (((s8 *) temp_a1_2) + 0x392))) | (1 << ((temp_ret % 10) - 1))); var_s1_3 += 1;
               goto loop_89;
             }
