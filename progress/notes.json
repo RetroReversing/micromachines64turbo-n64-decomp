@@ -8170,14 +8170,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6e0f5b396ffb8c6ecc9ceafe4f2b8ec31d61aec8c373320e278b2e2073114d37"
  },
  {
-  "function": "loadAssetPairToSlot",
-  "text": "Hard 201-insn function, 155 prior attempts and ~4600 automatic repairs, best score 905. Effective compiler gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (confirmed by compiler_map for this range). search_flags: all 13 KMC flag variants score 905, so flags are not the issue. Target prologue saves $s0-$s6; target allocates $s6=arg0, $s5=arg1, $s4=length, $s0=arg0*4, $s1=arg0*2, $s2=-0x10 mask, $s3=D_B060D1D0 base. Target loads D_800B2D64[arg0] twice (once for the beqz, once after reloading the address), so a single-load CSE rewrite is not the answer. The first differing instruction is 'move $s5,$a1' vs candidate 'move $s4,$a1'. Consider that the original source likely used a struct of six s32 per D_800B2D60 record (offsets 0,4,8,0xC,0x10,0x14) and typed arrays for D_800B2E10/14/18/1C/20 (stride 0x28) rather than char* arithmetic; regalloc follows source declaration/use order.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795915666.143954,
-  "score_before": 905,
-  "score_after": 905
- },
- {
   "function": "emitRacerDisplayList",
   "text": "Not matched. I only compiled truncated stubs (scores 23822 and 21512, 36 of 250 instructions), so no real signal about the body. Do not use those stubs. Next step: compile the full handoff C from the claim (score 1080 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float), then fix the float clamp block (sp20[i] = (s16)(f) or ((s32)(f - D)) | 0x80000000) and the D_800AD1E4 access. Use the single-pointer form from func_8005A780: a u32 **pp so the global loads once.",
   "by": "claude-haiku-1",
@@ -17825,15 +17817,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2c91e82d5ee1f63aef1d1e35dda17ff409f8ac102a3150c0f683fc17c676848d"
  },
  {
-  "function": "loadAssetPairToSlot",
-  "text": "Tried a from-scratch compact rewrite (revision 61ec51af56cff15e86d4): score 13651, 100 of 201 insns, 0x40 frame with fewer saves and missing the second func_8004360C block. Worse than saved best 905, so the rewrite is a dead end. Re-measured saved best 36d8243b46608f5122e8 at 905 without changes. Next step: start from the saved best and fix the frame first (target is addiu $sp,-0x30 with ra and s6..s0 saved), then pin $s6=arg0 and $s5=arg1 by declaration order before touching stores. 155+ prior attempts, flags already ruled out (all 13 KMC variants score 905).",
-  "by": "claude-haiku-2",
-  "created_at": 1795938654.366657,
-  "score_before": 905,
-  "score_after": 905,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
- },
- {
   "function": "handleVehicleCollision",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g: score 475 (98.0%), not a match. Change from the saved candidate: `temp_v0 = var_s2 * 0x18;` in both branches instead of `* 0x6` (the target's index math is sll 1 / addu / sll 3, i.e. s2*24). Keep `*(&D_800B8585 + var_s2 * 0x18)` in the switch arms as written; replacing them with `temp_v0` scored worse (2035). Remaining diff: target computes the index once into $v0 and reuses it for the stores; mine recomputes with extra `sll $a0,$v0,5` and `sll $v0,$v0,4` in the first-branch stores and regalloc differs ($a0/$v0 swapped for D_800B8568 and D_800B8644). Next step: try_local_repairs on the 475 source to fix the redundant shifts and the $a0/$v0 allocation, or try compiling the switch-arm stores from a single hoisted index.",
   "by": "claude-haiku-3",
@@ -18664,15 +18647,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
  },
  {
-  "function": "loadAssetPairToSlot",
-  "text": "Session 3 (haiku-8): restored saved_best 36d8243b4660 (905). Clean rewrite (no do-while wrappers, second block reuses temp_v0_5) scored 965; budget ran out with no gain. Diff: target keeps arg1 in $s5, ours $s4; second-block loads land in $v0/$a2 vs ours $v1/$a0. Next step: from saved_best, give the second block's loads their own temporaries instead of reusing temp_v0_5, then test $s5 for arg1.",
-  "by": "claude-haiku-8",
-  "created_at": 1795940769.2274501,
-  "score_before": 905,
-  "score_after": 905,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
- },
- {
   "function": "updateRacerSegment",
   "text": "Best saved C stays at rev 94cab7c513aff1f80f18 (score 465, rechecked). Tried this session: changing temp_a0 from s16 to s32 (rev d521d2d55b068e05f46a) scores 570, worse. Remaining diff is still the target's `andi $a0,$v0,0xff` + `beqz $a0` (mine uses $a1), which cascades into the beq/bnez choices and the lhu $v1 vs $v0 for D_80095D38. Next step: try forcing temp_a0's live range to end before the `temp_v0 = *(D_800B8440+0)` load, e.g. recompute `(temp_v0 & 0xC0)` inline at the first if, rather than reusing one temp for both the early-branch and the later check.",
   "by": "claude-haiku-6",
@@ -19203,15 +19177,6 @@
   "score_before": 3780,
   "score_after": 3780,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
- },
- {
-  "function": "loadAssetPairToSlot",
-  "text": "Session haiku-9 tried a cleaned rewrite (no do-while wrappers, separate temporaries for the second block and loads, D_800B2D8C/D_800B2D70 reused via temp_v0_5/temp_v1_5): score 1533, 205 vs 201 insns. Worse than saved best 905. Diff: target frame is addiu $sp,-0x30 with ra at 0x2c, but the rewrite spills s7 and allocates a 0x38 frame with an extra sw $ra and shifted s-registers (arg1 lands in $s6 rather than $s5). The saved best is still the right starting point. Next step: from saved best 36d8243b4660, fix the frame size first (-0x30, ra at 0x2c), then give arg1 a register that lands in $s5 before touching the second block.",
-  "by": "claude-haiku-1",
-  "created_at": 1795941742.91594,
-  "score_before": 905,
-  "score_after": 905,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
  },
  {
   "function": "confirmPlayerSelect",
@@ -24292,15 +24257,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e1f8487e965e529a08f15ce7debaa400861931d8a47cf0cf805641146dac621c"
  },
  {
-  "function": "loadAssetPairToSlot",
-  "text": "Session haiku-10: compiled the current clean rewrite (no do-while wrappers, separate temporaries for the second block) -> 745, worse than saved best 690. Remaining differences: first block loads the test value into $a1 with $a0 holding the address (target: addu $v0 then lw $a2 and beqz $a2); the else-branch ends with a sll $s0,$s1,1 where target has nop/j to +0x170; second-block temporaries land in $v0/$a0 instead of target's $v0/$a2. Next step: from saved_best 690, keep the first-block load in one temporary used for both the beqz and the subtraction (so it lives in $a2), and leave the second block alone.",
-  "by": "claude-haiku-4",
-  "created_at": 1795964452.6756291,
-  "score_before": 905,
-  "score_after": 745,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
- },
- {
   "function": "updateRacerSegment",
   "text": "Recursive function that passes a pointer to itself as an int. Best score 365 on rev 96e8958afb4abbad83f3 (the older 465 is superseded). Only one hand compile this pass, so the release is being pushed back for lack of a fresh attempt. Stopping here because the session is on low effort and this function needs several cascading register fixes.\nthe work-packet candidate (score 365, rev 96e8958afb4abbad83f3); an automatic local pass retained it; no further hand edits\nscore 365 (98.3%); residual is the temp_a0 register ($a0 in target, $a1 in ours) cascading into the beq/xori/sh choices, the lhu $v0 vs $v1 for D_80095D38, and an extra lui for D_800B84DA",
   "by": "claude-haiku-1",
@@ -28098,15 +28054,6 @@
   "score_after": 12215
  },
  {
-  "function": "loadAssetPairToSlot",
-  "text": "Near-match 690 (96.5%). Do-while wrappers in saved_best are load-bearing: removing them scored 1240. Target keeps D_800B2D64 test value in $a2 and address in $v0; candidate uses $a1/$a0. Naming the value as an s32 local should flip operand order (repair #4294967494). Saved best d41a54962151cf9c0ef6.\nm2c draft 690; rewrite with p/val locals but wrappers removed 1240; temp_a0_2 mask local with wrappers kept 690 unchanged\n690 (96.5%, 21 rows). Target: test address in $v0, value in $a2; candidate $a0/$a1. sll $s0,$s1,1 misplaced; addu operand order swapped in D_80094270 update.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795985253.3019578,
-  "score_before": 690,
-  "score_after": 690,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
- },
- {
   "function": "drawRaceTimeHud",
   "text": "[Released without compiling it once; notes not checked by a compile.] Target holds arg1 in $s3 and the boolean flag in $s5; candidate has them reversed. C is heavily repair-mutated (__repair_phase_storage_value, truth, do-while(0), if(1)), likely far from original, hurting register allocation. Next step: fresh redraft with flag declared/assigned earlier so GCC gives arg1=s3, flag=s5.",
   "by": "opencode-hy4-flash-free-4",
@@ -29042,14 +28989,6 @@
   "score_before": 400,
   "score_after": 400,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ad91f6f5875076603b8a317482be87c1de29fe7fd35d7c57506fa024067cd28b"
- },
- {
-  "function": "loadAssetPairToSlot",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Hard register-allocation case. Best 690. Target computes s0=arg0*4 and s1=arg0*2 as separate shifts up front; candidate folds into b=arg0*2 then (b*2+b)*4. First mismatch at line 56: target `addu $v0,$s0,$v0; lw $a2,0($v0)` vs candidate `addu $a0,$s0,$v0; lw $a1,0($a0)`; also extra `addu $v0,$s0,$s1` and extra `lw $a0,($a0)` around the call, and `addu $a0,$s4,$a0` vs `addu $a0,$a0,$s4` at line 69. ~4721 automatic trials tried without improvement.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795991837.73374,
-  "score_before": 690,
-  "score_after": 690
  },
  {
   "function": "func_80038FC4",
@@ -30331,15 +30270,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
  },
  {
-  "function": "loadAssetPairToSlot",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 11; 8 differing rows (4 register, 4 reordered; advisory).\nTarget: \nCandidate: sll $s0, $s6, 2\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $s6, $a0\n  = move $s5, $a1\no T:  | C: sll $s0, $s6, 2\n  = lui $v0, %hi(D_800B2D64)\n  = lw $v0, %lo(D_800B2D64)($v0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nLow progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 10; 34 differing rows (34 register; advisory).\nTarget: move $s5, $a1\nCandidate: move $s4, $a1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s0, 0x10($sp)\n  = move $s6, $a0\nr T: move $s5, $a1 | C: move $s4, $a1\n  = lui $v0, %hi(D_800B2D64)\n  = lw $v0, %lo(D_800B2D64)($v0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1795998769.947681,
-  "score_before": 690,
-  "score_after": 20,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
- },
- {
   "function": "emitRacerDisplayList",
   "text": "Recovered saved_best (35ff0665fc380e60a3d5, score 1630, frame correct) from the worse volatile candidate baf9d12 (1849, frame -0x68 due to volatile locals). Remaining 35 rows: target forms the D_800AD200+0x11308 address as `lui $at,1; addu $at,$v1,$at` three times, ours as `lui $s3,1; addu $s3,$s3,$v1`; target's three sign-OR arms emit `lui $v0,0x8000` before trunc and `mfc1 $a0`/`or $a0,$a0,$v0`, ours has no lui and uses $v0 with a spill/lw; three bc1tl branch offsets differ as a consequence. Tried: adding `typedef struct {u8 pad[0x11308]; s32 f;} AD200;` (revision b953a1cf6c7423f3235f) \u2014 score unchanged 1630, instruction diff identical, so the typedef alone is neutral; the follow-up field-access patches could not be applied because compile_variants treats patches independently and each failed to compile without the typedef. The brief records score 680 for the same C under compiler=sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (this range's configured compiler is gcc-2.7.2-kmc). Next step: apply the three `AD200_F` field-access patches sequentially to b953a1cf6c7423f3235f, then rewrite the three sign-OR arms with literal 0x80000000 and no `signN`/`temp_fv*` locals; if that stalls, recheck the sn-n64-272-0001 profile and suggest it to the user.\ntypedef-only neutral patch (b953a1cf6c7423f3235f): score 1630, instruction diff unchanged\nAD200 typedef added; field accesses still raw pointer arithmetic; no improvement in 5/4 compiles",
   "by": "opencode-hy4-flash-free-2",
@@ -30436,15 +30366,6 @@
   "score_before": 2735,
   "score_after": 2200,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4573c87e1c86367f227ce12b959cf4af2326321d0c7a73051c2d74843e4586ea"
- },
- {
-  "function": "loadAssetPairToSlot",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nSCORE-20 REGALLOC WALL. Best rev b3928117b2c14f998044, 201/201 insns, only 4 regalloc diffs: (1) target `addu $v0,$s0,$v0` vs ours `addu $v0,$v0,$s0` at temp_v0_3 = temp_s0_2 + temp_v0_3 (temp_v0_3 declared void*); (2-4) target `lw $v0,0x14($a2); sw $v0,...; subu $s4,$v0,$a0` vs ours `lw/sw/subu $s4` \u2014 GCC coalesces the +0x14 load into the long-lived subtract result $s4 instead of leaving it in $v0.\n\nEXPERIMENTS THAT DID NOT HELP (all score 20, identical instruction diff):\n- Swap add operands: `temp_v0_3 + temp_s0_2`, `(s32)temp_v0_3 + temp_s0_2`, `temp_s0_2 + (s32)temp_v0_3`.\n- Change `void *temp_v0_3;` -> `s32 temp_v0_3;` (exact source already judged 15 times).\n- `s32 *temp_a1_2` -> `u32 *temp_a1_2`; declaration_order move of temp_a0; inline byte-address helper for the +8 load.\n- `(s32)((s32*)D_800B2D60 + b*3)` form also scores 20 (historical).\n- do{do{do{...}while(0)}... wrappers already present, kept.\n\nNEXT STEP (untested): break the load/subtract coalescing by giving the +0x14 load a distinct pseudo that stays live past the subtraction \u2014 e.g. read it into a new local used once more after `temp_s4_2 = ...` (a harmless self-cast), or restructure the two consecutive reads (+0x10 and +0x14) into a whole-struct copy (see proposal #4294967464). Also try compiler_experiments with -O2/-g flag variants to see whether allocation preferences change.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1795999610.312885,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
  },
  {
   "function": "func_80047F7C",
@@ -32358,15 +32279,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:6d5984a18ea822e9a42b162ab2654094d786e05bc78d23faa587055e5d81c65f"
  },
  {
-  "function": "loadAssetPairToSlot",
-  "text": "Near-match 20 (rev b3928117b2c14f998044), 201/201 insns, 4 register rows: (a) target `addu $v0,$s0,$v0` vs ours `addu $v0,$v0,$s0` for `temp_v0_3 = temp_s0_2 + temp_v0_3`; (b-d) target `lw $v0,0x14($a2); sw $v0,D_800B2D70; subu $s4,$v0,$a0` vs ours using $s4 for the loaded value. Tried this session, all neutral (20) or worse (170): reversing add operands, global-read subtraction, assignment-expression store, s32 instead of void* for temp_v0_3/temp_a2_2, swapping temp_s4_2/temp_v0_5 declarations. Prior agents tried 45 patches + 11 local repairs. Compiler coalesces the 0x14 load into $s4; no C shape found that keeps it in $v0.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796011663.4569018,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
- },
- {
   "function": "func_80237884_code_8022EED0",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nNear-match stuck at score 15, 3 register-only diff rows: target guard uses $v1 for `lui/lw D_80257B10; beqz`, candidate uses $v0; rest of body matches exactly (body reloads D into $v0, lbu, xori 4, sltiu 1, delay-slot move $v0,$zero).\nTried with no improvement (all score 15 or worse): source variants with `s32 ret` (ret assigned in both branches gives beql instead of beqz -> 210), ternary return (210), `s32 g = (s32)(D != NULL)` guard, `u8 *p = D` used only for guard, `(u8 *)D` casts, `u8` cast on deref, `extern u32 volatile D`; all 6 try_local_repairs families (guard_shape, guard_tail_return_hoist), search_flags (all flag variants score 15), and 6 alternate compilers (best other 115). The measured `s32 ret` variant changed beqz->beql, not register choice.\nNext step: try to make the guard pseudo live past the branch or prefer $v1 via a differently typed local/comparison (e.g. `u32 g = (u32)(D_80257B10 != NULL);`), or inspect compiler passes (rtl/lreg/greg) on revision c75de2d1150bc6e096eb to see why the volatile guard load coalesces into $v0; this may need a project-level compiler/flag change (suggest).",
   "by": "opencode-hy4-flash-free-6",
@@ -32913,15 +32825,6 @@
   "score_before": 10610,
   "score_after": 10610,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:b0b0d474f5a24e484c49eb11a8ba09971aabbdde2204725697c63435680cd6c5"
- },
- {
-  "function": "loadAssetPairToSlot",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 10; 45 differing rows (45 register; advisory).\nTarget: move $s5, $a1\nCandidate: move $s4, $a1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s0, 0x10($sp)\n  = move $s6, $a0\nr T: move $s5, $a1 | C: move $s4, $a1\n  = lui $v0, %hi(D_800B2D64)\n  = lw $v0, %lo(D_800B2D64)($v0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match: best score 20, only 4 register-only diffs (frame 48, 201 insns). Target region (.L800422C4 onward):\n(1) target `addu $v0,$s0,$v0` vs candidate `addu $v0,$v0,$s0` at `temp_v0_3 = temp_s0_2 + temp_v0_3;`. TRIED flipping operand order (temp_v0_3 + temp_s0_2): no change (score 20, identical instructions).\n(2-4) target `lw $v0,0x14($a2)` / `sw $v0,%lo(D_800B2D70)($at)` / `subu $s4,$v0,$a0` vs candidate `lw $s4,0x14($a2)` / `sw $s4,...` / `subu $s4,$s4,$a0` in the second (0x10/0x14) block. Candidate allocates the +0x14 load to s4, target uses v0. Reusing first-block temps temp_a0/temp_v0_4 in that block made score much worse (225 / 170, broad allocation shift) - do NOT repeat. All other compilers much worse (sn-n64-272-0004=19288, 0006=23438, sn-n64-281=24849, gcc-2.8.1-pm-sn-as=8204). Next step: try declaring the second block's 0x10/0x14 temps inside their own inner `{ ... }` scope (repair pattern #4294968058) or qualified volatile to force GCC to allocate v0; keep the first block untouched.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796014188.0156522,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
  },
  {
   "function": "emitTextureRectDl",
@@ -34063,15 +33966,6 @@
   "score_before": 9560,
   "score_after": 5610,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:63ddd96eea8f5f61b51a490fe3edfe0f66418b0607529c5a4de7828e775aba75"
- },
- {
-  "function": "loadAssetPairToSlot",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest 20 (99.9%) at saved_best revision b3928117b2c14f998044: C uses `void *temp_v0_3`, triple do{do{do{...}}} wrappers around the post-join global load + offset, and `__repair_temp_v0_4_1` for the +0x10 load. Only 4 register rows remain: (1) `addu $v0,$s0,$v0` wanted vs `addu $v0,$v0,$s0` at `temp_v0_3 = temp_s0_2 + temp_v0_3`; (2-4) `lw/sw $v0` and `subu $s4,$v0,$a0` wanted vs $s4 in the temp_v0_5 (+0x14) chain. Measured dead ends: changing temp_v0_3 to s32 (same 20, different source) and void*->s32 variants; u32/void* temp_v0_5, declaration-order swaps, u32 casts in the subtraction, and (s8*)pointer-cast spellings of the sum all produced byte-identical output (20, 0 rows changed); swapping the two assignments inside the wrappers gave 490 (moved global load later and sll into a delay slot); inlining the +0x14 load into both uses gave 270 (extra lw); reading the sub operand from global D_800B2D70 was CSE'd back (identical). compiler_experiments: current/sn-n64-272-0001 flags give 20; -g0/-O2/-fno-strength-reduce and plain gcc-2.7.2-kmc flags are far worse, so settings are correct. compiler_passes greg shows the same RTL for all spellings (offset pseudo first in `plus`) but final assembly still swaps operands; a compiler pass, not source spelling, decides it. Next step: try prove_chain with families from search_learnings('addu operand order reversed') on b3928117b2c14f998044, or find a matched twin whose final addu keeps index first, rather than more spelling variants.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796019907.649289,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
  },
  {
   "function": "func_800FD000_code_800F784C",
@@ -35730,15 +35624,6 @@
   "score_before": 3658,
   "score_after": 3658,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:38ebda5503a1a88f7c893df1617dcf7de6f538bf0cc58284fabfbe7d58b96a60"
- },
- {
-  "function": "loadAssetPairToSlot",
-  "text": "Score-20 greg wall (99.9%, 201/201 insns, only 4 register rows). This session tried: addend/pointer-cast order variants, u32 types, declaration swaps, explicit diff temp, branch/record/live-range local repairs (2090/230), as0004 and alternate compilers/flags \u2014 every edit produced identical instructions or worse (538/653/3682/12302). Baseline rev b3928117b2c14f998044 retained. Remaining diffs: (1) `addu $v0,$s0,$v0` vs `addu $v0,$v0,$s0` for `temp_v0_3 = temp_s0_2 + temp_v0_3`; (2) `lw $v0,0x14($a2)/sw $v0/subu $s4,$v0,$a0` vs candidate's coalesced `lw $s4/subu $s4,$s4,$a0`.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796028513.0807521,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
  },
  {
   "function": "func_800FA810_code_800F784C",
@@ -38494,15 +38379,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:53026f3bcd0eb59ef4706666faff7ecaebd9e5f4fe87b394cfb219a463d38c56"
  },
  {
-  "function": "loadAssetPairToSlot",
-  "text": "Baseline rev b3928117b2c14f998044 score 20 (201/201 insns), 4 register rows: (1) `addu $v0,$s0,$v0` target vs `addu $v0,$v0,$s0` (sum temp_s0_2 + temp_v0_3); (2-4) second 0x14 load target in $v0 (`lw $v0; sw $v0; subu $s4,$v0,$a0`) vs candidate coalesced into $s4. This session: operand-order swap in source, new sum temp, declaration swaps, direct global expression, store-after-subtract, reused temp_v0_4, local repairs (branch_orientation=2090, split_integer_lifetime=653, declaration_order=20), no change or worse. No look-alikes found. 5 agents/59 prior trials also at this wall.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796046532.436904,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
- },
- {
   "function": "func_80227A24_code_80222D60",
   "text": "586-insn display-list builder; 112+ attempts, best 16395 (~72%). Saved best has f3/f4/f5 declared but never assigned (u3/u4/u5 bit-casts unused) \u2014 that is a stale repair artifact, not correct C. Target prologue saves f20/f22/f24 with sdc1 and does mtc1 a3,f20 + lwc1 f22,0x78 + lwc1 f24,0x7c: args 3-5 are u32 bit-cast to f32 then cvt.d.s for the sp28 math. Candidate saves six swc1 singles and uses swc1 f20-f25. Target branches are bnel/beql (likely) vs candidate bne/beqz. Early diff also shows target computing raw D_80228734 address (lui 0x8023; addiu -0x78cc) while candidate emits %hi(D_802286A8) \u2014 canonical-base/order issue; linker reports 'code refers to .rdata+0x0' from unresolved data symbols (D_2090830 etc are raw addresses, no project symbol). search_flags: none of 12 flag variants beat 16395. Do not repeat the bit-cast patch or -mfp64 (both measured worse).",
   "by": "opencode-hy4-flash-free-7",
@@ -41108,15 +40984,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:89d1427411a2a2ab4ccd09f3be277c3ec609e397cc4ace7aa958950f8f872128"
  },
  {
-  "function": "loadAssetPairToSlot",
-  "text": "Improved 20\u219215 by spelling the first differing `addu` as subtraction of a negation. Only the +0x14 load, store and subtraction source remain ($s4 instead of $v0). Fresh scoped end temp or direct global assignment scored 165; subtraction/store order changes were worse; signedness and subtraction spellings were identical.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796412151.062,
-  "score_before": 20,
-  "score_after": 15,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
- },
- {
   "function": "loadSlotEntries",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 140; 6 differing rows (4 register, 2 reordered; advisory).\nTarget: addiu $v0, $s3, -0x4d4\nCandidate: addiu $a0, $a0, -0x4d4\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sll $a0, $v0, 4\n  = subu $a0, $a0, $v0\nr T: addiu $v0, $s3, -0x4d4 | C: addiu $a0, $a0, -0x4d4\nr T: addu $a0, $a0, $v0 | C: addu $a0, $a0, $s3\n  = addu $a0, $s0, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "api-gpt-6.2-sol-2",
@@ -42250,15 +42117,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e2993f66762fcc641fd328a978c98fd92478fcf9a20fd01762ffb4cb702e2eb0"
- },
- {
-  "function": "loadAssetPairToSlot",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 10; 33 differing rows (33 register; advisory).\nTarget: move $s5, $a1\nCandidate: move $s4, $a1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s0, 0x10($sp)\n  = move $s6, $a0\nr T: move $s5, $a1 | C: move $s4, $a1\n  = lui $v0, %hi(D_800B2D64)\n  = lw $v0, %lo(D_800B2D64)($v0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796424828.824078,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
  },
  {
   "function": "func_80055130",
@@ -53178,5 +53036,147 @@
   "score_before": 10660,
   "score_after": 10250,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:80c9c7f2105de6a849f6b432692058621b13e4edabee8b77ff7f85b2661e9732"
+ },
+ {
+  "function": "loadAssetPairToSlot",
+  "text": "Hard 201-insn function, 155 prior attempts and ~4600 automatic repairs, best score 905. Effective compiler gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (confirmed by compiler_map for this range). search_flags: all 13 KMC flag variants score 905, so flags are not the issue. Target prologue saves $s0-$s6; target allocates $s6=arg0, $s5=arg1, $s4=length, $s0=arg0*4, $s1=arg0*2, $s2=-0x10 mask, $s3=D_B060D1D0 base. Target loads D_800B2D64[arg0] twice (once for the beqz, once after reloading the address), so a single-load CSE rewrite is not the answer. The first differing instruction is 'move $s5,$a1' vs candidate 'move $s4,$a1'. Consider that the original source likely used a struct of six s32 per D_800B2D60 record (offsets 0,4,8,0xC,0x10,0x14) and typed arrays for D_800B2E10/14/18/1C/20 (stride 0x28) rather than char* arithmetic; regalloc follows source declaration/use order.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795915666.143954,
+  "score_before": 905,
+  "score_after": 905
+ },
+ {
+  "function": "loadAssetPairToSlot",
+  "text": "Tried a from-scratch compact rewrite (revision 61ec51af56cff15e86d4): score 13651, 100 of 201 insns, 0x40 frame with fewer saves and missing the second func_8004360C block. Worse than saved best 905, so the rewrite is a dead end. Re-measured saved best 36d8243b46608f5122e8 at 905 without changes. Next step: start from the saved best and fix the frame first (target is addiu $sp,-0x30 with ra and s6..s0 saved), then pin $s6=arg0 and $s5=arg1 by declaration order before touching stores. 155+ prior attempts, flags already ruled out (all 13 KMC variants score 905).",
+  "by": "claude-haiku-2",
+  "created_at": 1795938654.366657,
+  "score_before": 905,
+  "score_after": 905,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
+ },
+ {
+  "function": "loadAssetPairToSlot",
+  "text": "Session 3 (haiku-8): restored saved_best 36d8243b4660 (905). Clean rewrite (no do-while wrappers, second block reuses temp_v0_5) scored 965; budget ran out with no gain. Diff: target keeps arg1 in $s5, ours $s4; second-block loads land in $v0/$a2 vs ours $v1/$a0. Next step: from saved_best, give the second block's loads their own temporaries instead of reusing temp_v0_5, then test $s5 for arg1.",
+  "by": "claude-haiku-8",
+  "created_at": 1795940769.2274501,
+  "score_before": 905,
+  "score_after": 905,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
+ },
+ {
+  "function": "loadAssetPairToSlot",
+  "text": "Session haiku-9 tried a cleaned rewrite (no do-while wrappers, separate temporaries for the second block and loads, D_800B2D8C/D_800B2D70 reused via temp_v0_5/temp_v1_5): score 1533, 205 vs 201 insns. Worse than saved best 905. Diff: target frame is addiu $sp,-0x30 with ra at 0x2c, but the rewrite spills s7 and allocates a 0x38 frame with an extra sw $ra and shifted s-registers (arg1 lands in $s6 rather than $s5). The saved best is still the right starting point. Next step: from saved best 36d8243b4660, fix the frame size first (-0x30, ra at 0x2c), then give arg1 a register that lands in $s5 before touching the second block.",
+  "by": "claude-haiku-1",
+  "created_at": 1795941742.91594,
+  "score_before": 905,
+  "score_after": 905,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
+ },
+ {
+  "function": "loadAssetPairToSlot",
+  "text": "Session haiku-10: compiled the current clean rewrite (no do-while wrappers, separate temporaries for the second block) -> 745, worse than saved best 690. Remaining differences: first block loads the test value into $a1 with $a0 holding the address (target: addu $v0 then lw $a2 and beqz $a2); the else-branch ends with a sll $s0,$s1,1 where target has nop/j to +0x170; second-block temporaries land in $v0/$a0 instead of target's $v0/$a2. Next step: from saved_best 690, keep the first-block load in one temporary used for both the beqz and the subtraction (so it lives in $a2), and leave the second block alone.",
+  "by": "claude-haiku-4",
+  "created_at": 1795964452.6756291,
+  "score_before": 905,
+  "score_after": 745,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
+ },
+ {
+  "function": "loadAssetPairToSlot",
+  "text": "Near-match 690 (96.5%). Do-while wrappers in saved_best are load-bearing: removing them scored 1240. Target keeps D_800B2D64 test value in $a2 and address in $v0; candidate uses $a1/$a0. Naming the value as an s32 local should flip operand order (repair #4294967494). Saved best d41a54962151cf9c0ef6.\nm2c draft 690; rewrite with p/val locals but wrappers removed 1240; temp_a0_2 mask local with wrappers kept 690 unchanged\n690 (96.5%, 21 rows). Target: test address in $v0, value in $a2; candidate $a0/$a1. sll $s0,$s1,1 misplaced; addu operand order swapped in D_80094270 update.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795985253.3019578,
+  "score_before": 690,
+  "score_after": 690,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
+ },
+ {
+  "function": "loadAssetPairToSlot",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Hard register-allocation case. Best 690. Target computes s0=arg0*4 and s1=arg0*2 as separate shifts up front; candidate folds into b=arg0*2 then (b*2+b)*4. First mismatch at line 56: target `addu $v0,$s0,$v0; lw $a2,0($v0)` vs candidate `addu $a0,$s0,$v0; lw $a1,0($a0)`; also extra `addu $v0,$s0,$s1` and extra `lw $a0,($a0)` around the call, and `addu $a0,$s4,$a0` vs `addu $a0,$a0,$s4` at line 69. ~4721 automatic trials tried without improvement.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795991837.73374,
+  "score_before": 690,
+  "score_after": 690
+ },
+ {
+  "function": "loadAssetPairToSlot",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 11; 8 differing rows (4 register, 4 reordered; advisory).\nTarget: \nCandidate: sll $s0, $s6, 2\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $s6, $a0\n  = move $s5, $a1\no T:  | C: sll $s0, $s6, 2\n  = lui $v0, %hi(D_800B2D64)\n  = lw $v0, %lo(D_800B2D64)($v0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nLow progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 10; 34 differing rows (34 register; advisory).\nTarget: move $s5, $a1\nCandidate: move $s4, $a1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s0, 0x10($sp)\n  = move $s6, $a0\nr T: move $s5, $a1 | C: move $s4, $a1\n  = lui $v0, %hi(D_800B2D64)\n  = lw $v0, %lo(D_800B2D64)($v0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1795998769.947681,
+  "score_before": 690,
+  "score_after": 20,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
+ },
+ {
+  "function": "loadAssetPairToSlot",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nSCORE-20 REGALLOC WALL. Best rev b3928117b2c14f998044, 201/201 insns, only 4 regalloc diffs: (1) target `addu $v0,$s0,$v0` vs ours `addu $v0,$v0,$s0` at temp_v0_3 = temp_s0_2 + temp_v0_3 (temp_v0_3 declared void*); (2-4) target `lw $v0,0x14($a2); sw $v0,...; subu $s4,$v0,$a0` vs ours `lw/sw/subu $s4` \u2014 GCC coalesces the +0x14 load into the long-lived subtract result $s4 instead of leaving it in $v0.\n\nEXPERIMENTS THAT DID NOT HELP (all score 20, identical instruction diff):\n- Swap add operands: `temp_v0_3 + temp_s0_2`, `(s32)temp_v0_3 + temp_s0_2`, `temp_s0_2 + (s32)temp_v0_3`.\n- Change `void *temp_v0_3;` -> `s32 temp_v0_3;` (exact source already judged 15 times).\n- `s32 *temp_a1_2` -> `u32 *temp_a1_2`; declaration_order move of temp_a0; inline byte-address helper for the +8 load.\n- `(s32)((s32*)D_800B2D60 + b*3)` form also scores 20 (historical).\n- do{do{do{...}while(0)}... wrappers already present, kept.\n\nNEXT STEP (untested): break the load/subtract coalescing by giving the +0x14 load a distinct pseudo that stays live past the subtraction \u2014 e.g. read it into a new local used once more after `temp_s4_2 = ...` (a harmless self-cast), or restructure the two consecutive reads (+0x10 and +0x14) into a whole-struct copy (see proposal #4294967464). Also try compiler_experiments with -O2/-g flag variants to see whether allocation preferences change.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1795999610.312885,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
+ },
+ {
+  "function": "loadAssetPairToSlot",
+  "text": "Near-match 20 (rev b3928117b2c14f998044), 201/201 insns, 4 register rows: (a) target `addu $v0,$s0,$v0` vs ours `addu $v0,$v0,$s0` for `temp_v0_3 = temp_s0_2 + temp_v0_3`; (b-d) target `lw $v0,0x14($a2); sw $v0,D_800B2D70; subu $s4,$v0,$a0` vs ours using $s4 for the loaded value. Tried this session, all neutral (20) or worse (170): reversing add operands, global-read subtraction, assignment-expression store, s32 instead of void* for temp_v0_3/temp_a2_2, swapping temp_s4_2/temp_v0_5 declarations. Prior agents tried 45 patches + 11 local repairs. Compiler coalesces the 0x14 load into $s4; no C shape found that keeps it in $v0.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796011663.4569018,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
+ },
+ {
+  "function": "loadAssetPairToSlot",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 10; 45 differing rows (45 register; advisory).\nTarget: move $s5, $a1\nCandidate: move $s4, $a1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s0, 0x10($sp)\n  = move $s6, $a0\nr T: move $s5, $a1 | C: move $s4, $a1\n  = lui $v0, %hi(D_800B2D64)\n  = lw $v0, %lo(D_800B2D64)($v0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match: best score 20, only 4 register-only diffs (frame 48, 201 insns). Target region (.L800422C4 onward):\n(1) target `addu $v0,$s0,$v0` vs candidate `addu $v0,$v0,$s0` at `temp_v0_3 = temp_s0_2 + temp_v0_3;`. TRIED flipping operand order (temp_v0_3 + temp_s0_2): no change (score 20, identical instructions).\n(2-4) target `lw $v0,0x14($a2)` / `sw $v0,%lo(D_800B2D70)($at)` / `subu $s4,$v0,$a0` vs candidate `lw $s4,0x14($a2)` / `sw $s4,...` / `subu $s4,$s4,$a0` in the second (0x10/0x14) block. Candidate allocates the +0x14 load to s4, target uses v0. Reusing first-block temps temp_a0/temp_v0_4 in that block made score much worse (225 / 170, broad allocation shift) - do NOT repeat. All other compilers much worse (sn-n64-272-0004=19288, 0006=23438, sn-n64-281=24849, gcc-2.8.1-pm-sn-as=8204). Next step: try declaring the second block's 0x10/0x14 temps inside their own inner `{ ... }` scope (repair pattern #4294968058) or qualified volatile to force GCC to allocate v0; keep the first block untouched.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796014188.0156522,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
+ },
+ {
+  "function": "loadAssetPairToSlot",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest 20 (99.9%) at saved_best revision b3928117b2c14f998044: C uses `void *temp_v0_3`, triple do{do{do{...}}} wrappers around the post-join global load + offset, and `__repair_temp_v0_4_1` for the +0x10 load. Only 4 register rows remain: (1) `addu $v0,$s0,$v0` wanted vs `addu $v0,$v0,$s0` at `temp_v0_3 = temp_s0_2 + temp_v0_3`; (2-4) `lw/sw $v0` and `subu $s4,$v0,$a0` wanted vs $s4 in the temp_v0_5 (+0x14) chain. Measured dead ends: changing temp_v0_3 to s32 (same 20, different source) and void*->s32 variants; u32/void* temp_v0_5, declaration-order swaps, u32 casts in the subtraction, and (s8*)pointer-cast spellings of the sum all produced byte-identical output (20, 0 rows changed); swapping the two assignments inside the wrappers gave 490 (moved global load later and sll into a delay slot); inlining the +0x14 load into both uses gave 270 (extra lw); reading the sub operand from global D_800B2D70 was CSE'd back (identical). compiler_experiments: current/sn-n64-272-0001 flags give 20; -g0/-O2/-fno-strength-reduce and plain gcc-2.7.2-kmc flags are far worse, so settings are correct. compiler_passes greg shows the same RTL for all spellings (offset pseudo first in `plus`) but final assembly still swaps operands; a compiler pass, not source spelling, decides it. Next step: try prove_chain with families from search_learnings('addu operand order reversed') on b3928117b2c14f998044, or find a matched twin whose final addu keeps index first, rather than more spelling variants.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796019907.649289,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
+ },
+ {
+  "function": "loadAssetPairToSlot",
+  "text": "Score-20 greg wall (99.9%, 201/201 insns, only 4 register rows). This session tried: addend/pointer-cast order variants, u32 types, declaration swaps, explicit diff temp, branch/record/live-range local repairs (2090/230), as0004 and alternate compilers/flags \u2014 every edit produced identical instructions or worse (538/653/3682/12302). Baseline rev b3928117b2c14f998044 retained. Remaining diffs: (1) `addu $v0,$s0,$v0` vs `addu $v0,$v0,$s0` for `temp_v0_3 = temp_s0_2 + temp_v0_3`; (2) `lw $v0,0x14($a2)/sw $v0/subu $s4,$v0,$a0` vs candidate's coalesced `lw $s4/subu $s4,$s4,$a0`.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796028513.0807521,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
+ },
+ {
+  "function": "loadAssetPairToSlot",
+  "text": "Baseline rev b3928117b2c14f998044 score 20 (201/201 insns), 4 register rows: (1) `addu $v0,$s0,$v0` target vs `addu $v0,$v0,$s0` (sum temp_s0_2 + temp_v0_3); (2-4) second 0x14 load target in $v0 (`lw $v0; sw $v0; subu $s4,$v0,$a0`) vs candidate coalesced into $s4. This session: operand-order swap in source, new sum temp, declaration swaps, direct global expression, store-after-subtract, reused temp_v0_4, local repairs (branch_orientation=2090, split_integer_lifetime=653, declaration_order=20), no change or worse. No look-alikes found. 5 agents/59 prior trials also at this wall.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796046532.436904,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
+ },
+ {
+  "function": "loadAssetPairToSlot",
+  "text": "Improved 20\u219215 by spelling the first differing `addu` as subtraction of a negation. Only the +0x14 load, store and subtraction source remain ($s4 instead of $v0). Fresh scoped end temp or direct global assignment scored 165; subtraction/store order changes were worse; signedness and subtraction spellings were identical.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796412151.062,
+  "score_before": 20,
+  "score_after": 15,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
+ },
+ {
+  "function": "loadAssetPairToSlot",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 10; 33 differing rows (33 register; advisory).\nTarget: move $s5, $a1\nCandidate: move $s4, $a1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s0, 0x10($sp)\n  = move $s6, $a0\nr T: move $s5, $a1 | C: move $s4, $a1\n  = lui $v0, %hi(D_800B2D64)\n  = lw $v0, %lo(D_800B2D64)($v0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796424828.824078,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
  }
 ]
