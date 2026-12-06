@@ -2,12 +2,12 @@
 extern s32 gSortQueueUsed;
 extern char gSortQueuePool[];
 
-void *allocSortQueueEntries(s32 arg0) {
-    char *__base_D_801241E0;
-    s32 temp_a1;
+/* Bump-allocates count 16-byte entries from gSortQueuePool and returns the first one. */ void *allocSortQueueEntries(s32 count) {
+    char *pool;
+    s32 firstEntry;
 
-    temp_a1 = gSortQueueUsed * 0x10;
-    __base_D_801241E0 = gSortQueuePool;
-    gSortQueueUsed += arg0;
-    return temp_a1 + __base_D_801241E0;
+    firstEntry = gSortQueueUsed * 0x10;
+    pool = gSortQueuePool;
+    gSortQueueUsed += count;
+    return firstEntry + pool;
 }
