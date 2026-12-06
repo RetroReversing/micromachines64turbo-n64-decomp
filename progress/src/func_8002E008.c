@@ -46,7 +46,7 @@ s32 rampValueTowardTarget();
 s32 func_8003155C();
 s32 func_80031594();
 s32 func_8003174C();
-s32 func_80031774();
+s32 loadSoundBank();
 s32 func_8003187C();
 s32 func_80031970();
 s32 loadOverlaySegments();
@@ -178,7 +178,7 @@ for (;;)
         func_800E90D8();
         func_8003174C();
         func_80031D70();
-        func_80031774();
+        loadSoundBank();
         func_80031970();
         loadOverlaySegments();
         func_80031DA8(0);

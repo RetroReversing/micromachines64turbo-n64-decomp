@@ -11,7 +11,7 @@ extern char D_B03CEB30[];
 extern char D_B03D0D10[];
 extern char D_B03D1330[];
 
-void func_80031774(void) {
+/* DMAs the two sound bank segments from ROM into RAM, relocates the voice record, and sets up the sound system. */ void loadSoundBank(void) {
     loop_goto_1:
     {
  dmaRomToRam(D_B03CEB30, D_801CC4A0, D_B03D0D10 - (s32) &D_B03CEB30);
