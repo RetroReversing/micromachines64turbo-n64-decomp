@@ -3540,22 +3540,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:d0fedbdd1ebaaf239cdf3f58d36bc846218da178eaa4a253d86ceb5533d85b0c"
  },
  {
-  "function": "initRacerSlotsFromNodes",
-  "text": "Small-model attempt at func_8006C15C: 2 tries.\n  best 160 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 505 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 505 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 665 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 4624 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nNear-miss 160 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1 kept as compiler trial 3c07251922792632daa4 (not applied).\nSaved C read the global's value at address 0 minus 4 (lw -4($zero)); the target reads the word before &D_800C2E64 with the address in v0. Writing that as (s8 *)&D_800C2E64 + (-4) gave 505 under the own profile; a block-scoped s32 *p = &D_800C2E64 gave 505 (own) and 160 under gcc-2.8.1-pm-sn-as (not saved: not an exact match). GCC folds the constant address into lui/lw offsets, so v0 is never kept. Left at the saved 260.",
-  "by": "manual-602e95d19df04114",
-  "created_at": 1795775669.070009,
-  "score_before": 260,
-  "score_after": 260
- },
- {
-  "function": "initRacerSlotsFromNodes",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8006C15C: 2 tries.\n  best 160 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 505 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 505 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 665 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 4624 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nNear-miss 160 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1 kept as compiler trial 3c07251922792632daa4 (not applied).\nSaved C read the global's value at address 0 minus 4 (lw -4($zero)); the target reads the word before &D_800C2E64 with the address in v0. Writing that as (s8 *)&D_800C2E64 + (-4) gave 505 under the own profile; a block-scoped s32 *p = &D_800C2E64 gave 505 (own) and 160 under gcc-2.8.1-pm-sn-as (not saved: not an exact match). GCC folds the constant address into lui/lw offsets, so v0 is never kept. Left at the saved 260.",
-  "by": "manual-602e95d19df04114",
-  "created_at": 1795775670.867573,
-  "score_before": 260,
-  "score_after": 260
- },
- {
   "function": "func_800DC86C",
   "text": "Small-model attempt at func_800DC86C: 3 tries.\n  best 240 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 240 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 400 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 705 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1525 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nHaiku mm-h29: saved 205 (own). Tried moving var_a0 = 0 after the 0x80117432 store (250) and func_800DC828(0, 0) (240); both worse than the saved 205. Remaining rows are register choice for the 0xFE/-4 constants in the first loop. Not matched.",
   "by": "manual-f1b26b396a594dc5",
@@ -11722,15 +11706,6 @@
   "score_after": 2542
  },
  {
-  "function": "initRacerSlotsFromNodes",
-  "text": "Under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1 the best is 160 (98.7%). The source is the scope-block version: `{ s32 *p = &D_800C2E64; *p = 0; if (*(s32 *)((s8 *)p + (-4)) != 0) func_800D88E8(...); }`. It keeps the target's `lui/addiu $v0,D_800C2E64; sw $zero,($v0)` and `lw $a0,-4($v0)`. The remaining diff is at the tail: the target has `addiu $sp; jr $ra; nop` (empty delay slot), while mine fills the slot. Tried with no change: a temp `t = p[-1]`, and an explicit `return;` in the if. Under the function's own profile the same source scores 505 (the global is loaded through `lui $at` there), so the 260 saved best is still the better own-profile result. Next step: under gcc-2.8.1-pm-sn-as, try moving the `*p = 0` store after the if, or a helper that takes &D_800C2E64 as `int *`, to get the epilogue's nop.",
-  "by": "claude-haiku-6",
-  "created_at": 1795920414.5013802,
-  "score_before": 260,
-  "score_after": 260,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bac833ea350523a001de9878fb18b8e7721943d80980114af78036c639d1342e"
- },
- {
   "function": "steerRaceObjectsToward",
   "text": "Best 685 (94.5%) at rev 92da0c98fbefd0c86860 (126 insns, same call sequence and rounding). Remaining 41 rows are register allocation: target loop counter in $s1 and the scale in $s0; ours swapped. Renaming the counter (d42abd9c89d159619dec) changes nothing. Next step: reorder declarations (counter last) or split the scale into its own statement block; not tried yet.",
   "by": "claude-haiku-7",
@@ -12411,15 +12386,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c38f0c9d79e713ea30d95cf5a6a8abcaf7a4507603ee0f9f5a50f40859615659"
  },
  {
-  "function": "initRacerSlotsFromNodes",
-  "text": "Under sn-n64-272-0001 (project profile) the scope-block source scores 505 (123 insns both). Remaining diff: target does `lui $v0,%hi(D_800C2E64); addiu $v0,$v0,%lo(...); sw $zero,($v0); lw $a0,-4($v0)` (one base register reused for both accesses), while ours emits two separate lui/%lo accesses (D_800C2E64 and D_800C2E60). Next step: keep a single pointer `s32 *p = &D_800C2E64;` and read `p[-1]` (not via a second extern) so the -4 load reuses $v0; the 160 score noted under gcc-2.8.1-pm-sn-as is a different profile and was not re-verified here.",
-  "by": "claude-haiku-7",
-  "created_at": 1795921386.024796,
-  "score_before": 260,
-  "score_after": 260,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bac833ea350523a001de9878fb18b8e7721943d80980114af78036c639d1342e"
- },
- {
   "function": "func_80075130",
   "text": "Best 5205 (revision 78df7a3903ccf7555f79), a clean rewrite. Not closer: the prologue and three select sites use the wrong branch shape (target bc1tl with c.le.d D568/D570/D578 and the subtract arm in the delay slot; mine emits bc1fl with c.lt.d), and the s0/s1 register roles are swapped. Untested next step: write each select as `if (D_x <= t)` with the subtract arm first, and keep hi/lo in the same roles the target uses (hi in s0, lo in s1).",
   "by": "claude-haiku-2",
@@ -13052,15 +13018,6 @@
   "score_before": 890,
   "score_after": 620,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
- },
- {
-  "function": "initRacerSlotsFromNodes",
-  "text": "Still best 260 (saved scope-block source, project profile); the 160 result under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1 is the lead to pursue, via try_compiler on that saved source. This session: `s32 *p = &D_800C2E64; ... p[-1]` scored 505 under the project profile. The compiler folds p[-1] into the symbol D_800C2E60, which emits a second lui/%lo and a separate `lui $at` for the store. Do not repeat the p[-1] form. Next step: try_compiler(func_8006C15C, gcc-2.8.1-pm-sn-as, -G0 -mips3 -mgp32 -mfp32 -O1) with the saved best source, then judge the tail delay slot (target has an empty `jr $ra; nop` after the epilogue).",
-  "by": "claude-haiku-8",
-  "created_at": 1795922351.56568,
-  "score_before": 260,
-  "score_after": 260,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bac833ea350523a001de9878fb18b8e7721943d80980114af78036c639d1342e"
  },
  {
   "function": "updateSpeedGauge",
@@ -14069,15 +14026,6 @@
   "score_before": 2547,
   "score_after": 2547,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b47a89d13dcff78ad2da95ef672f71bb8859eb2c5ea2c3fa0feea6d28276aaf4"
- },
- {
-  "function": "initRacerSlotsFromNodes",
-  "text": "Best 260 (rev 7100bca6bc0e67a8f14b). Only 4 differing rows, all in tail: target `lui $v0,%hi(D_800C2E64); addiu $v0,$v0,%lo; sw $zero,($v0); lw $a0,-4($v0)`; ours folds to `lui $at; sw %lo($at); lw $a0,-4($zero)`. A real pointer local `s32 *p=&D_800C2E64; v=p[-1];` scores 505: KMC folds p[-1] to a separate D_800C2E60 lui/%lo. gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1 with that pointer source scores 160 (only epilogue `jr/addiu` vs `addiu/jr/nop` differs), but matched neighbour func_8006BF38 proves KMC 2.7.2 is this region's compiler and its epilogue has the target nop. C89: declare locals at top of block.\nNon-volatile pointer local, pointer local loaded once into s32 v, union-of-pointer, struct at D_800C2E60, direct symbol tail\nPointer forms 505; direct symbol 260; 2.8.1 profile 160 but wrong compiler for region",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795929598.51664,
-  "score_before": 260,
-  "score_after": 260,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bac833ea350523a001de9878fb18b8e7721943d80980114af78036c639d1342e"
  },
  {
   "function": "func_80075130",
@@ -54065,5 +54013,57 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "initRacerSlotsFromNodes",
+  "text": "Small-model attempt at func_8006C15C: 2 tries.\n  best 160 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 505 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 505 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 665 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 4624 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nNear-miss 160 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1 kept as compiler trial 3c07251922792632daa4 (not applied).\nSaved C read the global's value at address 0 minus 4 (lw -4($zero)); the target reads the word before &D_800C2E64 with the address in v0. Writing that as (s8 *)&D_800C2E64 + (-4) gave 505 under the own profile; a block-scoped s32 *p = &D_800C2E64 gave 505 (own) and 160 under gcc-2.8.1-pm-sn-as (not saved: not an exact match). GCC folds the constant address into lui/lw offsets, so v0 is never kept. Left at the saved 260.",
+  "by": "manual-602e95d19df04114",
+  "created_at": 1795775669.070009,
+  "score_before": 260,
+  "score_after": 260
+ },
+ {
+  "function": "initRacerSlotsFromNodes",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8006C15C: 2 tries.\n  best 160 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 505 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 505 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 665 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 4624 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nNear-miss 160 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1 kept as compiler trial 3c07251922792632daa4 (not applied).\nSaved C read the global's value at address 0 minus 4 (lw -4($zero)); the target reads the word before &D_800C2E64 with the address in v0. Writing that as (s8 *)&D_800C2E64 + (-4) gave 505 under the own profile; a block-scoped s32 *p = &D_800C2E64 gave 505 (own) and 160 under gcc-2.8.1-pm-sn-as (not saved: not an exact match). GCC folds the constant address into lui/lw offsets, so v0 is never kept. Left at the saved 260.",
+  "by": "manual-602e95d19df04114",
+  "created_at": 1795775670.867573,
+  "score_before": 260,
+  "score_after": 260
+ },
+ {
+  "function": "initRacerSlotsFromNodes",
+  "text": "Under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1 the best is 160 (98.7%). The source is the scope-block version: `{ s32 *p = &D_800C2E64; *p = 0; if (*(s32 *)((s8 *)p + (-4)) != 0) func_800D88E8(...); }`. It keeps the target's `lui/addiu $v0,D_800C2E64; sw $zero,($v0)` and `lw $a0,-4($v0)`. The remaining diff is at the tail: the target has `addiu $sp; jr $ra; nop` (empty delay slot), while mine fills the slot. Tried with no change: a temp `t = p[-1]`, and an explicit `return;` in the if. Under the function's own profile the same source scores 505 (the global is loaded through `lui $at` there), so the 260 saved best is still the better own-profile result. Next step: under gcc-2.8.1-pm-sn-as, try moving the `*p = 0` store after the if, or a helper that takes &D_800C2E64 as `int *`, to get the epilogue's nop.",
+  "by": "claude-haiku-6",
+  "created_at": 1795920414.5013802,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bac833ea350523a001de9878fb18b8e7721943d80980114af78036c639d1342e"
+ },
+ {
+  "function": "initRacerSlotsFromNodes",
+  "text": "Under sn-n64-272-0001 (project profile) the scope-block source scores 505 (123 insns both). Remaining diff: target does `lui $v0,%hi(D_800C2E64); addiu $v0,$v0,%lo(...); sw $zero,($v0); lw $a0,-4($v0)` (one base register reused for both accesses), while ours emits two separate lui/%lo accesses (D_800C2E64 and D_800C2E60). Next step: keep a single pointer `s32 *p = &D_800C2E64;` and read `p[-1]` (not via a second extern) so the -4 load reuses $v0; the 160 score noted under gcc-2.8.1-pm-sn-as is a different profile and was not re-verified here.",
+  "by": "claude-haiku-7",
+  "created_at": 1795921386.024796,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bac833ea350523a001de9878fb18b8e7721943d80980114af78036c639d1342e"
+ },
+ {
+  "function": "initRacerSlotsFromNodes",
+  "text": "Still best 260 (saved scope-block source, project profile); the 160 result under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1 is the lead to pursue, via try_compiler on that saved source. This session: `s32 *p = &D_800C2E64; ... p[-1]` scored 505 under the project profile. The compiler folds p[-1] into the symbol D_800C2E60, which emits a second lui/%lo and a separate `lui $at` for the store. Do not repeat the p[-1] form. Next step: try_compiler(func_8006C15C, gcc-2.8.1-pm-sn-as, -G0 -mips3 -mgp32 -mfp32 -O1) with the saved best source, then judge the tail delay slot (target has an empty `jr $ra; nop` after the epilogue).",
+  "by": "claude-haiku-8",
+  "created_at": 1795922351.56568,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bac833ea350523a001de9878fb18b8e7721943d80980114af78036c639d1342e"
+ },
+ {
+  "function": "initRacerSlotsFromNodes",
+  "text": "Best 260 (rev 7100bca6bc0e67a8f14b). Only 4 differing rows, all in tail: target `lui $v0,%hi(D_800C2E64); addiu $v0,$v0,%lo; sw $zero,($v0); lw $a0,-4($v0)`; ours folds to `lui $at; sw %lo($at); lw $a0,-4($zero)`. A real pointer local `s32 *p=&D_800C2E64; v=p[-1];` scores 505: KMC folds p[-1] to a separate D_800C2E60 lui/%lo. gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1 with that pointer source scores 160 (only epilogue `jr/addiu` vs `addiu/jr/nop` differs), but matched neighbour func_8006BF38 proves KMC 2.7.2 is this region's compiler and its epilogue has the target nop. C89: declare locals at top of block.\nNon-volatile pointer local, pointer local loaded once into s32 v, union-of-pointer, struct at D_800C2E60, direct symbol tail\nPointer forms 505; direct symbol 260; 2.8.1 profile 160 but wrong compiler for region",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795929598.51664,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bac833ea350523a001de9878fb18b8e7721943d80980114af78036c639d1342e"
  }
 ]
