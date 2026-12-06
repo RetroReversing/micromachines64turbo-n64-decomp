@@ -6132,15 +6132,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:d64df07e59e12ed972461024615ab428fe31476838ed33ff51cfdb93a6284d95"
  },
  {
-  "function": "findNearestSegmentInCell",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 24; 4 differing rows (4 register; advisory).\nTarget: addiu $v0, $a3, -1\nCandidate: addiu $v1, $a3, -1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = andi $v0, $v0, 0xc0\n  = beqz $v0, 0xec\nr T: addiu $v0, $a3, -1 | C: addiu $v1, $a3, -1\n  = lbu $v0, ($a2)\n  = lbu $v1, 2($a2)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match: revision a43ea256d87302dc997d scores 20 (65/65 insns, 4 register-only diffs). Source: m2c-shaped body with `s32 cen_x/cen_y/off_x/off_y` locals read in that order just inside `if (var_a3 != 0)` (this fixes the earlier 852C/851C hoist-order mismatch), dx/dy additions first, then `var_a0 -= off_x`, dx<0 test, `var_v1 -= off_y`, dy<0 test. Only remaining diff: GCC puts var_v0 in $v1 but target puts it in $v0 (`addiu $v0,$a3,-1` twice, `move $a3,$v0`, `sll $v0,$v0,0x10`). Tried and rejected: s16/u32/register-qualified var_v0, declaration reorder, removing the duplicate decrement (score 235), `(s16)var_v0` condition, self-shift `var_v0 <<= 16` (score 25), try_local_repairs allocation_schedule_bridge (no change), compiler_experiments with -O2/-fno-schedule-insns/as0004/0004/gcc-2.8.1-pm/970404 (none exact). Next step: find a source form that lets lreg/greg allocate var_v0 to hard reg 2, e.g. make the bottom `sll` a self-assignment of the same pseudo or restructure the final while test.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795907140.9754722,
-  "score_before": 3380,
-  "score_after": 20,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:48bf8700ac578fd4d5b84dd50210c2def98fd04e78d1ba04e3ef164aff7aa0b7"
- },
- {
   "function": "drawTextCharAndAdvance",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 6; 18 differing rows (14 register, 2 inserted, 2 deleted; advisory).\nTarget: move $t0, $a1\nCandidate: move $s1, $a0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x34($sp)\n  = sw $s0, 0x30($sp)\nr T: move $t0, $a1 | C: move $s1, $a0\nr T: move $s0, $a0 | C: move $a0, $a1\nr T: move $s1, $a2 | C: move $s2, $a2\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest verified score 470 (revision c40bf01acb1645e5b26b). Improvements found: (1) remove `u8 temp; (s8)(s32)` truncation of float result and assign directly to s32 temp_s2 (650->620); (2) use `arg0 = temp_s2 + arg0` operand order with an explicit var_s0 local holding arg0 (620->575); (3) remove the comma expression from the if condition and assign var_a2 AFTER var_a1 in the if body \u2014 this generates the target `move $t0,$a1` chain (575->480); (4) add `s16 x = (s16)temp_s2;` local in the float branch (480->470, fixes bnez offset to 0xe8). Remaining: 14 register-allocation diffs (target $s0=arg0,$s1=arg2,$s2=temp_s2,$s3=temp_s3; candidate $s1=arg0,$a0=arg1,$s2=arg2,$s0=temp_s2), plus target `sll $v0,$v1,16; sra $v0,$v0,16` before mtc1 missing and two extra assembler NOPs (after mtc1 and mfc1). -O2 is far worse (2185); -O1 -g is correct. Declaration-order, type and flag changes tried with no gain. Next step: find a source shape that gives arg0/arg2/temp_s2 the $s0/$s1/$s2 allocation \u2014 likely a different lifetime for the s8 return value of func_8004DB9C so GCC cannot fold the explicit (s16) cast away.",
   "by": "opencode-hy4-flash-free-2",
@@ -10387,15 +10378,6 @@
   "score_before": 1791,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1a228c90c69bb84f026009a021d2b9da16e6c100631ab16d3c79aab98da26e8b"
- },
- {
-  "function": "findNearestSegmentInCell",
-  "text": "Release reason: 20 is the plateau for the register-only diff after 14+ local repair trials and the decl-order swap; handoff notes already recorded above (best revision 0017eecce5cb; try loop-temp lifetime change next).",
-  "by": "claude-haiku-6",
-  "created_at": 1795918844.9093068,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:48bf8700ac578fd4d5b84dd50210c2def98fd04e78d1ba04e3ef164aff7aa0b7"
  },
  {
   "function": "func_800E67EC",
@@ -55604,5 +55586,23 @@
   "score_before": 8760,
   "score_after": 8760,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:66164dd9a98de967726f39920aab4d367e02326be86fce7966d3199cf9b558f6"
+ },
+ {
+  "function": "findNearestSegmentInCell",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 24; 4 differing rows (4 register; advisory).\nTarget: addiu $v0, $a3, -1\nCandidate: addiu $v1, $a3, -1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = andi $v0, $v0, 0xc0\n  = beqz $v0, 0xec\nr T: addiu $v0, $a3, -1 | C: addiu $v1, $a3, -1\n  = lbu $v0, ($a2)\n  = lbu $v1, 2($a2)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match: revision a43ea256d87302dc997d scores 20 (65/65 insns, 4 register-only diffs). Source: m2c-shaped body with `s32 cen_x/cen_y/off_x/off_y` locals read in that order just inside `if (var_a3 != 0)` (this fixes the earlier 852C/851C hoist-order mismatch), dx/dy additions first, then `var_a0 -= off_x`, dx<0 test, `var_v1 -= off_y`, dy<0 test. Only remaining diff: GCC puts var_v0 in $v1 but target puts it in $v0 (`addiu $v0,$a3,-1` twice, `move $a3,$v0`, `sll $v0,$v0,0x10`). Tried and rejected: s16/u32/register-qualified var_v0, declaration reorder, removing the duplicate decrement (score 235), `(s16)var_v0` condition, self-shift `var_v0 <<= 16` (score 25), try_local_repairs allocation_schedule_bridge (no change), compiler_experiments with -O2/-fno-schedule-insns/as0004/0004/gcc-2.8.1-pm/970404 (none exact). Next step: find a source form that lets lreg/greg allocate var_v0 to hard reg 2, e.g. make the bottom `sll` a self-assignment of the same pseudo or restructure the final while test.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795907140.9754722,
+  "score_before": 3380,
+  "score_after": 20,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:48bf8700ac578fd4d5b84dd50210c2def98fd04e78d1ba04e3ef164aff7aa0b7"
+ },
+ {
+  "function": "findNearestSegmentInCell",
+  "text": "Release reason: 20 is the plateau for the register-only diff after 14+ local repair trials and the decl-order swap; handoff notes already recorded above (best revision 0017eecce5cb; try loop-temp lifetime change next).",
+  "by": "claude-haiku-6",
+  "created_at": 1795918844.9093068,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:48bf8700ac578fd4d5b84dd50210c2def98fd04e78d1ba04e3ef164aff7aa0b7"
  }
 ]
