@@ -14,6 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8004360C(M2C_UNK, s32);                /* extern */
 
-void func_80043928(s32 arg0, M2C_UNK arg1) {
+/* Reads ROM data by calling the DMA helper with its two arguments in reverse order. */
+void readRom(s32 arg0, M2C_UNK arg1) {
     func_8004360C(arg1, arg0);
 }
