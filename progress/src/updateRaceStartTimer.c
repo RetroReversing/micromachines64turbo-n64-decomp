@@ -28,7 +28,7 @@ extern s8 raceStartInProgress;
 extern s8 countdownBeepEnabled;
 extern s8 countdownBeepReady;
 extern char cameraState[];
-extern s16 D_801252F4;
+extern s16 racerModeTimer;
 extern char D_80125300[];
 extern char D_80125314[];
 extern char D_80125328[];
@@ -61,7 +61,7 @@ static inline short __repair_store_halfword(int x){x=(unsigned int)x<<16;x=(int)
         (*(u8 *)&racePhysicsActive) = 1;
         updateRacerStartSpeeds();
         (*(u8 *)&D_8009418D) = 0;
-        (*(u16 *)&D_801252F4) = 0x3E8;
+        (*(u16 *)&racerModeTimer) = 0x3E8;
         do { freeObjectNode(raceState); } while (0);
         (*(u8 *)&raceStartInProgress) = 0;
     }

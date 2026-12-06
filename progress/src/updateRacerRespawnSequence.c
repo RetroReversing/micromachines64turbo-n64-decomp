@@ -36,7 +36,7 @@ extern s32 raceStartGateSlot;
 extern s32 D_8012509C;
 extern s32 cameraState;
 extern s32 D_80125298;
-extern s32 D_801252F4;
+extern s32 racerModeTimer;
 extern s32 D_802028C2;
 extern s32 raceObjects;
 extern s32 racerPosX;
@@ -183,9 +183,9 @@ extern s32 D_80208308;
             cameraLeashEnabled = 1;
             setTweenDefaults(1, 0x1E);
         } else {
-            (*(s16 *)((s8 *)&D_801252F4 + 0)) = 0x3E8;
-            (*(s8 *)((s8 *)&D_801252F4 + (-0xC))) = 1;
-            initCameraChannels((s8 *)&D_801252F4 - 0x74, (*(s16 *)((s8 *)&D_8012509C + 0)), (*(s16 *)((s8 *)&D_8012509C + 2)), (*(s16 *)((s8 *)&D_8012509C + (-2))));
+            (*(s16 *)((s8 *)&racerModeTimer + 0)) = 0x3E8;
+            (*(s8 *)((s8 *)&racerModeTimer + (-0xC))) = 1;
+            initCameraChannels((s8 *)&racerModeTimer - 0x74, (*(s16 *)((s8 *)&D_8012509C + 0)), (*(s16 *)((s8 *)&D_8012509C + 2)), (*(s16 *)((s8 *)&D_8012509C + (-2))));
         }
         currentRacerIndex = -1;
         do { gActiveRacerCount = gridSlotCount; D_800AD1A4 = gridSlotCount; } while (0);

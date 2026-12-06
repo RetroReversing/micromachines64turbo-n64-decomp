@@ -25,7 +25,7 @@ extern s32 racerSlotCount;
 extern u8 gridPlacementPending;
 extern s8 cameraLeashEnabled;
 extern s32 cameraState;
-extern s32 D_801252F4;
+extern s32 racerModeTimer;
 extern s32 initRaceObjectByIndex;
 
 /* Advances a racer's start phase each frame: counts down the phase, runs the phase-specific action (grid placement, race-start or countdown handling), and clears the phase timer when done. */ void updateRacerStartPhase(void *racer) {
@@ -71,10 +71,10 @@ block_15:
                 } else {
                     updateRacerTrackState(racer);
                     if ((*(s16 *)((s8 *)racer + 0x216)) == currentRacerIndex) {
-                        (*(s16 *)((s8 *)&D_801252F4 + 0)) = 0x3E8;
-                        (*(s8 *)((s8 *)&D_801252F4 + (-0xC))) = 1;
+                        (*(s16 *)((s8 *)&racerModeTimer + 0)) = 0x3E8;
+                        (*(s8 *)((s8 *)&racerModeTimer + (-0xC))) = 1;
                         findNearestObjectHit(racer + 0xD4, racer + 0xF4);
-                        (*(s8 *)((s8 *)&D_801252F4 + (-0xD))) = 0;
+                        (*(s8 *)((s8 *)&racerModeTimer + (-0xD))) = 0;
                         posX = (*(s32 *)((s8 *)racer + 0)) / 0x100;
                         posY = (*(s32 *)((s8 *)racer + 4)) / 0x100;
                         posZ = (*(s32 *)((s8 *)racer + 8)) / 0x100;

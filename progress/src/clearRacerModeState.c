@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s16 D_801252F4;
+extern s16 racerModeTimer;
 
-void func_800560E0(void *arg0) {
-    D_801252F4 = 0x3E8;
-    M2C_FIELD(arg0, s16 *, 0x160) = 0;
+/* Clears the racer's mode state and loads racerModeTimer with 1000. */ void clearRacerModeState(void *racer) {
+    racerModeTimer = 0x3E8;
+    M2C_FIELD(racer, s16 *, 0x160) = 0;
 }
