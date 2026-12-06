@@ -22,7 +22,7 @@ M2C_UNK func_80060BE8(void *, M2C_UNK, M2C_UNK);    /* extern */
 M2C_UNK func_80061754(u8);                          /* extern */
 void *allocPoolNode();                              /* extern */
 M2C_UNK releaseSecondaryFadeIfInactive(void *);                      /* extern */
-M2C_UNK func_8006F588(void *);                      /* extern */
+M2C_UNK resetCarEventState(void *);                      /* extern */
 M2C_UNK spawnDebrisBurst(void *, s32);                 /* extern */
 extern u8 altSoundMode;
 extern s32 raceHudPage;
@@ -44,7 +44,7 @@ int abs(int);
         }
         releaseSecondaryFadeIfInactive(car);
         if (M2C_FIELD(car, u16 *, 0x24A) == 1) {
-            func_8006F588(car);
+            resetCarEventState(car);
         }
         M2C_FIELD(car, u16 *, 0x160) = 2U;
         M2C_FIELD(car, u8 *, 0x9D) = 1U;

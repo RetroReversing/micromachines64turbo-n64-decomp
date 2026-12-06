@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8006F588(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x25A) = 0x32;
-    M2C_FIELD(arg0, s16 *, 0x264) = 0;
-    M2C_FIELD(arg0, s16 *, 0x266) = -1;
+/* Resets a car's event state: sets the timer at 0x25A to 50 and clears the fields at 0x264 and 0x266 (the latter to -1). */ void resetCarEventState(void *car) {
+    M2C_FIELD(car, s16 *, 0x25A) = 0x32;
+    M2C_FIELD(car, s16 *, 0x264) = 0;
+    M2C_FIELD(car, s16 *, 0x266) = -1;
 }
