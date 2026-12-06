@@ -1,4 +1,4 @@
-s32 func_800E82C4(s32 arg0, s16 arg1, s16 arg2, s32 arg3) {
+s32 getSlotTableEntry(s32 arg0, s16 arg1, s16 arg2, s32 arg3) {
     s32 t0;
     s32 t0_1;
     s32 sel = arg3 & 0xFF;

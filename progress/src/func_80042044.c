@@ -22,7 +22,7 @@ extern s32 D_801253C4;
 extern char D_8025C16F[];
 extern char D_8038F800[];
 extern char D_B03E8320[];
-extern char D_B0556FE0[];
+extern char playerDataRomBase[];
 extern char D_E09DEE0[];
 
 void func_80042044(void) {
@@ -37,7 +37,7 @@ void func_80042044(void) {
     temp_a1 = (s32) &D_8025C16F & ~0xF;
     D_8009426C = temp_a1;
     temp_s3_2 = (s32) &D_E09DEE0 & 0xFFFFFF;
-    func_8002FA20(D_B0556FE0, temp_a1, temp_s3_2);
+    func_8002FA20(playerDataRomBase, temp_a1, temp_s3_2);
     D_8009427C = temp_s3_2 + D_8009426C;
     temp_s = (s32) &D_207B340 & 0xFFFFFF;
     temp_s0 = temp_s + D_B03E8320;

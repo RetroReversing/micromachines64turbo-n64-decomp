@@ -24,7 +24,7 @@ extern char D_8025C16F[];
 extern char D_8038F800[];
 extern char D_B03E8320[];
 extern char D_B04D35D0[];
-extern char D_B0556FE0[];
+extern char playerDataRomBase[];
 
 void func_80041F10(void) {
     s32 *temp_s0;
@@ -44,7 +44,7 @@ s32 __repair_phase_temp_s3_2;
     D_80094268 = temp_a1;
     __repair_phase_temp_s3_2 = temp_a1 + 0x150E0;
     D_80094264 = (__repair_phase_temp_s3_2 + 0xF) & ~0xF;
-    temp_s3 = D_B0556FE0 - (s32) &D_B04D35D0;
+    temp_s3 = playerDataRomBase - (s32) &D_B04D35D0;
     func_8002FA20(D_B04D35D0, D_80094264, temp_s3);
     D_80094278 = temp_s3 + D_80094264;
     temp_s1 = (s32) &D_207B340 & 0xFFFFFF;

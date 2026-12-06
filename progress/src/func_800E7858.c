@@ -1,4 +1,4 @@
-/* adapted from similar verified C in func_800E82C4 (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in getSlotTableEntry (matched), with its names changed by decompdecomp */
 s32 func_800E7858(s32 arg0, s16 arg1, s16 arg2, s32 arg3) {
     s32 t0;
     s32 t0_1;

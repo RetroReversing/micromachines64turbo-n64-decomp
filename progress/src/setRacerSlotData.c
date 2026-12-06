@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800E7660();
-extern char D_B0556FE0[];
+s32 dmaReadFromRom();
+extern char playerDataRomBase[];
 
 void setRacerSlotData(void *arg0, s32 arg1, s8 arg2) {
     s16 temp_v0;
@@ -27,8 +27,8 @@ void setRacerSlotData(void *arg0, s32 arg1, s8 arg2) {
     M2C_FIELD(arg0, s8 *, 0x3BF) = 0;
     if (M2C_FIELD(arg0, s32 *, 0x3B0) != arg1) {
         M2C_FIELD(arg0, s32 *, 0x3B0) = arg1;
-        func_800E7660((arg1 & 0xFFFFFF) + D_B0556FE0, arg0 + 0x340, 0x70);
-        func_800E7660((M2C_FIELD(arg0, s32 *, 0x340) & 0xFFFFFF) + D_B0556FE0, arg0 + 0x10, M2C_FIELD(arg0, s32 *, 0x344) * 8);
+        dmaReadFromRom((arg1 & 0xFFFFFF) + playerDataRomBase, arg0 + 0x340, 0x70);
+        dmaReadFromRom((M2C_FIELD(arg0, s32 *, 0x340) & 0xFFFFFF) + playerDataRomBase, arg0 + 0x10, M2C_FIELD(arg0, s32 *, 0x344) * 8);
     }
      var_a1 = 0; 
     if (M2C_FIELD(arg0, s32 *, 0x3C8) != 0) {

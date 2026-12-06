@@ -5,7 +5,7 @@ s32 osRecvMesg();
 s32 osWritebackDCacheAll();
 extern char D_800AA550[];
 
-void func_800E7660(s32 arg0, s32 arg1, s32 arg2) {
+void dmaReadFromRom(s32 arg0, s32 arg1, s32 arg2) {
     char sp20[0x18];
 /* Inferred frame reservation; original purpose unknown. */
 

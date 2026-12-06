@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 setPlayerSlotData(void *, s32, u8);
-void *func_800E82C4(void *, s16, s32, s32);
+void *getSlotTableEntry(void *, s16, s32, s32);
 extern f64 D_800CDCB8;
 
 /* Advances each HUD animation track toward its next keyframe; returns 1 once all tracks have finished and the HUD is idle. */ s32 updateHudAnimation(void *hud) {
@@ -48,7 +48,7 @@ extern f64 D_800CDCB8;
                 (*(s8 *)((s8 *)hud + 0x87B)) = 1;
                 allAnimationsFinished = 0;
                 if (((s32) trackPosition) < (s32) trackStart) {
-                    verticalKeyframe = func_800E82C4(hud, animationIndex, trackPosition, 1);
+                    verticalKeyframe = getSlotTableEntry(hud, animationIndex, trackPosition, 1);
                     interpolationStep = (f32) (stepNumerator / (f64) ((*(u8 *)((s8 *)verticalKeyframe + 6)) - (*(u8 *)((s8 *)animation + 1))));
                     (*(f32 *)((s8 *)animation + 0x1C)) = (f32) ((((f32) (*(s16 *)((s8 *)verticalKeyframe + 0)) - ((*(f32 *)((s8 *)animation + 0x1C)))) * interpolationStep) + ((*(f32 *)((s8 *)animation + 0x1C))));
                     (*(f32 *)((s8 *)animation + 0x20)) = (f32) ((((f32) (*(s16 *)((s8 *)verticalKeyframe + 2)) - ((f32)((*(f32 *)((s8 *)animation + 0x20))))) * interpolationStep) + ((f32)((*(f32 *)((s8 *)animation + 0x20)))));
@@ -64,7 +64,7 @@ extern f64 D_800CDCB8;
                 }
                 trackPosition = horizontalTrackIndex;
                 if (((s32) trackPosition) < (s32) horizontalTrackEnd) {
-                    horizontalKeyframe = func_800E82C4(hud, animationIndex, (s32) trackPosition, 0);
+                    horizontalKeyframe = getSlotTableEntry(hud, animationIndex, (s32) trackPosition, 0);
                     interpolationStep = (f32) (stepNumerator / (f64) ((*(u8 *)((s8 *)horizontalKeyframe + 6)) - (*(u8 *)((s8 *)animation + 5))));
                     (*(f32 *)((s8 *)animation + 0x10)) = (f32) ((((f32) -(*(s16 *)((s8 *)horizontalKeyframe + 0)) - ((*(f32 *)((s8 *)animation + 0x10)))) * interpolationStep) + ((*(f32 *)((s8 *)animation + 0x10))));
                     (*(f32 *)((s8 *)animation + 0x14)) = (f32) ((((f32) -(*(s16 *)((s8 *)horizontalKeyframe + 2)) - ((*(f32 *)((s8 *)animation + 0x14)))) * interpolationStep) + ((*(f32 *)((s8 *)animation + 0x14))));
@@ -80,7 +80,7 @@ extern f64 D_800CDCB8;
                 }
                 trackPosition = verticalTrackIndex;
                 if ((s32) trackPosition < (s32) verticalTrackEnd) {
-                    depthKeyframe = func_800E82C4(hud, animationIndex, trackPosition, 2);
+                    depthKeyframe = getSlotTableEntry(hud, animationIndex, trackPosition, 2);
                     interpolationStep = (f32) (stepNumerator / (f64) ((*(u8 *)((s8 *)depthKeyframe + 6)) - (*(u8 *)((s8 *)animation + 9))));
                     (*(s16 *)((s8 *)animation + 0x28)) = (s16) (s32) ((f32) ((*(s16 *)((s8 *)animation + 0x28))) + ((f32) ((*(s16 *)((s8 *)depthKeyframe + 0)) - ((*(s16 *)((s8 *)animation + 0x28)))) * interpolationStep));
                     (*(s16 *)((s8 *)animation + 0x2A)) = (s16) (s32) ((f32) ((*(s16 *)((s8 *)animation + 0x2A))) + ((f32) ((*(s16 *)((s8 *)depthKeyframe + 2)) - ((*(s16 *)((s8 *)animation + 0x2A)))) * interpolationStep));
