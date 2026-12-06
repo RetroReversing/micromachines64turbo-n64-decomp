@@ -18,7 +18,7 @@ extern s32 __osSiAccessQueueEnabled;
 extern M2C_UNK __osSiMesgBuf;
 extern M2C_UNK __osSiAccessQueue;
 
-void func_80077470(void) {
+/* Enables serial-interface access queueing and posts the initial access token to the queue. */ void siCreateAccessQueue(void) {
     __osSiAccessQueueEnabled = 1;
     osCreateMesgQueue(&__osSiAccessQueue, &__osSiMesgBuf, 1);
     osSendMesg(&__osSiAccessQueue, 0, 0);

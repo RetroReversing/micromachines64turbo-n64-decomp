@@ -3349,7 +3349,7 @@ extern int guRandom(void);
 
 extern float sinf(float angle);
 extern float cosf(float angle);
-extern signed short sins (unsigned short angle);
+extern signed short sinAngle16 (unsigned short angle);
 extern signed short coss (unsigned short angle);
 extern float D_80064788(float value);
 

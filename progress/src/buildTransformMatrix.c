@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s16 coss(u16);                                      /* extern */
-s16 sins(u16);                                      /* extern */
+s16 sinAngle16(u16);                                      /* extern */
 extern M2C_UNK D_8009B5B0;
 extern M2C_UNK D_8009B5BC;
 extern M2C_UNK D_8009B5E0;
@@ -53,11 +53,11 @@ extern M2C_UNK D_8009B5E0;
     if (rotation != NULL) {
         s32 temp_lo_2__a1;
         temp_s2 = coss(M2C_FIELD(rotation, u16 *, 0));
-        temp_lo_1 = (s16)(sins(M2C_FIELD(rotation, u16 *, 0)));
+        temp_lo_1 = (s16)(sinAngle16(M2C_FIELD(rotation, u16 *, 0)));
         temp_s4 = coss(M2C_FIELD(rotation, u16 *, 2));
-        temp_lo_2__a1 = (s16)(sins(M2C_FIELD(rotation, u16 *, 2)));
+        temp_lo_2__a1 = (s16)(sinAngle16(M2C_FIELD(rotation, u16 *, 2)));
         temp_s0 = coss(M2C_FIELD(rotation, u16 *, 4));
-        temp_v0 = sins(M2C_FIELD(rotation, u16 *, 4));
+        temp_v0 = sinAngle16(M2C_FIELD(rotation, u16 *, 4));
         M2C_FIELD(&D_8009B5B0, s32 *, 0) = (s32) (((s32) (temp_s4 * temp_s0) >> 0xF) * 2);
         M2C_FIELD(&D_8009B5B0, s32 *, 0x10) = (s32) ((((s32) (temp_s2 * temp_v0) >> 0xF) + ((s32) ((temp_a2 = (s32) (temp_lo_1 * temp_lo_2__a1) >> 0xF) * temp_s0) >> 0xF)) * 2);
         
