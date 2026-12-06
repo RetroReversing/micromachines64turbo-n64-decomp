@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 s16 getTextEntryX();
-s32 func_8004D9A4();
-s32 func_8004DA3C();
+s32 getTextGlyphIndex();
+s32 getTextCharOffset();
 extern f32 D_80026C70;
 extern f32 D_80026C74;
 extern f32 D_80026C78;
@@ -238,7 +238,7 @@ void func_8004DD60(void) {
                 sp2C = (u32)(u16)var_fp;
                 var_a0 = var_fp & 0xFFFF;
 loop_33:
-                temp_v0_2 = func_8004D9A4(var_a0, var_s3 & 0xFF);
+                temp_v0_2 = getTextGlyphIndex(var_a0, var_s3 & 0xFF);
                 if ((temp_v0_2 & 0xFF) == 0xFF) {
                     if (M2C_FIELD(temp_s2, u8 *, 0x32) == 1) {
                         var_fs0 += (f32) M2C_FIELD(__repair_entry_temp_s0, u8 *, 0x1C);
@@ -247,7 +247,7 @@ loop_33:
                         if ((M2C_FIELD(temp_s2, u8 *, 0x30) == 1) && ((u32) (var_s3 & 0xFFFF) < (u8) M2C_FIELD(temp_s2, u8 *, 0x23))) {
                             s32 character = (u8)var_s3;
                             var_a2 = (u32) var_fs1;
-                            var_s5 += func_8004DA3C(sp2C, character, var_a2 & 0xFF, temp_s7 >> 0x18);
+                            var_s5 += getTextCharOffset(sp2C, character, var_a2 & 0xFF, temp_s7 >> 0x18);
                         }
                     }
                     goto block_105;
@@ -407,7 +407,7 @@ block_88:
                         if ((u32) (var_s3 & 0xFFFF) < (u8) M2C_FIELD(temp_s2, u8 *, 0x23)) {
                             s32 character = (u8)var_s3;
                             var_a2_2 = (u32) var_fs1;
-                            var_s5 += func_8004DA3C(sp2C, character, var_a2_2 & 0xFF, temp_s7 >> 0x18);
+                            var_s5 += getTextCharOffset(sp2C, character, var_a2_2 & 0xFF, temp_s7 >> 0x18);
                         }
                     }
                     if (temp_a3 == -1) {

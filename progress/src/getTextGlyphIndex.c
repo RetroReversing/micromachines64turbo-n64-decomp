@@ -1,7 +1,7 @@
 extern u8 gTextEntries[];
 extern u8 D_800B8344[];
 
-int func_8004D9A4(s32 arg0, s32 arg1) {
+int getTextGlyphIndex(s32 arg0, s32 arg1) {
     u8 *entry = gTextEntries + (arg0 & 0xFFFF) * 0x34;
     u8 index;
 
