@@ -1,7 +1,7 @@
 typedef struct { u8 b[8]; } Blk8;
 
 void initAssetHeaps(void);
-void func_80043E4C(void);
+void initRacerAssetHeapCursor(void);
 void loadRacerAssetBuffers(void);
 void resetSlotsAndForward(void);
 s32 spawnSceneObject(s32, void *, void *, s16, u16, u8);
@@ -33,7 +33,7 @@ struct __rows_D_80108220_8 { char pad[0x510]; struct { s32 m0; char p4[0x4]; } e
         *(s16 *)(D_802082DE + 0x256) = 0x15;
     }
     initAssetHeaps();
-    func_80043E4C();
+    initRacerAssetHeapCursor();
     loadRacerAssetBuffers();
     for (hudSlot = 0; hudSlot < 2; hudSlot++) {
         (((struct __rows_D_80108220_8 *)raceHudBase)->e[hudSlot].m0) = spawnSceneObject(idx[hudSlot], &b, &a, (s16)D_80096A10[playerIndex], 0, 1);

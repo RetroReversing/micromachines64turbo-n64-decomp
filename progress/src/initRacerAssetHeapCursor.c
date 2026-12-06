@@ -2,6 +2,6 @@
 extern s32 dmaHeapTop;
 extern s32 racerAssetHeapCursor;
 
-void func_80043E4C(void) {
+/* Starts the racer asset heap at the current DMA heap top, rounded up to an 8-byte boundary. */ void initRacerAssetHeapCursor(void) {
     racerAssetHeapCursor = (dmaHeapTop + 7) & ~7;
 }

@@ -25,7 +25,7 @@ s32 func_8003F7B8(void *, s32);                     /* extern */
 M2C_UNK advanceRacePhysicsAngle(s32, void *);                 /* extern */
 M2C_UNK updateRacerSurface(void *);                      /* extern */
 M2C_UNK updateRacerStateMachine(void *);                      /* extern */
-M2C_UNK func_80049474(void *);                      /* extern */
+M2C_UNK decrementObjectTimer(void *);                      /* extern */
 M2C_UNK updateVehicleCollisionState(void *);                      /* extern */
 M2C_UNK respawnCarOnTrack(void *, M2C_UNK);             /* extern */
 M2C_UNK func_800603A8(s16, s16, s16, M2C_UNK);      /* extern */
@@ -233,6 +233,6 @@ block_77:
         updateHudPagePursuits(arg0);
     }
     if (M2C_FIELD(arg0, s16 *, 0x120) != 0) {
-        func_80049474(arg0);
+        decrementObjectTimer(arg0);
     }
 }

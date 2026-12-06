@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80043E4C();                            /* extern */
+M2C_UNK initRacerAssetHeapCursor();                            /* extern */
 M2C_UNK loadRacerAssetBuffers();                            /* extern */
 M2C_UNK startMenuAnim(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
 M2C_UNK clearMenuPickSlots(void *);                      /* extern */
@@ -56,7 +56,7 @@ void initRaceHud(void) {
     M2C_FIELD(&D_802082DE, s16 *, 0x258) = 1;
     initRacerHudEntry(raceHudBase + 0x320, 0, *(D_80096A10 + hudIndex));
     initRacerHudEntry(raceHudBase + 0x3A0, 1, *(D_80096A10 + hudIndex));
-    func_80043E4C();
+    initRacerAssetHeapCursor();
     loadRacerAssetBuffers();
     clearMenuPickSlots(gameState + 0x79);
     M2C_FIELD((gameState + M2C_FIELD((gameState + hudIndex), u8 *, 0x2964)), u8 *, 0x79) = hudIndex;

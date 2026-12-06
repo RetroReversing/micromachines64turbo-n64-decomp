@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 typedef struct { u8 bytes[8]; } Byte8;
 
 void resetSceneHeapAndLoadAssets();
-void func_80043E4C();
+void initRacerAssetHeapCursor();
 void resetSlotsAndForward();
 s32 spawnSceneObject();
 s32 loadRacerAssetBuffers();
@@ -59,7 +59,7 @@ extern s16 D_8025A7D0;
     *racerRecord = 3;
     (&D_802082C6)[12] = carModel;
     (&D_802082C6)[-1] = savedCourseId;
-    func_80043E4C();
+    initRacerAssetHeapCursor();
     loadRacerAssetBuffers();
     gNodeTableCount = 0;
     D_8025A7D0 = spawnSceneObject(0x4E, &spawnPos, &spawnRot, carModel, 0U, 1U);

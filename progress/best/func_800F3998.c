@@ -18,7 +18,7 @@ s32 getPadInput();
 s32 fillRaceObjectRecords();
 s32 updateRaceObjectSounds();
 s32 initAssetHeaps();
-s32 func_80043E4C();
+s32 initRacerAssetHeapCursor();
 s32 loadRacerAssetBuffers();
 s32 func_8004DD60();
 s32 isMenuAnimRunning();
@@ -449,7 +449,7 @@ switch_1_17:
                     initializeRaceHudPlayers();
                     initAssetHeaps();
                     fillRaceObjectRecords();
-                    func_80043E4C();
+                    initRacerAssetHeapCursor();
                     loadRacerAssetBuffers();
                     goto block_145;
                 }

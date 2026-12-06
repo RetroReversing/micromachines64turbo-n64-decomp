@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK fillRaceObjectRecords();                            /* extern */
 M2C_UNK initAssetHeaps();                            /* extern */
-M2C_UNK func_80043E4C();                            /* extern */
+M2C_UNK initRacerAssetHeapCursor();                            /* extern */
 M2C_UNK loadRacerAssetBuffers();                            /* extern */
 u8 getRacerPlace(M2C_UNK);                          /* extern */
 M2C_UNK initRacerHudEntry(s32, u8, u8);                 /* extern */
@@ -27,6 +27,6 @@ extern s32 raceHudBase;
     initRacerHudEntry(raceHudBase + 0x320, M2C_FIELD(gameState, u8 *, 0x298C), M2C_FIELD(gameState, u8 *, 0x298B));
     initAssetHeaps();
     fillRaceObjectRecords();
-    func_80043E4C();
+    initRacerAssetHeapCursor();
     loadRacerAssetBuffers();
 }

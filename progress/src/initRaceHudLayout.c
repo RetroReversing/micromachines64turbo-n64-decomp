@@ -7,7 +7,7 @@ void resetSlotsAndForward(void);
 void sortRaceEntriesByOrder(void);
 void initAssetHeaps(void);
 void fillRaceObjectRecords(void);
-void func_80043E4C(void);
+void initRacerAssetHeapCursor(void);
 void loadRacerAssetBuffers(void);
 s32 spawnSceneObject(s32, void *, void *, s16, u16, u8);
 void initHudPanel(void *, s8, s8, s8, s32, s32, u16, u16);
@@ -35,7 +35,7 @@ void initHudPanel(void *, s8, s8, s8, s32, s32, u16, u16);
     }
     initAssetHeaps();
     fillRaceObjectRecords();
-    func_80043E4C();
+    initRacerAssetHeapCursor();
     loadRacerAssetBuffers();
     initHudPanel((u8 *)raceHudBase + 0x54C, 1, 1, 1, -0xA0, 0x50, 0xA0, 0x10);
 }

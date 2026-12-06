@@ -2,7 +2,7 @@ s32 setPendingSegmentGroup();
 s32 updateSegmentGroup();
 s32 fillRaceObjectRecords();
 s32 initAssetHeaps();
-s32 func_80043E4C();
+s32 initRacerAssetHeapCursor();
 s32 loadRacerAssetBuffers();
 s32 resetSlotsAndForward();
 s32 startMenuAnim();
@@ -288,7 +288,7 @@ char *__repair_phase___base_D_80108178;
   finish_setup:
   initAssetHeaps();
   fillRaceObjectRecords();
-  func_80043E4C();
+  initRacerAssetHeapCursor();
   loadRacerAssetBuffers();
 }
 

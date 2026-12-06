@@ -1,5 +1,5 @@
 s32 resetDmaHeapAndLoadAssets(s8, s32);
-s32 func_80043E4C();
+s32 initRacerAssetHeapCursor();
 s32 loadRacerAssetBuffers();
 s32 resetSlotsAndForward();
 s32 spawnSceneObject(s32, s16 *, void *, s32, s32, s32);
@@ -25,7 +25,7 @@ void *__repair_phase_p80108220;
     (*(s16 *)((s8 *)&D_802082C6 + 0x18)) = (s16) (getRacerPlace(0) & 0xFF);
     hud = raceHudBase;
     (*(s16 *)((s8 *)&D_802082C6 + (-2))) = (s16) (s8) (u8) (*(s8 *)((s8 *)hud + 0x974));
-    func_80043E4C();
+    initRacerAssetHeapCursor();
     loadRacerAssetBuffers();
     __repair_phase_p80108220 = raceHudBase;
     spawnPos[0] = 0; (*(s32 *)((s8 *)__repair_phase_p80108220 + 0xC4)) = 0;
