@@ -104,7 +104,7 @@ s32 func_802397E8_code_8022EED0(void) {
             M2C_FIELD(&D_800BBF04, u8 *, 0) = (u8) M2C_FIELD(&D_800BBF04, u8 *, 1);
             M2C_FIELD(&D_800BBF04, u8 *, 1) = 6U;
             if (M2C_FIELD(&D_800BBF04, u8 *, 9) != 0) {
-                M2C_FIELD(&D_800BBF04, s8 *, 2) = 0xA;
+                M2C_FIELD(&D_800BBF04, volatile s8 *, 2) = 0xA;
                 goto block_126;
             }
             M2C_FIELD(&D_800BBF06, s8 *, 0) = 3;
@@ -315,7 +315,7 @@ block_92:
                     playSfx(0xA);
                     menu->prev = menu->curr;
                     menu->curr = 6;
-                    if (D_8025A7B0[D_8025A7B4] != 0) {
+                    if ((u8) (M2C_FIELD((u8 *)&D_8025A7B0 + D_8025A7B4, u32 *, 0) >> 24)) {
                         menu->next = 9;
                     } else {
                         *next = 0x10;
