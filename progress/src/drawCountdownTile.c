@@ -1,5 +1,5 @@
 extern void *gfxCursor;
-void func_800E0300(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+void drawCountdownTile(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   void **__base_D_800AD1E4;
   s16 temp_a2;

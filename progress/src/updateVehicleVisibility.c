@@ -26,7 +26,7 @@ s32 setTransformOrigin(s32 *);                   /* extern */
 s32 transformPointByMatrix(s16 *, s32 *);            /* extern */
 s32 multiplyMatrix3x3Fixed(s32 *, s32, s32 *);   /* extern */
 s32 initMapProjection(s16, s16, s32, s32);      /* extern */
-s32 func_8004C0B8(void *, void *, void *, void *, s32 *); /* extern */
+s32 projectVehicleQuads(void *, void *, void *, void *, s32 *); /* extern */
 s32 pushSortQueueEntry(void *, s32 *, s32);      /* extern */
 extern s32 raceHudPage;
 extern s32 viewCamera;
@@ -91,7 +91,7 @@ extern s32 D_8013289C;
                     initMapProjection((*(s16 *)((s8 *)nearbyObject + 8)), (*(s16 *)((s8 *)nearbyObject + 0xA)), 0x100, D_8013289C);
                     loadTransformMatrix(&objectScreenMatrix);
                     setTransformOrigin(&objectScreenMatrix);
-                    do { clipPointCount = func_8004C0B8(vehicle + 0x18, vehicle + 0x20, vehicle + 0x28, vehicle + 0x30, &clipPointPtrs); } while (0);
+                    do { clipPointCount = projectVehicleQuads(vehicle + 0x18, vehicle + 0x20, vehicle + 0x28, vehicle + 0x30, &clipPointPtrs); } while (0);
                     if (clipPointCount >= 2)
                     {
                         clipPointIndex = 0;

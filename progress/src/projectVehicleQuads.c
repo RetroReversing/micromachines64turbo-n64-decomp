@@ -13,7 +13,7 @@ extern char D_800B3890[];
 extern char D_800B3898[];
 extern char D_800B389A[];
 extern const s32 D_800B3BF0;
-s32 func_8004C0B8(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4)
+s32 projectVehicleQuads(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4)
 {
   u32 guard_value;
     char *__base_D_800B388A;

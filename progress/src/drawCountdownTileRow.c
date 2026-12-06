@@ -31,22 +31,22 @@ extern s16 D_8011EB82;
 extern u8 D_8011EB84;
 extern u16 D_8011EB86;
 extern u8 D_80122525;
-s32 func_800E0300(s32 *, s32 *, s16, s16);
+s32 drawCountdownTile(s32 *, s32 *, s16, s16);
 
-void func_800E05AC(void)
+/* Draws the race-start countdown tile row: five tiles with the selected one highlighted, or a single tile in phase 5. */ void drawCountdownTileRow(void)
 {
-  s16 i;
-  s16 var_s4;
-  s32 var_a0;
-  s32 var_s6;
-  s32 var_s0;
-  s32 var_fp;
-  s32 temp;
+  s16 tileIndex;
+  s16 tileX;
+  s32 tileAlpha;
+  s32 tileShade;
+  s32 tileIndexOffset;
+  s32 tileY;
+  s32 selectedTileValue;
 s32 __repair_phase_temp;
-  s32 var_t;
+  s32 countdownPhase;
 
-  var_fp = 0x8C;
-  var_s4 = D_8011EB86 + 0x14;
+  tileY = 0x8C;
+  tileX = D_8011EB86 + 0x14;
   gDPPipeSync(gfxCursor[0]++);
   gRawWords(gfxCursor[0]++, 0xB6000000, -1);
   gRawWords(gfxCursor[0]++, 0xB900031D, 0x504240);
@@ -58,47 +58,47 @@ s32 __repair_phase_temp;
   gDPPipeSync(gfxCursor[0]++);
 
   if (D_8011EB7C == 4) {
-    temp = D_8011EB7E;
-    var_a0 = temp * 0xA;
-    var_s6 = temp * 0x10;
+    selectedTileValue = D_8011EB7E;
+    tileAlpha = selectedTileValue * 0xA;
+    tileShade = selectedTileValue * 0x10;
   } else {
-    var_a0 = 0xA0;
-    var_s6 = 0xFF;
+    tileAlpha = 0xA0;
+    tileShade = 0xFF;
   }
-  var_t = D_8011EB7C;
-  var_s0 = 0;
-  if (var_t == 5) {
-    do { var_s0 = D_8011EB7E * 0x10; } while (0);
+  countdownPhase = D_8011EB7C;
+  tileIndexOffset = 0;
+  if (countdownPhase == 5) {
+    do { tileIndexOffset = D_8011EB7E * 0x10; } while (0);
   }
-  i = 0;
-  if (var_t == 5) {
+  tileIndex = 0;
+  if (countdownPhase == 5) {
     s32 a;
-    gRawWords(gfxCursor[0]++, 0xFA000000, (a = var_s0 & 0xFF) | ~0xFF);
+    gRawWords(gfxCursor[0]++, 0xFA000000, (a = tileIndexOffset & 0xFF) | ~0xFF);
     __repair_phase_temp = D_80122525 * 4;
-    func_800E0300(*(s32 *)((s8 *)&D_8010055C + __repair_phase_temp), *(s32 *)((s8 *)&D_80100584 + __repair_phase_temp), 0x82, var_fp);
+    drawCountdownTile(*(s32 *)((s8 *)&D_8010055C + __repair_phase_temp), *(s32 *)((s8 *)&D_80100584 + __repair_phase_temp), 0x82, tileY);
     gRawWords(gfxCursor[0]++, 0xFA000000, (a ^= 0xFF) | ~0xFF);
-    func_800E0300((s32 *)D_201BA60, &D_2020A60, 0x82, var_fp);
+    drawCountdownTile((s32 *)D_201BA60, &D_2020A60, 0x82, tileY);
     return;
   }
   if ((u8)D_8011EB7C >= 6U) {
     gRawWords(gfxCursor[0]++, 0xFA000000, -1);
-    func_800E0300((s32 *)((D_8011EB84 * 0x500) + D_201BA60), &D_2020A60, 0x82, D_8011EB82);
+    drawCountdownTile((s32 *)((D_8011EB84 * 0x500) + D_201BA60), &D_2020A60, 0x82, D_8011EB82);
     return;
   }
-  i = 0;
+  tileIndex = 0;
   do {
-    if (D_80122525 == i) {
+    if (D_80122525 == tileIndex) {
       gRawWords(gfxCursor[0]++, 0xFA000000, -1);
     } else {
-      gRawWords(gfxCursor[0]++, 0xFA000000, (var_a0 & 0xFF) | 0xC8C8C800);
+      gRawWords(gfxCursor[0]++, 0xFA000000, (tileAlpha & 0xFF) | 0xC8C8C800);
     }
-    func_800E0300(D_8010055C[i], D_80100584[i], var_s4, var_fp);
-    i++;
-    var_s4 += 0x37;
-  } while (i < 5);
+    drawCountdownTile(D_8010055C[tileIndex], D_80100584[tileIndex], tileX, tileY);
+    tileIndex++;
+    tileX += 0x37;
+  } while (tileIndex < 5);
   gRawWords(gfxCursor[0]++, 0xBA000E02, 0);
   gRawWords(gfxCursor[0]++, 0xFCFF97FF, 0xFF2DFEFF);
-  gRawWords(gfxCursor[0]++, 0xFA000000, (u8)var_s6 | ~0xFF);
+  gRawWords(gfxCursor[0]++, 0xFA000000, (u8)tileShade | ~0xFF);
   gRawWords(gfxCursor[0]++, 0xFD900000, (u32)&D_2020A80);
   gRawWords(gfxCursor[0]++, 0xF5900000, 0x07080200);
   gRawWords(gfxCursor[0]++, 0xE6000000, 0);
