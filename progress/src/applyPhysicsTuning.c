@@ -7,7 +7,7 @@ extern u8 D_80093BA0[];
 extern s32 D_800B285C;
 extern s16 D_802082C4;
 
-void func_80039244(void *arg0) {
+void applyPhysicsTuning(void *arg0) {
     s32 temp_s2;
     s32 var_v1_2;
     void *temp_s1;

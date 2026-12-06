@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80039454(void *, s32); /* matched callee */
-s32 func_80039244(void *); /* extern */
+s32 applyPhysicsTuning(void *); /* extern */
 extern s32 raceObjectCount;
 extern s32 D_80094024;
 extern s32 D_800941C0;
@@ -67,7 +67,7 @@ s32 __repair_phase_temp_v1;
         {
             temp_s1 = ((*(s16 *)((s8 *)raceObjects + 0x13E)) * (temp_a1_1 = D_800B31B0 - 1)) + (*(s16 *)((s8 *)raceObjects + 0x142));
             temp_s0 = ((*(s16 *)((s8 *)temp_s2 + 0x13E)) * temp_a1_1) + (*(s16 *)((s8 *)temp_s2 + 0x142));
-            func_80039244(temp_s2);
+            applyPhysicsTuning(temp_s2);
             __repair_phase_temp_v1 = (s16)((*(s16 *)((s8 *)temp_s2 + 0x124)));
             var_a1 = __repair_phase_temp_v1 * D_800941CC;
             var_v0 = var_a1;

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 extern short D_802082DC;
 s16 func_80038BAC();
-s32 func_80039244();
+s32 applyPhysicsTuning();
 s32 func_80039454();
 extern u8 altSoundMode;
 extern char D_80093BA0[];
@@ -62,7 +62,7 @@ extern s32 D_800B285C;
         return;
     }
     (*(s16 *)((s8 *)arg0 + 0x122)) = func_80038BAC(arg0);
-    func_80039244(arg0);
+    applyPhysicsTuning(arg0);
     if ((*(s16 *)((s8 *)arg0 + 0x120)) != 0) {
         func_80039454(arg0, (*(s16 *)((s8 *)arg0 + 0x122)));
     }

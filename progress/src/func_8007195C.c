@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80039244(void *);                      /* extern */
+M2C_UNK applyPhysicsTuning(void *);                      /* extern */
 M2C_UNK func_8006EFB0();                            /* extern */
 extern s32 raceHudPage;
 extern s8 D_80100669;
@@ -28,6 +28,6 @@ void func_8007195C(void *arg0) {
     } else {
         M2C_FIELD(arg0, s16 *, 0x11C) = 0x24;
     }
-    func_80039244(arg0);
+    applyPhysicsTuning(arg0);
     D_80100669 = 1;
 }
