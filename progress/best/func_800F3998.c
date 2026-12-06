@@ -27,7 +27,7 @@ s32 startMenuAnim();
 s32 getRacerName();
 s8 func_800589B0();
 s32 assignRacerSlots();
-s32 func_80058C94();
+s32 randomRoll32000();
 s32 func_80059264();
 s32 func_80068150();
 s32 func_800681C8();
@@ -211,8 +211,8 @@ block_37:
                                     if (M2C_FIELD(temp_s2, u8 *, 0x7E) != 0) {
                                         M2C_FIELD(temp_s2, u8 *, 0x7E) -= 1;
                                     } else {
-                                        temp_ret = func_80058C94() % 12;
-                                        M2C_FIELD(temp_s2, u8 *, 0x7E) = (u8) ((func_80058C94() % 30) + 0x1E);
+                                        temp_ret = randomRoll32000() % 12;
+                                        M2C_FIELD(temp_s2, u8 *, 0x7E) = (u8) ((randomRoll32000() % 30) + 0x1E);
                                         M2C_FIELD(temp_s2, u16 *, 0x7C) = (u16) *(u16 *)(D_801081AC + (temp_ret * 2));
                                         M2C_FIELD(temp_s2, u8 *, 0x7F) -= 1;
                                     }

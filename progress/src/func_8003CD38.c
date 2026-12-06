@@ -1,6 +1,6 @@
 typedef s32 M2C_UNK;
 extern s16 func_800302A4(s16, s32, s16, M2C_UNK, void *);
-extern s32 func_80058C94(void);
+extern s32 randomRoll32000(void);
 extern u8 altSoundMode;
 extern s16 D_800936DA;
 
@@ -33,7 +33,7 @@ void func_8003CD38(void *arg0, s32 arg1) {
     }
     if (*(u8 *)((s8 *)arg0 + 0x22B) == 0) {
         *(u8 *)((s8 *)arg0 + 0x22B) = 1;
-        temp_s0 = (s16)((func_80058C94() % 6) + 0x18);
-        *(s16 *)((s8 *)arg0 + 0x22C) = func_800302A4(D_800936DA, temp_s0, (s16)(func_80058C94() % 5), 100, (s8 *)arg0 + 0xD4);
+        temp_s0 = (s16)((randomRoll32000() % 6) + 0x18);
+        *(s16 *)((s8 *)arg0 + 0x22C) = func_800302A4(D_800936DA, temp_s0, (s16)(randomRoll32000() % 5), 100, (s8 *)arg0 + 0xD4);
     }
 }

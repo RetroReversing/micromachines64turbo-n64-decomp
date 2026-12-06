@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 u32 lcgRandomMod(u32); /* matched callee */
-s32 func_80058C94(void); /* matched callee */
+s32 randomRoll32000(void); /* matched callee */
 void * func_800E5170(void *); /* matched callee */
 void func_8022ADB4_code_8022ADB4(void); /* matched callee */
 M2C_UNK func_800E5200(void *, M2C_UNK *);           /* extern */
@@ -35,15 +35,15 @@ s32 func_8022B190_code_8022B190(s32 arg0) {
     if (arg0 != 0) {
         temp_v0 = func_800E5170(D_8022E1A0);
         if (temp_v0 != NULL) {
-            M2C_FIELD(temp_v0, s16 *, 4) = (s16) (func_80058C94() % 20480);
+            M2C_FIELD(temp_v0, s16 *, 4) = (s16) (randomRoll32000() % 20480);
             M2C_FIELD(temp_v0, s16 *, 6) = -0x400;
-            var_v0 = func_80058C94();
+            var_v0 = randomRoll32000();
             temp_v1 = var_v0;
             if (temp_v1 < 0) {
                 var_v0 = temp_v1 + 0x3F;
             }
             M2C_FIELD(temp_v0, s16 *, 8) = (s16) ((temp_v1 - ((var_v0 >> 6) << 6)) - 0x20);
-            var_v0_2 = func_80058C94();
+            var_v0_2 = randomRoll32000();
             temp_v1_2 = var_v0_2;
             if (temp_v1_2 < 0) {
                 var_v0_2 = temp_v1_2 + 0x7F;

@@ -14,7 +14,7 @@ extern char D_8010068C[];
 extern char D_8010068D[];
 extern char D_8010068E[];
 extern char D_8010068F[];
-void func_800E5948(s32 arg0, s32 arg1)
+void recordSlotHit(s32 arg0, s32 arg1)
 {
     void *__repair_ptr1;
   s32 arg0_copy = arg0;

@@ -1,6 +1,6 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
-s32 func_80058C94(void);
+s32 randomRoll32000(void);
 extern s32 gameState;
 extern char hudGroupEntryIds[];
 
@@ -20,7 +20,7 @@ void func_800EB23C(s32 arg0) {
         cond = (var_s2 != 0);
         do {
             var_s0 = 0;
-            temp_v0 = func_80058C94();
+            temp_v0 = randomRoll32000();
             base = gameState;
             for (var_a1 = var_s2; 0; ) {}
             M2C_FIELD((base + var_s2), u8 *, 0x2954) = (u8) *(hudGroupEntryIds + (temp_v0 % arg0));

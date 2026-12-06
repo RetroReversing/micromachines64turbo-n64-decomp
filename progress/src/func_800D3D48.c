@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80030AC0(s16, s16);                    /* extern */
 M2C_UNK func_80030B88(s16, M2C_UNK, s16);           /* extern */
-s32 func_80058C94();                                /* extern */
+s32 randomRoll32000();                                /* extern */
 M2C_UNK func_800D3F68();                            /* extern */
 extern s32 D_80125298;
 
@@ -30,17 +30,17 @@ void func_800D3D48(void *arg0) {
 
     do { temp_s1 = arg0 + 0xC;
     if (M2C_FIELD(arg0, s16 *, 0x14) <= 0) {
-        temp_v0 = func_80058C94();
+        temp_v0 = randomRoll32000();
         var_v0 = temp_v0 - 0x4000;
         if (var_v0 < 0) {
             var_v0 = temp_v0 - 0x3FE1;
         }
         M2C_FIELD(temp_s1, s16 *, 4) = (s16) ((var_v0 >> 5) + 0x1C00);
-        M2C_FIELD(temp_s1, s16 *, 0xA) = (s16) ((func_80058C94() / 500) + 0x32);
-        temp_v0_2 = (func_80058C94() / 4) + 0x3E8;
+        M2C_FIELD(temp_s1, s16 *, 0xA) = (s16) ((randomRoll32000() / 500) + 0x32);
+        temp_v0_2 = (randomRoll32000() / 4) + 0x3E8;
         M2C_FIELD(temp_s1, s16 *, 0xC) = temp_v0_2;
         temp_s0 = (s32) ((s32) (temp_v0_2 << 0x10) >> 0xF) / (s16) M2C_FIELD(temp_s1, s16 *, 0xA);
-        temp_v0_3 = func_80058C94();
+        temp_v0_3 = randomRoll32000();
         var_v0_2 = temp_v0_3 - 0x4000;
         if (var_v0_2 < 0) {
             var_v0_2 = temp_v0_3 - 0x3FF1;

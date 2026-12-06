@@ -1,4 +1,4 @@
-s32 func_80058C94();
+s32 randomRoll32000();
 s32 copyString(u8 *, u8 *);
 s32 func_800593C0(u8 *, s32 *);
 s32 func_800E52A0(s32, void *, s32, s32 *);
@@ -59,7 +59,7 @@ inline static u8 *inline_fn(int arg0)
     entryBuf = entryBufData;
     do
     {
-      randAbs = func_80058C94(); randVal = randAbs;
+      randAbs = randomRoll32000(); randVal = randAbs;
       if (randVal < 0)
       {
         randAbs = randVal + 0xFF;

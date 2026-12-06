@@ -1,4 +1,4 @@
-s32 func_80058C94();
+s32 randomRoll32000();
 s32 func_80059094();
 extern s32 raceObjectCount;
 extern void *gameState;
@@ -29,7 +29,7 @@ void func_80057E1C(void *arg0, void *arg1)
   {
     do
     {
-      temp_v0_2 = func_80058C94();
+      temp_v0_2 = randomRoll32000();
       {
         s8 *q = (s8 *) gameState;
         q = q + (__repair_phase_var_s0_4 * 0x10);

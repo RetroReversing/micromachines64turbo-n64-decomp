@@ -1,7 +1,7 @@
 s32 playSfxAtPosition(s16, s16, s16, void *);
 s32 fixedSin12(s32);
 s32 fixedCos12(s32);
-s32 func_80058C94();
+s32 randomRoll32000();
 int abs(int);
 inline static int scaledSin(s32 angle)
 {
@@ -72,7 +72,7 @@ void applyRacerCollision(void *objA, void *objB, s32 angle, s32 impulse)
   }
   while (0);
   sfxVolume = (s16) ((((s32) (dxAbs + dzAbs)) >> 5) + 0x14);
-  sfxId = (func_80058C94() % 6) + 0xA;
+  sfxId = (randomRoll32000() % 6) + 0xA;
   sfxVolumeArg = sfxVolume;
   do
   {
@@ -85,7 +85,7 @@ void applyRacerCollision(void *objA, void *objB, s32 angle, s32 impulse)
         {
           do
           {
-            playSfxAtPosition(sfxIdArg, (s16) (func_80058C94() % 3), sfxVolumeArg, objA + 0xD4);
+            playSfxAtPosition(sfxIdArg, (s16) (randomRoll32000() % 3), sfxVolumeArg, objA + 0xD4);
           }
           while (0);
         }

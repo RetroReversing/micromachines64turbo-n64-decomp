@@ -4,7 +4,7 @@ s32 initHudPanel(void *, s32, s32, s32, s32, s32, s32, s32);
 s32 getRacerName(s32);
 s32 func_800589B0(s32);
 s32 assignRacerSlots();
-s32 func_80058C94();
+s32 randomRoll32000();
 s32 func_80059094();
 s32 func_8006D630();
 s32 func_800EB9F4(void *, u8, u8);
@@ -105,7 +105,7 @@ inline static void *inline_fn_r(s32 off, s32 base)
         func_800EB9F4(playerHud, ((struct __rows_D_80096A0C_10 *) gameState)->e[playerIndex].mc, ((struct __rows_D_80096A0C_10 *) gameState)->e[playerIndex].mb);
       }
       *((s8 *) (((s8 *) playerHud) + 0x7E)) = 0;
-      lapCount = func_80058C94();
+      lapCount = randomRoll32000();
       roundedLapCount = lapCount;
       if (roundedLapCount < 0)
       {

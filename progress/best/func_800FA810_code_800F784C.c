@@ -23,7 +23,7 @@ s32 setHudElementPos(void *, s16, s16);
 s32 drawHudText(s32 *, void *, s32);
 s32 *getRacerName(u8);
 s32 func_80059058();
-s32 func_800E5948(void *, s32);
+s32 recordSlotHit(void *, s32);
 s32 getHudString();
 s32 func_800F5A04_code_800F4F08(s32);
 s32 func_800F676C_code_800F4F08();
@@ -210,7 +210,7 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
             {
               do
               {
-                func_800E5948(temp_s3, temp_s2);
+                recordSlotHit(temp_s3, temp_s2);
                 var_s0 += 1;
               }
               while (((s32) var_s0) < ((s32) (*((u8 *) (((char *) (temp_s4 - (-(temp_s2 * 0xC)))) + 0x39A)))));

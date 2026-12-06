@@ -9,7 +9,7 @@ s32 startMenuAnim();
 s32 func_800575DC();
 s32 initHudPanel();
 s32 func_800589B0();
-s32 func_80058C94();
+s32 randomRoll32000();
 s32 func_80058CE4();
 s32 func_8006D630();
 s32 startMenuTransition();
@@ -266,7 +266,7 @@ char *__repair_phase___base_D_80108178;
   if (D_8009328D != 0)
   {
     var_s1 = 0;
-    temp_s0_3 = func_80058C94();
+    temp_s0_3 = randomRoll32000();
     startMenuTransition(6, 3);
     D_80093270 = 0;
     raceObjectCount = 4;
