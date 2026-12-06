@@ -33,7 +33,7 @@
 /* identical to _loadBuffer in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _loadBuffer in VIGILANTE 8 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _loadBuffer in V8: SECOND OFFENSE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80036CBC in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */
+/* identical to drawControllerPakMenu in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80037390 in WCW MAYHEM (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8018D860 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001FC7C in WCW / nWo  REVENGE (local match library) (matched), with its names changed by decompdecomp */

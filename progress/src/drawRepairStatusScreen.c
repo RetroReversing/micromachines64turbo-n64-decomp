@@ -32,7 +32,7 @@ extern char D_80026698[];
 extern u8 D_80093B68;
 extern u8 D_80093B6A;
 extern s32 D_80093B6C;
-extern s32 D_80093B74;
+extern s32 controllerSlot;
 extern u16 D_80093B88;
 extern u8 D_80093B89;
 extern s8 D_80093B8A;
@@ -50,7 +50,7 @@ extern s8 D_80093B8A;
     }
     setPrimColor(0xFFU, 0xFFU, 0x5AU, 0xFF);
     addFormattedTextEntry(D_80026654, 0x5A, 0xF, 0, 0, 0, 0, 0, 0, 0);
-    addFormattedTextEntry(D_80026668, 0x25, 0x1E, 0, 0, 0, D_80093B74 + 1, 0, 0, 0);
+    addFormattedTextEntry(D_80026668, 0x25, 0x1E, 0, 0, 0, controllerSlot + 1, 0, 0, 0);
     addFormattedTextEntry(D_800265B0, 0x32, 0x4B, 0, 0, 0, 0, 0, 0, 0);
     addFormattedTextEntry(D_800265CC, 0x3D, 0x5A, 0, 0, 0, 0, 0, 0, 0);
     if (D_80093B68 != 0) {

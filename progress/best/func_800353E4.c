@@ -1,5 +1,5 @@
 void *getPadInput();
-extern s32 D_80093B74;
+extern s32 controllerSlot;
 extern volatile s32 D_800AF898;
 extern s32 D_800AF89C;
 extern volatile s32 D_800AF8A0;
@@ -18,7 +18,7 @@ s32 func_800353E4(void)
   s32 n_80093b74;
   __base_D_800B0228 = padSecondaryIndex;
   sp10 = getPadInput();
-  n_80093b74 = D_80093B74;
+  n_80093b74 = controllerSlot;
   while ((sp14 = 0) < n_80093b74)
   {
     sp10 += 0x18;
@@ -31,7 +31,7 @@ s32 func_800353E4(void)
     {
     }
     else
-      if (D_800AF8A0 < ((*((s32 *) (__base_D_800B0228 + (D_80093B74 + (D_80093B74 * 3))))) - 1))
+      if (D_800AF8A0 < ((*((s32 *) (__base_D_800B0228 + (controllerSlot + (controllerSlot * 3))))) - 1))
     {
       if (D_800AF8A0 == D_800AF89C)
       {

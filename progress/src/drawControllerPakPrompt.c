@@ -13,7 +13,7 @@ extern s32 D_8002654C;
 extern s32 D_80026568;
 extern u8 D_80093B61;
 extern u8 D_80093B63;
-extern s32 D_80093B74;
+extern s32 controllerSlot;
 extern u16 D_80093B80;
 extern u8 D_80093B81;
 extern s8 D_80093B82;
@@ -32,7 +32,7 @@ extern s8 D_80093B82;
     setTextDrawParams(1, 0, 0, 0, 0, 1, 0);
     setPrimColor(0xFF, 0xFF, 0x5A, 0xFF);
     addFormattedTextEntry(&D_800264D4, 0x50, 0x23, 0, 0, 0, 0, 0, 0, 0);
-    addFormattedTextEntry(&D_80025FAC, 0x5E, 0x32, 0, 0, 0, D_80093B74 + 1, 0, 0, 0);
+    addFormattedTextEntry(&D_80025FAC, 0x5E, 0x32, 0, 0, 0, controllerSlot + 1, 0, 0, 0);
     if (D_80093B63 != 0) {
         setPrimColor(0x40, 0xAA, 0x19, 0xFF);
         addFormattedTextEntry(&D_800264E8, 0x37, 0x5F, 0, 0, 0, 0, 0, 0, 0);
