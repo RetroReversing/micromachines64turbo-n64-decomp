@@ -16,10 +16,10 @@ s32 loadRacerPhysicsParams();
 s32 approachHeadingSpeed();
 extern char slotAssetIds[];
 
-void initRacerSpeedState(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x24A) = 0;
-    M2C_FIELD(arg0, s32 *, 0x84) = (s32) M2C_FIELD(arg0, s32 *, 0x1DC);
-    M2C_FIELD(arg0, u16 *, 0x11C) = (u16) *(u16 *)(slotAssetIds + (M2C_FIELD(arg0, s16 *, 0x11E) * 2));
+/* Resets a racer's speed state: clears the flag at 0x24A, loads its asset id from slotAssetIds, loads its physics params, and sets its initial speed toward the max with a fixed deceleration. */ void initRacerSpeedState(void *racer) {
+    M2C_FIELD(racer, s16 *, 0x24A) = 0;
+    M2C_FIELD(racer, s32 *, 0x84) = (s32) M2C_FIELD(racer, s32 *, 0x1DC);
+    M2C_FIELD(racer, u16 *, 0x11C) = (u16) *(u16 *)(slotAssetIds + (M2C_FIELD(racer, s16 *, 0x11E) * 2));
     loadRacerPhysicsParams();
-    approachHeadingSpeed(arg0, arg0 + 0x3C, M2C_FIELD(arg0, s32 *, 0x1DC), 0x3A98);
+    approachHeadingSpeed(racer, racer + 0x3C, M2C_FIELD(racer, s32 *, 0x1DC), 0x3A98);
 }
