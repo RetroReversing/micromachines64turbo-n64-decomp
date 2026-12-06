@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006F190();                            /* extern */
+M2C_UNK updateSpeedGauge();                            /* extern */
 M2C_UNK func_8006FB74();                            /* extern */
 M2C_UNK func_80070350();                            /* extern */
 M2C_UNK func_800709A0();                            /* extern */
@@ -24,7 +24,7 @@ void func_8006EA90(void *arg0) {
     temp_v0 = M2C_FIELD(arg0, u16 *, 0x24A);
     switch (temp_v0) {
     case 1:
-        func_8006F190();
+        updateSpeedGauge();
         return;
     case 2:
         func_8006FB74();
