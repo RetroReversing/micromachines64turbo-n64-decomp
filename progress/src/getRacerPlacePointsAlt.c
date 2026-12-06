@@ -18,44 +18,44 @@ extern f32 m2c_fbits;
 
 extern void *gameState;
 
-s32 func_800F5C2C_code_800F4F08(s32 arg0) {
-    s32 var_a0;
-    u8 temp_a1;
-    s32 temp_v1;
-    u8 temp;
+/* Returns the points for a racer's finishing place using the alternate table, keyed by the race's racer count. */ s32 getRacerPlacePointsAlt(s32 racerIndex) {
+    s32 points;
+    u8 racerCount;
+    s32 place;
+    u8 count;
 
-    do { temp = M2C_FIELD(gameState, u8 *, 0x6E);
-    temp_v1 = M2C_FIELD((gameState + (arg0 << 5)), u8 *, 0x2988);
-    temp_a1 = temp;
-    var_a0 = 0; } while (0);
-    switch (temp_a1) {                              /* switch 1; irregular */
+    do { count = M2C_FIELD(gameState, u8 *, 0x6E);
+    place = M2C_FIELD((gameState + (racerIndex << 5)), u8 *, 0x2988);
+    racerCount = count;
+    points = 0; } while (0);
+    switch (racerCount) {                              /* switch 1; irregular */
     case 4:                                         /* switch 1 */
-        if (temp_v1 == 1) { 
-            var_a0 = 0x1E;
+        if (place == 1) { 
+            points = 0x1E;
         }
         break;
     case 6:                                         /* switch 1 */
-        switch (temp_v1) {                          /* switch 2; irregular */
-case 1: var_a0 = 0x1E;
+        switch (place) {                          /* switch 2; irregular */
+case 1: points = 0x1E;
             break;
         case 2:                                     /* switch 2 */
-            var_a0 = 0xF;
+            points = 0xF;
             break;
         }
         break;
     default:                                        /* switch 1 */
-        switch (temp_v1) {                          /* switch 3; irregular */
+        switch (place) {                          /* switch 3; irregular */
         case 1:                                     /* switch 3 */
-            var_a0 = 0x1E;
+            points = 0x1E;
             break;
         case 2:                                     /* switch 3 */
-            var_a0 = 0x14;
+            points = 0x14;
             break;
         case 3:                                     /* switch 3 */
-            var_a0 = 0xA;
+            points = 0xA;
             break;
         }
         break;
     }
-    return var_a0;
+    return points;
 }
