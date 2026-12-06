@@ -20,15 +20,15 @@ s32 getCupRaceCount(u8);                              /* extern */
 s32 setRaceHudScreen(s32, s32, s32); /* extern */
 extern void *gameState;
 
-void func_800F7B2C_code_800F784C(void) {
-    u8 temp_s0;
-    u8 temp_v0;
+/* Shows the race end HUD screen: the final-race screen on the last race of a cup, otherwise the standard screen */ void showRaceEndHudScreen(void) {
+    u8 raceIndex;
+    u8 gameMode;
 
-    temp_s0 = (*(u8 *)((s8 *)gameState + 0x2951));
-    if ((s32) temp_s0 >= (getCupRaceCount((*(u8 *)((s8 *)gameState + 0x2950))) - 1))
+    raceIndex = (*(u8 *)((s8 *)gameState + 0x2951));
+    if ((s32) raceIndex >= (getCupRaceCount((*(u8 *)((s8 *)gameState + 0x2950))) - 1))
     {
-        temp_v0 = (*(u8 *)((s8 *)gameState + 0x70));
-        if (((temp_v0 == 6) | (temp_v0 == 4)) != 0)
+        gameMode = (*(u8 *)((s8 *)gameState + 0x70));
+        if (((gameMode == 6) | (gameMode == 4)) != 0)
         {
           setRaceHudScreen(5, 1, 1);
         }

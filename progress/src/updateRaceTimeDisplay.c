@@ -5,7 +5,7 @@ s32 updateBlinkPhase();
 s32 loadRaceTimes(s32 *, s32 *);
 s32 checkPlayerRaceResult(s32 *);
 s32 setRaceHudScreen(s32, s32, s32);
-s32 func_800F7B2C_code_800F784C();
+s32 showRaceEndHudScreen();
 s32 func_800F7BAC_code_800F784C();
 s32 updateRaceMenuChoice(s32);
 s32 drawRaceRankPanel(s32, s16);
@@ -76,7 +76,7 @@ extern u8 cheatHudActive;
       break;
     case 2:
       if (checkPlayerRaceResult(&playerRank) & 0xFF) {
-        func_800F7B2C_code_800F784C();
+        showRaceEndHudScreen();
       } else {
         func_800F7BAC_code_800F784C();
       }

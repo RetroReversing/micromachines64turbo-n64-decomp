@@ -22,7 +22,7 @@ void func_800366C8(void); /* matched callee */
 s32 isMenuAnimRunning(s32); /* matched callee */
 s32 getPadHeldButtons(void); /* matched callee */
 s32 getPadPressedBits(void); /* matched callee */
-void func_80238BB0_code_8022EED0(void); /* matched callee */
+void resetAllRaceStates(void); /* matched callee */
 s32 checkPadState(u8);                              /* extern */
 M2C_UNK startMenuAnim(); /* extern */
 s32 updateMenuTransition();                                /* extern */
@@ -145,7 +145,7 @@ block_24:
         if (M2C_FIELD(&D_800BBF08, u16 *, 2) != 0) {
             M2C_FIELD(&D_800BBF08, u16 *, 2) = (u16) (M2C_FIELD(&D_800BBF08, u16 *, 2) - 1);
         } else {
-            func_80238BB0_code_8022EED0();
+            resetAllRaceStates();
             startMenuAnim(&D_800BBF0C, 3, 0x1E, 0, 0, -0x140, 1);
             startMenuTransition(6, 3);
             playSfx(0xA);

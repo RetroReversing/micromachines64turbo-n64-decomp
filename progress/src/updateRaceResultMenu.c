@@ -21,7 +21,7 @@ s32 getRacerName(M2C_UNK);                         /* extern */
 s32 getHudString(M2C_UNK);                         /* extern */
 s32 updateBlinkPhase();                  /* extern */
 s32 checkPlayerRaceResult(M2C_UNK *);         /* extern */
-M2C_UNK func_800F7B2C_code_800F784C();              /* extern */
+M2C_UNK showRaceEndHudScreen();              /* extern */
 M2C_UNK func_800F7BAC_code_800F784C();              /* extern */
 s32 updateRaceMenuChoice(M2C_UNK);           /* extern */
 M2C_UNK drawRaceRankPanel(M2C_UNK, s16);  /* extern */
@@ -47,7 +47,7 @@ extern s32 D_80108228;
         }
         if (updateRaceMenuChoice(0) & 0xFF) {
             if (checkPlayerRaceResult(&raceResult) & 0xFF) {
-                func_800F7B2C_code_800F784C();
+                showRaceEndHudScreen();
                 return;
             }
             func_800F7BAC_code_800F784C();

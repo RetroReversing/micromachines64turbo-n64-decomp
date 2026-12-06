@@ -22,7 +22,7 @@ s32 getHudString(s32);
 s32 checkPlayerRaceResult(s32 *);
 s32 setRaceHudScreen(s32, s32, s32);
 s32 func_800F7AF8_code_800F784C();
-s32 func_800F7B2C_code_800F784C();
+s32 showRaceEndHudScreen();
 s32 func_800F7BAC_code_800F784C();
 s32 updateRaceMenuChoice(s32);
 s32 drawRaceRankPanel(s32, s16);
@@ -66,7 +66,7 @@ block_6:
       goto block_other;
 block_zero:
       if (checkPlayerRaceResult(&pendingResult) & 0xFF) {
-        func_800F7B2C_code_800F784C();
+        showRaceEndHudScreen();
         return;
       }
       func_800F7BAC_code_800F784C();
