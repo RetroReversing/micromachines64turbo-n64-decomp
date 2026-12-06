@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 s32 func_800E8F80(u8, u8);
 extern void *gameState;
 
-s32 getRaceResultValue(void) {
-    u8 temp_v1;
+/* Returns the race result value for the current racer, picking the stored slot by race mode and lap state. */ s32 getRaceResultValue(void) {
+    u8 raceMode;
 
     if (M2C_FIELD(gameState, u8 *, 0x71) == 0) {
-        temp_v1 = M2C_FIELD(gameState, u8 *, 0x70);
-        switch (temp_v1) {
+        raceMode = M2C_FIELD(gameState, u8 *, 0x70);
+        switch (raceMode) {
         case 0xB:
             if (M2C_FIELD(gameState, u8 *, 0x6F) == 1) {
                 return M2C_FIELD((gameState + (M2C_FIELD(gameState, u8 *, 0x72) << 6)), s32 *, 0x2A20);
