@@ -2,8 +2,8 @@ void func_800338E8();
 s32 initPakForChannel(),func_80033928(),readWriteControllerPakFile(),pfsGetFileState(),osPfsFindFile(),pfsGetFileCount(),osPfsAllocateFile(),osPfsDeleteFile(),osPfsFreeBlocks(),osPfsIsPlug(),osPfsRepairId(),osRecvMesg(),osSendMesg();
 extern s32 D_80093B5C;
 extern char siEventMesgQueue[],padRequestQueue[],padReplyQueue[],D_800AF690[],pfsPakHandles[],D_800AF880[],D_800AF890[];
-extern s32 D_800AF860,D_800AF864,D_800AF868,D_800AF870,D_800AF894;
-extern u16 D_800AF86C;
+extern s32 D_800AF860,D_800AF864,D_800AF868,saveKeyWord,D_800AF894;
+extern u16 saveKeyShort;
 extern char D_800AF8B0[][16][32];
 extern u16 D_800AF8B8[][16][16];
 extern u32 D_800AF8B4[][16][8];
@@ -11,7 +11,7 @@ extern s32 padPrimaryIndex[],D_800B00C8[][16],menuSlotLookup[],padPakStatus[],pa
 extern u8 padBlockedMask,padBuffers[][16];
 #define PFS (port*104 + pfsPakHandles)
 #define RES padPakStatus[port]
-#define FIND osPfsFindFile(PFS,D_800AF86C,D_800AF870,D_800AF880,D_800AF890,&D_800AF894)
+#define FIND osPfsFindFile(PFS,saveKeyShort,saveKeyWord,D_800AF880,D_800AF890,&D_800AF894)
 #define RW(op) readWriteControllerPakFile(PFS,D_800AF894,op,D_800AF868,D_800AF864,D_800AF860)
 void controllerPakWorkerThread(void) {
     struct {u32 cmd; s32 port;} *msg;
@@ -74,7 +74,7 @@ void controllerPakWorkerThread(void) {
             break;
         case 7:
             RES=FIND;
-            if (RES==5) RES=osPfsAllocateFile(PFS,D_800AF86C,D_800AF870,D_800AF880,D_800AF890,D_800AF864,&D_800AF894);
+            if (RES==5) RES=osPfsAllocateFile(PFS,saveKeyShort,saveKeyWord,D_800AF880,D_800AF890,D_800AF864,&D_800AF894);
             if (RES==0) padBuffers[port][D_800AF894]=1;
             break;
         case 9:

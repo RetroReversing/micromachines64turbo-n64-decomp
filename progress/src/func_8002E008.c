@@ -54,7 +54,7 @@ s32 func_80031D70();
 s32 func_80031DA8();
 s32 func_80032020();
 s32 resetPadState();
-s32 func_800353A0();
+s32 setSaveKeys();
 s32 rumbleStopAllChannels();
 s32 updateRumbleEffects();
 s32 loadBootAssets();
@@ -264,7 +264,7 @@ for (;;)
             {
                 var_s4 = 0;
                 initAssetHeap();
-                func_800353A0(0x3544, 0x4E563345);
+                setSaveKeys(0x3544, 0x4E563345);
                 func_8002CF68();
                 setupRaceStart(0U);
                 D_800932B9 = one;
