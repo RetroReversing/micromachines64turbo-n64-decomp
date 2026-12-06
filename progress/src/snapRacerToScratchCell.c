@@ -23,7 +23,7 @@ extern s32 racerZ;
 extern s16 D_800B8518;
 extern s16 D_800B851A;
 
-void func_8004F45C(void) {
+/* Snaps the scratch position to the 8192-unit cell grid and moves the racer's X/Z to that cell, offset by the vehicle's move delta. */ void snapRacerToScratchCell(void) {
     s32 temp_v1;
     s32 temp_v1_2;
     s32 var_v0;

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004F45C();                            /* extern */
+M2C_UNK snapRacerToScratchCell();                            /* extern */
 M2C_UNK func_8004F5D0();                            /* extern */
 s32 func_8004F64C();                                /* extern */
 M2C_UNK func_8004FCA0();                            /* extern */
@@ -33,7 +33,7 @@ s32 func_8004F364(void) {
     s32 var_s0;
 
     var_s0 = 0;
-    func_8004F45C();
+    snapRacerToScratchCell();
     D_80095CC0 = 0;
     D_800B84AA = 0;
 loop_1:
