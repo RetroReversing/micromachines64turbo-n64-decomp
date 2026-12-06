@@ -17,12 +17,12 @@ typedef struct DmaRec {
 } DmaRec;
 
 extern s32 D_800CCF8C;
-extern Blk *D_800CD1F0;
-extern Blk *D_800CD1F4;
+extern Blk *audioTimerList;
+extern Blk *audioTimerFreeList;
 extern s32 D_800CD1FC;
 extern s32 D_800CD204;
-extern s32 D_800CD208;
-extern s32 D_800CD210;
+extern s32 audioPendingMsgs;
+extern s32 audioMsgQueue;
 extern s32 D_800CD228;
 extern s32 D_800CD22C;
 s32 osEPiStartDma(s32, void *, s32);
@@ -47,7 +47,7 @@ s32 osEPiStartDma(s32, void *, s32);
     }
     romEnd = romAddr + romSize;
     prevBlk = NULL;
-    cur = D_800CD1F0;
+    cur = audioTimerList;
     while (cur != NULL) {
         if (romAddr < cur->start) {
             break;
@@ -58,11 +58,11 @@ s32 osEPiStartDma(s32, void *, s32);
         prevBlk = cur;
         cur = cur->next;
     }
-    blk = D_800CD1F4;
+    blk = audioTimerFreeList;
     if (blk == NULL) {
-        return D_800CD1F0;
+        return audioTimerList;
     }
-    D_800CD1F4 = blk->next;
+    audioTimerFreeList = blk->next;
     if (prevBlk != NULL) {
         blk->next = prevBlk->next;
         if (blk->next != NULL) {
@@ -71,18 +71,18 @@ s32 osEPiStartDma(s32, void *, s32);
         blk->prev = prevBlk;
         prevBlk->next = blk;
     } else {
-        blk->next = D_800CD1F0;
+        blk->next = audioTimerList;
         blk->prev = NULL;
-        if (D_800CD1F0 != NULL) {
-            D_800CD1F0->prev = blk;
+        if (audioTimerList != NULL) {
+            audioTimerList->prev = blk;
         }
-        D_800CD1F0 = blk;
+        audioTimerList = blk;
     }
     blk->start = romAddr & ~1;
     blk->f8 = 2;
-    dmaReq = (DmaRec *)((u8 *)D_800CD1FC + (D_800CD208++ * 0x18));
+    dmaReq = (DmaRec *)((u8 *)D_800CD1FC + (audioPendingMsgs++ * 0x18));
     dmaReq->f2 = 0;
-    dmaReq->f4 = (s32)&D_800CD210;
+    dmaReq->f4 = (s32)&audioMsgQueue;
     dmaReq->f8 = blk->f10;
     dmaReq->fC = blk->start;
     dmaReq->f10 = D_800CD204;

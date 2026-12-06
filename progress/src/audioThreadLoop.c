@@ -5,7 +5,7 @@ s32 osVirtualToPhysical(s32);
 Cmd *alAudioFrame(Cmd *, s32 *, s32, s32);
 s32 func_800910A0(void);
 void func_800911E0(s32, s32);
-void func_8009156C(void);
+void tickAudioTimers(void);
 s32 func_80091DC8(void);
 extern s32 D_800742D0, D_800985D0;
 extern AudioTaskOps *audioTaskOps;
@@ -31,7 +31,7 @@ void audioThreadLoop(s32 arg0) {
     audioTaskOps->init();
     while (1) {
         audioTaskOps->wait();
-        func_8009156C();
+        tickAudioTimers();
         if (func_800910A0() & 0x80000000) continue;
         if (prevAudioFrame != NULL)
             func_800911E0(prevAudioFrame->p0, prevAudioFrame->p4 << 2);
