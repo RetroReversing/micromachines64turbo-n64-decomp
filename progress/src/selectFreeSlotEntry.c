@@ -4,45 +4,45 @@ extern u8 slotEntryCount[];
 extern s8 slotMenuIndex;
 extern u8 slotMenuCursor;
 
-void selectFreeSlotEntry(void) {
-    s32 temp_v1_2;
-    s32 var_v0;
-    s32 var_v0_web;
-    char temp_v0;
-    s32 narrow;
-    s8 var_a1;
-    s8 var_v0_2;
-    int temp;
-    int temp2;
+/* Moves the slot menu cursor to the nearest free entry in the current menu, probing alternate slots around the cursor, and plays a sound when it finds one. */ void selectFreeSlotEntry(void) {
+    s32 menuBase;
+    s32 wrapped;
+    s32 candidate;
+    char wrappedSlot;
+    s32 slot;
+    s8 offset;
+    s8 nextOffset;
+    int baseSlot;
+    int entryIndex;
 
-    var_a1 = 0;
+    offset = 0;
     if (slotMenuCursor & 1) {
         for (;;) {
-            temp = slotMenuCursor & 0xFE;
-            var_v0_web = temp + var_a1;
-            var_v0 = var_v0_web;
-            if (var_v0_web < 0) {
-                var_v0 = var_v0_web + 0xF;
+            baseSlot = slotMenuCursor & 0xFE;
+            candidate = baseSlot + offset;
+            wrapped = candidate;
+            if (candidate < 0) {
+                wrapped = candidate + 0xF;
             }
-            temp_v0 = var_v0_web - ((var_v0 >>= 4) * 0x10);
-            narrow = (s8)temp_v0;
-            var_v0_web = (*(u8 *)((s8 *)&slotMenuIndex + 0)); temp_v1_2 = var_v0_web * 0x134;
-            if (narrow < (s32) *(slotEntryCount + temp_v1_2)) {
-                s32 var_v0_web_a1;
-                var_v0_web_a1 = (narrow * 0xF); temp2 = var_v0_web_a1 + temp_v1_2;
-                if (*(slotEntryPresent + temp2) == 0) {
+            wrappedSlot = candidate - ((wrapped >>= 4) * 0x10);
+            slot = (s8)wrappedSlot;
+            candidate = (*(u8 *)((s8 *)&slotMenuIndex + 0)); menuBase = candidate * 0x134;
+            if (slot < (s32) *(slotEntryCount + menuBase)) {
+                s32 slotOffset;
+                slotOffset = (slot * 0xF); entryIndex = slotOffset + menuBase;
+                if (*(slotEntryPresent + entryIndex) == 0) {
                     playSfx(0);
                     (*(s8 *)((s8 *)&slotMenuIndex + 0xF5)) = 9;
-                    do { do { (*(s8 *)((s8 *)&slotMenuIndex + 1)) = temp_v0; } while (0); } while (0);
+                    do { do { (*(s8 *)((s8 *)&slotMenuIndex + 1)) = wrappedSlot; } while (0); } while (0);
                     return;
                 }
-                var_v0_2 = var_a1 + 2;
+                nextOffset = offset + 2;
                 goto block_8;
             }
-            var_v0_2 = var_a1 + 2;
+            nextOffset = offset + 2;
 block_8:
-            var_a1 = var_v0_2;
-            if (var_v0_2 >= 0x10) {
+            offset = nextOffset;
+            if (nextOffset >= 0x10) {
 
             } else {
                 continue;
