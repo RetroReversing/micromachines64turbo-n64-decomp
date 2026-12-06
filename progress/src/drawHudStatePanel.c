@@ -20,14 +20,14 @@ M2C_UNK drawTiledTextureRegion(M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *, M2C_UN
 s32 isMenuAnimRunning(u8);                              /* extern */
 extern M2C_UNK D_30003B0;
 extern M2C_UNK D_3004030;
-extern M2C_UNK D_800BC122;
-extern s32 D_80247BB0;
+extern M2C_UNK gHudState;
+extern s32 hudPanelY;
 
-void func_8023C398_code_8022EED0(void) {
+void drawHudStatePanel(void) {
     s32 temp_s0;
 
-    temp_s0 = D_80247BB0;
-    if ((M2C_FIELD(&D_800BC122, u8 *, 0) != 0xC) || (isMenuAnimRunning(M2C_FIELD(&D_800BC122, u8 *, 5)) & 0xFF)) {
+    temp_s0 = hudPanelY;
+    if ((M2C_FIELD(&gHudState, u8 *, 0) != 0xC) || (isMenuAnimRunning(M2C_FIELD(&gHudState, u8 *, 5)) & 0xFF)) {
         drawTiledTextureRegion(0xB0, 0xB0, 0, temp_s0 + 0x48, &D_30003B0, &D_3004030, 1);
     }
 }

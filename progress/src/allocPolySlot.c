@@ -1,6 +1,6 @@
 extern u16 firstFreePolyIndex;
 extern s16 activePolyCount;
-extern char D_80117458[];
+extern char polyRecords[];
 extern char polyRows[];
 extern char D_8011745C[];
 extern char drawListEntries[];
@@ -47,7 +47,7 @@ common:
                 activePolyCount = (u16) activePolyCount + 1;
                 keyOffsetB = (drawKey & 0xFF) * 8;
                 *(u16 *)(drawListPolyCount + keyOffsetB) = *(u16 *)(drawListPolyCount + keyOffsetB) + 1;
-                *(u8 *)(D_80117458 + ((s16) slot * 0x24)) = polyTag;
+                *(u8 *)(polyRecords + ((s16) slot * 0x24)) = polyTag;
                 if (activePolyCount < 0x190) {
                     temp_v0 = firstFreePolyIndex + 1;
                     firstFreePolyIndex = temp_v0;
@@ -55,7 +55,7 @@ common:
                     if ((s16) temp_v0 < 0x190) {
                         terminatorTag = 0xFC;
 loop_10:
-                        if (*(u8 *)(D_80117458 + ((s16) scanIndex * 0x24)) == terminatorTag) goto found_return;
+                        if (*(u8 *)(polyRecords + ((s16) scanIndex * 0x24)) == terminatorTag) goto found_return;
                         scanIndex = scanIndex + 1;
                         if ((s16) scanIndex < 0x190) goto loop_10;
                     }

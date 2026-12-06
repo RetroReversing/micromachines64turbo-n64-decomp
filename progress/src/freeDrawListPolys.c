@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 
 extern s16 firstFreePolyIndex;
 extern u16 activePolyCount;
-extern char D_80117458[];
+extern char polyRecords[];
 extern char polyRows[];
 extern char drawListEntries[];
 extern char polySlotStarts[];
@@ -46,7 +46,7 @@ do { } while (0);
         while ((polyIndex != -2) & (polyIndex != -4)) {
   s8 *entry; freePolyState = 0xFC; slotOffset = (drawListIndex & 0xFF) * 8;
                 polyOffset = polyIndex * 0x24;
-                *(u8 *)(D_80117458 + polyOffset) = freePolyState;
+                *(u8 *)(polyRecords + polyOffset) = freePolyState;
                 if (polyIndex < firstFreePolyIndex) {
                     firstFreePolyIndex = polyIndex;
                 }

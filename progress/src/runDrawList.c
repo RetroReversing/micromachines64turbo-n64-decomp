@@ -3,7 +3,7 @@ s32 func_8005CED0();
 s32 tickPolyRow();
 s32 processPolySlot();
 extern u8 drawListCount;
-extern char D_80117458[];
+extern char polyRecords[];
 extern char drawListEntries[];
 inline static char *inline_fn(char *arg0)
 {
@@ -37,7 +37,7 @@ if (drawListCount != 0)
   {
     sentinelA = -4;
     sentinelB = -2;
-    base = (s32)D_80117458;
+    base = (s32)polyRecords;
     do
     {
       entry = ((entryIndex & 0xFF) * 8) + drawListEntries;

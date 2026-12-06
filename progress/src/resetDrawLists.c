@@ -9,7 +9,7 @@ extern s8 showTrackMapFlag;
 extern u8 D_80117437;
 extern s8 D_80117438;
 extern s8 drawListCount;
-extern char D_80117458[];
+extern char polyRecords[];
 extern u8 drawListEntries[];
 extern char drawListSlotFlags[];
 extern char polySlotStarts[];
@@ -42,7 +42,7 @@ extern char drawListPolyCount[];
     for (slotIndex = 0; slotIndex < 0x190; slotIndex++) {
         emptyMarker = 0xFC;
         entryOffset = slotIndex * 0x24;
-        *(D_80117458 + entryOffset) = emptyMarker;
+        *(polyRecords + entryOffset) = emptyMarker;
     }
 
     setDrawListEntry(0, 0);
