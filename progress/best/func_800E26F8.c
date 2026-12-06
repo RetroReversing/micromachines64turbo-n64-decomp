@@ -23,7 +23,8 @@ void func_800E26F8(void) {
  DrawItem *item;
  s32 d, scale;
  u32 intensity;
- CMD(0xE7000000,0); CMD(0xBA001301,0x80000); CMD(0xBA000C02,0x2000);
+ { void **dl = &gfxCursor;
+ CMD(0xE7000000,0); CMD(0xBA001301,0x80000); CMD(0xBA000C02,0x2000); }
  D_801328C0=D_80132840;
  D_80132840=0;
  i=0;
@@ -43,9 +44,9 @@ void func_800E26F8(void) {
     { typedef struct { u8 r,g,b; } RGB; RGB *out=(RGB *)rgb;
     out->r=(u32)(scale*mesh->color[0xA0])>>7;
     out->g=(u32)(scale*mesh->color[0xA1])>>7;
-    out->b=(u32)(scale*mesh->color[0xA2])>>7; } }
-    loadTransformMatrix(item); setTransformOrigin(item);
-    func_8012E230(item->a,item->b,item->color);
+    out->b=(u32)(scale*mesh->color[0xA2])>>7; }
+    loadTransformMatrix(mesh); setTransformOrigin(mesh);
+    func_8012E230(mesh->a,mesh->b,mesh->color); }
     lastDepth=(s16)(s32)(D_80124B40[i].depth+adjust);
     break;
    case 1:

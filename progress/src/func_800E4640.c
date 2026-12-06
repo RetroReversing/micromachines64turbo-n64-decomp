@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800E46DC();                            /* extern */
+M2C_UNK followLeashTarget();                            /* extern */
 M2C_UNK func_800E4974(s32, s32, s32, s32, s32);     /* extern */
 extern u8 D_80100668;
 extern u8 D_80100669;
@@ -28,7 +28,7 @@ void func_800E4640(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     do { if (D_80100669 == 0) {
         goto repair_exit;
     } } while (0);
-    func_800E46DC();
+    followLeashTarget();
     return;
 repair_exit:
     M2C_FIELD(arg0, s32 *, 0x38) = arg1;

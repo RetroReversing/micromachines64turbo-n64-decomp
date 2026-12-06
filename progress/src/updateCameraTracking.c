@@ -8,7 +8,7 @@ s32 func_80236DE4_code_8022EED0();
 extern s8 D_80100668;
 extern s8 D_80100669;
 extern s8 D_8010066A;
-extern s32 D_8010066C;
+extern s32 leashRadius;
 extern s32 D_80125280;
 typedef struct { s32 v[3]; } Vec3_2E210;
 extern Vec3_2E210 D_8022E210;
@@ -98,14 +98,14 @@ inline static s8 *inline_fn()
         D_80100668 = 0;
         D_80100669 = 1;
         D_8010066A = 0;
-        D_8010066C = 0x14;
+        leashRadius = 0x14;
         func_800E4640(camera, cameraOffset[0], cameraOffset[1], cameraOffset[2]);
     } else if (D_802440A4 == 2) {
         func_800E4950(1, 1);
         D_80100668 = 0;
         D_80100669 = 1;
         D_8010066A = 1;
-        D_8010066C = 0xA;
+        leashRadius = 0xA;
         func_800E4640(camera, cameraOffset[0], cameraOffset[1], cameraOffset[2]);
         func_800E4120(&D_80125280, *((s16 *) (((char *) (&D_80244042)) + 0)), *((s16 *) (((char *) (&D_80244042)) + 2)), *((s16 *) (((char *) (&D_80244042)) + (-2))), 1);
     } else {

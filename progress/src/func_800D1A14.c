@@ -38,7 +38,7 @@ extern s8 D_800B8640;
 extern s8 D_800BD914;
 extern s8 D_800C2EB4;
 extern f32 D_801005E4;
-extern s32 D_8010066C;
+extern s32 leashRadius;
 extern M2C_UNK D_80125020;
 extern s32 D_80132834;
 extern s8 D_80132898;
@@ -78,7 +78,7 @@ void func_800D1A14(u32 arg0) {
     D_80094194 = 0x30D40;
     D_80094198 = 0x32;
     D_8009419C = 0xC8;
-    D_8010066C = 0xA;
+    leashRadius = 0xA;
     D_800B2864 = 0x186A0;
     D_80094450 = 0x546;
     D_80094454 = 0x546;
@@ -581,7 +581,7 @@ shared_tail:
         break;
     case 0x4C:
         D_80094198 = 0xF;
-        D_8010066C = 0x14;
+        leashRadius = 0x14;
         /* fallthrough */
     case 0x47:
     case 0x48:
