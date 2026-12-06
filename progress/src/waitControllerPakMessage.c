@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -15,8 +14,9 @@ typedef s32 M2C_UNK32;
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
 extern M2C_UNK controllerPakMsgQueue;
 
+/* Blocks on controllerPakMsgQueue until a message arrives, discarding the message itself. */
 void waitControllerPakMessage(void) {
-    M2C_UNK sp10;
+    M2C_UNK message;
 
-    osRecvMesg(&controllerPakMsgQueue, &sp10, 1);
+    osRecvMesg(&controllerPakMsgQueue, &message, 1);
 }
