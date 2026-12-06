@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_80044A68(s16, M2C_UNK);                /* extern */
 M2C_UNK serviceSoundObjectState();                            /* extern */
 
-/* Services the sound object state, then clears the racer's two sound slots (fields +0x94 and +0x92) when they are in use. */
+/* Services the sound object state, then clears the racer's sound slot at +0x94 and, if it is valid, the one at +0x92. */
 void releaseRacerSounds(void *racer) {
     s16 slot;
 
