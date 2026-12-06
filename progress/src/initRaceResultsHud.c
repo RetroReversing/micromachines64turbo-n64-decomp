@@ -20,7 +20,7 @@ M2C_UNK initHudPanel(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); 
 M2C_UNK func_80068150();                            /* extern */
 M2C_UNK setHudText(s32, M2C_UNK, M2C_UNK);       /* extern */
 s32 getHudString(M2C_UNK);                         /* extern */
-M2C_UNK func_802248D4_code_80222D60(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK initCenteredHudPanel(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK setupRaceResultsMenu();              /* extern */
 extern void *gameState;
 extern M2C_UNK D_800BBB54;
@@ -45,10 +45,10 @@ extern u8 D_80125590;
     initHudPanel(&D_800BBB94, 3, 0, 2, 0xE, -0x4E, 0x70, 0x50);
     initHudPanel(&D_800BBBB4, 3, 2, 2, 0x1A, -0x4E, 0x70, 0x50);
     initHudPanel(&D_800BBBD4, 1, 1, 0, -0xA0, -0x28, 0x140, 0xF0);
-    func_802248D4_code_80222D60(&D_800BBBF4, &raceEndPanelImage, 3, 0, 0, 0xAA, 0x3D, 0x5D, 0x18, 0x18);
-    func_802248D4_code_80222D60(&D_800BBC2C, &raceEndPanelImage, 3, 0, 0, 0xAA, 0x60, 0x58, 0x14, 0x10);
-    func_802248D4_code_80222D60(&messageBuf, &raceEndPanelImage, 3, 0, 0, 0xAA, 0x7B, 0x5D, 0x18, 0x18);
-    func_802248D4_code_80222D60(&D_800BBC9C, &raceEndPanelImage, 3, 0, 0, 0xAA, 0, 0x58, 0x38, 0x18);
+    initCenteredHudPanel(&D_800BBBF4, &raceEndPanelImage, 3, 0, 0, 0xAA, 0x3D, 0x5D, 0x18, 0x18);
+    initCenteredHudPanel(&D_800BBC2C, &raceEndPanelImage, 3, 0, 0, 0xAA, 0x60, 0x58, 0x14, 0x10);
+    initCenteredHudPanel(&messageBuf, &raceEndPanelImage, 3, 0, 0, 0xAA, 0x7B, 0x5D, 0x18, 0x18);
+    initCenteredHudPanel(&D_800BBC9C, &raceEndPanelImage, 3, 0, 0, 0xAA, 0, 0x58, 0x38, 0x18);
     if (D_80125590 != 0) {
         statusStringId = getHudString(0x8D);
         statusTextY = 0x22;

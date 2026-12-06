@@ -27,7 +27,7 @@ s32 getPadPressedBits(void); /* matched callee */
 s32 func_800684FC(s8 *); /* matched callee */
 void setHudText(s32, s32, s32); /* matched callee */
 s32 getHudString(s16); /* matched callee */
-void func_802248D4_code_80222D60(void *, s32, s8, s8, u8, u8, s32, s32, s32, s32); /* matched callee */
+void initCenteredHudPanel(void *, s32, s8, s8, u8, u8, s32, s32, s32, s32); /* matched callee */
 M2C_UNK startMenuAnim(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
 s32 func_800683A0(s8 *);                            /* extern */
 M2C_UNK startMenuTransition(M2C_UNK, M2C_UNK);            /* extern */
@@ -182,8 +182,8 @@ block_52:
         if (!(updateTwoDigitEntry(p[0]) & 0xFF) /****/ && (var_v0_3 = -0xA0)) goto block_76;
         var_v0_3 = -0xA0;
         initHudPanel(p - 0x247, 3, 1, 1, var_v0_3, 8, 0x9CU, 0x20U);
-        func_802248D4_code_80222D60(p - 0x27F, (s32) &raceEndPanelImage, 3, 0, 0U, 0xAAU, -0x52, 0x3C, 0x40, 0x14);
-        func_802248D4_code_80222D60(p - 0x2B7, (s32) &raceEndPanelImage, 3, 0, 0U, 0xAAU, -0x52, 0x5C, 0x40, 0x14);
+        initCenteredHudPanel(p - 0x27F, (s32) &raceEndPanelImage, 3, 0, 0U, 0xAAU, -0x52, 0x3C, 0x40, 0x14);
+        initCenteredHudPanel(p - 0x2B7, (s32) &raceEndPanelImage, 3, 0, 0U, 0xAAU, -0x52, 0x5C, 0x40, 0x14);
         p[4] = 0;
         p[-2] = 0;
         p[-1] = 5;
@@ -192,8 +192,8 @@ block_52:
     case 8:
         var_v0_3 = -0xA0;
         initHudPanel(&D_800BBBC4, 3, 1, 1, var_v0_3, 8, 0x9CU, 0x20U);
-        func_802248D4_code_80222D60(&D_800BBB8C, (s32) &raceEndPanelImage, 3, 0, 0U, 0xAAU, -0x52, 0x3C, 0x40, 0x14);
-        func_802248D4_code_80222D60(&D_800BBB54, (s32) &raceEndPanelImage, 3, 0, 0U, 0xAAU, -0x52, 0x5C, 0x40, 0x14);
+        initCenteredHudPanel(&D_800BBB8C, (s32) &raceEndPanelImage, 3, 0, 0U, 0xAAU, -0x52, 0x3C, 0x40, 0x14);
+        initCenteredHudPanel(&D_800BBB54, (s32) &raceEndPanelImage, 3, 0, 0U, 0xAAU, -0x52, 0x5C, 0x40, 0x14);
         M2C_FIELD(&menuToggleFlag, u8 *, 0) = 0U;
         M2C_FIELD(&menuToggleFlag, s8 *, -5) = 5;
         M2C_FIELD(&menuToggleFlag, s8 *, -6) = 0;

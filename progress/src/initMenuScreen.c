@@ -6,7 +6,7 @@ s32 startMenuTransition();
 s8 func_800E909C();
 s32 getHudString();
 s32 func_80223D10_code_80222D60();
-s32 func_802248D4_code_80222D60();
+s32 initCenteredHudPanel();
 extern char D_304E6E0[];
 extern char D_3053520[];
 extern char D_3057830[];
@@ -66,11 +66,11 @@ void initMenuScreen(void) {
     startMenuTransition(5, 3, initialValueB, initialValueA);
     initHudPanel(slotTable, 3, 2, 1, -0xA0, -0x46, 0x130, 0xC);
     initHudPanel(raceEndPanelLeft, 1, 1, 1, -0x40, -0x20, 0x80, 0x30);
-    func_802248D4_code_80222D60(menuItems, raceEndPanelImage, 3, 0, 0, 0xAA, -0x24, 0x20, 0x40, 0x18);
-    func_802248D4_code_80222D60(D_800BBBC8, raceEndPanelImage, 3, 0, 0, 0xAA, 0x24, 0x20, 0x40, 0x18);
+    initCenteredHudPanel(menuItems, raceEndPanelImage, 3, 0, 0, 0xAA, -0x24, 0x20, 0x40, 0x18);
+    initCenteredHudPanel(D_800BBBC8, raceEndPanelImage, 3, 0, 0, 0xAA, 0x24, 0x20, 0x40, 0x18);
     row = 0;
     do {
-        func_802248D4_code_80222D60((row * 0x38) + raceEndRows, raceEndPanelImage, 3, 0, 0, 0xAA, -0x30, (s32) (s16) ((row * 0x14) - 0x20), 0xA0, 0x10);
+        initCenteredHudPanel((row * 0x38) + raceEndRows, raceEndPanelImage, 3, 0, 0, 0xAA, -0x30, (s32) (s16) ((row * 0x14) - 0x20), 0xA0, 0x10);
         row += 1;
     } while (row < 7);
     D_800BBE0E[0] = 0;

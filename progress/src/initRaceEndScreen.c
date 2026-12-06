@@ -2,7 +2,7 @@ void playSfx();
 void initHudPanel();
 void setHudText();
 s32 getHudString();
-void func_802248D4_code_80222D60();
+void initCenteredHudPanel();
 s32 startMenuAnim();
 s32 startMenuTransition();
 extern void *gameState;
@@ -25,10 +25,10 @@ extern s32 menuPrevPadButtons;
     playSfx(9);
     initHudPanel(slotTable, 3, 2, 1, -0xA0, -0x46, 0x130, 0xC);
     initHudPanel(raceEndPanelLeft, 1, 1, 1, -0xA0, -0x20, 0x140, 0x30);
-    func_802248D4_code_80222D60(menuItems, (s32)raceEndPanelImage, 3, 0, 0, 0xAA, -0x20, 0x20, 0x38, 0x18);
-    func_802248D4_code_80222D60(D_800BBBC8, (s32)raceEndPanelImage, 3, 0, 0, 0xAA, 0x20, 0x20, 0x38, 0x18);
+    initCenteredHudPanel(menuItems, (s32)raceEndPanelImage, 3, 0, 0, 0xAA, -0x20, 0x20, 0x38, 0x18);
+    initCenteredHudPanel(D_800BBBC8, (s32)raceEndPanelImage, 3, 0, 0, 0xAA, 0x20, 0x20, 0x38, 0x18);
     for (row = 0; row < 6; row++) {
-        func_802248D4_code_80222D60(raceEndRows + row * 56, (s32)raceEndPanelImage, 3, 0, 0, 0xAA, 0x50, (s16)(row * 0x14 - 0x20), 0x80, 0x10);
+        initCenteredHudPanel(raceEndRows + row * 56, (s32)raceEndPanelImage, 3, 0, 0, 0xAA, 0x50, (s16)(row * 0x14 - 0x20), 0x80, 0x10);
     }
     menuAnimMode[0] = 0;
     menuAnimMode[1] = 0;

@@ -22,7 +22,7 @@ M2C_UNK initHudPanel(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); 
 M2C_UNK setHudText(s32, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK startMenuTransition(M2C_UNK, M2C_UNK);            /* extern */
 s32 getHudString(M2C_UNK);                         /* extern */
-M2C_UNK func_802248D4_code_80222D60(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK initCenteredHudPanel(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
 extern s8 D_80096B18;
 extern M2C_UNK slotTable;
 extern M2C_UNK raceEndPanelLeft;
@@ -54,17 +54,17 @@ extern M2C_UNK D_8025A7B0;
     initHudPanel(&raceEndPanelLeft, 1, 1, 1, -0xA0, -0x14, 0x140, 0x40);
     initHudPanel(&menuItems, 1, 1, 1, -0xA0, -0x38, 0x140, 0x10);
     initHudPanel(&D_800BBBB0, 1, 1, 1, -0xA0, 0x28, 0x140, 0x40);
-    func_802248D4_code_80222D60(&D_800BBBD0, &raceEndPanelImage, 3, 0, 0, 0xAA, -0x24, 0x40, 0x24, 0x18);
-    func_802248D4_code_80222D60(&D_800BBC08, &raceEndPanelImage, 3, 0, 0, 0xAA, 0x24, 0x40, 0x24, 0x18);
-    func_802248D4_code_80222D60(&D_800BBD58, &raceEndPanelImage, 3, 0, 0, 0xAA, -0x24, 0x40, 0x3E, 0x18);
-    func_802248D4_code_80222D60(&D_800BBD90, &raceEndPanelImage, 3, 0, 0, 0xAA, 0x24, 0x40, 0x3E, 0x18);
-    func_802248D4_code_80222D60(&D_800BBC40, &raceEndPanelImage, 3, 0, 0, 0xAA, -0x24, 0x54, 0x3D, 0x20);
-    func_802248D4_code_80222D60(&secondaryMenuState, &raceEndPanelImage, 3, 0, 0, 0xAA, 0x24, 0x54, 0x3D, 0x20);
-    func_802248D4_code_80222D60(&D_800BBCB0, &raceEndPanelImage, 3, 0, 0, 0xAA, -0x3D, 0x5E, 0x2A, 0x18);
-    func_802248D4_code_80222D60(&D_800BBCE8, &raceEndPanelImage, 3, 0, 0, 0xAA, 0, 0x5E, 0x2A, 0x18);
-    func_802248D4_code_80222D60(&D_800BBD20, &raceEndPanelImage, 3, 0, 0, 0xAA, 0x3D, 0x5E, 0x2A, 0x18);
-    func_802248D4_code_80222D60(&D_800BBDC8, &raceEndPanelImage, 3, 0, 0, 0xAA, -0x24, 0x54, 0x3D, 0x20);
-    func_802248D4_code_80222D60(&D_800BBE00, &raceEndPanelImage, 3, 0, 0, 0xAA, 0x24, 0x54, 0x3D, 0x20);
+    initCenteredHudPanel(&D_800BBBD0, &raceEndPanelImage, 3, 0, 0, 0xAA, -0x24, 0x40, 0x24, 0x18);
+    initCenteredHudPanel(&D_800BBC08, &raceEndPanelImage, 3, 0, 0, 0xAA, 0x24, 0x40, 0x24, 0x18);
+    initCenteredHudPanel(&D_800BBD58, &raceEndPanelImage, 3, 0, 0, 0xAA, -0x24, 0x40, 0x3E, 0x18);
+    initCenteredHudPanel(&D_800BBD90, &raceEndPanelImage, 3, 0, 0, 0xAA, 0x24, 0x40, 0x3E, 0x18);
+    initCenteredHudPanel(&D_800BBC40, &raceEndPanelImage, 3, 0, 0, 0xAA, -0x24, 0x54, 0x3D, 0x20);
+    initCenteredHudPanel(&secondaryMenuState, &raceEndPanelImage, 3, 0, 0, 0xAA, 0x24, 0x54, 0x3D, 0x20);
+    initCenteredHudPanel(&D_800BBCB0, &raceEndPanelImage, 3, 0, 0, 0xAA, -0x3D, 0x5E, 0x2A, 0x18);
+    initCenteredHudPanel(&D_800BBCE8, &raceEndPanelImage, 3, 0, 0, 0xAA, 0, 0x5E, 0x2A, 0x18);
+    initCenteredHudPanel(&D_800BBD20, &raceEndPanelImage, 3, 0, 0, 0xAA, 0x3D, 0x5E, 0x2A, 0x18);
+    initCenteredHudPanel(&D_800BBDC8, &raceEndPanelImage, 3, 0, 0, 0xAA, -0x24, 0x54, 0x3D, 0x20);
+    initCenteredHudPanel(&D_800BBE00, &raceEndPanelImage, 3, 0, 0, 0xAA, 0x24, 0x54, 0x3D, 0x20);
     M2C_FIELD(&D_800BBF05, s8 *, 0) = 0;
     M2C_FIELD(&D_800BBF05, s16 *, 5) = 0x3C;
     M2C_FIELD(&D_800BBF05, s8 *, 8) = 1;

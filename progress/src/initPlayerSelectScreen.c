@@ -5,7 +5,7 @@ s32 setHudText(s32, s32, s32);
 s32 startMenuTransition(u32, s8);
 s32 func_800E8F1C(void *);
 s32 getHudString(s16);
-s32 func_802248D4_code_80222D60(void *, s32, s8, s8, u8, u8, s32, s32, s32, s32);
+s32 initCenteredHudPanel(void *, s32, s8, s8, u8, u8, s32, s32, s32, s32);
 extern void *gameState;
 extern s16 localPlayerSlot;
 extern s32 raceEndPanelLeft;
@@ -31,12 +31,12 @@ extern s32 D_80228350_code_80222D60;
     baseAddr = (s32)menuPickedIds;
     do {
         s32 off = var_s1 * 0x38;
-        func_802248D4_code_80222D60((void *)(off + baseAddr), (s32) &raceEndPanelImage, 3, 0, 0U, 0xAAU, -0x50, (s32) (s16) (var_s1 * 0x14 - 0x20), 0x62, 0x10);
+        initCenteredHudPanel((void *)(off + baseAddr), (s32) &raceEndPanelImage, 3, 0, 0U, 0xAAU, -0x50, (s32) (s16) (var_s1 * 0x14 - 0x20), 0x62, 0x10);
         initHudPanel((var_s1 << 5) + (u8 *) &menuItems, 3, 0, 1, -0x60, (s32) (s16) (var_s1 * 0x14 - 0x30), 0x80U, 0xCU);
         var_s1 += 1;
     } while (var_s1 < 7);
     initHudPanel(&raceEndPanelLeft, 3, 2, 0, -0xA0, -0x46, 0x130U, 0xCU);
-    func_802248D4_code_80222D60(&D_800BBDF8, (s32) &raceEndPanelImage, 3, 0, 0U, 0xAAU, 0x74, 0x58, 0x38, 0x18);
+    initCenteredHudPanel(&D_800BBDF8, (s32) &raceEndPanelImage, 3, 0, 0U, 0xAAU, 0x74, 0x58, 0x38, 0x18);
     textArg = (s32) gameState;
     {
         s32 idx = (s32)localPlayerSlot * 0x10;

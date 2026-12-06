@@ -19,7 +19,7 @@ s32 startMenuTransition(s32, s32);            /* extern */
 s32 func_800FEE80_code_800F784C();              /* extern */
 s32 func_800FEEAC_code_800F784C();              /* extern */
 s32 updateRaceHudSlotQueue(void);        /* extern */
-s32 func_802248D4_code_80222D60(void *, void *, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
+s32 initCenteredHudPanel(void *, void *, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
 extern s32 racersFinished;
 extern s32 raceObjectCount;
 extern void *gameState;
@@ -172,7 +172,7 @@ do {
         }
         var_s0_3 += 1;
     } while ((s32) var_s0_3 < 2);
-    func_802248D4_code_80222D60(raceHudBase + 0x490, raceHudBase + 0xA4, 3, 0, 0, 0xAA, 0x78, 0x58, 0x30, 0x18);
+    initCenteredHudPanel(raceHudBase + 0x490, raceHudBase + 0xA4, 3, 0, 0, 0xAA, 0x78, 0x58, 0x30, 0x18);
     initHudPanel(raceHudBase + 0x468, 1, 1, 1, (s32) sp2E, (s32) sp36, 0x40, 0xC);
     if ((u8) (*(u8 *)((s8 *)gameState + 0x297D)) < 3U) {
         setHudPanelTint(raceHudBase + 0x468, 0xFF, 0xFF, 0xFF, 0, 0x1000);

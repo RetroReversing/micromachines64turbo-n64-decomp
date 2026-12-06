@@ -21,7 +21,7 @@ M2C_UNK buildRaceHudRingTable();              /* extern */
 M2C_UNK initRaceHudPanelRows();              /* extern */
 M2C_UNK func_800FE45C_code_800F784C();              /* extern */
 M2C_UNK initRaceHudSidePanels();              /* extern */
-M2C_UNK func_802248D4_code_80222D60(s32, s32, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK initCenteredHudPanel(s32, s32, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
 extern void *gameState;
 extern s32 raceHudBase;
 
@@ -53,8 +53,8 @@ void setupRaceHudPanels(void) {
         }
         break;
     }
-    func_802248D4_code_80222D60(raceHudBase + 0xDC, raceHudBase + 0xA4, 3, 0, 0, 0xAA, 0x40, 0x58, 0x30, 0x18);
-    func_802248D4_code_80222D60(raceHudBase + 0x114, raceHudBase + 0xA4, 3, 0, 0, 0xAA, 0x78, 0x58, 0x30, 0x18);
+    initCenteredHudPanel(raceHudBase + 0xDC, raceHudBase + 0xA4, 3, 0, 0, 0xAA, 0x40, 0x58, 0x30, 0x18);
+    initCenteredHudPanel(raceHudBase + 0x114, raceHudBase + 0xA4, 3, 0, 0, 0xAA, 0x78, 0x58, 0x30, 0x18);
     initHudPanel(raceHudBase + 0x18C, 1, 1, 1, -0x80, 0x54, 0x80, 0x10);
     initHudPanel(raceHudBase + 0x1AC, 3, 2, 0, -0xA0, -0x46, 0x130, 0xC);
     initHudPanel(raceHudBase + 0x1EC, 3, 1, 1, -0x80, 0x42, 0x80, 0xC);

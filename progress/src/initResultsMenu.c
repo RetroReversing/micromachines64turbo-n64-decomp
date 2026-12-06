@@ -5,7 +5,7 @@ s32 clearMenuPickSlots(s32 *);
 s32 setHudText(s32 *, s32, s32);
 s32 startMenuTransition(s32, s32);
 s32 *getHudString(s32);
-s32 func_802248D4_code_80222D60(s32 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 initCenteredHudPanel(s32 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 cloneHudTemplate(u8);
 extern s32 prevPadPressedBits;
 extern void *gameState;
@@ -29,7 +29,7 @@ extern s32 raceEndPanelImage;
 
     prevPadPressedBits = 0xFFFF;
     initHudPanel(&slotTable, 3, 2, 1, -0xA0, -0x46, 0x130, 0xC);
-    func_802248D4_code_80222D60(&raceEndPanelLeft, &raceEndPanelImage, 3, 0, 0, 0xAA, 0, 0x58, 0xC0, 0x18);
+    initCenteredHudPanel(&raceEndPanelLeft, &raceEndPanelImage, 3, 0, 0, 0xAA, 0, 0x58, 0xC0, 0x18);
     *((s8 *)(&secondaryMenuState) + 0) = 0;
     *((s8 *)(&secondaryMenuState) + 1) = 0;
     *((s8 *)(&secondaryMenuState) + 2) = 0;
