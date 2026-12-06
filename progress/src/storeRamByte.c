@@ -1,5 +1,5 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-void storeRamByte(s32 arg0, s32 arg1) {
+void func_80028140(s32 arg0, s32 arg1) {
     s32 temp_a0;
     s32 temp_a2;
 
