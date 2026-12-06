@@ -35,7 +35,7 @@ extern M2C_UNK D_800BBC9C;
 extern M2C_UNK D_800BD0A0;
 extern u8 D_80125590;
 
-void func_8023CD20(void) {
+void initRaceResultsHud(void) {
     M2C_UNK var_a1;
     s32 var_a0;
 
