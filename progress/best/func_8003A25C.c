@@ -40,7 +40,7 @@ extern s32 D_800B285C;
 extern s32 gridRotation;
 extern s32 D_800B2CD8;
 extern s32 D_800B2CE8;
-extern s32 D_800B3010;
+extern s32 firstGridHit;
 extern s8 D_800B8656;
 extern s32 raceObjects;
 struct __rows_D_80096A0C_10
@@ -146,7 +146,7 @@ void func_8003A25C(void)
         var_a2_a1 = gridOffsetX;
         temp_v0_2 = gridOffsetZ;
         var_a0_2 = (var_s2 * 0x270) + ((u8 *) (&raceObjects));
-        func_8003EE04(var_a0_2, &D_800B3010, var_a2_a1, temp_v0_2);
+        func_8003EE04(var_a0_2, &firstGridHit, var_a2_a1, temp_v0_2);
       }
       else
       {
@@ -171,7 +171,7 @@ void func_8003A25C(void)
           var_a2_a2 = (&gridOffsetX)[var_v0_3];
         }
         __repair_phase_var_a0_2 = var_a0_3 + ((u8 *) (&raceObjects));
-        func_8003EE04(__repair_phase_var_a0_2, &D_800B3010, *var_a2_a2, *(s16 *)((char *)&gridOffsetZ + var_v0_3));
+        func_8003EE04(__repair_phase_var_a0_2, &firstGridHit, *var_a2_a2, *(s16 *)((char *)&gridOffsetZ + var_v0_3));
       }
       *((s32 *) (((char *) ((s8 *) var_s1)) + 0x138)) = (s32) (*((s32 *) (((char *) ((s8 *) var_s1)) + 0x108)));
       *((s32 *) (((char *) ((s8 *) var_s1)) + 0xD4)) = (s32) (((s32) (*((s32 *) (((char *) ((s8 *) var_s1)) + 0)))) / 256);

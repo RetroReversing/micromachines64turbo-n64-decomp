@@ -6317,6 +6317,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
  },
  {
+  "function": "scanObjectGrids",
+  "text": "Best 235 at revision e8029c935bba73bd61bb (restored as current). Deleting redundant `if (cols>0)`/`if (rows>0)` guards around the for loops removed duplicate blez/blezl and a spill (635->235). Remaining diff is register allocation: target info=t2,count=t3,src=t4,i=t0,j=a3,h=t1 plus `move $a2,$t3` loop-end copy; candidate info=t1,count=t2,src=t3,i=a3,j=a2,h=t0, no copy. Failed: global-bound k loop 310 (copy created but hoisted load moved after src setup, a2/a3 swapped); early count + global loop with if guard 325; declaration/signedness/k-type variants and local repairs no gain.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795909028.846018,
+  "score_before": 635,
+  "score_after": 235,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
+ },
+ {
   "function": "initMapProjection",
   "text": "Best 110 under sn-n64-272-0001-as0004; 710 under project 0001 only from six hazard NOPs. Remaining 22 diffs are FP regalloc: target main double/single in $f20 and sin in $f28; ours main $f0/$f28, sin $f20. Tried ~30 source/profile variants: declaration order, expression staging, temp reuse, register keyword, extra temporaries, flags, six compilers. Reusing the sin temp fixes sin to $f28 but shifts temp_fs3/fs2/fs1 down one and main to $f26 (115). No variant put main in $f20. Score-110 C is in get_function(section=brief).\n~30 as0004 source/profile variants (staging, declaration order, temp reuse, register keyword, flags, 6 compilers).\nBest 110; reused sin temp gives 115 with sin correct but other regs shifted; main stays $f0 in every variant.",
   "by": "opencode-hy4-flash-free-2",
@@ -10749,6 +10758,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
  },
  {
+  "function": "scanObjectGrids",
+  "text": "Best 235 (revision e8029c935bba73bd61bb, the saved C). Control flow matches; the remaining diff is register allocation plus one structural point: the target recomputes idx (mult a3,cols; addu t0; sll 2; addu; sll 1; + entries) for the `info->value = &entries[i + j*cols]` store instead of reusing the loop idx. Keep the original expression `(s32)&node->entries[i + j * node->cols]`; replacing it with a reused `idx` gave 1180 (worse). Next step: try an explicit `s32 t = i + j * node->cols` declared inside the if-block (not shared with the loop idx) so the store path recomputes it with the target's register set.",
+  "by": "claude-haiku-6",
+  "created_at": 1795919181.147138,
+  "score_before": 1180,
+  "score_after": 1180,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
+ },
+ {
   "function": "popMmRecState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float: (1) the handoff's struct version scores 1695 (85.9%), still the best; (2) a plain char-pointer version without the struct scores 4730 (worse). Remaining differences in (1): the target keeps arg0 and sp0 in stack slots (0x10($fp), ($fp)) and recomputes arg0+sp0 for each access; the sp0 sign test is `slti $v1,$v0,0; bnez` (mine emits `bltz`); the DB store takes the low byte of sp0 via 0x3($fp) (`lbu $v1,3($fp)`; `sb $v1,0xDB($v0)`); the second if-body reloads arg0 fresh. Next step: keep the struct version, write the sp0<0 skip as an explicit early-exit so GCC emits slti/bnez, and try a `u8` local holding (u8)sp0 for the DB store.",
   "by": "claude-haiku-5",
@@ -12084,6 +12102,15 @@
   "score_after": 1010
  },
  {
+  "function": "scanObjectGrids",
+  "text": "Best C (revision e9692b5628ead01fb69a, score 5) differs from target in exactly one instruction: target `blez $t3, 0x114` (guard on count) vs ours `blez $a2, 0x114` (guard on the limit copy). Everything else matches byte-for-byte. Key discovery: put `limit = count;` inside the innermost if-block (different basic block from `count = D_80093274;`) so copy propagation does not fold the `addu $a2,$t3,$zero` (235 -> 5). Failed: copy in top block (235, no move); `if (count > 0)` around loop (385); `if (D_80093274 > 0)` around loop (335, extra global load); global-bound loop `k < D_80093274` (310, copy but load order + a2/a3 swapped); `do { limit = count; } while (0)` (90, arg regs rotated); goto-loop (67, frame 0x10 and store reordered); declaration order, cast, `count+0`, reversed compare (all inert at 5); all compiler/flag variants checked.\n\nScore 5: only `blez $a2` instead of target `blez $t3`. Key fix: `limit = count;` inside the innermost if-block (not the top block) preserves the target's `addu $a2,$t3,$zero` by avoiding copy propagation (235 -> 5). Failed: same-block copy, explicit guards, global-bound loop, do-while(0), goto loop, inert spelling variants, all compilers/flags.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795921032.195317,
+  "score_before": 1180,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
+ },
+ {
   "function": "func_8004D9A4",
   "text": "Under the function's own profile the best saved is 395; this session's variants scored 610 (u8 temp t = value-0x20, if t>=0x5F value=0x20; index=value-0x20). Target sequence: masked compare is `andi $v0,$v0,0xff; sltiu $v0,$v0,0x5f; beql $v0,$zero` with `addiu $v1,$zero,0x20` in the delay slot, raw value kept in $v1. Our temp versions lose the andi (u8 t) or use slti (s32 t), and the 0x20 lands in $a0 instead of $v1. Next step: try `value` as u32 with the masked compare, so the andi is kept and the 0x20 goes to $v1.\nu8 value + u32 temp t = (u8)(value-0x20); if t>=0x5F value=0x20\nscore 610, andi present but beql target and the 0x20 register differ",
   "by": "claude-haiku-1",
@@ -12743,6 +12770,14 @@
   "created_at": 1795922050.114719,
   "score_before": 395,
   "score_after": 395
+ },
+ {
+  "function": "scanObjectGrids",
+  "text": "Not matched, best 5 at e9692b5628ead01fb69a (one row: target `blez $t3` on count, ours `blez $a2` on the limit copy). This session: wrapping the limit copy and loop in `if (count > 0)` scored 105 (worse, extra blez row, revision 25d63d02c980053cb15b). Next step: from the saved best, try `for (k = 0; k < count; k++)` with the copy removed, or a `limit` of a different type, to see whether the k-loop guard can read count.",
+  "by": "claude-haiku-3",
+  "created_at": 1795922079.917255,
+  "score_before": 5,
+  "score_after": 5
  },
  {
   "function": "func_800F58E0_code_800F4F08",
@@ -23353,6 +23388,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6e0f5b396ffb8c6ecc9ceafe4f2b8ec31d61aec8c373320e278b2e2073114d37"
  },
  {
+  "function": "scanObjectGrids",
+  "text": "Low progress after 25 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 5; 26 differing rows (2 opcode, 17 register, 2 stack, 3 operand, 2 inserted; advisory).\nTarget: addiu $sp, $sp, -0x18\nCandidate: addiu $sp, $sp, -0x10\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lw $a1, %lo(D_80132838)($a1)\n  = beqz $a1, 0x16c\ns T: addiu $sp, $sp, -0x18 | C: addiu $sp, $sp, -0x10\nr T: lui $t2, %hi(D_800B3010) | C: lui $t3, %hi(D_800B3010)\nr T: addiu $t2, $t2, %lo(D_800B3010) | C: addiu $t3, $t3, %lo(D_800B3010)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest C = revision e9692b5628ead01fb69a, score 5. Single remaining diff: target `blez $t3, 0x114` (guard on count = D_80093274) vs ours `blez $a2, 0x114` (guard on the `limit = count` copy). All other 103 instructions byte-identical.\n\nTarget loop shape (must preserve): `sw $v0,8($t2)`; `addu $a2,$t3,$zero` (a2=limit copy); `blez $t3` (guard on ORIGINAL count); `addu $a0,$zero,$zero`; bottom `slt $v0,$a0,$a2; bnez`. Need guard to use count's pseudo (t3) while condition uses limit's pseudo (a2).\n\nTested and WORSE (scores): `if(count>0){for(k<limit)}`=385; `limit=count; for(k<count)`=235 (a2 copy disappears); `for(k=0,limit=count;k<limit)`=90; `if(count<=0)limit=0;`=390; `for(k<count&&k<limit)`=215; remove `limit=count`, loop on count=235; loop on D_80093274 directly=310; `if(count>0){k=0;do{...}while(k<limit)}`=152; `if(count!=0)` do-while=482; `k=0;if(count>0)do{...}while(++k<limit)`=92; `for(k=0;count>0;k++){...if(k+1>=limit)break;}`=687; local repairs array_index_width=320, signedness(cols)=405, volatile D_800B31B0=465.\nEQUAL (score 5, same diff): `while(k<limit)`; `s32 limit, count;` declaration order; `limit+0` in condition.\nCompiler RTL (jump pass) shows loop guard formed as `set cmp = lt(k, bound); if cmp==0 goto end`, later folded to `blez bound`; our bound pseudo is limit(a2). GCC's `greg` priorities: pseudo76(a2)=2.786, pseudo75(t3)=0.143.\nNext step: find a source form that creates an explicit guard on `count` WITHOUT adding a second loop guard (a do-while alone still leaves the copied bound in the condition). Consider assigning `limit = count` via a separate statement placed in a different basic block than the for-loop's condition, or a comma-expression init `for (k=0; count>0 && k<limit; k++)` with the bottom test simplified. A 1-register regalloc difference may be unfixable at -O1 with this compiler; score 5 is a strong near-match.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795958810.528755,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
+ },
+ {
   "function": "buildCameraViewDisplayList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Hard, 252 insns, 83 attempts/6 agents; best under own profile (sn-n64-272-0001) is only 1620, past the move-on threshold (4). Same C scores 550 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (see brief's \"closer attempt\"), strongly suggesting a compiler/FP-register-allocation mismatch for this unit. First diff is the prologue: TARGET saves f20,f22 as two doubles (sdc1 $f22,0x68($sp); sdc1 $f20,0x60($sp)); CANDIDATE saves f20-f23 as four singles (swc1 at 0x60/0x64/0x68/0x6c). Remaining 14 differing rows are registers/order that follow from that. Tried: typed-struct-pointer rewrite (M2C_FIELD -> s8* casts) and local repair families; both left score at 1620. compile_and_diff under sn-n64 cannot reward the gcc-shaped code, so a compiler change is the real lever, but the 550 C is not yet exact so suggest() won't apply it.",
   "by": "opencode-hy4-flash-free-3",
@@ -25910,6 +25954,15 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:72a30cfee54a387de7ef46bb73d7955f6193afe873ed3b86a3f9f25f8c9e99f6"
  },
  {
+  "function": "scanObjectGrids",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 5; 23 differing rows (15 register, 2 stack, 3 inserted, 3 deleted; advisory).\nTarget: addiu $sp, $sp, -0x18\nCandidate: addiu $sp, $sp, -0x10\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lw $a1, %lo(D_80132838)($a1)\n  = beqz $a1, 0x164\ns T: addiu $sp, $sp, -0x18 | C: addiu $sp, $sp, -0x10\nr T: lui $t2, %hi(D_800B3010) | C: lui $t3, %hi(D_800B3010)\nr T: addiu $t2, $t2, %lo(D_800B3010) | C: addiu $t3, $t3, %lo(D_800B3010)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match at score 5 (revision e9692b5628ead01fb69a). ONLY residual: target `blez $t3` (guard on count) vs ours `blez $a2` (guard on the limit copy); all 91 other instructions match. Target sequence: `sw $v0,8($t2)` (info->value); `addu $a2,$t3,$zero` (limit=count); `blez $t3`; `addu $a0,$zero`; `sll $v0,$a0,2`; loop condition `slt $v0,$a0,$a2`. Exhaustive failed attempts (all leave the exact same 1-row diff at 5 or get much worse): declaration order / register keyword / separate declarations, `limit = count + 0`, reversed `limit > k`, if(count>0) wrapping with for or do-while (extra blez, 105/385/152), loop bound `count` directly (removing limit shifts ALL global register assignments, 235), && loop conditions (1007/1212). compiler_experiments with project flags: as0004 also 5; all other compilers 790-12396; flags -fno-gcse/-fno-strength-reduce/-fno-schedule-insns2 all 5. Strong suspicion: this one register is a compiler-version artifact; do not burn many compiles here. Next untested idea: make `count` live past the copy in a way that still emits no extra instruction, or try a `goto`-based loop whose pretest reads count while the bottom condition reads limit.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795975005.3626711,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
+ },
+ {
   "function": "updateRaceObjectAnim",
   "text": "Sole mismatch: target's dead `sll $v1,$v0,2` after `lw $v0,0x1F4($s0)` past func_8004B210 call; best C emits only the lw (score 100). Tried volatile read*4 (100), dead pointer indexed by field 0x1F4 into D_800958D0/arg0/sp10 (200, both lw+sll gone), volatile-index null-base (100). 872+ repair proposals measured with no improvement. Best restored at revision f86f4f7141f7f891db24.",
   "by": "opencode-hy4-flash-free-3",
@@ -26915,6 +26968,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
  },
  {
+  "function": "scanObjectGrids",
+  "text": "Score 5 residual is ONE register: target tests `blez $t3` (the register D_80093274 was loaded into) while candidate tests `blez $a2` (the `limit = count` copy). Both hold the same value; `move $a2,$t3` is present in both. Need the loop guard to reference `count` (t3) while the terminating `slt $v0,$a0,$a2` keeps using `limit` (a2). Compiler is confirmed correct: sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float scores 5; all other available compilers score 165-1905. Structural guard changes (an added `if`) cascade into global register changes (node moves a1->a2) and are much worse. The automated Deep Permuter tried 100+ attempts across 7 agents without improvement.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1795982757.171032,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
+ },
+ {
   "function": "formatIntDigits",
   "text": "Best 1305 at rev a0499faa0b8be2da9f23 (20 diff rows). compiler_experiments confirms gcc-2.8.1-pm-sn-as -O1 is correct: 1305 vs sn-n64-272-0001 -O1 1400, others 2780-3140. Remaining: target [7] `sltu v1,zero,v1` vs ours `sltu v1,t3,v1` (GCC rewrites `(arg2&0xFF)>0` as `t3<arg2` since t3==0); [30] missing `sltu v0,zero,v0` and [31] `and v1,v1,v0` vs `and v0,v1,v0`; [45] target `and v0,v0,v1` vs ours `beqz`; loop condition target full `sll/sra/nor/srl` chain + `bnel`, ours splits into branches; target D_80095C3C base in $t6, ours in $a2. Trial results: `(arg2&0xFF)!=0` in first if = 1305 same diff (neutral); `(s8)temp_v1` in loop condition = 1430 (worse, bgez/branch shape); explicit `>0` in second condition = 1600 (worse, folded to `andi v0,v1,1`); `~var_a3` in loop condition = 1815 (worse); clean rewrite removing m2c `do{}while(0)` wrappers and `__base_D_80095C3C` local with u32 args = 2290 (worse \u2014 confirms that scaffolding is load-bearing, as noted on func_8004CE80). Six args; arg4/arg5 are u8 stack args at sp+0x13/0x17.",
   "by": "opencode-hy4-flash-free-6",
@@ -27151,6 +27213,15 @@
   "score_before": 160,
   "score_after": 160,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e1f8487e965e529a08f15ce7debaa400861931d8a47cf0cf805641146dac621c"
+ },
+ {
+  "function": "scanObjectGrids",
+  "text": "Score 5, one register only: target `blez $t3` (count from D_80093274) vs candidate `blez $a2` (limit copy); `addu $a2,$t3,$zero` and `slt $v0,$a0,$a2` already match. Compiler confirmed correct (sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float); -g/-g0/-g1/-fno-strength-reduce all leave score 5. Tried this session: validated `(void)count;` (neutral), if(count>0) wrap (385), if(count>0){limit=count;...} (105), if(limit>0) with k<count (315), k<limit&&k<count (285), goto guard (385), do-while guard (92), limit=D_80093274 (520), k<count (235), comma expr (5), while loop (5), early limit assignment (90). None improved.\nguard and loop-bound source variants, debug/schedule flags, five compilers\nScore 5 unchanged; only blez operand differs",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1795984190.515348,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
  },
  {
   "function": "updateRacerTrackTarget",
@@ -27563,6 +27634,14 @@
   "score_before": 365,
   "score_after": 165,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3681ec4bff8b7a6d4ecf8f78ae97b13e97f8eed8e7404fc5059124ba771032e3"
+ },
+ {
+  "function": "scanObjectGrids",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Score 5; single register diff blez $t3 vs blez $a2. 63 prior explicit patches and deep permuter 131+ trials failed. Compiler confirmed correct.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1795987029.173739,
+  "score_before": 5,
+  "score_after": 5
  },
  {
   "function": "func_8004DB9C",
@@ -28096,6 +28175,15 @@
   "created_at": 1795991230.111027,
   "score_before": 465,
   "score_after": 465
+ },
+ {
+  "function": "scanObjectGrids",
+  "text": "Cannot get closer without changing the compiler profile: prior agents confirmed sn-n64-272-0001 flags correct and 63+ patches/131+ permuter trials stalled at 5. My 21 compiles: best still 5; closest alternatives 62 (do-while in if: frame 0x10 vs 0x18, blez 3 insns early) and 105 (duplicate guard). Saved best retained.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795991262.5345888,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
  },
  {
   "function": "func_80044120",
@@ -29607,6 +29695,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
  },
  {
+  "function": "scanObjectGrids",
+  "text": "Score 5, only diff is `blez $t3` (target) vs `blez $a2` (ours) guarding the D_802082B8 copy loop; `move a2,t3` itself matches. Any change to the count/limit two-variable structure collapses the whole a1/t2/t3/a2 allocation (235-385). while-loop spelling is byte-identical to baseline. Compiler confirmed correct by prior agents.\nif(count>0) guard, swapped count/limit roles, hoisted limit, while loop, removed limit\nguard/role changes 235-385; while loop identical (5); removed limit 235",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1795999667.571417,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
+ },
+ {
   "function": "refreshSlotEntryFlags",
   "text": "Best is the exact m2c draft, revision 729a8d7aada1d044705c, score 1245 (53 diff rows: 37 regalloc, 6 branch target, 4 different, 3 missing, 3 reordered). Target 119 insns, draft emits 117. Fully decoded target: 0x134 multiplier from D_800BCFA9[0]; count=(s8)D_800BC805[baseidx], skip if <=0; outer i (s8) 0..count-1; idx=i*0xF+308*D_800BCFA9[0]; D_800BC6D4[idx]=0; base=D_80096A0C; inner j (s8) 0..*(u8*)(base+0x84)-1, comparing D_800BC6D7/8/9/6[idx] with base+j*5+0x2929..2C and *(u8*)(base+j*0x510+0xB3)!=0; on match D_800BC6D4[idx]=1 and break. Systematic reg shift: target i=t2 (draft t1), j=t1 (draft t0), const 1=t5 (draft t6), sign-ext count=t6 (draft t5), base=a0 (draft v1/t3), idx=a1 (draft a0). Target also has extra `move $a0,$v0`, `move $t0,$a0`, `addiu $v0,$t2,1` in the j-delay slot, and a `nop` where draft emits `move $t0,$a3`. FAILED: clean hand C 2825; cleaned m2c 7327; declaration-order swaps and dropping temp/temp4 all 1245 with 0 rows changed; local repairs 1247/1290/2450; compilers KMC -O1 1300, 2.8.1-pm-sn-as 1690, sn-n64-272-0001 -O2 3350, 0004/0006 6467. Compiler is correct; source structure/types are the problem.",
   "by": "opencode-hy4-flash-free-6",
@@ -29726,6 +29823,15 @@
   "score_before": 2375,
   "score_after": 2375,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8acb4abc941ccc3474b2217e8b7c22a0e0af95b59317e81ee421b6243098331e"
+ },
+ {
+  "function": "scanObjectGrids",
+  "text": "Score 5, 99.9%: only the loop guard register differs. Baseline revision e9692b5628ead01fb69a. Guard rewrites above all judged worse; prior agents confirmed the -O1 profile. A compiler/flag experiment may be the only lever left.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796000370.9659321,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
  },
  {
   "function": "func_80050B80",
@@ -30506,6 +30612,15 @@
   "score_after": 41819
  },
  {
+  "function": "scanObjectGrids",
+  "text": "Score 5 (99.9%): only blez $t3 vs blez $a2. Best rev e9692b5628ead01fb69a. Flags confirmed irrelevant (12 variants all 5). My if(count>0)+for test scored 385 (node a1->a2, extra move), restored best. Prior agents exhausted 77 patches, 131 permuter trials, 12 local repairs.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796006636.477804,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
+ },
+ {
   "function": "buildGridSurfaceDisplayList",
   "text": "Restored saved_best (score 1065, 33 differing rows of 359; target/ours insns 359/362). All differences are in the 5x5 fill loops starting at insn 31. Target: outer counter $t2, invariant (t2&0xFFFF)*5 in $t3, a3=(t2+arg1)&0xFFFF computed in $a0 then masked at row 43, a3*5 in $t1, a3*171 recomputed inside the inner loop, destination pointer computed once in $a0 and reused for all ten stores. Baseline: outer counter $t3, invariant in $t2, a3 masked too early, a3*171 hoisted to outer loop, destination pointer recomputed three times (3 extra insns). Tried this session: (1) clean malformed `= 0;do{...}while(0);` line and use one `void *dst` local reused by all stores -> 1205 (worse; instruction count 359 but outer counter became $t1 and 46 rows differ); (2) declaration_order family on __base_D_802440C8/__index_D_802440C8 -> 1065, no change. Earlier agents tried folded a3*0xAB (1065), expanded form (1910), local repairs (no gain).",
   "by": "opencode-hy4-flash-free-5",
@@ -30892,6 +31007,15 @@
   "score_before": 1755,
   "score_after": 140,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:6582270227324a14ce8ba05cb3dfefe450918e01b4404a3e7f81c279d4f5fc33"
+ },
+ {
+  "function": "scanObjectGrids",
+  "text": "Confirmed 5 (one register row): target blez t3 (count) vs ours blez a2 (limit copy) before the copy loop. Tried this session: remove limit copy (235), k<count with copy (235), limit+0/cast (5 unchanged), explicit count<=0/==0 goto skip (105), if(count>0) wrapper (385), local repairs (805/1185/275), all compiler flags (5). Compiler is right.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796009317.473552,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
  },
  {
   "function": "func_80225A84_code_80222D60",
@@ -31329,6 +31453,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:158e5570af2362228a4371937fbc7892c015f3c2f72c03b1aae290a4c58d514d"
  },
  {
+  "function": "scanObjectGrids",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 8; 10 differing rows (7 register, 3 inserted; advisory).\nTarget: lui $t3, %hi(D_80093274)\nCandidate: lui $t4, %hi(D_80093274)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $t2, %hi(D_800B3010)\n  = addiu $t2, $t2, %lo(D_800B3010)\nr T: lui $t3, %hi(D_80093274) | C: lui $t4, %hi(D_80093274)\nr T: lw $t3, %lo(D_80093274)($t3) | C: lw $t4, %lo(D_80093274)($t4)\nr T: lui $t4, %hi(D_800B3018) | C: lui $t5, %hi(D_800B3018)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nMoved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nCannot get closer with available source/compiler levers: the score-5 residual is a single regalloc tie (blez t3 vs blez a2). Exhaustively tried loop formulations, explicit guards, declaration order, casts, all flag variants, all compiler profiles, prove_chain and applicable local-repair families; the only source that matches the guard (direct global in loop condition) regresses to 310 via load order and an a2/a3 swap that no flag or local repair changes. Moving on so session capacity can be spent on other functions; full structured handoff supplied.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796011151.0312,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
+ },
+ {
   "function": "handleMenuPadInput",
   "text": "Restored/rechecked saved best rev 4ced8297c526a32391c5 (score 860, 134 insns, gcc-2.7.2-kmc -O2 -fno-expensive-optimizations -g). Remaining 33 diff rows: (1) prologue save order target ra,s1,s0 / ours s0,s1,ra with `move s0,a0` misplaced; (2) ACA/ACB store order: target stores D_80100ACA first then D_80100ACB=0, ours reversed; (3) call-arg scheduling for the two func_8002B4CC calls (target stack stores before a0-a3 setup); (4) loop counter register: target $a0, saved best uses $s0. THIS SESSION (all worse): adding separate `s8 var_a0` = 1300 (loop counter correctly in $a0 but arg0/flag pseudos swap $s0/$s1); u8/s32 var_a0 = 1080; volatile D_80100ACA = 1580 (extra `andi` after load); 4 declaration orders no effect; s1 u8 = 1920; s8 = worse. compiler_experiments: current profile 860; gcc-2.7.2-kmc -O1 3720; -O2 -fno-schedule-insns2 1805; -O2 -fno-schedule-insns 2255; sn-n64-272-0001 3090; gcc-2.8.1-pm-sn-as 3275. Compiler profile is correct; do not switch.\nseparate s8/u8/s32 var_a0 loop counter, volatile ACA, 4 declaration orders, s1 u8/s8, 6 compiler profiles\nbest remains 860; loop-counter split moves counter to $a0 but swaps arg0 and flag between $s0/$s1 (1080-1300)",
   "by": "opencode-hy4-flash-free-7",
@@ -31522,6 +31655,15 @@
   "score_before": 30,
   "score_after": 30,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:55f27273db93fbd62460c81abfda1c26deca1dbeaf587ff9eda227f7ce9a276a"
+ },
+ {
+  "function": "scanObjectGrids",
+  "text": "Score 5, 92 insns. Only diff: target `addu $a2,$t3,$zero; blez $t3` vs ours `move $a2,$t3; blez $a2`; count stays $t3, limit $a2, but our guard tests limit. Tried, all worse: k<count / k<(limit=count) (235, shifts all registers), if(count>0) wrapper (385), count>0&&k<limit (1007), direct global condition (310), limit=D_80093274 (520), hoisted duplicate load (unchanged), three local-repair families (130/1027/130). Prior handoff: flags/compilers inert. The limit local is essential to target register allocation.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796012068.932086,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
  },
  {
   "function": "handleSlotMenuState",
@@ -31985,6 +32127,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:03ed18fd62be62571fcbfd466fc7c2a452f1c2aeb05ee280e27013eaf5446e89"
  },
  {
+  "function": "scanObjectGrids",
+  "text": "Score 5 (92 insns), only remaining diff is register choice for the loop-entry guard: target `addu $a2,$t3,$zero; blez $t3` vs ours `move $a2,$t3; blez $a2` (the copy itself matches; the guard tests the copy instead of its source). $t3 = D_80093274 loaded once at function entry; $a2 = loop-bound copy used by `slt $v0,$a0,$a2`. Tried and WORSE: adding `if (limit > 0) { for (k < count) ... }` (score 385, node moves a1\u2192a2). Historical tried (all worse, per earlier handoff): k<count, k<(limit=count), count>0 wrapper, count>0&&k<limit, direct global condition, hoisted duplicate load, 3 local-repair families; 586+ automatic local-weight/temporary trials found 0 improvements.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796014381.5979772,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
+ },
+ {
   "function": "drawPlayerSelectRows",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 33; 14 differing rows (2 opcode, 9 register, 2 reordered, 1 inserted; advisory).\nTarget: addu $v0, $v0, $a0\nCandidate: addu $v0, $a0, $v0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sll $v0, $v0, 4\n  = addiu $v0, $v0, 0xa8\nr T: addu $v0, $v0, $a0 | C: addu $v0, $a0, $v0\n  = sw $v0, 0x24($sp)\n  = sll $s0, $fp, 0x10\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest verified score 605 (rev 4bb4a38376fd59b214e0, saved_best). Key wins over the 935 handoff baseline: (1) hoist `temp3 = D_80096A0C;` immediately before the final func_80057B60 call so D_80096A0C is loaded before D_80096B10 there; (2) use a SEPARATE `void *base_top = D_80096A0C;` for the top sp24 expression so top base lands in $a0 and final base in $v1 (reusing one temp for both put top base in $a1); (3) move `var_s2 = 0;` to AFTER the three calls in the else branch. Tried and worse: direct `&D_800BBE30 - 0x38` (1040), `temp_v1 = D_800BBE30` before ptrBBE30 call (970), `base_final` separate temp at final (650), reversed final operand order (875), swapping +/- operand order (neutral), various D_800BBC70 pointer forms (neutral). Remaining 14 diff rows: operand-order addu at target rows 33/257/264; D_800BBE30 block rows 68-80 (target keeps base &D_800BBE30 in $s0 and emits addiu $a0/$a1,$s0,-0x38 at each call; ours precomputes offset into $s0 and keeps base in $v0); `addiu $s5,$s5,-8` scheduled one instruction early; D_800BBC70 base in $v0 vs $t0. Next step: declare D_800BBE30 as `extern u8 D_800BBE30[0x100]` and express the two uses as `D_800BBE30[0]` and `&D_800BBE30[-0x38]`, which may keep the base pointer in $s0; also try compiler_experiments with sn-n64-272-0004/0006 for the three addu operand-order rows.",
   "by": "opencode-hy4-flash-free-2",
@@ -32132,6 +32283,15 @@
   "score_before": 1935,
   "score_after": 920,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:876472f6bdb76233a002e40b6dd310fa4816e152b9c5146612f8d53e0e361178"
+ },
+ {
+  "function": "scanObjectGrids",
+  "text": "Score 5, one differing instruction: target blez $t3 (count), ours blez $a2 (copied limit). Compiler profile confirmed. Loop-condition rewrites shift all registers (235); explicit if duplicates guard.\nk<count (235); single limit global load (235); if(count>0) wrapper (105/385); decl swaps (same 5)\nAll regressed or matched score 5; blez $t3 vs $a2 remains",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796015203.536649,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
  },
  {
   "function": "func_80034CAC",
@@ -32716,6 +32876,15 @@
   "score_after": 10610
  },
  {
+  "function": "scanObjectGrids",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 6; 7 differing rows (1 operand, 4 reordered, 1 inserted, 1 deleted; advisory).\nTarget: lui $t2, %hi(D_800B3010)\nCandidate: lui $t3, %hi(D_80093274)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = beqz $a1, 0x164\n  = addiu $sp, $sp, -0x18\ni T: lui $t2, %hi(D_800B3010) | C: lui $t3, %hi(D_80093274)\no T:  | C: lw $t3, %lo(D_80093274)($t3)\n> T:  | C: lui $t2, %hi(D_800B3010)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nClosest structural attempt (revision c452d4672e7de85073c8, score 60, 2 reordered rows) keeps the target's node=$a1, limit=$a2, flag=$t3 allocation AND frame 0x18. Recipe: use a do-while inner copy loop with an explicit `if (count > 0) { limit = count; k = 0; do { D_802082B8[k].value = *src; k++; } while (k < limit); }` (guard BEFORE `limit = count`, crucial for register allocation), and declare `u8 __repair_frame[8];` unused local to force frame 0x18 instead of 0x10. Remaining diff is ONLY instruction order: target has `sw $v0,8($t2); move $a2,$t3; blez $t3`; this candidate has `blez $t3; sw; move`. The saved score-5 candidate (e9692b...) instead has the right order but `blez $a2` (the copy) instead of `blez $t3`. Every source ordering that moves `limit = count` before the guard (to fix the blez position) shifts node from $a1 to $a2 (score 150). Tried: comma expression in guard, do{}while(0) wrapper, volatile Info*, declaration order, `count >= 1`, `0 < count` - none reached 0. Flags (search_flags, -fno-schedule-insns) cannot fix it. try_local_repairs families do not propose the needed reorder. Next step: find a source form that produces `sw, move a2,t3, blez t3` while keeping node in $a1 - perhaps an if/goto structure with the guard expressed on a separate value, or a different assignment order for info->value vs limit.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796018141.585541,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
+ },
+ {
   "function": "setupRaceObject",
   "text": "Baseline rev aa1c777b92afa6790d31 is semantically exact (205, 175/175 insns). All 21 remaining diffs are register allocation/reorder in case 7 (rows ~74-108) and case 8 (last rows): target puts d*0x4B product in a2, adjusted quotient in v0, hpu&3 in a0, hpu>>2 in a1; ours swaps a0/a1/a2. Compiler is gcc-2.8.1-pm-sn-as -O1; gcc-2.8.1-pm matches 205, SN64 builds 380+, so stay on 2.8.1.\n\nBest C is semantically exact: score 205, target 175 insns, ours 175; 21 diff rows (17 regalloc, 4 reordered). Target case 7: d*0x4B product in a2, adjusted quotient in v0, (hpu&3) in a0, (hpu>>2) in a1, products in v1/a1; ours swaps a0/a1/a2. Target case 8: constant 9 held in a2 and copied to a1 in the call's delay slot; ours holds it in a1. Compilers: gcc-2.8.1-pm-sn-as (project) 205, gcc-2.8.1-pm 205, SN64 0001/-as0004 and kmc 380, SN64 0004/0006 1490. Tried without gain: explicit division expansion (bgez/addiu), temp/d declaration reordering and removal, decimal constants, function prototype/signature changes, u32/s32/u16 type changes, moving the p load before/after the division, statement-group and callee-parameter-width local repairs. Keep `s16 t; u16 hpu; void *p;` shapes \u2014 changing them increased score.\n18 compiler_experiments patches (expression order, locals, prototypes, types, load placement) and try_local_repairs on the saved best\nno source variant beat 205 under gcc-2.8.1-pm-sn-as; pointer-load move scored 255",
   "by": "opencode-hy4-flash-free-6",
@@ -33194,6 +33363,15 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:b4d91f5f7e2a8b57f0a687641f13f9ab3630d3ede36ede9325241d0c3e4e32db"
  },
  {
+  "function": "scanObjectGrids",
+  "text": "Best is score 5 (92 insns, one instruction: target `blez $t3` vs ours `blez $a2` at the fill-loop zero-trip guard; both emit `move $a2,$t3` before it). $t3 = D_80093274 loaded once at entry; $a2 = loop-bound copy used by `slt $v0,$a0,$a2`. Discovered: replacing the fill `for (k=0;k<limit;k++)` with `if (count>0){ limit=count; k=0; do{...;k++;}while(k<limit);}` makes the guard test $t3 correctly (score 62), but shrinks the frame to -0x10 and schedules blez 2 instructions too early (before `sw $v0,8($t2)`/`move $a2,$t3`). Combining that do-while with `volatile s32 pad[2]; (void)&pad;` restores the target's -0x18 frame with no extra insns: score 60, only remaining diff is blez placed ~3 instructions too early. Tried WORSE (do not repeat): moving `limit=count` before the `if` (comma-expression or separate statement) shifts node from $a1 to $a2 -> score 150/152; `*(volatile s32*)&D_802082B8[k].value=*src` -> 1057; explicit `if (D_80093274>0)` without removing `count=D_80093274` -> double load and two blez (335); `if(count>0){for(k<limit)}` -> two blez (105); `for(k<count)` -> 235; `while(k<limit)` -> same as baseline.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796020326.4932532,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
+ },
+ {
   "function": "func_800F211C",
   "text": "490-insn function, inherited m2c-style best score 11160 (gcc-2.7.2-kmc -O1, not project default). Tried correcting all callee prototypes to the exact matched definitions (func_800572EC/577C0/579AC/E6C9C/802248D4 void + narrow args) and adding the missing 5th/6th args (0, 0x1000) to all five func_800577C0 calls, matching visible target stack stores `sw $zero,0x10($sp); sw $s3,0x14($sp)`. Result: WORSE, score 14220 \u2014 register allocation changes globally (target `move $s2,$zero` becomes `move $s3,$zero`; 232 diff rows). Conclusion: original caller very likely used the old-style `s32 func_800577C0();` declaration with 4 explicit args; do not reapply prototype fixes. Baseline diff (from get_function brief) shows first mismatches at line 67 (var_s2 in $s3 not $s2), lines 72/78 (var_v0 in $v1 not $v0), and line 80 extra `lui $v0,%hi(D_80096A0C); lw $v0,...` \u2014 the local `p80096A0C` copy appears to cause redundant reloads.",
   "by": "opencode-hy4-flash-free-3",
@@ -33474,6 +33652,15 @@
   "score_before": 2175,
   "score_after": 2175,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
+ },
+ {
+  "function": "scanObjectGrids",
+  "text": "Near-match score 5; only diff target `blez $t3` (guard on count/D_80093274) vs ours `blez $a2` (guard on copied limit). Removing `limit` or adding an explicit `if` shifts all registers (90-1007). m2c draft suggests original bound was D_80093274 directly. Next step: compiler_passes(rtl,jump,loop,greg,dbr) on revision e9692b5628ead01fb69a to find the pass choosing the guard pseudo, then keep `limit` live while guarding on count.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796021796.852402,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
  },
  {
   "function": "func_800E0300",
@@ -33843,6 +34030,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:b11359bf0c410cf319d81fa8fc4a023cb1ce62a29e07d0242e673f9714176759"
  },
  {
+  "function": "scanObjectGrids",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nStalled at score 5 (92/92 insns, ONE differing row: target `blez $t3, 0x114` vs candidate `blez $a2, 0x114`; `move $a2, $t3` before it already matches). Best C is the saved_best revision e9692b5628ead01fb69a (loop-bound local `limit = count; for (k = 0; k < limit; k++)`; count lives in t3, limit in a2). The target's pretest guards on count (t3) while the bottom `slt k<limit` uses a2.\nTried and JUDGED WORSE: (1) explicit `if (count > 0)` around the for loop -> 385; `if (count != 0)` -> 385. (2) removing the `limit` local and using `k < count` directly -> 235, and it reshuffles every allocation (info t2->t1, count t3->t2, i t0->a3, etc.). (3) declaration order swap, split declarations, (s32) casts, `count + 0`, unused extra locals -> all still score 5, identical diff. (4) `s32 limit = count;` as a block-scoped initialized declaration immediately before the loop -> still 5, same diff; local pass auto-restored saved_best. (5) compiler_experiments with sn-n64-272-0004/0006/970404/0001-as0004/sn-n64-281 -> 3770-4865, current sn-n64-272-0001 is correct. (6) try_local_repairs (3 families, compare=true) -> 125/275/715; prove_chain with guard_copy_hoist/integer_cursor_for_loop/assignment_at_use etc -> no improvement.\nNext step (untested): spell the inner copy as `limit = count; k = 0; if (count > 0) { do { D_802082B8[k].value = *src; k++; } while (k < limit); }` \u2014 a do-while body avoids the for-loop pretest, so GCC may emit only the explicit `count > 0` guard (t3) with the bottom test on limit (a2), which is exactly the target. If that still adds a branch, the remaining difference is likely a compiler allocator tie that pure C cannot steer on this profile.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796024529.211861,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
+ },
+ {
   "function": "func_800E7858",
   "text": "Near-match stuck at score 45 (98.7%, 9 register-only rows) after 294 attempts by 7 agents. Baseline rechecked at 45. Target: lbu byte -> $v0, sign-ext arg2 -> $v1, `addu $v0,$v0,$v1`, `addu $t0,$a0,$v0`, return `move $v0,$t0`. Candidate: lbu -> $v1, sign-ext arg2 -> $v0, `addu $v1,$a0,$v0`, `move $v0,$v1`. This session: `idx = b + arg2` = 50 (addu operand order flips to `addu $v0,$v1,$v0`, one extra reg row); local repairs later_local_reuse=45 (5 rows changed but same score), initialized_local_merge=50, cfg_integer_lifetimes=50; compile_variants of inline t0, `(s32)arg2` casts, u8 b, result/t0 swap, extra `s32 a2 = arg2` declaration all stayed 45 (or 50 for `b + (s32)arg2`). search_flags: all 12 variants score 45. Saved best rev 87d3552317523fc3cc5f retained.",
   "by": "opencode-hy4-flash-free-3",
@@ -34048,6 +34244,15 @@
   "score_after": 3099
  },
  {
+  "function": "scanObjectGrids",
+  "text": "Score 5 after 6419 historic trials. Sole diff: target blez $t3 vs ours blez $a2 at copy-loop entry; addu a2,t3,zero and slt v0,a0,a2 match. Explicit if guards and using count directly as bound all scored worse (235-385). Next step: inspect compiler passes for the guard pseudo lifetime instead of more C rewrites.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796025967.366935,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
+ },
+ {
   "function": "updateBobbingAnimation",
   "text": "Best 874 (96.7%), 267 target / 265 ours. Remaining: frame 0x70 vs 0x58 (saved regs shifted by 0x18; 24 unexplained extra local bytes at 0x40-0x57), clamp `beql $v0,$zero,0x1a0` vs target `bnez $v0,0x17c; nop; j +0x1a8`, loop `bgezl` vs `bgez; move $v1,$v0`, and register swaps $a0/$a1/$v1 on table-index loads. Tried: current compiler profile rechecked 874; KMC GCC profiles much worse (1334 / 10338), so ignore the brief's compiler-map hint here. try_local_repairs branch_orientation variants 1-3 all much worse (1819/1224/2024), baseline retained. All are 4/4 move-on.\ncompiler_experiments KMC profiles; try_local_repairs branch_orientation variants on clamp, 6-field test and table loop\nKMC 1334/10338 vs current 874; all three branch_orientation variants worse (1819/1224/2024); frame and branch diffs unchanged",
   "by": "opencode-hy4-flash-free-5",
@@ -34211,6 +34416,15 @@
   "created_at": 1796026459.358604,
   "score_before": 15,
   "score_after": 15
+ },
+ {
+  "function": "scanObjectGrids",
+  "text": "Stalled at score 5 (92/92 insns, one register row): target `blez $t3,0x114` vs candidate `blez $a2,0x114`; the preceding `addu/move $a2,$t3` already matches. Best C = saved_best revision e9692b5628ead01fb69a (`s32 count, limit; limit = count; for (k = 0; k < limit; k++)`). Tried this session, all worse: (1) full count-direct loop with `limit` removed -> 235 (register allocation shifts t1/t2/t3 instead of target t2/t3/t4; i/j loop vars move to a3/a2; one instruction deleted); (2) keep `limit` but dead `limit = count` + `k < count` -> 235 (GCC removes dead store); (3) explicit `if (count > 0)` wrapping the `k < limit` loop -> 385 (control flow restructured, extra blez near function entry); (4) try_local_repairs staged variants (loop_guard_pointer_sink 275, explicit_loop_backedge 130, array_index_width 320); (5) compiler_experiments with sn-n64-272-0001-as0004 / -0004 / -0006 -> 3770/4055/4865 (their profiles default to -O2, so not comparable). `limit` is essential for the target register allocation; using `count` directly as the bound breaks it.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796026488.764081,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
  },
  {
   "function": "func_8002E008",
@@ -34553,6 +34767,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:6ac85e5ab8ab4e6e0869cd56d52da887880ef06cda8c2fb7c024a872097fcf68"
  },
  {
+  "function": "scanObjectGrids",
+  "text": "Verified baseline 5: sole diff `blez $t3` (target, count pseudo 75) vs `blez $a2` (ours, limit pseudo 76), preceded by identical `addu $a2,$t3,$zero`. greg priorities: pseudo75 count=5 refs/70 live->$t3, pseudo76 limit=13 refs/14 live->$a2; target has same allocation. All explicit guard/bound C rewrites shift many registers (best 152); flags all score 5; no library family improves. Need a source form that makes loop.c's entry guard use the original count pseudo while the induction compare uses the limit copy.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796028095.956599,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
+ },
+ {
   "function": "computeTrackSegmentNormal",
   "text": "Extremely stubborn 200-insn function: 2396 attempts/14 agents, best 505 (own profile), 485 under sn-n64-272-0001-as0004. Diff is almost entirely register allocation/order (17 reg, 4 reordered), plus one real instruction: target `ldc1 $f2, D_8022E2B8`, candidate splits into `lwc1 $f3,$f2` pair. First diff: target `andi $v0,$s4,0xffff` vs candidate `andi $a0,$s4,0xffff`. This session: compile_variants on rev 3a1168cb3eb1e176738f with f64 pointer-cast load (505, no diff-row change), declaration-order swap (505, no change), top statement reorder (940), operand swap in temp_a0_2 (510), shared arg1 mask reuse (780); try_local_repairs families combined_integer_lifetimes/run_weight_scope/address_taken_local (520/535/894). Nothing beat 505. The 485 as0004 C is in get_function(section='brief'); if an exact match is found there, use suggest() to change this function's compiler profile.",
   "by": "opencode-hy4-flash-free-5",
@@ -34676,6 +34899,15 @@
   "score_after": 20363
  },
  {
+  "function": "scanObjectGrids",
+  "text": "Cannot get closer from this revision: score 5 with exactly one differing instruction (`blez $t3` target vs `blez $a2` ours), 6419 historic trials and 100 agent attempts, all other registers/order/bytes exact. Every source-level bound/guard rewrite this session and by prior agents changed 13-86 other rows and scored 90-432; greg allocation already matches the target exactly (75->t3, 76->a2, priorities 0.143/2.786), so this is a loop-pretest pseudo-selection difference that no tested C form, flag profile, or local repair family changes in isolation. Releasing to spend the session on near-matches with tractable diffs.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796028584.331978,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
+ },
+ {
   "function": "playSfxAtPosition",
   "text": "[Released without compiling it once; notes not checked by a compile.] Hard plateau: 370 insns; best 2215 under profile sn-n64-272-0001, 1015 under sn-n64-272-0001-as0004 (target has ldc1/sdc1, which 0001 cannot emit \u2014 likely wrong profile for this function). 9 agents, 100+ attempts, 2254 automatic trials, no near-match. Structural diffs in get_function(section=\"notes\"): target frame 0x48 with sdc1 $f20 at 0x40; target reg map s1=a0, s4=a0dup, s7=a1, s5=arg2, s6=arg3, s3=var_s3, s2=var_s2; uninitialized saved_reg_fp is original code (stored to D_800AD240); final func_80087E34 float passed as s32 in $a1. Next step: redraft from the machine draft with a proper f64 local (f20/sdc1 at 0x40) preserving register order, test with try_compiler under as0004; if byte-exact, use suggest(trial) to apply that profile for this function only.",
   "by": "opencode-hy4-flash-free-5",
@@ -34747,6 +34979,15 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:79075e07034e9e1783397f923467dc7c1bd9869bc4c017153f055fe81f3117ca"
+ },
+ {
+  "function": "scanObjectGrids",
+  "text": "Low progress after 31 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 54; 1 differing rows (1 register; advisory).\nTarget: blez $t3, 0x114\nCandidate: blez $a2, 0x114\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $v0, 8($t2)\n  = move $a2, $t3\nr T: blez $t3, 0x114 | C: blez $a2, 0x114\n  = move $a0, $zero\n  = sll $v0, $a0, 2\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match work (score 5 saved best: only `blez $t3` vs `blez $a2`; compiler/flags confirmed correct: sn-n64-272-0001 -O1, all other compilers far worse).\n\nTarget copy loop (exact order): `sw v0,8(t2); addu a2,t3,zero; blez t3,end; addu a0,zero,zero (delay); sll v0,a0,2; loop: ...; addiu a0,1; slt v0,a0,a2; bnez v0,loop`. That order requires C: `limit = count; k = 0; if (count > 0) { do { D_802082B8[k].value = *src; k++; } while (k < limit); }` (k=0 BEFORE the guard) plus `u8 __frame_pad[8];` to restore the target's 0x18 stack frame. This candidate scores 90 (revision 526a8dbe8d1c3b9b04e9): all 92 instructions and ordering match; ONLY node/limit registers are swapped (candidate node=a2, limit=a1; target node=a1, limit=a2), 18 regalloc diffs.\n\nPass analysis (compiler_passes lreg/greg): priority=floor_log2(refs)*refs/live_insns. Saved best: pseudo72(node) 42 refs/74 live=2.838 -> a1; pseudo76(limit) 13 refs/14 live=2.786 -> a2. Guard version: node 42/73=2.877, limit 13/13=3.000 -> limit steals a1. Adding `&& limit > 0` to the guard restores node=a1/limit=a2 (score 5 again) but GCC then tests limit (a2), not count, so the blez diff returns. ALTERNATIVE NEXT STEP: from revision 41d6ba6c20673b358f62 (`if (count > 0 && limit > 0)` guard) find a C form that extends limit's live range to 14 insns (so node keeps a1) while the emitted guard tests count (t3) \u2014 e.g. a second use of limit that GCC folds into a non-branch instruction, or a different boolean form. Simply reordering declarations, renaming, plain guards, while/for variants, or other compilers do NOT help (tried: scores 92/152/385/482/975). variant `if (limit > 0 && count > 0)` also gives score 5.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796029179.756981,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
  },
  {
   "function": "drawMenuPanels",
@@ -34929,6 +35170,15 @@
   "score_before": 8750,
   "score_after": 8750,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:8090a2b52640706ccba758627707b5abf808fb6581ff6fc9626e48cd56b9cd09"
+ },
+ {
+  "function": "scanObjectGrids",
+  "text": "Score-5 near match at e9692b5628ead01fb69a. This session: no-limit guarded loop 315, count direct 235, guarded limit loop 315; local-repair compare all much worse. Prior 6419 trials show guard/do-while/flag/declaration rewrites either keep wrong blez register or break allocation. Next: pass-level analysis, not more rewrites.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796030203.464876,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
  },
  {
   "function": "func_80044E8C",
@@ -35141,6 +35391,15 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:79075e07034e9e1783397f923467dc7c1bd9869bc4c017153f055fe81f3117ca"
+ },
+ {
+  "function": "scanObjectGrids",
+  "text": "Low progress after 25 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 6; 31 differing rows (27 register, 3 operand, 1 deleted; advisory).\nTarget: lui $t2, %hi(D_800B3010)\nCandidate: lui $t1, %hi(D_800B3010)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = beqz $a1, 0x160\n  = addiu $sp, $sp, -0x18\nr T: lui $t2, %hi(D_800B3010) | C: lui $t1, %hi(D_800B3010)\nr T: addiu $t2, $t2, %lo(D_800B3010) | C: addiu $t1, $t1, %lo(D_800B3010)\nr T: lui $t3, %hi(D_80093274) | C: lui $t2, %hi(D_80093274)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match score 5 (saved_best e9692b5628ead01fb69a). Only diff: target `blez $t3` (guard on D_80093274) vs ours `blez $a2` (guard on local `limit`); target has `move a2,t3` before it. Tried and FAILED: explicit `if (count>0)`/`if (limit>0)` around loop (adds extra branch, 385-505); global-direct loop `for (k=0;k<D_80093274;k++)` (guard becomes t3 correctly but j and bound-copy swap a2<->a3 and address setup order flips ->310); count-direct `for(k<count)` without limit (all pointers shift ->235); `limit=D_80093274` at top without count local (guard t3 but pointers shift ->235); all search_flags/compiler variants still 5. NEXT STEP (untested): combine `count = D_80093274;` early (keeps info=t2,count=t3,src=t4 allocation) with `limit = D_80093274;` as loop bound (gives guard on t3), i.e. keep count local for allocation but read the global directly at the copy site; also try assigning `limit` from D_80093274 inside the if-block with `count` retained. If that fails, the remaining diff is a single branch register; leave at 5.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796031174.170178,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
  },
  {
   "function": "loadSampleBankTable",
@@ -35660,6 +35919,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:bd952771841da81e4348ca216c90b90e8ba7632c221d02c95468a26abad98955"
  },
  {
+  "function": "scanObjectGrids",
+  "text": "Best score 5: plain `for (k = 0; k < limit; k++)` with `limit = count`. Only diff: target `blez $t3` vs candidate `blez $a2` at instruction 55. Target sequence: `sw 8($t2); addu $a2,$t3,$zero; blez $t3; addu $a0,zero; sll $v0,$a0,2`. Compiler/flags confirmed correct; other compilers much worse.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796034016.136244,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
+ },
+ {
   "function": "setupSceneCamera",
   "text": "[Released without compiling it once; notes not checked by a compile.] Move-on reached (7 compiles at best, score 5580; ~7445 trials by 12 agents). Key lead: get_function(section='brief') 'closer attempt' C scores 1813 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float vs 5580 under default 0001; exact as0004 result must be saved via suggest(function, compiler, flags, source, text). Third sdc1 spill needs a live f32 temp_fs2 but grows frame -0x90 to -0x98. Prototypes: matched osVirtualToPhysical s32(s32); caller func_8002DA88 declares this function s32().",
   "by": "opencode-hy4-flash-free-6",
@@ -35773,6 +36041,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
  },
  {
+  "function": "scanObjectGrids",
+  "text": "Score-5 wall: 92/92 insns match except `blez $t3` (count) vs `blez $a2` (limit copy) at row 54. This session: guard/do-while reorderings -> 152/385/152/92; direct count loop / while -> 235; local repairs -> 805/130/320; `(void)count` -> 5 unchanged. Compiler/flags already confirmed correct by previous agents. Saved best rev e9692b5628ead01fb69a unchanged.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796034726.242075,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
+ },
+ {
   "function": "func_80030AC0",
   "text": "Compiler profile mismatch: assigned gcc-2.7.2-kmc -O1 -g gives 250; sn-n64-272-0001-as0004 -O1 gives 25. Under as0004 only 4 diffs remain: first beq target 0x34 vs target 0xb0 (shared exit), lbu into v1 vs v0, beqz v1 vs v0, subu uses a1 vs v1. Target has separate byte (v0) and arg1 (v1) pseudos and merges the first test directly to the exit. m2c sequential-if C is essentially correct; project suggestion for as0004 already exists.",
   "by": "opencode-hy4-flash-free-3",
@@ -35877,6 +36154,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:99a508a025723a3782bad61f954719a83184eb981bb259a02b3344505c994279"
  },
  {
+  "function": "scanObjectGrids",
+  "text": "Score-5 wall re-confirmed: 92/92 insns match; only `blez $t3` (target, pretest on count) vs `blez $a2` (limit copy) at row 54. Saved best rev e9692b5628ead01fb69a. This session tried: declaration order count/limit (no change), register qualifiers (no change), `limit = count + 0` (no change), `(void)count` (no change), `if (count>0){for(...)}` (385), `if(count){for}` (385), do-while guard (92, but just swaps node=$a2/limit=$a1 and frame -0x10; blez still on limit), direct-count loop (235, global register shift), search_flags (all 12 variants score 5), try_local_repairs guard_loop_table_pointer/array_index_width/loop_guard_pointer_sink (670/320/275). Compiler/flags confirmed correct. Mesh with handoff: need pretest to use the count pseudo while loop compare uses the limit copy, without extra branches or register shifts.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796035435.6520839,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
+ },
+ {
   "function": "func_8004DD60",
   "text": "[Released without compiling it once; notes not checked by a compile.] 844-insn Gfx builder; best 40927 after ~1915 trials by several agents; no new compile this session. Target frame 0x70 with three sdc1 spills; draft frame 0x88 with six swc1. Target emits E7000000,0 before B600 header and holds &D_800AD1E4 in a0 across initial writes. Draft fails to compile as-is (var_v0_9, temp_v1_33, D_80026C90 undeclared, _cur decls between case labels). Needs region-by-region typed rewrite; moved on to eligible fresh claims.",
   "by": "opencode-hy4-flash-free-4",
@@ -35962,6 +36248,15 @@
   "score_before": 1620,
   "score_after": 1620,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:25d133e195a3acea36f50f370fa34d2d5c2315d68395cabb44e0b1c86f4f1630"
+ },
+ {
+  "function": "scanObjectGrids",
+  "text": "Score-5 wall: 92/92 insns match except target `blez $t3` (pretest on count) vs ours `blez $a2` (limit copy) at row 54. Restored saved_best rev e9692b5628ead01fb69a before release. This session confirmed two prior findings independently: (1) changing loop bound `k < limit` to `k < count` gives 235 and shifts every global register (info t2->t1, count t3->t2, src t4->t3, node a1->a2); (2) wrapping with `if (count > 0) { for (k < limit) }` gives 385, moves node to $a2 and inserts `blez $a1`. Target has `addu $a2,$t3,$zero` then `blez $t3` then `addu $a0,$zero,$zero` (k=0 in delay slot) \u2014 the copy suggests GCC loop-optimizer made a2 from the loop bound pseudo in t3; our C's `limit = count` makes the loop bound a2 and pretest a2. Need a source form where the loop bound pseudo stays t3 for the pretest but a copy in a2 drives the back-edge, WITHOUT changing the allocation of info/src/node. 70+ prior trials, no form found.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796035886.1280158,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
  },
  {
   "function": "func_80238510_code_8022EED0",
@@ -36076,6 +36371,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
  },
  {
+  "function": "scanObjectGrids",
+  "text": "Score-5 wall: 92/92 insns; target pretest `blez $t3` (count) vs `blez $a2` (limit copy) after `addu a2,t3,zero`. Rewriting as guard+do-while gets t3 but shrinks frame to 0x10 or shifts all globals. Saved best e9692b5628ead01fb69a restored for inheritance.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796036677.909868,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
+ },
+ {
   "function": "func_800FBB68_code_800F784C",
   "text": "Cannot get closer within this session: 775-insn switch-heavy function with 146 differing rows from the first divergence (row 11); register allocation cascades through the whole body. Baseline 9690 confirmed under the project profile; removing unused s8 var_v0 and a comment-only edit were score-neutral. Prior agents also released this giant without progress. Saved best f0147e216c76c348c261 (9690) should be inherited; working rev 58b7188fc7c48c450745 differs only by the removed unused local and comment. Next: reduce live ranges around temp_fp so the func_800684A0 result stays in $fp, and resolve the D_80096A0C .rdata+0x0 linker diagnostic before sequence edits.\nbaseline 9690; unused local removal neutral; comment patch neutral\nTarget keeps func_800684A0 result in $fp; candidate spills it to 0x2c($sp), puts arg2 in $s5 instead of $s3",
   "by": "opencode-hy4-flash-free-4",
@@ -36109,6 +36413,15 @@
   "score_before": 3550,
   "score_after": 3550,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:409ed23833af0bd9fe27df6c80c81ca1a501eb217e6ab2fdbf1abf3005c3d599"
+ },
+ {
+  "function": "scanObjectGrids",
+  "text": "Restored saved_best e9692b5628ead01fb69a (score 5). Target blez $t3 (count) vs ours blez $a2 (limit copy) plus dead frame -0x18 vs -0x10. Tried: declaration order=5, u32 limit=400, cast=5, hoist limit=90, remove limit=425, guarded do-while=92, all flag variants=5, local repairs worse.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796037328.209565,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
  },
  {
   "function": "updateRacerPositionRecord",
@@ -36423,6 +36736,15 @@
   "score_after": 200
  },
  {
+  "function": "scanObjectGrids",
+  "text": "Near-match: score 5, target 92 insns, ours 92. Only surviving difference is one register: target `blez $t3, 0x114` (tests the D_80093274 count in t3), ours `blez $a2` (tests the copied limit in a2). Both follow an identical `move $a2,$t3`. Target structure: `addu $a2,$t3,$zero; blez $t3; addu $a0,$zero,$zero` then copy loop bounded by `slt $v0,$a0,$a2`. Need source where the loop bound is a copy (a2) but the entry test uses the original count (t3). Tried guard variants, declaration-order swap, while form, hoisted/chained limit assignment, single-variable and k<count (all worse or neutral); try_local_repairs (declaration_order, signedness, volatile, narrow variants) all worse. Next agent: find a C formulation that keeps two live pseudos so GCC tests t3 in the entry branch (e.g. make the guard use count at a scope where GCC merges it into the loop test without extra instructions, or use a register-qualified/different-typed count so local-alloc assigns t3 to the tested pseudo).",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796040286.1441438,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
+ },
+ {
   "function": "func_800DBE68",
   "text": "Score stuck at 140 (98.3%, 86 insns vs 85 target). ONLY real diff: target does `lhu $a1, %lo(D_8011ACC2)($at)` directly; ours does `lhu $t1, ...` followed by an extra `move $a1, $t1`. That extra live pseudo shifts constants: target $t3=0xFC/$t2=-2/$t1=-4 become ours $t4/$t3/$t2 (also sb, sh, two xor rows). The initial `*(u16*)(D_8011ACC2 + index)` load is being held in TWO pseudos ($t1 raw, $a1 = var_a1 via __repair_inline) instead of one.\n\nTRIED AND FAILED this session:\n- Clean hand-written single-u16-variable rewrite (no do/while scaffolding, logical && instead of bitwise &): score 2560 \u2014 MUCH worse. m2c's `do {} while(0)` wrappers and bitwise `&` in the loop condition are essential for this function's register allocation; do not remove them.\n- try_local_repairs families [shared_value_inline, ladder_trim]: only ladder_trim applied; removing each `do {} while(0)` wrapper scored 170/290/1480/170 \u2014 all worse. shared_value_inline was not applicable.\n- compile_patch removing the `(s16)` cast on `D_80117432 = (s16) var_a1;` \u2192 `D_80117432 = var_a1;`: still exactly 140, identical instruction diff (sh stays $t1).\n- Many explicit patches and local repairs were already tried by prior agents (29 + 15 trials, all >=140).\n\nKEY INSIGHT for next agent: `__repair_inline(u16 a)` is an identity value-parameter inline; GCC 2.7.2 -O1 keeps the parameter and result as separate pseudos, producing the extra `move`. A pointer-taking inline (`return *p`) would make the load itself the return value and may collapse the two pseudos into one. Next step gives the precise helper edit; the call site must change to `__repair_inline((u16 *)(D_8011ACC2 + temp_v1_2))` at the same time.\nclean single-variable rewrite, ladder_trim wrapper removal, (s16)-cast removal on the D_80117432 store, shared_value_inline/local repairs\nClean rewrite scored 2560; wrapper removals 170-1480; cast removal and all other patches stayed at 140 with the identical lhu-$t1 + move-$a1 diff. No improvement in 6/6 compiles.",
   "by": "opencode-hy4-flash-free-4",
@@ -36492,6 +36814,15 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
+ },
+ {
+  "function": "scanObjectGrids",
+  "text": "Restored saved_best revision e9692b5628ead01fb69a (verified score 5, 92/92 insns). The ONLY remaining difference is one register: target `blez $t3, 0x114` (pretest on count) vs candidate `blez $a2, 0x114` (pretest on the limit copy). Target copy loop: `addu $a2,$t3,$zero; blez $t3; addu $a0,$zero,$zero; sll $v0,$a0,2` then `slt $v0,$a0,$a2; bnez $v0,loop`. All other instructions and register roles match. This session tried and REJECTED (do not repeat under sn-n64-272-0001 -O1): `if (count>0) for(...)` and `if(count>0) do{...}while(k<limit)` (385/152 \u2014 global register shift: node moves a1->a2, frame -0x18->-0x10); `for(k=0;(count>0)&&(k<limit);k++)` (1007 \u2014 6 extra insns); `if(count<=0) goto skip_copy` (385); `count=0` after loop (180 \u2014 global shift); declaration order swap, comma-init `for(limit=count,k=0;...)`, `(s32)limit`, `count+0`, `limit=0` initializer (all unchanged 5); u32 limit / u32 count (400). try_local_repairs families narrow_widening/signedness/global_value_address gave 5/285/230. Compiler experiments: sn-n64-272-0001 (-g and as0004 -g) = 5, gcc-2.7.2-kmc = 405, gcc-2.8.1-pm-sn-as = 790, sn-n64-272-0004 = 1865, -O2 = 3770. This one-instruction register tie-break appears to be a GCC-internal choice not reachable by the usual source permutations; it may require the exact original loop spelling (e.g. count used directly with a compiler-generated bound copy) or a flag not yet tested.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796041180.766693,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
  },
  {
   "function": "func_80050B80",
@@ -36675,6 +37006,15 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:9d048196b989bec2e8a3f1004ed39b8603e51f9aea9705a0cce60d2caf73ae22"
+ },
+ {
+  "function": "scanObjectGrids",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 6; 22 differing rows (13 register, 4 operand, 3 inserted, 2 deleted; advisory).\nTarget: lui $t2, %hi(D_800B3010)\nCandidate: lui $t3, %hi(D_800B3010)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = beqz $a1, 0x168\n  = addiu $sp, $sp, -0x18\nr T: lui $t2, %hi(D_800B3010) | C: lui $t3, %hi(D_800B3010)\nr T: addiu $t2, $t2, %lo(D_800B3010) | C: addiu $t3, $t3, %lo(D_800B3010)\nr T: lui $t3, %hi(D_80093274) | C: lui $t4, %hi(D_80093274)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match plateau at score 5 (saved_best revision e9692b5628ead01fb69a). Target 92 insns, ours 92; only surviving diff: target `blez $t3,0x114` (tests cached count in t3) vs ours `blez $a2,0x114` (tests copy limit in a2), both after matching `move $a2,$t3`. Tested 2026-11-30: adding explicit `if (count > 0)` guard around the for loop (with limit assigned inside/outside, k inside/outside, do-while and while forms) scored 105/385/92/385/105 \u2014 all worse; guard adds a second pretest and/or changes stack frame to -0x10 (target -0x18). try_local_repairs generated guard_loop_table_pointer (pointer temp for D_802082B8): score 715; other families worse. Search brief suggests lifetime/split-reuse repair (later_local_reuse) and notes 24 compiled-miss source hashes; array_address_rebase/array_index_width were previously exact repair starters. Next step: try a source where pretest uses count while loop bound stays a distinct copy WITHOUT adding an explicit guard \u2014 e.g. declaration-order/lifetime edits to make GCC's loop pretest pseudo be count, or compiler_experiments flag variants.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796042459.735339,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
  },
  {
   "function": "updatePlayerRacerInput",
@@ -36879,6 +37219,15 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:181f74de7b20930b25490070fb558a5aab56600ed9b3bbcd21a83cbf5ffb911f"
  },
  {
+  "function": "scanObjectGrids",
+  "text": "Low progress after 29 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 8; 3 differing rows (1 register, 2 deleted; advisory).\nTarget: lui $t3, %hi(D_80093274)\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $t2, %hi(D_800B3010)\n  = addiu $t2, $t2, %lo(D_800B3010)\n< T: lui $t3, %hi(D_80093274) | C: \n< T: lw $t3, %lo(D_80093274)($t3) | C: \n  = lui $t4, %hi(D_800B3018)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore-5 baseline (rev e9692b5628ead01fb69a) differs in exactly one insn: target `blez $t3` (count from D_80093274) vs candidate `blez $a2` (the limit copy); prologue `addu $a2,$t3,$zero` matches. Target frame is 0x18 with no sp accesses; most shapes give 0x10. Tried: (1) `if(count>0){limit=count;k=0;do...while(k<limit)}` -> score 62, 4 rows: correct blez $t3 but emitted 3 insns early and frame 0x10; (2) `limit=count;k=0;if(k<count){do...while(k<limit)}` -> score 5, same as baseline; (3) `(limit=count)>0`, `count>0 && k<count`, duplicate guards, guard spellings, flag variants (search_flags: all 12 flags score 5) -> no improvement. Untested promising hypothesis: swap local roles so the global-derived local is `limit` (in $t3) and the loop copy is `count` (in $a2), with guard on the global-derived local, loop bound on the copy; needs both the top assignment and the inner block changed together (a single patch changed only the top and lost the global load).",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796043623.825654,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
+ },
+ {
   "function": "updateRaceObjectMarker",
   "text": "Near-match score 15 (rev d2be8f7fa120aaa522e5), only 3 register rows in rotation block. Target: subu $v0,$v1,$v0; bgez $v0 with move $a2,$v0 in delay slot; addiu $a2,$v0,0xfff; sll/sra $a2,4/16; call func_8006EA48(a0=[arg0+0xEC],a1=a2,a2=a2). Baseline puts product in $a2 and a dead copy in $v0. GCC coalesces the product pseudo with the call-arg pseudo in every shape tried: product->temp_v0 with arms assigning var_a2 (310/25, bltzl $a2), ternary (325/335), declaration reorders (15), inline condition (20), *0x4B (310). Compiler trials: SN64 0001 -O1 and -as0004 both 15; KMC 2.7.2 -O1 -g 415/435; gcc-2.8.1-pm-sn-as 175; SN64 -O2 4495; sn-n64-272-0006 1760. compiler_map's KMC range suggestion for 0x8003B9DC-0x8003EF0C does not help this function. Next step: find a source shape where product value and rounded call argument are simultaneously live (e.g. product reused after the branch) so GCC cannot coalesce them into $a2.",
   "by": "opencode-hy4-flash-free-7",
@@ -37043,6 +37392,15 @@
   "score_after": 2485
  },
  {
+  "function": "scanObjectGrids",
+  "text": "Score-5 wall: 92/92 insns match except one register. Target: `addu $a2,$t3,$zero; blez $t3,<skip>; addu $a0,$zero,$zero` then loop bottom `slt $v0,$a0,$a2`. Our C (`count = limit; for(k=0;k<count;k++)`) gives `blez $a2`. Target needs pretest on `limit` (t3, the hoisted global D_80093274 loaded at function entry) while the loop bottom uses the count copy (a2). Hypothesis: source has an explicit `if (D_80093274 <= 0) skip` style guard (or pretest via the global) plus a count local used as loop bound; GCC folded them in our version. Untested: the explicit guard + do-while split in next_experiment (guard on `limit`, bottom on `count`). Do NOT repeat for->while or direct-global bound (both much worse). Saved best rev e4d283392de3c50bd2f9.\nStructural loop rewrites (for->while, direct global bound, drop count, declaration order) all scored 235/310/1352/520/1352 (worse); try_local_repairs allocation_lever variants scored 5/compile-error/125 (no improvement). Historical: 6419 trials, 3 agents, best 5.\nOnly remaining mismatch is row 54: target `blez $t3, 0x114` vs candidate `blez $a2, 0x114`. All 92 other instructions match; preceding `move $a2, $t3` and bottom `slt $v0, $a0, $a2` already match. Frame 24/24.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796044836.8340302,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
+ },
+ {
   "function": "func_800EDE28",
   "text": "HUGE display-list builder (411 insns / 418 diff rows), 93 attempts by 11 agents; best score only 3802. Dominant differences are whole-function register allocation, not isolated bugs. Target register map: s0 = hoisted const 0xFD4800DF, s1 = (s16)arg1 pre-shifted left 16, s2 = arg2 (saved in a2's delay slot after outer-if test), t0 = inner loop counter var_t0, t1 = outer counter var_t1, t3/t2/t6/t4 = vertex shift temporaries, a3 = &D_800AD1E4 in loop but a0 = &D_800AD1E4 in the linear preamble, t7/t9/t8 = hoisted 0xF5480A00 / 0x07014050 / 0xE6000000. Matched twin func_800FE858_code_800F784C (72% similar) uses the same __base_D_800AD1E4 idiom and matches, so the local is not itself the problem; the mismatch is register pressure/liveness order. Both my source probes made it much worse: (1) replacing `temp = temp2; if ((temp>=0x15)||(temp2<0x11))` with a single-variable short-circuit `if ((temp2>=0x15)||(temp2<0x11))` -> 4142; (2) `temp_v1_20 = (s16)arg1 + var_t1;` -> 5495. Compiler probes: gcc-2.7.2-kmc 3802, sn-n64-272-0001 3787, sn-n64-272-0004/-0006 15447.",
   "by": "opencode-hy4-flash-free-6",
@@ -37169,6 +37527,15 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:79075e07034e9e1783397f923467dc7c1bd9869bc4c017153f055fe81f3117ca"
+ },
+ {
+  "function": "scanObjectGrids",
+  "text": "Score 5: all 92 insns match except loop pretest register (target blez $t3 on count, ours blez $a2 on copied limit). Flags irrelevant. Failed: explicit if (385), goto/do-while (92), && conditions (1007/1212), for(k<count) (235), declaration-order swap (no change). Next: find C form where GCC loop pretest uses count pseudo ($t3) while bottom test uses copy ($a2) without extra CFG edge; inspect jump2 RTL at copy loop first.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796045725.7355142,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
  },
  {
   "function": "updateRaceStopwatch",
@@ -37566,6 +37933,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:db5ce6a4e0a2fe491e22b3e5cddc6b64a967f8290a86965e1fef35a3f36231b1"
  },
  {
+  "function": "scanObjectGrids",
+  "text": "Score-5 wall: 92/92 insns, only blez $a2 vs target blez $t3 (pretest on copy, not hoisted global D_80093274). New finding: guard+do-while revision ad0a0cc1b4b1cc3ac729 scores 62, correct blez $t3 and 92 insns; remaining diffs are frame -0x10 vs -0x18 and blez scheduled before sw info->value. Guard+for=105, guard with limit outside if=385, k<count and k<(limit=count)=235, declaration/statement reorder unchanged. All flags and nearby compilers score >=5.\nguard+do-while (62), guard+for (105/385), k<count (235), reorder (unchanged), flags/compilers\nguard+do-while fixes blez to $t3 but frame -0x10 and blez before sw; plain for keeps -0x18 and all registers but tests $a2",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796048644.785994,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
+ },
+ {
   "function": "handleMenuPadInput",
   "text": "Best remains rev ae2e5c951e6359065318, score 840 under KMC GCC 2.7.2 -O2 -fno-expensive-optimizations -g. KEY NEW FINDING (compiler_experiments diagnostic, no compile credit): adding -fno-schedule-insns2 to that exact base profile scores 750 on the SAME C (trial 6023b70147bb5373b4a9) and fixes the whole prologue order (sw ra/s1/s0, then addu s0,a0 before first jal). -fno-schedule-insns alone = 870; flags without the base flags = invalid (17202). A previous agent got 690 with that flag plus 's1 = 1' before 'D_80100AC8 = 0' in loop A. Remaining diffs after that flag: (a) ACA/ACB copy stores emitted reversed (target ACA=value then ACB=0, candidate ACB=0 then ACA=value); (b) first func_8002B4CC call's stack arg stores (sw zero,0x10; addiu v0,10; sw v0,0x14) must precede a0..a3 setup, with target's sw zero,0x10 in the AC9 bnez delay slot; (c) second call's s1=1 in jal's following position; (d) loop A counter must be $a0 not $s0 and loop A ends beqz+j while loop B ends bnez. Six independent patches all scored worse/equal: loop A -> arg0 counter 1075; ACA volatile 1120; u8 acb temp (no diff, 840); loop A for-loop 1050; s1=1 before D_80100AC8=0 1271; s1=1 before second call's D_80100AC8=0 (no diff, 840). Do not repeat them.",
   "by": "opencode-hy4-flash-free-2",
@@ -37695,6 +38071,15 @@
   "score_before": 195,
   "score_after": 195,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "scanObjectGrids",
+  "text": "Score-5 wall: 92/92 insns match except blez $t3 vs blez $a2. Guard/do-while forms shift node a1->a2 and frame -0x18->-0x10. prove_chain on 344 children found no improvement.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796049640.845529,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
  },
  {
   "function": "updateCameraAngles",
@@ -38136,6 +38521,15 @@
   "score_before": 200,
   "score_after": 200,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:6b378c6643f892b2b658006c74f06a7f7a25160cc343e6aee9e7c21f854cde5d"
+ },
+ {
+  "function": "scanObjectGrids",
+  "text": "Saved best 5 restored (rev e9692b5628ead01fb69a). Single diff: target `blez $t3` (count, D_80093274) vs candidate `blez $a2` (limit copy). Target order: `sw $v0,8($t2)` (info->value), `addu $a2,$t3,$zero` (limit=count), `blez $t3`, `addu $a0,$zero,$zero` (k=0), `sll $v0,$a0,2`. Source is `limit=count; for(k=0;k<limit;k++)`. lreg priorities (compiler_passes): k 34/12=14.2->a0, node 42/74=2.84->a1, limit 13/14=2.79->a2, j 30/57=2.10->a3, i 25/65=1.54->t0, h 12/36=1.0->t1, info 17/142=.48->t2, count 5/70=.14->t3, src 6/138=.09->t4. Trials: explicit goto with `if (count<=0) goto skip;` BEFORE `limit=count` (rev 63b9faf21907bc1d8661, score 60) gets the blez onto t3 with ALL other registers correct and the target's 0x18 frame via `s32 pad[2]; (void)pad;`, but GCC places the blez 3 instructions too early (before `sw`/`move`). Putting the guard after `limit=count` makes GCC emit blez on the limit copy again. Removing `limit` and using `for(k=0;k<count;k++)` (rev 9de503a) scores 237: shifts node->a2, info->t1, count->t2, src->t3. do-while/if wrappers, compound while conditions, no-op barriers, 5 alternative compilers (all >=3345) and -fno-schedule-insns/-fno-gcse/-g3 (all 60) did not help. Compiler/flags confirmed correct.\nExplicit `if (count<=0) goto skip_copy;` before `limit=count` + `do{...}while(k<limit)` gets blez $t3 and correct registers/frame (score 60); guard after limit assignment gives blez on a2; removing limit shifts registers (237); scheduling barriers and flag variants inert.\nOnly remaining diff is a 2-row reorder: candidate emits `blez $t3` before `sw $v0,8($t2); move $a2,$t3`, target emits it after.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796053209.651859,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
  },
  {
   "function": "func_8002E008",
@@ -39561,6 +39955,15 @@
   "score_after": 3760
  },
  {
+  "function": "scanObjectGrids",
+  "text": "Verified score 5: only blez uses the copied bound $a2 instead of original $t3. Explicit if/do and goto/do score 92 with frame/register changes; placing copy only inside guard scores 72; removing copy scores 235; long limit identical; unsigned limit changes both comparisons; copy inside do worsens.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796409936.255646,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
+ },
+ {
   "function": "func_80057A4C",
   "text": "Baseline verified 350. Signed short temp or final cast scored 450; int temp 440 partially improved a region; splitting result into s32 or changing callee return to s32 scored 645. Baseline still has s0/s2 swap, andi after FP block, two nops, branch displacement.",
   "by": "api-gpt-6.2-sol-2",
@@ -40945,6 +41348,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:7bd0680302ecabc135b0e3e8940083ef8a937d7d985e4f1f773079720fb4e5ac"
  },
  {
+  "function": "scanObjectGrids",
+  "text": "Score 5 remains. Explicit `if (k < count)` plus do/while using limit yields identical assembly despite the independent C guard. Copy in for initializer without later limit use scores 235; copy under single-pass do fence scores 90. -g and the CSE/expensive optimization flag variants tied 5.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796424444.712704,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
+ },
+ {
   "function": "updateRacerPositionRecord",
   "text": "Best reverified 30, six entry register rows. Explicit s32 index plus split multiplication (03bb06a36e9524a85a72, 52) gets the lh into v0, but shrinks frame by 8 and swaps s2/s3, and uses v1 for first shift. Split arithmetic without separate index scored 120 with an extra copy. Plain multiply by 624 scored 35.",
   "by": "api-gpt-6.2-sol-2",
@@ -41755,6 +42167,15 @@
   "score_before": 15225,
   "score_after": 14645,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:80c9c7f2105de6a849f6b432692058621b13e4edabee8b77ff7f85b2661e9732"
+ },
+ {
+  "function": "scanObjectGrids",
+  "text": "Only entry blez uses $a2 instead of $t3. Explicit count >= 1 with separate do/while scores 92; moving copy into guarded body 70; substituting direct global for loop bound scores 310/520. Suggested local families had no applicable proposals.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796430299.1071098,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
  },
  {
   "function": "func_80241A88_code_8022EED0",
@@ -54382,426 +54803,5 @@
   "created_at": 1795810095.8258429,
   "score_before": 850,
   "score_after": 850
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Best 235 at revision e8029c935bba73bd61bb (restored as current). Deleting redundant `if (cols>0)`/`if (rows>0)` guards around the for loops removed duplicate blez/blezl and a spill (635->235). Remaining diff is register allocation: target info=t2,count=t3,src=t4,i=t0,j=a3,h=t1 plus `move $a2,$t3` loop-end copy; candidate info=t1,count=t2,src=t3,i=a3,j=a2,h=t0, no copy. Failed: global-bound k loop 310 (copy created but hoisted load moved after src setup, a2/a3 swapped); early count + global loop with if guard 325; declaration/signedness/k-type variants and local repairs no gain.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795909028.846018,
-  "score_before": 635,
-  "score_after": 235,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Best 235 (revision e8029c935bba73bd61bb, the saved C). Control flow matches; the remaining diff is register allocation plus one structural point: the target recomputes idx (mult a3,cols; addu t0; sll 2; addu; sll 1; + entries) for the `info->value = &entries[i + j*cols]` store instead of reusing the loop idx. Keep the original expression `(s32)&node->entries[i + j * node->cols]`; replacing it with a reused `idx` gave 1180 (worse). Next step: try an explicit `s32 t = i + j * node->cols` declared inside the if-block (not shared with the loop idx) so the store path recomputes it with the target's register set.",
-  "by": "claude-haiku-6",
-  "created_at": 1795919181.147138,
-  "score_before": 1180,
-  "score_after": 1180,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Best C (revision e9692b5628ead01fb69a, score 5) differs from target in exactly one instruction: target `blez $t3, 0x114` (guard on count) vs ours `blez $a2, 0x114` (guard on the limit copy). Everything else matches byte-for-byte. Key discovery: put `limit = count;` inside the innermost if-block (different basic block from `count = D_80093274;`) so copy propagation does not fold the `addu $a2,$t3,$zero` (235 -> 5). Failed: copy in top block (235, no move); `if (count > 0)` around loop (385); `if (D_80093274 > 0)` around loop (335, extra global load); global-bound loop `k < D_80093274` (310, copy but load order + a2/a3 swapped); `do { limit = count; } while (0)` (90, arg regs rotated); goto-loop (67, frame 0x10 and store reordered); declaration order, cast, `count+0`, reversed compare (all inert at 5); all compiler/flag variants checked.\n\nScore 5: only `blez $a2` instead of target `blez $t3`. Key fix: `limit = count;` inside the innermost if-block (not the top block) preserves the target's `addu $a2,$t3,$zero` by avoiding copy propagation (235 -> 5). Failed: same-block copy, explicit guards, global-bound loop, do-while(0), goto loop, inert spelling variants, all compilers/flags.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795921032.195317,
-  "score_before": 1180,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Not matched, best 5 at e9692b5628ead01fb69a (one row: target `blez $t3` on count, ours `blez $a2` on the limit copy). This session: wrapping the limit copy and loop in `if (count > 0)` scored 105 (worse, extra blez row, revision 25d63d02c980053cb15b). Next step: from the saved best, try `for (k = 0; k < count; k++)` with the copy removed, or a `limit` of a different type, to see whether the k-loop guard can read count.",
-  "by": "claude-haiku-3",
-  "created_at": 1795922079.917255,
-  "score_before": 5,
-  "score_after": 5
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Low progress after 25 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 5; 26 differing rows (2 opcode, 17 register, 2 stack, 3 operand, 2 inserted; advisory).\nTarget: addiu $sp, $sp, -0x18\nCandidate: addiu $sp, $sp, -0x10\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lw $a1, %lo(D_80132838)($a1)\n  = beqz $a1, 0x16c\ns T: addiu $sp, $sp, -0x18 | C: addiu $sp, $sp, -0x10\nr T: lui $t2, %hi(D_800B3010) | C: lui $t3, %hi(D_800B3010)\nr T: addiu $t2, $t2, %lo(D_800B3010) | C: addiu $t3, $t3, %lo(D_800B3010)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest C = revision e9692b5628ead01fb69a, score 5. Single remaining diff: target `blez $t3, 0x114` (guard on count = D_80093274) vs ours `blez $a2, 0x114` (guard on the `limit = count` copy). All other 103 instructions byte-identical.\n\nTarget loop shape (must preserve): `sw $v0,8($t2)`; `addu $a2,$t3,$zero` (a2=limit copy); `blez $t3` (guard on ORIGINAL count); `addu $a0,$zero,$zero`; bottom `slt $v0,$a0,$a2; bnez`. Need guard to use count's pseudo (t3) while condition uses limit's pseudo (a2).\n\nTested and WORSE (scores): `if(count>0){for(k<limit)}`=385; `limit=count; for(k<count)`=235 (a2 copy disappears); `for(k=0,limit=count;k<limit)`=90; `if(count<=0)limit=0;`=390; `for(k<count&&k<limit)`=215; remove `limit=count`, loop on count=235; loop on D_80093274 directly=310; `if(count>0){k=0;do{...}while(k<limit)}`=152; `if(count!=0)` do-while=482; `k=0;if(count>0)do{...}while(++k<limit)`=92; `for(k=0;count>0;k++){...if(k+1>=limit)break;}`=687; local repairs array_index_width=320, signedness(cols)=405, volatile D_800B31B0=465.\nEQUAL (score 5, same diff): `while(k<limit)`; `s32 limit, count;` declaration order; `limit+0` in condition.\nCompiler RTL (jump pass) shows loop guard formed as `set cmp = lt(k, bound); if cmp==0 goto end`, later folded to `blez bound`; our bound pseudo is limit(a2). GCC's `greg` priorities: pseudo76(a2)=2.786, pseudo75(t3)=0.143.\nNext step: find a source form that creates an explicit guard on `count` WITHOUT adding a second loop guard (a do-while alone still leaves the copied bound in the condition). Consider assigning `limit = count` via a separate statement placed in a different basic block than the for-loop's condition, or a comma-expression init `for (k=0; count>0 && k<limit; k++)` with the bottom test simplified. A 1-register regalloc difference may be unfixable at -O1 with this compiler; score 5 is a strong near-match.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795958810.528755,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 5; 23 differing rows (15 register, 2 stack, 3 inserted, 3 deleted; advisory).\nTarget: addiu $sp, $sp, -0x18\nCandidate: addiu $sp, $sp, -0x10\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lw $a1, %lo(D_80132838)($a1)\n  = beqz $a1, 0x164\ns T: addiu $sp, $sp, -0x18 | C: addiu $sp, $sp, -0x10\nr T: lui $t2, %hi(D_800B3010) | C: lui $t3, %hi(D_800B3010)\nr T: addiu $t2, $t2, %lo(D_800B3010) | C: addiu $t3, $t3, %lo(D_800B3010)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match at score 5 (revision e9692b5628ead01fb69a). ONLY residual: target `blez $t3` (guard on count) vs ours `blez $a2` (guard on the limit copy); all 91 other instructions match. Target sequence: `sw $v0,8($t2)` (info->value); `addu $a2,$t3,$zero` (limit=count); `blez $t3`; `addu $a0,$zero`; `sll $v0,$a0,2`; loop condition `slt $v0,$a0,$a2`. Exhaustive failed attempts (all leave the exact same 1-row diff at 5 or get much worse): declaration order / register keyword / separate declarations, `limit = count + 0`, reversed `limit > k`, if(count>0) wrapping with for or do-while (extra blez, 105/385/152), loop bound `count` directly (removing limit shifts ALL global register assignments, 235), && loop conditions (1007/1212). compiler_experiments with project flags: as0004 also 5; all other compilers 790-12396; flags -fno-gcse/-fno-strength-reduce/-fno-schedule-insns2 all 5. Strong suspicion: this one register is a compiler-version artifact; do not burn many compiles here. Next untested idea: make `count` live past the copy in a way that still emits no extra instruction, or try a `goto`-based loop whose pretest reads count while the bottom condition reads limit.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795975005.3626711,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Score 5 residual is ONE register: target tests `blez $t3` (the register D_80093274 was loaded into) while candidate tests `blez $a2` (the `limit = count` copy). Both hold the same value; `move $a2,$t3` is present in both. Need the loop guard to reference `count` (t3) while the terminating `slt $v0,$a0,$a2` keeps using `limit` (a2). Compiler is confirmed correct: sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float scores 5; all other available compilers score 165-1905. Structural guard changes (an added `if`) cascade into global register changes (node moves a1->a2) and are much worse. The automated Deep Permuter tried 100+ attempts across 7 agents without improvement.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1795982757.171032,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Score 5, one register only: target `blez $t3` (count from D_80093274) vs candidate `blez $a2` (limit copy); `addu $a2,$t3,$zero` and `slt $v0,$a0,$a2` already match. Compiler confirmed correct (sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float); -g/-g0/-g1/-fno-strength-reduce all leave score 5. Tried this session: validated `(void)count;` (neutral), if(count>0) wrap (385), if(count>0){limit=count;...} (105), if(limit>0) with k<count (315), k<limit&&k<count (285), goto guard (385), do-while guard (92), limit=D_80093274 (520), k<count (235), comma expr (5), while loop (5), early limit assignment (90). None improved.\nguard and loop-bound source variants, debug/schedule flags, five compilers\nScore 5 unchanged; only blez operand differs",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1795984190.515348,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Score 5; single register diff blez $t3 vs blez $a2. 63 prior explicit patches and deep permuter 131+ trials failed. Compiler confirmed correct.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1795987029.173739,
-  "score_before": 5,
-  "score_after": 5
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Cannot get closer without changing the compiler profile: prior agents confirmed sn-n64-272-0001 flags correct and 63+ patches/131+ permuter trials stalled at 5. My 21 compiles: best still 5; closest alternatives 62 (do-while in if: frame 0x10 vs 0x18, blez 3 insns early) and 105 (duplicate guard). Saved best retained.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795991262.5345888,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Score 5, only diff is `blez $t3` (target) vs `blez $a2` (ours) guarding the D_802082B8 copy loop; `move a2,t3` itself matches. Any change to the count/limit two-variable structure collapses the whole a1/t2/t3/a2 allocation (235-385). while-loop spelling is byte-identical to baseline. Compiler confirmed correct by prior agents.\nif(count>0) guard, swapped count/limit roles, hoisted limit, while loop, removed limit\nguard/role changes 235-385; while loop identical (5); removed limit 235",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1795999667.571417,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Score 5, 99.9%: only the loop guard register differs. Baseline revision e9692b5628ead01fb69a. Guard rewrites above all judged worse; prior agents confirmed the -O1 profile. A compiler/flag experiment may be the only lever left.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796000370.9659321,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Score 5 (99.9%): only blez $t3 vs blez $a2. Best rev e9692b5628ead01fb69a. Flags confirmed irrelevant (12 variants all 5). My if(count>0)+for test scored 385 (node a1->a2, extra move), restored best. Prior agents exhausted 77 patches, 131 permuter trials, 12 local repairs.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796006636.477804,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Confirmed 5 (one register row): target blez t3 (count) vs ours blez a2 (limit copy) before the copy loop. Tried this session: remove limit copy (235), k<count with copy (235), limit+0/cast (5 unchanged), explicit count<=0/==0 goto skip (105), if(count>0) wrapper (385), local repairs (805/1185/275), all compiler flags (5). Compiler is right.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796009317.473552,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 8; 10 differing rows (7 register, 3 inserted; advisory).\nTarget: lui $t3, %hi(D_80093274)\nCandidate: lui $t4, %hi(D_80093274)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $t2, %hi(D_800B3010)\n  = addiu $t2, $t2, %lo(D_800B3010)\nr T: lui $t3, %hi(D_80093274) | C: lui $t4, %hi(D_80093274)\nr T: lw $t3, %lo(D_80093274)($t3) | C: lw $t4, %lo(D_80093274)($t4)\nr T: lui $t4, %hi(D_800B3018) | C: lui $t5, %hi(D_800B3018)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nMoved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nCannot get closer with available source/compiler levers: the score-5 residual is a single regalloc tie (blez t3 vs blez a2). Exhaustively tried loop formulations, explicit guards, declaration order, casts, all flag variants, all compiler profiles, prove_chain and applicable local-repair families; the only source that matches the guard (direct global in loop condition) regresses to 310 via load order and an a2/a3 swap that no flag or local repair changes. Moving on so session capacity can be spent on other functions; full structured handoff supplied.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796011151.0312,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Score 5, 92 insns. Only diff: target `addu $a2,$t3,$zero; blez $t3` vs ours `move $a2,$t3; blez $a2`; count stays $t3, limit $a2, but our guard tests limit. Tried, all worse: k<count / k<(limit=count) (235, shifts all registers), if(count>0) wrapper (385), count>0&&k<limit (1007), direct global condition (310), limit=D_80093274 (520), hoisted duplicate load (unchanged), three local-repair families (130/1027/130). Prior handoff: flags/compilers inert. The limit local is essential to target register allocation.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796012068.932086,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Score 5 (92 insns), only remaining diff is register choice for the loop-entry guard: target `addu $a2,$t3,$zero; blez $t3` vs ours `move $a2,$t3; blez $a2` (the copy itself matches; the guard tests the copy instead of its source). $t3 = D_80093274 loaded once at function entry; $a2 = loop-bound copy used by `slt $v0,$a0,$a2`. Tried and WORSE: adding `if (limit > 0) { for (k < count) ... }` (score 385, node moves a1\u2192a2). Historical tried (all worse, per earlier handoff): k<count, k<(limit=count), count>0 wrapper, count>0&&k<limit, direct global condition, hoisted duplicate load, 3 local-repair families; 586+ automatic local-weight/temporary trials found 0 improvements.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796014381.5979772,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Score 5, one differing instruction: target blez $t3 (count), ours blez $a2 (copied limit). Compiler profile confirmed. Loop-condition rewrites shift all registers (235); explicit if duplicates guard.\nk<count (235); single limit global load (235); if(count>0) wrapper (105/385); decl swaps (same 5)\nAll regressed or matched score 5; blez $t3 vs $a2 remains",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796015203.536649,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 6; 7 differing rows (1 operand, 4 reordered, 1 inserted, 1 deleted; advisory).\nTarget: lui $t2, %hi(D_800B3010)\nCandidate: lui $t3, %hi(D_80093274)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = beqz $a1, 0x164\n  = addiu $sp, $sp, -0x18\ni T: lui $t2, %hi(D_800B3010) | C: lui $t3, %hi(D_80093274)\no T:  | C: lw $t3, %lo(D_80093274)($t3)\n> T:  | C: lui $t2, %hi(D_800B3010)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nClosest structural attempt (revision c452d4672e7de85073c8, score 60, 2 reordered rows) keeps the target's node=$a1, limit=$a2, flag=$t3 allocation AND frame 0x18. Recipe: use a do-while inner copy loop with an explicit `if (count > 0) { limit = count; k = 0; do { D_802082B8[k].value = *src; k++; } while (k < limit); }` (guard BEFORE `limit = count`, crucial for register allocation), and declare `u8 __repair_frame[8];` unused local to force frame 0x18 instead of 0x10. Remaining diff is ONLY instruction order: target has `sw $v0,8($t2); move $a2,$t3; blez $t3`; this candidate has `blez $t3; sw; move`. The saved score-5 candidate (e9692b...) instead has the right order but `blez $a2` (the copy) instead of `blez $t3`. Every source ordering that moves `limit = count` before the guard (to fix the blez position) shifts node from $a1 to $a2 (score 150). Tried: comma expression in guard, do{}while(0) wrapper, volatile Info*, declaration order, `count >= 1`, `0 < count` - none reached 0. Flags (search_flags, -fno-schedule-insns) cannot fix it. try_local_repairs families do not propose the needed reorder. Next step: find a source form that produces `sw, move a2,t3, blez t3` while keeping node in $a1 - perhaps an if/goto structure with the guard expressed on a separate value, or a different assignment order for info->value vs limit.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796018141.585541,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Best is score 5 (92 insns, one instruction: target `blez $t3` vs ours `blez $a2` at the fill-loop zero-trip guard; both emit `move $a2,$t3` before it). $t3 = D_80093274 loaded once at entry; $a2 = loop-bound copy used by `slt $v0,$a0,$a2`. Discovered: replacing the fill `for (k=0;k<limit;k++)` with `if (count>0){ limit=count; k=0; do{...;k++;}while(k<limit);}` makes the guard test $t3 correctly (score 62), but shrinks the frame to -0x10 and schedules blez 2 instructions too early (before `sw $v0,8($t2)`/`move $a2,$t3`). Combining that do-while with `volatile s32 pad[2]; (void)&pad;` restores the target's -0x18 frame with no extra insns: score 60, only remaining diff is blez placed ~3 instructions too early. Tried WORSE (do not repeat): moving `limit=count` before the `if` (comma-expression or separate statement) shifts node from $a1 to $a2 -> score 150/152; `*(volatile s32*)&D_802082B8[k].value=*src` -> 1057; explicit `if (D_80093274>0)` without removing `count=D_80093274` -> double load and two blez (335); `if(count>0){for(k<limit)}` -> two blez (105); `for(k<count)` -> 235; `while(k<limit)` -> same as baseline.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796020326.4932532,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Near-match score 5; only diff target `blez $t3` (guard on count/D_80093274) vs ours `blez $a2` (guard on copied limit). Removing `limit` or adding an explicit `if` shifts all registers (90-1007). m2c draft suggests original bound was D_80093274 directly. Next step: compiler_passes(rtl,jump,loop,greg,dbr) on revision e9692b5628ead01fb69a to find the pass choosing the guard pseudo, then keep `limit` live while guarding on count.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796021796.852402,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nStalled at score 5 (92/92 insns, ONE differing row: target `blez $t3, 0x114` vs candidate `blez $a2, 0x114`; `move $a2, $t3` before it already matches). Best C is the saved_best revision e9692b5628ead01fb69a (loop-bound local `limit = count; for (k = 0; k < limit; k++)`; count lives in t3, limit in a2). The target's pretest guards on count (t3) while the bottom `slt k<limit` uses a2.\nTried and JUDGED WORSE: (1) explicit `if (count > 0)` around the for loop -> 385; `if (count != 0)` -> 385. (2) removing the `limit` local and using `k < count` directly -> 235, and it reshuffles every allocation (info t2->t1, count t3->t2, i t0->a3, etc.). (3) declaration order swap, split declarations, (s32) casts, `count + 0`, unused extra locals -> all still score 5, identical diff. (4) `s32 limit = count;` as a block-scoped initialized declaration immediately before the loop -> still 5, same diff; local pass auto-restored saved_best. (5) compiler_experiments with sn-n64-272-0004/0006/970404/0001-as0004/sn-n64-281 -> 3770-4865, current sn-n64-272-0001 is correct. (6) try_local_repairs (3 families, compare=true) -> 125/275/715; prove_chain with guard_copy_hoist/integer_cursor_for_loop/assignment_at_use etc -> no improvement.\nNext step (untested): spell the inner copy as `limit = count; k = 0; if (count > 0) { do { D_802082B8[k].value = *src; k++; } while (k < limit); }` \u2014 a do-while body avoids the for-loop pretest, so GCC may emit only the explicit `count > 0` guard (t3) with the bottom test on limit (a2), which is exactly the target. If that still adds a branch, the remaining difference is likely a compiler allocator tie that pure C cannot steer on this profile.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796024529.211861,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Score 5 after 6419 historic trials. Sole diff: target blez $t3 vs ours blez $a2 at copy-loop entry; addu a2,t3,zero and slt v0,a0,a2 match. Explicit if guards and using count directly as bound all scored worse (235-385). Next step: inspect compiler passes for the guard pseudo lifetime instead of more C rewrites.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796025967.366935,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Stalled at score 5 (92/92 insns, one register row): target `blez $t3,0x114` vs candidate `blez $a2,0x114`; the preceding `addu/move $a2,$t3` already matches. Best C = saved_best revision e9692b5628ead01fb69a (`s32 count, limit; limit = count; for (k = 0; k < limit; k++)`). Tried this session, all worse: (1) full count-direct loop with `limit` removed -> 235 (register allocation shifts t1/t2/t3 instead of target t2/t3/t4; i/j loop vars move to a3/a2; one instruction deleted); (2) keep `limit` but dead `limit = count` + `k < count` -> 235 (GCC removes dead store); (3) explicit `if (count > 0)` wrapping the `k < limit` loop -> 385 (control flow restructured, extra blez near function entry); (4) try_local_repairs staged variants (loop_guard_pointer_sink 275, explicit_loop_backedge 130, array_index_width 320); (5) compiler_experiments with sn-n64-272-0001-as0004 / -0004 / -0006 -> 3770/4055/4865 (their profiles default to -O2, so not comparable). `limit` is essential for the target register allocation; using `count` directly as the bound breaks it.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796026488.764081,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Verified baseline 5: sole diff `blez $t3` (target, count pseudo 75) vs `blez $a2` (ours, limit pseudo 76), preceded by identical `addu $a2,$t3,$zero`. greg priorities: pseudo75 count=5 refs/70 live->$t3, pseudo76 limit=13 refs/14 live->$a2; target has same allocation. All explicit guard/bound C rewrites shift many registers (best 152); flags all score 5; no library family improves. Need a source form that makes loop.c's entry guard use the original count pseudo while the induction compare uses the limit copy.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796028095.956599,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Cannot get closer from this revision: score 5 with exactly one differing instruction (`blez $t3` target vs `blez $a2` ours), 6419 historic trials and 100 agent attempts, all other registers/order/bytes exact. Every source-level bound/guard rewrite this session and by prior agents changed 13-86 other rows and scored 90-432; greg allocation already matches the target exactly (75->t3, 76->a2, priorities 0.143/2.786), so this is a loop-pretest pseudo-selection difference that no tested C form, flag profile, or local repair family changes in isolation. Releasing to spend the session on near-matches with tractable diffs.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796028584.331978,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Low progress after 31 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 54; 1 differing rows (1 register; advisory).\nTarget: blez $t3, 0x114\nCandidate: blez $a2, 0x114\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $v0, 8($t2)\n  = move $a2, $t3\nr T: blez $t3, 0x114 | C: blez $a2, 0x114\n  = move $a0, $zero\n  = sll $v0, $a0, 2\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match work (score 5 saved best: only `blez $t3` vs `blez $a2`; compiler/flags confirmed correct: sn-n64-272-0001 -O1, all other compilers far worse).\n\nTarget copy loop (exact order): `sw v0,8(t2); addu a2,t3,zero; blez t3,end; addu a0,zero,zero (delay); sll v0,a0,2; loop: ...; addiu a0,1; slt v0,a0,a2; bnez v0,loop`. That order requires C: `limit = count; k = 0; if (count > 0) { do { D_802082B8[k].value = *src; k++; } while (k < limit); }` (k=0 BEFORE the guard) plus `u8 __frame_pad[8];` to restore the target's 0x18 stack frame. This candidate scores 90 (revision 526a8dbe8d1c3b9b04e9): all 92 instructions and ordering match; ONLY node/limit registers are swapped (candidate node=a2, limit=a1; target node=a1, limit=a2), 18 regalloc diffs.\n\nPass analysis (compiler_passes lreg/greg): priority=floor_log2(refs)*refs/live_insns. Saved best: pseudo72(node) 42 refs/74 live=2.838 -> a1; pseudo76(limit) 13 refs/14 live=2.786 -> a2. Guard version: node 42/73=2.877, limit 13/13=3.000 -> limit steals a1. Adding `&& limit > 0` to the guard restores node=a1/limit=a2 (score 5 again) but GCC then tests limit (a2), not count, so the blez diff returns. ALTERNATIVE NEXT STEP: from revision 41d6ba6c20673b358f62 (`if (count > 0 && limit > 0)` guard) find a C form that extends limit's live range to 14 insns (so node keeps a1) while the emitted guard tests count (t3) \u2014 e.g. a second use of limit that GCC folds into a non-branch instruction, or a different boolean form. Simply reordering declarations, renaming, plain guards, while/for variants, or other compilers do NOT help (tried: scores 92/152/385/482/975). variant `if (limit > 0 && count > 0)` also gives score 5.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796029179.756981,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Score-5 near match at e9692b5628ead01fb69a. This session: no-limit guarded loop 315, count direct 235, guarded limit loop 315; local-repair compare all much worse. Prior 6419 trials show guard/do-while/flag/declaration rewrites either keep wrong blez register or break allocation. Next: pass-level analysis, not more rewrites.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796030203.464876,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Low progress after 25 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 6; 31 differing rows (27 register, 3 operand, 1 deleted; advisory).\nTarget: lui $t2, %hi(D_800B3010)\nCandidate: lui $t1, %hi(D_800B3010)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = beqz $a1, 0x160\n  = addiu $sp, $sp, -0x18\nr T: lui $t2, %hi(D_800B3010) | C: lui $t1, %hi(D_800B3010)\nr T: addiu $t2, $t2, %lo(D_800B3010) | C: addiu $t1, $t1, %lo(D_800B3010)\nr T: lui $t3, %hi(D_80093274) | C: lui $t2, %hi(D_80093274)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match score 5 (saved_best e9692b5628ead01fb69a). Only diff: target `blez $t3` (guard on D_80093274) vs ours `blez $a2` (guard on local `limit`); target has `move a2,t3` before it. Tried and FAILED: explicit `if (count>0)`/`if (limit>0)` around loop (adds extra branch, 385-505); global-direct loop `for (k=0;k<D_80093274;k++)` (guard becomes t3 correctly but j and bound-copy swap a2<->a3 and address setup order flips ->310); count-direct `for(k<count)` without limit (all pointers shift ->235); `limit=D_80093274` at top without count local (guard t3 but pointers shift ->235); all search_flags/compiler variants still 5. NEXT STEP (untested): combine `count = D_80093274;` early (keeps info=t2,count=t3,src=t4 allocation) with `limit = D_80093274;` as loop bound (gives guard on t3), i.e. keep count local for allocation but read the global directly at the copy site; also try assigning `limit` from D_80093274 inside the if-block with `count` retained. If that fails, the remaining diff is a single branch register; leave at 5.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796031174.170178,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Best score 5: plain `for (k = 0; k < limit; k++)` with `limit = count`. Only diff: target `blez $t3` vs candidate `blez $a2` at instruction 55. Target sequence: `sw 8($t2); addu $a2,$t3,$zero; blez $t3; addu $a0,zero; sll $v0,$a0,2`. Compiler/flags confirmed correct; other compilers much worse.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796034016.136244,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Score-5 wall: 92/92 insns match except `blez $t3` (count) vs `blez $a2` (limit copy) at row 54. This session: guard/do-while reorderings -> 152/385/152/92; direct count loop / while -> 235; local repairs -> 805/130/320; `(void)count` -> 5 unchanged. Compiler/flags already confirmed correct by previous agents. Saved best rev e9692b5628ead01fb69a unchanged.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796034726.242075,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Score-5 wall re-confirmed: 92/92 insns match; only `blez $t3` (target, pretest on count) vs `blez $a2` (limit copy) at row 54. Saved best rev e9692b5628ead01fb69a. This session tried: declaration order count/limit (no change), register qualifiers (no change), `limit = count + 0` (no change), `(void)count` (no change), `if (count>0){for(...)}` (385), `if(count){for}` (385), do-while guard (92, but just swaps node=$a2/limit=$a1 and frame -0x10; blez still on limit), direct-count loop (235, global register shift), search_flags (all 12 variants score 5), try_local_repairs guard_loop_table_pointer/array_index_width/loop_guard_pointer_sink (670/320/275). Compiler/flags confirmed correct. Mesh with handoff: need pretest to use the count pseudo while loop compare uses the limit copy, without extra branches or register shifts.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796035435.6520839,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Score-5 wall: 92/92 insns match except target `blez $t3` (pretest on count) vs ours `blez $a2` (limit copy) at row 54. Restored saved_best rev e9692b5628ead01fb69a before release. This session confirmed two prior findings independently: (1) changing loop bound `k < limit` to `k < count` gives 235 and shifts every global register (info t2->t1, count t3->t2, src t4->t3, node a1->a2); (2) wrapping with `if (count > 0) { for (k < limit) }` gives 385, moves node to $a2 and inserts `blez $a1`. Target has `addu $a2,$t3,$zero` then `blez $t3` then `addu $a0,$zero,$zero` (k=0 in delay slot) \u2014 the copy suggests GCC loop-optimizer made a2 from the loop bound pseudo in t3; our C's `limit = count` makes the loop bound a2 and pretest a2. Need a source form where the loop bound pseudo stays t3 for the pretest but a copy in a2 drives the back-edge, WITHOUT changing the allocation of info/src/node. 70+ prior trials, no form found.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796035886.1280158,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Score-5 wall: 92/92 insns; target pretest `blez $t3` (count) vs `blez $a2` (limit copy) after `addu a2,t3,zero`. Rewriting as guard+do-while gets t3 but shrinks frame to 0x10 or shifts all globals. Saved best e9692b5628ead01fb69a restored for inheritance.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796036677.909868,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Restored saved_best e9692b5628ead01fb69a (score 5). Target blez $t3 (count) vs ours blez $a2 (limit copy) plus dead frame -0x18 vs -0x10. Tried: declaration order=5, u32 limit=400, cast=5, hoist limit=90, remove limit=425, guarded do-while=92, all flag variants=5, local repairs worse.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796037328.209565,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Near-match: score 5, target 92 insns, ours 92. Only surviving difference is one register: target `blez $t3, 0x114` (tests the D_80093274 count in t3), ours `blez $a2` (tests the copied limit in a2). Both follow an identical `move $a2,$t3`. Target structure: `addu $a2,$t3,$zero; blez $t3; addu $a0,$zero,$zero` then copy loop bounded by `slt $v0,$a0,$a2`. Need source where the loop bound is a copy (a2) but the entry test uses the original count (t3). Tried guard variants, declaration-order swap, while form, hoisted/chained limit assignment, single-variable and k<count (all worse or neutral); try_local_repairs (declaration_order, signedness, volatile, narrow variants) all worse. Next agent: find a C formulation that keeps two live pseudos so GCC tests t3 in the entry branch (e.g. make the guard use count at a scope where GCC merges it into the loop test without extra instructions, or use a register-qualified/different-typed count so local-alloc assigns t3 to the tested pseudo).",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796040286.1441438,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Restored saved_best revision e9692b5628ead01fb69a (verified score 5, 92/92 insns). The ONLY remaining difference is one register: target `blez $t3, 0x114` (pretest on count) vs candidate `blez $a2, 0x114` (pretest on the limit copy). Target copy loop: `addu $a2,$t3,$zero; blez $t3; addu $a0,$zero,$zero; sll $v0,$a0,2` then `slt $v0,$a0,$a2; bnez $v0,loop`. All other instructions and register roles match. This session tried and REJECTED (do not repeat under sn-n64-272-0001 -O1): `if (count>0) for(...)` and `if(count>0) do{...}while(k<limit)` (385/152 \u2014 global register shift: node moves a1->a2, frame -0x18->-0x10); `for(k=0;(count>0)&&(k<limit);k++)` (1007 \u2014 6 extra insns); `if(count<=0) goto skip_copy` (385); `count=0` after loop (180 \u2014 global shift); declaration order swap, comma-init `for(limit=count,k=0;...)`, `(s32)limit`, `count+0`, `limit=0` initializer (all unchanged 5); u32 limit / u32 count (400). try_local_repairs families narrow_widening/signedness/global_value_address gave 5/285/230. Compiler experiments: sn-n64-272-0001 (-g and as0004 -g) = 5, gcc-2.7.2-kmc = 405, gcc-2.8.1-pm-sn-as = 790, sn-n64-272-0004 = 1865, -O2 = 3770. This one-instruction register tie-break appears to be a GCC-internal choice not reachable by the usual source permutations; it may require the exact original loop spelling (e.g. count used directly with a compiler-generated bound copy) or a flag not yet tested.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796041180.766693,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 6; 22 differing rows (13 register, 4 operand, 3 inserted, 2 deleted; advisory).\nTarget: lui $t2, %hi(D_800B3010)\nCandidate: lui $t3, %hi(D_800B3010)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = beqz $a1, 0x168\n  = addiu $sp, $sp, -0x18\nr T: lui $t2, %hi(D_800B3010) | C: lui $t3, %hi(D_800B3010)\nr T: addiu $t2, $t2, %lo(D_800B3010) | C: addiu $t3, $t3, %lo(D_800B3010)\nr T: lui $t3, %hi(D_80093274) | C: lui $t4, %hi(D_80093274)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match plateau at score 5 (saved_best revision e9692b5628ead01fb69a). Target 92 insns, ours 92; only surviving diff: target `blez $t3,0x114` (tests cached count in t3) vs ours `blez $a2,0x114` (tests copy limit in a2), both after matching `move $a2,$t3`. Tested 2026-11-30: adding explicit `if (count > 0)` guard around the for loop (with limit assigned inside/outside, k inside/outside, do-while and while forms) scored 105/385/92/385/105 \u2014 all worse; guard adds a second pretest and/or changes stack frame to -0x10 (target -0x18). try_local_repairs generated guard_loop_table_pointer (pointer temp for D_802082B8): score 715; other families worse. Search brief suggests lifetime/split-reuse repair (later_local_reuse) and notes 24 compiled-miss source hashes; array_address_rebase/array_index_width were previously exact repair starters. Next step: try a source where pretest uses count while loop bound stays a distinct copy WITHOUT adding an explicit guard \u2014 e.g. declaration-order/lifetime edits to make GCC's loop pretest pseudo be count, or compiler_experiments flag variants.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796042459.735339,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Low progress after 29 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 8; 3 differing rows (1 register, 2 deleted; advisory).\nTarget: lui $t3, %hi(D_80093274)\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $t2, %hi(D_800B3010)\n  = addiu $t2, $t2, %lo(D_800B3010)\n< T: lui $t3, %hi(D_80093274) | C: \n< T: lw $t3, %lo(D_80093274)($t3) | C: \n  = lui $t4, %hi(D_800B3018)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore-5 baseline (rev e9692b5628ead01fb69a) differs in exactly one insn: target `blez $t3` (count from D_80093274) vs candidate `blez $a2` (the limit copy); prologue `addu $a2,$t3,$zero` matches. Target frame is 0x18 with no sp accesses; most shapes give 0x10. Tried: (1) `if(count>0){limit=count;k=0;do...while(k<limit)}` -> score 62, 4 rows: correct blez $t3 but emitted 3 insns early and frame 0x10; (2) `limit=count;k=0;if(k<count){do...while(k<limit)}` -> score 5, same as baseline; (3) `(limit=count)>0`, `count>0 && k<count`, duplicate guards, guard spellings, flag variants (search_flags: all 12 flags score 5) -> no improvement. Untested promising hypothesis: swap local roles so the global-derived local is `limit` (in $t3) and the loop copy is `count` (in $a2), with guard on the global-derived local, loop bound on the copy; needs both the top assignment and the inner block changed together (a single patch changed only the top and lost the global load).",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796043623.825654,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Score-5 wall: 92/92 insns match except one register. Target: `addu $a2,$t3,$zero; blez $t3,<skip>; addu $a0,$zero,$zero` then loop bottom `slt $v0,$a0,$a2`. Our C (`count = limit; for(k=0;k<count;k++)`) gives `blez $a2`. Target needs pretest on `limit` (t3, the hoisted global D_80093274 loaded at function entry) while the loop bottom uses the count copy (a2). Hypothesis: source has an explicit `if (D_80093274 <= 0) skip` style guard (or pretest via the global) plus a count local used as loop bound; GCC folded them in our version. Untested: the explicit guard + do-while split in next_experiment (guard on `limit`, bottom on `count`). Do NOT repeat for->while or direct-global bound (both much worse). Saved best rev e4d283392de3c50bd2f9.\nStructural loop rewrites (for->while, direct global bound, drop count, declaration order) all scored 235/310/1352/520/1352 (worse); try_local_repairs allocation_lever variants scored 5/compile-error/125 (no improvement). Historical: 6419 trials, 3 agents, best 5.\nOnly remaining mismatch is row 54: target `blez $t3, 0x114` vs candidate `blez $a2, 0x114`. All 92 other instructions match; preceding `move $a2, $t3` and bottom `slt $v0, $a0, $a2` already match. Frame 24/24.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796044836.8340302,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Score 5: all 92 insns match except loop pretest register (target blez $t3 on count, ours blez $a2 on copied limit). Flags irrelevant. Failed: explicit if (385), goto/do-while (92), && conditions (1007/1212), for(k<count) (235), declaration-order swap (no change). Next: find C form where GCC loop pretest uses count pseudo ($t3) while bottom test uses copy ($a2) without extra CFG edge; inspect jump2 RTL at copy loop first.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796045725.7355142,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Score-5 wall: 92/92 insns, only blez $a2 vs target blez $t3 (pretest on copy, not hoisted global D_80093274). New finding: guard+do-while revision ad0a0cc1b4b1cc3ac729 scores 62, correct blez $t3 and 92 insns; remaining diffs are frame -0x10 vs -0x18 and blez scheduled before sw info->value. Guard+for=105, guard with limit outside if=385, k<count and k<(limit=count)=235, declaration/statement reorder unchanged. All flags and nearby compilers score >=5.\nguard+do-while (62), guard+for (105/385), k<count (235), reorder (unchanged), flags/compilers\nguard+do-while fixes blez to $t3 but frame -0x10 and blez before sw; plain for keeps -0x18 and all registers but tests $a2",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796048644.785994,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Score-5 wall: 92/92 insns match except blez $t3 vs blez $a2. Guard/do-while forms shift node a1->a2 and frame -0x18->-0x10. prove_chain on 344 children found no improvement.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796049640.845529,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Saved best 5 restored (rev e9692b5628ead01fb69a). Single diff: target `blez $t3` (count, D_80093274) vs candidate `blez $a2` (limit copy). Target order: `sw $v0,8($t2)` (info->value), `addu $a2,$t3,$zero` (limit=count), `blez $t3`, `addu $a0,$zero,$zero` (k=0), `sll $v0,$a0,2`. Source is `limit=count; for(k=0;k<limit;k++)`. lreg priorities (compiler_passes): k 34/12=14.2->a0, node 42/74=2.84->a1, limit 13/14=2.79->a2, j 30/57=2.10->a3, i 25/65=1.54->t0, h 12/36=1.0->t1, info 17/142=.48->t2, count 5/70=.14->t3, src 6/138=.09->t4. Trials: explicit goto with `if (count<=0) goto skip;` BEFORE `limit=count` (rev 63b9faf21907bc1d8661, score 60) gets the blez onto t3 with ALL other registers correct and the target's 0x18 frame via `s32 pad[2]; (void)pad;`, but GCC places the blez 3 instructions too early (before `sw`/`move`). Putting the guard after `limit=count` makes GCC emit blez on the limit copy again. Removing `limit` and using `for(k=0;k<count;k++)` (rev 9de503a) scores 237: shifts node->a2, info->t1, count->t2, src->t3. do-while/if wrappers, compound while conditions, no-op barriers, 5 alternative compilers (all >=3345) and -fno-schedule-insns/-fno-gcse/-g3 (all 60) did not help. Compiler/flags confirmed correct.\nExplicit `if (count<=0) goto skip_copy;` before `limit=count` + `do{...}while(k<limit)` gets blez $t3 and correct registers/frame (score 60); guard after limit assignment gives blez on a2; removing limit shifts registers (237); scheduling barriers and flag variants inert.\nOnly remaining diff is a 2-row reorder: candidate emits `blez $t3` before `sw $v0,8($t2); move $a2,$t3`, target emits it after.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796053209.651859,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Verified score 5: only blez uses the copied bound $a2 instead of original $t3. Explicit if/do and goto/do score 92 with frame/register changes; placing copy only inside guard scores 72; removing copy scores 235; long limit identical; unsigned limit changes both comparisons; copy inside do worsens.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796409936.255646,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Score 5 remains. Explicit `if (k < count)` plus do/while using limit yields identical assembly despite the independent C guard. Copy in for initializer without later limit use scores 235; copy under single-pass do fence scores 90. -g and the CSE/expensive optimization flag variants tied 5.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796424444.712704,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "scanObjectGrids",
-  "text": "Only entry blez uses $a2 instead of $t3. Explicit count >= 1 with separate do/while scores 92; moving copy into guarded body 70; substituting direct global for loop bound scores 310/520. Suggested local families had no applicable proposals.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796430299.1071098,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
  }
 ]

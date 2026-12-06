@@ -32,7 +32,7 @@ extern HandlerEnt D_8009A640[];
 extern s32 objectSlotCount;
 extern void *fixedSlotPool;
 extern s32 func_800883D8(s32);
-extern void func_8008A47C(void *);
+extern void advanceVoiceStream(void *);
 extern void stepVoiceEnvelope(void *);
 extern s32 spawnObjectGroup(void *);
 
@@ -99,7 +99,7 @@ extern s32 spawnObjectGroup(void *);
                 animRecord->f04 = scriptPtr;
             }
             animRecord->f40 = animRecord->f0C;
-            if (animRecord->f38 != 0) func_8008A47C(animRecord);
+            if (animRecord->f38 != 0) advanceVoiceStream(animRecord);
             if (animRecord->f34 != 0) stepVoiceEnvelope(animRecord);
         }
         recordIndex++;
