@@ -38,7 +38,7 @@ s32 func_8002FB70();
 s32 func_8002FBA4();
 s32 func_8002FC0C();
 s32 func_800307D8();
-s32 func_800308C0();
+s32 updateSlotFadeLevels();
 s32 func_80030D68();
 s32 initSegmentTable();
 s32 func_8003130C();
@@ -435,7 +435,7 @@ else
                     }
                 }
                 updateRumbleEffects();
-                func_800308C0();
+                updateSlotFadeLevels();
                 drawSceneFrame();
                 if (cameraAssistSuppressed != 0)
                 {

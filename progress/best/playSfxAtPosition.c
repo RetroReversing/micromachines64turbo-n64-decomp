@@ -18,7 +18,7 @@ s32 func_80030D1C();
 s16 func_80030ED8();
 s8 func_80031C14();
 s32 func_80087950();
-s32 func_80087C70();
+s32 setSlotLevelByObjectId();
 s32 func_80087E34(s32, f32);                    /* extern */
 extern f32 D_80025DE0;
 extern f32 D_80025DE4;
@@ -37,7 +37,7 @@ extern u16 D_800936DE;
 extern char D_80093710[];
 extern s16 D_80093756;
 extern char D_80093958[];
-extern char D_800AD220[];
+extern char slotFadeEnabled[];
 extern char D_800AD240[];
 extern char D_800AD2A0[];
 extern char D_800AD2D0[];
@@ -128,11 +128,11 @@ block_14:
             }
             if (var_s1 >= 2) {
                 var_a0_2 = D_800936D8;
-                if (*(D_800AD220 + D_800936D8) != 0) {
+                if (*(slotFadeEnabled + D_800936D8) != 0) {
                     do {
                         var_a0_2 = (var_a0_2 + 1) % 24;
                         if (var_a0_2 == D_800936D8) return;
-                    } while (*(D_800AD220 + var_a0_2));
+                    } while (*(slotFadeEnabled + var_a0_2));
                 }
                 {
                     D_800936D8 = var_a0_2;
@@ -153,7 +153,7 @@ block_14:
                           } else {
                               goto block_37;
                           }
-                          func_80087C70(var_a0_3, var_a1);
+                          setSlotLevelByObjectId(var_a0_3, var_a1);
                           var_a0_4 = var_s2_2;
                           var_a1_2 = (f32) (temp_s7 - *(s16 *)(D_80093446 + (arg0 * 6))) + var_fs0;
                         func_80087E34(var_a0_4, var_a1_2);
@@ -162,7 +162,7 @@ block_14:
                             temp_s3 = D_800936DC;
                             func_80030D1C(1);
                             temp_v0 = func_8002F9D0(*(s32 *)(D_800933C8 + ((s32) (temp_s3 << 0x10) >> 0xE)), D_80093756);
-                            func_80087C70(temp_v0, (s32) ((f32) var_s1 * D_80025E00));
+                            setSlotLevelByObjectId(temp_v0, (s32) ((f32) var_s1 * D_80025E00));
                             var_a1_2 = 5.0f;
                             var_a0_4 = temp_v0;
                           func_80087E34(var_a0_4, var_a1_2);
@@ -171,13 +171,13 @@ block_14:
 block_37:
                             var_a1 = (s32) ((f32) var_s1 * D_80025E04);
                             var_a0_3 = var_s2_2;
-                            func_80087C70(var_a0_3, var_a1);
+                            setSlotLevelByObjectId(var_a0_3, var_a1);
                             var_a0_4 = var_s2_2;
                             var_a1_2 = (f32) (temp_s7 - *(s16 *)(D_80093446 + (arg0 * 6))) + var_fs0;
                           func_80087E34(var_a0_4, var_a1_2);
                         }
                     }
-                    *(D_800AD220 + D_800936D8) = 0;
+                    *(slotFadeEnabled + D_800936D8) = 0;
                     temp_v0_2 = D_800936D8 * 2;
                     *(s16 *)(D_800AD240 + temp_v0_2) = saved_reg_fp;
                     *(s16 *)(D_800AD2A0 + temp_v0_2) = temp_s7;

@@ -9,7 +9,7 @@ typedef struct {
     char pad_A0[0x90];
 } Rec;
 
-s32 func_80087C70(s32 arg0, s32 arg1)
+s32 setSlotLevelByObjectId(s32 arg0, s32 arg1)
 {
     Rec *sp0;
     s32 sp4;

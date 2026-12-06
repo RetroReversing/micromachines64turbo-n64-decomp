@@ -20,7 +20,7 @@ s32 func_80030D1C();
 s16 func_80030ED8();
 s32 func_80087950();
 s32 setOwnedSlotState();
-s32 func_80087C70();
+s32 setSlotLevelByObjectId();
 extern f32 D_80025E08;
 extern char D_800933C8[];
 extern char D_80093446[];
@@ -33,12 +33,12 @@ extern char D_800936E8[];
 extern char D_800936F0[];
 extern char D_80093710[];
 extern char D_80093958[];
-extern char D_800AD220[];
+extern char slotFadeEnabled[];
 extern char D_800AD240[];
-extern char D_800AD270[];
+extern char slotFadeTargets[];
 extern char D_800AD2A0[];
 extern char D_800AD2D0[];
-extern char D_800AD300[];
+extern char slotFadeObjectIds[];
 extern char D_800AD360[];
 extern char D_800AD3C0[];
 extern s16 D_800AD404;
@@ -121,14 +121,14 @@ s16 func_800302A4(s16 arg0, s16 arg1, s32 arg2, s16 arg3, void *arg4_in) {
         {
             var_a0 = D_800936D8;
             var_v0_2 = var_a0 << 0x10;
-            if (*(D_800AD220 + (var_v0_2 >> 0x10)) != 0) {
+            if (*(slotFadeEnabled + (var_v0_2 >> 0x10)) != 0) {
                 do {
                     var_a0 = ((var_v0_2 >> 0x10) + 1) % 24;
                     if ((s16) var_a0 == (s16) D_800936D8) {
                         goto no_slot;
                     }
                     var_v0_2 = var_a0 << 0x10;
-                } while (*(D_800AD220 + (var_v0_2 >> 0x10)) != 0);
+                } while (*(slotFadeEnabled + (var_v0_2 >> 0x10)) != 0);
             }
             D_800936D8 = var_a0;
             if (var_s0 >= 0x80) {
@@ -153,27 +153,27 @@ have_pos:
             if ((s16) temp_s0 < var_s0_2) {
                 var_s0_2 = (s16) temp_s0;
             }
-            temp_a0 = *(s32 *)(D_800AD300 + ((s16) D_800936D8 * 4));
+            temp_a0 = *(s32 *)(slotFadeObjectIds + ((s16) D_800936D8 * 4));
             if (temp_a0 != 0) {
                 setOwnedSlotState(temp_a0, 0);
             }
             temp_v0 = func_8002F9D0(*(s32 *)(D_800933C8 + (((s32)(arg0 << 0x10)) >> 0xE)), var_s1);
-            *(s32 *)(D_800AD300 + ((s16) D_800936D8 * 4)) = temp_v0;
-            func_80087C70(temp_v0, (s32) ((f32) var_s0_2 * D_80025E08));
+            *(s32 *)(slotFadeObjectIds + ((s16) D_800936D8 * 4)) = temp_v0;
+            setSlotLevelByObjectId(temp_v0, (s32) ((f32) var_s0_2 * D_80025E08));
             {
                 s32 slot = (s16) D_800936D8;
                 *(s32 *)(D_800AD360 + (slot * 4)) = 0;
                 *(s16 *)(D_800AD3C0 + (slot * 2)) = *(u16 *)(D_80093446 + (arg1 * 6));
                 func_80030AC0(slot, (s16) (temp_s5 << 7));
             }
-            *(D_800AD220 + (s16) D_800936D8) = 1;
+            *(slotFadeEnabled + (s16) D_800936D8) = 1;
             var_v0 = (s16) D_800936D8;
             D_800936D8 = (var_v0 + 1) % 24;
             temp_v1_2 = var_v0 * 2;
             *(s16 *)(D_800AD240 + temp_v1_2) = saved_reg_s6;
             *(s16 *)(D_800AD2A0 + temp_v1_2) = temp_s5;
             *(s16 *)(D_800AD2D0 + temp_v1_2) = 0;
-            *(s16 *)(D_800AD270 + temp_v1_2) = (s16) var_s0_2;
+            *(s16 *)(slotFadeTargets + temp_v1_2) = (s16) var_s0_2;
             return var_v0;
         }
         return -1;

@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80030A10(s32, s32, s32, void *);           /* extern */
-M2C_UNK func_80087C70(s32, s32);                    /* extern */
+M2C_UNK setSlotLevelByObjectId(s32, s32);                    /* extern */
 extern f32 D_80025E24;
-extern M2C_UNK D_800AD220;
-extern M2C_UNK D_800AD270;
-extern s32 D_800AD300[];
+extern M2C_UNK slotFadeEnabled;
+extern M2C_UNK slotFadeTargets;
+extern s32 slotFadeObjectIds[];
 extern M2C_UNK D_80125340;
 
 /* Ramps a sound channel's volume toward a target that falls off with the distance from the listener, then applies the new volume to the channel. */ void updateSoundChannelVolume(s16 channel, void *srcPos, s16 baseVolume) {
@@ -28,7 +28,7 @@ extern M2C_UNK D_80125340;
     f32 volF;
     s32 volDelta;
 
-    if ((channel != -1) && (*((u8 *)((s8 *)&D_800AD220 + channel)) != 0)) {
+    if ((channel != -1) && (*((u8 *)((s8 *)&slotFadeEnabled + channel)) != 0)) {
         dist = 0;
         if (srcPos != NULL) {
             dist = func_80030A10((s32) (M2C_FIELD(srcPos, s32 *, 0) + M2C_FIELD(&D_80125340, s32 *, 0)) >> 6, (s32) (M2C_FIELD(srcPos, s32 *, 4) + M2C_FIELD(&D_80125340, s32 *, 4)) >> 6, (s32) (M2C_FIELD(srcPos, s32 *, 8) + M2C_FIELD(&D_80125340, s32 *, 8)) >> 6, srcPos);
@@ -38,7 +38,7 @@ extern M2C_UNK D_80125340;
         if (maxVolume < targetVolume) {
             targetVolume = maxVolume;
         }
-        curVolume = *((s16 *)((s8 *)&D_800AD270 + ((s32) (channel << 0x10) >> 0xF)));
+        curVolume = *((s16 *)((s8 *)&slotFadeTargets + ((s32) (channel << 0x10) >> 0xF)));
         if (curVolume < targetVolume) {
             if ((targetVolume - curVolume) >= 0x200) {
                 curVolume = curVolume + 0x200;
@@ -54,7 +54,7 @@ extern M2C_UNK D_80125340;
         }
         volF = (f32) curVolume;
         volF = volF / D_80025E24;
-        func_80087C70(D_800AD300[channel], (s32) volF);
-        *((s16 *)((s8 *)&D_800AD270 + (channel * 2))) = (s16) curVolume;
+        setSlotLevelByObjectId(slotFadeObjectIds[channel], (s32) volF);
+        *((s16 *)((s8 *)&slotFadeTargets + (channel * 2))) = (s16) curVolume;
     }
 }

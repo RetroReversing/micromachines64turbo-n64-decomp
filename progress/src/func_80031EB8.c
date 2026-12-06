@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80087C70(s32, s32);                    /* extern */
+M2C_UNK setSlotLevelByObjectId(s32, s32);                    /* extern */
 extern f64 D_80025F68;
 extern s32 D_80093994;
 
 void func_80031EB8(s32 arg0) {
     if (D_80093994 != 0) {
-        func_80087C70(D_80093994, (s32) ((f64) (f32) arg0 / D_80025F68));
+        setSlotLevelByObjectId(D_80093994, (s32) ((f64) (f32) arg0 / D_80025F68));
     }
 }

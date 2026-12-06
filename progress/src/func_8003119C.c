@@ -5,7 +5,7 @@ s32 func_8003167C();
 s32 func_800870A4();
 s32 setOwnedSlotState();
 s32 func_80087BA4();
-s32 func_80087C70();
+s32 setSlotLevelByObjectId();
 s32 func_80087E34(s32, f32);
 s32 func_800881C0();
 extern f32 D_80025E44;
@@ -38,7 +38,7 @@ void func_8003119C(s32 arg0, s32 arg1, s32 arg2) {
         temp_v0 = func_800870A4(D_800AD438);
         D_80093994 = temp_v0;
         D_800AD3F4 = D_80025E44;
-        func_80087C70(temp_v0, 0x66);
+        setSlotLevelByObjectId(temp_v0, 0x66);
         func_80087E34(D_80093994, -6.45f);
     }
 }

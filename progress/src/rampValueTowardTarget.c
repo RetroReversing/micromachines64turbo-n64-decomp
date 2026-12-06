@@ -1,4 +1,4 @@
-s32 func_80087C70(s32, s32);
+s32 setSlotLevelByObjectId(s32, s32);
 extern f32 D_80025E4C;
 extern f32 D_80025E50;
 extern f32 D_80025E54;
@@ -47,6 +47,6 @@ extern volatile f32 D_800AD3F4;
                 D_8009399D = 0;
             }
         }
-        func_80087C70(D_80093994, (s32) (D_800AD3F4 * D_80025E5C));
+        setSlotLevelByObjectId(D_80093994, (s32) (D_800AD3F4 * D_80025E5C));
     }
 }

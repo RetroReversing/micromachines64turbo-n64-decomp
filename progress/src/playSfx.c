@@ -3,7 +3,7 @@ s32 func_8002F9D0();
 s8 func_80031C14();
 s32 func_80087950();
 s32 setOwnedSlotState();
-s32 func_80087C70();
+s32 setSlotLevelByObjectId();
 s32 func_80087E34(s32, f32);
 extern f32 D_80025E9C;
 extern u8 D_80093A39[];
@@ -33,7 +33,7 @@ void playSfx(s32 arg0) {
         temp_v0 = func_8002F9D0(D_801D20D0, func_80031C14(*(D_80093A39 + temp_s1)));
         temp_s0 = temp2 + D_800AD408;
         *temp_s0 = temp_v0;
-        func_80087C70(temp_v0, (s32) ((f32) *(u16 *)(D_80093A3C + temp_s1) * D_80025E9C));
+        setSlotLevelByObjectId(temp_v0, (s32) ((f32) *(u16 *)(D_80093A3C + temp_s1) * D_80025E9C));
         func_80087E34(*temp_s0, 5.0f);
     }
 }
