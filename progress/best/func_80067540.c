@@ -25,7 +25,7 @@ void func_800DC4B4(void *, void *, s32, s32, void *); /* matched callee */
 s32 osVirtualToPhysical(s32); /* matched callee */
 f32 sqrtf(f32); /* matched callee */
 s32 func_8004AEA4(void *, M2C_UNK *);               /* extern */
-M2C_UNK func_800DC0D8(u16 *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+M2C_UNK buildSpriteVertexBlock(u16 *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 extern M2C_UNK D_2070B60;
 extern M2C_UNK D_2070BE0;
 extern M2C_UNK D_2071560;
@@ -405,7 +405,7 @@ void func_80067540(void *arg0) {
                     sp20[1] = (u16) temp_fv0_2;
                     sp20[0] = (u16) (s32) ((f32) (s16) temp_fv0 - (D_800BD408 * temp_fs0_2));
                     sp20[1] = (u16) (s32) ((f32) (s16) temp_fv0_2 - (D_800BD40C * temp_fs0_2));
-                    func_800DC0D8(sp20, &sp18, 0x23, 0x10, 0x10, temp_s2_2);
+                    buildSpriteVertexBlock(sp20, &sp18, 0x23, 0x10, 0x10, temp_s2_2);
                     temp_v1_36 = M2C_FIELD(&renderState, M2C_UNK **, -0x1C);
                     M2C_FIELD(&renderState, M2C_UNK **, -0x1C) = (void *) (temp_v1_36 + 8);
                     M2C_FIELD(temp_v1_36, s32 *, 0) = 0x0400103F;
@@ -449,7 +449,7 @@ void func_80067540(void *arg0) {
                     sp20[1] = (u16) temp_fv0_4;
                     sp20[0] = (u16) (s32) ((f32) (s16) temp_fv0_3 - (D_800BD408 * temp_fs0_3));
                     sp20[1] = (u16) (s32) ((f32) (s16) temp_fv0_4 - (D_800BD40C * temp_fs0_3));
-                    func_800DC0D8(sp20, &sp18, 0x12, 0x10, 0x10, temp_s2_3);
+                    buildSpriteVertexBlock(sp20, &sp18, 0x12, 0x10, 0x10, temp_s2_3);
                     temp_v1_40 = M2C_FIELD(&renderState, M2C_UNK **, -0x1C);
                     M2C_FIELD(&renderState, M2C_UNK **, -0x1C) = (void *) (temp_v1_40 + 8);
                     M2C_FIELD(temp_v1_40, s32 *, 0) = 0x0400103F;

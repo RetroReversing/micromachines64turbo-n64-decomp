@@ -4,7 +4,7 @@ s32 func_800DC06C(s16, s32 *, s32 *);
 extern s32 D_80117440;
 extern s32 D_8011744C;
 
-void func_800DC0D8(s32 arg0, u8 *arg1, s16 arg2, s32 arg3, s32 arg4, u8 *arg5)
+void buildSpriteVertexBlock(s32 arg0, u8 *arg1, s16 arg2, s32 arg3, s32 arg4, u8 *arg5)
 {
     u16 r[3];
     s32 sp18[2];

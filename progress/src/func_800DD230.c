@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_8005E520(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK func_8005E710(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 s32 osVirtualToPhysical(s32);                             /* extern */
-M2C_UNK func_800DC0D8(void *, void *, s16, M2C_UNK, s32, s32); /* extern */
+M2C_UNK buildSpriteVertexBlock(void *, void *, s16, M2C_UNK, s32, s32); /* extern */
 extern M2C_UNK D_20725A0;
 extern M2C_UNK D_20727A0;
 extern M2C_UNK gfxCursor;
@@ -113,7 +113,7 @@ void func_800DD230(s16 arg0, s16 arg1) {
                                 var_v0_2 = M2C_FIELD(temp_s1, u8 *, 0xF);
                             }
                             func_8005E710(((var_v0_2 & 0xFF) << 0xB) + (u8 *)&D_20727A0, 0x40, 2, 1, 0x20, 0x20);
-                            func_800DC0D8(temp_s1, temp_s1 + 6, M2C_FIELD(temp_s1, s16 *, 0xC), 0x20, 0x20, temp_s3);
+                            buildSpriteVertexBlock(temp_s1, temp_s1 + 6, M2C_FIELD(temp_s1, s16 *, 0xC), 0x20, 0x20, temp_s3);
                             if ((u8) M2C_FIELD(temp_s1, u8 *, 0xF) >= 8U) {
                                 temp_v1_9 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
                                 M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v1_9 + 8);
