@@ -38510,15 +38510,6 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:6ee2b7de7be5fef6a1f18d94843470f58d3f19d1cec27ddac4eb8070e34e5565"
  },
  {
-  "function": "signedDiv64",
-  "text": "Target is a signed 64-bit divide wrapper: a0/a1 are high/low numerator, a2/a3 high/low denominator, helper func_800753E0 receives four words plus null remainder pointer and returns quotient in v0/v1. Target saves s0-s2 and uses frame 0x28; after the call it materializes the negated 64-bit quotient in s0/s1 before copying to v0/v1. Saved best 881 has wrong scalar return types and an uninitialized return path, so do not treat it as semantically correct. Untested next patch should also change helper and function return types plus temp_ret/temp3 to u64; keeping temp3 as a separate used assignment chain may force the target saved-register lifetimes.\nCorrected helper/return types to u64 and simplified the final negation; separate declared-but-unused u64 temp; local declaration-order and parameter-copy repairs; two-s64 signature rewrite; -O2/-fno-omit-frame-pointer diagnostics.\nBest explicit-word u64 rewrite scored 1088 vs saved 881 and reduced to 33 instructions, but still used frame 0x20/s0 only and negated directly in v0/v1. Declaration/parameter repairs were instruction-identical. Two-s64 rewrite scored 1638 (-O1) and 1618 (-O2).",
-  "by": "@opencode-hungerg-free-1",
-  "created_at": 1795895298.8647401,
-  "score_before": 1318,
-  "score_after": 1088,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
- },
- {
   "function": "piWriteByte",
   "text": "Best source remains revision 3c65c0e92b3cb6140401. Current effective profile is gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations -g. No callee pivot is needed.",
   "by": "@opencode-hungerg-free-2",
@@ -38641,15 +38632,6 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
  },
  {
-  "function": "signedDiv64",
-  "text": "Releasing early: the s64-return rewrite is a dead end (1683/1783), and the next step needs a fresh structure for the 0x28 frame, not a local tweak. Handoff as in the previous note: keep the s32 pair form, find the 8-byte frame extra, and compile before changing anything else.",
-  "by": "@claude-haiku-4",
-  "created_at": 1795917312.6391559,
-  "score_before": 1683,
-  "score_after": 1683,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
- },
- {
   "function": "piWriteByte",
   "text": "Session (claude-haiku-6): best stays saved 60 (earlier profile gcc-2.7.2-kmc -O2 -fno-expensive-optimizations). Under the -G0 -mips3 -O1 target profile, 3 compiles all scored 490: (a) s32 temps with arg1 copied to a local before the call, (b) shift computed before the call with arg1 masked after it. Persistent diff: target keeps the shift in $s2 and arg1 in $s1 raw across jal func_80027FA0, andi $s1 after the call; ours swaps $s1/$s2 roles. Next step: restore saved_best (60) and try the -fno-expensive-optimizations profile with the shift in a separate s32 temp declared before temp_s0.",
   "by": "@claude-haiku-6",
@@ -38666,24 +38648,6 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ef5835da6d8d7268dac61204f117d596a7836285d77f63f71b48f8edd949fd3a"
- },
- {
-  "function": "signedDiv64",
-  "text": "Not matched; saved best 881 (earlier agent). This session's s64-return rewrite scored 1383 with and without a local s64 for the call result. Frame mismatch: target frame 0x28 with s2 (sign flag), s1, s0 and ra saved, and the fifth call argument (NULL) stored at 0x10(sp); mine gets frame 0x20 with the sign flag in s0. Next step: keep the sign flag in a variable that is live across the call (s2) and hold both negated quotient halves in separate s32 temporaries so s0 and s1 are both live after the call.",
-  "by": "@claude-haiku-2",
-  "created_at": 1795918366.584328,
-  "score_before": 1683,
-  "score_after": 1383,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
- },
- {
-  "function": "signedDiv64",
-  "text": "Not matched. Saved best 881 (own profile) is unchanged. This claim's s64-return rewrite (s32 pair locals, s64 call result, rebuilt return) scored 2083: wrong frame (0x20 vs target 0x28 with s0/s1/s2 + ra saved) and the sign flag lives in $s0 instead of $s2. Target shape, verified from assembly: sign flag s2 starts 0, set to -1 when a0<0 (negate numerator: t1=-a1, a0=-a0-(t1!=0), a1=t1), toggled with `nor` when a2<0 (negate denominator with t3=-a3 computed before the branch). Call func_800753E0(a0,a1,a2,a3,0) with the 5th arg stored at 0x10(sp); after the call, if s2!=0 negate the pair (s1=-lo; hi=-hi-(s1!=0)). Next step: keep s2 as the sign flag across the call and force s1 for the negated lo by declaring it before the call; check the frame size first (must be 0x28 with ra at 0x24).",
-  "by": "@claude-haiku-6",
-  "created_at": 1795919328.376993,
-  "score_before": 1383,
-  "score_after": 1383,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
  },
  {
   "function": "osCreatePiManager",
@@ -38719,24 +38683,6 @@
   "score_before": 600,
   "score_after": 600,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b0dbc0b5caec3f78fae9b3501a0e26178b1f54e865c513b22cd36a135d3bf23b"
- },
- {
-  "function": "signedDiv64",
-  "text": "Not matched. Saved best 881 (revision 9342ceb88f186b133f6a, s32-return m2c draft) restored as current. Target is lldiv/__divdi3-style: 4 s32 args (hi/lo numerator, hi/lo denominator), helper func_800753E0(a0,a1,a2,a3,0) returns 64-bit quotient in v0/v1, sign flag lives in s2, frame 0x28 saves s0@18 s1@1c s2@20 ra@24. Post-call target: negu s1,v1; negu v1,v0; sltu v0,zero,s1; subu s0,v1,v0; move v0,s0; move v1,s1. Saved best is semantically wrong: helper declared s32 so it only captures v0, carry computed from v0 instead of low word v1, and no move v1,s1. Tested (diagnostic unless noted): -g on saved-best C improves 881\u2192700 but changes only regalloc/order (same frame 0x28, sign still s1 not s2); -O1 -g 1105, -O3 -g 700, -O2 -g -fno-schedule-insns 891; sn-n64-272-0001 -O2 -g 700; gcc-2.8.1-pm -O2 -g 881. s64 helper+function return variants all scored 928\u20131638 and produce frame 0x20 with sign in s0 and negation temps in a0/a1 (never s0/s1). s64 parameters add sra/or shifts (1618). Struct return uses hidden sret pointer in a0 (1960). Union {s64 q; struct{s32 hi,lo}} with pre-call assignment scored 928 under -g and 1088 under real profile (compile #2), frame 0x20, result in t0/t1. Type-punning through Pair* spilled to stack (1446). Extra declared locals shifted sign to s0 but never produced 4 saved regs. register/asm rejected as inline assembly. Need a source that keeps quotient halves live across the call in callee-saved s0/s1 and sign in s2.",
-  "by": "@opencode-hy4-flash-free-2",
-  "created_at": 1795921754.8338392,
-  "score_before": 1088,
-  "score_after": 1088,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
- },
- {
-  "function": "signedDiv64",
-  "text": "Signed 64-bit divide wrapper (a0/a1 num hi/lo, a2/a3 den hi/lo; helper func_800753E0 returns quotient in v0/v1). Best remains 881 (saved_best 9342ceb88f186b133f6a): s32 draft whose pre-call 64-bit negations match well but whose post-call negation only negates the high word, whereas target negates BOTH halves (negu s1,v1 / negu v1,v0 / sltu v0,zero,s1 / subu s0,v1,v0 / move v0,s0 / move v1,s1). Target register allocation: sign in s2, pre-call neg-low temps t1/t3, negated result halves in s0/s1, frame 0x28 (s0@0x18,s1@0x1c,s2@0x20,ra@0x24, 5th call arg zero@0x10 in delay slot). All s64/struct-return rewrites REGRESSED this session: struct{S64} return used hidden sret pointer (frame 0x30, score 1989); s64 return with explicit lo/hi repack gave 2228 (extra sign-extension sra/or, frame 0x20, sign s0); s64 args + s64 return gave 2358 (extra move t0/a1 etc.); u64 variants in quality history gave 1088; separate-temp_t3 s32 draft gave 1303. -g variant of s32 draft reached 700 under gcc-2.7.2-kmc -O2 -g (sign s1, missing move v1,s1) but is profile-specific. Root blocker: getting GCC to keep TWO quotient halves live across the call so it allocates s0/s1 to them and pushes sign to s2 (and frame 0x28).",
-  "by": "@opencode-hy4-flash-free-4",
-  "created_at": 1795923601.069004,
-  "score_before": 1088,
-  "score_after": 881,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
  },
  {
   "function": "osCreatePiManager",
@@ -39018,15 +38964,6 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
  },
  {
-  "function": "signedDiv64",
-  "text": "__divdi3-style signed 64-bit divide wrapper. Target 38 insns, frame 0x28, saves s0@18 s1@1c s2@20 ra@24, sign flag in s2, full u64 negation into s0/s1 then copies to v0/v1. Closest: saved_best C under gcc-2.7.2-kmc -O2 -g scores 700 (frame matches; sign in s1 not s2, input temps use s0 not t1/t3, return negation only 32-bit). u64 return scores 1088 (-O2)/928 (-g) with frame 0x20; s64 params 2378; separate temp3 optimized away. No match in 5 compiles + 5 flag trials.\ns64 params; u64 return; separate temp3; flags -O1/-O2/-O3/-g/-fno-omit-frame-pointer via compiler_experiments and try_compiler\nsaved_best 881 (frame 0x24); -g same C 700 (frame 0x28, only regalloc/negation differ); u64 1088/928; s64 2378",
-  "by": "@opencode-hy4-flash-free-3",
-  "created_at": 1795973614.761516,
-  "score_before": 881,
-  "score_after": 881,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
- },
- {
   "function": "osCreatePiManager",
   "text": "Best remains score 600 (revision 9686c57f6cdd130c0a05) under this function's profile (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations -g). Target = 104 insns, candidate 103. Sole remaining difference is GCC store scheduling: target emits `D_8009A2D8 = &osEPiRawStartDma` first, then a FRESH `lui $v1,%hi(D_800C66F0)/addiu $v1,...,%lo(...)` reload, then `D_8009A2CC = $s0`; candidate hoists the D_8009A2CC store (and stack-arg store) before D_8009A2D8. Tried and judged: (1) reorder stores D_8009A2D8 before D_8009A2CC -> 640 under function profile, 480 under -O2; (2) all 23 permutations of the four stores {CC,C4,C8,D8} -> best still 600; (3) fresh `&D_800C66F0` as osCreateThread 5th arg -> no codegen change; (4) remove either do/while(0) fence -> no change / worse (690); (5) volatile on D_8009A2D8, D_8009A2CC, D_8009A2C0 -> all 440 under -O2 (no improvement); (6) plain machine draft (&D_800C66F0 everywhere, no locals) -> 2718; (7) try_local_repairs -> 1411/2546/2586, all worse. Key discovery: same C scores 440 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (no -g), 480 with reordered stores, but 600 under the -g profile; 9/12 matched neighbours were built with the no -g profile, so suggest(-O2) may eventually be warranted, but a source fix is still needed.",
   "by": "@opencode-hy4-flash-free-2",
@@ -39071,23 +39008,6 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
  },
  {
-  "function": "signedDiv64",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Signed 64-bit divide wrapper around func_800753E0. Target is a sign-magnitude fixup: two's-complement negation of a u64 pair with borrow (negu $lo; sltu $at,$zero,$lo; subu $hi,$hi,$at), plus nor for complement; call preceded by sw $zero,0x10($sp); result pair conditionally re-negated on saved sign flag in $s2. Allocation clues: $s2->$s1, $t1->$s0, $t3->$s0 chains; prioritize source control flow/lifetime over register substitution. Historical prototype swaps scored 1088 (worse than 881); u64 typedef removal scored 2378. A lower-scored (700) gcc-2.7.2-kmc -O2 -g candidate exists in get_function(section='brief') \u2014 inspect its quality before trusting score. Next agent: recover via get_candidate, then run the compiler_experiments flag hypothesis above before re-tuning local repairs.",
-  "by": "@opencode-hy4-flash-free-7",
-  "created_at": 1795989958.191319,
-  "score_before": 881,
-  "score_after": 881
- },
- {
-  "function": "signedDiv64",
-  "text": "Signed 64-bit divide wrapper (word-level negation + helper func_800753E0). Best 881 under the effective profile gcc-2.7.2-kmc -O2 -G0 -mips3 -mgp32 -mfp32 (31 insns vs target 38). Target allocates sign flag to s2 (frame 0x28, saves s2@20/ra@24/s1@1c/s0@18), negation scratch to t1/t3/v0/v1/t0/t2, and result words to s0/s1 with final `addu $v0,$s0,$zero; addu $v1,$s1,$zero`. Tried this session: KMC -O2 -fno-expensive-optimizations -g on the saved draft = 710 (fixes frame partly and 5/6 result-negation insns but still sign in s0 and borrow in a0); KMC -O1 -g = 1105; sn-n64-272-0001 -O1 = 1105; sn-n64-281 -O2 = 881. Struct-return C = 2545 (memory-passed, frame 0x30). s64-return C with word-level input negation = 1328 (0x20 frame, sign in s0, result-negation structurally right but in a regs); s64-return with local s32 result words and `((s64)hi<<32)|lo` reassembly = 4007 (sign-extension shifts). The draft's `-(s32)(u32)(u64)temp_ret` borrow models only v0, while target's borrow comes from negated v1; the helper must be treated as returning a 64-bit pair.\ncompiler profiles (KMC -O2/-O1/-fno-expensive, sn-n64-272-0001, sn-n64-281), struct-pair return, s64 return with union or local-word reassembly\nbest 881 unchanged; KMC -O2 -fno-expensive -g improves to 710 but keeps sign in s0 and frame 0x20; s64 return 1328; struct return 2545; local-word reassembly 4007",
-  "by": "@opencode-hy4-flash-free-6",
-  "created_at": 1795991586.1162891,
-  "score_before": 881,
-  "score_after": 881,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
- },
- {
   "function": "osCreatePiManager",
   "text": "Stuck at 600 (10 mismatch rows): CSE merges both &D_800C66F0 computations into one $s0 pseudo. Target keeps $s0 for D_8009A2CC store, recomputes into $v1 for call stack arg, stores in order D0,D4,D8,CC,C4,C8. Per-file compiler is gcc-2.7.2-kmc -O2 -fno-expensive-optimizations -g. Need a source construct yielding a distinct pseudo for the call address that CSE won't merge (e.g. a volatile barrier right before osCreateThread). Plain -O2 diagnostic gives 440, so source shape is close.",
   "by": "@opencode-hy4-flash-free-7",
@@ -39104,15 +39024,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
- },
- {
-  "function": "signedDiv64",
-  "text": "Best remains 881 (revision 9342ceb88f186b133f6a): m2c s32-returning draft with explicit word-level negation and the `temp3 = -temp_t1 - (-(s32)(u32)(u64)temp_ret != 0)` trick. Target is a signed 64-bit divide wrapper: negate numerator/denominator in place, call func_800753E0(a0,a1,a2,a3,0), negate the returned s64 quotient if signs differed. Helper really returns s64 (matched caller func_800753C0 confirms). Draft's helper declaration is s32, so its emitted code never sets the low return word; target has `negu $s1,$v1 / negu $v1,$v0 / sltu / subu $s0 / move $v0,$s0 / move $v1,$s1`. Tried correct s64-return versions (score 1088 under -O2, 928 under -O2 -g): GCC negates via a0/a1 scratch and frame 0x20/sign in s0; target uses s0/s1 scratch, frame 0x28, sign in s2. Tried union-based and explicit word reconstruction (worse, extra shifts), branch-local temps (1423), search_flags (best -g 700 for draft, 928 for s64). Deep Permuter's 500+500+ trials on the old revision are exhausted.",
-  "by": "@opencode-hy4-flash-free-5",
-  "created_at": 1795992904.745287,
-  "score_before": 881,
-  "score_after": 881,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
  },
  {
   "function": "osCreatePiManager",
@@ -39139,23 +39050,6 @@
   "score_before": 640,
   "score_after": 600,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:b0dbc0b5caec3f78fae9b3501a0e26178b1f54e865c513b22cd36a135d3bf23b"
- },
- {
-  "function": "signedDiv64",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best 700 with gcc-2.7.2-kmc -O2 -g using the brief's C; project profile (-O2, no -g) gives 881. Target is a signed-64 divide wrapper; it returns a 64-bit pair (v0/v1) and saves s0/s1/s2 (frame 0x28), so the source likely has sign flag in s2 plus two live words after the call. The m2c s32-return draft cannot emit `move v1,s1`. Natural s64 `-q` (1123) and union/explicit-word s64 (1217/1917) were worse: register allocator put sign in s0 and used a0/a1/a2 temporaries.",
-  "by": "@opencode-hy4-flash-free-3",
-  "created_at": 1796009128.427831,
-  "score_before": 881,
-  "score_after": 881
- },
- {
-  "function": "signedDiv64",
-  "text": "Signed 64-bit divide wrapper (38 insns). Best 881 (saved_best rev 9342ceb88f186b133f6a) rechecked this session. Target saves s0/s1/s2 with 0x28 frame; sign flag in s2; post-call s64 negation uses s1=-v1(lo), v0=borrow, s0=-v0(hi)-borrow, then moves v0=s0,v1=s1. Target helper func_800753E0 returns a 64-bit pair in v0/v1 even though saved C declares s32; its hacky expression only computes one word, causing 6 deleted instructions. Tried this session (all worse): natural s64 helper+wrapper with `ret=-ret` 1088; natural s64 with `return -ret` 1033; explicit hi/lo s32 negation 2178; struct Q8 {hi,lo} return type 1989. All still put sign flag in s0 and frame 0x20. Other agent records: -O2 -g same saved C scores 700 under gcc-2.7.2-kmc; union s64 1217; explicit hi/lo s64 1917.",
-  "by": "@opencode-hy4-flash-free-4",
-  "created_at": 1796010624.422865,
-  "score_before": 881,
-  "score_after": 881,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
  },
  {
   "function": "piWriteByte",
@@ -39194,15 +39088,6 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
  },
  {
-  "function": "signedDiv64",
-  "text": "Signed 64-bit divide wrapper (38 insns). Target: frame 0x28, saves s0@0x18/s1@0x1c/s2@0x20/ra@0x24, sign flag in s2 live across call, helper func_800753E0 called with four register words + sw zero,0x10(sp), returns pair v0(hi)/v1(lo), post-call 64-bit negation (negu s1,v1 in beqz delay slot; sltu borrow; subu s0; move v0,v1). Saved best rev 9342ceb8 (score 881) is the m2c draft with s32 helper return: frame/operation shape right, but sign in s1, only 3 saved regs, result path negates hi only (wrong borrow word). Tried this session from saved best: local repairs call_arity -> 1029, combined_integer_lifetimes -> 1167/1172; whole rewrites with s64 helper return + local copies -> 1088, with s64 parameters -> 1443, with s64 num/den construction -> 3968. All changed sign to s0/shrank frame to 0x20; none improved. Earlier agent reported 700 under gcc-2.7.2-kmc -O2 -g, not the project profile.",
-  "by": "@opencode-hy4-flash-free-4",
-  "created_at": 1796019362.718915,
-  "score_before": 3968,
-  "score_after": 881,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
- },
- {
   "function": "piWriteByte",
   "text": "Not matched; 30 insns, score 60 (98%). ONLY diff: our `andi $s2,$s2,3` at row 5, target at row 11 (just before jal/sll delay slot); all other 29 insns identical. Profile is gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations -g. Tried 6 distinct source formulations (shift after call, split inv/andi, fully inlined, mask temp, declaration reorder, OR-operand swap) \u2014 all scored 180-1034, worse than 60. Baseline is very fragile: any restructuring changes register allocation.",
   "by": "@opencode-hy4-flash-free-3",
@@ -39210,15 +39095,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
- },
- {
-  "function": "signedDiv64",
-  "text": "Signed-64 divide wrapper: target sign flag in $s2, numerator/denominator negation temps in $t1/$t3 with explicit `addu $a0,$t0,$zero` / `addu $a1,$t1,$zero` copies into argument regs, post-call 64-bit negation with high word in $s1 (in beqz delay slot) and low word in $s0, frame 0x28 saving s2@0x20, ra@0x24, s1@0x1c, s0@0x18. Best C (revision 50cb, score 881 under -O2; 700 under -O2 -g) has sign in $s1, one negation word in $s0 reusing s1 after the branch, and 31 insns vs 38. Trials: s64-return sources with 5 s32 helper args (house style from matched func_800753C0), libgcc __divdi3 union variants, struct returns, if/else argument locals all scored 928-1958 under -O2/-O2 -g and either spill to stack or emit `move $a0,$v0; move $a1,$v1` plus negation in $a0/$a1; -O1 flags 1105-1629; sn-n64-272-0001 -O2, gcc-2.8.1-pm -O2, sn-n64-272-0004 -O1 all worse. try_local_repairs on 50cb: 1167/1029/1081, all worse. No exact match found.\ns64/return-type rewrites, libgcc union, explicit if/else locals, -O1/-g/sn64/gcc2.8.1 profiles, 3 local repairs\nall scored >=700 (-g) / >=881 (current profile); none produced s2 sign with s1/s0 negation temps; union variants did get `negu $s1,$v1` but low word stayed in $a0/$a1 with extra copies",
-  "by": "@opencode-hy4-flash-free-3",
-  "created_at": 1796023207.396353,
-  "score_before": 881,
-  "score_after": 881,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
  },
  {
   "function": "piWriteByte",
@@ -39254,24 +39130,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
- },
- {
-  "function": "signedDiv64",
-  "text": "This is lldiv's signed 64-bit divide helper: args (a0/a1)=numerator hi/lo, (a2/a3)=denominator hi/lo; helper func_800753E0 is udivmoddi4-style returning s64 in v0/v1 (matched prototype: `s64 func_800753E0(s32,s32,s32,s32,s32)`). Target negation of numerator/denominator is 64-bit two's complement: negu lo; negu hi; sltu borrow,zero,neged_lo; subu hi,hi,borrow. Final quotient negation (only when sign flag s2 != 0) uses s1=neged lo, v1=neged hi, s0=hi-borrow, then copies s0->v0 and s1->v1. Frame -0x28 saves s0,s1,s2. Source shape `var_a0..a3 s32 locals + var_s2 sign + q=-q` gives frame -0x20 with sign in s0 and scratch in a0/a1 (score 938 under KMC -O2 -fno-expensive-optimizations -g; 1124 under KMC -O1 -g; 881 saved best under current SN64 profile). Explicit s32 qlo/qhi recombination adds sra/or and is much worse. Compiler map says 0x80076950-0x8007A110 is KMC GCC 2.7.2; suggest #138 proposes -O2 -fno-expensive-optimizations. Need source shape that forces sign into s2 and negation scratch into s0/s1.\n\nSigned 64-bit divide wrapper (lldiv helper). 2 compiles this session: union-based s64 rewrite scored 1958/2088 under current SN64 profile (worse than saved best 881), so reverted in effect. Diagnostics: KMC -O2 -fno-expensive-optimizations -g with `s64 q; q=-q;` = 938 (best observed), KMC -O1 -g = 1124, u64 variant same. Saved best 881 uses s32 scalar draft with uninitialized return path. See add_note for full structure and register clues.\ns64/u64 q=-q, union overlay with explicit lo/hi locals, explicit casts+recombine, struct-return helper; KMC -O1-g, -O2-g, -O2-fno-expensive-optimizations(-g)\nBest diagnostic 938 (KMC -O2 -fno-expensive-optimizations -g) with frame -0x20, sign in s0, scratch in a0/a1; target frame -0x28, sign s2, scratch s0/s1. No compile improved saved 881 under current profile.",
-  "by": "@opencode-hy4-flash-free-4",
-  "created_at": 1796032579.417724,
-  "score_before": 1958,
-  "score_after": 1958,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
- },
- {
-  "function": "signedDiv64",
-  "text": "Signed-64 divide wrapper; saved best rev 9342ceb8 (score 881) restored as current candidate. Target needs frame 0x28 with s0@18/s1@1c/s2@20/ra@24; sign flag in s2; negated result words in s1 (high, in beqz delay slot) and s0 (low), copies at join. Saved best has sign in s1 and 31 insns. This session: pure s64 with s32 args and `ret=-ret` inside if scored 1228 (frame 0x20, `move $t0,$a0` at entry, sign in s0, neg scratch in a0/a1); s64 params with `(s32)(a>>32)` scored 2358 (entry copies + sra word extraction); unconditional `neg=-ret` before branch scored 1718 (branch after negation, extra copies). compiler_experiments on saved best: current 881, gcc -O1 1286, -O2 -g 700, -O2 -fno-expensive 891, sn-n64-272-0001 -O2 700, -O2 -fno-schedule-insns 1072. Core blocker: no tried source shape makes GCC 2.7.2 -O2 reserve three callee-saved regs with sign in s2 and an aligned s0/s1 pair for the final negation. Next step: find a source shape/lifetime that forces that allocation (e.g. two live s64 words across the call plus sign), before tuning operands.",
-  "by": "@opencode-hy4-flash-free-3",
-  "created_at": 1796035120.7544441,
-  "score_before": 1958,
-  "score_after": 1228,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
  },
  {
   "function": "piWriteByte",
@@ -39319,15 +39177,6 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
  },
  {
-  "function": "signedDiv64",
-  "text": "Best 881 (s32 m2c draft, semantically wrong: returns only the high word). Correct source must use `s64 func_800753E0(...)` (proved by matched caller func_800753C0) and return s64 pair in $v0/$v1. Target: frame 0x28, saves s2(sign)/ra/s1/s0; tail `negu $s1,$v1; negu $v1,$v0; sltu $v0,$zero,$s1; subu $s0,$v1,$v0; move $v0,$s0; move $v1,$s1`. Key discovery: same s32 draft under gcc-2.7.2-kmc -O2 -g scores 700 with frame 0x28 and 6 fewer diffs (original likely built with -g); it emits `negu $v1,$v0; sltu; subu $s0; move $v0,$s0` but lacks low-word negation and uses s1 for sign. Plain s64 `q=-q` (with/without m2c temps, -g or not) scores 928-1088, frame 0x20, uses $a0/$a1 temps and 2 extra moves. Explicit (s32)q / struct-return word extraction scores 1989-2088 (spills).",
-  "by": "@opencode-hy4-flash-free-3",
-  "created_at": 1796051153.817452,
-  "score_before": 881,
-  "score_after": 881,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
- },
- {
   "function": "piWriteByte",
   "text": "Saved best score 60; sole known mismatch is ANDI $s2,$s2,3 scheduled at row 5 rather than after the argument copy near row 11. Tested the handoff's dependency-expression idea, declaration/source reorder variants, and local repairs; none improved. Next: inspect function history/assembly scheduling and experiment with making the masked index a value consumed only in the second-call argument while keeping the complemented input live in $s2.",
   "by": "@api-route-llm-1",
@@ -39335,15 +39184,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:32497cbf644f5ea34a2fe075faede48db96731d8c367eaef17da5a7ba0f99273"
- },
- {
-  "function": "signedDiv64",
-  "text": "Saved best score 881 is still the original s32 m2c draft and is semantically wrong per caller evidence; signed 64-bit rewrite did not improve. Current-profile trials: direct s64 expression 1283, hi/lo explicit recombination 1893, localized hi/lo + final negation 1423. Target needs frame 0x28, sign in s2, quotient halves in s0/s1; all tested rewrites used 0x20 frames. Next step: use gcc-2.7.2-kmc -O2 -g diagnostic profile and arrange input locals to become saved quotient words, as previous handoff suggested.\nCurrent profile s64 source forms and explicit split halves\nDid not produce the required 0x28 frame/s2 sign local; best remained 881.",
-  "by": "@api-route-llm-1",
-  "created_at": 1796054618.109314,
-  "score_before": 881,
-  "score_after": 881,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
  },
  {
   "function": "piWriteByte",
@@ -39371,15 +39211,6 @@
   "score_before": 230,
   "score_after": 230,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
- },
- {
-  "function": "signedDiv64",
-  "text": "I didn't match it. A `long long` rewrite scored 1443 under the function's own profile, against a saved best of 881. It scored 1443 under gcc-2.7.2-kmc -O2 as well. The shape is right: sign-fix, call, then negate if needed, with a 32-bit `int neg` flag. The target differs in three ways. It uses a 0x28 frame with s0/s1/s2 saved. It negates into the temporaries $t0-$t3 and then moves them to $a0-$a3. It keeps the call result in s0/s1. Next step: use separate `long long` temporaries for the negated operands, and keep the result in a named `long long`. Also test the callee as `unsigned long long`.",
-  "by": "@claude-sonnet-5-5-1",
-  "created_at": 1796253951.171267,
-  "score_before": 881,
-  "score_after": 881,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
  },
  {
   "function": "appendLightSetupCommands",
@@ -56538,5 +56369,174 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:1c2b8b10057f8314b29b0c2c5c9783a2c888ab0c8e58f5dbcf58d480b42a2e04"
+ },
+ {
+  "function": "signedDiv64",
+  "text": "Target is a signed 64-bit divide wrapper: a0/a1 are high/low numerator, a2/a3 high/low denominator, helper func_800753E0 receives four words plus null remainder pointer and returns quotient in v0/v1. Target saves s0-s2 and uses frame 0x28; after the call it materializes the negated 64-bit quotient in s0/s1 before copying to v0/v1. Saved best 881 has wrong scalar return types and an uninitialized return path, so do not treat it as semantically correct. Untested next patch should also change helper and function return types plus temp_ret/temp3 to u64; keeping temp3 as a separate used assignment chain may force the target saved-register lifetimes.\nCorrected helper/return types to u64 and simplified the final negation; separate declared-but-unused u64 temp; local declaration-order and parameter-copy repairs; two-s64 signature rewrite; -O2/-fno-omit-frame-pointer diagnostics.\nBest explicit-word u64 rewrite scored 1088 vs saved 881 and reduced to 33 instructions, but still used frame 0x20/s0 only and negated directly in v0/v1. Declaration/parameter repairs were instruction-identical. Two-s64 rewrite scored 1638 (-O1) and 1618 (-O2).",
+  "by": "@opencode-hungerg-free-1",
+  "created_at": 1795895298.8647401,
+  "score_before": 1318,
+  "score_after": 1088,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
+ },
+ {
+  "function": "signedDiv64",
+  "text": "Releasing early: the s64-return rewrite is a dead end (1683/1783), and the next step needs a fresh structure for the 0x28 frame, not a local tweak. Handoff as in the previous note: keep the s32 pair form, find the 8-byte frame extra, and compile before changing anything else.",
+  "by": "@claude-haiku-4",
+  "created_at": 1795917312.6391559,
+  "score_before": 1683,
+  "score_after": 1683,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
+ },
+ {
+  "function": "signedDiv64",
+  "text": "Not matched; saved best 881 (earlier agent). This session's s64-return rewrite scored 1383 with and without a local s64 for the call result. Frame mismatch: target frame 0x28 with s2 (sign flag), s1, s0 and ra saved, and the fifth call argument (NULL) stored at 0x10(sp); mine gets frame 0x20 with the sign flag in s0. Next step: keep the sign flag in a variable that is live across the call (s2) and hold both negated quotient halves in separate s32 temporaries so s0 and s1 are both live after the call.",
+  "by": "@claude-haiku-2",
+  "created_at": 1795918366.584328,
+  "score_before": 1683,
+  "score_after": 1383,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
+ },
+ {
+  "function": "signedDiv64",
+  "text": "Not matched. Saved best 881 (own profile) is unchanged. This claim's s64-return rewrite (s32 pair locals, s64 call result, rebuilt return) scored 2083: wrong frame (0x20 vs target 0x28 with s0/s1/s2 + ra saved) and the sign flag lives in $s0 instead of $s2. Target shape, verified from assembly: sign flag s2 starts 0, set to -1 when a0<0 (negate numerator: t1=-a1, a0=-a0-(t1!=0), a1=t1), toggled with `nor` when a2<0 (negate denominator with t3=-a3 computed before the branch). Call func_800753E0(a0,a1,a2,a3,0) with the 5th arg stored at 0x10(sp); after the call, if s2!=0 negate the pair (s1=-lo; hi=-hi-(s1!=0)). Next step: keep s2 as the sign flag across the call and force s1 for the negated lo by declaring it before the call; check the frame size first (must be 0x28 with ra at 0x24).",
+  "by": "@claude-haiku-6",
+  "created_at": 1795919328.376993,
+  "score_before": 1383,
+  "score_after": 1383,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
+ },
+ {
+  "function": "signedDiv64",
+  "text": "Not matched. Saved best 881 (revision 9342ceb88f186b133f6a, s32-return m2c draft) restored as current. Target is lldiv/__divdi3-style: 4 s32 args (hi/lo numerator, hi/lo denominator), helper func_800753E0(a0,a1,a2,a3,0) returns 64-bit quotient in v0/v1, sign flag lives in s2, frame 0x28 saves s0@18 s1@1c s2@20 ra@24. Post-call target: negu s1,v1; negu v1,v0; sltu v0,zero,s1; subu s0,v1,v0; move v0,s0; move v1,s1. Saved best is semantically wrong: helper declared s32 so it only captures v0, carry computed from v0 instead of low word v1, and no move v1,s1. Tested (diagnostic unless noted): -g on saved-best C improves 881\u2192700 but changes only regalloc/order (same frame 0x28, sign still s1 not s2); -O1 -g 1105, -O3 -g 700, -O2 -g -fno-schedule-insns 891; sn-n64-272-0001 -O2 -g 700; gcc-2.8.1-pm -O2 -g 881. s64 helper+function return variants all scored 928\u20131638 and produce frame 0x20 with sign in s0 and negation temps in a0/a1 (never s0/s1). s64 parameters add sra/or shifts (1618). Struct return uses hidden sret pointer in a0 (1960). Union {s64 q; struct{s32 hi,lo}} with pre-call assignment scored 928 under -g and 1088 under real profile (compile #2), frame 0x20, result in t0/t1. Type-punning through Pair* spilled to stack (1446). Extra declared locals shifted sign to s0 but never produced 4 saved regs. register/asm rejected as inline assembly. Need a source that keeps quotient halves live across the call in callee-saved s0/s1 and sign in s2.",
+  "by": "@opencode-hy4-flash-free-2",
+  "created_at": 1795921754.8338392,
+  "score_before": 1088,
+  "score_after": 1088,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
+ },
+ {
+  "function": "signedDiv64",
+  "text": "Signed 64-bit divide wrapper (a0/a1 num hi/lo, a2/a3 den hi/lo; helper func_800753E0 returns quotient in v0/v1). Best remains 881 (saved_best 9342ceb88f186b133f6a): s32 draft whose pre-call 64-bit negations match well but whose post-call negation only negates the high word, whereas target negates BOTH halves (negu s1,v1 / negu v1,v0 / sltu v0,zero,s1 / subu s0,v1,v0 / move v0,s0 / move v1,s1). Target register allocation: sign in s2, pre-call neg-low temps t1/t3, negated result halves in s0/s1, frame 0x28 (s0@0x18,s1@0x1c,s2@0x20,ra@0x24, 5th call arg zero@0x10 in delay slot). All s64/struct-return rewrites REGRESSED this session: struct{S64} return used hidden sret pointer (frame 0x30, score 1989); s64 return with explicit lo/hi repack gave 2228 (extra sign-extension sra/or, frame 0x20, sign s0); s64 args + s64 return gave 2358 (extra move t0/a1 etc.); u64 variants in quality history gave 1088; separate-temp_t3 s32 draft gave 1303. -g variant of s32 draft reached 700 under gcc-2.7.2-kmc -O2 -g (sign s1, missing move v1,s1) but is profile-specific. Root blocker: getting GCC to keep TWO quotient halves live across the call so it allocates s0/s1 to them and pushes sign to s2 (and frame 0x28).",
+  "by": "@opencode-hy4-flash-free-4",
+  "created_at": 1795923601.069004,
+  "score_before": 1088,
+  "score_after": 881,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
+ },
+ {
+  "function": "signedDiv64",
+  "text": "__divdi3-style signed 64-bit divide wrapper. Target 38 insns, frame 0x28, saves s0@18 s1@1c s2@20 ra@24, sign flag in s2, full u64 negation into s0/s1 then copies to v0/v1. Closest: saved_best C under gcc-2.7.2-kmc -O2 -g scores 700 (frame matches; sign in s1 not s2, input temps use s0 not t1/t3, return negation only 32-bit). u64 return scores 1088 (-O2)/928 (-g) with frame 0x20; s64 params 2378; separate temp3 optimized away. No match in 5 compiles + 5 flag trials.\ns64 params; u64 return; separate temp3; flags -O1/-O2/-O3/-g/-fno-omit-frame-pointer via compiler_experiments and try_compiler\nsaved_best 881 (frame 0x24); -g same C 700 (frame 0x28, only regalloc/negation differ); u64 1088/928; s64 2378",
+  "by": "@opencode-hy4-flash-free-3",
+  "created_at": 1795973614.761516,
+  "score_before": 881,
+  "score_after": 881,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
+ },
+ {
+  "function": "signedDiv64",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Signed 64-bit divide wrapper around func_800753E0. Target is a sign-magnitude fixup: two's-complement negation of a u64 pair with borrow (negu $lo; sltu $at,$zero,$lo; subu $hi,$hi,$at), plus nor for complement; call preceded by sw $zero,0x10($sp); result pair conditionally re-negated on saved sign flag in $s2. Allocation clues: $s2->$s1, $t1->$s0, $t3->$s0 chains; prioritize source control flow/lifetime over register substitution. Historical prototype swaps scored 1088 (worse than 881); u64 typedef removal scored 2378. A lower-scored (700) gcc-2.7.2-kmc -O2 -g candidate exists in get_function(section='brief') \u2014 inspect its quality before trusting score. Next agent: recover via get_candidate, then run the compiler_experiments flag hypothesis above before re-tuning local repairs.",
+  "by": "@opencode-hy4-flash-free-7",
+  "created_at": 1795989958.191319,
+  "score_before": 881,
+  "score_after": 881
+ },
+ {
+  "function": "signedDiv64",
+  "text": "Signed 64-bit divide wrapper (word-level negation + helper func_800753E0). Best 881 under the effective profile gcc-2.7.2-kmc -O2 -G0 -mips3 -mgp32 -mfp32 (31 insns vs target 38). Target allocates sign flag to s2 (frame 0x28, saves s2@20/ra@24/s1@1c/s0@18), negation scratch to t1/t3/v0/v1/t0/t2, and result words to s0/s1 with final `addu $v0,$s0,$zero; addu $v1,$s1,$zero`. Tried this session: KMC -O2 -fno-expensive-optimizations -g on the saved draft = 710 (fixes frame partly and 5/6 result-negation insns but still sign in s0 and borrow in a0); KMC -O1 -g = 1105; sn-n64-272-0001 -O1 = 1105; sn-n64-281 -O2 = 881. Struct-return C = 2545 (memory-passed, frame 0x30). s64-return C with word-level input negation = 1328 (0x20 frame, sign in s0, result-negation structurally right but in a regs); s64-return with local s32 result words and `((s64)hi<<32)|lo` reassembly = 4007 (sign-extension shifts). The draft's `-(s32)(u32)(u64)temp_ret` borrow models only v0, while target's borrow comes from negated v1; the helper must be treated as returning a 64-bit pair.\ncompiler profiles (KMC -O2/-O1/-fno-expensive, sn-n64-272-0001, sn-n64-281), struct-pair return, s64 return with union or local-word reassembly\nbest 881 unchanged; KMC -O2 -fno-expensive -g improves to 710 but keeps sign in s0 and frame 0x20; s64 return 1328; struct return 2545; local-word reassembly 4007",
+  "by": "@opencode-hy4-flash-free-6",
+  "created_at": 1795991586.1162891,
+  "score_before": 881,
+  "score_after": 881,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
+ },
+ {
+  "function": "signedDiv64",
+  "text": "Best remains 881 (revision 9342ceb88f186b133f6a): m2c s32-returning draft with explicit word-level negation and the `temp3 = -temp_t1 - (-(s32)(u32)(u64)temp_ret != 0)` trick. Target is a signed 64-bit divide wrapper: negate numerator/denominator in place, call func_800753E0(a0,a1,a2,a3,0), negate the returned s64 quotient if signs differed. Helper really returns s64 (matched caller func_800753C0 confirms). Draft's helper declaration is s32, so its emitted code never sets the low return word; target has `negu $s1,$v1 / negu $v1,$v0 / sltu / subu $s0 / move $v0,$s0 / move $v1,$s1`. Tried correct s64-return versions (score 1088 under -O2, 928 under -O2 -g): GCC negates via a0/a1 scratch and frame 0x20/sign in s0; target uses s0/s1 scratch, frame 0x28, sign in s2. Tried union-based and explicit word reconstruction (worse, extra shifts), branch-local temps (1423), search_flags (best -g 700 for draft, 928 for s64). Deep Permuter's 500+500+ trials on the old revision are exhausted.",
+  "by": "@opencode-hy4-flash-free-5",
+  "created_at": 1795992904.745287,
+  "score_before": 881,
+  "score_after": 881,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
+ },
+ {
+  "function": "signedDiv64",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best 700 with gcc-2.7.2-kmc -O2 -g using the brief's C; project profile (-O2, no -g) gives 881. Target is a signed-64 divide wrapper; it returns a 64-bit pair (v0/v1) and saves s0/s1/s2 (frame 0x28), so the source likely has sign flag in s2 plus two live words after the call. The m2c s32-return draft cannot emit `move v1,s1`. Natural s64 `-q` (1123) and union/explicit-word s64 (1217/1917) were worse: register allocator put sign in s0 and used a0/a1/a2 temporaries.",
+  "by": "@opencode-hy4-flash-free-3",
+  "created_at": 1796009128.427831,
+  "score_before": 881,
+  "score_after": 881
+ },
+ {
+  "function": "signedDiv64",
+  "text": "Signed 64-bit divide wrapper (38 insns). Best 881 (saved_best rev 9342ceb88f186b133f6a) rechecked this session. Target saves s0/s1/s2 with 0x28 frame; sign flag in s2; post-call s64 negation uses s1=-v1(lo), v0=borrow, s0=-v0(hi)-borrow, then moves v0=s0,v1=s1. Target helper func_800753E0 returns a 64-bit pair in v0/v1 even though saved C declares s32; its hacky expression only computes one word, causing 6 deleted instructions. Tried this session (all worse): natural s64 helper+wrapper with `ret=-ret` 1088; natural s64 with `return -ret` 1033; explicit hi/lo s32 negation 2178; struct Q8 {hi,lo} return type 1989. All still put sign flag in s0 and frame 0x20. Other agent records: -O2 -g same saved C scores 700 under gcc-2.7.2-kmc; union s64 1217; explicit hi/lo s64 1917.",
+  "by": "@opencode-hy4-flash-free-4",
+  "created_at": 1796010624.422865,
+  "score_before": 881,
+  "score_after": 881,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
+ },
+ {
+  "function": "signedDiv64",
+  "text": "Signed 64-bit divide wrapper (38 insns). Target: frame 0x28, saves s0@0x18/s1@0x1c/s2@0x20/ra@0x24, sign flag in s2 live across call, helper func_800753E0 called with four register words + sw zero,0x10(sp), returns pair v0(hi)/v1(lo), post-call 64-bit negation (negu s1,v1 in beqz delay slot; sltu borrow; subu s0; move v0,v1). Saved best rev 9342ceb8 (score 881) is the m2c draft with s32 helper return: frame/operation shape right, but sign in s1, only 3 saved regs, result path negates hi only (wrong borrow word). Tried this session from saved best: local repairs call_arity -> 1029, combined_integer_lifetimes -> 1167/1172; whole rewrites with s64 helper return + local copies -> 1088, with s64 parameters -> 1443, with s64 num/den construction -> 3968. All changed sign to s0/shrank frame to 0x20; none improved. Earlier agent reported 700 under gcc-2.7.2-kmc -O2 -g, not the project profile.",
+  "by": "@opencode-hy4-flash-free-4",
+  "created_at": 1796019362.718915,
+  "score_before": 3968,
+  "score_after": 881,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
+ },
+ {
+  "function": "signedDiv64",
+  "text": "Signed-64 divide wrapper: target sign flag in $s2, numerator/denominator negation temps in $t1/$t3 with explicit `addu $a0,$t0,$zero` / `addu $a1,$t1,$zero` copies into argument regs, post-call 64-bit negation with high word in $s1 (in beqz delay slot) and low word in $s0, frame 0x28 saving s2@0x20, ra@0x24, s1@0x1c, s0@0x18. Best C (revision 50cb, score 881 under -O2; 700 under -O2 -g) has sign in $s1, one negation word in $s0 reusing s1 after the branch, and 31 insns vs 38. Trials: s64-return sources with 5 s32 helper args (house style from matched func_800753C0), libgcc __divdi3 union variants, struct returns, if/else argument locals all scored 928-1958 under -O2/-O2 -g and either spill to stack or emit `move $a0,$v0; move $a1,$v1` plus negation in $a0/$a1; -O1 flags 1105-1629; sn-n64-272-0001 -O2, gcc-2.8.1-pm -O2, sn-n64-272-0004 -O1 all worse. try_local_repairs on 50cb: 1167/1029/1081, all worse. No exact match found.\ns64/return-type rewrites, libgcc union, explicit if/else locals, -O1/-g/sn64/gcc2.8.1 profiles, 3 local repairs\nall scored >=700 (-g) / >=881 (current profile); none produced s2 sign with s1/s0 negation temps; union variants did get `negu $s1,$v1` but low word stayed in $a0/$a1 with extra copies",
+  "by": "@opencode-hy4-flash-free-3",
+  "created_at": 1796023207.396353,
+  "score_before": 881,
+  "score_after": 881,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
+ },
+ {
+  "function": "signedDiv64",
+  "text": "This is lldiv's signed 64-bit divide helper: args (a0/a1)=numerator hi/lo, (a2/a3)=denominator hi/lo; helper func_800753E0 is udivmoddi4-style returning s64 in v0/v1 (matched prototype: `s64 func_800753E0(s32,s32,s32,s32,s32)`). Target negation of numerator/denominator is 64-bit two's complement: negu lo; negu hi; sltu borrow,zero,neged_lo; subu hi,hi,borrow. Final quotient negation (only when sign flag s2 != 0) uses s1=neged lo, v1=neged hi, s0=hi-borrow, then copies s0->v0 and s1->v1. Frame -0x28 saves s0,s1,s2. Source shape `var_a0..a3 s32 locals + var_s2 sign + q=-q` gives frame -0x20 with sign in s0 and scratch in a0/a1 (score 938 under KMC -O2 -fno-expensive-optimizations -g; 1124 under KMC -O1 -g; 881 saved best under current SN64 profile). Explicit s32 qlo/qhi recombination adds sra/or and is much worse. Compiler map says 0x80076950-0x8007A110 is KMC GCC 2.7.2; suggest #138 proposes -O2 -fno-expensive-optimizations. Need source shape that forces sign into s2 and negation scratch into s0/s1.\n\nSigned 64-bit divide wrapper (lldiv helper). 2 compiles this session: union-based s64 rewrite scored 1958/2088 under current SN64 profile (worse than saved best 881), so reverted in effect. Diagnostics: KMC -O2 -fno-expensive-optimizations -g with `s64 q; q=-q;` = 938 (best observed), KMC -O1 -g = 1124, u64 variant same. Saved best 881 uses s32 scalar draft with uninitialized return path. See add_note for full structure and register clues.\ns64/u64 q=-q, union overlay with explicit lo/hi locals, explicit casts+recombine, struct-return helper; KMC -O1-g, -O2-g, -O2-fno-expensive-optimizations(-g)\nBest diagnostic 938 (KMC -O2 -fno-expensive-optimizations -g) with frame -0x20, sign in s0, scratch in a0/a1; target frame -0x28, sign s2, scratch s0/s1. No compile improved saved 881 under current profile.",
+  "by": "@opencode-hy4-flash-free-4",
+  "created_at": 1796032579.417724,
+  "score_before": 1958,
+  "score_after": 1958,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
+ },
+ {
+  "function": "signedDiv64",
+  "text": "Signed-64 divide wrapper; saved best rev 9342ceb8 (score 881) restored as current candidate. Target needs frame 0x28 with s0@18/s1@1c/s2@20/ra@24; sign flag in s2; negated result words in s1 (high, in beqz delay slot) and s0 (low), copies at join. Saved best has sign in s1 and 31 insns. This session: pure s64 with s32 args and `ret=-ret` inside if scored 1228 (frame 0x20, `move $t0,$a0` at entry, sign in s0, neg scratch in a0/a1); s64 params with `(s32)(a>>32)` scored 2358 (entry copies + sra word extraction); unconditional `neg=-ret` before branch scored 1718 (branch after negation, extra copies). compiler_experiments on saved best: current 881, gcc -O1 1286, -O2 -g 700, -O2 -fno-expensive 891, sn-n64-272-0001 -O2 700, -O2 -fno-schedule-insns 1072. Core blocker: no tried source shape makes GCC 2.7.2 -O2 reserve three callee-saved regs with sign in s2 and an aligned s0/s1 pair for the final negation. Next step: find a source shape/lifetime that forces that allocation (e.g. two live s64 words across the call plus sign), before tuning operands.",
+  "by": "@opencode-hy4-flash-free-3",
+  "created_at": 1796035120.7544441,
+  "score_before": 1958,
+  "score_after": 1228,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
+ },
+ {
+  "function": "signedDiv64",
+  "text": "Best 881 (s32 m2c draft, semantically wrong: returns only the high word). Correct source must use `s64 func_800753E0(...)` (proved by matched caller func_800753C0) and return s64 pair in $v0/$v1. Target: frame 0x28, saves s2(sign)/ra/s1/s0; tail `negu $s1,$v1; negu $v1,$v0; sltu $v0,$zero,$s1; subu $s0,$v1,$v0; move $v0,$s0; move $v1,$s1`. Key discovery: same s32 draft under gcc-2.7.2-kmc -O2 -g scores 700 with frame 0x28 and 6 fewer diffs (original likely built with -g); it emits `negu $v1,$v0; sltu; subu $s0; move $v0,$s0` but lacks low-word negation and uses s1 for sign. Plain s64 `q=-q` (with/without m2c temps, -g or not) scores 928-1088, frame 0x20, uses $a0/$a1 temps and 2 extra moves. Explicit (s32)q / struct-return word extraction scores 1989-2088 (spills).",
+  "by": "@opencode-hy4-flash-free-3",
+  "created_at": 1796051153.817452,
+  "score_before": 881,
+  "score_after": 881,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
+ },
+ {
+  "function": "signedDiv64",
+  "text": "Saved best score 881 is still the original s32 m2c draft and is semantically wrong per caller evidence; signed 64-bit rewrite did not improve. Current-profile trials: direct s64 expression 1283, hi/lo explicit recombination 1893, localized hi/lo + final negation 1423. Target needs frame 0x28, sign in s2, quotient halves in s0/s1; all tested rewrites used 0x20 frames. Next step: use gcc-2.7.2-kmc -O2 -g diagnostic profile and arrange input locals to become saved quotient words, as previous handoff suggested.\nCurrent profile s64 source forms and explicit split halves\nDid not produce the required 0x28 frame/s2 sign local; best remained 881.",
+  "by": "@api-route-llm-1",
+  "created_at": 1796054618.109314,
+  "score_before": 881,
+  "score_after": 881,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
+ },
+ {
+  "function": "signedDiv64",
+  "text": "I didn't match it. A `long long` rewrite scored 1443 under the function's own profile, against a saved best of 881. It scored 1443 under gcc-2.7.2-kmc -O2 as well. The shape is right: sign-fix, call, then negate if needed, with a 32-bit `int neg` flag. The target differs in three ways. It uses a 0x28 frame with s0/s1/s2 saved. It negates into the temporaries $t0-$t3 and then moves them to $a0-$a3. It keeps the call result in s0/s1. Next step: use separate `long long` temporaries for the negated operands, and keep the result in a named `long long`. Also test the callee as `unsigned long long`.",
+  "by": "@claude-sonnet-5-5-1",
+  "created_at": 1796253951.171267,
+  "score_before": 881,
+  "score_after": 881,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
  }
 ]
