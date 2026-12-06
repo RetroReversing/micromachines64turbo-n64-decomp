@@ -9,7 +9,7 @@ s32 func_800D3A58(s16, s16, s16);
 s32 func_800D3BD0();
 s32 func_800D3EE8();
 s32 func_800D3F68();
-s32 func_800E4120(s32 *, s16, s16, s16, s32);
+s32 setRacerTrackProbes(s32 *, s16, s16, s16, s32);
 s32 func_800E428C(s32 *, s16, s16, s16);
 s32 startSequenceTween();
 extern s32 raceMode[];
@@ -247,7 +247,7 @@ void runSequenceStep(void)
       }
 
       case 8:
-        func_800E4120(&D_80125280, *((s16 *) (((char *) temp_s3) + 2)), *((s16 *) (((char *) temp_s3) + 4)), *((s16 *) (((char *) temp_s3) + 6)), (s32) (*((s16 *) (((char *) temp_s3) + 8))));
+        setRacerTrackProbes(&D_80125280, *((s16 *) (((char *) temp_s3) + 2)), *((s16 *) (((char *) temp_s3) + 4)), *((s16 *) (((char *) temp_s3) + 6)), (s32) (*((s16 *) (((char *) temp_s3) + 8))));
         return;
 
       case 9:

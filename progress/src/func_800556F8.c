@@ -1,6 +1,6 @@
 s32 playSfxAtPosition(s32, s32, s32, void *);
 void *func_80068BC0(void);
-s32 func_800E4120(s32 *, s32, s32, s32, s32);
+s32 setRacerTrackProbes(s32 *, s32, s32, s32, s32);
 extern s32 racerSlotCount;
 extern s16 D_800B8652;
 extern u16 bobBaseOffset;
@@ -38,9 +38,9 @@ void func_800556F8(u8 *arg0) {
         s32 *base;
 
         if (cameraSmoothingEnabled != 0 && (*(base = &D_80125340)) > -(D_8013283C + 0x1F4)) {
-            func_800E4120((s32 *)((s8 *)base - 0xC0), 0x1C2, 0x190, 0x190, 0x46);
+            setRacerTrackProbes((s32 *)((s8 *)base - 0xC0), 0x1C2, 0x190, 0x190, 0x46);
         } else {
-            func_800E4120(&D_80125280, 0xFA, 0xC8, 0xC8, 0x46);
+            setRacerTrackProbes(&D_80125280, 0xFA, 0xC8, 0xC8, 0x46);
         }
     }
 }

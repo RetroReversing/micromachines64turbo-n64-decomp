@@ -20,48 +20,48 @@ extern s16 D_80125028;
 extern s16 D_8012502A;
 extern s16 D_8012502C;
 
-/* Refreshes a racer's three track probes when its track index changes, skipping while the racer's flag is set. */ void updateRacerTrackProbes(void *racer, u16 trackIndex) {
-  s32 probeTableValue;
-  s32 tableOffset;
+void updateRacerTrackProbes(void *arg0, u16 arg1) {
+  s32 var_a0_2;
+  s32 temp_s0;
 s32 __repair_phase_temp_s0;
   
-  u16 wrappedIndex;
-  void *probeTarget;
-  wrappedIndex = trackIndex;
-  if (((u32) (wrappedIndex & 0xFFFF) >= 0x32U) && (raceMode == 0))
+  u16 var_a0;
+  void *var_a1;
+  var_a0 = arg1;
+  if (((u32) (var_a0 & 0xFFFF) >= 0x32U) && (raceMode == 0))
   {
-    wrappedIndex = trackIndex - 0x32;
+    var_a0 = arg1 - 0x32;
   }
-  if (((wrappedIndex & 0xFFFF) != (*(u16 *)((s8 *)racer + 0x74))) && ((*(u8 *)((s8 *)racer + 0x69)) == 0))
+  if (((var_a0 & 0xFFFF) != (*(u16 *)((s8 *)arg0 + 0x74))) && ((*(u8 *)((s8 *)arg0 + 0x69)) == 0))
   {
-    (*(u16 *)((s8 *)racer + 0x74)) = wrappedIndex;
+    (*(u16 *)((s8 *)arg0 + 0x74)) = var_a0;
     if (D_8010066B != 0)
     {
-      updateTrackProbe((*(s16 *)((s8 *)&D_8012502A + 0)), racer + 0x80, 0x46);
-      updateTrackProbe((*(s16 *)((s8 *)&D_8012502A + 2)), racer + 0x94, 0x46);
-      probeTableValue = (*(s16 *)((s8 *)&D_8012502A + (-2)));
-      probeTarget = racer + 0xA8;
+      updateTrackProbe((*(s16 *)((s8 *)&D_8012502A + 0)), arg0 + 0x80, 0x46);
+      updateTrackProbe((*(s16 *)((s8 *)&D_8012502A + 2)), arg0 + 0x94, 0x46);
+      var_a0_2 = (*(s16 *)((s8 *)&D_8012502A + (-2)));
+      var_a1 = arg0 + 0xA8;
       goto block_10;
     }
-    if ((*(u8 *)((s8 *)racer + 0x68)) != 0)
+    if ((*(u8 *)((s8 *)arg0 + 0x68)) != 0)
     {
-      do { tableOffset = (wrappedIndex & 0xFFFF) * 3; } while (0);
-      updateTrackProbe(*(&D_8012502A + tableOffset), racer + 0x80, 0x46);
-      updateTrackProbe(*(&D_8012502C + tableOffset), racer + 0x94, 0x46);
-      func_800E430C(*(&D_80125028 + tableOffset), racer + 0xA8, 0x46);
-      (*(u8 *)((s8 *)racer + 0x68)) = 0U;
+      do { temp_s0 = (var_a0 & 0xFFFF) * 3; } while (0);
+      updateTrackProbe(*(&D_8012502A + temp_s0), arg0 + 0x80, 0x46);
+      updateTrackProbe(*(&D_8012502C + temp_s0), arg0 + 0x94, 0x46);
+      func_800E430C(*(&D_80125028 + temp_s0), arg0 + 0xA8, 0x46);
+      (*(u8 *)((s8 *)arg0 + 0x68)) = 0U;
     }
     else
     {
-      do { __repair_phase_temp_s0 = (wrappedIndex & 0xFFFF) * 3; } while (0);
-      updateTrackProbe(*(&D_8012502A + __repair_phase_temp_s0), racer + 0x80, 0x46);
-      updateTrackProbe(*(&D_8012502C + __repair_phase_temp_s0), racer + 0x94, 0x46);
-      probeTableValue = *(&D_80125028 + __repair_phase_temp_s0);
-      probeTarget = racer + 0xA8;
+      do { __repair_phase_temp_s0 = (var_a0 & 0xFFFF) * 3; } while (0);
+      updateTrackProbe(*(&D_8012502A + __repair_phase_temp_s0), arg0 + 0x80, 0x46);
+      updateTrackProbe(*(&D_8012502C + __repair_phase_temp_s0), arg0 + 0x94, 0x46);
+      var_a0_2 = *(&D_80125028 + __repair_phase_temp_s0);
+      var_a1 = arg0 + 0xA8;
       block_10:
-      func_800E430C(probeTableValue, probeTarget, 0x46);
+      func_800E430C(var_a0_2, var_a1, 0x46);
     }
-    (*(s16 *)((s8 *)racer + 0xBC)) = 0;
+    (*(s16 *)((s8 *)arg0 + 0xBC)) = 0;
   }
 }
 

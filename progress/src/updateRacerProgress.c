@@ -32,7 +32,7 @@ void spawnRaceMessage(s16); /* matched callee */
 M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
 s16 func_8003F46C(void *);                          /* extern */
 M2C_UNK assignNextRacerToPlace(void *);                      /* extern */
-M2C_UNK func_800E4120(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
+M2C_UNK setRacerTrackProbes(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 extern s32 raceMode;
 extern u8 altSoundMode;
 extern s32 D_8009326C;
@@ -126,7 +126,7 @@ extern M2C_UNK func_800D17AC;
                                     spawnRaceMessage(0);
                                     func_800D07F8(0x19A, (s32) &func_800D17AC, 0);
                                     func_800D07F8(0x1A4, (s32) &func_8003EF4C, 0);
-                                    func_800E4120(&D_80125280, 0x190, 0x190, 0x200, 0x78);
+                                    setRacerTrackProbes(&D_80125280, 0x190, 0x190, 0x200, 0x78);
                                     func_80040628(arg0);
                                 }
                             } else {

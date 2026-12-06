@@ -16,7 +16,7 @@ s32 playSfxAtPosition();
 s32 updateRacerStartSpeeds();
 s32 func_80066CE0();
 s32 freeObjectNode();
-s32 func_800E4120();
+s32 setRacerTrackProbes();
 s32 func_800E4540();
 s32 func_800E4624();
 extern s32 racersFinished;
@@ -80,14 +80,14 @@ static inline short __repair_store_halfword(int x){x=(unsigned int)x<<16;x=(int)
     if (frameTimerS16 == 3) {
         if ((raceHudPage / 10) == 2) {
             unusedA2 = 0x12C;
-          func_800E4120(D_80125280, 0x12C, unusedA2, 0x578, 0x46);
+          setRacerTrackProbes(D_80125280, 0x12C, unusedA2, 0x578, 0x46);
         } else {
             unusedA2 = 0xFA;
-          func_800E4120(D_80125280, 0x12C, unusedA2, 0x578, 0x46);
+          setRacerTrackProbes(D_80125280, 0x12C, unusedA2, 0x578, 0x46);
         }
     }
     if (frameTimerS16 == 0x50) {
-        func_800E4120(D_80125280, 0, 0x320, 0, 0x46);
+        setRacerTrackProbes(D_80125280, 0, 0x320, 0, 0x46);
     }
     isPastStart = frameTimerS16 < 0x81;
     if (isPastStart == 0) {

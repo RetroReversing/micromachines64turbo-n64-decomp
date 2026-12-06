@@ -1,4 +1,4 @@
-s32 func_800E4120(s32 *, s16, s16, s16, s32);
+s32 setRacerTrackProbes(s32 *, s16, s16, s16, s32);
 s32 func_800E4640(s32 *, s32, s32, s32);
 s32 func_800E4950(s32, s32);
 s32 func_800E4B6C(s32 *);
@@ -107,7 +107,7 @@ inline static s8 *inline_fn()
         D_8010066A = 1;
         leashRadius = 0xA;
         func_800E4640(camera, cameraOffset[0], cameraOffset[1], cameraOffset[2]);
-        func_800E4120(&D_80125280, *((s16 *) (((char *) (&D_80244042)) + 0)), *((s16 *) (((char *) (&D_80244042)) + 2)), *((s16 *) (((char *) (&D_80244042)) + (-2))), 1);
+        setRacerTrackProbes(&D_80125280, *((s16 *) (((char *) (&D_80244042)) + 0)), *((s16 *) (((char *) (&D_80244042)) + 2)), *((s16 *) (((char *) (&D_80244042)) + (-2))), 1);
     } else {
         temp_a0 = 0x1E;
         if (D_802440B4 == 0) {
@@ -154,7 +154,7 @@ inline static s8 *inline_fn()
             *((u16 *) (((char *) camera) + 0x74)) = (u16) D_80243FA0;
             temp_v1 = ((*((u16 *) (((char *) camera) + 0x74))) * 8) + ((u8 *)&D_80244040);
             D_802440A4 = 0;
-            func_800E4120(camera, *((s16 *) (((char *) temp_v1) + 2)), *((s16 *) (((char *) temp_v1) + 4)), *((s16 *) (((char *) temp_v1) + 0)), 0x1E);
+            setRacerTrackProbes(camera, *((s16 *) (((char *) temp_v1) + 2)), *((s16 *) (((char *) temp_v1) + 4)), *((s16 *) (((char *) temp_v1) + 0)), 0x1E);
         }
     } else {
         var_s0 = 0;
@@ -182,7 +182,7 @@ inline static s8 *inline_fn()
               temp_v0 = (*((u16 *) (((char *) camera) + 0x74))) * 8;
               temp_v1 = temp_v0 + ((u8 *)inline_fn());
               D_802440A4 = (s32) (*((u8 *) (((s8 *) (&D_80244046)) + temp_v0)));
-              func_800E4120(camera, ((s16 *)temp_v1)[1], ((s16 *)temp_v1)[2], ((s16 *)temp_v1)[0], (temp_v0 = 0x1E));
+              setRacerTrackProbes(camera, ((s16 *)temp_v1)[1], ((s16 *)temp_v1)[2], ((s16 *)temp_v1)[0], (temp_v0 = 0x1E));
             }
           }
         } } while (0);
