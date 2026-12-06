@@ -13,7 +13,7 @@ s32 func_80225034_code_80222D60(u8 *, s32, s32);
 extern void *gameState;
 extern s16 D_80096B10;
 extern s32 raceEndPanel;
-extern s32 D_800BBB90;
+extern s32 menuItems;
 extern s32 menuPickedIds;
 extern u8 D_800BBE30;
 extern u8 D_800BBE31;
@@ -63,7 +63,7 @@ extern s32 D_80222C30;
   do
   {
     var_a0 = rowIndex << 5;
-    setHudElementPos(var_a0 + ((u8 *)&D_800BBB90), temp_fp, 0);
+    setHudElementPos(var_a0 + ((u8 *)&menuItems), temp_fp, 0);
     temp = rowIndex * 0x38;
     func_8022489C_code_80222D60(temp + ((u8 *)&menuPickedIds), temp_fp, 0);
     rowIndex += 1;
@@ -112,7 +112,7 @@ extern s32 D_80222C30;
       }
       else
       {
-        rowRecord = (rowIndex << 5) + ((u8 *)&D_800BBB90);
+        rowRecord = (rowIndex << 5) + ((u8 *)&menuItems);
         setHudPanelTint(rowRecord, 0x80, 0x80, 0x80, 0, 0x1000);
         ((s32 (*)(s32 *, s32, s32)) setHudElementPos)(rowRecord, labelX >> 0x10, 0);
         drawHudText(func_800E8B6C(rowIndex), rowRecord, 1);

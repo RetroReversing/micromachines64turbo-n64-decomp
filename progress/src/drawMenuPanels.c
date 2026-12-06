@@ -24,7 +24,7 @@ s32 drawMenuCursor();
 s32 func_80225034_code_80222D60();
 extern s32 gameState;
 extern s16 D_80096B10;
-extern u8 D_800BBB90;
+extern u8 menuItems;
 extern char D_800BBBB0[];
 extern char D_800BBBD0[];
 extern char D_800BBBF0[];
@@ -113,7 +113,7 @@ extern u8 D_80125591;
                 break;
             case 2:
                 gameStateCopy = gameState;
-                drawHudText(RECORD_INDEX(gameStateCopy)*0x510 + gameStateCopy + 0xA9, &D_800BBB90, 1);
+                drawHudText(RECORD_INDEX(gameStateCopy)*0x510 + gameStateCopy + 0xA9, &menuItems, 1);
                 recordAddr = gameState;
                 recordAddr += RECORD_INDEX(recordAddr)*0x510;
                 fieldOffset3 = entryId * 4;
@@ -127,7 +127,7 @@ extern u8 D_80125591;
                 break;
             case 3:
                 gameStateCopy = gameState;
-                drawHudText(RECORD_INDEX(gameStateCopy)*0x510 + gameStateCopy + 0xA9, &D_800BBB90, 1);
+                drawHudText(RECORD_INDEX(gameStateCopy)*0x510 + gameStateCopy + 0xA9, &menuItems, 1);
                 recordAddr = gameState;
                 recordAddr += RECORD_INDEX(recordAddr)*0x510;
                 fieldOffset2 = entryId * 4;

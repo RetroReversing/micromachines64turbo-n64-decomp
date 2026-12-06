@@ -8,7 +8,7 @@ s32 getHudString();
 s32 func_802248D4_code_80222D60();
 extern char slotTable[];
 extern char raceEndPanel[];
-extern char D_800BBB90[];
+extern char menuItems[];
 extern char D_800BBBB0[];
 extern char D_800BBD30[];
 extern char D_800BBD68[];
@@ -34,7 +34,7 @@ void initRaceResultsScreen(void) {
     startMenuTransition(5, 3);
     initHudPanel(slotTable, 1, 1, 1, -0x18, -0x38, 0x50, 0x10);
     initHudPanel(raceEndPanel, 1, 1, 1, 0x40, -0x38, 0x50, 0x10);
-    initHudPanel(D_800BBB90, 3, 2, 0, -0xA0, -0x46, 0x130, 0xC);
+    initHudPanel(menuItems, 3, 2, 0, -0xA0, -0x46, 0x130, 0xC);
     func_802248D4_code_80222D60(D_800BBD30, D_800BD0A0, 3, 0, 0, 0xAA, 0x4A, 0x65, 0x18, 0x18);
     func_802248D4_code_80222D60(D_800BBD68, D_800BD0A0, 3, 0, 0, 0xAA, 0x6C, 0x60, 0x14, 0x12);
     func_802248D4_code_80222D60(D_800BBDA0, D_800BD0A0, 3, 0, 0, 0xAA, 0x84, 0x65, 0x18, 0x18);

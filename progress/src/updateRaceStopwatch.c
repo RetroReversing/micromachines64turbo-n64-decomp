@@ -1,6 +1,6 @@
 void func_80065AD8(void *);
 s32 func_800750F0(u64, u64);
-s64 func_80075130(f64);
+s64 doubleToFixed64(f64);
 f64 func_80075320(u64);
 u64 osGetTime(void);
 extern f64 D_80027178;
@@ -18,7 +18,7 @@ void updateRaceStopwatch(void *arg0) {
   base -= (f64)*(u64 *)arg0;
   base -= (f64)*(u64 *)((char *)arg0 + 0x10);
 
-  ret = func_80075130(base);
+  ret = doubleToFixed64(base);
   *(s64 *)((char *)arg0 + 8) = ret;
   if (D_800BD389 == 0) {
     func_80065AD8(arg0);

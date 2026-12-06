@@ -5,7 +5,7 @@ extern s8 D_800BD388;
 extern u64 osGetTime(void);
 extern s32 func_800750F0(u64, u64);
 extern f64 func_80075320(u64);
-extern s64 func_80075130(f64);
+extern s64 doubleToFixed64(f64);
 
 void func_80066E04(void) {
     u64 t;
@@ -45,7 +45,7 @@ void func_80066E04(void) {
 
     sum = fs0 + fa0;
     hold = (u32)(fs0 * (1.0 / 18446744073709551616.0));
-    p[0] = (u64)func_80075130(sum);
+    p[0] = (u64)doubleToFixed64(sum);
 
     hold = 0; D_800BD388 = hold;
 }

@@ -9,7 +9,7 @@ s32 func_802248D4_code_80222D60(void *, s32, s8, s8, u8, u8, s32, s32, s32, s32)
 extern void *gameState;
 extern s16 D_80096B10;
 extern s32 raceEndPanel;
-extern s32 D_800BBB90;
+extern s32 menuItems;
 extern u8 menuPickedIds[];
 extern s32 D_800BBDF8;
 extern s32 D_800BBE34;
@@ -32,7 +32,7 @@ extern s32 D_80228350_code_80222D60;
     do {
         s32 off = var_s1 * 0x38;
         func_802248D4_code_80222D60((void *)(off + baseAddr), (s32) &D_800BD0A0, 3, 0, 0U, 0xAAU, -0x50, (s32) (s16) (var_s1 * 0x14 - 0x20), 0x62, 0x10);
-        initHudPanel((var_s1 << 5) + (u8 *) &D_800BBB90, 3, 0, 1, -0x60, (s32) (s16) (var_s1 * 0x14 - 0x30), 0x80U, 0xCU);
+        initHudPanel((var_s1 << 5) + (u8 *) &menuItems, 3, 0, 1, -0x60, (s32) (s16) (var_s1 * 0x14 - 0x30), 0x80U, 0xCU);
         var_s1 += 1;
     } while (var_s1 < 7);
     initHudPanel(&raceEndPanel, 3, 2, 0, -0xA0, -0x46, 0x130U, 0xCU);

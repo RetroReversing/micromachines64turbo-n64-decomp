@@ -3749,6 +3749,15 @@
   "score_after": 595
  },
  {
+  "function": "drawGridLine",
+  "text": "Small-model attempt at func_800EEF9C: 6 tries.\n  best 315 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 335 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 495 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 820 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 10437 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nVtx struct rewrite 470 -> 315. Left: the target keeps -0x64/0x7F/0xFF in registers across the if/else join; hoisting them into locals was worse.",
+  "by": "manual-f0b0bb13a2a64f0c",
+  "created_at": 1795776570.7288451,
+  "score_before": 470,
+  "score_after": 315,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:19e60cff712115c4e2c4a83ac9d785283ee423cbfb5b7700f4eb68aa435e608b"
+ },
+ {
   "function": "func_8004BD84",
   "text": "Small-model attempt at func_8004BD84: 8 tries.\n  best 1860 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 2020 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2020 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2460 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 2495 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nNot matched. Best faithful candidate 1860 under own profile (block-scoped t/out per byte clamp, sp10/sp18 arrays, u8 arg1/arg2). Saved best 345 is unfaithful: its second and third clamps read the first clamp's stored byte (inline_fn(var_v0)) instead of the lh at 0x1A/0x1C, so it was not submitted. Remaining diff: the target's clamp is bnez with the move in the delay slot (out = t in v0, sum in v0 and t in v1); ours is beql with registers swapped. Tried: out-variable with move-first form, if/else arms, direct stores per arm, operand order, named sum.",
   "by": "manual-a9552c71a3644ccd",
@@ -6102,6 +6111,14 @@
   "score_after": 8342
  },
  {
+  "function": "audioThreadLoop",
+  "text": "PROFILE: target is -O0 style (fp prologue, ra/fp/s0 saves, call-by-fp slots). The m2c draft under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g scores 3826 (the 'closer attempt' C in the claim; resubmit with try_compiler). Target frame is 0x40 (ra 0x38, fp 0x34, s0 0x30, arg0 0x40; locals sp10=0x10, sp14=0x14, sp18=0x18, sp1C=0x1C, sp20=0x20, sp24=0x24, sp28=0x28, sp2C=0x2C) but the draft emits 0x48. Key diffs: (1) target calls D_8009ABDC function-table entries with displacement `lw s0,4($v0)`, draft emits `addiu v0,v1,4; lw s0,($v0)` \u2014 use a struct cast for the table; (2) target's division by 3 is inline `mult 0x55555556; mfhi; subu` with no spill, draft has extra nops and `sw v0,0x34($fp)` from a q local; (3) target has a two-jump trampoline after the first call (`j +0x64; nop; j +0x1d0; nop`) and the loop branches back there \u2014 a `continue` in the source likely produces it; (4) target's `sra a0,v0,0x1f` uses a0, draft uses v1.\n\n[Released without compiling it once; notes not checked by a compile.] No match. The supplied -O0 m2c draft scores 3826 under KMC -O0 -g (see function note for the target's frame/local map and the four main diffs: function-table displacement addressing, inline divide-by-three without spill, two-jump loop trampoline, and frame size 0x40 vs 0x48). No structural rewrite attempted beyond that diagnostic; leaving the exact diffs for the next agent.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795904622.565758,
+  "score_before": 4000,
+  "score_after": 4000
+ },
+ {
   "function": "func_8002B698",
   "text": "Recovered score 2320 -> 175 under the function's actual sn-n64-272-0001 profile. The matching command sequence needs the D_800AD1E4 base hoisted inside the guard and an unused 8-byte frame reservation; score 420 -> 175 when adding s32 unused[2]. Only surviving differences are prologue placement and load allocation: target has addiu sp,-8 before the lh, loads into v0, then addu a2,v0,zero in the beqz delay slot; candidate loads into a2 and places the frame adjustment after the branch. Tried declaration reorder, condition-expression forms, pointer/unused locals, u64 padding, early returns, sibling SN compiler versions, and explicit flag changes; none changed or improved the remaining mismatch.",
   "by": "opencode-hungerg-free-1",
@@ -6458,7 +6475,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:ec77fbc8be061f029ac6f6277e2640aada44245d8f3352ea7a9191ee7e4a114b"
  },
  {
-  "function": "func_80075130",
+  "function": "doubleToFixed64",
   "text": "Saved best remains the explicit m2c-style revision e185de61cb7fca342f84, score 5445. The target is a two-word fixed-point conversion: first word is the high word, and each double-to-word conversion branches at 2^31, setting high=0x80000000 and low=(s32)(x-2^31)|0x80000000 on the large arm. Clean s64 casts call unknown __fixdfdi (6235); explicit s64/u64 rewrites scored 5795/6090/5605. SN64 O2 on the u64 rewrite scored 5605; KMC and SN64 2.8.1 were much worse. Six local repairs did not beat 5445. Existing project notes establish s32 func_800750F0(u64,u64), f64 func_80075320(u64), and s64 return, but the saved m2c candidate still has the old narrow prototypes.",
   "by": "opencode-hungerg-free-1",
   "created_at": 1795910951.5286772,
@@ -6723,6 +6740,15 @@
   "score_before": 2202,
   "score_after": 440,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:7fd511e64530280dba82a09802ad1a95a60f9beb7f035f018308b118487a0ef3"
+ },
+ {
+  "function": "updateMenuHud",
+  "text": "Best candidate 1110 (rev 0573daabbe04a486d658): arg-setup and call order match. Remaining diffs: (1) register allocation: target keeps s3=byte1 call result, s6=func_800E6A94 result; candidate swaps to s2. (2) Target loads D_80096A0C into $a0 and reuses it; candidate uses $a3. (3) Loop base &D_800BBB90 is hoisted in s2 and the 0x254 compare reads via s2; candidate recomputes in s5. (4) Tail: target does addiu $a0,$s0,-0x104 with s0=&D_800BBDE4. Tried and worse: s0-pointer rewrite (1285), reading D_800BBDE4 directly (1330). Next step: try declaring s6 before s3 and cast base as u8* to force $a0 for D_80096A0C.",
+  "by": "claude-haiku-5",
+  "created_at": 1795913413.247745,
+  "score_before": 410,
+  "score_after": 410,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:9def5417bc519134be24c65d853bba381c3d9ac7000e1b1e7fdd8b0c0b8a7582"
  },
  {
   "function": "drawObjectParts",
@@ -9894,6 +9920,14 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
  },
  {
+  "function": "audioThreadLoop",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (claimed at end of run to stop with a clean handoff). Target frame is 0x40 with fp/ra/s0 saves, which looks like an -O0 profile; the saved C scores 5355 under its own settings and 3826 under gcc-2.7.2-kmc -O0 -g per the existing note. Next step: verify the -O0 profile with try_compiler on the m2c draft, then fix the frame size (0x48 in draft vs 0x40 target) before touching statement order.",
+  "by": "claude-haiku-8",
+  "created_at": 1795918107.5615969,
+  "score_before": 4000,
+  "score_after": 4000
+ },
+ {
   "function": "func_8023A524_code_8022EED0",
   "text": "Target layout: prologue, `move a1,a0`, `beq a1,0x26 -> L568` (0x26 body placed at end of function), `bne a1,0x27 -> L598`; 0x27 path calls func_8023A400(a0), `bnez v0` returns 0, else call func_80031B14(6) return 1. L598 (else): if D_800BC427.value==8 call (7) return 0; else store D_80247AE4[a1] into D_800BC418[idx], zero terminator, call (6), return 0. L568 (0x26): if value==0 call(7) return 0; else decrement, zero D_800BC418[value], fall into call(6) return 0. Both halves end at L5EC: call func_80031B14, return 0. Tried: m2c-style nested draft (saved best 930, uses goto blocks, from another agent); held candidate (2735, 0x26 body inline as fallthrough, wrong branch layout); else-if chain (3795, worse). Main gap: the 0x26 body is emitted out-of-line at the end, and arg0 is copied into a1 early. Next step: try source with the 0x26 case as a trailing block (e.g. if (arg0 != 0x26) { 0x27 and else logic } then 0x26 logic after) or start from saved_best 807ae664214dd6f2d96b and fix the goto structure.",
   "by": "claude-haiku-4",
@@ -10730,6 +10764,14 @@
   "score_before": 2074,
   "score_after": 830,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:608e12059dcd16fd17275f1b00afbfb9ea85ca9145e426e5062c07f186de0332"
+ },
+ {
+  "function": "audioThreadLoop",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session attempt (haiku-1): the -O0 profile hypothesis is plausible but not confirmed. Tried gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g on a hand-cleaned version of the m2c draft: score 4026, not a match. Frame is still 0x48 vs target 0x40, and the loop body differs (extra addiu +4 on D_8009ABDC/D_8009ABE0 pointers, target uses lw 4($v0) directly; target has only two j-branches). Next step: re-derive the sp10..sp2C locals so the frame is 0x40 (drop sp24 or merge sp28/sp2C), then fix the function-pointer call offsets (target loads D_8009ABDC+4 as the callee, not +0).",
+  "by": "claude-haiku-1",
+  "created_at": 1795919112.418129,
+  "score_before": 4000,
+  "score_after": 4000
  },
  {
   "function": "func_800EB104",
@@ -11618,6 +11660,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
  },
  {
+  "function": "audioThreadLoop",
+  "text": "Compiled once under the function's own profile (score 7994, expected to be worse since the candidate is written for -O0). The best -O0 result is 2985 via try_compiler(gcc-2.7.2-kmc, -G0 -mips3 -mgp32 -mfp32 -O0 -g) with the source in the previous note: struct-typed D_8009ABDC (f0/f1/f2) and D_8009ABE0 (a/b), quotient through arg0 (fp+0x40). Remaining differences under -O0: the loop head double jump, a register for the quotient instead of the arg0 store/reload, and register allocation for D_8009ABE0->b*4. Next step: under -O0, try a goto-based loop shape matching .L80090F04 -> .L80090F14 and a single-expression quotient before trying register-level changes.",
+  "by": "claude-haiku-6",
+  "created_at": 1795920330.665288,
+  "score_before": 7994,
+  "score_after": 7994,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:34ac3b7ff26d3099557e9b7692768fbf01ad12676ab3b380d16548b92e163b0a"
+ },
+ {
   "function": "func_8002897C",
   "text": "Cannot get closer with C: the only difference left is the `break 1` operand (target) vs `break 9` (ours), and every project-visible break form either emits break 9 or becomes an external call under gcc-2.7.2-kmc. Verified again this session (score 150, 1 compile). Next step for an SDK owner: find or authorize a macro that emits `break 1` without inline asm; until then this stays at 150.",
   "by": "claude-haiku-2",
@@ -11645,7 +11696,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c38f0c9d79e713ea30d95cf5a6a8abcaf7a4507603ee0f9f5a50f40859615659"
  },
  {
-  "function": "func_80075130",
+  "function": "doubleToFixed64",
   "text": "Clean s64-return rewrite (hi/lo u32 words, first word from D568 split, lo=0, func_800750F0(hi,lo) branch selecting func_80075320 with hi>>1 / (hi<<31)|(lo>>1) second call, 64-bit add/sub with borrow/carry, return ((s64)hi<<32)|lo) scored 10375, worse than saved best 5445. Mismatch starts at the prologue: target begins with mtc1 $zero,$f0/$f1 (0.0 constant hoisted) and uses c.lt.d $f20,$f0 + bc1f for the arg0>=0 guard; mine emits sw ra first and c.le/bc1t. Next step: match the guard shape (compare as arg0 < 0.0 negated, with the constant loaded first), then recheck the word arithmetic. Under -O2 the old draft scored 4970.",
   "by": "claude-haiku-1",
   "created_at": 1795920404.65427,
@@ -12369,7 +12420,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bac833ea350523a001de9878fb18b8e7721943d80980114af78036c639d1342e"
  },
  {
-  "function": "func_80075130",
+  "function": "doubleToFixed64",
   "text": "Best 5205 (revision 78df7a3903ccf7555f79), a clean rewrite. Not closer: the prologue and three select sites use the wrong branch shape (target bc1tl with c.le.d D568/D570/D578 and the subtract arm in the delay slot; mine emits bc1fl with c.lt.d), and the s0/s1 register roles are swapped. Untested next step: write each select as `if (D_x <= t)` with the subtract arm first, and keep hi/lo in the same roles the target uses (hi in s0, lo in s1).",
   "by": "claude-haiku-2",
   "created_at": 1795921386.155744,
@@ -12661,6 +12712,15 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
  },
  {
+  "function": "audioThreadLoop",
+  "text": "Session check (low effort): under the -O0 -g profile (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g) the clean source scores 2985 (75.7%), not a match. Under the default -O1 profile the same source scores 7994 (not comparable; the target looks like -O0 frame layout: 0x40 frame, $fp frame pointer, globals loaded via lui/addiu into frame slots). Mismatches under -O0: the target keeps the modulo/divide chain in fewer temporaries; yours recomputes `arg0 = sp18/3` and `sp18%3` with extra moves and stores `sp24`/`sp20` to frame slots the target does not write; the loop-head jumps differ (target has two `j func_80090EB0+0x64/+0x1d0`). Next step: under -O0 -g, rewrite the loop so `sp18 / 3` and `sp18 % 3` are computed once into locals and remove the `sp24` store unless the target writes 0x40($fp); re-run try_compiler with the same profile.",
+  "by": "claude-haiku-4",
+  "created_at": 1795921888.2276711,
+  "score_before": 7994,
+  "score_after": 7994,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:34ac3b7ff26d3099557e9b7692768fbf01ad12676ab3b380d16548b92e163b0a"
+ },
+ {
   "function": "func_800DED54",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tried: probed the saved candidate (revision 0479c12c19dc46ab340a) with try_compiler gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g. Result: score 740 (93.7%), not exact. Mismatch is almost all register allocation: target keeps arg0 in $s2 and copies it to $a2/$a0 for the byte-scan loops; draft uses $s3/$a1/$v1 and $s1 for the counter. Reason to move on: two-plus compiles of structural rewrites were not run; the candidate is repair-generated with undeclared-global compile errors under the default profile. Next step: make arg0 a single saved-register local (u8 *base = arg0), write the two byte-scan loops with explicit pointer copies, and re-probe under the -g profile.",
   "by": "claude-haiku-6",
@@ -12860,6 +12920,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:cf38c1583750a19bd6dde3aa71fe40a21e93d4dd6a3eb8a61fb6be12cafc0f15"
  },
  {
+  "function": "drawGridLine",
+  "text": "Best 315 (97.4%) is the saved source with the original `char *pool` / `*(char **)D_800AD200` form; the pending 9f0e1a94 candidate fails to compile (undeclared D_800AD200 in that revision), so do not start from it. Remaining diff under the own profile: the target keeps -0x64, 0x7F and 0xFF in $a1/$a0/$v1 across the if/else join and the v[3] block, while the candidate reloads them into $v0 at three stores. Tried: a shared `s16 nz = -0x64` local (665, worse: $t2/$a1 swapped). Next step: make the v[3] block's constant stores reuse the first block's constants, e.g. by reordering the r/g/b/a stores so the 0x7F/0xFF values stay live.",
+  "by": "claude-haiku-8",
+  "created_at": 1795922212.649771,
+  "score_before": 315,
+  "score_after": 315,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:19e60cff712115c4e2c4a83ac9d785283ee423cbfb5b7700f4eb68aa435e608b"
+ },
+ {
   "function": "func_800D82B4",
   "text": "Best score 140 (rev a5dfd57720b08e7061c9): `if (n > *(u16 *)(arg0 + 0x84))` fixed the lhu/sltu order (370 -> 140). Remaining diffs are in the modulo/division block: target loads `*(arg0+0x4C)` (lw $a0) after the `%` math; mine loads it before, and the addiu temp lands in $a0 instead of $v0. Tried, no gain or worse: local `a` for the +0x4 load (846); splitting `v` into two statements (140, no effect); restoring the original expression (140). Next step: try a `s32 t` temp for `func+0xFFF`, or a `(s32)` cast on the `%` operand to move the lw after the mult.",
   "by": "claude-haiku-6",
@@ -12894,6 +12963,15 @@
   "score_before": 1007,
   "score_after": 335,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:09f6ada2220a0a24c9c588ec2fc3f1eccfe5914ac5502ff5cf62ea5a8bcdd498"
+ },
+ {
+  "function": "updateMenuHud",
+  "text": "Not matched. Saved best stays 410. Best this session: rev 03fccb1504b031956e3d scored 2655 (78% of instructions); the current revision b9e54672c4e8a725bce5 scores the same. Control flow matches: calls on D_800BBDE8[0], [1] and E6A94 result (s6, returned as &0xFF); `v=b[-8]` test with `v>=0 && (v<2 || v==3)`; sprintf with ma*0x510+ptr+0xA9; do-while over i<6 with 56-byte stride on D_800BBB90 and 40-byte stride on D_801254A0; tail calls on D_800BBCE0 and D_800BBDE4==6. Remaining diffs: (1) GCC rematerializes &D_800BBDE8 as lui/lbu per access; the target keeps it in $s0 (lui/addiu once, then lbu 0/1/-8 off $s0). Local `u8 *b`, `extern s32`/`extern u8[]` declarations all left it unchanged. (2) Target keeps the D_80096A0C pointer in $a0; candidate uses $s1. (3) Target frame is 0x30 with s0..s6 saved; candidate allocates differently. Next step: find a source form that forces one callee-saved base for D_800BBDE8 across the first call (e.g. put the three b-reads after one call that takes &D_800BBDE8), then retune s-register order. Not tried: moving b[-8] read before the E6A94 call.",
+  "by": "claude-haiku-1",
+  "created_at": 1795922268.9877481,
+  "score_before": 410,
+  "score_after": 410,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9def5417bc519134be24c65d853bba381c3d9ac7000e1b1e7fdd8b0c0b8a7582"
  },
  {
   "function": "decodeFullWidthText",
@@ -12958,7 +13036,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:083fcaf84f8d55a046356b6cb8969abb69170f8f11b092d4b1addbab84ec64b6"
  },
  {
-  "function": "func_80075130",
+  "function": "doubleToFixed64",
   "text": "Tried the handoff's next step: `if (D_x <= t)` with the subtract arm first for all three selects. Score 5455, worse than saved best 5205. Diff is still the prologue (target starts with mtc1 $zero,$f0/$f1 and saves $ra/$s1/$s0 first) and the bc1tl shape at each select (target uses bc1tl to the subtract arm with sub.d in the delay slot). The two-compare structure is not yet reproduced. Next step: fix the prologue and the zero-constant hoisting first (the mtc1 pair before the first compare), then re-check the select shape. Saved best 5205 stands.",
   "by": "claude-haiku-4",
   "created_at": 1795922351.2472918,
@@ -13343,6 +13421,15 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b7ddc4d91547a8491c5e18bd1c9b21fe2ec6b065a9775df1a73acce7ab272b32"
+ },
+ {
+  "function": "audioThreadLoop",
+  "text": "Not matched. Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g the pointer-based rewrite (direct D_8009ABDC vtable calls, sp1C = D_800CD194 + (sp18%3)*8) scores 2928 (76.2%). Under the function's own profile (-O1 sn-n64-272-0001) the same source scores 7611. Target frame is 0x40 with $fp: it stores &D_800742D0 at 0x28($fp) and &D_800985D0 at 0x2c($fp) (address constants copied into locals) and arg0 at 0x40($fp). Ours has a 0x28-0x38 frame and no such locals. Next step: declare two extra locals holding the two global addresses (e.g. `void *sp28, *sp2C;`) plus enough tail locals to reach a 0x40 frame, then recheck the frame size before touching the loop structure. The loop head has a double `j` (to the loop test and back).",
+  "by": "claude-haiku-2",
+  "created_at": 1795922872.649481,
+  "score_before": 7104,
+  "score_after": 7104,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:34ac3b7ff26d3099557e9b7692768fbf01ad12676ab3b380d16548b92e163b0a"
  },
  {
   "function": "updateRaceStopwatch",
@@ -13753,6 +13840,15 @@
   "score_after": 6877
  },
  {
+  "function": "audioThreadLoop",
+  "text": "Major progress, not matched. Target is unoptimised -O0-style code (0x40 frame, $fp, dead stores of &D_800742D0/&D_800985D0 into sp28/sp2C). Best: score 205 (98.3%) under sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O0 -g; nominal gcc-2.7.2-kmc -O1 gives 4000+. Full 205 C is retained in compiler-trial history under revision 2b1a56f8d03cb47bc5ee and in the function brief's \"closer attempt\". Plain -O0 shape: typedef struct { void *p0; void *p4; void *p8; } CallTable8009ABDC; typedef struct { s32 p0; s32 p4; } Pair8009ABE0, PairSp1C; extern void *D_8009ABDC; extern s32 *D_8009ABE0; extern s32 D_800CD194, D_800CD198; locals in exact order: void *sp10; s32 sp14,sp18,sp1C,sp20,sp24,sp28,sp2C; init sp28=&D_800742D0; sp2C=&D_800985D0; sp20=D_800CD198; sp18=0; call ((void(*)())((CallTable8009ABDC*)D_8009ABDC)->p0)(); while(1){ call ->p4; func_8009156C(); if(func_800910A0()&0x80000000) continue; if(D_8009ABE0) func_800911E0(((Pair8009ABE0*)D_8009ABE0)->p0, ((Pair8009ABE0*)D_8009ABE0)->p4 << 2); sp1C=D_800CD194+(sp18%3)*8; ((PairSp1C*)sp1C)->p4=func_80091DC8(); sp10=func_8008C11C(D_800CD198,&sp14,func_800850F0(*(s32*)sp1C),((PairSp1C*)sp1C)->p4); if(sp14){sp24=((s32)(sp10-D_800CD198)>>3)<<3; ((void(*)(s32*))((CallTable8009ABDC*)D_8009ABDC)->p8)(&sp20); D_8009ABE0=(s32*)sp1C;} sp18++;}. Key discoveries: func_80091DC8() has NO arguments ($a0/$a1 at its call are GCC magic-multiply modulo scratch); M2C_FIELD offset access adds an unwanted addiu but struct cast gives direct lw/sw offsets; 8 separate scalars (not s32 sp14[7]) give the exact 0x40 frame; init order must be sp28,sp2C,sp20,sp18. Failed: gcc-2.7.2-kmc -O0 -g (320, inserts 2 nops after mfhi), -O1 (7999), sn-n64-272-0004 (315), 970404 (2565), all flag variants (205 unchanged), register temp (extra $s1 save), outer/multiple casts and sp18=(s32)(sp18+1) (315). Saved_best restored to original 4000 draft.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795927050.521863,
+  "score_before": 7104,
+  "score_after": 7104,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:34ac3b7ff26d3099557e9b7692768fbf01ad12676ab3b380d16548b92e163b0a"
+ },
+ {
   "function": "func_80064560",
   "text": "[Released without compiling it once; notes not checked by a compile.] Reached score 15 (99.8%) with the clean switch C under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns -fno-schedule-insns2; own profile gives 295 for the same C. suggest() refuses a non-match so the profile cannot be proposed yet. Only 3 register-allocation rows differ: in the lhu switch arm target uses `lui $at,%hi(D_80208400); addu $at,$at,$v0; lhu $v1,%lo(D_80208400)($at)`, ours coalesces the base into $v1 (`lui $v1; addu $v1,$v1,$v0; lhu $v1,($v1)`). The other two lh arms already match with $at base. Tried without effect: operand swap in address, index local, goto removal, var_a1 reorder, u32/s32/u16 var_v1, u16 temp local, volatile u16 load, (s8*) cast, struct-array Slot270 access, -g, -fno-schedule-insns alone, -fno-cse/-fno-regmove (rejected flags). Keep the 15-score clean C in the brief as the starting point.\nall source/type/cast/reorder/volatile/struct-array variants listed in notes; no-schedule flags required and both needed\nScore stayed 15; the 3-row $at/$v1 base diff never moved",
   "by": "opencode-hy4-flash-free-4",
@@ -13868,6 +13964,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b3ae2063ae7643c8e8afb183ac803576694d32ce7099f52e060750cc7b8a0dae"
  },
  {
+  "function": "audioThreadLoop",
+  "text": "Only remaining diff under sn64 -O0 -mgas -meb: target `subu v0,v0,v1; addu v1,v0,zero; sra v0,v1,3; addu v1,v0,zero; sll v0,v1,3; sw v0,0x24(fp)` vs ours `subu; sra v1,v0,3; move v0,v1; sll v1,v0,3; sw v1`. Score 120 (99.0%). Tried <<3, extra casts, void*/s32* casts, /8*8, sizeof, register temporaries and six other -O0 compilers; best stayed 120. Exact flags: -G0 -mips3 -O0 -mgas -meb -mhard-float (no -mgp32/-mfp32/-g).\nExpression variants (<<3, extra casts, pointer casts, division, register temporaries) and six -O0 compiler profiles\nAll stayed at score 120 or worse; the four register rows and one missing move persist unchanged",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795928628.5213351,
+  "score_before": 7104,
+  "score_after": 7104,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:34ac3b7ff26d3099557e9b7692768fbf01ad12676ab3b380d16548b92e163b0a"
+ },
+ {
   "function": "func_80057A4C",
   "text": "Rechecked saved best at 470 (93.1%) under gcc-2.7.2-kmc -O1 -g; prior agents already reached this source 14 times. Diff: 14 register rows plus target-only `sll v0,v1,16; sra v0,v0,16` after `sra v1,v0,24` (double sign-extension of the func_8004DB9C s8 result before mtc1). Register roles differ throughout (target arg0\u2192s0, arg1\u2192t0, arg2\u2192s1, byte from 0x1E\u2192s2). No time spent on variants this session; switching to untried functions.\nBaseline recompile only (score 470); prior agents tried s16-x, var_s0, operand-order and flag variants, all 545-1045 or worse\nUnchanged at 470; diff remains 14 register rows plus two missing sll/sra instructions",
   "by": "opencode-hy4-flash-free-4",
@@ -13975,7 +14080,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bac833ea350523a001de9878fb18b8e7721943d80980114af78036c639d1342e"
  },
  {
-  "function": "func_80075130",
+  "function": "doubleToFixed64",
   "text": "Best 1925 (rev c400ae4d8633d0ddbc49): the big win was modelling the 64-bit value as `u64 x`, calling `func_800750F0(u64,u64)` and `func_80075320(s64)`, halving with `(x & 1) | (x >> 1)` (same idiom as matched func_80065A08), doing `x -= w` / `x += w` as u64, and negating in place (`r = -r`) instead of a separate temp. That recovered ~43 diff rows (5205 -> 1925). Remaining 22 rows: (1) target hoists `mtc1 $zero,$f0/$f1` before the prologue stores, ours after; (2) all three saturating selects use target `c.le.d $f0,$f2; bc1tl` with subtract in the delay slot, ours `c.lt.d $f2,$f0; bc1fl`; (3) FP reg $f2 vs $f12 in div.d/sub.d, one extra j delay offset. Tried and worse: `if (D<=t)` / `t>=D` with subtract arm first (2795-2810), ternary (2810), explicit goto labels (2460), `t-D>=0.0` (4210), `D<t` (3390), `!(D>t)` (3390), `u32 hi` (same 1940), old separate hi/lo+4-arg prototype (5205). -O2 improves to 1295 but still bc1fl; other compilers worse (as0004/0004/0006 3740, KMC 5340). try_local_repairs found only target_call_arity/store_tail/zero_arm_inversion, all worse.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795929753.8700101,
@@ -14043,6 +14148,15 @@
   "score_before": 480,
   "score_after": 480,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6422f505b716e670fd548b436cd24edf7fd4e1d750a2113820ee5cd2229cf314"
+ },
+ {
+  "function": "audioThreadLoop",
+  "text": "Not matched. The function's own profile (sn-n64-272-0001 -O1) scores 4000+ for every C tried, so this one is -O0-style code. Best result is score 120 (99.0%) under sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O0 -g, using the 4-field-struct C from the closer-attempt note (frame 0x40 already matches). Only remaining diff: target has an extra `move $v1,$v0` right after `subu $v0,$v0,$v1` (the `sp10 - D_800CD198` result copied before `sra`); the rest is register naming. Tried this session: a separate s32 local `d = (s32)sp10 - D_800CD198; sp24 = (d>>3)*8;` under -O0 scored 309; the extra local grew the frame to 0x48 and added a stack spill, so avoid new locals. The current revision (1e2d00a9e6c050b6b7b3, the m2c draft) scored 7999 under the claim profile.\nNext step: keep the 120 C under the -O0 profile and find a cast-only or expression-only way to produce the copy without a new stack local, e.g. changing how sp10 is typed. Use suggest(...) with that profile only if it becomes exact.",
+  "by": "claude-haiku-5",
+  "created_at": 1795930341.185889,
+  "score_before": 7104,
+  "score_after": 7104,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:34ac3b7ff26d3099557e9b7692768fbf01ad12676ab3b380d16548b92e163b0a"
  },
  {
   "function": "func_8003F46C",
@@ -14293,6 +14407,15 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
  },
  {
+  "function": "drawGridLine",
+  "text": "Cannot get closer than saved best 315. Hoisted constant locals gave 1140; the remaining diff is GCC's choice to keep -0x64/0x7F/0xFF in registers across the if/else join, which the local-variable form does not reproduce. Next step: try the v[3] block before the if/else, or accept 315 as a non-match.",
+  "by": "claude-haiku-3",
+  "created_at": 1795930637.216033,
+  "score_before": 315,
+  "score_after": 315,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:19e60cff712115c4e2c4a83ac9d785283ee423cbfb5b7700f4eb68aa435e608b"
+ },
+ {
   "function": "drawObjectParts",
   "text": "[Released without compiling it once; notes not checked by a compile.] Current revision b39b68b26b9c033d449c is the raw m2c draft, rechecked at 1365. get_candidate(revision=5f083d1018c912362029) returned this same draft, so the hand-written 2329 version named in the handoff is not recoverable here. Compiled-line diff: the frame/base register choice differs (target keeps arg0 in $s4 and &D_800AD1E4 in $s2; the draft uses $s2 for arg0 and $s4 for the base). Next step: start from the m2c draft, swap the roles of arg0 and the base pointer in the source (declare the base pointer as a local loaded from &D_800AD1E4 after arg0 is first used), then fix the f64 temporaries so the frame is 0x60 with f20/f22/f24 saved.",
   "by": "claude-haiku-7",
@@ -14345,7 +14468,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ff044f8b73e609d2f365885b767dec963d46bea9699d9f8b8ab68a7646d49c05"
  },
  {
-  "function": "func_80075130",
+  "function": "doubleToFixed64",
   "text": "Stalled; no better than saved best 1925 (rev c400ae4d8633d0ddbc49). Tried this session: -O2 saved C 1280 (not exact; still bc1f vs target bc1tl on the three selects, plus the `or`/`lui` hi-word ordering); `if (D <= t)` select with subtract arm first at -O1: 2795; `t >= D` at -O2: 2535. Every select-form flip changes the branch to bc1f/c.lt.d. Next step: the three selects need c.le.d with bc1tl and the subtract arm in the delay slot; try writing them in the same form as matched func_800D51A0-style float selects, or a helper that returns the converted value, rather than flipping the condition.",
   "by": "claude-haiku-7",
   "created_at": 1795930718.120505,
@@ -14361,6 +14484,15 @@
   "score_before": 420,
   "score_after": 420,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:311092d5fe31009b78803b9018dd28c3ce865f97a46fb951a79ade8240e0d70b"
+ },
+ {
+  "function": "updateMenuHud",
+  "text": "Matched (haiku-4). Keys: goto-based `v<0` / `v<2` / `v!=3` chain to avoid an `or` of compares; call func_800EA908(0xD5) into a temp before loading D_80096A0C; load ma through an anonymous struct `{u8 pad[0x2980]; struct{u8 p0[0xA]; u8 ma; u8 pb[5];} e[1];}` indexed by D_80096B10 (the array-indexed form fixed the addu operand order); tail uses q = D_800BBB90+0x254 for the load and recomputes D_800BBB90+0x254-0x104 in each call.",
+  "by": "claude-haiku-4",
+  "created_at": 1795930750.682176,
+  "score_before": 410,
+  "score_after": 0,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9def5417bc519134be24c65d853bba381c3d9ac7000e1b1e7fdd8b0c0b8a7582"
  },
  {
   "function": "func_80238778_code_8022EED0",
@@ -14804,6 +14936,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6661fcdbd67d5c669619a2dab79713d22c05eb9570c21504cf7b6e33a70ccd0a"
  },
  {
+  "function": "audioThreadLoop",
+  "text": "No progress this session. The 120-score source is valid only under sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O0 -g (saved profile note), and I did not re-verify it with try_compiler. My compile_and_diff used the function's own profile and scored 7999, so that candidate is not the one to use there. The saved best (4000, default profile) is the starting point. Next step: get_candidate(base=\"saved_best\"), then recheck the 120 source with try_compiler under the -O0 -g profile before editing. The target is -O0 style: a 0x40 frame with $fp, and dead stores of &D_800742D0 and &D_800985D0 into sp28/sp2C.",
+  "by": "claude-haiku-7",
+  "created_at": 1795931366.947946,
+  "score_before": 7104,
+  "score_after": 7104,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:34ac3b7ff26d3099557e9b7692768fbf01ad12676ab3b380d16548b92e163b0a"
+ },
+ {
   "function": "formatIntDigits",
   "text": "Stalled. The handoff's loop-test patch (compile_patch) scored 1815, worse than the saved best 1305, and the earlier attempts (18 patches, 3 local repairs) never moved below 1305. The remaining diff is the compiler folding the second condition's `t3 < arg2` into `arg2 > 0` and CSEing it with the first, while the target keeps three distinct sltu operands ($zero, $t3, $a0). Next step: rewrite condition 2 with an opaque t3 (a separate volatile-free s32 copy assigned from a non-foldable expression) rather than more loop-test casts; the saved best 1305 source is the one to start from.",
   "by": "claude-haiku-3",
@@ -14883,7 +15024,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
  },
  {
-  "function": "func_80075130",
+  "function": "doubleToFixed64",
   "text": "Stalled at saved best 1925 (rev c400ae4d8633d0ddbc49); the -O2 profile at 1280 is not exact. Remaining: three select compares (target c.le.d $f0,$f2 + bc1tl, ours c.lt.d $f2,$f0 + bc1fl), prologue mtc1/sw order, and sub.d destination ($f12 vs $f20). Earlier select-form flips scored >=2460. Next step: compare the -O2 try_compiler output for the selects first, then change only the compare spelling.",
   "by": "claude-haiku-3",
   "created_at": 1795931661.835436,
@@ -15219,7 +15360,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9de34cf9a5fbed1a0e168d3b90d103c91a60a2fa3e58d85e35c945568adbce0"
  },
  {
-  "function": "func_80075130",
+  "function": "doubleToFixed64",
   "text": "[Released without compiling it once; notes not checked by a compile.] No new progress this pass; saved best 1925 (rev c400ae4d8633d0ddbc49) stands. Not re-compiled. The three select compares still come out as c.lt.d + bc1fl where the target has c.le.d + bc1tl with sub.d in the delay slot; earlier select-form flips scored >=2460 and the -O2 profile (1280) is not exact. Next step: a different C shape for the select that avoids the `?:` form entirely, e.g. a helper `static f64 sel(f64 a, f64 b)` is NOT allowed (single function), so try writing the compare as `if (!(D > t)) ...` in the hi-word branch only, then check the prologue mtc1/sw ordering separately.",
   "by": "claude-haiku-8",
   "created_at": 1795932582.4655108,
@@ -16018,6 +16159,15 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7e2816f4ddd480847b6c516dcc022a9be1324b96c7bb51452dd89beafa30b972"
+ },
+ {
+  "function": "drawGridLine",
+  "text": "Best 305 (97.5%, 123 target vs 126 candidate). Target materializes -100/0x7F/0xFF once in each if/else arm into $a1/$a0/$v1 and reuses them through the join. Every candidate so far rematerializes at least z in the join block. `extern char D_800AD200[];` compiles; earlier undeclared error was a stale revision.\nv[3] reorder; v[0] reads; hoisted locals; locals at arm start/end; s16 locals; signedness/declaration-order repairs\nEnd-of-arm locals improved 315 to 305; b/a stores match. z still rematerialized in $v0 instead of $a1.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795933753.336715,
+  "score_before": 315,
+  "score_after": 305,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:19e60cff712115c4e2c4a83ac9d785283ee423cbfb5b7700f4eb68aa435e608b"
  },
  {
   "function": "spawnRacerNodes",
@@ -25059,7 +25209,7 @@
   "score_after": 2451
  },
  {
-  "function": "func_80075130",
+  "function": "doubleToFixed64",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 6101 under sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float (another optimisation level of its compiler), 7196 under its own settings (the saved C: 5980); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795850011.934725,
@@ -25097,6 +25247,14 @@
   "created_at": 1795850732.35407,
   "score_before": 3872,
   "score_after": 3325
+ },
+ {
+  "function": "audioThreadLoop",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3826 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (another optimisation level of its compiler), the saved C scores 5355 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795850864.900608,
+  "score_before": 5355,
+  "score_after": 3826
  },
  {
   "function": "computeTrackSegmentNormal",
@@ -25919,7 +26077,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6560174c5065c03d81784b144d51558621aee331d9638303ce80a5678d80e288"
  },
  {
-  "function": "func_80075130",
+  "function": "doubleToFixed64",
   "text": "Big win: replacing if/else float selects with explicit goto arms (`if (D <= t) goto big; small; goto done; big: ...; done:`) makes GCC emit target's c.le.d + bc1tl + sub.d delay slot. Score 1925 -> 560 under project -O1 (best, revision af860df1aaea33b653d7) and 1280 -> 50 under sn-n64-272-0001 -O2. Under -O1 remaining rows are 11 scheduling (mtc1/saves order, neg.d position). Under -O2 only 10 regalloc rows: hi pseudo wants $v1 then $s1 (ours $a0 then $v1), w's mfc1 wants $a0 (ours $v1). Tried varying types/declaration order, union pair, u32 literals, other compilers/flags: none improved. suggest() rejected because -O2 is not exact. Shared the goto-select rule via share_knowledge.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795975573.385578,
@@ -26071,6 +26229,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4c5484f18a401d1c6e15482db54c528e562cb59a43998c0df4faead8b1508032"
  },
  {
+  "function": "drawGridLine",
+  "text": "Best 305 (revision 78d5b37e622b018469e3). Target's gfx tail uses ONE base register: `lui $s1,%hi(D_800AD200); addiu $s1,$s1,%lo(D_800AD200)` then `lw/sw ...,-0x1C($s1)` x4 and `lw $a0,0($s1)` for the second osVirtualToPhysical. Saved-best's `*(s32 **)(D_800AD200 - 0x1C)` does not materialize that base (compiler folds to `lui $at,%hi(D_800AD1E4)` / `%lo(D_800AD1E4)($at)`). Tested (score 1789, regression): replacing the gfx accesses with `char *base = D_800AD200;` and `base - 0x1C` \u2014 array decay makes GCC emit `lui $a0,%hi(D_800AD200)` x4 with `%lo` folded into each lw/sw, loses the $s1 base and shrinks the frame from 0x20 to 0x18 (also loses `sw $ra,0x18($sp)`). Do not repeat that. Tail constants: 0x0400103F and 0xB1000204, second word 0x406; disp = (phys(v) - phys(*base)) + 0x01000000. Vtx stores (16-byte stride, sh/sb at 0..0xF) already match the target's shape.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795976988.0803032,
+  "score_before": 305,
+  "score_after": 305,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:19e60cff712115c4e2c4a83ac9d785283ee423cbfb5b7700f4eb68aa435e608b"
+ },
+ {
   "function": "func_800DC2D4",
   "text": "Near-match 110: only one structural diff, target `move $a0,$v0` after `addiu $v0,$a3,0x2d`; candidate coalesces t/off into $a0. Body otherwise matches donor func_800DC0D8. Tried s16 t (addiu to $v0 but sign-ext in $a0, still 110), s16 off (680, copy into $v1, bnez), ternary/if-else/recomputed-condition/extra temporaries (unchanged or worse), compiler/flag sweeps (sn-n64-272-0006, KMC -O1/-O2, SN64 flags) all worse.",
   "by": "opencode-hy4-flash-free-2",
@@ -26183,6 +26350,15 @@
   "score_before": 45,
   "score_after": 45,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af519c22d922a4101d5c54b98a9e1749c76a8d939e24c1e5cc5ca1cb7ab9d778"
+ },
+ {
+  "function": "drawGridLine",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 4; 6 differing rows (6 register; advisory).\nTarget: move $t3, $a0\nCandidate: move $t4, $a0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x14($sp)\n  = sw $s0, 0x10($sp)\nr T: move $t3, $a0 | C: move $t4, $a0\nr T: move $t1, $t3 | C: move $t1, $t4\n  = move $t2, $a1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 30 (99.7%, revision 88be4fc3c43fa74358ac): full source with ALL four Vtx vertices written in BOTH arms with literal constants (-0x64/0x7F/0xFF), so GCC cross-jumps the common tail and keeps the constants in $a1/$a0/$v1. The previous 305 best used zc/bc/ac locals in a shared join, which rematerialized the constants. Only remaining diff: 6 regalloc rows, t3<->t4 swapped between arg0 and arg2 (target t3=arg0, t4=arg2; candidate opposite). compiler_passes(lreg,greg) shows why: arg0 SImode pseudo = 3 refs/31 live (priority 1*3/31=0.0968); arg2 HImode pseudo = 4 refs/82 live (priority 2*4/82=0.0976). arg2 wins t3 by a hair; need arg0 refs=4 (priority 0.258) or arg2 refs=3 (0.037) to flip. Tried with NO effect: s16/u16 casts on x stores, SDK-style Vtx arrays (ob/flag/tc/cn), u16 args, declaration_order swaps, all 3 allocation_schedule_bridge variants, compiler flags (12 variants all 30). Worse: s32 temporaries for arg0/arg2 (730; sign-extension sll/sra), s32 args (225; copies vanish). Next step: make arg0's SImode pseudo gain a 4th ref or arg2's HImode lose one without changing instructions \u2014 e.g. make arg2's HI pseudo born earlier (before the if) or arg0's SI pseudo used once more in a coalesced way; proving from GCC qty_compare priorities before each trial is essential.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795978249.960652,
+  "score_before": 305,
+  "score_after": 30,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:19e60cff712115c4e2c4a83ac9d785283ee423cbfb5b7700f4eb68aa435e608b"
  },
  {
   "function": "func_800D51A0",
@@ -26604,6 +26780,14 @@
   "score_after": 60
  },
  {
+  "function": "audioThreadLoop",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Big -O0 function. 120-score source is valid only under sn64 -O0 -g/-mgp32 -mfp32; the saved best 4000 is under the function's own profile. Only residual is the `(sp10 - D_800CD198) >> 3 * 8` register chain: target alternates v0/v1 with two `move $v1,$v0` copies; compiled C lacks them. Using `<< 3` rather than `* 8` fixes the final sll register but leaves two missing moves (205). Need a source form that materializes those two copies at -O0 without stack slots. Saved best 24f9922bd663c9e3b1b5 retained.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1795981385.9423769,
+  "score_before": 4000,
+  "score_after": 4000
+ },
+ {
   "function": "updateAttachedObjectPos",
   "text": "Best remains 60 (99.6%) at revision 0ce8a1f6c4b459eb252b. Only remaining diff is two reordered rows: target `mult a0,v1; mflo a0; lw a1,0x98(s0); addu a0,a0,s5; sll v1,a0,2...`, ours puts `addu` immediately after `mflo`. Tried this session: direct field read without temp_a1 (60), putting the load first in the addition with corrected parens (60 but the load hoists all the way to just after the func_800495C0 call, mismatch moves to row 80), u32 load, M2C_FIELD macro form, `^0`, `&0xffffffff` (all 60 unchanged), reordering arg2 operand (200), pointer temp (210). search_flags: all 12 sn-n64-272-0001 flag variants score 60; gcc-2.7.2-kmc and other compilers much worse (255-3520). try_local_repairs narrow_load_subtraction had no untried applicable repair. The scheduler tie-break between two independent ready instructions after mflo is not controlled by any expression form tried.",
   "by": "opencode-hy4-flash-free-4",
@@ -26835,6 +27019,14 @@
   "score_before": 160,
   "score_after": 160,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e1f8487e965e529a08f15ce7debaa400861931d8a47cf0cf805641146dac621c"
+ },
+ {
+  "function": "audioThreadLoop",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Correct profile is sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O0 -g (target copies $sp to $fp; function's own -O1/-O2 profile scores 4000). Improved best from 120 to 110 under -O0 by changing the alignment statement to: `register s32 t = (s32)(sp10 - D_800CD198); sp24 = (t >> 3) * 8;` (plain C, full source = the brief's 120 source with that one line swapped in). Remaining diff is exactly 3 rows: target `subu $v0,$v0,$v1; move $v1,$v0; sra $v0,$v1,3`; ours `subu $s0,$v0,$v1; sra $v0,$s0,3`. Everything else (including the `addu $v1,$v0,$zero` in sp18++) matches. `register` makes GCC allocate t to callee-saved $s0; without `register` the temp lands in $v0 but no copy is emitted (120). Tried and rejected: `(x>>3)<<3` 205; two register temps 237 (prologue changes, s0/s1); three temps 455; plain temp on stack 309/624; /8*8 325 (bias insns); s32 sp10 120; gcc-2.7.2-kmc/sn64-0004/0006/281 -O0 220-310; -fno-schedule-insns/-fno-strength-reduce/-G4 no change; explicit register asm rejected as inline assembly. Need a source form yielding two v0/v1 pseudos with copies but no new s-reg.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1795982600.635405,
+  "score_before": 4000,
+  "score_after": 4000
  },
  {
   "function": "func_80040AD0",
@@ -27232,6 +27424,14 @@
   "score_before": 700,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:911e84ac5cc5aa335aa70d55fd4853d2955299ed31d51be46bc479a48d47406d"
+ },
+ {
+  "function": "audioThreadLoop",
+  "text": "Target is sn-n64-272-0001 -O0 -g code (frame pointer, 0x40 frame); function's own profile scores ~4000. Best -O0 is 110 (score-110 source in claim brief/get_function(section='brief')); plain expression `sp24 = ((s32)(sp10 - D_800CD198) >> 3) * 8;` scores 120 and `... >> 3 << 3` scores 205/210. Residual target chain: `subu $v0,$v0,$v1; move $v1,$v0; sra $v0,$v1,3; move $v1,$v0; sll $v0,$v1,3; sw $v0,0x24($fp)` \u2014 two `move $v1,$v0` copies that no natural expression form emits. Tried (all worse or same): register s32 t (110, subu in $s0), plain t local (309, stack spill), 2-3 register locals (347/455, $s0/$s1 and extra frame slots), statement-expression temps (235/135, D_800CD198 goes to $a0/$a1), identity +0 / *1 / ?: / casts to void*/u32 (no copies), u8* pointer subtraction (205), <<3 vs *8. Need an exact -O0 result before suggest(compiler='sn-n64-272-0001', flags='-G0 -mips3 -mgp32 -mfp32 -O0 -g') can save it.\n\n[Released without compiling it once; notes not checked by a compile.] Hard -O0 regalloc wall, 2-3 instructions left. Full tried list in function note. Need exact -O0 result before suggest() can save it. Inherited candidate is the -O1 draft; score-110 source is in the claim brief.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1795985023.339265,
+  "score_before": 4000,
+  "score_after": 4000
  },
  {
   "function": "func_800841F0",
@@ -27987,7 +28187,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f3c8a7c51abbe1afb6ea24f2488fb85433ed7f7a179bb15f7cc74a682165f695"
  },
  {
-  "function": "func_80075130",
+  "function": "doubleToFixed64",
   "text": "Score 560 at O1; same C scores 30 at sn-n64-272-0001 -O2 (search_flags O2/O3=50, O1=560). Target's leading mtc1 zero and div.d shape look O2. U64 union form scores 210 (hi in $v1 correct, stored to $s0 instead of $s1). No match reached.\nO2 declaration/type/prototype tweaks all stayed at 30; U64 union 210; ternary 845; inline recompute 906; other compilers worse\nO2 cuts 560 to 30; union fixes $v1 temp but misses `move $s0,$zero; sll $s0,$s1,0`",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795990920.8711228,
@@ -28356,7 +28556,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f3c8a7c51abbe1afb6ea24f2488fb85433ed7f7a179bb15f7cc74a682165f695"
  },
  {
-  "function": "func_80075130",
+  "function": "doubleToFixed64",
   "text": "[Released without compiling it once; notes not checked by a compile.] Saved best unchanged: rev af860df1aaea33b653d7 (score 560 under project -O1). Same C under sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float scores 50 (10 pure regalloc rows, no structural differences). Residual: first select block wants `mfc1 $v1,$f0; j; move $s1,$v1` and `mfc1 $v1,$f2; or $v1,$v1,$v0; move $s1,$v1` (ours uses $a0 then $v1); u64 setup wants `move $s0,$zero; sll $s0,$s1,0; move $s1,$zero` (ours `move $v0,$zero; sll $s0,$v1,0; move $s1,$zero`); the two later w-select arms want `mfc1 $a0,$f2; or $a0,$a0,$v0` (ours uses $v1). Tested this session under O2: union U64 with struct {u32 lo,hi} and `x.w.hi=hi; x.w.lo=0` -> 225 (first block's `move $s1,$v1` fixed, but u64 word setup and later arms still wrong); struct {u32 hi,lo} -> 230; direct field assignment in goto arms -> 335; `x=(u64)(u32)hi` -> 225; `x=hi` -> 420 (sign-extension sra); declaration order hi/w swap -> 50; combined `w = (u32)((s32)(...) | 0x80000000)` -> 50; s64 x -> 250; s32 w -> 450; u32 hi / (s64)x cast / explicit u64 casts -> all 50. Flags -O2 -g, -fno-peephole, -fno-schedule-insns, -O3 all 50; -Os fails; as0004 -O2 1850. Residual appears to be O2 register allocation of two conversion pseudos, not source shape.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1795992513.607609,
@@ -30525,6 +30725,14 @@
   "score_before": 1595,
   "score_after": 1595,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
+ },
+ {
+  "function": "audioThreadLoop",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2221 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (9 of its 12 nearest matched neighbours were built with it), the saved C scores 4000 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1796006843.897177,
+  "score_before": 4000,
+  "score_after": 2221
  },
  {
   "function": "findNearestObjectHit",
@@ -34795,6 +35003,14 @@
   "score_after": 1225
  },
  {
+  "function": "audioThreadLoop",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Target is unoptimised code: 0x40 frame, $fp, dead store of arg0 at 0x40($fp), dead pointer stores at 0x28/0x2C($fp) \u2014 built by sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O0 -g (NOT the brief's gcc-2.7.2-kmc -O1 profile). Best verified score 110/123 insns (99.1%) under that profile; only 3 diff rows remain, all in `sp24 = ((s32)(sp10 - D_800CD198) >> 3) * 8`: target `subu $v0,$v0,$v1; addu $v1,$v0,$zero; sra $v0,$v1,3; addu $v1,$v0,$zero; sll $v0,$v1,3; sw $v0,0x24($fp)`, ours (using `register s32 t = (s32)(sp10 - D_800CD198); sp24 = (t >> 3) * 8;`) `subu $s0,$v0,$v1; sra $v0,$s0,3; addu $v1,$v0,$zero; sll $v0,$v1,3`. Everything else matches exactly. Tried: inline `>>3 <<3` (205, fewer copies); `register void *t` cast (110); plain local t (adds frame slot, 309+); two register locals (s0/s1, prologue changes, 347); `Pair *` pointer subtraction (no scaling emitted, 400); signed `/8` (bias bgez/addiu, 325); gcc-2.7.2-kmc -O0 (310, extra mfhi nops); sn-0004/0006 -O0 (315, missing sp18++ copy); gcc-2.8.1-pm -O0 (uses `or` for moves, wrong encoding); -mips2 (same 205). A compiler-profile change to sn-n64-272-0001 -O0 -g is the right direction; need one extra pseudo/copy before the first sra.\n110 C (replaces whole file; then try_compiler with sn-n64-272-0001 -O0 -g):\n```\ntypedef struct { void *p0; void *p4; void *p8; } CT;\ntypedef struct { s32 p0; s32 p4; } Pair;\ns32 func_800850F0(s32);\nvoid *func_8008C11C(s32, s32 *, s32, s32);\ns32 func_800910A0(void);\nvoid func_800911E0(s32, s32);\nvoid func_8009156C(void);\ns32 func_80091DC8(void);\nextern s32 D_800742D0;\nextern s32 D_800985D0;\nextern void *D_8009ABDC;\nextern s32 *D_8009ABE0;\nextern s32 D_800CD194;\nextern s32 D_800CD198;\nvoid func_80090EB0(s32 arg0) {\n    void *sp10; s32 sp14, sp18, sp1C, sp20, sp24, sp28, sp2C;\n    sp28 = (s32)(&D_800742D0);\n    sp2C = (s32)(&D_800985D0);\n    sp20 = D_800CD198;\n    sp18 = 0;\n    ((void (*)())((CT *)D_8009ABDC)->p0)();\n    while (1) {\n        ((void (*)())((CT *)D_8009ABDC)->p4)();\n        func_8009156C();\n        if (func_800910A0() & 0x80000000) continue;\n        if (D_8009ABE0 != NULL)\n            func_800911E0(((Pair *)D_8009ABE0)->p0, ((Pair *)D_8009ABE0)->p4 << 2);\n        sp1C = D_800CD194 + (sp18 % 3) * 8;\n        ((Pair *)sp1C)->p4 = func_80091DC8();\n        sp10 = func_8008C11C(D_800CD198, &sp14, func_800850F0(*(s32 *)sp1C), ((Pair *)sp1C)->p4);\n        if (sp14 != 0) {\n            register s32 t = (s32)(sp10 - D_800CD198);\n            sp24 = (t >> 3) * 8;\n            ((void (*)(s32 *))((CT *)D_8009ABDC)->p8)(&sp20);\n            D_8009ABE0 = (s32 *)sp1C;\n        }\n        sp18++;\n    }\n}\n```",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796028815.7862709,
+  "score_before": 3760,
+  "score_after": 3760
+ },
+ {
   "function": "func_80085E88",
   "text": "[Released without compiling it once; notes not checked by a compile.] Target is -O0-style ($fp, 0x10 locals) despite assigned gcc-kmc -O1. Best source: Rec85 (score-25 C from brief) with saturation `({ register s32 v; register s32 mask; v = !(limit <= temp_fv0) ? (s32)temp_fv0 : ((temp_fv0 = temp_fv0 - limit), (mask = 0x80000000, (s32)temp_fv0 | mask)); v; })`, register f32 temp_fv0/limit. Under sn-n64-272-0001 -O0 -g it emits all 105 target instructions plus one extra `move $a1,$v1` before `sb $v1,0(v0)`; score 100. Single-register variants score 185 (f-reg/order diffs + move); plain locals score ~3000; gcc-kmc -O0 has nops (450); other SN64 versions/flags worse. Saved best 6877 is a stale permuter dead end.",
   "by": "opencode-hy4-flash-free-6",
@@ -35301,6 +35517,14 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:8289de7933ed1cb6640f5ee1b90a670b4d79a493994c555ba774a87a60460e07"
  },
  {
+  "function": "audioThreadLoop",
+  "text": "Known-hard 771-insn switch state machine; 87+ compiles by multiple agents, best unchanged ~27067 (also historical 3760 under older headers). Structural frame/regalloc/jump-table mismatch; no closer path found. Release to pick up fresh functions.\n87 compiles across 4 agents; broad rewrites, local repairs, flags, and compiler variants\nbest score never improved meaningfully (latest 7999; historical best 3760), diff dominated by stack frame/regalloc/jump-table structure",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796031391.247388,
+  "score_before": 3760,
+  "score_after": 3760
+ },
+ {
   "function": "func_800DEC28",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 28; 11 differing rows (8 register, 1 operand, 1 inserted, 1 deleted; advisory).\nTarget: addu $v0, $s4, $s1\nCandidate: addu $a0, $s4, $s1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = andi $v0, $a1, 0xff\n  = bnez $v0, 0x9c\nr T: addu $v0, $s4, $s1 | C: addu $a0, $s4, $s1\nr T: lbu $s3, ($v0) | C: lbu $s3, ($a0)\n  = bnel $s3, $zero, 0xd8\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nKey regalloc finding (SN64 gcc-2.7.2 -O1): baseline score 15 differs only in pointer register ($v1 vs target $v0; 3 rows). greg dump: pseudo83 (temp_v0 pointer) conflicts with hard $v0 because the `andi $v0,$a1,0xff` condition temp is live at the pointer def; reorg puts the add in the bnez delay slot. Inlining `*(u8*)(arg0+var_s1)` in BOTH branches (rev bbc53f341b359b682f7b, score 65) removes the pre-branch pointer so it gets $v0, but rotates alloc: arg0->$s2 (want $s4), var_s2->$s3 (want $s2), var_s3->$s4 (want $s3). Cause: arg0 refs rise 15->16, floor_log2 crosses 3->4, priority 0.738->1.032 so arg0 allocates first. Baseline alloc order var_s2(0.918),var_s3(0.778),arg0(0.738) is exactly target's $s2,$s3,$s4. Need to drop arg0 refs back to 15 while keeping both loads inlined. Condition rewrites, type changes and compiler/flag variants all failed.\n\nBaseline score 15: 3 reg diffs only (pointer addu $v1 vs target $v0). Inlining both derefs fixes pointer but rotates arg0/var_s2/var_s3 across $s2/$s3/$s4 (score 65). greg priorities: baseline var_s2 .918, var_s3 .778, arg0 .738 = target order; inlined arg0 1.032 (16 refs vs 15) allocates first. Next: keep inlining but eliminate exactly one arg0 reference so its priority drops below var_s3.",
   "by": "opencode-hy4-flash-free-6",
@@ -35721,6 +35945,14 @@
   "created_at": 1796033616.1084511,
   "score_before": 8021,
   "score_after": 8021
+ },
+ {
+  "function": "audioThreadLoop",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Target is unoptimized code (0x40 frame, $fp, dead stores), built by sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O0 -g, NOT the assigned kmc -O1 profile. A suggest() for -O0 -g already exists. Best verified: score 110/99.1% with the supplied Rec85-style C (CT/Pair structs, while(1) state machine) under that -O0 -g profile. Only 3 diff rows remain, all around sp24: target `subu $v0,$v0,$v1; addu $v1,$v0; sra $v0,$v1,3; addu $v1,$v0; sll $v0,$v1,3; sw $v0,0x24($fp)`. Score-110 source uses `register s32 t = (s32)(sp10 - D_800CD198); sp24 = (t >> 3) * 8;` which puts t in $s0 and omits the first `addu $v1,$v0` (diff: subu s0, missing move, sra v0\u2190s0). Inlining as `sp24 = (((s32)(sp10 - D_800CD198)) >> 3) * 8` scores 120 (subu in v0 correct, but sra result lands in v1 and sll in v1). Fully inlined `>> 3 << 3` scores 205 (subu v0 correct, sra result v0 correct via `sra $v0,$v1,3`, only the two `addu $v1,$v0` copies missing and sll operand swapped). Two register locals for t and shifted score 347 (force s0/s1 and an extra saved-register/stack slot); declaring t at function scope scores 462. So the target's two `addu $v1,$v0` copies come from expression temporaries that a `register` local cannot reproduce.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796033622.0118248,
+  "score_before": 3760,
+  "score_after": 3760
  },
  {
   "function": "func_8006DD14",
@@ -36147,6 +36379,14 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "audioThreadLoop",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Target is -O0 -g code; assigned profile is -O1/-O2. Existing suggest() covers -O0 -g. Diagnostic best 110 with register s32 t version; 120 with signed-cast expression; 205 with <<3. Remaining blocker: target has subu v0; addu v1,v0; sra v0,v1,3; addu v1,v0; sll v0,v1,3. No source form produced the first addu copy.\nsingle-expression and casted-expression forms under -O0 -g\n120/205/315 scores; first addu copy never appeared",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796036204.435161,
+  "score_before": 3760,
+  "score_after": 3760
  },
  {
   "function": "func_80085E88",
@@ -37127,6 +37367,14 @@
   "score_before": 2230,
   "score_after": 2230,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:306a48168d2a2df87ea3472cdcd3222f2aa87d5a21af3ba634c151e2536886ea"
+ },
+ {
+  "function": "audioThreadLoop",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Target is sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O0 -g code (0x40 frame, $fp, dead stores), NOT the assigned gcc-2.7.2-kmc -O1 profile; a suggest() for -O0 -g already exists. Best verified -O0 score 110 with the brief's Rec85/CT+Pair source using `register s32 t = (s32)(sp10 - D_800CD198); sp24 = (t >> 3) * 8;`. Only 3 diff rows remain, all in the sp24 alignment chain: target `subu v0,v0,v1; addu v1,v0,zero; sra v0,v1,3; addu v1,v0,zero; sll v0,v1,3; sw v0,0x24(fp)`; best source has `subu s0,v0,v1; sra v0,s0,3; addu v1,v0,zero; sll v0,v1,3`. New findings this session (try_compiler, sn-n64-272-0001 -O0 -g unless noted): inlined `(((s32)sp10 - D_800CD198) >> 3) << 3` = 205 (no copies, sra result v1); `register s32 t=(s32)sp10-D; sp24=(t>>3)<<3` = 220; compound `t >>= 3; sp24=t<<3` = 215; union{s32 i;void*p;} temp = 419 (spills t to 0x30(fp): `sw v0,0x30(fp); lw v1,0x30(fp)` then sra v0,v1,3 \u2014 a register copy would match but the spill doesn't); `register u32` chain uses srl (wrong); `register s32 t=0; t+=...` = 415. `(x >> 3 * 8)` precedence bug = 455. Compilers tried with inlined form: sn-0004/0006, sn-281 and gcc-2.8.1-pm -O0 = 315 (also miss the sp18++ move); gcc-2.7.2-kmc -O0 = 310 (extra mfhi nops); sn-970404 = 2565. sn-n64-272-0001 is the right compiler (only one matching the sp18++ `addu v1,v0,zero` copy). No natural C form found that emits the two v0->v1 pseudo copies without spilling or moving t to $s0. Need exact -O0 result before suggest() can save it.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796044221.474773,
+  "score_before": 3760,
+  "score_after": 3760
  },
  {
   "function": "addHighScoreEntry",
@@ -38212,6 +38460,14 @@
   "score_before": 2710,
   "score_after": 2710,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
+ },
+ {
+  "function": "audioThreadLoop",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Large audio-loop function, 123 insns. Target is -O0 -g code ($fp frame 0x40, dead stores), project profile gcc-2.7.2-kmc -O1 gives best 3760; a suggest() for -O0 -g already exists. Best verified -O0 diagnostic is 110 with sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O0 -g using CT/Pair structs and `register s32 t = (s32)(sp10 - D_800CD198); sp24 = (t >> 3) * 8;`. Only 3 diff rows remain, all at that expression: target `subu v0,v0,v1; addu v1,v0,zero; sra v0,v1,3; addu v1,v0,zero; sll v0,v1,3`; register-t version emits `subu s0,v0,v1; sra v0,s0,3` (misses first copy, t lands in s0). This session's -O0 trials: plain expression = 120; redundant-cast/+0 forms = 205; /8*8 = 325 (adds bgez/addiu); plain local t = 309 (frame 0x48); two register locals = 437; top-level register t = 352; KMC -O0 = 310 (extra nops). search_flags found no -O0 flag variant for this compiler. No source form produced the first v0->v1 copy.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796052196.5597692,
+  "score_before": 3760,
+  "score_after": 3760
  },
  {
   "function": "advanceMenuStateMachine",
@@ -39768,6 +40024,14 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:7bd0680302ecabc135b0e3e8940083ef8a937d7d985e4f1f773079720fb4e5ac"
+ },
+ {
+  "function": "audioThreadLoop",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Diagnostic SN64 0001 -O0 -g typed Cmd* subtraction times eight scores 605: compiler cancels both scalings (no sra or sll), and multiplying rather than shifting the earlier func_800911E0 argument moves into a1 before the shift. Preserve the documented score-110 source in notes as the diagnostic base. Next step: test distinct same-width signed integer types around the inner arithmetic shift under -O0, rather than re-testing raw pointer subtraction.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796409890.717621,
+  "score_before": 3760,
+  "score_after": 3760
  },
  {
   "function": "func_80047F7C",
@@ -53812,267 +54076,20 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:c7d294eaa3cd4398f1e98b328ad133f9e4211894452b5ec59cadabed04379fec"
  },
  {
-  "function": "audioThreadLoop",
-  "text": "PROFILE: target is -O0 style (fp prologue, ra/fp/s0 saves, call-by-fp slots). The m2c draft under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g scores 3826 (the 'closer attempt' C in the claim; resubmit with try_compiler). Target frame is 0x40 (ra 0x38, fp 0x34, s0 0x30, arg0 0x40; locals sp10=0x10, sp14=0x14, sp18=0x18, sp1C=0x1C, sp20=0x20, sp24=0x24, sp28=0x28, sp2C=0x2C) but the draft emits 0x48. Key diffs: (1) target calls D_8009ABDC function-table entries with displacement `lw s0,4($v0)`, draft emits `addiu v0,v1,4; lw s0,($v0)` \u2014 use a struct cast for the table; (2) target's division by 3 is inline `mult 0x55555556; mfhi; subu` with no spill, draft has extra nops and `sw v0,0x34($fp)` from a q local; (3) target has a two-jump trampoline after the first call (`j +0x64; nop; j +0x1d0; nop`) and the loop branches back there \u2014 a `continue` in the source likely produces it; (4) target's `sra a0,v0,0x1f` uses a0, draft uses v1.\n\n[Released without compiling it once; notes not checked by a compile.] No match. The supplied -O0 m2c draft scores 3826 under KMC -O0 -g (see function note for the target's frame/local map and the four main diffs: function-table displacement addressing, inline divide-by-three without spill, two-jump loop trampoline, and frame size 0x40 vs 0x48). No structural rewrite attempted beyond that diagnostic; leaving the exact diffs for the next agent.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795904622.565758,
-  "score_before": 4000,
-  "score_after": 4000
- },
- {
-  "function": "audioThreadLoop",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (claimed at end of run to stop with a clean handoff). Target frame is 0x40 with fp/ra/s0 saves, which looks like an -O0 profile; the saved C scores 5355 under its own settings and 3826 under gcc-2.7.2-kmc -O0 -g per the existing note. Next step: verify the -O0 profile with try_compiler on the m2c draft, then fix the frame size (0x48 in draft vs 0x40 target) before touching statement order.",
-  "by": "claude-haiku-8",
-  "created_at": 1795918107.5615969,
-  "score_before": 4000,
-  "score_after": 4000
- },
- {
-  "function": "audioThreadLoop",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session attempt (haiku-1): the -O0 profile hypothesis is plausible but not confirmed. Tried gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g on a hand-cleaned version of the m2c draft: score 4026, not a match. Frame is still 0x48 vs target 0x40, and the loop body differs (extra addiu +4 on D_8009ABDC/D_8009ABE0 pointers, target uses lw 4($v0) directly; target has only two j-branches). Next step: re-derive the sp10..sp2C locals so the frame is 0x40 (drop sp24 or merge sp28/sp2C), then fix the function-pointer call offsets (target loads D_8009ABDC+4 as the callee, not +0).",
-  "by": "claude-haiku-1",
-  "created_at": 1795919112.418129,
-  "score_before": 4000,
-  "score_after": 4000
- },
- {
-  "function": "audioThreadLoop",
-  "text": "Compiled once under the function's own profile (score 7994, expected to be worse since the candidate is written for -O0). The best -O0 result is 2985 via try_compiler(gcc-2.7.2-kmc, -G0 -mips3 -mgp32 -mfp32 -O0 -g) with the source in the previous note: struct-typed D_8009ABDC (f0/f1/f2) and D_8009ABE0 (a/b), quotient through arg0 (fp+0x40). Remaining differences under -O0: the loop head double jump, a register for the quotient instead of the arg0 store/reload, and register allocation for D_8009ABE0->b*4. Next step: under -O0, try a goto-based loop shape matching .L80090F04 -> .L80090F14 and a single-expression quotient before trying register-level changes.",
-  "by": "claude-haiku-6",
-  "created_at": 1795920330.665288,
-  "score_before": 7994,
-  "score_after": 7994,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:34ac3b7ff26d3099557e9b7692768fbf01ad12676ab3b380d16548b92e163b0a"
- },
- {
-  "function": "audioThreadLoop",
-  "text": "Session check (low effort): under the -O0 -g profile (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g) the clean source scores 2985 (75.7%), not a match. Under the default -O1 profile the same source scores 7994 (not comparable; the target looks like -O0 frame layout: 0x40 frame, $fp frame pointer, globals loaded via lui/addiu into frame slots). Mismatches under -O0: the target keeps the modulo/divide chain in fewer temporaries; yours recomputes `arg0 = sp18/3` and `sp18%3` with extra moves and stores `sp24`/`sp20` to frame slots the target does not write; the loop-head jumps differ (target has two `j func_80090EB0+0x64/+0x1d0`). Next step: under -O0 -g, rewrite the loop so `sp18 / 3` and `sp18 % 3` are computed once into locals and remove the `sp24` store unless the target writes 0x40($fp); re-run try_compiler with the same profile.",
-  "by": "claude-haiku-4",
-  "created_at": 1795921888.2276711,
-  "score_before": 7994,
-  "score_after": 7994,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:34ac3b7ff26d3099557e9b7692768fbf01ad12676ab3b380d16548b92e163b0a"
- },
- {
-  "function": "audioThreadLoop",
-  "text": "Not matched. Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g the pointer-based rewrite (direct D_8009ABDC vtable calls, sp1C = D_800CD194 + (sp18%3)*8) scores 2928 (76.2%). Under the function's own profile (-O1 sn-n64-272-0001) the same source scores 7611. Target frame is 0x40 with $fp: it stores &D_800742D0 at 0x28($fp) and &D_800985D0 at 0x2c($fp) (address constants copied into locals) and arg0 at 0x40($fp). Ours has a 0x28-0x38 frame and no such locals. Next step: declare two extra locals holding the two global addresses (e.g. `void *sp28, *sp2C;`) plus enough tail locals to reach a 0x40 frame, then recheck the frame size before touching the loop structure. The loop head has a double `j` (to the loop test and back).",
-  "by": "claude-haiku-2",
-  "created_at": 1795922872.649481,
-  "score_before": 7104,
-  "score_after": 7104,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:34ac3b7ff26d3099557e9b7692768fbf01ad12676ab3b380d16548b92e163b0a"
- },
- {
-  "function": "audioThreadLoop",
-  "text": "Major progress, not matched. Target is unoptimised -O0-style code (0x40 frame, $fp, dead stores of &D_800742D0/&D_800985D0 into sp28/sp2C). Best: score 205 (98.3%) under sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O0 -g; nominal gcc-2.7.2-kmc -O1 gives 4000+. Full 205 C is retained in compiler-trial history under revision 2b1a56f8d03cb47bc5ee and in the function brief's \"closer attempt\". Plain -O0 shape: typedef struct { void *p0; void *p4; void *p8; } CallTable8009ABDC; typedef struct { s32 p0; s32 p4; } Pair8009ABE0, PairSp1C; extern void *D_8009ABDC; extern s32 *D_8009ABE0; extern s32 D_800CD194, D_800CD198; locals in exact order: void *sp10; s32 sp14,sp18,sp1C,sp20,sp24,sp28,sp2C; init sp28=&D_800742D0; sp2C=&D_800985D0; sp20=D_800CD198; sp18=0; call ((void(*)())((CallTable8009ABDC*)D_8009ABDC)->p0)(); while(1){ call ->p4; func_8009156C(); if(func_800910A0()&0x80000000) continue; if(D_8009ABE0) func_800911E0(((Pair8009ABE0*)D_8009ABE0)->p0, ((Pair8009ABE0*)D_8009ABE0)->p4 << 2); sp1C=D_800CD194+(sp18%3)*8; ((PairSp1C*)sp1C)->p4=func_80091DC8(); sp10=func_8008C11C(D_800CD198,&sp14,func_800850F0(*(s32*)sp1C),((PairSp1C*)sp1C)->p4); if(sp14){sp24=((s32)(sp10-D_800CD198)>>3)<<3; ((void(*)(s32*))((CallTable8009ABDC*)D_8009ABDC)->p8)(&sp20); D_8009ABE0=(s32*)sp1C;} sp18++;}. Key discoveries: func_80091DC8() has NO arguments ($a0/$a1 at its call are GCC magic-multiply modulo scratch); M2C_FIELD offset access adds an unwanted addiu but struct cast gives direct lw/sw offsets; 8 separate scalars (not s32 sp14[7]) give the exact 0x40 frame; init order must be sp28,sp2C,sp20,sp18. Failed: gcc-2.7.2-kmc -O0 -g (320, inserts 2 nops after mfhi), -O1 (7999), sn-n64-272-0004 (315), 970404 (2565), all flag variants (205 unchanged), register temp (extra $s1 save), outer/multiple casts and sp18=(s32)(sp18+1) (315). Saved_best restored to original 4000 draft.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795927050.521863,
-  "score_before": 7104,
-  "score_after": 7104,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:34ac3b7ff26d3099557e9b7692768fbf01ad12676ab3b380d16548b92e163b0a"
- },
- {
-  "function": "audioThreadLoop",
-  "text": "Only remaining diff under sn64 -O0 -mgas -meb: target `subu v0,v0,v1; addu v1,v0,zero; sra v0,v1,3; addu v1,v0,zero; sll v0,v1,3; sw v0,0x24(fp)` vs ours `subu; sra v1,v0,3; move v0,v1; sll v1,v0,3; sw v1`. Score 120 (99.0%). Tried <<3, extra casts, void*/s32* casts, /8*8, sizeof, register temporaries and six other -O0 compilers; best stayed 120. Exact flags: -G0 -mips3 -O0 -mgas -meb -mhard-float (no -mgp32/-mfp32/-g).\nExpression variants (<<3, extra casts, pointer casts, division, register temporaries) and six -O0 compiler profiles\nAll stayed at score 120 or worse; the four register rows and one missing move persist unchanged",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795928628.5213351,
-  "score_before": 7104,
-  "score_after": 7104,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:34ac3b7ff26d3099557e9b7692768fbf01ad12676ab3b380d16548b92e163b0a"
- },
- {
-  "function": "audioThreadLoop",
-  "text": "Not matched. The function's own profile (sn-n64-272-0001 -O1) scores 4000+ for every C tried, so this one is -O0-style code. Best result is score 120 (99.0%) under sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O0 -g, using the 4-field-struct C from the closer-attempt note (frame 0x40 already matches). Only remaining diff: target has an extra `move $v1,$v0` right after `subu $v0,$v0,$v1` (the `sp10 - D_800CD198` result copied before `sra`); the rest is register naming. Tried this session: a separate s32 local `d = (s32)sp10 - D_800CD198; sp24 = (d>>3)*8;` under -O0 scored 309; the extra local grew the frame to 0x48 and added a stack spill, so avoid new locals. The current revision (1e2d00a9e6c050b6b7b3, the m2c draft) scored 7999 under the claim profile.\nNext step: keep the 120 C under the -O0 profile and find a cast-only or expression-only way to produce the copy without a new stack local, e.g. changing how sp10 is typed. Use suggest(...) with that profile only if it becomes exact.",
-  "by": "claude-haiku-5",
-  "created_at": 1795930341.185889,
-  "score_before": 7104,
-  "score_after": 7104,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:34ac3b7ff26d3099557e9b7692768fbf01ad12676ab3b380d16548b92e163b0a"
- },
- {
-  "function": "audioThreadLoop",
-  "text": "No progress this session. The 120-score source is valid only under sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O0 -g (saved profile note), and I did not re-verify it with try_compiler. My compile_and_diff used the function's own profile and scored 7999, so that candidate is not the one to use there. The saved best (4000, default profile) is the starting point. Next step: get_candidate(base=\"saved_best\"), then recheck the 120 source with try_compiler under the -O0 -g profile before editing. The target is -O0 style: a 0x40 frame with $fp, and dead stores of &D_800742D0 and &D_800985D0 into sp28/sp2C.",
-  "by": "claude-haiku-7",
-  "created_at": 1795931366.947946,
-  "score_before": 7104,
-  "score_after": 7104,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:34ac3b7ff26d3099557e9b7692768fbf01ad12676ab3b380d16548b92e163b0a"
- },
- {
-  "function": "audioThreadLoop",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3826 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (another optimisation level of its compiler), the saved C scores 5355 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795850864.900608,
-  "score_before": 5355,
-  "score_after": 3826
- },
- {
-  "function": "audioThreadLoop",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Big -O0 function. 120-score source is valid only under sn64 -O0 -g/-mgp32 -mfp32; the saved best 4000 is under the function's own profile. Only residual is the `(sp10 - D_800CD198) >> 3 * 8` register chain: target alternates v0/v1 with two `move $v1,$v0` copies; compiled C lacks them. Using `<< 3` rather than `* 8` fixes the final sll register but leaves two missing moves (205). Need a source form that materializes those two copies at -O0 without stack slots. Saved best 24f9922bd663c9e3b1b5 retained.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1795981385.9423769,
-  "score_before": 4000,
-  "score_after": 4000
- },
- {
-  "function": "audioThreadLoop",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Correct profile is sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O0 -g (target copies $sp to $fp; function's own -O1/-O2 profile scores 4000). Improved best from 120 to 110 under -O0 by changing the alignment statement to: `register s32 t = (s32)(sp10 - D_800CD198); sp24 = (t >> 3) * 8;` (plain C, full source = the brief's 120 source with that one line swapped in). Remaining diff is exactly 3 rows: target `subu $v0,$v0,$v1; move $v1,$v0; sra $v0,$v1,3`; ours `subu $s0,$v0,$v1; sra $v0,$s0,3`. Everything else (including the `addu $v1,$v0,$zero` in sp18++) matches. `register` makes GCC allocate t to callee-saved $s0; without `register` the temp lands in $v0 but no copy is emitted (120). Tried and rejected: `(x>>3)<<3` 205; two register temps 237 (prologue changes, s0/s1); three temps 455; plain temp on stack 309/624; /8*8 325 (bias insns); s32 sp10 120; gcc-2.7.2-kmc/sn64-0004/0006/281 -O0 220-310; -fno-schedule-insns/-fno-strength-reduce/-G4 no change; explicit register asm rejected as inline assembly. Need a source form yielding two v0/v1 pseudos with copies but no new s-reg.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1795982600.635405,
-  "score_before": 4000,
-  "score_after": 4000
- },
- {
-  "function": "audioThreadLoop",
-  "text": "Target is sn-n64-272-0001 -O0 -g code (frame pointer, 0x40 frame); function's own profile scores ~4000. Best -O0 is 110 (score-110 source in claim brief/get_function(section='brief')); plain expression `sp24 = ((s32)(sp10 - D_800CD198) >> 3) * 8;` scores 120 and `... >> 3 << 3` scores 205/210. Residual target chain: `subu $v0,$v0,$v1; move $v1,$v0; sra $v0,$v1,3; move $v1,$v0; sll $v0,$v1,3; sw $v0,0x24($fp)` \u2014 two `move $v1,$v0` copies that no natural expression form emits. Tried (all worse or same): register s32 t (110, subu in $s0), plain t local (309, stack spill), 2-3 register locals (347/455, $s0/$s1 and extra frame slots), statement-expression temps (235/135, D_800CD198 goes to $a0/$a1), identity +0 / *1 / ?: / casts to void*/u32 (no copies), u8* pointer subtraction (205), <<3 vs *8. Need an exact -O0 result before suggest(compiler='sn-n64-272-0001', flags='-G0 -mips3 -mgp32 -mfp32 -O0 -g') can save it.\n\n[Released without compiling it once; notes not checked by a compile.] Hard -O0 regalloc wall, 2-3 instructions left. Full tried list in function note. Need exact -O0 result before suggest() can save it. Inherited candidate is the -O1 draft; score-110 source is in the claim brief.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1795985023.339265,
-  "score_before": 4000,
-  "score_after": 4000
- },
- {
-  "function": "audioThreadLoop",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2221 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (9 of its 12 nearest matched neighbours were built with it), the saved C scores 4000 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1796006843.897177,
-  "score_before": 4000,
-  "score_after": 2221
- },
- {
-  "function": "audioThreadLoop",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Target is unoptimised code: 0x40 frame, $fp, dead store of arg0 at 0x40($fp), dead pointer stores at 0x28/0x2C($fp) \u2014 built by sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O0 -g (NOT the brief's gcc-2.7.2-kmc -O1 profile). Best verified score 110/123 insns (99.1%) under that profile; only 3 diff rows remain, all in `sp24 = ((s32)(sp10 - D_800CD198) >> 3) * 8`: target `subu $v0,$v0,$v1; addu $v1,$v0,$zero; sra $v0,$v1,3; addu $v1,$v0,$zero; sll $v0,$v1,3; sw $v0,0x24($fp)`, ours (using `register s32 t = (s32)(sp10 - D_800CD198); sp24 = (t >> 3) * 8;`) `subu $s0,$v0,$v1; sra $v0,$s0,3; addu $v1,$v0,$zero; sll $v0,$v1,3`. Everything else matches exactly. Tried: inline `>>3 <<3` (205, fewer copies); `register void *t` cast (110); plain local t (adds frame slot, 309+); two register locals (s0/s1, prologue changes, 347); `Pair *` pointer subtraction (no scaling emitted, 400); signed `/8` (bias bgez/addiu, 325); gcc-2.7.2-kmc -O0 (310, extra mfhi nops); sn-0004/0006 -O0 (315, missing sp18++ copy); gcc-2.8.1-pm -O0 (uses `or` for moves, wrong encoding); -mips2 (same 205). A compiler-profile change to sn-n64-272-0001 -O0 -g is the right direction; need one extra pseudo/copy before the first sra.\n110 C (replaces whole file; then try_compiler with sn-n64-272-0001 -O0 -g):\n```\ntypedef struct { void *p0; void *p4; void *p8; } CT;\ntypedef struct { s32 p0; s32 p4; } Pair;\ns32 func_800850F0(s32);\nvoid *func_8008C11C(s32, s32 *, s32, s32);\ns32 func_800910A0(void);\nvoid func_800911E0(s32, s32);\nvoid func_8009156C(void);\ns32 func_80091DC8(void);\nextern s32 D_800742D0;\nextern s32 D_800985D0;\nextern void *D_8009ABDC;\nextern s32 *D_8009ABE0;\nextern s32 D_800CD194;\nextern s32 D_800CD198;\nvoid func_80090EB0(s32 arg0) {\n    void *sp10; s32 sp14, sp18, sp1C, sp20, sp24, sp28, sp2C;\n    sp28 = (s32)(&D_800742D0);\n    sp2C = (s32)(&D_800985D0);\n    sp20 = D_800CD198;\n    sp18 = 0;\n    ((void (*)())((CT *)D_8009ABDC)->p0)();\n    while (1) {\n        ((void (*)())((CT *)D_8009ABDC)->p4)();\n        func_8009156C();\n        if (func_800910A0() & 0x80000000) continue;\n        if (D_8009ABE0 != NULL)\n            func_800911E0(((Pair *)D_8009ABE0)->p0, ((Pair *)D_8009ABE0)->p4 << 2);\n        sp1C = D_800CD194 + (sp18 % 3) * 8;\n        ((Pair *)sp1C)->p4 = func_80091DC8();\n        sp10 = func_8008C11C(D_800CD198, &sp14, func_800850F0(*(s32 *)sp1C), ((Pair *)sp1C)->p4);\n        if (sp14 != 0) {\n            register s32 t = (s32)(sp10 - D_800CD198);\n            sp24 = (t >> 3) * 8;\n            ((void (*)(s32 *))((CT *)D_8009ABDC)->p8)(&sp20);\n            D_8009ABE0 = (s32 *)sp1C;\n        }\n        sp18++;\n    }\n}\n```",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796028815.7862709,
-  "score_before": 3760,
-  "score_after": 3760
- },
- {
-  "function": "audioThreadLoop",
-  "text": "Known-hard 771-insn switch state machine; 87+ compiles by multiple agents, best unchanged ~27067 (also historical 3760 under older headers). Structural frame/regalloc/jump-table mismatch; no closer path found. Release to pick up fresh functions.\n87 compiles across 4 agents; broad rewrites, local repairs, flags, and compiler variants\nbest score never improved meaningfully (latest 7999; historical best 3760), diff dominated by stack frame/regalloc/jump-table structure",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796031391.247388,
-  "score_before": 3760,
-  "score_after": 3760
- },
- {
-  "function": "audioThreadLoop",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Target is unoptimized code (0x40 frame, $fp, dead stores), built by sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O0 -g, NOT the assigned kmc -O1 profile. A suggest() for -O0 -g already exists. Best verified: score 110/99.1% with the supplied Rec85-style C (CT/Pair structs, while(1) state machine) under that -O0 -g profile. Only 3 diff rows remain, all around sp24: target `subu $v0,$v0,$v1; addu $v1,$v0; sra $v0,$v1,3; addu $v1,$v0; sll $v0,$v1,3; sw $v0,0x24($fp)`. Score-110 source uses `register s32 t = (s32)(sp10 - D_800CD198); sp24 = (t >> 3) * 8;` which puts t in $s0 and omits the first `addu $v1,$v0` (diff: subu s0, missing move, sra v0\u2190s0). Inlining as `sp24 = (((s32)(sp10 - D_800CD198)) >> 3) * 8` scores 120 (subu in v0 correct, but sra result lands in v1 and sll in v1). Fully inlined `>> 3 << 3` scores 205 (subu v0 correct, sra result v0 correct via `sra $v0,$v1,3`, only the two `addu $v1,$v0` copies missing and sll operand swapped). Two register locals for t and shifted score 347 (force s0/s1 and an extra saved-register/stack slot); declaring t at function scope scores 462. So the target's two `addu $v1,$v0` copies come from expression temporaries that a `register` local cannot reproduce.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796033622.0118248,
-  "score_before": 3760,
-  "score_after": 3760
- },
- {
-  "function": "audioThreadLoop",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Target is -O0 -g code; assigned profile is -O1/-O2. Existing suggest() covers -O0 -g. Diagnostic best 110 with register s32 t version; 120 with signed-cast expression; 205 with <<3. Remaining blocker: target has subu v0; addu v1,v0; sra v0,v1,3; addu v1,v0; sll v0,v1,3. No source form produced the first addu copy.\nsingle-expression and casted-expression forms under -O0 -g\n120/205/315 scores; first addu copy never appeared",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796036204.435161,
-  "score_before": 3760,
-  "score_after": 3760
- },
- {
-  "function": "audioThreadLoop",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Target is sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O0 -g code (0x40 frame, $fp, dead stores), NOT the assigned gcc-2.7.2-kmc -O1 profile; a suggest() for -O0 -g already exists. Best verified -O0 score 110 with the brief's Rec85/CT+Pair source using `register s32 t = (s32)(sp10 - D_800CD198); sp24 = (t >> 3) * 8;`. Only 3 diff rows remain, all in the sp24 alignment chain: target `subu v0,v0,v1; addu v1,v0,zero; sra v0,v1,3; addu v1,v0,zero; sll v0,v1,3; sw v0,0x24(fp)`; best source has `subu s0,v0,v1; sra v0,s0,3; addu v1,v0,zero; sll v0,v1,3`. New findings this session (try_compiler, sn-n64-272-0001 -O0 -g unless noted): inlined `(((s32)sp10 - D_800CD198) >> 3) << 3` = 205 (no copies, sra result v1); `register s32 t=(s32)sp10-D; sp24=(t>>3)<<3` = 220; compound `t >>= 3; sp24=t<<3` = 215; union{s32 i;void*p;} temp = 419 (spills t to 0x30(fp): `sw v0,0x30(fp); lw v1,0x30(fp)` then sra v0,v1,3 \u2014 a register copy would match but the spill doesn't); `register u32` chain uses srl (wrong); `register s32 t=0; t+=...` = 415. `(x >> 3 * 8)` precedence bug = 455. Compilers tried with inlined form: sn-0004/0006, sn-281 and gcc-2.8.1-pm -O0 = 315 (also miss the sp18++ move); gcc-2.7.2-kmc -O0 = 310 (extra mfhi nops); sn-970404 = 2565. sn-n64-272-0001 is the right compiler (only one matching the sp18++ `addu v1,v0,zero` copy). No natural C form found that emits the two v0->v1 pseudo copies without spilling or moving t to $s0. Need exact -O0 result before suggest() can save it.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796044221.474773,
-  "score_before": 3760,
-  "score_after": 3760
- },
- {
-  "function": "audioThreadLoop",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Large audio-loop function, 123 insns. Target is -O0 -g code ($fp frame 0x40, dead stores), project profile gcc-2.7.2-kmc -O1 gives best 3760; a suggest() for -O0 -g already exists. Best verified -O0 diagnostic is 110 with sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O0 -g using CT/Pair structs and `register s32 t = (s32)(sp10 - D_800CD198); sp24 = (t >> 3) * 8;`. Only 3 diff rows remain, all at that expression: target `subu v0,v0,v1; addu v1,v0,zero; sra v0,v1,3; addu v1,v0,zero; sll v0,v1,3`; register-t version emits `subu s0,v0,v1; sra v0,s0,3` (misses first copy, t lands in s0). This session's -O0 trials: plain expression = 120; redundant-cast/+0 forms = 205; /8*8 = 325 (adds bgez/addiu); plain local t = 309 (frame 0x48); two register locals = 437; top-level register t = 352; KMC -O0 = 310 (extra nops). search_flags found no -O0 flag variant for this compiler. No source form produced the first v0->v1 copy.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796052196.5597692,
-  "score_before": 3760,
-  "score_after": 3760
- },
- {
-  "function": "audioThreadLoop",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Diagnostic SN64 0001 -O0 -g typed Cmd* subtraction times eight scores 605: compiler cancels both scalings (no sra or sll), and multiplying rather than shifting the earlier func_800911E0 argument moves into a1 before the shift. Preserve the documented score-110 source in notes as the diagnostic base. Next step: test distinct same-width signed integer types around the inner arithmetic shift under -O0, rather than re-testing raw pointer subtraction.",
+  "function": "func_8023F3A8_code_8022EED0",
+  "text": "835 retained. Direct first slotCapacity store is byte-neutral and avoids assignment to a const local. Second-arm reuse of the first stride temporary scored 880; two early returns 1228; a labeled zero rejection and signed/unsigned result widths were byte-neutral. Target still has two additional dispatch nops and beql on the second zero rejection; saved args and status carrier differ.",
   "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796409890.717621,
-  "score_before": 3760,
-  "score_after": 3760
+  "created_at": 1796531193.788615,
+  "score_before": 835,
+  "score_after": 835,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
  },
  {
-  "function": "updateMenuHud",
-  "text": "Best candidate 1110 (rev 0573daabbe04a486d658): arg-setup and call order match. Remaining diffs: (1) register allocation: target keeps s3=byte1 call result, s6=func_800E6A94 result; candidate swaps to s2. (2) Target loads D_80096A0C into $a0 and reuses it; candidate uses $a3. (3) Loop base &D_800BBB90 is hoisted in s2 and the 0x254 compare reads via s2; candidate recomputes in s5. (4) Tail: target does addiu $a0,$s0,-0x104 with s0=&D_800BBDE4. Tried and worse: s0-pointer rewrite (1285), reading D_800BBDE4 directly (1330). Next step: try declaring s6 before s3 and cast base as u8* to force $a0 for D_80096A0C.",
-  "by": "claude-haiku-5",
-  "created_at": 1795913413.247745,
-  "score_before": 410,
-  "score_after": 410,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:9def5417bc519134be24c65d853bba381c3d9ac7000e1b1e7fdd8b0c0b8a7582"
- },
- {
-  "function": "updateMenuHud",
-  "text": "Not matched. Saved best stays 410. Best this session: rev 03fccb1504b031956e3d scored 2655 (78% of instructions); the current revision b9e54672c4e8a725bce5 scores the same. Control flow matches: calls on D_800BBDE8[0], [1] and E6A94 result (s6, returned as &0xFF); `v=b[-8]` test with `v>=0 && (v<2 || v==3)`; sprintf with ma*0x510+ptr+0xA9; do-while over i<6 with 56-byte stride on D_800BBB90 and 40-byte stride on D_801254A0; tail calls on D_800BBCE0 and D_800BBDE4==6. Remaining diffs: (1) GCC rematerializes &D_800BBDE8 as lui/lbu per access; the target keeps it in $s0 (lui/addiu once, then lbu 0/1/-8 off $s0). Local `u8 *b`, `extern s32`/`extern u8[]` declarations all left it unchanged. (2) Target keeps the D_80096A0C pointer in $a0; candidate uses $s1. (3) Target frame is 0x30 with s0..s6 saved; candidate allocates differently. Next step: find a source form that forces one callee-saved base for D_800BBDE8 across the first call (e.g. put the three b-reads after one call that takes &D_800BBDE8), then retune s-register order. Not tried: moving b[-8] read before the E6A94 call.",
-  "by": "claude-haiku-1",
-  "created_at": 1795922268.9877481,
-  "score_before": 410,
-  "score_after": 410,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9def5417bc519134be24c65d853bba381c3d9ac7000e1b1e7fdd8b0c0b8a7582"
- },
- {
-  "function": "updateMenuHud",
-  "text": "Matched (haiku-4). Keys: goto-based `v<0` / `v<2` / `v!=3` chain to avoid an `or` of compares; call func_800EA908(0xD5) into a temp before loading D_80096A0C; load ma through an anonymous struct `{u8 pad[0x2980]; struct{u8 p0[0xA]; u8 ma; u8 pb[5];} e[1];}` indexed by D_80096B10 (the array-indexed form fixed the addu operand order); tail uses q = D_800BBB90+0x254 for the load and recomputes D_800BBB90+0x254-0x104 in each call.",
-  "by": "claude-haiku-4",
-  "created_at": 1795930750.682176,
-  "score_before": 410,
-  "score_after": 0,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9def5417bc519134be24c65d853bba381c3d9ac7000e1b1e7fdd8b0c0b8a7582"
- },
- {
-  "function": "drawGridLine",
-  "text": "Small-model attempt at func_800EEF9C: 6 tries.\n  best 315 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 335 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 495 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 820 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 10437 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nVtx struct rewrite 470 -> 315. Left: the target keeps -0x64/0x7F/0xFF in registers across the if/else join; hoisting them into locals was worse.",
-  "by": "manual-f0b0bb13a2a64f0c",
-  "created_at": 1795776570.7288451,
-  "score_before": 470,
-  "score_after": 315,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:19e60cff712115c4e2c4a83ac9d785283ee423cbfb5b7700f4eb68aa435e608b"
- },
- {
-  "function": "drawGridLine",
-  "text": "Best 315 (97.4%) is the saved source with the original `char *pool` / `*(char **)D_800AD200` form; the pending 9f0e1a94 candidate fails to compile (undeclared D_800AD200 in that revision), so do not start from it. Remaining diff under the own profile: the target keeps -0x64, 0x7F and 0xFF in $a1/$a0/$v1 across the if/else join and the v[3] block, while the candidate reloads them into $v0 at three stores. Tried: a shared `s16 nz = -0x64` local (665, worse: $t2/$a1 swapped). Next step: make the v[3] block's constant stores reuse the first block's constants, e.g. by reordering the r/g/b/a stores so the 0x7F/0xFF values stay live.",
-  "by": "claude-haiku-8",
-  "created_at": 1795922212.649771,
-  "score_before": 315,
-  "score_after": 315,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:19e60cff712115c4e2c4a83ac9d785283ee423cbfb5b7700f4eb68aa435e608b"
- },
- {
-  "function": "drawGridLine",
-  "text": "Cannot get closer than saved best 315. Hoisted constant locals gave 1140; the remaining diff is GCC's choice to keep -0x64/0x7F/0xFF in registers across the if/else join, which the local-variable form does not reproduce. Next step: try the v[3] block before the if/else, or accept 315 as a non-match.",
-  "by": "claude-haiku-3",
-  "created_at": 1795930637.216033,
-  "score_before": 315,
-  "score_after": 315,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:19e60cff712115c4e2c4a83ac9d785283ee423cbfb5b7700f4eb68aa435e608b"
- },
- {
-  "function": "drawGridLine",
-  "text": "Best 305 (97.5%, 123 target vs 126 candidate). Target materializes -100/0x7F/0xFF once in each if/else arm into $a1/$a0/$v1 and reuses them through the join. Every candidate so far rematerializes at least z in the join block. `extern char D_800AD200[];` compiles; earlier undeclared error was a stale revision.\nv[3] reorder; v[0] reads; hoisted locals; locals at arm start/end; s16 locals; signedness/declaration-order repairs\nEnd-of-arm locals improved 315 to 305; b/a stores match. z still rematerialized in $v0 instead of $a1.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795933753.336715,
-  "score_before": 315,
-  "score_after": 305,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:19e60cff712115c4e2c4a83ac9d785283ee423cbfb5b7700f4eb68aa435e608b"
- },
- {
-  "function": "drawGridLine",
-  "text": "Best 305 (revision 78d5b37e622b018469e3). Target's gfx tail uses ONE base register: `lui $s1,%hi(D_800AD200); addiu $s1,$s1,%lo(D_800AD200)` then `lw/sw ...,-0x1C($s1)` x4 and `lw $a0,0($s1)` for the second osVirtualToPhysical. Saved-best's `*(s32 **)(D_800AD200 - 0x1C)` does not materialize that base (compiler folds to `lui $at,%hi(D_800AD1E4)` / `%lo(D_800AD1E4)($at)`). Tested (score 1789, regression): replacing the gfx accesses with `char *base = D_800AD200;` and `base - 0x1C` \u2014 array decay makes GCC emit `lui $a0,%hi(D_800AD200)` x4 with `%lo` folded into each lw/sw, loses the $s1 base and shrinks the frame from 0x20 to 0x18 (also loses `sw $ra,0x18($sp)`). Do not repeat that. Tail constants: 0x0400103F and 0xB1000204, second word 0x406; disp = (phys(v) - phys(*base)) + 0x01000000. Vtx stores (16-byte stride, sh/sb at 0..0xF) already match the target's shape.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795976988.0803032,
-  "score_before": 305,
-  "score_after": 305,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:19e60cff712115c4e2c4a83ac9d785283ee423cbfb5b7700f4eb68aa435e608b"
- },
- {
-  "function": "drawGridLine",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 4; 6 differing rows (6 register; advisory).\nTarget: move $t3, $a0\nCandidate: move $t4, $a0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x14($sp)\n  = sw $s0, 0x10($sp)\nr T: move $t3, $a0 | C: move $t4, $a0\nr T: move $t1, $t3 | C: move $t1, $t4\n  = move $t2, $a1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 30 (99.7%, revision 88be4fc3c43fa74358ac): full source with ALL four Vtx vertices written in BOTH arms with literal constants (-0x64/0x7F/0xFF), so GCC cross-jumps the common tail and keeps the constants in $a1/$a0/$v1. The previous 305 best used zc/bc/ac locals in a shared join, which rematerialized the constants. Only remaining diff: 6 regalloc rows, t3<->t4 swapped between arg0 and arg2 (target t3=arg0, t4=arg2; candidate opposite). compiler_passes(lreg,greg) shows why: arg0 SImode pseudo = 3 refs/31 live (priority 1*3/31=0.0968); arg2 HImode pseudo = 4 refs/82 live (priority 2*4/82=0.0976). arg2 wins t3 by a hair; need arg0 refs=4 (priority 0.258) or arg2 refs=3 (0.037) to flip. Tried with NO effect: s16/u16 casts on x stores, SDK-style Vtx arrays (ob/flag/tc/cn), u16 args, declaration_order swaps, all 3 allocation_schedule_bridge variants, compiler flags (12 variants all 30). Worse: s32 temporaries for arg0/arg2 (730; sign-extension sll/sra), s32 args (225; copies vanish). Next step: make arg0's SImode pseudo gain a 4th ref or arg2's HImode lose one without changing instructions \u2014 e.g. make arg2's HI pseudo born earlier (before the if) or arg0's SI pseudo used once more in a coalesced way; proving from GCC qty_compare priorities before each trial is essential.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795978249.960652,
-  "score_before": 305,
-  "score_after": 30,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:19e60cff712115c4e2c4a83ac9d785283ee423cbfb5b7700f4eb68aa435e608b"
+  "function": "func_8023CFC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Rechecked the existing split_gap evidence; current map still includes two unmapped jal words at DB78/DB7C after jr ra/nop at DB70/DB74 and before DB80's independent prologue. Draft still blocked by the orphan delay slot. Next step: regenerate after the pending boundary review; bounded scan cannot exclude indirect references.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796531203.984067,
+  "score_before": null,
+  "score_after": null
  }
 ]

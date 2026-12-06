@@ -1,5 +1,5 @@
 extern s32 func_800750F0(u64, u64);
-extern s64 func_80075130(f64);
+extern s64 doubleToFixed64(f64);
 extern f64 func_80075320(u64);
 extern u64 osGetTime(void);
 extern f64 D_80027180;
@@ -22,7 +22,7 @@ void func_80066D30(void) {
             seconds = 2.0 * func_80075320((t.q & 1) | (t.q >> 1));
         }
         scaled = seconds * D_80027180;
-        value.q = func_80075130(scaled);
+        value.q = doubleToFixed64(scaled);
         D_800BD380 = value.w.hi;
         D_800BD384 = value.w.lo;
         D_800BD388 = 1;

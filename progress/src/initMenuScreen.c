@@ -13,7 +13,7 @@ extern char D_3057830[];
 extern void *gameState;
 extern char slotTable[];
 extern char raceEndPanel[];
-extern char D_800BBB90[];
+extern char menuItems[];
 extern char D_800BBBC8[];
 extern char raceEndRows[];
 extern char D_800BBD88[];
@@ -66,7 +66,7 @@ void initMenuScreen(void) {
     startMenuTransition(5, 3, initialValueB, initialValueA);
     initHudPanel(slotTable, 3, 2, 1, -0xA0, -0x46, 0x130, 0xC);
     initHudPanel(raceEndPanel, 1, 1, 1, -0x40, -0x20, 0x80, 0x30);
-    func_802248D4_code_80222D60(D_800BBB90, D_800BD0A0, 3, 0, 0, 0xAA, -0x24, 0x20, 0x40, 0x18);
+    func_802248D4_code_80222D60(menuItems, D_800BD0A0, 3, 0, 0, 0xAA, -0x24, 0x20, 0x40, 0x18);
     func_802248D4_code_80222D60(D_800BBBC8, D_800BD0A0, 3, 0, 0, 0xAA, 0x24, 0x20, 0x40, 0x18);
     row = 0;
     do {
