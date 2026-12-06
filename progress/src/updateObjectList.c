@@ -27,7 +27,7 @@ M2C_UNK updateObjectPhysics(void *);                      /* extern */
 M2C_UNK updateTrackMarkerPath(void *);                      /* extern */
 M2C_UNK updateTrackMarkerMotion(void *);                      /* extern */
 M2C_UNK updateVehicleMotionEffect(void *);                      /* extern */
-M2C_UNK func_800D89B8(void *);                      /* extern */
+M2C_UNK updateOrbitingObject(void *);                      /* extern */
 M2C_UNK func_800D8CB0(void *);                      /* extern */
 M2C_UNK func_800D960C(void *);                      /* extern */
 M2C_UNK updateRotatingMarker(void *);                      /* extern */
@@ -106,7 +106,7 @@ void updateObjectList(void) {
                 obj = nextObj;
                 break;
             case 18:
-                func_800D89B8(obj);
+                updateOrbitingObject(obj);
                 obj = nextObj;
                 break;
             case 19:

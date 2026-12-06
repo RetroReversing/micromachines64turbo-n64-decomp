@@ -4006,7 +4006,7 @@
   "score_after": 100
  },
  {
-  "function": "func_800D89B8",
+  "function": "updateOrbitingObject",
   "text": "Small-model attempt at func_800D89B8: 2 tries.\n  best 7 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 7 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 167 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 647 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1855 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nScore 448 -> 232 -> 7 (own profile gcc-2.7.2-kmc -O1 -g). Removed the __repair_hoisted do-while fence (its s1 register made the frame and the store base wrong) and loaded the record pointer once (rec) before the final halfword store. Left: the frame is 0x30 where the target is 0x38; the target's sp28 sits at 0x28 with 8 bytes unused below it (an unused pad array is refused, so not added).",
   "by": "manual-5ca8ce57f6004012",
   "created_at": 1795791411.014792,
@@ -6398,6 +6398,15 @@
   "score_before": 3570,
   "score_after": 850,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:6560174c5065c03d81784b144d51558621aee331d9638303ce80a5678d80e288"
+ },
+ {
+  "function": "freeObject",
+  "text": "Best saved revision remains 4db7174ad0a282320f21 at 890. Current compiler is better than KMC O1 or SN64 O1 (both 1170). Established D_800CD820 as matching 116-byte .bss data. Important structural result: replace empty case 29 with empty case 0; this removes the jump-table index subtraction and yields the target's <29 direct table shape. A cleaner cached-next while loop reduced the diff to 11 rows at score 975 (revision 53ca3e5d0ace2b9be5cc), but numeric saved best stayed 890. That variant still lacks target loop rotation (`j` to check plus loop-body reload/xor), has the local .rodata jump-table relocation unresolved, and delays `sw $ra` past the null branch.\nEmpty case 29 -> case 0 fixed switch shape; explicit cached-next while and guarded do-while both scored 975 with unchanged assembly.\nBest numeric baseline is still 890. Case 0 plus cached-next while gives only 11 diff rows but is not saved as best.",
+  "by": "opencode-hungerg-free-2",
+  "created_at": 1795911216.7381508,
+  "score_before": 1890,
+  "score_after": 975,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:e4bc1039713a0564a73796921f2b51ecc9ac145e72113a70b71b444b0134f911"
  },
  {
   "function": "setRaceStatusText",
@@ -11724,6 +11733,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
  },
  {
+  "function": "freeObject",
+  "text": "Target looks SN64 GCC -O1 (try_compiler sn-n64-272-0001 flags \"-G0 -mips3 -O1 -mgas -meb -mhard-float\"). Plain C with 0x46 halfword switch (cases 1,2,23,6/16/17/20/25/28, and case 0 empty instead of 0x1d) and the linked-list unlink loop as `var_a0_2=var_a1; var_a1=*(s32*)(var_a0_2+0x48); var_v0=var_a1^arg0;` scores 415 (93.7%) under that compiler. Remaining diff: target entry is `lw v0,0x48(a0); move a1,v0; j cond; xor v0,v0,s0` (jumps into the loop condition at +0xbc), and loop back-edge is `bnel v0,0,0xb4` with `move a0,a1` in the delay slot. My while-loop forms put the test at top and use bnel to +0xa4. Next step: try a rotated loop (entry jumps to the cond), e.g. goto-free form that computes xor in the loop tail, under sn-n64-272-0001 -O1 via try_compiler, not kmc (kmc best stays 890; kmc version of the same C scores 1085).",
+  "by": "claude-haiku-7",
+  "created_at": 1795920698.805821,
+  "score_before": 1590,
+  "score_after": 1085,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e4bc1039713a0564a73796921f2b51ecc9ac145e72113a70b71b444b0134f911"
+ },
+ {
   "function": "insertRacerRank",
   "text": "Session haiku-3 (low effort): no match. Saved best 280 (m2c draft, rev 16fa63fb1b654bf2fea2) is the best; my rewrites scored 1490-1830. Structure verified by reading asm: code=lhu 0x216; if D[0]!=(s16)code then do{a1++}while(D[a1]!=code); v1=S-a1; D_800B2CE8++; if v1!=n {if v1<n {a1=v1; do-while a1<n-ish shift up} else {while(n_old<a1) shift down}} store arg0[0x217] at S-n; if D_80093268==0 {arg0[0xF0]=1; func_8006077C(1);} return n. Main remaining diff: target loads code once with lhu then sll/sra (move a2,v0) and does D[0] lbu BEFORE the lhu; any (s16) cast on a memory-loaded u16 folds into lh, which never matches. Next step: find a way to force the sign-extension from a register value (e.g. shift the already-loaded temp) in the first compare with D[0] read first, or try compiler_experiments on the loop-bottom order.",
   "by": "claude-haiku-4",
@@ -12394,6 +12412,15 @@
   "score_before": 30,
   "score_after": 30,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:76d320851b57f5e9fb588427fc57ce231e18966e536eeffe2b7edf52e18bc696"
+ },
+ {
+  "function": "freeObject",
+  "text": "Best under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float is 315 (95.2%), not a match. Its form: preamble `temp = *(s32*)(a0_2+0x48); var_a1 = temp; var_v0 = temp ^ arg0;` then a while loop whose body does `a0_2 = a1; temp = *(a0_2+0x48); a1 = temp; v0 = temp ^ arg0`. Target instead enters the loop via `j` to the test with `xor $v0,$v0,$s0` in the delay slot, and its body reloads $a1 then computes `xor $v0,$a1,$s0`. Tried: plain while (415), goto into do-while (455), goto into the temp form (315). Next step: compile the body as `var_v0 = var_a1 ^ arg0` after the reload while keeping the temp preamble; then fix registers ($a1 vs $a0 for the loaded value).",
+  "by": "claude-haiku-6",
+  "created_at": 1795921765.10228,
+  "score_before": 1085,
+  "score_after": 1085,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e4bc1039713a0564a73796921f2b51ecc9ac145e72113a70b71b444b0134f911"
  },
  {
   "function": "limitRaceHudValue",
@@ -13115,6 +13142,15 @@
   "created_at": 1795922729.274684,
   "score_before": 2730,
   "score_after": 2730
+ },
+ {
+  "function": "freeObject",
+  "text": "Tried under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float: saved 315 C unchanged (95.2%); swapped && order gives 335; for-loop form with xor recomputed in body gives 415. Under this function's own profile the current C scores 975 (saved best 890). Every variant lacks the target's entry `lw $v0,0x48($a0); move $a1,$v0; j TEST; xor $v0,$v0,$s0` (j into the loop test, xor in delay slot), then the body reloads `lw $a1,0x48($a0)`. Ours falls straight into the test (bnel at 0xa4 vs target 0xb4). Next step: find a source form where the first iteration skips the body via a jump, e.g. a do/while that pre-loads a1 and tests before the first a0=a1 assignment.",
+  "by": "claude-haiku-2",
+  "created_at": 1795922747.903091,
+  "score_before": 1085,
+  "score_after": 975,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e4bc1039713a0564a73796921f2b51ecc9ac145e72113a70b71b444b0134f911"
  },
  {
   "function": "updateSoundVariation",
@@ -16171,6 +16207,15 @@
   "score_before": 573,
   "score_after": 573,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d64df07e59e12ed972461024615ab428fe31476838ed33ff51cfdb93a6284d95"
+ },
+ {
+  "function": "freeObject",
+  "text": "Best under function's own profile (KMC -O2 -fno-expensive-optimizations -g) is saved 890; a cleaner source scores 975 there but 315 (95.2%) under SN64 GCC 2.7.2 (0001) -G0 -mips3 -O1 -mgas -meb -mhard-float (compiler map + 8/12 matched neighbours favour SN64). The 315 source is revision 1151093c9ebb337160f0 (closer-attempt source in brief). Only 3 target-only instructions remain under SN64: the preheader lacks `j .Ltest` with `xor $v0,$v0,$s0` in its delay slot and the loop body lacks `lw $a1,0x48($a0)`; our body recomputes the xor from $v0 instead of reloading $a1. Branch target 0xb4 vs ours 0xa4. Also 1 regalloc on that xor. Tried under SN64 -O1 with no improvement: explicit goto into test (identical 315), xor inline in condition / pointer `!=` form / body loading directly into var_a1 (all 415), -fno-gcse, -fno-peephole, -fno-cse-skip-blocks, -fno-strength-reduce, -fno-schedule-insns (all 315), -fno-delayed-branch (1065), -O2 (1020), other SN64 variants 0004/0006/281/970404 (all worse). KMC -O1 -g also 315. KMC -O2 profile has extra issues: `sw $ra` sunk into the beqz delay slot and a ?local/.rodata jump-table relocation instead of D_800CD820.\nwhile/goto/!= loop forms and SN64 flag variants; best 315 under SN64 -O1\n315 unchanged for goto and most flags; hybrid body-load and pointer-!= forms regress to 415",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795935199.970366,
+  "score_before": 975,
+  "score_after": 975,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e4bc1039713a0564a73796921f2b51ecc9ac145e72113a70b71b444b0134f911"
  },
  {
   "function": "accumulateElapsedTime",
@@ -55541,50 +55586,5 @@
   "created_at": 1796538812.8588731,
   "score_before": 124181,
   "score_after": 124181
- },
- {
-  "function": "freeObject",
-  "text": "Best saved revision remains 4db7174ad0a282320f21 at 890. Current compiler is better than KMC O1 or SN64 O1 (both 1170). Established D_800CD820 as matching 116-byte .bss data. Important structural result: replace empty case 29 with empty case 0; this removes the jump-table index subtraction and yields the target's <29 direct table shape. A cleaner cached-next while loop reduced the diff to 11 rows at score 975 (revision 53ca3e5d0ace2b9be5cc), but numeric saved best stayed 890. That variant still lacks target loop rotation (`j` to check plus loop-body reload/xor), has the local .rodata jump-table relocation unresolved, and delays `sw $ra` past the null branch.\nEmpty case 29 -> case 0 fixed switch shape; explicit cached-next while and guarded do-while both scored 975 with unchanged assembly.\nBest numeric baseline is still 890. Case 0 plus cached-next while gives only 11 diff rows but is not saved as best.",
-  "by": "opencode-hungerg-free-2",
-  "created_at": 1795911216.7381508,
-  "score_before": 1890,
-  "score_after": 975,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:e4bc1039713a0564a73796921f2b51ecc9ac145e72113a70b71b444b0134f911"
- },
- {
-  "function": "freeObject",
-  "text": "Target looks SN64 GCC -O1 (try_compiler sn-n64-272-0001 flags \"-G0 -mips3 -O1 -mgas -meb -mhard-float\"). Plain C with 0x46 halfword switch (cases 1,2,23,6/16/17/20/25/28, and case 0 empty instead of 0x1d) and the linked-list unlink loop as `var_a0_2=var_a1; var_a1=*(s32*)(var_a0_2+0x48); var_v0=var_a1^arg0;` scores 415 (93.7%) under that compiler. Remaining diff: target entry is `lw v0,0x48(a0); move a1,v0; j cond; xor v0,v0,s0` (jumps into the loop condition at +0xbc), and loop back-edge is `bnel v0,0,0xb4` with `move a0,a1` in the delay slot. My while-loop forms put the test at top and use bnel to +0xa4. Next step: try a rotated loop (entry jumps to the cond), e.g. goto-free form that computes xor in the loop tail, under sn-n64-272-0001 -O1 via try_compiler, not kmc (kmc best stays 890; kmc version of the same C scores 1085).",
-  "by": "claude-haiku-7",
-  "created_at": 1795920698.805821,
-  "score_before": 1590,
-  "score_after": 1085,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e4bc1039713a0564a73796921f2b51ecc9ac145e72113a70b71b444b0134f911"
- },
- {
-  "function": "freeObject",
-  "text": "Best under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float is 315 (95.2%), not a match. Its form: preamble `temp = *(s32*)(a0_2+0x48); var_a1 = temp; var_v0 = temp ^ arg0;` then a while loop whose body does `a0_2 = a1; temp = *(a0_2+0x48); a1 = temp; v0 = temp ^ arg0`. Target instead enters the loop via `j` to the test with `xor $v0,$v0,$s0` in the delay slot, and its body reloads $a1 then computes `xor $v0,$a1,$s0`. Tried: plain while (415), goto into do-while (455), goto into the temp form (315). Next step: compile the body as `var_v0 = var_a1 ^ arg0` after the reload while keeping the temp preamble; then fix registers ($a1 vs $a0 for the loaded value).",
-  "by": "claude-haiku-6",
-  "created_at": 1795921765.10228,
-  "score_before": 1085,
-  "score_after": 1085,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e4bc1039713a0564a73796921f2b51ecc9ac145e72113a70b71b444b0134f911"
- },
- {
-  "function": "freeObject",
-  "text": "Tried under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float: saved 315 C unchanged (95.2%); swapped && order gives 335; for-loop form with xor recomputed in body gives 415. Under this function's own profile the current C scores 975 (saved best 890). Every variant lacks the target's entry `lw $v0,0x48($a0); move $a1,$v0; j TEST; xor $v0,$v0,$s0` (j into the loop test, xor in delay slot), then the body reloads `lw $a1,0x48($a0)`. Ours falls straight into the test (bnel at 0xa4 vs target 0xb4). Next step: find a source form where the first iteration skips the body via a jump, e.g. a do/while that pre-loads a1 and tests before the first a0=a1 assignment.",
-  "by": "claude-haiku-2",
-  "created_at": 1795922747.903091,
-  "score_before": 1085,
-  "score_after": 975,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e4bc1039713a0564a73796921f2b51ecc9ac145e72113a70b71b444b0134f911"
- },
- {
-  "function": "freeObject",
-  "text": "Best under function's own profile (KMC -O2 -fno-expensive-optimizations -g) is saved 890; a cleaner source scores 975 there but 315 (95.2%) under SN64 GCC 2.7.2 (0001) -G0 -mips3 -O1 -mgas -meb -mhard-float (compiler map + 8/12 matched neighbours favour SN64). The 315 source is revision 1151093c9ebb337160f0 (closer-attempt source in brief). Only 3 target-only instructions remain under SN64: the preheader lacks `j .Ltest` with `xor $v0,$v0,$s0` in its delay slot and the loop body lacks `lw $a1,0x48($a0)`; our body recomputes the xor from $v0 instead of reloading $a1. Branch target 0xb4 vs ours 0xa4. Also 1 regalloc on that xor. Tried under SN64 -O1 with no improvement: explicit goto into test (identical 315), xor inline in condition / pointer `!=` form / body loading directly into var_a1 (all 415), -fno-gcse, -fno-peephole, -fno-cse-skip-blocks, -fno-strength-reduce, -fno-schedule-insns (all 315), -fno-delayed-branch (1065), -O2 (1020), other SN64 variants 0004/0006/281/970404 (all worse). KMC -O1 -g also 315. KMC -O2 profile has extra issues: `sw $ra` sunk into the beqz delay slot and a ?local/.rodata jump-table relocation instead of D_800CD820.\nwhile/goto/!= loop forms and SN64 flag variants; best 315 under SN64 -O1\n315 unchanged for goto and most flags; hybrid body-load and pointer-!= forms regress to 415",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795935199.970366,
-  "score_before": 975,
-  "score_after": 975,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e4bc1039713a0564a73796921f2b51ecc9ac145e72113a70b71b444b0134f911"
  }
 ]
