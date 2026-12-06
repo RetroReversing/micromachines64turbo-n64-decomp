@@ -13,7 +13,7 @@ extern u8 padBlockedMask,padBuffers[][16];
 #define RES padPakStatus[port]
 #define FIND osPfsFindFile(PFS,saveKeyShort,saveKeyWord,D_800AF880,D_800AF890,&D_800AF894)
 #define RW(op) readWriteControllerPakFile(PFS,D_800AF894,op,D_800AF868,D_800AF864,D_800AF860)
-void controllerPakWorkerThread(void) {
+/* Worker thread that services controller pak requests (init, file listing, read/write, delete, repair) from padRequestQueue and replies on padReplyQueue. */ void controllerPakWorkerThread(void) {
     struct {u32 cmd; s32 port;} *msg;
     s32 port;
     u32 cmd;

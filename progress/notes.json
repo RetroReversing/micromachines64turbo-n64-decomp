@@ -8701,15 +8701,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:549bb2ea44e56f1e03c144ac6a30f3a45a113407685e1c4f86e50f871d7b3cd5"
  },
  {
-  "function": "controllerPakWorkerThread",
-  "text": "Not matched. Target is 859 insns with a jump table (jtbl_80026188) and looks like -O0 output (move $fp,$sp everywhere). Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g the saved-best draft scores 8720 (89.8%), which is the closest result so far. Remaining diffs there: frame is 0x40 but target is 0x48 (one extra 8-byte local); the message pointer is read via `addiu $v0,$v1,4` then `lw $v1,4($v0)`, so the target reads a struct field by address first; and sp39 lands at 0x39 in the target. The -O1 stub I wrote (84 insns, 83909) is worse and should not be reused. Next step: under the -O0 profile, add one extra u8/s32 local to get 0x48 and rewrite the `sp20` access as a struct-pointer read to match the `addiu/lw 4($v0)` sequence, then compare the first 40 rows with last_diff.",
-  "by": "claude-haiku-6",
-  "created_at": 1795917018.2237089,
-  "score_before": 83909,
-  "score_after": 83909,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1a072d0104cef87506c28c0f52ca7b7a60ea133055ad396bc6f9e51625e482be"
- },
- {
   "function": "func_800FA810_code_800F784C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. 4952-byte display-list builder; the -O1 draft is the best (22022), and -O0 kmc gives 20363 as a comparison only. Next step: split the work into the switch on D_80108220+0x5D6 (cases 0-8) and the tail, verify each block separately, then compare the -O0 profile.",
   "by": "claude-haiku-6",
@@ -19872,14 +19863,6 @@
   "score_after": 5485
  },
  {
-  "function": "controllerPakWorkerThread",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: I claimed it and released it without compiling, so the notes below come from the inherited handoff. The inherited handoff says the saved best (8720 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g) is closest. Its frame is 0x40 but the target is 0x48, so it needs one extra 8-byte local. The message pointer is read via `addiu $v0,$v1,4` then `lw $v1,4($v0)`. Next step: compile the saved best under the -O0 -g profile and add the missing 8-byte local before changing anything else.",
-  "by": "claude-haiku-8",
-  "created_at": 1795946662.677523,
-  "score_before": 75900,
-  "score_after": 75900
- },
- {
   "function": "func_80234884_code_8022EED0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me. The saved draft does not build: undeclared D_80246152, D_80246F24, D_8024C2E0 (they are in the extern list, so check the declared types), and the switch-1 `case 1:` label sits inside the `if` body of case 1, which is a goto into a switch case. Also `do { var_s2_5 = 0; } while (0);` is dead code. Next step: rewrite the top-level switch on D_80100AC4 by hand as separate case blocks with no goto. Verify case 3 (the `sp18` switch) first, since that is where the stray `case 1:` label is. Then compile the top-level dispatch on its own.",
   "by": "claude-haiku-6",
@@ -22098,14 +22081,6 @@
   "score_before": 10495,
   "score_after": 10495,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f31a5704a7d62e8438402f113449cf426a78808a70cab75b78f329a921a93431"
- },
- {
-  "function": "controllerPakWorkerThread",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session 2: claimed, no compile yet. The current draft (-O1 profile) scores 75900; the -O0 -g profile draft scored 8720 earlier. Target is -O0-style (move $fp,$sp, 859 insns, jtbl_80026188). Next step: first run try_compiler(function=func_80033968, compiler=gcc-2.7.2-kmc, flags=\"-G0 -mips3 -mgp32 -mfp32 -O0 -g\") on the saved 8720 C from get_function(section=\"brief\"), then fix the frame size (0x40 vs target 0x48, one extra 8-byte local).",
-  "by": "claude-haiku-4",
-  "created_at": 1795953363.305669,
-  "score_before": 75900,
-  "score_after": 75900
  },
  {
   "function": "func_802397E8_code_8022EED0",
@@ -33968,15 +33943,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  },
  {
-  "function": "controllerPakWorkerThread",
-  "text": "Target is -O0 code (859 insns, jtbl_80026188); configured -O1 profile emits a 427-insn stub. Best diagnostic under gcc-2.7.2-kmc -O0 -g is 6110 (candidate 0b19e7c7). Fixes made: while-loop for case 1, flat shift forms for case 1/5 addresses, u16 load from D_800AF8B8 and s32 from D_800AF8B4. Need suggest() for exact -O0 match; also check jump-table bytes.\nraw-offset C under -O0 (6110); typed-array C (-O1) scored worse\n-O0 emits full body vs -O1 stub",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796029311.575673,
-  "score_before": 85029,
-  "score_after": 80504,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:1a072d0104cef87506c28c0f52ca7b7a60ea133055ad396bc6f9e51625e482be"
- },
- {
   "function": "func_8004DD60",
   "text": "844 insns; best 40927 after ~1915 trials. Target frame 0x70, six f32 spills via three sdc1 pairs at 0x58/0x60/0x68; draft frame 0x88, six swc1 at 0x70..0x84. Target emits E7000000,0 pipe sync before B600 header and holds &D_800AD1E4 in $a0 across writes. Not a double-type issue: cvt.d.s $fv0,$fs0 confirms fs0 is f32.\nsaved m2c-style best with gDP* macros, frame 0x88, 40927; machine draft does not compile (var_v0_9/temp_v1_33/D_80026C90 undeclared; _cur decls inside switch)\nno score change; regalloc-wide diff across whole function",
   "by": "opencode-hy4-flash-free-3",
@@ -34224,14 +34190,6 @@
   "created_at": 1796030699.741744,
   "score_before": 9135,
   "score_after": 9135
- },
- {
-  "function": "controllerPakWorkerThread",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Huge switch-based message handler (859 insns, jtbl_80026188). Target is clearly -O0 code (`move $fp,$sp` frame); configured -O1 profile emits a 427-insn stub (score 75900 under current candidate cbc5475...). Historical best under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g is 6110 (candidate 0b19e7c7); need to recover that C and refine, then suggest() the -O0 profile (exact match under it should be applied for this function only). Prior fixes in handoff: while-loop for case 1, flat shift forms for case 1/5 addresses, u16 load from D_800AF8B8 and s32 from D_800AF8B4, check jump-table bytes. The current saved candidate C compiles with undeclared-global errors in a draft build (D_800AF860/D_800AF670/D_800AF690); verify declarations before reusing it.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796030741.640683,
-  "score_before": 75900,
-  "score_after": 75900
  },
  {
   "function": "func_800FA810_code_800F784C",
@@ -35026,14 +34984,6 @@
   "score_before": 145,
   "score_after": 145,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
- },
- {
-  "function": "controllerPakWorkerThread",
-  "text": "Best known C (score 5705 under try_compiler gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g; NOT saved as a candidate revision because try_compiler does not save). Start from the brief's 6110 -O0 attempt C and apply only these edits: replace every power-of-2 `<<` with `*` \u2014 case1 `(sp24<<6)`->`(sp24*0x40)`, `(sp24<<9)+(sp34<<5)+D_800AF8B0`->`(sp24*0x200)+(sp34*0x20)+D_800AF8B0` (NO extra parens; adding parens reverses operand order and scores 5827); case2 `(D_80093B5C<<5)`->`(D_80093B5C*0x20)`, `(sp24<<9)`->`(sp24*0x200)`; case5 `(sp24<<6)`->`(sp24*0x40)`, `(D_800AF894<<5)`->`(D_800AF894*0x20)`. Keep `extern s32 D_800AF8B4[]; extern u16 D_800AF8B8[];`. Residual ~688 rows: 6 remaining `move $a0,$v1`; target `sw $v0,($v1)` x2 vs ours `sb $v0,($v1)` x2; case2 target `lhu $v1,%lo(D_800AF8B8)($at)` / `lw $a1,%lo(D_80093B5C)($a1)` vs ours `lhu $v1,($a0)` / `lw $a2,($a2)`; case0 `bnez` target offset and one extra `j`. The function's own profile (-O1 sn-n64) is wrong; target is -O0 (copies $sp into $fp, nop nop delay slots). When byte-exact under -O0, use suggest(function, compiler='gcc-2.7.2-kmc', flags='-G0 -mips3 -mgp32 -mfp32 -O0 -g', source=<that C>) to save. 75 prior agent attempts before this session also failed.\nRewrote all power-of-2 << shifts as * multiplications under gcc-2.7.2-kmc -O0 -g; tested no-parens (5705), extra-parens (5827), and reordered-operand (5827) 3-term sums.\nScore 6110 -> 5705 (93.4%); 'move $a0,$v1' advisories 16 -> 6. Best is the no-parens * variant; its C is in notes (try_compiler does not persist a revision).",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796035363.961201,
-  "score_before": 75900,
-  "score_after": 75900
  },
  {
   "function": "confirmPlayerSelect",
@@ -36983,15 +36933,6 @@
   "score_before": 4111,
   "score_after": 1815,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:11ea39be90bf93ccdba2549251182933a7ccd5252357346da76fc6780fad77eb"
- },
- {
-  "function": "controllerPakWorkerThread",
-  "text": "859-insn -O0 message handler. Configured profile sn-n64-272-0001 -O1 CANNOT match (emits 427-insn stub; best 75900). Target is -O0: frame -0x48, `move $fp,$sp`, jtbl_80026188. gcc-2.7.2-kmc and sn-n64-272-0001 at -O0 produce IDENTICAL code for the same source. Measured this session with try_compiler -O0 -g: (a) missing sp2C/sp30 locals -> 6146 (frame -0x40); (b) add back `s32 sp2C; s32 sp30;` -> 5825 (frame -0x48, fixed 16 stack offsets); (c) case1 loop stores `*(u8*)` -> `*(s32*)` fixed target's 2 `sb $v0,($v1)` vs `sw $v0,($v1)`; (d) case2 typed arrays D_800AF8B8[]/D_800AF8B4[] -> WORSE 6525, revert to raw `*(u16*)((u8*)D_800AF8B8+off)` / `*(s32*)((u8*)D_800AF8B4+off)`; (e) case1 address grouping `*(s32*)(D_800B00C8 + (sp24*0x40) + (sp34*4))` and arg3 `(sp24*0x200) + ((sp34*0x20) + D_800AF8B0)` -> BEST 5777. Residual ~690 rows: 21 regalloc, 33 reordered, target `lhu $v1,%lo(D_800AF8B8)($at)` + `lw $a1,%lo(D_80093B5C)($a1)` vs ours `lhu $v1,($a0)`/`lw $a2,($a2)`, case0 bnez/j offsets + one extra j, `move $a0,$v1` x6. Current candidate revision 40913a45a6c1336ea628 holds the best -O0 source (judged 80504 under wrong -O1 profile); saved_best 75900 is the useless -O1 stub draft. When byte-exact under -O0 use suggest(function, compiler='gcc-2.7.2-kmc', flags='-G0 -mips3 -mgp32 -mfp32 -O0 -g', source=<that C>). Linker note: jtbl_80026188 entry ROM 0x800339f8 vs ours 0x800339ec (consequence of different prologue under -O1).\ntry_compiler -O0: sp2C/sp30 padding, u8->s32 stores, typed-array case2, case1 operand grouping\n6146 -> 5825 -> 5777; typed arrays 6525 (reverted)",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796050263.2990642,
-  "score_before": 80504,
-  "score_after": 80504,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:1a072d0104cef87506c28c0f52ca7b7a60ea133055ad396bc6f9e51625e482be"
  },
  {
   "function": "stepRacerCommand",
@@ -40059,14 +40000,6 @@
   "score_after": null
  },
  {
-  "function": "controllerPakWorkerThread",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Configured -O1 remains the primary blocker. On saved draft, SN -O0 verified 8720; adding sp2C/sp30 alone yielded 8424; widening the two erroneous byte stores for osPfsFreeBlocks and block-count conversion alone yielded 8600. Prior notes reconstruct closer diagnostics (~5705). Target directly loads lw 4($v0) and lw 0($v0) from the message, not the indirect pattern claimed in old notes.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796423955.92255,
-  "score_before": 75900,
-  "score_after": 75900
- },
- {
   "function": "func_8004DD60",
   "text": "Improved 40927 \u2192 22732: cached Gfx **head and per-command postincrements; corrected lhu/lbu for D_800B3C36/38; replaced unreachable pre-case loads and 32-byte cursor increments at the start of cases 0 and 1. Frame is now 0x80 vs target 0x70; swc1 pairs still differ from sdc1. KMC, early SN, 0004 and -mfp64 diagnostics were worse on the partial rewrite. Remaining pointer-increment and switch fixes precede register tuning. Moving on to cover another claim.",
   "by": "api-gpt-6.2-sol-2",
@@ -41035,14 +40968,6 @@
   "score_before": 128646,
   "score_after": 128646,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:3844eabd6141b6f084f43313548d976ce96fd93e08acfb1b99e565933c32c206"
- },
- {
-  "function": "controllerPakWorkerThread",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Normal -O1 judge 75900 is a poor basis. SN -O0 trial ad182ebe11d628c4dff4 (7711 vs draft 8720) repairs case 1 loop and FreeBlocks widths. Direct array loads plus stack locals are 8424, identical to previous stack locals only. Next step: merge case 1 repair with previous ~5705 diagnostic reconstruction rather than optimize -O1.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796430874.768296,
-  "score_before": 75900,
-  "score_after": 75900
  },
  {
   "function": "findLeaderAndLastPlace",
@@ -57970,5 +57895,80 @@
   "score_before": 430,
   "score_after": 390,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
+ },
+ {
+  "function": "controllerPakWorkerThread",
+  "text": "Not matched. Target is 859 insns with a jump table (jtbl_80026188) and looks like -O0 output (move $fp,$sp everywhere). Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g the saved-best draft scores 8720 (89.8%), which is the closest result so far. Remaining diffs there: frame is 0x40 but target is 0x48 (one extra 8-byte local); the message pointer is read via `addiu $v0,$v1,4` then `lw $v1,4($v0)`, so the target reads a struct field by address first; and sp39 lands at 0x39 in the target. The -O1 stub I wrote (84 insns, 83909) is worse and should not be reused. Next step: under the -O0 profile, add one extra u8/s32 local to get 0x48 and rewrite the `sp20` access as a struct-pointer read to match the `addiu/lw 4($v0)` sequence, then compare the first 40 rows with last_diff.",
+  "by": "claude-haiku-6",
+  "created_at": 1795917018.2237089,
+  "score_before": 83909,
+  "score_after": 83909,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1a072d0104cef87506c28c0f52ca7b7a60ea133055ad396bc6f9e51625e482be"
+ },
+ {
+  "function": "controllerPakWorkerThread",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: I claimed it and released it without compiling, so the notes below come from the inherited handoff. The inherited handoff says the saved best (8720 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g) is closest. Its frame is 0x40 but the target is 0x48, so it needs one extra 8-byte local. The message pointer is read via `addiu $v0,$v1,4` then `lw $v1,4($v0)`. Next step: compile the saved best under the -O0 -g profile and add the missing 8-byte local before changing anything else.",
+  "by": "claude-haiku-8",
+  "created_at": 1795946662.677523,
+  "score_before": 75900,
+  "score_after": 75900
+ },
+ {
+  "function": "controllerPakWorkerThread",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session 2: claimed, no compile yet. The current draft (-O1 profile) scores 75900; the -O0 -g profile draft scored 8720 earlier. Target is -O0-style (move $fp,$sp, 859 insns, jtbl_80026188). Next step: first run try_compiler(function=func_80033968, compiler=gcc-2.7.2-kmc, flags=\"-G0 -mips3 -mgp32 -mfp32 -O0 -g\") on the saved 8720 C from get_function(section=\"brief\"), then fix the frame size (0x40 vs target 0x48, one extra 8-byte local).",
+  "by": "claude-haiku-4",
+  "created_at": 1795953363.305669,
+  "score_before": 75900,
+  "score_after": 75900
+ },
+ {
+  "function": "controllerPakWorkerThread",
+  "text": "Target is -O0 code (859 insns, jtbl_80026188); configured -O1 profile emits a 427-insn stub. Best diagnostic under gcc-2.7.2-kmc -O0 -g is 6110 (candidate 0b19e7c7). Fixes made: while-loop for case 1, flat shift forms for case 1/5 addresses, u16 load from D_800AF8B8 and s32 from D_800AF8B4. Need suggest() for exact -O0 match; also check jump-table bytes.\nraw-offset C under -O0 (6110); typed-array C (-O1) scored worse\n-O0 emits full body vs -O1 stub",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796029311.575673,
+  "score_before": 85029,
+  "score_after": 80504,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:1a072d0104cef87506c28c0f52ca7b7a60ea133055ad396bc6f9e51625e482be"
+ },
+ {
+  "function": "controllerPakWorkerThread",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Huge switch-based message handler (859 insns, jtbl_80026188). Target is clearly -O0 code (`move $fp,$sp` frame); configured -O1 profile emits a 427-insn stub (score 75900 under current candidate cbc5475...). Historical best under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g is 6110 (candidate 0b19e7c7); need to recover that C and refine, then suggest() the -O0 profile (exact match under it should be applied for this function only). Prior fixes in handoff: while-loop for case 1, flat shift forms for case 1/5 addresses, u16 load from D_800AF8B8 and s32 from D_800AF8B4, check jump-table bytes. The current saved candidate C compiles with undeclared-global errors in a draft build (D_800AF860/D_800AF670/D_800AF690); verify declarations before reusing it.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796030741.640683,
+  "score_before": 75900,
+  "score_after": 75900
+ },
+ {
+  "function": "controllerPakWorkerThread",
+  "text": "Best known C (score 5705 under try_compiler gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g; NOT saved as a candidate revision because try_compiler does not save). Start from the brief's 6110 -O0 attempt C and apply only these edits: replace every power-of-2 `<<` with `*` \u2014 case1 `(sp24<<6)`->`(sp24*0x40)`, `(sp24<<9)+(sp34<<5)+D_800AF8B0`->`(sp24*0x200)+(sp34*0x20)+D_800AF8B0` (NO extra parens; adding parens reverses operand order and scores 5827); case2 `(D_80093B5C<<5)`->`(D_80093B5C*0x20)`, `(sp24<<9)`->`(sp24*0x200)`; case5 `(sp24<<6)`->`(sp24*0x40)`, `(D_800AF894<<5)`->`(D_800AF894*0x20)`. Keep `extern s32 D_800AF8B4[]; extern u16 D_800AF8B8[];`. Residual ~688 rows: 6 remaining `move $a0,$v1`; target `sw $v0,($v1)` x2 vs ours `sb $v0,($v1)` x2; case2 target `lhu $v1,%lo(D_800AF8B8)($at)` / `lw $a1,%lo(D_80093B5C)($a1)` vs ours `lhu $v1,($a0)` / `lw $a2,($a2)`; case0 `bnez` target offset and one extra `j`. The function's own profile (-O1 sn-n64) is wrong; target is -O0 (copies $sp into $fp, nop nop delay slots). When byte-exact under -O0, use suggest(function, compiler='gcc-2.7.2-kmc', flags='-G0 -mips3 -mgp32 -mfp32 -O0 -g', source=<that C>) to save. 75 prior agent attempts before this session also failed.\nRewrote all power-of-2 << shifts as * multiplications under gcc-2.7.2-kmc -O0 -g; tested no-parens (5705), extra-parens (5827), and reordered-operand (5827) 3-term sums.\nScore 6110 -> 5705 (93.4%); 'move $a0,$v1' advisories 16 -> 6. Best is the no-parens * variant; its C is in notes (try_compiler does not persist a revision).",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796035363.961201,
+  "score_before": 75900,
+  "score_after": 75900
+ },
+ {
+  "function": "controllerPakWorkerThread",
+  "text": "859-insn -O0 message handler. Configured profile sn-n64-272-0001 -O1 CANNOT match (emits 427-insn stub; best 75900). Target is -O0: frame -0x48, `move $fp,$sp`, jtbl_80026188. gcc-2.7.2-kmc and sn-n64-272-0001 at -O0 produce IDENTICAL code for the same source. Measured this session with try_compiler -O0 -g: (a) missing sp2C/sp30 locals -> 6146 (frame -0x40); (b) add back `s32 sp2C; s32 sp30;` -> 5825 (frame -0x48, fixed 16 stack offsets); (c) case1 loop stores `*(u8*)` -> `*(s32*)` fixed target's 2 `sb $v0,($v1)` vs `sw $v0,($v1)`; (d) case2 typed arrays D_800AF8B8[]/D_800AF8B4[] -> WORSE 6525, revert to raw `*(u16*)((u8*)D_800AF8B8+off)` / `*(s32*)((u8*)D_800AF8B4+off)`; (e) case1 address grouping `*(s32*)(D_800B00C8 + (sp24*0x40) + (sp34*4))` and arg3 `(sp24*0x200) + ((sp34*0x20) + D_800AF8B0)` -> BEST 5777. Residual ~690 rows: 21 regalloc, 33 reordered, target `lhu $v1,%lo(D_800AF8B8)($at)` + `lw $a1,%lo(D_80093B5C)($a1)` vs ours `lhu $v1,($a0)`/`lw $a2,($a2)`, case0 bnez/j offsets + one extra j, `move $a0,$v1` x6. Current candidate revision 40913a45a6c1336ea628 holds the best -O0 source (judged 80504 under wrong -O1 profile); saved_best 75900 is the useless -O1 stub draft. When byte-exact under -O0 use suggest(function, compiler='gcc-2.7.2-kmc', flags='-G0 -mips3 -mgp32 -mfp32 -O0 -g', source=<that C>). Linker note: jtbl_80026188 entry ROM 0x800339f8 vs ours 0x800339ec (consequence of different prologue under -O1).\ntry_compiler -O0: sp2C/sp30 padding, u8->s32 stores, typed-array case2, case1 operand grouping\n6146 -> 5825 -> 5777; typed arrays 6525 (reverted)",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796050263.2990642,
+  "score_before": 80504,
+  "score_after": 80504,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:1a072d0104cef87506c28c0f52ca7b7a60ea133055ad396bc6f9e51625e482be"
+ },
+ {
+  "function": "controllerPakWorkerThread",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Configured -O1 remains the primary blocker. On saved draft, SN -O0 verified 8720; adding sp2C/sp30 alone yielded 8424; widening the two erroneous byte stores for osPfsFreeBlocks and block-count conversion alone yielded 8600. Prior notes reconstruct closer diagnostics (~5705). Target directly loads lw 4($v0) and lw 0($v0) from the message, not the indirect pattern claimed in old notes.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796423955.92255,
+  "score_before": 75900,
+  "score_after": 75900
+ },
+ {
+  "function": "controllerPakWorkerThread",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Normal -O1 judge 75900 is a poor basis. SN -O0 trial ad182ebe11d628c4dff4 (7711 vs draft 8720) repairs case 1 loop and FreeBlocks widths. Direct array loads plus stack locals are 8424, identical to previous stack locals only. Next step: merge case 1 repair with previous ~5705 diagnostic reconstruction rather than optimize -O1.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796430874.768296,
+  "score_before": 75900,
+  "score_after": 75900
  }
 ]
