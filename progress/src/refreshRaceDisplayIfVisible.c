@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_800EB9EC(M2C_UNK);                     /* extern */
 M2C_UNK computeHudGroupIndex(void *);                      /* extern */
 M2C_UNK updateRaceHudGroup();                            /* extern */
-M2C_UNK func_800ECE14();                            /* extern */
+M2C_UNK updateRaceHudPage();                            /* extern */
 M2C_UNK func_800ECE64();                            /* extern */
 extern u8 D_8009328D;
 extern void *gameState;
@@ -25,7 +25,7 @@ extern void *gameState;
     if (((D_8009328D != 0) || (M2C_FIELD(gameState, u8 *, 0x70) != 0xA)) && ((M2C_FIELD(gameState, u8 *, 0x71) != 1) || ((u32) (M2C_FIELD(gameState, u8 *, 0x70) - 3) >= 2U) || (M2C_FIELD(gameState, u8 *, 0x296D) == 0))) {
         computeHudGroupIndex(gameState);
         updateRaceHudGroup();
-        func_800ECE14();
+        updateRaceHudPage();
         func_800ECE64();
     }
 }

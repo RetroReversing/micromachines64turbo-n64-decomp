@@ -35,7 +35,7 @@ s32 func_800EB1F4();
 s32 isRaceEndState();
 void computeHudGroupIndex();
 void updateRaceHudGroup();
-void func_800ECE14();
+void updateRaceHudPage();
 void func_800ECE64();
 void setRaceStatusText();
 void func_800FEE28_code_800F784C();
@@ -267,7 +267,7 @@ s32 func_800ECE78(void) {
         case 17:
             if (!(isMenuAnimRunning((s32) M2C_FIELD(raceHudBase, u8 *, 0x88C)) & 0xFF)) {
                 updateRaceHudGroup();
-                func_800ECE14();
+                updateRaceHudPage();
                 startMenuAnim(raceHudBase + 0x88D, 2, 0xF, 0, 0x140U, 0U, 1U);
                 startMenuAnim(raceHudBase + 0x88C, 2, 0xF, 0, 0x140U, 0U, 1U);
                 func_800FEE80_code_800F784C();
@@ -279,7 +279,7 @@ s32 func_800ECE78(void) {
         case 18:
             if (!(isMenuAnimRunning((s32) M2C_FIELD(raceHudBase, u8 *, 0x88C)) & 0xFF)) {
                 updateRaceHudGroup();
-                func_800ECE14();
+                updateRaceHudPage();
                 startMenuAnim(raceHudBase + 0x88D, 2, 0xF, 0, 0x140U, 0U, 1U);
                 startMenuAnim(raceHudBase + 0x88C, 2, 0xF, 0, 0x140U, 0U, 1U);
                 func_800FEE80_code_800F784C();
@@ -295,7 +295,7 @@ s32 func_800ECE78(void) {
         case 19:
             if (!(isMenuAnimRunning((s32) M2C_FIELD(raceHudBase, u8 *, 0x88C)) & 0xFF)) {
                 updateRaceHudGroup();
-                func_800ECE14();
+                updateRaceHudPage();
                 startMenuAnim(raceHudBase + 0x88D, 2, 0xF, 0, 0x140U, 0U, 1U);
                 startMenuAnim(raceHudBase + 0x88C, 2, 0xF, 0, -0x140U, 0U, 1U);
                 func_800FEE80_code_800F784C();
@@ -306,7 +306,7 @@ s32 func_800ECE78(void) {
             goto block_87;
         case 20:
             updateRaceHudGroup();
-            func_800ECE14();
+            updateRaceHudPage();
             startMenuAnim(raceHudBase + 0x88D, 2, 0xF, 0, 0x140U, 0U, 1U);
             startMenuAnim(raceHudBase + 0x88C, 2, 0xF, 0, -0x140U, 0U, 1U);
             func_800FEE80_code_800F784C();

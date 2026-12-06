@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 extern M2C_UNK slotSelectFlags;
 extern M2C_UNK slotSelectAux;
 
-void func_80230080_code_8022EED0(void) {
+void resetMenuSlotSelection(void) {
     s32 temp_v1;
     s32 var_a0;
     s32 var_a1;

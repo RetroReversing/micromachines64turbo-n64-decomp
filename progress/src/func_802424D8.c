@@ -7,7 +7,7 @@ void initHudPanel(void *, s8, s8, s8, s32, s32, u16, u16);
 void setHudText(s32, s32, s32);
 s32 getHudString(s16);
 void initCenteredHudPanel(void *, s32, s8, s8, u8, u8, s32, s32, s32, s32);
-void func_80230080_code_8022EED0(void);
+void resetMenuSlotSelection(void);
 M2C_UNK startMenuAnim(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
 extern void *gameState;
 extern s8 D_80096B18;
@@ -115,7 +115,7 @@ void func_802424D8(u8 arg0, s32 arg1) {
         var_s1 = temp_v0_3;
     } while (temp_v0_3 < 4);
     D_80096B18 = 1;
-    func_80230080_code_8022EED0();
+    resetMenuSlotSelection();
     *((s8 *)&slotMenuHistory + 0) = 0;
     *((s8 *)&slotMenuHistory + 1) = 0;
     *((s8 *)&slotMenuHistory + 2) = 0;

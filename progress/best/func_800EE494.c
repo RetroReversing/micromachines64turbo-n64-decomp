@@ -27,7 +27,7 @@ extern s32 D_800CE034;
 extern s32 D_800CE044;
 extern s32 D_800CE04C;
 extern s16 D_80107EA8;
-extern u8 D_80107ED0;
+extern u8 playerHudAssetIndex;
 extern u16 D_80107ED2;
 extern s32 D_80107ED4;
 extern s32 D_80107F50;
@@ -89,7 +89,7 @@ s32 func_800EE494(void)
   setHudElementPos(raceHudBase + 0x128, temp_v0, (s16) ((D_80107ED2 + 0xA0) - D_801080C6));
   setHudElementPos(raceHudBase + 0x148, temp_v0, (s16) ((D_80107ED2 + 0xA0) - D_801080C8));
   temp2 = 0x3C - temp_v1_3;
-  func_800EDE28(D_80107ED0, temp2, (s16) (0x28 - (temp_v1_3 / 2)));
+  func_800EDE28(playerHudAssetIndex, temp2, (s16) (0x28 - (temp_v1_3 / 2)));
   if (inline_fn(*((u8 *) (((char *) raceHudBase) + 0x893))))
   {
     temp_s0 = getHudSlotValue(*((u8 *) (((char *) raceHudBase) + 0x890)));
@@ -221,13 +221,13 @@ s32 func_800EE494(void)
       if (temp_t0 == 0x1000)
       {
         {
-          u8 spriteId = D_80107ED0;
-          drawHudSprite((s16) (var_a3 + 0xA0), (s16) (var_a2 + 0x78), 0x40, 0x30, ((s32 *) (&D_80107FCC))[D_80107ED0], ((s32 *) (&D_80108048))[D_80107ED0], 0xFF);
+          u8 spriteId = playerHudAssetIndex;
+          drawHudSprite((s16) (var_a3 + 0xA0), (s16) (var_a2 + 0x78), 0x40, 0x30, ((s32 *) (&D_80107FCC))[playerHudAssetIndex], ((s32 *) (&D_80108048))[playerHudAssetIndex], 0xFF);
         }
         while (0);
         var_a0 = var_s1 + 0xA0;
       }
-      drawHudSprite(var_a0, (s16) (var_s0 + 0x78), 0x40, 0x30, ((s32 *) (&D_80107ED4))[D_80107ED0], ((s32 *) (&D_80107F50))[D_80107ED0], 0xFF);
+      drawHudSprite(var_a0, (s16) (var_s0 + 0x78), 0x40, 0x30, ((s32 *) (&D_80107ED4))[playerHudAssetIndex], ((s32 *) (&D_80107F50))[playerHudAssetIndex], 0xFF);
       goto block_9;
     }
   }
