@@ -7172,14 +7172,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:2694791e35e8199bf0f8f362983b4bbf8a669831b4381d07f7f8df56c8e5b9cc"
  },
  {
-  "function": "isNeighbourTrackCellOpen",
-  "text": "Not matched. My clean rewrite compiles but scores 3390, worse than the saved best of 1055 (source differs). Mismatch: the target loads `lw $v1,0x108(a0)` first, then `lw $a2,0x80($v1)`, then `lh $t0,0xf8(a0)` and divides by $a2. My version reorders these and keeps the divisor in $a3/$v1, so the register set is wrong from the first row. Target also does `move $t5,$a2` up front (saves the arg2 for later). Next step: restore saved_best and fix the order of the first loads and the divisor register; the div-by-zero `break 7` and overflow `break 6` guards are present in both, so do not remove them. Do not tune the later branches until the prologue loads match.",
-  "by": "claude-haiku-4",
-  "created_at": 1795913843.789637,
-  "score_before": 1055,
-  "score_after": 1055
- },
- {
   "function": "assignNextRacerToPlace",
   "text": "Stopping: the m2c-style rewrite compiles (after fixing the `*(D_802082D8 + var_s3)` byte deref to `*(&D_802082D8 + var_s3)`) but scores 2569, worse than the saved 886. The target frame is 0x38 with ra and s0-s6 saved; the rewrite gets 0x30 with s0-s5. Extra locals (saved_reg_s6, temp2, volatile u64 scratch) shift the frame. The goto block_20 and the nested loop shape also differ from the target. Next step: take the saved 886 source, add a local so the frame grows by 8 bytes (s6 live across the loop), then fix the register order.",
   "by": "claude-haiku-3",
@@ -14917,15 +14909,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:61fa51ef76b4f7092beef1adf4a050ac6c499dd416e430ec63e7226cbfcfa63c"
  },
  {
-  "function": "isNeighbourTrackCellOpen",
-  "text": "Stopping: two clean rewrites (2175, 2340) are worse than the saved best 1055, and the register layout (tr in $v1, divisor in $a2, arg2 copied to $t5 first) is not reached by plain C. Saved best restored. Semantics and next step are in the earlier release notes.",
-  "by": "claude-haiku-8",
-  "created_at": 1795931175.840821,
-  "score_before": 1055,
-  "score_after": 1055,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:665bbfca2b4c55740bf6b06f6d1840b3a73f1979970f2fc6fab4b23389d9b52d"
- },
- {
   "function": "updateVehicleMotion",
   "text": "Not matched. Saved best is 1581 (90.7%, revision 6dbab8303c0dcefaccbe). Its source is not shown by get_function(section=work), which returns the m2c draft, so restore it with get_candidate(base=\"saved_best\") before any work. My stub rewrite (revision b999f74f0d2369be8bb7, score 11329) is far worse and should be discarded. Remaining diffs in the best: the target's 0x28 frame with ra at 0x20($sp) and s1 at 0x1c; the sll/sra (temp_v0 conversion) after the a1/a2 loads; and the lw register order for the (a3) and (v1) operands. Untested next step: restore the saved best, then try compile_patch on the sll/sra placement and the frame size (-0x28 vs -0x18), since the target needs a saved $s1.",
   "by": "claude-haiku-7",
@@ -15552,15 +15535,6 @@
   "score_before": 886,
   "score_after": 886,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f6901984702a8290bbbefecf5ee6230f99b27e16b11f316c35008a4fb010e5bf"
- },
- {
-  "function": "isNeighbourTrackCellOpen",
-  "text": "Not matched; releasing early because both rewrites (1935, 2240) are worse than saved best 1055 and I see no source change that gets closer this session. Mismatch: target does `move $t5,$a2` first, then `lw $v1,0x108($a0)`, `lw $a2,0x80($v1)` and divides with the divisor in $a2; rewrites keep the track pointer in $t1 and reload 0x108 for the 0x84 divisor, so the register set is wrong from the first rows. Control flow (3 early-return paths, t3 table lookup, final D_801D22E0 byte test) matches structurally. Next step: start from saved best (get_candidate base=saved_best) and make the track pointer a single local reused for the 0x80 and 0x84 divisors with no reload, checking that `lw $a2,0x80($v1)` directly follows the pointer load.",
-  "by": "claude-haiku-3",
-  "created_at": 1795932694.825236,
-  "score_before": 1055,
-  "score_after": 1055,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:665bbfca2b4c55740bf6b06f6d1840b3a73f1979970f2fc6fab4b23389d9b52d"
  },
  {
   "function": "func_80040D04",
@@ -16205,14 +16179,6 @@
   "score_before": 3292,
   "score_after": 3292,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8cdbe4735795b60df3d0abf348926dc0e0d73ca736df4cee3429a6234e40f727"
- },
- {
-  "function": "isNeighbourTrackCellOpen",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-2: Released without a new compile. Two previous agents stopped here: the saved best (1055) is restored, and the clean rewrites scored worse. The current candidate draft fails to compile (SN64 cc1n64 exit 33, after an undeclared D_801D22E0 warning), so it needs a rewrite from scratch before any scoring. Next step: first fix the extern declaration of D_801D22E0 and the goto/label block layout so the draft compiles, then match the $t5/$v1/$a2 register layout described in the earlier notes.",
-  "by": "claude-haiku-2",
-  "created_at": 1795933601.519799,
-  "score_before": 1055,
-  "score_after": 1055
  },
  {
   "function": "updateRaceHudScreenState",
@@ -20255,15 +20221,6 @@
   "score_before": 245,
   "score_after": 200,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0439d358848ad1e21692a5b0f67627ad3478ffd56603a01c4d31a0883e90066f"
- },
- {
-  "function": "isNeighbourTrackCellOpen",
-  "text": "Saved best 1055 (92.7%), 145 insns, 55 differing rows (41 register, 3 operand, 7 reordered, 2 inserted, 2 deleted). Adding an early `arg2_save = arg2;` local and using it in block_6 produced byte-identical instructions \u2014 no change. The target's first instruction `move $t5,$a2` cannot be forced by a simple early use of arg2; regalloc keeps the track pointer in $t1 and divisor in $v1 while target uses $v1/$a2 respectively. This function has ~42 prior attempts; treat as hard.\nEarly arg2_save local + substituted use (identical output 1055); earlier agents' clean rewrites scored 1935/2240\nNo instruction-level change; score stuck at 1055",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795945327.435911,
-  "score_before": 1055,
-  "score_after": 1055,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:665bbfca2b4c55740bf6b06f6d1840b3a73f1979970f2fc6fab4b23389d9b52d"
  },
  {
   "function": "drawRaceStandings",
@@ -26931,15 +26888,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a793651b623dac2ca815c3ee6db5f9c82cb3aac0efc8b1a4c9c33f9b31dfd1a2"
  },
  {
-  "function": "isNeighbourTrackCellOpen",
-  "text": "Best 1055, 55 rows. Blocker is entry register allocation: target `move $t5,$a2; lh $t0,0xf8($a0); lw $v1,0x108($a0); lw $a2,0x80($v1)`; baseline puts track in $t1 and divisor in $v1. m2c has delay-slot misreads (decrement/increment before compare) and uses uninitialized var_a0 where target uses col. Correcting semantics alone scored 1380.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795980574.1076999,
-  "score_before": 1055,
-  "score_after": 1055,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:665bbfca2b4c55740bf6b06f6d1840b3a73f1979970f2fc6fab4b23389d9b52d"
- },
- {
   "function": "func_8003A194",
   "text": "Best C found (270/1000 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1; 2645 under the function's -O2 profile, so a suggest() with an exact -O1 match is still needed):\n\nextern u8 D_80093268; extern s32 D_80093274; extern void *D_80096A0C; extern char D_800B2CD8[]; extern char D_802081A8[];\ntypedef struct { u8 p0[0x11C]; u16 field_11C; s16 field_11E; u8 p1[0x16]; s16 field_136; } Rec;\nvoid func_8003A194(void){ volatile char dummy[8]; s32 var_a0,var_v0,var_v0_2,var_v0_3,var_v1; void *temp_a1; char *tab,*recbase; u8 flag;\n var_a0=0; if(D_80093274>0){ recbase=D_802081A8; flag=D_80093268; tab=D_800B2CD8;\n  do { var_v0=var_a0*4; temp_a1=(void*)((((var_v0+var_a0)*8-var_a0)*16)+(s32)recbase);\n   if(flag!=0){var_v1=*(u8*)((s32)D_80096A0C+0x298C); var_v0_2=var_v1*2;}\n   else {var_v1=*(u8*)((s32)D_80096A0C+(var_a0<<4)+0x298C); var_v0_2=var_v1*2;}\n   ((Rec*)temp_a1)->field_11C=*(u16*)(var_v0_2+(s32)tab); ((Rec*)temp_a1)->field_11E=(s16)var_v1;\n   if(((u32)(flag!=0))&(var_a0>0)) var_v0_3=8; else var_v0_3=*(u8*)((s32)D_80096A0C+(var_a0<<4)+0x298B);\n   ((Rec*)temp_a1)->field_136=(s16)var_v0_3; var_a0+=1; } while(var_a0<D_80093274); } }\n\nTried and failed to change the tab/flag order: moving assignments before/after each other, block-scope tab declaration, tab as void*, flag as s32 (score 780), explicit pointer locals (score 385), -fno-schedule-insns{,2}, other compiler versions. All leave 270. Earlier -O2 revisions (best 1370, then 2645) are saved but wrong profile.\ngcc-2.7.2-kmc -O1 with (s32) casts, (var_a0<<4) index, volatile char dummy[8], and several declaration/assignment orderings\nscore 270; the only 6 differing rows are tab's lui/addiu pair emitted before flag's lui/lbu pair (target: recbase, flag, ptr, tab)",
   "by": "opencode-hy4-flash-free-5",
@@ -28847,15 +28795,6 @@
   "created_at": 1795992289.737026,
   "score_before": 145,
   "score_after": 145
- },
- {
-  "function": "isNeighbourTrackCellOpen",
-  "text": "Best 1055, 55 rows. Target entry: move $t5,$a2; lh $t0,0xf8($a0); lw $v1,0x108($a0); lw $a2,0x80($v1). Ours: loads base into $t1, divisor into $v1, no arg2 copy; lh scheduled last. Tried staging arg2 into local, staging s16 halfword first, narrow_widening/local_weight_ladder/address_taken_local repairs: all neutral (1055) or worse (1850). Candidate still carries repair artifacts (__repair_temp_lo_q, fence do-while, inline_fn); m2c draft has delay-slot misreads and uninitialized var_a0. Needs a clean rewrite from scratch.\narg2 staging, halfword-first staging, local repair families\nall neutral or worse vs 1055",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795992298.283197,
-  "score_before": 1055,
-  "score_after": 1055,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:665bbfca2b4c55740bf6b06f6d1840b3a73f1979970f2fc6fab4b23389d9b52d"
  },
  {
   "function": "func_80066188",
@@ -31799,15 +31738,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
  },
  {
-  "function": "isNeighbourTrackCellOpen",
-  "text": "Hard regalloc-only mismatch after ~66 attempts. Target entry: move $t5,$a2; lh $t0,0xf8($a0); lw $v1,0x108($a0); lw $a2,0x80($v1) (divisor in $a2, arg2 copied, base stays in $a0). Saved best 1055 has divisor in $v1, base in $t1, no arg2 copy. This session: clean rewrite modelled on the 98%-similar twin func_800D5364 (single-expression divisions, correct check-before-decrement, A2 base at arg0+0xF4, plain >=8 tests) compiled to 1310 \u2014 semantically right, 88 register rows, but it copies arg0 to $t3 and puts divisor in $a0. Revision 55e32cd01d4423fc4801 holds that clean rewrite; get_candidate(base=\"saved_best\") restores the 1055 C. Do not work from the 1310 revision; it is worse. Prior arg2_save staging, local_weight_ladder (2112 trials), run_weight_scope, temporary_hoist, narrow_widening, address_taken_local all neutral or worse.\nClean rewrite from twin func_800D5364 source shape (revision 55e32cd01d4423fc4801, score 1310) and the inherited repair-debris candidate (1055)\nClean rewrite fixed the check-before-decrement semantics and all instruction ordering, but allocator still copies arg0 to $t3, divisor in $a0; score worsened 1055 -> 1310",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796010696.149765,
-  "score_before": 1055,
-  "score_after": 1055,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:665bbfca2b4c55740bf6b06f6d1840b3a73f1979970f2fc6fab4b23389d9b52d"
- },
- {
   "function": "func_80058A58",
   "text": "Saved best rev dd4d0ce41bc604cf97e6 = 170 (98.7%, 137 target / 136 candidate insns, 17 rows: 14 register, 2 operand, 1 deleted). Dominant diff: target `addu $v0,$v0,$a0` (global base first) vs candidate `addu $v0,$a0,$v0` (index first), repeated in all three loops. GCC canonicalizes the complex `(i<<4)+const` index ahead of the global pointer load. This session: staging the index in a local (`s32 off = i*16; *(D_80096A0C + off + offimm)`) DOES flip the addu to base-first for the first loop (verified in diff) but hoists `sll` before the base load, inverts the loop branch (`bnez` vs target `beqz`), changes the backward jump target and leaves the other loops index-first: score 755. Embedding the shift assignment inside the first store's address expression with a function-scope `off` also scored 755 (same failure). Plain `s32 off = i*16; D_80096A0C[off + imm]` scored 780. Earlier sessions: all source operand-order/type forms byte-identical at 170/230; compiler flags and other compilers much worse. Remaining target-only `j` at k-loop exit still unmatched.\nStaging `(i<<4)` in a local (`off`) and using `*(D_80096A0C + off + 0x298A)`; embedded assignment variant; array-index local form\nBase-first `addu $v0,$v0,$a0` achieved in first loop, but `sll` hoisted before the base load, loop branch inverted to `bnez`, jump target changed to +0x204, other loops unchanged; score 755 vs 170 baseline",
   "by": "opencode-hy4-flash-free-6",
@@ -32215,15 +32145,6 @@
   "score_before": 1230,
   "score_after": 1230,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:853417b5052b07e741703b878e02a00243f73c8103c5a515b714b2d7253d58a3"
- },
- {
-  "function": "isNeighbourTrackCellOpen",
-  "text": "Low progress after 27 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 1; 29 differing rows (29 register; advisory).\nTarget: lh $t0, 0xf8($a0)\nCandidate: lh $a3, 0xf8($a0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $t5, $a2\nr T: lh $t0, 0xf8($a0) | C: lh $a3, 0xf8($a0)\n  = lw $v1, 0x108($a0)\n  = lw $a2, 0x80($v1)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest score 35 (revision 73f6b27435b698196692), 145 insns, only 7 register diffs left. Winning shape: adapted 98%-twin func_800D5364's C (struct B at f78/f7C/f80/f84/f9C, test-before-decrement branches), plus (1) explicit `s32 a2save = arg2;` used only in block_6 sum, (2) `t4 = (char*)arg0 + 0xF4;` assigned FIRST (before a2save), (3) raw pointer offsets 0xF8/0xFA/0x100/0x108/0x110, (4) t4 used for 0xE and 0x14 accesses. That sequence took 3395\u2192795\u219260\u219235. Remaining diff is entirely inside `if (var_t2 >= 8)`: target `lw $v1,0x7C($t1); mult $t0,$v1; mflo $v1; addu $v1,$a3,$v1; lw $a0,0x9C($t1); sll $v0,$v1,2...`, ours `lw $v0,...; mult $t0,$v0; mflo $v1; addu $a0,$a3,$v1; lw $v1,0x9C...`. Branch 1 (var_t2<0) already matches using fresh local `sum_arm`; branch 2 uses shared `__repair_phase_sum` + `sum`. Failed: replacing branch 2 with fresh `sum_arm2`/removing `__repair_phase_sum` assignment (score 60 \u2014 fixes branch 2 but flips a0/v1 in the later block), dummy `__repair_phase_sum=0` at top (60), swapping which var holds product (40/100), local repair families (no gain), m2c draft verbatim (3395). Next step: make branch 2 reuse the SAME pseudo as branch 1 (function-scope `sum_arm`) while still assigning `__repair_phase_sum` in branch 2; inspect compiler_passes(greg) to see which pseudo number owns v0/v1.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796012446.127878,
-  "score_before": 1015,
-  "score_after": 35,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:665bbfca2b4c55740bf6b06f6d1840b3a73f1979970f2fc6fab4b23389d9b52d"
  },
  {
   "function": "updateRaceObjectMarker",
@@ -53712,5 +53633,84 @@
   "score_before": 2455,
   "score_after": 2455,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:75c857e5c8ed694304ed8fb6b62f3c15972417358e235348bced7eeb907eb87d"
+ },
+ {
+  "function": "isNeighbourTrackCellOpen",
+  "text": "Not matched. My clean rewrite compiles but scores 3390, worse than the saved best of 1055 (source differs). Mismatch: the target loads `lw $v1,0x108(a0)` first, then `lw $a2,0x80($v1)`, then `lh $t0,0xf8(a0)` and divides by $a2. My version reorders these and keeps the divisor in $a3/$v1, so the register set is wrong from the first row. Target also does `move $t5,$a2` up front (saves the arg2 for later). Next step: restore saved_best and fix the order of the first loads and the divisor register; the div-by-zero `break 7` and overflow `break 6` guards are present in both, so do not remove them. Do not tune the later branches until the prologue loads match.",
+  "by": "claude-haiku-4",
+  "created_at": 1795913843.789637,
+  "score_before": 1055,
+  "score_after": 1055
+ },
+ {
+  "function": "isNeighbourTrackCellOpen",
+  "text": "Stopping: two clean rewrites (2175, 2340) are worse than the saved best 1055, and the register layout (tr in $v1, divisor in $a2, arg2 copied to $t5 first) is not reached by plain C. Saved best restored. Semantics and next step are in the earlier release notes.",
+  "by": "claude-haiku-8",
+  "created_at": 1795931175.840821,
+  "score_before": 1055,
+  "score_after": 1055,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:665bbfca2b4c55740bf6b06f6d1840b3a73f1979970f2fc6fab4b23389d9b52d"
+ },
+ {
+  "function": "isNeighbourTrackCellOpen",
+  "text": "Not matched; releasing early because both rewrites (1935, 2240) are worse than saved best 1055 and I see no source change that gets closer this session. Mismatch: target does `move $t5,$a2` first, then `lw $v1,0x108($a0)`, `lw $a2,0x80($v1)` and divides with the divisor in $a2; rewrites keep the track pointer in $t1 and reload 0x108 for the 0x84 divisor, so the register set is wrong from the first rows. Control flow (3 early-return paths, t3 table lookup, final D_801D22E0 byte test) matches structurally. Next step: start from saved best (get_candidate base=saved_best) and make the track pointer a single local reused for the 0x80 and 0x84 divisors with no reload, checking that `lw $a2,0x80($v1)` directly follows the pointer load.",
+  "by": "claude-haiku-3",
+  "created_at": 1795932694.825236,
+  "score_before": 1055,
+  "score_after": 1055,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:665bbfca2b4c55740bf6b06f6d1840b3a73f1979970f2fc6fab4b23389d9b52d"
+ },
+ {
+  "function": "isNeighbourTrackCellOpen",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-2: Released without a new compile. Two previous agents stopped here: the saved best (1055) is restored, and the clean rewrites scored worse. The current candidate draft fails to compile (SN64 cc1n64 exit 33, after an undeclared D_801D22E0 warning), so it needs a rewrite from scratch before any scoring. Next step: first fix the extern declaration of D_801D22E0 and the goto/label block layout so the draft compiles, then match the $t5/$v1/$a2 register layout described in the earlier notes.",
+  "by": "claude-haiku-2",
+  "created_at": 1795933601.519799,
+  "score_before": 1055,
+  "score_after": 1055
+ },
+ {
+  "function": "isNeighbourTrackCellOpen",
+  "text": "Saved best 1055 (92.7%), 145 insns, 55 differing rows (41 register, 3 operand, 7 reordered, 2 inserted, 2 deleted). Adding an early `arg2_save = arg2;` local and using it in block_6 produced byte-identical instructions \u2014 no change. The target's first instruction `move $t5,$a2` cannot be forced by a simple early use of arg2; regalloc keeps the track pointer in $t1 and divisor in $v1 while target uses $v1/$a2 respectively. This function has ~42 prior attempts; treat as hard.\nEarly arg2_save local + substituted use (identical output 1055); earlier agents' clean rewrites scored 1935/2240\nNo instruction-level change; score stuck at 1055",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795945327.435911,
+  "score_before": 1055,
+  "score_after": 1055,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:665bbfca2b4c55740bf6b06f6d1840b3a73f1979970f2fc6fab4b23389d9b52d"
+ },
+ {
+  "function": "isNeighbourTrackCellOpen",
+  "text": "Best 1055, 55 rows. Blocker is entry register allocation: target `move $t5,$a2; lh $t0,0xf8($a0); lw $v1,0x108($a0); lw $a2,0x80($v1)`; baseline puts track in $t1 and divisor in $v1. m2c has delay-slot misreads (decrement/increment before compare) and uses uninitialized var_a0 where target uses col. Correcting semantics alone scored 1380.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795980574.1076999,
+  "score_before": 1055,
+  "score_after": 1055,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:665bbfca2b4c55740bf6b06f6d1840b3a73f1979970f2fc6fab4b23389d9b52d"
+ },
+ {
+  "function": "isNeighbourTrackCellOpen",
+  "text": "Best 1055, 55 rows. Target entry: move $t5,$a2; lh $t0,0xf8($a0); lw $v1,0x108($a0); lw $a2,0x80($v1). Ours: loads base into $t1, divisor into $v1, no arg2 copy; lh scheduled last. Tried staging arg2 into local, staging s16 halfword first, narrow_widening/local_weight_ladder/address_taken_local repairs: all neutral (1055) or worse (1850). Candidate still carries repair artifacts (__repair_temp_lo_q, fence do-while, inline_fn); m2c draft has delay-slot misreads and uninitialized var_a0. Needs a clean rewrite from scratch.\narg2 staging, halfword-first staging, local repair families\nall neutral or worse vs 1055",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795992298.283197,
+  "score_before": 1055,
+  "score_after": 1055,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:665bbfca2b4c55740bf6b06f6d1840b3a73f1979970f2fc6fab4b23389d9b52d"
+ },
+ {
+  "function": "isNeighbourTrackCellOpen",
+  "text": "Hard regalloc-only mismatch after ~66 attempts. Target entry: move $t5,$a2; lh $t0,0xf8($a0); lw $v1,0x108($a0); lw $a2,0x80($v1) (divisor in $a2, arg2 copied, base stays in $a0). Saved best 1055 has divisor in $v1, base in $t1, no arg2 copy. This session: clean rewrite modelled on the 98%-similar twin func_800D5364 (single-expression divisions, correct check-before-decrement, A2 base at arg0+0xF4, plain >=8 tests) compiled to 1310 \u2014 semantically right, 88 register rows, but it copies arg0 to $t3 and puts divisor in $a0. Revision 55e32cd01d4423fc4801 holds that clean rewrite; get_candidate(base=\"saved_best\") restores the 1055 C. Do not work from the 1310 revision; it is worse. Prior arg2_save staging, local_weight_ladder (2112 trials), run_weight_scope, temporary_hoist, narrow_widening, address_taken_local all neutral or worse.\nClean rewrite from twin func_800D5364 source shape (revision 55e32cd01d4423fc4801, score 1310) and the inherited repair-debris candidate (1055)\nClean rewrite fixed the check-before-decrement semantics and all instruction ordering, but allocator still copies arg0 to $t3, divisor in $a0; score worsened 1055 -> 1310",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796010696.149765,
+  "score_before": 1055,
+  "score_after": 1055,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:665bbfca2b4c55740bf6b06f6d1840b3a73f1979970f2fc6fab4b23389d9b52d"
+ },
+ {
+  "function": "isNeighbourTrackCellOpen",
+  "text": "Low progress after 27 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 1; 29 differing rows (29 register; advisory).\nTarget: lh $t0, 0xf8($a0)\nCandidate: lh $a3, 0xf8($a0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $t5, $a2\nr T: lh $t0, 0xf8($a0) | C: lh $a3, 0xf8($a0)\n  = lw $v1, 0x108($a0)\n  = lw $a2, 0x80($v1)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest score 35 (revision 73f6b27435b698196692), 145 insns, only 7 register diffs left. Winning shape: adapted 98%-twin func_800D5364's C (struct B at f78/f7C/f80/f84/f9C, test-before-decrement branches), plus (1) explicit `s32 a2save = arg2;` used only in block_6 sum, (2) `t4 = (char*)arg0 + 0xF4;` assigned FIRST (before a2save), (3) raw pointer offsets 0xF8/0xFA/0x100/0x108/0x110, (4) t4 used for 0xE and 0x14 accesses. That sequence took 3395\u2192795\u219260\u219235. Remaining diff is entirely inside `if (var_t2 >= 8)`: target `lw $v1,0x7C($t1); mult $t0,$v1; mflo $v1; addu $v1,$a3,$v1; lw $a0,0x9C($t1); sll $v0,$v1,2...`, ours `lw $v0,...; mult $t0,$v0; mflo $v1; addu $a0,$a3,$v1; lw $v1,0x9C...`. Branch 1 (var_t2<0) already matches using fresh local `sum_arm`; branch 2 uses shared `__repair_phase_sum` + `sum`. Failed: replacing branch 2 with fresh `sum_arm2`/removing `__repair_phase_sum` assignment (score 60 \u2014 fixes branch 2 but flips a0/v1 in the later block), dummy `__repair_phase_sum=0` at top (60), swapping which var holds product (40/100), local repair families (no gain), m2c draft verbatim (3395). Next step: make branch 2 reuse the SAME pseudo as branch 1 (function-scope `sum_arm`) while still assigning `__repair_phase_sum` in branch 2; inspect compiler_passes(greg) to see which pseudo number owns v0/v1.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796012446.127878,
+  "score_before": 1015,
+  "score_after": 35,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:665bbfca2b4c55740bf6b06f6d1840b3a73f1979970f2fc6fab4b23389d9b52d"
  }
 ]
