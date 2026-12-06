@@ -1,0 +1,62 @@
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+
+s32 func_8002FA20();
+s32 func_80041734();
+extern char D_207B340[];
+extern s32 D_80094260;
+extern s32 D_80094264;
+extern s32 D_80094268;
+extern s32 D_80094278;
+extern s32 D_801253C4;
+extern char D_8025C16F[];
+extern char D_8038F800[];
+extern char D_B03E8320[];
+extern char D_B04D35D0[];
+extern char playerDataRomBase[];
+
+/* Copies two ROM segments into 16-byte-aligned RAM buffers and records their addresses. */ void setupRomSegmentBuffers(void) {
+    s32 *segPtr;
+    s32 bufStart;
+    s32 bufAligned;
+    s32 segOffset;
+    s32 segSize;
+    
+s32 __repair_phase_temp_s3_2;
+    s32 romEnd;
+    s32 nextFree;
+    s32 temp;
+    s32 pad;
+
+    bufStart = (s32) &D_8025C16F & ~0xF;
+    D_80094264 = bufStart;
+    D_80094268 = bufStart;
+    __repair_phase_temp_s3_2 = bufStart + 0x150E0;
+    D_80094264 = (__repair_phase_temp_s3_2 + 0xF) & ~0xF;
+    segSize = playerDataRomBase - (s32) &D_B04D35D0;
+    func_8002FA20(D_B04D35D0, D_80094264, segSize);
+    D_80094278 = segSize + D_80094264;
+    segOffset = (s32) &D_207B340 & 0xFFFFFF;
+    segPtr = segOffset + D_B03E8320;
+    romEnd = func_80041734(1);
+    bufAligned = (D_80094278 + 0xF) & ~0xF;
+    D_80094260 = bufAligned;
+    segSize = (s32)romEnd - (s32)segPtr;
+    func_8002FA20(segPtr, bufAligned, segSize);
+    D_80094260 -= segOffset;
+    pad = segSize + 0x40;
+    nextFree = pad + D_80094278;
+    D_80094278 = nextFree;
+    D_801253C4 = D_8038F800 - nextFree;
+}

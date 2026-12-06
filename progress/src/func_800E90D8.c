@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8002C3A0();                            /* extern */
 M2C_UNK func_8002D560();                            /* extern */
-M2C_UNK func_80041F10();                            /* extern */
+M2C_UNK setupRomSegmentBuffers();                            /* extern */
 M2C_UNK initResourceSlotTable();                            /* extern */
 M2C_UNK resetGameStateIfNeeded(M2C_UNK);                     /* extern */
 M2C_UNK func_800E90B0();                            /* extern */
@@ -32,7 +32,7 @@ void func_800E90D8(void) {
         M2C_FIELD(gameState, s8 *, 0x68) = 0;
     }
     func_8002D560();
-    func_80041F10();
+    setupRomSegmentBuffers();
     func_800E90B0();
     func_8002C3A0();
     initTrackObjects();
