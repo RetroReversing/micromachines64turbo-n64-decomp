@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern void *activeTriggerList;
 
-void func_80069428(void *arg0) {
+void advanceMatchingTriggers(void *arg0) {
     s16 temp_v1;
     void *var_a1;
 

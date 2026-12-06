@@ -4,7 +4,7 @@ s32 func_80047588(s32);
 s32 setObjectSize(void *, s16, s16);
 s32 dispatchRacerEffectState(void *);
 s32 startActorEventSequence(void *);
-s32 func_80071BD0(void *);
+s32 queueRacerEvent(void *);
 s32 func_800D3724(void *);
 s32 updateRacerTrackProbes(s32 *, s32);
 extern s32 raceMode;
@@ -44,7 +44,7 @@ unsigned long setupRaceObject(void *arg0, u32 arg1)
     case 4:
       if ((altSoundMode == 0) || ((*((s16 *) (((u8 *) arg0) + 0x216))) <= 0))
     {
-      func_80071BD0(arg0);
+      queueRacerEvent(arg0);
       dispatchRacerEffectState(arg0);
       startActorEventSequence(arg0);
       *((s8 *) (((u8 *) arg0) + 0x260)) = 0;
@@ -60,7 +60,7 @@ unsigned long setupRaceObject(void *arg0, u32 arg1)
     case 15:
       if ((altSoundMode == 0) || ((*((s16 *) (((u8 *) arg0) + 0x216))) <= 0))
     {
-      func_80071BD0(arg0);
+      queueRacerEvent(arg0);
       dispatchRacerEffectState(arg0);
       startActorEventSequence(arg0);
       *((s8 *) (((u8 *) arg0) + 0x260)) = 0;

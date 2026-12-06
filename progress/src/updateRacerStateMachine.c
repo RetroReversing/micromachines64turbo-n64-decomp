@@ -30,7 +30,7 @@ s32 respawnCarOnTrack(void *, s32);             /* extern */
 s32 dispatchRacerEffectState(void *);                      /* extern */
 s32 startActorEventSequence(void *);                      /* extern */
 s32 startRacerEffect(void *);                      /* extern */
-s32 func_80071BD0(void *, s32);                 /* extern */
+s32 queueRacerEvent(void *, s32);                 /* extern */
 s32 spawnRacerTrailEffect(void *);                      /* extern */
 extern u8 altSoundMode;
 extern s32 raceHudPage;
@@ -213,7 +213,7 @@ block_95:
     case 19:
         if (((*(u8 *)((s8 *)arg0 + 0x99)) != 0) && ((altSoundMode == 0) || ((*(s16 *)((s8 *)arg0 + 0x216)) <= 0))) {
             if ((*(u16 *)((s8 *)arg0 + 0x24A)) != 5) {
-                func_80071BD0(arg0, temp_a1);
+                queueRacerEvent(arg0, temp_a1);
                 dispatchRacerEffectState(arg0);
                 startActorEventSequence(arg0);
                 (*(s16 *)((s8 *)arg0 + 0x258)) = 0x5A;
@@ -225,7 +225,7 @@ block_95:
     case 20:
         if (((*(u8 *)((s8 *)arg0 + 0x99)) != 0) && ((altSoundMode == 0) || ((*(s16 *)((s8 *)arg0 + 0x216)) <= 0))) {
             if ((*(u16 *)((s8 *)arg0 + 0x24A)) != 6) {
-                func_80071BD0(arg0, temp_a1);
+                queueRacerEvent(arg0, temp_a1);
                 dispatchRacerEffectState(arg0);
                 startRacerEffect(arg0);
                 (*(s16 *)((s8 *)arg0 + 0x258)) = 0xF0;
