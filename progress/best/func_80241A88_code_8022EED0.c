@@ -154,16 +154,25 @@ block_14:
     }
     switch (*(u8 *)&slotMenuState) {
     case 2:
-        goto switch_2_2;
+        return;
     case 13:
     case 20:
     case 25:
         var_s2_2 = 1;
-block_22:
+        break;
+    default:
+    case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 10: case 11: case 12:
+    case 14: case 15: case 16: case 17: case 18: case 19: case 21: case 22: case 23: case 24:
+    case 26: case 27: case 28:
+        var_s2_2 = 0;
+        break;
+    }
+    {
         func_80225034_code_80222D60((s8 *)&D_800BC508, var_s2_2 & 0xFF, 0x1000);
-        var_a1 = &D_800BCFB5;
-        if (*var_a1 != 0) {
-            drawHudText(TEXT(0x8C), var_a1 - 0xDC5, 0);
+        {
+        u8 *panelFlag = &D_800BCFB5;
+        if (*panelFlag != 0) {
+            drawHudText(TEXT(0x8C), panelFlag - 0xDC5, 0);
             var_s3_2 = 0;
             do {
                 drawFillRect(&D_80247E24, 0xFFFF, (s16)(*(u16 *)&D_800BC1F0 + *(u16 *)((s8 *)&D_800BC1F0 + 0x12) + 0xA0), (s16)(D_800BC210[var_s3_2].y + 0x79));
@@ -206,6 +215,7 @@ block_22:
             func_80225034_code_80222D60((s8 *)((s8 *)&D_800BCFB6 - 0xBC6), *(u8 *)((s8 *)&D_800BCFB6 + 0xE8) == 0xF, 0x1000);
             drawMenuCursor(TEXT(0xA4), (s8 *)&D_800BCFB6 - 0xBC6, 0xFFFF);
             var_a0 = 0xDE;
+        }
         }
         drawMenuCursor(TEXT(var_a0), &D_800BC508, 0xFFFF);
         switch (var_s6) {
@@ -315,35 +325,7 @@ block_77:
         default:
         case 1: case 42:
             func_80241164_code_8022EED0(var_s5);
-        switch_2_2:
             return;
         }
-        break;
-    default:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
-    case 9:
-    case 10:
-    case 11:
-    case 12:
-    case 14:
-    case 15:
-    case 16:
-    case 17:
-    case 18:
-    case 19:
-    case 21:
-    case 22:
-    case 23:
-    case 24:
-    case 26:
-    case 27:
-    case 28:
-        var_s2_2 = 0;
-        goto block_22;
     }
 }

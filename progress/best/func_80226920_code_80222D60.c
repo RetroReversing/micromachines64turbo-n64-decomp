@@ -31,7 +31,7 @@ void func_802248D4_code_80222D60(void *, s32, s8, s8, u8, u8, s32, s32, s32, s32
 M2C_UNK startMenuAnim(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
 s32 func_800683A0(s8 *);                            /* extern */
 M2C_UNK startMenuTransition(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_802253FC_code_80222D60();              /* extern */
+M2C_UNK buildSelectableSlotList();              /* extern */
 s32 func_80225670_code_80222D60();                  /* extern */
 M2C_UNK func_80225A14_code_80222D60();              /* extern */
 s32 drawRaceStandings();                  /* extern */
@@ -130,7 +130,7 @@ s32 func_80226920_code_80222D60(void) {
     case 6:
         if (func_80242BBC() & 0xFF) {
             if (!(getMenuConfirmFlag() & 0xFF)) {
-                func_802253FC_code_80222D60();
+                buildSelectableSlotList();
                 setHudText(getHudString(0x76), -1, 0);
                 startMenuTransition(5, 3);
                 goto block_53;
@@ -238,7 +238,7 @@ block_56:
                 goto block_76;
             }
             M2C_FIELD(gameState, u8 *, 0x86) = (u8) (M2C_FIELD(gameState, u8 *, 0x86) + 1);
-            func_802253FC_code_80222D60();
+            buildSelectableSlotList();
             setHudText(getHudString(0x76), -1, 0);
             if (!(getMenuConfirmFlag() & 0xFF) && ((u8) M2C_FIELD(gameState, u8 *, 0x86) < (u8) M2C_FIELD(gameState, u8 *, 0x6E))) {
                 startMenuTransition(5, 3);

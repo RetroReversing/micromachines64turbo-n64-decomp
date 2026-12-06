@@ -1,5 +1,5 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s16 func_80066188(s32, s16);                        /* extern */
+s16 updateStartGridPosition(s32, s16);                        /* extern */
 s32 func_800D0150();                                /* extern */
 s32 func_800D017C(s32);                             /* extern */
 extern u8 D_8009328E;
@@ -28,7 +28,7 @@ int func_800D01F0(s32 arg0) {
             }
         } else {
 block_4:
-            var_s1 = func_80066188(arg0 & 0xFF, D_800BD398);
+            var_s1 = updateStartGridPosition(arg0 & 0xFF, D_800BD398);
             var_v1 = (u16) D_800BD398;
             temp_v0_2 = var_v1 + 1;
             D_800BD398 = temp_v0_2;
@@ -39,7 +39,7 @@ block_4:
             }
         }
     } else {
-        var_s1 = func_80066188(arg0 & 0xFF, D_800BD398);
+        var_s1 = updateStartGridPosition(arg0 & 0xFF, D_800BD398);
         var_v1 = (u16) D_800BD398;
         temp_v0_2 = var_v1 + 1;
         D_800BD398 = temp_v0_2;

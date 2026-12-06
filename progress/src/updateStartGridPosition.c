@@ -24,7 +24,7 @@ extern char startGridPositions[];
 extern char D_800BD3A1[];
 
 int abs(int);
-s16 func_80066188(u32 arg0, s32 arg1) {
+s16 updateStartGridPosition(u32 arg0, s32 arg1) {
     __typeof__(D_80097430) mode;
   u8 __repair_frame[8];
   s32 __repair_index;
