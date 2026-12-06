@@ -23,7 +23,7 @@ s32 bzero();
 s64 func_800753C0();
 s32 func_80084530();
 s32 osSiRawReadIo();
-s32 func_800845C0();
+s32 writeWordIfSiIdle();
 s32 cartReadWord();
 s32 osInvalICache();
 s32 osMapTLBRdb();
@@ -62,7 +62,7 @@ void initBootHardware(void) {
     __osSetSR(func_80084530() | 0x20000000);
     __osSetFpcCsr(0x01000800);
     while (osSiRawReadIo(0x1FC007FC, &sp10) != 0) { }
-    while (func_800845C0(0x1FC007FC, sp10 | 8) != 0) { }
+    while (writeWordIfSiIdle(0x1FC007FC, sp10 | 8) != 0) { }
 
     {
         Words16 *s = (Words16 *)&func_8007F720;

@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 s32 __osSpDeviceBusy();                                /* extern */
 extern M2C_UNK D_A0000000;
 
-s32 func_80083530(s32 arg0, s32 arg1) {
+/* Writes value to the uncached address if the SP device is idle; returns -1 without writing when it is busy, otherwise 0. */ s32 writeWordIfSpIdle(s32 address, s32 value) {
     if (__osSpDeviceBusy() != 0) {
         return -1;
     }
-    *(volatile u32 *)(arg0 | 0xA0000000U) = arg1;
+    *(volatile u32 *)(address | 0xA0000000U) = value;
     return 0;
 }

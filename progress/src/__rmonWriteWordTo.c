@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80083530(s32, M2C_UNK);                    /* extern */
+s32 writeWordIfSpIdle(s32, M2C_UNK);                    /* extern */
 
 void __rmonWriteWordTo(s32 arg0, M2C_UNK arg1) {
     do {
 
-    } while (func_80083530(arg0, arg1) != 0);
+    } while (writeWordIfSpIdle(arg0, arg1) != 0);
 }

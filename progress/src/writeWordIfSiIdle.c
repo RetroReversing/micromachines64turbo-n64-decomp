@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 __osSiDeviceBusy();                                /* extern */
 extern M2C_UNK D_A0000000;
 
-s32 func_800845C0(s32 arg0, s32 arg1) {
+s32 writeWordIfSiIdle(s32 arg0, s32 arg1) {
     if (__osSiDeviceBusy() != 0) {
         return -1;
     }
