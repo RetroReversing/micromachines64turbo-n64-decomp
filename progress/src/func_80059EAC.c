@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80058250();                            /* extern */
+M2C_UNK updateRaceSlotsForState();                            /* extern */
 extern s16 localPlayerSlot;
 extern s8 D_80125592;
 
 void func_80059EAC(void) {
     localPlayerSlot = 0;
     D_80125592 = 1;
-    func_80058250();
+    updateRaceSlotsForState();
 }

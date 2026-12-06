@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern void *gameState;
 
-void func_800581CC(void) {
+void setRaceSlotModeFlags(void) {
     s8 var_v1;
 
     M2C_FIELD(gameState, s8 *, 0x2951) = 0;

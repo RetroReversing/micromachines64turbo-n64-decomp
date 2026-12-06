@@ -9,7 +9,7 @@ extern volatile u8 D_80100ACB;
 s32 func_8002B4BC(void);
 void func_8002B4CC(s8 arg0, s32 arg1, s8 arg2, s8 arg3, u8 arg4, u8 arg5);
 void *getPadInput(void);
-void func_80058250(void);
+void updateRaceSlotsForState(void);
 void func_8022F444_code_8022EED0(u8 arg0);
 void func_80234884_code_8022EED0(s32 arg0);
 
@@ -84,6 +84,6 @@ post:
     if (D_8009328D != 0) {
         D_80100AC0 = 1;
     }
-    func_80058250();
+    updateRaceSlotsForState();
     return s1 & 0xFF;
 }

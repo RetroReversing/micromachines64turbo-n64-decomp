@@ -23,11 +23,11 @@ M2C_UNK func_8007166C();                            /* extern */
 M2C_UNK func_80071924();                            /* extern */
 M2C_UNK func_80071B1C();                            /* extern */
 
-void func_8006EB18(void *arg0) {
-    u16 temp_v0;
+/* Runs the update routine for the racer's current state (field 0x24A); state 8, or any other state when field 0x11C equals 0xE, falls through to the shared handlers. */ void dispatchRacerState(void *arg0) {
+    u16 racerState;
 
-    temp_v0 = M2C_FIELD(arg0, u16 *, 0x24A);
-    switch (temp_v0) {
+    racerState = M2C_FIELD(arg0, u16 *, 0x24A);
+    switch (racerState) {
     case 1:
         updateRacerPhase();
         return;

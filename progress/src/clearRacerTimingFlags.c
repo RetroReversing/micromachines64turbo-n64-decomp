@@ -1,6 +1,6 @@
 extern s32 gameState;
 
-void func_80058100(void) {
+void clearRacerTimingFlags(void) {
     s32 var_v1;
     s32 base;
     s32 offset;

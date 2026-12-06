@@ -1,4 +1,4 @@
-s32 func_80058250();
+s32 updateRaceSlotsForState();
 s32 resetRaceState(void *);
 s32 copyString(void *, s32 *);
 s32 stringsEqual(void *, s32 *);
@@ -97,7 +97,7 @@ fillPlayers:
 skipPlayers:
     *((s8 *) inline_fn2((s8 *) gameState, 0x2950)) = 0;
     *((s8 *) inline_fn2((s8 *) gameState, 0x2953)) = 0;
-    func_80058250();
+    updateRaceSlotsForState();
     *((s8 *) inline_fn2((s8 *) gameState, 0x9F)) = 0;
     *((s8 *) inline_fn2((s8 *) gameState, 0x84)) = 0;
     *((s8 *) inline_fn2((s8 *) gameState, 0x86)) = 0;

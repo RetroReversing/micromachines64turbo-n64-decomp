@@ -17,7 +17,7 @@ struct R16 { char pad[0x2980]; struct { char p0[0xb]; u8 f; s8 g; char p1[3]; } 
 struct R2 { char pad[0x295A]; s16 e[1]; };
 extern char D_80096A10[];
 
-void func_80058148(void) {
+void initRaceSlotLayout(void) {
 int __repair_literal;
 
     s32 var_a1;

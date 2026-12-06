@@ -36,9 +36,11 @@ void func_80235918_code_8022EED0(u8 id,s32 pos) {
   if(((id==1)|(id==6)) || id==7) { if((u8)pos) PREFIX(); }
   for (;;) {
    if((((id==1)|(id==6)) || id==7) && (u8)pos && p->code==9) ++p;
-   if(p->code==255) break;
-   if(p->code==10 && (u8)pos) { ++p; continue; }
-   { rows[n]=*p; ++n; }
+   { u8 opcode=p->code;
+     if(opcode==255) break;
+     if(opcode==10) { if((u8)pos) { ++p; continue; } }
+     rows[n]=*p; ++n;
+   }
    ++p;
   }
   if ((id==0x38)&((u8)pos!=0)) rows[2].len+=(u8)pos*2;

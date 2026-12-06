@@ -1,7 +1,7 @@
 s32 func_8004DD60();
 s16 getHudSlotValue(u8);
 s32 setHudElementPos(void *, s16, s16);
-s32 func_80058250();
+s32 updateRaceSlotsForState();
 s32 updateMenuTransition();
 s32 setRaceHudScreen(s32, s32, s32);
 s32 updateGameOverHud();
@@ -152,7 +152,7 @@ extern u16 D_8010824A;
               case 2:
               case 4:
               case 6:
-              func_80058250();
+              updateRaceSlotsForState();
 
 
 
@@ -162,7 +162,7 @@ extern u16 D_8010824A;
               break;
               switch_2_22:
             case 8:
-              func_80058250();
+              updateRaceSlotsForState();
 
 
               switch_2_17:

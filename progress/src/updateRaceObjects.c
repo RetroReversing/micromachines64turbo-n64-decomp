@@ -38,7 +38,7 @@ s32 func_800555F4();
 s32 updateBobbingAnimation();
 s32 updateRacerDynamics();
 s32 scanTriggersNearObject();
-s32 func_8006EB18();
+s32 dispatchRacerState();
 extern u8 altSoundMode;
 extern s32 raceObjectCount;
 extern s32 engineSfxTable[];
@@ -87,7 +87,7 @@ extern u32 racerPairDistance[][8];
                 updateRaceObjectMotion(raceObject);
                 updateRaceObjectMarker(raceObject, raceObject + 0xF4);
                 updateRacerProgress(raceObject);
-                func_8006EB18(raceObject);
+                dispatchRacerState(raceObject);
             }
             } else {
                 switch (objectType) {
@@ -102,7 +102,7 @@ extern u32 racerPairDistance[][8];
                     objectTail = raceObject + 0xF4;
                     findNearestObjectHit(raceObject + 0xD4, objectTail);
                     updateRaceObjectMarker(raceObject, objectTail);
-                    func_8006EB18(raceObject);
+                    dispatchRacerState(raceObject);
                     break;
                 case 5:
                     updateEffectEmitter(raceObject);
@@ -118,7 +118,7 @@ extern u32 racerPairDistance[][8];
                     break;
                 case 9:
                     updateRacerDynamics(raceObject);
-                    func_8006EB18(raceObject);
+                    dispatchRacerState(raceObject);
                     break;
                 }
                 func_8003C9B4(raceObject);
