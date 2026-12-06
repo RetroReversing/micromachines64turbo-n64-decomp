@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
 extern M2C_UNK controllerPakMsgQueue;
 
-void func_800338E8(void) {
+void waitControllerPakMessage(void) {
     M2C_UNK sp10;
 
     osRecvMesg(&controllerPakMsgQueue, &sp10, 1);

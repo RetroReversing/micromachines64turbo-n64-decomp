@@ -1,5 +1,5 @@
 s32 dmaRomToRam();
-s32 func_8002FC9C();
+s32 registerAssetSlot();
 s32 relocateAssetSegment();
 s32 relocateVoiceRecord();
 s32 func_800886D4();
@@ -19,5 +19,5 @@ void loadAssetSegments(void) {
     relocateAssetSegment(segmentARamBase, segmentARomEnd);
     relocateVoiceRecord(segmentBRamBase);
     func_800886D4(segmentBRamBase, segmentARamBase);
-    segmentBTableIndex = func_8002FC9C(segmentBRamBase);
+    segmentBTableIndex = registerAssetSlot(segmentBRamBase);
 }

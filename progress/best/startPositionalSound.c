@@ -22,7 +22,7 @@ s32 countSlotsByFilter();
 s32 setGroupSlotState();
 s32 setSlotLevelByObjectId();
 extern f32 D_80025E08;
-extern char D_800933C8[];
+extern char gAssetSlots[];
 extern char D_80093446[];
 extern char D_80093448[];
 extern u16 D_800936D8;
@@ -156,7 +156,7 @@ have_pos:
             if (temp_a0 != 0) {
                 setGroupSlotState(temp_a0, 0);
             }
-            temp_v0 = tryAllocVoiceSlot(*(s32 *)(D_800933C8 + (((s32)(arg0 << 0x10)) >> 0xE)), var_s1);
+            temp_v0 = tryAllocVoiceSlot(*(s32 *)(gAssetSlots + (((s32)(arg0 << 0x10)) >> 0xE)), var_s1);
             *(s32 *)(slotFadeObjectIds + ((s16) D_800936D8 * 4)) = temp_v0;
             setSlotLevelByObjectId(temp_v0, (s32) ((f32) var_s0_2 * D_80025E08));
             {

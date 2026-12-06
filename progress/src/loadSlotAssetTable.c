@@ -1,5 +1,5 @@
 s32 loadAssetSegmentPair(s32, s32);
-s16 func_8002FC9C(s32);
+s16 registerAssetSlot(s32);
 s16 getRacerAssetIndex(s32);
 s32 loadAssetPairToSlot(s16, s32);
 extern s32 slotAltIds;
@@ -39,7 +39,7 @@ extern s32 slotAssetIds;
             if (wantAlt && (slot < 4)) {
                 altIds = (u8 *)&slotAltIds;
                 idCopies = (u8 *)&slotAssetIdCopies;
-                *(s16 *)((u8 *)(byteOffset + (int) altIds)) = func_8002FC9C(groupSlotTable);
+                *(s16 *)((u8 *)(byteOffset + (int) altIds)) = registerAssetSlot(groupSlotTable);
                 *(s16 *)((u8 *)(byteOffset + (int) idCopies)) = *idEntry;
             }
             slot += 1;

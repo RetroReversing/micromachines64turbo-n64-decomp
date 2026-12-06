@@ -27,7 +27,7 @@ extern f32 D_80025DF0;
 extern f64 D_80025DF8;
 extern f32 D_80025E00;
 extern f32 D_80025E04;
-extern char D_800933C8[];
+extern char gAssetSlots[];
 extern u8 D_80093440;
 extern char D_80093446[];
 extern char D_80093448[];
@@ -137,7 +137,7 @@ block_14:
                 {
                     D_800936D8 = var_a0_2;
                     if (D_80093440 != 0) {
-                        var_s2_2 = tryAllocVoiceSlot(*(s32 *)(D_800933C8 + ((s16) var_s3 * 4)), (s16) var_s2);
+                        var_s2_2 = tryAllocVoiceSlot(*(s32 *)(gAssetSlots + ((s16) var_s3 * 4)), (s16) var_s2);
                           if ((s16) var_s3 == (s16) segmentBTableIndex) {
                               if (arg0 == 0x27) {
                                   var_a1 = (s32) ((f64) ((f32) var_s1 * D_80025DE4) * D_80025DE8);
@@ -161,7 +161,7 @@ block_14:
                         if (arg0 == 0x3E) {
                             temp_s3 = segmentBTableIndex;
                             func_80030D1C(1);
-                            temp_v0 = tryAllocVoiceSlot(*(s32 *)(D_800933C8 + ((s32) (temp_s3 << 0x10) >> 0xE)), D_80093756);
+                            temp_v0 = tryAllocVoiceSlot(*(s32 *)(gAssetSlots + ((s32) (temp_s3 << 0x10) >> 0xE)), D_80093756);
                             setSlotLevelByObjectId(temp_v0, (s32) ((f32) var_s1 * D_80025E00));
                             var_a1_2 = 5.0f;
                             var_a0_4 = temp_v0;

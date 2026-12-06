@@ -1,4 +1,4 @@
-void func_800338E8();
+void waitControllerPakMessage();
 s32 initPakForChannel(),func_80033928(),readWriteControllerPakFile(),pfsGetFileState(),osPfsFindFile(),pfsGetFileCount(),osPfsAllocateFile(),osPfsDeleteFile(),osPfsFreeBlocks(),osPfsIsPlug(),osPfsRepairId(),osRecvMesg(),osSendMesg();
 extern s32 D_80093B5C;
 extern char siEventMesgQueue[],padRequestQueue[],padReplyQueue[],D_800AF690[],pfsPakHandles[],D_800AF880[],D_800AF890[];
@@ -21,7 +21,7 @@ void controllerPakWorkerThread(void) {
     u8 sp38,err;
     while (1) {
         osRecvMesg(padRequestQueue,&msg,1);
-        func_800338E8();
+        waitControllerPakMessage();
         port=msg->port;
         cmd=msg->cmd;
         switch(cmd) {
