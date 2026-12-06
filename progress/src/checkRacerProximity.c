@@ -27,7 +27,7 @@ extern char D_80208260[];
 extern char D_802083E0[];
 
 int abs(int);
-void func_800D5878(void *arg0) {
+/* Scans all active racers for one inside a proximity box around this object; when one is found (or the timer lapses), it spawns the trigger effect and sound on that racer and refreshes the object's state. */ void checkRacerProximity(void *arg0) {
     char sp18[0x30];
     s32 temp_s1;
     s32 var_a1;

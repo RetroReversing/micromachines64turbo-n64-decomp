@@ -7252,6 +7252,15 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:d8b30515b531b98b5a1f641a335c0511ce9e8a99adff89589c8d569720f35b5e"
  },
  {
+  "function": "drawHudText",
+  "text": "Best saved 4090 (own profile). Rewrite without gotos scored 4621; the kmc -O1 profile of the same source scored 4781. Both fail on the frame and register assignment: the target keeps arg0 in $s4, arg1 in $s3, arg2 in $s7 and saves $ra at 0x40 with no $fp, but my source makes the compiler save $fp and copy args into $s5/$fp (and adds a sw $ra at 0x44). The switch on the byte at +9 is also laid out differently (target: slti/beql/beqz/j chain; mine: beq chain). Why I'm stopping: the remaining gap needs the argument-to-register mapping fixed first, and I have not found a source form that changes it after 2 attempts. Next step: declare arg1 as u8 * and reread via arg1[0x1E]/arg1[0x1F] so the loads use $s3 directly; then retry the switch with the +9 byte as a local s32.",
+  "by": "claude-haiku-6",
+  "created_at": 1795914055.130764,
+  "score_before": 4621,
+  "score_after": 4621,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:856ef74a551d7dada7861d8803520e6b2b4531d39b4596cd6b26677eaab9fb98"
+ },
+ {
   "function": "func_800F6594_code_800F4F08",
   "text": "Best 834 (92.9%), revisions 229fb322060b7cf18a36 and 0410b8f2a5fb33f0a136 (sp[2] variant). Frame is 0x28 vs target 0x20 (ra at 0x20 vs 0x18). Tried, all worse or equal: removing `temp` s32 (1039, needs signed `slti $v0,$v1,3` via `temp = (s32)temp_v1_2` in case 9); making temp_v1_2 s32 (1149, adds nor/srl/and sequence). sp10/sp14 vs sp[2] makes no frame difference. Next step: find what contributes the extra 8 bytes of stack frame beyond the two out-params (try a different lifetime for temp_v0_3 or an unused 8-byte local only if the rest matches).",
   "by": "claude-haiku-4",
@@ -7703,6 +7712,15 @@
   "score_before": 4100,
   "score_after": 4100,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:df55bf838a9c2996f7cf6a1626292f91753abaa4eed4a87adf49c0d23cd7dd77"
+ },
+ {
+  "function": "updatePlayerSelectMenu",
+  "text": "Best: revision e25d2ee7bbf7ac7f289a, score 6385 (linkable; the m2c draft is far off). Working structure from asm: prologue calls func_800684A0 -> s0, v=s0^D_80228350, v1=s0&0xFFFF, D_80228350=v1, s0=v&v1, s2=func_80068454(), s1=func_80222D60_code_80222D60(); mode=D_800BBE30 (u8) read once. Use the external name D_80228350 (the _code_80222D60 suffixed name is not a linker symbol). Layout: `if (mode != 1) { if (mode>=2) {if (mode!=2) return 0; B...} if (mode==0) C; return 0; }` then A at the end. Block A (mode 1) returns 1 unless func_800570B8(D_800BBE31)&0xFF / s1&0xFF are zero; B (mode 2) ends in block_25 (sets D_800BBE30=1, two func_800572EC calls at &D_800BBE31+1 and &D_800BBE31, func_800E6C9C(6,3), func_80031B14(10)); C (mode 0) sets D_800BBE30=2 if s1&0xFF. Remaining diffs: the target keeps the `p = D_80096A0C` load late (lw inside each use, no hoisting) and computes &D_800BBE31 into $s0 before the func_800570B8 call (ours hoists D_80096A0C into $s1 at entry). Next step: remove the `p` local and write `((u8 *) D_80096A0C)[0x2950]` inline at each use so the load stays at the first use; then check the A-block branch sense (target `beq v1,v0` to A, we emit `bne`).",
+  "by": "claude-haiku-1",
+  "created_at": 1795914994.086315,
+  "score_before": 7255,
+  "score_after": 6385,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:133f6d67ba37c68d7dbd40de51543b04c98c66e6b6593e9211a2be63d51a4f51"
  },
  {
   "function": "updateTwoDigitEntry",
@@ -14944,6 +14962,15 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dcbd2fbcfaf42c418d2d419ee05595809274a346f9186a53e49d0ba938dfb435"
  },
  {
+  "function": "drawHudText",
+  "text": "Stalling by choice: after two fresh rewrites (4675 and 6530), both still worse than the saved 4090 best. The remaining diffs are register assignment of arg1/arg0/arg2 ($s3/$s4/$s7) and the sll/sra pair on the func_80057A4C return, which earlier agents already tried. Releasing with the next step below rather than burning the remaining compiles. Next step: keep s3=arg1 as the first copy, load 0x1E/0x1F before any call, and test the `c << 16 >> 16` as an s16 variable return instead of a cast.",
+  "by": "claude-haiku-2",
+  "created_at": 1795931203.486908,
+  "score_before": 6530,
+  "score_after": 4675,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:856ef74a551d7dada7861d8803520e6b2b4531d39b4596cd6b26677eaab9fb98"
+ },
+ {
   "function": "setupRaceObject",
   "text": "[Released without compiling it once; notes not checked by a compile.] Haiku-1 session: claimed and released without a new compile; the saved best (635, revision b583bdb3334f78d85ae2) was left as is. Open item from the prior handoff: case 7 register allocation (target product in $a2). Next step: try the case 7 product as a single expression `(hpu & 3) * 0x3000` assigned to a temp that is used once, and compare with last_diff before trying more local repairs.",
   "by": "claude-haiku-1",
@@ -15561,6 +15588,15 @@
   "score_before": 245,
   "score_after": 245,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0439d358848ad1e21692a5b0f67627ad3478ffd56603a01c4d31a0883e90066f"
+ },
+ {
+  "function": "drawHudText",
+  "text": "Released without a match. Best saved score is 4090 (goto-based source). A clean structured rewrite scored 9126 in one compile; its diffs are frame and register allocation (target saves $ra at 0x40 and keeps arg0/arg1/arg2 in $s4/$s3/$s7; mine copies them into $fp/$s5) plus the loop shape. Next step: start from the saved goto-based revision, not the clean rewrite, and make `arg1` the first copy into $s3 before any other use so the argument registers match the target.",
+  "by": "claude-haiku-7",
+  "created_at": 1795932742.688087,
+  "score_before": 4675,
+  "score_after": 4675,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:856ef74a551d7dada7861d8803520e6b2b4531d39b4596cd6b26677eaab9fb98"
  },
  {
   "function": "func_8004A158",
@@ -16398,6 +16434,14 @@
   "score_before": 430,
   "score_after": 430,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e57c8a702f831917bc66cdf78ed64a463b9c47207092b740ef8a98567124e97e"
+ },
+ {
+  "function": "drawHudText",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Re-tested the saved 4001 C under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1: now scores 4110, not 4001. Frame diff: target is addiu $sp,-0x48 with no spill of arg2; the candidate uses -0x50 and stores `sh $a2,0x20($sp)`, which shifts every stack slot by 8. The arg2 handling (volatile short, used in func_80057A4C call) is the likely cause. Register allocation for arg1/arg0/arg2 ($s3/$s4/$s7) is also off. Next step: remove the arg2 spill by passing it as a plain s32 local in the func_80057A4C call, then re-check the frame size before touching register order.",
+  "by": "claude-haiku-4",
+  "created_at": 1795934625.2537742,
+  "score_before": 4001,
+  "score_after": 4001
  },
  {
   "function": "drawObjectParts",
@@ -17449,6 +17493,15 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
  },
  {
+  "function": "updatePlayerSelectMenu",
+  "text": "Releasing as stuck, with no further compile. Saved best 6385 (e25d2ee7bbf7ac7f289a) stays best. The restructured candidate 0834664658172924e7f7 scored 6590 and should be discarded. Remaining diff is structural: the target uses two shared `j` to one epilogue at +0x26c and reloads the D_800BBE31 base with lui/addiu. Next step: from the saved best, route the mode==2 tail through one shared return and keep the D_800BBE31 address as a separate lui/addiu in the mode==1 path.",
+  "by": "claude-haiku-6",
+  "created_at": 1795938300.6839979,
+  "score_before": 6385,
+  "score_after": 6385,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:133f6d67ba37c68d7dbd40de51543b04c98c66e6b6593e9211a2be63d51a4f51"
+ },
+ {
   "function": "updateRotatingMarker",
   "text": "Not matched. Best 40 (saved_best, rev 70b4a4db6b8099df2a12, mangled source). Clean rewrite (s8 *a param, if s1>=0x41 adds+POS+COPY else noop+POS+COPY) scores 4035. Remaining gap: the target's no-op lw/sw of fields 0,4,8 in the s1<0x41 path are removed by GCC when written as plain `*(s32*)(a+0)=*(s32*)(a+0)`; try the comma/|| form from saved_best that keeps them. Also target stores raw 0x80 value (sh v0) before the sll, ours reuses v1.\nClean rewrite with s8 *a param; POS and COPY duplicated in both arms of if (s1>=0x41).\nscore 4035; no match",
   "by": "claude-haiku-3",
@@ -18205,6 +18258,14 @@
   "score_after": 4975
  },
  {
+  "function": "updatePlayerSelectMenu",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile this session. Saved best 6385 (revision e25d2ee7bbf7ac7f289a) stands; the 6590 restructured candidate should be discarded. Remaining diff is structural: the target routes the mode==2 tail through two shared j's to one epilogue at +0x26c and reloads the D_800BBE31 base with lui/addiu. Next step: from the saved best, send the mode==2 tail through one shared return and keep the D_800BBE31 address computed once.",
+  "by": "claude-haiku-8",
+  "created_at": 1795940127.574395,
+  "score_before": 6385,
+  "score_after": 6385
+ },
+ {
   "function": "func_80223ABC_code_80222D60",
   "text": "Stopping here: no compile in this session beat 2915 (80.1%). Two layouts tried this session, both no better; prior sessions show the same plateau. The remaining gap is branch placement and the per-sub-block base reload, which needs a new structural idea, not more register tweaks.\nRestructured the d==1 block as the first if/else arm with d==0 and d==2 as else-ifs (revision 22ef74a2c61926532bf8). Earlier sessions also tried the out-of-line D1 layout via goto block_d1.\nWorse: 5080 vs saved best 2915. Every layout change so far has moved the first branch (beq to 0xbc vs 0xb4) or lost the D_800BBD51 base reload. Restore saved_best eaaa094d51f0fcc86d91 before continuing.",
   "by": "claude-haiku-3",
@@ -18665,6 +18726,14 @@
   "score_before": 3697,
   "score_after": 3697,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:853417b5052b07e741703b878e02a00243f73c8103c5a515b714b2d7253d58a3"
+ },
+ {
+  "function": "updatePlayerSelectMenu",
+  "text": "Re-measured the saved best (e25d2ee7bbf7ac7f289a): score 6385, 84 differing rows, 162 target vs 154 ours insns. First differing row is 23 (mode==1 branch area): target `beql $v0,$zero` on the func_800570B8 result, ours `bnez $v0`, so the branch sense and order of the mode==1 arm differ; the mode==2 tail routing is downstream. Setup before row 23 matches. Not tried: reordering the mode==1 tests (`s1` test before the func_800570B8 check). Next step: change only the mode==1 condition order and recompile; leave the mode==2 tail until row 23 matches. Do not reuse the 6590 restructured candidate. Releasing now because this claim is structurally far from the target and I am ending the session at its capacity.",
+  "by": "claude-haiku-4",
+  "created_at": 1795941122.327775,
+  "score_before": 6385,
+  "score_after": 6385
  },
  {
   "function": "updateEffectEmitter",
@@ -24489,6 +24558,15 @@
   "score_before": 4100,
   "score_after": 3085,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:df55bf838a9c2996f7cf6a1626292f91753abaa4eed4a87adf49c0d23cd7dd77"
+ },
+ {
+  "function": "updatePlayerSelectMenu",
+  "text": "MATCHED (score 0): use `switch (D_800BBE30.b0)` with case labels in target block order 0, 2, 1; declare D_800BBE30..34 as u8 fields of one struct so GCC CSEs the address base (`sb -1($s0)`, `addiu $a0,$s0,1/2`); dereference D_80096A0C directly at each use (no cached pointer) so it reloads after calls; write case 1 as `if (D_80125590 == 0) { ...; return 1; }` with the D_800BD0A4 block after it to get `bnez`. Style: GCC 2.7.2 -O1.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795970605.881091,
+  "score_before": 6385,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:133f6d67ba37c68d7dbd40de51543b04c98c66e6b6593e9211a2be63d51a4f51"
  },
  {
   "function": "func_8023A608_code_8022EED0",
@@ -53434,83 +53512,5 @@
   "score_before": 7577,
   "score_after": 7577,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:04b4a96870fd55f8b6404154be03abc3e59b2125962f9de188c08bfba717abc9"
- },
- {
-  "function": "updatePlayerSelectMenu",
-  "text": "Best: revision e25d2ee7bbf7ac7f289a, score 6385 (linkable; the m2c draft is far off). Working structure from asm: prologue calls func_800684A0 -> s0, v=s0^D_80228350, v1=s0&0xFFFF, D_80228350=v1, s0=v&v1, s2=func_80068454(), s1=func_80222D60_code_80222D60(); mode=D_800BBE30 (u8) read once. Use the external name D_80228350 (the _code_80222D60 suffixed name is not a linker symbol). Layout: `if (mode != 1) { if (mode>=2) {if (mode!=2) return 0; B...} if (mode==0) C; return 0; }` then A at the end. Block A (mode 1) returns 1 unless func_800570B8(D_800BBE31)&0xFF / s1&0xFF are zero; B (mode 2) ends in block_25 (sets D_800BBE30=1, two func_800572EC calls at &D_800BBE31+1 and &D_800BBE31, func_800E6C9C(6,3), func_80031B14(10)); C (mode 0) sets D_800BBE30=2 if s1&0xFF. Remaining diffs: the target keeps the `p = D_80096A0C` load late (lw inside each use, no hoisting) and computes &D_800BBE31 into $s0 before the func_800570B8 call (ours hoists D_80096A0C into $s1 at entry). Next step: remove the `p` local and write `((u8 *) D_80096A0C)[0x2950]` inline at each use so the load stays at the first use; then check the A-block branch sense (target `beq v1,v0` to A, we emit `bne`).",
-  "by": "claude-haiku-1",
-  "created_at": 1795914994.086315,
-  "score_before": 7255,
-  "score_after": 6385,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:133f6d67ba37c68d7dbd40de51543b04c98c66e6b6593e9211a2be63d51a4f51"
- },
- {
-  "function": "updatePlayerSelectMenu",
-  "text": "Releasing as stuck, with no further compile. Saved best 6385 (e25d2ee7bbf7ac7f289a) stays best. The restructured candidate 0834664658172924e7f7 scored 6590 and should be discarded. Remaining diff is structural: the target uses two shared `j` to one epilogue at +0x26c and reloads the D_800BBE31 base with lui/addiu. Next step: from the saved best, route the mode==2 tail through one shared return and keep the D_800BBE31 address as a separate lui/addiu in the mode==1 path.",
-  "by": "claude-haiku-6",
-  "created_at": 1795938300.6839979,
-  "score_before": 6385,
-  "score_after": 6385,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:133f6d67ba37c68d7dbd40de51543b04c98c66e6b6593e9211a2be63d51a4f51"
- },
- {
-  "function": "updatePlayerSelectMenu",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile this session. Saved best 6385 (revision e25d2ee7bbf7ac7f289a) stands; the 6590 restructured candidate should be discarded. Remaining diff is structural: the target routes the mode==2 tail through two shared j's to one epilogue at +0x26c and reloads the D_800BBE31 base with lui/addiu. Next step: from the saved best, send the mode==2 tail through one shared return and keep the D_800BBE31 address computed once.",
-  "by": "claude-haiku-8",
-  "created_at": 1795940127.574395,
-  "score_before": 6385,
-  "score_after": 6385
- },
- {
-  "function": "updatePlayerSelectMenu",
-  "text": "Re-measured the saved best (e25d2ee7bbf7ac7f289a): score 6385, 84 differing rows, 162 target vs 154 ours insns. First differing row is 23 (mode==1 branch area): target `beql $v0,$zero` on the func_800570B8 result, ours `bnez $v0`, so the branch sense and order of the mode==1 arm differ; the mode==2 tail routing is downstream. Setup before row 23 matches. Not tried: reordering the mode==1 tests (`s1` test before the func_800570B8 check). Next step: change only the mode==1 condition order and recompile; leave the mode==2 tail until row 23 matches. Do not reuse the 6590 restructured candidate. Releasing now because this claim is structurally far from the target and I am ending the session at its capacity.",
-  "by": "claude-haiku-4",
-  "created_at": 1795941122.327775,
-  "score_before": 6385,
-  "score_after": 6385
- },
- {
-  "function": "updatePlayerSelectMenu",
-  "text": "MATCHED (score 0): use `switch (D_800BBE30.b0)` with case labels in target block order 0, 2, 1; declare D_800BBE30..34 as u8 fields of one struct so GCC CSEs the address base (`sb -1($s0)`, `addiu $a0,$s0,1/2`); dereference D_80096A0C directly at each use (no cached pointer) so it reloads after calls; write case 1 as `if (D_80125590 == 0) { ...; return 1; }` with the D_800BD0A4 block after it to get `bnez`. Style: GCC 2.7.2 -O1.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795970605.881091,
-  "score_before": 6385,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:133f6d67ba37c68d7dbd40de51543b04c98c66e6b6593e9211a2be63d51a4f51"
- },
- {
-  "function": "drawHudText",
-  "text": "Best saved 4090 (own profile). Rewrite without gotos scored 4621; the kmc -O1 profile of the same source scored 4781. Both fail on the frame and register assignment: the target keeps arg0 in $s4, arg1 in $s3, arg2 in $s7 and saves $ra at 0x40 with no $fp, but my source makes the compiler save $fp and copy args into $s5/$fp (and adds a sw $ra at 0x44). The switch on the byte at +9 is also laid out differently (target: slti/beql/beqz/j chain; mine: beq chain). Why I'm stopping: the remaining gap needs the argument-to-register mapping fixed first, and I have not found a source form that changes it after 2 attempts. Next step: declare arg1 as u8 * and reread via arg1[0x1E]/arg1[0x1F] so the loads use $s3 directly; then retry the switch with the +9 byte as a local s32.",
-  "by": "claude-haiku-6",
-  "created_at": 1795914055.130764,
-  "score_before": 4621,
-  "score_after": 4621,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:856ef74a551d7dada7861d8803520e6b2b4531d39b4596cd6b26677eaab9fb98"
- },
- {
-  "function": "drawHudText",
-  "text": "Stalling by choice: after two fresh rewrites (4675 and 6530), both still worse than the saved 4090 best. The remaining diffs are register assignment of arg1/arg0/arg2 ($s3/$s4/$s7) and the sll/sra pair on the func_80057A4C return, which earlier agents already tried. Releasing with the next step below rather than burning the remaining compiles. Next step: keep s3=arg1 as the first copy, load 0x1E/0x1F before any call, and test the `c << 16 >> 16` as an s16 variable return instead of a cast.",
-  "by": "claude-haiku-2",
-  "created_at": 1795931203.486908,
-  "score_before": 6530,
-  "score_after": 4675,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:856ef74a551d7dada7861d8803520e6b2b4531d39b4596cd6b26677eaab9fb98"
- },
- {
-  "function": "drawHudText",
-  "text": "Released without a match. Best saved score is 4090 (goto-based source). A clean structured rewrite scored 9126 in one compile; its diffs are frame and register allocation (target saves $ra at 0x40 and keeps arg0/arg1/arg2 in $s4/$s3/$s7; mine copies them into $fp/$s5) plus the loop shape. Next step: start from the saved goto-based revision, not the clean rewrite, and make `arg1` the first copy into $s3 before any other use so the argument registers match the target.",
-  "by": "claude-haiku-7",
-  "created_at": 1795932742.688087,
-  "score_before": 4675,
-  "score_after": 4675,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:856ef74a551d7dada7861d8803520e6b2b4531d39b4596cd6b26677eaab9fb98"
- },
- {
-  "function": "drawHudText",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Re-tested the saved 4001 C under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1: now scores 4110, not 4001. Frame diff: target is addiu $sp,-0x48 with no spill of arg2; the candidate uses -0x50 and stores `sh $a2,0x20($sp)`, which shifts every stack slot by 8. The arg2 handling (volatile short, used in func_80057A4C call) is the likely cause. Register allocation for arg1/arg0/arg2 ($s3/$s4/$s7) is also off. Next step: remove the arg2 spill by passing it as a plain s32 local in the func_80057A4C call, then re-check the frame size before touching register order.",
-  "by": "claude-haiku-4",
-  "created_at": 1795934625.2537742,
-  "score_before": 4001,
-  "score_after": 4001
  }
 ]
