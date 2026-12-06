@@ -1,4 +1,3 @@
-/* machine draft (m2c) for sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -25,33 +24,34 @@ M2C_UNK buildPaletteDisplayList();              /* extern */
 extern void *D_8022E1A0;
 extern M2C_UNK func_8022B078_code_8022B078;
 
-s32 updateHudSparkleEmitter(s32 arg0) {
-    s32 temp_v1;
-    s32 temp_v1_2;
-    s32 var_v0;
-    s32 var_v0_2;
-    void *temp_v0;
+/* Updates the HUD sparkle emitter. When spawnRequested is set, it takes a free particle and gives it a random position inside a small box, a fixed upward speed and a random palette and frame. Then it refreshes the palette display list and runs the emitter, and returns whether the emitter is still active. */
+s32 updateHudSparkleEmitter(s32 spawnRequested) {
+    s32 roll;
+    s32 rollBias;
+    s32 roll2;
+    s32 roll2Bias;
+    void *particle;
 
-    if (arg0 != 0) {
-        temp_v0 = func_800E5170(D_8022E1A0);
-        if (temp_v0 != NULL) {
-            M2C_FIELD(temp_v0, s16 *, 4) = (s16) (randomRoll32000() % 20480);
-            M2C_FIELD(temp_v0, s16 *, 6) = -0x400;
-            var_v0 = randomRoll32000();
-            temp_v1 = var_v0;
-            if (temp_v1 < 0) {
-                var_v0 = temp_v1 + 0x3F;
+    if (spawnRequested != 0) {
+        particle = func_800E5170(D_8022E1A0);
+        if (particle != NULL) {
+            M2C_FIELD(particle, s16 *, 4) = (s16) (randomRoll32000() % 20480);
+            M2C_FIELD(particle, s16 *, 6) = -0x400;
+            rollBias = randomRoll32000();
+            roll = rollBias;
+            if (roll < 0) {
+                rollBias = roll + 0x3F;
             }
-            M2C_FIELD(temp_v0, s16 *, 8) = (s16) ((temp_v1 - ((var_v0 >> 6) << 6)) - 0x20);
-            var_v0_2 = randomRoll32000();
-            temp_v1_2 = var_v0_2;
-            if (temp_v1_2 < 0) {
-                var_v0_2 = temp_v1_2 + 0x7F;
+            M2C_FIELD(particle, s16 *, 8) = (s16) ((roll - ((rollBias >> 6) << 6)) - 0x20);
+            roll2Bias = randomRoll32000();
+            roll2 = roll2Bias;
+            if (roll2 < 0) {
+                roll2Bias = roll2 + 0x7F;
             }
-            M2C_FIELD(temp_v0, s16 *, 0xA) = (s16) ((temp_v1_2 - ((var_v0_2 >> 7) << 7)) + 0x80);
-            M2C_FIELD(temp_v0, s8 *, 0xE) = lcgRandomMod(5U);
-            M2C_FIELD(temp_v0, s8 *, 0xC) = lcgRandomMod(0x10U);
-            M2C_FIELD(temp_v0, s8 *, 0xD) = lcgRandomMod(4U);
+            M2C_FIELD(particle, s16 *, 0xA) = (s16) ((roll2 - ((roll2Bias >> 7) << 7)) + 0x80);
+            M2C_FIELD(particle, s8 *, 0xE) = lcgRandomMod(5U);
+            M2C_FIELD(particle, s8 *, 0xC) = lcgRandomMod(0x10U);
+            M2C_FIELD(particle, s8 *, 0xD) = lcgRandomMod(4U);
         }
     }
     buildPaletteDisplayList();
