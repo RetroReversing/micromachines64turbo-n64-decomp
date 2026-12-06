@@ -13,7 +13,7 @@ extern Slot_800BDED4 D_800BDED4[];
 extern char D_800BDED8[];
 extern s32 *D_800BE1E8;
 extern s32 activeTriggerList;
-extern s32 projectileCount;
+extern s32 sideMarkerCount;
 
 typedef struct { s32 f0, f1, f2, f3, f4, f5; } Args80068E;
 
@@ -68,5 +68,5 @@ void resetSoundTriggers(void) {
             } while (index < D_800BDEC0);
         }
     }
-    projectileCount = 0;
+    sideMarkerCount = 0;
 }

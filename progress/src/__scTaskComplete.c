@@ -28,7 +28,7 @@ extern OSTime osGetTime(void);
 extern s32 osSendMesg(void*, void*, s32);
 extern void osViBlack(u8);
 extern void osViSwapBuffer(void*);
-extern s32 D_8009A3AC;
+extern s32 viBlackPending;
 
 /* Marks a graphics task complete once its RSP and RDP parts are done: adds its run time, sends its completion message, and swaps the framebuffer for a finished full-frame task. */ s32 __scTaskComplete(OSSched* sched, OSScTask* task) {
     if ((task->state & 3) != 0) {
@@ -37,9 +37,9 @@ extern s32 D_8009A3AC;
     task->totalTime += osGetTime() - task->startTime;
     osSendMesg(task->msgQ, task->msg, 1);
     if (task->listType == 1 && (task->flags & 0x60) == 0x60) {
-        if (D_8009A3AC != 0) {
+        if (viBlackPending != 0) {
             osViBlack(0);
-            D_8009A3AC = 0;
+            viBlackPending = 0;
         }
         osViSwapBuffer(task->framebuffer);
     }

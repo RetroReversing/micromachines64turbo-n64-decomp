@@ -6,7 +6,7 @@ s32 stepProjectile();
 s32 freeObject();
 s32 func_800D610C();
 extern s32 raceObjectCount;
-extern s32 projectileCount;
+extern s32 sideMarkerCount;
 extern char raceObjects[];
 int abs(int);
 
@@ -58,7 +58,7 @@ void updateProjectileHits(void *projectile) {
                 respawnCarOnTrack((hitIndex * 0x270) + raceObjects, 1);
                 steerRaceObjectsToward((projectile + 0x10));
                 freeObject(projectile);
-                projectileCount -= 1;
+                sideMarkerCount -= 1;
             }
             racerIndex += 1;
         } while ((racerIndex < raceObjectCount) & !(hit & 0xFF));

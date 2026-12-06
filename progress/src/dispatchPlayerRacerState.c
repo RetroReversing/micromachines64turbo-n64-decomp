@@ -10,7 +10,7 @@ void updateRacerSkidEffect();
 void spawnExhaustEffect();
 void playRacerProximityWarning();
 void updateRacerSparkEffect();
-void func_800716F8();
+void dropRacerSideMarker();
 
 /* Runs the handler for the racer's current state when it is active and not in a pending state; the default case plays a sound and starts a voice. */ void dispatchPlayerRacerState(void *arg0) {
     u8 *racer = arg0;
@@ -42,7 +42,7 @@ void func_800716F8();
             updateRacerSparkEffect(racer);
             return;
         case 11:
-            func_800716F8(racer);
+            dropRacerSideMarker(racer);
             return;
         default:
             if (*(s16 *)(racer + 0x11C) == 0xE && altSoundMode == 0) {

@@ -95,7 +95,7 @@ void func_80241164_code_8022EED0(unsigned int arg0)
   }
   if (D_80107EA8 == 1)
   {
-    var_a1 = ((arg0_s3 + 8) << 15) << 1;
+    var_a1 = ((arg0 + 8) << 15) << 1;
   }
   else
   {
@@ -187,7 +187,7 @@ void func_80241164_code_8022EED0(unsigned int arg0)
             track = ((u8 *) (&gSlotMenuState))[-0xF3];
             temp_a2 = inline_fn2(track);
             temp_a1 = trackData + temp_a2;
-            if ((((((&slotEntryId0)[temp_a0_2] == ((u8 *) temp_a1)[0x2929]) && ((&slotEntryId1)[temp_a0_2] == ((u8 *) temp_a1)[0x292A])) && ((&slotEntryId2)[temp_a0_2] == ((u8 *) temp_a1)[0x292B])) && ((&slotEntryId3)[temp_a0_2] == ((u8 *) temp_a1)[0x292C])) && trackData[(track * 0x510) + 0xB3])
+            if ((((((&slotEntryId0)[temp_a0_2] == ((u8 *) temp_a1)[0x2929]) && ((&slotEntryId1)[temp_a0_2] == ((u8 *) temp_a1)[0x292A])) && ((&slotEntryId2)[temp_a0_2] == ((u8 *) temp_a1)[0x292B])) && ((&slotEntryId3)[temp_a0_2] == ((u8 *) temp_a1)[0x292C])) && inline_fn(track * 0x510, trackData)[0xB3])
             {
               do
               {
@@ -223,12 +223,13 @@ void func_80241164_code_8022EED0(unsigned int arg0)
         {
           *((&D_800BBE8C) + temp_s0_2) = 1; temp_s0_6 = temp_s0_2 + (&D_800BBE70);
           func_802247E0(temp_s0_6, 0x7F);
+          var_a0 = temp_s0_6;
           var_a1_5 = 0;
           if ((*((u8 *) (((s8 *) (&slotMenuIndex)) + 0xF5))) == 9)
           {
             var_a1_5 = var_s3 == (*((u8 *) (((s8 *) (&slotMenuIndex)) + 1)));
           }
-          drawPulsingHighlight(temp_s0_6, var_a1_5, 0x1000);
+          drawPulsingHighlight(var_a0, var_a1_5, 0x1000);
           var_s0_2 = (var_s3 * 0x38) + (&D_800BBE70);
           func_8022489C_code_80222D60(var_s0_2, arg0, 0);
           var_a0_3 = getHudString(0x50);

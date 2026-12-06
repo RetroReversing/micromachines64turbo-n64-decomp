@@ -10,7 +10,7 @@ typedef struct {
 } IndexedRow;
 extern IndexedRow racerTrackPoints[];
 s32 atan2Angle(s32, s32);
-void func_800716F8(void *);
+void dropRacerSideMarker(void *);
 
 /* Counts down the racer's penalty timer and, when another racer is close and the angle is wrong, starts a new penalty and calls the handler. */ void checkRacerBlocking(void *racer) {
     s32 otherIdx;
@@ -37,7 +37,7 @@ void func_800716F8(void *);
                 angleDiff = ((racerTrackPoints[otherIdx].m2 - angleDiff - 0x400) & 0xFFF) - 0xE3;
                 if ((u32)angleDiff >= 0xE3B) {
                     *(s16 *)((u8 *)racer + 0x25C) = 0x1E;
-                    func_800716F8(racer);
+                    dropRacerSideMarker(racer);
                 }
             }
         }

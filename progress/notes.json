@@ -5377,7 +5377,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:79075e07034e9e1783397f923467dc7c1bd9869bc4c017153f055fe81f3117ca"
  },
  {
-  "function": "func_800716F8",
+  "function": "dropRacerSideMarker",
   "text": "Initial candidate's two M2C_UNALIGNED32 operations compile as external helper calls, leaving the destination stack half uninitialized and causing most of the 29-row diff. Replace them with plain 32-bit loads/stores. Typed origin[2] halfword loads regressed to score 3856 because GCC loads the global at D_80027528+2 instead of forming the base once; s16 vs u16 had no effect. Correct argument group is 3 halfwords at arg0+0xD4/+0xD8/+0xDC (callee func_800D5AFC loads words 0,4,8 and u16 globals 0,2,4); the matched peer func_80055578 uses only D6/DA/DE. A delayed function-pointer call is untested and may remove the target delay-slot addiu $a3 from the call's linear alignment.\nTyped s16 origin[2] loads and s32/sp[3] rewrites; both scored 3856 and did not improve the 2178 baseline.\nPlain typed arrays avoided the intended unaligned helper calls but GCC emitted separate global loads and halfword stores, losing target word-copy scheduling.",
   "by": "opencode-hungerg-free-1",
   "created_at": 1795898504.590058,
