@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK clearMenuPickSlots(void *);                      /* extern */
 extern void *gameState;
 
-void func_800599F0(void) {
+/* Same as initMenuPickState, but stores phase 2 in the menu phase field instead of phase 1. */ void initMenuPickStatePhase2(void) {
     clearMenuPickSlots(gameState + 0x79);
     M2C_FIELD(gameState, s8 *, 0x71) = 2;
     M2C_FIELD(gameState, s8 *, 0x70) = 0xC;
