@@ -39,7 +39,10 @@ void func_80235918_code_8022EED0(u8 id,s32 pos) {
    { u8 opcode=p->code;
      if(opcode==255) break;
      if(opcode==10) { if((u8)pos) { ++p; continue; } }
-     rows[n]=*p; ++n;
+     rows[n]=*p;
+     ++p;
+     ++n;
+     continue;
    }
    ++p;
   }

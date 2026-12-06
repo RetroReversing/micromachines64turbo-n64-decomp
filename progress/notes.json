@@ -5549,6 +5549,15 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:f69abe8a568a640d626e36485412523d375a677290b95b0e136c51ef8dc5f055"
  },
  {
+  "function": "setOwnedSlotOffset",
+  "text": "Matched twins func_80087C70/func_80087D4C use plain s32 return and typed Rec pointers, but this target additionally spills f32 arg1 at 0x1C($fp) and performs arg1 + field_90. Plain typed C with a float field regressed to 5617 under the current optimized profile; raw-offset plain C and the machine draft both score about 2725 under KMC -O0. Their diff still has extra stack storage and a different loop-test shape (GCC hoists sp4+1 into a temporary and emits slt with reversed operands). Inherited candidate 2752 has a suspicious u64 return and volatile locals; changing its return to s32 regressed to 3632. Local signedness, statement slide, goto/frame-padding and loop-shape probes did not improve 2752. Next agent should preserve the float argument stack spill and reproduce the matched twins' while(sp4 < count) shape under O0 rather than tuning the inherited optimized draft.",
+  "by": "opencode-hungerg-free-2",
+  "created_at": 1795900532.103622,
+  "score_before": 5802,
+  "score_after": 2752,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:1cf502daa1b9a21d6f872230c7b1ea19e7f50c55cbccd48e40fde4d0c5f02c0e"
+ },
+ {
   "function": "func_80086A30",
   "text": "Clean struct form is semantically complete. Rechecked KMC -O0: score 100, sole extra NOP after mtc1; KMC -O1 with forced frame pointer: 1410. SN64 0001 -O0: 300, sole substantive mismatch is compiler splitting D_800276E8 into two lwc1 instead of target ldc1 (plus one extra instruction). SN64 0004/0006/281 O0 were worse (775). CPU/hazard flags did not remove KMC NOP. No match.\nSN64-0001 -G0 -mips3 -O0 -fno-schedule-insns2 -mgas -mhard-float on clean struct C\nscore 300; two lwc1 replace target ldc1; -mfp64 did not fix the split and changed FP register allocation (330)",
   "by": "opencode-hungerg-free-1",
@@ -24386,6 +24395,14 @@
   "score_after": 875
  },
  {
+  "function": "setObjectSlotsByOwner",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2159 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (12 of its 12 nearest matched neighbours were built with it), the saved C scores 3162 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795831319.334898,
+  "score_before": 3162,
+  "score_after": 2159
+ },
+ {
   "function": "formatRaceTime",
   "text": "Profile probe: this saved C scores 780 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (257 functions of this project were built with it), 1620 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -24450,7 +24467,7 @@
   "score_after": 2643
  },
  {
-  "function": "func_8009171C",
+  "function": "resolveRomAddressToPhysical",
   "text": "Profile probe: this saved C scores 729 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -fno-expensive-optimizations -g (another optimisation level of its compiler), 3668 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795831708.121897,
@@ -24504,6 +24521,14 @@
   "created_at": 1795831968.463499,
   "score_before": 1710,
   "score_after": 1624
+ },
+ {
+  "function": "setOwnedSlotOffset",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1595 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (12 of its 12 nearest matched neighbours were built with it), the saved C scores 2752 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795832038.020421,
+  "score_before": 2752,
+  "score_after": 1595
  },
  {
   "function": "func_80085854",
@@ -25232,6 +25257,14 @@
   "created_at": 1795886552.590572,
   "score_before": 1430,
   "score_after": 1641
+ },
+ {
+  "function": "setObjectSlotsByOwner",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2159 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (12 of its 12 nearest matched neighbours were built with it), the saved C scores 2527 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795886695.5051441,
+  "score_before": 2527,
+  "score_after": 2159
  },
  {
   "function": "func_80086420",
@@ -55822,38 +55855,5 @@
   "score_before": 935,
   "score_after": 935,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:a80b44b3612c22c70346f2ba14fc1aa2d45f6f2457aa9e500f6a0d8af70115f7"
- },
- {
-  "function": "setObjectSlotsByOwner",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2159 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (12 of its 12 nearest matched neighbours were built with it), the saved C scores 3162 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795831319.334898,
-  "score_before": 3162,
-  "score_after": 2159
- },
- {
-  "function": "setObjectSlotsByOwner",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2159 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (12 of its 12 nearest matched neighbours were built with it), the saved C scores 2527 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795886695.5051441,
-  "score_before": 2527,
-  "score_after": 2159
- },
- {
-  "function": "setOwnedSlotOffset",
-  "text": "Matched twins func_80087C70/func_80087D4C use plain s32 return and typed Rec pointers, but this target additionally spills f32 arg1 at 0x1C($fp) and performs arg1 + field_90. Plain typed C with a float field regressed to 5617 under the current optimized profile; raw-offset plain C and the machine draft both score about 2725 under KMC -O0. Their diff still has extra stack storage and a different loop-test shape (GCC hoists sp4+1 into a temporary and emits slt with reversed operands). Inherited candidate 2752 has a suspicious u64 return and volatile locals; changing its return to s32 regressed to 3632. Local signedness, statement slide, goto/frame-padding and loop-shape probes did not improve 2752. Next agent should preserve the float argument stack spill and reproduce the matched twins' while(sp4 < count) shape under O0 rather than tuning the inherited optimized draft.",
-  "by": "opencode-hungerg-free-2",
-  "created_at": 1795900532.103622,
-  "score_before": 5802,
-  "score_after": 2752,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:1cf502daa1b9a21d6f872230c7b1ea19e7f50c55cbccd48e40fde4d0c5f02c0e"
- },
- {
-  "function": "setOwnedSlotOffset",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1595 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (12 of its 12 nearest matched neighbours were built with it), the saved C scores 2752 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795832038.020421,
-  "score_before": 2752,
-  "score_after": 1595
  }
 ]

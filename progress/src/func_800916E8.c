@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK func_8009171C;
+extern M2C_UNK resolveRomAddressToPhysical;
 
 M2C_UNK *func_800916E8(s32 arg0) {
-    return &func_8009171C;
+    return &resolveRomAddressToPhysical;
 }
