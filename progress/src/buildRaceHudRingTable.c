@@ -26,7 +26,6 @@ extern s32 raceHudBase;
 
 /* Fills the race HUD ring table: 64 entries of a rotated point each, spaced evenly around the circle, with the radius alternating between two values so the ring reads as a star. Each entry's x and y are stored at offsets 0x54C and 0x54E of its 8-byte slot, and the flag at 0x550 is cleared. */
 void buildRaceHudRingTable(void) {
-__repair_operand: ;
     s32 __repair_operand;
 
     f32 sp10[4];
