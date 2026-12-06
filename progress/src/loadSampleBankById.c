@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 func_8008ED44();
 s32 loadSampleBankTable();
 extern s32 D_8009ABB0;
-extern char D_8009ABB4[];
+extern char soundEntryTable[];
 extern void *D_800CCFA0;
 
 typedef struct {
@@ -31,7 +31,7 @@ typedef struct {
     if (bankId >= D_8009ABB0) {
         return 1;
     }
-    loadSampleBankTable(*(s32 *)((bankId * 4) + D_8009ABB4));
+    loadSampleBankTable(*(s32 *)((bankId * 4) + soundEntryTable));
     func_8008ED44((((Rec_func_80090954_D_800CCFA0 *) D_800CCFA0)->m34) + 0x20, 1, (((Rec_func_80090954_D_800CCFA0 *) D_800CCFA0)->m34));
     return 0;
 }
