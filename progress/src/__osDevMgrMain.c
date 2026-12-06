@@ -37,7 +37,7 @@ typedef struct OSThread_s OSThread;
 extern void     osYieldThread(void);
 extern s32      osSendMesg(OSMesgQueue *, OSMesg, s32);
 extern s32      osRecvMesg(OSMesgQueue *, OSMesg *, s32);
-extern void     __osSetGlobalIntMask(u32);
+extern void     orLeoIntFlags(u32);
 extern void     __osResetGlobalIntMask(u32);
 extern s32 osEPiRawWriteIo (struct OSPiHandle_s *, u32 , u32);
 extern s32 osEPiRawReadIo (struct OSPiHandle_s *, u32 , u32 *);
@@ -175,7 +175,7 @@ void __osDevMgrMain(void* args) {
 
                 blockInfo->errStatus = 4;
                 (*(volatile u32 *)((u32)(PI_STATUS_REG_ADDR) | 0xA0000000) = (u32)(PI_STATUS_CLR_INTR));
-                __osSetGlobalIntMask(LEO_INTR_MASK | 0x00000800);
+                orLeoIntFlags(LEO_INTR_MASK | 0x00000800);
             }
 
             osSendMesg(iomsg->hdr.retQueue, iomsg, 0);

@@ -39,7 +39,7 @@
 /* identical to osPiStartDma in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPiStartDma in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPiStartDma in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osSetGlobalIntMask in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
+/* identical to orLeoIntFlags in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPiStartDma in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPiStartDma in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPiStartDma in TARZAN (local match library) (matched), with its names changed by decompdecomp */

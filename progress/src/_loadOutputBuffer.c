@@ -7809,7 +7809,7 @@ extern void 		__osGetHWIntrRoutine(OSHWIntr interrupt,
 
 
  
-extern void		__osSetGlobalIntMask(OSHWIntr);
+extern void		orLeoIntFlags(OSHWIntr);
 extern void		__osResetGlobalIntMask(OSHWIntr);
 
 

@@ -45,7 +45,7 @@
 /* identical to func_8000C740 in WCW MAYHEM (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80192880 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSendMesg in I.S.S.2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osSetGlobalIntMask in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to orLeoIntFlags in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSendMesg in Iggy's Reckin' Balls (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSendMesg in I.S.S.98 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSendMesg in BASS HUNTER 64 (local match library) (matched), with its names changed by decompdecomp */
