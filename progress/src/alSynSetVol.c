@@ -15,22 +15,22 @@ typedef s32 M2C_UNK32;
 void *__allocParam();                              /* extern */
 s32 alTimeToSamples(void *, M2C_UNK, s32);            /* extern */
 
-void alSynSetVol(void *arg0, const void *arg1, s16 arg2, M2C_UNK arg3) {
-    void *temp_a0;
-    void *temp_v0;
+/* Queues a volume-change event (type 0xB) for a voice, timed by deltaTime, and sends it to the voice's handler. */ void alSynSetVol(void *synth, const void *voice, s16 volume, M2C_UNK deltaTime) {
+    void *handler;
+    void *evt;
 
-    if (M2C_FIELD(arg1, M2C_UNK **, 8) != NULL) {
-        temp_v0 = __allocParam();
-        if (temp_v0 != NULL) {
-      s32 temp_a2;
-            temp_a2 = M2C_FIELD(M2C_FIELD(arg1, M2C_UNK **, 8), s32 *, 0xD8);
-            M2C_FIELD(temp_v0, s16 *, 8) = 0xB;
-            M2C_FIELD(temp_v0, s32 *, 0xC) = (s32) arg2;
-            M2C_FIELD(temp_v0, s32 *, 4) = (s32) (M2C_FIELD(arg0, const s32 *, 0x1C) + temp_a2);
-            M2C_FIELD(temp_v0, s32 *, 0x10) = alTimeToSamples(arg0, arg3, temp_a2);
-            M2C_FIELD(temp_v0, s32 *, 0) = 0;
-            temp_a0 = M2C_FIELD(M2C_FIELD(arg1, M2C_UNK **, 8), M2C_UNK **, 0xC);
-            M2C_FIELD(temp_a0, M2C_UNK (**)(void *, M2C_UNK, void *), 8)(temp_a0, 3, temp_v0);
+    if (M2C_FIELD(voice, M2C_UNK **, 8) != NULL) {
+        evt = __allocParam();
+        if (evt != NULL) {
+      s32 voiceStart;
+            voiceStart = M2C_FIELD(M2C_FIELD(voice, M2C_UNK **, 8), s32 *, 0xD8);
+            M2C_FIELD(evt, s16 *, 8) = 0xB;
+            M2C_FIELD(evt, s32 *, 0xC) = (s32) volume;
+            M2C_FIELD(evt, s32 *, 4) = (s32) (M2C_FIELD(synth, const s32 *, 0x1C) + voiceStart);
+            M2C_FIELD(evt, s32 *, 0x10) = alTimeToSamples(synth, deltaTime, voiceStart);
+            M2C_FIELD(evt, s32 *, 0) = 0;
+            handler = M2C_FIELD(M2C_FIELD(voice, M2C_UNK **, 8), M2C_UNK **, 0xC);
+            M2C_FIELD(handler, M2C_UNK (**)(void *, M2C_UNK, void *), 8)(handler, 3, evt);
         }
     }
 }
