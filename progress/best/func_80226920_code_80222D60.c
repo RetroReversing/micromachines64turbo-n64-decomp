@@ -33,7 +33,7 @@ s32 func_800683A0(s8 *);                            /* extern */
 M2C_UNK startMenuTransition(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK buildSelectableSlotList();              /* extern */
 s32 readMenuPadInput();                  /* extern */
-M2C_UNK func_80225A14_code_80222D60();              /* extern */
+M2C_UNK assignCursorRacerSlot();              /* extern */
 s32 drawRaceStandings();                  /* extern */
 M2C_UNK pushMenuSelection(M2C_UNK);       /* extern */
 M2C_UNK confirmPlayerSelect();              /* extern */
@@ -139,7 +139,7 @@ s32 func_80226920_code_80222D60(void) {
         }
         goto block_76;
     case 2:
-        func_80225A14_code_80222D60();
+        assignCursorRacerSlot();
         D_800BBE09 = 0xB;
         goto block_76;
     case 11:
@@ -173,7 +173,7 @@ block_52:
             if (D_80228460_code_80222D60 > 0) {
                 --D_80228460_code_80222D60;
             } else {
-                func_80225A14_code_80222D60();
+                assignCursorRacerSlot();
             }
         }
         goto block_76;
