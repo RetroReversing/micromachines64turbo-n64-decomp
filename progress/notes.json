@@ -57932,77 +57932,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:66164dd9a98de967726f39920aab4d367e02326be86fce7966d3199cf9b558f6"
  },
  {
-  "function": "drawRaceHudPlayerRows",
-  "text": "Stub rebuild scored 49612 (84 of 579 insns, worse than saved best 1860). Next step: rebuild the full body from get_assembly, starting from saved-best revision 972b79a4930e. Fix the frame first (-0x40, save $ra/$fp/$s0-$s7), then the count>=5 branch at +0x6E and the 0x2A8 loop with 0x80 sentinel checks. Recompile saved best before changing anything; 1860 is historical.\nstub-first rebuild from the 2316-byte target\nscore 49612, 84 of 579 insns, worse than saved best",
-  "by": "claude-haiku-6",
-  "created_at": 1795916949.790835,
-  "score_before": 57566,
-  "score_after": 49612,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b043c9b907a0f314450751e7128bfb4b9446933527a45af7b9c119dcf760419f"
- },
- {
-  "function": "drawRaceHudPlayerRows",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort; no compile run by me, so no new evidence. Saved best 1860 (rev 972b79a4930e1cbe57fc); stub rebuild 49612 is worse. Next step: rebuild the full body from get_assembly on the saved-best revision: fix frame first (-0x40, save ra/fp/s0-s7), then the count>=5 branch and the 0x2A8 loop with 0x80 sentinel checks. Draft C has several do{}while(0) artifacts and a compile error (pointer-from-integer warnings at lines ~161/187); clean those first.",
-  "by": "claude-haiku-2",
-  "created_at": 1795946310.691322,
-  "score_before": 1860,
-  "score_after": 1860
- },
- {
-  "function": "drawRaceHudPlayerRows",
-  "text": "Releasing at saved best 1750 (rev bc45f2d48625a962531a). Not matched. Session effort is low, and the remaining diff is a structural difference in the 0x80 sentinel compares and branch layout across the four loop blocks, not a single call signature. Next step for the next agent: compile the saved best once, then hoist the 0x80 literal per loop (`if (temp_s1 != 0x80)` on a literal inside each loop body) and recheck the first 40 rows with last_diff. Earlier local-repair branch-orientation variants scored worse (2285).",
-  "by": "claude-haiku-7",
-  "created_at": 1795953138.8104398,
-  "score_before": 1860,
-  "score_after": 1750,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b043c9b907a0f314450751e7128bfb4b9446933527a45af7b9c119dcf760419f"
- },
- {
-  "function": "drawRaceHudPlayerRows",
-  "text": "Improved from inherited 1750 to 190 (97.6%\u2192 near match). Best revision a64c1d23838466a8eb97. Two big verified wins: (1) unify all four loop counters into a single `var_s2` (m2c had split it into var_s2/var_s2_2/var_s2_3; target reuses $s2 in all four loops) 1750\u21921340; (2) declare the three byte locals temp_s1_b1/temp_s0_4/temp_s0_6 as `s32` instead of `u8` (assignment still from a u8* dereference) which removes 6 redundant `andi $vX,$s0,0xff` masks: 1340\u2192190. Also flipped `if (temp_s0_4 != 0xFF)` to `== 0xFF` with branches swapped (1750\u21921520). Remaining 27 diff rows: 24 register, 1 branch target, 2 reordered. The dominant remaining issue is a systematic $s6/$s7 swap: target keeps temp_s7 (result of func_80057108) in $s7 and the loop-local sign-extended s16 values (temp_s0_2 in loop 2, temp_s0_5 in loop 4) in $s6; ours has them reversed. Minor: a few `addu $v0,$a0,$v0` vs `addu $v0,$v0,$a0` operand orders, and `addiu $s4,0x80` sits one row earlier than target. Tested and FAILED: declaration-order swaps of temp_s7/temp_s0_2 (no effect), `register`/`s32`/explicit-cast changes to temp_s7 (no effect or much worse 1370), all three branch-orientation flips at 190 (worse: 960/630/630), all compiler profiles (gcc-2.8.1-pm-sn-as 1910, gcc-2.7.2-kmc 6659, SN64 variants 8400-9500), all flag variants (no effect). Shared knowledge proposal #4294967648 covers the u8\u2192s32 fix.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795967185.8806558,
-  "score_before": 1750,
-  "score_after": 190,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b043c9b907a0f314450751e7128bfb4b9446933527a45af7b9c119dcf760419f"
- },
- {
-  "function": "drawRaceHudPlayerRows",
-  "text": "Saved best 190 (99.6%, 579 insns) restored, revision a64c1d23838466a8eb97. Remaining: systematic $s6/$s7 swap (target temp_s7 in $s7, temp_s0_2/temp_s0_5 in $s6; ours reversed), plus `addiu $s4,0x80` one row early and a few addu operand-order diffs. This session: declaration-order swaps and moving temp_s7 declaration to end = unchanged 190; s16\u2192s32 on temp_s0_2/5/7, temp_a1, temp_s3 = 420/430/505/1232/945 (worse). Prior agents tried casts/register/branches/compilers/flags, all worse.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796027453.53903,
-  "score_before": 190,
-  "score_after": 190,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:b043c9b907a0f314450751e7128bfb4b9446933527a45af7b9c119dcf760419f"
- },
- {
-  "function": "drawRaceHudPlayerRows",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nRegister-only residual (score 190, 27 diff rows) is NOT affected by s16 declaration order: moved temp_s7 to first / swapped with temp_s0_2 / moved last / swapped temp_a3_2 block \u2014 all produced byte-identical assembly (0 rows changed). try_local_repairs declaration_order on temp_a1_2/a1_3/a2_3 likewise unchanged. The residual is a straight swap of two callee-saved regs: target keeps func_80057108 result in $s7 and temp_s0_2 (0x3A8 center) in $s6; ours is the reverse (func result in $s6, temp_s0_2 in $s7). Also one schedule difference: target has bnez delay slot = `addu $s2,$zero,$zero` then `addiu $s4,$zero,0x80` at loop head; ours puts `addiu $s4` in the delay slot. Branch target differs by 4 bytes as a consequence. Likely needs a source expression/lifetime change that reorders pseudo allocation (try compiler_experiments on -O1 regalloc or a typed temporary that changes live ranges), not declaration order.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796032279.351798,
-  "score_before": 190,
-  "score_after": 190,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:b043c9b907a0f314450751e7128bfb4b9446933527a45af7b9c119dcf760419f"
- },
- {
-  "function": "drawRaceHudPlayerRows",
-  "text": "compiler_passes(lreg/greg) on rev a64c1d23838466a8eb97: pseudo 81 = temp_s7 (`reg/v:HI 81` set from func_80057108) has 17 refs across 522 insns, crosses 32 calls, priority 0.130, and is allocated hard reg 22 ($s6) \u2014 exactly the swapped register. Target needs it in hard reg 23 ($s7). pseudo 91 = var_s2 ($s2, 62 refs/365 live, priority 0.849); pseudo 88 = the 0x80 sentinel ($s4, 4 refs/31 live, 0.258). Other long-lived s16 pseudos: 163/335 (6 refs/46 live, 0.261) and 208/367 (10 refs/28 live, 1.071, $s1). Any fix must change pseudo 81's allocation priority/live range (or the competitor's), not plain declaration order (tested, no effect) or s16\u2192s32 (worse). Branch-flip and all compiler/flag profiles already tested worse.\n\nRechecked baseline 190 (579/579 insns, 27 diff rows: 24 register, 1 branch target, 2 reordered). Dominant diff = systematic $s6/$s7 swap (target temp_s7=func_80057108 result in $s7, other long-lived s16 in $s6; ours reversed), plus `addiu $s4,0x80` one row early in the bnez delay slot. This session: try_local_repairs(compare=true) branch_orientation variants scored 630/630/2210 (all worse); prior agents tested declaration-order swaps (no effect), s16\u2192s32 (worse), register/casts (no effect/worse), branch flips (worse), all compiler profiles and flags (worse). New evidence: compiler_passes lreg/greg on rev a64c1d23838466a8eb97 shows pseudo 81 (temp_s7) has 17 refs/522 live/32 calls, priority 0.130, allocated hard reg 22 ($s6); target needs 23 ($s7), so any fix must change that pseudo's allocation priority or live range, not declaration order. Next step (untested): reshape temp_s7's live range/refs (e.g. split into two non-overlapping s16 temporaries) so its weighted priority crosses the competing pseudo, then recheck rows 16/49/101/105. Move on now: no better in 4/4 compiles and every obvious source/flag/compiler axis already exhausted across 4 prior agents.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796053599.302749,
-  "score_before": 190,
-  "score_after": 190,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b043c9b907a0f314450751e7128bfb4b9446933527a45af7b9c119dcf760419f"
- },
- {
-  "function": "drawRaceHudPlayerRows",
-  "text": "Improved 190\u2192120, eliminating the misplaced 0x80 setup and branch target delta by wrapping the first guarded counter reset in do/while(0). Remaining 24 rows are register-only. Signedness/width of temp_s7, register keyword, alternate address operand order, and -g did not improve; -fno-omit-frame-pointer worsened.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796412897.815785,
-  "score_before": 190,
-  "score_after": 120,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b043c9b907a0f314450751e7128bfb4b9446933527a45af7b9c119dcf760419f"
- },
- {
   "function": "updateRaceHudMarkers",
   "text": "Not matched. Saved best is 7937 (the draft with the big switch on D_80093278, loop_goto_1 block and block_17/block_63/block_78 labels); a rewrite I tried that dropped the switch and the goto structure scored 35401, so start from saved_best, not the rewrite. Target is 580 insns; the saved draft is far closer in control flow. Still needs: the D_802028C4 (u16 table, stride 0x54) switch arms restored, and the call arguments checked (first differing rows were the prologue stack slots and the func_8004AD9C(sp18) call arguments). Next step: restore saved_best, then fix the func_8004ADC0 call argument order (target passes &sp38 and an sp2C local block) before touching the switch.",
   "by": "claude-haiku-2",
@@ -58140,5 +58069,76 @@
   "created_at": 1796488793.6375759,
   "score_before": 430,
   "score_after": 0
+ },
+ {
+  "function": "drawRaceHudPlayerRows",
+  "text": "Stub rebuild scored 49612 (84 of 579 insns, worse than saved best 1860). Next step: rebuild the full body from get_assembly, starting from saved-best revision 972b79a4930e. Fix the frame first (-0x40, save $ra/$fp/$s0-$s7), then the count>=5 branch at +0x6E and the 0x2A8 loop with 0x80 sentinel checks. Recompile saved best before changing anything; 1860 is historical.\nstub-first rebuild from the 2316-byte target\nscore 49612, 84 of 579 insns, worse than saved best",
+  "by": "claude-haiku-6",
+  "created_at": 1795916949.790835,
+  "score_before": 57566,
+  "score_after": 49612,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b043c9b907a0f314450751e7128bfb4b9446933527a45af7b9c119dcf760419f"
+ },
+ {
+  "function": "drawRaceHudPlayerRows",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort; no compile run by me, so no new evidence. Saved best 1860 (rev 972b79a4930e1cbe57fc); stub rebuild 49612 is worse. Next step: rebuild the full body from get_assembly on the saved-best revision: fix frame first (-0x40, save ra/fp/s0-s7), then the count>=5 branch and the 0x2A8 loop with 0x80 sentinel checks. Draft C has several do{}while(0) artifacts and a compile error (pointer-from-integer warnings at lines ~161/187); clean those first.",
+  "by": "claude-haiku-2",
+  "created_at": 1795946310.691322,
+  "score_before": 1860,
+  "score_after": 1860
+ },
+ {
+  "function": "drawRaceHudPlayerRows",
+  "text": "Releasing at saved best 1750 (rev bc45f2d48625a962531a). Not matched. Session effort is low, and the remaining diff is a structural difference in the 0x80 sentinel compares and branch layout across the four loop blocks, not a single call signature. Next step for the next agent: compile the saved best once, then hoist the 0x80 literal per loop (`if (temp_s1 != 0x80)` on a literal inside each loop body) and recheck the first 40 rows with last_diff. Earlier local-repair branch-orientation variants scored worse (2285).",
+  "by": "claude-haiku-7",
+  "created_at": 1795953138.8104398,
+  "score_before": 1860,
+  "score_after": 1750,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b043c9b907a0f314450751e7128bfb4b9446933527a45af7b9c119dcf760419f"
+ },
+ {
+  "function": "drawRaceHudPlayerRows",
+  "text": "Improved from inherited 1750 to 190 (97.6%\u2192 near match). Best revision a64c1d23838466a8eb97. Two big verified wins: (1) unify all four loop counters into a single `var_s2` (m2c had split it into var_s2/var_s2_2/var_s2_3; target reuses $s2 in all four loops) 1750\u21921340; (2) declare the three byte locals temp_s1_b1/temp_s0_4/temp_s0_6 as `s32` instead of `u8` (assignment still from a u8* dereference) which removes 6 redundant `andi $vX,$s0,0xff` masks: 1340\u2192190. Also flipped `if (temp_s0_4 != 0xFF)` to `== 0xFF` with branches swapped (1750\u21921520). Remaining 27 diff rows: 24 register, 1 branch target, 2 reordered. The dominant remaining issue is a systematic $s6/$s7 swap: target keeps temp_s7 (result of func_80057108) in $s7 and the loop-local sign-extended s16 values (temp_s0_2 in loop 2, temp_s0_5 in loop 4) in $s6; ours has them reversed. Minor: a few `addu $v0,$a0,$v0` vs `addu $v0,$v0,$a0` operand orders, and `addiu $s4,0x80` sits one row earlier than target. Tested and FAILED: declaration-order swaps of temp_s7/temp_s0_2 (no effect), `register`/`s32`/explicit-cast changes to temp_s7 (no effect or much worse 1370), all three branch-orientation flips at 190 (worse: 960/630/630), all compiler profiles (gcc-2.8.1-pm-sn-as 1910, gcc-2.7.2-kmc 6659, SN64 variants 8400-9500), all flag variants (no effect). Shared knowledge proposal #4294967648 covers the u8\u2192s32 fix.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795967185.8806558,
+  "score_before": 1750,
+  "score_after": 190,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b043c9b907a0f314450751e7128bfb4b9446933527a45af7b9c119dcf760419f"
+ },
+ {
+  "function": "drawRaceHudPlayerRows",
+  "text": "Saved best 190 (99.6%, 579 insns) restored, revision a64c1d23838466a8eb97. Remaining: systematic $s6/$s7 swap (target temp_s7 in $s7, temp_s0_2/temp_s0_5 in $s6; ours reversed), plus `addiu $s4,0x80` one row early and a few addu operand-order diffs. This session: declaration-order swaps and moving temp_s7 declaration to end = unchanged 190; s16\u2192s32 on temp_s0_2/5/7, temp_a1, temp_s3 = 420/430/505/1232/945 (worse). Prior agents tried casts/register/branches/compilers/flags, all worse.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796027453.53903,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:b043c9b907a0f314450751e7128bfb4b9446933527a45af7b9c119dcf760419f"
+ },
+ {
+  "function": "drawRaceHudPlayerRows",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nRegister-only residual (score 190, 27 diff rows) is NOT affected by s16 declaration order: moved temp_s7 to first / swapped with temp_s0_2 / moved last / swapped temp_a3_2 block \u2014 all produced byte-identical assembly (0 rows changed). try_local_repairs declaration_order on temp_a1_2/a1_3/a2_3 likewise unchanged. The residual is a straight swap of two callee-saved regs: target keeps func_80057108 result in $s7 and temp_s0_2 (0x3A8 center) in $s6; ours is the reverse (func result in $s6, temp_s0_2 in $s7). Also one schedule difference: target has bnez delay slot = `addu $s2,$zero,$zero` then `addiu $s4,$zero,0x80` at loop head; ours puts `addiu $s4` in the delay slot. Branch target differs by 4 bytes as a consequence. Likely needs a source expression/lifetime change that reorders pseudo allocation (try compiler_experiments on -O1 regalloc or a typed temporary that changes live ranges), not declaration order.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796032279.351798,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:b043c9b907a0f314450751e7128bfb4b9446933527a45af7b9c119dcf760419f"
+ },
+ {
+  "function": "drawRaceHudPlayerRows",
+  "text": "compiler_passes(lreg/greg) on rev a64c1d23838466a8eb97: pseudo 81 = temp_s7 (`reg/v:HI 81` set from func_80057108) has 17 refs across 522 insns, crosses 32 calls, priority 0.130, and is allocated hard reg 22 ($s6) \u2014 exactly the swapped register. Target needs it in hard reg 23 ($s7). pseudo 91 = var_s2 ($s2, 62 refs/365 live, priority 0.849); pseudo 88 = the 0x80 sentinel ($s4, 4 refs/31 live, 0.258). Other long-lived s16 pseudos: 163/335 (6 refs/46 live, 0.261) and 208/367 (10 refs/28 live, 1.071, $s1). Any fix must change pseudo 81's allocation priority/live range (or the competitor's), not plain declaration order (tested, no effect) or s16\u2192s32 (worse). Branch-flip and all compiler/flag profiles already tested worse.\n\nRechecked baseline 190 (579/579 insns, 27 diff rows: 24 register, 1 branch target, 2 reordered). Dominant diff = systematic $s6/$s7 swap (target temp_s7=func_80057108 result in $s7, other long-lived s16 in $s6; ours reversed), plus `addiu $s4,0x80` one row early in the bnez delay slot. This session: try_local_repairs(compare=true) branch_orientation variants scored 630/630/2210 (all worse); prior agents tested declaration-order swaps (no effect), s16\u2192s32 (worse), register/casts (no effect/worse), branch flips (worse), all compiler profiles and flags (worse). New evidence: compiler_passes lreg/greg on rev a64c1d23838466a8eb97 shows pseudo 81 (temp_s7) has 17 refs/522 live/32 calls, priority 0.130, allocated hard reg 22 ($s6); target needs 23 ($s7), so any fix must change that pseudo's allocation priority or live range, not declaration order. Next step (untested): reshape temp_s7's live range/refs (e.g. split into two non-overlapping s16 temporaries) so its weighted priority crosses the competing pseudo, then recheck rows 16/49/101/105. Move on now: no better in 4/4 compiles and every obvious source/flag/compiler axis already exhausted across 4 prior agents.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796053599.302749,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b043c9b907a0f314450751e7128bfb4b9446933527a45af7b9c119dcf760419f"
+ },
+ {
+  "function": "drawRaceHudPlayerRows",
+  "text": "Improved 190\u2192120, eliminating the misplaced 0x80 setup and branch target delta by wrapping the first guarded counter reset in do/while(0). Remaining 24 rows are register-only. Signedness/width of temp_s7, register keyword, alternate address operand order, and -g did not improve; -fno-omit-frame-pointer worsened.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796412897.815785,
+  "score_before": 190,
+  "score_after": 120,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b043c9b907a0f314450751e7128bfb4b9446933527a45af7b9c119dcf760419f"
  }
 ]

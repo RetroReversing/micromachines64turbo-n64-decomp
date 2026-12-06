@@ -13,7 +13,7 @@ extern void *gameState;
 extern void *raceHudBase;
 extern s32 D_80125F90;
 
-void drawRaceHudPlayerRows(void) {
+/* Draws the race HUD rows: each racer's name and place, the grid line overlays, and the lap/position text at the top. */ void drawRaceHudPlayerRows(void) {
     s16 temp_a1;
     s16 temp_a1_2;
     s16 temp_a1_3;
@@ -34,12 +34,12 @@ void drawRaceHudPlayerRows(void) {
     s16 temp_s3;
     s16 temp_s3_2;
     s16 temp_s3_3;
-    s32 var_s2;
+    s32 slotIndex;
     u8 temp_s0_3;
     s32 temp_s0_4;
-    s32 temp_s0_6;
+    s32 lastPlaceCode;
     u8 temp_s1;
-    s32 temp_s1_b1;
+    s32 placeCode;
     void *temp_a0_2;
     void *temp_v0_2;
     void *var_a0;
@@ -54,81 +54,81 @@ void drawRaceHudPlayerRows(void) {
     updateHudPanelPulse((*(s32 *)((s8 *)raceHudBase + 0x488)));
     updateHudPanelPulse((*(s32 *)((s8 *)raceHudBase + 0x48C)));
     if ((u8) (*(u8 *)((s8 *)gameState + 0x6E)) >= 5U) {
-        var_s2 = 0;
+        slotIndex = 0;
         do {
-            temp_s1 = (*(u8 *)((s8 *)(gameState + var_s2) + 0x296C));
+            temp_s1 = (*(u8 *)((s8 *)(gameState + slotIndex) + 0x296C));
             if (temp_s1 != 0x80) {
-                temp_s0 = (var_s2 << 5) + 0x2A8;
+                temp_s0 = (slotIndex << 5) + 0x2A8;
                 setHudElementPos(temp_s0 + raceHudBase, 0, temp_s7);
                 drawHudText((temp_s1 * 0x510) + gameState + 0xA9, temp_s0 + raceHudBase, 1);
             }
-            do { var_s2 += 1; } while (0);
-        } while (var_s2 < 8);
-        var_s2 = 0;
+            do { slotIndex += 1; } while (0);
+        } while (slotIndex < 8);
+        slotIndex = 0;
         do {
             temp_a3 = (*(u16 *)((s8 *)raceHudBase + 0x2A8)) + ((s16) (*(u16 *)((s8 *)raceHudBase + 0x2AC)) / 2);
             temp_s0_2 = (*(u16 *)((s8 *)raceHudBase + 0x3A8)) + ((s16) (*(u16 *)((s8 *)raceHudBase + 0x3AC)) / 2);
-            temp_a1 = temp_s7 + (*(u16 *)((s8 *)(raceHudBase + (var_s2 << 6)) + 0x2AA)) + ((s16) (*(u16 *)((s8 *)(raceHudBase + (var_s2 << 6)) + 0x2AE)) / 2);
-            temp_a2 = var_s2 * 2;
+            temp_a1 = temp_s7 + (*(u16 *)((s8 *)(raceHudBase + (slotIndex << 6)) + 0x2AA)) + ((s16) (*(u16 *)((s8 *)(raceHudBase + (slotIndex << 6)) + 0x2AE)) / 2);
+            temp_a2 = slotIndex * 2;
             temp_v1 = temp_s7 + (*(u16 *)((s8 *)((void *)(raceHudBase + ((temp_a2 + 1) << 5))) + 0x2AA)) + ((s16) (*(u16 *)((s8 *)((void *)(raceHudBase + ((temp_a2 + 1) << 5))) + 0x2AE)) / 2);
             temp_s3 = (s32) (temp_a1 + temp_v1) / 2;
-            if (((u8 (*)[0x2]) gameState)[var_s2][0x296c] != 0x80) {
+            if (((u8 (*)[0x2]) gameState)[slotIndex][0x296c] != 0x80) {
                 func_800EAF64(temp_a3, temp_a1, temp_s0_2, temp_a1, 1);
                 func_800EAF64(temp_s0_2, temp_a1, temp_s0_2, temp_s3, 0);
             }
-            if ((*(u8 *)((s8 *)((var_s2 * 2) + gameState) + 0x296D)) != 0x80) {
+            if ((*(u8 *)((s8 *)((slotIndex * 2) + gameState) + 0x296D)) != 0x80) {
                 func_800EAF64(temp_s0_2, temp_s3, temp_s0_2, temp_v1, 0);
                 func_800EAF64(temp_a3, temp_v1, temp_s0_2, temp_v1, 1);
             }
-            var_s2 += 1;
-        } while (var_s2 < 4);
+            slotIndex += 1;
+        } while (slotIndex < 4);
     }
-    do { var_s2 = 0; } while (0);
+    do { slotIndex = 0; } while (0);
     do {
-        temp_s1_b1 = (*(u8 *)((s8 *)(gameState + var_s2) + 0x2974));
-        if (temp_s1_b1 != 0x80) {
-            do { setHudElementPos((var_s2 << 5) + 0x3A8 + raceHudBase, 0, temp_s7); } while (0);
-            if (temp_s1_b1 == 0xFF) {
+        placeCode = (*(u8 *)((s8 *)(gameState + slotIndex) + 0x2974));
+        if (placeCode != 0x80) {
+            do { setHudElementPos((slotIndex << 5) + 0x3A8 + raceHudBase, 0, temp_s7); } while (0);
+            if (placeCode == 0xFF) {
                 var_a0 = getHudString(1);
             } else {
-                var_a0 = (temp_s1_b1 * 0x510) + gameState + 0xA9;
+                var_a0 = (placeCode * 0x510) + gameState + 0xA9;
             }
-            drawHudText(var_a0, (var_s2 << 5) + 0x3A8 + raceHudBase, 1);
+            drawHudText(var_a0, (slotIndex << 5) + 0x3A8 + raceHudBase, 1);
         }
-        do { var_s2 += 1; } while (0);
-    } while (var_s2 < 4);
-    var_s2 = 0;
+        do { slotIndex += 1; } while (0);
+    } while (slotIndex < 4);
+    slotIndex = 0;
     do {
-        temp_s0_4 = (*(u8 *)((s8 *)(gameState + var_s2) + 0x2978));
-        setHudElementPos((var_s2 << 5) + 0x428 + raceHudBase, 0, temp_s7);
+        temp_s0_4 = (*(u8 *)((s8 *)(gameState + slotIndex) + 0x2978));
+        setHudElementPos((slotIndex << 5) + 0x428 + raceHudBase, 0, temp_s7);
         if (temp_s0_4 == 0xFF) {
             var_a0_2 = getHudString(1);
         } else {
             var_a0_2 = (temp_s0_4 * 0x510) + gameState + 0xA9;
         }
-        drawHudText(var_a0_2, (var_s2 << 5) + 0x428 + raceHudBase, 1);
+        drawHudText(var_a0_2, (slotIndex << 5) + 0x428 + raceHudBase, 1);
         temp_a3_2 = (*(u16 *)((s8 *)raceHudBase + 0x3A8)) + ((s16) (*(u16 *)((s8 *)raceHudBase + 0x3AC)) / 2);
         temp_s0_5 = (*(u16 *)((s8 *)raceHudBase + 0x428)) + ((s16) (*(u16 *)((s8 *)raceHudBase + 0x42C)) / 2);
-        temp_a1_2 = temp_s7 + (*(u16 *)((s8 *)(raceHudBase + (var_s2 << 6)) + 0x3AA)) + ((s16) (*(u16 *)((s8 *)(raceHudBase + (var_s2 << 6)) + 0x3AE)) / 2);
-        temp_a2_2 = var_s2 * 2;
+        temp_a1_2 = temp_s7 + (*(u16 *)((s8 *)(raceHudBase + (slotIndex << 6)) + 0x3AA)) + ((s16) (*(u16 *)((s8 *)(raceHudBase + (slotIndex << 6)) + 0x3AE)) / 2);
+        temp_a2_2 = slotIndex * 2;
         temp_v1_2 = temp_s7 + (*(u16 *)((s8 *)(raceHudBase + ((temp_a2_2 + 1) << 5)) + 0x3AA)) + ((s16) (*(u16 *)((s8 *)(raceHudBase + ((temp_a2_2 + 1) << 5)) + 0x3AE)) / 2);
         temp_s3_2 = (s32) (temp_a1_2 + temp_v1_2) / 2;
-        if (((u8 (*)[0x2]) gameState)[var_s2][0x2974] != 0x80) {
+        if (((u8 (*)[0x2]) gameState)[slotIndex][0x2974] != 0x80) {
             func_800EAF64(temp_a3_2, temp_a1_2, temp_s0_5, temp_a1_2, 1);
             func_800EAF64(temp_s0_5, temp_a1_2, temp_s0_5, temp_s3_2, 0);
         }
-        if ((*(u8 *)((s8 *)((var_s2 * 2) + gameState) + 0x2975)) != 0x80) {
+        if ((*(u8 *)((s8 *)((slotIndex * 2) + gameState) + 0x2975)) != 0x80) {
             func_800EAF64(temp_s0_5, temp_s3_2, temp_s0_5, temp_v1_2, 0);
             func_800EAF64(temp_a3_2, temp_v1_2, temp_s0_5, temp_v1_2, 1);
         }
-        var_s2 += 1;
-    } while (var_s2 < 2);
-    temp_s0_6 = (*(u8 *)((s8 *)gameState + 0x297A));
+        slotIndex += 1;
+    } while (slotIndex < 2);
+    lastPlaceCode = (*(u8 *)((s8 *)gameState + 0x297A));
     setHudElementPos(raceHudBase + 0x468, 0, temp_s7);
-    if (temp_s0_6 == 0xFF) {
+    if (lastPlaceCode == 0xFF) {
         var_v0 = getHudString(1);
     } else {
-        var_v0 = (temp_s0_6 * 0x510) + gameState + 0xA9;
+        var_v0 = (lastPlaceCode * 0x510) + gameState + 0xA9;
     }
     drawHudText(var_v0, raceHudBase + 0x468, 1);
     temp_a2_3 = (*(u16 *)((s8 *)raceHudBase + 0x428)) + ((s16) (*(u16 *)((s8 *)raceHudBase + 0x42C)) / 2);
