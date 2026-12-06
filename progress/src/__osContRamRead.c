@@ -29,59 +29,56 @@ s32 func_8007ACA0();
 u32 getPakStatus();
 s32 osRecvMesg(s32, s32, s32);
 
-/* Reads one 32-byte block from controller-pak RAM at 'address' into 'buffer',
- * building the PIF command block in osPifRam (reused when the same channel
- * was used last). Retries up to 3 times on a bad data CRC, then returns the
- * result (0 ok, 1 error, 4 retry exhausted, or the error from getPakStatus). */
-u32 __osContRamRead(s32 mq, s32 channel, u16 address, s32 buffer)
+/* Reads one 32-byte block from controller-pak RAM at ramAddr into dstBuf, building the PIF command block in osPifRam (reused when the same channel was used last). Retries up to 3 times on a bad data CRC, then returns the result (0 ok, 1 error, 4 retry exhausted, or the error from getPakStatus). */
+u32 __osContRamRead(s32 msgQueue, s32 channel, u16 ramAddr, s32 dstBuf)
 {
-    u32 res;
+    u32 result;
     s32 i;
-    u8 *cmd;
-    s32 tries;
+    u8 *pifCmd;
+    s32 retriesLeft;
 
-    res = 0;
-    cmd = (u8 *)&osPifRam;
-    tries = 2;
+    result = 0;
+    pifCmd = (u8 *)&osPifRam;
+    retriesLeft = 2;
     func_800774C4();
     if (contLastCmd != 2 || contLastChannel != channel) {
         contLastCmd = 2;
         contLastChannel = channel;
         for (i = 0; i < channel; i++) {
-            *cmd++ = 0;
+            *pifCmd++ = 0;
         }
         osPifRam.pifstatus = 1;
-        ((__OSContRamReadFormat *)cmd)->dummy = 0xFF;
-        ((__OSContRamReadFormat *)cmd)->txsize = 3;
-        ((__OSContRamReadFormat *)cmd)->rxsize = 0x21;
-        ((__OSContRamReadFormat *)cmd)->cmd = 2;
-        ((__OSContRamReadFormat *)cmd)->datacrc = 0xFF;
-        cmd[sizeof(__OSContRamReadFormat)] = 0xFE;
+        ((__OSContRamReadFormat *)pifCmd)->dummy = 0xFF;
+        ((__OSContRamReadFormat *)pifCmd)->txsize = 3;
+        ((__OSContRamReadFormat *)pifCmd)->rxsize = 0x21;
+        ((__OSContRamReadFormat *)pifCmd)->cmd = 2;
+        ((__OSContRamReadFormat *)pifCmd)->datacrc = 0xFF;
+        pifCmd[sizeof(__OSContRamReadFormat)] = 0xFE;
     } else {
-        cmd += channel;
+        pifCmd += channel;
     }
-    ((__OSContRamReadFormat *)cmd)->addrh = address >> 3;
-    ((__OSContRamReadFormat *)cmd)->addrl = __osContAddressCrc(address) | (address << 5);
+    ((__OSContRamReadFormat *)pifCmd)->addrh = ramAddr >> 3;
+    ((__OSContRamReadFormat *)pifCmd)->addrl = __osContAddressCrc(ramAddr) | (ramAddr << 5);
     __osSiRawStartDma(1, &osPifRam);
-    osRecvMesg(mq, 0, 1);
+    osRecvMesg(msgQueue, 0, 1);
     do {
         __osSiRawStartDma(0, &osPifRam);
-        osRecvMesg(mq, 0, 1);
-        res = (((__OSContRamReadFormat *)cmd)->rxsize & 0xC0) >> 4;
-        if (res == 0) {
-            if (__osContDataCrc(((__OSContRamReadFormat *)cmd)->data) != ((__OSContRamReadFormat *)cmd)->datacrc) {
-                res = getPakStatus(mq, channel);
-                if (res != 0) {
+        osRecvMesg(msgQueue, 0, 1);
+        result = (((__OSContRamReadFormat *)pifCmd)->rxsize & 0xC0) >> 4;
+        if (result == 0) {
+            if (__osContDataCrc(((__OSContRamReadFormat *)pifCmd)->data) != ((__OSContRamReadFormat *)pifCmd)->datacrc) {
+                result = getPakStatus(msgQueue, channel);
+                if (result != 0) {
                     break;
                 }
-                res = 4;
+                result = 4;
             } else {
-                func_8007ACA0(((__OSContRamReadFormat *)cmd)->data, buffer, 0x20);
+                func_8007ACA0(((__OSContRamReadFormat *)pifCmd)->data, dstBuf, 0x20);
             }
         } else {
-            res = 1;
+            result = 1;
         }
-    } while (res == 4 && tries-- >= 0);
+    } while (result == 4 && retriesLeft-- >= 0);
     func_80077530();
-    return res;
+    return result;
 }
