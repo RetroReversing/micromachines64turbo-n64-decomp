@@ -6193,15 +6193,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:eaa6cb65b1d30d67cd9271e95aebeb36ef3b2f1eb44543acb39bf957461075f3"
  },
  {
-  "function": "loadHudSlot",
-  "text": "Big progress this session: 1110 -> 695 (90.7%) via struct-based rewrite. Key discovery: D_800B2D9C is a `Rec12B *` with layout `{ s32 f0; s32 f4; u16 f8; u16 fA; }` (12-byte records); typed array indexing `&D_800B2D9C[arg0]` recovers 11 of the target's ops. func_800444C0's `Rec12 { s32 f0; s32 f4; s32 f8; }` is an incomplete alias of the same table. Remaining diff (23 rows): (1) target loads D_800B2D9C BEFORE computing index*12 in all 3 places (first block a3, else-branch a0, join a1); candidate always computes index*12 first then loads. (2) register swaps in join: target dest pointer in a0 / global base in a1, candidate dest in a1 / base in a0; also if-branch store ptr in v0 vs a1, else-branch ptr in v1 vs a1. FAILED approaches (all judged): explicit pointer arithmetic `(Rec12B*)((s32)D_800B2D9C + arg0*12)` = same 695 identical diff; `s32 base = D_800B2D9C;` reused everywhere = 730 (GCC CSE'd loads, 70 insns); explicit `i0=arg0; base=D_800B2D9C;` locals = 1690 (67 insns, control flow scrambled); try_local_repairs (run_weight_scope, address_taken_local, signedness) = no better than 695.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795907809.903027,
-  "score_before": 1815,
-  "score_after": 695,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:8892e4f47d129302fb190e655c253ebef69cd2d5eef6ca88a76b9598fedb8fb9"
- },
- {
   "function": "func_8004B4D0",
   "text": "Target structure decoded: 4 calls func_8004B5FC(arg0,arg4),(arg1,arg5),(arg2,arg6),(arg3,arg7); then 8 lhu from arg4..arg7 fields 0/2, 8 dead sh to stack pairs spaced 8 bytes (0x10,0x12,0x18,0x1A,0x20,0x22,0x28,0x2A), frame 0x50; cross = ((s16)p5.x-(s16)p4.x)*((s16)p6.y-(s16)p4.y) - ((s16)p6.x-(s16)p4.x)*((s16)p5.y-(s16)p4.y). Saved best 1405 (rev 77b1e97a) has frame 0x40, no sh, first call wrongly (arg0,arg0). Tried: struct aggregate copy -> lwl/lwr/swl/swr, score 5090 (wrong). Tried: 8 volatile u16 locals assigned after the calls, arithmetic rereading pointers (rev 4bce237d, score 1991): this DOES emit 8 lhu+8 sh, but sh slots are consecutive 2-byte (0x10..0x1E), frame 0x40, and arithmetic uses 8 extra `lh` loads instead of reusing lhu+sll/sra. SN64 cc1 rejects `(s16)*(u16 *)p` (parse error before `)`); use `((s16) (*((u16 *)p)))`. try_local_repairs halfword_store_normalization/mapped_spill_storage had no applicable proposals on either revision.\n8 volatile u16 scalars assigned after 4 calls; arithmetic rereads pointer fields with parenthesized (s16) casts\nscore 1405 -> 1991; 8 lhu + 8 sh appear but sh at 0x10,0x12,...0x1E (2-byte stride), frame 0x40, plus 8 extra lh loads; saved best still 1405",
   "by": "opencode-hy4-flash-free-2",
@@ -10492,15 +10483,6 @@
   "score_before": 230,
   "score_after": 230,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:62b8a6ab559fca8178987bf074b39edae1605bbbb6b5e4f0a785d3c1e4d5c685"
- },
- {
-  "function": "loadHudSlot",
-  "text": "Matched revision 578e5d9c4c39af6b1450. D_800B2D9C points to 12-byte records `{ s32 f0; s32 f4; u16 f8; u16 fA; }` for this unit. Use direct typed array indexing rather than cached p0/p1 pointer locals; caching caused the 695-score load-scheduling/register diff.",
-  "by": "opencode-hungerg-free-4",
-  "created_at": 1795918916.9971032,
-  "score_before": 695,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8892e4f47d129302fb190e655c253ebef69cd2d5eef6ca88a76b9598fedb8fb9"
  },
  {
   "function": "scanTrackObjectsInRange",
@@ -55293,5 +55275,23 @@
   "score_before": 175,
   "score_after": 175,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1472b74976dad9ad65034a6d1656c00dfd03c31bec7b5f10427b419974475d90"
+ },
+ {
+  "function": "loadHudSlot",
+  "text": "Big progress this session: 1110 -> 695 (90.7%) via struct-based rewrite. Key discovery: D_800B2D9C is a `Rec12B *` with layout `{ s32 f0; s32 f4; u16 f8; u16 fA; }` (12-byte records); typed array indexing `&D_800B2D9C[arg0]` recovers 11 of the target's ops. func_800444C0's `Rec12 { s32 f0; s32 f4; s32 f8; }` is an incomplete alias of the same table. Remaining diff (23 rows): (1) target loads D_800B2D9C BEFORE computing index*12 in all 3 places (first block a3, else-branch a0, join a1); candidate always computes index*12 first then loads. (2) register swaps in join: target dest pointer in a0 / global base in a1, candidate dest in a1 / base in a0; also if-branch store ptr in v0 vs a1, else-branch ptr in v1 vs a1. FAILED approaches (all judged): explicit pointer arithmetic `(Rec12B*)((s32)D_800B2D9C + arg0*12)` = same 695 identical diff; `s32 base = D_800B2D9C;` reused everywhere = 730 (GCC CSE'd loads, 70 insns); explicit `i0=arg0; base=D_800B2D9C;` locals = 1690 (67 insns, control flow scrambled); try_local_repairs (run_weight_scope, address_taken_local, signedness) = no better than 695.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795907809.903027,
+  "score_before": 1815,
+  "score_after": 695,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:8892e4f47d129302fb190e655c253ebef69cd2d5eef6ca88a76b9598fedb8fb9"
+ },
+ {
+  "function": "loadHudSlot",
+  "text": "Matched revision 578e5d9c4c39af6b1450. D_800B2D9C points to 12-byte records `{ s32 f0; s32 f4; u16 f8; u16 fA; }` for this unit. Use direct typed array indexing rather than cached p0/p1 pointer locals; caching caused the 695-score load-scheduling/register diff.",
+  "by": "opencode-hungerg-free-4",
+  "created_at": 1795918916.9971032,
+  "score_before": 695,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8892e4f47d129302fb190e655c253ebef69cd2d5eef6ca88a76b9598fedb8fb9"
  }
 ]
