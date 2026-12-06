@@ -19,7 +19,7 @@ M2C_UNK func_800556B8();                            /* extern */
 M2C_UNK func_80055C74();                            /* extern */
 M2C_UNK func_800560E0();                            /* extern */
 
-/* Dispatches the racer's current mode state (field 0x160) to the matching mode update routine; state 9 and unknown states do nothing extra. */ void updateRacerModeHandler(void *arg0) {
+/* Dispatches the racer's mode state (field 0x160) to the matching mode update routine; unknown states do nothing. */ /* Dispatches the racer's current mode state (field 0x160) to the matching mode update routine; state 9 and unknown states do nothing extra. */ void updateRacerModeHandler(void *arg0) {
     u16 modeState;
 
     modeState = M2C_FIELD(arg0, u16 *, 0x160);
