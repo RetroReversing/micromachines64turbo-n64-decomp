@@ -16,14 +16,14 @@ M2C_UNK loadSegmentGroup(s32, s16, M2C_UNK);           /* extern */
 extern s16 D_800936DA;
 extern s32 activeSegmentGroup;
 extern s32 pendingSegmentGroup;
-extern s32 segmentLoadDelay;
+extern s32 D_80093A00;
 
-/* When the pending segment group changes, makes it the active group and loads it, then clears the flag at segmentLoadDelay. */ void updateSegmentGroup(void) {
+/* When the pending segment group changes, makes it the active group and loads it, then clears the flag at D_80093A00. */ void updateSegmentGroup(void) {
     if (pendingSegmentGroup != activeSegmentGroup) {
         activeSegmentGroup = pendingSegmentGroup;
         if (pendingSegmentGroup != 0) {
             loadSegmentGroup(pendingSegmentGroup, D_800936DA, 1);
-            segmentLoadDelay = 0;
+            D_80093A00 = 0;
         }
     }
 }
