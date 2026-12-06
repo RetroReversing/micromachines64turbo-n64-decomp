@@ -4,7 +4,7 @@ void func_8003084C(void);
 void func_8004C9D8(s8, s8, s8, s8, u8, u8, u8);
 s32 addFormattedTextEntry(void *, s16, s16, s32, s32, s32, s32, s32, s32, s32);
 s32 func_80066838(s32, s16);
-void func_80066E04(void);
+void accumulateElapsedTime(void);
 s32 getPadHeldButtons(void);
 s32 getPadPressedBits(void);
 void *getHudString(s16);
@@ -171,7 +171,7 @@ check_exit:
         }
         D_800932B0 = 0;
         cameraAssistSuppressed = 0;
-        func_80066E04();
+        accumulateElapsedTime();
         D_80093289 = 0;
         D_8009328A = 0;
         D_8009328B = 0;
