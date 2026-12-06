@@ -26,7 +26,7 @@ extern s32 D_800B2D98;
 extern u32 *D_800B2D9C;
 extern s32 D_800B2E08;
 
-void func_80041A94(void) {
+void loadGameDataBlocks(void) {
     s32 sp10;
     s32 temp_s0;
     s32 temp_s1;

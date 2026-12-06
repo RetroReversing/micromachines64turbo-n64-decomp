@@ -9,7 +9,7 @@ s32 func_800E909C(s32 a0);
 s32 startMenuAnim(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 s32 startMenuTransition(s32 a0, s32 a1);
 void func_80223D10_code_80222D60(void);
-s32 func_80223D2C_code_80222D60(void);
+s32 updateRaceHudSlots(void);
 extern void *gameState;
 extern u8 D_800BBE0C;
 extern u8 D_800BBE0E;
@@ -42,7 +42,7 @@ extern s32 D_80228370;
     D_80228370 = currentButtons;
     pressedButtons = changedButtons & currentButtons;
     stickDir = getPadHeldButtons();
-    canAct = func_80223D2C_code_80222D60();
+    canAct = updateRaceHudSlots();
 
     menuState = D_800BBE0E;
     if (menuState == 1) {

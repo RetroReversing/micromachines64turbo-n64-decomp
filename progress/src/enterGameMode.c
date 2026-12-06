@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_80041770();
 s32 func_800418C4();
-s32 func_80041A94();
+s32 loadGameDataBlocks();
 s32 func_8004362C();
 s32 func_8012FE58();
 extern char D_5076EE0[];
@@ -81,7 +81,7 @@ void enterGameMode(s32 modeId, s32 subModeId) {
     D_800B2D94 = modeId;
     func_800418C4(0xFFFFFF, D_80094298);
     func_80041770(subModeId & 0xFF);
-    func_80041A94();
+    loadGameDataBlocks();
     if (modeIdx == 6)
     {
         D_80094284 = 1;
