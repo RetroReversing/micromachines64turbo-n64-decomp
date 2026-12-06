@@ -24,65 +24,66 @@ extern char startGridPositions[];
 extern char D_800BD3A1[];
 
 int abs(int);
-s16 updateStartGridPosition(u32 arg0, s32 arg1) {
+/* Moves the start-grid entries for a slot pair by a signed offset and returns the slot's updated s16 entry. */
+s16 updateStartGridPosition(u32 rawSlot, s32 offset) {
     __typeof__(D_80097430) mode;
   u8 __repair_frame[8];
   s32 __repair_index;
-  s32 var_a2;
-  s32 R;
-  s32 V;
-  int var_t0;
-  int var_v0_2;
-  int var_v0_3;
-  s32 temp_a1;
-  s32 temp_a3;
-  s32 var_a3;
-  u16 *temp_v1_2;
-  u32 var_t1;
-  void *temp_a0;
-  u32 temp;
+  s32 signedOffset;
+  s32 shifted;
+  s32 offsetValue;
+  int laneLimit;
+  int stepCount;
+  int nextStepCount;
+  s32 otherSlot;
+  s32 slotByte;
+  s32 stepsDone;
+  u16 *otherEntry;
+  u32 slot;
+  void *entry;
+  u32 halfSlot;
   D_800BD342 = 6;
-  do { var_t1 = arg0;
+  do { slot = rawSlot;
   if (D_8009328E != 0)
   {
-    temp = (u32) (var_t1 & 0xFF) >> 1;
-    var_t1 = temp;
+    halfSlot = (u32) (slot & 0xFF) >> 1;
+    slot = halfSlot;
   } } while (0);
   do { { mode = D_80097430; } } while (0);
   if (mode == 2)
   {
-    temp_a3 = var_t1 & 0xFF;
-    { u8 *bp = startGridPositions; temp_a0 = bp + temp_a3 * 2; }
-    (*(u16 *)((s8 *)temp_a0 + 0)) += 1;
-    temp_a1 = (var_t1 ^ 1) & 0xFF;
-    { u8 *bp = startGridPositions; temp_v1_2 = bp + temp_a1 * 2; }
-    *temp_v1_2 -= 1;
-    *(D_800BD348 + temp_a3) = (*(u8 *)((s8 *)temp_a0 + 1));
-    *(D_800BD348 + temp_a1) = 9 - (*(u8 *)((s8 *)temp_a0 + 1));
+    slotByte = slot & 0xFF;
+    { u8 *bp = startGridPositions; entry = bp + slotByte * 2; }
+    (*(u16 *)((s8 *)entry + 0)) += 1;
+    otherSlot = (slot ^ 1) & 0xFF;
+    { u8 *bp = startGridPositions; otherEntry = bp + otherSlot * 2; }
+    *otherEntry -= 1;
+    *(D_800BD348 + slotByte) = (*(u8 *)((s8 *)entry + 1));
+    *(D_800BD348 + otherSlot) = 9 - (*(u8 *)((s8 *)entry + 1));
   }
   else
   {
-    *(D_800BD378 + (var_t1 & 0xFF)) = *(D_800BD3A1 + ((var_t1 & 0xFF) * 2));
-    *(D_800BD368 + (var_t1 & 0xFF)) = 0xA;
-    *(D_800BD370 + (var_t1 & 0xFF)) = 6;
-    if ((s16)arg1 == ((s32) D_80097430 / 2))
+    *(D_800BD378 + (slot & 0xFF)) = *(D_800BD3A1 + ((slot & 0xFF) * 2));
+    *(D_800BD368 + (slot & 0xFF)) = 0xA;
+    *(D_800BD370 + (slot & 0xFF)) = 6;
+    if ((s16)offset == ((s32) D_80097430 / 2))
     {
-      var_t0 = D_800BD39C;
+      laneLimit = D_800BD39C;
     }
     else
     {
-      var_t0 = D_800BD39C - 1;
+      laneLimit = D_800BD39C - 1;
     }
-    R=(s32)((u32)arg1 << 16); var_a2=R; V = R >> 16; var_v0_2=abs(V);
-    var_a3 = 0;
-    if (var_v0_2 > 0)
+    shifted=(s32)((u32)offset << 16); signedOffset=shifted; offsetValue = shifted >> 16; stepCount=abs(offsetValue);
+    stepsDone = 0;
+    if (stepCount > 0)
     {
-      __repair_index = var_t1 & 0xFF;
+      __repair_index = slot & 0xFF;
       do
       {
-        if (var_a2 > 0)
+        if (signedOffset > 0)
         {
-          do { if ((((s16 *) startGridPositions)[__repair_index]) < var_t0)
+          do { if ((((s16 *) startGridPositions)[__repair_index]) < laneLimit)
           {
             ((s16 *) startGridPositions)[__repair_index] = (((s16 *) startGridPositions)[__repair_index]) + 1;
           } } while (0);
@@ -94,14 +95,13 @@ s16 updateStartGridPosition(u32 arg0, s32 arg1) {
             ((s16 *) startGridPositions)[__repair_index] = (((s16 *) startGridPositions)[__repair_index]) - 1;
           }
         }
-        ++var_a3;
-        var_a2 = arg1 << 16;
-        var_v0_3 = abs(var_a2 >> 16);
+        ++stepsDone;
+        signedOffset = offset << 16;
+        nextStepCount = abs(signedOffset >> 16);
       }
-      while (var_a3 < var_v0_3);
+      while (stepsDone < nextStepCount);
     }
   }
-  R = (var_t1 & 0xFF) * 2;
-  return *(s16 *)(startGridPositions + R);
+  shifted = (slot & 0xFF) * 2;
+  return *(s16 *)(startGridPositions + shifted);
 }
-
