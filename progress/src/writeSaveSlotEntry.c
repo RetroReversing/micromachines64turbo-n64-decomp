@@ -4,7 +4,7 @@ s32 stringsEqual(u8 *, s32 *);
 s32 func_800E52A0(s32, void *, s32, s32 *);
 s32 writeSaveSlotRecord(u8 *, u8 *, int, s32 *, s32, u8 *, s32 *);
 s32 func_8023EA58_code_8022EED0(s8, void *, u8);
-s32 func_802400F0_code_8022EED0(u8 *, u8 *);
+s32 isPakEntryUnique(u8 *, u8 *);
 s32 func_80243F00_code_80243F00(s32 *, void *, void *, u8);
 s32 sprintf();
 extern s32 gameState;
@@ -53,7 +53,7 @@ inline static u8 *inline_fn(int arg0)
     (*(u8 *)((s8 *)&slotMenuIndex + 0xF0)) += 1;
     sprintf(&pakTempBuf, &D_8022E958, &pakEntryTag, slotBase + 1);
   }
-  while (!(func_802400F0_code_8022EED0(&pakTempBuf, ((u8 *) ((u8 *) &slotMenuIndex + 0xF0))) & 0xFF));
+  while (!(isPakEntryUnique(&pakTempBuf, ((u8 *) ((u8 *) &slotMenuIndex + 0xF0))) & 0xFF));
   do
   {
     entryBuf = entryBufData;
