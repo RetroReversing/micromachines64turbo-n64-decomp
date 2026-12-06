@@ -17,9 +17,10 @@ inline static char *inline_fn(char *arg0, int arg1)
   return arg0 + arg1;
 }
 
-void *func_800D9840(s16 arg0, s16 arg1, s16 arg2)
+/* Allocates a node for the track marker at markerIndex, fills in its fields and starts its waypoint; returns NULL if no node is free. */
+void *spawnTrackMarkerNode(s16 markerIndex, s16 arg1, s16 arg2)
 {
-  s16 a0 = arg0;
+  s16 a0 = markerIndex;
   s16 a1 = arg1;
   s16 a2 = arg2;
   u32 sp30[2];
@@ -45,4 +46,3 @@ void *func_800D9840(s16 arg0, s16 arg1, s16 arg2)
   }
   return temp_v0;
 }
-

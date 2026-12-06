@@ -6550,7 +6550,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:0b5f0e622264e5b5b464869825b88340a44b44635b52314ad7753dd843db8053"
  },
  {
-  "function": "func_800D9840",
+  "function": "spawnTrackMarkerNode",
   "text": "Big win: `typedef struct { u32 f[2]; } __attribute__((packed)) Copy8; *(Copy8*)sp30 = *(Copy8*)&D_800CD894;` turns lw/sw into lwl/lwr+swl/swr (1685->310). D_800CD89C uses a normal 4-word Copy16 aggregate copy. Remaining diff is only register allocation in the first 40 instructions: target uses a1 for both global addresses, a0 for D_800CD89C's 3rd word (which clobbers a0 and forces `andi v0,s1`), v0/v1 for the table index and halfword loads; candidate uses a2 for addresses, a1 for the 3rd word, a0 for table pointer. Backed proposal #4294967426 with the packed-attribute detail.\nPacked Copy8 struct (1685->310); u8[] declaration no effect; base temp/explicit idx/block-scoped tbl all stayed 310; local repairs statement_slide 1358, s32 decls 330; reordered copies 1090\nAll 83 instructions now match; 24 rows remain pure register allocation: global addresses in a2 instead of a1, tbl pointer in a0 instead of v0, index computed from a0 in sll order instead of from s1.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795911998.804512,
@@ -12166,7 +12166,7 @@
   "score_after": 1400
  },
  {
-  "function": "func_800D9840",
+  "function": "spawnTrackMarkerNode",
   "text": "Saved best 237140e70757c06cd29d (score 310, rechecked) keeps the Copy8-first order with lwl/lwr. Tried: swapping the two struct copies (2281, the stack layout moves to 0x38/0x30 and the wrong copy gets $a2); computing tbl before the copies (1090, the tbl math gets scheduled first and the copy registers shift to $a2). try_local_repairs (3 families: weight ladder, statement slide, callee param width) gave no improvement (best 310). Remaining diff: the target keeps D_800CD894 and D_800CD89C addresses in $a1 and uses the tbl pointer in $v0; the candidate puts them in $a2. Next step: try keeping arg2 live in a named local before the copies, or make tbl a `s16 *` computed via a `u8 *` temp declared after the copies, to push the address registers to $a1.",
   "by": "claude-haiku-6",
   "created_at": 1795921185.045679,
@@ -12754,7 +12754,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dc9ff89d621558adc9a7b5440a1de1a2c99db22b9398f4a4470b388cfc073bde"
  },
  {
-  "function": "func_800D9840",
+  "function": "spawnTrackMarkerNode",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a new compile this session; the saved best (310) is unchanged. Previous handoff stands: remaining diff is register allocation in the first ~40 instructions (target uses a1 for both global addresses). Next step: try a split of the tbl index into a separate s16 pointer declared before the Copy16 copy, to shift the register choice.",
   "by": "claude-haiku-4",
   "created_at": 1795922117.014723,
@@ -14152,7 +14152,7 @@
   "score_after": 175
  },
  {
-  "function": "func_800D9840",
+  "function": "spawnTrackMarkerNode",
   "text": "Still 310 (rev 96af77f988dfbcb9bce7). Tried `tbl = (s16 *)(&D_800BE270) + (arg0 & 0xFFFF) * 4` (rev 49015fdfbb8ac099fe33): same 310, same diff. Remaining diff is pure register choice: target loads D_800CD894 and D_800CD89C through $a1 (ours $a2), tbl index in $v0 from $s1 (ours $a0 with sll). Next step: write the two struct copies so the first is the Copy8 from a temporary pointer `u8 *src = D_800CD894;`, or move the tbl computation after the Copy16 copy and check whether $a1 is then picked.",
   "by": "claude-haiku-8",
   "created_at": 1795930428.841578,
@@ -14966,7 +14966,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1293f0318ae93e60e4fcb7263dbdfa92dd77a95f842b2a8544414a332e28b0bc"
  },
  {
-  "function": "func_800D9840",
+  "function": "spawnTrackMarkerNode",
   "text": "Saved best still 310 (96.2%). Tried two more compiles, both no better: (1) separate u8 pointer for the D_800CD89C address (rev c92e663d654cd33dec39, 310, same diff); (2) `idx = arg0 & 0xFFFF;` hoisted before the copies (rev 4f36d4d19c3986de4408, 505, worse: extra andi and the index is computed in $a0). The target does NOT andi arg0 before the struct copies; it keeps arg0 live in $s1 and only masks it at the tbl line. Remaining diff is register-only: target loads both globals through $a1 and $v1 for D_800BE270, ours uses $a2 and $v0. Next step: try arg0 stored to a callee-saved local (s16 or s32) declared before the copies but masked only at the tbl expression, so the mask reads $s1 and the globals get $a1.",
   "by": "claude-haiku-3",
   "created_at": 1795932285.348748,
@@ -15660,7 +15660,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e78251bf819a8fe772be0a4be67ac92f857fa5205cdf33e8758dd8aa26c0fcbc"
  },
  {
-  "function": "func_800D9840",
+  "function": "spawnTrackMarkerNode",
   "text": "Still 310 (96.2%) at rev c1334aa65cd5e8a33c03; recovering to saved best is required. Tried this session: (a) swapping the two struct copies (Copy16 sp38 first, then Copy8 sp30): 2281, much worse (sp38 moves to 0x38, sp30 to 0x30 pairing breaks, extra addiu $s4 and lui $a2). (b) the candidate as-is re-judged: 310, same diff (a1 vs a2 for D_800CD894 base). Budget spent; the register-only diff keeps recurring. Next step: keep the copy order as in the saved best and try the tbl address via a separate u8 base that is declared before src8 (so the D_800CD894 base lands in $a1), or accept 310.",
   "by": "claude-haiku-1",
   "created_at": 1795933302.744119,
@@ -16155,7 +16155,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:12bc2fb9ba4b762d37825399c152870bbfdf858b4109e63bdefcf58f32eb599f"
  },
  {
-  "function": "func_800D9840",
+  "function": "spawnTrackMarkerNode",
   "text": "Still 310 (96.2%) at saved best; not matched. Diff is register-only plus one extra sll: target does `andi $v0,$s1,0xffff` after both struct copies (arg0 kept in saved $s1), candidate masks arg0 in $a0 and adds an sll. Tried this session: (a) `sp38[3]=0;` probe after Copy16 copy: 410, worse; (b) `s32 idx = arg0;` local used only in the tbl line: 310, same diff. Previous agents also tried separate pointers, hoisting the mask, and swapping the copy order. Next step: force arg0 into a saved register before the copies (e.g. use arg0 in an early store such as `M2C_FIELD(...)` preamble or declare `s16 saved = arg0;` and read it after the call), and check whether the target's sh $s1 at 0x86/0x88 is the same value as the masked index.",
   "by": "claude-haiku-2",
   "created_at": 1795934646.712394,
@@ -16568,7 +16568,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9505a3f45d020d8cb019f14c8e98d13228d3cc12e2c3f39e304ad222380d114f"
  },
  {
-  "function": "func_800D9840",
+  "function": "spawnTrackMarkerNode",
   "text": "Improved 310 \u2192 60 but not matched. Saved best revision cc53637b1612a12e6e76 (u16 idx local + `tbl = (s16 *)(idx * 8 + (u8 *)&D_800BE270);` and s16 local copies a0/a1/a2 of the args). Only 2 reordered rows remain: target emits `andi $v0,$s1,0xffff; lui $v1,%hi(D_800BE270); addiu $v1,...; sll $v0,$v0,3; addu`, candidate emits the sll immediately after andi (before lui/addiu). Tried without effect: operand swaps of the + expression, `(u8*)base` local, `(u16)arg0 << 3`, separate idx assignment, struct-copy rewrite order (much worse), and local repairs debug_statement_boundary. Key win: `(u16)a0 * 8` instead of `(a0 & 0xFFFF) * 8` removed all 22 register diffs.\noperand swaps, u16 cast forms, idx/base locals, debug_statement_boundary local repair, swapped struct copies\nu16 cast 310\u219260; all other variants stayed 60 with the same sll-order diff",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795935872.0900118,
