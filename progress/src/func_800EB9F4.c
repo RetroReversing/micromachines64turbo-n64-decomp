@@ -15,7 +15,7 @@ extern int D_800CDF34;
 extern int D_800CDF38;
 s32 getSlotAssetIndex();
 s32 spawnSceneObject(s32, void *, void *, u16, u16, u8);
-void *func_8006D8A8(s32, s16, s16);
+void *spawnTableEffect(s32, s16, s16);
 typedef struct { u8 b[8]; } Copy8;
 
 void func_800EB9F4(void *arg0, s32 arg1, s32 arg2) {
@@ -30,7 +30,7 @@ void func_800EB9F4(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x54) = 0;
     M2C_FIELD(arg0, s32 *, 0x58) = 0;
     M2C_FIELD(arg0, s32 *, 0x6C) = spawnSceneObject(val, &sp18, M2C_FIELD(arg0, s32 *, 0x74) + 0x14, arg2, 0, 1);
-    M2C_FIELD(arg0, s32 *, 0x70) = func_8006D8A8(getSlotAssetIndex(arg1) & 0xFFFF, 0x4B, 0x4B);
+    M2C_FIELD(arg0, s32 *, 0x70) = spawnTableEffect(getSlotAssetIndex(arg1) & 0xFFFF, 0x4B, 0x4B);
     M2C_FIELD(arg0, s8 *, 0x78) = 0;
     M2C_FIELD(arg0, s16 *, 0x7A) = 0;
 }

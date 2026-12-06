@@ -6,7 +6,7 @@ s16 spawnSceneObject();
 s32 fixedSin12(s32);
 s32 fixedCos12(s32);
 s32 func_800495C0(s32);
-s32 func_8006D8A8(u16, s32, s32);
+s32 spawnTableEffect(u16, s32, s32);
 s32 func_80071B70();
 s32 findTrackCellById(void *, s32);
 extern s32 raceMode;
@@ -219,7 +219,7 @@ void func_8003A25C(void)
       *((s8 *) (((char *) ((s8 *) var_s1)) + 0xF0)) = 0;
       *((s8 *) (((char *) ((s8 *) var_s1)) + 0x99)) = 1;
       *((s8 *) (((char *) ((s8 *) var_s1)) + 0x98)) = 1;
-      *((s32 *) (((char *) ((s8 *) var_s1)) + 0xEC)) = func_8006D8A8(*((u16 *) ((temp_s3 * 2) + ((u8 *) (&slotAssetIds)))), 0x4B, 0x4B);
+      *((s32 *) (((char *) ((s8 *) var_s1)) + 0xEC)) = spawnTableEffect(*((u16 *) ((temp_s3 * 2) + ((u8 *) (&slotAssetIds)))), 0x4B, 0x4B);
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0x13C)) = 0;
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0x13E)) = 0;
       var_s0 = 1;
