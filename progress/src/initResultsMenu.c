@@ -10,7 +10,7 @@ s32 cloneHudTemplate(u8);
 extern s32 D_80096520;
 extern void *gameState;
 extern s32 slotTable;
-extern s32 D_800BBB70;
+extern s32 raceEndPanel;
 extern s32 D_800BBBA8;
 extern u8 secondaryMenuState;
 extern s32 menuPickedIds;
@@ -29,7 +29,7 @@ extern s32 D_800BD0A0;
 
     D_80096520 = 0xFFFF;
     initHudPanel(&slotTable, 3, 2, 1, -0xA0, -0x46, 0x130, 0xC);
-    func_802248D4_code_80222D60(&D_800BBB70, &D_800BD0A0, 3, 0, 0, 0xAA, 0, 0x58, 0xC0, 0x18);
+    func_802248D4_code_80222D60(&raceEndPanel, &D_800BD0A0, 3, 0, 0, 0xAA, 0, 0x58, 0xC0, 0x18);
     *((s8 *)(&secondaryMenuState) + 0) = 0;
     *((s8 *)(&secondaryMenuState) + 1) = 0;
     *((s8 *)(&secondaryMenuState) + 2) = 0;

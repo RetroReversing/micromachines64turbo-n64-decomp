@@ -25,7 +25,7 @@ s32 getHudString(M2C_UNK);                         /* extern */
 M2C_UNK func_802248D4_code_80222D60(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
 extern s8 D_80096B18;
 extern M2C_UNK slotTable;
-extern M2C_UNK D_800BBB70;
+extern M2C_UNK raceEndPanel;
 extern M2C_UNK D_800BBB90;
 extern M2C_UNK D_800BBBB0;
 extern M2C_UNK D_800BBBD0;
@@ -51,7 +51,7 @@ extern M2C_UNK D_8025A7B0;
     M2C_FIELD(&D_8025A7B0, s8 *, 3) = 1;
     D_80247A94 = 0xFFFF;
     initHudPanel(&slotTable, 1, 1, 1, -0xA0, -0x10, 0x140, 0x30);
-    initHudPanel(&D_800BBB70, 1, 1, 1, -0xA0, -0x14, 0x140, 0x40);
+    initHudPanel(&raceEndPanel, 1, 1, 1, -0xA0, -0x14, 0x140, 0x40);
     initHudPanel(&D_800BBB90, 1, 1, 1, -0xA0, -0x38, 0x140, 0x10);
     initHudPanel(&D_800BBBB0, 1, 1, 1, -0xA0, 0x28, 0x140, 0x40);
     func_802248D4_code_80222D60(&D_800BBBD0, &D_800BD0A0, 3, 0, 0, 0xAA, -0x24, 0x40, 0x24, 0x18);

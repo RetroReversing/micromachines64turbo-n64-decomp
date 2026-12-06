@@ -6,7 +6,7 @@ s32 startMenuTransition(s32, s32, s32 *);
 extern s32 D_305A3A0;
 extern void *gameState;
 extern s32 slotTable;
-extern s32 D_800BBB70;
+extern s32 raceEndPanel;
 extern s32 D_800BBB74;
 extern s32 D_800BBB78;
 extern s32 D_800BBB7C;
@@ -36,7 +36,7 @@ void func_80238020_code_8022EED0(void) {
     do {
         s32 temp_v0 = ((((var_v1 * 2) + var_v1) * 4) - var_v1) * 4;
         __base_D_305A3A0 = &D_305A3A0;
-        *((s32 *)((s8 *)&D_800BBB70 + temp_v0)) = __base_D_305A3A0;
+        *((s32 *)((s8 *)&raceEndPanel + temp_v0)) = __base_D_305A3A0;
         *((s16 *)((s8 *)&D_800BBB84 + temp_v0)) = 0;
         *((s16 *)((s8 *)&D_800BBB86 + temp_v0)) = 0;
         *((s16 *)((s8 *)&D_800BBB88 + temp_v0)) = 0;

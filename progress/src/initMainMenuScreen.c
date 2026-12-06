@@ -22,7 +22,7 @@ s32 getHudString(M2C_UNK);                         /* extern */
 M2C_UNK func_802248D4_code_80222D60(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
 extern s16 D_80096B10;
 extern M2C_UNK slotTable;
-extern M2C_UNK D_800BBB70;
+extern M2C_UNK raceEndPanel;
 extern u8 D_800BBB90[];
 extern M2C_UNK D_800BBCE0;
 extern u8 mainMenuState[];
@@ -50,7 +50,7 @@ extern M2C_UNK D_80125568;
     copyString(&D_80125568, getHudString(0xD4));
     startMenuTransition(5, 3);
     initHudPanel(&slotTable, 3, 2, 0, -0xA0, -0x46, 0x130, 0xC);
-    initHudPanel(&D_800BBB70, 1, 1, 1, 0, -0x20, 0x80, 0x30);
+    initHudPanel(&raceEndPanel, 1, 1, 1, 0, -0x20, 0x80, 0x30);
     do {
         func_802248D4_code_80222D60((entryIndex * 0x38) + D_800BBB90, &D_800BD0A0, 3, 0, 0, 0xAA, -8, (s32) (s16) ((entryIndex * 0x14) - 0x23), 0xCE, 0x10);
         entryIndex += 1;

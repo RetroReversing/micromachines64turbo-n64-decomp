@@ -12,7 +12,7 @@ extern void *gameState;
 extern s32 gfxCursor;
 extern void *renderState;
 extern s32 slotTable;
-extern s32 D_800BBB70;
+extern s32 raceEndPanel;
 typedef struct { s16 f0; u8 pad[42]; } Slot_800BBB88;
 extern Slot_800BBB88 D_800BBB88[];
 extern s32 D_800BBC4D;
@@ -87,7 +87,7 @@ s32 drawStandingsRows(void) {
         (*(s32 *)((s8 *)temp_s1_2 + 0)) = 0x01040040;
         temp_s0_2 = osVirtualToPhysical(matrixAddr);
         (*(s32 *)((s8 *)temp_s1_2 + 4)) = (s32) ((temp_s0_2 - osVirtualToPhysical((*(s32 *)((s8 *)&gfxCursor + 0x1C)))) + 0x01000000);
-        { emitRacerDisplayList((rowIndex * 0x2C) + (u8 *)&D_800BBB70, 3, 0); }
+        { emitRacerDisplayList((rowIndex * 0x2C) + (u8 *)&raceEndPanel, 3, 0); }
         temp_v1_2 = (*(s32 **)((s8 *)&gfxCursor + 0));
         (*(s32 **)((s8 *)&gfxCursor + 0)) = (void *) (temp_v1_2 + 8);
         { void *__fence_temp_v1_2; { __fence_temp_v1_2 = temp_v1_2; } (*(s32 *)((s8 *)__fence_temp_v1_2 + 0)) = 0xBD000000; }

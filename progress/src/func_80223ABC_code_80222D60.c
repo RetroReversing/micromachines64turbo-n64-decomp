@@ -1,4 +1,4 @@
-extern u8 D_800BBD50, D_800BBD51, D_800BBD53;
+extern u8 menuAnimTable, D_800BBD51, D_800BBD53;
 extern void *gameState;
 extern s32 D_80228360;
 s32 getPadPressedBits(void);
@@ -18,7 +18,7 @@ s32 func_80223ABC_code_80222D60(void) {
     s1 = b & D_80228360;
     s2 = getPadHeldButtons();
     s3 = func_80223730_code_80222D60();
-    switch (D_800BBD50) {
+    switch (menuAnimTable) {
     case 0:
         p = &D_800BBD53;
         if (isMenuAnimRunning(*p) & 0xFF) return 0;
@@ -50,7 +50,7 @@ s32 func_80223ABC_code_80222D60(void) {
             playSfx(0xA);
         }
         if (s1 & 0x4000) {
-            p = &D_800BBD50;
+            p = &menuAnimTable;
             *p = 2;
             raiseMenuConfirmFlag();
             startMenuAnim(p + 3, 3, 0x1E, 0, 0, 0x140, 1);
