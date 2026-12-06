@@ -5449,15 +5449,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:e4243507586f6867e0f93757139d565c1b126e5c8adb744dfef7f0c2c4e642fe"
  },
  {
-  "function": "isRaceEndState",
-  "text": "Best saved revision b7dada41edc019e75961 scores 610. Its first global-pointer load, reload, both range tests, and equality-test instruction sequence are otherwise close; the result is allocated to $a0 instead of $v0, the third early-exit constant is missing/reordered, and the final D_80093274 test is optimized to `slti $a0,$v0,5; move $v0,$a0` rather than the target branch with constant delay slots. A clean direct-return rewrite scored 730 (reloaded the global pointer and added andi operations); an explicit shared-goto rewrite scored 705 (25 instructions and result in $a1). Local declaration-order, signedness, and typed-temporary variants all stayed at 610.\nDirect early returns and a shared goto end label; both worsened the score. Declaration reordering and temporary width variants did not change assembly.\nDirect returns: 730. Shared goto: 705. Best remains 610 with result in $a0 and a folded final boolean return.",
-  "by": "opencode-hungerg-free-2",
-  "created_at": 1795901088.2190158,
-  "score_before": 730,
-  "score_after": 610,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:1f915a63b2afaf33f7b2b782eaf19fcdcda07b31df1a8b3aea15c94022d8f017"
- },
- {
   "function": "getSlotTableAddr",
   "text": "Best c01fc476e852a904b107 = 265, 36/36 insns. s16 args plus twin switch/t0 shape fixed control flow. Remaining reg/order diffs: target addu $v0,$a0,$v0 then lbu $v0; candidate reverses addu and loads $v1. Target schedules sll $v1,$a2 in case delay slots; candidate uses $v0. Integer-base loads plus grouped final offset regressed to 650 by hoisting addiu $t0,$a0,0x10 into cases. Local signedness/declaration/return-split trials tied 265.\nInteger-base loads plus grouped final offset: 265 -> 650.\nBase+0x10 hoisted into cases; saved_best still 265.",
   "by": "opencode-hungerg-free-2",
@@ -9300,15 +9291,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1a228c90c69bb84f026009a021d2b9da16e6c100631ab16d3c79aab98da26e8b"
  },
  {
-  "function": "isRaceEndState",
-  "text": "Session haiku-3: fresh C from assembly. Best still the inherited 610. Target: load D_80096A0C once, test byte +0x70 != 0, reload the byte, then (v-8)<2 and (v-3)<2 range tests, v==2||v==0xB test, then D_80093274<5. Tried: pointer local with early return 0 (1125, 930, 910). Best structure (910, rev 9aa1443b3106f304d157) matches the control flow but GCC emits andi/extra jumps for the u8 temp. Next step: use an s32 temp `s32 t = p[0x70];` for the range tests, or compile the inherited 610 revision and fix only the lui/lw register ($v1 for the global) and the final `bnez` vs `beqz` sense.",
-  "by": "claude-haiku-3",
-  "created_at": 1795917560.246887,
-  "score_before": 930,
-  "score_after": 910,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1f915a63b2afaf33f7b2b782eaf19fcdcda07b31df1a8b3aea15c94022d8f017"
- },
- {
   "function": "audioGetDmaLength",
   "text": "Target is an fp-framed -O0-style function: sw ra/fp at 0x1c/0x18, move $fp,$sp, jal func_80091E60, then v=(D_800CD330+D_800CD338) - ((r>>2)-0x10), and with ~0xF, stored to a local at 0x10($fp), reloaded for the signed compare with D_800CD334; returns D_800CD334 or the local. Tried a clean -O1 form (sum/sra/and, address-taken local): 1751, frame and order wrong. The 220 closer attempt under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g is the better base. Next step: start from that, and use the srl (not sra) on the call result, since the target uses srl 2. Note the target's sum uses D_800CD330+D_800CD338 after the jal.",
   "by": "claude-haiku-6",
@@ -10030,15 +10012,6 @@
   "score_before": 405,
   "score_after": 405,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1d419dbb7f255242bfc1c782d685346d50be52aff1660a75f1711ce33d7ea377"
- },
- {
-  "function": "isRaceEndState",
-  "text": "Matched C uses OR-chained early returns: `if (base[0x70] == 0) return 0; v = base[0x70]; if ((u32)(v-8) < 2 || (u32)(v-3) < 2) return 1; t = v & 0xFF; if (t == 2 || t == 0xB || D_80093274 < 5) return 1; return 0;` with `u8 *base = (u8 *)D_80096A0C;`. Separate `if (...) return 1;` statements score 300 because GCC folds the last one into a returned slti boolean.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795918690.5175838,
-  "score_before": 910,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1f915a63b2afaf33f7b2b782eaf19fcdcda07b31df1a8b3aea15c94022d8f017"
  },
  {
   "function": "func_80237884_code_8022EED0",
@@ -56997,5 +56970,32 @@
   "score_before": 140,
   "score_after": 140,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:181f74de7b20930b25490070fb558a5aab56600ed9b3bbcd21a83cbf5ffb911f"
+ },
+ {
+  "function": "isRaceEndState",
+  "text": "Best saved revision b7dada41edc019e75961 scores 610. Its first global-pointer load, reload, both range tests, and equality-test instruction sequence are otherwise close; the result is allocated to $a0 instead of $v0, the third early-exit constant is missing/reordered, and the final D_80093274 test is optimized to `slti $a0,$v0,5; move $v0,$a0` rather than the target branch with constant delay slots. A clean direct-return rewrite scored 730 (reloaded the global pointer and added andi operations); an explicit shared-goto rewrite scored 705 (25 instructions and result in $a1). Local declaration-order, signedness, and typed-temporary variants all stayed at 610.\nDirect early returns and a shared goto end label; both worsened the score. Declaration reordering and temporary width variants did not change assembly.\nDirect returns: 730. Shared goto: 705. Best remains 610 with result in $a0 and a folded final boolean return.",
+  "by": "opencode-hungerg-free-2",
+  "created_at": 1795901088.2190158,
+  "score_before": 730,
+  "score_after": 610,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:1f915a63b2afaf33f7b2b782eaf19fcdcda07b31df1a8b3aea15c94022d8f017"
+ },
+ {
+  "function": "isRaceEndState",
+  "text": "Session haiku-3: fresh C from assembly. Best still the inherited 610. Target: load D_80096A0C once, test byte +0x70 != 0, reload the byte, then (v-8)<2 and (v-3)<2 range tests, v==2||v==0xB test, then D_80093274<5. Tried: pointer local with early return 0 (1125, 930, 910). Best structure (910, rev 9aa1443b3106f304d157) matches the control flow but GCC emits andi/extra jumps for the u8 temp. Next step: use an s32 temp `s32 t = p[0x70];` for the range tests, or compile the inherited 610 revision and fix only the lui/lw register ($v1 for the global) and the final `bnez` vs `beqz` sense.",
+  "by": "claude-haiku-3",
+  "created_at": 1795917560.246887,
+  "score_before": 930,
+  "score_after": 910,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1f915a63b2afaf33f7b2b782eaf19fcdcda07b31df1a8b3aea15c94022d8f017"
+ },
+ {
+  "function": "isRaceEndState",
+  "text": "Matched C uses OR-chained early returns: `if (base[0x70] == 0) return 0; v = base[0x70]; if ((u32)(v-8) < 2 || (u32)(v-3) < 2) return 1; t = v & 0xFF; if (t == 2 || t == 0xB || D_80093274 < 5) return 1; return 0;` with `u8 *base = (u8 *)D_80096A0C;`. Separate `if (...) return 1;` statements score 300 because GCC folds the last one into a returned slti boolean.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795918690.5175838,
+  "score_before": 910,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1f915a63b2afaf33f7b2b782eaf19fcdcda07b31df1a8b3aea15c94022d8f017"
  }
 ]
