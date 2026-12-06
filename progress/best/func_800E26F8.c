@@ -47,7 +47,7 @@ void func_800E26F8(void) {
     out->r=(u32)(scale*mesh->color[0xA0])>>7;
     out->g=(u32)(scale*mesh->color[0xA1])>>7;
     out->b=(u32)(scale*mesh->color[0xA2])>>7; }
-    loadTransformMatrix(mesh); setTransformOrigin(mesh);
+    loadTransformMatrix(item); setTransformOrigin(mesh);
     func_8012E230(mesh->a,mesh->b,mesh->color); }
     lastDepth=(s16)(s32)(sortQueueDepths[i].depth+adjust);
     break;

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK copyString(s32, M2C_UNK *, s32);         /* extern */
-M2C_UNK func_800E5360(M2C_UNK, M2C_UNK *, M2C_UNK *, M2C_UNK, s32); /* extern */
+M2C_UNK applyRepeatingKey(M2C_UNK, M2C_UNK *, M2C_UNK *, M2C_UNK, s32); /* extern */
 M2C_UNK sprintf(M2C_UNK *, M2C_UNK *, s32);         /* extern */
 extern M2C_UNK D_800CDB80;
 extern M2C_UNK D_800CDB88;
@@ -46,7 +46,7 @@ extern M2C_UNK D_800CDBB4;
         return;
     default:
         sprintf(&label, &D_800CDBB0, index & 0xFF);
-        func_800E5360(0, &label, &D_800CDBB4, 6, dest);
+        applyRepeatingKey(0, &label, &D_800CDBB4, 6, dest);
         return;
     }
 }
