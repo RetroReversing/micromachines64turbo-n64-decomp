@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800870A4(s32);                             /* extern */
+s32 spawnGroupAndQueueEvent(s32);                             /* extern */
 s32 countOwnedSlots(s32);                             /* extern */
 M2C_UNK setSlotLevelByObjectId(s32, s32);                    /* extern */
 M2C_UNK setOwnedSlotOffset(s32, f32);                /* extern */
@@ -29,7 +29,7 @@ extern s32 segmentLoadBase;
 
     if ((groupRespawnEnabled != 0) && (currentGroupSlot != 0) && (countOwnedSlots(currentGroupSlot) == 0)) {
         setPrimaryRecord(segmentLoadBase);
-        newSlotId = func_800870A4(groupOwnerId);
+        newSlotId = spawnGroupAndQueueEvent(groupOwnerId);
         currentGroupSlot = newSlotId;
         setSlotLevelByObjectId(newSlotId, (s32) (groupLevelScale * groupLevelFactor));
         setOwnedSlotOffset(currentGroupSlot, -6.45f);

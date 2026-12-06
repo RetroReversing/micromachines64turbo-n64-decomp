@@ -2,7 +2,7 @@
 s32 dmaRomToRam();
 s32 releaseCurrentGroupSlot();
 s32 getSegmentSize();
-s32 func_800870A4();
+s32 spawnGroupAndQueueEvent();
 s32 setOwnedSlotState();
 s32 countOwnedSlots();
 s32 setSlotLevelByObjectId();
@@ -35,7 +35,7 @@ extern s32 segmentLoadBase;
 
             } while (countOwnedSlots(currentGroupSlot) != 0);
         }
-        newGroupSlot = func_800870A4(groupOwnerId);
+        newGroupSlot = spawnGroupAndQueueEvent(groupOwnerId);
         currentGroupSlot = newGroupSlot;
         groupLevelScale = D_80025E44;
         setSlotLevelByObjectId(newGroupSlot, 0x66);

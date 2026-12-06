@@ -19,12 +19,12 @@ extern f32 m2c_fbits;
 M2C_UNK queueAnimationEvent(s32);                         /* extern */
 s32 spawnObjectGroup(s32);                             /* extern */
 
-s32 func_800870A4(s32 arg0) {
+/* Spawns the object group, queues an animation event for it, and returns the spawned id. */ s32 spawnGroupAndQueueEvent(s32 groupId) {
     
-    s32 temp_v0;
+    s32 spawnedId;
 
-    temp_v0 = spawnObjectGroup(arg0);
+    spawnedId = spawnObjectGroup(groupId);
     
-    queueAnimationEvent(temp_v0);
-    return temp_v0;
+    queueAnimationEvent(spawnedId);
+    return spawnedId;
 }
