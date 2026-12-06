@@ -7901,6 +7901,24 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ee8f3a7745bd36e4e9b7a86ba932fc333452c58c676533c96b755d56dad806b9"
  },
  {
+  "function": "locateSegmentByGrid",
+  "text": "Draft compiles now (score 2965 with the m2c draft's unrolled-looking loops; saved best 2505 is better). First mismatch: target has `bltzl $v0` (branch-likely) where mine has `bgez`, and a `sll $v1,$a1,0x10` pair that the draft's var_v1 shift creates differently. Register allocation for temp_v0_3/temp_v0_4 differs (target reloads lh from D_800B8514 into $v1, mine into $a0). Next step: restore saved_best and try writing the `if (temp < 0)` blocks as separate conditions on the sign-extended s16 to produce the bltzl form.",
+  "by": "claude-haiku-7",
+  "created_at": 1795915236.608078,
+  "score_before": 2965,
+  "score_after": 2965,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:911e84ac5cc5aa335aa70d55fd4853d2955299ed31d51be46bc479a48d47406d"
+ },
+ {
+  "function": "updateRacerSlotFlags",
+  "text": "Compiled the cleaned rewrite under the project profile: 1695 (91.3%), saved best 510 unchanged. Under gcc-2.7.2-kmc -g3 the handoff draft (320) is still the closer form. Differences are almost all register allocation: target uses $a1 for the D_8009B680 base and $a3 for the 0x60 pointer; the draft uses $v1/$a0. Next step: under the project profile, keep the handoff draft's var_v0/var_v0_2 split and compare the constant placement; the missing lhu $v0,0xc($a2) remains open.",
+  "by": "claude-haiku-8",
+  "created_at": 1795915241.3318841,
+  "score_before": 1695,
+  "score_after": 1695,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:97cf65ed8668b049435664f7210ab5eff14ee0b43e4adafdaae5decd704187d6"
+ },
+ {
   "function": "scanSegmentCell",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to compile. The machine draft is unusable as-is: it uses repair-phase union storage and `do{}while(0)` wrappers that don't reflect the code, and references globals (D_800B8530/8532/8540/851C/851E/84AC/84D8/84D0) that need declarations. Target begins with: load D_800B852A, D_800B852C, D_800B853E, D_800B8530, D_800B8532, D_800B8540, D_800B851C, D_800B851E as halfwords, then computes four differences (subu s3..s0) and the loop over entries of D_800B8514 (+0x14 table indexed by D_800B844C, +0x08 pointer table, 0xA-byte stride). Next step: rewrite from the assembly by hand as a clean loop with the 8 halfword temporaries declared as locals, rather than tuning the draft.",
   "by": "claude-haiku-7",
@@ -17661,6 +17679,14 @@
   "score_after": 12215
  },
  {
+  "function": "updateRacerSlotFlags",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Current state from the handoffs: the saved C scores 510 under its own profile, 390 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, and 320 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g3. Differences are mostly register allocation: the target uses $a1 for the D_8009B680 base and $a3 for the 0x60 pointer, and the draft uses $v1/$a0. Next step: run try_compiler with the 320 source under gcc-2.7.2-kmc, then keep the var_v0/var_v0_2 split and compare register assignment.",
+  "by": "claude-haiku-6",
+  "created_at": 1795938511.496181,
+  "score_before": 510,
+  "score_after": 510
+ },
+ {
   "function": "initializeAudioVoices",
   "text": "Compiled once this session. My cleaned source under the function's default profile scored 10430 (worse than saved 6945), and the diff shows the target is a -O0 frame: `sw $fp,0x20($sp)`, `move $fp,$sp`, arg0 stored at 0x28($fp) and reloaded before each field access. Not the -O1 profile. Next step: test the cleaned C under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g with try_compiler (earlier notes say the m2c draft scores 4235 there). Keep `arg0` as a plain void* parameter and let -O0 spill it. Do not use the `(&D_800CCF48)[-1]` or `(double)` spellings from the saved candidate.",
   "by": "claude-haiku-4",
@@ -17720,6 +17746,14 @@
   "score_before": 7990,
   "score_after": 7550,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c5683197c618092a7afeb7db5f7a236ceeef13578bfed4c84c4ffcd72da8262"
+ },
+ {
+  "function": "locateSegmentByGrid",
+  "text": "Not matched. My clean rewrite (no m2c scaffolding, s16 vars, while loops) scores 4087 (79%), worse than the saved best 2505, so the saved best is still the starting point. Target frame is 0x28 with ra, s3, s2, s1, s0 saved; mine is 0x30 with an extra slot, so one live value too many across the func_80051A38 loop. Also the target loads `*(s16*)D_800B8514` through `lui/lw` and starts with `andi 0x1fff` of D_800B84E8 before the first `bltzl`; mine computes the divide first. Next step: restore saved_best, reorder so the D_800B84E8 masking and `bltzl` come first, and check that the loop counter var_s2 is not kept live across the inner call.",
+  "by": "claude-haiku-3",
+  "created_at": 1795938580.4880362,
+  "score_before": 2505,
+  "score_after": 2505
  },
  {
   "function": "scanSegmentCell",
@@ -18532,6 +18566,15 @@
   "score_after": 395
  },
  {
+  "function": "updateRacerSlotFlags",
+  "text": "Recompiled the saved best source under the project profile: score 510 (97.3%), 195 target vs 196 candidate instructions, no change. Still missing the target's `lhu $v0, 0xc($a2)` before the clamp/flag logic; the rest is register choice (target uses $v0 for the \u00b10x32 clamp constants, candidate uses $v1). Next step: add one read of `temp_a2_2->0xC` into a local (u16 flags = ...) before the first `if (var_v1 >= 0x15)` and see whether the missing load appears; then fix the clamp registers.",
+  "by": "claude-haiku-1",
+  "created_at": 1795940591.4833121,
+  "score_before": 510,
+  "score_after": 510,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:97cf65ed8668b049435664f7210ab5eff14ee0b43e4adafdaae5decd704187d6"
+ },
+ {
   "function": "refreshSlotEntryFlags",
   "text": "Baseline rechecked 1535 (best, rev 23251c81e5290d1d7af3). The struct-typed candidate does compile (the undeclared-global errors in the brief refer to the raw m2c draft, not the saved C). Tried hoisting the repeated `D_800BCFA9[0]` into a `u8 *fa9` local assigned inside the outer if: byte-identical output (1535), so GCC already keeps/rematerializes it freely. Remaining 45 diff rows: 3 opcode, 29 register, 3 branch target, 1 operand, 2 reordered, 3 inserted, 4 deleted. First divergence at instruction 16: target materializes `lui $t4,%hi(D_800BCFA9); addiu $t4,...` once before the loop and keeps the base in $t4, plus hoists `move $t7,$zero` and `addiu $t5,$zero,1`; candidate uses $t5 for the base and emits `addiu $t7,$zero,1` twice. Prior agents tried clean rewrites scoring 6535/6155.",
   "by": "opencode-hy4-flash-free-2",
@@ -18548,6 +18591,15 @@
   "score_before": 1140,
   "score_after": 1140,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:46c5f30e2bcb61557625661feed1a6e0c152e99e941c57938b8fc8c1b17bad54"
+ },
+ {
+  "function": "locateSegmentByGrid",
+  "text": "Session 4 (haiku-5): saved best 2505 rechecked. Tried: (a) try_local_repairs compare: target_call_arity / default_into_then / halfword_sign_test gave 2505 (no change), 2965 and others worse. (b) Using temp_v1 (declared s16) as the divisor for `lh` instead of temp_v0_4: first diff moved, but the frame became 0x30 with an extra saved slot and the candidate scored 3442, worse. The target frame is 0x28 with ra,s3,s2,s1,s0 saved; any version that keeps an extra live s16 across the func_80051A38 loop gets 0x30. Next step: restore saved_best, then make the `lh` divisor a single temporary that dies before the loop (for example `temp_v1` assigned and used only in the div/mod lines, with `var_s3`/`var_s2` declared after the divisions so they are allocated to s-registers later). Confirm the frame size is 0x28 before tuning register order.",
+  "by": "claude-haiku-4",
+  "created_at": 1795940643.671198,
+  "score_before": 2965,
+  "score_after": 2505,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:911e84ac5cc5aa335aa70d55fd4853d2955299ed31d51be46bc479a48d47406d"
  },
  {
   "function": "enterGameMode",
@@ -19047,6 +19099,15 @@
   "score_before": 7155,
   "score_after": 7155,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d46b7c4b3ec0541a0a587d43c8d56c3fc5f4fd730b3a66ef6ac1e7835e30393f"
+ },
+ {
+  "function": "locateSegmentByGrid",
+  "text": "Session haiku-1: rechecked saved best (2505) is still the starting point. Clean rewrite using direct *(s16*) field reads and inline (s32)(x&0x1FFF)/128 scored 2965 (not better). First diff is the divide-by-128 prologue: target does andi 0x1FFF; bltzl $v0 with addiu $v0,0x7f in the delay slot (signed-division fixup) then sra 7, then lh $v1 and div $zero,$v0,$v1. Mine emits bgez and moves to $v1 first, so the divisor lives in $a0 instead of $v1. Untested next step: make the masked value s16 (or cast through s16) so GCC emits the bltzl fixup, then fix the divisor register by keeping the s16 temp for lh as the divisor.",
+  "by": "claude-haiku-1",
+  "created_at": 1795941596.649725,
+  "score_before": 2505,
+  "score_after": 2505,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:911e84ac5cc5aa335aa70d55fd4853d2955299ed31d51be46bc479a48d47406d"
  },
  {
   "function": "formatRacerStatusText",
@@ -26144,6 +26205,14 @@
   "score_after": 335
  },
  {
+  "function": "updateRacerSlotFlags",
+  "text": "Profile probe: this saved C scores 390 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (267 functions of this project were built with it), 510 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795892753.464323,
+  "score_before": 510,
+  "score_after": 390
+ },
+ {
   "function": "func_8006DB14",
   "text": "Profile probe: this saved C scores 130 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (268 functions of this project were built with it), 175 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -27856,6 +27925,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:46c5f30e2bcb61557625661feed1a6e0c152e99e941c57938b8fc8c1b17bad54"
  },
  {
+  "function": "updateRacerSlotFlags",
+  "text": "Compiler profile ambiguity: function brief says gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g but -g3 scores 305 vs -g 495. If -g3 ever reaches exact, use suggest(function, compiler=gcc-2.7.2-kmc, flags=-G0 -mips3 -mgp32 -mfp32 -O1 -g3, source=..., text=...) to recheck/save. Remaining (-g3) diffs: one extra `nop` after each `mflo` (candidate, target none) shifting branch offsets; clamp constants 0x32/-0x32 in $v1 (target $v0); `slt` dest $v0 vs target $v1; `ori`/`andi` for flag bits dest $a0 vs target $v0; candidate CSEs the flag 0xc(a2) value into $a0 where target re-reads with `lhu $v0,0xc($a2)`. Untested: replace repeated `*(u16*)(temp_a2_2+0xC)` reads with a local `u16 flags` written back once per block (may force the lhu reload), and try -g3 with -mcpu=vr4300/-mips3 variants to kill the mflo nop. Data: D_8009B680 (extern char[]). Matched twin func_8002C71C uses same `(i*stride)+D_8009B...` pointer idiom.\ncompile_and_diff baseline (score 495, -g); compiler_experiments across 12 profiles; try_local_repairs(compare=true) branch_orientation swaps on 4 flag blocks\n-g3 gives 305 (much better than -g 495); sn-n64-272-0001/-0001-as0004 give 375/375, -O2 gives 4690. Branch-orientation swaps all worse (800/1015/1150), move-on 4/4.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795984474.772158,
+  "score_before": 495,
+  "score_after": 495,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:97cf65ed8668b049435664f7210ab5eff14ee0b43e4adafdaae5decd704187d6"
+ },
+ {
   "function": "func_8023B270_code_8022EED0",
   "text": "Best remains 3620 at revision 1a8a34f933235f8b0239 (inherited). All four trials regressed: try_local_repairs option 1 (narrow func_800F5480 3rd arg) -> 4010; option 2 (q if/else) -> 4206; option 3 (D_80096A0C byte->s32 reads) -> 4810; full rewrite with hoisted `u8 *base = (u8 *)&D_800BBC1D` for every reference -> 8013 (frame 0x28->0x30, added $s5/$s6, canonicalized to lui D_800BBC1E and cached $s5=&D-0xCD). So keep the inherited 'no base pointer local, inline casts' shape.\n\nTarget's two-base scheme: `lui/addiu $s1,%hi/lo(D_800BBC1D)` at function start; $s1 used for `lbu 0($s1)`, `lbu 1($s1)`, `addiu $a0,$s1,-0xCD/-0xAD/-0x75/-0x3D`, and `lbu $a1,-0x5($s1)` x3. Then `addiu $s0,$s1,-0x5` (reusing $s0 after temp_s0 dies) bases `addiu $a0,$s0,-0xA8/-0x70/-0x38`. Inherited candidate wrongly uses $s0/-0xC8 for the -0xCD call (first diff row 58).\n\nSecond divergent block (rows 77-102), temp_a2/temp_a1: target does `sll $s2,$s2,16` in func_800E6A94 delay slot, then `sra $a1,$s2,16` (temp_s2, kept for `addiu $a1,$a1,0x30`), `sra $v0,$s2,16`, `srl $s2,$s2,31` (LOGICAL signbit 0/1), `addu $v0,$v0,$s2`, `sra $v0,$v0,1`, `addiu $v1,$zero,0x44`, `subu $a2,$v1,$v0`. Inherited candidate emits `sra $v1,$s2,0x10` (ARITHMETIC signbit -1), `addu $s2,$v1,$s2`, clobbering $s2 and losing temp_s2.\n\nNext step: rewrite the temp_a2/temp_a1 lines to use explicit s32 locals so RTL keeps the shifted temp and uses a LOGICAL sign bit (srl 31), e.g. `u32 t = (u32)((u32)temp_s2 << 16); s32 q = (s32)(temp_s2 + (t >> 31)) >> 1;` with temp_a1 assigned before temp_a2. Address the -0xCD call by changing only that one expression's cast form, never by adding a base pointer local.\nlocal repairs (4010/4206/4810), hoisted u8* base rewrite (8013)\nAll regressed; inherited inline-cast shape remains best at 3620. Target uses srl 31 signbit; candidate uses sra 16 and clobbers $s2.",
   "by": "opencode-hy4-flash-free-4",
@@ -27931,6 +28009,15 @@
   "score_before": 9522,
   "score_after": 9522,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ee4fad36a591b1e9fc7030fea05556b845cece414a8d9e82a29dc317a3d995bc"
+ },
+ {
+  "function": "locateSegmentByGrid",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 48; 14 differing rows (2 opcode, 9 register, 1 operand, 2 inserted; advisory).\nTarget: addiu $s2, $zero, 3\nCandidate: addiu $s1, $zero, 3\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sll $v0, $v0, 0x10\n  = bgez $v0, 0xd4\nr T: addiu $s2, $zero, 3 | C: addiu $s1, $zero, 3\nr T: addiu $s2, $zero, 2 | C: addiu $s1, $zero, 2\n  = lui $at, %hi(D_800B851E)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nKey finding (verified by compile_variants on rev 1453ede... and d5787f5...): the target's `bnel $v0,$zero,.L80051824; addiu $s2,$s2,-1` is produced when the conditional-decrement variable is declared `s16 var_s2`, not `s32 var_s2`. With s32 GCC if-converts the `if (f2<a1s) var_s2--;` into `slt`+`subu $s2,$s2,$v0` (score 700, 5 mismatches). With s16 GCC emits the target branch+delay-slot (score 645, but 9 regalloc mismatches: var_s2 lands in $s1 not $s2, and the loop then inserts sll/sra sign-extension before `addiu $v0,$s1,-1`). Untested next step to try together: keep `s32 var_s2` (for the target's $s2 and extension-free loop) but write the if body with an explicit narrowing expression `var_s2 = (s16)(var_s2 - 1);` \u2014 this may block if-conversion while preserving s32 allocation. Variant 1 (s32 + if/else for the earlier s2 assignment) scored 1050, worse; do not repeat. `(s16)temp_v0_3 < 0` instead of `temp_v0_3 & 0x8000` plus `var_v1 = var_a0 << 16` after `var_a0 = 0` (rev 1453ede...) is a useful regional fix; combine it with the s2 fix.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795985000.39908,
+  "score_before": 700,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:911e84ac5cc5aa335aa70d55fd4853d2955299ed31d51be46bc479a48d47406d"
  },
  {
   "function": "func_80090EB0",
@@ -28045,6 +28132,14 @@
   "score_before": 870,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:116f2d84c3bfe64ee86d92a9b58f149b37f186a17c974b6c511a78781dd68800"
+ },
+ {
+  "function": "updateRacerSlotFlags",
+  "text": "Compiler-profile finding: the same C (rev be2499c651223c3c9201) scores 480 under the function's profile gcc-2.7.2-kmc -O1 -g, 360 with no -g, and 290 (98.5%) under -O1 -g3. search_flags ranks -g3 best of 13 variants; -O2 -g3, all sn-n64-272-* compilers and gcc-2.8.1 are worse. Remaining -g3 diff is ~12 register rows (target slt $v1,$v1,$v0 vs ours slt $v0,...; flags in $v0 vs $a0) plus one missing reload lhu 0xC($a2). Volatile/s16/s32 flag locals, comparing operand order, abs temporaries, struct-pointer rewrites and declaration reordering were all tested under -g3 and did not improve on 290. suggest() rejects the flag change until the C is exact under -g3.\n\n[Released without compiling it once; notes not checked by a compile.] Saved best 480 (rev be2499c651223c3c9201). Identical C scores 290 under gcc-2.7.2-kmc -O1 -g3 (best of 13 flag variants); -O1 no debug = 360; other compilers worse. Remaining -g3 diff: ~12 register rows (target slt $v1,$v1,$v0 / flags in $v0; ours slt $v0 / flags in $a0), 4 reordered, 1 missing lhu 0xC($a2). Tried with no improvement: operand reversal/negation, abs temps, volatile/s16/s32/u32 flag locals, shared flag local, do-while removal, struct rewrite (5620), m2c draft (1445), 6 compilers, flag variants. suggest() refuses flag-only change until exact under -g3.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795985734.182822,
+  "score_before": 480,
+  "score_after": 480
  },
  {
   "function": "drawTextureVariant",
@@ -28228,6 +28323,15 @@
   "created_at": 1795987237.462417,
   "score_before": 995,
   "score_after": 995
+ },
+ {
+  "function": "updateRacerSlotFlags",
+  "text": "Best C is saved_best revision be2499c651223c3c9201 (score 480 under the function's profile gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g). NEW FINDING: the same C scores 290 (98.5%) with -g3 instead of -g (compiler_experiments trial a6827d3622c49dff76d9); plain -O1 scores 360; sn-n64-272-0001 scores 510. The -g profile emits 2 extra nops after each mflo in the two division blocks; -g3 removes those but leaves 12 regalloc rows (target `slt $v1,$v1,$v0` / `bnez $v1` vs ours `slt $v0,$v1,$v0` / `bnez $v0` in all four abs-compare blocks), 4 reordered nops and 1 missing reload `lhu $v0,0xc($a2)`. Tested under -g3: changing the `& 2` test to `vu16` gives 250 and removes the missing reload but adds 2 extra nops; assigning the comparison into the operand variable gives 585; swapping `a >= b` to `b <= a` gives unchanged 290; s32 instead of char/short for var_v0/var_v0_2 gives 320. Under -g, the vu16 change scores 590 (worse than 480). The 480 diff is 4 extra nops + 8 slt/bnez register rows + 1 branch target (0x1bc vs 0x1cc, exactly the 4 nops).",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795987548.571294,
+  "score_before": 480,
+  "score_after": 480,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:97cf65ed8668b049435664f7210ab5eff14ee0b43e4adafdaae5decd704187d6"
  },
  {
   "function": "func_80066E04",
@@ -30775,6 +30879,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:899af04d5274e644320f171ea1ff9f82a3b59176e8dbac8903db3c11eb2f5eb6"
  },
  {
+  "function": "updateRacerSlotFlags",
+  "text": "Best under the function's own profile is 480 (saved_best be2499c651223c3c9201). Identical C scores 40 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 without -g (360/480/590 with -g, 190 under sn-n64 -O1); the vu16 reload on the &2 flag check is part of that 40. Only 4 instruction pairs remain: target `slt $v1,$v1,$v0` / `bnez $v1` vs ours `slt $v0,$v1,$v0` / `bnez $v0` in the four abs comparisons. Tried without effect: operand swap, negated comparison, explicit cmp temp, register keyword, ternary-style abs, -g3/-O2 flag variants. suggest() refused because the score isn't 0; the profile's -g must be changed in setup by the user. Shared general tip as #4294967823.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796003387.438688,
+  "score_before": 480,
+  "score_after": 480,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:97cf65ed8668b049435664f7210ab5eff14ee0b43e4adafdaae5decd704187d6"
+ },
+ {
   "function": "func_80066188",
   "text": "Score stuck at 370 (96.7%; 114 target vs 115 candidate insns, 14 regalloc + 2 extra + 1 missing). Only structural difference: candidate has extra `sll $a0,$a1,0x10` before loop; candidate regalloc = pointer in $a2, `var_a2` in $t0, `var_t0` in $t2; target = pointer in $a0, `var_a2` in $a2, `var_t0` in $t0. Target recomputes abs in loop as `sll $a2,$a1,16; sra $v0,$a2,16; bltzl/negu`; candidate keeps a sign-extended arg1 in $a0 and does `sra $v0,$a0,16; sll $t0,$v0,16`. Tried: search_flags (13 flag variants all 370), try_local_repairs branch_orientation (1255), shift_assign_split (370), declaration_order (370), compile_variants: `var_v0_3=(s16)var_a2; abs(...)` (1015), `s16 var_t0` (1060), swapping declarations of var_a2/var_t0 (370). Saved-best C retained.\ncompile_variants on revision 2895c2a4ff761c757aa9: (1) loop tail `var_a2 = arg1<<16; var_v0_3 = (s16)var_a2; abs(var_v0_3)` => 1015; (2) `s16 var_t0` => 1060; (3) declaration order var_t0/var_a2 swapped => 370; try_local_repairs declaration_order/shift_assign_split => 370; all 13 search_flags variants => 370\nNo improvement over 370; variant 1 and 2 changed the code shape substantially (32/20 mismatch rows), so a targeted reorder is needed rather than replacing the loop-tail expression",
   "by": "opencode-hy4-flash-free-7",
@@ -32590,6 +32703,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  },
  {
+  "function": "updateRacerSlotFlags",
+  "text": "func_8002C894 is a 99.8% near-match under the compiler that actually built it. Correct profile: gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (NO -g). The project/function effective profile wrongly adds -g; with -g, two extra nops appear after each mflo and the tail jump changes, so judge scores are 480/590 and cannot reach 0 from any C spelling I tried. `suggest` with the no-g source was refused because the C is not byte-exact (score 40). Best no-g source is compiler_experiments trial_id=3a8aeaf4eef6aaf7ebd9 (retrieve with get_compiler_trial): current saved_best source plus ONE qualifier change, `u16*` -> `vu16*` in the `if (!((*((u16*)...+0xC)) & 2))` load. That scores 40 with ONLY 8 register diffs: four instances of target `slt $v1,$v1,$v0; bnez $v1,...` vs ours `slt $v0,$v1,$v0; bnez $v0,...` (at 0x1bc, 0x220, 0x284, 0x2e8). Tried and FAILED to shift that register: expression spelling (Y<=X, !(X<Y), cast-to-bool, abs() builtin, assigning result into an abs variable, switch/goto/do-break forms), declaration order, dummy locals, `register` hints, char->s32 widths, removing the do-while wrapper (much worse, 600), -fno-* flags, -mips2, -O2, all other GCC/SN/IDO compilers (all >=565). The 40-point diff survives every C-level and flag perturbation, so it looks like a GCC 2.7.2 allocation tie-break. If a future agent changes the effective profile to no-g, start from trial 3a8aeaf4's source.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796013447.779007,
+  "score_before": 480,
+  "score_after": 480,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:97cf65ed8668b049435664f7210ab5eff14ee0b43e4adafdaae5decd704187d6"
+ },
+ {
   "function": "func_802401D4_code_8022EED0",
   "text": "Verified best 505 (97.3%, 192 target vs 194 ours, 15 diff rows), all in tail from row 122. Target keeps one base $s0=&D_800BCFA9 for lbu($s0), addiu $v0,$s0,-0x7E5, addiu $a1,$s0,0xF0 and later +0xE/+0xD6. Baseline emits separate bases ($s1 for lbu, $s0 for offsets) and computes arg0*4 before subtracting 0x7E5. Reordering expression via inline_fn got 900 (GCC canonicalized -0x7E5 to D_800BC7C4, all later offsets became 0x8d5/0x7f3/0x8bb). A shared base local got 1345 (extra lui/addiu). Using &D_800BCFA9 for the index load got 830 (loses %lo materialization). Register offsets s1/s2 vs s2/s3 follow from the base issue. Need a source form that keeps symbol D_800BCFA9 as one register and subtracts 0x7E5 from that register value.",
   "by": "opencode-hy4-flash-free-6",
@@ -33800,6 +33922,15 @@
   "score_before": 165,
   "score_after": 165,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:3681ec4bff8b7a6d4ecf8f78ae97b13e97f8eed8e7404fc5059124ba771032e3"
+ },
+ {
+  "function": "updateRacerSlotFlags",
+  "text": "Baseline score 480 (97.5%), revision 439b01b01bd103693209, current profile KMC GCC 2.7.2 -G0 -mips3 -mgp32 -mfp32 -O1 -g. 19 diff rows: two extra `nop` pairs after each `mflo` in the two division blocks; register allocation in flag blocks (target `slt $v1,$v1,$v0; bnez $v1`, `ori/andi/sh $v0,0xc($a2)`; candidate uses $v0 as slt dest and $a0 for flags), one missing redundant `lhu $v0,0xc($a2)` before `andi $v0,$v0,2`. Tried `register` hints on the three u16 locals, flipping `>=` to `<=`, removing the inner do-while abs wrapper: all 480 with identical assembly; widening var_v0/var_v0_2 to s32 gave 510. Compiler profiles on the same C: -O1 -g3 = 290, -O1 (no -g) = 360, project -O1 -g = 480; -O2/gp32 variations worse. No profile reached 0.\nFour C-level variants (register u16 locals, reversed comparison, removed do-while abs wrapper, widened clamp locals) all left assembly unchanged (480) or got worse (510). search_flags/compiler_experiments measured -g3=290, no-g=360, -g=480 on the identical C.\nNo assembly change from the C variants; only the compiler flags changed the measured score.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796019561.680376,
+  "score_before": 480,
+  "score_after": 480,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:97cf65ed8668b049435664f7210ab5eff14ee0b43e4adafdaae5decd704187d6"
  },
  {
   "function": "updateRacerSpeed",
@@ -53056,136 +53187,5 @@
   "score_before": 400,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ad91f6f5875076603b8a317482be87c1de29fe7fd35d7c57506fa024067cd28b"
- },
- {
-  "function": "updateRacerSlotFlags",
-  "text": "Compiled the cleaned rewrite under the project profile: 1695 (91.3%), saved best 510 unchanged. Under gcc-2.7.2-kmc -g3 the handoff draft (320) is still the closer form. Differences are almost all register allocation: target uses $a1 for the D_8009B680 base and $a3 for the 0x60 pointer; the draft uses $v1/$a0. Next step: under the project profile, keep the handoff draft's var_v0/var_v0_2 split and compare the constant placement; the missing lhu $v0,0xc($a2) remains open.",
-  "by": "claude-haiku-8",
-  "created_at": 1795915241.3318841,
-  "score_before": 1695,
-  "score_after": 1695,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:97cf65ed8668b049435664f7210ab5eff14ee0b43e4adafdaae5decd704187d6"
- },
- {
-  "function": "updateRacerSlotFlags",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Current state from the handoffs: the saved C scores 510 under its own profile, 390 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, and 320 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g3. Differences are mostly register allocation: the target uses $a1 for the D_8009B680 base and $a3 for the 0x60 pointer, and the draft uses $v1/$a0. Next step: run try_compiler with the 320 source under gcc-2.7.2-kmc, then keep the var_v0/var_v0_2 split and compare register assignment.",
-  "by": "claude-haiku-6",
-  "created_at": 1795938511.496181,
-  "score_before": 510,
-  "score_after": 510
- },
- {
-  "function": "updateRacerSlotFlags",
-  "text": "Recompiled the saved best source under the project profile: score 510 (97.3%), 195 target vs 196 candidate instructions, no change. Still missing the target's `lhu $v0, 0xc($a2)` before the clamp/flag logic; the rest is register choice (target uses $v0 for the \u00b10x32 clamp constants, candidate uses $v1). Next step: add one read of `temp_a2_2->0xC` into a local (u16 flags = ...) before the first `if (var_v1 >= 0x15)` and see whether the missing load appears; then fix the clamp registers.",
-  "by": "claude-haiku-1",
-  "created_at": 1795940591.4833121,
-  "score_before": 510,
-  "score_after": 510,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:97cf65ed8668b049435664f7210ab5eff14ee0b43e4adafdaae5decd704187d6"
- },
- {
-  "function": "updateRacerSlotFlags",
-  "text": "Profile probe: this saved C scores 390 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (267 functions of this project were built with it), 510 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795892753.464323,
-  "score_before": 510,
-  "score_after": 390
- },
- {
-  "function": "updateRacerSlotFlags",
-  "text": "Compiler profile ambiguity: function brief says gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g but -g3 scores 305 vs -g 495. If -g3 ever reaches exact, use suggest(function, compiler=gcc-2.7.2-kmc, flags=-G0 -mips3 -mgp32 -mfp32 -O1 -g3, source=..., text=...) to recheck/save. Remaining (-g3) diffs: one extra `nop` after each `mflo` (candidate, target none) shifting branch offsets; clamp constants 0x32/-0x32 in $v1 (target $v0); `slt` dest $v0 vs target $v1; `ori`/`andi` for flag bits dest $a0 vs target $v0; candidate CSEs the flag 0xc(a2) value into $a0 where target re-reads with `lhu $v0,0xc($a2)`. Untested: replace repeated `*(u16*)(temp_a2_2+0xC)` reads with a local `u16 flags` written back once per block (may force the lhu reload), and try -g3 with -mcpu=vr4300/-mips3 variants to kill the mflo nop. Data: D_8009B680 (extern char[]). Matched twin func_8002C71C uses same `(i*stride)+D_8009B...` pointer idiom.\ncompile_and_diff baseline (score 495, -g); compiler_experiments across 12 profiles; try_local_repairs(compare=true) branch_orientation swaps on 4 flag blocks\n-g3 gives 305 (much better than -g 495); sn-n64-272-0001/-0001-as0004 give 375/375, -O2 gives 4690. Branch-orientation swaps all worse (800/1015/1150), move-on 4/4.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795984474.772158,
-  "score_before": 495,
-  "score_after": 495,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:97cf65ed8668b049435664f7210ab5eff14ee0b43e4adafdaae5decd704187d6"
- },
- {
-  "function": "updateRacerSlotFlags",
-  "text": "Compiler-profile finding: the same C (rev be2499c651223c3c9201) scores 480 under the function's profile gcc-2.7.2-kmc -O1 -g, 360 with no -g, and 290 (98.5%) under -O1 -g3. search_flags ranks -g3 best of 13 variants; -O2 -g3, all sn-n64-272-* compilers and gcc-2.8.1 are worse. Remaining -g3 diff is ~12 register rows (target slt $v1,$v1,$v0 vs ours slt $v0,...; flags in $v0 vs $a0) plus one missing reload lhu 0xC($a2). Volatile/s16/s32 flag locals, comparing operand order, abs temporaries, struct-pointer rewrites and declaration reordering were all tested under -g3 and did not improve on 290. suggest() rejects the flag change until the C is exact under -g3.\n\n[Released without compiling it once; notes not checked by a compile.] Saved best 480 (rev be2499c651223c3c9201). Identical C scores 290 under gcc-2.7.2-kmc -O1 -g3 (best of 13 flag variants); -O1 no debug = 360; other compilers worse. Remaining -g3 diff: ~12 register rows (target slt $v1,$v1,$v0 / flags in $v0; ours slt $v0 / flags in $a0), 4 reordered, 1 missing lhu 0xC($a2). Tried with no improvement: operand reversal/negation, abs temps, volatile/s16/s32/u32 flag locals, shared flag local, do-while removal, struct rewrite (5620), m2c draft (1445), 6 compilers, flag variants. suggest() refuses flag-only change until exact under -g3.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795985734.182822,
-  "score_before": 480,
-  "score_after": 480
- },
- {
-  "function": "updateRacerSlotFlags",
-  "text": "Best C is saved_best revision be2499c651223c3c9201 (score 480 under the function's profile gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g). NEW FINDING: the same C scores 290 (98.5%) with -g3 instead of -g (compiler_experiments trial a6827d3622c49dff76d9); plain -O1 scores 360; sn-n64-272-0001 scores 510. The -g profile emits 2 extra nops after each mflo in the two division blocks; -g3 removes those but leaves 12 regalloc rows (target `slt $v1,$v1,$v0` / `bnez $v1` vs ours `slt $v0,$v1,$v0` / `bnez $v0` in all four abs-compare blocks), 4 reordered nops and 1 missing reload `lhu $v0,0xc($a2)`. Tested under -g3: changing the `& 2` test to `vu16` gives 250 and removes the missing reload but adds 2 extra nops; assigning the comparison into the operand variable gives 585; swapping `a >= b` to `b <= a` gives unchanged 290; s32 instead of char/short for var_v0/var_v0_2 gives 320. Under -g, the vu16 change scores 590 (worse than 480). The 480 diff is 4 extra nops + 8 slt/bnez register rows + 1 branch target (0x1bc vs 0x1cc, exactly the 4 nops).",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795987548.571294,
-  "score_before": 480,
-  "score_after": 480,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:97cf65ed8668b049435664f7210ab5eff14ee0b43e4adafdaae5decd704187d6"
- },
- {
-  "function": "updateRacerSlotFlags",
-  "text": "Best under the function's own profile is 480 (saved_best be2499c651223c3c9201). Identical C scores 40 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 without -g (360/480/590 with -g, 190 under sn-n64 -O1); the vu16 reload on the &2 flag check is part of that 40. Only 4 instruction pairs remain: target `slt $v1,$v1,$v0` / `bnez $v1` vs ours `slt $v0,$v1,$v0` / `bnez $v0` in the four abs comparisons. Tried without effect: operand swap, negated comparison, explicit cmp temp, register keyword, ternary-style abs, -g3/-O2 flag variants. suggest() refused because the score isn't 0; the profile's -g must be changed in setup by the user. Shared general tip as #4294967823.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796003387.438688,
-  "score_before": 480,
-  "score_after": 480,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:97cf65ed8668b049435664f7210ab5eff14ee0b43e4adafdaae5decd704187d6"
- },
- {
-  "function": "updateRacerSlotFlags",
-  "text": "func_8002C894 is a 99.8% near-match under the compiler that actually built it. Correct profile: gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (NO -g). The project/function effective profile wrongly adds -g; with -g, two extra nops appear after each mflo and the tail jump changes, so judge scores are 480/590 and cannot reach 0 from any C spelling I tried. `suggest` with the no-g source was refused because the C is not byte-exact (score 40). Best no-g source is compiler_experiments trial_id=3a8aeaf4eef6aaf7ebd9 (retrieve with get_compiler_trial): current saved_best source plus ONE qualifier change, `u16*` -> `vu16*` in the `if (!((*((u16*)...+0xC)) & 2))` load. That scores 40 with ONLY 8 register diffs: four instances of target `slt $v1,$v1,$v0; bnez $v1,...` vs ours `slt $v0,$v1,$v0; bnez $v0,...` (at 0x1bc, 0x220, 0x284, 0x2e8). Tried and FAILED to shift that register: expression spelling (Y<=X, !(X<Y), cast-to-bool, abs() builtin, assigning result into an abs variable, switch/goto/do-break forms), declaration order, dummy locals, `register` hints, char->s32 widths, removing the do-while wrapper (much worse, 600), -fno-* flags, -mips2, -O2, all other GCC/SN/IDO compilers (all >=565). The 40-point diff survives every C-level and flag perturbation, so it looks like a GCC 2.7.2 allocation tie-break. If a future agent changes the effective profile to no-g, start from trial 3a8aeaf4's source.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796013447.779007,
-  "score_before": 480,
-  "score_after": 480,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:97cf65ed8668b049435664f7210ab5eff14ee0b43e4adafdaae5decd704187d6"
- },
- {
-  "function": "updateRacerSlotFlags",
-  "text": "Baseline score 480 (97.5%), revision 439b01b01bd103693209, current profile KMC GCC 2.7.2 -G0 -mips3 -mgp32 -mfp32 -O1 -g. 19 diff rows: two extra `nop` pairs after each `mflo` in the two division blocks; register allocation in flag blocks (target `slt $v1,$v1,$v0; bnez $v1`, `ori/andi/sh $v0,0xc($a2)`; candidate uses $v0 as slt dest and $a0 for flags), one missing redundant `lhu $v0,0xc($a2)` before `andi $v0,$v0,2`. Tried `register` hints on the three u16 locals, flipping `>=` to `<=`, removing the inner do-while abs wrapper: all 480 with identical assembly; widening var_v0/var_v0_2 to s32 gave 510. Compiler profiles on the same C: -O1 -g3 = 290, -O1 (no -g) = 360, project -O1 -g = 480; -O2/gp32 variations worse. No profile reached 0.\nFour C-level variants (register u16 locals, reversed comparison, removed do-while abs wrapper, widened clamp locals) all left assembly unchanged (480) or got worse (510). search_flags/compiler_experiments measured -g3=290, no-g=360, -g=480 on the identical C.\nNo assembly change from the C variants; only the compiler flags changed the measured score.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796019561.680376,
-  "score_before": 480,
-  "score_after": 480,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:97cf65ed8668b049435664f7210ab5eff14ee0b43e4adafdaae5decd704187d6"
- },
- {
-  "function": "locateSegmentByGrid",
-  "text": "Draft compiles now (score 2965 with the m2c draft's unrolled-looking loops; saved best 2505 is better). First mismatch: target has `bltzl $v0` (branch-likely) where mine has `bgez`, and a `sll $v1,$a1,0x10` pair that the draft's var_v1 shift creates differently. Register allocation for temp_v0_3/temp_v0_4 differs (target reloads lh from D_800B8514 into $v1, mine into $a0). Next step: restore saved_best and try writing the `if (temp < 0)` blocks as separate conditions on the sign-extended s16 to produce the bltzl form.",
-  "by": "claude-haiku-7",
-  "created_at": 1795915236.608078,
-  "score_before": 2965,
-  "score_after": 2965,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:911e84ac5cc5aa335aa70d55fd4853d2955299ed31d51be46bc479a48d47406d"
- },
- {
-  "function": "locateSegmentByGrid",
-  "text": "Not matched. My clean rewrite (no m2c scaffolding, s16 vars, while loops) scores 4087 (79%), worse than the saved best 2505, so the saved best is still the starting point. Target frame is 0x28 with ra, s3, s2, s1, s0 saved; mine is 0x30 with an extra slot, so one live value too many across the func_80051A38 loop. Also the target loads `*(s16*)D_800B8514` through `lui/lw` and starts with `andi 0x1fff` of D_800B84E8 before the first `bltzl`; mine computes the divide first. Next step: restore saved_best, reorder so the D_800B84E8 masking and `bltzl` come first, and check that the loop counter var_s2 is not kept live across the inner call.",
-  "by": "claude-haiku-3",
-  "created_at": 1795938580.4880362,
-  "score_before": 2505,
-  "score_after": 2505
- },
- {
-  "function": "locateSegmentByGrid",
-  "text": "Session 4 (haiku-5): saved best 2505 rechecked. Tried: (a) try_local_repairs compare: target_call_arity / default_into_then / halfword_sign_test gave 2505 (no change), 2965 and others worse. (b) Using temp_v1 (declared s16) as the divisor for `lh` instead of temp_v0_4: first diff moved, but the frame became 0x30 with an extra saved slot and the candidate scored 3442, worse. The target frame is 0x28 with ra,s3,s2,s1,s0 saved; any version that keeps an extra live s16 across the func_80051A38 loop gets 0x30. Next step: restore saved_best, then make the `lh` divisor a single temporary that dies before the loop (for example `temp_v1` assigned and used only in the div/mod lines, with `var_s3`/`var_s2` declared after the divisions so they are allocated to s-registers later). Confirm the frame size is 0x28 before tuning register order.",
-  "by": "claude-haiku-4",
-  "created_at": 1795940643.671198,
-  "score_before": 2965,
-  "score_after": 2505,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:911e84ac5cc5aa335aa70d55fd4853d2955299ed31d51be46bc479a48d47406d"
- },
- {
-  "function": "locateSegmentByGrid",
-  "text": "Session haiku-1: rechecked saved best (2505) is still the starting point. Clean rewrite using direct *(s16*) field reads and inline (s32)(x&0x1FFF)/128 scored 2965 (not better). First diff is the divide-by-128 prologue: target does andi 0x1FFF; bltzl $v0 with addiu $v0,0x7f in the delay slot (signed-division fixup) then sra 7, then lh $v1 and div $zero,$v0,$v1. Mine emits bgez and moves to $v1 first, so the divisor lives in $a0 instead of $v1. Untested next step: make the masked value s16 (or cast through s16) so GCC emits the bltzl fixup, then fix the divisor register by keeping the s16 temp for lh as the divisor.",
-  "by": "claude-haiku-1",
-  "created_at": 1795941596.649725,
-  "score_before": 2505,
-  "score_after": 2505,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:911e84ac5cc5aa335aa70d55fd4853d2955299ed31d51be46bc479a48d47406d"
- },
- {
-  "function": "locateSegmentByGrid",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 48; 14 differing rows (2 opcode, 9 register, 1 operand, 2 inserted; advisory).\nTarget: addiu $s2, $zero, 3\nCandidate: addiu $s1, $zero, 3\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sll $v0, $v0, 0x10\n  = bgez $v0, 0xd4\nr T: addiu $s2, $zero, 3 | C: addiu $s1, $zero, 3\nr T: addiu $s2, $zero, 2 | C: addiu $s1, $zero, 2\n  = lui $at, %hi(D_800B851E)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nKey finding (verified by compile_variants on rev 1453ede... and d5787f5...): the target's `bnel $v0,$zero,.L80051824; addiu $s2,$s2,-1` is produced when the conditional-decrement variable is declared `s16 var_s2`, not `s32 var_s2`. With s32 GCC if-converts the `if (f2<a1s) var_s2--;` into `slt`+`subu $s2,$s2,$v0` (score 700, 5 mismatches). With s16 GCC emits the target branch+delay-slot (score 645, but 9 regalloc mismatches: var_s2 lands in $s1 not $s2, and the loop then inserts sll/sra sign-extension before `addiu $v0,$s1,-1`). Untested next step to try together: keep `s32 var_s2` (for the target's $s2 and extension-free loop) but write the if body with an explicit narrowing expression `var_s2 = (s16)(var_s2 - 1);` \u2014 this may block if-conversion while preserving s32 allocation. Variant 1 (s32 + if/else for the earlier s2 assignment) scored 1050, worse; do not repeat. `(s16)temp_v0_3 < 0` instead of `temp_v0_3 & 0x8000` plus `var_v1 = var_a0 << 16` after `var_a0 = 0` (rev 1453ede...) is a useful regional fix; combine it with the s2 fix.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795985000.39908,
-  "score_before": 700,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:911e84ac5cc5aa335aa70d55fd4853d2955299ed31d51be46bc479a48d47406d"
  }
 ]

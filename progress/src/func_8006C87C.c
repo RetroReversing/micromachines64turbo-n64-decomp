@@ -1,4 +1,4 @@
-s32 func_8006A944();
+s32 initRaceObjectSlots();
 s32 func_8006AC50();
 s32 func_8006AD84();
 s32 func_8006B03C();
@@ -44,7 +44,7 @@ void func_8006C87C(s32 arg0) {
     D_800BE258 = 0;
     switch (arg0 & 0xFFFF) {
     case 0xB:
-        func_8006A944();
+        initRaceObjectSlots();
         return;
     case 0xC:
         func_8006AC50();
