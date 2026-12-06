@@ -1,4 +1,4 @@
-s32 func_8002FAD4(s32, s32);
+s32 loadAssetSegmentPair(s32, s32);
 s16 func_8002FC9C(s32);
 s16 getRacerAssetIndex(s32);
 s32 loadAssetPairToSlot(s16, s32);
@@ -21,7 +21,7 @@ extern s32 slotAssetIds;
     u8 *idBase;
 
     if (reload & 0xFF) {
-        func_8002FAD4(D_800AD450, D_800AD44C);
+        loadAssetSegmentPair(D_800AD450, D_800AD44C);
     }
     slotCount = 2;
     if ((*(u8 *)((s8 *)gameState + 0x70)) == 7) {

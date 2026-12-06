@@ -1,0 +1,18 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+s32 dmaRomToRam();
+s32 func_80088164();
+s32 relocateVoiceRecord();
+s32 func_800886D4();
+extern char D_B00D97B0[];
+extern char D_B00DB4D0[];
+extern char D_B011DDD0[];
+extern char segmentARomStart[];
+
+/* Copies two ROM segments into RAM, then relocates the asset pointers in both loaded regions. */ void loadAssetSegmentPair(s32 ramCodeBase, s32 ramDataBase) {
+    dmaRomToRam(D_B00D97B0, ramCodeBase, D_B00DB4D0 - (s32) &D_B00D97B0);
+    dmaRomToRam(D_B011DDD0, ramDataBase, segmentARomStart - (s32) &D_B011DDD0);
+    do { } while (0);
+    func_80088164(ramCodeBase, D_B00DB4D0);
+    relocateVoiceRecord(ramDataBase);
+    func_800886D4(ramDataBase, ramCodeBase);
+}

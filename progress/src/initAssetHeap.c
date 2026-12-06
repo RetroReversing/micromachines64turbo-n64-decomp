@@ -1,5 +1,5 @@
 s32 dmaRomToRam();
-s32 func_8002FAD4();
+s32 loadAssetSegmentPair();
 s32 func_8002FC0C();
 s32 loadSecondaryAssetSegments();
 s32 loadOverlaySegments();
@@ -35,7 +35,7 @@ inline static s32 inline_fn()
   heapPtr += 0x1D58;
   D_800AD44C = heapPtr;
   heapPtr += 0x1058;
-  func_8002FAD4(D_800AD450, D_800AD44C);
+  loadAssetSegmentPair(D_800AD450, D_800AD44C);
   dmaSize = inline_fn();
   heapPtr = (char *) ((((s32) heapPtr) + 7) & alignMask);
   gDmaRamBase = (s32) heapPtr;
