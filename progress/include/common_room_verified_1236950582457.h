@@ -25,3 +25,18 @@ typedef int s32_bool;
 s32 func_80030AC0(s16, s32);
 
 typedef struct { s32 f[8]; } CopyStruct32x8;
+
+/* Per-voice tremolo state, as seen by stepVoiceTremolo (offsets in the voice record). */
+typedef struct VoiceTremolo {
+    u8 pad00[0xC];
+    u32 playbackTime;      /* 0x0C */
+    u8 pad10[0x84];
+    u32 nextStepTime;      /* 0x94: advances by 0x100 per step */
+    u8 pad98[0x25];
+    u8 level;              /* 0xBD: 0x00..0x7F */
+    u8 padBE[0x16];
+    u8 rate;               /* 0xD4: added to fraction each step */
+    u8 padD5[4];
+    u8 fraction;           /* 0xD9: carries into level every 0x40 */
+    u8 direction;          /* 0xDA: 0 = rising, 1 = falling */
+} VoiceTremolo;
