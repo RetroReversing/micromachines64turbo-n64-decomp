@@ -41,7 +41,7 @@ s32 refreshRaceHudState();
 s32 func_800EBABC();
 s32 initializeRaceHudSprites();
 s32 initRaceHud();
-s32 func_800EC308();
+s32 startRaceHudMenuAnims();
 s32 updateKartDriving();
 s32 func_800EE494();
 void updateRaceHud();
@@ -310,7 +310,7 @@ switch_1_12:
                     case 3:                         /* switch 3 */
                     case 4:                         /* switch 3 */
                     case 11:                        /* switch 3 */
-                        func_800EC308();
+                        startRaceHudMenuAnims();
                         break;
                     default:                        /* switch 3 */
                         M2C_FIELD(raceHudBase, u16 *, 0x898) = 1U;

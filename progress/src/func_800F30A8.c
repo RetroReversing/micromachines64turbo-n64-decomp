@@ -16,7 +16,7 @@ s32 startMenuTransition();
 s32 func_800EB0A0();
 s32 refreshRaceHudState();
 s32 func_800EB974();
-s32 func_800EC308();
+s32 startRaceHudMenuAnims();
 s32 func_800F207C();
 s32 func_800F211C();
 s32 initializeRaceHudPlayers();
@@ -158,7 +158,7 @@ char *__repair_phase___base_D_80108178;
         startMenuTransition(5, 3);
         initializeRaceHudPlayers();
         func_800F2F94();
-        func_800EC308();
+        startRaceHudMenuAnims();
       }
       else
       {
