@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 
 extern void *raceHudBase;
 
-s32 updateBlinkPhase(void) {
-    s32 var_v0;
+/* Returns 1 while the HUD blink counter is below 15, otherwise wraps the counter to 0 once it reaches 20 and returns 0. */ s32 updateBlinkPhase(void) {
+    s32 isHidden;
 
-    var_v0 = 1;
+    isHidden = 1;
     if ((u16) M2C_FIELD(raceHudBase, u16 *, 4) < 0xFU) {
-        return var_v0;
+        return isHidden;
     }
     if ((u16) M2C_FIELD(raceHudBase, u16 *, 4) >= 0x14U) {
         M2C_FIELD(raceHudBase, u16 *, 4) = 0U;
     }
-    var_v0 = 0;
-    return var_v0;
+    isHidden = 0;
+    return isHidden;
 }
