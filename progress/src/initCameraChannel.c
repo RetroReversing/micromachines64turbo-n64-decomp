@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 initCameraChannel(void *arg0, s32 arg1) {
+s32 func_800E4624(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0) = (s32) (arg1 << 8);
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
