@@ -16,27 +16,27 @@ extern void *gameState;
 extern u8 groupSlotCounts[];
 extern u8 groupSlotCountsAlt[];
 
-s32 sumGroupSlots(s32 arg0, s32 arg1) {
-    s32 temp_v0;
-    u8 var_a3;
-    s32 var_v1;
-    u8 temp_a2;
-    s32 value;
+/* Totals the slot counts of the first groupCount groups, using the alternate count table for two game states, and adds extraSlots. */ s32 sumGroupSlots(s32 groupCount, s32 extraSlots) {
+    s32 index;
+    u8 total;
+    s32 i;
+    u8 stateByte;
+    s32 slotCount;
 
-    var_a3 = 0;
-    var_v1 = 0;
-    if (arg0 > 0) {
-        temp_a2 = M2C_FIELD(gameState, u8 *, 0x70);
+    total = 0;
+    i = 0;
+    if (groupCount > 0) {
+        stateByte = M2C_FIELD(gameState, u8 *, 0x70);
         do {
-            temp_v0 = var_v1 & 0xFF;
-            if ((temp_a2 == 4) || (temp_a2 == 6)) {
-                value = *(groupSlotCountsAlt + temp_v0);
+            index = i & 0xFF;
+            if ((stateByte == 4) || (stateByte == 6)) {
+                slotCount = *(groupSlotCountsAlt + index);
             } else {
-                value = *(groupSlotCounts + temp_v0);
+                slotCount = *(groupSlotCounts + index);
             }
-            var_a3 += value;
-            var_v1 += 1;
-        } while ((var_v1 & 0xFF) < arg0);
+            total += slotCount;
+            i += 1;
+        } while ((i & 0xFF) < groupCount);
     }
-    return (var_a3 & 0xFF) + arg1;
+    return (total & 0xFF) + extraSlots;
 }
