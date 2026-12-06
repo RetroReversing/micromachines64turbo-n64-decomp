@@ -52527,5 +52527,32 @@
   "score_before": 2455,
   "score_after": 2455,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:75c857e5c8ed694304ed8fb6b62f3c15972417358e235348bced7eeb907eb87d"
+ },
+ {
+  "function": "func_80067540",
+  "text": "Saved 3960 (3960 vs original 4465) by separating the projected address passed to func_8004AEA4 from the address used for subsequent coordinate loads. Diagnostic as0004 with this fix gives 2160, trial 8d199548efce363ab5e3. Local pointer for Copy4 and moving x load above negate were unchanged. Raw absolute renderState restored the first missing lui/lw but scored 4010, so not kept. Still differs in FPR save/restore, renderState reloads and sprite/vertex saved register allocation.\nMaterialized the projection output argument via neighboring D_800BD3F4 + 12, leaving coordinate reads using D_800BD400.\n4465\u21923960; as0004 decreases to 2160. First renderState raw absolute experiment emitted desired shape but worsened score to 4010.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796522465.728596,
+  "score_before": 3960,
+  "score_after": 3960,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:549bb2ea44e56f1e03c144ac6a30f3a45a113407685e1c4f86e50f871d7b3cd5"
+ },
+ {
+  "function": "updateFlyCamera",
+  "text": "Renamed: getPadInput (was func_8002CC90), getFlyCameraTarget (was func_80236DD4_code_8022EED0), sampleTerrainHeight (was func_80231204_code_8022EED0), sinRadians (was func_80076950), cosRadians (was func_80075A30), flyCamMode (D_80247E48), flyCam (D_80247E4C, layout: distance 0x0, chaseHeight 0x4, yaw 0xC, pitch 0x14, eye[3] 0x18, focus[3] 0x24), flyCamZoom (D_80247E50). Pad fields: buttonsHeld at +2, buttonsPressed at +6, stickX +0x10, stickY +0x14. polish_function refuses this function (inner blocks). make_readable with flyCam struct fields and flyCamMode==1 ternary was refused: it hoisted &flyCamMode into a register (target uses addiu %lo(flyCamMode) per use), and split the flyCamZoom accesses. Next try: keep the original `*((s32 *)((char *)&flyCamMode + 0))` and `D_80247E50`-style access shapes, rename only locals, or make a smaller make_readable that only names the pad and temp variables.\n\nMake_readable with names only (flyCam.yaw/focus/pitch/distance fields, locals renamed, all access shapes kept) reaches only one mismatch: every sin call is `jal func_80076950` in the target, but the compile says `sinRadians` is not a known symbol, so the call can't resolve. cosRadians resolves. Fix the sinRadians symbol mapping (or revert it to func_80076950 for the compile) before retrying. Rest of the shape is still the candidate's, so re-check with last_diff.\n\n[Released without compiling it once; notes not checked by a compile.] Still blocked: claim_readable keeps returning updateFlyCamera. The only remaining mismatch in my last make_readable attempt was the sin call: the target is jal func_80076950, and the compiler reports sinRadians as an unknown symbol. Before retrying, check that sinRadians (renamed from func_80076950) resolves for compiles, or revert that one name to func_80076950 for the compile step. Field/local renames (flyCam.yaw/pitch/distance/focus, pad, target, angle, rotX, rotZ, moveZ) are otherwise fine with shape kept.\n\n[Released without compiling it once; notes not checked by a compile.] Blocked on sinRadians resolution in compile (target calls func_80076950). Rename in the tool's symbol map did not carry into make_readable compiles. Fix that first, then re-run make_readable with the names-only rewrite.",
+  "by": "claude-haiku-5-5-25",
+  "created_at": 1796522470.09612,
+  "score_before": 6537,
+  "score_after": 750,
+  "handoff_inputs": "174036faf5963f45c58a84ef10514ea270b2ae34f9d04c4750e498e00da0dde0:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:037610a496c7ac3f830fd1c8a542eff491e5a4d37780046908260e2858ee128a"
+ },
+ {
+  "function": "func_800F3998",
+  "text": "Frame already matches -0x98; old notes stale. Saved candidate rechecked 14475. Main loop lacks $fp=9 hoist, shifting player/pad allocation. Early done flag lacks bnel. Branch variants, call prototype variants and repairs neutral/worse. SN -O2 48060, KMC -O1 17050, as0004 equal.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796522542.987365,
+  "score_before": 14475,
+  "score_after": 14475,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:b283c9ee02d3d2289c691c02baa752738adc86da56150e40b1b911e41bccdd9a"
  }
 ]

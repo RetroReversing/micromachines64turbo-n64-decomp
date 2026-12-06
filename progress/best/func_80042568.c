@@ -410,7 +410,7 @@ room_byte:
             var_s2_7 = var_s2_6 + 2;
             var_s3_3 = 0;
             if (var_s3_3 < (s32)M2C_FIELD(var_s4, u16 *, 0xB6)) {
-                u16 *id = &unksp1E;
+                volatile u16 *id = &unksp1E;
                 u16 *pos = &D_800B2D14;
                 do {
                     func_800477C8(&D_800B2D08, var_s2_7, 8);
@@ -473,12 +473,11 @@ block_49:
                         if (((D_80093278 != 0x4B) || (var_v0 = 0x1F4, (unksp1E != 5))) && (((D_80093278 / 10) != 7) || (var_v0 = 0xFA, (unksp1E != 0x24))) && ((D_80093278 != 0x22) || (var_v0 = 0x154, (unksp1E != 0x25)))) {
                             var_v0 = 0x64;
                             if ((D_80093278 / 10) == 3) {
-                                var_v0 = 0x64;
-                                if (unksp1E == 0x13) {
-                                    var_v0 = 0x1F4;
-                                }
+                                if (unksp1E != 0x13) goto object_value;
+                                var_v0 = 0x1F4;
                             }
                         }
+object_value:
                         M2C_FIELD(temp_v0_3, s16 *, 0x70) = var_v0;
                     }
                     var_s3_3 += 1;
@@ -513,7 +512,7 @@ block_49:
     var_s2_8 = var_s2_3 + 2;
     temp_v0_4 = (u16) D_800B31B4;
     var_s3_5 = 0;
-    if (var_s3_5 < (s32)*(volatile u16 *)&D_800B31B4) {
+    if (var_s3_5 < (s32)(u16)D_800B31B4) {
         do {
             func_800477C8(&sp1B, var_s2_8, 1);
             temp_s2_27 = var_s2_8 + 1;
@@ -538,7 +537,7 @@ block_49:
                     u16 old;
                     s32 swap;
                     var_a1 = var_s3_6 * 4;
-                    temp_a0 = (var_s3_6 + 1) * 4;
+                    temp_a0 = var_a1 + 4;
                     swap = M2C_FIELD(&D_800B3020, u16 *, var_a1) > M2C_FIELD(&D_800B3020, u16 *, temp_a0);
                     ++var_s3_6;
                     if (swap) {

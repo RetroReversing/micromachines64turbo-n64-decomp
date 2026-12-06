@@ -1,4 +1,4 @@
-f32 func_80076950(f32);
+f32 sinRadians(f32);
 
 typedef struct {
     u8 pad0[0x20];
@@ -19,7 +19,7 @@ f32 func_8008A3CC(Obj_8008A3CC *arg0) {
 
     delta = arg0->fAA - arg0->fB6;
     if (delta > 0) {
-        value = func_80076950((f32)delta * arg0->fDC) * arg0->f20;
+        value = sinRadians((f32)delta * arg0->fDC) * arg0->f20;
         arg0->f68 = value;
     } else {
         return 0.0f;

@@ -60,9 +60,9 @@
 /* identical to func_80030E50 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80031DD0 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sinApprox in TWINE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80076950 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80076950 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80076950 in V-RALLY (matched), with its names changed by decompdecomp */
+/* identical to sinRadians in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to sinRadians in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* identical to sinRadians in V-RALLY (matched), with its names changed by decompdecomp */
  
 
 
@@ -3501,7 +3501,7 @@ static const fu	zero = {0x00000000};
 
 
 /* Computes sin(angle) in single precision: small angles use a polynomial directly, larger ones are reduced by multiples of pi first */ float
-func_80076950 ( float angle )
+sinRadians ( float angle )
 {
 double	r, rSq, poly;
 double	quotient;
