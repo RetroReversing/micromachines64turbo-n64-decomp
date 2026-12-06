@@ -1,7 +1,7 @@
 s32 func_800406D0();
 extern s32 raceObjectCount;
 extern u32 D_8009402C;
-extern u32 D_800B2D78;
+extern u32 gNodeTableCount;
 extern char D_80202840[];
 extern char raceObjects[];
 inline static int inline_fn(u32 arg0)
@@ -31,7 +31,7 @@ void advanceRaceObjectFrame(void)
     D_8009402C = temp_v0;
     do
     {
-      if (temp_v0 >= ((u32) D_800B2D78))
+      if (temp_v0 >= ((u32) gNodeTableCount))
       {
         D_8009402C = 2;
       }

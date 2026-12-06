@@ -18,7 +18,7 @@ s32 func_80043E70();                            /* extern */
 s32 func_80044A90();                            /* extern */
 s32 func_80044D48(s32, s16 *, void *, s32, s32, s32); /* extern */
 s32 func_800589B0(s32);                         /* extern */
-extern s32 D_800B2D78;
+extern s32 gNodeTableCount;
 extern void *raceHudBase;
 extern s32 D_802082C6;
 
@@ -48,6 +48,6 @@ void *__repair_phase_p80108220;
     (*(s16 *)((s8 *)raceHudBase + 0xBC)) = -0x2AA;
     (*(s16 *)((s8 *)raceHudBase + 0xBE)) = 0;
     (*(s16 *)((s8 *)raceHudBase + 0xC0)) = 0;
-    D_800B2D78 = 0;
+    gNodeTableCount = 0;
     (*(s32 *)((s8 *)raceHudBase + 0xD4)) = func_80044D48(0x4E, sp18, raceHudBase + 0xBC, temp_s1 & 0xFFFF, 0, 1);
 }

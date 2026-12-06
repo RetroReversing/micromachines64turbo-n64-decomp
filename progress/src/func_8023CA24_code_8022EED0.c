@@ -25,7 +25,7 @@ s32 func_80043E70();
 extern s32 raceObjectCount;
 extern u8 *gameState;
 extern s16 D_80096B10;
-extern s32 D_800B2D78;
+extern s32 gNodeTableCount;
 extern s16 D_802082C6;
 extern Byte8 D_8022E88C;
 extern Byte8 D_8022E894;
@@ -61,6 +61,6 @@ void func_8023CA24_code_8022EED0(s32 arg0)
     (&D_802082C6)[-1] = temp_s2;
     func_80043E4C();
     func_80043E70();
-    D_800B2D78 = 0;
+    gNodeTableCount = 0;
     D_8025A7D0 = func_80044D48(0x4E, &sp18, &sp20, temp_s0, 0U, 1U);
 }

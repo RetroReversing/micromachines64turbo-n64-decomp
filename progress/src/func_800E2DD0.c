@@ -3,7 +3,7 @@ s32 func_800E346C(void *, s32);
 s32 func_800E325C(void *, s16);
 f32 func_800E3368(void *);
 f32 func_800E3518(void *, f32);
-extern u32 D_800B2D78;
+extern u32 gNodeTableCount;
 extern u8 D_800B2D94;
 extern f64 D_800CDA00;
 extern s32 D_801005D0;
@@ -26,7 +26,7 @@ void func_800E2DD0(void *arg0)
   temp_v0 = D_801005D0 * 0x30;
   *((s16 *) (((s8 *) (&D_801225EC)) + temp_v0)) = 1;
   *((s32 *) (((s8 *) (&D_801225C0)) + temp_v0)) = arg0;
-  if (((u32) D_800B2D78) < inline_fn((u32 *) (((char *) arg0) + 0x30)))
+  if (((u32) gNodeTableCount) < inline_fn((u32 *) (((char *) arg0) + 0x30)))
   {
     var_s0 = func_800E3130((void *) var_s0, func_800E346C(arg0, (s32) (*((s16 *) (((char *) arg0) + 0x2C)))));
     if (D_800B2D94 == 6)

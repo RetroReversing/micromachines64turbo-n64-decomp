@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80041770();
-s32 func_800418C4();
+s32 loadTrackDataTables();
 s32 loadGameDataBlocks();
 s32 func_8004362C();
 s32 func_8012FE58();
@@ -33,7 +33,7 @@ extern s32 D_800B2D6C;
 extern s32 D_800B2D7C;
 extern s8 D_800B2D94;
 extern s32 D_800B2DA0;
-extern s32 D_800B2E08;
+extern s32 gTrackDataBase;
 extern struct { u16 value; } D_801DD940;
 extern s16 D_801DD9E8;
 extern s16 D_801DDF7C;
@@ -74,12 +74,12 @@ void enterGameMode(s32 modeId, s32 subModeId) {
     modeIdx = modeId & 0xFF;
     modeOffset = modeIdx * 0xC;
     *(s32 *)(D_80094294 + modeOffset) = *(s32 *)(D_80094298 + modeOffset);
-    D_800B2E08 = *(s32 *)(D_80094290 + modeOffset);
+    gTrackDataBase = *(s32 *)(D_80094290 + modeOffset);
     D_800B2D7C = *(s32 *)(D_80094294 + modeOffset);
     D_800B2DA0 = *(s32 *)(D_80094298 + modeOffset);
     D_80094280 = *(D_800942E4 + modeIdx);
     D_800B2D94 = modeId;
-    func_800418C4(0xFFFFFF, D_80094298);
+    loadTrackDataTables(0xFFFFFF, D_80094298);
     func_80041770(subModeId & 0xFF);
     loadGameDataBlocks();
     if (modeIdx == 6)

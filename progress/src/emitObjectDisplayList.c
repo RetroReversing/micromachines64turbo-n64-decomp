@@ -80,7 +80,7 @@ typedef union
 extern Gfx *gfxCursor[];
 extern void *renderState;
 extern char D_800B2CD9[];
-extern u32 D_800B2D78;
+extern u32 gNodeTableCount;
 extern s32 nodeDataTable;
 extern u8 D_800B2D94;
 typedef struct 
@@ -170,7 +170,7 @@ inline static u8 *inline_fn(u8 *arg0, int arg1)
     gRawWords(gfxCursor[0]++, 0xB6000000, -1);
     gRawWords(gfxCursor[0]++, 0xB7000000, 0x20205);
     objType = *((u32 *) inline_fn((char *) arg0, 0x30));
-    if (((u32) D_800B2D78) < objType)
+    if (((u32) gNodeTableCount) < objType)
     {
       temp = ((s32) (((s32) 0x54) - ((s32) objType))) / 2;
       gRawWords(gfxCursor[0]++, 0xBC002C06, findObjectEntry(*inline_fn(D_800B2CD9, evenIndex = temp * 2), *((u8 *) inline_fn((char *) arg0, 0x3D))));
