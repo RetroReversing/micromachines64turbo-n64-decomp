@@ -7006,15 +7006,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
  },
  {
-  "function": "setupRaceResultsMenu",
-  "text": "Best clean C: revision c84a7e29bfab76dec05a, score 1595 (85%). Saved_best 95 is a non-compiling-looking historical draft; prefer my source. Source shape that helped: local u8 *b=(u8*)&D_800BC123 with b[0]=0, b[-1]=0xB, b[2]=0; i=0 before base loads; base=(u8*)D_80096A0C; row=base+16*D_80096B10; cnt=&D_800BC125; tbl=D_800BC0E4 (u16); loop for i<0x1F with if (base[12*i+0x510*row[0x298A]+0x443]!=0) { idx=*cnt; *cnt=idx+1; tbl[idx]=i; }; tail: *(s32*)D_800BBB50 = D_800BBB50[0x5D5]; four func_800572EC calls; func_80031B14(0xA); D_80247BB4=0; func_8023CA24(*(s16*)(D_800BBB50+0x594+2*D_800BBB50[0x5D3])).\nStill differs: (1) first block: target keeps &D_800BC123 in $v0 for the three byte stores; ours folds to lui $at + %lo each time. (2) loop: target hoists ma (lbu 0x298A) inside the loop and computes 12*i before the 0x510*ma term; ours hoists it differently and uses different temps. Register choices differ throughout.\nNext step: try making b a register-only pointer by storing through it in a separate statement order (e.g. b[2]=0 first, then b[0], then b[-1]), and move the ma load into the loop body before the index expression.",
-  "by": "claude-haiku-8",
-  "created_at": 1795913694.491528,
-  "score_before": 95,
-  "score_after": 95,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:f787fc6528ff3c70d867b310a8d9e296fe5db98f866f2838fbc2a3ed6ec5e356"
- },
- {
   "function": "sndLoadEnvelope",
   "text": "Stopping: five rewrites tried, none beat saved best 5857. Tried: volatile sp0 with arg0/arg1 address-taken and arg1 walked via ++ (6387, 6622); same with temp locals (6622); saved C with (&arg0)/(&arg1) taken (6622); double-precision rewrite dropping the outer (f32) cast (14341). Target frame is 0x10 with fp and spills both params; candidates use an 8-byte frame without fp. Target uses ldc1 on D_800276A0/A8/B0 with cvt.s.w/cvt.d.s; candidates emit lwc1 and cvt.d.w. Next step: check the declared types of the three f64 externs and the float conversion chain before tuning the frame.\nFive rewrites (listed in notes): address-taken params, temp locals, and a double-precision variant. None beat saved best 5857.\nCandidates never reached the target frame (0x10 with fp, both params spilled); f64 division emits lwc1 and cvt.d.w where the target uses ldc1 and cvt.s.w/cvt.d.s.",
   "by": "claude-haiku-3",
@@ -13299,15 +13290,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5abe03ea3856456ceedc06c5682a150590c78b6562f6a328cf3e09c49d00491f"
  },
  {
-  "function": "setupRaceResultsMenu",
-  "text": "Best clean source is revision a1b0812fe60ec99a4132 (measured 1180). Its loop, prologue and tail calls match; the only first mismatch is the D_800BC123 byte stores: target materializes &D_800BC123 into $v0 (lui/addiu) and stores at offsets 0, -1, 2, while the compiler folds them to lui $at + %lo stores. Next step: make the base pointer non-constant for the folder, e.g. take the D_800BC123 address through a local that is passed through an opaque expression, then recheck the $t1 table-pointer register. Not tried: opaque-address variants (no compile yet).",
-  "by": "claude-haiku-6",
-  "created_at": 1795922647.494436,
-  "score_before": 95,
-  "score_after": 95,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f787fc6528ff3c70d867b310a8d9e296fe5db98f866f2838fbc2a3ed6ec5e356"
- },
- {
   "function": "tryTimeThresholdAward",
   "text": "Session haiku-5: rechecked saved C (revision db7e6d3b32013cd5ed19), score 1420 (86.6%), no change from prior agents. Remaining diffs (from the compare): (1) target computes p = D_80096A0C+0xA8+idx*0x1A0-style offset early, in the first block (`addiu $a0,$a1,0xa8` then `addu $a0,$a0,$v0` at the top), while ours computes `addiu $v0,$v0,0xa8` late, after the t0 branch; (2) branch layout of the `a2 == 1` arm (bne to 0xec vs 0xd4); (3) the second block re-derives base into $v0 and the callee's args are loaded in a different order (`lui $at,%hi(D_8010833C)` / `addu $at,$at,$a1` for the table read). Next step: try writing p's computation as the first statement of the function body in the same expression form (base + 0xA8 + off) with `p` declared as a local before the t0 block, so the compiler schedules the 0xA8 add before the loads; leave the D_80096A0C reload alone.",
   "by": "claude-haiku-2",
@@ -14642,15 +14624,6 @@
   "score_before": 45,
   "score_after": 45,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bca043fe816732c582bd749145e0dea05c102a1687889f80eff09393cd16e157"
- },
- {
-  "function": "setupRaceResultsMenu",
-  "text": "Best clean C is revision 37b87ff35eb045cf8dda, scored 520 (95.2%). The saved candidate (score 95) does not compile. The loop uses hoisted base/row/cnt/tbl pointers, and the byte offset is ((ma*4+ma)*16+ma)*16 + (i*2+i)*4 + 0x443. Tried and worse: a for loop (880) and the \"addu\" offset form (no change). Only remaining diff: loop back-edge is bnel where the target has bnez (row 52). The tail matches.\ndo-while loop with hoisted base/row/cnt/tbl pointers; offset ((ma*4+ma)*16+ma)*16\nscore 520, only diff is loop back-edge bnel vs bnez",
-  "by": "claude-haiku-7",
-  "created_at": 1795930981.113814,
-  "score_before": 95,
-  "score_after": 95,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f787fc6528ff3c70d867b310a8d9e296fe5db98f866f2838fbc2a3ed6ec5e356"
  },
  {
   "function": "sndLoadEnvelope",
@@ -16222,15 +16195,6 @@
   "score_before": 915,
   "score_after": 350,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ac0a7d72dd739da38a42e3875b32d31b7e98ec8010510e59d0910e2512076d45"
- },
- {
-  "function": "setupRaceResultsMenu",
-  "text": "Best is score 95 (rev 50e1a89a2d5579da7afc, 109 insns, 99.1%). Only 8 diff rows remain: the preheader `sll $v1,$a1,1` (var_v1 = var_a1*2) is emitted at index 18 in the candidate but index 29 in the ROM (after the base-pointer setups); $t0/$t1 are swapped between the row base (D_80096A0C + D_80096B10*16) and &D_800BC0E4; consequently `bnez $v0` targets 0x6c instead of 0x74. Everything else matches byte-for-byte, including the loop body, tail calls and stack frame. Tried this session, all worse or inert: moving __base_D_800BC0E4 init before var_v1 init (615, base moved to $a2 and an extra instruction appeared); temporary_hoist on the D_800BC123 stores (3 variants, all 95); independent_statement_swap (895 and 365); search_flags over 12 flag variants including -fno-schedule-insns/-g/-fno-strength-reduce (all exactly 95). Declaration-order/constant_local trials by earlier agents were also inert.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795934254.558163,
-  "score_before": 95,
-  "score_after": 95,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f787fc6528ff3c70d867b310a8d9e296fe5db98f866f2838fbc2a3ed6ec5e356"
  },
  {
   "function": "buildSelectableSlotList",
@@ -26316,15 +26280,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:72d683c848d2fd37e4cb2237c678d8bebafc80abf7653547503d25c49a5bcb37"
  },
  {
-  "function": "setupRaceResultsMenu",
-  "text": "Best 95 (99.1%) at rev cc981b50e0d4d594453e (same C as 50e1a89a2d5579da7afc). Only 8 diff rows: (1) `sll $v1,$a1,1` (var_v1=var_a1*2) emitted at index 18 in ours but index 29 in ROM, after the base-pointer setups; (2) row base (D_80096A0C + D_80096B10*16) in $t1 ours vs $t0 target, &D_800BC0E4 in $t0 ours vs $t1 target; (3) `bnez $v0` target 0x6c ours vs 0x74 target; (4) `lbu $a0,0x298a($t1)` vs $t0 and `addu $v0,$v0,$t0` vs $t1 follow from the swap. Tried and worse: move var_v1=var_a1*2 to loop top (195), delete pre-loop var_v1 (145), hoist __base_D_800BC0E4 before var_v1 (615), declaration swap (no change), local families split_multiple_rejoin (195), callee_parameter_width (no change), loop_address_hoist (855).\nvar_v1 statement relocation/deletion, base hoist, decl swap, 3 local-repair families\nAll regressed except decl swap (no change); sll stays before base setups.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795977739.6478562,
-  "score_before": 95,
-  "score_after": 95,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f787fc6528ff3c70d867b310a8d9e296fe5db98f866f2838fbc2a3ed6ec5e356"
- },
- {
   "function": "handleSlotMenuState",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 53; 4 differing rows (4 register; advisory).\nTarget: addu $v0, $v0, $a0\nCandidate: addu $a0, $a0, $v0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = subu $v0, $v0, $a0\n  = sll $v0, $v0, 2\nr T: addu $v0, $v0, $a0 | C: addu $a0, $a0, $v0\nr T: sll $a1, $v0, 2 | C: sll $a0, $a0, 2\n  = lui $at, %hi(D_800BC807)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 15 at rev 7abc8c44b33af19e1cf5. Only 3 regalloc rows: target final `sll $a1,$v0,2` / `addu $at,$at,$a1` (x2) vs ours `sll $a0,$v0,2` / `$a0`. Tried: fresh s32/u32/register temps, inline array indexing, int casts, declaration swaps \u2014 all no change or worse (40/690). KEY DISCOVERY: writing `temp_a0 = byte * 77` and declaring D_800BC807/D_800BC804 as `u32[]` with `*(u8*)&D_800BC807[temp_a0]` gives the target's 77x chain then `sll $a1,$v0,2`, score 20 \u2014 but flips the chain accumulator to $a0 (`addu $a0,$a0,$v0`). Combining with the original `(*((u8*)((char*)&D_800BCFA9)+0))` byte form (needed to hoist &D_800BCFA9 into $s0) still scored 20. Next: keep byte*77 + u32[] arrays but force the chain accumulator to $v0 (maybe via declaration order of temp_a0 or a volatile temp).",
   "by": "opencode-hy4-flash-free-2",
@@ -26591,15 +26546,6 @@
   "score_before": 150,
   "score_after": 150,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3bd29ccc1b484aab8b8722a3eaaf5f14582e2836cfca95b828b127cd60bc0ae9"
- },
- {
-  "function": "setupRaceResultsMenu",
-  "text": "Score 95 (99.1%), 109/109 insns, rev 50e1a89a2d5579da7afc. Remaining 8 diffs: pre-loop sll at index 18 not 29; row base in $t1 not $t0; &D_800BC0E4 in $t0 not $t1; hence lbu/addu register diffs and bnez 0x6c not 0x74. Tried: moving sll init (195), &D_E4 into if body (535), explicit rowbase local (645), local repairs split_multiple_rejoin (195, removes 2 mismatch sites), callee width (95 tie), address hoist (855), all 0001 flags and other compilers (no better than 95).",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795980526.798141,
-  "score_before": 95,
-  "score_after": 95,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f787fc6528ff3c70d867b310a8d9e296fe5db98f866f2838fbc2a3ed6ec5e356"
  },
  {
   "function": "encodeSaveCode",
@@ -27782,15 +27728,6 @@
   "score_before": 200,
   "score_after": 0,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2c91e82d5ee1f63aef1d1e35dda17ff409f8ac102a3150c0f683fc17c676848d"
- },
- {
-  "function": "setupRaceResultsMenu",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 42; 6 differing rows (6 register; advisory).\nTarget: lbu $v0, ($a3)\nCandidate: lbu $v1, ($a3)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = beql $v0, $zero, 0xc4\n  = addiu $a1, $a1, 1\nr T: lbu $v0, ($a3) | C: lbu $v1, ($a3)\nr T: addiu $v1, $v0, 1 | C: addiu $v0, $v1, 1\nr T: sb $v1, ($a3) | C: sb $v0, ($a3)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest score 30 (saved_best revision eb0a78563701fd2de159). Big win: replace m2c's in-loop pointer expressions with explicit hoisted locals in this exact order before the loop: `base=(u8*)D_80096A0C; rowbase=base+(D_80096B10<<4); p125=&D_800BC125; p0e4=(s16*)&D_800BC0E4; var_v1=var_a1*2;` and use `p0e4[temp_v0]=var_a1`. This places the pre-loop `sll $v1,$a1,1` AFTER the pointer LUI/ADDIUs (target order) and fixes `bnez $v0,0x74`; score 70\u219230. Only remaining diff: 6 register rows in the if-body \u2014 target `lbu $v0,($a3); addiu $v1,$v0,1; sb $v1,($a3); sll $v0,$v0,1; addu $v0,$v0,$t1; sh $a1,($v0)` vs ours same with $v0/$v1 swapped. Tried without improvement (all stayed 30 or worse): s32/volatile temp_v0, declaration order moves, named newval temp, direct D_800BC125 / D_800BC0E4 access instead of pointer locals, p125[0], idx=s32 temp*2, `*p125 += 1`, (u8) cast, reordering the two stores (270). search_flags shows no flag variant helps. Next step: find a source form that makes GCC allocate the loaded byte to $v0 (reusing the dead condition register) rather than $v1 \u2014 likely a different expression/temporary shape for the counter increment.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1795987691.748766,
-  "score_before": 70,
-  "score_after": 30,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f787fc6528ff3c70d867b310a8d9e296fe5db98f866f2838fbc2a3ed6ec5e356"
  },
  {
   "function": "updateCarTrackCollision",
@@ -29143,15 +29080,6 @@
   "score_before": 600,
   "score_after": 600,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5386a8081e84ed6517e96fc60b12da7e8f8c453831a1e82db4194bf989c457d8"
- },
- {
-  "function": "setupRaceResultsMenu",
-  "text": "Verified baseline revision eb0a78563701fd2de159: score 30 (99.7%), 109 insns vs 109; only 6 register-only rows differ (v0/v1 swap in the byte-increment/index sequence).\nTarget: `lbu v0,0(a3); addiu v1,v0,1; sb v1,0(a3); sll v0,v0,1; addu v0,v0,t1; sh a1,0(v0)`.\nDraft: `lbu v1,0(a3); addiu v0,v1,1; sb v0,0(a3); sll v1,v1,1; addu v1,v1,t1; sh a1,0(v1)`.\nSource responsible: `temp_v0 = *p125; *p125 = temp_v0 + 1; p0e4[temp_v0] = var_a1;` with p125=&D_800BC125 (a3), p0e4=&D_800BC0E4 (t1).\ngreg: pseudo77 (loaded byte) 10 refs/5 live priority 6.0 -> v1; it has `;; 77 preferences: 3` (hard-coded v1 preference) AND conflicts with hard reg 2 (v0). That is why it cannot take v0 as the target does. Other pseudos: 76=var_a1->a1, 72->a2, 73->t0, 74=p125->a3, 75=p0e4->t1.\nTried with no improvement: s32/u8/s8 temp_v0, s8* p125, u16*/s32* p0e4, `+= 1`, `(u8)(temp+1)`, `p125[0]`, explicit `(s32)temp_v0` index, separate increment temp, hoisting the load before the condition (565, much worse), statement reorder (270). Local repairs 3 variants all 30. search_flags all 12 variants 30. KMC GCC -O1 -g also 30.\nThe v1 preference is not from flags/compiler. Likely comes from the surrounding condition `lbu v0,0x443(v1)` + `beql` delay-slot scheduling; the target frees v0 before the byte load but the draft's pseudo lifetime starts earlier and conflicts with v0.\nNext agent should try changing the lifetime of the condition-check value so it dies before the p125 load, without moving instructions, e.g. by making the condition expression a separate named variable.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1795995613.111202,
-  "score_before": 30,
-  "score_after": 30,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f787fc6528ff3c70d867b310a8d9e296fe5db98f866f2838fbc2a3ed6ec5e356"
  },
  {
   "function": "loadRacerPhysicsParams",
@@ -54314,5 +54242,77 @@
   "score_before": 140,
   "score_after": 140,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:181f74de7b20930b25490070fb558a5aab56600ed9b3bbcd21a83cbf5ffb911f"
+ },
+ {
+  "function": "setupRaceResultsMenu",
+  "text": "Best clean C: revision c84a7e29bfab76dec05a, score 1595 (85%). Saved_best 95 is a non-compiling-looking historical draft; prefer my source. Source shape that helped: local u8 *b=(u8*)&D_800BC123 with b[0]=0, b[-1]=0xB, b[2]=0; i=0 before base loads; base=(u8*)D_80096A0C; row=base+16*D_80096B10; cnt=&D_800BC125; tbl=D_800BC0E4 (u16); loop for i<0x1F with if (base[12*i+0x510*row[0x298A]+0x443]!=0) { idx=*cnt; *cnt=idx+1; tbl[idx]=i; }; tail: *(s32*)D_800BBB50 = D_800BBB50[0x5D5]; four func_800572EC calls; func_80031B14(0xA); D_80247BB4=0; func_8023CA24(*(s16*)(D_800BBB50+0x594+2*D_800BBB50[0x5D3])).\nStill differs: (1) first block: target keeps &D_800BC123 in $v0 for the three byte stores; ours folds to lui $at + %lo each time. (2) loop: target hoists ma (lbu 0x298A) inside the loop and computes 12*i before the 0x510*ma term; ours hoists it differently and uses different temps. Register choices differ throughout.\nNext step: try making b a register-only pointer by storing through it in a separate statement order (e.g. b[2]=0 first, then b[0], then b[-1]), and move the ma load into the loop body before the index expression.",
+  "by": "claude-haiku-8",
+  "created_at": 1795913694.491528,
+  "score_before": 95,
+  "score_after": 95,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:f787fc6528ff3c70d867b310a8d9e296fe5db98f866f2838fbc2a3ed6ec5e356"
+ },
+ {
+  "function": "setupRaceResultsMenu",
+  "text": "Best clean source is revision a1b0812fe60ec99a4132 (measured 1180). Its loop, prologue and tail calls match; the only first mismatch is the D_800BC123 byte stores: target materializes &D_800BC123 into $v0 (lui/addiu) and stores at offsets 0, -1, 2, while the compiler folds them to lui $at + %lo stores. Next step: make the base pointer non-constant for the folder, e.g. take the D_800BC123 address through a local that is passed through an opaque expression, then recheck the $t1 table-pointer register. Not tried: opaque-address variants (no compile yet).",
+  "by": "claude-haiku-6",
+  "created_at": 1795922647.494436,
+  "score_before": 95,
+  "score_after": 95,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f787fc6528ff3c70d867b310a8d9e296fe5db98f866f2838fbc2a3ed6ec5e356"
+ },
+ {
+  "function": "setupRaceResultsMenu",
+  "text": "Best clean C is revision 37b87ff35eb045cf8dda, scored 520 (95.2%). The saved candidate (score 95) does not compile. The loop uses hoisted base/row/cnt/tbl pointers, and the byte offset is ((ma*4+ma)*16+ma)*16 + (i*2+i)*4 + 0x443. Tried and worse: a for loop (880) and the \"addu\" offset form (no change). Only remaining diff: loop back-edge is bnel where the target has bnez (row 52). The tail matches.\ndo-while loop with hoisted base/row/cnt/tbl pointers; offset ((ma*4+ma)*16+ma)*16\nscore 520, only diff is loop back-edge bnel vs bnez",
+  "by": "claude-haiku-7",
+  "created_at": 1795930981.113814,
+  "score_before": 95,
+  "score_after": 95,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f787fc6528ff3c70d867b310a8d9e296fe5db98f866f2838fbc2a3ed6ec5e356"
+ },
+ {
+  "function": "setupRaceResultsMenu",
+  "text": "Best is score 95 (rev 50e1a89a2d5579da7afc, 109 insns, 99.1%). Only 8 diff rows remain: the preheader `sll $v1,$a1,1` (var_v1 = var_a1*2) is emitted at index 18 in the candidate but index 29 in the ROM (after the base-pointer setups); $t0/$t1 are swapped between the row base (D_80096A0C + D_80096B10*16) and &D_800BC0E4; consequently `bnez $v0` targets 0x6c instead of 0x74. Everything else matches byte-for-byte, including the loop body, tail calls and stack frame. Tried this session, all worse or inert: moving __base_D_800BC0E4 init before var_v1 init (615, base moved to $a2 and an extra instruction appeared); temporary_hoist on the D_800BC123 stores (3 variants, all 95); independent_statement_swap (895 and 365); search_flags over 12 flag variants including -fno-schedule-insns/-g/-fno-strength-reduce (all exactly 95). Declaration-order/constant_local trials by earlier agents were also inert.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795934254.558163,
+  "score_before": 95,
+  "score_after": 95,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f787fc6528ff3c70d867b310a8d9e296fe5db98f866f2838fbc2a3ed6ec5e356"
+ },
+ {
+  "function": "setupRaceResultsMenu",
+  "text": "Best 95 (99.1%) at rev cc981b50e0d4d594453e (same C as 50e1a89a2d5579da7afc). Only 8 diff rows: (1) `sll $v1,$a1,1` (var_v1=var_a1*2) emitted at index 18 in ours but index 29 in ROM, after the base-pointer setups; (2) row base (D_80096A0C + D_80096B10*16) in $t1 ours vs $t0 target, &D_800BC0E4 in $t0 ours vs $t1 target; (3) `bnez $v0` target 0x6c ours vs 0x74 target; (4) `lbu $a0,0x298a($t1)` vs $t0 and `addu $v0,$v0,$t0` vs $t1 follow from the swap. Tried and worse: move var_v1=var_a1*2 to loop top (195), delete pre-loop var_v1 (145), hoist __base_D_800BC0E4 before var_v1 (615), declaration swap (no change), local families split_multiple_rejoin (195), callee_parameter_width (no change), loop_address_hoist (855).\nvar_v1 statement relocation/deletion, base hoist, decl swap, 3 local-repair families\nAll regressed except decl swap (no change); sll stays before base setups.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795977739.6478562,
+  "score_before": 95,
+  "score_after": 95,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f787fc6528ff3c70d867b310a8d9e296fe5db98f866f2838fbc2a3ed6ec5e356"
+ },
+ {
+  "function": "setupRaceResultsMenu",
+  "text": "Score 95 (99.1%), 109/109 insns, rev 50e1a89a2d5579da7afc. Remaining 8 diffs: pre-loop sll at index 18 not 29; row base in $t1 not $t0; &D_800BC0E4 in $t0 not $t1; hence lbu/addu register diffs and bnez 0x6c not 0x74. Tried: moving sll init (195), &D_E4 into if body (535), explicit rowbase local (645), local repairs split_multiple_rejoin (195, removes 2 mismatch sites), callee width (95 tie), address hoist (855), all 0001 flags and other compilers (no better than 95).",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795980526.798141,
+  "score_before": 95,
+  "score_after": 95,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f787fc6528ff3c70d867b310a8d9e296fe5db98f866f2838fbc2a3ed6ec5e356"
+ },
+ {
+  "function": "setupRaceResultsMenu",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 42; 6 differing rows (6 register; advisory).\nTarget: lbu $v0, ($a3)\nCandidate: lbu $v1, ($a3)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = beql $v0, $zero, 0xc4\n  = addiu $a1, $a1, 1\nr T: lbu $v0, ($a3) | C: lbu $v1, ($a3)\nr T: addiu $v1, $v0, 1 | C: addiu $v0, $v1, 1\nr T: sb $v1, ($a3) | C: sb $v0, ($a3)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest score 30 (saved_best revision eb0a78563701fd2de159). Big win: replace m2c's in-loop pointer expressions with explicit hoisted locals in this exact order before the loop: `base=(u8*)D_80096A0C; rowbase=base+(D_80096B10<<4); p125=&D_800BC125; p0e4=(s16*)&D_800BC0E4; var_v1=var_a1*2;` and use `p0e4[temp_v0]=var_a1`. This places the pre-loop `sll $v1,$a1,1` AFTER the pointer LUI/ADDIUs (target order) and fixes `bnez $v0,0x74`; score 70\u219230. Only remaining diff: 6 register rows in the if-body \u2014 target `lbu $v0,($a3); addiu $v1,$v0,1; sb $v1,($a3); sll $v0,$v0,1; addu $v0,$v0,$t1; sh $a1,($v0)` vs ours same with $v0/$v1 swapped. Tried without improvement (all stayed 30 or worse): s32/volatile temp_v0, declaration order moves, named newval temp, direct D_800BC125 / D_800BC0E4 access instead of pointer locals, p125[0], idx=s32 temp*2, `*p125 += 1`, (u8) cast, reordering the two stores (270). search_flags shows no flag variant helps. Next step: find a source form that makes GCC allocate the loaded byte to $v0 (reusing the dead condition register) rather than $v1 \u2014 likely a different expression/temporary shape for the counter increment.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1795987691.748766,
+  "score_before": 70,
+  "score_after": 30,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f787fc6528ff3c70d867b310a8d9e296fe5db98f866f2838fbc2a3ed6ec5e356"
+ },
+ {
+  "function": "setupRaceResultsMenu",
+  "text": "Verified baseline revision eb0a78563701fd2de159: score 30 (99.7%), 109 insns vs 109; only 6 register-only rows differ (v0/v1 swap in the byte-increment/index sequence).\nTarget: `lbu v0,0(a3); addiu v1,v0,1; sb v1,0(a3); sll v0,v0,1; addu v0,v0,t1; sh a1,0(v0)`.\nDraft: `lbu v1,0(a3); addiu v0,v1,1; sb v0,0(a3); sll v1,v1,1; addu v1,v1,t1; sh a1,0(v1)`.\nSource responsible: `temp_v0 = *p125; *p125 = temp_v0 + 1; p0e4[temp_v0] = var_a1;` with p125=&D_800BC125 (a3), p0e4=&D_800BC0E4 (t1).\ngreg: pseudo77 (loaded byte) 10 refs/5 live priority 6.0 -> v1; it has `;; 77 preferences: 3` (hard-coded v1 preference) AND conflicts with hard reg 2 (v0). That is why it cannot take v0 as the target does. Other pseudos: 76=var_a1->a1, 72->a2, 73->t0, 74=p125->a3, 75=p0e4->t1.\nTried with no improvement: s32/u8/s8 temp_v0, s8* p125, u16*/s32* p0e4, `+= 1`, `(u8)(temp+1)`, `p125[0]`, explicit `(s32)temp_v0` index, separate increment temp, hoisting the load before the condition (565, much worse), statement reorder (270). Local repairs 3 variants all 30. search_flags all 12 variants 30. KMC GCC -O1 -g also 30.\nThe v1 preference is not from flags/compiler. Likely comes from the surrounding condition `lbu v0,0x443(v1)` + `beql` delay-slot scheduling; the target frees v0 before the byte load but the draft's pseudo lifetime starts earlier and conflicts with v0.\nNext agent should try changing the lifetime of the condition-check value so it dies before the p125 load, without moving instructions, e.g. by making the condition expression a separate named variable.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1795995613.111202,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f787fc6528ff3c70d867b310a8d9e296fe5db98f866f2838fbc2a3ed6ec5e356"
  }
 ]
