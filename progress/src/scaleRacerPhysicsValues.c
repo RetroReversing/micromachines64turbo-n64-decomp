@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern u8 cheatToggle4;
 
-/* Scales several of a racer's handling values by a 4096-based fixed-point factor; the factor is halved when cheatToggle4 is set, and the minimum/maximum clamps adjust the step values. */ void scaleRacerPhysicsValues(void *racer, s32 factor) {
+/* Scales several of a racer's handling values by a 4096-based fixed-point factor; the factor is halved when cheatToggle4 is set, and the step values get extra scaling when the factor is below 0xAF0 or above 0x1000. */ /* Scales several of a racer's handling values by a 4096-based fixed-point factor; the factor is halved when cheatToggle4 is set, and the minimum/maximum clamps adjust the step values. */ void scaleRacerPhysicsValues(void *racer, s32 factor) {
     s32 scale;
     s32 var_v0;
     s32 scaledValue;
