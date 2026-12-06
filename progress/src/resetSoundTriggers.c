@@ -3,7 +3,7 @@ extern s32 raceMode;
 extern u8 altSoundMode;
 extern void *gameState;
 typedef struct { u16 f0; u8 pad[14]; } Slot_800BDBA0;
-extern Slot_800BDBA0 D_800BDBA0[];
+extern Slot_800BDBA0 gMissileTrackTable[];
 extern char D_800BDBA4[];
 extern char D_800BDBAC[];
 extern s32 D_800BDEC0;
@@ -42,7 +42,7 @@ void resetSoundTriggers(void) {
                 triggerArgs.f0 = (s32) *((s16 *) ((s8 *) entry + 0));
                 triggerArgs.f1 = (s32) *((s16 *) ((s8 *) entry + 2));
                 triggerArgs.f2 = (s32) *((s16 *) ((s8 *) entry + 4));
-                soundId = (s32) D_800BDBA0[index].f0;
+                soundId = (s32) gMissileTrackTable[index].f0;
                 if ((raceMode != 1) & (soundId >= 0xC)) {
                     switch (soundId) {
                     case 0xC:

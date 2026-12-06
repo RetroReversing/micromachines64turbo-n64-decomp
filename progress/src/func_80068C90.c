@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_800BDBA0[];
+extern char gMissileTrackTable[];
 extern s32 D_800BDEC0;
 
 void func_80068C90(s16 arg0, void *arg1, s32 arg2) {
@@ -21,7 +21,7 @@ void func_80068C90(s16 arg0, void *arg1, s32 arg2) {
 
     temp_v0 = D_800BDEC0;
     D_800BDEC0 = temp_v0 + 1;
-    temp_v0_2 = (temp_v0 * 0x10) + D_800BDBA0;
+    temp_v0_2 = (temp_v0 * 0x10) + gMissileTrackTable;
     M2C_FIELD(temp_v0_2, s16 *, 0) = arg0;
     M2C_FIELD(temp_v0_2, s16 *, 2) = 1;
     M2C_FIELD(temp_v0_2, s32 *, 0xC) = arg2;
