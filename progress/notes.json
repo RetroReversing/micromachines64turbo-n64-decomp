@@ -8583,14 +8583,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ad72f2163604780cd3c6a91d6ae25a6df1e97c5a4f267e8b4afa0ea59dfffccf"
  },
  {
-  "function": "drawControllerPakMenu",
-  "text": "Tried the candidate under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g: score 21946 (63.8%), no match. Remaining diff: target frame is 0xa0 (ra at 0x9c, fp at 0x98) and mine is 0x38, so the target keeps many more stack temporaries. The target loads the -1 arguments as addiu $a0,$zero,0xff, which suggests the func_8004CA54 and func_8004C9D8 parameters are u8 or u16 and not s32 with -1. Mine also spills the u16 temp to 0x28($fp) and a second slot at 0x2a($fp), which the target does not do in that form. Next step: change the func_8004CA54 prototype to u8 args (use 0xFFU), recompile under -O0, and check the frame size before touching control flow.",
-  "by": "claude-haiku-7",
-  "created_at": 1795916863.327161,
-  "score_before": 36389,
-  "score_after": 36389
- },
- {
   "function": "func_8003A25C",
   "text": "Very large function (469 target insns), best score 1595 after 10k+ trials / 4 agents. Remaining diffs are mostly register allocation (loop preheader `sll $v0,$s2,2` placed after constant loads in target, hoisted earlier in ours; $fp/$t0 choice for D_8009416C vs D_8009415C). Saved best has quirks that must be preserved: `s16 func_80044D48();`, `var_v0 = 0 * 4;`, `/*__repair_loop_weight*/do{do{var_s2=0;}while(0);}while(0);`. Target's two func_80044D48 calls both push 0 at 0x10($sp) and 1 ($s6) at 0x14($sp); our second call has only 5 args. Adding the literal 0 made score worse (1595\u21921965) via register cascade, so the arg count is not yet safely fixable in isolation.",
   "by": "opencode-hy4-flash-free-4",
@@ -19693,14 +19685,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9c227571dc9e7522e8fa7ee88e31e9e8550b7fa6a3be2bba7fa2a8de62e736ac"
  },
  {
-  "function": "drawControllerPakMenu",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched in this session; I did not compile this candidate, so the handoff above stands. Current candidate (ab8400e1582d4b6709c1) has the extra `sentinel_const0`, `do{}while(0)` and `inline_fn` artifacts from the machine draft; the -1 arguments are written as 0xFF. Next step: strip the artifacts and rewrite the 0x80/0xFF clamp as plain `if` statements, then compile under gcc-2.7.2-kmc -O0 (the profile that scored 21946) with try_compiler before judging under the function's own profile.",
-  "by": "claude-haiku-4",
-  "created_at": 1795946247.073632,
-  "score_before": 36389,
-  "score_after": 36389
- },
- {
   "function": "func_80231A00_code_8022EED0",
   "text": "Why I'm releasing now: the draft is structurally far from the target after one bounded fix (score 25034 under the function's own profile, vs saved best 9368 under gcc-2.7.2-kmc). The target frame is 0x148 and ours is 0x118, and the display-list bumps are in different order. Next agent: start from get_candidate(base=\"saved_best\"), not the draft. First change the frame size to 0x148 by sizing the sp arrays and temporaries, then match the display-list bump sequence (sw $v0,($s1) / addiu +8), and leave the condition for last. Also note the draft's temp_a0..temp_a0_16 are one per bump; the target reuses $s1 across them, which suggests a single local pointer and a helper macro for the bump, not 16 temporaries.",
   "by": "claude-haiku-6",
@@ -22039,14 +22023,6 @@
   "created_at": 1795952588.530047,
   "score_before": 31391,
   "score_after": 31391
- },
- {
-  "function": "drawControllerPakMenu",
-  "text": "Not matched. Best is saved 36389 (historical). My clean rewrite (revision d37ee97e5f34e4ba8d82, score 40173) is structurally wrong: target frame is -0xa0 with ra at 0x9c and fp at 0x98 (mine -0x30), and the target has 606 insns vs my 389, so top-level branch arms are missing. Measured first diffs: (1) target saves fp and uses `move $fp,$sp`, which means a large outgoing argument area (several func_8004D03C stack args); (2) the -1 arguments to func_8004CA54 are `addiu $a0,$zero,0xff`, so its first three params are u8 and the 4th is also 0xff, not -1; (3) D_80093B84 is loaded with `lhu` and the clamp uses `lb` on D_80093B86 followed by sll/sra 0x18, i.e. D_80093B86 is s8. Next step: fix the prototype of func_8004CA54 to (u8,u8,u8,u8) and func_8004D03C to take 10 s32 args, then re-derive the top-level if-tree from the assembly (the `D_80093B67` switch arms) before tuning registers. Do not use the sentinel_const0 / do-while(0) artifacts from the machine draft.",
-  "by": "claude-haiku-5",
-  "created_at": 1795952658.927395,
-  "score_before": 36389,
-  "score_after": 36389
  },
  {
   "function": "func_80235918_code_8022EED0",
@@ -58122,5 +58098,29 @@
   "score_before": 220,
   "score_after": 15,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
+ },
+ {
+  "function": "drawControllerPakMenu",
+  "text": "Tried the candidate under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g: score 21946 (63.8%), no match. Remaining diff: target frame is 0xa0 (ra at 0x9c, fp at 0x98) and mine is 0x38, so the target keeps many more stack temporaries. The target loads the -1 arguments as addiu $a0,$zero,0xff, which suggests the func_8004CA54 and func_8004C9D8 parameters are u8 or u16 and not s32 with -1. Mine also spills the u16 temp to 0x28($fp) and a second slot at 0x2a($fp), which the target does not do in that form. Next step: change the func_8004CA54 prototype to u8 args (use 0xFFU), recompile under -O0, and check the frame size before touching control flow.",
+  "by": "claude-haiku-7",
+  "created_at": 1795916863.327161,
+  "score_before": 36389,
+  "score_after": 36389
+ },
+ {
+  "function": "drawControllerPakMenu",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched in this session; I did not compile this candidate, so the handoff above stands. Current candidate (ab8400e1582d4b6709c1) has the extra `sentinel_const0`, `do{}while(0)` and `inline_fn` artifacts from the machine draft; the -1 arguments are written as 0xFF. Next step: strip the artifacts and rewrite the 0x80/0xFF clamp as plain `if` statements, then compile under gcc-2.7.2-kmc -O0 (the profile that scored 21946) with try_compiler before judging under the function's own profile.",
+  "by": "claude-haiku-4",
+  "created_at": 1795946247.073632,
+  "score_before": 36389,
+  "score_after": 36389
+ },
+ {
+  "function": "drawControllerPakMenu",
+  "text": "Not matched. Best is saved 36389 (historical). My clean rewrite (revision d37ee97e5f34e4ba8d82, score 40173) is structurally wrong: target frame is -0xa0 with ra at 0x9c and fp at 0x98 (mine -0x30), and the target has 606 insns vs my 389, so top-level branch arms are missing. Measured first diffs: (1) target saves fp and uses `move $fp,$sp`, which means a large outgoing argument area (several func_8004D03C stack args); (2) the -1 arguments to func_8004CA54 are `addiu $a0,$zero,0xff`, so its first three params are u8 and the 4th is also 0xff, not -1; (3) D_80093B84 is loaded with `lhu` and the clamp uses `lb` on D_80093B86 followed by sll/sra 0x18, i.e. D_80093B86 is s8. Next step: fix the prototype of func_8004CA54 to (u8,u8,u8,u8) and func_8004D03C to take 10 s32 args, then re-derive the top-level if-tree from the assembly (the `D_80093B67` switch arms) before tuning registers. Do not use the sentinel_const0 / do-while(0) artifacts from the machine draft.",
+  "by": "claude-haiku-5",
+  "created_at": 1795952658.927395,
+  "score_before": 36389,
+  "score_after": 36389
  }
 ]
