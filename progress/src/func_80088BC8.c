@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80092014(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK memmoveBytes(s32, s32, M2C_UNK);           /* extern */
 extern s32 D_800CCF74;
 extern s32 D_800CCF78;
 extern s32 D_800CCF7C;
@@ -29,7 +29,7 @@ s32 func_80088BC8(s32 arg0) {
     if (temp_hi == D_800CCF74) {
         return 0;
     }
-    func_80092014((D_800CCF78 * 8) + D_800CCF80, arg0, 8);
+    memmoveBytes((D_800CCF78 * 8) + D_800CCF80, arg0, 8);
     D_800CCF78 = temp_hi;
     return 1;
 }
