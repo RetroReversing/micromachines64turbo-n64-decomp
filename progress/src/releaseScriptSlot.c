@@ -4,7 +4,7 @@ extern s32 activeScriptCount;
 extern char scriptSlotActive[];
 extern s32 settleTarget;
 
-void func_800531E8(s32 arg0) {
+void releaseScriptSlot(s32 arg0) {
     s32 temp_v0;
     s32 temp_v1;
 

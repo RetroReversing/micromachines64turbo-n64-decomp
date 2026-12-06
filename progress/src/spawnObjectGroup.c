@@ -36,7 +36,7 @@ s32 findFreeObjectSlot(void *, s32);
 void relocatePointerTable(s32 *, s32, s32);
 extern s32 gObjectSlotPool;
 extern s32 D_800CCF50;
-extern s32 D_800CCF58;
+extern s32 gPrimaryRecord;
 
 /* Spawns a group of objects from a controller record: one head object plus one object per nonzero entry, all tagged with a shared group id. */ s32 spawnObjectGroup(void *ctlArg) {
     Ctl *group;
@@ -75,6 +75,6 @@ extern s32 D_800CCF58;
             objRec->f44 = groupId;
         }
     }
-    D_800CCF58 = 0;
+    gPrimaryRecord = 0;
     return groupId;
 }

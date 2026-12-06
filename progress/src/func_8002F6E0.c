@@ -3,7 +3,7 @@ extern s32 raceMode;
 extern s32 racersFinished;
 extern s32 raceObjectCount;
 extern s32 D_800AD1A4;
-extern s32 D_800AD1AC;
+extern s32 gActiveRacerCount;
 extern s32 racerSlotCount;
 
 void func_8002F6E0(void) {
@@ -19,6 +19,6 @@ void func_8002F6E0(void) {
       racerSlotCount = var_v0_2;
     }
     
-    D_800AD1AC = racerSlotCount;
+    gActiveRacerCount = racerSlotCount;
     D_800AD1A4 = racersFinished;
 }

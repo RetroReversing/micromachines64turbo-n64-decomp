@@ -26,7 +26,7 @@ extern s32 D_80094190;
 extern s32 viewCamera;
 extern s32 D_800AD1A4;
 extern s32 currentRacerIndex;
-extern s32 D_800AD1AC;
+extern s32 gActiveRacerCount;
 extern s32 racerSlotCount;
 extern s32 gridRotation;
 extern s16 D_800BD398;
@@ -188,7 +188,7 @@ void func_800CF388(void *arg0) {
             initCameraChannels((s8 *)&D_801252F4 - 0x74, (*(s16 *)((s8 *)&D_8012509C + 0)), (*(s16 *)((s8 *)&D_8012509C + 2)), (*(s16 *)((s8 *)&D_8012509C + (-2))));
         }
         currentRacerIndex = -1;
-        do { D_800AD1AC = var_s3; D_800AD1A4 = var_s3; } while (0);
+        do { gActiveRacerCount = var_s3; D_800AD1A4 = var_s3; } while (0);
         if (D_8009328E != 0) {
             D_800BD398 = (s16) (-var_s3 / 4);
         } else {
@@ -202,7 +202,7 @@ void func_800CF388(void *arg0) {
         i = 0;
         if (racerSlotCount > 0) {
             u8 *base = (u8 *)&raceObjects;
-            s32 limit2 = *(s32 *)((u8 *)&D_800AD1AC + 0x5C);
+            s32 limit2 = *(s32 *)((u8 *)&gActiveRacerCount + 0x5C);
             do {
                 temp_s0_5 = (void *)( (u32)(((((i * 4) + i) * 8) - i) * 0x10) + (u32)base );
                 i += 1;

@@ -16,7 +16,7 @@ s32 playSfxAtPosition();
 s32 func_80040FD8();
 s32 buildRotationMatrix();
 s32 scaleThreeVec3ByAxis();
-s32 func_800531E8();
+s32 releaseScriptSlot();
 s32 func_80071AD8();
 void *popFreeObjectNode();
 s32 findLeaderAndLastPlace();
@@ -32,7 +32,7 @@ extern u8 racePhysicsActive;
 extern u8 D_8009418D;
 extern s32 gRacerCount;
 extern s32 currentRacerIndex;
-extern s32 D_800AD1AC;
+extern s32 gActiveRacerCount;
 extern s32 racerSlotCount;
 extern s16 gGridSpacing;
 extern char raceObjects[];
@@ -50,11 +50,11 @@ void checkRaceFinish(void) {
     void *event;
 
     if ((racePhysicsActive != 0) && (findLeaderAndLastPlace(placings, &placings[1], 1) & 0xFF)) {
-        if (D_800AD1AC >= 3) {
+        if (gActiveRacerCount >= 3) {
             retireRacer(placings[1]);
         } else {
-            func_800531E8(placings[1]);
-            func_800531E8(placings[0]);
+            releaseScriptSlot(placings[1]);
+            releaseScriptSlot(placings[0]);
             if (placings[1] != placings[0]) {
                 resetRacerRespawn(placings[1]);
                 if (gRacerCount >= 3) {
@@ -109,7 +109,7 @@ void checkRaceFinish(void) {
             }
             playSfxAtPosition(2, 0, 0x80, 0);
         }
-        if (D_800AD1AC == 2) {
+        if (gActiveRacerCount == 2) {
             if (D_8009328E != 0) {
                 halfIndex = -1;
                 tieFlag = 0;

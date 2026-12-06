@@ -22,7 +22,7 @@ s32 initDynamicSlot(void *, void *, s32, s32, s32, s32);
 s32 allocateDynamicSlot(void *, s32, s32, s32, s32);
 extern s32 gObjectSlotCount;
 extern ActorRec_80087600 *dynamicSlotPool;
-extern s32 D_800CCF58;
+extern s32 gPrimaryRecord;
 extern Rec_80087600 *gVoiceRecQueue;
 extern Rec_80087600 *gPendingVoiceRec;
 
@@ -40,12 +40,12 @@ s32 requestSynVoice(s32 voiceIndex, s32 arg1, s32 arg2, s32 searchExisting, s32 
     } else {
         voiceRec = gVoiceRecQueue;
         if (voiceRec == NULL) {
-            D_800CCF58 = 0;
+            gPrimaryRecord = 0;
             return 0;
         }
     }
-    if (D_800CCF58 == 0) {
-        D_800CCF58 = voiceRec->m10;
+    if (gPrimaryRecord == 0) {
+        gPrimaryRecord = voiceRec->m10;
     }
     if (searchExisting != 0) {
         i = 4;
@@ -56,7 +56,7 @@ s32 requestSynVoice(s32 voiceIndex, s32 arg1, s32 arg2, s32 searchExisting, s32 
                     requestedValue = voiceRec->voices[voiceIndex].value;
                 }
                 result = initDynamicSlot(slotRec, voiceRec, voiceIndex, arg1, arg2, requestedValue);
-                D_800CCF58 = 0;
+                gPrimaryRecord = 0;
                 return result;
             }
             i++;
@@ -64,6 +64,6 @@ s32 requestSynVoice(s32 voiceIndex, s32 arg1, s32 arg2, s32 searchExisting, s32 
         }
     }
     result = allocateDynamicSlot(voiceRec, voiceIndex, arg1, arg2, requestedValue);
-    D_800CCF58 = 0;
+    gPrimaryRecord = 0;
     return result;
 }

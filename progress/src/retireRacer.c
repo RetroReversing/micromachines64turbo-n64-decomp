@@ -12,19 +12,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800531E8(s32);                         /* extern */
+M2C_UNK releaseScriptSlot(s32);                         /* extern */
 M2C_UNK assignStartGridSlot(s32);                         /* extern */
 M2C_UNK resetRacerRespawn();                            /* extern */
 extern s32 gRacerCount;
-extern s32 D_800AD1AC;
+extern s32 gActiveRacerCount;
 extern s8 cameraLeashEnabled;
 
-void retireRacer(s32 arg0) {
+/* Retires a racer: resets its respawn, puts it back on the start grid unless only two racers remain, releases its script slot and clears the camera leash. */
+void retireRacer(s32 racerIndex) {
     resetRacerRespawn();
     if (gRacerCount != 2) {
-        assignStartGridSlot(arg0);
+        assignStartGridSlot(racerIndex);
     }
-    func_800531E8(arg0);
-    D_800AD1AC -= 1;
+    releaseScriptSlot(racerIndex);
+    gActiveRacerCount -= 1;
     cameraLeashEnabled = 1;
 }
