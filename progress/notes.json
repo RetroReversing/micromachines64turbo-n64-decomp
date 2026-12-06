@@ -8082,14 +8082,6 @@
   "score_after": 4305
  },
  {
-  "function": "setupRaceStart",
-  "text": "Tried one m2c-style draft (typedef M2C_UNK = s32 needed in the source). Result: score 3920, worse than saved best 2300. Control flow is wrong: the target branches on temp_a0 == 1 with beq/beql, and the arg0 == 2 and >= 2 structure does not match the m2c shape. Next step: rebuild the arg0 dispatch (==1, ==0, >=2 / ==2) from get_assembly lines 20-35 before tuning the D_8011EB68/70/72 stores.",
-  "by": "claude-haiku-6",
-  "created_at": 1795915530.147553,
-  "score_before": 2300,
-  "score_after": 2300
- },
- {
   "function": "func_8006D0E0",
   "text": "Matched at score 0 (revision dd88aa0ae105386108a0). Key edits from m2c: divide the integer sqrt result temp_fv0, not the float; express signed /4 rounding as if (v>=0) tmp=v; else tmp=v+3; v=tmp>>2; overwrite temp_fv0 with 0x82 before capture multiplies so SN64 emits addiu+mult in $s2; keep only the post-speed-store `if (temp_fv0 < 0x82)` (no goto/duplicate source test), which SN64 schedules as the target's two slti instructions.",
   "by": "opencode-hungerg-free-1",
@@ -17929,15 +17921,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7a3ea9962c2a45ad91f222ebf8b50ea47485fdcae83328736ba5d67bb1deed21"
  },
  {
-  "function": "setupRaceStart",
-  "text": "Best 2300 (89.2%) at revision 3af34a855f6252258ba2: the if/else dispatch on temp_a0 (==1 / >=2 with ==2 / ==0 with goto block_10). Remaining diff is the dispatch shape: target has beq a0,1 -> F48 (==1 block) first, then beql v0==0 -> >=2 path, then beqz a0 -> ==0 block, then beq a0,2 -> FD0. Tried: reordering the chain to test >=2 first, else-if ==0, else ==1 (score 2960, worse). Not tried: keeping the 2300 order and varying only the ==0 block's store order. Note the handoff's earlier claim that the m2c 'arg0 == 2' shape is wrong is consistent with this.\nreorder if/else chain (>=2 first, then ==0, else ==1) to match block layout\nscore 2960 (worse than saved 2300); dispatch became slti/bnez instead of beq a0,1",
-  "by": "claude-haiku-5",
-  "created_at": 1795938788.3147972,
-  "score_before": 2390,
-  "score_after": 2300,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9b64bdffa71673a45a40b58b4a0e7dce90da9cebaf4b718f5cd27760c1b9e887"
- },
- {
   "function": "findLeaderAndLastPlace",
   "text": "Saved best 4305 (80.6%) at revision 564fb6b7d4a6cd926d17; the compile I ran reproduced it. Diffs: the target reads the 0x12E flag as u8/lbu with sltu+and (not s16 lh), the target keeps the base in a shared $a0 lui of D_802081A8 per loop, and the register assignment for the three loops differs (target: fp=arg0, s7=arg1; the candidate has fp=arg1). Structural match is otherwise close (210 vs 223 insns). Next step: write the 0x12E test as `*(u16 *)(p + 0x12E) == 0` consistently in all three loops and re-declare arg0/arg1 in the order the target uses for $fp/$s7, then judge the register rows.",
   "by": "claude-haiku-1",
@@ -18952,15 +18935,6 @@
   "score_after": 10770
  },
  {
-  "function": "setupRaceStart",
-  "text": "No match. Saved best 2300 (rev 3af34a855f6252258ba2) is still the best; my two compiles this claim scored 3920. Target dispatch from get_assembly lines 20-35: `beq a0,1 -> F48` (==1 block, jumped to out of line), then `slti v0,a0,2; beql v0,0 -> F04` (>=2 path), `beqz a0 -> F14` (==0 block), default `j 1028`. F04: `beq a0,2 -> FD0`, else default. Writing ==1 as the first if/else arm did not reproduce that: the compiled code falls through into the ==1 block (`bne a0,1`), and the ==0 block gets emitted before the >=2 check. Next step: start from saved_best 2300 and only change the ==1 arm placement (try `if (temp_a0 != 1) { ...dispatch... } else { ==1 block }` so the ==1 block is out of line), then compare the first mismatch row.",
-  "by": "claude-haiku-3",
-  "created_at": 1795941270.8288481,
-  "score_before": 2300,
-  "score_after": 2300,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9b64bdffa71673a45a40b58b4a0e7dce90da9cebaf4b718f5cd27760c1b9e887"
- },
- {
   "function": "findLeaderAndLastPlace",
   "text": "Best 4100 at revision 3889b80d8c36d60437ae (swapped the two `*arg = -1` stores to `*arg1 = -1; *arg0 = -1;`; 4105 -> 4100). Remaining diffs: target keeps the shared D_802081A8 base via per-loop `lui $a0,%hi(D_802081A8)`; the 0x12E flag and the s16 field loads already match. Register assignment is still off (target fp=arg0, s7=arg1). Tried: rewriting parameter read order (no effect on fp/s7 yet). Next step: restructure the loop base so each loop computes `D_802081A8 + i*0x270` via a fresh pointer local, then recheck the fp/s7 assignment with try_local_repairs(compare=true).",
   "by": "claude-haiku-5",
@@ -19643,15 +19617,6 @@
   "score_before": 2276,
   "score_after": 2276,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:324c319f9a0cbea117eabcc93971d4068358f350486def25e4ab339bf7c1edf9"
- },
- {
-  "function": "setupRaceStart",
-  "text": "func_800E0E94: best 2300 at revision 394abe581ff396190a7b (s8 arg0, temp_a0 = arg0 & 0xFF, goto block_10). Rejected: u8 arg0 with goto structure (3965); leading if(temp_a0==0) block before ==1 test (2380). Remaining diff is branch layout of the arg0 dispatch (target: beq a0,1 at 0xb4, slti a0,2, beqz a0 at 0x80, two j to 0x194). Untested next step: change only the case-0 branch sense (if (temp_a0 != 0) ... else) from revision 394abe581ff396190a7b. No share_knowledge calls.",
-  "by": "claude-haiku-4",
-  "created_at": 1795942502.956646,
-  "score_before": 2300,
-  "score_after": 2300,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9b64bdffa71673a45a40b58b4a0e7dce90da9cebaf4b718f5cd27760c1b9e887"
  },
  {
   "function": "layoutRaceHudPlayer",
@@ -53160,5 +53125,40 @@
   "created_at": 1796525905.145034,
   "score_before": 124181,
   "score_after": 124181
+ },
+ {
+  "function": "setupRaceStart",
+  "text": "Tried one m2c-style draft (typedef M2C_UNK = s32 needed in the source). Result: score 3920, worse than saved best 2300. Control flow is wrong: the target branches on temp_a0 == 1 with beq/beql, and the arg0 == 2 and >= 2 structure does not match the m2c shape. Next step: rebuild the arg0 dispatch (==1, ==0, >=2 / ==2) from get_assembly lines 20-35 before tuning the D_8011EB68/70/72 stores.",
+  "by": "claude-haiku-6",
+  "created_at": 1795915530.147553,
+  "score_before": 2300,
+  "score_after": 2300
+ },
+ {
+  "function": "setupRaceStart",
+  "text": "Best 2300 (89.2%) at revision 3af34a855f6252258ba2: the if/else dispatch on temp_a0 (==1 / >=2 with ==2 / ==0 with goto block_10). Remaining diff is the dispatch shape: target has beq a0,1 -> F48 (==1 block) first, then beql v0==0 -> >=2 path, then beqz a0 -> ==0 block, then beq a0,2 -> FD0. Tried: reordering the chain to test >=2 first, else-if ==0, else ==1 (score 2960, worse). Not tried: keeping the 2300 order and varying only the ==0 block's store order. Note the handoff's earlier claim that the m2c 'arg0 == 2' shape is wrong is consistent with this.\nreorder if/else chain (>=2 first, then ==0, else ==1) to match block layout\nscore 2960 (worse than saved 2300); dispatch became slti/bnez instead of beq a0,1",
+  "by": "claude-haiku-5",
+  "created_at": 1795938788.3147972,
+  "score_before": 2390,
+  "score_after": 2300,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9b64bdffa71673a45a40b58b4a0e7dce90da9cebaf4b718f5cd27760c1b9e887"
+ },
+ {
+  "function": "setupRaceStart",
+  "text": "No match. Saved best 2300 (rev 3af34a855f6252258ba2) is still the best; my two compiles this claim scored 3920. Target dispatch from get_assembly lines 20-35: `beq a0,1 -> F48` (==1 block, jumped to out of line), then `slti v0,a0,2; beql v0,0 -> F04` (>=2 path), `beqz a0 -> F14` (==0 block), default `j 1028`. F04: `beq a0,2 -> FD0`, else default. Writing ==1 as the first if/else arm did not reproduce that: the compiled code falls through into the ==1 block (`bne a0,1`), and the ==0 block gets emitted before the >=2 check. Next step: start from saved_best 2300 and only change the ==1 arm placement (try `if (temp_a0 != 1) { ...dispatch... } else { ==1 block }` so the ==1 block is out of line), then compare the first mismatch row.",
+  "by": "claude-haiku-3",
+  "created_at": 1795941270.8288481,
+  "score_before": 2300,
+  "score_after": 2300,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9b64bdffa71673a45a40b58b4a0e7dce90da9cebaf4b718f5cd27760c1b9e887"
+ },
+ {
+  "function": "setupRaceStart",
+  "text": "func_800E0E94: best 2300 at revision 394abe581ff396190a7b (s8 arg0, temp_a0 = arg0 & 0xFF, goto block_10). Rejected: u8 arg0 with goto structure (3965); leading if(temp_a0==0) block before ==1 test (2380). Remaining diff is branch layout of the arg0 dispatch (target: beq a0,1 at 0xb4, slti a0,2, beqz a0 at 0x80, two j to 0x194). Untested next step: change only the case-0 branch sense (if (temp_a0 != 0) ... else) from revision 394abe581ff396190a7b. No share_knowledge calls.",
+  "by": "claude-haiku-4",
+  "created_at": 1795942502.956646,
+  "score_before": 2300,
+  "score_after": 2300,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9b64bdffa71673a45a40b58b4a0e7dce90da9cebaf4b718f5cd27760c1b9e887"
  }
 ]
