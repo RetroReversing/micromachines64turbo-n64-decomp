@@ -9,14 +9,15 @@ inline static int inline_fn(u8 arg0)
   return arg0 != 0;
 }
 
-void func_80062B8C(void *arg0, s16 arg1, s16 arg2)
+/* Queues the gfx setup, then draws the race-time digit sprites starting at (x, y). */
+void drawRaceTimeHud(void *timeDigits, s16 x, s16 y)
 {
     int truth;
   void **__base_D_800AD1E4;
   char *__base_D_205BBC0;
-  s16 temp_a1;
-  s16 temp_s0;
-  u8 temp_v1_10;
+  s16 iconX;
+  s16 penX;
+  u8 digitValue;
   
   s32 temp_v1_9;
   void *__repair_phase_storage_pointer;
@@ -67,7 +68,7 @@ void func_80062B8C(void *arg0, s16 arg1, s16 arg2)
   *__base_D_800AD1E4 = __repair_phase_storage_pointer + 8;
   *((s32 *) (((s8 *) __repair_phase_storage_pointer) + 0)) = 0xE7000000;
   *((s32 *) (((s8 *) __repair_phase_storage_pointer) + 4)) = 0;
-  temp_v1_9 = *((u8 *) (((s8 *) arg0) + 0x18));
+  temp_v1_9 = *((u8 *) (((s8 *) timeDigits) + 0x18));
   __repair_phase_storage_value = 0;
   if (temp_v1_9 != 0)
   {
@@ -75,33 +76,33 @@ void func_80062B8C(void *arg0, s16 arg1, s16 arg2)
     {
       __repair_phase_storage_value = 1;
     }
-    drawSpriteRect((temp_v1_9 << 7) + D_205C0E0, arg1, arg2, 0x10, 0x10);
+    drawSpriteRect((temp_v1_9 << 7) + D_205C0E0, x, y, 0x10, 0x10);
   }
-  arg1 += 0xE;
-  temp_v1_10 = *((u8 *) (((s8 *) arg0) + 0x19));
-  if ((__repair_phase_storage_value | (truth = (temp_v1_10 != 0))) != 0)
+  x += 0xE;
+  digitValue = *((u8 *) (((s8 *) timeDigits) + 0x19));
+  if ((__repair_phase_storage_value | (truth = (digitValue != 0))) != 0)
   {
     __repair_phase_storage_value = 1;
-    drawSpriteRect((temp_v1_10 << 7) + D_205C0E0, arg1, arg2, 0x10, 0x10);
-    drawSpriteRect(D_205C600, (s16) (arg1 + 0xB), arg2, 0x10, 0x10);
+    drawSpriteRect((digitValue << 7) + D_205C0E0, x, y, 0x10, 0x10);
+    drawSpriteRect(D_205C600, (s16) (x + 0xB), y, 0x10, 0x10);
   }
-  temp_v1_10 = *((u8 *) (((s8 *) arg0) + 0x1A));
-  arg1 = arg1 + 0x15;
-  if ((__repair_phase_storage_value | inline_fn(temp_v1_10)) != 0)
+  digitValue = *((u8 *) (((s8 *) timeDigits) + 0x1A));
+  x = x + 0x15;
+  if ((__repair_phase_storage_value | inline_fn(digitValue)) != 0)
   {
-    drawSpriteRect((temp_v1_10 << 7) + D_205C0E0, arg1, arg2, 0x10, 0x10);
+    drawSpriteRect((digitValue << 7) + D_205C0E0, x, y, 0x10, 0x10);
   }
-  arg1 = arg1 + 0xE;
-  temp_s0 = arg1;
-  drawSpriteRect(((*((u8 *) (((s8 *) arg0) + 0x1B))) << 7) + D_205C0E0, temp_s0, arg2, 0x10, 0x10);
-  drawSpriteRect(D_205C600, (s16) (temp_s0 + 0xB), arg2, 0x10, 0x10);
-  temp_a1 = (s16) (temp_s0 + 0x15);
-  drawSpriteRect(((*((u8 *) (((s8 *) arg0) + 0x1C))) << 7) + D_205C0E0, temp_a1, arg2, 0x10, 0x10);
-  temp_a1 = (s16) (temp_s0 + 0x23);
-  drawSpriteRect(((*((u8 *) (((s8 *) arg0) + 0x1D))) << 7) + D_205C0E0, temp_a1, arg2, 0x10, 0x10);
-  temp_a1 = (s16) (temp_s0 + 0x33);
-  drawSpriteRect(((*((u8 *) (((s8 *) arg0) + 0x1E))) << 7) + D_205BBC0, temp_a1, arg2, 0x10, 0x10);
+  x = x + 0xE;
+  penX = x;
+  drawSpriteRect(((*((u8 *) (((s8 *) timeDigits) + 0x1B))) << 7) + D_205C0E0, penX, y, 0x10, 0x10);
+  drawSpriteRect(D_205C600, (s16) (penX + 0xB), y, 0x10, 0x10);
+  iconX = (s16) (penX + 0x15);
+  drawSpriteRect(((*((u8 *) (((s8 *) timeDigits) + 0x1C))) << 7) + D_205C0E0, iconX, y, 0x10, 0x10);
+  iconX = (s16) (penX + 0x23);
+  drawSpriteRect(((*((u8 *) (((s8 *) timeDigits) + 0x1D))) << 7) + D_205C0E0, iconX, y, 0x10, 0x10);
+  iconX = (s16) (penX + 0x33);
+  drawSpriteRect(((*((u8 *) (((s8 *) timeDigits) + 0x1E))) << 7) + D_205BBC0, iconX, y, 0x10, 0x10);
   __base_D_205BBC0 = D_205BBC0;
-  temp_s0 = (s16) (temp_s0 + 0x3C);
-  drawSpriteRect(((*((u8 *) (((s8 *) arg0) + 0x1F))) << 7) + __base_D_205BBC0, temp_s0, arg2, 0x10, 0x10);
+  penX = (s16) (penX + 0x3C);
+  drawSpriteRect(((*((u8 *) (((s8 *) timeDigits) + 0x1F))) << 7) + __base_D_205BBC0, penX, y, 0x10, 0x10);
 }

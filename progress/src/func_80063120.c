@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK drawSpriteRect(M2C_UNK *, s16, M2C_UNK, M2C_UNK, s32); /* extern */
-M2C_UNK func_80062B8C(void *, M2C_UNK, M2C_UNK);    /* extern */
+M2C_UNK drawRaceTimeHud(void *, M2C_UNK, M2C_UNK);    /* extern */
 extern M2C_UNK D_205C730;
 extern M2C_UNK D_205C808;
 extern void *gfxCursor;
@@ -72,5 +72,5 @@ void func_80063120(void *arg0) {
         var_a1 += 0xE;
     }
     drawSpriteRect(&D_205C730, var_a1, 0x57, 0x30, 9);
-    func_80062B8C(arg0, 0xAF, 0x55);
+    drawRaceTimeHud(arg0, 0xAF, 0x55);
 }

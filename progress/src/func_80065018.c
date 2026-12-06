@@ -6,7 +6,7 @@ void func_80063698();
 s32 addFormattedTextEntry();
 s32 drawSpriteRect();
 s32 func_80061AD4();
-s32 func_80062B8C();
+s32 drawRaceTimeHud();
 s32 drawTextureVariant();
 s32 func_800638D4();
 s32 func_80063F94();
@@ -147,7 +147,7 @@ void func_80065018(void)
   }
   if (D_80093264 != 1)
   {
-    func_80062B8C(D_800BD2B0, 0xAF, 0x14);
+    drawRaceTimeHud(D_800BD2B0, 0xAF, 0x14);
     var_s1 = 0x2D;
     if (D_800BD2A2 == 1)
     {
