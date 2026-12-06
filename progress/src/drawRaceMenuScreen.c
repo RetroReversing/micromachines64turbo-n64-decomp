@@ -21,7 +21,7 @@ M2C_UNK func_8022489C_code_80222D60(u8 *, M2C_UNK, s16); /* extern */
 M2C_UNK drawMenuCursor(s32, u8 *, M2C_UNK); /* extern */
 M2C_UNK drawPulsingHighlight(u8 *, s32, M2C_UNK); /* extern */
 extern void *gameState;
-extern u8 D_800BBBE1;
+extern u8 gHudSlotByte;
 
 /* Draws the race menu screen: positions its two option rows from the current HUD slot value, draws the title and cursors, and returns the menu transition state. */ s32 drawRaceMenuScreen(void) {
     char frame_pad[40];
@@ -29,7 +29,7 @@ extern u8 D_800BBBE1;
     s16 temp_s0;
     s16 temp_v0;
 
-    __base_D_800BBBE1 = &D_800BBBE1;
+    __base_D_800BBBE1 = &gHudSlotByte;
     temp_v0 = getHudSlotValue((*__base_D_800BBBE1));
     temp_s0 = temp_v0 + 8;
     do { func_8022489C_code_80222D60(__base_D_800BBBE1 - 0x71, 0, temp_s0);
