@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 extern void *raceHudBase;
 
-/* Sets the race HUD menu-ready flag (raceHudBase+0x893) to 1; updateRaceHudMenu calls it before starting the menu slide-in animations. */ /* Sets the race HUD menu-ready flag (raceHudBase+0x893) to 1 once the menu animations have been started. */ void setRaceHudMenuReady(void) {
+/* Sets the race HUD menu-ready flag (raceHudBase+0x893) to 1 once the menu animations have been started. */ void setRaceHudMenuReady(void) {
     M2C_FIELD(raceHudBase, s8 *, 0x893) = 1;
 }
