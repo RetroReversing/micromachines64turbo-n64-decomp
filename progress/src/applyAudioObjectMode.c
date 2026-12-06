@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80044A68(s16, M2C_UNK);                /* extern */
+M2C_UNK setAudioSlotWord0(s16, M2C_UNK);                /* extern */
 M2C_UNK func_80060514(u8, M2C_UNK);                 /* extern */
 M2C_UNK func_80060540(u8);                          /* extern */
 
@@ -37,7 +37,7 @@ M2C_UNK func_80060540(u8);                          /* extern */
         modeValue = 0x1068;
         break;
     case 7:
-        func_80044A68(M2C_FIELD(audioObj, s16 *, 0x25A), 1);
+        setAudioSlotWord0(M2C_FIELD(audioObj, s16 *, 0x25A), 1);
         return;
     case 9:
         modeValue = 0x3F80;

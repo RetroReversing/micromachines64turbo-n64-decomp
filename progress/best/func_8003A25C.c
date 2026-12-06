@@ -1,7 +1,7 @@
 s32 loadRacerPhysicsParams(s8 *);
 s32 placeObjectNearTrackPoint(void *, s32 *, s16, s16);
 s32 setRacerEngineSound(s8 *, s32);
-s32 func_80044A68(s16, s32);
+s32 setAudioSlotWord0(s16, s32);
 s16 spawnSceneObject();
 s32 fixedSin12(s32);
 s32 fixedCos12(s32);
@@ -203,7 +203,7 @@ void func_8003A25C(void)
         var_a0_4 = *((u16 *) (((s8 *) (&primarySlotIds)) + (temp_s3 * 2)));
       }
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0x94)) = spawnSceneObject(var_a0_4, &D_800941D4, &D_800941D4, var_s0 & 0xFFFF, 0, 1);
-      func_80044A68(*((s16 *) (((char *) ((s8 *) var_s1)) + 0x94)), 0);
+      setAudioSlotWord0(*((s16 *) (((char *) ((s8 *) var_s1)) + 0x94)), 0);
       *((u16 *) (((char *) ((s8 *) var_s1)) + 0x5C)) = (u16) (*((u16 *) (((char *) (&viewCamera)) + 0)));
       *((u16 *) (((char *) ((s8 *) var_s1)) + 0x5E)) = (u16) (*((u16 *) (((char *) (&viewCamera)) + 2)));
       *((u16 *) (((char *) ((s8 *) var_s1)) + 0x60)) = (u16) (*((u16 *) (((char *) (&viewCamera)) + 4)));

@@ -2,6 +2,6 @@
 typedef struct { u16 f0; u8 pad[82]; } Slot_802028D0;
 extern Slot_802028D0 D_802028D0[];
 
-void func_80044A68(s32 arg0, s16 arg1) {
-    D_802028D0[arg0].f0 = arg1;
+/* Stores value in the first 16-bit field of audio slot entry slot. */ void setAudioSlotWord0(s32 slot, s16 value) {
+    D_802028D0[slot].f0 = value;
 }

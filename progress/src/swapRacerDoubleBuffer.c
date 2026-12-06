@@ -1,7 +1,7 @@
 s32 loadRacerPhysicsParams();
 s32 setRacerEngineSound();
 s32 loadAssetRecordBlock();
-s32 func_80044A68();
+s32 setAudioSlotWord0();
 s32 releaseSlot();
 s16 spawnSceneObject();
 s32 freeEffectSlot();
@@ -46,7 +46,7 @@ extern char raceObjects[];
     releaseSlot((*(s16 *)((s8 *)racer + 0x94)));
     primarySlot = spawnSceneObject(*(u16 *)(primarySlotIds + bankOffset), D_80094238, D_80094238, (*(u16 *)((s8 *)racer + 0x136)), 0, 1);
     (*(s16 *)((s8 *)racer + 0x94)) = primarySlot;
-    func_80044A68(primarySlot, 0);
+    setAudioSlotWord0(primarySlot, 0);
     if (raceObjectCount < 2) {
         (*(s16 *)((s8 *)racer + 0x92)) = spawnSceneObject(*(u16 *)(secondarySlotIds + bankOffset), D_80094238, D_80094238, (*(u16 *)((s8 *)racer + 0x136)), 0, 1);
     } else {

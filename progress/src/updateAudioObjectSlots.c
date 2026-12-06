@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80044A68();
+s32 setAudioSlotWord0();
 s32 releaseSlot();
 s16 spawnSceneObject();
 s32 setTransformSlotPose();
@@ -63,15 +63,15 @@ extern char D_802028DC[];
         }
         if (((((s32) (D_80094190 * 0x82) / 4096) < distanceThreshold) && (activeRacerCount >= 2)) || (primaryState == 0)) {
           
-            func_80044A68(M2C_FIELD(audioObj, s16 *, 0x94), 1);
-            func_80044A68(M2C_FIELD(audioObj, s16 *, 0x92), 0);
+            setAudioSlotWord0(M2C_FIELD(audioObj, s16 *, 0x94), 1);
+            setAudioSlotWord0(M2C_FIELD(audioObj, s16 *, 0x92), 0);
             activeSlot = M2C_FIELD(audioObj, s16 *, 0x94);
             activeSlotScaled = activeSlot * 4;
           slotScaled = (activeSlotScaled + activeSlot) * 4;
         } else {
           
-            func_80044A68(M2C_FIELD(audioObj, s16 *, 0x94), 0);
-            func_80044A68(M2C_FIELD(audioObj, s16 *, 0x92), 1);
+            setAudioSlotWord0(M2C_FIELD(audioObj, s16 *, 0x94), 0);
+            setAudioSlotWord0(M2C_FIELD(audioObj, s16 *, 0x92), 1);
             activeSlot = M2C_FIELD(audioObj, s16 *, 0x92);
             activeSlotScaled = activeSlot * 4;
           slotScaled = (activeSlotScaled + activeSlot) * 4;
@@ -83,10 +83,10 @@ extern char D_802028DC[];
         slotEntry = slotOffset + transformSlots;
         multiplyMatrix3x3Fixed(slotEntry, audioObj + 0x5C, slotEntry);
     } else {
-        func_80044A68(M2C_FIELD(audioObj, s16 *, 0x94), 0);
+        setAudioSlotWord0(M2C_FIELD(audioObj, s16 *, 0x94), 0);
         oldSlot = M2C_FIELD(audioObj, s16 *, 0x92);
         if (oldSlot >= 0) {
-            func_80044A68(oldSlot, 0);
+            setAudioSlotWord0(oldSlot, 0);
         }
     }
     if (M2C_FIELD(audioObj, u8 *, 0x254) != 0) {

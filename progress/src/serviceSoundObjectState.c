@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK updateSoundChannelVolume(s16, void *, s16);            /* extern */
-M2C_UNK func_80044A68(s16, M2C_UNK);                /* extern */
+M2C_UNK setAudioSlotWord0(s16, M2C_UNK);                /* extern */
 M2C_UNK func_80060514(u8, M2C_UNK);                 /* extern */
 M2C_UNK func_80060570(u8);                          /* extern */
 
@@ -44,7 +44,7 @@ M2C_UNK func_80060570(u8);                          /* extern */
         func_80060514(M2C_FIELD(soundObj, u8 *, 0x217), 0);
         break;
     case 7:
-        func_80044A68(M2C_FIELD(soundObj, s16 *, 0x25A), 0);
+        setAudioSlotWord0(M2C_FIELD(soundObj, s16 *, 0x25A), 0);
         break;
     }
     channelIndex = M2C_FIELD(soundObj, s16 *, 0x236);

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80044A68(s16, M2C_UNK);                /* extern */
+M2C_UNK setAudioSlotWord0(s16, M2C_UNK);                /* extern */
 M2C_UNK releaseSlot(s16);                         /* extern */
 s16 spawnSceneObject(M2C_UNK, M2C_UNK *, M2C_UNK *, M2C_UNK, s32, s32); /* extern */
 M2C_UNK freeEffectSlot(s32);                         /* extern */
@@ -36,5 +36,5 @@ extern M2C_UNK D_80094240;
     M2C_FIELD(obj, s32 *, 0xEC) = 0;
     newSlot = spawnSceneObject(sceneId, &D_80094240, &D_80094240, 0, 0, 1);
     M2C_FIELD(obj, s16 *, 0x94) = newSlot;
-    func_80044A68(newSlot, 0);
+    setAudioSlotWord0(newSlot, 0);
 }
