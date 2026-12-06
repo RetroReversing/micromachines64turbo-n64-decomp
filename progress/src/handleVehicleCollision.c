@@ -5,7 +5,7 @@ extern void func_8003C9E8(void *);
 extern void respawnCarOnTrack(void *, s32);
 extern void startVehicleSmokeEffect(void *);
 extern void setRacerRecoveryTarget(void *);
-extern void func_80055578(void *);
+extern void setRacerRecoveryTargetAtCurrentXY(void *);
 extern void serviceSoundObjectState(void *);
 extern void spawnRacerEffectObject(void *);
 extern s32 raceMode;
@@ -115,7 +115,7 @@ extern IndexedRow scriptSlotTimers[];
             *(s8 *)((s8 *)vehicle + 0x98) = 1;
             *(s32 *)((s8 *)vehicle + 0x84) = 0;
             scriptSlotTimers[playerIndex].m5 = 0;
-            func_80055578(vehicle);
+            setRacerRecoveryTargetAtCurrentXY(vehicle);
             break;
         case 7:
         case 9:
