@@ -19,7 +19,7 @@ M2C_UNK func_80070278(void *);                      /* extern */
 M2C_UNK stopRacerEffect(void *);                      /* extern */
 M2C_UNK func_80070588(void *);                      /* extern */
 M2C_UNK func_80070AD4(void *);                      /* extern */
-M2C_UNK func_80070C6C(void *);                      /* extern */
+M2C_UNK releaseObjectSlot(void *);                      /* extern */
 M2C_UNK resetSignedObjectEffectState(void *);                      /* extern */
 M2C_UNK func_800713FC(void *);                      /* extern */
 M2C_UNK func_800716F0(void *);                      /* extern */
@@ -48,7 +48,7 @@ M2C_UNK resolvePendingEvent(void *);                      /* extern */
         func_80070AD4(racer);
         break;
     case 7:
-        func_80070C6C(racer);
+        releaseObjectSlot(racer);
         break;
     case 8:
         func_80070588(racer);

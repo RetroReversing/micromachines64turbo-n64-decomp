@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK releaseSlot(s16);                         /* extern */
 
-void func_80070C6C(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x24A) = 0;
-    releaseSlot(M2C_FIELD(arg0, s16 *, 0x25A));
+/* Clears the object's 16-bit flag at 0x24A and releases the slot whose id is stored at 0x25A. */ void releaseObjectSlot(void *obj) {
+    M2C_FIELD(obj, s16 *, 0x24A) = 0;
+    releaseSlot(M2C_FIELD(obj, s16 *, 0x25A));
 }
