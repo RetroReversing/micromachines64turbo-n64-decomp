@@ -8800,14 +8800,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8563fdafcae793e8b54ddf91c628448c216af4161389a3ec24c41a757c038352"
  },
  {
-  "function": "emitObjectDisplayList",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released to keep the claim from stalling. Handoff for the next agent: the candidate in the claim does not compile under the function's profile (undeclared var_a0, var_v0 usage, osRecvMesg used as a value, D_800BFE40 undeclared). The earlier 2965 result came from sn-n64-272-0001 with -G0 -mips3 -O1 -mgas -meb -mhard-float via try_compiler, not the function's own gcc-2.8.1 profile. Next step: fix the declarations (declare var_a0 as s32 and var_v0 as s32*, make osRecvMesg an extern function prototype, declare D_800BFE40 and _Genld as the real types), then compile under try_compiler with the sn-n64-272-0001 profile before tuning registers.",
-  "by": "claude-haiku-1",
-  "created_at": 1795916513.883165,
-  "score_before": 4580,
-  "score_after": 4580
- },
- {
   "function": "updateSecondaryMenuState",
   "text": "Restored saved best (revision 9d9a46535c97a44c1305, score 3043, rechecked). try_local_repairs (3 variants: arg-width/ temp-assign tweaks around the D_800BBC78 region) found nothing better; one variant stopped on a progress change. Frame mismatch is the first row: target is addiu $sp,-0x30 with sw ra at 0x28 and sw s1 at 0x24; the candidate uses -0x28. Two clean rewrites this session scored 11805 (base-pointer) and 12697 (separate globals), so keep the saved best as the base. Next step: fix the stack frame size and the callee-saved slots (the frame needs s0 and s1 live across calls) before touching case bodies; then check jtbl_80026E38 entries, which differ from the ROM (case-label placement).",
   "by": "claude-haiku-6",
@@ -20742,15 +20734,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
  },
  {
-  "function": "emitObjectDisplayList",
-  "text": "Compiled the saved C once under the function's own profile: 4685 (saved best 4580, so restore it with get_candidate(base=\"saved_best\") first). Remaining diffs are mostly register allocation: the target keeps the arg in $s1 while the candidate uses $s3, and the target's loads are lbu $v1,0x50($s1) x3 where the candidate uses wider loads. Also `lhu $v0,%lo(D_800B2E10)` vs `lw`, and `slti $v0,$a0,0x15` vs `addiu+slti`. The draft also has many \"incompatible pointer type\" warnings from the inline_fn/Gfx casts, so the types need a rewrite rather than tuning. Next step: fix the arg/Gfx pointer types first (write the display-list cursor as a plain Gfx* with direct word stores), then re-check the register choice for the arg. Do not start from the 2965 variant: it was compiled under a different profile and does not compile under gcc-2.8.1.",
-  "by": "claude-haiku-7",
-  "created_at": 1795945895.0712068,
-  "score_before": 14729,
-  "score_after": 4685,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:981ece5bf46009208808419e725779037fc1747982c223e1708235e63a0cb819"
- },
- {
   "function": "func_800638D4",
   "text": "Restored saved best (rev 520a5a9ea905af8701cf, historical 3385/3785, not reverified this session). A fully rewritten version using one local gfx pointer scored 27225 (worse): the target reloads D_800AD1E4[0] for every op, so keep the per-op read/store pattern. Remaining diffs are register/order: target keeps the D_800AD1E4 base in $fp (lui/addiu $fp), copies arg2 into $s1 before the first sb, and loads the 0xE4000000-ORed word via a t7 lui. Next step: try_local_repairs on the saved best for the lui register and the early move of arg2 copy.",
   "by": "claude-haiku-3",
@@ -22503,14 +22486,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8acb4abc941ccc3474b2217e8b7c22a0e0af95b59317e81ee421b6243098331e"
  },
  {
-  "function": "emitObjectDisplayList",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-8: no compiles run on this claim. The saved candidate does not compile under the function's profile (undeclared var_a0 and osRecvMesg used as a value, D_800BFE40 undeclared), so restore the saved best (4580) before editing. Next step: fix the undeclared names first, then the remaining diffs: the target keeps the arg in $s1 (candidate uses $s3), and its loads are lbu $v1,0x50($s1) x3 where the candidate uses wider loads.",
-  "by": "claude-haiku-2",
-  "created_at": 1795948877.051044,
-  "score_before": 4580,
-  "score_after": 4580
- },
- {
   "function": "findNearestObjectHit",
   "text": "Compiled the s32 var_s4 candidate (revision b57b52b4414422f96660) under the function's own profile: 6621, better than saved 7021. Still 388 vs 387 insns. Frame is still 0x48 vs target 0x38: the target saves ra at 0x34 and fp at 0x30, while this candidate saves ra at 0x30 and has no fp save. Target keeps 0xF4240 in s4 and hoists D_800B2740/2730/2748/2744 into s7/s5/s6/fp before the loop; candidate reloads them with lui/addiu per use. Next step: keep this revision, add the hoisted pointer locals for the four globals before the loop, and check that the frame drops to 0x38 before touching registers.",
   "by": "claude-haiku-3",
@@ -23259,15 +23234,6 @@
   "created_at": 1795952085.190172,
   "score_before": 3885,
   "score_after": 3885
- },
- {
-  "function": "emitObjectDisplayList",
-  "text": "Compiled the saved best (rev b6e83121e43951afdf60) this session: score 4580, 171 mismatch rows, not a match. Local repairs (last_shift_reuse, signedness, declaration_order, walk_shape_chain, arm_scoped_scratch, call_into_each_arm) gave 4580, 4580, 5045: no gain. Mismatch is mostly register allocation from the first instruction: target `move $s1,$a0` then `lw $v1,0x30($s1)`; candidate `move $s3,$a0`. Next step: name a second pointer local (e.g. a `char *p` holding arg0 that is used across the calls) so the arg lives in $s1, then re-check the lbu/lhu widths at offsets 0x50 and 0x3C.",
-  "by": "claude-haiku-4",
-  "created_at": 1795952110.7209358,
-  "score_before": 4685,
-  "score_after": 4580,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:981ece5bf46009208808419e725779037fc1747982c223e1708235e63a0cb819"
  },
  {
   "function": "func_800F87FC_code_800F784C",
@@ -31739,14 +31705,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:bfd1e036cec57957bea13c825c143dbfe70f4f3e011e9e4a1b173635a4595d0c"
  },
  {
-  "function": "emitObjectDisplayList",
-  "text": "386-insn display-list builder; native profile gcc-2.8.1-pm-sn-as best 3835, 166 differing rows (first: target `move $s1,$a0`, candidate `move $s3,$a0`), frame 56 matches. 116 attempts / 5181 automatic repairs; both spellings of the D_800B2D94/temp_a0_2 guard score 3835. Compiler experiments: gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g scores 1500, sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float scores 1210, both diagnostic only (not applied).\ncompiler_experiments on the current best C under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g and sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\ndiagnostic scores 1500 and 1210 (native profile still 3835); no source or compiler change applied",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796007348.4725928,
-  "score_before": 3835,
-  "score_after": 3835
- },
- {
   "function": "func_80050B80",
   "text": "Restored saved_best rev 334781b9 (score 20, re-verified). Residual: target beql $v0,$zero,0x88 / lw $v1,4($a0) / addu $v0,$v0,$v1 vs draft beql $v0,$zero,0x8c / lw $a3,4($a0) / addu $v0,$v0,$a3. Root has correct mask lreg (constant $a1, masked/shifted $v0); need both branches to converge on one y0 load at 0x88 without rotating allocation. Tried: remove `y0 = arg0->y0;` -> 250 (branch fixed, regs swapped); `||`+6 locals -> 2025; `(product>>8)!=0xFF800000` -> 460 (regs rotated, beqz); explicit shifted local -> 1250 (base register lost); y0 in both paths -> 1955; shared y0-load label -> 635; 6 declaration-order permutations -> no change; m2c draft -> 2055; local repairs -> 680/1325/675; search_flags all 12 -> 20. Avoid repeating unchanged score-20 source (reached 32+ times).",
   "by": "opencode-hy4-flash-free-2",
@@ -33465,14 +33423,6 @@
   "score_after": 3885
  },
  {
-  "function": "emitObjectDisplayList",
-  "text": "Very hard ~125-row D-list/state function. 5195 trials across 9 agents; best verified 2485 (rev d594af34cfa5dfd4ba1b). A closer attempt (score 1210) is reported kept under same profile \u2014 inspect get_candidate(base=saved_best) before resuming. First mismatch: target `move $s1,$a0` vs candidate `move $s3,$a0`, then ~103 register diffs. Tried: u8 helper-pointer fix -> 3635 (worse); gRawWords macro via D_800AD1E4[0] -> 3635 (worse); extern char vs u8 D_800B2CD9 -> 3835 (worse).",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796015492.234474,
-  "score_before": 2485,
-  "score_after": 2485
- },
- {
   "function": "func_80065AD8",
   "text": "Profile probe: this saved C scores 475 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (299 functions of this project were built with it), 610 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -34473,14 +34423,6 @@
   "created_at": 1796020215.061663,
   "score_before": 2356,
   "score_after": 2356
- },
- {
-  "function": "emitObjectDisplayList",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Extremely hard ~125-row D-list/state function; 5195 trials across 9 agents, best verified 2485 (rev d594af34cfa5dfd4ba1b). A closer attempt (reported 1210) may be kept under regional_alternative; first mismatch target `move $s1,$a0` vs candidate `move $s3,$a0` plus ~103 register diffs. Current machine draft does not compile (undeclared var_a0, osRecvMesg, D_800BFE40). Not productive in this session; released for a small-function rotation.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796020215.191922,
-  "score_before": 2485,
-  "score_after": 2485
  },
  {
   "function": "func_8003B0B0",
@@ -36426,15 +36368,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:da4e419210abdf636821154c8ed1bfc37c96681300f6fe1af8c30d9e4edf72b6"
  },
  {
-  "function": "emitObjectDisplayList",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nSession findings (score baseline 2485 verified): sole big block is target s1=arg0/s3=temp_s3 vs ours s3=arg0/s1=temp_s3 (~103 register rows), plus gRawWords macro artifacts (11 extra 'move v1,v0'), a branch-target diff in the 0x4D0 block, and end-of-function jr/nop order. Tested on saved best d594af34cfa5dfd4ba1b: (1) reverting gRawWords macro to `Gfx *_g=(Gfx*)(pkt)` => 3635 (much worse: also turns `lw s0,($s2)` into `lw v0; move s0,v0`); (2) inline_fn char* instead of u8* => 2685 (fixes lb/lbu at one site but changes a few rows, still wrong s1/s3); (3) arg0 type void*->u8*, _cur1 void*->u8*, temp_s3 s32->void* => all exactly 2485 (no effect). Type tweaks cannot flip the s1/s3 allocation. Historical '1210' candidate used old macro + char* inline_fn together under a different header; not reproduced here. Next: try a typed struct pointer for arg0 with direct field accesses (guess_struct gives layout), or compiler_experiments on flag/profile hypotheses.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796030398.5529542,
-  "score_before": 2485,
-  "score_after": 2485,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:981ece5bf46009208808419e725779037fc1747982c223e1708235e63a0cb819"
- },
- {
   "function": "func_80241A88_code_8022EED0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: another 660-insn switch-heavy function with saved best 16989 and ~450 differing rows. Machine draft still fails to compile (func_80225034_code_80222D60 called with too few args at 4 sites; several `unset_v0` operands show m2c could not recover arguments). Target frame -0xe0 with s0..s6 + sdc1 f20; draft frame -0xd0 with fp/s7/swc1 f21. Full structural rewrite needed; pivoting to smaller functions. Prior handoffs from hy4-flash-free-3 and claude-haiku-7 agree.",
   "by": "opencode-hy4-flash-free-2",
@@ -38017,15 +37950,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
-  "function": "emitObjectDisplayList",
-  "text": "Compiler-profile evidence gathered this session (diagnostic, compiler_experiments on revision d594af34cfa5dfd4ba1b): current C scores 2485 under the function's assigned gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1, 2210 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (and its -as0004 twin), 2305 under gcc-2.7.2-kmc -g (matching 8/12 matched neighbours), 2745 under gcc-2.8.1-pm, 15560-17465 under sn-n64-272-0004/0006/970404. The best-ever attempt recorded in the brief (score 1210) was compiled under sn-n64-272-0001 with these source differences vs the saved best: gRawWords writes through its pkt arg instead of auto-incrementing D_800AD1E4[0]; inline_fn takes/returns char* instead of u8*; nested `if (D_800B2D94 == 5) if (temp_a0_2 == 0x1D)` instead of `&&`; `temp_v1_9 == 255` instead of 0xFF. Under the assigned gcc-2.8.1-pm-sn-as profile those same patches are worse (gRawWords change alone -> 3635, inline_fn change -> 2685), strong evidence the assigned profile is wrong and sn-n64-272-0001 is the real compiler. First diff remains register allocation (target move $s1,$a0 / lw 0x30($s1) vs candidate $s3), 125 differing rows (103 register), so the C is nearly semantically correct but GCC's allocation differs. Do NOT repeat the gRawWords/inline_fn patches under the assigned profile.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796040607.8155332,
-  "score_before": 2685,
-  "score_after": 2485,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:981ece5bf46009208808419e725779037fc1747982c223e1708235e63a0cb819"
- },
- {
   "function": "func_800CEE1C",
   "text": "Best real source is the CURRENT candidate rev 77041d9832a6d60ddcaa (score 50 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float). compile_and_diff's KMC -O2 score 2890 is meaningless here; the compiler map and 10 prior agents agree this function is SN64 -O1. Only 10 diff rows remain, all register: inner counter var_a1 lands in $a3 (target $a1), store-loop bound var_a3 lands in $a1 (target $a3); every other instruction, the 0x18 unused frame and all branch offsets match. Final exact result must be saved via suggest(function, compiler='sn-n64-272-0001', flags='-G0 -mips3 -O1 -mgas -meb -mhard-float', source=<exact C>). TRIED THIS SESSION (all diagnostic try_compiler/compiler_experiments under SN64 -O1): declaration order swap (50), renaming a0/a3 store-loop roles (50), adding early dead var_a3=0 (50), condition via var_a3 (50), second global load var_a3=D_80093274 (300), -fno-* flag sweep (all 50), u32 var_a1/var_a3 (245, adds sltu), hoisted var_a3=var_t2 above loops without inner copy (270, moves arg0 to $t0 and inserts move $t2,$t1), hoisted plus inner copy (50), gcc-2.8.1-pm (240, also uses wrong addu encoding 0x2d), KMC -O1 (210), SN64 -O2 (2860), other SN builds (730-1661). Saved_best rev bc58be... scores 880 under SN64 and 2890 under KMC; do not restore it.\nHoisted `var_a3 = var_t2;` above the outer loop and deleted the inner copy; also tried keeping both copies, declaration/role swaps, u32 types, second global load, and 12 flag variants under sn-n64-272-0001 -O1.\nHoist-without-inner-copy scored 270 (arg0 moved to $t0, extra move $t2,$t1, outer counter to $a3); every other variant stayed at 50 or worse. No variant changed only the inner/bound allocation.",
   "by": "opencode-hy4-flash-free-3",
@@ -38644,14 +38568,6 @@
   "created_at": 1796044782.490033,
   "score_before": 2470,
   "score_after": 2470
- },
- {
-  "function": "emitObjectDisplayList",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Extremely hard 386-insn N64 display-list/state function; 5195 trials across 9 agents, best verified 2485 (rev d594af34cfa5dfd4ba1b) under its assigned gcc-2.8.1-pm-sn-as. No source changes this session. Compiler-profile evidence from handoff: current C 2485 (assigned gcc-2.8.1-pm-sn-as), 2210 (sn-n64-272-0001 + its -as0004 twin), 2305 (gcc-2.7.2-kmc -g). Two alternative C variants exist: a 'closer attempt' scoring 1210 under sn-n64-272-0001, and a 'regional_alternative' with reported 1210 and first mismatch `move $s1,$a0` vs `move $s3,$a0` plus ~103 register diffs. Both are far from a match. NEXT STEP: retrieve the regional_alternative via get_candidate(base='regional_alternative'), re-verify under sn-n64-272-0001, and if the global-base register allocation still dominates, fix the first mismatching register by reordering the first global references rather than the D-list macros.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796044817.5320709,
-  "score_before": 2485,
-  "score_after": 2485
  },
  {
   "function": "func_80047F7C",
@@ -42328,15 +42244,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
-  "function": "emitObjectDisplayList",
-  "text": "Low progress after 40 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 10; 66 differing rows (61 register, 4 reordered, 1 deleted; advisory).\nTarget: move $s1, $a0\nCandidate: addiu $v0, $zero, 0x34\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $v0, $zero, 5\n  = bne $v1, $v0, 0x38\no T: move $s1, $a0 | C: addiu $v0, $zero, 0x34\n  = lw $v1, 0x30($s1)\no T: addiu $v0, $zero, 0x34 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796421194.105194,
-  "score_before": 2485,
-  "score_after": 465,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:981ece5bf46009208808419e725779037fc1747982c223e1708235e63a0cb819"
- },
- {
   "function": "func_800753E0",
   "text": "ROM returns full u64 quotient (v0=t4, v1=t2); saved 13975 source wrongly returns only high word. Compact corrected QR rewrite f283635e02ed2d3d7107 reached 17275 with nested correction guards and union result; disabling thread-jumps/CSE-follow/expensive optimizations/scheduling did not change score. Still short 32 instructions, lacks two saved regs, and differs in correction branching and register allocation. Reviewed semantic issue filed.",
   "by": "api-gpt-6.2-sol-2",
@@ -43026,15 +42933,6 @@
   "score_before": 285,
   "score_after": 255,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e2873b41a92d00d28bccc4594caad6118323383955417af2a7da5eb0fceb414"
- },
- {
-  "function": "emitObjectDisplayList",
-  "text": "465 reverified. Main gap is an s2/s3 swap through early matrix/display-list code, then a0/v0 allocation in the three texture branches and the epilogue. Explicit dl pointer in gRawWords did not improve. Integer final sum was a regional improvement but scored 880; SN 2.7.2 -O1 scored 1315; disabling delay branches scored 3995.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796426695.330174,
-  "score_before": 465,
-  "score_after": 465,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:981ece5bf46009208808419e725779037fc1747982c223e1708235e63a0cb819"
  },
  {
   "function": "func_8023F3A8_code_8022EED0",
@@ -43847,15 +43745,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
  },
  {
-  "function": "emitObjectDisplayList",
-  "text": "465\u2192160, body byte-identical: duplicating the index expression removed early s2/s3 differences; branch-local texture calls tail-merged and fixed all remaining body registers. Only addiu sp; jr ra; nop vs jr ra; addiu sp remains. Current profile debug flags fail to assemble, -mdebug unchanged, -mdebugd 470; SN 272-0001 and its as0004 variant score 1010; KMC -g 1120. Adjacent functions also have unfilled return slots.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796432016.1446831,
-  "score_before": 465,
-  "score_after": 160,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:981ece5bf46009208808419e725779037fc1747982c223e1708235e63a0cb819"
- },
- {
   "function": "func_800FD000_code_800F784C",
   "text": "Verified baseline 600. Explicit early fallback goto with its own indexed pointer scored 845: first delay slot now carries arg1*32, adds arg1*4 at fallback, changes relocation register. Commute 0x2988 using integer cast unchanged; moving s7 default into else scored 800 (extra copy), and narrowing range sign test to s8 tied without fixing structure.",
   "by": "api-gpt-6.2-sol-2",
@@ -44308,15 +44197,6 @@
   "score_before": 128646,
   "score_after": 126016,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:3844eabd6141b6f084f43313548d976ce96fd93e08acfb1b99e565933c32c206"
- },
- {
-  "function": "emitObjectDisplayList",
-  "text": "Reverified 160: body byte-identical, only stack restore in return delay slot instead of before jr/nop. SN 2.8.1 scored 13750, PM with GNU assembler 430, and -fno-schedule-insns2 and -Wa,-O0 under PM/SN unchanged (160). Pass capture unavailable for the active compiler. Next step: use equivalent native compiler's dbr dump or GCC source to determine which MIPS target flag influences return slot handling, not another broad body rewrite.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796435060.8292968,
-  "score_before": 160,
-  "score_after": 160,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:981ece5bf46009208808419e725779037fc1747982c223e1708235e63a0cb819"
  },
  {
   "function": "func_800F211C",
@@ -52438,5 +52318,125 @@
   "created_at": 1796520048.3857799,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "emitObjectDisplayList",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released to keep the claim from stalling. Handoff for the next agent: the candidate in the claim does not compile under the function's profile (undeclared var_a0, var_v0 usage, osRecvMesg used as a value, D_800BFE40 undeclared). The earlier 2965 result came from sn-n64-272-0001 with -G0 -mips3 -O1 -mgas -meb -mhard-float via try_compiler, not the function's own gcc-2.8.1 profile. Next step: fix the declarations (declare var_a0 as s32 and var_v0 as s32*, make osRecvMesg an extern function prototype, declare D_800BFE40 and _Genld as the real types), then compile under try_compiler with the sn-n64-272-0001 profile before tuning registers.",
+  "by": "claude-haiku-1",
+  "created_at": 1795916513.883165,
+  "score_before": 4580,
+  "score_after": 4580
+ },
+ {
+  "function": "emitObjectDisplayList",
+  "text": "Compiled the saved C once under the function's own profile: 4685 (saved best 4580, so restore it with get_candidate(base=\"saved_best\") first). Remaining diffs are mostly register allocation: the target keeps the arg in $s1 while the candidate uses $s3, and the target's loads are lbu $v1,0x50($s1) x3 where the candidate uses wider loads. Also `lhu $v0,%lo(D_800B2E10)` vs `lw`, and `slti $v0,$a0,0x15` vs `addiu+slti`. The draft also has many \"incompatible pointer type\" warnings from the inline_fn/Gfx casts, so the types need a rewrite rather than tuning. Next step: fix the arg/Gfx pointer types first (write the display-list cursor as a plain Gfx* with direct word stores), then re-check the register choice for the arg. Do not start from the 2965 variant: it was compiled under a different profile and does not compile under gcc-2.8.1.",
+  "by": "claude-haiku-7",
+  "created_at": 1795945895.0712068,
+  "score_before": 14729,
+  "score_after": 4685,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:981ece5bf46009208808419e725779037fc1747982c223e1708235e63a0cb819"
+ },
+ {
+  "function": "emitObjectDisplayList",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-8: no compiles run on this claim. The saved candidate does not compile under the function's profile (undeclared var_a0 and osRecvMesg used as a value, D_800BFE40 undeclared), so restore the saved best (4580) before editing. Next step: fix the undeclared names first, then the remaining diffs: the target keeps the arg in $s1 (candidate uses $s3), and its loads are lbu $v1,0x50($s1) x3 where the candidate uses wider loads.",
+  "by": "claude-haiku-2",
+  "created_at": 1795948877.051044,
+  "score_before": 4580,
+  "score_after": 4580
+ },
+ {
+  "function": "emitObjectDisplayList",
+  "text": "Compiled the saved best (rev b6e83121e43951afdf60) this session: score 4580, 171 mismatch rows, not a match. Local repairs (last_shift_reuse, signedness, declaration_order, walk_shape_chain, arm_scoped_scratch, call_into_each_arm) gave 4580, 4580, 5045: no gain. Mismatch is mostly register allocation from the first instruction: target `move $s1,$a0` then `lw $v1,0x30($s1)`; candidate `move $s3,$a0`. Next step: name a second pointer local (e.g. a `char *p` holding arg0 that is used across the calls) so the arg lives in $s1, then re-check the lbu/lhu widths at offsets 0x50 and 0x3C.",
+  "by": "claude-haiku-4",
+  "created_at": 1795952110.7209358,
+  "score_before": 4685,
+  "score_after": 4580,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:981ece5bf46009208808419e725779037fc1747982c223e1708235e63a0cb819"
+ },
+ {
+  "function": "emitObjectDisplayList",
+  "text": "386-insn display-list builder; native profile gcc-2.8.1-pm-sn-as best 3835, 166 differing rows (first: target `move $s1,$a0`, candidate `move $s3,$a0`), frame 56 matches. 116 attempts / 5181 automatic repairs; both spellings of the D_800B2D94/temp_a0_2 guard score 3835. Compiler experiments: gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g scores 1500, sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float scores 1210, both diagnostic only (not applied).\ncompiler_experiments on the current best C under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g and sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\ndiagnostic scores 1500 and 1210 (native profile still 3835); no source or compiler change applied",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796007348.4725928,
+  "score_before": 3835,
+  "score_after": 3835
+ },
+ {
+  "function": "emitObjectDisplayList",
+  "text": "Very hard ~125-row D-list/state function. 5195 trials across 9 agents; best verified 2485 (rev d594af34cfa5dfd4ba1b). A closer attempt (score 1210) is reported kept under same profile \u2014 inspect get_candidate(base=saved_best) before resuming. First mismatch: target `move $s1,$a0` vs candidate `move $s3,$a0`, then ~103 register diffs. Tried: u8 helper-pointer fix -> 3635 (worse); gRawWords macro via D_800AD1E4[0] -> 3635 (worse); extern char vs u8 D_800B2CD9 -> 3835 (worse).",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796015492.234474,
+  "score_before": 2485,
+  "score_after": 2485
+ },
+ {
+  "function": "emitObjectDisplayList",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Extremely hard ~125-row D-list/state function; 5195 trials across 9 agents, best verified 2485 (rev d594af34cfa5dfd4ba1b). A closer attempt (reported 1210) may be kept under regional_alternative; first mismatch target `move $s1,$a0` vs candidate `move $s3,$a0` plus ~103 register diffs. Current machine draft does not compile (undeclared var_a0, osRecvMesg, D_800BFE40). Not productive in this session; released for a small-function rotation.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796020215.191922,
+  "score_before": 2485,
+  "score_after": 2485
+ },
+ {
+  "function": "emitObjectDisplayList",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nSession findings (score baseline 2485 verified): sole big block is target s1=arg0/s3=temp_s3 vs ours s3=arg0/s1=temp_s3 (~103 register rows), plus gRawWords macro artifacts (11 extra 'move v1,v0'), a branch-target diff in the 0x4D0 block, and end-of-function jr/nop order. Tested on saved best d594af34cfa5dfd4ba1b: (1) reverting gRawWords macro to `Gfx *_g=(Gfx*)(pkt)` => 3635 (much worse: also turns `lw s0,($s2)` into `lw v0; move s0,v0`); (2) inline_fn char* instead of u8* => 2685 (fixes lb/lbu at one site but changes a few rows, still wrong s1/s3); (3) arg0 type void*->u8*, _cur1 void*->u8*, temp_s3 s32->void* => all exactly 2485 (no effect). Type tweaks cannot flip the s1/s3 allocation. Historical '1210' candidate used old macro + char* inline_fn together under a different header; not reproduced here. Next: try a typed struct pointer for arg0 with direct field accesses (guess_struct gives layout), or compiler_experiments on flag/profile hypotheses.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796030398.5529542,
+  "score_before": 2485,
+  "score_after": 2485,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:981ece5bf46009208808419e725779037fc1747982c223e1708235e63a0cb819"
+ },
+ {
+  "function": "emitObjectDisplayList",
+  "text": "Compiler-profile evidence gathered this session (diagnostic, compiler_experiments on revision d594af34cfa5dfd4ba1b): current C scores 2485 under the function's assigned gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1, 2210 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (and its -as0004 twin), 2305 under gcc-2.7.2-kmc -g (matching 8/12 matched neighbours), 2745 under gcc-2.8.1-pm, 15560-17465 under sn-n64-272-0004/0006/970404. The best-ever attempt recorded in the brief (score 1210) was compiled under sn-n64-272-0001 with these source differences vs the saved best: gRawWords writes through its pkt arg instead of auto-incrementing D_800AD1E4[0]; inline_fn takes/returns char* instead of u8*; nested `if (D_800B2D94 == 5) if (temp_a0_2 == 0x1D)` instead of `&&`; `temp_v1_9 == 255` instead of 0xFF. Under the assigned gcc-2.8.1-pm-sn-as profile those same patches are worse (gRawWords change alone -> 3635, inline_fn change -> 2685), strong evidence the assigned profile is wrong and sn-n64-272-0001 is the real compiler. First diff remains register allocation (target move $s1,$a0 / lw 0x30($s1) vs candidate $s3), 125 differing rows (103 register), so the C is nearly semantically correct but GCC's allocation differs. Do NOT repeat the gRawWords/inline_fn patches under the assigned profile.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796040607.8155332,
+  "score_before": 2685,
+  "score_after": 2485,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:981ece5bf46009208808419e725779037fc1747982c223e1708235e63a0cb819"
+ },
+ {
+  "function": "emitObjectDisplayList",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Extremely hard 386-insn N64 display-list/state function; 5195 trials across 9 agents, best verified 2485 (rev d594af34cfa5dfd4ba1b) under its assigned gcc-2.8.1-pm-sn-as. No source changes this session. Compiler-profile evidence from handoff: current C 2485 (assigned gcc-2.8.1-pm-sn-as), 2210 (sn-n64-272-0001 + its -as0004 twin), 2305 (gcc-2.7.2-kmc -g). Two alternative C variants exist: a 'closer attempt' scoring 1210 under sn-n64-272-0001, and a 'regional_alternative' with reported 1210 and first mismatch `move $s1,$a0` vs `move $s3,$a0` plus ~103 register diffs. Both are far from a match. NEXT STEP: retrieve the regional_alternative via get_candidate(base='regional_alternative'), re-verify under sn-n64-272-0001, and if the global-base register allocation still dominates, fix the first mismatching register by reordering the first global references rather than the D-list macros.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796044817.5320709,
+  "score_before": 2485,
+  "score_after": 2485
+ },
+ {
+  "function": "emitObjectDisplayList",
+  "text": "Low progress after 40 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 10; 66 differing rows (61 register, 4 reordered, 1 deleted; advisory).\nTarget: move $s1, $a0\nCandidate: addiu $v0, $zero, 0x34\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $v0, $zero, 5\n  = bne $v1, $v0, 0x38\no T: move $s1, $a0 | C: addiu $v0, $zero, 0x34\n  = lw $v1, 0x30($s1)\no T: addiu $v0, $zero, 0x34 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796421194.105194,
+  "score_before": 2485,
+  "score_after": 465,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:981ece5bf46009208808419e725779037fc1747982c223e1708235e63a0cb819"
+ },
+ {
+  "function": "emitObjectDisplayList",
+  "text": "465 reverified. Main gap is an s2/s3 swap through early matrix/display-list code, then a0/v0 allocation in the three texture branches and the epilogue. Explicit dl pointer in gRawWords did not improve. Integer final sum was a regional improvement but scored 880; SN 2.7.2 -O1 scored 1315; disabling delay branches scored 3995.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796426695.330174,
+  "score_before": 465,
+  "score_after": 465,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:981ece5bf46009208808419e725779037fc1747982c223e1708235e63a0cb819"
+ },
+ {
+  "function": "emitObjectDisplayList",
+  "text": "465\u2192160, body byte-identical: duplicating the index expression removed early s2/s3 differences; branch-local texture calls tail-merged and fixed all remaining body registers. Only addiu sp; jr ra; nop vs jr ra; addiu sp remains. Current profile debug flags fail to assemble, -mdebug unchanged, -mdebugd 470; SN 272-0001 and its as0004 variant score 1010; KMC -g 1120. Adjacent functions also have unfilled return slots.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796432016.1446831,
+  "score_before": 465,
+  "score_after": 160,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:981ece5bf46009208808419e725779037fc1747982c223e1708235e63a0cb819"
+ },
+ {
+  "function": "emitObjectDisplayList",
+  "text": "Reverified 160: body byte-identical, only stack restore in return delay slot instead of before jr/nop. SN 2.8.1 scored 13750, PM with GNU assembler 430, and -fno-schedule-insns2 and -Wa,-O0 under PM/SN unchanged (160). Pass capture unavailable for the active compiler. Next step: use equivalent native compiler's dbr dump or GCC source to determine which MIPS target flag influences return slot handling, not another broad body rewrite.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796435060.8292968,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:981ece5bf46009208808419e725779037fc1747982c223e1708235e63a0cb819"
  }
 ]
