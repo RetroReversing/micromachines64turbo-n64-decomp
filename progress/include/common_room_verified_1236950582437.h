@@ -17,6 +17,12 @@ typedef volatile u32 vu32;
 typedef volatile s32 vs32;
 typedef int s32_bool;
 
+/* Voice record header; limit is the number of voice slots this record may hand out. */
+typedef struct VoiceRec {
+    char pad0[0x4];
+    s32 limit;
+} VoiceRec;
+
 #define NULL ((void *)0)
 #define TRUE 1
 #define FALSE 0
