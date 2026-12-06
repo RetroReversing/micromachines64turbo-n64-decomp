@@ -3,7 +3,7 @@ extern Pair racerX;
 extern s32 racerZ;
 extern s32 racerTargetX;
 extern s32 racerTargetZ;
-extern s16 racerLineSlopeA;
+extern s16 racerLineSlope;
 extern s16 racerLineSlopeB;
 extern s16 D_800B84E4;
 extern s32 racerBoundaryX;
@@ -49,9 +49,9 @@ cont0:
     } else if (scaledDelta < racerZ) {
         return func_80050F34() & 0xFF;
     }
-    if (racerLineSlopeA == racerLineSlopeB) return func_80050F04() & 0xFF;
-    racerTargetX = racerX.v0 + (((scaledDelta - racerX.v1) << 8) / (racerLineSlopeA - racerLineSlopeB));
-    if (racerLineSlopeB < racerLineSlopeA) {
+    if (racerLineSlope == racerLineSlopeB) return func_80050F04() & 0xFF;
+    racerTargetX = racerX.v0 + (((scaledDelta - racerX.v1) << 8) / (racerLineSlope - racerLineSlopeB));
+    if (racerLineSlopeB < racerLineSlope) {
         scaledDelta = racerLineSlopeB * (racerTargetX - racerBoundaryX);
         overflowBits = scaledDelta & 0xFF800000u;
         if (overflowBits == 0) goto cont1;
@@ -60,7 +60,7 @@ cont0:
 cont1:
         racerTargetZ = (scaledDelta >> 8) + racerBoundaryZ;
     } else {
-        scaledDelta = racerLineSlopeA * (racerTargetX - racerX.v0);
+        scaledDelta = racerLineSlope * (racerTargetX - racerX.v0);
         overflowBits = scaledDelta & 0xFF800000u;
         if (overflowBits == 0) goto cont2;
         if (overflowBits == 0xFF800000u) goto cont2;

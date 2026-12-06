@@ -1,20 +1,20 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern char D_800934C0[];
-extern char D_800944C0[];
+extern char gSineQuarterTable[];
 
 /* Returns the sine of a 12-bit angle (0x1000 = one full turn) as a fixed-point value, using quarter-wave table lookups. */ s32 fixedSin12(s32 angle) {
     s32 index;
 
     index = angle & 0xFFF;
     if (index < 0x400) {
-        return *(u16 *)(D_800944C0 + (index * 2));
+        return *(u16 *)(gSineQuarterTable + (index * 2));
     }
     if (index < 0x800) {
-        return *(u16 *)(D_800944C0 + ((0x800 - index) * 2));
+        return *(u16 *)(gSineQuarterTable + ((0x800 - index) * 2));
     }
     if (index < 0xC00) {
         return -(s32) *(u16 *)(D_800934C0 + (index * 2));
     }
-    return -(s32) *(u16 *)(D_800944C0 + ((0x1000 - index) * 2));
+    return -(s32) *(u16 *)(gSineQuarterTable + ((0x1000 - index) * 2));
 }
 

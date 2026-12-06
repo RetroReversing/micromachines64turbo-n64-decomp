@@ -25,7 +25,7 @@ extern s32 racerZ;
 extern s32 tieCellEntry;
 extern s32 tieCellIndex;
 extern u8 bestTargetInitDone;
-extern s16 targetAxisSelect;
+extern s16 racerLineSlopeAbs;
 
 int abs(int);
 /* Keeps the best target point: adopts the racer's current target when it is strictly closer than the stored one, and records equal distances as a tie. */ /* Keeps the best target point: adopts the racer's current target when it is at least as close as the stored one, and records ties separately. */ void updateBestCellTarget(void) {
@@ -36,7 +36,7 @@ int abs(int);
         bestTargetInitDone = 1;
         goto block_14;
     }
-    if (targetAxisSelect < 0x100) {
+    if (racerLineSlopeAbs < 0x100) {
         targetDist = abs(M2C_FIELD(&racerTargetX, s32 *, 0) - racerX);
         bestDist = M2C_FIELD(&bestTargetX, s32 *, 0) - racerX;
     } else {

@@ -9,14 +9,14 @@ extern s16 D_800B853E;
 extern s16 D_800B8540;
 extern s16 D_800B8542;
 extern s16 D_800B8544;
-extern s16 targetAxisSelect;
+extern s16 racerLineSlopeAbs;
 extern s16 racerAbsLineSlopeB;
 
 /* Returns 1 when the racer's target point lies inside both boundary tests for the active steering axis, 0 otherwise. */ s32 isRacerTargetWithinBounds(void) {
     s32 exceedsFirstBound;
     s32 exceedsSecondBound;
 
-    if (targetAxisSelect >= 0x100) {
+    if (racerLineSlopeAbs >= 0x100) {
         if (racerTargetZ >= D_800B8540) {
             exceedsFirstBound = D_800B8532 < racerTargetZ;
             goto block_5;

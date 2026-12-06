@@ -1,5 +1,5 @@
 s32 selectContainingCell();
-s32 func_8004FC10();
+s32 updateRacerLineSlope();
 s32 advanceRacerTrackPoint();
 extern u16 D_800B842A;
 extern u16 D_800B842C;
@@ -52,7 +52,7 @@ unsigned int __repair_phase_var_v0;
   s32 temp_v0_copy;
   for (;;)
   {
-    func_8004FC10();
+    updateRacerLineSlope();
     if (racerX <= gRacerShadowX)
     {
       D_800B8530 = D_800B84F2;
