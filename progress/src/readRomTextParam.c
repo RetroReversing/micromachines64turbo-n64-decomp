@@ -17,37 +17,37 @@ extern f32 m2c_fbits;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 func_80028C44();
-s32 func_80039B90();
+s32 skipRomComment();
 s32 parseRomDecimal();
 s32 isNumberChar();
 extern s32 romReadPos;
 extern s8 gTurboParamEndFlag;
 
-s32 readRomTextParam(s32 arg0) {
+/* Reads ROM text one character at a time, skipping comments, until the terminator or a number is found, and returns the parsed number (0 if none). */ s32 readRomTextParam(s32 terminator) {
   u8 __repair_entry_sp10;
-    u8 sp10;
+    u8 ch;
   s32 __repair_entry_sp10_copy;
-    s32 ret = 0;
+    s32 value = 0;
 
     gTurboParamEndFlag = 0;
 for (;;)
 {
-    func_80028C44(romReadPos, &sp10, 1);
-    if (sp10 == (arg0 & 0xFF)) {
+    func_80028C44(romReadPos, &ch, 1);
+    if (ch == (terminator & 0xFF)) {
         gTurboParamEndFlag = 1;
         goto done;
     }
-    if (sp10 == 0x2F) {
-        func_80039B90();
+    if (ch == 0x2F) {
+        skipRomComment();
         continue;
     }
-    if (isNumberChar(sp10) & 0xFF) {
-        ret = parseRomDecimal(sp10);
+    if (isNumberChar(ch) & 0xFF) {
+        value = parseRomDecimal(ch);
         goto done;
     }
     continue;
 break;
 }
 done:
-    return ret;
+    return value;
 }

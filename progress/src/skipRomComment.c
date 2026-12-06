@@ -5,7 +5,7 @@ inline static int inline_fn(u8 arg0)
   return arg0 == 0x2F;
 }
 
-void func_80039B90(void)
+void skipRomComment(void)
 {
   u8 sp10;
   unsigned char var_s0;
