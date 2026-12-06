@@ -1,5 +1,5 @@
 s32 startMenuAnim();
-s32 func_800E6C9C(s32, s32);
+s32 startMenuTransition(s32, s32);
 s32 playSfx(s32);
 void func_8023F870_code_8022EED0(void);
 void func_8023F75C_code_8022EED0(void);
@@ -33,7 +33,7 @@ void advanceMenuStateMachine(void)
    startMenuAnim(menuStates - 0xF1, 3, 0x1E, 0, 0, 0x100, 1);
   } else {
    menuStates[0] = menuStates[1]; menuStates[2] = 2; menuStates[1] = 3;
-   startMenuAnim(menuStates - 0xF1, 3, 0x1E, 0, 0, 0x100, 1); func_800E6C9C(6, 3);
+   startMenuAnim(menuStates - 0xF1, 3, 0x1E, 0, 0, 0x100, 1); startMenuTransition(6, 3);
   }
   playSfx(10); return;
  case 14:

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK addFormattedTextEntry(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
-s32 func_800684A0();                                /* extern */
+s32 getPadPressedBits();                                /* extern */
 s32 func_80087950(M2C_UNK);                         /* extern */
 extern M2C_UNK D_80025F70;
 extern s32 D_80093A80;
@@ -24,7 +24,7 @@ void func_80031F64(void) {
     s32 temp_v0;
     s32 temp_v1;
 
-    temp_v0 = func_800684A0();
+    temp_v0 = getPadPressedBits();
     temp_v1 = (temp_v0 ^ D_80093A80) & temp_v0;
     D_80093A80 = temp_v0;
     if ((temp_v1 & 0xC000) == 0xC000) {

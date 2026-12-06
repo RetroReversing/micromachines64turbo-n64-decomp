@@ -10,8 +10,8 @@ s32 func_80058CE4();
 s32 func_800595E0(u8, s32 (**)(), s32 *);
 s32 getMenuConfirmFlag();
 s32 func_800681C8(s32);
-s32 func_80068454();
-s32 func_800684A0();
+s32 getPadHeldButtons();
+s32 getPadPressedBits();
 s32 func_800E78E8(s32);
 s32 func_800EA940(s32);
 s32 func_802341DC_code_8022EED0(u8);
@@ -114,12 +114,12 @@ void func_80234884_code_8022EED0(s32 arg0)
   s32 temp;
   var_s1 = 0;
   func_800681C8(0);
-  temp_s3 = func_800684A0();
+  temp_s3 = getPadPressedBits();
   temp_v0_2 = temp_s3 ^ D_802440C4;
   temp_v1 = temp_s3 & 0xFFFF;
   D_802440C4 = temp_v1;
   temp_s3 = temp_v0_2 & temp_v1;
-  temp_v0_3 = func_80068454();
+  temp_v0_3 = getPadHeldButtons();
   (*(u8 *)&D_80100AC9) = 0;
   if (arg0 & 0xFF) goto block_15;
   if (1)

@@ -7,7 +7,7 @@ s32 func_800307D8();
 s32 func_8004C9D8();
 s32 func_8004CA54(u8, u8, s32, s32);
 s32 func_800604C4();
-s32 func_800684A0();
+s32 getPadPressedBits();
 s32 func_800E0D64();
 s32 func_800E11EC();
 s32 func_800E7FD4();
@@ -56,7 +56,7 @@ extern char D_E0B6058[];
     }
     fadeLevel = D_801005C8;
     func_8004CA54(fadeLevel, fadeLevel, ~D_801005C8 & 0xFF, fadeValue & 0xFF);
-    pressedButtons = func_800684A0();
+    pressedButtons = getPadPressedBits();
     newPresses = pressedButtons ^ D_801005CC;
     D_801005CC = pressedButtons;
     newPresses &= pressedButtons;

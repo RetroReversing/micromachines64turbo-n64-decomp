@@ -4,9 +4,9 @@ s32 startMenuAnim(u8 *, s32, s32, s32, s32, s32, s32);
 s32 runMenuTransition(s32);
 s32 raiseMenuConfirmFlag(u8 *);
 s32 getMenuConfirmFlag();
-s32 func_80068454();
-s32 func_800684A0();
-s32 func_800E6C9C(s32, s32);
+s32 getPadHeldButtons();
+s32 getPadPressedBits();
+s32 startMenuTransition(s32, s32);
 s32 drawMenuPanels();
 extern s8 menuState;
 extern s32 D_800BBF6A;
@@ -43,11 +43,11 @@ extern u8 D_80125591;
   u8 temp_v0_4;
   s32 temp;
   s32 temp2;
-  pressed = func_800684A0();
+  pressed = getPadPressedBits();
   newPresses = (u16)pressed ^ prevButtons;
   do { newPresses &= (u16)pressed;
   prevButtons = (u16)pressed;
-  held = func_80068454();
+  held = getPadHeldButtons();
   pressed = newPresses;
   do {
         temp_s3 = drawMenuPanels();
@@ -59,7 +59,7 @@ extern u8 D_80125591;
     raiseMenuConfirmFlag(&menuState);
     *((u8 *) (&D_800BBF6A) - 2) = 1;
     startMenuAnim((u8 *)&D_800BBF6A, 3, 0x1E, 0, 0, 0x140, 1);
-    func_800E6C9C(6, 3);
+    startMenuTransition(6, 3);
     playSfx(0xA);
     do
     {
@@ -126,7 +126,7 @@ extern u8 D_80125591;
       playSfx(6);
       *((u8 *) (&menuState)) = 1;
       startMenuAnim((&menuState) + 2, 3, 0x1E, 0, 0, 0x140, 1);
-      func_800E6C9C(6, 3);
+      startMenuTransition(6, 3);
       playSfx(0xA);
       temp2 = 0;
       do

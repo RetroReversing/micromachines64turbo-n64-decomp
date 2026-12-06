@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800E6C9C(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK startMenuTransition(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_800F784C_code_800F784C(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
 void func_800F7AF8_code_800F784C(void) {
-    func_800E6C9C(6, 1);
+    startMenuTransition(6, 1);
     func_800F784C_code_800F784C(9, 1, 1);
 }

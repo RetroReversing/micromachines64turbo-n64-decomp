@@ -12,7 +12,7 @@ s32 func_800589B0();
 s32 func_80058C94();
 s32 func_80058CE4();
 s32 func_8006D630();
-s32 func_800E6C9C();
+s32 startMenuTransition();
 s32 func_800EB0A0();
 s32 func_800EB6E0();
 s32 func_800EB974();
@@ -155,7 +155,7 @@ char *__repair_phase___base_D_80108178;
       if ((altSoundMode != 0) && ((*((u8 *) (((char *) gameState) + 0x296D))) != 0))
       {
         startMenuAnim(raceHudBase + 0x88C, 2, 0xF, 0, 0x140, 0, 1);
-        func_800E6C9C(5, 3);
+        startMenuTransition(5, 3);
         initializeRaceHudPlayers();
         func_800F2F94();
         func_800EC308();
@@ -242,12 +242,12 @@ char *__repair_phase___base_D_80108178;
               startMenuAnim(raceHudBase + 0x88D, 0, 1, 0, 0x140, 0x140, 1);
               if (((u8)(((u8)(*(volatile u8 *)(((char *) gameState) + 0x70)) - 1))) < 2U || (((*((u8 *) (((char *) gameState) + 0x70))) == 6) && (raceObjectCount < 5)))
               {
-                func_800E6C9C(5, 3);
+                startMenuTransition(5, 3);
               }
               else
                 if (func_800EB974() & 0xFF)
               {
-                func_800E6C9C(5, 1);
+                startMenuTransition(5, 1);
               }
             }
           }
@@ -267,7 +267,7 @@ char *__repair_phase___base_D_80108178;
   {
     var_s1 = 0;
     temp_s0_3 = func_80058C94();
-    func_800E6C9C(6, 3);
+    startMenuTransition(6, 3);
     D_80093270 = 0;
     raceObjectCount = 4;
     D_80093264 = 0;
@@ -283,7 +283,7 @@ char *__repair_phase___base_D_80108178;
   }
   if ((((!(func_800EB974() & 0xFF)) || ((*((u8 *) (((char *) gameState) + 0x70))) == 0xA)) && (func_800EB6E0(0) & 0xFF)) && (D_80108224 != D_80093278))
   {
-    func_800E6C9C(6, 3);
+    startMenuTransition(6, 3);
   }
   finish_setup:
   func_80041D78();

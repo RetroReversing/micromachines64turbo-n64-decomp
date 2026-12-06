@@ -5,7 +5,7 @@ s32 setHudElementPos();
 s32 drawHudText();
 s32 getRacerName();
 s32 copyString();
-s32 func_800E6C9C();
+s32 startMenuTransition();
 s32 getHudString();
 s32 func_800EABB0();
 s32 updateBlinkPhase();
@@ -113,7 +113,7 @@ inline static s32 inline_fn(u8 arg0) { return (s32)arg0; }
     D_800AD1B0 = 1;
     *((u8 *) (((char *) raceHudBase) + 0xFC4)) = 0;
     func_800F784C_code_800F784C(0xC, 1, 1);
-    func_800E6C9C(2, 3);
+    startMenuTransition(2, 3);
     startMenuAnim(raceHudBase + 0x58D, 0, 0xA, 0, 0x3FFF, 0, 1);
   }
 }

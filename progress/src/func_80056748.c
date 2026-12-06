@@ -3,7 +3,7 @@ s32 startMenuAnim(void *, s32, s32, s32, s32, s32, s32);
 s32 initHudPanel(s32 *, s32, s32, s32, s32, s32, s32, s32);
 s32 func_800685E4(s32 *);
 s32 func_800E6A18(s32 *, s32, s32);
-s32 func_800E6C9C(s32, s32);
+s32 startMenuTransition(s32, s32);
 s32 *getHudString(s32);
 s32 func_802248D4_code_80222D60(s32 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_80237BBC_code_8022EED0(u8);
@@ -37,7 +37,7 @@ void func_80056748(void)
     startMenuAnim((&secondaryMenuState) + 4, 2, 0x1E, 0, 0x140, 0, 1);
     startMenuAnim((&secondaryMenuState) + 6, 0, 1, 0, 0, 0, 1);
     startMenuAnim((&secondaryMenuState) + 5, 0, 1, 0, 0, 0, 1);
-    func_800E6C9C(5, 3);
+    startMenuTransition(5, 3);
     playSfx(9);
     func_80237BBC_code_8022EED0(*((u8 *)gameState + 0x6E));
     temp = *((u8 *)gameState + 0x6E);

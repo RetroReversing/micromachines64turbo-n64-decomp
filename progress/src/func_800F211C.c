@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 startMenuAnim(void *, s32, s32, s32, s32, s32, s32); /* extern */
 s32 setHudPanelTint(); /* extern */
 s32 initHudPanel(void *, s32, s32, s32, s32, s32, s32, s32); /* extern */
-s32 func_800E6C9C(s32, s32);            /* extern */
+s32 startMenuTransition(s32, s32);            /* extern */
 s32 func_800FEE80_code_800F784C();              /* extern */
 s32 func_800FEEAC_code_800F784C();              /* extern */
 s32 func_800FEED8_code_800F784C(void);        /* extern */
@@ -197,6 +197,6 @@ block_61:
 block_62:
     (*(s16 *)((s8 *)raceHudBase + 0x898)) = 4;
     startMenuAnim(raceHudBase + 0x88C, 2, 0xF, 0, 0x140, 0, 1);
-    func_800E6C9C(5, 3);
+    startMenuTransition(5, 3);
     func_800FEE80_code_800F784C();
 }

@@ -8,7 +8,7 @@ void func_802255C8_code_80222D60(s32);
 void func_8022650C_code_80222D60();
 void func_8023A88C();
 void playSfx(s32);
-void func_800E6C9C(s32, s32);
+void startMenuTransition(s32, s32);
 extern void *gameState;
 extern s32 D_80096B14;
 extern u8 D_800BBC64[];
@@ -30,7 +30,7 @@ void func_802265F8_code_80222D60(void) {
     temp_s0 = func_8022517C_code_80222D60(*(u16 *)&D_800BBDFE[0]);
     if (temp_s1 == 2) {
         func_8022650C_code_80222D60(6);
-        func_800E6C9C(6, 3);
+        startMenuTransition(6, 3);
         goto block_19;
     }
     D_800BBE0B[0] = func_80068578(0x9000);

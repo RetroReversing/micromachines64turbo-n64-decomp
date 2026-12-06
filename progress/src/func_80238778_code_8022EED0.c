@@ -1,9 +1,9 @@
 s32 playSfx(s32);
 s32 isMenuAnimRunning(u8);
 s32 startMenuAnim(u8 *, s32, s32, s32, s32, s32, s32);
-s32 func_80068454(void);
-s32 func_800684A0(void);
-s32 func_800E6C9C(s32, s32);
+s32 getPadHeldButtons(void);
+s32 getPadPressedBits(void);
+s32 startMenuTransition(s32, s32);
 s32 func_80238510_code_8022EED0(void);
 extern u8 D_800BBBA8;
 extern u8 D_800BBBA9;
@@ -15,12 +15,12 @@ s32 func_80238778_code_8022EED0(void) {
     s32 s0;
     s32 s1;
 
-    s0 = func_800684A0();
+    s0 = getPadPressedBits();
     y = s0 ^ D_80247A30;
     m = s0 & 0xFFFF;
     D_80247A30 = m;
     s0 = y & m;
-    func_80068454();
+    getPadHeldButtons();
     s1 = func_80238510_code_8022EED0();
     switch (D_800BBBA8) {
     case 0:
@@ -39,7 +39,7 @@ s32 func_80238778_code_8022EED0(void) {
             q = &D_800BBBA8;
             *q = 2;
             startMenuAnim(q + 1, 3, 0xF, 0xF, 0, 0x140, 1);
-            func_800E6C9C(6, 3);
+            startMenuTransition(6, 3);
             playSfx(0xA);
         }
         return 0;

@@ -1,7 +1,7 @@
 s32 getPadInput();
 s32 playSfx(s32);
 s32 raiseMenuConfirmFlag();
-u16 func_80068454();
+u16 getPadHeldButtons();
 extern u8 D_800BBE0B;
 extern u8 D_800BBE0D;
 extern u8 D_800BBE0F;
@@ -25,7 +25,7 @@ s32 func_80225670_code_80222D60(void)
     s1 = 0;
     if (D_800BBE0D != 0) {
         s0 = 0;
-        s2 = func_80068454();
+        s2 = getPadHeldButtons();
         do {
             p = (char *)getPadInput() + s0 * 24;
             s1 |= *(u16 *)(p + 6);

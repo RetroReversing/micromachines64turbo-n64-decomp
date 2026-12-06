@@ -7,7 +7,7 @@ extern u32 D_80125428;
 extern s8 D_8012542C;
 extern s32 D_80125490;
 
-void func_800E6C9C(u32 arg0, s8 arg1)
+void startMenuTransition(u32 arg0, s8 arg1)
 {
     s32 i;
 

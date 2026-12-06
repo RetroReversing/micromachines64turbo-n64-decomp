@@ -1,6 +1,6 @@
 s32 func_8003155C(s32);
 s32 startMenuAnim(void *, s32, s32, s32, s32, s32, s32);
-s32 func_800E6C9C(s32, s32);
+s32 startMenuTransition(s32, s32);
 s32 getHudString(s32);
 s32 func_800F6594_code_800F4F08(void);
 s32 func_800FED24_code_800F784C(s32, s32);
@@ -40,7 +40,7 @@ void func_800F784C_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
         break;
 
       case 8:
-        func_800E6C9C(6, 3);
+        startMenuTransition(6, 3);
         return;
 
       case 1:
@@ -68,7 +68,7 @@ void func_800F784C_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
 
       case 5:
         func_800F6594_code_800F4F08();
-        func_800E6C9C(6, 3);
+        startMenuTransition(6, 3);
         func_8003155C(D_800939E4);
         return;
 

@@ -1,12 +1,12 @@
-u32 func_800684A0(void);
-s32 func_80068454(void);
+u32 getPadPressedBits(void);
+s32 getPadHeldButtons(void);
 s32 func_8006862C(s32);
 s32 func_8023B270(void);
 void raiseMenuConfirmFlag(void);
 void playSfx(s32);
 s32 isMenuAnimRunning(s32);
 void startMenuAnim(u8 *, s32, s32, s32, s32, s32, s32);
-void func_800E6C9C(s32, s32);
+void startMenuTransition(s32, s32);
 u8 getMenuConfirmFlag(void);
 void runMenuTransition(s32);
 
@@ -32,13 +32,13 @@ s32 func_8023BA68(void) {
     s32 sp10, sp14, sp18;
     s32 v0;
 
-    s1 = func_800684A0();
+    s1 = getPadPressedBits();
     v0 = s1 & 0xffff;
     s0 = v0 ^ D_80247B50;
     s0 &= v0;
     D_80247B50 = v0;
     s1 = s0;
-    s2 = func_80068454();
+    s2 = getPadHeldButtons();
     func_8006862C(0);
     s3 = func_8023B270();
     s0 &= 0x4000;
@@ -206,7 +206,7 @@ s32 func_8023BA68(void) {
         s1 = 1;
         sp18 = s1;
         startMenuAnim(p - 2, 3, 0xF, 0, sp10, sp14, sp18);
-        func_800E6C9C(6, 3);
+        startMenuTransition(6, 3);
         playSfx(0xA);
         v0 = getMenuConfirmFlag() & 0xFF;
         sp10 = 0;

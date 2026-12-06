@@ -7,8 +7,8 @@ M2C_UNK startMenuAnim(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
 M2C_UNK setHudElementPos(void *, M2C_UNK, s16);
 M2C_UNK drawHudText(M2C_UNK *, void *, M2C_UNK);
 M2C_UNK copyString(void *, M2C_UNK *);
-s32 func_800684A0();
-M2C_UNK func_800E6C9C(M2C_UNK, M2C_UNK);
+s32 getPadPressedBits();
+M2C_UNK startMenuTransition(M2C_UNK, M2C_UNK);
 s32 func_800E8B6C(s32);
 M2C_UNK *getHudString(M2C_UNK);
 M2C_UNK emitRacerDisplayList(s32 *, M2C_UNK, M2C_UNK);
@@ -97,7 +97,7 @@ extern void *raceHudBase;
     if (updateBlinkPhase() != 0) {
         drawHudText(getHudString(0x69), raceHudBase + 0x56C, 0);
     }
-    if ((*(u8 *)(raceHudBase + 0xFF5) == 9) && (func_800684A0() & 0x9000) && !(isMenuAnimRunning(*(u8 *)(raceHudBase + 0xFCC)) & 0xFF)) {
+    if ((*(u8 *)(raceHudBase + 0xFF5) == 9) && (getPadPressedBits() & 0x9000) && !(isMenuAnimRunning(*(u8 *)(raceHudBase + 0xFCC)) & 0xFF)) {
         switch ((s32)*(u8 *)(gameState + 0x70)) {
         case 0:
         case 1:
@@ -106,13 +106,13 @@ extern void *raceHudBase;
                 menuId = 0xA;
             } else {
                 *(s8 *)(raceHudBase + 0xFC4) = 0;
-                func_800E6C9C(5, 3);
+                startMenuTransition(5, 3);
                 menuId = 6;
             }
             break;
         default:
             *(s8 *)(raceHudBase + 0xFC4) = 0;
-            func_800E6C9C(5, 3);
+            startMenuTransition(5, 3);
             menuId = 0xB;
         }
         func_800F784C_code_800F784C(menuId, 1, 1);

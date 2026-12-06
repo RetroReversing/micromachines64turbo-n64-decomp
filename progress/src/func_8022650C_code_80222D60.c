@@ -1,7 +1,7 @@
 s32 playSfx(s32);
 s32 startMenuAnim(void *, s32, s32, s32, s32, s32, s32);
 s32 getMenuConfirmFlag();
-s32 func_800E6C9C(s32, s32);
+s32 startMenuTransition(s32, s32);
 extern volatile unsigned int D_80096B14;
 extern volatile s32 gameState;
 extern u8 D_800BBE08[];
@@ -18,13 +18,13 @@ void func_8022650C_code_80222D60(s32 arg0)
     startMenuAnim(D_800BBE08 - 3, 0, 1, 0, 0, 0, 0);
     if (getMenuConfirmFlag() & 0xFF)
     {
-        func_800E6C9C(6, 3);
+        startMenuTransition(6, 3);
         return;
     }
     if (arg0 == 3)
     {
         mode = D_80096B14; if (mode) { payload = gameState; payload = 6; mode = 3; } else { payload = 6; mode = 3; }
-        func_800E6C9C(payload,mode);
+        startMenuTransition(payload,mode);
         payload = 10;
         playSfx(payload);
     }

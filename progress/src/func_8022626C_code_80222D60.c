@@ -25,7 +25,7 @@ void func_8022626C_code_80222D60(void) {
     initHudPanel(D_800BBC04, 1, 1, 1, -0xA0, -0x18, 0x9C, 0x20);
     initHudPanel(D_800BBC24, 1, 1, 1, -0xA0, 8, 0x9C, 0x40);
     initHudPanel(D_800BBC44, 3, 1, 1, -0xA0, 0x20, 0x9C, 0x40);
-    func_800E6C9C(5, 3);
+    startMenuTransition(5, 3);
     startMenuAnim((char *)D_800BBE04 + 1, 0, 1, 0, 0, 0, 0);
     startMenuAnim((char *)D_800BBE04 + 3, 0, 1, 0, 0x3FFF, 0x3FFF, 1);
     playSfx(9);

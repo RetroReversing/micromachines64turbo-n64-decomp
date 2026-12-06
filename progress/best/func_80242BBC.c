@@ -22,15 +22,15 @@ void func_800366C8(void); /* matched callee */
 s32 func_800366F0(s32); /* matched callee */
 s32 isMenuAnimRunning(s32); /* matched callee */
 void raiseMenuConfirmFlag(void); /* matched callee */
-s32 func_80068454(void); /* matched callee */
-s32 func_800684A0(void); /* matched callee */
+s32 getPadHeldButtons(void); /* matched callee */
+s32 getPadPressedBits(void); /* matched callee */
 void func_8022489C_code_80222D60(void *, s16, s16); /* matched callee */
 s32 func_8023EB80_code_8022EED0(void); /* matched callee */
 void func_80240FB8_code_8022EED0(void); /* matched callee */
 s16 getHudSlotValue(u8);                              /* extern */
 void startMenuAnim(u8 *, s32, s32, s16, s16, s16, u8);
 s32 func_800E6A94();                                /* extern */
-M2C_UNK func_800E6C9C(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK startMenuTransition(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK refreshSlotEntryFlags();              /* extern */
 M2C_UNK func_8023E6F0_code_8022EED0(M2C_UNK);       /* extern */
 M2C_UNK func_8023ED14_code_8022EED0();              /* extern */
@@ -96,12 +96,12 @@ s32 func_80242BBC(void) {
     if (state >= 0x1C) goto skip_input;
     if (state < 0x1A) goto skip_input;
     }
-    var_s0 = func_800684A0();
+    var_s0 = getPadPressedBits();
     temp_v1 = var_s0 ^ D_80247DC4;
     temp_v0 = var_s0 & 0xFFFF;
     D_80247DC4 = temp_v0;
     var_s0 = temp_v0 & temp_v1;
-    var_s1 = func_80068454();
+    var_s1 = getPadHeldButtons();
 skip_input:
     if (M2C_FIELD(&D_800BD09E, u8 *, 0) != 0) {
         func_80241A88_code_8022EED0();
@@ -111,7 +111,7 @@ skip_input:
     case 0:
         D_80247BC1 = 1;
         startMenuAnim(&D_800BCFAC, 2, 0x1E, 0, -0x80, 0, 1);
-        func_800E6C9C(5, 3);
+        startMenuTransition(5, 3);
         playSfx(9);
         M2C_FIELD(&D_800BD09F, s8 *, 0) = 1;
         M2C_FIELD(&D_800BD09F, s8 *, -1) = 3;
@@ -529,7 +529,7 @@ block_finish:
         M2C_FIELD(&menuStates, s8 *, 2) = 2;
         M2C_FIELD(&menuStates, u8 *, 1) = 3U;
         startMenuAnim(&menuStates - 0xF1, 3, 0x1E, 0, 0, 0x100, 1);
-        func_800E6C9C(6, 3);
+        startMenuTransition(6, 3);
         var_a0_2 = 0xA;
         goto block_152;
     case 36:
@@ -544,7 +544,7 @@ block_finish:
         M2C_FIELD(&D_800BCFB6, s8 *, 0xE9) = 2;
         M2C_FIELD(&D_800BCFB6, u8 *, 0xE8) = 3U;
         startMenuAnim(&D_800BCFB6 - 0xA, 3, 0x1E, 0, 0, 0x100, 1);
-        func_800E6C9C(6, 3);
+        startMenuTransition(6, 3);
         var_a0_2 = 0xA;
         goto block_152;
     case 23:

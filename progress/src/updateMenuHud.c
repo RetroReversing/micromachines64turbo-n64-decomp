@@ -1,4 +1,4 @@
-extern u8 D_800BBDE8[];
+extern u8 menuAnimIds[];
 extern s32 gameState;
 extern s16 D_80096B10;
 extern u8 slotTable[];
@@ -18,7 +18,7 @@ s32 func_80224D84_code_80222D60(void *, void *, s32);
 s32 func_80225034_code_80222D60(void *, s32, s32);
 s32 sprintf(void *, void *, void *, s32);
 
-s32 func_800E6E80(void) {
+s32 updateMenuHud(void) {
     s16 temp_s3;
     s32 temp_s6;
     s32 v;
@@ -27,10 +27,10 @@ s32 func_800E6E80(void) {
     void *p;
     u8 *q;
 
-    getHudSlotValue(D_800BBDE8[0]);
-    temp_s3 = getHudSlotValue(D_800BBDE8[1]);
+    getHudSlotValue(menuAnimIds[0]);
+    temp_s3 = getHudSlotValue(menuAnimIds[1]);
     temp_s6 = func_800E6A94();
-    v = D_800BBDE8[-8];
+    v = menuAnimIds[-8];
     if (v < 0) {
         goto end;
     }

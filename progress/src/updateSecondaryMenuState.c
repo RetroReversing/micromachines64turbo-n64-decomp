@@ -14,12 +14,12 @@ s32 isMenuAnimRunning(s32);
 void playSfx(s32);
 s32 updateSecondaryMenuDisplay(void);
 s32 func_80056100(void);
-s32 func_800684A0(void);
+s32 getPadPressedBits(void);
 void startMenuAnim(u8 *, s32, s32, s16, u16, u16, u8);
 void runMenuTransition(s32);
 void raiseMenuConfirmFlag(void);
 s32 getMenuConfirmFlag(void);
-void func_800E6C9C(s32, s32);
+void startMenuTransition(s32, s32);
 
 /* Runs the pick menu's five-phase state machine: waits for the picks, starts the
  * slide-in animations, and copies the picked IDs into the game state on confirm.
@@ -51,7 +51,7 @@ s32 updateSecondaryMenuState(void)
         }
         return 0;
     case 2:
-        if (func_800684A0() & 0x4000) {
+        if (getPadPressedBits() & 0x4000) {
             raiseMenuConfirmFlag();
             secondaryMenuState.phase = 3;
             secondaryMenuState.complete = 1;
@@ -90,7 +90,7 @@ s32 updateSecondaryMenuState(void)
             if (!(isMenuAnimRunning(secondaryMenuState.animSlot[2]) & 0xFF)) {
                 if (secondaryMenuState.complete != 0) {
                     secondaryMenuState.phase = 4;
-                    func_800E6C9C(6, 3);
+                    startMenuTransition(6, 3);
                     startMenuAnim(&secondaryMenuState.animSlot[0], 3, 0x1E, 0, 0, 0x140, 1);
                     playSfx(0xA);
                     return 0;

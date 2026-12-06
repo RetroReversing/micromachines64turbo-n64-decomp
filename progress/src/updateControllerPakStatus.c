@@ -17,7 +17,7 @@ s32 func_800364FC(s32);
 s32 func_8004C9D8(s32, s32, s32, s32, s32, s32, s32);
 s32 func_8004CA54(s32, s32, s32, s32);
 s32 addFormattedTextEntry(char *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-s32 func_800684A0(void);
+s32 getPadPressedBits(void);
 s32 func_8006862C(s32);
 
 /* Checks each controller pak, shows the pak-status or ready screen, and returns 1 once the pak check should be dismissed. */ /* Checks controller pak readiness and updates the status screen and timeout. */ s32 updateControllerPakStatus(void) {
@@ -84,7 +84,7 @@ s32 func_8006862C(s32);
     addFormattedTextEntry(D_800CD978, 0x3A, 0x7D, 0, 0, 0, 0, 0, 0, 0);
     addFormattedTextEntry(D_800CD990, 0x5F, 0x8C, 0, 0, 0, 0, 0, 0, 0);
 block_22:
-    controllerButtons = func_800684A0();
+    controllerButtons = getPadPressedBits();
     pressedButtons = (controllerButtons ^ D_801005A8) & controllerButtons;
     D_801005A8 = controllerButtons;
     if (((u8)D_80122524 < 0xC8) && (pressedButtons & 0x1000)) {

@@ -22,15 +22,15 @@ void initHudPanel(void *, s8, s8, s8, s32, s32, u16, u16); /* matched callee */
 void runMenuTransition(s32); /* matched callee */
 void raiseMenuConfirmFlag(void); /* matched callee */
 u8 getMenuConfirmFlag(void); /* matched callee */
-s32 func_80068454(void); /* matched callee */
-s32 func_800684A0(void); /* matched callee */
+s32 getPadHeldButtons(void); /* matched callee */
+s32 getPadPressedBits(void); /* matched callee */
 s32 func_800684FC(s8 *); /* matched callee */
 void func_800E6A18(s32, s32, s32); /* matched callee */
 s32 getHudString(s16); /* matched callee */
 void func_802248D4_code_80222D60(void *, s32, s8, s8, u8, u8, s32, s32, s32, s32); /* matched callee */
 M2C_UNK startMenuAnim(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
 s32 func_800683A0(s8 *);                            /* extern */
-M2C_UNK func_800E6C9C(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK startMenuTransition(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_802253FC_code_80222D60();              /* extern */
 s32 func_80225670_code_80222D60();                  /* extern */
 M2C_UNK func_80225A14_code_80222D60();              /* extern */
@@ -90,7 +90,7 @@ s32 func_80226920_code_80222D60(void) {
     var_s7 = 0;
     var_s2 = 1;
     if (D_800BBE0D != 0) {
-        var_s0 = func_800684A0();
+        var_s0 = getPadPressedBits();
         temp_v1 = var_s0 ^ D_802286F0_code_80222D60;
     } else {
         var_s0 = func_800684FC(&D_800BBDF4);
@@ -101,7 +101,7 @@ s32 func_80226920_code_80222D60(void) {
     var_s0 = temp_v0 & temp_v1;
 #define temp_s0 var_s0
     if (D_800BBE0D != 0) {
-        var_s1 = func_80068454();
+        var_s1 = getPadHeldButtons();
     } else {
         var_s1 = func_800683A0(&D_800BBDF4);
     }
@@ -132,7 +132,7 @@ s32 func_80226920_code_80222D60(void) {
             if (!(getMenuConfirmFlag() & 0xFF)) {
                 func_802253FC_code_80222D60();
                 func_800E6A18(getHudString(0x76), -1, 0);
-                func_800E6C9C(5, 3);
+                startMenuTransition(5, 3);
                 goto block_53;
             }
             goto block_56;
@@ -164,7 +164,7 @@ s32 func_80226920_code_80222D60(void) {
 case11_setup:
             startMenuAnim((s32 *)(var_s0 + 0x1A0), 3, 7, 0, 0, -0xA0, 0);
             startMenuAnim((s32 *)(var_s0 + 0x1A3), 0, 0xA, 0, 0x3FFF, 0, 1);
-        } else if (func_800684A0() & 0x4000) {
+        } else if (getPadPressedBits() & 0x4000) {
             raiseMenuConfirmFlag();
             var_a0 = 3;
 block_52:
@@ -207,11 +207,11 @@ block_45:
                 var_a0 = 3;
             } else {
                 if (M2C_FIELD(&D_800BBE0F, u8 *, 0) != 0) {
-                    func_800E6C9C(6, 3);
+                    startMenuTransition(6, 3);
                     var_a0 = 7;
                 } else {
                     if (M2C_FIELD(gameState, u8 *, 0x86) == (M2C_FIELD(gameState, u8 *, 0x6E) - 1)) {
-                        func_800E6C9C(6, 3);
+                        startMenuTransition(6, 3);
                     }
                     var_a0 = 3;
                 }
@@ -241,7 +241,7 @@ block_56:
             func_802253FC_code_80222D60();
             func_800E6A18(getHudString(0x76), -1, 0);
             if (!(getMenuConfirmFlag() & 0xFF) && ((u8) M2C_FIELD(gameState, u8 *, 0x86) < (u8) M2C_FIELD(gameState, u8 *, 0x6E))) {
-                func_800E6C9C(5, 3);
+                startMenuTransition(5, 3);
                 playSfx(9);
             }
             if (M2C_FIELD(gameState, u8 *, 0x86) == M2C_FIELD(gameState, u8 *, 0x6E)) {

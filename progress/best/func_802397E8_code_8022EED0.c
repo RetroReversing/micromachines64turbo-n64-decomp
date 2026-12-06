@@ -20,13 +20,13 @@ void playSfx(s32); /* matched callee */
 s32 func_80034B90(s32); /* matched callee */
 void func_800366C8(void); /* matched callee */
 s32 isMenuAnimRunning(s32); /* matched callee */
-s32 func_80068454(void); /* matched callee */
-s32 func_800684A0(void); /* matched callee */
+s32 getPadHeldButtons(void); /* matched callee */
+s32 getPadPressedBits(void); /* matched callee */
 void func_80238BB0_code_8022EED0(void); /* matched callee */
 s32 func_800364FC(u8);                              /* extern */
 M2C_UNK startMenuAnim(); /* extern */
 s32 func_800E6A94();                                /* extern */
-M2C_UNK func_800E6C9C(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK startMenuTransition(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_80238C30_code_8022EED0();              /* extern */
 s32 func_8023FE5C_code_8022EED0(u8);                /* extern */
 extern void *gameState;
@@ -71,12 +71,12 @@ s32 func_802397E8_code_8022EED0(void) {
     u8 temp_v0_3;
     void *temp_v1_2;
 
-    temp_v0 = func_800684A0();
+    temp_v0 = getPadPressedBits();
     temp_s0 = temp_v0;
     temp_v0_2 = temp_s0 ^ D_80247A94;
     D_80247A94 = temp_s0 & 0xFFFF;
     temp_s0 = temp_v0_2 & D_80247A94;
-    temp_s1 = func_80068454();
+    temp_s1 = getPadHeldButtons();
     temp_s2 = func_800E6A94();
     switch (D_800BBF05) {
     case 0:
@@ -138,7 +138,7 @@ block_24:
         M2C_FIELD(&D_800BBF04, u8 *, 1) = 6U;
         M2C_FIELD(&D_800BBF04, s8 *, 2) = 5;
         startMenuAnim((M2C_UNK *)((s8 *)&D_800BBF04 + 8), 3, 0x1E, 0, 0, -0x140, 1);
-        func_800E6C9C(6, 3);
+        startMenuTransition(6, 3);
         goto block_128;
     case 3:
         if (M2C_FIELD(&D_800BBF08, u16 *, 2) != 0) {
@@ -146,7 +146,7 @@ block_24:
         } else {
             func_80238BB0_code_8022EED0();
             startMenuAnim(&D_800BBF0C, 3, 0x1E, 0, 0, -0x140, 1);
-            func_800E6C9C(6, 3);
+            startMenuTransition(6, 3);
             playSfx(0xA);
             M2C_FIELD(&D_800BBF04, u8 *, 0) = (u8) M2C_FIELD(&D_800BBF04, u8 *, 1);
             M2C_FIELD(&D_800BBF04, u8 *, 1) = 6U;

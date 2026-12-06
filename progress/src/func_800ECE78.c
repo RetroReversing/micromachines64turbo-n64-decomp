@@ -21,9 +21,9 @@ s16 getHudSlotValue();
 void startMenuAnim();
 void drawHudText();
 void func_800591A0();
-s32 func_80068454();
-s32 func_800684A0();
-void func_800E6C9C();
+s32 getPadHeldButtons();
+s32 getPadPressedBits();
+void startMenuTransition();
 s32 getHudString();
 #define getHudString(a) (msg = getHudString(a))
 #define unset_a2 0
@@ -105,13 +105,13 @@ s32 func_800ECE78(void) {
     u8 temp_v1_4;
     void *temp_s0;
 
-    temp_s1 = func_800684A0();
+    temp_s1 = getPadPressedBits();
     temp_s3 = getHudSlotValue((s32) M2C_FIELD(raceHudBase, u8 *, 0x281));
     temp_v0 = temp_s1 ^ D_80107EB0;
     temp_v1 = temp_s1 & 0xFFFF;
     D_80107EB0 = temp_v1;
     temp_s1_2 = temp_v0 & temp_v1;
-    temp_s2 = func_80068454();
+    temp_s2 = getPadHeldButtons();
     if (M2C_FIELD(raceHudBase, u8 *, 0x893) == 0) {
         func_800ECE64();
         startMenuAnim(raceHudBase + 0x890, 4, 7, 0, -0x100U, 0U, 1U);
@@ -201,9 +201,9 @@ s32 func_800ECE78(void) {
                 startMenuAnim(raceHudBase + 0x88D, 3, 0xF, 0, 0U, 0x140U, 1U);
                 startMenuAnim(raceHudBase + 0x281, 3, 0xF, 0, 0U, 0x140U, 1U);
                 if ((func_800EB974() & 0xFF) || D_80108224 != D_80093278) {
-                    func_800E6C9C(6U, 1);
+                    startMenuTransition(6U, 1);
                 } else {
-                    func_800E6C9C(6U, 3);
+                    startMenuTransition(6U, 3);
                 }
                 if (D_80108224 == D_80093278) {
                     startMenuAnim(raceHudBase + 0x88C, 3, 0xF, 0, 0U, 0x140U, 1U);
@@ -321,7 +321,7 @@ block_82:
             if (!(isMenuAnimRunning((s32) M2C_FIELD(raceHudBase, u8 *, 0x281)) & 0xFF)) {
                 if (D_80108224 != D_80093278) {
                     startMenuAnim(raceHudBase + 0x88D, 2, 0xF, 0, 0x140U, 0U, 1U);
-                    func_800E6C9C(5U, 1);
+                    startMenuTransition(5U, 1);
                     func_800FEE80_code_800F784C();
                 }
                 temp_v0_9 = M2C_FIELD(gameState, u8 *, 0x72) * 0x14;

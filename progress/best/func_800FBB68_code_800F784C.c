@@ -6,8 +6,8 @@ s32 setHudElementPos(void *, s16, s16);
 s32 drawHudText(s32 *, void *, s32);
 s32 func_80059160(s32, void *);
 s32 stringLength(void *);
-s32 func_80068454();
-s32 func_800684A0(void *);
+s32 getPadHeldButtons();
+s32 getPadPressedBits(void *);
 s32 func_800E89D0();
 s32 func_800E8A18(u8, s32);
 s32 func_800E8A8C();
@@ -92,8 +92,8 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
   #define temp_s1_2 var_s1_2
   saved.x = arg1;
   temp_fp = (((*((u8 *) (((s8 *) gameState) + 0x2953))) * 0x510) + 0xA8) + gameState;
-  temp_s1 = func_800684A0(gameState);
-  temp_s2 = func_80068454();
+  temp_s1 = getPadPressedBits(gameState);
+  temp_s2 = getPadHeldButtons();
   temp_v0 = temp_s1 ^ D_801081E8;
   temp_v1 = temp_s1 & 0xFFFF;
   D_801081E8 = temp_v1;

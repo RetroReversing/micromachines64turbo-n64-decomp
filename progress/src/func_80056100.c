@@ -1,5 +1,5 @@
 s32 playSfx();
-s32 func_800684A0();
+s32 getPadPressedBits();
 s32 func_80068578();
 s32 func_800685E4();
 extern s32 D_80096520;
@@ -28,7 +28,7 @@ s32 func_80056100(void)
   s32 c;
   s32 count;
   s32 pad[6];
-  temp_v0 = func_800684A0();
+  temp_v0 = getPadPressedBits();
   temp = (temp_v0 & 0xFFFF) ^ D_80096520;
   temp_v0_2 = temp_v0 & 0xFFFF;
   temp_v1 = temp & temp_v0_2;

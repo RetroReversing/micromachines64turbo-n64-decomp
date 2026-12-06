@@ -1,5 +1,5 @@
 s32 startMenuAnim();
-s32 func_800E6C9C(s32, s32);
+s32 startMenuTransition(s32, s32);
 s32 func_800EB974();
 s32 func_800FEEAC_code_800F784C();
 extern s32 raceObjectCount;
@@ -61,6 +61,6 @@ extern u8 *raceHudBase;
     if (gameState[0x70] != 9 || (raceHudBase[0x31E] + 1) == ((u8)(raceHudBase[0x891]) >> 1))
     {
         if (func_800EB974() & 0xFF)
-            func_800E6C9C(6, 3);
+            startMenuTransition(6, 3);
     }
 }

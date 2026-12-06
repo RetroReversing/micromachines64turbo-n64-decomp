@@ -3,11 +3,11 @@ s32 isMenuAnimRunning(s32 a0);
 void runMenuTransition(s32 a0);
 void raiseMenuConfirmFlag(void);
 u8 getMenuConfirmFlag(void);
-s32 func_80068454(void);
-s32 func_800684A0(void);
+s32 getPadHeldButtons(void);
+s32 getPadPressedBits(void);
 s32 func_800E909C(s32 a0);
 s32 startMenuAnim(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-s32 func_800E6C9C(s32 a0, s32 a1);
+s32 startMenuTransition(s32 a0, s32 a1);
 void func_80223D10_code_80222D60(void);
 s32 func_80223D2C_code_80222D60(void);
 extern void *gameState;
@@ -35,13 +35,13 @@ extern s32 D_80228370;
     u8 *p;
     u8 *q;
 
-    buttonState = func_800684A0();
+    buttonState = getPadPressedBits();
     pressedButtons = buttonState;
     changedButtons = pressedButtons ^ D_80228370;
     currentButtons = pressedButtons & 0xFFFF;
     D_80228370 = currentButtons;
     pressedButtons = changedButtons & currentButtons;
-    stickDir = func_80068454();
+    stickDir = getPadHeldButtons();
     canAct = func_80223D2C_code_80222D60();
 
     menuState = D_800BBE0E;
@@ -144,7 +144,7 @@ case2:
     p[-4] = 3;
     playSfx(0xA);
     startMenuAnim(p - 1, 3, 0x1E, 0, 0, -0x140, 1);
-    func_800E6C9C(6, 3);
+    startMenuTransition(6, 3);
     getMenuConfirmFlag();
     return 0;
 

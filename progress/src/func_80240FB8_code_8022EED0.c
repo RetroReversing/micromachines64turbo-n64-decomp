@@ -1,9 +1,9 @@
 s32 playSfx(s32);
 s32 startMenuAnim(void *, s32, s32, s32, s32, s32, s32);
 s32 raiseMenuConfirmFlag();
-s32 func_80068454();
-s32 func_800684A0();
-s32 func_800E6C9C(s32, s32);
+s32 getPadHeldButtons();
+s32 getPadPressedBits();
+s32 startMenuTransition(s32, s32);
 s32 func_8023F75C_code_8022EED0();
 s32 func_8023F870_code_8022EED0();
 s32 advanceMenuStateMachine();
@@ -24,7 +24,7 @@ void func_80240FB8_code_8022EED0(void)
   s32 temp_v0_2;
   s32 temp_v1;
   s32 temp3;
-  temp_s0 = func_800684A0();
+  temp_s0 = getPadPressedBits();
   temp3 = (temp_s0 & 0xFFFF) ^ D_80247DC4;
   do
   {
@@ -34,7 +34,7 @@ void func_80240FB8_code_8022EED0(void)
   while (0);
   temp_s0 = temp3 & temp_v0_2;
   D_80247DC4 = temp_v0_2;
-  temp_v1 = func_80068454();
+  temp_v1 = getPadHeldButtons();
   if ((temp_s0 & 0x4000))
   {
     raiseMenuConfirmFlag();
@@ -43,7 +43,7 @@ void func_80240FB8_code_8022EED0(void)
     *((s8 *) (((s8 *) menuStates) + 2)) = 2;
     *((u8 *) (((s8 *) menuStates) + 1)) = 3U;
     startMenuAnim(menuStates - 0xF1, 3, 0x1E, 0, 0, 0x100, 1);
-    func_800E6C9C(6, 3);
+    startMenuTransition(6, 3);
     return;
   }
   if (temp_s0 & 0x9000)

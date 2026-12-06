@@ -2,7 +2,7 @@ s32 playSfx(s32);
 s32 startMenuAnim(void *, s32, s32, s32, s32, s32, s32);
 s32 initHudPanel(void *, s8, s8, s8, s32, s32, u16, u16);
 s32 func_800E6A18(s32, s32, s32);
-s32 func_800E6C9C(u32, s8);
+s32 startMenuTransition(u32, s8);
 s32 func_800E8F1C(void *);
 s32 getHudString(s16);
 s32 func_802248D4_code_80222D60(void *, s32, s8, s8, u8, u8, s32, s32, s32, s32);
@@ -26,7 +26,7 @@ void func_802231C8_code_80222D60(void) {
     s32 baseAddr;
 
     *(s32 *) 0x80228350 = 0xFFFF;
-    func_800E6C9C(5U, 3);
+    startMenuTransition(5U, 3);
     var_s1 = 0;
     baseAddr = (s32)menuPickedIds;
     do {

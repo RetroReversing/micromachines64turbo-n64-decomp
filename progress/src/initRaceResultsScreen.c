@@ -3,7 +3,7 @@ s32 playSfx();
 s32 startMenuAnim();
 s32 initHudPanel();
 s32 func_800E6A18();
-s32 func_800E6C9C();
+s32 startMenuTransition();
 s32 getHudString();
 s32 func_802248D4_code_80222D60();
 extern char slotTable[];
@@ -31,7 +31,7 @@ void initRaceResultsScreen(void) {
     animBase = D_800BBF6B;
 
     prevButtons = 0xFFFF;
-    func_800E6C9C(5, 3);
+    startMenuTransition(5, 3);
     initHudPanel(slotTable, 1, 1, 1, -0x18, -0x38, 0x50, 0x10);
     initHudPanel(D_800BBB70, 1, 1, 1, 0x40, -0x38, 0x50, 0x10);
     initHudPanel(D_800BBB90, 3, 2, 0, -0xA0, -0x46, 0x130, 0xC);

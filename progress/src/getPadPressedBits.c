@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_800681C8(M2C_UNK);                     /* extern */
 extern M2C_UNK D_800BD9C0;
 
-s32 func_800684A0(void) {
+s32 getPadPressedBits(void) {
     s32 i;
     s32 acc;
     acc = 0;

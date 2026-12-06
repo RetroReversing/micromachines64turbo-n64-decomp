@@ -2,8 +2,8 @@
 s32 func_8002B4BC();
 void func_8002B4CC();
 void playSfx();
-s32 func_80068454(void);
-s32 func_800684A0(void);
+s32 getPadHeldButtons(void);
+s32 getPadPressedBits(void);
 void func_800EA7A0();
 extern char D_80100598[];
 extern s32 D_801005A0;
@@ -41,8 +41,8 @@ extern u8 D_80122525;
     default:
         return;
     case 2:
-        dpadState = func_80068454();
-        buttonsNow = func_800684A0();
+        dpadState = getPadHeldButtons();
+        buttonsNow = getPadPressedBits();
         buttonChanges = buttonsNow ^ D_801005A0;
         D_801005A0 = buttonsNow;
         buttonsPressed = buttonChanges & buttonsNow;

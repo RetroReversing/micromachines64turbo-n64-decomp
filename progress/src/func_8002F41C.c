@@ -2,7 +2,7 @@ s32 func_8002F16C(s32);
 s32 playSfxAtPosition(s32, s32, s32, s32);
 s32 func_80040638();
 s32 func_800681C8(s32);
-s32 func_800684A0();
+s32 getPadPressedBits();
 s16 func_8006862C(s32);
 extern s32 raceObjectCount;
 extern s8 D_80093285;
@@ -31,7 +31,7 @@ s32 func_8002F41C(void) {
     s32 var_v0;
     s32 var_v0_9;
     var_s1 = 0;
-    func_8002F16C(func_800684A0());
+    func_8002F16C(getPadPressedBits());
     D_800AD20C = func_8006862C((*(u8 *)((s8 *)gameState + 0x70)) == 9);
     func_800681C8((*(u8 *)((s8 *)gameState + 0x70)) == 9);
     temp_s0 = D_800AD1B4;
@@ -96,7 +96,7 @@ s32 func_8002F41C(void) {
         }
     }
     if (D_8009328D != 0) {
-        if (func_800684A0() & 0x1000) {
+        if (getPadPressedBits() & 0x1000) {
             D_800AD1D0 = 0;
             D_80093285 = 1;
             D_800AD1B0 = 1;

@@ -4,9 +4,9 @@ s32 startMenuAnim();
 s32 runMenuTransition();
 s32 raiseMenuConfirmFlag();
 s32 getMenuConfirmFlag();
-s32 func_80068454();
-s32 func_800684A0();
-s32 func_800E6C9C();
+s32 getPadHeldButtons();
+s32 getPadPressedBits();
+s32 startMenuTransition();
 s32 func_800E8FD4();
 s32 drawPlayerSelectRows();
 typedef struct { u8 b0; u8 b1; u8 b2; u8 b3; u8 b4; } ModeStruct;
@@ -26,12 +26,12 @@ s32 func_802234A4_code_80222D60(void)
   s32 v1;
   s32 mode;
 
-  s0 = func_800684A0();
+  s0 = getPadPressedBits();
   v = s0 ^ D_80228350;
   v1 = s0 & 0xFFFF;
   D_80228350 = v1;
   s0 = v & v1;
-  s2 = func_80068454();
+  s2 = getPadHeldButtons();
   s1 = drawPlayerSelectRows();
   mode = D_800BBE30.b0;
   switch (mode) {
@@ -76,7 +76,7 @@ block_25:
     D_800BBE30.b0 = 1;
     startMenuAnim(&D_800BBE30.b2, 3, 0xF, 0, 0, 0x140, 1);
     startMenuAnim(&D_800BBE30.b1, 3, 0xF, 0, 0, 0x140, 1);
-    func_800E6C9C(6, 3);
+    startMenuTransition(6, 3);
     playSfx(10);
     return 0;
   case 1:

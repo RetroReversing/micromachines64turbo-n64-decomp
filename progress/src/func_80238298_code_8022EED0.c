@@ -2,9 +2,9 @@ extern unsigned char D_800BBC4D[];
 s32 playSfx();
 s32 isMenuAnimRunning();
 s32 startMenuAnim();
-s32 func_80068454();
-s32 func_800684A0();
-s32 func_800E6C9C();
+s32 getPadHeldButtons();
+s32 getPadPressedBits();
+s32 startMenuTransition();
 s32 drawStandingsRows();
 extern void *gameState;
 extern u8 D_800BBC4C;
@@ -24,7 +24,7 @@ s32 func_80238298_code_8022EED0(void)
   s32 var_v0;
   do
   {
-    temp_s0 = func_800684A0();
+    temp_s0 = getPadPressedBits();
     temp_v0_2 = temp_s0 ^ D_80247A24;
     D_80247A24 = temp_s0 & 0xFFFF;
     do
@@ -32,7 +32,7 @@ s32 func_80238298_code_8022EED0(void)
       temp_s0 = temp_v0_2 & D_80247A24;
     }
     while (0);
-    temp_s2 = func_80068454();
+    temp_s2 = getPadHeldButtons();
     temp_s1 = drawStandingsRows();
   }
   while (0);
@@ -98,7 +98,7 @@ s32 func_80238298_code_8022EED0(void)
         startMenuAnim(p + 2, 3, 0xF, 0, 0x37, 0, 1);
         startMenuAnim(p + 3, 3, 0xF, 0xF, 0, 0x140, 1);
       }
-      func_800E6C9C(6, 3);
+      startMenuTransition(6, 3);
       playSfx(0xA);
       return 0;
     }

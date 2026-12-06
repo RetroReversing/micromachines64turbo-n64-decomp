@@ -1,6 +1,6 @@
 s32 playSfx(s32);
 s32 startMenuAnim(void *, s32, s32, s32, s32, s32, s32);
-s32 func_800E6C9C(s32, s32);
+s32 startMenuTransition(s32, s32);
 s32 func_8023CA24_code_8022EED0(s16);
 extern s32 gameState;
 extern s16 D_80096B10;
@@ -30,7 +30,7 @@ void func_8023CB6C_code_8022EED0(void)
   s32 var_v1;
   u8 temp_v0;
   D_80247B90 = 0xFFFF;
-  func_800E6C9C(5, 3);
+  startMenuTransition(5, 3);
   *((s8 *) (&D_800BC123)) = 0;
   *((s8 *) (&D_800BC123) - 1) = 0xB;
   do

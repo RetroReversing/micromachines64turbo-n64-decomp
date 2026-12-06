@@ -4,7 +4,7 @@ s32 func_800575DC();
 s32 func_80058CE4();
 s32 func_8005901C();
 s32 func_80059094();
-s32 func_800E6C9C();
+s32 startMenuTransition();
 s32 func_800F30A8();
 s32 func_800F5A04_code_800F4F08();
 s32 updateRaceHudStandings();
@@ -133,7 +133,7 @@ s32 slotIndex;
           }
           if (D_800AD1B0 != 0)
           {
-            func_800E6C9C(5, 3);
+            startMenuTransition(5, 3);
             *((s8 *) (((s8 *) gameState) + 0x296D)) = 0;
             slotIndex = 0;
             while (slotIndex < ((s32) (*((u8 *) (((s8 *) gameState) + 0x6E)))))
@@ -166,7 +166,7 @@ s32 slotIndex;
     func_8005901C();
     goto block_35;
     block_34:
-    func_800E6C9C(5, 3);
+    startMenuTransition(5, 3);
     block_35:
     {
       if (D_800AD1B0 == 0)

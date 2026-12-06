@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 void *getPadInput();                              /* extern */
 
-s32 func_80068454(void) {
+s32 getPadHeldButtons(void) {
     s32 var_s0;
     s32 var_v1;
     void *var_a0;

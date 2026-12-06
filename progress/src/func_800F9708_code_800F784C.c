@@ -7,7 +7,7 @@ s16 getHudSlotValue();
 s32 startMenuAnim();
 s32 initHudPanel();
 s32 drawHudText();
-s32 func_800684A0();
+s32 getPadPressedBits();
 s32 getHudString();
 s32 func_800F54FC_code_800F4F08();
 s32 updateBlinkPhase();
@@ -87,7 +87,7 @@ void func_800F9708_code_800F784C(void)
       }
       break;
     case 3:
-      if (func_800684A0() & 0x9000)
+      if (getPadPressedBits() & 0x9000)
       {
         *((u8 *) (((s8 *) raceHudBase) + 0x977)) = 4U;
         startMenuAnim(raceHudBase + 0x97A, 0, 0xF, 0, 0x3E8, 0x4E20, 1);

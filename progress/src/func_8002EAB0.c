@@ -5,8 +5,8 @@ void func_8004C9D8(s8, s8, s8, s8, u8, u8, u8);
 s32 addFormattedTextEntry(void *, s16, s16, s32, s32, s32, s32, s32, s32, s32);
 s32 func_80066838(s32, s16);
 void func_80066E04(void);
-s32 func_80068454(void);
-s32 func_800684A0(void);
+s32 getPadHeldButtons(void);
+s32 getPadPressedBits(void);
 void *getHudString(s16);
 
 extern s32 D_80025D8C;
@@ -51,8 +51,8 @@ void func_8002EAB0(void) {
     u8 temp_s0;
     u16 temp_v0;
 
-    buttons = func_80068454();
-    held = func_800684A0();
+    buttons = getPadHeldButtons();
+    held = getPadPressedBits();
     pressed = held ^ D_800AD190;
     D_800AD190 = held;
     pressed &= held;

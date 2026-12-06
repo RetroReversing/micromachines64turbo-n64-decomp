@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 isMenuAnimRunning(u8);                              /* extern */
 s16 getHudSlotValue(u8);                              /* extern */
-s32 func_800684A0();                                /* extern */
+s32 getPadPressedBits();                                /* extern */
 s32 *getHudString(s32);                    /* extern */
 s32 func_800F8178_code_800F784C();                  /* extern */
 s32 func_800F8394_code_800F784C();                  /* extern */
@@ -35,7 +35,7 @@ s32 func_800F844C_code_800F784C(s32 arg0) {
     u8 temp_v0;
 
     temp_s0 = getHudSlotValue((*(u8 *)((s8 *)raceHudBase + 0xFCC)));
-    temp_s1 = func_800684A0();
+    temp_s1 = getPadPressedBits();
     func_8022489C_code_80222D60(raceHudBase + 0x114, -9, temp_s0);
     func_80225034_code_80222D60(raceHudBase + 0x114, (*(u8 *)((s8 *)raceHudBase + 0xFF2)) == 0, 0x1800);
     func_80224D84_code_80222D60(&D_800CE3A0, raceHudBase + 0x114, 0);

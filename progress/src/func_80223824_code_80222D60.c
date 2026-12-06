@@ -4,7 +4,7 @@ void func_800E6A18();
 s32 getHudString();
 void func_802248D4_code_80222D60();
 s32 startMenuAnim();
-s32 func_800E6C9C();
+s32 startMenuTransition();
 extern void *gameState;
 extern char slotTable[];
 extern char D_800BBB70[];
@@ -21,7 +21,7 @@ void func_80223824_code_80222D60(void) {
     u8 mode;
 
     D_80228360 = 0xFFFF;
-    func_800E6C9C(5, 3);
+    startMenuTransition(5, 3);
     playSfx(9);
     initHudPanel(slotTable, 3, 2, 1, -0xA0, -0x46, 0x130, 0xC);
     initHudPanel(D_800BBB70, 1, 1, 1, -0xA0, -0x20, 0x140, 0x30);

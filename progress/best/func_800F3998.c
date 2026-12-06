@@ -31,7 +31,7 @@ s32 func_80058C94();
 s32 func_80059264();
 s32 func_80068150();
 s32 func_800681C8();
-s32 func_800684A0();
+s32 getPadPressedBits();
 s32 func_800685BC();
 s32 func_800685E4();
 s32 func_8006D748();
@@ -400,7 +400,7 @@ switch_1_15:
                 goto block_145;
             case 4:                                 /* switch 2 */
 switch_1_16:
-                if ((func_800684A0() & 0x9000) && !(isMenuAnimRunning(M2C_FIELD(raceHudBase, u8 *, 0x88C)) & 0xFF)) {
+                if ((getPadPressedBits() & 0x9000) && !(isMenuAnimRunning(M2C_FIELD(raceHudBase, u8 *, 0x88C)) & 0xFF)) {
                     M2C_FIELD(raceHudBase, u16 *, 0x898) = 5U;
                     startMenuAnim(raceHudBase + 0x88C, 3, 0xF, 0, 0, 0x140, 1);
                     func_800FEEAC_code_800F784C();
@@ -468,7 +468,7 @@ switch_1_13:
                 goto block_145;
             case 6:                                 /* switch 2 */
 switch_1_18:
-                if (func_800684A0() & 0x9000) {
+                if (getPadPressedBits() & 0x9000) {
                     if (M2C_FIELD(gameState, u8 *, 0x296C) == (M2C_FIELD(gameState, u8 *, 0x6E) - 1)) {
                         M2C_FIELD(raceHudBase, u16 *, 0x898) = 0xAU;
                         M2C_FIELD(raceHudBase, u8 *, 0x895) = 0U;

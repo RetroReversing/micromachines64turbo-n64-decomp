@@ -2,7 +2,7 @@ s32 playSfx();
 s32 startMenuAnim();
 s32 initHudPanel();
 s32 func_800E6A18();
-s32 func_800E6C9C();
+s32 startMenuTransition();
 s8 func_800E909C();
 s32 getHudString();
 s32 func_80223D10_code_80222D60();
@@ -63,7 +63,7 @@ void initMenuScreen(void) {
         slot += 1;
         slotStride = slot * 2;
     } while (slot != 3);
-    func_800E6C9C(5, 3, initialValueB, initialValueA);
+    startMenuTransition(5, 3, initialValueB, initialValueA);
     initHudPanel(slotTable, 3, 2, 1, -0xA0, -0x46, 0x130, 0xC);
     initHudPanel(D_800BBB70, 1, 1, 1, -0x40, -0x20, 0x80, 0x30);
     func_802248D4_code_80222D60(D_800BBB90, D_800BD0A0, 3, 0, 0, 0xAA, -0x24, 0x20, 0x40, 0x18);

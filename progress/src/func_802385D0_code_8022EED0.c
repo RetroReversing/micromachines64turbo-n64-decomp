@@ -20,7 +20,7 @@ s32 playSfx();
 s32 startMenuAnim();
 s32 initHudPanel();
 s32 func_800E6A18();
-s32 func_800E6C9C();
+s32 startMenuTransition();
 s32 func_802248D4_code_80222D60();
 extern void *gameState;
 extern char slotTable[];
@@ -37,7 +37,7 @@ void func_802385D0_code_8022EED0(void) {
     s8 *p;
 
     D_80247A30 = 0xFFFF;
-    func_800E6C9C(5, 3);
+    startMenuTransition(5, 3);
     initHudPanel(slotTable, 1, 1, 1, -0xA0, -0x24, 0x140, 0x40);
     func_802248D4_code_80222D60(D_800BBB70, D_800BD0A0, 3, 0, 0, 0xAA, 0, 0x50, 0x1A, 0x18);
     p = &D_800BBBA8;

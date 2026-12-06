@@ -1,22 +1,22 @@
 extern u8 D_800BBD50, D_800BBD51, D_800BBD53;
 extern void *gameState;
 extern s32 D_80228360;
-s32 func_800684A0(void);
-s32 func_80068454(void);
+s32 getPadPressedBits(void);
+s32 getPadHeldButtons(void);
 s32 func_80223730_code_80222D60(void);
 s32 isMenuAnimRunning(u8);
 void playSfx(s32);
 void startMenuAnim(u8 *, s32, s32, s32, s32, s32, s32);
 void raiseMenuConfirmFlag(void);
-void func_800E6C9C(s32, s32);
+void startMenuTransition(s32, s32);
 s32 func_80223ABC_code_80222D60(void) {
     s32 s1, s2, s3, b;
     u8 *p;
-    s1 = func_800684A0();
+    s1 = getPadPressedBits();
     b = s1 ^ D_80228360;
     D_80228360 = s1 & 0xFFFF;
     s1 = b & D_80228360;
-    s2 = func_80068454();
+    s2 = getPadHeldButtons();
     s3 = func_80223730_code_80222D60();
     switch (D_800BBD50) {
     case 0:
@@ -46,7 +46,7 @@ s32 func_80223ABC_code_80222D60(void) {
             *(&D_800BBD51 - 1) = 2;
             playSfx(6);
             startMenuAnim(p + 2, 3, 0x1E, 0, 0, 0x140, 1);
-            func_800E6C9C(6, 3);
+            startMenuTransition(6, 3);
             playSfx(0xA);
         }
         if (s1 & 0x4000) {
@@ -54,7 +54,7 @@ s32 func_80223ABC_code_80222D60(void) {
             *p = 2;
             raiseMenuConfirmFlag();
             startMenuAnim(p + 3, 3, 0x1E, 0, 0, 0x140, 1);
-            func_800E6C9C(6, 3);
+            startMenuTransition(6, 3);
             playSfx(0xA);
         }
     case 2:
