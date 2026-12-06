@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK dispatchRacerEffectState(void *);                      /* extern */
 
-void drainRacerEffectState(void *arg0) {
+/* Repeatedly dispatches the racer's effect state until its pending state field at 0x24A is zero. */ void drainRacerEffectState(void *racer) {
     do {
-        dispatchRacerEffectState(arg0);
-    } while (M2C_FIELD(arg0, u16 *, 0x24A) != 0);
+        dispatchRacerEffectState(racer);
+    } while (M2C_FIELD(racer, u16 *, 0x24A) != 0);
 }
