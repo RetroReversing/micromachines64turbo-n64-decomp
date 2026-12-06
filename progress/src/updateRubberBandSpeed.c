@@ -29,7 +29,7 @@ extern s32 D_800B31B0;
 extern u8 raceObjects[];
 extern s16 D_802082C8;
 
-void func_80038FC4(void) {
+/* Cycles one racer per tick (counter in D_80094024); for the racer due this tick, nudges its speed scale (0x124) toward a catch-up target based on its progress gap to the leader, then applies it. */ void updateRubberBandSpeed(void) {
     s16 temp_a2;
     s32 temp_a0;
     s32 temp_a0_2;

@@ -1,4 +1,4 @@
-void func_8003E01C(void *, s32, s32, s32);
+void updateAttachedObjectPos(void *, s32, s32, s32);
 void loadTransformMatrix(void *);
 void setTransformOrigin(void *);
 void transformPointByMatrix(void *, void *);
@@ -78,7 +78,7 @@ s32 findNearestObjectHit(void *query, void *hit) {
                                         *(void **)((s8 *)hit + 0x1C) = cellTile;
                                         *(s16 *)((s8 *)hit + 0x26) = tileType;
                                         if (*(u16 *)((s8 *)object + 0xA8) != 0) {
-                                            func_8003E01C(hit, cellX, cellZ, tileZ);
+                                            updateAttachedObjectPos(hit, cellX, cellZ, tileZ);
                                         } else {
                                             *(s16 *)((s8 *)hit + 8) = 0;
                                         }

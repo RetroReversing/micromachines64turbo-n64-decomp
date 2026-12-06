@@ -1,5 +1,5 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_80038FC4();
+s32 updateRubberBandSpeed();
 s32 func_8003D068();
 s32 updateRacerSpeed();
 extern s32 D_80093264;
@@ -60,6 +60,6 @@ block_12:
         D_800B282C += 1;
     }
     if ((D_80093264 != 1) || (D_80093270 == racerSlotCount)) {
-        func_80038FC4();
+        updateRubberBandSpeed();
     }
 }

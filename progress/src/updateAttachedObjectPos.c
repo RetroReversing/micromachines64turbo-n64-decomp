@@ -16,7 +16,7 @@ s32 fixedSin12();
 s32 fixedCos12();
 s32 func_800495C0();
 
-void func_8003E01C(void *arg0, s32 arg1, s32 arg2) {
+void updateAttachedObjectPos(void *arg0, s32 arg1, s32 arg2) {
     s32 temp_s4;
     s32 var_s3;
     s32 temp_s0_2;

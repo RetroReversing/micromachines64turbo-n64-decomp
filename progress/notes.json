@@ -7136,7 +7136,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:4e0beb46a47913e9538bbb3931af6f1bd83916fe97850163841bed6c48ec019c"
  },
  {
-  "function": "func_8003E01C",
+  "function": "updateAttachedObjectPos",
   "text": "Best is 75 (99.5%): m2c draft with the else-branch temp_a1 kept inline and the nested { } blocks removed. Remaining diff: target computes (arg1+1)*X, then loads 0x98 into a register, then adds arg2 (addu a0,a0,s5 after the load), then sll 2. Tried: hoisting base_ and temp_a1 into separate statements (score 1032, new frame slot shifts the saved registers, so do not declare extra locals). Next step: keep the same C and try only reordering the `+ arg2` against the 0x98 load inside the else branch, without adding locals.",
   "by": "claude-haiku-3",
   "created_at": 1795913797.5178812,
@@ -7154,7 +7154,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:02233c57bf4b5aefe7e9b30c848893d972e27c7ea46a4b26a70c21660738fa72"
  },
  {
-  "function": "func_80038FC4",
+  "function": "updateRubberBandSpeed",
   "text": "Not matched. Saved best 260 (m2c-based draft, revision 76f0c03369e2fdd8d82e) stays best. Clean rewrites reached 1035 at best (revision caaec0e69c483f454a7d / d631a51a59fe5a769ecc). Five variants of the (x+0xFFF)>>12 rounding (if/else, temp r, ternary) all compile to the same instructions: the compiler keeps the branch operand in $v0 as bltzl, while the target branches on $a1 with `move $v0,$a1` in the delay slot. Ruled out: temp-r form, if/else-with-assign form, a1-as-temp form. Next step: change the source hypothesis rather than the rounding (e.g. compute var from a single signed product shared by both rounding sites, or test a function-level signature variant) and verify with get_assembly(focus=\"mismatch\").",
   "by": "claude-haiku-1",
   "created_at": 1795913813.531672,
@@ -7660,6 +7660,14 @@
   "score_before": 4967,
   "score_after": 4951,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f8ce979e17b1c282982751b7d3cc6087a98892b23f4140449efe4eb76ade7c43"
+ },
+ {
+  "function": "drawHudEntryList",
+  "text": "Releasing for this session without reaching the 8-compile limit. Reason: the 5501 candidate is well behind saved best 4975, and the remaining gap needs a structural change to how D_800BC42B and D_800BC350 are declared (one byte block based at &D_800BC42B, so the -0xDA store and -0x20 pointer math share one base). That is not a single local repair. Next step: restore saved_best (get_candidate base=\"saved_best\"), declare D_800BC42B and D_800BC350 as one byte block, then recompile and check the s0/s2/s5/s6 register assignment and the sw $ra/$s6 frame order.",
+  "by": "claude-haiku-5",
+  "created_at": 1795914886.0442371,
+  "score_before": 5115,
+  "score_after": 5115
  },
  {
   "function": "initRaceEndScreen",
@@ -15767,7 +15775,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
  },
  {
-  "function": "func_80038FC4",
+  "function": "updateRubberBandSpeed",
   "text": "Haiku-6: a clean rewrite (no __repair junk, same control flow as the m2c draft) scores 1005 (revision b80d0f13c96a7c0e3aa7); the ternary-rounding form for the final `lo` scores 2105. Saved best 260 (revision 76f0c03369e2fdd8d82e) stays. Target keeps the rounded value in $a1 (`mflo $a1; bgez $a1; move $v0,$a1; addiu $v0,$a1,0xfff; sra $a1,$v0,12`) and the non-negative branch joins at a shared block, which the C ternary does not reproduce. Next step: keep the saved 260 draft and fix its join shape with a shared goto label (block_20 style) for the rounding, rather than rewriting the whole function.",
   "by": "claude-haiku-6",
   "created_at": 1795933001.8483121,
@@ -15802,7 +15810,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3b136a99a26267eb6ecda39564ed94f55ef0549bedaa85ccd32e479adc495027"
  },
  {
-  "function": "func_8003E01C",
+  "function": "updateAttachedObjectPos",
   "text": "Not matched. Measured: flat rewrite of the draft (nested blocks removed) scores 135 (99.1%), 160 insns, only register/order differences. try_local_repairs variant 1 (drop var_s3, reuse temp_s3 for the running sum) scores 120; the inline byte-address helper and u32 var_s3 variants score 135 (no change). Saved best is still 75 (m2c draft with the else-branch `temp_a1` kept inline, from an earlier agent); restore it with get_candidate(base=\"saved_best\") first. Remaining diff: target keeps arg1 in $s3 (`move $s3,$a1`) and loads 0x14 into $s0, ours the reverse; the `addu $a0,$a0,$s5` before the 0x98 load is also out of order. Next step (untested): from the 75 version, declare temp_s2 before temp_s0 and compile once; if the rows 9-23 registers don't move, the struct pointer order needs a different source form.",
   "by": "claude-haiku-1",
   "created_at": 1795933074.744048,
@@ -16763,7 +16771,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ab07c48a8fc7a4d76988701c22ed41d2394590401e5ec796e59b920fa69a1b2"
  },
  {
-  "function": "func_80038FC4",
+  "function": "updateRubberBandSpeed",
   "text": "Not matched. Saved best stays 1005 (revision b80d0f13c96a7c0e3aa7). Tried the explicit temp form `t = a; if (a < 0) t = a + 0xFFF; a = t >> 12;` for both a and b: it scored 1340 (revision d7a192e4105372550059), worse. The a/b rounding now matches better, but the var_a0 selection after it changed: target uses `beqz`/`j`/`move $a0,$a1` for the `var_a0 >= 0x1001` test and our `bnez` plus `bltzl` differs. Next step: keep the temp form for a and b, then rewrite the var_a0 selection (the `if (s0 < s1)` arm and its `>= 0x1001` / `< 0x1000` tests) to the target's branch layout. Work from d7a192e4105372550059 and not from the saved best.\nexplicit temp t for the a and b rounding (t = a; if (a<0) t = a+0xFFF; a = t>>12)\nscore 1340, worse than saved 1005; a/b block improved, var_a0 selection branch layout changed (bnez/bltzl vs target beqz/j/move)",
   "by": "claude-haiku-4",
   "created_at": 1795935709.950188,
@@ -16790,7 +16798,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a2e3c3f6e30797e2b55f375ad8830e06b746b7184982bd9b0141181c70187a17"
  },
  {
-  "function": "func_8003E01C",
+  "function": "updateAttachedObjectPos",
   "text": "Not matched. Best saved score 75 (m2c draft, else-branch temp_a1 inline, nested blocks removed). Three variants this session: flat rewrite 135; idx=arg1 local copy 140; a1=arg1 local first 140. All show the same diff: target keeps arg1 in $s3 from the start (move $s3,$a1 at row 9), ours uses $s0/$s5 for it, and the arg0 pointer loads shift registers. Local copies of arg1 do not change the allocation. Next step: restore saved_best (75), then try moving the first use of arg1 ahead of the temp_s0 load, or compiler_experiments on register pressure.",
   "by": "claude-haiku-5",
   "created_at": 1795935731.498102,
@@ -17107,7 +17115,7 @@
   "score_after": 2925
  },
  {
-  "function": "func_80038FC4",
+  "function": "updateRubberBandSpeed",
   "text": "Not matched. Best known remains 260 (revision 76f0c03369e2fdd8d82e). Candidate b80d0f13c96a7c0e3aa7 scores 1005 (93.7%). This session tried two non-improving variants: (1) the candidate unchanged, 1005; (2) lo rounding via a separate temp `t = lo; if (lo < 0) t = lo + 0xFFF; func_80039454(p, t >> 12);`, which also scores 1005 with the same diff, so the temp does not change the shape. Measured first mismatch: target `mflo $a1; bgez $a1,0x114; move $v0,$a1; addiu $v0,$a1,0xfff; sra $a1,$v0,12`; ours `mflo $a0; bltzl $a0,0x110; addiu $a0,$a0,0xfff; sra $a0,$a0,12`. Target keeps the product in $a1 and branches on bgez with the non-negative path sharing a block, so this is a branch-shape and register issue at the lo rounding, repeated in the other rounding blocks. Next step: try writing the lo block as a single if/else that assigns the shifted value to separate variables on each arm, or use compile_variants on the lo block only to force the bgez-then-move shape. Do not repeat the ternary (2105) or explicit a/b temp (1340) forms.",
   "by": "claude-haiku-8",
   "created_at": 1795937808.286124,
@@ -17229,7 +17237,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9505a3f45d020d8cb019f14c8e98d13228d3cc12e2c3f39e304ad222380d114f"
  },
  {
-  "function": "func_8003E01C",
+  "function": "updateAttachedObjectPos",
   "text": "Compiled the flat candidate this session (revision 36b48742b8719bafd603): score 135, 160 insns, 17 differing rows, all register/order. Saved best remains 75. First mismatch: target has `move $s3,$a1` at row 9 and keeps arg1 in $s3 for the whole function; ours uses $s0 for arg1 and shifts temp_s0/temp_s2 loads into $s3. Prior notes say local copies of arg1 do not change allocation. Next step: restore saved_best (75) and try declaring the else-branch pointer locals in a different order, or write the running sum as `s32 sum = arg1;` before the first call so arg1 is live across the calls in $s3.",
   "by": "claude-haiku-8",
   "created_at": 1795937917.425111,
@@ -17448,6 +17456,15 @@
   "score_before": 2180,
   "score_after": 2180,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
+ },
+ {
+  "function": "drawHudEntryList",
+  "text": "Not matched; releasing because it cannot get closer as is. Candidate rev 8f0def092cdc2be12ea6 scores 4975 (69%), but the link warns that MULT_HI is not a known symbol, so the score is not trustworthy. The remaining structure needs a shared byte base for D_800BC42B (-0xDA store) and D_800BC350 (-0x20 pointer), which is not a local repair. Next step: first find how the original spells the `(D_80247B48+1)/15` and `MULT_HI` divide (a `% 15` by multiply-high), then fix the call-argument registers ($s5 for arg, $s6 for the table base).",
+  "by": "claude-haiku-8",
+  "created_at": 1795938248.1138291,
+  "score_before": 5501,
+  "score_after": 4975,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9beada3c8584ebbec356d176afd79c2657b84ea6b728471abeaf7b6f9dc57e0"
  },
  {
   "function": "func_8023ED14_code_8022EED0",
@@ -17987,7 +18004,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5386a8081e84ed6517e96fc60b12da7e8f8c453831a1e82db4194bf989c457d8"
  },
  {
-  "function": "func_80038FC4",
+  "function": "updateRubberBandSpeed",
   "text": "Revision 4696c645373b87831878 (the candidate C, same as b80d0f13c96a) scores 1005; no change this session. Remaining diff: target does `mflo $a1` then `bgez $a1` and `move $v0,$a1` x3 where ours does `mflo $a0` and `bltzl $a0`. This points at the lo rounding and var_a0 selection being merged differently. Five prior compiles reached this same diff. Next step: make the final `lo` value live in $a1 by assigning it through a fresh s32 declared after var_a0 (not reusing var_a0), so the bgez/move sequence is produced. Not tried yet.",
   "by": "claude-haiku-3",
   "created_at": 1795939737.200702,
@@ -18231,6 +18248,14 @@
   "score_before": 3697,
   "score_after": 3697,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:853417b5052b07e741703b878e02a00243f73c8103c5a515b714b2d7253d58a3"
+ },
+ {
+  "function": "drawHudEntryList",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. The saved candidate (8f0def092cdc2be12ea6) uses MULT_HI(x, 0x88888889), which is not valid C in this project, so its score is not trustworthy. Remaining gap needs one shared byte base for D_800BC42B (-0xDA store) and D_800BC350 (-0x20 pointer math). Next step: replace MULT_HI with the original's signed-division-by-15 idiom (compute (x+1)/15 via a 32-bit multiply-high helper that the link resolves) before judging the score.",
+  "by": "claude-haiku-2",
+  "created_at": 1795940087.427862,
+  "score_before": 4975,
+  "score_after": 4975
  },
  {
   "function": "updatePlayerSelectMenu",
@@ -18572,7 +18597,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2c91e82d5ee1f63aef1d1e35dda17ff409f8ac102a3150c0f683fc17c676848d"
  },
  {
-  "function": "func_80038FC4",
+  "function": "updateRubberBandSpeed",
   "text": "Not matched; best stays 1005 (revision b80d0f13c96a, saved source). Tried this session: (1) `a`-only temp form `t = a; if (a<0) t = a+0xFFF; a = t>>12` -> 1650; (2) `a` and `b` temp form plus `lo` temp form -> 1870. The in-place `+= 0xFFF` form of `a`/`b`/`lo` in the 1005 source is closer; the temp forms move the rounding into $v0 and flip the branch sense. Next step: keep the 1005 source and change only the `lo` block (temp form, final call `func_80039454(p, t >> 12)`) with `var_a0` declared per branch, so the `slt` compare reads $a1.",
   "by": "claude-haiku-7",
   "created_at": 1795940866.621778,
@@ -19588,7 +19613,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5386a8081e84ed6517e96fc60b12da7e8f8c453831a1e82db4194bf989c457d8"
  },
  {
-  "function": "func_80038FC4",
+  "function": "updateRubberBandSpeed",
   "text": "Best 1005 (revision b80d0f13c96a7c0e3aa7); historical 260 draft at revision 76f0c03369e2fdd8d82e is not recoverable via get_candidate bases. Target rounding: mflo $aN; bgez $aN; addu $v0,$aN,$zero; addiu $v0,$aN,0xFFF; label; sra $aN,$v0,12; non-negative path joins a shared block. if/temp, ternary and inline-helper forms all emit bltzl. Target also keeps base D_802081A8 in $a2 (ours $v1) and reloads 0x142($s2) after mflo for s0. Next: explicit goto cross-jump for rounding arms from the 1005 draft; or search_flags/compiler_experiments for the bgez shape.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795942976.690735,
@@ -19623,7 +19648,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
  },
  {
-  "function": "func_8003E01C",
+  "function": "updateAttachedObjectPos",
   "text": "Best 60, revision 0ce8a1f6c4b459eb252b (m2c draft with temp_s3 gave 75). Only the else-branch address computation differs: target `mflo $a0; lw $a1,0x98($s0); addu $a0,$a0,$s5`, ours `mflo $a0; addu; lw`. Tried: arg2 swap 200, B-left 60 (load before addiu), removing temp_a1 60, struct field view 60, explicit temp_a1 statement 711, declaration reorder 60, all flags 60, KMC worse. Next: compute `(arg1+1)*A` into a separate temp first, then add arg2 and B in a second expression so the load lands between mflo and the arg2 add.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795943444.10862,
@@ -20099,7 +20124,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:46abbf6fa1da280a20ab408a0253b55a14e3281790a3c25f782189bd62fbe01d"
  },
  {
-  "function": "func_8003E01C",
+  "function": "updateAttachedObjectPos",
   "text": "Still open at saved best 60 (revision 0ce8a1f6c4b459eb252b). Tried this session: flat rewrite without do-while/braces (6cfa4319fde72cd53a75) scored 120; the suggested `s32 idx = arg1 + 1` local in the else branch (42fe516a8c56cad67664) scored 590 with a missing `move $s1,$a0` and a shifted branch. Both are worse. The target's arg1 lives in $s3 (`move $s3,$a1` at row 9) and the frame keeps arg0 in $s1, so the allocator's choice of saved registers differs from the m2c draft. Next step: try a version where arg0 is copied to a local `void *self = arg0;` at the top, so the `move $s1,$a0` and `move $s3,$a1` appear in the target's order, then repair the else-branch address computation.",
   "by": "claude-haiku-2",
   "created_at": 1795944426.37874,
@@ -20822,6 +20847,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a9b829f0d9a54d98095c2e917cd45c8b3f404b19e89410bd146722a61e53543"
  },
  {
+  "function": "drawHudEntryList",
+  "text": "Divide-by-15 rewrite of the draft (no MULT_HI) with explicit byte casts: 5081, worse than saved 4975.\nStill unmatched. Cannot get closer without first recovering the real frame layout (target saves $s6/$s2, ours $s4/$s5) and the shared byte base for D_800BC42B / D_800BC350.",
+  "by": "claude-haiku-7",
+  "created_at": 1795946388.836237,
+  "score_before": 4975,
+  "score_after": 4975,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9beada3c8584ebbec356d176afd79c2657b84ea6b728471abeaf7b6f9dc57e0"
+ },
+ {
   "function": "func_80241164_code_8022EED0",
   "text": "Low-effort session; no match this session. Saved best 14780 (74.7%, 591 vs 585 insns) remains best. Fresh compile of the held draft (revision 1aa130a4d3c78b965138) scored 15070, worse. First mismatch is in the prologue: target does `move $s3,$a0` and loads &D_800BCFA9 into $s2 (`lui/addiu $s2`, `lbu $s0,($s2)`); ours keeps arg0 in $s5 and the base in $s0.",
   "by": "claude-haiku-1",
@@ -21240,7 +21274,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dcbd2fbcfaf42c418d2d419ee05595809274a346f9186a53e49d0ba938dfb435"
  },
  {
-  "function": "func_8003E01C",
+  "function": "updateAttachedObjectPos",
   "text": "Still open at saved best 60 (revision 0ce8a1f6c4b459eb252b; the saved C restored via get_candidate saved_best, not recompiled this session). This session I compiled a variant that scored 546 (revision b4dabd7db1b479a857b7); it added a spurious `sw $ra,0x2c($sp)`, so it is worse. Only remaining real difference per earlier notes: else-branch address order (`mflo $a0; lw $a1,0x98($s0); addu $a0,$a0,$s5` in target vs `mflo; addu; lw` in ours). Frame layout (sp+0x28 holds $s6 in ours vs $ra in target) is the bigger open question: the target does not save $ra, so the function has no call-frame setup that ours does. Next step: investigate why our frame saves $ra (likely the do{}while or the temp_a1 assignment inside the else-branch expression forces a call-spill); try removing the do/while wrapper only together with the flat else-branch form, and compare against the saved 60 before accepting anything.",
   "by": "claude-haiku-7",
   "created_at": 1795947165.56746,
@@ -21389,6 +21423,15 @@
   "score_before": 825,
   "score_after": 825,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0f6f753a64ff525ae4670e876ac26dd47dee41db047236226d4727b1f9e609af"
+ },
+ {
+  "function": "drawHudEntryList",
+  "text": "Best 4346 (73%), rev ddbae83f0bc872996bd4: the source uses base=&D_800BC42B with base[-0xDA]=0 and direct D_800BC350/D_800BC427 pointer math, and replaces MULT_HI with % 15. Tried: base[0] as the func_80057108 argument (10c4122d401054ddc452, still 4346, no change). Remaining gap: the target saves $ra at 0x2c and $s6 at 0x28 (ours saves $ra at 0x28), keeps $s0 as the base, and loads D_800BC350 via $s2. Next step: fix the frame first (one more saved register, so the stack is 0x30 with $s6 in the second slot), then the base pointer in $s0.",
+  "by": "claude-haiku-6",
+  "created_at": 1795947523.4322538,
+  "score_before": 4975,
+  "score_after": 4346,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9beada3c8584ebbec356d176afd79c2657b84ea6b728471abeaf7b6f9dc57e0"
  },
  {
   "function": "updateEffectEmitter",
@@ -21976,7 +22019,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:99a508a025723a3782bad61f954719a83184eb981bb259a02b3344505c994279"
  },
  {
-  "function": "func_8003E01C",
+  "function": "updateAttachedObjectPos",
   "text": "Released at saved best 60 (revision 0ce8a1f6c4b459eb252b, restored via get_candidate saved_best). Tried and worse: the arg2*0x14 reorder in the else-branch address; splitting that address into `s32 off`/`s32 base` locals (score 1532, adds a stack slot). try_local_repairs batch: all 60. Remaining diff: target does `mflo; lw $a1,0x98($s0); addu $a0,$a0,$s5` (arg2 add after base load) and keeps arg1 in $s3 via `move $s3,$a1` at row 9. Next step: keep saved-best C and try a single expression with the base load first, without new locals.",
   "by": "claude-haiku-4",
   "created_at": 1795948357.196548,
@@ -22079,6 +22122,15 @@
   "created_at": 1795948658.758189,
   "score_before": 598,
   "score_after": 598
+ },
+ {
+  "function": "drawHudEntryList",
+  "text": "Rechecked saved best (rev ddbae83f0bc872996bd4): score 4346, 161 target vs 163 insns. Structural gap is the frame: target saves $ra at 0x2c and $s6 at 0x28, ours saves $ra at 0x28 and has no $s6 save. Also lui %hi(D_800BC42B) is recomputed 7 times where the target uses one base in $s0. Next step: change the frame and callee-saved set first (e.g. force a live $s6 across the loop, or move the base into a single pointer declared before the loop), then tune registers.",
+  "by": "claude-haiku-4",
+  "created_at": 1795948664.7991948,
+  "score_before": 4346,
+  "score_after": 4346,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9beada3c8584ebbec356d176afd79c2657b84ea6b728471abeaf7b6f9dc57e0"
  },
  {
   "function": "updateRaceCountdownHud",
@@ -22572,6 +22624,15 @@
   "created_at": 1795950370.752053,
   "score_before": 40,
   "score_after": 40
+ },
+ {
+  "function": "drawHudEntryList",
+  "text": "Two compiles at 4346 (rev 8d3e13dbe2b8c4400101 with `base = &D_800BC42B` used for the first read and the `base[-0xDA]=0` store): no change in score. Remaining gap: the target saves $ra at 0x2c and $s6 at 0x28 (ours saves $ra at 0x28), so it keeps more callee-saved values live across the 0x28-iteration loop (one is the `D_800BC350` pointer in $s2, another a base in $s0). Next step: keep a `u8 *dst = &D_800BC350` live across the loop and use it in place of the three D_800BC350 references, so the compiler needs a $s6 and the frame becomes 0x30 with $ra at 0x2c.",
+  "by": "claude-haiku-1",
+  "created_at": 1795950394.207527,
+  "score_before": 4346,
+  "score_after": 4346,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9beada3c8584ebbec356d176afd79c2657b84ea6b728471abeaf7b6f9dc57e0"
  },
  {
   "function": "func_80065AD8",
@@ -24506,6 +24567,15 @@
   "score_before": 6385,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:133f6d67ba37c68d7dbd40de51543b04c98c66e6b6593e9211a2be63d51a4f51"
+ },
+ {
+  "function": "drawHudEntryList",
+  "text": "Best 1600/90% (161 insns both). Main blocker is the opening address: target keeps &D_800BC42B in $s0 across the func_80057108 call (`lui $s0; addiu $s0,$s0,%lo; lbu $a0,0($s0); ... sb $zero,-0xDA($s0)`); ours constant-folds it (`lui $a0; lbu $a0,%lo($a0)` plus a separate `lui $at; sb $zero,%lo(D_800BC351)($at)`). GCC folds `p[-0xDA]` into the adjacent D_800BC351 address because p is a constant `&D_800BC42B` at that point. Other diffs: loop pointer `sll $s0,$s1,5; addu $s0,$s0,$s6` vs ours `sll $v0,$s1,5; addu $s0,$s6,$v0`; `lui $v0,0x8888` should sit in the loop bnez delay slot; one sprintf call is a tail `j` instead of `jal sprintf; nop; j`; final `addiu $a1,$a0,-0x20` vs ours `addiu $a1,$s1,-0xf7`. Tried with no score change: separate `u8 *base` for the first access, declaring/writing D_800BC351 directly, and reusing `q = c427 - 0xD7` for the final sprintf/func_80057B60 pair. Historical try with an extra `u8 *base` scored 3805.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795970638.802288,
+  "score_before": 1600,
+  "score_after": 1600,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9beada3c8584ebbec356d176afd79c2657b84ea6b728471abeaf7b6f9dc57e0"
  },
  {
   "function": "updateTwoDigitEntry",
@@ -26796,7 +26866,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b425df98952cbc9008bb63554d73e8c7e5c569947c09795fd03820e66314a850"
  },
  {
-  "function": "func_80038FC4",
+  "function": "updateRubberBandSpeed",
   "text": "Best verified 940 (160 target / 158 candidate insns). Key improvement this session: changed all three round-by-4096 sites from `if (x<0) x+=0xFFF; x>>=12;` to `x = (x<0)?(x+0xFFF):x; x>>=12;`, which now exactly reproduces the target shape `mflo $aN; bgez $aN; move $v0,$aN; addiu $v0,$aN,0xfff; sra $aN,$v0,12` (score 1005 -> 940). Remaining 24 rows stem from one register swap: target holds `a`/`var_a0` in $a1 and `d` in $a0; candidate holds `a`/`var_a0` in $a0 and `d` in $a1. That swap also changes the branch shape: target has `slt; beqz; subu $v0,$a1,$a2; j join; move $a0,$a1`, candidate fuses the `slti` range check into a `bnez` delay slot. Tried with no effect: declaration_order (s0/s1/v and a/d), d assignment hoisted before the call, mapped_register_lifetime/value_lifetime/typed_temporary (not applicable), split_multiple_rejoin/target_call_arity. Swapping a/b computation order -> 985; combined d-hoist + a/b swap -> 1643; full interpolation ternary -> 1775.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795980053.2244039,
@@ -26823,7 +26893,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6661fcdbd67d5c669619a2dab79713d22c05eb9570c21504cf7b6e33a70ccd0a"
  },
  {
-  "function": "func_8003E01C",
+  "function": "updateAttachedObjectPos",
   "text": "Best score 60 (99.6%; 2 reordered rows of 160). Only remaining diff: target orders `lw $a1,0x98($s0)` after `mflo $a0` and before `addu $a0,$a0,$s5`; current C emits `addu` first. Adding ANY new live local or splitting the 0x98 load into its own statement lengthens temp_a1's live range, pushes register pressure over the threshold, and changes every assigned register (scores 281-1010, frame -0x38, extra $s6). 12 flag variants and 6 other compilers gave no improvement. The diff has been reached by 2 agents / 7 times; likely a source-shape quirk. Keep the load embedded in the address expression; a solution must keep the live range short yet let sched2 place the load in the mflo slot.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795980284.230071,
@@ -27098,7 +27168,7 @@
   "score_after": 4000
  },
  {
-  "function": "func_8003E01C",
+  "function": "updateAttachedObjectPos",
   "text": "Best remains 60 (99.6%) at revision 0ce8a1f6c4b459eb252b. Only remaining diff is two reordered rows: target `mult a0,v1; mflo a0; lw a1,0x98(s0); addu a0,a0,s5; sll v1,a0,2...`, ours puts `addu` immediately after `mflo`. Tried this session: direct field read without temp_a1 (60), putting the load first in the addition with corrected parens (60 but the load hoists all the way to just after the func_800495C0 call, mismatch moves to row 80), u32 load, M2C_FIELD macro form, `^0`, `&0xffffffff` (all 60 unchanged), reordering arg2 operand (200), pointer temp (210). search_flags: all 12 sn-n64-272-0001 flag variants score 60; gcc-2.7.2-kmc and other compilers much worse (255-3520). try_local_repairs narrow_load_subtraction had no untried applicable repair. The scheduler tie-break between two independent ready instructions after mflo is not controlled by any expression form tried.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795981398.840945,
@@ -27399,6 +27469,15 @@
   "score_before": 45,
   "score_after": 45,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c8b1301a0aec9948ab910ef5c2f4ca427dd29e0b46fca372cf9e600e95acedae"
+ },
+ {
+  "function": "drawHudEntryList",
+  "text": "Improved 1090 -> 490 (161 target insns vs 162 candidate). Remaining 11 diff rows are pure register allocation: (a) first sprintf block's D_800BC427 base in $a0, target $a2 (5 rows); (b) final block's D_800BC427 base in $s1, target $s0, one extra `move $a0,$s0` and `addiu $a1,$s1,-0xf7` instead of target's `addiu $a0,$s0,-0xd7; addiu $a1,$a0,-0x20` (6 rows). Tried and rejected: goto-merged sprintf (2880), block-scoped pointer locals (1410), no pointer locals at all (2330), 3-arg else sprintf (820; GCC cross-jumps away its jal), direct global in first block (1075), local q / &last[-0xD7] / direct &D_800BC427 for final second call (all 490, no change), declaration_order first swap (490), try_local_repairs variants (worse). Key wins retained: inline global modulo, integer-cast pointer offset `p = (u8 *)((i << 5) + (u32)src)`, 2-arg `sprintf(&D_800BC350, &D_8022E7F4)` in the c427==0 branch, separate `last` local for final block.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795982885.969131,
+  "score_before": 1090,
+  "score_after": 490,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9beada3c8584ebbec356d176afd79c2657b84ea6b728471abeaf7b6f9dc57e0"
  },
  {
   "function": "func_8023B038",
@@ -27891,6 +27970,15 @@
   "score_before": 115,
   "score_after": 115,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a9c9a92885fd85f5efdbae681b60f676ae29da180a5ff634fd7c4949ab6556b"
+ },
+ {
+  "function": "drawHudEntryList",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 62; 8 differing rows (1 opcode, 6 register, 1 inserted; advisory).\nTarget: lui $a2, %hi(D_800BC427)\nCandidate: lui $a0, %hi(D_800BC427)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = beqz $a0, 0x13c\n  = nop\nr T: lui $a2, %hi(D_800BC427) | C: lui $a0, %hi(D_800BC427)\nr T: addiu $a2, $a2, %lo(D_800BC427) | C: addiu $a0, $a0, %lo(D_800BC427)\nr T: lbu $v0, ($a2) | C: lbu $v0, ($a0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest revision c78fa7dc100fb677fda4 (score 330, 161 target / 161 candidate insns). Improvements found: `func_80059790(p, i == arg0)` instead of `arg0 == i` fixes xor operand order (450\u2192445); `func_80057B60(&D_800BC350, (&D_800BC350) - 0x20, 0)` (literal 0x20 instead of inline_fn()) fixes the 350 pair (445\u2192330). Remaining 8 diff rows: (a) first sprintf block computes D_800BC427 base in $a0, target uses $a2 (5 rows); (b) final block clobbers $s0 with `addiu $s0,$s0,-0xd7` in bnez delay slot, target keeps base in $s0 and emits `addiu $a0,$s0,-0xd7` twice (3 rows). Tried and REJECTED: block-local c427 (parse error with else), const pointers, declaration reorder, char* c427, dst local, direct-global final block (1445), no-q final block (490), volatile byte read (690), local hoist_D_800BC350 (1533), all KMC/2.8.1/O2 compiler profiles (worse). Next step: try a struct-view or union cast on D_800BC427 so GCC keeps a base pseudo in $a2 for the first sprintf, and express the final copy as two distinct `last - 0xD7` computations that CSE cannot merge across the sprintf call.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795985946.7814982,
+  "score_before": 450,
+  "score_after": 330,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9beada3c8584ebbec356d176afd79c2657b84ea6b728471abeaf7b6f9dc57e0"
  },
  {
   "function": "func_8004FCA0",
@@ -28723,7 +28811,7 @@
   "score_after": 690
  },
  {
-  "function": "func_80038FC4",
+  "function": "updateRubberBandSpeed",
   "text": "Saved best 435: 9 diff rows, wrong rounding shape (bgezl vs bgez). Single-multiply ternary fixes shape but swaps a/d registers (940). Declaration reorder alone: no change. Next step: compute d before a.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795991915.622211,
@@ -29526,7 +29614,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
  },
  {
-  "function": "func_8003E01C",
+  "function": "updateAttachedObjectPos",
   "text": "Only remaining diff: 2 reordered independent instructions at target rows 84/85. Target: `mflo $a0; lw $a1, 0x98($s0); addu $a0, $a0, $s5; sll...`; candidate (score 60, revision 0ce8a1f6c4b459eb252b): `mflo $a0; addu $a0, $a0, $s5; lw $a1, 0x98($s0); sll...`. The load is the embedded `(temp_a1 = *(s32*)((s8*)temp_s0+0x98))` in temp_s3_2's expression. A comma expression hoists the load to before the multiply (wrong); splitting the product into a separate statement reverses the whole prologue/register allocation (score 1032). Saved_best restored before release.",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1795995880.962425,
@@ -29816,6 +29904,15 @@
   "score_before": 5610,
   "score_after": 5610,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:63ddd96eea8f5f61b51a490fe3edfe0f66418b0607529c5a4de7828e775aba75"
+ },
+ {
+  "function": "drawHudEntryList",
+  "text": "Improved inherited 330 -> 130 (revision a7d0d26f41abb9b0c605). Winning edit: in the final block change `sprintf(last - 0xD7, ...)` to `sprintf(&D_800BC427 - 0xD7, ...)`; this removed a register-allocation mismatch. Remaining 7 diff rows: (1) first sprintf block target keeps the D_800BC427 base in $a2 (`lui $a2; addiu $a2; lbu ($a2); addiu $a0,$a2,-0xd7`), candidate uses $a0 for base and dst (4 rows); (2) final block target `addiu $a0,$s0,-0xd7; addiu $a1,$a0,-0x20`, candidate `addiu $a1,$s0,-0xd7; move $a0,$a1; addiu $a1,$a1,-0x20` (3 rows). Tried and rejected: removing c427 local (915); `u8 *q = &D_800BC427 - 0xD7` (no change); direct func_80057B60(last-0xD7, ...) call (170, worse); volatile c427 / const last / declaration reorder (no change). The inherited 330 candidate had 8 rows including an extra `move $a0,$s0`.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1795997493.7861068,
+  "score_before": 330,
+  "score_after": 130,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9beada3c8584ebbec356d176afd79c2657b84ea6b728471abeaf7b6f9dc57e0"
  },
  {
   "function": "initializeTrackObjects",
@@ -31627,7 +31724,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:bca043fe816732c582bd749145e0dea05c102a1687889f80eff09393cd16e157"
  },
  {
-  "function": "func_80038FC4",
+  "function": "updateRubberBandSpeed",
   "text": "Rechecked saved best rev 16b72b63af60b4d553fc = 435 (97.2%, 160 insns), only 9 diff rows: site-A rounding has target `mflo a1; bgez a1; move v0,a1; addiu v0,a1,0xfff; sra a1,v0,12` vs candidate `mflo v0; bgezl v0; sra a1,v0,12 (delay); addiu a1,v0,0xfff; sra a1,a1,12`; site-B rounding shape matches but result is in v0 instead of a0. IMPORTANT: the second 0x142 load must be from `p` (not D_802081A8 base) or GCC CSEs them away (score 595, missing load). Tried: (1) rewriting `a` as three statements `a = v*D; a=(a<0)?(a+0xFFF):a; a>>=12;` fixes the bgez/move shape but makes a land in a0 and d in a1, score 940; (2) additionally moving `d = s1 - s0;` before the `a` block pushes subu out of the beqz delay slot and scores 1335. Both reverted; saved best restored.",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1796010188.595103,
@@ -31672,7 +31769,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:b0af58456d5921a2ab3f99532bca3004f5fa5a1e6b98396e2d70275444a509fb"
  },
  {
-  "function": "func_8003E01C",
+  "function": "updateAttachedObjectPos",
   "text": "MATCHED (score 0). The single expression in m2c's draft was the problem: GCC -O1 scheduled the 0x98 load on the wrong side of the `+ arg2`. Fix: declare `s32 cs;` in the else block, assign `cs = func_800495C0(-(*(s16 *)((s8 *)temp_s0? use temp_s2 + 0x12)))` FIRST, then `temp_a1 = (arg1+1) * (*(s32 *)((s8 *)temp_s0 + 0x7C));`, then `temp_s3 = (*(s32 *)((s8 *)temp_s0 + 0x98));`, then use `(*(s16 *)((s8 *)((temp_a1 + arg2) * 0x14 + temp_s3 + 0x16)))` plus `cs` in the remaining arithmetic. Hoisting the call avoids keeping the product live across it (an extra `prod` local cost an extra saved register, score 1032).",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1796010318.198715,
@@ -32268,6 +32365,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:306a48168d2a2df87ea3472cdcd3222f2aa87d5a21af3ba634c151e2536886ea"
  },
  {
+  "function": "drawHudEntryList",
+  "text": "Low progress after 27 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 62; 7 differing rows (6 register, 1 inserted; advisory).\nTarget: lui $a2, %hi(D_800BC427)\nCandidate: lui $a0, %hi(D_800BC427)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = beqz $a0, 0x13c\n  = nop\nr T: lui $a2, %hi(D_800BC427) | C: lui $a0, %hi(D_800BC427)\nr T: addiu $a2, $a2, %lo(D_800BC427) | C: addiu $a0, $a0, %lo(D_800BC427)\nr T: lbu $v0, ($a2) | C: lbu $v0, ($a0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nKey finding (verified this session): the 7-row diff at baseline revision a7d0d26f41abb9b0c605 (score 130) is TWO independent register-allocation issues plus one extra move:\n(1) first sprintf block: target keeps &D_800BC427 in $a2, candidate in $a0 (rows 62-66);\n(2) final func_80057B60(q, q-0x20, 0): target `addiu $a0,$s0,-0xD7; addiu $a1,$a0,-0x20`, candidate `addiu $a1,$s0,-0xd7; move $a0,$a1; addiu $a1,$a1,-0x20` (extra move).\nEXPERIMENT THAT FIXED BOTH: changing the first sprintf's third argument from `&D_800BC418` to `c427 - 0xF` (same address; D_800BC418 == D_800BC427-0xF) at revision e54c5ed6d616acb10fd1 left only TWO differing rows: target `j func+0x14c; nop` vs candidate `j func+0x154; addiu $a2,$a2,-0xf`. The extra use of c427 in an $a2-argument position flips its register preference to $a2, which cascades to fix the final q region too. Score 500 because of the extra instruction + shifted branch target, but only 2 rows differ \u2014 closest structural state found.\nLiteral `0x20` instead of inline_fn() (revision 59290b405aff64c2547f) fixes the q-region's extra move but changes it to `addiu $a1,$s0,-0xf7` instead of target's `addiu $a1,$a0,-0x20`; score 170, 5 rows.\nNEUTRAL (score 130): register/volatile/declaration-order tweaks on c427; comma-expression third args `(c427 - 0xF, &D_800BC418)` and `(c427, &D_800BC418)`; pointer q from `&D_800BC427` instead of `last`; declaring D_800BC418/D_800BC427 as arrays with array-style uses (score 170).\nWORSE: full stage/restructure of final block (1225), removing c427 local (715), staging D_800BC350 pointer (1333), `sprintf(last - 0xD7, ...)` (330).\nNEXT STEP: from e54c5ed6d616acb10fd1, keep `c427 - 0xF` for the allocation but make the compiler emit `lui $a2,%hi(D_800BC418); addiu $a2,$a2,%lo(D_800BC418)` at the shared sprintf instead of `addiu $a2,$a2,-0xf` in the branch delay slot. Try expressing the third arg as a symbol reference while retaining a dead-but-unfolded c427 use in an $a2 position (e.g. a comma expression whose first operand is an $a2-context use of c427 that survives front-end folding), or a struct/array declaration that gives the c427 pseudo an $a2 preference without the subtract instruction.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796012861.390313,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:a9beada3c8584ebbec356d176afd79c2657b84ea6b728471abeaf7b6f9dc57e0"
+ },
+ {
   "function": "updateTwoDigitEntry",
   "text": "Improved 205 -> 190 -> 185 this session (best rev 45faa4100493cc2a97dd). Key wins: use temp_s1 as the AND accumulator (`temp_s1_2 = temp_v0 & temp_s1; temp_s1 = temp_s1_2;`) so target's `and $s1,$v0,$s1` is recovered with s1 as live-across-call reg. Remaining 15 diffs: all temp_v1/sum in $a0 vs target $v1: target `nop` in bnez delay slot where ours `move $a0,$v1`; target `andi $v0,$v1,2/4/8` vs ours `$a0`; target first sum in $v1 with `move $a0,$v1` in jal delay slot. s32/u32 temp_v1 gave 250 but only 11 mismatch rows (complementary fix needed). Declaration reorder of temp_s1_2/temp_v1 had no effect.",
   "by": "opencode-hy4-flash-free-6",
@@ -32497,7 +32603,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:3681ec4bff8b7a6d4ecf8f78ae97b13e97f8eed8e7404fc5059124ba771032e3"
  },
  {
-  "function": "func_80038FC4",
+  "function": "updateRubberBandSpeed",
   "text": "Matched at revision 43c9e8bc4233795d98d0 (160 insns, byte-identical). Winning shape: for each phase, `R = angle * K; var_v0 = R; if (R < 0) var_v0 = R + 0xFFF; R = var_v0 >> 0xC;` with R = var_a1 for phase D_800941CC ($a1) and R = temp_a1 for phase D_800941C8 ($v1); var_v0 is the shared rounding temp in $v0. Keep the __repair_rows / if(0) goto and goto block_20 / do{}while(0) scaffolding: removing them flips branch orientation (bnez vs beqz) and rotates the angle into $a0. Struct-field access on the global D_802081A8 breaks address formation; use byte-offset casts.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1796013902.841475,
@@ -33458,6 +33564,15 @@
   "score_before": 1110,
   "score_after": 1110,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:bb53a552e180eb9576dbbbe32f9297c3ff4c7b909c7f632c16d0cc7f7bf11a86"
+ },
+ {
+  "function": "drawHudEntryList",
+  "text": "Best verified 130 at revision a7d0d26f41abb9b0c605 (also reachable as saved_best). A better-shaped candidate at revision 3c500bd97b6098c365f0 scored 170 with only one reported diff: target's final call has `addiu $a1,$a0,-0x20` while ours has `addiu $a1,$s0,-0xf7`; its source has the final call `func_80057B60(last - 0xD7, (last - 0xD7) - inline_fn(), 0);`. Replacing that with a q local returns to 130 (extra `move $a0,$a1`), and using `&D_800BC350` literals scores 290 (separate base materialization). Target's first sprintf block wants D_800BC427 base in $a2; ours puts it in $a0. Tried full removal of the c427/last locals (scored 1915). Next: find a spelling where the first argument is computed into a0 before the call and the second is derived from a0 rather than folded into s0-0xF7.\nfinal call written as last-0xD7 with inline_fn(); as &D_800BC350 and &D_800BC350-0x20; as a q local\nno-q form scored 170 with only one differing row (addiu a1,a0,-0x20 vs addiu a1,s0,-0xf7); literal &D_800BC350 form scored 290; q local scored 130 with an extra move",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796018918.51214,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:a9beada3c8584ebbec356d176afd79c2657b84ea6b728471abeaf7b6f9dc57e0"
  },
  {
   "function": "updateSlotMenuState",
@@ -38619,6 +38734,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:da4e419210abdf636821154c8ed1bfc37c96681300f6fe1af8c30d9e4edf72b6"
  },
  {
+  "function": "drawHudEntryList",
+  "text": "Near-match: score 130 (99.1%, 1 extra insn, 6 regalloc rows) under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. Best revision a7d0d26f41abb9b0c605 (verified fresh at 130). Two remaining blocks: (1) early `if (c427 != 0)` target computes D_800BC427 base in a2 then sprintf dest via addiu $a0,$a2,-0xd7 in beqz delay slot; ours uses a0 for the base instead (4 rows); (2) final func_80057B60 call target has `addiu $a0,$s0,-0xd7; addiu $a1,$a0,-0x20; jal`, ours has `addiu $a1,$s0,-0xd7; move $a0,$a1; addiu $a1,$a1,-0x20` (3 rows). Tried via try_compiler: direct call `last-0xD7, (last-0xD7)-inline_fn()` -> 170 (removes move but gcc folds to addiu $a1,$s0,-0xf7); direct with literal 0x20 -> 170 same; q assigned after sprintf (with/without last, q hoisted to function scope) -> 130 with move; q initialized before sprintf and used in both calls, with last -> 330 (s0 becomes D_800BC350); without last -> 930/1330 (worse); no c427 local (direct symbol) -> 715 (lui into v0, extra nop); m2c shared-goto form -> 705 (branch polarity flipped, reordered). `inline static int inline_fn(){return 0x20;}` is needed: without it gcc folds pointer offsets to -0xf7. Next step: find a source form where q (last-0xD7) is assigned to a0 after sprintf without folding -0x20 into -0xf7 (e.g. a volatile/volatile-typed intermediate or a two-step pointer assignment), and separately nudge the early c427 base into a2 by changing c427's declaration/lifetime.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796050386.764524,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:a9beada3c8584ebbec356d176afd79c2657b84ea6b728471abeaf7b6f9dc57e0"
+ },
+ {
   "function": "drawMenuCursor",
   "text": "Best 85 at rev 939181c4e08f675142c2; 172/172 insns, only 17 pure register rows. Target: a1=flag(a+1), a2=a1c, a3=a0sum; candidate rotates to a2=flag, a3=a1c, a1=a0sum. arg0=s3, arg1=s0, arg2=s6 match. Failed this lease: declaration reorder (flag before a0sum) neutral; a1c=a+1 neutral; splitting `a0c = a0sum =` into two statements 320; removing do-while(0) 220; removing braces around s5 neutral. Prior agents tried 36 patches/29 local repairs.",
   "by": "opencode-hy4-flash-free-2",
@@ -40867,6 +40991,15 @@
   "score_before": 165,
   "score_after": 165,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:3681ec4bff8b7a6d4ecf8f78ae97b13e97f8eed8e7404fc5059124ba771032e3"
+ },
+ {
+  "function": "drawHudEntryList",
+  "text": "Saved 130 is verified, superseding old notes. Only two allocation regions differ: first D_800BC427 base is a0 vs a2, and final last-0xD7 base is a1 vs a0 with extra move. Next step: use greg/cse dumps to see which pseudo is coalesced with the second final call argument.\nEarly destination temporary, explicit independent final last-0xF7 pointer, old-style func_80057B60 declaration, plus combinations.\nIndependent final pointer removed the extra move but scored 170 due to other address generation differences; final r=q-0x20 temporary left 130 unchanged.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796413798.3451478,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:304387295e8b540a5a3561117c7210bd60851c61073c82e120e914aaec7c4bf4"
  },
  {
   "function": "func_80230C30_code_8022EED0",
@@ -44400,6 +44533,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
  },
  {
+  "function": "drawHudEntryList",
+  "text": "Verified saved 130 remains best. Literal 0x20 in the final call yields 170 (regional alternative 59290b405aff64c2547f); deriving the first sprintf's third argument from c427 gets the desired a2 base but introduces addiu -0xF and prevents the shared argument tail (460). Explicit sprintf tail merge and out[0xD7] guard scored 425. Nearby SN O1 profiles did not improve.\nExplicit fmt/out joining, literal vs inline offset, and shared base for first sprintf's third argument.\nFirst base reaches a2 only when it genuinely feeds the third argument, breaking the required common tail; final offset variants trade register errors for address/scheduling errors.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796478285.558123,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:304387295e8b540a5a3561117c7210bd60851c61073c82e120e914aaec7c4bf4"
+ },
+ {
   "function": "func_80055130",
   "text": "Score 100 verified: only the dead sll after +0x1F4 remains. Register-volatile assignment still gets score 111; discarded volatile shift, dead local and empty switch all tie baseline; stack store loses the original load (105).",
   "by": "api-gpt-6.2-sol-2",
@@ -46030,6 +46172,15 @@
   "score_before": 470,
   "score_after": 470,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:90c2bcc30bcc278fb2c773dfb165a0a11daa12a6dd02ff9703fce8af375653c3"
+ },
+ {
+  "function": "drawHudEntryList",
+  "text": "SN GCC sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. Live attempt 1236950635596 improved 130\u2192110 by deriving prefix D_800BC427 as &D_800BC418 + 0xF, retaining original &D_800BC418 for sprintf arg 3. Dropping the unused start declaration also scores isolated 110. Remaining last-call mismatch: target addiu a0,s0,-0xD7; addiu a1,a0,-0x20; GCC emits addiu a1,s0,-0xD7; move a0,a1; addiu a1,a1,-0x20. GCC greg confirms q is colored a1, copied to a0 before the destructive MINUS. An inline constant-return i32 0x20 preserves MINUS; staged q/r locals and wrapper/reverse-argument orders tie 110. Direct pointer-minus literal and plus-negative controls instead combine to independent s0-based offsets and score 150 when the exact prefix is retained. The previous attempt variants with independent destination symbols remain worse. The next meaningful experiment must change the final call argument hard-register preference while preserving the q-derived subtraction or recover a new source idiom from a matched caller.",
+  "by": "manual-d62e9156401a4cfb",
+  "created_at": 1796487921.0721128,
+  "score_before": 130,
+  "score_after": 110,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:304387295e8b540a5a3561117c7210bd60851c61073c82e120e914aaec7c4bf4"
  },
  {
   "function": "updateSlotMenuState",
@@ -53370,156 +53521,5 @@
   "score_before": 250,
   "score_after": 250,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:59f4cafd787ee9912288828d3909321725697900d1aff225555a57f3b0064fba"
- },
- {
-  "function": "drawHudEntryList",
-  "text": "Releasing for this session without reaching the 8-compile limit. Reason: the 5501 candidate is well behind saved best 4975, and the remaining gap needs a structural change to how D_800BC42B and D_800BC350 are declared (one byte block based at &D_800BC42B, so the -0xDA store and -0x20 pointer math share one base). That is not a single local repair. Next step: restore saved_best (get_candidate base=\"saved_best\"), declare D_800BC42B and D_800BC350 as one byte block, then recompile and check the s0/s2/s5/s6 register assignment and the sw $ra/$s6 frame order.",
-  "by": "claude-haiku-5",
-  "created_at": 1795914886.0442371,
-  "score_before": 5115,
-  "score_after": 5115
- },
- {
-  "function": "drawHudEntryList",
-  "text": "Not matched; releasing because it cannot get closer as is. Candidate rev 8f0def092cdc2be12ea6 scores 4975 (69%), but the link warns that MULT_HI is not a known symbol, so the score is not trustworthy. The remaining structure needs a shared byte base for D_800BC42B (-0xDA store) and D_800BC350 (-0x20 pointer), which is not a local repair. Next step: first find how the original spells the `(D_80247B48+1)/15` and `MULT_HI` divide (a `% 15` by multiply-high), then fix the call-argument registers ($s5 for arg, $s6 for the table base).",
-  "by": "claude-haiku-8",
-  "created_at": 1795938248.1138291,
-  "score_before": 5501,
-  "score_after": 4975,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9beada3c8584ebbec356d176afd79c2657b84ea6b728471abeaf7b6f9dc57e0"
- },
- {
-  "function": "drawHudEntryList",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. The saved candidate (8f0def092cdc2be12ea6) uses MULT_HI(x, 0x88888889), which is not valid C in this project, so its score is not trustworthy. Remaining gap needs one shared byte base for D_800BC42B (-0xDA store) and D_800BC350 (-0x20 pointer math). Next step: replace MULT_HI with the original's signed-division-by-15 idiom (compute (x+1)/15 via a 32-bit multiply-high helper that the link resolves) before judging the score.",
-  "by": "claude-haiku-2",
-  "created_at": 1795940087.427862,
-  "score_before": 4975,
-  "score_after": 4975
- },
- {
-  "function": "drawHudEntryList",
-  "text": "Divide-by-15 rewrite of the draft (no MULT_HI) with explicit byte casts: 5081, worse than saved 4975.\nStill unmatched. Cannot get closer without first recovering the real frame layout (target saves $s6/$s2, ours $s4/$s5) and the shared byte base for D_800BC42B / D_800BC350.",
-  "by": "claude-haiku-7",
-  "created_at": 1795946388.836237,
-  "score_before": 4975,
-  "score_after": 4975,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9beada3c8584ebbec356d176afd79c2657b84ea6b728471abeaf7b6f9dc57e0"
- },
- {
-  "function": "drawHudEntryList",
-  "text": "Best 4346 (73%), rev ddbae83f0bc872996bd4: the source uses base=&D_800BC42B with base[-0xDA]=0 and direct D_800BC350/D_800BC427 pointer math, and replaces MULT_HI with % 15. Tried: base[0] as the func_80057108 argument (10c4122d401054ddc452, still 4346, no change). Remaining gap: the target saves $ra at 0x2c and $s6 at 0x28 (ours saves $ra at 0x28), keeps $s0 as the base, and loads D_800BC350 via $s2. Next step: fix the frame first (one more saved register, so the stack is 0x30 with $s6 in the second slot), then the base pointer in $s0.",
-  "by": "claude-haiku-6",
-  "created_at": 1795947523.4322538,
-  "score_before": 4975,
-  "score_after": 4346,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9beada3c8584ebbec356d176afd79c2657b84ea6b728471abeaf7b6f9dc57e0"
- },
- {
-  "function": "drawHudEntryList",
-  "text": "Rechecked saved best (rev ddbae83f0bc872996bd4): score 4346, 161 target vs 163 insns. Structural gap is the frame: target saves $ra at 0x2c and $s6 at 0x28, ours saves $ra at 0x28 and has no $s6 save. Also lui %hi(D_800BC42B) is recomputed 7 times where the target uses one base in $s0. Next step: change the frame and callee-saved set first (e.g. force a live $s6 across the loop, or move the base into a single pointer declared before the loop), then tune registers.",
-  "by": "claude-haiku-4",
-  "created_at": 1795948664.7991948,
-  "score_before": 4346,
-  "score_after": 4346,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9beada3c8584ebbec356d176afd79c2657b84ea6b728471abeaf7b6f9dc57e0"
- },
- {
-  "function": "drawHudEntryList",
-  "text": "Two compiles at 4346 (rev 8d3e13dbe2b8c4400101 with `base = &D_800BC42B` used for the first read and the `base[-0xDA]=0` store): no change in score. Remaining gap: the target saves $ra at 0x2c and $s6 at 0x28 (ours saves $ra at 0x28), so it keeps more callee-saved values live across the 0x28-iteration loop (one is the `D_800BC350` pointer in $s2, another a base in $s0). Next step: keep a `u8 *dst = &D_800BC350` live across the loop and use it in place of the three D_800BC350 references, so the compiler needs a $s6 and the frame becomes 0x30 with $ra at 0x2c.",
-  "by": "claude-haiku-1",
-  "created_at": 1795950394.207527,
-  "score_before": 4346,
-  "score_after": 4346,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9beada3c8584ebbec356d176afd79c2657b84ea6b728471abeaf7b6f9dc57e0"
- },
- {
-  "function": "drawHudEntryList",
-  "text": "Best 1600/90% (161 insns both). Main blocker is the opening address: target keeps &D_800BC42B in $s0 across the func_80057108 call (`lui $s0; addiu $s0,$s0,%lo; lbu $a0,0($s0); ... sb $zero,-0xDA($s0)`); ours constant-folds it (`lui $a0; lbu $a0,%lo($a0)` plus a separate `lui $at; sb $zero,%lo(D_800BC351)($at)`). GCC folds `p[-0xDA]` into the adjacent D_800BC351 address because p is a constant `&D_800BC42B` at that point. Other diffs: loop pointer `sll $s0,$s1,5; addu $s0,$s0,$s6` vs ours `sll $v0,$s1,5; addu $s0,$s6,$v0`; `lui $v0,0x8888` should sit in the loop bnez delay slot; one sprintf call is a tail `j` instead of `jal sprintf; nop; j`; final `addiu $a1,$a0,-0x20` vs ours `addiu $a1,$s1,-0xf7`. Tried with no score change: separate `u8 *base` for the first access, declaring/writing D_800BC351 directly, and reusing `q = c427 - 0xD7` for the final sprintf/func_80057B60 pair. Historical try with an extra `u8 *base` scored 3805.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795970638.802288,
-  "score_before": 1600,
-  "score_after": 1600,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9beada3c8584ebbec356d176afd79c2657b84ea6b728471abeaf7b6f9dc57e0"
- },
- {
-  "function": "drawHudEntryList",
-  "text": "Improved 1090 -> 490 (161 target insns vs 162 candidate). Remaining 11 diff rows are pure register allocation: (a) first sprintf block's D_800BC427 base in $a0, target $a2 (5 rows); (b) final block's D_800BC427 base in $s1, target $s0, one extra `move $a0,$s0` and `addiu $a1,$s1,-0xf7` instead of target's `addiu $a0,$s0,-0xd7; addiu $a1,$a0,-0x20` (6 rows). Tried and rejected: goto-merged sprintf (2880), block-scoped pointer locals (1410), no pointer locals at all (2330), 3-arg else sprintf (820; GCC cross-jumps away its jal), direct global in first block (1075), local q / &last[-0xD7] / direct &D_800BC427 for final second call (all 490, no change), declaration_order first swap (490), try_local_repairs variants (worse). Key wins retained: inline global modulo, integer-cast pointer offset `p = (u8 *)((i << 5) + (u32)src)`, 2-arg `sprintf(&D_800BC350, &D_8022E7F4)` in the c427==0 branch, separate `last` local for final block.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795982885.969131,
-  "score_before": 1090,
-  "score_after": 490,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9beada3c8584ebbec356d176afd79c2657b84ea6b728471abeaf7b6f9dc57e0"
- },
- {
-  "function": "drawHudEntryList",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 62; 8 differing rows (1 opcode, 6 register, 1 inserted; advisory).\nTarget: lui $a2, %hi(D_800BC427)\nCandidate: lui $a0, %hi(D_800BC427)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = beqz $a0, 0x13c\n  = nop\nr T: lui $a2, %hi(D_800BC427) | C: lui $a0, %hi(D_800BC427)\nr T: addiu $a2, $a2, %lo(D_800BC427) | C: addiu $a0, $a0, %lo(D_800BC427)\nr T: lbu $v0, ($a2) | C: lbu $v0, ($a0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest revision c78fa7dc100fb677fda4 (score 330, 161 target / 161 candidate insns). Improvements found: `func_80059790(p, i == arg0)` instead of `arg0 == i` fixes xor operand order (450\u2192445); `func_80057B60(&D_800BC350, (&D_800BC350) - 0x20, 0)` (literal 0x20 instead of inline_fn()) fixes the 350 pair (445\u2192330). Remaining 8 diff rows: (a) first sprintf block computes D_800BC427 base in $a0, target uses $a2 (5 rows); (b) final block clobbers $s0 with `addiu $s0,$s0,-0xd7` in bnez delay slot, target keeps base in $s0 and emits `addiu $a0,$s0,-0xd7` twice (3 rows). Tried and REJECTED: block-local c427 (parse error with else), const pointers, declaration reorder, char* c427, dst local, direct-global final block (1445), no-q final block (490), volatile byte read (690), local hoist_D_800BC350 (1533), all KMC/2.8.1/O2 compiler profiles (worse). Next step: try a struct-view or union cast on D_800BC427 so GCC keeps a base pseudo in $a2 for the first sprintf, and express the final copy as two distinct `last - 0xD7` computations that CSE cannot merge across the sprintf call.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795985946.7814982,
-  "score_before": 450,
-  "score_after": 330,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9beada3c8584ebbec356d176afd79c2657b84ea6b728471abeaf7b6f9dc57e0"
- },
- {
-  "function": "drawHudEntryList",
-  "text": "Improved inherited 330 -> 130 (revision a7d0d26f41abb9b0c605). Winning edit: in the final block change `sprintf(last - 0xD7, ...)` to `sprintf(&D_800BC427 - 0xD7, ...)`; this removed a register-allocation mismatch. Remaining 7 diff rows: (1) first sprintf block target keeps the D_800BC427 base in $a2 (`lui $a2; addiu $a2; lbu ($a2); addiu $a0,$a2,-0xd7`), candidate uses $a0 for base and dst (4 rows); (2) final block target `addiu $a0,$s0,-0xd7; addiu $a1,$a0,-0x20`, candidate `addiu $a1,$s0,-0xd7; move $a0,$a1; addiu $a1,$a1,-0x20` (3 rows). Tried and rejected: removing c427 local (915); `u8 *q = &D_800BC427 - 0xD7` (no change); direct func_80057B60(last-0xD7, ...) call (170, worse); volatile c427 / const last / declaration reorder (no change). The inherited 330 candidate had 8 rows including an extra `move $a0,$s0`.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1795997493.7861068,
-  "score_before": 330,
-  "score_after": 130,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9beada3c8584ebbec356d176afd79c2657b84ea6b728471abeaf7b6f9dc57e0"
- },
- {
-  "function": "drawHudEntryList",
-  "text": "Low progress after 27 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 62; 7 differing rows (6 register, 1 inserted; advisory).\nTarget: lui $a2, %hi(D_800BC427)\nCandidate: lui $a0, %hi(D_800BC427)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = beqz $a0, 0x13c\n  = nop\nr T: lui $a2, %hi(D_800BC427) | C: lui $a0, %hi(D_800BC427)\nr T: addiu $a2, $a2, %lo(D_800BC427) | C: addiu $a0, $a0, %lo(D_800BC427)\nr T: lbu $v0, ($a2) | C: lbu $v0, ($a0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nKey finding (verified this session): the 7-row diff at baseline revision a7d0d26f41abb9b0c605 (score 130) is TWO independent register-allocation issues plus one extra move:\n(1) first sprintf block: target keeps &D_800BC427 in $a2, candidate in $a0 (rows 62-66);\n(2) final func_80057B60(q, q-0x20, 0): target `addiu $a0,$s0,-0xD7; addiu $a1,$a0,-0x20`, candidate `addiu $a1,$s0,-0xd7; move $a0,$a1; addiu $a1,$a1,-0x20` (extra move).\nEXPERIMENT THAT FIXED BOTH: changing the first sprintf's third argument from `&D_800BC418` to `c427 - 0xF` (same address; D_800BC418 == D_800BC427-0xF) at revision e54c5ed6d616acb10fd1 left only TWO differing rows: target `j func+0x14c; nop` vs candidate `j func+0x154; addiu $a2,$a2,-0xf`. The extra use of c427 in an $a2-argument position flips its register preference to $a2, which cascades to fix the final q region too. Score 500 because of the extra instruction + shifted branch target, but only 2 rows differ \u2014 closest structural state found.\nLiteral `0x20` instead of inline_fn() (revision 59290b405aff64c2547f) fixes the q-region's extra move but changes it to `addiu $a1,$s0,-0xf7` instead of target's `addiu $a1,$a0,-0x20`; score 170, 5 rows.\nNEUTRAL (score 130): register/volatile/declaration-order tweaks on c427; comma-expression third args `(c427 - 0xF, &D_800BC418)` and `(c427, &D_800BC418)`; pointer q from `&D_800BC427` instead of `last`; declaring D_800BC418/D_800BC427 as arrays with array-style uses (score 170).\nWORSE: full stage/restructure of final block (1225), removing c427 local (715), staging D_800BC350 pointer (1333), `sprintf(last - 0xD7, ...)` (330).\nNEXT STEP: from e54c5ed6d616acb10fd1, keep `c427 - 0xF` for the allocation but make the compiler emit `lui $a2,%hi(D_800BC418); addiu $a2,$a2,%lo(D_800BC418)` at the shared sprintf instead of `addiu $a2,$a2,-0xf` in the branch delay slot. Try expressing the third arg as a symbol reference while retaining a dead-but-unfolded c427 use in an $a2 position (e.g. a comma expression whose first operand is an $a2-context use of c427 that survives front-end folding), or a struct/array declaration that gives the c427 pseudo an $a2 preference without the subtract instruction.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796012861.390313,
-  "score_before": 130,
-  "score_after": 130,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:a9beada3c8584ebbec356d176afd79c2657b84ea6b728471abeaf7b6f9dc57e0"
- },
- {
-  "function": "drawHudEntryList",
-  "text": "Best verified 130 at revision a7d0d26f41abb9b0c605 (also reachable as saved_best). A better-shaped candidate at revision 3c500bd97b6098c365f0 scored 170 with only one reported diff: target's final call has `addiu $a1,$a0,-0x20` while ours has `addiu $a1,$s0,-0xf7`; its source has the final call `func_80057B60(last - 0xD7, (last - 0xD7) - inline_fn(), 0);`. Replacing that with a q local returns to 130 (extra `move $a0,$a1`), and using `&D_800BC350` literals scores 290 (separate base materialization). Target's first sprintf block wants D_800BC427 base in $a2; ours puts it in $a0. Tried full removal of the c427/last locals (scored 1915). Next: find a spelling where the first argument is computed into a0 before the call and the second is derived from a0 rather than folded into s0-0xF7.\nfinal call written as last-0xD7 with inline_fn(); as &D_800BC350 and &D_800BC350-0x20; as a q local\nno-q form scored 170 with only one differing row (addiu a1,a0,-0x20 vs addiu a1,s0,-0xf7); literal &D_800BC350 form scored 290; q local scored 130 with an extra move",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796018918.51214,
-  "score_before": 130,
-  "score_after": 130,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:a9beada3c8584ebbec356d176afd79c2657b84ea6b728471abeaf7b6f9dc57e0"
- },
- {
-  "function": "drawHudEntryList",
-  "text": "Near-match: score 130 (99.1%, 1 extra insn, 6 regalloc rows) under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. Best revision a7d0d26f41abb9b0c605 (verified fresh at 130). Two remaining blocks: (1) early `if (c427 != 0)` target computes D_800BC427 base in a2 then sprintf dest via addiu $a0,$a2,-0xd7 in beqz delay slot; ours uses a0 for the base instead (4 rows); (2) final func_80057B60 call target has `addiu $a0,$s0,-0xd7; addiu $a1,$a0,-0x20; jal`, ours has `addiu $a1,$s0,-0xd7; move $a0,$a1; addiu $a1,$a1,-0x20` (3 rows). Tried via try_compiler: direct call `last-0xD7, (last-0xD7)-inline_fn()` -> 170 (removes move but gcc folds to addiu $a1,$s0,-0xf7); direct with literal 0x20 -> 170 same; q assigned after sprintf (with/without last, q hoisted to function scope) -> 130 with move; q initialized before sprintf and used in both calls, with last -> 330 (s0 becomes D_800BC350); without last -> 930/1330 (worse); no c427 local (direct symbol) -> 715 (lui into v0, extra nop); m2c shared-goto form -> 705 (branch polarity flipped, reordered). `inline static int inline_fn(){return 0x20;}` is needed: without it gcc folds pointer offsets to -0xf7. Next step: find a source form where q (last-0xD7) is assigned to a0 after sprintf without folding -0x20 into -0xf7 (e.g. a volatile/volatile-typed intermediate or a two-step pointer assignment), and separately nudge the early c427 base into a2 by changing c427's declaration/lifetime.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796050386.764524,
-  "score_before": 130,
-  "score_after": 130,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:a9beada3c8584ebbec356d176afd79c2657b84ea6b728471abeaf7b6f9dc57e0"
- },
- {
-  "function": "drawHudEntryList",
-  "text": "Saved 130 is verified, superseding old notes. Only two allocation regions differ: first D_800BC427 base is a0 vs a2, and final last-0xD7 base is a1 vs a0 with extra move. Next step: use greg/cse dumps to see which pseudo is coalesced with the second final call argument.\nEarly destination temporary, explicit independent final last-0xF7 pointer, old-style func_80057B60 declaration, plus combinations.\nIndependent final pointer removed the extra move but scored 170 due to other address generation differences; final r=q-0x20 temporary left 130 unchanged.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796413798.3451478,
-  "score_before": 130,
-  "score_after": 130,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:304387295e8b540a5a3561117c7210bd60851c61073c82e120e914aaec7c4bf4"
- },
- {
-  "function": "drawHudEntryList",
-  "text": "Verified saved 130 remains best. Literal 0x20 in the final call yields 170 (regional alternative 59290b405aff64c2547f); deriving the first sprintf's third argument from c427 gets the desired a2 base but introduces addiu -0xF and prevents the shared argument tail (460). Explicit sprintf tail merge and out[0xD7] guard scored 425. Nearby SN O1 profiles did not improve.\nExplicit fmt/out joining, literal vs inline offset, and shared base for first sprintf's third argument.\nFirst base reaches a2 only when it genuinely feeds the third argument, breaking the required common tail; final offset variants trade register errors for address/scheduling errors.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796478285.558123,
-  "score_before": 130,
-  "score_after": 130,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:304387295e8b540a5a3561117c7210bd60851c61073c82e120e914aaec7c4bf4"
- },
- {
-  "function": "drawHudEntryList",
-  "text": "SN GCC sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. Live attempt 1236950635596 improved 130\u2192110 by deriving prefix D_800BC427 as &D_800BC418 + 0xF, retaining original &D_800BC418 for sprintf arg 3. Dropping the unused start declaration also scores isolated 110. Remaining last-call mismatch: target addiu a0,s0,-0xD7; addiu a1,a0,-0x20; GCC emits addiu a1,s0,-0xD7; move a0,a1; addiu a1,a1,-0x20. GCC greg confirms q is colored a1, copied to a0 before the destructive MINUS. An inline constant-return i32 0x20 preserves MINUS; staged q/r locals and wrapper/reverse-argument orders tie 110. Direct pointer-minus literal and plus-negative controls instead combine to independent s0-based offsets and score 150 when the exact prefix is retained. The previous attempt variants with independent destination symbols remain worse. The next meaningful experiment must change the final call argument hard-register preference while preserving the q-derived subtraction or recover a new source idiom from a matched caller.",
-  "by": "manual-d62e9156401a4cfb",
-  "created_at": 1796487921.0721128,
-  "score_before": 130,
-  "score_after": 110,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:304387295e8b540a5a3561117c7210bd60851c61073c82e120e914aaec7c4bf4"
  }
 ]
