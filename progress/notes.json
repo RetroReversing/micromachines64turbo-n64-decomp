@@ -5608,6 +5608,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:62714c61dc876a9898802a635f8313da12fffb036926e3d8d386b8909d1e0749"
  },
  {
+  "function": "copyRecordTable",
+  "text": "Matched the 8-to-6-byte strided copy with aggregate assignment of `typedef struct { u8 b[4]; u16 half; } Copy6`. This emits the target lwl/lwr plus lh and swl/swr plus sh; a plain u8[6] emitted byte loads/stores instead. Use one s32 counter with `(u16)i` directly in both address expressions and the loop comparison, and write `i = 0;` before the count guard so it fills the beqz delay slot.",
+  "by": "opencode-hungerg-free-2",
+  "created_at": 1795902614.500291,
+  "score_before": 920,
+  "score_after": 0,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:91d9de43b747c3768101fa7f24867fdc60205443c1f643c6195941b20e1e622d"
+ },
+ {
   "function": "hasSlotWithId",
   "text": "Matched C: loop with `s8 *p; s32 off; for (i = 0; i < *((u8 *)D_80096A0C + 0x86); i++) { p = D_80096A0C; off = i * 0x10; if (*((u8 *)(p + off) + 0x298A) == arg0) break; }`. The two statements `p = D` and `off = ...` are both required: p fixes scheduling (base copy before sll), off fixes addu operand order. Inline index or off alone each leave one differing instruction.",
   "by": "opencode-hy4-flash-free-2",
@@ -38226,6 +38235,24 @@
   "score_after": 60
  },
  {
+  "function": "piCopyBytes",
+  "text": "mm-h13 (Haiku): 230 -> 65 with a plain counted loop (no volatile u64, no __repair_rows label, no fences): n = arg2 - 1; if (arg2 != 0) do { func_80028290(dst++, func_80028024(src++) & 0xFF); n -= 1; } while (n != -1); with dst/src copies of arg0/arg1. Left: target frame is 0x30 (ours 0x28: the 8-byte scratch of the saved best sizes it; not added here as a phantom local) and the -1 sentinel held in $s3 (named stop local: 143, worse). Register rows remain.",
+  "by": "@manual-508f5f027cd94548",
+  "created_at": 1795722237.261605,
+  "score_before": 398,
+  "score_after": 65,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:cb4eaa87870d7c6bed229552397e94b86642eea59f1c3206f7008d451ca489c0"
+ },
+ {
+  "function": "piCopyBytes",
+  "text": "score 65 with plain loop; frame 0x30 (8-byte scratch) and the -1 sentinel in $s3 remain",
+  "by": "@manual-508f5f027cd94548",
+  "created_at": 1795722245.994307,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:cb4eaa87870d7c6bed229552397e94b86642eea59f1c3206f7008d451ca489c0"
+ },
+ {
   "function": "osCreatePiManager",
   "text": "Small-model attempt at func_80077650: 3 tries.\n  best 495 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 655 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations -g\n  best 3225 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 3385 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 3385 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\nNear-miss 495 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 kept as compiler trial 42ac79f8e15b96aedf69 (not applied).\nSaved C with its fences (do-while(0), (void)&temp_v0) removed: 815 -> 655 under own (O2 -fno-expensive); 495 under plain -O2. Rows left: s0/s1 register for &D_800C66F0 and a stack slot. Tried using &D_800C66F0 directly (worse, 1385).",
   "by": "@manual-5bfe1b89c6054643",
@@ -38233,6 +38260,15 @@
   "score_before": 815,
   "score_after": 655,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:b0dbc0b5caec3f78fae9b3501a0e26178b1f54e865c513b22cd36a135d3bf23b"
+ },
+ {
+  "function": "piCopyBytes",
+  "text": "Small-model attempt at func_800284C0: 2 tries.\n  best 40 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations -g\n  best 200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 747 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\nReversed the dst/src assignment order (65 -> 40, submitted). Remaining: the target frame is 8 bytes larger (0x30 vs 0x28), so every saved-register slot is offset and s1/s2 swap in the stores. A byte local for the call result did not change the frame (40). Untried: a frame-size source that is not a phantom local (no evidence yet).",
+  "by": "@manual-8e779b87370443ce",
+  "created_at": 1795809432.156034,
+  "score_before": 65,
+  "score_after": 40,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:cb4eaa87870d7c6bed229552397e94b86642eea59f1c3206f7008d451ca489c0"
  },
  {
   "function": "piReadChunked",
@@ -56963,39 +56999,12 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:181f74de7b20930b25490070fb558a5aab56600ed9b3bbcd21a83cbf5ffb911f"
  },
  {
-  "function": "copyRecordTable",
-  "text": "Matched the 8-to-6-byte strided copy with aggregate assignment of `typedef struct { u8 b[4]; u16 half; } Copy6`. This emits the target lwl/lwr plus lh and swl/swr plus sh; a plain u8[6] emitted byte loads/stores instead. Use one s32 counter with `(u16)i` directly in both address expressions and the loop comparison, and write `i = 0;` before the count guard so it fills the beqz delay slot.",
-  "by": "opencode-hungerg-free-2",
-  "created_at": 1795902614.500291,
-  "score_before": 920,
-  "score_after": 0,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:91d9de43b747c3768101fa7f24867fdc60205443c1f643c6195941b20e1e622d"
- },
- {
-  "function": "piCopyBytes",
-  "text": "mm-h13 (Haiku): 230 -> 65 with a plain counted loop (no volatile u64, no __repair_rows label, no fences): n = arg2 - 1; if (arg2 != 0) do { func_80028290(dst++, func_80028024(src++) & 0xFF); n -= 1; } while (n != -1); with dst/src copies of arg0/arg1. Left: target frame is 0x30 (ours 0x28: the 8-byte scratch of the saved best sizes it; not added here as a phantom local) and the -1 sentinel held in $s3 (named stop local: 143, worse). Register rows remain.",
-  "by": "@manual-508f5f027cd94548",
-  "created_at": 1795722237.261605,
-  "score_before": 398,
-  "score_after": 65,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:cb4eaa87870d7c6bed229552397e94b86642eea59f1c3206f7008d451ca489c0"
- },
- {
-  "function": "piCopyBytes",
-  "text": "score 65 with plain loop; frame 0x30 (8-byte scratch) and the -1 sentinel in $s3 remain",
-  "by": "@manual-508f5f027cd94548",
-  "created_at": 1795722245.994307,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:cb4eaa87870d7c6bed229552397e94b86642eea59f1c3206f7008d451ca489c0"
- },
- {
-  "function": "piCopyBytes",
-  "text": "Small-model attempt at func_800284C0: 2 tries.\n  best 40 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations -g\n  best 200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 747 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\nReversed the dst/src assignment order (65 -> 40, submitted). Remaining: the target frame is 8 bytes larger (0x30 vs 0x28), so every saved-register slot is offset and s1/s2 swap in the stores. A byte local for the call result did not change the frame (40). Untried: a frame-size source that is not a phantom local (no evidence yet).",
-  "by": "@manual-8e779b87370443ce",
-  "created_at": 1795809432.156034,
-  "score_before": 65,
-  "score_after": 40,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:cb4eaa87870d7c6bed229552397e94b86642eea59f1c3206f7008d451ca489c0"
+  "function": "func_800E26F8",
+  "text": "Best 1310 retains static RGB pointer, which emits a non-original .rdata load; automatic local RGB eliminates it but scores 1315. Target index is a byte at sortQueueKinds + 8*i; separate typed table plus member reference had no score gain (alias relocation). as0004 remains the known FP-save-width fix. Next step: test natural typed RGB scalar extern and a typed local pointer initialized at case entry, on as0004.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796546320.87924,
+  "score_before": 1310,
+  "score_after": 1310,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  }
 ]
