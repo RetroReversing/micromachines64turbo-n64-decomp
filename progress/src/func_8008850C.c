@@ -11,7 +11,7 @@ typedef struct {
     } offsets[1];
 } Rec;
 
-extern Rec *D_800CCF68;
+extern Rec *gVoiceRecQueue;
 
 void func_8008850C(Rec *arg0)
 {
@@ -22,8 +22,8 @@ void func_8008850C(Rec *arg0)
     if (sp4->flags & 1) {
         return;
     }
-    if (D_800CCF68 == NULL) {
-        D_800CCF68 = sp4;
+    if (gVoiceRecQueue == NULL) {
+        gVoiceRecQueue = sp4;
     }
     sp4->flags = 1;
     sp4->field10 = 0;

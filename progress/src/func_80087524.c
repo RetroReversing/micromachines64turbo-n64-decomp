@@ -1,7 +1,7 @@
 s32 func_8008B610(void *, s32, s32, s32, s32);
 extern s32 D_800CCF58;
-extern void *D_800CCF68;
-extern void *D_800CCF6C;
+extern void *gVoiceRecQueue;
+extern void *gPendingVoiceRec;
 
 typedef struct {
     u8 pad[0x10];
@@ -12,11 +12,11 @@ s32 func_80087524(s32 arg0) {
     s32 sp18;
     void *sp1C;
 
-    if (D_800CCF6C != NULL) {
-        sp1C = D_800CCF6C;
-        D_800CCF6C = NULL;
+    if (gPendingVoiceRec != NULL) {
+        sp1C = gPendingVoiceRec;
+        gPendingVoiceRec = NULL;
     } else {
-        sp1C = D_800CCF68;
+        sp1C = gVoiceRecQueue;
         if (sp1C == NULL) {
             D_800CCF58 = 0;
             return 0;
