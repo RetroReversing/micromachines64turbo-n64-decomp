@@ -2,7 +2,7 @@
 extern s32 sortQueueCount;
 extern s32 gSortQueueUsed;
 
-void func_800E26A8(void) {
+/* Clears the sort queue count and the queue-used flag before a new frame is queued. */ void resetSortQueue(void) {
     sortQueueCount = 0;
     gSortQueueUsed = 0;
 }

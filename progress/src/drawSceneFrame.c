@@ -32,7 +32,7 @@ s32 updateAllObjectPoses();
 s32 drawMinimapOverlay();
 s32 updateEnvVectors();
 s32 queueMarkedSlotsForSort();
-s32 func_800E26A8();
+s32 resetSortQueue();
 s32 sortDrawQueueByDepth();
 s32 func_800E26F8();
 s32 setDefaultViewport();
@@ -65,7 +65,7 @@ void drawSceneFrame(void) {
     appendLightSetupCommands();
     updateRacerLabels(origin.rotMatrix);
     updateAllObjectPoses();
-    func_800E26A8();
+    resetSortQueue();
     func_8012DFA0(origin.rotMatrix);
     queueMarkedSlotsForSort();
     updateRaceHudMarkers(origin.rotMatrix);
