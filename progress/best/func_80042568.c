@@ -20,7 +20,7 @@ u16 func_80043950(u16);                             /* extern */
 void *createTrackMarkerObject(u16, s16 *, s16 *, s16 *);      /* extern */
 s32 func_80047780(u8 *, s32);                  /* extern */
 M2C_UNK func_800477C8(s16 *, u8 *, M2C_UNK);        /* extern */
-s32 func_80047A40(s32, s32);                        /* extern */
+s32 allocRecordGrid(s32, s32);                        /* extern */
 M2C_UNK func_800671E0(M2C_UNK, u16 *, s16 *);       /* extern */
 M2C_UNK func_80068C90(u16, s16 *, s16 *);           /* extern */
 s32 func_8012C9E0(s32, s32);                        /* extern */
@@ -364,7 +364,7 @@ room_byte:
             }
             var_s0 = var_s4 + 0xB6;
             if ((u16) M2C_FIELD(var_s4, s16 *, 0xA4) == 1) {
-                M2C_FIELD(var_s4, s32 *, 0x9C) = func_80047A40(temp_s7, temp_s5);
+                M2C_FIELD(var_s4, s32 *, 0x9C) = allocRecordGrid(temp_s7, temp_s5);
                 var_s3_2 = 0;
                 if (temp_s7 > 0) {
                     do {
