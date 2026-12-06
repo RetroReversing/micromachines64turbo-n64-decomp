@@ -39,10 +39,10 @@ extern s16 fadeMessageX;
 extern u8 D_800BD350;
 extern u8 D_800BD351;
 extern u8 D_800BD353;
-extern s16 D_800BD358;
+extern s16 bannerSlotPosA;
 extern s16 D_800BD35A;
 extern s16 D_800BD35E;
-extern s16 D_800BD360;
+extern s16 bannerSlotPosB;
 extern s16 D_800BD362;
 extern s16 D_800BD366;
 extern char sfxFrameTimers[];
@@ -347,7 +347,7 @@ void func_80065018(void)
   }
   if (D_800BD350 == 1)
   {
-    drawTextureVariant(D_800BD358, D_800BD360, 0);
+    drawTextureVariant(bannerSlotPosA, bannerSlotPosB, 0);
   }
   if (D_800BD353 == 1)
   {

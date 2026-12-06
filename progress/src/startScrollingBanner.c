@@ -1,5 +1,5 @@
 void func_80066C94(s32);
-void func_80066CB0(s32, void *);
+void setBannerSlotPos(s32, void *);
 void *popFreeObjectNode();
 extern s32 gBannerPhase;
 extern s32 updateScrollingBanner;
@@ -17,7 +17,7 @@ extern s32 updateScrollingBanner;
   *((s16 *) (((char *) banner) + 0xC)) = *((volatile u16 *) &posX);
   *((s16 *) (((char *) banner) + 0xE)) = *((volatile u16 *) &posY);
   *((s16 *) (((char *) banner) + 0x10)) = -0x800;
-  func_80066CB0(1, banner + 0xC);
+  setBannerSlotPos(1, banner + 0xC);
   *((s16 *) (((char *) banner) + 0x14)) = 0;
   *((s16 *) (((char *) banner) + 0x16)) = bannerId;
   gBannerPhase = 1;

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_80066C7C(s32);                     /* extern */
 s32 func_80066C94(s32);                     /* extern */
-s32 func_80066CB0(s32, s32);                /* extern */
+s32 setBannerSlotPos(s32, s32);                /* extern */
 s32 freeObjectNode(void *);                      /* extern */
 extern u8 D_8009418D;
 extern s32 gBannerPhase;
@@ -27,7 +27,7 @@ extern s32 gBannerPhase;
     s32 nextVelocity;
   s32 __repair_narrow_temp_v1;
 
-    func_80066CB0(3, banner + 0xC);
+    setBannerSlotPos(3, banner + 0xC);
     do {
     (*(u16 *)((s8 *)banner + 0x14)) = (*(u16 *)((s8 *)banner + 0x14)) + 1;
     frameCount = (*(u16 *)((s8 *)banner + 0x14));

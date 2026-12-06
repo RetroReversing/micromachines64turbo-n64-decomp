@@ -18,7 +18,7 @@ s32 getRacerNameBankEntry(s32);                             /* extern */
 s32 getRacerName(s16);                             /* extern */
 s32 getCenteredTextX(s32);                             /* extern */
 s32 func_80066C7C(s32);                     /* extern */
-s32 func_80066CB0(s32, s32);                /* extern */
+s32 setBannerSlotPos(s32, s32);                /* extern */
 s32 freeObjectNode(void *);                      /* extern */
 extern u8 D_8009328E;
 extern s32 D_800CD360;
@@ -38,7 +38,7 @@ extern s32 gBannerPhase;
     s32 newVelocity;
   s32 __repair_narrow_temp_v1;
 
-    func_80066CB0(1, banner + 0xC);
+    setBannerSlotPos(1, banner + 0xC);
     frameU16 = (*(u16 *)((s8 *)banner + 0x14)) + 1;
     (*(u16 *)((s8 *)banner + 0x14)) = frameU16;
     
