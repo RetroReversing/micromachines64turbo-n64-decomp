@@ -48058,6 +48058,78 @@
    "unit": "code_80062B8C_text_4E2B0_04BC1C",
    "mode": "rom"
   },
+  "updateRacerEffectTimers": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "9672fa010a06adf01074c9720ee46031f5d9e101"
+   },
+   "symbols_sha256": "f7c4e0d77b0e0268178fb63f356c52be67da3ee0117904dd4f97a71d5c44f10e",
+   "recorded_at": 1796544440.098746,
+   "attempt_id": 1236950656342,
+   "source_sha256": "acb426f66f246659134d45191f3324ea6a50adafe2e069dd05342f72444b38ba",
+   "header_sha256": "423031d3de04171fcf7dc92bb0de245a53ea6323a629f1bea79c29591fc8530d",
+   "context_version": 1190,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O1",
+     "-g"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "5ef31522f566e75a574671e7fb34b3a19469a57d7db88f64cee3d41e5a942b25",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O1",
+      "-g"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "9672fa010a06adf01074c9720ee46031f5d9e101",
+     "game_code": "NV3E",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "fa40ffae2e724e6ce8d22706624dee1f28e99880f0398aedf57b50ebe1d4711f",
+    "context_sha256": "423031d3de04171fcf7dc92bb0de245a53ea6323a629f1bea79c29591fc8530d"
+   },
+   "target_sha256": "5bf4d08bf0a02a8c80d45d67343ba6c7446d425201b07ee3cb78055c9adcf1de",
+   "relocations_sha256": "cc28b9c2c1a577642ba30f7d30d3afb84299d58d9fe1562c9676116fc5e42f5d",
+   "vram": 2147944864,
+   "unit": "code_80062B8C_text_4E2B0_04BDA0",
+   "mode": "rom"
+  },
   "func_80070AF8": {
    "format": 1,
    "verdict": "exact",
@@ -103609,6 +103681,7 @@
   "39918de21bd11d0cfc3a0a85eff7fd60652aa6050dfeb866d8477c192c05bddf": "s32 playSfxAtPosition(s32, s32, s32, void *);\ns32 buildRotationMatrix(u16 *, s32 *);\ns32 loadTransformMatrix(s32 *);\ns32 setTransformOrigin(s32 *);\ns32 transformPointByMatrix(s16 *, u16 *, s32 *);\ns32 dispatchRacerEffectState(void *);\ns32 spawnSkidMarkObject(s32 *, u16 *);\n\n/* Places a skid mark behind the racer's rear wheels while the racer is drifting: it builds the racer's rotation matrix, transforms a point behind the wheels into world space, and while the skid timer runs it spawns a mark object and plays the tyre sound, then hands off to the effect dispatcher when the timer ends. */ void updateRacerSkidEffect(void *arg0) {\n    s32 racerPos[3];\n    u16 worldPoint[8];\n    u16 skidVector[3];\n    u16 rotation[3];\n    s16 wheelOffset[3];\n    s32 matrix[8];\n    s32 transformDepth;\n    s16 *skidTimer;\n    s32 wheelOffsetScale;\n\n    wheelOffsetScale = 0x6D6;\n    rotation[0] = *((u16 *) (((char *) arg0) + 0xCA));\n    rotation[1] = *((u16 *) (((char *) arg0) + 0xCC));\n    rotation[2] = *((u16 *) (((char *) arg0) + 0xCE));\n    buildRotationMatrix(rotation, matrix);\n    matrix[5] = (s32) (*((s16 *) (((char *) arg0) + 0x3C)));\n    matrix[6] = (s32) (*((s16 *) (((char *) arg0) + 0x3E)));\n    matrix[7] = (s32) (*((s16 *) (((char *) arg0) + 0x40)));\n    setTransformOrigin(matrix);\n    loadTransformMatrix(matrix);\n    wheelOffset[0] = 0;\n    if ((*((s16 *) (((char *) arg0) + 0x120)) == 0) && ((*((s32 *) (((char *) arg0) + 0x218)) & 0x400) != 0)) {\n        wheelOffset[1] = wheelOffsetScale;\n    } else {\n        wheelOffset[1] = -wheelOffsetScale;\n    }\n    wheelOffset[2] = (s16) (((-wheelOffsetScale) * 5) / 2);\n    transformPointByMatrix(wheelOffset, worldPoint, &transformDepth);\n    skidVector[0] = worldPoint[1];\n    skidVector[1] = worldPoint[3];\n    skidVector[2] = worldPoint[5];\n    racerPos[0] = *((s32 *) (((char *) arg0) + 0xD4));\n    racerPos[1] = *((s32 *) (((char *) arg0) + 0xD8));\n    racerPos[2] = *((s32 *) (((char *) arg0) + 0xDC));\n    skidTimer = (s16 *) (((char *) arg0) + 0x258);\n    if (*skidTimer > 0) {\n        spawnSkidMarkObject(racerPos, skidVector);\n        *skidTimer = (s16) ((u16) *skidTimer - 1);\n        *((s16 *) (((char *) arg0) + 0x25C)) = 0x3C;\n        playSfxAtPosition(0x2C, 0, 0x80, arg0 + 0xD4);\n    }\n    if (*skidTimer == 0) {\n        dispatchRacerEffectState(arg0);\n    }\n}\n",
   "b3cc0b82904a76b97d59fc3eb1ac7cf8060440d762d1ebc649a5a1cb459b23a0": "s32 playSfxAtPosition(s32, s32, s32, void *);\ns32 buildRotationMatrix(u16 *, s32 *);\ns32 loadTransformMatrix(s32 *);\ns32 setTransformOrigin(s32 *);\ns32 transformPointByMatrix(s16 *, u16 *);\ns32 spawnPositionedObject(s32 *, u16 *);\n/* Spawns an exhaust effect at the vehicle's rear emitter point when its cooldown timer at 0x25A has expired, then resets the timer and plays the exhaust sound. */ void spawnExhaustEffect(void *vehicle)\n{\n  s32 spawnPos[3];\n  u16 emitterWorld[8];\n  u16 emitterPos[3];\n  u16 rotation[3];\n  s16 localOffset[3];\n  s32 matrix[4];\n  s32 origin[4];\n  rotation[0] = *((u16 *) (((char *) vehicle) + 0xCA));\n  rotation[1] = *((u16 *) (((char *) vehicle) + 0xCC));\n  rotation[2] = *((u16 *) (((char *) vehicle) + 0xCE));\n  buildRotationMatrix(rotation, matrix);\n  origin[1] = (s32) (*((s16 *) (((char *) vehicle) + 0x3C)));\n  origin[2] = (s32) (*((s16 *) (((char *) vehicle) + 0x3E)));\n  origin[3] = (s32) (*((s16 *) (((char *) vehicle) + 0x40)));\n  setTransformOrigin(matrix);\n  do\n  {\n    loadTransformMatrix(matrix);\n  }\n  while (0);\n  localOffset[0] = 0;\n  localOffset[1] = -0xA6A;\n  localOffset[2] = -0xC80;\n  do\n  {\n    transformPointByMatrix(localOffset, emitterWorld);\n  }\n  while (0);\n  emitterPos[0] = emitterWorld[1];\n  emitterPos[1] = emitterWorld[3];\n  emitterPos[2] = emitterWorld[5];\n  spawnPos[0] = *((s32 *) (((char *) vehicle) + 0xD4));\n  spawnPos[1] = *((s32 *) (((char *) vehicle) + 0xD8));\n  spawnPos[2] = *((s32 *) (((char *) vehicle) + 0xDC));\n  if ((*((s16 *) (((char *) vehicle) + 0x25A))) == 0)\n  {\n    spawnPositionedObject(spawnPos, emitterPos);\n    *((s16 *) (((char *) vehicle) + 0x25C)) = 0x3C;\n    *((s16 *) (((char *) vehicle) + 0x25A)) = 0x32;\n    playSfxAtPosition(0x2C, 0, 0x80, vehicle + 0xD4);\n  }\n}\n",
   "4c531940ca497eb9e0a08a35224994dd26fed5fbc077307f655bdc3bb65e2e6e": "s32 atan2Angle(s32, s32);\nvoid func_800705B4(void *);\nvoid func_80070718(void *);\nextern s32 raceObjectCount;\nextern s32 racerPairDistance[][8];\nextern s32 D_8020827C[];\nextern s32 D_80208280[];\n\n/* Counts down this racer's reaction timer; when it is idle, checks each other race object at about targetDist and, if the bearing to it is outside a cone around the racer's heading, starts a new reaction timer. */ /* Counts down this racer's reaction timer, then for each other race object at about targetDist whose timer is idle, checks its heading against that racer and sets the reaction timer when the angle is outside the cone. */ void updateRacerProximity(void *racer, s32 targetDist) {\n    s32 otherIndex;\n    s32 playerIndex;\n    s32 pairDist;\n    s32 angleDelta;\n    s32 otherOffset;\n    s32 headingRef;\n    s16 reactionTimer;\n\n    playerIndex = *(s16 *)((u8 *)racer + 0x216);\n    if (*(s16 *)((u8 *)racer + 0x25C) != 0) {\n        *(s16 *)((u8 *)racer + 0x25C) = *(s16 *)((u8 *)racer + 0x25C) - 1;\n    }\n    for (otherIndex = 0; otherIndex < raceObjectCount; otherIndex++) {\n        if (otherIndex != playerIndex) {\n            if (otherIndex < playerIndex) {\n                pairDist = racerPairDistance[otherIndex][playerIndex];\n            } else {\n                pairDist = racerPairDistance[playerIndex][otherIndex];\n            }\n            if (targetDist - 0x64 < pairDist && pairDist < targetDist + 0x64 && *(s16 *)((u8 *)racer + 0x25C) == 0) {\n                otherOffset = otherIndex * 0x270;\n                angleDelta = atan2Angle(*(s32 *)((u8 *)D_8020827C + otherOffset) - *(s32 *)((u8 *)racer + 0xD4),\n                                     *(s32 *)((u8 *)D_80208280 + otherOffset) - *(s32 *)((u8 *)racer + 0xD8));\n                headingRef = *(s16 *)((u8 *)racer + 0xCE) - 0x400;\n                angleDelta = ((angleDelta - headingRef) & 0xFFF) - 0xE3;\n                if ((u32)angleDelta >= 0xE3B) {\n                    if (*(u16 *)((u8 *)racer + 0x24A) == 8) {\n                        func_800705B4(racer);\n                        reactionTimer = 0xA;\n                    } else {\n                        func_80070718(racer);\n                        reactionTimer = 0x1E;\n                    }\n                    *(s16 *)((u8 *)racer + 0x25C) = reactionTimer;\n                }\n            }\n        }\n    }\n}\n",
+  "acb426f66f246659134d45191f3324ea6a50adafe2e069dd05342f72444b38ba": "void dispatchRacerEffectState(void *arg0);\nextern u8 cameraAssistSuppressed;\ninline static int inline_fn(s16 arg0, int arg1)\n{\n  return arg0 & arg1;\n}\n\n/* Counts down a racer's effect timer and flash timer (unless the camera assist is suppressed), toggles the flash flag, dispatches the effect state when the timer expires, and reloads the flash timer at 30. */ void updateRacerEffectTimers(void *arg0)\n{\n  s16 *effectTimer = (s16 *) (((s8 *) arg0) + 0x258);\n  s16 flashTimer;\n  u16 nextEffectTimer;\n  if (cameraAssistSuppressed == 0)\n  {\n    flashTimer = *((s16 *) (((s8 *) arg0) + 0x25A));\n    if (flashTimer != 0)\n    {\n      int temp;\n      temp = flashTimer - 1;\n      *((s16 *) (((s8 *) arg0) + 0x25A)) = (s16) (flashTimer - 1);\n      if (inline_fn(flashTimer, 2))\n      {\n        *((s8 *) (((s8 *) arg0) + 0x24C)) = 0;\n      }\n      else\n      {\n        *((s8 *) (((s8 *) arg0) + 0x24C)) = 1;\n      }\n    }\n    nextEffectTimer = (*effectTimer) - 1;\n    *effectTimer = nextEffectTimer;\n    if ((nextEffectTimer << 16) == 0)\n    {\n      dispatchRacerEffectState(arg0);\n    }\n    if ((*effectTimer) == 0x1E)\n    {\n      effectTimer[1] = 0x1E;\n    }\n  }\n}\n\n",
   "0480a560e20594892f7581604af0f02cf8077b862a58762de7c8e504599a081c": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_80070AF8(void *arg0) {\n    if (M2C_FIELD(arg0, s16 *, 0x25A) == 0) {\n        M2C_FIELD(arg0, s16 *, 0x25A) = 0xE;\n    }\n}\n",
   "4231eb04d1d1d57ea39a1fbe1e130c8303028b2cfb629682df6c8731be585854": "s32 setTransformSlotPose(s32, void *, void *);\ns32 updateTransformSlot(s16, s32 *);\ns32 func_8004613C(s16, s32);\ns32 buildRotationMatrix(u16 *, s32 *);\ns32 loadTransformMatrix(s32 *);\ns32 setTransformOrigin(s32 *);\ns32 transformPointByMatrix(u16 *, s32 *, s32 *);\ns32 func_8004B070(s32 *, s32 *);\n\nstruct TransformFrame {\n    u16 rotMatrix[10];\n    s32 objPos[3];\n    u16 baseMatrix[16];\n    u16 angles[3];\n    u16 pad1;\n    s16 viewPos[3];\n    u16 pad2;\n    u16 objAngles[3];\n    u16 pad3;\n    u16 viewPoint[8];\n    u16 viewDepth;\n};\n\n/* Rebuilds one object's transform: combines its rotation and position into the slot matrix, projects the view point, and publishes the pose to the transform slot. */\nvoid updateObjectTransform(void *obj) {\n    struct TransformFrame f;\n    s32 *posSlot;\n    s32 slot;\n\n    slot = *(s16 *)((s8 *)obj + 0x25A);\n    f.angles[0] = *(u16 *)((s8 *)obj + 0x25C);\n    f.angles[1] = 0;\n    f.angles[2] = 0;\n    buildRotationMatrix(f.angles, f.baseMatrix);\n    f.angles[0] = *(u16 *)((s8 *)obj + 0xCA);\n    f.angles[1] = *(u16 *)((s8 *)obj + 0xCC);\n    f.angles[2] = *(u16 *)((s8 *)obj + 0xCE);\n    buildRotationMatrix(f.angles, f.rotMatrix);\n    posSlot = obj + 0x5C;\n    func_8004B070(f.rotMatrix, posSlot);\n    func_8004B070(f.rotMatrix, f.baseMatrix);\n    f.objPos[0] = *(s32 *)((s8 *)obj + 0xD4);\n    f.objPos[1] = *(s32 *)((s8 *)obj + 0xD8);\n    f.objPos[2] = *(s32 *)((s8 *)obj + 0xDC);\n    f.viewPos[0] = 0;\n    f.viewPos[1] = -0x50;\n    f.viewPos[2] = 0;\n    setTransformOrigin(f.rotMatrix);\n    loadTransformMatrix(f.rotMatrix);\n    transformPointByMatrix(f.viewPos, f.viewPoint, &f.viewDepth);\n    f.viewPos[0] = f.viewPoint[1];\n    f.viewPos[1] = f.viewPoint[3];\n    f.viewPos[2] = f.viewPoint[5];\n    f.objAngles[0] = *(u16 *)((s8 *)obj + 0xCA);\n    f.objAngles[1] = *(u16 *)((s8 *)obj + 0xCC);\n    f.objAngles[2] = *(u16 *)((s8 *)obj + 0xCE);\n    setTransformSlotPose(slot, f.viewPos, f.objAngles);\n    updateTransformSlot(slot, posSlot);\n    updateTransformSlot(slot, f.baseMatrix);\n    func_8004613C(slot, *(s32 *)((s8 *)obj + 0x138));\n}",
   "0ccb3ff4b7e443878d74ce53fd3ef294a671398790ed66ef28e51ab65de3213f": "/* identical to initRacerEventObjects (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 playSfxAtPosition();\ns32 startRacerSceneEvent();\nextern s32 raceObjectCount;\nextern char raceObjects[];\n\n/* For each race object that is not in a special state, plays a sound at it and starts its scene event. */ void startRacerSceneEvents(void) {\n    s32 i;\n    s32 var_v0;\n    void *racer;\n/* Inferred frame reservation; original purpose unknown. */\nchar __repair_stack_padding[8];\n\n    i = 0;\n    if (raceObjectCount > 0) {\n        do {\n            racer = (((((i * 4) + i) * 8) - i) * 0x10) + raceObjects;\n            if ((M2C_FIELD(racer, u8 *, 0x12E) == 0) && (M2C_FIELD(racer, u8 *, 0x130) == 0)) {\n                playSfxAtPosition(0x31, 0, 0x80, racer + 0xD4);\n                startRacerSceneEvent(racer);\n            }\n            i += 1;\n            \n        } while (i < raceObjectCount);\n    }\n}\n",

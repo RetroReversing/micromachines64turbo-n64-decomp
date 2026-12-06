@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK updateSpeedGauge();                            /* extern */
 M2C_UNK func_8006FB74();                            /* extern */
 M2C_UNK func_80070350();                            /* extern */
-M2C_UNK func_800709A0();                            /* extern */
+M2C_UNK updateRacerEffectTimers();                            /* extern */
 M2C_UNK updateObjectTransform();                            /* extern */
 
 void func_8006EA90(void *arg0) {
@@ -33,7 +33,7 @@ void func_8006EA90(void *arg0) {
         func_80070350(arg0);
         return;
     case 6:
-        func_800709A0();
+        updateRacerEffectTimers();
         return;
     case 7:
         updateObjectTransform();
