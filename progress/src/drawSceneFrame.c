@@ -19,7 +19,7 @@ s32 func_8002B4BC();
 s32 func_80038600();
 s32 queueActiveSlotsForSort();
 s32 func_80046518();
-s32 func_80047250();
+s32 appendLightSetupCommands();
 s32 buildRotationMatrix();
 s32 func_8004AD28();
 s32 func_8004DD60();
@@ -62,7 +62,7 @@ void drawSceneFrame(void) {
     origin.originY += D_80100670[1];
     origin.originZ = origin.originZ;
     updateEnvVectors();
-    func_80047250();
+    appendLightSetupCommands();
     func_80038600(origin.rotMatrix);
     func_800D4BA0();
     func_800E26A8();
