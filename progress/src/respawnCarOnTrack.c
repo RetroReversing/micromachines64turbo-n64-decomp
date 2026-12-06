@@ -30,7 +30,7 @@ extern u8 racePhysicsActive;
 extern s32 engineSfxTable[];
 
 int abs(int);
-/* Respawns a car on the track after it has been wrecked or wedged: resets its state, places it at the nearest checkpoint, plays the matching sound and sets up the respawn effect. */ void respawnCarOnTrack(void *car, s16 respawnMode) {
+/* Resets a car's movement state for a respawn, re-places it through the track helpers, and plays the matching sound and effect. */ /* Respawns a car on the track after it has been wrecked or wedged: resets its state, places it at the nearest checkpoint, plays the matching sound and sets up the respawn effect. */ void respawnCarOnTrack(void *car, s16 respawnMode) {
     M2C_UNK sfxId;
     s32 absSpeed;
     s32 soundPriority;
