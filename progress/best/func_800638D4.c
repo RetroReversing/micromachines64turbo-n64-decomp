@@ -264,7 +264,9 @@ void func_800638D4(s32 arg0, u8 arg1, u8 arg2, u8 arg3)
       {
         gRawWords(gfxCursor[0]++, (        {
           u32 _x = 0x7C000;
-          u32 _y = ((arg1 + 0x28) * inline_fn2()) | 0xE4000000;
+          u32 _y = ((arg1 + 0x28) * inline_fn2());
+          key = 0xE4000000;
+          _y |= key;
           _y | _x;
         }
 ), 0x740A0);
