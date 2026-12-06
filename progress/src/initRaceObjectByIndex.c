@@ -2,6 +2,6 @@
 s32 initRaceObject();
 extern char raceObjects[];
 
-void initRaceObjectByIndex(s32 arg0) {
-    initRaceObject((arg0 * 0x270) + raceObjects);
+/* Initializes raceObjects[index] by calling initRaceObject on it. */ void initRaceObjectByIndex(s32 index) {
+    initRaceObject((index * 0x270) + raceObjects);
 }
