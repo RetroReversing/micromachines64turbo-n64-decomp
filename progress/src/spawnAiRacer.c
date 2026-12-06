@@ -17,21 +17,21 @@ void *allocObjectNode();                              /* extern */
 M2C_UNK steerToTrackMarker(void *);                      /* extern */
 extern s16 D_800936DA;
 
-/* Allocates an AI racer object for the given placement, sets its start and last track markers and driver id, and steers it toward its first marker. */ void *spawnAiRacer(s32 placement, s16 firstMarker, s16 lastMarker, s8 driverId) {
-    void *racer;
+void *spawnAiRacer(s32 arg0, s16 arg1, s16 arg2, s8 arg3) {
+    void *var_s0;
 
-    if (placement != 0) {
-        racer = allocObjectNode();
-        if (racer != NULL) {
-            M2C_FIELD(racer, s16 *, 0x80) = firstMarker;
-            M2C_FIELD(racer, s16 *, 0x82) = firstMarker;
-            M2C_FIELD(racer, s16 *, 0x84) = lastMarker;
-            M2C_FIELD(racer, s32 *, 0x4C) = placement;
-            M2C_FIELD(racer, s8 *, 0x86) = driverId;
-            M2C_FIELD(racer, s16 *, 0x7A) = func_800302A4(D_800936DA, 0x32, 0, 0, racer + 0x10);
-            M2C_FIELD(racer, s16 *, 0x46) = 0xE;
-            steerToTrackMarker(racer);
+    if (arg0 != 0) {
+        var_s0 = allocObjectNode();
+        if (var_s0 != NULL) {
+            M2C_FIELD(var_s0, s16 *, 0x80) = arg1;
+            M2C_FIELD(var_s0, s16 *, 0x82) = arg1;
+            M2C_FIELD(var_s0, s16 *, 0x84) = arg2;
+            M2C_FIELD(var_s0, s32 *, 0x4C) = arg0;
+            M2C_FIELD(var_s0, s8 *, 0x86) = arg3;
+            M2C_FIELD(var_s0, s16 *, 0x7A) = func_800302A4(D_800936DA, 0x32, 0, 0, var_s0 + 0x10);
+            M2C_FIELD(var_s0, s16 *, 0x46) = 0xE;
+            steerToTrackMarker(var_s0);
         }
     }
-    return racer;
+    return var_s0;
 }

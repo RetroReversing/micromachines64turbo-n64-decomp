@@ -18,7 +18,7 @@ f32 func_800E34A4(s32, f32);
 extern f64 D_800CD9F8 __attribute__((aligned(8)));
 extern s32 sortQueueCount;
 extern u8 D_801005D3;
-extern char D_80122530[];
+extern char objectDepthTable[];
 extern char sortQueueObjects[];
 typedef struct { u16 f0; u8 pad[46]; } Slot_801225EC;
 extern Slot_801225EC sortQueueFlags[];
@@ -38,7 +38,7 @@ typedef struct { s32 w[4]; } Vec4;
     void *dstVec;
 
     func_800E2DA0();
-    depthKey = (s32) *(f32 *)(D_80122530 + (func_800E2DA0(objectId) * 4));
+    depthKey = (s32) *(f32 *)(objectDepthTable + (func_800E2DA0(objectId) * 4));
     depthKey = (s32) func_800E34A4(objectId, (f32) depthKey);
     entryOffset = sortQueueCount * 0x30;
     sortQueueFlags[sortQueueCount].f0 = 0;

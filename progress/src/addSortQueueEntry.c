@@ -17,7 +17,7 @@ extern char sortQueueFlags[];
 extern char sortQueueObjects[];
 extern char sortQueueDepths[];
 extern char sortQueueKinds[];
-extern f32 D_80122530[];
+extern f32 objectDepthTable[];
 extern f64 D_800CDA08;
 s32 func_800E2DA0(void);
 
@@ -31,7 +31,7 @@ s32 func_800E2DA0(void);
     M2C_FIELD(sortQueueObjects, s32 *, entryOffset) = object;
     depthIndex = func_800E2DA0();
     slotOffset = sortQueueCount * 8;
-    M2C_FIELD(sortQueueDepths, f32 *, slotOffset) = (f32) ((f64) D_80122530[depthIndex] + D_800CDA08);
+    M2C_FIELD(sortQueueDepths, f32 *, slotOffset) = (f32) ((f64) objectDepthTable[depthIndex] + D_800CDA08);
     M2C_FIELD(sortQueueKinds, u8 *, slotOffset) = D_801005D3;
     sortQueueCount = sortQueueCount + 1;
 }

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_800E2DA0(s32);
-extern f32 D_80122530[];
+extern f32 objectDepthTable[];
 extern void *objectListHead;
 
 /* Returns the midpoint of the nearest queued depth keys bracketing the target depth; an object already in the table keeps its own depth when it is close enough. */ s32 findSortDepthMidpoint(void *object, s32 depth) {
@@ -26,7 +26,7 @@ extern void *objectListHead;
     targetDepth = depth;
     if (object != NULL) {
         if (M2C_FIELD(object, u16 *, 0xAC) != 0) {
-            tableDepth = (s32) D_80122530[func_800E2DA0((s32) object)];
+            tableDepth = (s32) objectDepthTable[func_800E2DA0((s32) object)];
             depthDelta = targetDepth - tableDepth;
             if (M2C_FIELD(object, u16 *, 0xA8) != 0) {
                 return tableDepth;
@@ -44,7 +44,7 @@ block_8:
     upperDepth = 0x1869F;
     node = objectListHead;
     if (node != NULL) {
-        f32 *base = D_80122530;
+        f32 *base = objectDepthTable;
         do {
             if (M2C_FIELD(node, u16 *, 0xAC) != 0) {
                 tableDepth = (s32) base[func_800E2DA0((s32) node)];
