@@ -1,6 +1,6 @@
 s32 func_8005B7DC();
 s32 func_8005CED0();
-s32 func_800DD0DC();
+s32 tickPolyRow();
 s32 processPolySlot();
 extern u8 drawListCount;
 extern char D_80117458[];
@@ -73,7 +73,7 @@ if (drawListCount != 0)
           do {
             objIndexB = listLinkB >> 0x10;
             nextLinkB = *((u16 *) (((char *) (base + objIndexB * 0x24)) + 2));
-            func_800DD0DC(objIndexB);
+            tickPolyRow(objIndexB);
             listLinkB = nextLinkB << 0x10;
           } while (((s16) nextLinkB) != listEndB);
         }
