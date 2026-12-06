@@ -17,7 +17,7 @@ extern void *gameState;
 extern s16 localPlayerSlot;
 extern s32 selectMode;
 
-void func_80059B88(void) {
+/* Clears the menu pick slots in gameState, switches the race state fields to pick mode, and selects the first player. */ void enterMenuPickState(void) {
     clearMenuPickSlots(gameState + 0x79);
     M2C_FIELD(gameState, s8 *, 0x71) = 3;
     M2C_FIELD(gameState, s8 *, 0x70) = 7;
