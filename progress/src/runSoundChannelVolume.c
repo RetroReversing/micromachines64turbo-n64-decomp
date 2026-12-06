@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK updateSoundChannelVolume(s16, void *, s16);            /* extern */
 
-void runSoundChannelVolume(void *arg0) {
-    updateSoundChannelVolume(M2C_FIELD(arg0, s16 *, 0xE), arg0 + 0x10, M2C_FIELD(arg0, s16 *, 0xC));
+/* Applies a queued channel's volume settings, reading the two level fields and the embedded state block from the channel record. */ void runSoundChannelVolume(void *channel) {
+    updateSoundChannelVolume(M2C_FIELD(channel, s16 *, 0xE), channel + 0x10, M2C_FIELD(channel, s16 *, 0xC));
 }
