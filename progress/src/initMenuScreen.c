@@ -30,12 +30,11 @@ extern char D_800BBE0E[];
 extern char D_800BD0A0[];
 extern s32 D_80228370;
 
-/* Initializes the menu screen: sets up three slots, text and button widgets, then starts the menu. */ void initMenuScreen(void) {
-    s32 var_a1;
+/* Initializes the menu screen: sets up three slots, text and button widgets, then starts the menu. */
+void initMenuScreen(void) {
+    s32 slotStride;
     s32 slotOffset;
-    s32 var_a0;
     s32 row;
-    s32 var_v0;
     s32 slot;
     s32 initialExtent;
     s32 initialValueA;
@@ -50,8 +49,8 @@ extern s32 D_80228370;
     initialValueA = 0x5A;
     initialValueB = -0x12;
     do {
-        var_v0 = slot * 2;
-        slotOffset = (((var_v0 + slot) * 4) - slot) * 4;
+        slotStride = slot * 2;
+        slotOffset = (((slotStride + slot) * 4) - slot) * 4;
         *(s16 *)(D_800BBD9C + slotOffset) = 0;
         *(s16 *)(D_800BBD9E + slotOffset) = 0;
         *(s16 *)(D_800BBDA0 + slotOffset) = 0;
@@ -62,7 +61,7 @@ extern s32 D_80228370;
         *(s32 *)(D_800BBDA8 + slotOffset) = initialValueB;
         *(s32 *)(D_800BBDAC + slotOffset) = 0;
         slot += 1;
-        var_v0 = slot * 2;
+        slotStride = slot * 2;
     } while (slot != 3);
     func_800E6C9C(5, 3, initialValueB, initialValueA);
     initHudPanel(slotTable, 3, 2, 1, -0xA0, -0x46, 0x130, 0xC);
