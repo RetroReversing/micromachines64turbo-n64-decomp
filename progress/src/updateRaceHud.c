@@ -10,7 +10,7 @@ s32 emitRacerDisplayList(s32 **, s32, s32);
 extern void *gameState;
 extern void *gfxCursor;
 extern s32 D_800CE0E0;
-extern s16 D_80107EA8;
+extern s16 racerNameBank;
 extern s32 D_80108158;
 extern void *raceHudBase;
 extern void *D_80125F80;
@@ -48,11 +48,11 @@ void *__repair_phase_temp_v1_2;
     formatRaceTime(*progress, (u8 *)raceHudBase + 0x6A);
     if (*progress == 0x7FFFFFFF) {
         if ((updateBlinkPhase() != 0) && !(suppressMessage & 0xFF)) {
-            if (((D_80107EA8 == 3) | (D_80107EA8 == 1)) != 0) {
+            if (((racerNameBank == 3) | (racerNameBank == 1)) != 0) {
                 *((s8 *)raceHudBase + 0x2AF) = 0;
             }
             drawHudText(getHudString(0x6E), (u8 *)raceHudBase + 0x290, 0);
-            if (((D_80107EA8 == 3) | (D_80107EA8 == 1)) != 0) {
+            if (((racerNameBank == 3) | (racerNameBank == 1)) != 0) {
                 *((s8 *)raceHudBase + 0x2AF) = 1;
             }
         }

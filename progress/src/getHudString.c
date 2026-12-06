@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK lookupHudValue(s16, s16);                    /* extern */
-extern s16 D_80107EA8;
+extern s16 racerNameBank;
 
 void getHudString(s16 arg0) {
-    lookupHudValue(D_80107EA8, arg0);
+    lookupHudValue(racerNameBank, arg0);
 }

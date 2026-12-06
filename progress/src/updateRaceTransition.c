@@ -23,7 +23,7 @@ s32 func_8004DD60();                            /* extern */
 s32 startMenuAnim(void *, s32, s32, s32, s32, s32, s32); /* extern */
 s32 resetHudSlotStates();                            /* extern */
 s32 initHudPanel(void *, s32, s32, s32, s32, s32, s32, s32); /* extern */
-s32 func_80058CE4();                            /* extern */
+s32 resetRaceTransitionState();                            /* extern */
 s32 sortRaceEntriesByByte9();                            /* extern */
 s32 getPadPressedBits();                                /* extern */
 s32 startMenuTransition(s32, s32);            /* extern */
@@ -77,7 +77,7 @@ extern u16 transitionTimer;
         u8 *p, *q;
         D_80107EB0 = 0xFFFF;
         refreshRaceHudState(1);
-        func_80058CE4();
+        resetRaceTransitionState();
         resetHudSlotStates();
         updateRaceObjectCounts();
         p = raceHudBase;

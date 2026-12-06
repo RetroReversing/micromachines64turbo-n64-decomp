@@ -4,7 +4,7 @@ extern s32 D_800B8670;
 extern s16 D_800B8674;
 extern s32 D_800B8678;
 
-void func_80058CE4(void) {
+/* Clears the race-transition globals to their idle values (two zeros, a 0xFFFF sentinel and a zero). */ void resetRaceTransitionState(void) {
     D_800B8670 = 0;
     D_800B8678 = 0;
     (*(u16 *)&D_800B8674) = 0xFFFF;

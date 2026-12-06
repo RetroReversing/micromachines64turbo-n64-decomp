@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK resetHudSlotStates();                            /* extern */
-M2C_UNK func_80058CE4();                            /* extern */
+M2C_UNK resetRaceTransitionState();                            /* extern */
 M2C_UNK runMenuTransition(s32);                         /* extern */
 extern M2C_UNK D_80096B1C;
 extern M2C_UNK D_80096B20;
@@ -34,7 +34,7 @@ extern s8 D_8024611D;
         do { temp_v0(temp_a0); } while (0);
     }
     if (menuTransitionIndex != 0xE) {
-        func_80058CE4();
+        resetRaceTransitionState();
         resetHudSlotStates();
         runMenuTransition(menuTransitionIndex);
     }

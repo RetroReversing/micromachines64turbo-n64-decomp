@@ -30,7 +30,7 @@ extern u8 D_800BC807;
 extern u8 slotMenuIndex;
 extern u8 D_800BCFB4;
 extern char gSlotMenuState;
-extern s16 D_80107EA8;
+extern s16 racerNameBank;
 extern s32 D_8022EA14;
 extern s32 D_8022EA18;
 extern s32 D_8022EA1C;
@@ -93,7 +93,7 @@ void func_80241164_code_8022EED0(unsigned int arg0)
     fmt = getHudString(0xA5);
     sprintf(menu + 0xE, fmt, count + 1);
   }
-  if (D_80107EA8 == 1)
+  if (racerNameBank == 1)
   {
     var_a1 = ((arg0 + 8) << 15) << 1;
   }

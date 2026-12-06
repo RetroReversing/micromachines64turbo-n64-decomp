@@ -26,7 +26,7 @@ extern s32 D_800CE028;
 extern s32 D_800CE034;
 extern s32 D_800CE044;
 extern s32 D_800CE04C;
-extern s16 D_80107EA8;
+extern s16 racerNameBank;
 extern u8 playerHudAssetIndex;
 extern u16 D_80107ED2;
 extern s32 D_80107ED4;
@@ -257,7 +257,7 @@ s32 func_800EE494(void)
       if ((D_8009328D == 0) && ((((*((u8 *) (((char *) gameState) + 0x70))) == 7) || ((temp_a0 = (*((s32 *) (((char *) gameState) + 0x70))) & 0xFFFF0000, ((((u32) temp_a0) ^ 0x04010000) < 1U) | ((((u32) temp_a0) ^ 0x06010000) < 1U)))) || ((temp_a0 == 0x06020000) || ((var_a0_2 = 0x5B, 0)))))
       {
         *((s8 *) (((char *) raceHudBase) + 0xE7)) = 0;
-        switch (D_80107EA8)
+        switch (racerNameBank)
         {
           case 0:
             copyString((s32 *) sp20, &D_800CDFFC);

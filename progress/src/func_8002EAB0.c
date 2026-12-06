@@ -39,7 +39,7 @@ extern s8 D_800AD1B0;
 extern s16 cameraAssistArmed;
 extern s16 cameraAssistTimer;
 extern s8 D_800AD20E;
-extern s16 D_80107EA8;
+extern s16 racerNameBank;
 
 void func_8002EAB0(void) {
     s32 buttons;
@@ -86,7 +86,7 @@ void func_8002EAB0(void) {
             drawCenteredText(&D_80025D8C, (s16)(D_800AD18A[0] + 0x10));
         } else {
             drawCenteredText(getHudString(0x5E), (s16)(D_800AD18A[0] + 4));
-            switch (D_80107EA8) {
+            switch (racerNameBank) {
             case 0:
                 var_a0 = getHudString(0x5F);
                 var_a1 = 0x58;

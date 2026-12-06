@@ -36,7 +36,7 @@ extern u8 D_800BCFB5;
 extern s32 D_800BCFB6;
 extern u8 menuStates;
 extern s32 gSlotMenuState;
-extern s16 D_80107EA8;
+extern s16 racerNameBank;
 extern s32 D_8022EA20;
 extern s32 D_8022EA70;
 extern s32 D_8022EA80;
@@ -242,7 +242,7 @@ block_14:
             var_a1 = &D_800BCFB5;
             var_a0_3 = 0x99;
             if (*var_a1 != 0) goto block_75;
-            if (D_80107EA8 != 0) goto block_75;
+            if (racerNameBank != 0) goto block_75;
             var_a1 -= 0x1185;
             var_a0_2 = &D_8022EAD4;
             goto block_77;

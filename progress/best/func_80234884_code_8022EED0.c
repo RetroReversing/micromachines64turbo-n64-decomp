@@ -22,7 +22,7 @@ s32 armPendingRequest();
 s32 queuePendingRequest();
 s32 resetHudSlotStates();
 s32 assignRacerSlots();
-s32 func_80058CE4();
+s32 resetRaceTransitionState();
 s32 beginMenuTransition(u8, s32 (**)(), s32 *);
 s32 getMenuConfirmFlag();
 s32 updatePadInput();
@@ -348,7 +348,7 @@ void func_80234884_code_8022EED0(s32 arg0)
         queuePendingRequest(0x40);
         selectMode = 2;
         (*(u8 *)&menuRefreshFlag) = 0;
-        func_80058CE4();
+        resetRaceTransitionState();
         resetHudSlotStates();
         var_s2_3 = 0;
         if (getMenuConfirmFlag() & 0xFF)

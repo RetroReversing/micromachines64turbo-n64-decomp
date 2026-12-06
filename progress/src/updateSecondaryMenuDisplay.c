@@ -32,7 +32,7 @@ typedef struct
   u8 unk5;
 } Record_D_800BBC78;
 extern Record_D_800BBC78 secondaryMenuState;
-extern s16 D_80107EA8;
+extern s16 racerNameBank;
 inline static s32 inline_fn(u8 arg0)
 {
   return (s32) arg0;
@@ -94,7 +94,7 @@ inline static s32 inline_fn(u8 arg0)
   }
   if ((*((u8 *) (((char *) gameState) + 0x71))) == 2)
   {
-    if (((D_80107EA8 == 3) | (D_80107EA8 == 1)) != 0)
+    if (((racerNameBank == 3) | (racerNameBank == 1)) != 0)
     {
       stringBuf = getHudString(0x58);
       {

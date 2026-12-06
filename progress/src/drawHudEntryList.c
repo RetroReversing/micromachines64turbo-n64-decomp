@@ -13,7 +13,7 @@ extern u8 selectMenuState;
 extern u8 D_800BC427;
 extern u8 D_800BC42A;
 extern u8 D_800BC42B[];
-extern s16 D_80107EA8;
+extern s16 racerNameBank;
 extern s32 D_8022E7EC;
 extern s32 D_8022E7F4;
 extern s32 D_8022E7F8;
@@ -64,7 +64,7 @@ inline static int inline_fn()
     setHudElementPos(c42a - 0x826, temp_s4, 0);
   }
   n = 8;
-  if (D_80107EA8 == 1)
+  if (racerNameBank == 1)
   {
     n = 0x10;
   }

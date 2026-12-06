@@ -1,7 +1,7 @@
 s32 initResourceSlotTable();
 s32 startMenuAnim();
 s32 resetHudSlotStates();
-s32 func_80058CE4();
+s32 resetRaceTransitionState();
 s32 sortRaceEntriesByOrder();
 s32 sortRaceEntriesByByte9();
 s32 startMenuTransition();
@@ -95,7 +95,7 @@ s32 slotIndex;
       return raceState;
     }
     block_16:
-    func_80058CE4();
+    resetRaceTransitionState();
 
     resetHudSlotStates();
     if ((*((u8 *) (((s8 *) gameState) + 0x70))) != 8)

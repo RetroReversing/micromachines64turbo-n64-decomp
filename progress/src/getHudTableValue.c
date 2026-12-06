@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 extern void *gameState;
 extern char D_801009D0[];
 extern char D_80100A70[];
-extern s16 D_80107EA8;
+extern s16 racerNameBank;
 
 /* Returns the HUD table value at index: in game modes 4 and 6 it reads the fixed table, otherwise the entry in the current HUD row. */ s32 getHudTableValue(s32 index) {
     char *__base_D_801009D0;
@@ -29,7 +29,7 @@ extern s16 D_80107EA8;
         value = *(s32 *)(D_80100A70 + (index * 4));
         goto done;
     }
-    hudRow = D_80107EA8;
+    hudRow = racerNameBank;
     do { __base_D_801009D0 = D_801009D0; } while (0);
     rowOffset = (hudRow * 0x17 + hudRow);
     rowOffset += (s32)__base_D_801009D0;
