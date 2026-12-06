@@ -17,7 +17,7 @@ extern void *gameState;
 extern s16 localPlayerSlot;
 extern s32 selectMode;
 
-void func_80059E3C(void) {
+/* Resets menu selection state: sets the menu mode, clears the pick slots, and zeroes the local player slot and select mode. */ void resetMenuSelection(void) {
     M2C_FIELD(gameState, s16 *, 0x34C0) = 2;
     clearMenuPickSlots(gameState + 0x79);
     M2C_FIELD(gameState, s8 *, 0x6E) = 1;
