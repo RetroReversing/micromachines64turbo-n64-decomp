@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8003E7D8();
+s32 maybeSwapRacerBuffer();
 s32 placeObjectNearTrackPoint();
 s32 func_8004817C();
 s32 func_80066C60();
@@ -29,6 +29,6 @@ void func_8003E854(void *arg0) {
         }
     }
     func_8004817C(arg0);
-    func_8003E7D8(arg0, M2C_FIELD(arg0, s32 *, 0x1CC));
+    maybeSwapRacerBuffer(arg0, M2C_FIELD(arg0, s32 *, 0x1CC));
     M2C_FIELD(arg0, u16 *, 0x142) = (u16) M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x150), u16 *, 4);
 }

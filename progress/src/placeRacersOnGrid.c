@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8003E7D8();
+s32 maybeSwapRacerBuffer();
 s32 placeObjectNearTrackPoint();
 s32 func_8004817C();
 s32 findLeaderAndLastPlace();
@@ -65,7 +65,7 @@ void placeRacersOnGrid(void) {
                 if (initialState == -1) {
                     initialState = (*(s32 *)((s8 *)racer + 0x1CC));
                 }
-                func_8003E7D8(racer, initialState);
+                maybeSwapRacerBuffer(racer, initialState);
                 if (firstRacer & 0xFF) {
                     (*(s16 *)((s8 *)racer + 0x16E)) = 0;
                     firstRacer = 0;

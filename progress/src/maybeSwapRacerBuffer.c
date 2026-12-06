@@ -14,22 +14,22 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK swapRacerDoubleBuffer(void);                         /* extern */
 
-void func_8003E7D8(void *arg0, s32 arg1) {
-    s16 temp_a2;
-    s16 temp_v0;
-    s32 var_v1;
-    int temp;
+/* Swaps the racer's double buffer when its state and the requested mode call for it. */ void maybeSwapRacerBuffer(void *racer, s32 mode) {
+    s16 state;
+    s16 currentState;
+    s32 needSwap;
+    int notSwapState;
 
-    temp_a2 = M2C_FIELD(arg0, s16 *, 0x11C);
-    if ((temp_a2 != 5) & (temp_a2 != 0x11)) {
-        if (arg1 == 6) {
-            temp = (temp_a2 != 6) & (temp_a2 != 0xA);
-            var_v1 = temp;
+    state = M2C_FIELD(racer, s16 *, 0x11C);
+    if ((state != 5) & (state != 0x11)) {
+        if (mode == 6) {
+            notSwapState = (state != 6) & (state != 0xA);
+            needSwap = notSwapState;
         } else {
-            temp_v0 = M2C_FIELD(arg0, s16 *, 0x11C);
-            var_v1 = (temp_v0 == 6) | (temp_v0 == 0xA);
+            currentState = M2C_FIELD(racer, s16 *, 0x11C);
+            needSwap = (currentState == 6) | (currentState == 0xA);
         }
-        if (var_v1 != 0) {
+        if (needSwap != 0) {
             swapRacerDoubleBuffer();
         }
     }
