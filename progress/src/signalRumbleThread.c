@@ -15,6 +15,6 @@ typedef s32 M2C_UNK32;
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
 extern M2C_UNK rumbleMesgQueue;
 
-void signalRumbleThread(void) {
+/* Sends an empty message to rumbleMesgQueue to wake the rumble thread. */ void signalRumbleThread(void) {
     osSendMesg(&rumbleMesgQueue, 0, 0);
 }
