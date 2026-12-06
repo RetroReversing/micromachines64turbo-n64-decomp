@@ -8,7 +8,7 @@ s32 randomRoll32000();
 s32 func_80059094();
 s32 func_8006D630();
 s32 initRacerHudEntry(void *, u8, u8);
-s32 func_800EBABC(void);
+s32 initRaceLocalPlayer(void);
 s32 layoutRaceHudPlayer(s32);
 extern s32 raceObjectCount;
 extern void *gameState;
@@ -74,7 +74,7 @@ inline static void *inline_fn_r(s32 off, s32 base)
       *((s32 *) (((s8 *) (*((s32 **) (((s8 *) playerHud) + 0x74)))) + 0xC)) = 0;
       if (((((*((u8 *) (((s8 *) gameState) + 0x70))) == 0xB) | ((*((u8 *) (((s8 *) gameState) + 0x70))) == 3)) != 0) || ((*((u8 *) (((s8 *) gameState) + 0x70))) == 4))
       {
-        func_800EBABC();
+        initRaceLocalPlayer();
         *((s16 *) (((s8 *) playerHud) + 0x1E)) = (s16) (getRacerPlace(0) & 0xFF);
         *((s32 *) (((s8 *) playerHud) + 0x48)) = getRacerName(0);
         if ((*((u8 *) (((s8 *) gameState) + 0x296D))) != 0)

@@ -38,7 +38,7 @@ s32 freeEffectSlot();
 u8 updateMenuTransition();
 s32 func_800EA940();
 s32 refreshRaceHudState();
-s32 func_800EBABC();
+s32 initRaceLocalPlayer();
 s32 initializeRaceHudSprites();
 s32 initRaceHud();
 s32 startRaceHudMenuAnims();
@@ -499,7 +499,7 @@ switch_1_19:
                         M2C_FIELD(temp_v0_4, ResultSlot *, 0x2980) = M2C_FIELD(gameState, ResultSlot *, 0x2980);
                     }
                     freeEffectSlot(M2C_FIELD(raceHudBase, s32 *, 0x390));
-                    func_800EBABC();
+                    initRaceLocalPlayer();
                     func_800FEE80_code_800F784C();
                     M2C_FIELD(raceHudBase, s32 *, 0x368) = getRacerName(0);
                     M2C_FIELD(raceHudBase, s16 *, 0x33E) = (s16) (getRacerPlace(0U) & 0xFF);
