@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK D_8009B680;
 
-M2C_UNK *getPadInput(void) {
+M2C_UNK *func_8002CC90(void) {
     return &D_8009B680;
 }
