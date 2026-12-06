@@ -1,7 +1,7 @@
 s32 isMenuAnimRunning();
 s32 getHudSlotValue();
 s32 drawWrappedText();
-s32 func_800E67EC();
+s32 emitMaskedTextureRects();
 s32 drawMenuIconRow();
 extern char menuWobbleTable[];
 extern u8 menuSpanAnimSlot;
@@ -22,7 +22,7 @@ s32 updateMenuTransition(void)
 
     drawWrappedText(D_80125440);
     drawMenuIconRow(D_80125498);
-    func_800E67EC(D_80125494);
+    emitMaskedTextureRects(D_80125494);
     getHudSlotValue(menuSpanAnimSlot);
     switch (menuTransitionState) {
     case 0:
