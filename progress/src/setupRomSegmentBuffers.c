@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_8002FA20();
+s32 dmaRomToRam();
 s32 func_80041734();
 extern char D_207B340[];
 extern s32 D_80094260;
@@ -45,7 +45,7 @@ s32 __repair_phase_temp_s3_2;
     __repair_phase_temp_s3_2 = bufStart + 0x150E0;
     D_80094264 = (__repair_phase_temp_s3_2 + 0xF) & ~0xF;
     segSize = playerDataRomBase - (s32) &D_B04D35D0;
-    func_8002FA20(D_B04D35D0, D_80094264, segSize);
+    dmaRomToRam(D_B04D35D0, D_80094264, segSize);
     D_80094278 = segSize + D_80094264;
     segOffset = (s32) &D_207B340 & 0xFFFFFF;
     segPtr = segOffset + D_B03E8320;
@@ -53,7 +53,7 @@ s32 __repair_phase_temp_s3_2;
     bufAligned = (D_80094278 + 0xF) & ~0xF;
     D_80094260 = bufAligned;
     segSize = (s32)romEnd - (s32)segPtr;
-    func_8002FA20(segPtr, bufAligned, segSize);
+    dmaRomToRam(segPtr, bufAligned, segSize);
     D_80094260 -= segOffset;
     pad = segSize + 0x40;
     nextFree = pad + D_80094278;

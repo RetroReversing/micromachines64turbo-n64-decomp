@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003119C(s32, s16, M2C_UNK);           /* extern */
+M2C_UNK loadSegmentGroup(s32, s16, M2C_UNK);           /* extern */
 extern s16 D_800936DA;
 extern s32 D_800939F8;
 extern s32 D_800939FC;
@@ -22,7 +22,7 @@ void func_80031594(void) {
     if (D_800939FC != D_800939F8) {
         D_800939F8 = D_800939FC;
         if (D_800939FC != 0) {
-            func_8003119C(D_800939FC, D_800936DA, 1);
+            loadSegmentGroup(D_800939FC, D_800936DA, 1);
             D_80093A00 = 0;
         }
     }

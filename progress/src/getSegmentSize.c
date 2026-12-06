@@ -5,7 +5,7 @@ typedef s32 M2C_UNK;
 extern M2C_UNK segmentTable;
 extern M2C_UNK D_800939A8;
 
-s32 func_8003167C(s32 arg0) {
+s32 getSegmentSize(s32 arg0) {
     s32 var_a1;
     s32 var_v1;
 

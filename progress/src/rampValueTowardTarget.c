@@ -4,7 +4,7 @@ extern f32 D_80025E50;
 extern f32 D_80025E54;
 extern f32 D_80025E58;
 extern f32 D_80025E5C;
-extern s32 D_80093994;
+extern s32 currentGroupSlot;
 extern u8 D_8009399D;
 extern u8 D_8009399E;
 extern u8 D_8009399F;
@@ -47,6 +47,6 @@ extern volatile f32 D_800AD3F4;
                 D_8009399D = 0;
             }
         }
-        setSlotLevelByObjectId(D_80093994, (s32) (D_800AD3F4 * D_80025E5C));
+        setSlotLevelByObjectId(currentGroupSlot, (s32) (D_800AD3F4 * D_80025E5C));
     }
 }

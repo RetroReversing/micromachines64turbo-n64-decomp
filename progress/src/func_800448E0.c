@@ -1,4 +1,4 @@
-s32 func_8002FA20();
+s32 dmaRomToRam();
 s32 func_8002FAD4();
 s32 func_8002FC0C();
 s32 func_80030E20();
@@ -40,7 +40,7 @@ void func_800448E0(void)
   s0 = (char *) ((((s32) s0) + 7) & mask);
   D_80094260 = (s32) s0;
   s1 = s1 - ((s32) D_B03E8320);
-  func_8002FA20(D_B03E8320, s0, s1);
+  dmaRomToRam(D_B03E8320, s0, s1);
   D_800B2D68 = ((s1 + D_80094260) + 7) & mask;
 }
 

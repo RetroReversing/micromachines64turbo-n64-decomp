@@ -5,7 +5,7 @@ typedef struct {
 
 extern void *D_800CCF58;
 
-void *func_800881C0(void *arg0) {
+void *setPrimaryRecord(void *arg0) {
     void *sp0;
     if (arg0 != NULL) {
         sp0 = arg0;

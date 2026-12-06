@@ -1,6 +1,6 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 s32 bzero();
-s32 func_8002FA20();
+s32 dmaRomToRam();
 s32 osInvalDCache();
 s32 osInvalICache();
 extern char D_8022E1B0[];
@@ -22,7 +22,7 @@ void func_80044588(void) {
     osInvalICache(&func_8022EED0_code_8022EED0, (s32) temp - (s32) &func_8022EED0_code_8022EED0);
     __base_D_80247DE4 = D_80247DE4;
     osInvalDCache(D_80243F70, (s32) __base_D_80247DE4 - (s32) &D_80243F70);
-    func_8002FA20(D_B00BFB20, D_8022E1B0, (s32) D_B00D97B0 - (s32) &D_B00BFB20);
+    dmaRomToRam(D_B00BFB20, D_8022E1B0, (s32) D_B00D97B0 - (s32) &D_B00BFB20);
     bzero(D_80247E40, (s32) D_8025C160 - (s32) &D_80247E40);
 }
 

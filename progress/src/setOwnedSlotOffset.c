@@ -2,12 +2,16 @@ extern s32 objectSlotCount;
 extern void *fixedSlotPool;
 
 typedef struct {
-    char pad_0[0x44];
+    char pad_0[0x30];
+    f32 field_30;
+    char pad_34[0x10];
     s32 field_44;
-    char pad_48[0xE8];
+    char pad_48[0x48];
+    f32 field_90;
+    char pad_94[0x9C];
 } Rec;
 
-s32 func_80087BA4(s32 arg0)
+s32 setOwnedSlotOffset(s32 arg0, f32 arg1)
 {
     Rec *sp0;
     s32 sp4;
@@ -18,7 +22,10 @@ start:
     sp0 = (Rec *)fixedSlotPool;
     sp8 = 0;
     while (sp4 < objectSlotCount) {
-        if (sp0->field_44 == arg0) sp8++;
+        if (sp0->field_44 == arg0) {
+            sp0->field_30 = arg1 + sp0->field_90;
+            sp8++;
+        }
         sp4++;
         sp0++;
     }

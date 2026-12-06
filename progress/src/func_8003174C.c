@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK *D_800AD438;
+extern M2C_UNK *groupOwnerId;
 extern M2C_UNK *segmentLoadBase;
 extern M2C_UNK D_801C8500;
 extern M2C_UNK D_801CB240;
 
 void func_8003174C(void) {
     segmentLoadBase = &D_801C8500;
-    D_800AD438 = &D_801CB240;
+    groupOwnerId = &D_801CB240;
 }

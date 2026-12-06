@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 heapAlloc(M2C_UNK, M2C_UNK);                /* extern */
-extern M2C_UNK *D_800AD438;
+extern M2C_UNK *groupOwnerId;
 extern M2C_UNK *segmentLoadBase;
 extern s32 D_800AD440;
 extern s32 D_800AD444;
@@ -28,5 +28,5 @@ void func_800316C4(void) {
     D_800AD444 = heapAlloc(0x47B8, 0);
     D_800AD440 = heapAlloc(0xFB8, 0);
     segmentLoadBase = &D_801C8500;
-    D_800AD438 = &D_801CB240;
+    groupOwnerId = &D_801CB240;
 }

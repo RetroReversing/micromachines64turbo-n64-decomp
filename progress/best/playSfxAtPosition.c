@@ -19,7 +19,7 @@ s16 func_80030ED8();
 s8 func_80031C14();
 s32 func_80087950();
 s32 setSlotLevelByObjectId();
-s32 func_80087E34(s32, f32);                    /* extern */
+s32 setOwnedSlotOffset(s32, f32);                    /* extern */
 extern f32 D_80025DE0;
 extern f32 D_80025DE4;
 extern f64 D_80025DE8;
@@ -156,7 +156,7 @@ block_14:
                           setSlotLevelByObjectId(var_a0_3, var_a1);
                           var_a0_4 = var_s2_2;
                           var_a1_2 = (f32) (temp_s7 - *(s16 *)(D_80093446 + (arg0 * 6))) + var_fs0;
-                        func_80087E34(var_a0_4, var_a1_2);
+                        setOwnedSlotOffset(var_a0_4, var_a1_2);
                     } else {
                         if (arg0 == 0x3E) {
                             temp_s3 = D_800936DC;
@@ -165,7 +165,7 @@ block_14:
                             setSlotLevelByObjectId(temp_v0, (s32) ((f32) var_s1 * D_80025E00));
                             var_a1_2 = 5.0f;
                             var_a0_4 = temp_v0;
-                          func_80087E34(var_a0_4, var_a1_2);
+                          setOwnedSlotOffset(var_a0_4, var_a1_2);
                         } else {
                             var_s2_2 = func_8002F9D0(D_801D20D0, (s16) func_80031C14(arg0 & 0xFF));
 block_37:
@@ -174,7 +174,7 @@ block_37:
                             setSlotLevelByObjectId(var_a0_3, var_a1);
                             var_a0_4 = var_s2_2;
                             var_a1_2 = (f32) (temp_s7 - *(s16 *)(D_80093446 + (arg0 * 6))) + var_fs0;
-                          func_80087E34(var_a0_4, var_a1_2);
+                          setOwnedSlotOffset(var_a0_4, var_a1_2);
                         }
                     }
                     *(slotFadeEnabled + D_800936D8) = 0;

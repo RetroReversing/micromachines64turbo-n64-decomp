@@ -1,0 +1,44 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+s32 dmaRomToRam();
+s32 releaseCurrentGroupSlot();
+s32 getSegmentSize();
+s32 func_800870A4();
+s32 setOwnedSlotState();
+s32 countOwnedSlots();
+s32 setSlotLevelByObjectId();
+s32 setOwnedSlotOffset(s32, f32);
+s32 setPrimaryRecord();
+extern f32 D_80025E44;
+extern s32 currentGroupSlot;
+extern s8 D_8009399C;
+extern s8 D_8009399D;
+extern f32 D_800AD3F4;
+extern s32 groupOwnerId;
+extern s32 segmentLoadBase;
+
+/* Releases the previous group slot, DMAs the segment's data into RAM, and spawns a new object group for it. */ void loadSegmentGroup(s32 segmentId, s32 unusedArg, s32 flags) {
+    s32 newGroupSlot;
+
+    releaseCurrentGroupSlot();
+    D_8009399D = 0;
+    if (flags & 0xFF) {
+        D_8009399C = 1;
+    } else {
+        D_8009399C = 0;
+    }
+    if (segmentId != 0) {
+        dmaRomToRam(segmentId, groupOwnerId, getSegmentSize(segmentId));
+        setPrimaryRecord(segmentLoadBase);
+        if (currentGroupSlot != 0) {
+            setOwnedSlotState(currentGroupSlot, 0);
+            do {
+
+            } while (countOwnedSlots(currentGroupSlot) != 0);
+        }
+        newGroupSlot = func_800870A4(groupOwnerId);
+        currentGroupSlot = newGroupSlot;
+        D_800AD3F4 = D_80025E44;
+        setSlotLevelByObjectId(newGroupSlot, 0x66);
+        setOwnedSlotOffset(currentGroupSlot, -6.45f);
+    }
+}

@@ -1,4 +1,4 @@
-s32 func_80087E34(s32, f32);
+s32 setOwnedSlotOffset(s32, f32);
 extern f64 D_80025E18;
 extern f32 D_80025E20;
 extern u8 slotFadeEnabled[];
@@ -17,7 +17,7 @@ s32 func_80030AC0(s16 arg0, s32 arg1) {
         temp = (f32) (((f64) ((f32) ((s16) temp2))) / D_80025E18);
         temp_fs0 = temp;
         temp2 = arg0 * 4;
-        func_80087E34(*((s32 *) (slotFadeObjectIds + temp2)), temp_fs0 + D_80025E20);
+        setOwnedSlotOffset(*((s32 *) (slotFadeObjectIds + temp2)), temp_fs0 + D_80025E20);
         *(f32 *) (D_800AD360 + temp2) = temp_fs0;
     }
 }

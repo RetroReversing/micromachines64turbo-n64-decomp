@@ -4,7 +4,7 @@ s32 osPiStartDma();
 s32 osRecvMesg();
 extern char D_800A7F88[];
 
-void func_8002FA20(s32 arg0, s32 arg1, s32 arg2) {
+void dmaRomToRam(s32 arg0, s32 arg1, s32 arg2) {
     u8 sp20[0x18];
     s32 sp38;
     s32 var_s0;

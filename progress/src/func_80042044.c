@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_8002FA20();
+s32 dmaRomToRam();
 s32 func_80041734();
 extern char D_207B340[];
 extern s32 D_80094260;
@@ -37,7 +37,7 @@ void func_80042044(void) {
     temp_a1 = (s32) &D_8025C16F & ~0xF;
     D_8009426C = temp_a1;
     temp_s3_2 = (s32) &D_E09DEE0 & 0xFFFFFF;
-    func_8002FA20(playerDataRomBase, temp_a1, temp_s3_2);
+    dmaRomToRam(playerDataRomBase, temp_a1, temp_s3_2);
     D_8009427C = temp_s3_2 + D_8009426C;
     temp_s = (s32) &D_207B340 & 0xFFFFFF;
     temp_s0 = temp_s + D_B03E8320;
@@ -45,7 +45,7 @@ void func_80042044(void) {
     temp_a1_2 = (D_8009427C + 0xF) & ~0xF;
     D_80094260 = temp_a1_2;
     temp_s3_2 = (s32)temp_v - (s32)temp_s0;
-    func_8002FA20(temp_s0, temp_a1_2, temp_s3_2);
+    dmaRomToRam(temp_s0, temp_a1_2, temp_s3_2);
     D_80094260 -= temp_s;
     temp = temp_s3_2 + 0x40;
     temp_v = temp + D_8009427C;

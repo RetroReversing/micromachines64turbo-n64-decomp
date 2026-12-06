@@ -18,7 +18,7 @@ M2C_UNK func_8002F6E0();                            /* extern */
 M2C_UNK func_8002FB70();                            /* extern */
 M2C_UNK func_8002FC0C();                            /* extern */
 M2C_UNK func_80030D40();                            /* extern */
-M2C_UNK func_800312AC();                            /* extern */
+M2C_UNK releaseCurrentGroupSlot();                            /* extern */
 M2C_UNK func_800316C4();                            /* extern */
 M2C_UNK func_80031970();                            /* extern */
 M2C_UNK func_80031DA8(M2C_UNK);                     /* extern */
@@ -110,7 +110,7 @@ void resetGameSession(void) {
     u8 nextSub;
 
     func_8002FB70();
-    func_800312AC();
+    releaseCurrentGroupSlot();
     func_80044738();
     func_800E61C0();
     func_800316C4();

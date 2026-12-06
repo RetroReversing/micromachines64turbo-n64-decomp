@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK setSlotLevelByObjectId(s32, s32);                    /* extern */
 extern f64 D_80025F68;
-extern s32 D_80093994;
+extern s32 currentGroupSlot;
 
 void func_80031EB8(s32 arg0) {
-    if (D_80093994 != 0) {
-        setSlotLevelByObjectId(D_80093994, (s32) ((f64) (f32) arg0 / D_80025F68));
+    if (currentGroupSlot != 0) {
+        setSlotLevelByObjectId(currentGroupSlot, (s32) ((f64) (f32) arg0 / D_80025F68));
     }
 }

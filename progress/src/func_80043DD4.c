@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002FA20(M2C_UNK *, M2C_UNK *, s32);   /* extern */
+M2C_UNK dmaRomToRam(M2C_UNK *, M2C_UNK *, s32);   /* extern */
 s32 func_80041734(M2C_UNK);                         /* extern */
 extern M2C_UNK *D_80094260;
 extern M2C_UNK D_80222C30;
@@ -23,5 +23,5 @@ void func_80043DD4(void) {
 
     temp_v0 = func_80041734(0);
     D_80094260 = &D_80222C30;
-    func_8002FA20(&D_B03E8320, &D_80222C30, temp_v0 - (s32) &D_B03E8320);
+    dmaRomToRam(&D_B03E8320, &D_80222C30, temp_v0 - (s32) &D_B03E8320);
 }

@@ -1,11 +1,11 @@
-s32 func_8002FA20();
+s32 dmaRomToRam();
 s32 func_8003155C();
 s32 func_80031594();
 s32 func_80087044();
 s32 completePendingSlots();
 s32 func_80087950();
 s32 func_80088164();
-extern s32 D_80093994;
+extern s32 currentGroupSlot;
 extern s8 D_8009399C;
 extern s8 D_8009399D;
 extern s8 D_8009399E;
@@ -39,9 +39,9 @@ extern char D_B02D57A0[];
     completePendingSlots(2, 0);
     do {
     } while (func_80087950(2) != 0);
-    func_8002FA20((s32)D_B02D2AA0, segmentLoadBase, (s32)D_B02D57A0 - (s32)D_B02D2AA0);
+    dmaRomToRam((s32)D_B02D2AA0, segmentLoadBase, (s32)D_B02D57A0 - (s32)D_B02D2AA0);
     func_80088164(segmentLoadBase, (s32)D_B01F5720);
-    D_80093994 = 0;
+    currentGroupSlot = 0;
     D_8009399C = 0;
     D_8009399D = 0;
     D_8009399E = 1;

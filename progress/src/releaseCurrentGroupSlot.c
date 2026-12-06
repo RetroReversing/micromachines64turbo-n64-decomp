@@ -13,15 +13,15 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK setOwnedSlotState(s32, M2C_UNK);                /* extern */
-s32 func_80087BA4(s32);                             /* extern */
-extern s32 D_80093994;
+s32 countOwnedSlots(s32);                             /* extern */
+extern s32 currentGroupSlot;
 
-void func_800312AC(void) {
-    if (D_80093994 != 0) {
-        setOwnedSlotState(D_80093994, 0);
+void releaseCurrentGroupSlot(void) {
+    if (currentGroupSlot != 0) {
+        setOwnedSlotState(currentGroupSlot, 0);
         do {
 
-        } while (func_80087BA4(D_80093994) != 0);
+        } while (countOwnedSlots(currentGroupSlot) != 0);
     }
-    D_80093994 = 0;
+    currentGroupSlot = 0;
 }
