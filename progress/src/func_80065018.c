@@ -26,7 +26,7 @@ extern u8 D_8009328E;
 extern s32 gRacerCount;
 extern char D_80097448[];
 extern void *gfxCursor;
-extern u8 D_800BD2A2;
+extern u8 raceSplitRecorded;
 extern char raceStopwatch[];
 extern char D_800BD2D0[];
 extern char D_800BD2F0[];
@@ -149,7 +149,7 @@ void func_80065018(void)
   {
     drawRaceTimeHud(raceStopwatch, 0xAF, 0x14);
     var_s1 = 0x2D;
-    if (D_800BD2A2 == 1)
+    if (raceSplitRecorded == 1)
     {
       drawRacerHudBadge(D_800BD2D0);
     }

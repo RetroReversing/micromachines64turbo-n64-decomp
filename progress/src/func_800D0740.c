@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80065F30();                            /* extern */
+M2C_UNK updateRaceSplitTime();                            /* extern */
 void *func_800CE9D0();                              /* extern */
 void *func_800CEB10(M2C_UNK);                       /* extern */
 extern s32 raceMode;
@@ -29,6 +29,6 @@ void func_800D0740(void) {
             M2C_FIELD(var_v1, M2C_UNK **, 4) = &func_800D06F4;
         }
         M2C_FIELD(var_v1, s16 *, 0xC) = 0xB4;
-        func_80065F30();
+        updateRaceSplitTime();
     }
 }
