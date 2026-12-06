@@ -21,7 +21,7 @@ extern s32 raceHudPage;
 extern char raceObjects[];
 extern s32 func_8003D7D4;
 
-void func_8003D810(void) {
+void updateRacerStartSpeeds(void) {
   s32 temp_v1;
   
   s32 prod2A;
