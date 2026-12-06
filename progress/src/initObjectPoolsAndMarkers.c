@@ -14,7 +14,7 @@ extern void *D_8010FB58;
 extern void *freeObjectList;
 extern s32 gObjectListHead;
 
-void func_800D4CD0(void)
+void initObjectPoolsAndMarkers(void)
 {
     s32 i;
     for (i = 0; i < 0xDB; i++) {
