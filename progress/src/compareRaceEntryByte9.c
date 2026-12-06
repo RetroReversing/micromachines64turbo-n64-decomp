@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 compareRaceEntryByte9(void *arg0, void *arg1) {
-    return M2C_FIELD(arg0, u8 *, 9) - M2C_FIELD(arg1, u8 *, 9);
+/* qsort comparator: orders race entries by the byte at offset 9. */ s32 compareRaceEntryByte9(void *entryA, void *entryB) {
+    return M2C_FIELD(entryA, u8 *, 9) - M2C_FIELD(entryB, u8 *, 9);
 }
