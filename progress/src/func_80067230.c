@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80066FF0();                            /* extern */
 M2C_UNK func_80067150(void *);                      /* extern */
-extern void *D_800BD414;
+extern void *trackObjectList;
 
 void func_80067230(void) {
     void *var_s0;
 
     func_80066FF0();
-    var_s0 = D_800BD414;
+    var_s0 = trackObjectList;
     if (var_s0 != NULL) {
         do {
             func_80067150(var_s0);

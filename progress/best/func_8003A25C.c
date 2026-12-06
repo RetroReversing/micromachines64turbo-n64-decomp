@@ -8,7 +8,7 @@ s32 fixedCos12(s32);
 s32 func_800495C0(s32);
 s32 func_8006D8A8(u16, s32, s32);
 s32 func_80071B70();
-s32 func_800CEE1C(void *, s32);
+s32 findTrackCellById(void *, s32);
 extern s32 raceMode;
 extern u8 altSoundMode;
 extern s32 racersFinished;
@@ -224,7 +224,7 @@ void func_8003A25C(void)
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0x13E)) = 0;
       var_s0 = 1;
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0x142)) = 0;
-      func_800CEE1C(((s8 *) var_s1) + 0x148, 0);
+      findTrackCellById(((s8 *) var_s1) + 0x148, 0);
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0x13C)) = -1;
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0x162)) = 0;
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0x164)) = 0;

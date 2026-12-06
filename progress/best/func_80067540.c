@@ -47,7 +47,7 @@ extern M2C_UNK D_800BD3F4;
 extern M2C_UNK D_800BD400;
 extern f32 D_800BD408;
 extern f32 D_800BD40C;
-extern void *D_800BD414;
+extern void *trackObjectList;
 extern u16 D_8011EB50;
 extern u16 D_8011EB52;
 extern M2C_UNK cameraEyePos;
@@ -145,7 +145,7 @@ void func_80067540(void *arg0) {
         const Copy4 *initial = &D_800271A8;
         sp18 = *initial;
     }
-    var_s1 = D_800BD414;
+    var_s1 = trackObjectList;
     if (var_s1 != NULL) {
         M2C_FIELD(&D_800BD400, u16 *, 0) = (u16) M2C_FIELD(arg0, u16 *, 0x16);
         M2C_FIELD(&D_800BD400, u16 *, 2) = (u16) M2C_FIELD(arg0, u16 *, 0x1A);
@@ -299,7 +299,7 @@ void func_80067540(void *arg0) {
         gfxCursor = temp_v1_22 + 8;
         M2C_FIELD(temp_v1_22, s32 *, 0) = 0xFC30FE61;
         M2C_FIELD(temp_v1_22, s32 *, 4) = -0xC07;
-        var_s1_2 = D_800BD414;
+        var_s1_2 = trackObjectList;
         if (var_s1_2 != NULL) {
             do {
                 if (M2C_FIELD(var_s1_2, u8 *, 0x18) == 1) {
@@ -387,7 +387,7 @@ void func_80067540(void *arg0) {
         gfxCursor = temp_v0_8 + 8;
         M2C_FIELD(temp_v0_8, s32 *, 0) = 0xE7000000;
         M2C_FIELD(temp_v0_8, s32 *, 4) = 0;
-        var_s1_3 = D_800BD414;
+        var_s1_3 = trackObjectList;
         if (var_s1_3 != NULL) {
             temp_fs0_2 = D_800271B0;
             do {
@@ -430,7 +430,7 @@ void func_80067540(void *arg0) {
         gfxCursor = temp_v0_9 + 8;
         M2C_FIELD(temp_v0_9, s32 *, 0) = 0xE7000000;
         M2C_FIELD(temp_v0_9, s32 *, 4) = 0;
-        var_s1_4 = D_800BD414;
+        var_s1_4 = trackObjectList;
         if (var_s1_4 != NULL) {
             temp_fs1_2 = D_800271B4;
             temp_fs0_3 = D_800271B8;

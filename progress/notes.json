@@ -6229,7 +6229,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:f761e84e7a4e5b1a0ad6757890f9193fd7bf56a882baf76c67e99cd792a420fa"
  },
  {
-  "function": "func_8004EDF8",
+  "function": "scanTrackObjectsInRange",
   "text": "Near-match score 195 (97.5%), rev 0b8fa339921bba397ec9. Target 79 insns, ours 78. Only remaining diff: 7 register rows in the multiply block (target loads D_800B8420 into $v0, D_800B8424 into $v1, mult $v0,$v1, mflo $v0, sra $v0,$v0,12; ours loads them into $v1/$v0, mult $v1,$v0, mflo $a3, sra $v0,$a3,12) plus epilogue order (target addiu sp then jr then nop; ours jr before addiu and no final nop). Key fixes found: use signed min=-0x9600/max=0x9600 in s32 locals declared inside the `if (var_s0 != NULL)` block, assigned max first then min, and compare px/py > min && < max; this took 1180 -> 315 -> 195. Using unsigned 0xFFFF6A00 directly gives sltu and a much worse score. Tried and unchanged at 195: local product temp, swapped multiply operands, explicit (s32) cast on D_800B8420, declaration_order swap of temp_s1. Worse: u16/u32 temp_a0 (650/595), gcc-2.7.2-kmc -g (845), -O2 (1255), plain clean struct/source rewrite (1753-2131). Compiler for this range is gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795908009.407703,
@@ -6523,7 +6523,7 @@
   "score_after": 0
  },
  {
-  "function": "func_800CEE1C",
+  "function": "findTrackCellById",
   "text": "Hard register-allocation case. Best C is saved_best with M2C_FIELD macros, double do-while(0) wrappers, odd ((k*4+k)*8-k) index on a 16-byte D_802082B8 struct, dead if(0) goto. Removing any worsens score. Target has unused 0x18 prologue frame and one-register shift vs candidates. Best -O2 1285; same C scores 1055 under -O1.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795911846.2674801,
@@ -10521,7 +10521,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8892e4f47d129302fb190e655c253ebef69cd2d5eef6ca88a76b9598fedb8fb9"
  },
  {
-  "function": "func_8004EDF8",
+  "function": "scanTrackObjectsInRange",
   "text": "Best 195 (97.5%, 78 vs 79 insns), not matched. Remaining diffs: (1) multiply block: target loads D_800B8420 into $v0 and D_800B8424 into $v1, then mult $v0,$v1, mflo $v0, sra $v0,$v0,12; swapping the operands of the product (D_800B8424 * D_800B8420) gives the same 195 with different registers. (2) Epilogue: target ends with a trailing nop after jr $ra, and the jr/nop ordering differs. Tried: operand swap (195), local repairs (195). The dead_count_* locals are only there to shape the loop; treat them as hacks. Next step: try computing the product into a named s32 temp (temp = D_800B8420 * D_800B8424 written before the branch) so the mflo lands in $v0, or try a u8 counter in the loop to recover the trailing nop.",
   "by": "claude-haiku-8",
   "created_at": 1795918943.73763,
@@ -11352,7 +11352,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:116b1f4aac7980f7f8be29dea4f1dc5f14ce0f5e974fad33f2564ba7cdbd7ad7"
  },
  {
-  "function": "func_8004EDF8",
+  "function": "scanTrackObjectsInRange",
   "text": "Plateau at 195, no match after 4 more compiles this session (product temp `s32 prod`, temp_v1 copy, operand order: all 195 with the same diff). The mult operand/register order and the missing trailing nop after `jr $ra` were not moved by any source-level expression tried, so this needs a different hypothesis (e.g. the trailing epilogue is a delay-slot fill decision tied to the loop shape). Next step: check whether the target's `D_800B8420` load follows a `D_800B84A0` test in a separate block, by moving the multiply into its own helper-free branch.",
   "by": "claude-haiku-2",
   "created_at": 1795920016.0639281,
@@ -11971,7 +11971,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0c56569fc45c328fd4cb70e0961b71772db0b483d73bf5319538817230cb35af"
  },
  {
-  "function": "func_800CEE1C",
+  "function": "findTrackCellById",
   "text": "Not matched. Re-checked under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (try_compiler): still score 1055, 37 regalloc rows. Target differences: (1) target has an `addiu $sp,$sp,-0x18` frame that ours never gets; (2) target does `move $t1,$a0` (arg0 kept in a temp) before the sll/sra of arg1, with D_80132838 loaded into $a2 first; (3) target loads `lw $a0,0x9c($a2)` once early and adds it to the index. Tried: hoisting the 0x9c base into a local `base` plus `out = arg0` alias, under the function's own profile: score 2180, worse than saved best 1915. Next step: try hoisting only the 0x9c base (no out alias) under the 1055 profile, and check whether an extra local forces the 0x18 frame.",
   "by": "claude-haiku-7",
   "created_at": 1795920933.3204029,
@@ -12104,7 +12104,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a1ec2804f360679085a73ee18b1af3e77d1e64514558cb35e3d95a09419de0df"
  },
  {
-  "function": "func_8004EDF8",
+  "function": "scanTrackObjectsInRange",
   "text": "Stopped at 195 (best, rev 0b8fa339921b). Four more compiles this session, none better: operand-swapped product (195), `s32 prod = D_800B8420` temp inside the if (195, same diff), and a `while (var_s0 != NULL)` rewrite with max/min hoisted above the loop (255, worse; target starts the loop with beqz $s0 at row 9 and the target's delay-slot layout differs). Remaining diff is the global-load order around the mult (target: lh D_800B8420 into $v0, then lw D_800B8424 into $v1, mult $v0,$v1) and a trailing `nop` after `jr $ra` that our build does not emit (target 79 words, ours 78). The missing trailing nop may mean the target's last instruction is a non-fillable store or the extent includes padding: check the boundary (get_boundary_evidence) before more C tuning. Next step: get_boundary_evidence for the end address; if the nop is padding, report_boundary rather than changing the C.",
   "by": "claude-haiku-5",
   "created_at": 1795921095.495258,
@@ -12685,7 +12685,7 @@
   "score_after": 10
  },
  {
-  "function": "func_800CEE1C",
+  "function": "findTrackCellById",
   "text": "Not matched. This session tried: (a) the current candidate with D_80093274 hoisted into a local `n` before the outer loop: default -O1 profile scored 3685 (worse than saved 1915); (b) the same source under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1: 3260. Target differences that stay: 0x18 prologue frame (no spills visible), arg0 copied to $t1 before the arg1 sll/sra, D_80132838 loaded before the arg1 handling, the `!= 8` test is a separate beq that skips the body, and the index is ((t0 + a1*m)*5)*2 + base (sll 2 + addu, then sll 1). Store loop uses a $a3 counter and an odd stride (k*4+k)*8-k then <<4 on D_802082B8. Next step: compile the 1055 candidate (from the earlier note) under the kmc -O1 profile and add an explicit `u8 pad` local array to reproduce the 0x18 frame; not yet tried.",
   "by": "claude-haiku-4",
   "created_at": 1795922039.0922492,
@@ -13692,7 +13692,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6b233df9ed3a1c33dba1fdaa1d7b15bb02d45aa2faf31d40b409a8d88c6e17c1"
  },
  {
-  "function": "func_8004EDF8",
+  "function": "scanTrackObjectsInRange",
   "text": "Plateau at verified score 195 (79 target vs 78 candidate insns). Remaining diff: (1) target loads D_800B8420 into v0 and D_800B8424 into v1 then `mult $v0,$v1; mflo $v0`; candidate uses v1/v0 and `mflo $a3`; (2) target epilogue `addiu $sp,$sp,0x28; jr $ra; nop` while candidate fills the jr delay slot (`jr $ra; addiu $sp,$sp,0x28`). Tried with no change: explicit return, removing unused inline helper, removing the five dead count locals/increments, raw/scale temporaries, swapped multiply operands, inline mul12 helper; local repairs (10 trials) and explicit patches also stuck at 195. No matched twin (find_similar empty).\nEnd-of-function `return;`, removing dead locals, product temporaries and operand swaps all leave the identical 10-row diff (score 195).\nNo change in instructions; dbr still moves addiu sp into the jr delay slot.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795926579.6924002,
@@ -14100,7 +14100,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b8f98d8f01066dd5f7986a337f9432f391195aa069630697a02b069b13f6492d"
  },
  {
-  "function": "func_800CEE1C",
+  "function": "findTrackCellById",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session beyond reading the handoff. The current candidate (rev c35e95631688f80692a9) is a messy m2c-style rewrite that does not compile cleanly: D_80132838, D_80093274 and D_802082B8 are undeclared in the candidate context, so the first step is to fix the declarations. Saved best is 1915 under the function's own profile (gcc-2.7.2-kmc -O1 family); the closer attempt scored 1055 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1. Target differences that remain: the 0x18 prologue frame, `move $t1,$a0` before the arg1 sll/sra, and a single early `lw $a0,0x9c($a2)` added to the index. Next step: write the loop nest with one hoisted struct pointer and a `s32` index from the 0x9C base, then compile under the closer profile before tuning registers.",
   "by": "claude-haiku-5",
   "created_at": 1795930407.738091,
@@ -16693,7 +16693,7 @@
   "score_after": 6630
  },
  {
-  "function": "func_800CEE1C",
+  "function": "findTrackCellById",
   "text": "Not matched. Saved best 1915 under function profile (gcc-2.7.2-kmc -O2); same C scores 850-1055 under -O1/sn-n64 profiles, so compiler/flags likely wrong (compiler map says SN64 GCC 2.7.2 -O1). Key findings: an unused `char unused[0x18]` local makes GCC emit the target's empty 0x18 frame (no stores); `void *var_t1 = arg0` reproduces `move $t1,$a0`. Target loads field 0x9C AFTER computing t0+a1*width; candidate loads it before. Target increments inner counter twice on a match (bnel delay slot + .L800CEF18); draft's if/else only once. Persistent register shift: base $a2 vs $a3, inner counter $a1 vs $a2, const8 $t4 vs $t3, arg1 $t3 vs $t2. Tried declaration reorder, explicit n local, temp_idx split, plain-cast macro, compiler/flag sweep; no exact match.\nunused[0x18], var_t1, declaration reorder, n local, temp_idx, plain casts, -O1 profiles\nBest 850 under -O1; base pointer and inner counter still one register too high",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795936378.617441,
@@ -16922,7 +16922,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
  },
  {
-  "function": "func_800CEE1C",
+  "function": "findTrackCellById",
   "text": "[Released without compiling it once; notes not checked by a compile.] Correct compiler is sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (function's own KMC -O2 profile is wrong; search_flags confirms no KMC flag variant helps). Best C (score 110 under SN64 -O1) was recorded by try_compiler as the 'closer attempt under another compiler profile' \u2014 retrieve it from get_function(section='brief'); the C is the m2c-style body with these top declarations/assignments: `char unused[0x18]; s32 var_a0,var_a1,var_a3,var_t0,var_t2,var_t3,var_t4,idx,base; u8 temp_b; u16 temp_h; void *temp_v0,*var_a2,*var_t1;` then `var_a2=D_80132838; if(var_a2){var_t1=arg0; var_t4=8; var_t3=arg1; var_t2=D_80093274; do{...}while(var_a2);}`. Inside: `idx=var_t0+var_a1*width; base=M2C_FIELD(var_a2,s32*,0x9C); temp_v0=idx*0xA+base; temp_b=M2C_FIELD(temp_v0,u8*,6); temp_h=M2C_FIELD(temp_v0,u16*,4); if(temp_b!=var_t4 && (temp_h&0xFFFF)==var_t3){stores to var_t1; var_a0=0; var_a3=var_t2; if(var_t2>0) do{D_802082B8[((var_a0*4+var_a0)*8)-var_a0].f0=M2C_FIELD(var_t1,s32*,8); var_a0++;}while(var_a0<var_a3);}` then var_a1++, var_t0++. Remaining exact differences: (1) target allocates inner counter var_a1 to $a1 and bound var_a3 to $a3; mine has them swapped ($a3 and $a1) \u2014 moving `var_a3=var_t2` to the top of the if body fixed var_a1->$a1 but moved arg0 to $t0 and added an extra copy (score 330), so this is a two-way allocation tradeoff. (2) target emits `addiu $sp,$sp,-0x18` as the FIRST instruction; mine sinks it into the beqz delay slot (volatile/char unused arrays and moving the declaration did not change this). Fixing either without regressing the other is the next step; an exact match must be finalized with `suggest(function, compiler='sn-n64-272-0001', flags='-G0 -mips3 -O1 -mgas -meb -mhard-float', source=<exact C>)`.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795937971.355836,
@@ -23644,7 +23644,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:853417b5052b07e741703b878e02a00243f73c8103c5a515b714b2d7253d58a3"
  },
  {
-  "function": "func_8004EDF8",
+  "function": "scanTrackObjectsInRange",
   "text": "Plateau at 160. The mult-order residual (D_800B8420 into v0, D_800B8424 into v1, mult; mflo $v0) is still open. Dead u8 counters have no effect on the output.\nlocal repairs (branch_orientation, signedness, declaration_order); removing the dead u8 counters (rev 104469a7fb1f238f5100); earlier while-loop rewrite (255, worse)\nno improvement; score stays 160 (97.9%) on every variant; residual is the epilogue: target `lw $s0; addiu $sp; jr $ra; nop` vs ours `lw $s0; jr $ra; addiu $sp` (delay slot filled)",
   "by": "claude-haiku-1",
   "created_at": 1795964349.015049,
@@ -25867,7 +25867,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:55f27273db93fbd62460c81abfda1c26deca1dbeaf587ff9eda227f7ce9a276a"
  },
  {
-  "function": "func_8004EDF8",
+  "function": "scanTrackObjectsInRange",
   "text": "Score 195, pure regalloc/scheduling: multiply block assigns D_800B8420 to $v1 (target $v0), D_800B8424 to $v0 (target $v1), mflo $a3 (target $v0), sra $v0,$a3 (target $v0,$v0); epilogue schedules jr before addiu and drops the trailing nop. Load order matches.\nRemoved dead_count locals; 6 multiply-expression variants (casts, operand swap, temps); all identical diff at 195. search_flags: all 10 variants 195. Other compilers far worse.\nNo diff change; score 195 throughout.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795974840.8339672,
@@ -26864,7 +26864,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
  },
  {
-  "function": "func_8004EDF8",
+  "function": "scanTrackObjectsInRange",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nPlateau 195 (10 rows): multiply block regalloc reversed (target D_800B8420->$v0, D_800B8424->$v1, mult v0,v1, mflo $v0, sra v0,v0,0xc; draft uses v1/v0, mflo $a3) plus epilogue (target addiu $sp; jr; nop, draft jr; addiu $sp with no nop). No look-alikes. Tested this session, all identical 195: removing all five dead u8 counters, dropping the s32 cast, casting either factor, swapping operands, and three local-temporary forms; compiler_experiments on 6 compilers (sn-n64-272-0001/0001-as0004/0004/0006, gcc-2.8.1-pm-sn-as, KMC) \u2014 KMC and 2.8.1 both 195, others much worse. search_flags previously 10 variants with no gain. The epilogue shape suggests SN64-style return generation, but SN64 builds score much worse overall. Untried: restructure the enclosing if (e.g. early return/goto out of the loop) so the store's value pseudo is produced before the multiply loads, or change D_800B8420's declaration so the first load pseudo gets priority for $v0.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1795982579.256501,
@@ -27137,7 +27137,7 @@
   "score_after": 25
  },
  {
-  "function": "func_8004EDF8",
+  "function": "scanTrackObjectsInRange",
   "text": "Score 160; 78 compiled insns vs target 79. Every instruction matches except the last three: target epilogue `lw $s0,0x10($sp); addiu $sp,$sp,0x28; jr $ra; nop`; candidate emits `lw $s0,0x10($sp); jr $ra; addiu $sp,$sp,0x28` (jr moved into the load delay slot, nop missing). Multiplication block, call setup and branch layout already match at this revision. Tried and judged unchanged at 160: explicit trailing `return;`, early `if (var_s0 == NULL) return;`, prototype void(s32,s32,s32) with `(s32)&...` call args, removing/reordering locals. `for (;;) { ... if (var_s0==NULL) break; }` rewrite regressed to 1753 (frame 0x30, constant/layout churn). compiler_experiments: current 160, sn-n64-272-0001 645, sn-n64-281 3758, gcc-2.8.1-pm 160, all -fno-schedule-insns{,2} 160, -fno-delayed-branch 1225. try_local_repairs only offered narrowing/declaration edits, all worse or equal.\nearly return, trailing return, prototype/cast edits, for(;;)-break rewrite, compiler and schedule flags, local narrowing/declaration repairs\nall source variants except for(;;) left the 3-row epilogue diff unchanged at 160; for(;;) regressed to 1753\n\nResume from get_candidate(base=\"saved_best\") or revision 88767888ba520516a78b (the verified 160 candidate, not the later 1753 for(;;) rewrite). Its source is the m2c-derived version with dead_count_0..4 locals, __repair_inline helper, do{}while(0) around func_80049630 call, and pointer prototype for func_8004EB70. Only remaining diff is the 3-row epilogue: target `lw $s0; addiu $sp; jr $ra; nop` vs candidate `lw $s0; jr $ra; addiu $sp`. Try a do{}while(0) scheduling fence around the tail (pointer advance / loop-exit) so sched2 cannot hoist jr into the lw delay slot.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1795984186.8716218,
@@ -27347,7 +27347,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ad5c6a351e435360bcc72737896ed18ed71ccf4d917c008345a61ab579dcea7"
  },
  {
-  "function": "func_800CEE1C",
+  "function": "findTrackCellById",
   "text": "Correct compiler profile for this function is sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float: candidate 08716348afc3ae798e0e scores 110 there vs 2890 under compile_and_diff's KMC -O2 profile. Remaining gap is pure regalloc (var_a1 should be $a1 not $a3, var_a3 should be $a3, var_t2 should be $t2) plus dead 0x18 stack frame placed after beqz instead of at entry. Putting `var_a3 = var_t2;` inside `if (var_t2 > 0)` keeps var_t2 in $t2 (score 170) but reorders blez vs the copy.\n\nNear-match 110/79 insns only under sn-n64-272-0001 -O1; compile_and_diff judges KMC -O2 (2890), so ignore that score for source quality. Remaining: var_a1 in $a3 not $a1; var_t2/var_a3 merged in $a1 not $t2/$a3; dead 0x18 frame after beqz not at entry (1-word branch encoding diff). See add_note.\nSN64 -O1 baseline 110; moving var_a3=var_t2 inside if scored 170; decl order, register hints, volatile, u32, flags gave 110 or worse; compile_and_diff stays 2890 (KMC profile).\nCopy-inside-if puts var_t2 in $t2 but adds 2 reordered rows; baseline merges var_t2/var_a3 in $a1.",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1795985460.0712802,
@@ -27541,7 +27541,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f1cefa66ad75ff18e5a9d6b4aa850216ec7b74fd23bd275169ec016a81e045ce"
  },
  {
-  "function": "func_800CEE1C",
+  "function": "findTrackCellById",
   "text": "SN64 0001 -O1 results (try_compiler; compile_and_diff's KMC -O2 scores are meaningless here): baseline closer C = 110; changing `var_a3 = var_t2;` to `var_a3 = D_80093274;` (second global load) = 360 but ALL registers then match the target ($a1 inner counter, $t0 outer counter, $t2 n, $a3 bound, $t1 arg0, $a0 store counter); only diffs are that extra lui/lw pair instead of `move $a3,$t2` plus branch offsets and the 0x18 frame being sunk past `beqz $a2` instead of at entry. Block-scoped `s32 var_a3 = var_t2;` = 300 (inner counter correct but outer counter/bound swap); reversed load/copy = 330; copy inside if = 170; `var_a3 = D_80093274` under other compilers: 1040/1080/1250/1181/570. Flags -O2/-O3, -fno-schedule-insns, -fno-strength-reduce and all other SN builds were worse. volatile/attribute unused declarations do not move the frame. Next: make GCC emit a copy from var_t2 into var_a3 while keeping var_t2's use count low (the extra use of var_t2 is what steals $a1 from the inner counter); then fix prologue placement.\n\nNot matched. Correct profile is sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (compile_and_diff uses KMC -O2 and cannot judge this function). Best under correct profile 110; second-load variant 360 with correct registers. Remaining: extra reload vs target `move $a3,$t2`, and 0x18 frame sunk past beqz instead of prologue. See add_note for full trial grid. Final match must be saved via suggest(function, compiler='sn-n64-272-0001', flags=...).\nSN64 0001 -O1: baseline C 110; second global load (`var_a3 = D_80093274;`) 360 with all registers correct but extra lui/lw; block-scoped copy 300; copy inside if 170; reversed load/copy 330; all other SN builds/flags worse.\nA second load prevents GCC from coalescing var_t2/var_a3, giving the target's $a1/$t0/$t2/$a3 allocation; a direct copy from var_t2 adds a use that makes var_t2 steal $a1 from the inner counter.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1795986930.9497752,
@@ -28257,7 +28257,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9408ca261f83e182928c967d0c5f26dadbc655c671c5dc8406b3a208b899570"
  },
  {
-  "function": "func_800CEE1C",
+  "function": "findTrackCellById",
   "text": "Profile probe: this saved C scores 110 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (298 functions of this project were built with it), 1915 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1795992018.235438,
@@ -28551,7 +28551,7 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:07a8ebe3d3571b3e2b9dfefe5baec248a38997b26c6c14238bacf5409847a314"
  },
  {
-  "function": "func_800CEE1C",
+  "function": "findTrackCellById",
   "text": "[Released without compiling it once; notes not checked by a compile.] HARD FUNCTION \u2014 near-match 110 (98.6%) under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float; configured profile is KMC -O2 where same C scores 1050. Target has 79 insns; only 12 positions differ. Remaining diff: (1) column loop counter must land in $a1 (target `move $a1,$zero` in delay slot of blez 0x78, `mult $a1,$v1`, `sh $a1,4($t1)`, `slt $v0,$a1,$v0`); my C always puts it in $a3. (2) store-loop bound copy must land in $a3 (target `addu $a3,$t2,$zero` then `blez $t2`, `slt $v0,$a0,$a3`); mine puts it in $a1 and coalesces var_t2. (3) hoisting `var_t4=8` above the global load fixes prologue/branch offsets but leaves an `addiu $t4,$zero,8` / `move $t1,$a0` swap.\n\nTRIED (try_compiler, sn-n64-272-0001): declaration-order swaps, role swaps, volatile frame, -fno-schedule-insns (110), -fschedule-insns2 (1985), -O2 (2860), as0004 (110), 0004 (790), 0006 (820), raw m2c draft (3640), reusing parameter arg1 as counter (1525), hoisting var_a3=var_t2 (330 \u2014 flips counter to $a1 but shifts var_t0 to $a3 and the t1/t2 chain), for-loop shape (312), var_a1 init before var_t0 (115). Best stays 110.\n\nNext step (untested): free $a3 at the column counter's birth WITHOUT hoisting `var_a3 = var_t2` (which steals $t2 and shifts the t-register chain) \u2014 try an early short-lived pseudo occupying $a3, or reorder births of var_t0/var_t1/var_t2. Also untested: sn-n64-281 and sn-n64-272-970404 with the 110 C.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1795993284.2881541,
@@ -36712,7 +36712,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:981ece5bf46009208808419e725779037fc1747982c223e1708235e63a0cb819"
  },
  {
-  "function": "func_800CEE1C",
+  "function": "findTrackCellById",
   "text": "Best real source is the CURRENT candidate rev 77041d9832a6d60ddcaa (score 50 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float). compile_and_diff's KMC -O2 score 2890 is meaningless here; the compiler map and 10 prior agents agree this function is SN64 -O1. Only 10 diff rows remain, all register: inner counter var_a1 lands in $a3 (target $a1), store-loop bound var_a3 lands in $a1 (target $a3); every other instruction, the 0x18 unused frame and all branch offsets match. Final exact result must be saved via suggest(function, compiler='sn-n64-272-0001', flags='-G0 -mips3 -O1 -mgas -meb -mhard-float', source=<exact C>). TRIED THIS SESSION (all diagnostic try_compiler/compiler_experiments under SN64 -O1): declaration order swap (50), renaming a0/a3 store-loop roles (50), adding early dead var_a3=0 (50), condition via var_a3 (50), second global load var_a3=D_80093274 (300), -fno-* flag sweep (all 50), u32 var_a1/var_a3 (245, adds sltu), hoisted var_a3=var_t2 above loops without inner copy (270, moves arg0 to $t0 and inserts move $t2,$t1), hoisted plus inner copy (50), gcc-2.8.1-pm (240, also uses wrong addu encoding 0x2d), KMC -O1 (210), SN64 -O2 (2860), other SN builds (730-1661). Saved_best rev bc58be... scores 880 under SN64 and 2890 under KMC; do not restore it.\nHoisted `var_a3 = var_t2;` above the outer loop and deleted the inner copy; also tried keeping both copies, declaration/role swaps, u32 types, second global load, and 12 flag variants under sn-n64-272-0001 -O1.\nHoist-without-inner-copy scored 270 (arg0 moved to $t0, extra move $t2,$t1, outer counter to $a3); every other variant stayed at 50 or worse. No variant changed only the inner/bound allocation.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1796040639.1871612,
@@ -37443,7 +37443,7 @@
   "score_after": 165
  },
  {
-  "function": "func_800CEE1C",
+  "function": "findTrackCellById",
   "text": "[Released without compiling it once; notes not checked by a compile.] Correct compiler is sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (the function's KMC -O2 profile is wrong; KMC flag variants score 1010+). Under SN64 -O1 the 'closer attempt' source in get_function(section='brief') scores 50 (99.4%) with EXACT instruction sequence/order: only 10 register rows differ, one swap (inner index in $a3 instead of target $a1; count copy in $a1 instead of target $a3). Tried and FAILED to flip allocation: declaration/name order swaps, register hints, s16/u32/const types, nested-block init before/after stores, +0/^0 copies, for-loops, -g/-fno-* flags, SN64 0004/0006/281/970404 and gcc-2.8.1-pm (worse). Sourcing count from a second direct read of D_80093274 flips registers but adds lui/lw (300); CSE-at-top variants 270. suggest refuses SN64 until exact. Saved candidate bc58... is KMC best 1010; score-50 source lives in try_compiler history / brief.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1796045652.6072268,
@@ -37846,7 +37846,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:25d133e195a3acea36f50f370fa34d2d5c2315d68395cabb44e0b1c86f4f1630"
  },
  {
-  "function": "func_800CEE1C",
+  "function": "findTrackCellById",
   "text": "Best real source is revision 77041d9832a6d60ddcaa: score 50 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (all instructions identical except 10 register rows: inner index in $a3 vs target $a1, loop-bound cache in $a1 vs target $a3). compile_and_diff judges this function under KMC -O2 and reports 2890 \u2014 ignore that score; use try_compiler/compiler_experiments with the SN64 profile and finally suggest(function, compiler=\"sn-n64-272-0001\", flags=\"-G0 -mips3 -O1 -mgas -meb -mhard-float\", source=<exact C>) to save a match. Tried and judged under SN64 -O1 (all unchanged at 50 or worse): declaration/name order swaps, u32/s16 type changes, register keyword on every local, +0/-0/|0/cast expression folds on var_a3, -g/-fno-regmove/-fno-schedule-insns/-fno-strength-reduce/-fno-peephole/-fno-expensive-optimizations, 6 alternative compilers (gcc-2.8.1-pm-sn-as 240, others 730+), const on D_80093274, raw pointer casts (965), for/do-while reshapes, moving var_a3=var_t2 to function top (270: index flips to $a1 but arg0/global temporaries shift and an extra move appears), var_a3=D_80093274 at store point (300: correct register allocation but adds lui/lw). search_brief notes 1162 local_weight_ladder and 205 run_weight_scope trials by earlier agents found no improvements at KMC.\nDirect var_a3 = var_t2 copy; declaration/type/hint permutations; early assignment; second global load; flag and compiler sweeps\nAll variants judged under sn-n64-272-0001 -O1 stayed at score 50 or regressed (110-965); no variant changed the $a1/$a3 roles without also changing instructions",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1796048389.956747,
@@ -40012,7 +40012,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:0c56569fc45c328fd4cb70e0961b71772db0b483d73bf5319538817230cb35af"
  },
  {
-  "function": "func_800CEE1C",
+  "function": "findTrackCellById",
   "text": "[Released without compiling it once; notes not checked by a compile.] Reproduced score 50 with a compact FIELD macro body under SN64 0001 -O1, versus 880 for saved bc58 under that profile. Score 50 has the col/bound register swap and tests the copied bound rather than original n. Copying bound only after the guard fixes the blez source but moves the copy across the guard; score 110. Near source in diagnostic history; not applicable under normal profile.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796410852.342551,
@@ -41422,7 +41422,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:7bd0680302ecabc135b0e3e8940083ef8a937d7d985e4f1f773079720fb4e5ac"
  },
  {
-  "function": "func_800CEE1C",
+  "function": "findTrackCellById",
   "text": "[Released without compiling it once; notes not checked by a compile.] At SN64 0001 -O1 the compact score-50 diagnostic is still the best route; ordinary KMC candidate remains 1010. Removing bound gives 195. Reusing col as the loaded width in the pretest DOES fix the col/bound register assignment throughout the body (312 overall owing to changed width guard/branch layout and frame); the guard after the bound copy still reads the copy. The compact diagnostic needs the explicit unused 24-byte array for the target frame. Next step: test preserving the compact do/while while moving the first definition of col earlier (without replacing the width pretest), then test a pass/profile that preserves the n vs bound guard operand.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796425710.477917,
@@ -42276,7 +42276,7 @@
   "score_after": null
  },
  {
-  "function": "func_800CEE1C",
+  "function": "findTrackCellById",
   "text": "[Released without compiling it once; notes not checked by a compile.] Compact SN64 0001 score 50 remains best diagnostic. Moving col=0 inside the width guard via for gave 350 (same col/bound swap plus an extra branch delay-slot instruction). Alternate SN64 builds on the normal candidate gave 880/1520. Normal saved candidate is unchanged.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796431236.986329,
@@ -44375,7 +44375,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:6dc2018191b2fe7b26ec9a45162dcd47de7ffd716ff0f8bda8658826a6e3eca5"
  },
  {
-  "function": "func_800CEE1C",
+  "function": "findTrackCellById",
   "text": "Normal KMC: removing the outer assignment wrapper worsens 1010 to 1070. SN64 0001 O1 diagnostic remains 50; using a standalone width temp at both guards preserves 50; sharing width with bound gives 65 (same swap plus width-load registers), moving bound=n inside the n>0 check gives 110 (same swap plus move order).\nSN64 compact source, independently staging width and sinking bound assignment.\nOnly allocation and move placement changed; col remains a3 and bound a1 instead of a1/a3.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796482244.776375,
@@ -55078,5 +55078,14 @@
   "created_at": 1796536256.092441,
   "score_before": 12374,
   "score_after": 12374
+ },
+ {
+  "function": "func_80241A88_code_8022EED0",
+  "text": "Low progress after 32 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 9; 36 differing rows (2 opcode, 27 register, 3 operand, 2 inserted, 2 deleted; advisory).\nTarget: sdc1 $f20, 0xd8($sp)\nCandidate: swc1 $f21, 0xd8($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0xbc($sp)\n  = sw $s0, 0xb8($sp)\n| T: sdc1 $f20, 0xd8($sp) | C: swc1 $f21, 0xd8($sp)\n> T:  | C: swc1 $f20, 0xdc($sp)\nr T: move $s1, $zero | C: move $s2, $zero\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796536442.414033,
+  "score_before": 820,
+  "score_after": 775,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:cb2d8927bf55faf34fa592b0e7a50a58ea1a6a5b52009f95123e795d4701c144"
  }
 ]

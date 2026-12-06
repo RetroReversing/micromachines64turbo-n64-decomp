@@ -18,12 +18,12 @@ extern s32 D_800B8458;
 extern s32 D_800B8478;
 extern s32 scratchPosX;
 extern s32 scratchPosZ;
-extern s16 D_800B84A0;
+extern s16 trackInRangeFlag;
 extern s32 vehicleMoveDelta;
 extern void *D_800B8514;
 extern s16 D_800B8536;
 extern s16 D_800B8550;
-extern void *D_800BD414;
+extern void *trackObjectList;
 extern s32 D_80209528;
 inline static s32 inline_fn(s32 arg0)
 {
@@ -63,7 +63,7 @@ void func_80051E08(void *arg0)
 #define __base_D_800B8402 ((s16 *)&D_800B8400 + 1)
       if ((((*((s32 *) (((s8 *) arg0) + 0x40))) == (*((s32 *) (((s8 *) var_s0) + 0x68)))) && (((*((s32 *) (((s8 *) arg0) + 0x18))) - (*((s16 *) (((s8 *) var_s0) + 0xC)))) >= (-0x9F))) && ((*((u8 *) (((s8 *) var_s0) + 0x73))) != 0))
       {
-        D_800B84A0 = 0;
+        trackInRangeFlag = 0;
         temp_s4 = (*((s16 *) (((s8 *) var_s0) + 8))) << 8;
         temp = scratchPosX - temp_s4;
         temp_a2 = temp;
@@ -93,13 +93,13 @@ void func_80051E08(void *arg0)
             if (func_8004F364() & 0xFF)
             {
               D_800B8536 = 1;
-              D_800B84A0 = 1;
+              trackInRangeFlag = 1;
             }
             { s32 v = D_800B8428; v *= *(s32 *)((s8 *)D_800B8514 + 0xC); D_800B8428 = v >> 12; }
             temp_a1_2 = inline_fn((s32) scratchPosX) - (((u16) (*((s16 *) (((s8 *) D_800B8514) + 4)))) * 8);
             *((s16 *) (((s8 *) (&D_800B8400)) + 0)) = temp_a1_2;
             *((s16 *) (((s8 *) (&D_800B8400)) + 2)) = (s16) (inline_fn((s32) scratchPosZ) - (((u16) (*((s16 *) (((s8 *) D_800B8514) + 6)))) * 8));
-            if (D_800B84A0 != 0)
+            if (trackInRangeFlag != 0)
             {
               *((s16 *) (((s8 *) (&D_800B8400)) + 0)) = (s16) (((s32) ((s16)temp_a1_2 * 0x1064)) / 4096);
               *__base_D_800B8402 = (s16) (((s32) ((*__base_D_800B8402) * 0x1064)) / 4096);
@@ -112,7 +112,7 @@ void func_80051E08(void *arg0)
             { u8 *info = D_800B8514; s32 p = *((s32 *) (((s8 *) (&D_800B8410)) + 0)); p *= *(s32 *)(info + 0x10); p >>= 12; *((u16 *) (((s8 *) (&vehicleMoveDelta)) + 0)) = p; }
             { s32 p = *((s32 *) (((s8 *) (&D_800B8410)) + 4)); p *= *((s32 *) (((s8 *) D_800B8514) + 0x10)); p >>= 12; *((u16 *) (((s8 *) (&vehicleMoveDelta)) + 2)) = p; }
           }
-          if (D_800B84A0 != 0)
+          if (trackInRangeFlag != 0)
           {
             s32 p;
             lastCollidedNode = var_s0;
@@ -131,14 +131,14 @@ void func_80051E08(void *arg0)
 #define temp_s4_2 temp_s4
 #define temp_v0 var_s0
 #define __repair_phase_temp_s3 temp_a1
-  temp_v0 = D_800BD414;
+  temp_v0 = trackObjectList;
   if (temp_v0 != NULL)
   {
     do
     {
       if (((*((s32 *) (((s8 *) arg0) + 0x18))) - (*((s16 *) (((s8 *) temp_v0) + 4)))) >= (-0x63))
       {
-        D_800B84A0 = 0;
+        trackInRangeFlag = 0;
         temp_s4_2 = (*((s16 *) (((s8 *) temp_v0) + 0))) << 8;
         __repair_phase_temp_s3 = scratchPosX - temp_s4_2;
         scratchPosX = __repair_phase_temp_s3;
@@ -152,7 +152,7 @@ void func_80051E08(void *arg0)
           if (hi <= temp_a0_2) goto restore;
         }
         updateVehicleTrackPosition(0, &D_800B8478, &D_800B8458);
-        if (D_800B84A0 != 0)
+        if (trackInRangeFlag != 0)
         {
           s32 p = D_800B8420; p *= D_800B8424; D_800B8550 = p >> 12;
         }

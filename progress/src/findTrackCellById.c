@@ -3,7 +3,7 @@ extern s32 raceObjectCount;
 extern void *objectListHead;
 typedef struct { s32 f0; u8 pad[12]; } Slot_802082B8;
 extern Slot_802082B8 D_802082B8[];
-void func_800CEE1C(void *arg0, s16 arg1) {
+void findTrackCellById(void *arg0, s16 arg1) {
  char pad[24];
  s32 row,col,i,n,bound,id,skip,idx,base;
  void *p,*out,*cell;

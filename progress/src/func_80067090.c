@@ -6,7 +6,7 @@ typedef struct {
 extern Slot_800BD430 D_800BD430[];
 extern char D_800BD444[];
 extern s32 *D_800BD410;
-extern s32 D_800BD414;
+extern s32 trackObjectList;
 
 void func_80067090(void) {
     s16 var_a0 = 0;
@@ -17,5 +17,5 @@ void func_80067090(void) {
     } while (var_a0 < 45);
     D_800BD430[var_a0 - 1].ptr = NULL;
     D_800BD410 = (s32 *)D_800BD428;
-    D_800BD414 = 0;
+    trackObjectList = 0;
 }

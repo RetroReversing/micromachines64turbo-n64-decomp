@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern void *D_800BD410;
-extern void *D_800BD414;
+extern void *trackObjectList;
 
 s32 func_80067120(void) {
     void *temp_v0;
 
     temp_v0 = D_800BD410;
     D_800BD410 = M2C_FIELD(temp_v0, M2C_UNK **, 8);
-    M2C_FIELD(temp_v0, M2C_UNK **, 8) = (void *) D_800BD414;
-    D_800BD414 = temp_v0;
+    M2C_FIELD(temp_v0, M2C_UNK **, 8) = (void *) trackObjectList;
+    trackObjectList = temp_v0;
     return (s32) temp_v0;
 }

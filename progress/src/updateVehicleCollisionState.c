@@ -2,7 +2,7 @@ s32 playSfxAtPosition(s32, s32, s32, void *);
 s32 queueSfxSlot(s32, s32, s32, s32, s32);
 s32 updateRecoveryTimer(void *);
 s32 updateVehicleTrackPosition(s32, void *, void *);
-s32 func_8004EDF8(void *);
+s32 scanTrackObjectsInRange(void *);
 s32 playImpactSound(void *, s32);
 s32 handleVehicleCollision(void *, s32);
 s32 respawnCarOnTrack(void *, s32);
@@ -17,7 +17,7 @@ extern s16 D_800B8428;
 extern void *lastCollidedNode;
 extern s32 scratchPosX;
 extern s32 scratchPosZ;
-extern s16 D_800B84A0;
+extern s16 trackInRangeFlag;
 extern u8 D_800B84A8;
 extern s16 lastSegmentIndex;
 extern s32 vehicleMoveDelta;
@@ -54,7 +54,7 @@ extern s32 engineSfxTable[];
     {
       if (((*(s32 *)((s8 *)vehicle + 0x138)) == (*(s32 *)((s8 *)collisionNode + 0x68))) && ((((*(s32 *)((s8 *)vehicle + 0xDC)) - (*(s16 *)((s8 *)collisionNode + 0xC)))) > -(*(s16 *)((s8 *)collisionNode + 0x70))) && ((*(u8 *)((s8 *)collisionNode + 0x73)) != 0))
       {
-        D_800B84A0 = 0;
+        trackInRangeFlag = 0;
         offsetY = (*(s16 *)((s8 *)collisionNode + 8)) << 8;
         scratchPosX -= offsetY;
         offsetX = (*(s16 *)((s8 *)collisionNode + 0xA)) << 8;
@@ -69,7 +69,7 @@ extern s32 engineSfxTable[];
         if ((negativeLimit < scratchPosX) && (scratchPosX < collisionLimit) && (negativeLimit < scratchPosZ) && (scratchPosZ < collisionLimit))
         {
           updateVehicleTrackPosition((*(s32 *)((s8 *)collisionNode + 0x10)), collisionNode + 0x24, collisionNode + 0x44);
-          if (D_800B84A0 != 0)
+          if (trackInRangeFlag != 0)
           {
             lastCollidedNode = collisionNode;
             D_800B8550 = (s16) ((s32) (D_800B8420 * (*(s32 *)((s8 *)collisionNode + 0x1C))) >> 0xC);
@@ -82,7 +82,7 @@ extern s32 engineSfxTable[];
     }
     while (collisionNode != NULL);
   }
-  func_8004EDF8(vehicle);
+  scanTrackObjectsInRange(vehicle);
   if (D_800B8536 != 0)
   {
     (*(s32 *)((s8 *)vehicle + 0)) = (s32) scratchPosX;

@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 
 extern u8 D_800974B3;
 extern u8 D_800BD3C0;
-extern s32 D_800BD414;
+extern s32 trackObjectList;
 
 void *func_80067150(void *arg0) {
 short __repair_constant = 2;
 
     u8 var_v0;
 
-    if (arg0 == D_800BD414) {
+    if (arg0 == trackObjectList) {
         D_800BD3C0 = 0;
     } else {
         if (D_800BD3C0 == 0) {

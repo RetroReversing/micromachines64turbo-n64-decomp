@@ -11,7 +11,7 @@ s32 func_80066C60(s16);
 s32 func_8006EFB0(void *);
 s32 freeObjectNode(void *);
 void *func_800CEB10(s32);
-s32 func_800CEE1C(s32 *, s32);
+s32 findTrackCellById(s32 *, s32);
 s32 func_800E428C(void *, s16, s16, s16);
 s32 func_800E4640(s32 *, s32, s32, s32);
 s32 func_800E4950(s32, s32);
@@ -128,7 +128,7 @@ void func_800CF388(void *arg0) {
             } while (i < raceObjectCount);
         }
         if ((raceHudPage == 0xD) && (*((s16 *)((s8 *)&D_802028C2 + (raceStartGateSlot * 0x54))) >= 0xABC) && (D_80108740 == 0)) {
-            func_800CEE1C(sp10, 0x75);
+            findTrackCellById(sp10, 0x75);
             var_s5 = 0x75;
             var_s6 = (*(u16 *)((s8 *)(*(s32 **)((s8 *)var_s4 + 0x10)) + 0x13E));
             var_s4 = func_800CEB10(0xA);

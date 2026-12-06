@@ -8,7 +8,7 @@ extern s32 D_800B83F0;
 extern u16 D_800B83F2;
 extern s32 scratchPosX;
 extern s32 scratchPosZ;
-extern s16 D_800B84A0;
+extern s16 trackInRangeFlag;
 extern s32 vehicleMoveDelta;
 extern void *D_800B8514;
 extern s16 D_800B8536;
@@ -36,12 +36,12 @@ extern s32 D_80209528;
         (*(u16 *)((s8 *)&vehicleMoveDelta + 2)) = (u16) (*(u16 *)((s8 *)&D_800B83F0 + 6));
         if (func_8004F364() & 0xFF) {
             D_800B8536 = 1;
-            D_800B84A0 = 1;
+            trackInRangeFlag = 1;
         }
         (*(s16 *)((s8 *)&D_800B83E0 + 0)) = (offsetX = ((s32) scratchPosX >> 4) - ((u16) (*(s16 *)((s8 *)D_800B8514 + 4)) * 8));
         offsetZ = ((s32) scratchPosZ >> 4) - ((u16) (*(s16 *)((s8 *)D_800B8514 + 6)) * 8);
         (*(s16 *)((s8 *)&D_800B83E0 + 2)) = offsetZ;
-        if (D_800B84A0 != 0) {
+        if (trackInRangeFlag != 0) {
             (*(s16 *)((s8 *)&D_800B83E0 + 0)) = (s16) (offsetX + ((s32) (D_800B853A << 0x10) >> 0x17));
             (*(s16 *)((s8 *)&D_800B83E0 + 2)) = (s16) (offsetZ + ((s32) (D_800B853C << 0x10) >> 0x17));
         }
