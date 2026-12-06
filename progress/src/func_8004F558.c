@@ -14,22 +14,22 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80051B60(s32 *);                       /* extern */
 M2C_UNK func_80051BC4(M2C_UNK *);                   /* extern */
-extern s32 D_800B84F0;
-extern M2C_UNK D_800B84F4;
+extern s32 gRacerShadowX;
+extern M2C_UNK gRacerShadowZ;
 
 void func_8004F558(void) {
     s32 *__base_D_800B84F0;
     s32 temp_v1;
 
-    temp_v1 = M2C_FIELD(&D_800B84F4, s32 *, 0) + 0x80;
-    M2C_FIELD(&D_800B84F4, s32 *, 0) = temp_v1;
-    M2C_FIELD(&D_800B84F4, s32 *, -4) = (s32) (M2C_FIELD(&D_800B84F4, s32 *, -4) - 0x80);
-    M2C_FIELD(&D_800B84F4, s32 *, -8) = (s32) (M2C_FIELD(&D_800B84F4, s32 *, -8) + 0x80);
-    M2C_FIELD(&D_800B84F4, s32 *, -0xC) = (s32) (M2C_FIELD(&D_800B84F4, s32 *, -0xC) - 0x80);
+    temp_v1 = M2C_FIELD(&gRacerShadowZ, s32 *, 0) + 0x80;
+    M2C_FIELD(&gRacerShadowZ, s32 *, 0) = temp_v1;
+    M2C_FIELD(&gRacerShadowZ, s32 *, -4) = (s32) (M2C_FIELD(&gRacerShadowZ, s32 *, -4) - 0x80);
+    M2C_FIELD(&gRacerShadowZ, s32 *, -8) = (s32) (M2C_FIELD(&gRacerShadowZ, s32 *, -8) + 0x80);
+    M2C_FIELD(&gRacerShadowZ, s32 *, -0xC) = (s32) (M2C_FIELD(&gRacerShadowZ, s32 *, -0xC) - 0x80);
     if (temp_v1 <= 0) {
-        func_80051BC4(&D_800B84F4);
+        func_80051BC4(&gRacerShadowZ);
     }
-    __base_D_800B84F0 = &D_800B84F0;
+    __base_D_800B84F0 = &gRacerShadowX;
     if ((*__base_D_800B84F0) <= 0) {
         func_80051B60(__base_D_800B84F0);
     }

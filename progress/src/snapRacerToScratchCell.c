@@ -20,8 +20,8 @@ extern s16 vehicleMoveDelta;
 extern s32 D_800B84CA;
 extern s32 racerX;
 extern s32 racerZ;
-extern s16 D_800B8518;
-extern s16 D_800B851A;
+extern s16 gScratchCellX;
+extern s16 gScratchCellZ;
 
 /* Snaps the scratch position to the 8192-unit cell grid and moves the racer's X/Z to that cell, offset by the vehicle's move delta. */ void snapRacerToScratchCell(void) {
     s32 temp_v1;
@@ -37,7 +37,7 @@ extern s16 D_800B851A;
     }
     D_800B842C = (u16) ((s32) (var_v0 - 0x100) >> 0xD);
     var_v0_2 = D_800B842C;
-    D_800B851A = var_v0_2 << 5;
+    gScratchCellZ = var_v0_2 << 5;
     temp = (s32 *)((s8 *)&racerZ + 0);
     temp_v1 = scratchPosZ - ((s32) (var_v0_2 << 0x15) >> 8);
     (*temp) = temp_v1;
@@ -52,7 +52,7 @@ extern s16 D_800B851A;
       D_800B842A = (u16) ((s32) (var_v0_2_2 - 0x100) >> 0xD);
     }
     
-    D_800B8518 = D_800B842A << 5;
+    gScratchCellX = D_800B842A << 5;
     (*(s32 *)((s8 *)&racerX + 0)) = (temp_v1_2 = scratchPosX - ((s32) (D_800B842A << 0x15) >> 8));
     (*(s32 *)((s8 *)&racerX + 8)) = (s32) (vehicleMoveDelta + temp_v1_2);
 }

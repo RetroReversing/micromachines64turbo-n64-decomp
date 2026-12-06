@@ -14,21 +14,21 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8004F558();                            /* extern */
 M2C_UNK updateRacerTrackSegment();                            /* extern */
-extern u16 D_800B84AA;
-extern s32 D_800B84B0;
+extern u16 gSegmentStepCount;
+extern s32 gRacerSegmentIndex;
 extern u16 D_800B84B8;
 extern s32 bestSegment;
 
-void func_8004F5D0(void) {
+void stepRacerTrackSegment(void) {
     u16 temp_v0;
 
     updateRacerTrackSegment();
-    D_800B84B0 = bestSegment;
-    temp_v0 = D_800B84AA + 1;
-    D_800B84AA = temp_v0;
+    gRacerSegmentIndex = bestSegment;
+    temp_v0 = gSegmentStepCount + 1;
+    gSegmentStepCount = temp_v0;
     if ((s16) temp_v0 == 5) {
         func_8004F558();
-        D_800B84AA = 0;
+        gSegmentStepCount = 0;
     }
     D_800B84B8 += 1;
 }

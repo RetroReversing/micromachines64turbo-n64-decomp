@@ -23,15 +23,15 @@ extern u16 racerHeading;
 extern s16 lastSegmentIndex;
 extern M2C_UNK vehicleMoveDelta;
 extern void *bestSegment;
-extern u16 D_800B84E2;
+extern u16 gDampLevel;
 extern u16 D_800B8520;
 extern s16 moveHeading;
-extern u16 D_800B8526;
+extern u16 gDampVelocity;
 extern s16 segmentHeading;
 extern s16 D_800B852E;
 extern s16 segmentIndex;
 extern u16 D_800B8548;
-extern s16 D_800B854A;
+extern s16 gDampDirection;
 
 /* Updates the racer's current track segment, heading and motion state from the best segment and the movement vector. */ void updateRacerTrackSegment(void) {
     s16 segIndex;
@@ -41,7 +41,7 @@ extern s16 D_800B854A;
 
     segIndex = M2C_FIELD(bestSegment, u8 *, 4) & 0x1F & 0xFF;
     segmentIndex = segIndex;
-    D_800B84E2 = D_80095CC8[segIndex];
+    gDampLevel = D_80095CC8[segIndex];
     segmentHeading = M2C_FIELD(bestSegment, u16 *, 8) & 0x7FF;
     moveHeading = atan2Angle(M2C_FIELD(&vehicleMoveDelta, s16 *, 0), M2C_FIELD(&vehicleMoveDelta, s16 *, 2));
     if (segmentIndex != 0) {
@@ -56,11 +56,11 @@ extern s16 D_800B854A;
     func_80050A50((segmentHeading - moveHeading) & 0x7FF);
     func_80050AC4((segmentHeading - moveHeading) & 0x7FF);
     flagXor = D_800B8520 ^ D_800B8548;
-    D_800B854A = flagXor;
+    gDampDirection = flagXor;
     if (flagXor != 0) {
-        signedSpeed = D_800B8526;
+        signedSpeed = gDampVelocity;
     } else {
-        signedSpeed = (u16) -(s32) D_800B8526;
+        signedSpeed = (u16) -(s32) gDampVelocity;
     }
     D_800B852E = (s16) signedSpeed;
     updateVehicleMotion();

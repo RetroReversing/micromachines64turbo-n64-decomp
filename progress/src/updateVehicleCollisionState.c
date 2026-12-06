@@ -13,7 +13,7 @@ extern s32 D_80095CC4;
 extern s32 racerSlotCount;
 extern void *collisionNodeList;
 extern s16 D_800B8420;
-extern s16 D_800B8428;
+extern s16 gDampedValue;
 extern void *lastCollidedNode;
 extern s32 scratchPosX;
 extern s32 scratchPosZ;
@@ -39,7 +39,7 @@ extern s32 engineSfxTable[];
   (*(u16 *)((s8 *)&vehicleMoveDelta + 2)) = (u16) (*(u16 *)((s8 *)vehicle + 0x3E));
   scratchPosX = (*(s32 *)((s8 *)vehicle + 0));
   scratchPosZ = (*(s32 *)((s8 *)vehicle + 4));
-  D_800B8428 = 0;
+  gDampedValue = 0;
   D_800B8536 = 0;
   lastSegmentIndex = 0;
   D_800B84A8 = 0;
@@ -95,7 +95,7 @@ extern s32 engineSfxTable[];
   }
   if (D_800B8536 != 0)
   {
-    D_800B8428 = 0;
+    gDampedValue = 0;
     (*(s16 *)((s8 *)vehicle + 0xB6)) = 0;
     if ((*(s16 *)((s8 *)vehicle + 0xA8)) == 0)
     {

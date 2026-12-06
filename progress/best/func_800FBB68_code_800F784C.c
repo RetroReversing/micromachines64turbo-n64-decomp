@@ -8,7 +8,7 @@ s32 func_80059160(s32, void *);
 s32 stringLength(void *);
 s32 getPadHeldButtons();
 s32 getPadPressedBits(void *);
-s32 lookupRaceTable();
+s32 func_800E89D0();
 s32 sumGroupSlots(u8, s32);
 s32 func_800E8A8C();
 s32 *func_800E8B6C(s32);
@@ -22,7 +22,7 @@ s32 updateRaceMenuChoice(s32);
 s32 func_800FEE28_code_800F784C();
 s32 func_8022489C_code_80222D60(void *, s16, s32);
 s32 drawMenuCursor(s32 *, void *, s32);
-s32 drawPulsingHighlight(void *, s32, s32);
+s32 func_80225034_code_80222D60(void *, s32, s32);
 s32 sprintf();
 extern void *gameState;
 extern s8 D_800AD1B0;
@@ -95,11 +95,12 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
   screenOffset = arg2;
 #define arg2 screenOffset
   temp_fp = (((*((u8 *) (((s8 *) gameState) + 0x2953))) * 0x510) + 0xA8) + gameState;
-  var_s1 = getPadPressedBits(gameState);
+  temp_s1 = getPadPressedBits(gameState);
   temp_s2 = getPadHeldButtons();
-  temp_v0 = var_s1 ^ D_801081E8;
-  D_801081E8 = (u16)var_s1;
-  temp_s1_2 = temp_v0 & D_801081E8;
+  temp_v0 = temp_s1 ^ D_801081E8;
+  temp_v1 = temp_s1 & 0xFFFF;
+  D_801081E8 = temp_v1;
+  temp_s1_2 = temp_v0 & temp_v1;
   temp_v1_2 = *((u8 *) (((s8 *) raceHudBase) + 0x6D4));
   switch (temp_v1_2)
   {
@@ -122,7 +123,7 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
       *((u8 *) (((s8 *) raceHudBase) + 0x6D8)) = 1U;
       *((u8 *) (((s8 *) gameState) + 0x2951)) = (u8) ((*((u8 *) (((s8 *) gameState) + 0x2951))) + 1);
       temp_s0 = *((u8 *) (((s8 *) gameState) + 0x2951));
-      if (((s32) temp_s0) >= lookupRaceTable(*((u8 *) (((s8 *) gameState) + 0x2950))))
+      if (((s32) temp_s0) >= func_800E89D0(*((u8 *) (((s8 *) gameState) + 0x2950))))
       {
         *((s8 *) (((s8 *) raceHudBase) + 0x6D4)) = 4;
       }
@@ -211,7 +212,7 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
     {
       temp_s0_3 = (var_s1 * 56) + 0x54C;
       func_8022489C_code_80222D60(temp_s0_3 + raceHudBase, temp_s2 >> 16, 0);
-      drawPulsingHighlight(temp_s0_3 + raceHudBase, var_s1 == (*((u8 *) (((s8 *) gameState) + 0x2950))), 0x1800);
+      func_80225034_code_80222D60(temp_s0_3 + raceHudBase, var_s1 == (*((u8 *) (((s8 *) gameState) + 0x2950))), 0x1800);
       drawMenuCursor(func_800E8B6C(var_s1), temp_s0_3 + raceHudBase, 0);
       var_s1 += 1;
       var_s0 = var_s1 * 8;
@@ -250,7 +251,7 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
         var_s2 = 0;
         temp_s4 = var_s1_2 * 0x14;
         loop_43:
-        if (var_s2 < lookupRaceTable(var_s1_2))
+        if (var_s2 < func_800E89D0(var_s1_2))
         {
           var_s3 = getSlotTier(temp_fp, var_s1_2, var_s2);
           var_s0_2 = inline_fn(var_s2);
@@ -397,7 +398,7 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
     else
     {
       temp_s0_5 = *((u8 *) (((s8 *) gameState) + 0x2951));
-      if (((s32) temp_s0_5) >= lookupRaceTable(*((u8 *) (((s8 *) gameState) + 0x2950))))
+      if (((s32) temp_s0_5) >= func_800E89D0(*((u8 *) (((s8 *) gameState) + 0x2950))))
       {
         var_s1_3 = 0;
         if ((*((u8 *) (((s8 *) gameState) + 0x70))) == 0)
@@ -405,7 +406,7 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
           do
           {
             loop_89:
-            if (var_s1_3 < lookupRaceTable(*((u8 *) (((s8 *) gameState) + 0x2950))))
+            if (var_s1_3 < func_800E89D0(*((u8 *) (((s8 *) gameState) + 0x2950))))
             {
               temp_ret = sumGroupSlots(*((u8 *) (((s8 *) gameState) + 0x2950)), var_s1_3); temp_a1_2 = temp_fp + (temp_ret / 10);
               *((u8 *) (((s8 *) temp_a1_2) + 0x392)) = (u8) ((*((u8 *) (((s8 *) temp_a1_2) + 0x392))) | (1 << ((temp_ret % 10) - 1))); var_s1_3 += 1;

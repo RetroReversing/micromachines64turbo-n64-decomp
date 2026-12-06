@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern u16 D_800B842C;
-extern M2C_UNK D_800B84F4;
-extern u16 D_800B851A;
+extern M2C_UNK gRacerShadowZ;
+extern u16 gScratchCellZ;
 
 void func_80051BC4(s32 *arg0) {
     s32 temp_v1;
@@ -24,8 +24,8 @@ void func_80051BC4(s32 *arg0) {
     temp_v1 = ((s32) -*arg0 >> 0xD) + 1;
     do { D_800B842C -= temp_v1; } while (0);
     do { temp_v1_2 = temp_v1 << 5; } while (0);
-    D_800B851A -= temp_v1_2;
+    gScratchCellZ -= temp_v1_2;
     temp_v1_3 = temp_v1_2 << 8;
-    M2C_FIELD(&D_800B84F4, s32 *, 0) = (s32) (temp_v1_3 + M2C_FIELD(&D_800B84F4, s32 *, 0));
-    M2C_FIELD(&D_800B84F4, s32 *, -8) = (s32) (temp_v1_3 + M2C_FIELD(&D_800B84F4, s32 *, -8));
+    M2C_FIELD(&gRacerShadowZ, s32 *, 0) = (s32) (temp_v1_3 + M2C_FIELD(&gRacerShadowZ, s32 *, 0));
+    M2C_FIELD(&gRacerShadowZ, s32 *, -8) = (s32) (temp_v1_3 + M2C_FIELD(&gRacerShadowZ, s32 *, -8));
 }

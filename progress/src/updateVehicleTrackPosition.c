@@ -1,7 +1,7 @@
 s32 loadTransformMatrix();
 s32 setTransformOrigin(s32 *);
 s32 transformPointByMatrix(s32 *, s32 *);
-s32 func_8004F364();
+s32 updateScratchTarget();
 extern s32 viewCamera;
 extern s32 D_800B83E0;
 extern s32 D_800B83F0;
@@ -34,7 +34,7 @@ extern s32 D_80209528;
         transformPointByMatrix(&vehicleMoveDelta, &D_800B83F0);
         do { (*(u16 *)((s8 *)&vehicleMoveDelta + 0)) = (u16) D_800B83F2;
         (*(u16 *)((s8 *)&vehicleMoveDelta + 2)) = (u16) (*(u16 *)((s8 *)&D_800B83F0 + 6));
-        if (func_8004F364() & 0xFF) {
+        if (updateScratchTarget() & 0xFF) {
             D_800B8536 = 1;
             trackInRangeFlag = 1;
         }

@@ -17,18 +17,18 @@ s32 advanceRacerPosition();
 s32 func_80051B60();
 s32 func_80051BC4();
 extern u8 stopOnFirstSelect;
-extern s32 D_800B84F0;
-extern s32 D_800B84F4;
+extern s32 gRacerShadowX;
+extern s32 gRacerShadowZ;
 extern u8 bestTargetInitDone;
 
-u8 func_8004F64C(void) {
+u8 stepRacerSearch(void) {
     s32 *__base_D_800B84F4;
     s32 *__base_D_800B84F0;
-    __base_D_800B84F4 = &D_800B84F4;
+    __base_D_800B84F4 = &gRacerShadowZ;
     if ((*__base_D_800B84F4) <= 0) {
         func_80051BC4(__base_D_800B84F4);
     }
-    __base_D_800B84F0 = &D_800B84F0;
+    __base_D_800B84F0 = &gRacerShadowX;
     if ((*__base_D_800B84F0) <= 0) {
         func_80051B60(__base_D_800B84F0);
     }

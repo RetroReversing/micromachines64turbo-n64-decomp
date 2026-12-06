@@ -20,10 +20,10 @@ extern s32 bestTargetX;
 extern u16 racerHeading;
 extern s32 vehicleMoveDelta;
 extern struct { u16 value; } D_800B84CA;
-extern s16 D_800B84E2;
-extern s32 D_800B84F0;
+extern s16 gDampLevel;
+extern s32 gRacerShadowX;
 extern s16 D_800B8520;
-extern s16 D_800B8526;
+extern s16 gDampVelocity;
 extern u16 segmentHeading;
 extern s16 D_800B853A;
 extern s16 D_800B853C;
@@ -46,14 +46,14 @@ void updateVehicleMotion(void) {
     headingCos = fixedCos12(racerHeading) >> 4;
     headingSin = fixedSin12(racerHeading);
     (void)&deltaX;
-    deltaX = (*(s32 *)((s8 *)&D_800B84F0 + 0)) - (*(s32 *)((s8 *)&bestTargetX + 0));
+    deltaX = (*(s32 *)((s8 *)&gRacerShadowX + 0)) - (*(s32 *)((s8 *)&bestTargetX + 0));
     (void)&deltaZ;
-    deltaZ = (*(s32 *)((s8 *)&D_800B84F0 + 4)) - (*(s32 *)((s8 *)&bestTargetX + 4));
+    deltaZ = (*(s32 *)((s8 *)&gRacerShadowX + 4)) - (*(s32 *)((s8 *)&bestTargetX + 4));
     newPosX = (((s32) (deltaX * headingCos) >> 8) + (*(s32 *)((s8 *)&bestTargetX + 0))) - ((s32) ((((s32) (headingSin << 0xC) >> 0x10)) * deltaZ) >> 8);
-    (*(s32 *)((s8 *)&D_800B84F0 + 0)) = newPosX;
-    (*(s32 *)((s8 *)&D_800B84F0 + 4)) = (s32) (((s32) ((((s32) (headingSin << 0xC) >> 0x10)) * deltaX) >> 8) + (*(s32 *)((s8 *)&bestTargetX + 4)) + ((s32) (headingCos * deltaZ) >> 8));
-    (*(s32 *)((s8 *)&D_800B84F0 + (-8))) = (s32) (*(s32 *)((s8 *)&bestTargetX + 0));
-    (*(s32 *)((s8 *)&D_800B84F0 + (-4))) = (s32) (*(s32 *)((s8 *)&bestTargetX + 4));
+    (*(s32 *)((s8 *)&gRacerShadowX + 0)) = newPosX;
+    (*(s32 *)((s8 *)&gRacerShadowX + 4)) = (s32) (((s32) ((((s32) (headingSin << 0xC) >> 0x10)) * deltaX) >> 8) + (*(s32 *)((s8 *)&bestTargetX + 4)) + ((s32) (headingCos * deltaZ) >> 8));
+    (*(s32 *)((s8 *)&gRacerShadowX + (-8))) = (s32) (*(s32 *)((s8 *)&bestTargetX + 0));
+    (*(s32 *)((s8 *)&gRacerShadowX + (-4))) = (s32) (*(s32 *)((s8 *)&bestTargetX + 4));
     func_800509BC();
     if (D_800B8520 != 0) {
         steerHeading = segmentHeading ^ 0xF800;
@@ -61,9 +61,9 @@ void updateVehicleMotion(void) {
         steerHeading = segmentHeading;
     }
     moveHeading16 = (s16)steerHeading;
-    (*(u16 *)((s8 *)&vehicleMoveDelta + 0)) = (u16) ((s32) (D_800B8526 * fixedCos12(moveHeading16)) >> 0xC);
-    (*(s16 *)((s8 *)&vehicleMoveDelta + 2)) = (s16) ((s32) (D_800B8526 * fixedSin12(moveHeading16)) >> 0xC);
-    speedScaled = (s32) (D_800B8420 * *(s16 *)(D_80095D08 + (D_800B84E2 * 2))) >> 8;
+    (*(u16 *)((s8 *)&vehicleMoveDelta + 0)) = (u16) ((s32) (gDampVelocity * fixedCos12(moveHeading16)) >> 0xC);
+    (*(s16 *)((s8 *)&vehicleMoveDelta + 2)) = (s16) ((s32) (gDampVelocity * fixedSin12(moveHeading16)) >> 0xC);
+    speedScaled = (s32) (D_800B8420 * *(s16 *)(D_80095D08 + (gDampLevel * 2))) >> 8;
     { s32 first_input = segmentHeading;
     steerHeading = ({
       s32 phase = ({ first_input & 0x7FF; });

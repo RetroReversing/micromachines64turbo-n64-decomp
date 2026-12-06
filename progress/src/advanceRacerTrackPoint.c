@@ -25,8 +25,8 @@ extern s32 gridPos;
 extern s32 D_800B84B8;
 extern s16 D_800B84BA;
 extern s32 racerX;
-extern s32 D_800B84F0;
-extern s32 D_800B84F4;
+extern s32 gRacerShadowX;
+extern s32 gRacerShadowZ;
 extern u16 D_800B84F6;
 extern s32 tieCellEntry;
 extern s32 tieCellIndex;
@@ -49,10 +49,10 @@ extern s32 tieCellIndex;
         return;
     }
     D_800B84BA = (s16) ((u16) D_800B84BA + 1);
-    pointBase = (s8 *)&D_800B84F4;
+    pointBase = (s8 *)&gRacerShadowZ;
     pointStep = (u16 *)(pointBase + (-6));
     deltaZ = D_800B84F6 - (*pointStep);
-    deltaX = (*(u16 *)((s8 *)&D_800B84F4 + (-2))) - (*(u16 *)((s8 *)&D_800B84F4 + (-0xA)));
+    deltaX = (*(u16 *)((s8 *)&gRacerShadowZ + (-2))) - (*(u16 *)((s8 *)&gRacerShadowZ + (-0xA)));
     segmentLength = func_80050B44(deltaX, deltaZ);
     angle = atan2Angle(deltaX, deltaZ);
     headingOffset = angle + 0x40;
@@ -60,13 +60,13 @@ extern s32 tieCellIndex;
     if (headingOffset >= 0x800) {
         heading = angle - 0xFC0;
     }
-    (*(s32 *)((s8 *)&D_800B84F4 + 0)) = (s32) (((s32) (segmentLength * fixedSin12(heading)) >> 0xC) + (*(s32 *)((s8 *)&D_800B84F4 + (-8))));
-    (*(s32 *)((s8 *)&D_800B84F4 + (-4))) = (s32) (((s32) (segmentLength * fixedCos12(heading)) >> 0xC) + (*(s32 *)((s8 *)&D_800B84F4 + (-0xC))));
-    if ((*(s32 *)((s8 *)&D_800B84F4 + 0)) <= 0) {
-        func_80051BC4(&D_800B84F4);
+    (*(s32 *)((s8 *)&gRacerShadowZ + 0)) = (s32) (((s32) (segmentLength * fixedSin12(heading)) >> 0xC) + (*(s32 *)((s8 *)&gRacerShadowZ + (-8))));
+    (*(s32 *)((s8 *)&gRacerShadowZ + (-4))) = (s32) (((s32) (segmentLength * fixedCos12(heading)) >> 0xC) + (*(s32 *)((s8 *)&gRacerShadowZ + (-0xC))));
+    if ((*(s32 *)((s8 *)&gRacerShadowZ + 0)) <= 0) {
+        func_80051BC4(&gRacerShadowZ);
     }
     {
-        s32 *p0 = &D_800B84F0;
+        s32 *p0 = &gRacerShadowX;
         if (*p0 <= 0) {
             func_80051B60(p0);
         }

@@ -3,7 +3,7 @@ void updateBestCellTarget(void);
 s32 loadRacerBoundaryRecord(void *);
 extern void *selectedCellEntry;
 extern s32 cellIndex;
-extern s32 D_800B84B0;
+extern s32 gRacerSegmentIndex;
 extern u8 stopOnFirstSelect;
 extern s16 D_800B84E4;
 extern void *segmentGrid;
@@ -32,7 +32,7 @@ extern s16 D_800B8540;
         do {
             if ((minX >= (s32) *(u8 *)((s8 *)cellEntry + 0)) && ((s32) *(u8 *)((s8 *)cellEntry + 2) >= maxX) && (minZ >= (s32) *(u8 *)((s8 *)cellEntry + 1)) && ((s32) *(u8 *)((s8 *)cellEntry + 3) >= maxZ)) {
                 selectedCellEntry = cellEntry;
-                if (cellEntry != (void *) D_800B84B0) {
+                if (cellEntry != (void *) gRacerSegmentIndex) {
                     loadRacerBoundaryRecord(cellEntry);
                     if ((chooseRacerTargetPoint() & 0xFF) && (D_800B84E4 != 0)) {
                         updateBestCellTarget();

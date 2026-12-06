@@ -9,9 +9,9 @@ extern s32 racerX;
 extern u16 D_800B84EA;
 extern s32 racerZ;
 extern u16 D_800B84EE;
-extern s32 D_800B84F0;
+extern s32 gRacerShadowX;
 extern u16 D_800B84F2;
-extern s32 D_800B84F4;
+extern s32 gRacerShadowZ;
 extern u16 D_800B84F6;
 extern s32 tieCellEntry;
 extern void *segmentGrid;
@@ -53,7 +53,7 @@ unsigned int __repair_phase_var_v0;
   for (;;)
   {
     func_8004FC10();
-    if (racerX <= D_800B84F0)
+    if (racerX <= gRacerShadowX)
     {
       D_800B8530 = D_800B84F2;
       var_v0_2 = D_800B84EA;
@@ -64,7 +64,7 @@ unsigned int __repair_phase_var_v0;
       var_v0_2 = D_800B84F2;
     }
     D_800B853E = var_v0_2;
-    if (racerZ <= D_800B84F4)
+    if (racerZ <= gRacerShadowZ)
     {
       D_800B8532 = D_800B84F6;
       var_v0_2 = D_800B84EE;

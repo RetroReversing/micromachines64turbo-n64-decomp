@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern s16 racerLineSlopeA;
 extern M2C_UNK racerX;
-extern M2C_UNK D_800B84F4;
+extern M2C_UNK gRacerShadowZ;
 extern s16 targetAxisSelect;
 
 int abs(int);
@@ -26,7 +26,7 @@ void func_8004FC10(void) {
       s16 var_v0_1; var_v0_1 = 0x7FFF;
       racerLineSlopeA = (s16) var_v0_1;
     } else {
-      s16 var_v0_2_; var_v0_2_ = (s32) ((M2C_FIELD(&D_800B84F4, s32 *, 0) - M2C_FIELD(&D_800B84F4, s32 *, -8)) << 8) / (s32) (M2C_FIELD(&D_800B84F4, s32 *, -4) - M2C_FIELD(&D_800B84F4, s32 *, -0xC));
+      s16 var_v0_2_; var_v0_2_ = (s32) ((M2C_FIELD(&gRacerShadowZ, s32 *, 0) - M2C_FIELD(&gRacerShadowZ, s32 *, -8)) << 8) / (s32) (M2C_FIELD(&gRacerShadowZ, s32 *, -4) - M2C_FIELD(&gRacerShadowZ, s32 *, -0xC));
       racerLineSlopeA = (s16) var_v0_2_;
     }
     

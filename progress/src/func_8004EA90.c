@@ -17,7 +17,7 @@ M2C_UNK func_8004B210(M2C_UNK *, s32 *);            /* extern */
 extern s32 D_800B8424;
 extern M2C_UNK D_800B8458;
 extern M2C_UNK D_800B8478;
-extern s32 D_800B84B0;
+extern s32 gRacerSegmentIndex;
 extern M2C_UNK *segmentGrid;
 extern M2C_UNK D_80209528;
 extern s32 D_80209534;
@@ -29,7 +29,7 @@ void func_8004EA90(void) {
     s32 temp_lo;
     s32 temp_s0;
 
-    D_800B84B0 = 0;
+    gRacerSegmentIndex = 0;
     segmentGrid = &D_80209528;
     temp_s0 = D_80209534;
     D_800B8424 = temp_s0;
