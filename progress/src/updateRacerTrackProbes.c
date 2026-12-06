@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800E430C(s16, void *, s32);        /* extern */
+s32 updateTrackProbeNearest(s16, void *, s32);        /* extern */
 s32 updateTrackProbe(s16, void *, s32);        /* extern */
 extern s32 raceMode;
 extern u8 cameraHoldFlag;
@@ -48,7 +48,7 @@ s32 __repair_phase_temp_s0;
       do { tableOffset = (wrappedIndex & 0xFFFF) * 3; } while (0);
       updateTrackProbe(*(&D_8012502A + tableOffset), racer + 0x80, 0x46);
       updateTrackProbe(*(&D_8012502C + tableOffset), racer + 0x94, 0x46);
-      func_800E430C(*(&recordDestTable + tableOffset), racer + 0xA8, 0x46);
+      updateTrackProbeNearest(*(&recordDestTable + tableOffset), racer + 0xA8, 0x46);
       (*(u8 *)((s8 *)racer + 0x68)) = 0U;
     }
     else
@@ -59,7 +59,7 @@ s32 __repair_phase_temp_s0;
       probeTableValue = *(&recordDestTable + __repair_phase_temp_s0);
       probeTarget = racer + 0xA8;
       block_10:
-      func_800E430C(probeTableValue, probeTarget, 0x46);
+      updateTrackProbeNearest(probeTableValue, probeTarget, 0x46);
     }
     (*(s16 *)((s8 *)racer + 0xBC)) = 0;
   }
