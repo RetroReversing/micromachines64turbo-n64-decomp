@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern M2C_UNK piAccessQueue;
+extern M2C_UNK __osPiAccessQueue;
 
-void func_80077E00(void) {
-    osSendMesg(&piAccessQueue, 0, 0);
+/* Releases the PI access queue by sending a null message to it, letting the next queued PI request run. */ void __osPiRelAccess(void) {
+    osSendMesg(&__osPiAccessQueue, 0, 0);
 }

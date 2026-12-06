@@ -33,7 +33,7 @@ extern s32 piAccessQueueEnabled;
 extern M2C_UNK piThread;
 extern M2C_UNK piEventQueue;
 extern M2C_UNK piEventMsgBuf;
-extern M2C_UNK piAccessQueue;
+extern M2C_UNK __osPiAccessQueue;
 extern M2C_UNK __osDevMgrMain;
 extern M2C_UNK osPiRawStartDma;
 extern M2C_UNK osEPiRawStartDma;
@@ -65,7 +65,7 @@ void osCreatePiManager(s32 priority, M2C_UNK *cmdQueue, M2C_UNK *cmdBuf, M2C_UNK
         }
         savedInt = __osDisableInt();
         (*devMgrActive) = 1;
-        piDevMgrAccessQueue = &piAccessQueue;
+        piDevMgrAccessQueue = &__osPiAccessQueue;
         piDevMgrDma = &osPiRawStartDma;
         piDevMgrEvtQueue = eventQueue;
         piDevMgrThread = &piThread;

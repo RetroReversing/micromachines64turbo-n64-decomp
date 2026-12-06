@@ -16,10 +16,10 @@ M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
 extern s32 piAccessQueueEnabled;
 extern M2C_UNK piMesgBuf;
-extern M2C_UNK piAccessQueue;
+extern M2C_UNK __osPiAccessQueue;
 
 /* Enables parallel-interface access queueing and posts the initial access token to the queue. */ void piCreateAccessQueue(void) {
     piAccessQueueEnabled = 1;
-    osCreateMesgQueue(&piAccessQueue, &piMesgBuf, 1);
-    osSendMesg(&piAccessQueue, 0, 0);
+    osCreateMesgQueue(&__osPiAccessQueue, &piMesgBuf, 1);
+    osSendMesg(&__osPiAccessQueue, 0, 0);
 }
