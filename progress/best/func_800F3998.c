@@ -54,7 +54,7 @@ s32 func_800F30A8();
 s32 buildScreenTextureDisplayList();
 s32 playMenuAltSfx();
 s32 playMenuSfxAlt2();
-s32 func_800FEEAC_code_800F784C();
+s32 playHudTransitionSfx();
 s32 setHudSlotEntry();
 s32 getHudSlotReady();
 extern u8 altSoundMode;
@@ -405,7 +405,7 @@ switch_1_16:
                 if ((getPadPressedBits() & 0x9000) && !(isMenuAnimRunning(M2C_FIELD(raceHudBase, u8 *, 0x88C)) & 0xFF)) {
                     M2C_FIELD(raceHudBase, u16 *, 0x898) = 5U;
                     startMenuAnim(raceHudBase + 0x88C, 3, 0xF, 0, 0, 0x140, 1);
-                    func_800FEEAC_code_800F784C();
+                    playHudTransitionSfx();
                 }
                 goto block_145;
             case 5:                                 /* switch 2 */
@@ -482,7 +482,7 @@ switch_1_18:
                     startMenuAnim(raceHudBase + 0x88C, 3, 0xF, 0, 0, 0x140, 1);
                     startMenuAnim(raceHudBase + 0x38A, 3, 0xF, 0, 0, -0x140, 1);
                     playMenuAltSfx();
-                    func_800FEEAC_code_800F784C();
+                    playHudTransitionSfx();
                 }
                 goto block_145;
             case 7:                                 /* switch 2 */

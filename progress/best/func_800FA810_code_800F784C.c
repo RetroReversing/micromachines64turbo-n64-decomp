@@ -31,7 +31,7 @@ s32 setRaceHudScreen(s32, s32, s32);
 s32 updateRaceMenuChoice(s32);
 s32 drawRaceRankPanel(s32, s16);
 s32 advanceRaceHudPage();
-s32 func_800FEEAC_code_800F784C();
+s32 playHudTransitionSfx();
 s32 osVirtualToPhysical(s32);
 s32 sprintf(s32 *, s32, s32 *);
 extern s32 raceObjectCount;
@@ -231,7 +231,7 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
         startMenuAnim(raceHudBase + 0x5CE, 2, 0xF, 7, -0x55, 0x96, 1);
         startMenuAnim(raceHudBase + 0x5CF, 2, 7, 7, 0x28, -0x6E, 1);
         startMenuAnim(raceHudBase + 0x5D0, 2, 0xF, 7, 0x4B0, 0xBB8, 1);
-        func_800FEEAC_code_800F784C();
+        playHudTransitionSfx();
       }
       if ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) == (raceObjectCount - 1))
       {

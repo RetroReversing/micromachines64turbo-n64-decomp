@@ -17,7 +17,7 @@ s32 setHudPanelTint(); /* extern */
 s32 initHudPanel(void *, s32, s32, s32, s32, s32, s32, s32); /* extern */
 s32 startMenuTransition(s32, s32);            /* extern */
 s32 playMenuSfxAlt2();              /* extern */
-s32 func_800FEEAC_code_800F784C();              /* extern */
+s32 playHudTransitionSfx();              /* extern */
 s32 updateRaceHudSlotQueue(void);        /* extern */
 s32 initCenteredHudPanel(void *, void *, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
 extern s32 racersFinished;
@@ -192,7 +192,7 @@ block_61:
     (*(s16 *)((s8 *)raceHudBase + 0x898)) = 0;
     startMenuAnim(raceHudBase + 0x88C, 3, 0xF, 0, 0, 0x140, 1);
     startMenuAnim(raceHudBase + 0x88D, 3, 0xF, 0, 0, 0x140, 1);
-    func_800FEEAC_code_800F784C();
+    playHudTransitionSfx();
     return;
 block_62:
     (*(s16 *)((s8 *)raceHudBase + 0x898)) = 4;

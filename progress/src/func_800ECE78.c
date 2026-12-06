@@ -41,7 +41,7 @@ void setRaceStatusText();
 void playMenuSfx();
 void playMenuAltSfx();
 void playMenuSfxAlt2();
-void func_800FEEAC_code_800F784C();
+void playHudTransitionSfx();
 void setMenuHudPos();
 s32 drawMenuCursor();
 s32 drawPulsingHighlight();
@@ -142,7 +142,7 @@ s32 func_800ECE78(void) {
                 computeHudGroupIndex();
                 startMenuAnim(raceHudBase + 0x88D, 3, 0xF, 0, 0U, 0x140U, 1U);
                 startMenuAnim(raceHudBase + 0x88C, 3, 0xF, 0, 0U, -0x140U, 1U);
-                func_800FEEAC_code_800F784C();
+                playHudTransitionSfx();
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0x11U;
             }
             goto block_87;
@@ -171,7 +171,7 @@ s32 func_800ECE78(void) {
                 computeHudGroupIndex();
                 startMenuAnim(raceHudBase + 0x88D, 3, 0xF, 0, 0U, 0x140U, 1U);
                 startMenuAnim(raceHudBase + 0x88C, 3, 0xF, 0, 0U, -0x140U, 1U);
-                func_800FEEAC_code_800F784C();
+                playHudTransitionSfx();
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0x12U;
             }
             goto block_87;
@@ -194,7 +194,7 @@ s32 func_800ECE78(void) {
             }
             if (temp_s1_2 & 0x9000) {
                 playMenuAltSfx();
-                func_800FEEAC_code_800F784C();
+                playHudTransitionSfx();
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0x15U;
                 lookupHudGroupEntry((s32) hudFoundGroup, (s32) *(hudFoundEntry + hudFoundGroup));
                 M2C_FIELD(gameState, u8 *, 0x72) = (u8) unset_v0;
@@ -235,7 +235,7 @@ s32 func_800ECE78(void) {
                 computeHudGroupIndex();
                 startMenuAnim(raceHudBase + 0x88D, 3, 0xF, 0, 0U, 0x140U, 1U);
                 startMenuAnim(raceHudBase + 0x88C, 3, 0xF, 0, 0U, 0x140U, 1U);
-                func_800FEEAC_code_800F784C();
+                playHudTransitionSfx();
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0x13U;
             }
             goto block_87;
@@ -260,7 +260,7 @@ s32 func_800ECE78(void) {
                 computeHudGroupIndex();
                 startMenuAnim(raceHudBase + 0x88D, 3, 0xF, 0, 0U, 0x140U, 1U);
                 startMenuAnim(raceHudBase + 0x88C, 3, 0xF, 0, 0U, 0x140U, 1U);
-                func_800FEEAC_code_800F784C();
+                playHudTransitionSfx();
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0x14U;
             }
             goto block_87;

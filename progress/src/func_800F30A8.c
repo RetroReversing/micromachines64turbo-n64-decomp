@@ -22,7 +22,7 @@ s32 func_800F211C();
 s32 initializeRaceHudPlayers();
 s32 func_800F2F94();
 s32 updateRaceObjectCounts();
-s32 func_800FEEAC_code_800F784C();
+s32 playHudTransitionSfx();
 s32 resetHudSlots();
 extern s32 raceMode;
 extern u8 altSoundMode;
@@ -257,7 +257,7 @@ char *__repair_phase___base_D_80108178;
             startMenuAnim(raceHudBase + 0x88D, 3, 0xF, 0, 0, 0x140, 1);
           }
           initializeRaceHudPlayers();
-          func_800FEEAC_code_800F784C();
+          playHudTransitionSfx();
         }
         *((s16 *) (((char *) raceHudBase) + 0x898)) = 0;
       }

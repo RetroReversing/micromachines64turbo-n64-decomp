@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
-void func_800FEEAC_code_800F784C(void) {
+/* Plays sound effect 0x35 at the centre of the screen; used when a race HUD screen transition starts. */ void playHudTransitionSfx(void) {
     playSfxAtPosition(0x35, 0, 0x7F, 0);
 }

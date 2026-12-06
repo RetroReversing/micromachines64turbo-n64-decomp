@@ -11,7 +11,7 @@ s32 func_800EABB0();
 s32 updateBlinkPhase();
 s32 setRaceHudPage();
 s32 setRaceHudScreen();
-s32 func_800FEEAC_code_800F784C();
+s32 playHudTransitionSfx();
 s32 getHudSlotReady();
 s32 func_80227A24_code_80222D60(s16, s32, s32, f32, f32, f32, s32, s32);
 s32 func_802290D8();
@@ -62,7 +62,7 @@ inline static s32 inline_fn(u8 arg0) { return (s32)arg0; }
       D_80125FE8 = 1;
       *((s32 **) (((char *) raceHudBase) + 0xFC8)) = D_801081D0;
       startMenuAnim(raceHudBase + 0xFCE, 3, 0xF, 0, 0, 0x140, 1);
-      func_800FEEAC_code_800F784C();
+      playHudTransitionSfx();
       *((u8 *) (((char *) raceHudBase) + 0x58E)) = (nextState = 2);
     }
     break;

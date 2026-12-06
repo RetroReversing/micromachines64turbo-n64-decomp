@@ -4,7 +4,7 @@ s32 startMenuTransition(s32, s32);
 s32 getHudString(s32);
 s32 handleRaceHudPageChange(void);
 s32 setRaceStatusText(s32, s32);
-s32 func_800FEEAC_code_800F784C();
+s32 playHudTransitionSfx();
 extern u8 D_8009328E;
 extern s32 D_800939C4;
 extern s32 D_800939E4;
@@ -30,7 +30,7 @@ extern s8 D_80108338;
     startMenuAnim(raceHudBase + 0xFCE, 3, 0xF, 0, 0, 0x140, 1);
   }
   startMenuAnim(raceHudBase + 0xFCC, 3, 0xF, 0, 0, 0x140, 1);
-  func_800FEEAC_code_800F784C();
+  playHudTransitionSfx();
   screenIndex = hudScreen - 4;
   if (screenIndex < 0xAU)
   {

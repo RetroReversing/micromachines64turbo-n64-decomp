@@ -1,7 +1,7 @@
 s32 startMenuAnim();
 s32 startMenuTransition(s32, s32);
 s32 isRaceEndState();
-s32 func_800FEEAC_code_800F784C();
+s32 playHudTransitionSfx();
 extern s32 raceObjectCount;
 extern u8 *gameState;
 extern u8 *raceHudBase;
@@ -44,7 +44,7 @@ extern u8 *raceHudBase;
     }
     *(s16 *)(raceHudBase + 0x898) = 0xA;
     startMenuAnim(raceHudBase + 0x88C, 3, 0xF, 0, 0, 0x140, 1);
-    func_800FEEAC_code_800F784C();
+    playHudTransitionSfx();
     playerIndex = 0;
     firstPlayerIndex = 0;
     if (raceObjectCount > firstPlayerIndex)
