@@ -8502,15 +8502,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b11359bf0c410cf319d81fa8fc4a023cb1ce62a29e07d0242e673f9714176759"
  },
  {
-  "function": "updateRacerPhysicsFrame",
-  "text": "Session 2026-11-29: recompiled the m2c-cleaned candidate (rev 54a1d328d8ca271a7001): 6070, worse than saved best 3994. Frame is -0x28 vs target -0x30, so every stack slot is shifted (sw $ra at 0x24 vs 0x2c, $s2 at 0x20 vs 0x28). Target has beqz x2 and andi $s1,0xff x2 that the candidate lacks, and the ranged-divide constant is still 0x80010003 vs target 0x00020005. Not yet tried: restoring the saved best (get_candidate base=saved_best) and then changing only the frame. Next step: restore saved_best, add the locals needed to make the frame exactly 0x30, then fix the 0x00020005 constant before touching registers.",
-  "by": "claude-haiku-4",
-  "created_at": 1795916771.9680052,
-  "score_before": 5785,
-  "score_after": 5785,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2285d51cf8d48a3dbae66e817465ff099b64148655af7755eda4d2ebdd09c513"
- },
- {
   "function": "func_800F30A8",
   "text": "Draft as supplied has many undeclared D_ symbols and repair artifacts; I rewrote it cleanly (revision ea10547d087a8a9bff93, score 4020, 92.9%). The saved best is 1150 (a different revision, use get_candidate(base=\"saved_best\")). Remaining diffs: (1) the `if (D_80093274 > 1)` guard is emitted as slti/bnez in mine but slt/beqz with a loaded D_80093274 in target, so the loop guard should compare against the global directly (`D_80093274 > 1` written as `1 < D_80093274`); (2) D_80108178 index: target computes the base sum with $s3 before $s2 (register order); (3) the D_80108198 loop uses `D_80108174 + 1` then `% 3` and target keeps the sll/addu index as `*(u8*)(D_80096A0C+0x2950)*3`, do/while with lbu reload.\nClean rewrite of func_800F30A8 as plain C with direct u8 field accesses; compiled once.\nScore 4020 (92.9%), worse than saved best 1150. Mismatch starts at target row 297: loop guard slt/beqz vs my slti/bnez.",
   "by": "claude-haiku-8",
@@ -19666,15 +19657,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:054392d36119f7818b355fd4ce18a18cbd1622ef4ef05c4a932e95572bed5e3e"
  },
  {
-  "function": "updateRacerPhysicsFrame",
-  "text": "Two compiles of a 50-insn stub (first block only, score 42529). The stub cannot be judged against a 462-insn target. The saved_best source was not re-compiled in full this session.\nNo improvement over the saved best (3994, historical). Frame mismatch confirmed: target addiu $sp,-0x30 with sw $ra 0x2c, $s2 0x28, $s1 0x24, $s0 0x20; draft frame is -0x18.",
-  "by": "claude-haiku-8",
-  "created_at": 1795946212.9046872,
-  "score_before": 3994,
-  "score_after": 3994,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2285d51cf8d48a3dbae66e817465ff099b64148655af7755eda4d2ebdd09c513"
- },
- {
   "function": "func_800F30A8",
   "text": "Not matched. Rewriting the messy draft cleanly (revision c8c4c47d2bf9619a5646) scored 9765, worse than saved_best 1150 (revision ea10547d087a8a9bff93 per earlier handoff, score 4020). Measured first mismatch: target at insn 281 begins with `lui/lw $v0, D_80096A0C; lbu $v1,0x70($v0); beqz $v1` then a `beq $v1,$v0` against 1 (case-0 of the 0x70 switch / st checks), but mine tests `bnez` first and uses $v1 for the base, so the outer if/else ordering around the `st = D_80096A0C[0x70]` load is wrong. Unexplored: the 0x71 switch and the 0x70==0 branch nesting. Next step: start from get_candidate(base=\"saved_best\") and fix the structure at the `if (*(0x70)==0)` / `switch(0x71)` boundary before touching registers.",
   "by": "claude-haiku-4",
@@ -21926,15 +21908,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
  },
  {
-  "function": "updateRacerPhysicsFrame",
-  "text": "Flat pointer-arithmetic rewrite of the m2c draft with goto done_tail; one compile plus structural review of the diff\nscore 9425 vs saved best 3994; 121 differing rows. Frame -0x28 vs target -0x30 (target saves ra,s2,s1,s0), divide block wrong (target lui 2 / ori 5 / multu / mfhi, draft divides by 0x7FFF). Branch structure differs (target has beqz x4, andi 0xff x2). Not compiled: restoring saved_best.",
-  "by": "claude-haiku-5",
-  "created_at": 1795952354.477021,
-  "score_before": 3994,
-  "score_after": 3994,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2285d51cf8d48a3dbae66e817465ff099b64148655af7755eda4d2ebdd09c513"
- },
- {
   "function": "func_800F211C",
   "text": "Not matched. Rewriting the 490-insn body from scratch as a short stub reached only 148/490 insns (score 37165), so the stub was discarded. Start from saved_best (score 11160, m2c-style draft); its blockers are undeclared globals D_80096A0C/D_80108220 (declare as u8 *), D_80093270/74, the stray __repair_branch var, and goto/do-while artifacts. Next step: restore saved_best, fix declarations, and rebuild the control flow block by block against get_assembly, starting with the prologue (addiu $sp,-0x60; saves s0-s7, fp, ra) and the first 0x6E>=5 branch.",
   "by": "claude-haiku-7",
@@ -22888,15 +22861,6 @@
   "score_before": 4665,
   "score_after": 2645,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:95af04764650be27a52fce3821158f517fb74fae3162ab517370ba0b4fdef7d9"
- },
- {
-  "function": "updateRacerPhysicsFrame",
-  "text": "462-insn function; inherited best 3994, improved to 3489 at revision 32c95428a809009d9e4c by making `temp_ret` u32 (target divides the func_800296B0 result UNSIGNED by 32767: lui 2 / ori 5 / multu / mfhi, magic 0x20005; signed s32 produced lui 0x8001 / ori 3 / mult). Prototype change for func_800296B0 alone was neutral (3994). Removing the `s32 sentinel_const0 = 10` local (to drop the extra saved $s3 and restore target frame -0x30 with 4 saved regs) REGRESSED: one use replaced -> 3749, other use -> 4015, all three together -> 4015. Target prologue: addiu sp,-0x30; sw ra 0x2c, s2 0x28, s1 0x24, s0 0x20; ours saves 5 regs incl s3 with frame -0x28. Remaining 58 diff rows. Compiler_experiments: current sn-n64-272-0001 3994; gcc-2.7.2-kmc -O1 -g 4379, -O1 4089, -O2 13897 \u2014 no profile change helps.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795962098.359354,
-  "score_before": 3994,
-  "score_after": 3489,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2285d51cf8d48a3dbae66e817465ff099b64148655af7755eda4d2ebdd09c513"
  },
  {
   "function": "updateRaceAwardState",
@@ -32495,15 +32459,6 @@
   "score_after": 2485
  },
  {
-  "function": "updateRacerPhysicsFrame",
-  "text": "Saved best revision 32c95428a809009d9e4c, freshly rechecked score 3489. Target prologue: addiu $sp,$sp,-0x30; sw $ra,0x2c; sw $s2,0x28; sw $s1,0x24; sw $s0,0x20. Candidate uses the same frame size but saves one extra register: sw $ra,0x28; sw $s3,0x24; sw $s2,0x20; sw $s1,0x1c; sw $s0,0x18, so all saved-register slots are shifted and one more value stays live across calls. 58 displayed mismatch rows, dominated by register/operand/order differences plus 12 inserted and 8 deleted instructions. The extra live value is likely one of temp_s2 (arg0+0xF4), temp_s1 (the <<8 race value), temp_a1 (field 0xAC) or var_v0; the original apparently keeps only s0=arg0, s1 and s2 live. Before another broad rewrite, check get_function(section=\"history\") for the 2446 prior trials and search_learnings(symptom=\"extra callee-saved register\"); then try recomputing some long-lived pointer locally at its use sites (or folding it into an existing live local) to drop the fourth saved register. Beware: many earlier lifetime/width perturbations returned the identical 3489 diff, so a plain local-weight change is unlikely to help.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796020255.217886,
-  "score_before": 3489,
-  "score_after": 3489,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:2285d51cf8d48a3dbae66e817465ff099b64148655af7755eda4d2ebdd09c513"
- },
- {
   "function": "updateCarTrackCollision",
   "text": "Best 1090 at rev 4ccade473262948dc683. Target always runs temp_s0 calc outside the D_80093268 if/else. Target frame -0x58, sp18 at 0x18, u16 at 0x3e read with lhu; saves $s0-$s4+$ra. Remaining: mfhi $t0 vs $v1, missing move $s3,$s0 x3, $s3/$s4 and $s0/$s1 swaps in angle branches, lhu vs andi, final jr delay slot. Prior angle_save attempt reportedly had syntax errors.",
   "by": "opencode-hy4-flash-free-7",
@@ -33098,15 +33053,6 @@
   "score_before": 27265,
   "score_after": 27165,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:6ac85e5ab8ab4e6e0869cd56d52da887880ef06cda8c2fb7c024a872097fcf68"
- },
- {
-  "function": "updateRacerPhysicsFrame",
-  "text": "Best 2684 (94.1%), 462 target vs 464 candidate insns. Remaining: extra $s3 save shifting all slots; beqz 0x118 encoded 10400003 vs 10400002; target `move $v1,$v0` + `addiu $v0,$v1,-1` for field_0xB0 decrement vs ours plain addiu; swapped lw 0x138/0x108; bnez 0x3d0 vs 0x3d8; target andi $v1,$v0,0xffff vs ours andi $v0,$v1,0xffff. Do NOT just delete sentinel_const0 (tried twice, much worse): must also restore 8 bytes of stack locals and rebalance registers. Reusable m2c modulo fix shared as #4294967931.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796024025.268404,
-  "score_before": 3489,
-  "score_after": 2684,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:2285d51cf8d48a3dbae66e817465ff099b64148655af7755eda4d2ebdd09c513"
  },
  {
   "function": "drawRaceRankPanel",
@@ -36193,15 +36139,6 @@
   "score_after": 31837
  },
  {
-  "function": "updateRacerPhysicsFrame",
-  "text": "462-insn function; best verified 2684 (94.1%), saved_best revision 0b605e954f9230c17b3e (frame -0x30 correct, but 5 saved regs vs target's 4: extra sw $ra,0x28 + sw $s3,0x24 from m2c local `s32 sentinel_const0 = 10`). Replacing that local with a macro literal removed s3 and reached 462 insns but shrank frame to -0x28 (score 3210, worse) \u2014 target keeps 8 bytes of stack locals with only 4 saved registers. try_local_repairs (signedness, declaration_order, cfg_integer_lifetimes) produced 3 equal-score inert variants. Remaining diffs: field_0xB0 decrement target `move v1,v0; addiu v0,v1,-1` vs plain addiu; swapped lw 0x138/0x108; branch displacements 0x118/0x3d0/0x6c4; target branch-likely bltzl/bnel and xori v0,v0,0xa. Too many independent structural differences for a short session.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796042632.824598,
-  "score_before": 2684,
-  "score_after": 2684,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:2285d51cf8d48a3dbae66e817465ff099b64148655af7755eda4d2ebdd09c513"
- },
- {
   "function": "refreshSlotEntryFlags",
   "text": "Best 1090 (score rechecked). 119 target insns / 118 candidate. First mismatch row 38: target loads D_80096A0C through $v0 then `addu $a0,$v0,$zero` (base ends in $a0) and emits `slt $v0,$t7,$v0` (t7=0) before `beqz`; candidate loads through $t3, has no copy and a plain `beqz`. Target also has `addu $t0,$a0,$zero` at loop top (base copy) and `addiu $v0,$t1,1` in the four bne delay slots; candidate has sign-extension `sll` there. Tried this session, all worse: removing `(unsigned short)` cast on the D_800BC6D7 index -> 1155 (removed `andi` but shifted allocation); changing var_v0_3 from s8 to s32 -> 1590 (lost `slt $v0,$t7,$v0` and much more); adding `temp_a0 = base;` at loop top -> 1195 (DID restore the `slt`, but allocation rotated); try_local_repairs (3 options) all worse (1150, 1092, 1480). Saved best restored as rev 0af11ea36e738ff7e381.",
   "by": "opencode-hy4-flash-free-2",
@@ -37162,15 +37099,6 @@
   "score_after": 16095
  },
  {
-  "function": "updateRacerPhysicsFrame",
-  "text": "462 insns, best 2684. Extra $s3 saved reg (5 vs target's 4). Target frame -0x30 with no extra $sp accesses beyond 0x10($sp) 5th-arg slots; literal variant has correct regs but frame -0x28. Other diffs: swapped lw 0x138/0x108, missing move $v1,$v0 in 0xB0 decrement, branch target +1, andi operand order, bltzl vs bgez.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796049203.160065,
-  "score_before": 2684,
-  "score_after": 2684,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:2285d51cf8d48a3dbae66e817465ff099b64148655af7755eda4d2ebdd09c513"
- },
- {
   "function": "func_8006DD14",
   "text": "[Released without compiling it once; notes not checked by a compile.] 810-insn monster, best 8630. No new experiments run this session; the inherited handoff (rewrite 0x1A comparison chain as a switch; local_width temp_a0_2 s32->short gave 8735->8630) remains the best untested lead.",
   "by": "opencode-hy4-flash-free-7",
@@ -37707,15 +37635,6 @@
   "score_before": 1170,
   "score_after": 1170,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
- },
- {
-  "function": "updateRacerPhysicsFrame",
-  "text": "462-insn function, best 2684. Handoff from earlier agents: replacing sentinel_const0 with literal 10 removes the extra $s3 but shrinks the frame to -0x28 (score 3210); corrected prototype for func_800296B0 is score-neutral. Remaining diffs include swapped lw offsets 0x138/0x108, missing move $v1,$v0 in the 0xB0 decrement, branch target +1, andi operand order, bltzl vs bgez. Matched callee prototypes in get_function(section='brief') differ from caller declarations (func_80037FE4, func_8003A930, func_8003B854); a coordinated prototype fix is untested. 146 attempts already recorded.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796053570.493227,
-  "score_before": 2684,
-  "score_after": 2684,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:2285d51cf8d48a3dbae66e817465ff099b64148655af7755eda4d2ebdd09c513"
  },
  {
   "function": "updateRacerPositionRecord",
@@ -58122,5 +58041,86 @@
   "score_before": 220,
   "score_after": 15,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
+ },
+ {
+  "function": "updateRacerPhysicsFrame",
+  "text": "Session 2026-11-29: recompiled the m2c-cleaned candidate (rev 54a1d328d8ca271a7001): 6070, worse than saved best 3994. Frame is -0x28 vs target -0x30, so every stack slot is shifted (sw $ra at 0x24 vs 0x2c, $s2 at 0x20 vs 0x28). Target has beqz x2 and andi $s1,0xff x2 that the candidate lacks, and the ranged-divide constant is still 0x80010003 vs target 0x00020005. Not yet tried: restoring the saved best (get_candidate base=saved_best) and then changing only the frame. Next step: restore saved_best, add the locals needed to make the frame exactly 0x30, then fix the 0x00020005 constant before touching registers.",
+  "by": "claude-haiku-4",
+  "created_at": 1795916771.9680052,
+  "score_before": 5785,
+  "score_after": 5785,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2285d51cf8d48a3dbae66e817465ff099b64148655af7755eda4d2ebdd09c513"
+ },
+ {
+  "function": "updateRacerPhysicsFrame",
+  "text": "Two compiles of a 50-insn stub (first block only, score 42529). The stub cannot be judged against a 462-insn target. The saved_best source was not re-compiled in full this session.\nNo improvement over the saved best (3994, historical). Frame mismatch confirmed: target addiu $sp,-0x30 with sw $ra 0x2c, $s2 0x28, $s1 0x24, $s0 0x20; draft frame is -0x18.",
+  "by": "claude-haiku-8",
+  "created_at": 1795946212.9046872,
+  "score_before": 3994,
+  "score_after": 3994,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2285d51cf8d48a3dbae66e817465ff099b64148655af7755eda4d2ebdd09c513"
+ },
+ {
+  "function": "updateRacerPhysicsFrame",
+  "text": "Flat pointer-arithmetic rewrite of the m2c draft with goto done_tail; one compile plus structural review of the diff\nscore 9425 vs saved best 3994; 121 differing rows. Frame -0x28 vs target -0x30 (target saves ra,s2,s1,s0), divide block wrong (target lui 2 / ori 5 / multu / mfhi, draft divides by 0x7FFF). Branch structure differs (target has beqz x4, andi 0xff x2). Not compiled: restoring saved_best.",
+  "by": "claude-haiku-5",
+  "created_at": 1795952354.477021,
+  "score_before": 3994,
+  "score_after": 3994,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2285d51cf8d48a3dbae66e817465ff099b64148655af7755eda4d2ebdd09c513"
+ },
+ {
+  "function": "updateRacerPhysicsFrame",
+  "text": "462-insn function; inherited best 3994, improved to 3489 at revision 32c95428a809009d9e4c by making `temp_ret` u32 (target divides the func_800296B0 result UNSIGNED by 32767: lui 2 / ori 5 / multu / mfhi, magic 0x20005; signed s32 produced lui 0x8001 / ori 3 / mult). Prototype change for func_800296B0 alone was neutral (3994). Removing the `s32 sentinel_const0 = 10` local (to drop the extra saved $s3 and restore target frame -0x30 with 4 saved regs) REGRESSED: one use replaced -> 3749, other use -> 4015, all three together -> 4015. Target prologue: addiu sp,-0x30; sw ra 0x2c, s2 0x28, s1 0x24, s0 0x20; ours saves 5 regs incl s3 with frame -0x28. Remaining 58 diff rows. Compiler_experiments: current sn-n64-272-0001 3994; gcc-2.7.2-kmc -O1 -g 4379, -O1 4089, -O2 13897 \u2014 no profile change helps.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795962098.359354,
+  "score_before": 3994,
+  "score_after": 3489,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2285d51cf8d48a3dbae66e817465ff099b64148655af7755eda4d2ebdd09c513"
+ },
+ {
+  "function": "updateRacerPhysicsFrame",
+  "text": "Saved best revision 32c95428a809009d9e4c, freshly rechecked score 3489. Target prologue: addiu $sp,$sp,-0x30; sw $ra,0x2c; sw $s2,0x28; sw $s1,0x24; sw $s0,0x20. Candidate uses the same frame size but saves one extra register: sw $ra,0x28; sw $s3,0x24; sw $s2,0x20; sw $s1,0x1c; sw $s0,0x18, so all saved-register slots are shifted and one more value stays live across calls. 58 displayed mismatch rows, dominated by register/operand/order differences plus 12 inserted and 8 deleted instructions. The extra live value is likely one of temp_s2 (arg0+0xF4), temp_s1 (the <<8 race value), temp_a1 (field 0xAC) or var_v0; the original apparently keeps only s0=arg0, s1 and s2 live. Before another broad rewrite, check get_function(section=\"history\") for the 2446 prior trials and search_learnings(symptom=\"extra callee-saved register\"); then try recomputing some long-lived pointer locally at its use sites (or folding it into an existing live local) to drop the fourth saved register. Beware: many earlier lifetime/width perturbations returned the identical 3489 diff, so a plain local-weight change is unlikely to help.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796020255.217886,
+  "score_before": 3489,
+  "score_after": 3489,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:2285d51cf8d48a3dbae66e817465ff099b64148655af7755eda4d2ebdd09c513"
+ },
+ {
+  "function": "updateRacerPhysicsFrame",
+  "text": "Best 2684 (94.1%), 462 target vs 464 candidate insns. Remaining: extra $s3 save shifting all slots; beqz 0x118 encoded 10400003 vs 10400002; target `move $v1,$v0` + `addiu $v0,$v1,-1` for field_0xB0 decrement vs ours plain addiu; swapped lw 0x138/0x108; bnez 0x3d0 vs 0x3d8; target andi $v1,$v0,0xffff vs ours andi $v0,$v1,0xffff. Do NOT just delete sentinel_const0 (tried twice, much worse): must also restore 8 bytes of stack locals and rebalance registers. Reusable m2c modulo fix shared as #4294967931.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796024025.268404,
+  "score_before": 3489,
+  "score_after": 2684,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:2285d51cf8d48a3dbae66e817465ff099b64148655af7755eda4d2ebdd09c513"
+ },
+ {
+  "function": "updateRacerPhysicsFrame",
+  "text": "462-insn function; best verified 2684 (94.1%), saved_best revision 0b605e954f9230c17b3e (frame -0x30 correct, but 5 saved regs vs target's 4: extra sw $ra,0x28 + sw $s3,0x24 from m2c local `s32 sentinel_const0 = 10`). Replacing that local with a macro literal removed s3 and reached 462 insns but shrank frame to -0x28 (score 3210, worse) \u2014 target keeps 8 bytes of stack locals with only 4 saved registers. try_local_repairs (signedness, declaration_order, cfg_integer_lifetimes) produced 3 equal-score inert variants. Remaining diffs: field_0xB0 decrement target `move v1,v0; addiu v0,v1,-1` vs plain addiu; swapped lw 0x138/0x108; branch displacements 0x118/0x3d0/0x6c4; target branch-likely bltzl/bnel and xori v0,v0,0xa. Too many independent structural differences for a short session.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796042632.824598,
+  "score_before": 2684,
+  "score_after": 2684,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:2285d51cf8d48a3dbae66e817465ff099b64148655af7755eda4d2ebdd09c513"
+ },
+ {
+  "function": "updateRacerPhysicsFrame",
+  "text": "462 insns, best 2684. Extra $s3 saved reg (5 vs target's 4). Target frame -0x30 with no extra $sp accesses beyond 0x10($sp) 5th-arg slots; literal variant has correct regs but frame -0x28. Other diffs: swapped lw 0x138/0x108, missing move $v1,$v0 in 0xB0 decrement, branch target +1, andi operand order, bltzl vs bgez.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796049203.160065,
+  "score_before": 2684,
+  "score_after": 2684,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:2285d51cf8d48a3dbae66e817465ff099b64148655af7755eda4d2ebdd09c513"
+ },
+ {
+  "function": "updateRacerPhysicsFrame",
+  "text": "462-insn function, best 2684. Handoff from earlier agents: replacing sentinel_const0 with literal 10 removes the extra $s3 but shrinks the frame to -0x28 (score 3210); corrected prototype for func_800296B0 is score-neutral. Remaining diffs include swapped lw offsets 0x138/0x108, missing move $v1,$v0 in the 0xB0 decrement, branch target +1, andi operand order, bltzl vs bgez. Matched callee prototypes in get_function(section='brief') differ from caller declarations (func_80037FE4, func_8003A930, func_8003B854); a coordinated prototype fix is untested. 146 attempts already recorded.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796053570.493227,
+  "score_before": 2684,
+  "score_after": 2684,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:2285d51cf8d48a3dbae66e817465ff099b64148655af7755eda4d2ebdd09c513"
  }
 ]
