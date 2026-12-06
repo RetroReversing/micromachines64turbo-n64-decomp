@@ -257,16 +257,11 @@ void func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
     {
       goto fallback;
     }
-    var_a0_4 = &D_800CE554;
-    var_a1 = arg1 << 5;
-    goto draw;
+    drawHudText(&D_800CE554, arg0 + (arg1 << 5), 0);
+    goto after_draw;
     fallback:
-    var_v0_3 = arg1 * 4;
-
-    var_a1 = arg1 << 5;
-    var_a0_4 = *((s32 **) (((u8 *) (&D_80108228)) + var_v0_3));
-    draw:
-    drawHudText(var_a0_4, var_a1 + arg0, 0);
+    drawHudText(*((s32 **) (((u8 *) (&D_80108228)) + (arg1 * 4))), arg0 + (arg1 << 5), 0);
+    after_draw:;
 
     var_a0_4 = getRacerName(var_s7);
     temp_s0_6 = arg1 << 5;
