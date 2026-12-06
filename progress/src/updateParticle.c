@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 lcgRandomMod(M2C_UNK);                         /* extern */
-M2C_UNK func_8006EA0C(s32, u8);                     /* extern */
+M2C_UNK setSpriteAlpha(s32, u8);                     /* extern */
 M2C_UNK addParticleOffset(s32, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK freeObject(void *);                      /* extern */
 
@@ -34,7 +34,7 @@ M2C_UNK freeObject(void *);                      /* extern */
       addParticleOffset(M2C_FIELD(arg0, s32 *, 0x4C), 8, drift);
     }
     M2C_FIELD(arg0, u16 *, 0x50) = (u16) (M2C_FIELD(arg0, u16 *, 0x50) - (lcgRandomMod(6) + 6));
-    func_8006EA0C(M2C_FIELD(arg0, s32 *, 0x4C), M2C_FIELD(arg0, u8 *, 0x51));
+    setSpriteAlpha(M2C_FIELD(arg0, s32 *, 0x4C), M2C_FIELD(arg0, u8 *, 0x51));
     if ((s16) M2C_FIELD(arg0, u16 *, 0x50) < 0xF) {
         freeObject(arg0);
     }

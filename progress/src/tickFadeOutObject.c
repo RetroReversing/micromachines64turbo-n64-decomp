@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006EA0C(s32, s32);                    /* extern */
+s32 setSpriteAlpha(s32, s32);                    /* extern */
 s32 setObjectSize(s32, s16, s16);               /* extern */
 s32 freeObject();                            /* extern */
 
@@ -31,6 +31,6 @@ s32 freeObject();                            /* extern */
     elapsed = 0x14 - (*(u16 *)((s8 *)obj + 0x50));
     alpha = (0xE6 - (elapsed * 8)) & 0xFF;
     size = 0x50 - (elapsed * 2);
-    func_8006EA0C((*(s32 *)((s8 *)obj + 0x4C)), alpha);
+    setSpriteAlpha((*(s32 *)((s8 *)obj + 0x4C)), alpha);
     setObjectSize((*(s32 *)((s8 *)obj + 0x4C)), size, size);
 }

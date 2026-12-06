@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8006EA0C(void *arg0, s8 arg1) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s8 *, 0x17) = arg1;
+/* Sets the alpha byte at offset 0x17 of a sprite record, skipping a NULL sprite. */ void setSpriteAlpha(void *sprite, s8 alpha) {
+    if (sprite != NULL) {
+        M2C_FIELD(sprite, s8 *, 0x17) = alpha;
     }
 }

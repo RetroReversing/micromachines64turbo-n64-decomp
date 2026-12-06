@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006EA0C(s32, u8);                     /* extern */
+M2C_UNK setSpriteAlpha(s32, u8);                     /* extern */
 M2C_UNK func_8006EA1C(s32, M2C_UNK);                /* extern */
 M2C_UNK freeObject(void *);                      /* extern */
 extern u8 D_8010045E;
@@ -22,7 +22,7 @@ extern u8 D_8010045E;
 
     if ((u8) D_8010045E < 0xD2U) {
         D_8010045E += 6;
-        func_8006EA0C(M2C_FIELD(obj, s32 *, 0x4C), D_8010045E);
+        setSpriteAlpha(M2C_FIELD(obj, s32 *, 0x4C), D_8010045E);
     } else {
         D_8010045E = 0x96;
         M2C_FIELD(obj, u16 *, 0x50) = 0xAU;

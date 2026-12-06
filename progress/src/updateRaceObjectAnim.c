@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 s32 fixedSin12();
 void scaleThreeVec3ByAxis();
 void updateRacerModeHandler();
-void func_8006EA0C();
+void setSpriteAlpha();
 void setObjectSize();
 extern u16 viewCamera[];
 
@@ -51,7 +51,7 @@ void updateRaceObjectAnim(void *arg0) {
         frame = -(frame != 8) & frame;
     }
     (*(s16 *)((s8 *)arg0 + 0x17E)) = frame;
-    func_8006EA0C((*(s32 **)((s8 *)arg0 + 0x16C)), ((0x46 - (*(s16 *)((s8 *)arg0 + 0x176))) * 2) & 0xFF);
+    setSpriteAlpha((*(s32 **)((s8 *)arg0 + 0x16C)), ((0x46 - (*(s16 *)((s8 *)arg0 + 0x176))) * 2) & 0xFF);
     swayY = 0xAA - (fixedSin12((*(s16 *)((s8 *)arg0 + 0x176)) * 0x22) / 40);
     (*(s16 *)((s8 *)arg0 + 0x172)) = swayY;
     setObjectSize((*(s32 **)((s8 *)arg0 + 0x16C)), swayY, swayY);
