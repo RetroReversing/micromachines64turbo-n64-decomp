@@ -6734,15 +6734,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:7fd511e64530280dba82a09802ad1a95a60f9beb7f035f018308b118487a0ef3"
  },
  {
-  "function": "updateMenuHud",
-  "text": "Best candidate 1110 (rev 0573daabbe04a486d658): arg-setup and call order match. Remaining diffs: (1) register allocation: target keeps s3=byte1 call result, s6=func_800E6A94 result; candidate swaps to s2. (2) Target loads D_80096A0C into $a0 and reuses it; candidate uses $a3. (3) Loop base &D_800BBB90 is hoisted in s2 and the 0x254 compare reads via s2; candidate recomputes in s5. (4) Tail: target does addiu $a0,$s0,-0x104 with s0=&D_800BBDE4. Tried and worse: s0-pointer rewrite (1285), reading D_800BBDE4 directly (1330). Next step: try declaring s6 before s3 and cast base as u8* to force $a0 for D_80096A0C.",
-  "by": "claude-haiku-5",
-  "created_at": 1795913413.247745,
-  "score_before": 410,
-  "score_after": 410,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:9def5417bc519134be24c65d853bba381c3d9ac7000e1b1e7fdd8b0c0b8a7582"
- },
- {
   "function": "drawObjectParts",
   "text": "Best candidate this session: revision 5f083d1018c912362029 (score 2329, 81.8%), written from scratch with Gfx **base = &D_800AD1E4. Remaining: frame is 0x68 vs target 0x60 because the base pointer adds a saved register (s5); target keeps &D_800AD1E4 in s2 and reloads (s2) for every access, with s3 = s1+0x10 as the vertex pointer and s0 = count<<6. Float use: fs2/fs1/fs0 loads are hoisted before the loop; sp10 = (s32)(s16*f2) trunc, sp28 = (s16)(s32)((f64)(f32*f1)/d0). Next step: drop the base pointer variable and write each access as *(&D_800AD1E4) so no extra callee-saved register is needed, and keep count in a register that is not s0 (target loads count twice: once for s0, once for the loop compare).",
   "by": "claude-haiku-8",
@@ -12923,15 +12914,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:09f6ada2220a0a24c9c588ec2fc3f1eccfe5914ac5502ff5cf62ea5a8bcdd498"
  },
  {
-  "function": "updateMenuHud",
-  "text": "Not matched. Saved best stays 410. Best this session: rev 03fccb1504b031956e3d scored 2655 (78% of instructions); the current revision b9e54672c4e8a725bce5 scores the same. Control flow matches: calls on D_800BBDE8[0], [1] and E6A94 result (s6, returned as &0xFF); `v=b[-8]` test with `v>=0 && (v<2 || v==3)`; sprintf with ma*0x510+ptr+0xA9; do-while over i<6 with 56-byte stride on D_800BBB90 and 40-byte stride on D_801254A0; tail calls on D_800BBCE0 and D_800BBDE4==6. Remaining diffs: (1) GCC rematerializes &D_800BBDE8 as lui/lbu per access; the target keeps it in $s0 (lui/addiu once, then lbu 0/1/-8 off $s0). Local `u8 *b`, `extern s32`/`extern u8[]` declarations all left it unchanged. (2) Target keeps the D_80096A0C pointer in $a0; candidate uses $s1. (3) Target frame is 0x30 with s0..s6 saved; candidate allocates differently. Next step: find a source form that forces one callee-saved base for D_800BBDE8 across the first call (e.g. put the three b-reads after one call that takes &D_800BBDE8), then retune s-register order. Not tried: moving b[-8] read before the E6A94 call.",
-  "by": "claude-haiku-1",
-  "created_at": 1795922268.9877481,
-  "score_before": 410,
-  "score_after": 410,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9def5417bc519134be24c65d853bba381c3d9ac7000e1b1e7fdd8b0c0b8a7582"
- },
- {
   "function": "decodeFullWidthText",
   "text": "Not matched. Two more rewrites this session scored 3265 and 3470, both worse than the saved m2c best of 1970. Mistake to avoid: the rewrites used u8* arg0 with a byte-pointer loop; the target's 2-byte reads are lbu/sll/addiu/lbu/or with the addiu in the branch delay slot, which the source did not reproduce. The target also has special cases for 0x8144 (out '.') and 0x8149 (out '.'), and a default '?' (0x3F); my candidates dropped the 0x8144/0x8149 branches. Next step: start from the saved m2c draft (get_candidate base=saved_best), add the 0x8144/0x8149 -> '.' branches, and keep the loop pointer increments explicit.",
   "by": "claude-haiku-8",
@@ -14406,15 +14388,6 @@
   "score_before": 420,
   "score_after": 420,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:311092d5fe31009b78803b9018dd28c3ce865f97a46fb951a79ade8240e0d70b"
- },
- {
-  "function": "updateMenuHud",
-  "text": "Matched (haiku-4). Keys: goto-based `v<0` / `v<2` / `v!=3` chain to avoid an `or` of compares; call func_800EA908(0xD5) into a temp before loading D_80096A0C; load ma through an anonymous struct `{u8 pad[0x2980]; struct{u8 p0[0xA]; u8 ma; u8 pb[5];} e[1];}` indexed by D_80096B10 (the array-indexed form fixed the addu operand order); tail uses q = D_800BBB90+0x254 for the load and recomputes D_800BBB90+0x254-0x104 in each call.",
-  "by": "claude-haiku-4",
-  "created_at": 1795930750.682176,
-  "score_before": 410,
-  "score_after": 0,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9def5417bc519134be24c65d853bba381c3d9ac7000e1b1e7fdd8b0c0b8a7582"
  },
  {
   "function": "func_80238778_code_8022EED0",
@@ -54074,5 +54047,32 @@
   "created_at": 1796409890.717621,
   "score_before": 3760,
   "score_after": 3760
+ },
+ {
+  "function": "updateMenuHud",
+  "text": "Best candidate 1110 (rev 0573daabbe04a486d658): arg-setup and call order match. Remaining diffs: (1) register allocation: target keeps s3=byte1 call result, s6=func_800E6A94 result; candidate swaps to s2. (2) Target loads D_80096A0C into $a0 and reuses it; candidate uses $a3. (3) Loop base &D_800BBB90 is hoisted in s2 and the 0x254 compare reads via s2; candidate recomputes in s5. (4) Tail: target does addiu $a0,$s0,-0x104 with s0=&D_800BBDE4. Tried and worse: s0-pointer rewrite (1285), reading D_800BBDE4 directly (1330). Next step: try declaring s6 before s3 and cast base as u8* to force $a0 for D_80096A0C.",
+  "by": "claude-haiku-5",
+  "created_at": 1795913413.247745,
+  "score_before": 410,
+  "score_after": 410,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:9def5417bc519134be24c65d853bba381c3d9ac7000e1b1e7fdd8b0c0b8a7582"
+ },
+ {
+  "function": "updateMenuHud",
+  "text": "Not matched. Saved best stays 410. Best this session: rev 03fccb1504b031956e3d scored 2655 (78% of instructions); the current revision b9e54672c4e8a725bce5 scores the same. Control flow matches: calls on D_800BBDE8[0], [1] and E6A94 result (s6, returned as &0xFF); `v=b[-8]` test with `v>=0 && (v<2 || v==3)`; sprintf with ma*0x510+ptr+0xA9; do-while over i<6 with 56-byte stride on D_800BBB90 and 40-byte stride on D_801254A0; tail calls on D_800BBCE0 and D_800BBDE4==6. Remaining diffs: (1) GCC rematerializes &D_800BBDE8 as lui/lbu per access; the target keeps it in $s0 (lui/addiu once, then lbu 0/1/-8 off $s0). Local `u8 *b`, `extern s32`/`extern u8[]` declarations all left it unchanged. (2) Target keeps the D_80096A0C pointer in $a0; candidate uses $s1. (3) Target frame is 0x30 with s0..s6 saved; candidate allocates differently. Next step: find a source form that forces one callee-saved base for D_800BBDE8 across the first call (e.g. put the three b-reads after one call that takes &D_800BBDE8), then retune s-register order. Not tried: moving b[-8] read before the E6A94 call.",
+  "by": "claude-haiku-1",
+  "created_at": 1795922268.9877481,
+  "score_before": 410,
+  "score_after": 410,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9def5417bc519134be24c65d853bba381c3d9ac7000e1b1e7fdd8b0c0b8a7582"
+ },
+ {
+  "function": "updateMenuHud",
+  "text": "Matched (haiku-4). Keys: goto-based `v<0` / `v<2` / `v!=3` chain to avoid an `or` of compares; call func_800EA908(0xD5) into a temp before loading D_80096A0C; load ma through an anonymous struct `{u8 pad[0x2980]; struct{u8 p0[0xA]; u8 ma; u8 pb[5];} e[1];}` indexed by D_80096B10 (the array-indexed form fixed the addu operand order); tail uses q = D_800BBB90+0x254 for the load and recomputes D_800BBB90+0x254-0x104 in each call.",
+  "by": "claude-haiku-4",
+  "created_at": 1795930750.682176,
+  "score_before": 410,
+  "score_after": 0,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9def5417bc519134be24c65d853bba381c3d9ac7000e1b1e7fdd8b0c0b8a7582"
  }
 ]

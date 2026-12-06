@@ -2,10 +2,10 @@ extern u8 menuAnimIds[];
 extern s32 gameState;
 extern s16 D_80096B10;
 extern u8 slotTable[];
-extern u8 D_800BBD18[];
+extern u8 menuTextBuf[];
 extern u8 D_800CDC70[];
-extern u8 D_800BBB90[];
-extern u8 D_801254A0[];
+extern u8 menuItems[];
+extern u8 menuItemCursors[];
 extern u8 D_800BBCE0[];
 
 s16 getHudSlotValue(u8);
@@ -18,46 +18,46 @@ s32 drawMenuCursor(void *, void *, s32);
 s32 func_80225034_code_80222D60(void *, s32, s32);
 s32 sprintf(void *, void *, void *, s32);
 
-s32 updateMenuHud(void) {
-    s16 temp_s3;
-    s32 temp_s6;
-    s32 v;
+/* Refreshes the menu HUD: draws the header text, the six menu items with cursors, and the back item. */ s32 updateMenuHud(void) {
+    s16 slotValue;
+    s32 transitionState;
+    s32 animId;
     s32 i;
-    s32 base;
-    void *p;
-    u8 *q;
+    s32 gameBase;
+    void *hudString;
+    u8 *itemPtr;
 
     getHudSlotValue(menuAnimIds[0]);
-    temp_s3 = getHudSlotValue(menuAnimIds[1]);
-    temp_s6 = updateMenuTransition();
-    v = menuAnimIds[-8];
-    if (v < 0) {
+    slotValue = getHudSlotValue(menuAnimIds[1]);
+    transitionState = updateMenuTransition();
+    animId = menuAnimIds[-8];
+    if (animId < 0) {
         goto end;
     }
-    if (v < 2) {
+    if (animId < 2) {
         goto body;
     }
-    if (v != 3) {
+    if (animId != 3) {
         goto end;
     }
 body:
-    p = getHudString(0xD5);
-    base = gameState;
-    sprintf(D_800BBD18, D_800CDC70, p, ((struct { u8 pad[0x2980]; struct { u8 p0[0xA]; u8 ma; u8 pb[5]; } e[1]; } *)base)->e[D_80096B10].ma * 0x510 + base + 0xA9);
+    hudString = getHudString(0xD5);
+    gameBase = gameState;
+    sprintf(menuTextBuf, D_800CDC70, hudString, ((struct { u8 pad[0x2980]; struct { u8 p0[0xA]; u8 ma; u8 pb[5]; } e[1]; } *)gameBase)->e[D_80096B10].ma * 0x510 + gameBase + 0xA9);
     
-    setHudElementPos(slotTable, temp_s3, 0);
-    drawHudText(D_800BBD18, D_800BBD18 - 0x1C8, 0);
+    setHudElementPos(slotTable, slotValue, 0);
+    drawHudText(menuTextBuf, menuTextBuf - 0x1C8, 0);
     i = 0;
     do {
-        func_8022489C_code_80222D60(D_800BBB90 + i * 56, temp_s3, 0);
-        func_80225034_code_80222D60(D_800BBB90 + i * 56, *(s32 *)(D_800BBB90 + 0x254) == i, 0x1800);
-        drawMenuCursor(D_801254A0 + i * 40, D_800BBB90 + i * 56, 0);
+        func_8022489C_code_80222D60(menuItems + i * 56, slotValue, 0);
+        func_80225034_code_80222D60(menuItems + i * 56, *(s32 *)(menuItems + 0x254) == i, 0x1800);
+        drawMenuCursor(menuItemCursors + i * 40, menuItems + i * 56, 0);
         i++;
     } while (i < 6);
-    func_8022489C_code_80222D60(D_800BBCE0, temp_s3, 0);
-    q = D_800BBB90 + 0x254;
-    func_80225034_code_80222D60(D_800BBB90 + 0x254 - 0x104, *(s32 *)q == 6, 0x1800);
-    drawMenuCursor(getHudString(0), D_800BBB90 + 0x254 - 0x104, 0);
+    func_8022489C_code_80222D60(D_800BBCE0, slotValue, 0);
+    itemPtr = menuItems + 0x254;
+    func_80225034_code_80222D60(menuItems + 0x254 - 0x104, *(s32 *)itemPtr == 6, 0x1800);
+    drawMenuCursor(getHudString(0), menuItems + 0x254 - 0x104, 0);
 end:
-    return temp_s6 & 0xFF;
+    return transitionState & 0xFF;
 }
