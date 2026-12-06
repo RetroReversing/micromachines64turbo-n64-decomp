@@ -3,9 +3,9 @@ s32 setHudPanelTint(s32 *, s32, s32, s32, s32, s32);
 s32 setHudElementPos(s32 *, s16, s32);
 s32 drawHudText(s32 *, s32 *, s32);
 u8 updateMenuTransition();
-s32 lookupRaceTable(s32);
+s32 getCupRaceCount(s32);
 s32 *func_800E8B6C(s32);
-s32 getSlotTier(void *, s32, s32);
+s32 getRaceSlotTier(void *, s32, s32);
 s32 drawHudSpriteById(s32, s16, s16);
 s32 func_8022489C_code_80222D60(u8 *, s16, s16);
 s32 drawMenuCursor(s32 *, u8 *, s32);
@@ -121,9 +121,9 @@ extern s32 D_80222C30;
       rowY = (rowBaseY + (rowIndex * 0x14)) + 0x6F;
       for (;;)
       {
-        if (entryIndex < lookupRaceTable(rowIndex))
+        if (entryIndex < getCupRaceCount(rowIndex))
         {
-          entryState = getSlotTier(racerStatePtr, rowIndex, entryIndex);
+          entryState = getRaceSlotTier(racerStatePtr, rowIndex, entryIndex);
           drawHudSpriteById(0, (s16) (((entryIndex << 5) + entryBaseX) + 0x98), rowY);
           var_v1 = 0;
           if (entryState != 3)

@@ -12,7 +12,7 @@ s32 func_800E89D0();
 s32 sumGroupSlots(u8, s32);
 s32 getCurrentHudEntry();
 s32 *func_800E8B6C(s32);
-s32 getSlotTier(void *, s32, s32);
+s32 getRaceSlotTier(void *, s32, s32);
 s32 *getHudString(s32);
 s32 drawHudSpriteById(s32, s16, s16);
 s32 updateBlinkPhase();
@@ -253,7 +253,7 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
         loop_43:
         if (var_s2 < func_800E89D0(var_s1_2))
         {
-          var_s3 = getSlotTier(temp_fp, var_s1_2, var_s2);
+          var_s3 = getRaceSlotTier(temp_fp, var_s1_2, var_s2);
           var_s0_2 = inline_fn(var_s2);
           if (var_s1_2 == (*((u8 *) (((s8 *) gameState) + 0x2950))))
           {

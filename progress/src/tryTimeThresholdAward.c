@@ -1,4 +1,4 @@
-s32 func_800F64E0_code_800F4F08();
+s32 beginAwardPresentation();
 extern void *gameState;
 extern u8 thresholdAwardIds[];
 extern s32 thresholdPercents[];
@@ -38,7 +38,7 @@ s32 tryTimeThresholdAward(void)
   if ((playerTime < limitTime) & (playerTime <= 0x7FFFFFFE)) {
     for (tier = 0; tier < 6; tier++) {
       if (playerTime < (baseTime * thresholdPercents[tier]) / 100) {
-        func_800F64E0_code_800F4F08(awardSlot, thresholdAwardIds[tier], playerTime, baseTime);
+        beginAwardPresentation(awardSlot, thresholdAwardIds[tier], playerTime, baseTime);
         return 1;
       }
     }

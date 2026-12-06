@@ -6,7 +6,7 @@ s32 tryFinalStageAward();
 s32 func_800F7E94_code_800F784C(void);
 s32 func_800F7F24_code_800F784C(void);
 s32 tryStartRaceAward();
-s32 tryAllStagesAward(void);
+s32 tryAwardCupCompletion(void);
 extern u8 cheatPending0;
 extern u8 cheatPending2;
 extern u8 cheatPending3;
@@ -59,7 +59,7 @@ body:
     awarded = 0;
     switch (gameMode) {
     case 0:
-        if (tryAllStagesAward() & 0xFF) {
+        if (tryAwardCupCompletion() & 0xFF) {
             awarded = 1;
         } else if (tryStartRaceAward() & 0xFF) {
             awarded = 1;

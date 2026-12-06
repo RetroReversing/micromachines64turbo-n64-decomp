@@ -2,7 +2,7 @@ s32 setHudPanelTint();
 s32 drawHudText(s32 *, s32, s32);
 s32 *getRacerName(s32);
 s32 formatRaceTime(s32, s32);
-s32 lookupRaceTable(u8);
+s32 getCupRaceCount(u8);
 s32 getHudString(s32);
 s32 updateBlinkPhase();
 s32 sprintf(void *, s32, s32);
@@ -165,7 +165,7 @@ void func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
       if (temp_a0 < 3 && (temp_a0 = (s16)temp_a0) >= 0)
       {
         temp_s0_2 = *((u8 *) (((s8 *) gameState[0]) + 0x2951));
-        if (temp_s0_2 == (lookupRaceTable(*((u8 *) (((s8 *) gameState[0]) + 0x2950))) - 1))
+        if (temp_s0_2 == (getCupRaceCount(*((u8 *) (((s8 *) gameState[0]) + 0x2950))) - 1))
         {
           var_s1 = arg1 > 0;
         }

@@ -1,7 +1,7 @@
 s32 sumGroupSlots(s32 arg0, s32 arg1);
 extern void *gameState;
 
-s32 getSlotTier(s32 arg0, s32 arg1, s32 arg2) {
+s32 getRaceSlotTier(s32 arg0, s32 arg1, s32 arg2) {
     u8 temp_a0 = sumGroupSlots(arg1, arg2);
     u8 mode = *(u8 *)((s8 *)gameState + 0x70);
 

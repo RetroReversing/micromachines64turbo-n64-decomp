@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 getRaceResultValue(s32, s32, void *);                /* extern */
-s32 lookupRaceTable(u8, s32, void *);                 /* extern */
+s32 getCupRaceCount(u8, s32, void *);                 /* extern */
 extern s32 raceObjectCount;
 extern void *gameState;
 
@@ -61,7 +61,7 @@ extern void *gameState;
         return M2C_FIELD(gameState, s32 *, 0x2984) < threshold;
     default:
         playerSlot = M2C_FIELD(gameState, u8 *, 0x2951);
-        if (playerSlot == (lookupRaceTable(M2C_FIELD(gameState, u8 *, 0x2950), racerTotal, racerBase) - 1)) {
+        if (playerSlot == (getCupRaceCount(M2C_FIELD(gameState, u8 *, 0x2950), racerTotal, racerBase) - 1)) {
             return *currentPlace == 0;
         }
         return *currentPlace < 2;

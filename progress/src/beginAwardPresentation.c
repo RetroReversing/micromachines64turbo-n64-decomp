@@ -17,7 +17,7 @@ s8 pickWeightedSlot();                                 /* extern */
 M2C_UNK func_800F5A04_code_800F4F08(M2C_UNK);       /* extern */
 extern void *raceHudBase;
 
-void func_800F64E0_code_800F4F08(void *arg0) {
+void beginAwardPresentation(void *arg0) {
 char *__repair_addr;
 
     M2C_FIELD(raceHudBase, s8 *, 0x974) = pickWeightedSlot();

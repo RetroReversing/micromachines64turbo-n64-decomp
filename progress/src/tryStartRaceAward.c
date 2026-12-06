@@ -1,6 +1,6 @@
-s32 lookupRaceTable();
-s32 getSlotTier();
-s32 func_800F64E0_code_800F4F08();
+s32 getCupRaceCount();
+s32 getRaceSlotTier();
+s32 beginAwardPresentation();
 extern void *gameState;
 extern u8 D_8010837C[];
 
@@ -11,17 +11,17 @@ extern u8 D_8010837C[];
 
     playerRacer = (*(u8 *)((s8 *)gameState + 0x2953) * 0x510) + 0xA8 + gameState;
     slotIndex = *(u8 *)((s8 *)gameState + 0x2951);
-    slotIndex = slotIndex < lookupRaceTable(*(u8 *)((s8 *)gameState + 0x2950)) - 1;
+    slotIndex = slotIndex < getCupRaceCount(*(u8 *)((s8 *)gameState + 0x2950)) - 1;
     if (slotIndex != 0) {
         return 0;
     }
     slotIndex = 0;
-    while (slotIndex < lookupRaceTable(*(u8 *)((s8 *)gameState + 0x2950))) {
-        if (getSlotTier(playerRacer, *(u8 *)((s8 *)gameState + 0x2950), slotIndex) >= 2) {
+    while (slotIndex < getCupRaceCount(*(u8 *)((s8 *)gameState + 0x2950))) {
+        if (getRaceSlotTier(playerRacer, *(u8 *)((s8 *)gameState + 0x2950), slotIndex) >= 2) {
             return 0;
         }
         slotIndex++;
     }
-    func_800F64E0_code_800F4F08(playerRacer, *(D_8010837C + *(u8 *)((s8 *)gameState + 0x2950)));
+    beginAwardPresentation(playerRacer, *(D_8010837C + *(u8 *)((s8 *)gameState + 0x2950)));
     return 1;
 }

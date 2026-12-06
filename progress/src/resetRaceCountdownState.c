@@ -21,7 +21,7 @@ M2C_UNK func_80066518();                            /* extern */
 M2C_UNK func_80066548();                            /* extern */
 M2C_UNK startFadeMessage(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_800D188C();                            /* extern */
-s32 lookupRaceTable(u8);                              /* extern */
+s32 getCupRaceCount(u8);                              /* extern */
 extern s32 raceMode;
 extern u8 altSoundMode;
 extern u16 D_8009326E;
@@ -98,7 +98,7 @@ block_11:
     }
     if (M2C_FIELD(gameState, u8 *, 0x70) == 0) {
         currentLap = M2C_FIELD(gameState, u8 *, 0x2951);
-        if (currentLap == (lookupRaceTable(M2C_FIELD(gameState, u8 *, 0x2950)) - 1)) {
+        if (currentLap == (getCupRaceCount(M2C_FIELD(gameState, u8 *, 0x2950)) - 1)) {
             func_800D188C();
         }
     }

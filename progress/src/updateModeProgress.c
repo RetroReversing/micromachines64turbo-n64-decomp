@@ -1,4 +1,4 @@
-s32 getSlotTier(s32 arg0, s32 arg1, s32 arg2);
+s32 getRaceSlotTier(s32 arg0, s32 arg1, s32 arg2);
 extern void *gameState;
 extern u8 D_80100A48[];
 extern u8 D_80100A8C[];
@@ -35,7 +35,7 @@ extern u8 D_80100A8C[];
                 hasMore = slotByte < (s32) D_80100A48[group];
             }
             if (!hasMore) break;
-            if (getSlotTier((s32)arg0, group, slot & 0xFF) == 3) return;
+            if (getRaceSlotTier((s32)arg0, group, slot & 0xFF) == 3) return;
         }
     }
     {
