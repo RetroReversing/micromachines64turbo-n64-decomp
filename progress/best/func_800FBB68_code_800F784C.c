@@ -10,7 +10,7 @@ s32 getPadHeldButtons();
 s32 getPadPressedBits(void *);
 s32 func_800E89D0();
 s32 sumGroupSlots(u8, s32);
-s32 func_800E8A8C();
+s32 getCurrentHudEntry();
 s32 *func_800E8B6C(s32);
 s32 getSlotTier(void *, s32, s32);
 s32 *getHudString(s32);
@@ -184,7 +184,7 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
     if ((*((u8 *) (((s8 *) raceHudBase) + 0x6D4))) == 3)
     {
       sprintf(raceHudBase + 6, &D_800CE4F0, getHudString(0x38));
-      temp_s0_2 = func_800E8A8C() * 0x14;
+      temp_s0_2 = getCurrentHudEntry() * 0x14;
       func_80059160(*((s32 *) (((s8 *) (&D_801083DC)) + temp_s0_2)), (stringLength(raceHudBase + 6) + 6) + raceHudBase);
       setHudPanelTint(raceHudBase + 0x18C, 0xFF, 0xFF, 0xFF, 0, 0x1000);
       *((s8 *) (((s8 *) raceHudBase) + 0x1AB)) = 0;
