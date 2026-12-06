@@ -48,12 +48,12 @@ extern s32 D_80107EB4;
 extern s16 D_80107ED2;
 extern s16 D_801080C6;
 extern s16 D_801080C8;
-extern u8 D_801081C4;
+extern u8 transitionNeedsInit;
 extern void *D_80108220;
 extern u8 D_801083B0[];
 extern s32 D_801083DC;
 extern s32 D_801083E0;
-extern u16 D_80125F84;
+extern u16 transitionTimer;
 
 /* Handle transition input and initialize or advance the race-transition display. */ s32 updateRaceTransition(void) {
     s32 transitionActive;
@@ -73,7 +73,7 @@ extern u16 D_80125F84;
     pressedButtons = temp_v0_5 & D_80107EB4;
     func_800EA940(0);
     func_8002AFA0(&gfxCursor);
-    if (D_801081C4 != 0) {
+    if (transitionNeedsInit != 0) {
         u8 *p, *q;
         D_80107EB0 = 0xFFFF;
         func_800EB6E0(1);
@@ -119,10 +119,10 @@ extern u16 D_80125F84;
             func_800FED24_code_800F784C(*(s32 *)((u8 *)&D_801083DC + temp_v0_3), *(s32 *)((u8 *)&D_801083E0 + temp_v0_3));
         }
         if (D_8009328D != 0) {
-            D_80125F84 = 0x3C;
+            transitionTimer = 0x3C;
         }
         func_800FEE80_code_800F784C();
-        D_801081C4 = 0;
+        transitionNeedsInit = 0;
     }
     buildScreenTextureDisplayList();
     transitionActive = func_800EE494();
@@ -134,14 +134,14 @@ extern u16 D_80125F84;
         }
     }
     if (D_8009328D != 0) {
-        temp_v0_4 = D_80125F84 - 1;
-        D_80125F84 = temp_v0_4;
+        temp_v0_4 = transitionTimer - 1;
+        transitionTimer = temp_v0_4;
         if ((temp_v0_4 << 0x10) <= 0) {
             transitionRequested = 1;
         }
     }
     if (transitionRequested > 0 & ((transitionActive & 0xFF) != 0)) {
-        D_801081C4 = 1;
+        transitionNeedsInit = 1;
         if ((*(u8 *)((s8 *)gameState + 0x70)) == 0xA) {
             goto __shared_return_1;
         }

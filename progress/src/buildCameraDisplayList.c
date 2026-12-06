@@ -8,10 +8,10 @@ typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16; typedef s32 M2C
 #define M2C_OVERFLOW(a) (0)
 #endif
 s32 osVirtualToPhysical(); s32 guLookAt(s32 *, s32, s32, s32, s32, s32, s32, s32, f32, s32); s32 guPerspective(s32 *, u16 *, f32, f32, f32, f32, f32); s32 osRecvMesg(); s32 osViSetSpecialFeatures();
-extern char D_1004C0[]; extern s32 D_80093230; extern s32 *D_80094254; extern s32 *D_80094260; extern u8 D_80094280; extern char D_800AA5B0[]; extern char D_800AC7BC[]; extern u8 * volatile renderState; extern f32 D_800CD8CC; extern f32 D_800CD8D0; extern f32 D_800CD8D4; extern char D_80100480[]; extern u16 D_8011AE50; extern s32 *D_8011AE54; extern s32 *D_8011AE58; extern char D_801454E0[];
+extern char D_1004C0[]; extern s32 D_80093230; extern s32 *D_80094254; extern s32 *D_80094260; extern u8 D_80094280; extern char D_800AA5B0[]; extern char D_800AC7BC[]; extern u8 * volatile renderState; extern f32 D_800CD8CC; extern f32 D_800CD8D0; extern f32 D_800CD8D4; extern char D_80100480[]; extern u16 perspectiveNorm; extern s32 *projectionMtx; extern s32 *viewMtx; extern char D_801454E0[];
 typedef struct { int value; } __repair_field_0;
-/* Build the RDP setup and camera transform display-list commands, then configure video features. */ void buildCameraDisplayList(void *cameraPosition) {
-  s32 *temp_a0; f32 temp_fs0; s32 temp_s0_4; s32 temp_s0_5;
+/* Writes the per-frame RDP/RSP setup, perspective and look-at matrices, and camera display-list commands into renderState, then sets video features. */ /* Build the RDP setup and camera transform display-list commands, then configure video features. */ void buildCameraDisplayList(void *cameraPosition) {
+  s32 *temp_a0; f32 aspectRatio; s32 projectionPhys; s32 viewPhys;
   void *temp_s0, *temp_s0_2, *temp_s0_3, *temp_s0_6, *temp_s2, *temp_s2_2, *temp_v0_2, *temp_v0_3, *temp_v0_4, *temp_v1, *temp_v1_2, *temp_v1_3, *temp_v1_4, *temp_v1_5, *temp_v1_6, *temp_v1_7, *temp_v1_8, *temp_v1_9, *temp_v1_10, *temp_v1_11, *temp_v1_12, *temp_v1_13, *temp_v1_14, *temp_v1_15, *temp_v1_16, *temp_v1_17, *temp_v1_18, *temp_v1_19, *temp_v1_20;
   s32 temp; char *base;
   osRecvMesg(D_800AA5B0, D_800AC7BC, 1);
@@ -93,27 +93,27 @@ typedef struct { int value; } __repair_field_0;
   ((__repair_field_0 *)temp_v0_2)->value = 0xE7000000; M2C_FIELD(temp_v0_2, s32 *, 4) = 0;
   osViSetSpecialFeatures(2); osViSetSpecialFeatures(0x40);
   temp_v1 = renderState;
-  D_8011AE58 = M2C_FIELD(temp_v1, s32 **, 0x11308);
+  viewMtx = M2C_FIELD(temp_v1, s32 **, 0x11308);
   M2C_FIELD(temp_v1, s32 **, 0x11308) = (s32 *) (M2C_FIELD(temp_v1, s32 **, 0x11308) + 0x10);
   temp_v1 = renderState;
   temp_a0 = M2C_FIELD(temp_v1, s32 **, 0x11308);
-  D_8011AE54 = temp_a0;
+  projectionMtx = temp_a0;
   M2C_FIELD(temp_v1, s32 **, 0x11308) = (s32 *) (M2C_FIELD(temp_v1, s32 **, 0x11308) + 0x10);
-  guPerspective(temp_a0, &D_8011AE50, 44.0f, D_800CD8D4, D_800CD8CC, D_800CD8D0, (temp_fs0 = D_800CD8D4));
+  guPerspective(temp_a0, &perspectiveNorm, 44.0f, D_800CD8D4, D_800CD8CC, D_800CD8D0, (aspectRatio = D_800CD8D4));
   temp_v1_19 = M2C_FIELD(&renderState, s32 **, -0x1C);
   M2C_FIELD(&renderState, s32 **, -0x1C) = (void *) (temp_v1_19 + 8);
-  ((__repair_field_0 *)temp_v1_19)->value = 0xBC00000E; M2C_FIELD(temp_v1_19, s32 *, 4) = (s32) D_8011AE50;
-  guLookAt(D_8011AE58, ((__repair_field_0 *)cameraPosition)->value, M2C_FIELD(cameraPosition, s32 *, 4), M2C_FIELD(cameraPosition, s32 *, 8), 0, 0, 0, 0, temp_fs0, 0);
+  ((__repair_field_0 *)temp_v1_19)->value = 0xBC00000E; M2C_FIELD(temp_v1_19, s32 *, 4) = (s32) perspectiveNorm;
+  guLookAt(viewMtx, ((__repair_field_0 *)cameraPosition)->value, M2C_FIELD(cameraPosition, s32 *, 4), M2C_FIELD(cameraPosition, s32 *, 8), 0, 0, 0, 0, aspectRatio, 0);
   temp_s2 = M2C_FIELD(&renderState, s32 **, -0x1C);
   M2C_FIELD(&renderState, s32 **, -0x1C) = (void *) (temp_s2 + 8);
   ((__repair_field_0 *)temp_s2)->value = 0x01030040;
-  temp_s0_4 = osVirtualToPhysical(D_8011AE54);
-  M2C_FIELD(temp_s2, s32 *, 4) = (s32) ((temp_s0_4 - osVirtualToPhysical(((__repair_field_0 *)&renderState)->value)) + 0x01000000);
+  projectionPhys = osVirtualToPhysical(projectionMtx);
+  M2C_FIELD(temp_s2, s32 *, 4) = (s32) ((projectionPhys - osVirtualToPhysical(((__repair_field_0 *)&renderState)->value)) + 0x01000000);
   temp_s2_2 = M2C_FIELD(&renderState, s32 **, -0x1C);
   M2C_FIELD(&renderState, s32 **, -0x1C) = (void *) (temp_s2_2 + 8);
   ((__repair_field_0 *)temp_s2_2)->value = 0x01010040;
-  temp_s0_5 = osVirtualToPhysical(D_8011AE58);
-  M2C_FIELD(temp_s2_2, s32 *, 4) = (s32) ((temp_s0_5 - osVirtualToPhysical(((__repair_field_0 *)&renderState)->value)) + 0x01000000);
+  viewPhys = osVirtualToPhysical(viewMtx);
+  M2C_FIELD(temp_s2_2, s32 *, 4) = (s32) ((viewPhys - osVirtualToPhysical(((__repair_field_0 *)&renderState)->value)) + 0x01000000);
   temp_s0_6 = M2C_FIELD(&renderState, s32 **, -0x1C);
   M2C_FIELD(&renderState, s32 **, -0x1C) = (void *) (temp_s0_6 + 8);
   ((__repair_field_0 *)temp_s0_6)->value = 0x01020040;

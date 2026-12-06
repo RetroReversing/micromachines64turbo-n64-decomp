@@ -119,10 +119,10 @@ void func_802341DC_code_8022EED0(s32 arg0)
     }
   }
   while ((var_s1 & 0xFF) != 0x16);
-  temp_a0 = arg0 & 0xFF;
-  temp_v1 = temp_a0 * 0x14;
+  __repair_phase_temp_a0_3 = arg0 & 0xFF;
+  temp_v1 = __repair_phase_temp_a0_3 * 0x14;
   *(D_802468BF + temp_v1) = 1;
-  temp_s0_2 = (temp_a0 * 0x4D0) + D_8024C2E0;
+  temp_s0_2 = (__repair_phase_temp_a0_3 * 0x4D0) + D_8024C2E0;
   if ((*((s32 *) (D_802468C8 + temp_v1))) == D_3028070)
   {
     if (((u32) inline_fn23(arg0 - 7, 0xFF)) < 4U)

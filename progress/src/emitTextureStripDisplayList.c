@@ -19,9 +19,9 @@ extern s32 D_3074AD0;
 extern s32 D_3074CD0;
 extern s32 D_3074ED0;
 extern struct { void *block; } gfxCursor;
-extern u16 D_80246F26;
-extern u8 D_80246F27;
-extern u8 D_80246F28;
+extern u16 stripScrollOffset;
+extern u8 stripTint;
+extern u8 stripScrollStep;
 
 /* Emit RDP state and texture-rectangle commands for three stacked texture strips. */ void emitTextureStripDisplayList(s32 startY, s32 startX, s32 stripHeight) {
     s32 temp_a1_3;
@@ -104,18 +104,18 @@ extern u8 D_80246F28;
     (gfxCursor.block) = temp_v1_8 + 8;
     (*(s32 *)((s8 *)temp_v1_8 + 0)) = 0xBA000E02;
     (*(s32 *)((s8 *)temp_v1_8 + 4)) = 0;
-    temp_v0 = (s8) D_80246F28 + D_80246F26;
-    D_80246F26 = temp_v0;
+    temp_v0 = (s8) stripScrollStep + stripScrollOffset;
+    stripScrollOffset = temp_v0;
     if ((s16) temp_v0 < 0x64) {
-        D_80246F28 = 8;
+        stripScrollStep = 8;
     }
-    if ((s16) D_80246F26 >= 0xB5) {
-        *((s8 *) &D_80246F28) = -8;
+    if ((s16) stripScrollOffset >= 0xB5) {
+        *((s8 *) &stripScrollStep) = -8;
     }
     temp_a1 = (gfxCursor.block);
     (gfxCursor.block) = temp_a1 + 8;
     (*(s32 *)((s8 *)temp_a1 + 0)) = 0xFA000000;
-    (*(s32 *)((s8 *)temp_a1 + 4)) = (s32) (D_80246F27 | 0x3232C800);
+    (*(s32 *)((s8 *)temp_a1 + 4)) = (s32) (stripTint | 0x3232C800);
     temp_v1_9 = (gfxCursor.block);
     (gfxCursor.block) = temp_v1_9 + 8;
     (*(s32 *)((s8 *)temp_v1_9 + 0)) = 0xFD900000;

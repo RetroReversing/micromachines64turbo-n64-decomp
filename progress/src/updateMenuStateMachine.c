@@ -7,7 +7,7 @@ s32 getMenuConfirmFlag();
 s32 func_80068454();
 s32 func_800684A0();
 s32 func_800E6C9C(s32, s32);
-s32 func_800E98B8();
+s32 drawMenuPanels();
 extern s8 menuState;
 extern s32 D_800BBF6A;
 extern unsigned char D_800BBF6B;
@@ -50,7 +50,7 @@ extern u8 D_80125591;
   held = func_80068454();
   pressed = newPresses;
   do {
-        temp_s3 = func_800E98B8();
+        temp_s3 = drawMenuPanels();
     } while (0);
   newPresses &= 0x4000;
   if (newPresses && (((((*((u8 *) (&menuState))) == 2) | ((*((u8 *) (&menuState))) == 4)) != 0) || ((*((u8 *) (&menuState))) == 3)))

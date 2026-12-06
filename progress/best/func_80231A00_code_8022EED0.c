@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK buildTransformMatrix(s32 *, s16 *, s16 *, s32);    /* extern */
 u8 func_8022FFB8_code_8022EED0(); /* extern */
-M2C_UNK func_80231464_code_8022EED0(s32, s32);      /* extern */
+M2C_UNK buildGridSurfaceDisplayList(s32, s32);      /* extern */
 void *func_80236DD4_code_8022EED0(void *, M2C_UNK); /* extern */
 s32 osVirtualToPhysical(s32);                       /* extern */
 extern M2C_UNK D_3008910;
@@ -259,7 +259,7 @@ loop_6:
             var_a0 = 1;
         }
         if ((var_a0 & 0xFF) || (((spC7 == 0) & (spCF == 0)) < 1U) || (((spD7 == 0) & (spDF == 0)) < 1U) || (((spF7 == 0) & !(temp_fp & 0xFF)) < 1U) || ((!(temp_s7 & 0xFF) & !(temp_s3 & 0xFF)) < 1U) || ((temp_a1 & 0xFF) > 0U)) {
-            func_80231464_code_8022EED0(var_s4 & 0xFFFF, var_s0 & 0xFFFF);
+            buildGridSurfaceDisplayList(var_s4 & 0xFFFF, var_s0 & 0xFFFF);
         }
         var_s0 += 4;
         if ((var_s0 & 0xFFFF) != 0x30) {

@@ -100,8 +100,7 @@ void func_802321FC_code_8022EED0(void) {
             }
             matrix = renderState->next;
             renderState->next = matrix + 1;
-            off = (u16)i * 20;
-            MODEL_ANGLES(off, m);
+            MODEL_ANGLES((off = (u16)i * 20), m);
             pos[0] = (s32)((f32)X(off) * posScale);
             pos[1] = (s32)((f32)(Y(off) + 39) * posScale);
             pos[2] = (s32)((f32)Z(off) * posScale);

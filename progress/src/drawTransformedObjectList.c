@@ -28,7 +28,7 @@ extern char D_8024632A[];
 extern char D_8024632C[];
 extern char D_80246330[];
 extern s32 D_8024C2E0;
-void func_802334BC_code_8022EED0(void)
+void drawTransformedObjectList(void)
 {
   s32 arena_value;
   const s32 k_1040040 = 0x1040040;
