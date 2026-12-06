@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 
 extern void *sndSynthPtr;
 
-void func_8008C2F8(M2C_UNK *arg0) {
+/* Pushes a node onto the head of the audio synth's list at offset 0x2C, storing the previous head in the node. */ void pushSynthNode(M2C_UNK *node) {
     void *__repair_link_base;
 
     __repair_link_base = sndSynthPtr;
-    *arg0 = M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C);
-    M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C) = arg0;
+    *node = M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C);
+    M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C) = node;
 }
