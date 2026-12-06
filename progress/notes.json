@@ -5038,7 +5038,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:ffa218de0a97fe8ff3d54cf1f5b8e9790473d4bad98ee1c16039fcfa54166871"
  },
  {
-  "function": "func_8007C4C0",
+  "function": "__osContGetInitData",
   "text": "Best remains revision 56996d87604111905f02 at 1380. Current residual is concentrated in entry scheduling, signed-vs-unsigned controller count, and the error branch/backedge. Tested declaring count s8 plus deferring data initialization: 1470, also caused lb rather than target lbu and moved blez before data setup. Tested (s8) cast with original u8 extern and eager data initializer: 1610, still lb and further reordered prologue. No exact source found.\nextern s8 count + delayed data assignment scored 1470; (s8) cast alone scored 1610.\nBoth produce lb where target has lbu and introduce/reorder branch/prologue instructions; best stays 1380.",
   "by": "opencode-hungerg-free-1",
   "created_at": 1795890725.408242,
@@ -5101,7 +5101,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:e2c7d0299f289499e63a0ad07735105f707e264fd426fa49a603ea6d2f053a1f"
  },
  {
-  "function": "func_8007C4C0",
+  "function": "__osContGetInitData",
   "text": "Best 1050 (76.6%), revision 4de226eb642f44bfbb00, improved from inherited 1380 by moving `data` initialization inside the `if` block (removes the two hoisted lui/addiu at entry and fixes some registers). Target 45 insns, candidate 47. Core blockers: (1) entry check is `blez $v0` on an `lbu`-loaded count while all tried C forms give `beqz` (GCC range-propagates `(s32)u8 > 0` to `!= 0`); `extern s8` gives `lb` + `blez` and scores 1470. (2) register allocation: target outButtons=t1, data=t0; candidate outButtons=t0, data=t1. (3) error branch target `bnez`, candidate `bnel` plus an extra `addiu $a3,$a3,1` in the branch delay slot. Deferring `data` and declaring it first did not change register assignment. `if (error==0) {...}` is worse (1295, stores $zero instead of the computed error). Compiler profile gcc-2.7.2-kmc -G0 -mips3 -O1 -g; best flags without -g score 890 but no flag/compiler variant is exact. func_8007E650 is a 100%-similar 45-insn twin (also open, score 5462) and may be easier to crack first.\ndeferred data init (1380->1050); data declared first (no change); if(error==0) instead of goto (1295); s8 count extern (1470); >=1 instead of >0 (no change); -O2/-O3 and 8 other compilers (all worse)\nbest C keeps goto-next error skip and data initialized inside the if block",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795893604.712308,
@@ -24158,6 +24158,14 @@
   "created_at": 1795827576.1291509,
   "score_before": 604,
   "score_after": 4
+ },
+ {
+  "function": "computeAttachPoint",
+  "text": "Profile probe: this saved C scores 532 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (9 of its 12 nearest matched neighbours were built with it), 692 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795827723.052612,
+  "score_before": 692,
+  "score_after": 532
  },
  {
   "function": "getPadPakStatus",
@@ -56238,11 +56246,12 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
  },
  {
-  "function": "computeAttachPoint",
-  "text": "Profile probe: this saved C scores 532 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (9 of its 12 nearest matched neighbours were built with it), 692 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795827723.052612,
-  "score_before": 692,
-  "score_after": 532
+  "function": "func_800841F0",
+  "text": "Already proposed for SDK set-aside; baseline remains 2875. Single TV ternary 3495, split return stores 3115, reversed clock word declarations 2895, volatile cart comparison with preassigned addresses 3942. First extra vector destination %lo addiu remains; tail pointer increments and erratum-style branch/epilogue scheduling remain. Next step: isolate source/flag trial on split vector copy using a pointer derived from aligned integer base with explicit per-vector offsets.\nSingle TV ternary, split return stores, swapped clock word declarations, cart volatile and preassignment.\nNone beat 2875; cast dest to cart address type and volatile loop source were code-neutral.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796542448.19399,
+  "score_before": 2875,
+  "score_after": 2875,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
  }
 ]

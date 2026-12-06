@@ -1,4 +1,4 @@
-/* identical to func_8007C4C0 (matched), with its names changed by decompdecomp */
+/* identical to __osContGetInitData (matched), with its names changed by decompdecomp */
 /* identical to func_8001FD60 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80059130 in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800882D0 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */

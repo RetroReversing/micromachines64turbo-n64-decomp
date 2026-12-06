@@ -56,13 +56,13 @@
 typedef struct { u16 button; s8 stick_x; s8 stick_y; u8 errno; } OSContPad;
 typedef struct { u8 dummy; u8 txsize; u8 rxsize; u8 cmd; u16 button; s8 stick_x; s8 stick_y; } __OSContReadFormat;
 typedef struct { u32 ramarray[15]; u32 pifstatus; } OSPifRam;
-extern OSPifRam D_800C68B0;
+extern OSPifRam __osContPifRam;
 extern u8 __osMaxControllers;
 
 /* Copies the button and stick state of each controller out of the PIF RAM read buffer.
  * Channels whose status nibble reports an error are skipped and keep their old values. */
 void osContGetReadData(OSContPad *pad) {
-    u8 *ptr = (u8 *)D_800C68B0.ramarray;
+    u8 *ptr = (u8 *)__osContPifRam.ramarray;
     __OSContReadFormat readformat;
     int i;
 
