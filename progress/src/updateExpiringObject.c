@@ -18,26 +18,26 @@ s32 setTransformOrigin(s32 *);                   /* extern */
 s32 transformPointByMatrix(s16 *, void *);               /* extern */
 s32 freeObject(void *);                      /* extern */
 
-void func_800D74EC(void *arg0) {
+/* Per frame: rebuilds the object's rotation matrix, moves its position point, ages it by 100 units, counts down its lifetime, and frees it when the lifetime runs out. */ void updateExpiringObject(void *obj) {
     struct { s16 sp10[3]; unsigned char gap_16[2]; char sp18[0x14]; s32 sp2C[3]; } repair_stack_record;
-    u16 temp_v0;
-    void *temp;
+    u16 lifetime;
+    void *posPtr;
 
-    buildRotationMatrix(arg0 + 0x4C, repair_stack_record.sp18);
-    repair_stack_record.sp2C[0] = (*(s32 *)((s8 *)arg0 + 0));
-    repair_stack_record.sp2C[1] = (*(s32 *)((s8 *)arg0 + 4));
-    repair_stack_record.sp2C[2] = (*(s32 *)((s8 *)arg0 + 8));
+    buildRotationMatrix(obj + 0x4C, repair_stack_record.sp18);
+    repair_stack_record.sp2C[0] = (*(s32 *)((s8 *)obj + 0));
+    repair_stack_record.sp2C[1] = (*(s32 *)((s8 *)obj + 4));
+    repair_stack_record.sp2C[2] = (*(s32 *)((s8 *)obj + 8));
     repair_stack_record.sp10[0] = 0;
-    repair_stack_record.sp10[1] = -(s16) (*(u16 *)((s8 *)arg0 + 0x54));
+    repair_stack_record.sp10[1] = -(s16) (*(u16 *)((s8 *)obj + 0x54));
     repair_stack_record.sp10[2] = 0;
     setTransformOrigin(repair_stack_record.sp18);
     loadTransformMatrix(repair_stack_record.sp18);
-    temp = arg0 + 0x10;
-    transformPointByMatrix(repair_stack_record.sp10, temp);
-    (*(u16 *)((s8 *)arg0 + 0x50)) = (u16) ((*(u16 *)((s8 *)arg0 + 0x50)) + 0x64);
-    temp = (void *) (*(u16 *)((s8 *)arg0 + 0x56)); temp_v0 = (u32) temp - 1;
-    (*(u16 *)((s8 *)arg0 + 0x56)) = temp_v0;
-    if ((temp_v0 << 0x10) <= 0) {
-        freeObject(arg0);
+    posPtr = obj + 0x10;
+    transformPointByMatrix(repair_stack_record.sp10, posPtr);
+    (*(u16 *)((s8 *)obj + 0x50)) = (u16) ((*(u16 *)((s8 *)obj + 0x50)) + 0x64);
+    posPtr = (void *) (*(u16 *)((s8 *)obj + 0x56)); lifetime = (u32) posPtr - 1;
+    (*(u16 *)((s8 *)obj + 0x56)) = lifetime;
+    if ((lifetime << 0x10) <= 0) {
+        freeObject(obj);
     }
 }

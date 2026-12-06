@@ -230,7 +230,8 @@ void func_80241164_code_8022EED0(unsigned int arg0)
             var_a1_5 = var_s3 == (*((u8 *) (((s8 *) (&slotMenuIndex)) + 1)));
           }
           drawPulsingHighlight(var_a0, var_a1_5, 0x1000);
-          var_s0_2 = (var_s3 * 0x38) + (&D_800BBE70);
+          var_s0_2 = (void *)(var_s3 * 0x38);
+          var_s0_2 = (u8 *)var_s0_2 + (s32)&D_800BBE70;
           func_8022489C_code_80222D60(var_s0_2, arg0, 0);
           var_a0_3 = getHudString(0x50);
           drawMenuCursor(var_a0_3, var_s0_2, 0xFFFF);
