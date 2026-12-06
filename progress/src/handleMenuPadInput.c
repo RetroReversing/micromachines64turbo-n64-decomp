@@ -6,7 +6,7 @@ extern u8 D_80100AC9;
 extern u8 raceStatus;
 extern volatile u8 D_80100ACB;
 
-s32 func_8002B4BC(void);
+s32 isTimedFadeIdle(void);
 void setScreenFade(s8 arg0, s32 arg1, s8 arg2, s8 arg3, u8 arg4, u8 arg5);
 void *getPadInput(void);
 void updateRaceSlotsForState(void);
@@ -21,7 +21,7 @@ void func_80234884_code_8022EED0(s32 arg0);
     s1 = 0;
 
     getPadInput();
-    if (!(func_8002B4BC() & 0xFF)) {
+    if (!(isTimedFadeIdle() & 0xFF)) {
         return 0;
     }
     if (D_80100AC8 != 0) {

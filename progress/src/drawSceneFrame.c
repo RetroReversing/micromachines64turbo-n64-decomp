@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002B4BC();
+s32 isTimedFadeIdle();
 s32 updateRacerLabels();
 s32 queueActiveSlotsForSort();
 s32 updateRaceHudMarkers();
@@ -87,7 +87,7 @@ void drawSceneFrame(void) {
         goto repair_exit;
     }
 block_7:
-    if ((func_8002B4BC() & 0xFF) == 1) {
+    if ((isTimedFadeIdle() & 0xFF) == 1) {
         func_8005E3C8();
     }
     func_80060FEC();
@@ -97,7 +97,7 @@ block_7:
     return;
 repair_exit:
     func_8004DD60();
-        if ((func_8002B4BC() & 0xFF) == 1) {
+        if ((isTimedFadeIdle() & 0xFF) == 1) {
             func_8005E3C8();
         }
         return;

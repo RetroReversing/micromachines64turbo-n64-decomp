@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK D_8009B658;
 
-M2C_UNK *getPadStatusTable(void) {
+/* Returns the address of the shared pad status table, which pad init, rumble and ready-count code index into. */ M2C_UNK *getPadStatusTable(void) {
     return &D_8009B658;
 }

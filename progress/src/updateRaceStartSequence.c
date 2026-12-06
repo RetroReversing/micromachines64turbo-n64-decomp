@@ -1,6 +1,6 @@
 extern volatile unsigned char D_801005C8;
 extern unsigned char D_801005C9;
-s32 func_8002B4BC();
+s32 isTimedFadeIdle();
 s32 setScreenFade();
 s32 drainPendingSlots();
 s32 updateSlotFades();
@@ -129,7 +129,7 @@ extern char D_E0B6058[];
         }
         waitFlag = D_8011EB6D;
         if (waitFlag == 1) {
-            if ((func_8002B4BC() & 0xFF) == waitFlag) {
+            if ((isTimedFadeIdle() & 0xFF) == waitFlag) {
                 if (D_80122526 == 2) {
                     result = 2;
                 } else if (D_80122526 == 1) {

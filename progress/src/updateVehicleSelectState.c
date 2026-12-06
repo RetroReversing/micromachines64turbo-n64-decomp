@@ -1,5 +1,5 @@
 /* machine draft (m2c) for sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, tried by autopilot */
-s32 func_8002B4BC();
+s32 isTimedFadeIdle();
 void setScreenFade();
 void playSfx();
 s32 getPadHeldButtons(void);
@@ -34,7 +34,7 @@ extern u8 D_80122525;
         D_8011EB7C = 1;
         return;
     case 1:
-        if ((func_8002B4BC() & 0xFF) != 1) {
+        if ((isTimedFadeIdle() & 0xFF) != 1) {
             return;
         }
         goto block_20;
@@ -121,7 +121,7 @@ block_26:
         }
         break;
     case 7:
-        if ((func_8002B4BC() & 0xFF) == 1) {
+        if ((isTimedFadeIdle() & 0xFF) == 1) {
             raceStartPhase = 6;
         }
         break;
