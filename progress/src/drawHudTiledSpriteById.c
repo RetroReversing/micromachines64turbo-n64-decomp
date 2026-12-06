@@ -3,19 +3,22 @@ extern char D_80108250[];
 extern char D_80108254[];
 extern char D_80108258[];
 extern char D_8010825A[];
-inline static s32 inline_fn(s32 arg0)
+
+/* Each HUD sprite record is 12 bytes: texture pointer, palette pointer, width, height. */
+inline static s32 readSpriteTexture(s32 offset)
 {
-  return *((s32 *) (D_80108250 + arg0));
+  return *((s32 *) (D_80108250 + offset));
 }
 
-inline static s32 inline_fn2(s32 arg0)
+inline static s32 readSpritePalette(s32 offset)
 {
-  return *((s32 *) (D_80108254 + arg0));
+  return *((s32 *) (D_80108254 + offset));
 }
 
-void drawHudTiledSpriteById(s32 arg0, s16 arg1, s16 arg2)
+/* Draws the tiled HUD sprite with the given id at screen position (x, y). */
+void drawHudTiledSpriteById(s32 spriteId, s16 x, s16 y)
 {
-  s32 temp_v0;
-  temp_v0 = (arg0 & 0xFF) * 0xC;
-  drawTiledTextureRegion(*((u16 *) (D_80108258 + temp_v0)), *((u16 *) (D_8010825A + temp_v0)), arg1, arg2, inline_fn(temp_v0), inline_fn2(temp_v0), 1);
+  s32 recordOffset;
+  recordOffset = (spriteId & 0xFF) * 0xC;
+  drawTiledTextureRegion(*((u16 *) (D_80108258 + recordOffset)), *((u16 *) (D_8010825A + recordOffset)), x, y, readSpriteTexture(recordOffset), readSpritePalette(recordOffset), 1);
 }
