@@ -23,7 +23,7 @@ M2C_UNK func_80061754(u8);                          /* extern */
 void *func_80068BC0();                              /* extern */
 M2C_UNK func_8006EE30(void *);                      /* extern */
 M2C_UNK func_8006F588(void *);                      /* extern */
-M2C_UNK func_800D6200(void *, s32);                 /* extern */
+M2C_UNK spawnDebrisBurst(void *, s32);                 /* extern */
 extern u8 altSoundMode;
 extern s32 raceHudPage;
 extern u8 racePhysicsActive;
@@ -56,7 +56,7 @@ int abs(int);
         if (M2C_FIELD(car, s32 *, 0x1CC) == 6) {
             func_8005FE90(M2C_FIELD(car, s32 *, 0xD4), M2C_FIELD(car, s32 *, 0xD8), M2C_FIELD(car, s32 *, 0xDC), 0xF0, 1);
             posPtr = car + 0xD4;
-            func_800D6200(posPtr, ((s16) M2C_FIELD(car, u16 *, 0x40) / 2) + 0x708);
+            spawnDebrisBurst(posPtr, ((s16) M2C_FIELD(car, u16 *, 0x40) / 2) + 0x708);
             func_80060BE8(posPtr, 0x1F4, 0);
             func_80060BE8(posPtr, 0x1F4, 4);
             func_80060BE8(posPtr, 0x1F4, 8);
