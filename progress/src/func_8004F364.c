@@ -16,7 +16,7 @@ M2C_UNK func_8004F45C();                            /* extern */
 M2C_UNK func_8004F5D0();                            /* extern */
 s32 func_8004F64C();                                /* extern */
 M2C_UNK func_8004FCA0();                            /* extern */
-M2C_UNK func_80050F68();                            /* extern */
+M2C_UNK advanceRacerPosition();                            /* extern */
 extern s16 D_80095CC0;
 extern s32 scratchPosX;
 extern s32 scratchPosZ;
@@ -39,7 +39,7 @@ s32 func_8004F364(void) {
 loop_1:
     func_8004FCA0();
     if (stopOnFirstSelect != 0) {
-        func_80050F68();
+        advanceRacerPosition();
         if (stopOnFirstSelect != 0) {
             goto loop_1;
         }

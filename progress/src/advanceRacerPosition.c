@@ -11,7 +11,7 @@ extern s32 racerZ;
 extern s32 D_800B84F0;
 extern s32 D_800B84F4;
 
-void func_80050F68(void) {
+void advanceRacerPosition(void) {
     s32 *p;
     s32 s0, v2, v3, v4, v5;
     u16 v;

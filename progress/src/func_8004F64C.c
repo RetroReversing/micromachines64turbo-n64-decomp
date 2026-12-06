@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 func_8004FCA0();
-s32 func_80050F68();
+s32 advanceRacerPosition();
 s32 func_80051B60();
 s32 func_80051BC4();
 extern u8 stopOnFirstSelect;
@@ -35,7 +35,7 @@ u8 func_8004F64C(void) {
 loop_4:
     func_8004FCA0();
     if (stopOnFirstSelect != 0) {
-        func_80050F68();
+        advanceRacerPosition();
         if (stopOnFirstSelect != 0) {
             goto loop_4;
         }

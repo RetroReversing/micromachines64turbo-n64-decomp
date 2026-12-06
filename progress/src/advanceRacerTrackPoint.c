@@ -16,7 +16,7 @@ s32 fixedSin12(s16);                             /* extern */
 s32 fixedCos12(s16);                             /* extern */
 s32 atan2Angle(s16, s16);                        /* extern */
 s16 func_80050B44(s16, s16);                        /* extern */
-s32 func_80050F68(void);        /* extern */
+s32 advanceRacerPosition(void);        /* extern */
 void func_80051B60(s32 *);                       /* extern */
 s32 func_80051BC4(s32 *);                   /* extern */
 extern s32 bestTargetX;
@@ -45,7 +45,7 @@ extern s32 tieCellIndex;
         (*(s16 *)((s8 *)&D_800B84B8 + 2)) = 0;
         gridPos = tieCellIndex;
         currentSegment = tieCellEntry;
-        func_80050F68();
+        advanceRacerPosition();
         return;
     }
     D_800B84BA = (s16) ((u16) D_800B84BA + 1);
