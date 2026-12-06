@@ -3,7 +3,7 @@ extern s32 racerPairDistance[][8];
 extern s32 racerPosX[];
 extern s32 racerPosZ[];
 s32 atan2Angle(s32, s32);
-void func_80071404(void *);
+void updateRacerSparkEffect(void *);
 
 /* Ticks the racer's proximity cooldown and, when another racer is close and the cooldown has expired, checks that racer's bearing against this racer's heading and reacts if it is outside the allowed window. */ void checkNearbyRacerHeading(void *racer) {
     s32 otherIndex;
@@ -34,7 +34,7 @@ void func_80071404(void *);
                 angleDelta = ((angleDelta - headingOffset) & 0xFFF) - 0xE3;
                 if ((u32)angleDelta >= 0xE3B) {
                     *(s16 *)((u8 *)racer + 0x25A) = 0x1E;
-                    func_80071404(racer);
+                    updateRacerSparkEffect(racer);
                 }
             }
         }

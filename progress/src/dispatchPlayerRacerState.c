@@ -9,7 +9,7 @@ void func_80070280();
 void updateRacerSkidEffect();
 void func_80070718();
 void playRacerProximityWarning();
-void func_80071404();
+void updateRacerSparkEffect();
 void func_800716F8();
 
 /* Runs the handler for the racer's current state when it is active and not in a pending state; the default case plays a sound and starts a voice. */ void dispatchPlayerRacerState(void *arg0) {
@@ -39,7 +39,7 @@ void func_800716F8();
             updateRacerSkidEffect(racer);
             return;
         case 10:
-            func_80071404(racer);
+            updateRacerSparkEffect(racer);
             return;
         case 11:
             func_800716F8(racer);

@@ -6,7 +6,7 @@ s32 transformPointByMatrix(s16 *, u16 *);
 s32 dispatchRacerEffectState(void *);
 s32 spawnObjectAtPosition(s32 *, u16 *, void *);
 
-void func_80071404(void *arg0) {
+void updateRacerSparkEffect(void *arg0) {
     s32 sp10[3];
     u16 sp20[8];
     u16 sp30[3];

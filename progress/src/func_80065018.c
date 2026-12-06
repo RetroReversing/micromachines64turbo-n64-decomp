@@ -2,7 +2,7 @@ void setTextDrawParams();
 void drawLapCounterHud();
 void drawRacerHudBadge();
 void func_80063270();
-void func_80063698();
+void drawHudBannerLabel();
 s32 addFormattedTextEntry();
 s32 drawSpriteRect();
 s32 func_80061AD4();
@@ -143,7 +143,7 @@ void func_80065018(void)
   var_s1 = 0x14;
   if (fadeActive == 1)
   {
-    func_80063698(D_800BD33E, (s16) (fadeLevel * 0xE));
+    drawHudBannerLabel(D_800BD33E, (s16) (fadeLevel * 0xE));
   }
   if (raceMode != 1)
   {
