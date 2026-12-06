@@ -7750,15 +7750,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bb53a552e180eb9576dbbbe32f9297c3ff4c7b909c7f632c16d0cc7f7bf11a86"
  },
  {
-  "function": "initRaceEndPanel",
-  "text": "Matched revision 525d83ebb47810218875. Two key source shapes: `p = &D_800BBC4C; *p = 0; func_800572EC(p + 1, ...)` reuses the address register; and the final `&&` chain is split after the mode range test, with `temp_v1 = *(u8 *)((s8 *)D_80096A0C + 0x70); if (temp_v1 != 9) ...`, which forces the target's second lbu and v0/v1 allocation. Flat repeated accesses were CSE'd and scored 110.",
-  "by": "opencode-hungerg-free-2",
-  "created_at": 1795915052.432508,
-  "score_before": 510,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:abb4155c63f947acb0a32d27836f2a42d909a9964077d5e879cc2587d34f7250"
- },
- {
   "function": "updateRaceHudSlots",
   "text": "Best this session: revision cd868f94f85054ee3311, score 8138 (saved best elsewhere 7890, different source). Clean C written from asm: three func_80057108 calls on D_800BBE10[0..2] (s3 = third result, s16); if ((u8)D_800BBE10[-2] in 1..2): s1 = (D_800BBE0C != 7) ? (D_800BBE0C == 5) : 2; v1 = s1*44; stores a0 to D_800BBB50+v1+0x244, +0x240 and D_800BBD8C+v1; D_800BBD9C/D_800BBD9E (s16) = trunc((f32)D_80228378[idx] * C60 / C68 * C70 / C78) with idx D_8022841C / D_80228420; D_80228418 counter, reset at 2 with the two wrap-at-0x28 updates; func_800EFB58(44*s1 + D_800BBD88, 3, 0). Then func_800578C4(D_800BBB50, s1-of-s3<<16 >>16, 0), func_800EA908(0xC5), func_80057B60, 7-iteration loop over D_800BBC00 with stride 8 records, final `return func_800E6A94() & 0xFF`. Remaining diffs: frame is 0x38 vs target 0x30 (target has 6 saved regs and keeps the constant 1 in $s4 across the loop, so write the (==1) compare against a local `one` set before the loop); the a1 for func_800578C4 comes from the saved s3<<16 in the target, ours recomputes from a1; and the D_800BBE0C reload happens before the xori in the target, so use a u8 local for it. Next step: fix the frame first (add a `s32 one = 1;` local used in the D_800BBC00[0x20E] compare, and keep s3 as s16 with the shift done once), then the double-chain order.",
   "by": "claude-haiku-1",
@@ -53573,5 +53564,14 @@
   "score_before": 2355,
   "score_after": 2230,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:c7d294eaa3cd4398f1e98b328ad133f9e4211894452b5ec59cadabed04379fec"
+ },
+ {
+  "function": "initRaceEndPanel",
+  "text": "Matched revision 525d83ebb47810218875. Two key source shapes: `p = &D_800BBC4C; *p = 0; func_800572EC(p + 1, ...)` reuses the address register; and the final `&&` chain is split after the mode range test, with `temp_v1 = *(u8 *)((s8 *)D_80096A0C + 0x70); if (temp_v1 != 9) ...`, which forces the target's second lbu and v0/v1 allocation. Flat repeated accesses were CSE'd and scored 110.",
+  "by": "opencode-hungerg-free-2",
+  "created_at": 1795915052.432508,
+  "score_before": 510,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:abb4155c63f947acb0a32d27836f2a42d909a9964077d5e879cc2587d34f7250"
  }
 ]
