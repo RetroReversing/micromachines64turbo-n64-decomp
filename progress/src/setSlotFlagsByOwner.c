@@ -8,18 +8,18 @@ typedef struct {
     u8 pad1[0xE8];
 } Rec;
 
-void setSlotFlagsByOwner(s32 arg0, s32 arg1, s32 arg2) {
-    s32 sp0;
-    Rec *sp4;
+/* Clears and sets flag bits on every object slot owned by the given id. */ void setSlotFlagsByOwner(s32 ownerId, s32 clearMask, s32 setMask) {
+    s32 index;
+    Rec *slot;
 
-    sp0 = 0;
-    sp4 = gObjectSlotPool;
-    while (sp0 < gObjectSlotCount) {
-        if (sp4->m44 == arg0) {
-            sp4->m0 = sp4->m0 & arg1;
-            sp4->m0 = sp4->m0 | arg2;
+    index = 0;
+    slot = gObjectSlotPool;
+    while (index < gObjectSlotCount) {
+        if (slot->m44 == ownerId) {
+            slot->m0 = slot->m0 & clearMask;
+            slot->m0 = slot->m0 | setMask;
         }
-        sp0++;
-        sp4++;
+        index++;
+        slot++;
     }
 }
