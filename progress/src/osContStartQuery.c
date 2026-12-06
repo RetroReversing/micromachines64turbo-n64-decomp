@@ -20,17 +20,17 @@ M2C_UNK osRecvMesg(s32, M2C_UNK, M2C_UNK);          /* extern */
 extern M2C_UNK __osContPifRam;
 extern u8 __osContLastCmd;
 
-s32 osContStartQuery(s32 arg0) {
-    s32 temp_v0;
+/* Starts a controller status query over the PIF; if the last command was not a query, it first sends one and waits for its reply. */ s32 osContStartQuery(s32 mq) {
+    s32 ret;
 
     __osSiGetAccess();
     if (__osContLastCmd != 0) {
         __osPackRequestData(0);
         __osSiRawStartDma(1, &__osContPifRam);
-        osRecvMesg(arg0, 0, 1);
+        osRecvMesg(mq, 0, 1);
     }
-    temp_v0 = __osSiRawStartDma(0, &__osContPifRam);
+    ret = __osSiRawStartDma(0, &__osContPifRam);
     __osContLastCmd = 0;
     __osSiRelAccess();
-    return temp_v0;
+    return ret;
 }
