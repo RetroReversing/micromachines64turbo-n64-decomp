@@ -8,7 +8,7 @@ void updateRaceObjectSpacing();
 void func_80070280();
 void updateRacerSkidEffect();
 void func_80070718();
-void func_80070F20();
+void playRacerProximityWarning();
 void func_80071404();
 void func_800716F8();
 
@@ -33,7 +33,7 @@ void func_800716F8();
         case 12:
             break;
         case 7:
-            func_80070F20(racer);
+            playRacerProximityWarning(racer);
             return;
         case 8:
             updateRacerSkidEffect(racer);

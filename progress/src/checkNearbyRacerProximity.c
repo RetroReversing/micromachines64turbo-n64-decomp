@@ -1,6 +1,6 @@
 /* adapted from similar verified C in checkNearbyRacerBearing in MICROMACHINES64TURBO (matched), with its names changed by decompdecomp */
 s32 atan2Angle();
-s32 func_80070F20();
+s32 playRacerProximityWarning();
 extern s32 raceObjectCount;
 extern char racerPairDistance[];
 extern char racerPosX[];
@@ -10,7 +10,7 @@ inline static int inline_fn(void *arg0)
   return (*((s16 *) (((char *) arg0) + 0xCE))) - 0x400;
 }
 
-void func_800710C8(void *arg0)
+void checkNearbyRacerProximity(void *arg0)
 {
   char *base;
   s32 __index_D_801E5280;
@@ -45,7 +45,7 @@ void func_800710C8(void *arg0)
           temp_v0 = var_s0 * 0x270;
           if (((u32) (((atan2Angle((*((s32 *) (racerPosX + temp_v0))) - (*((s32 *) (((char *) arg0) + 0xD4))), (*((s32 *) (racerPosZ + temp_v0))) - (*((s32 *) (((char *) arg0) + 0xD8)))) - inline_fn(arg0)) & 0xFFF) - 0xE3)) >= 0xE3BU)
           {
-            func_80070F20(arg0);
+            playRacerProximityWarning(arg0);
           }
         }
       }

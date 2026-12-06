@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 checkNearbyRacerBearing();                            /* extern */
 s32 checkNearbyRacerSpacing();                            /* extern */
 s32 updateRacerProximity(void *, s32);                     /* extern */
-s32 func_800710C8();                            /* extern */
+s32 checkNearbyRacerProximity();                            /* extern */
 s32 checkNearbyRacerHeading();                            /* extern */
 s32 checkRacerBlocking();                            /* extern */
 
@@ -33,7 +33,7 @@ void func_8006ED68(void *arg0) {
             checkNearbyRacerSpacing();
             return;
         case 7:
-            func_800710C8();
+            checkNearbyRacerProximity();
             return;
         case 8:
             var_a1 = 0x12C; 

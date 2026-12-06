@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
 
-void func_80070F20(void *arg0) {
+void playRacerProximityWarning(void *arg0) {
     if ((M2C_FIELD(arg0, s16 *, 0x25C) >= 0x29) && (M2C_FIELD(arg0, s16 *, 0x258) > 0)) {
         playSfxAtPosition(0x22, 0, 0x80, arg0 + 0xD4);
         M2C_FIELD(arg0, s16 *, 0x25E) = 0x78;
