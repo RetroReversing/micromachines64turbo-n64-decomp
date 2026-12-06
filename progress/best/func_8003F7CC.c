@@ -63,9 +63,9 @@ void func_8003F7CC(void *arg0) {
     s32 sp80[2];
     volatile s32 sp88[4];
     s32 spA4;
-    s32 sp9C;
     s32 spAC;
     u16 *spB4;
+    s32 sp9C;
     volatile s32 spB8[2];
     f32 var_fv0;
     s16 temp_v1;

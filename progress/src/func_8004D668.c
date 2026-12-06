@@ -21,7 +21,7 @@ typedef struct
   u8 pad2[8];
 } Map_800B8330;
 
-extern Slot_800B3C10 D_800B3C10[];
+extern Slot_800B3C10 gTextEntries[];
 extern SlotByte D_800B3C33[];
 extern SlotByte D_800B3C38[];
 extern SlotByte D_800B3C39[];
@@ -56,7 +56,7 @@ s32 func_8004D668(s32 arg0, s32 arg1)
 
   for (i = 0; i < D_800B3C33[index].f0; i++)
   {
-    tile = D_800B3C10[index].f0[i];
+    tile = gTextEntries[index].f0[i];
     if ((u32)(tile - 0x20) >= 0x5F)
     {
       tile = 0x20;

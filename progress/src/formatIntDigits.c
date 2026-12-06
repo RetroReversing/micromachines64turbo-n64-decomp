@@ -1,6 +1,6 @@
 extern char D_80095C3C[];
 
-s32 func_8004CD20(u32 arg0, s8 *arg1, u8 arg2, s32 arg3, u8 arg4, u8 arg5) {
+s32 formatIntDigits(u32 arg0, s8 *arg1, u8 arg2, s32 arg3, u8 arg4, u8 arg5) {
     u8 *__base_D_80095C3C;
     s32 __index_D_80095C3C;
     u8 temp_t1;

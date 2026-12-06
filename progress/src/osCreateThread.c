@@ -14,7 +14,7 @@
 /* identical to func_80274D38 in SCARS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80077840 in SCOOBY-DOO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80098850 in SHADOWGATE64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8004CE80 in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to formatFloatDigits in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800762E0 in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800AC200 in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80061770 in MAGICAL TETRIS (local match library) (matched), with its names changed by decompdecomp */

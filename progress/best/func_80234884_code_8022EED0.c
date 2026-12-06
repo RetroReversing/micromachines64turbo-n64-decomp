@@ -114,10 +114,11 @@ void func_80234884_code_8022EED0(s32 arg0)
   s32 temp;
   var_s1 = 0;
   func_800681C8(0);
-  temp_s3 = func_800684A0();
-  temp_v0_2 = temp_s3 ^ D_802440C4;
-  D_802440C4 = (u16)temp_s3;
-  temp_s3 = temp_v0_2 & D_802440C4;
+  temp_v0 = func_800684A0();
+  temp_v0_2 = temp_v0 ^ D_802440C4;
+  temp_v1 = temp_v0 & 0xFFFF;
+  D_802440C4 = temp_v1;
+  temp_s3 = temp_v0_2 & temp_v1;
   temp_v0_3 = func_80068454();
   (*(u8 *)&D_80100AC9) = 0;
   if (!(arg0 & 0xFF))
@@ -166,8 +167,8 @@ void func_80234884_code_8022EED0(s32 arg0)
         *((f32 *) (((char *) func_80236DD4_code_8022EED0()) + 8)) = (f32) D_8022E424;
         goto set_state_one;
       case_zero_default:
-        func_80236380_code_8022EED0(0x38U, 0);
-        goto set_state_one;
+        var_a0 = 0x38;
+        goto block_101;
 
       case 1:
         temp_s0 = func_80236DD4_code_8022EED0();
@@ -362,9 +363,7 @@ void func_80234884_code_8022EED0(s32 arg0)
           if (((u32) (D_80248124 - 0x14)) < 2U)
           {
             temp_v1_3 = *((u8 *) (((char *) D_80096A0C) + 0x70));
-            if (temp_v1_3 == 2) goto special_mode;
-            if (temp_v1_3 == 4)
-            special_mode:
+            if ((temp_v1_3 == 2) || (temp_v1_3 == 4))
             {
               D_80248124 = 0x17;
               func_800595E0(0x17U, &D_80257AE8, &D_80248148);
@@ -401,9 +400,9 @@ void func_80234884_code_8022EED0(s32 arg0)
       {
         (*(u8 *)&D_8024611C) = 1;
       }
-        func_80236380_code_8022EED0(D_80248125, 1);
-        D_80100AC4 = 1;
-        break;
+        var_a0 = D_80248125;
+        var_a1 = 1;
+        goto block_102;
 
       case 7:
         func_800EA940(0);
@@ -419,15 +418,21 @@ void func_80234884_code_8022EED0(s32 arg0)
         break;
 
       case 8:
+        var_a1_2 = 0;
+        if ((*((u8 *) (((char *) D_80096A0C) + 0x84))) != 0)
+      {
+        var_v0_5 = 0 & 0xFF;
+        do
         {
-          u8 i = 0;
-          u8 *p = D_80096A0C;
-          if (p[0x84]) do {
-            if (p[0xB3 + i * 0x510] != 0) ++var_s1;
-            ++i;
-            p = D_80096A0C;
-          } while (i < p[0x84]);
+          if ((*((u8 *) (((char *) (D_80096A0C + (var_v0_5 * 0x510))) + 0xB3))) != 0)
+          {
+            var_s1 += 1;
+          }
+          var_a1_2 += 1;
+          var_v0_5 = var_a1_2 & 0xFF;
         }
+        while (((u32) (var_a1_2 & 0xFF)) < ((u8) (*((u8 *) (((char *) D_80096A0C) + 0x84)))));
+      }
         if ((var_s1 & 0xFF) && ((*((u8 *) (((char *) D_80096A0C) + 0x70))) != 0xA))
       {
         D_80248124 = 0x13;

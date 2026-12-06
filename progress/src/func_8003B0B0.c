@@ -20,7 +20,7 @@ M2C_UNK func_8003B7E8(void *);                      /* extern */
 M2C_UNK func_8003B854(void *, s32);                 /* extern */
 M2C_UNK func_8003C658(void *);                      /* extern */
 M2C_UNK func_8003C9B4(void *);                      /* extern */
-s32 func_8003DA10(void *, void *);                  /* extern */
+s32 findNearestObjectHit(void *, void *);                  /* extern */
 s32 func_8003F7B8(void *, s32);                     /* extern */
 M2C_UNK func_80040AA8(s32, void *);                 /* extern */
 M2C_UNK func_80047EBC(void *);                      /* extern */
@@ -119,7 +119,7 @@ void func_8003B0B0(void *arg0) {
     func_80047EBC(arg0);
     func_8003B7E8(arg0);
     temp_s2 = arg0 + 0xF4;
-    temp_s1 = func_8003DA10(arg0 + 0xD4, temp_s2) << 8;
+    temp_s1 = findNearestObjectHit(arg0 + 0xD4, temp_s2) << 8;
     M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (temp_s1 - M2C_FIELD(arg0, s32 *, 8));
     if ((temp_s1 + 0x64) < M2C_FIELD(arg0, s32 *, 8)) {
         void *other = M2C_FIELD(arg0, M2C_UNK **, 0x138);

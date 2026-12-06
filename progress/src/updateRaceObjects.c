@@ -23,7 +23,7 @@ s32 updateRaceObjectMotion();
 s32 func_8003BFA0();
 s32 func_8003C9B4();
 s32 func_8003C9E8();
-s32 func_8003DA10();
+s32 findNearestObjectHit();
 s32 func_8003E29C();
 s32 func_8003EF78();
 s32 func_80040D04();
@@ -100,7 +100,7 @@ void updateRaceObjects(void) {
                 case 3:
                     func_80055848(temp_s1);
                     temp_s0 = temp_s1 + 0xF4;
-                    func_8003DA10(temp_s1 + 0xD4, temp_s0);
+                    findNearestObjectHit(temp_s1 + 0xD4, temp_s0);
                     func_8003BFA0(temp_s1, temp_s0);
                     func_8006EB18(temp_s1);
                     break;
@@ -182,7 +182,7 @@ void updateRaceObjects(void) {
                 (*(s32 *)((s8 *)temp_s1 + 0xD4)) = (s32) ((s32) (*(s32 *)((s8 *)temp_s1 + 0)) >> 8);
                 (*(s32 *)((s8 *)temp_s1 + 0xD8)) = (s32) ((s32) (*(s32 *)((s8 *)temp_s1 + 4)) >> 8);
                 (*(s32 *)((s8 *)temp_s1 + 0xDC)) = (s32) ((s32) (*(s32 *)((s8 *)temp_s1 + 8)) >> 8);
-                func_8003DA10(temp_s1 + 0xD4, temp_s1 + 0xF4);
+                findNearestObjectHit(temp_s1 + 0xD4, temp_s1 + 0xF4);
                 if ((*(u16 *)((s8 *)temp_s1 + 0x11A)) == 1) {
                     func_80048D94(temp_s1);
                 }

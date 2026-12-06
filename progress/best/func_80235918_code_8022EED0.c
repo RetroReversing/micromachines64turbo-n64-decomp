@@ -43,7 +43,7 @@ void func_80235918_code_8022EED0(u8 id,s32 pos) {
   if ((id==0x38)&((u8)pos!=0)) rows[2].len+=(u8)pos*2;
   if ((id==0x3d)&((u8)pos!=0)) rows[1].len+=(u8)pos*2;
   --n; left=(u8)pos*2;
-  if((u8)pos) do { { SeqPair *row=rows+n; if (((volatile SeqPair *)row)->len<2) --n; else --((volatile SeqPair *)row)->len; } } while(--left);
+  if((u8)pos) do { SeqPair *row=rows+n; if (row->len>1) --((volatile SeqPair *)row)->len; else --n; } while(--left);
   ++n;
   if((u8)pos) ADD(10,1);
   goto done;
@@ -73,11 +73,13 @@ void func_80235918_code_8022EED0(u8 id,s32 pos) {
  }
  if((type!=2)&((u8)pos!=0)) { MODE((u8)pos)=id; D_80257B21[(u8)pos*60]=n; }
  i=0;
- if(n>=0) do {
-   s32 offset=(u8)pos*40+2*i;
-   D_80257E10[offset]=rows[i].code;
-   D_80257E11[offset]=rows[i].len;
- } while(++i <= n);
+ { s16 count = n; if(count>=0) { s32 base=(u8)pos*40; do {
+   s32 off=2*i;
+   s32 offset=off+base;
+   SeqPair *row = rows+i;
+   D_80257E10[offset]=((volatile SeqPair *)row)->code;
+   D_80257E11[offset]=((volatile SeqPair *)row)->len;
+ } while(++i <= count); } }
 }
 #undef rows
 #undef rev

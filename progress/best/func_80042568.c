@@ -66,7 +66,7 @@ s16 *func_80042568(u8 *arg0) {
         u8 *c_ptr;
         u32 pad48;
         u8 *d_ptr;
-        u32 reserved[5];
+        u32 reserved[7];
 #define sp36 slots.room
 #define sp3C slots.b_ptr
 #define sp44 slots.c_ptr
@@ -527,25 +527,33 @@ block_49:
     }
 #define SORT_KEY(off) M2C_FIELD(&D_800B3020, volatile u16 *, (off))
 #define SORT_VALUE(off) M2C_FIELD(&D_800B3022, volatile u16 *, (off))
-    do {
-        s32 limit = (u16)D_800B31B4 - 1;
-        var_a2 = 0;
-        for (var_s3_6 = 0; var_s3_6 < limit; ++var_s3_6) {
-            u16 old;
-            var_a1 = var_s3_6 * 4;
-            temp_a0 = (var_s3_6 + 1) * 4;
-            if (SORT_KEY(var_a1) > SORT_KEY(temp_a0)) {
-                ++var_s3_6;
-                old = SORT_KEY(var_a1);
-                SORT_KEY(var_a1) = SORT_KEY(temp_a0);
-                SORT_KEY(temp_a0) = old;
-                old = SORT_VALUE(var_a1);
-                SORT_VALUE(var_a1) = SORT_VALUE(temp_a0);
-                SORT_VALUE(temp_a0) = old;
-                var_a2 = 1;
+    {
+        s32 guard = (u16)D_800B31B4 - 1;
+        do {
+            var_a2 = 0;
+            var_s3_6 = 0;
+            if (guard > 0) {
+                s32 limit = guard;
+                do {
+                    u16 old;
+                    s32 swap;
+                    var_a1 = var_s3_6 * 4;
+                    temp_a0 = (var_s3_6 + 1) * 4;
+                    swap = M2C_FIELD(&D_800B3020, u16 *, var_a1) > M2C_FIELD(&D_800B3020, u16 *, temp_a0);
+                    ++var_s3_6;
+                    if (swap) {
+                        old = SORT_KEY(var_a1);
+                        SORT_KEY(var_a1) = SORT_KEY(temp_a0);
+                        SORT_KEY(temp_a0) = old;
+                        old = SORT_VALUE(var_a1);
+                        SORT_VALUE(var_a1) = SORT_VALUE(temp_a0);
+                        SORT_VALUE(temp_a0) = old;
+                        var_a2 = 1;
+                    }
+                } while (var_s3_6 < limit);
             }
-        }
-    } while ((u8)var_a2);
+        } while ((u8)var_a2);
+    }
     temp_v0_5 = (u16) D_800B31B4 * 4;
     *((u16 *)((s8 *)&D_800B3020 + temp_v0_5)) = 0xFFFF;
     *((u16 *)((s8 *)&D_800B3022 + temp_v0_5)) = 0xFFFF;

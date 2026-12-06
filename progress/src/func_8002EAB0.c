@@ -2,7 +2,7 @@ s32 func_8002FCDC(s32, s32, s32, s32);
 void func_800307D8(void);
 void func_8003084C(void);
 void func_8004C9D8(s8, s8, s8, s8, u8, u8, u8);
-s32 func_8004D03C(void *, s16, s16, s32, s32, s32, s32, s32, s32, s32);
+s32 addFormattedTextEntry(void *, s16, s16, s32, s32, s32, s32, s32, s32, s32);
 s32 func_80066838(s32, s16);
 void func_80066E04(void);
 s32 func_80068454(void);
@@ -90,30 +90,30 @@ void func_8002EAB0(void) {
             case 0:
                 var_a0 = func_800EA908(0x5F);
                 var_a1 = 0x58;
-                func_8004D03C(var_a0, var_a1, (s16)(D_800AD18A[0] + 0x1D), 0, 0, 0, 0, 0, 0, 0);
+                addFormattedTextEntry(var_a0, var_a1, (s16)(D_800AD18A[0] + 0x1D), 0, 0, 0, 0, 0, 0, 0);
                 break;
             case 2:
                 var_a0 = func_800EA908(0x5F);
                 var_a1 = 0x40;
-                func_8004D03C(var_a0, var_a1, (s16)(D_800AD18A[0] + 0x1D), 0, 0, 0, 0, 0, 0, 0);
+                addFormattedTextEntry(var_a0, var_a1, (s16)(D_800AD18A[0] + 0x1D), 0, 0, 0, 0, 0, 0, 0);
                 break;
             case 1:
                 var_a0 = func_800EA908(0x5F);
                 var_a1 = 0x50;
-                func_8004D03C(var_a0, var_a1, (s16)(D_800AD18A[0] + 0x1D), 0, 0, 0, 0, 0, 0, 0);
+                addFormattedTextEntry(var_a0, var_a1, (s16)(D_800AD18A[0] + 0x1D), 0, 0, 0, 0, 0, 0, 0);
                 break;
             case 3:
             case 4:
                 var_a0 = func_800EA908(0x5F);
                 var_a1 = 0x28;
-                func_8004D03C(var_a0, var_a1, (s16)(D_800AD18A[0] + 0x1D), 0, 0, 0, 0, 0, 0, 0);
+                addFormattedTextEntry(var_a0, var_a1, (s16)(D_800AD18A[0] + 0x1D), 0, 0, 0, 0, 0, 0, 0);
                 break;
             }
-            func_8004D03C(func_800EA908(2), 0xB4, (s16)(D_800AD18A[0] + 0x1D), 0, 0, 0, 0, 0, 0, 0);
-            func_8004D03C(func_800EA908(3), 0xB4, (s16)(D_800AD18A[0] + 0x31), 0, 0, 0, 0, 0, 0, 0);
+            addFormattedTextEntry(func_800EA908(2), 0xB4, (s16)(D_800AD18A[0] + 0x1D), 0, 0, 0, 0, 0, 0, 0);
+            addFormattedTextEntry(func_800EA908(3), 0xB4, (s16)(D_800AD18A[0] + 0x31), 0, 0, 0, 0, 0, 0, 0);
             temp_s0 = ((u8 *)D_80096A0C)[0x70];
             if (temp_s0 == 3) {
-                func_8004D03C(&D_80025D9C, 0xB4, (s16)(D_800AD18A[0] + 0x45), 0, 0, 0, 0, 0, 0, 0);
+                addFormattedTextEntry(&D_80025D9C, 0xB4, (s16)(D_800AD18A[0] + 0x45), 0, 0, 0, 0, 0, 0, 0);
                 D_800AD140 = temp_s0;
             } else {
                 D_800AD140 = 2;
@@ -132,7 +132,7 @@ void func_8002EAB0(void) {
             }
             D_800AD14C = (D_800AD188 + 0x1D) + (D_800AD144 * 0x14);
             if (D_800AD150 != 0) {
-                func_8004D03C(&D_80025DA4, D_800AD14A, D_800AD14E, 0, 0, 0, 0, 0, 0, 0);
+                addFormattedTextEntry(&D_80025DA4, D_800AD14A, D_800AD14E, 0, 0, 0, 0, 0, 0, 0);
             }
             temp_v0 = D_800932BC;
             D_800932BC = temp_v0 + 1;

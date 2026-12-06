@@ -1,5 +1,5 @@
 s32 func_8004C9D8();
-s32 func_8004D03C(s32 *, s16, s16, f32, f32, f32, s32, s32, s32, u8 *);
+s32 addFormattedTextEntry(s32 *, s16, s16, f32, f32, f32, s32, s32, s32, u8 *);
 s32 func_8004DB9C();
 s32 func_800E6280();
 extern s32 D_800CDC28;
@@ -94,7 +94,7 @@ void func_800E6438(u8 *str, s16 len, u32 width, s32 offset, u8 draw)
             text.chr[1] = 0;
           }
           func_8004C9D8(0, 0, 0, 0, 0, 0, 0);
-          func_8004D03C(&D_800CDC28, x + 160, y + 120, zero, zero, zero, 0, 0, 0, text.chr);
+          addFormattedTextEntry(&D_800CDC28, x + 160, y + 120, zero, zero, zero, 0, 0, 0, text.chr);
         }
       }
       --len;

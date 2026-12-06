@@ -25,7 +25,7 @@ s32 func_800353E4();
 M2C_UNK func_800356E8(M2C_UNK *);
 M2C_UNK drawControllerPakPrompt(M2C_UNK *);
 M2C_UNK func_80036CBC(M2C_UNK *);
-M2C_UNK func_8004D03C(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32);
+M2C_UNK addFormattedTextEntry(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32);
 M2C_UNK func_8004DD60();
 extern M2C_UNK D_80025F90;
 extern M2C_UNK D_80025FAC;
@@ -212,20 +212,20 @@ block_208:
             if (D_80093B70 == 1) {
                 func_8004CA54(-1, -1, 0x5A, -1);
                 func_8004C9D8(1, 0, 0, 0, 0U, 1U, 0U);
-                func_8004D03C(&D_80025F90, 0x34, 0x1E, 0, 0, 0, 0, 0, 0, 0);
-                func_8004D03C(&D_80025FAC, 0x5E, 0x2D, 0, 0, 0, D_80093B74 + 1, 0, 0, 0);
+                addFormattedTextEntry(&D_80025F90, 0x34, 0x1E, 0, 0, 0, 0, 0, 0, 0);
+                addFormattedTextEntry(&D_80025FAC, 0x5E, 0x2D, 0, 0, 0, D_80093B74 + 1, 0, 0, 0);
                 func_8004CA54(0x40, 0xAA, 0x19, -1);
-                func_8004D03C(&D_80025FC0, 0x19, 0x5A, 0, 0, 0, 0, 0, 0, 0);
-                func_8004D03C(&D_80025FE4, 0x8F, 0x78, 0, 0, 0, 0, 0, 0, 0);
-                func_8004D03C(&D_80025FE8, 0x5D, 0x96, 0, 0, 0, 0, 0, 0, 0);
-                func_8004D03C(&D_80025FF8, 0x39, 0xA5, 0, 0, 0, 0, 0, 0, 0);
+                addFormattedTextEntry(&D_80025FC0, 0x19, 0x5A, 0, 0, 0, 0, 0, 0, 0);
+                addFormattedTextEntry(&D_80025FE4, 0x8F, 0x78, 0, 0, 0, 0, 0, 0, 0);
+                addFormattedTextEntry(&D_80025FE8, 0x5D, 0x96, 0, 0, 0, 0, 0, 0, 0);
+                addFormattedTextEntry(&D_80025FF8, 0x39, 0xA5, 0, 0, 0, 0, 0, 0, 0);
             } else if (D_80093B70 == 2) {
                 func_8004CA54(-1, -1, 0x5A, -1);
                 func_8004C9D8(1, 0, 0, 0, 0U, 1U, 0U);
-                func_8004D03C(&D_80026010, 0x36, 0x37, 0, 0, 0, 0, 0, 0, 0);
-                func_8004D03C(&D_80025FAC, 0x5E, 0x46, 0, 0, 0, D_80093B74 + 1, 0, 0, 0);
+                addFormattedTextEntry(&D_80026010, 0x36, 0x37, 0, 0, 0, 0, 0, 0, 0);
+                addFormattedTextEntry(&D_80025FAC, 0x5E, 0x46, 0, 0, 0, D_80093B74 + 1, 0, 0, 0);
                 func_8004CA54(0x40, 0xAA, 0x19, -1);
-                func_8004D03C(&D_8002602C, 0x41, 0x8C, 0, 0, 0, 0, 0, 0, 0);
+                addFormattedTextEntry(&D_8002602C, 0x41, 0x8C, 0, 0, 0, 0, 0, 0, 0);
             }
         }
         func_8004DD60();

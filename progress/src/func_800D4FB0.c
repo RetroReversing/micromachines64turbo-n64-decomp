@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8003A930(void *, M2C_UNK *, void *, void *, void *); /* extern */
-s32 func_8003DA10(void *, void *);                  /* extern */
+s32 findNearestObjectHit(void *, void *);                  /* extern */
 M2C_UNK func_80051E08(void *);                      /* extern */
 M2C_UNK func_800D5158(void *);                      /* extern */
 
@@ -45,7 +45,7 @@ s32 func_800D4FB0(void *arg0, void *arg1, s32 arg2, s32 arg3) {
         do { do { func_800D5158(arg0); } while (0); } while (0);
         var_s1 = arg0 + 0x10;
     }
-    temp_a0 = func_8003DA10(var_s1, arg1) << 8;
+    temp_a0 = findNearestObjectHit(var_s1, arg1) << 8;
     do { do { M2C_FIELD(arg0, s32 *, 0x40) = (s32) M2C_FIELD(arg1, s32 *, 0x14); } while (0); } while (0);
     if (temp_a0 < (M2C_FIELD(arg0, s16 *, 0x34) + M2C_FIELD(arg0, s32 *, 8))) {
         M2C_FIELD(arg0, s32 *, 8) = temp_a0;

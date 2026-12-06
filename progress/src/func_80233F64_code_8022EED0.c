@@ -1,5 +1,5 @@
 s32 func_8004C9D8(s32, s32, s32, s32, s32, s32, s32);
-s32 func_8004D03C(s32 *, s16, s32, s32, s32, s32, u32, s32, s32, s32);
+s32 addFormattedTextEntry(s32 *, s16, s32, s32, s32, s32, u32, s32, s32, s32);
 s8 func_8004DB9C(u8, s32);
 s32 func_8005939C(s32);
 s32 func_800EA908(s16);
@@ -44,5 +44,5 @@ void func_80233F64_code_8022EED0(void)
   temp2 = inline_fn(temp_s1);
   emitTextureStripDisplayList(temp2, 0xC6, temp_s0);
   func_8004C9D8(1, 1, 0, 0, 0, 0, 0);
-  func_8004D03C(&D_8022E3D8, temp_s1, 0xC8, 0, 0, 0, temp_s0, (double) 0, 0, temp_v0);
+  addFormattedTextEntry(&D_8022E3D8, temp_s1, 0xC8, 0, 0, 0, temp_s0, (double) 0, 0, temp_v0);
 }

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004D03C(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK addFormattedTextEntry(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
 s32 func_800684A0();                                /* extern */
 s32 func_80087950(M2C_UNK);                         /* extern */
 extern M2C_UNK D_80025F70;
@@ -32,6 +32,6 @@ void func_80031F64(void) {
     }
     if (D_80093A84 != 0) {
         temp_s0 = func_80087950(2);
-        func_8004D03C(&D_80025F70, 0x28, 0x28, 0, 0, 0, temp_s0, func_80087950(1), 0, 0);
+        addFormattedTextEntry(&D_80025F70, 0x28, 0x28, 0, 0, 0, temp_s0, func_80087950(1), 0, 0);
     }
 }

@@ -105,7 +105,7 @@ int func_80225A84_code_80222D60(void)
     {
       *((u16 *) (((s8 *) __base_D_800BBE04) + (-8))) = temp_s2;
       var_a0 = __base_D_800BBE04 - 0x88;
-      block_28:
+
       func_800578C4(var_a0, var_s0, 0);
 
       return var_s3;
@@ -121,7 +121,10 @@ int func_80225A84_code_80222D60(void)
     var_s0 = (s16)temp_s2;
     func_800578C4(&D_800BBC04, var_s0, 0);
     var_a0 = &D_800BBC44;
-    goto block_28;
+    {
+func_800578C4(var_a0, var_s0, 0);
+return var_s3;
+}
   }
   var_v0 = *((u8 *) (((s8 *) (&D_800BBE09)) + 0));
   return var_v0;

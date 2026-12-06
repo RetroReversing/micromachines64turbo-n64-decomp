@@ -38,9 +38,9 @@ extern s32 func_8022FFB8_code_8022EED0();
 #define OFFSET_TRANSFORM(offset, m, p) do { matrix = D_800AD200->next; D_800AD200->next = matrix + 1; MODEL_ANGLES(offset, m); off = (offset); pos[0] = (s32)((f32)(X(off) + (p).xyz[0]) * posScale); pos[1] = (s32)((f32)(Y(off) + ((p).xyz[1] + 39)) * posScale); pos[2] = (s32)((f32)(Z(off) + (p).xyz[2]) * posScale); SCALE_MODEL(m); buildTransformMatrix(pos, rotation, scale, matrix); } while (0)
 
 void func_802321FC_code_8022EED0(void) {
-    s32 pos[3];
-    s16 rotation[3];
-    s16 scale[3];
+    s32 pos[3] __attribute__((aligned(8)));
+    s16 rotation[3] __attribute__((aligned(8)));
+    s16 scale[3] __attribute__((aligned(8)));
     OffsetPair first = D_8022E2F8;
     OffsetPair second = D_8022E310;
     OffsetPair third = D_8022E328;
@@ -88,12 +88,12 @@ void func_802321FC_code_8022EED0(void) {
             CMD(0x06000000, &D_30002C0);
         }
         CMD(0xBD000000, 0);
-        off = (u16)i * 20;
-        if (SLOT(D_802468BC, u8, off) == 250) {
+        if (SLOT(D_802468BC, u8, (u16)i * 20) == 250) {
             continue;
         }
-        switch (SLOT(D_802468BD, u8, off)) {
-        case 1:
+        switch (SLOT(D_802468BD, u8, (u16)i * 20)) {
+        case 1: {
+            s32 off;
             m = D_8024C2E0 + MODEL((u16)i * 20);
             if (SPECIAL(m)) {
                 func_8002C12C(0);
@@ -111,13 +111,14 @@ void func_802321FC_code_8022EED0(void) {
             func_800E7DD4(m);
             CMD(0xBD000000, 0);
             break;
+        }
         case 4: goto four_models;
         case 2:
-            { s32 thirdOff = (u16)i * 20;
-              s32 secondOff = (u16)i * 20;
-              s32 firstOff = (u16)i * 20;
+            { volatile s32 thirdOff = (u16)i * 20;
+              s32 secondOff = i * 20;
+              s32 firstOff = index * 20;
             for (j = 0; (u16)j != 2; ++j) {
-                m = D_8024C2E0 + MODEL(i * 20) + (u16)j;
+                m = D_8024C2E0 + MODEL((u16)i * 20) + (u16)j;
                 if (SPECIAL(m)) {
                     CMD(0xE7000000, 0);
                     CMD(0xB900031D, 0x552038);
@@ -134,9 +135,11 @@ void func_802321FC_code_8022EED0(void) {
     matrix = D_800AD200->next; \
     D_800AD200->next = matrix + 1; \
     MODEL_ANGLES(idx, m); \
-    p = &(tbl).p[(u16)j]; \
-    pos[0] = (s32)((f32)(X(idx) + p->xyz[0]) * posScale); \
-    pos[1] = (s32)((f32)(Y(idx) + (p->xyz[1] + 39)) * posScale); \
+    { s32 x = X(idx); \
+      p = &(tbl).p[(u16)j]; \
+      pos[0] = (s32)((f32)(x + p->xyz[0]) * posScale); } \
+    { s32 y = Y(idx); s32 dy = p->xyz[1] + 39; \
+      pos[1] = (s32)((f32)(y + dy) * posScale); } \
     z = Z(idx); \
 } while (0)
                     if ((i == 13) | (i == 18)) {

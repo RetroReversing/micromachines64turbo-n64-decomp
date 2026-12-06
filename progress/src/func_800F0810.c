@@ -29,7 +29,7 @@ s32 func_800F557C_code_800F4F08(void);
 s32 osVirtualToPhysical(s32);
 M2C_UNK buildTransformMatrix(s32 *, s16 *, s16 *, s32);
 M2C_UNK func_80045A18(void *);
-M2C_UNK func_8004D03C(M2C_UNK *, s16, s16, M2C_UNK, s32, s32, s32, s32, s32, s32);
+M2C_UNK addFormattedTextEntry(M2C_UNK *, s16, s16, M2C_UNK, s32, s32, s32, s32, s32, s32);
 s16 func_800576E4(M2C_UNK, M2C_UNK, s32);
 M2C_UNK func_80057B60(M2C_UNK *, s32, M2C_UNK);
 s32 func_800589B0(s32);
@@ -282,9 +282,9 @@ u8 func_800F0810(u32 arg0, s32 arg1) {
         if (M2C_FIELD(D_80096A0C, u8 *, 0x71) == 2) {
             u32 obj;
             sprintf(D_80108220 + 6, func_800EA908(0x11), (((s32) ((obj = arg0 - 0x320) - (u32)D_80108220) >> 7) & 1) + 1);
-            func_8004D03C(&D_800CE130, (s16) (sp9E + ((s32) (0x44 - func_800576E4(3, 0, D_80108220 + 6)) / 2)), (s16) (spA6 - 6), 0, 0, 0, 0, 0, 0, D_80108220 + 6);
+            addFormattedTextEntry(&D_800CE130, (s16) (sp9E + ((s32) (0x44 - func_800576E4(3, 0, D_80108220 + 6)) / 2)), (s16) (spA6 - 6), 0, 0, 0, 0, 0, 0, D_80108220 + 6);
         } else {
-            func_8004D03C(&D_800CE130, (s16) ((sp9E + ((s32) (0x44 - func_800576E4(3, 0, M2C_FIELD(arg0, s32 *, 0x48))) / 2)) - 1), (s16) (spA6 - 6), 0, 0, 0, 0, 0, 0, M2C_FIELD(arg0, s32 *, 0x48));
+            addFormattedTextEntry(&D_800CE130, (s16) ((sp9E + ((s32) (0x44 - func_800576E4(3, 0, M2C_FIELD(arg0, s32 *, 0x48))) / 2)) - 1), (s16) (spA6 - 6), 0, 0, 0, 0, 0, 0, M2C_FIELD(arg0, s32 *, 0x48));
         }
         if (M2C_FIELD(arg0, u8 *, 0x78) != 0) {
             func_80057B60(&D_800CE134, arg0 + 0x28, 0);

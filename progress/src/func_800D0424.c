@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8004C9D8(s32, s32, s32, s32, s32, s32, s32); /* extern */
-s32 func_8004D03C(s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
+s32 addFormattedTextEntry(s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
 s32 func_80057DF0(s32);                             /* extern */
 s32 func_800588E4(s16);                             /* extern */
 s32 func_800667B8(s32);                             /* extern */
@@ -72,7 +72,7 @@ void func_800D0424(void *arg0) {
                     var_v0 = func_800588E4((s16) (*(s16 *)((s8 *)arg0 + 0x16)));
                     var_a1 = temp_s1 << 0x10;
                 }
-                func_8004D03C(&D_800CD360, var_a1 >> 0x10, 0xB8, 0, 0, 0, 0, 0, 0, var_v0);
+                addFormattedTextEntry(&D_800CD360, var_a1 >> 0x10, 0xB8, 0, 0, 0, 0, 0, 0, var_v0);
             }
         } else {
             if (var_a0 == 0xA0) {

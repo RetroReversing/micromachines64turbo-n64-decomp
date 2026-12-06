@@ -91,10 +91,11 @@ s32 func_80226920_code_80222D60(void) {
     var_s2 = 1;
     if (D_800BBE0D != 0) {
         var_s0 = func_800684A0();
+        temp_v1 = var_s0 ^ D_802286F0_code_80222D60;
     } else {
         var_s0 = func_800684FC(&D_800BBDF4);
+        temp_v1 = var_s0 ^ D_802286F0_code_80222D60;
     }
-    temp_v1 = var_s0 ^ D_802286F0_code_80222D60;
     temp_v0 = var_s0 & 0xFFFF;
     D_802286F0_code_80222D60 = temp_v0;
     var_s0 = temp_v0 & temp_v1;

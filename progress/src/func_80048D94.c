@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_8002FCDC(s32, s32, s32, void *); /* extern */
 void func_80037FE4(s32, s32, s32, s32, u8); /* extern */
-s32 func_8003DA10(void *, void *);           /* extern */
+s32 findNearestObjectHit(void *, void *);           /* extern */
 s32 func_80048B50(void *, s32, s32);                /* extern */
 void func_800493F4(void *);                      /* extern */
 s32 func_800494A0(s32);                             /* extern */
@@ -99,7 +99,7 @@ block_19:
         (*(s32 *)((s8 *)arg0 + 0xD8)) = (s32) ((s32) (*(s32 *)((s8 *)arg0 + 4)) / 256);
         (*(s32 *)((s8 *)arg0 + 0xDC)) = (s32) ((s32) (*(s32 *)((s8 *)arg0 + 8)) / 256);
         temp_s0_3 = arg0 + 0xD4;
-        func_8003DA10(temp_s0_3, sp18);
+        findNearestObjectHit(temp_s0_3, sp18);
         if (((u16 *)sp18)[19] == 1) {
             temp_v0_2 = (*(u16 *)((s8 *)arg0 + 0xAA)) + 2;
             (*(u16 *)((s8 *)arg0 + 0xAA)) = temp_v0_2;

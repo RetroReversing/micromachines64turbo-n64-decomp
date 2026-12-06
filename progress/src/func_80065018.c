@@ -3,7 +3,7 @@ void func_80062EF4();
 void func_80063120();
 void func_80063270();
 void func_80063698();
-s32 func_8004D03C();
+s32 addFormattedTextEntry();
 s32 func_800617F0();
 s32 func_80061AD4();
 s32 func_80062B8C();
@@ -323,8 +323,8 @@ void func_80065018(void)
   if (D_8009328D != 0)
   {
     func_8004C9D8(2, 1, 0, 0, 0U, 0U, 0U);
-    func_8004D03C(D_80027154, 0x6E, 0xA0, 0, 0, 0, 0, 0, 0, 0);
-    func_8004D03C(D_80027160, 0x69, 0xB9, 0, 0, 0, 0, 0, 0, 0);
+    addFormattedTextEntry(D_80027154, 0x6E, 0xA0, 0, 0, 0, 0, 0, 0, 0);
+    addFormattedTextEntry(D_80027160, 0x69, 0xB9, 0, 0, 0, 0, 0, 0, 0);
   }
   temp_v1_19 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
   *((s32 *) (((s8 *) temp_v1_19) + 0)) = 0xE7000000;

@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 func_800494A0(s32);
 s32 func_80049530(s32);
 s32 osVirtualToPhysical(s32);
-s32 func_8004D03C(s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 addFormattedTextEntry(s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_8007B520(s32, s32, f32, f32, f32, f32, f32, f32, s32, f32, s32);
 s32 guPerspective(void *, u16 *, f32, f32, f32, f32, f32);
 extern void *D_800AD1E4;
@@ -60,8 +60,8 @@ typedef struct { unsigned int w0; unsigned int w1; } M2CCommandPair;
     void *matrixCommand2;
 
     if (D_802440A2 != 0) {
-        func_8004D03C(&D_8022E230, 0xA, 0x14, 0, 0, 0, (*(s32 *)((s8 *)camera + 0x6C)), (*(s32 *)((s8 *)camera + 0x70)), (*(s32 *)((s8 *)camera + 0x10)), 0);
-        func_8004D03C(&D_8022E24C, 0xA, 0x28, 0, 0, 0, (*(s32 *)((s8 *)camera + 0x18)), (*(s32 *)((s8 *)camera + 0x1C)), (*(s32 *)((s8 *)camera + 0x20)), 0);
+        addFormattedTextEntry(&D_8022E230, 0xA, 0x14, 0, 0, 0, (*(s32 *)((s8 *)camera + 0x6C)), (*(s32 *)((s8 *)camera + 0x70)), (*(s32 *)((s8 *)camera + 0x10)), 0);
+        addFormattedTextEntry(&D_8022E24C, 0xA, 0x28, 0, 0, 0, (*(s32 *)((s8 *)camera + 0x18)), (*(s32 *)((s8 *)camera + 0x1C)), (*(s32 *)((s8 *)camera + 0x20)), 0);
     }
     D_80247E84 = (*(s32 *)((s8 *)D_800AD200.block + 0x11308));
     (*(s32 *)((s8 *)D_800AD200.block + 0x11308)) = (s32) ((*(s32 *)((s8 *)D_800AD200.block + 0x11308)) + 0x40);

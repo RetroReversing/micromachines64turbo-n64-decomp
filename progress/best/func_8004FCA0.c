@@ -44,7 +44,7 @@ s32 func_8004FCA0(void)
   s16 var_s5;
   u16 var_v0_2;
   
-  unsigned int var_v0;
+  unsigned int var_v0 = 0;
 unsigned int __repair_phase_var_v0;
   int temp;
   int temp2;
@@ -124,7 +124,7 @@ unsigned int __repair_phase_var_v0;
               while (0);
             }
             while (0);
-            if (var_a1 >= temp_v0_3)
+            if (var_a1 >= temp_v0_3_copy)
             {
               for (;;)
               {
@@ -174,14 +174,14 @@ unsigned int __repair_phase_var_v0;
 
             }
             block_23:
-            if (!D_800B8524) return 0;
+            if (!D_800B8524) return var_v0;
             if (D_800B8508) func_80050064();
-            if (!D_800B8524) return 0;
-            if (!D_800B8508) return 0;
+            if (!D_800B8524) return var_v0;
+            if (!D_800B8508) return var_v0;
             continue;
           }
           block_20:
-          return 0;
+          return var_v0;
 
         }
       }

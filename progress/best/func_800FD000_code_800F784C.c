@@ -21,7 +21,7 @@ struct __rows_D_80096A0C_20
     char pb[0x15];
   } e[1];
 };
-volatile long func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
+void func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
 {
   int named_sum;
   int truth;
@@ -238,19 +238,23 @@ volatile long func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
   }
   if (var_v0_2 != 0)
   {
-    if ((((arg2 != 3) || ((var_v0_3 = arg1 * 4, (*((u8 *) (((s8 *) D_80108220[0]) + 0xFF5))) != 4))) && ((var_v0_3 = arg1 * 4, arg1 > 0))) && ((temp_v0_2 = var_v0_3 + D_80108220[0], var_v0_3 = arg1 * 4, (*((s32 *) (((s8 *) temp_v0_2) + 0xFD0))) == (*((s32 *) (((s8 *) temp_v0_2) + 0xFCC))))))
-    {
-      var_a0_4 = &D_800CE554;
-      var_a1 = arg1 << 5;
-    }
-    else
-    {
-      var_a1 = arg1 << 5;
-      var_a0_4 = *((s32 *) (((u8 *) (&D_80108228)) + var_v0_3));
-    }
-    temp_s0_6 = arg1 << 5;
+    if (arg2 == 3 && ((u8 *)D_80108220[0])[0xFF5] == 4) goto fallback;
+    if (arg1 <= 0) goto fallback;
+    temp_v0_2 = arg1 * 4 + D_80108220[0];
+    if (*(s32 *)(temp_v0_2 + 0xFD0) != *(s32 *)(temp_v0_2 + 0xFCC)) goto fallback;
+    var_a0_4 = &D_800CE554;
+    var_a1 = arg1 << 5;
+    goto draw;
+    fallback:
+    var_v0_3 = arg1 * 4;
+    var_a1 = arg1 << 5;
+    var_a0_4 = *(s32 **)((u8 *)&D_80108228 + var_v0_3);
+    draw:
     func_80057B60(var_a0_4, var_a1 + arg0, 0);
-    func_80057B60(func_800588E4(var_s7), arg0 + (arg2 = temp_s0_6 + 0x100), 0);
+    var_a0_4 = func_800588E4(var_s7);
+    temp_s0_6 = arg1 << 5;
+    var_a1 = temp_s0_6 + 0x100;
+    func_80057B60(var_a0_4, arg0 + var_a1, 0);
     func_80057B60(D_80108220[0] + 6, arg0 + (named_sum = temp_s0_6 + 0x200), 0);
   }
 }

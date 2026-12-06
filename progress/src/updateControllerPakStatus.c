@@ -16,7 +16,7 @@ s32 func_8002B4CC(s32, s32, s32, s32, s32, s32);
 s32 func_800364FC(s32);
 s32 func_8004C9D8(s32, s32, s32, s32, s32, s32, s32);
 s32 func_8004CA54(s32, s32, s32, s32);
-s32 func_8004D03C(char *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 addFormattedTextEntry(char *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_800684A0(void);
 s32 func_8006862C(s32);
 
@@ -36,7 +36,7 @@ s32 func_8006862C(s32);
         } else {
             func_8004C9D8(1, 1, 0, 0, 0, 1, 0);
             func_8004CA54(0xFF, 0xFF, 0x5A, 0xFF);
-            func_8004D03C(D_800CD920, 0x5D, 0x46, 0, 0, 0, 0, 0, 0, 0);
+            addFormattedTextEntry(D_800CD920, 0x5D, 0x46, 0, 0, 0, 0, 0, 0, 0);
         }
         D_80122521 = 1;
         return 0;
@@ -66,8 +66,8 @@ s32 func_8006862C(s32);
     func_8004C9D8(1, 0, 0, 0, 0, 1, 0);
     if (D_801005AC != 0) {
         func_8004CA54(0x40, 0xAA, 0x19, 0xFF);
-        func_8004D03C(D_800CD9A0, 0x62, 0x46, 0, 0, 0, 0, 0, 0, 0);
-        func_8004D03C(D_800CD9B0, 0x69, 0x55, 0, 0, 0, 0, 0, 0, 0);
+        addFormattedTextEntry(D_800CD9A0, 0x62, 0x46, 0, 0, 0, 0, 0, 0, 0);
+        addFormattedTextEntry(D_800CD9B0, 0x69, 0x55, 0, 0, 0, 0, 0, 0, 0);
         D_801005AE = D_801005AE + 1;
         if ((s16) D_801005AE >= 0x32) {
             D_801005AE = 0;
@@ -77,12 +77,12 @@ s32 func_8006862C(s32);
         goto block_22;
     }
     func_8004CA54(0xFF, 0xFF, 0x5A, 0xFF);
-    func_8004D03C(D_800CD930, 0x37, 0x32, 0, 0, 0, 0, 0, 0, 0);
+    addFormattedTextEntry(D_800CD930, 0x37, 0x32, 0, 0, 0, 0, 0, 0, 0);
     func_8004CA54(0x40, 0xAA, 0x19, 0xFF);
-    func_8004D03C(D_800CD94C, 0x48, 0x5F, 0, 0, 0, 0, 0, 0, 0);
-    func_8004D03C(D_800CD964, 0x50, 0x6E, 0, 0, 0, 0, 0, 0, 0);
-    func_8004D03C(D_800CD978, 0x3A, 0x7D, 0, 0, 0, 0, 0, 0, 0);
-    func_8004D03C(D_800CD990, 0x5F, 0x8C, 0, 0, 0, 0, 0, 0, 0);
+    addFormattedTextEntry(D_800CD94C, 0x48, 0x5F, 0, 0, 0, 0, 0, 0, 0);
+    addFormattedTextEntry(D_800CD964, 0x50, 0x6E, 0, 0, 0, 0, 0, 0, 0);
+    addFormattedTextEntry(D_800CD978, 0x3A, 0x7D, 0, 0, 0, 0, 0, 0, 0);
+    addFormattedTextEntry(D_800CD990, 0x5F, 0x8C, 0, 0, 0, 0, 0, 0, 0);
 block_22:
     controllerButtons = func_800684A0();
     pressedButtons = (controllerButtons ^ D_801005A8) & controllerButtons;

@@ -1,7 +1,7 @@
 void func_80036250(u8 *, s8 *);
 void func_8004C9D8(s8, s8, s8, s8, u8, u8, u8);
 void func_8004CA54(u8, u8, u8, s32);
-s32 func_8004D03C(s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s8 *);
+s32 addFormattedTextEntry(s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s8 *);
 typedef struct { s32 w; } Word4;
 extern char D_800261B0[]; extern char D_800261C4[]; extern char D_800261D0[];
 extern char D_800261D8[]; extern char D_800261DC[]; extern char D_800261E0[];
@@ -23,10 +23,10 @@ s32 func_800356E8(void) {
     if (D_80093B7C == 0xFF) { D_80093B7E = -0xA; }
     else if (D_80093B7C == 0x80) { D_80093B7E = 0xA; }
     func_8004CA54(0x32, 0xC8, 0x32, 0xFF);
-    func_8004D03C(D_800261B0, 0x19, 0x10, 0, 0, 0, 0U, 0, 0, NULL);
+    addFormattedTextEntry(D_800261B0, 0x19, 0x10, 0, 0, 0, 0U, 0, 0, NULL);
     func_8004CA54(0xC8, 0xC8, 0x32, 0xFF);
-    func_8004D03C(D_800261C4, 0x19, 0x22, 0, 0, 0, 0U, 0, 0, NULL);
-    func_8004D03C(D_800261D0, 0xEB, 0x22, 0, 0, 0, 0U, 0, 0, NULL);
+    addFormattedTextEntry(D_800261C4, 0x19, 0x22, 0, 0, 0, 0U, 0, 0, NULL);
+    addFormattedTextEntry(D_800261D0, 0xEB, 0x22, 0, 0, 0, 0U, 0, 0, NULL);
     D_800AF89C = D_800AF898 + 6;
     sp28 = 0;
     while (sp28 < 7) {
@@ -37,47 +37,47 @@ s32 func_800356E8(void) {
             func_80036250((u8 *)((u8 *)D_800AF8B0 + (D_80093B74 * 512) + (sp2C * 32) + 0xE), sp38);
             sp50[0] = 0;
             func_80036250((u8 *)((u8 *)D_800AF8B0 + (D_80093B74 * 512) + (sp2C * 32) + 0xA), sp50);
-            func_8004D03C(D_800261D8, 0x19, (s16) ((sp28 * 12) + 0x34), 0, 0, 0, sp2C + 1, 0, 0, NULL);
-            func_8004D03C(D_800261DC, 0x28, (s16) ((sp28 * 12) + 0x34), 0, 0, 0, 0U, 0, 0, sp38);
-            func_8004D03C(D_800261DC, 0xC8, (s16) ((sp28 * 12) + 0x34), 0, 0, 0, 0U, 0, 0, sp50);
+            addFormattedTextEntry(D_800261D8, 0x19, (s16) ((sp28 * 12) + 0x34), 0, 0, 0, sp2C + 1, 0, 0, NULL);
+            addFormattedTextEntry(D_800261DC, 0x28, (s16) ((sp28 * 12) + 0x34), 0, 0, 0, 0U, 0, 0, sp38);
+            addFormattedTextEntry(D_800261DC, 0xC8, (s16) ((sp28 * 12) + 0x34), 0, 0, 0, 0U, 0, 0, sp50);
             sp30 = (u32)(D_800AF8B0[D_80093B74][sp2C * 8].w + 0xFF) >> 8;
         } else {
-            func_8004D03C(D_800261D8, 0x19, (s16) ((sp28 * 12) + 0x34), 0, 0, 0, sp2C + 1, 0, 0, NULL);
-            func_8004D03C(D_800261E0, 0x28, (s16) ((sp28 * 12) + 0x34), 0, 0, 0, 0U, 0, 0, NULL);
+            addFormattedTextEntry(D_800261D8, 0x19, (s16) ((sp28 * 12) + 0x34), 0, 0, 0, sp2C + 1, 0, 0, NULL);
+            addFormattedTextEntry(D_800261E0, 0x28, (s16) ((sp28 * 12) + 0x34), 0, 0, 0, 0U, 0, 0, NULL);
             sp30 = 0;
         }
-        func_8004D03C(D_800261D8, 0xFA, (s16) ((sp28 * 12) + 0x34), 0, 0, 0, sp30, 0, 0, NULL);
+        addFormattedTextEntry(D_800261D8, 0xFA, (s16) ((sp28 * 12) + 0x34), 0, 0, 0, sp30, 0, 0, NULL);
         sp28++;
     }
     func_8004CA54(0xFF, 0xFF, 0xFF, 0xFF);
-    func_8004D03C(D_800261E8, 0x19, 0x96, 0, 0, 0, *(s32 *)((D_80093B74 * 4) + D_800B01C8), 0, 0, NULL);
-    func_8004D03C(D_800261F8, 0x19, 0xA2, 0, 0, 0, *(s32 *)((D_80093B74 * 4) + D_800B01C8), 0, 0, NULL);
+    addFormattedTextEntry(D_800261E8, 0x19, 0x96, 0, 0, 0, *(s32 *)((D_80093B74 * 4) + D_800B01C8), 0, 0, NULL);
+    addFormattedTextEntry(D_800261F8, 0x19, 0xA2, 0, 0, 0, *(s32 *)((D_80093B74 * 4) + D_800B01C8), 0, 0, NULL);
     func_8004CA54(0xFF, 0x80, 0xFF, 0xFF);
     if (D_800B00C8[D_80093B74][D_800AF8A0] == 0) {
         if (D_800AF8A5 != 0) {
             sp34 = D_800AF8A0;
-            func_8004D03C(D_8002621C, 0x19, 0xB8, 0, 0, 0, 0U, 0, 0, NULL);
+            addFormattedTextEntry(D_8002621C, 0x19, 0xB8, 0, 0, 0, 0U, 0, 0, NULL);
             if (D_80093B60 == 0) {
                 func_8004CA54(D_80093B7D, D_80093B7D, D_80093B7D, 0xFF);
-                func_8004D03C(D_80026224, 0x64, 0xB8, 0, 0, 0, 0U, 0, 0, NULL);
+                addFormattedTextEntry(D_80026224, 0x64, 0xB8, 0, 0, 0, 0U, 0, 0, NULL);
                 func_8004CA54(0xFF, 0x80, 0xFF, 0xFF);
-                func_8004D03C(D_80026228, 0x96, 0xB8, 0, 0, 0, 0U, 0, 0, NULL);
+                addFormattedTextEntry(D_80026228, 0x96, 0xB8, 0, 0, 0, 0U, 0, 0, NULL);
             } else {
                 func_8004CA54(0xFF, 0x80, 0xFF, 0xFF);
-                func_8004D03C(D_80026224, 0x64, 0xB8, 0, 0, 0, 0U, 0, 0, NULL);
+                addFormattedTextEntry(D_80026224, 0x64, 0xB8, 0, 0, 0, 0U, 0, 0, NULL);
                 func_8004CA54(D_80093B7D, D_80093B7D, D_80093B7D, 0xFF);
-                func_8004D03C(D_80026228, 0x96, 0xB8, 0, 0, 0, 0U, 0, 0, NULL);
+                addFormattedTextEntry(D_80026228, 0x96, 0xB8, 0, 0, 0, 0U, 0, 0, NULL);
             }
         } else {
-            func_8004D03C(D_8002622C, 0x19, 0xB8, 0, 0, 0, 0U, 0, 0, NULL);
+            addFormattedTextEntry(D_8002622C, 0x19, 0xB8, 0, 0, 0, 0U, 0, 0, NULL);
             func_8004CA54(0xC8, 0xC8, 0x32, 0xFF);
-            func_8004D03C(D_80026240, 0x19, 0xC8, 0, 0, 0, 0U, 0, 0, NULL);
+            addFormattedTextEntry(D_80026240, 0x19, 0xC8, 0, 0, 0, 0U, 0, 0, NULL);
         }
     } else {
         D_800AF8A5 = 0;
-        func_8004D03C(D_80026254, 0x19, 0xB8, 0, 0, 0, 0U, 0, 0, NULL);
+        addFormattedTextEntry(D_80026254, 0x19, 0xB8, 0, 0, 0, 0U, 0, 0, NULL);
         func_8004CA54(0xC8, 0xC8, 0x32, 0xFF);
-        func_8004D03C(D_80026240, 0x19, 0xC8, 0, 0, 0, 0U, 0, 0, NULL);
+        addFormattedTextEntry(D_80026240, 0x19, 0xC8, 0, 0, 0, 0U, 0, 0, NULL);
     }
     func_8004CA54(0xFF, 0xFF, 0xFF, 0xFF);
     return sp34;

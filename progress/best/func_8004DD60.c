@@ -57,8 +57,8 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
 #endif
 extern Gfx *D_800AD1E4;
-extern u16 D_800B3C00;
-extern char D_800B3C10[];
+extern u16 gTextEntryCount;
+extern char gTextEntries[];
 extern char D_800B3C36[];
 extern char D_800B3C38[];
 extern char D_800B8330[];
@@ -169,7 +169,7 @@ void func_8004DD60(void) {
     gRawWords(D_800AD1E4++, 0xBA000C02, 0x2000);
     gRawWords(D_800AD1E4++, 0xBA000E02, 0);
     var_fp = 0;
-    if (D_800B3C00 != 0) {
+    if (gTextEntryCount != 0) {
         temp_fs2 = D_80026C70;
         do {
             var_s0 = var_fp & 0xFFFF;
@@ -177,7 +177,7 @@ void func_8004DD60(void) {
             temp_v0 = var_s0 * 0x34;
             var_s5 = *(u16 *)(D_800B3C36 + temp_v0);
             temp_s0 = ((u8)D_800B3C38[temp_v0] << 5) + D_800B8330;
-            temp_s2 = temp_v0 + D_800B3C10;
+            temp_s2 = temp_v0 + gTextEntries;
             if (M2C_FIELD(temp_s0, u8 *, 4) == 2) {
                 var_v1 = (s32 *)D_800AD1E4++;
                 M2C_FIELD(var_v1, s32 *, 0) = 0xFCFFB3FF;
@@ -427,7 +427,7 @@ block_105:
             if (M2C_FIELD(temp_s0, u8 *, 4) == 1) {
                 gRawWords(D_800AD1E4++, 0xBA000E02, 0);
             }
-            } while ((u32) (var_fp & 0xFFFF) < (u16) D_800B3C00);
+            } while ((u32) (var_fp & 0xFFFF) < (u16) gTextEntryCount);
     }
-    D_800B3C00 = 0;
+    gTextEntryCount = 0;
 }

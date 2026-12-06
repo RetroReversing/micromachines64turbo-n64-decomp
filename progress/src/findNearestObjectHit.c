@@ -15,7 +15,7 @@ extern s32 D_800B2748;
 extern void *D_80132838;
 extern u8 D_801D22E0[];
 
-s32 func_8003DA10(void *input, void *result) {
+s32 findNearestObjectHit(void *input, void *result) {
     void *arg0 = input;
     void *arg1 = result;
     s32 temp_s2, temp_s2_2, temp_lo, temp_lo_2, temp_lo_3, temp_lo_4, temp_a3, temp_v0, temp_v0_3;

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8003DA10(void *, void *);              /* extern */
+s32 findNearestObjectHit(void *, void *);              /* extern */
 s32 func_8003E854(void *);                      /* extern */
 s32 func_80054440();                            /* extern */
 s32 func_800546D0(void *);                          /* extern */
@@ -73,7 +73,7 @@ block_15:
                     if ((*(s16 *)((s8 *)arg0 + 0x216)) == D_800AD1A8) {
                         (*(s16 *)((s8 *)&D_801252F4 + 0)) = 0x3E8;
                         (*(s8 *)((s8 *)&D_801252F4 + (-0xC))) = 1;
-                        func_8003DA10(arg0 + 0xD4, arg0 + 0xF4);
+                        findNearestObjectHit(arg0 + 0xD4, arg0 + 0xF4);
                         (*(s8 *)((s8 *)&D_801252F4 + (-0xD))) = 0;
                         var_a1 = (*(s32 *)((s8 *)arg0 + 0)) / 0x100;
                         var_a2 = (*(s32 *)((s8 *)arg0 + 4)) / 0x100;
