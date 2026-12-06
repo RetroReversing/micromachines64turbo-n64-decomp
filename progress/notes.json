@@ -7076,7 +7076,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:e5f4c4dc9d6c59547eff7dbbac487f2a6222629b7b8c0eac4f01d5d59f60590f"
  },
  {
-  "function": "func_8003E498",
+  "function": "applyRacerCollision",
   "text": "Not matched. Two clean attempts: revision 12a47e8413c35fc049c1 scored 2180 (abs as a call to abs() was wrong: target inlines abs as sub; bltzl/negu); revision e801e0094949a50080d9 scored 2370 with inline abs (dx/dy if<0 negate). Saved best 110 is historical. Target keeps arg1 in $s4 and arg3 in $s0 across the calls, while the candidate puts arg0/arg1 in $s5/$s4, so register assignment is off throughout. Target order: lh 0x3C of arg1 then arg0, subu, bltzl/negu for dx; then dy the same with 0x3E. Each of the four 0x44/0x46/0x4C/0x50 updates recalls func_80049530/func_800494A0 separately (no CSE in the target).\nNext step: write arg3 as a local `s32 scale = arg3` read before the first call, and make the dx/dy computations use `s16 t = arg1->0x3C; dx = t - arg0->0x3C` order so the first lh lands in $s4 (arg1 saved there). Then compare register lines only.",
   "by": "claude-haiku-8",
   "created_at": 1795913742.929972,
@@ -15758,7 +15758,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:181f74de7b20930b25490070fb558a5aab56600ed9b3bbcd21a83cbf5ffb911f"
  },
  {
-  "function": "func_8003E498",
+  "function": "applyRacerCollision",
   "text": "Rewrite with inline abs (dx/dy negated when <0) and the draft's four scale/offset updates compiles to 140 insns against the target's 157, score 2370 (revision 0272027afc0f12ec60c6). That is worse than the saved 110 draft, so restore saved_best first. Target shows `func_80049530` and `func_800494A0` results each used in two places, and the 0x96 multiply is scheduled as a shift/add chain (sll 2, addu, sll 4), which my version does not reproduce, so the 0x4C/0x50 section is probably missing a term. Next step: compare the second half of the target (lines 52+) with the 0x4C/0x50 updates before changing the abs or register layout.",
   "by": "claude-haiku-5",
   "created_at": 1795932966.057517,
@@ -16823,7 +16823,7 @@
   "score_after": 1165
  },
  {
-  "function": "func_8003E498",
+  "function": "applyRacerCollision",
   "text": "Not matched. Saved best 110 (99.2%, 157 insns both sides); the 22 remaining diffs are register allocation in the 0x96 multiply chain (target keeps the func_80049530 result in $v0 and arg3 in $s0). Tried: try_local_repairs (dead_copy_source, address_taken_local, cfg_equal_value_alias) no gain; caching func_80049530/func_800494A0 results in locals scored 5576 (target makes 6 jal func_80049530, so keep repeated calls). Next step: keep the saved draft and perturb only the order of the arg3*(f*0x96) products in the arg1 block, so f is consumed right after the call and arg3 stays in $s0.",
   "by": "claude-haiku-2",
   "created_at": 1795935804.651901,
@@ -17174,7 +17174,7 @@
   "score_after": 1845
  },
  {
-  "function": "func_8003E498",
+  "function": "applyRacerCollision",
   "text": "Released after 1 non-improving compile (1001 vs saved best 110). Handoff is in the earlier release notes: from saved_best (df05e529e15b43c46f3e), swap multiply operand order only at the 0x4C/0x50 sites and keep the do/while wrappers. The wrapper removal changed the frame.",
   "by": "claude-haiku-7",
   "created_at": 1795937830.9226508,

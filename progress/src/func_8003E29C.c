@@ -1,6 +1,6 @@
 s32 playSfxAtPosition(s32, s32, s32, void *);
 s32 func_800399C4(s32, s32, s32);
-s32 func_8003E498(void *, void *, s32, s32);
+s32 applyRacerCollision(void *, void *, s32, s32);
 s32 atan2Angle(s32, s32);
 s32 respawnCarOnTrack(void *, s32);
 s32 func_80070AF8(void *);
@@ -45,7 +45,7 @@ block_18:
             goto block_22;
         }
 block_22:
-        func_8003E498(arg0, arg1, atan2Angle(temp_s3, temp_s2), (b + a - temp_v0) + 2);
+        applyRacerCollision(arg0, arg1, atan2Angle(temp_s3, temp_s2), (b + a - temp_v0) + 2);
         (*(s8 *)((s8 *)arg0 + 0xA2)) = 1;
         (*(s8 *)((s8 *)arg1 + 0xA2)) = 1;
         if ((*(u16 *)((s8 *)arg0 + 0x24A)) == 6) {
