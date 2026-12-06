@@ -14,7 +14,7 @@ s32 func_80225034_code_80222D60(s8 *, s32, s32);
 s32 func_80227A24_code_80222D60(s16, s16, s32, f32, f32, f32, s32, s32);
 s32 func_80241164_code_8022EED0(s16);
 extern void *gameState;
-extern s32 D_800BBE10;
+extern s32 selectGridPanels;
 extern u8 D_800BBE30;
 extern s32 D_800BBE4F;
 extern s32 D_800BC1F0;
@@ -132,7 +132,7 @@ block_14:
             }
             goto block_14;
         }
-        setHudElementPos(&D_800BBE10, 0, var_s2);
+        setHudElementPos(&selectGridPanels, 0, var_s2);
         temp_s0 = var_s2 * -1;
         setHudElementPos(&D_800BC3D0, temp_s0, 6);
         setHudElementPos(&D_800BC1F0, temp_s0, 0);

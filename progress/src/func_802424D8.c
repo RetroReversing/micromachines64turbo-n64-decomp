@@ -11,7 +11,7 @@ void func_80230080_code_8022EED0(void);
 M2C_UNK startMenuAnim(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
 extern void *gameState;
 extern s8 D_80096B18;
-extern M2C_UNK D_800BBE10;
+extern M2C_UNK selectGridPanels;
 extern M2C_UNK D_800BBE30;
 extern M2C_UNK D_800BBE50;
 extern M2C_UNK D_800BBE70;
@@ -68,7 +68,7 @@ void func_802424D8(u8 arg0, s32 arg1) {
         var_fp = *((u8 *)gameState + 0x84) - 1;
     }
     initHudPanel(&D_8025C140, 3, 1, 1, -0x64, -0x28, 0xC8U, 0x64U);
-    initHudPanel(&D_800BBE10, 1, 1, 1, -0xA0, -0x70, 0x140U, 0x20U);
+    initHudPanel(&selectGridPanels, 1, 1, 1, -0xA0, -0x70, 0x140U, 0x20U);
     initHudPanel(&D_800BBE30, 1, 1, 0, -0x8C, -0x34, 0xC0U, 0x88U);
     initHudPanel(&D_800BBE50, 3, 1, 1, -0x8C, -0x41, 0xC0U, 0xCU);
     initHudPanel(&D_800BC1F0, 3, 1, 1, 0x44, -0x41, 0x50U, 0xCU);

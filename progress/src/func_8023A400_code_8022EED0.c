@@ -1,7 +1,7 @@
 s32 playSfx(s32);
 s32 func_800593C0(s32 *, s32);
 extern s32 gameState;
-extern s32 D_800BC418;
+extern s32 selectMenuState;
 extern u8 D_800BC427;
 extern s32 D_80247B0C;
 extern s32 D_80247B10;
@@ -21,7 +21,7 @@ s32 func_8023A400_code_8022EED0(void)
     for (; i < 4; i++) {
         v = i * 2;
         off = (v + i) * 4;
-        if (func_800593C0(&D_800BC418, *(s32 *)((u8 *)&D_80247B10 + off))) {
+        if (func_800593C0(&selectMenuState, *(s32 *)((u8 *)&D_80247B10 + off))) {
             base = gameState;
             addend = *(u8 *)((u8 *)&D_80247B0C + off);
             base += addend;
@@ -30,7 +30,7 @@ s32 func_8023A400_code_8022EED0(void)
         } else {
             v = i * 2;
             off = (v + i) * 4;
-            if (func_800593C0(&D_800BC418, *(s32 *)((u8 *)&D_80247B14 + off))) {
+            if (func_800593C0(&selectMenuState, *(s32 *)((u8 *)&D_80247B14 + off))) {
                 base = gameState;
                 addend = *(u8 *)((u8 *)&D_80247B0C + off);
                 base += addend;

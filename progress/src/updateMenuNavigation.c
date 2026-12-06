@@ -14,7 +14,7 @@ extern void *gameState;
 extern u8 D_800BBE0C;
 extern u8 D_800BBE0E;
 extern u8 D_800BBE0F;
-extern u8 D_800BBE10;
+extern u8 selectGridPanels;
 extern u8 D_800BBE12;
 extern s32 menuTransitionIndex;
 extern s32 D_80228370;
@@ -63,7 +63,7 @@ extern s32 D_80228370;
     return 0;
 
 case0:
-    p = &D_800BBE10;
+    p = &selectGridPanels;
     if (isMenuAnimRunning(p[0]) & 0xFF) {
         return 0;
     }
@@ -149,7 +149,7 @@ case2:
     return 0;
 
 case3:
-    p = &D_800BBE10;
+    p = &selectGridPanels;
     if (isMenuAnimRunning(p[0]) & 0xFF) {
         return 0;
     }

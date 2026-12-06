@@ -5,11 +5,11 @@ extern void func_80059790(void *, s32);
 extern void *getHudString(s16);
 extern s32 sprintf();
 extern void *gameState;
-extern u8 D_800BBE10[];
-extern u8 D_800BC310;
-extern u8 D_800BC330;
+extern u8 selectGridPanels[];
+extern u8 selectHeaderPanel;
+extern u8 selectFooterPanel;
 extern u8 D_800BC350;
-extern u8 D_800BC418;
+extern u8 selectMenuState;
 extern u8 D_800BC427;
 extern u8 D_800BC42A;
 extern u8 D_800BC42B[];
@@ -38,7 +38,7 @@ inline static int inline_fn()
   i = 0;
   D_800BC42B[-0xDA] = 0;
   dst = &D_800BC350;
-  src = D_800BBE10;
+  src = selectGridPanels;
   do
   {
     *dst = *(((u8 *) (&D_80247AE4)) + i);
@@ -52,11 +52,11 @@ inline static int inline_fn()
   D_80247B48 = (D_80247B48 + 1) % 15;
   if (D_80247B48 < 10)
   {
-    {u8 *start = &D_800BC418; u8 *q; c427 = &D_800BC418 + 0xF; q = c427 - 0xD7; if (*c427 != 0) { sprintf(q,&D_8022E7EC,&D_800BC418); } else { sprintf(&D_800BC350,&D_8022E7F4); } }
+    {u8 *start = &selectMenuState; u8 *q; c427 = &selectMenuState + 0xF; q = c427 - 0xD7; if (*c427 != 0) { sprintf(q,&D_8022E7EC,&selectMenuState); } else { sprintf(&D_800BC350,&D_8022E7F4); } }
   }
   else
   {
-    sprintf(&D_800BC350, &D_8022E7F8, &D_800BC418);
+    sprintf(&D_800BC350, &D_8022E7F8, &selectMenuState);
   }
   c42a = &D_800BC42A;
   if ((*c42a) == 2)
@@ -68,9 +68,9 @@ inline static int inline_fn()
   {
     n = 0x10;
   }
-  setHudElementPos(&D_800BC310, temp_s4 + n, 0);
-  setHudElementPos(&D_800BC330, temp_s4, 0);
-  drawHudText(getHudString(0x96), &D_800BC310, 0);
+  setHudElementPos(&selectHeaderPanel, temp_s4 + n, 0);
+  setHudElementPos(&selectFooterPanel, temp_s4, 0);
+  drawHudText(getHudString(0x96), &selectHeaderPanel, 0);
   drawHudText(&D_800BC350, (&D_800BC350) - 0x20, 0);
   {
     u8 *last = &D_800BC427;

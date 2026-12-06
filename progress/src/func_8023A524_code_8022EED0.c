@@ -1,6 +1,6 @@
 s32 playSfx();
 s32 func_8023A400_code_8022EED0();
-extern char D_800BC418[];
+extern char selectMenuState[];
 extern struct { u8 value; } D_800BC427;
 extern char D_80247AE4[];
 
@@ -24,7 +24,7 @@ case_26:
         action = 7;
     } else {
         D_800BC427.value -= 1;
-        *(D_800BC418 + D_800BC427.value) = 0;
+        *(selectMenuState + D_800BC427.value) = 0;
         action = 6;
     }
     goto call_action;
@@ -35,8 +35,8 @@ default_case:
     } else {
         u8 index = D_800BC427.value;
         D_800BC427.value = index + 1;
-        *(D_800BC418 + index) = *(D_80247AE4 + arg0);
-        *(D_800BC418 + D_800BC427.value) = 0;
+        *(selectMenuState + index) = *(D_80247AE4 + arg0);
+        *(selectMenuState + D_800BC427.value) = 0;
         action = 6;
     }
 

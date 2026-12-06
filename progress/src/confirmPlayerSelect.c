@@ -6,7 +6,7 @@ s32 func_80225150_code_80222D60(u16);
 s32 func_8022517C_code_80222D60(u16);
 void func_802255C8_code_80222D60(s32);
 void func_8022650C_code_80222D60();
-void func_8023A88C();
+void initSelectGridPanels();
 void playSfx(s32);
 void startMenuTransition(s32, s32);
 extern void *gameState;
@@ -54,7 +54,7 @@ void confirmPlayerSelect(void) {
             }
             func_802255C8_code_80222D60(value);
             *(s32 *)D_800BBE00 = (1 << D_800BBE00[0xB]) | *(s32 *)D_800BBE00;
-            func_8023A88C();
+            initSelectGridPanels();
             D_800BBE00[9] = 4;
             return;
         }

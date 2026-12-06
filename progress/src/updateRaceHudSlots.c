@@ -17,7 +17,7 @@ extern M2C_UNK D_800BBD8C;
 extern M2C_UNK D_800BBD9C;
 extern M2C_UNK D_800BBD9E;
 extern u8 D_800BBE0C;
-extern M2C_UNK D_800BBE10;
+extern M2C_UNK selectGridPanels;
 extern f64 D_80222C60;
 extern f64 D_80222C68;
 extern f64 D_80222C70;
@@ -45,16 +45,16 @@ static inline int repair_nonzero(int value) { return value != 0; }
     s32 hudMode;
     f64 c0, c1, c2, c3;
 
-    getHudSlotValue(M2C_FIELD(&D_800BBE10, u8 *, 0));
-    slotId = getHudSlotValue(M2C_FIELD(&D_800BBE10, u8 *, 1));
-    temp_a0 = getHudSlotValue(M2C_FIELD(&D_800BBE10, u8 *, 2));
+    getHudSlotValue(M2C_FIELD(&selectGridPanels, u8 *, 0));
+    slotId = getHudSlotValue(M2C_FIELD(&selectGridPanels, u8 *, 1));
+    temp_a0 = getHudSlotValue(M2C_FIELD(&selectGridPanels, u8 *, 2));
     slotValue = temp_a0;
     posX = slotId << 0x10;
-    hudMode = M2C_FIELD(&D_800BBE10, u8 *, -2);
+    hudMode = M2C_FIELD(&selectGridPanels, u8 *, -2);
     if (hudMode < 3) {
         if (repair_nonzero(hudMode)) {
             entryIndex = 2;
-            if (M2C_FIELD(&D_800BBE10, u8 *, -4) != 7) {
+            if (M2C_FIELD(&selectGridPanels, u8 *, -4) != 7) {
                 entryIndex = D_800BBE0C == 5;
             }
             entryOffset = entryIndex * 0x2C;
