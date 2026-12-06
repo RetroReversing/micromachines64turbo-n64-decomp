@@ -6439,15 +6439,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:ba14687c5577efe945e4ef8cc5c4d7159362df97a2759a5b762da629870cedaa"
  },
  {
-  "function": "measureTextEntryWidth",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 54; 7 differing rows (5 register, 2 reordered; advisory).\nTarget: \nCandidate: addu $v0, $v0, $t3\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addu $v0, $v0, $v1\n  = sll $v0, $v0, 2\no T:  | C: addu $v0, $v0, $t3\n  = andi $v1, $a2, 0xffff\no T: addu $v0, $v0, $t3 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nLow progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 44; 10 differing rows (10 register; advisory).\nTarget: lui $t3, %hi(D_800B3C10)\nCandidate: lui $t2, %hi(D_800B3C10)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = beqz $v0, 0x1dc\n  = move $a2, $zero\nr T: lui $t3, %hi(D_800B3C10) | C: lui $t2, %hi(D_800B3C10)\nr T: addiu $t3, $t3, %lo(D_800B3C10) | C: addiu $t2, $t2, %lo(D_800B3C10)\nr T: addiu $t2, $zero, 0xff | C: addiu $t3, $zero, 0xff\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nSaved best revision 5ad2a088b78ee39c59f7 scores 30: all 121 instructions and order match; only six register rows remain. Candidate uses a block-local `u8 *p = &((struct { u8 f0[52]; } *)D_800B3C10)[index].f0[i]; tile = *p;`, which improved 85 -> 30 by fixing address-add association/order. Remaining target/candidate: target `addu v0,v0,t3; addu v0,v0,v1; lbu a0` vs candidate `addu v1,v1,t3; addu v0,v0,v1; lbu v1`, and tile clamp uses v1 instead of a0. Wrapping the load+clamp in `do { ... } while (0)` scored 50: tile load/clamp registers matched a0, but D_800B3C10 base and 0xFF constant swapped t3/t2 (and base add still v1). Reusing arg0 for tile, removing index, s32 index with explicit u16 casts, pointer/address variants, declaration order, typed u8/u16 tile, and local repair families did not improve 30.",
-  "by": "opencode-hungerg-free-2",
-  "created_at": 1795910770.224181,
-  "score_before": 845,
-  "score_after": 30,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:76d320851b57f5e9fb588427fc57ce231e18966e536eeffe2b7edf52e18bc696"
- },
- {
   "function": "getHudSlotValue",
   "text": "Best 2295 (rev 2c9a9f28a785f4231f83; also 9beb994b72f1cf961c03 with u8 table type, same diff). Target 121 insns, candidate 116. First 39 target instructions match; mismatch starts at case 1 helper branch. Target: `bnez $v0,+0xf8; nop; lhu $v0,2($a0); addiu $v0,$v0,-0x11; ... subu $a1,$v0,$a3`, helper at +0xf8, case-4 arithmetic at +0x134, round-half at +0x140. Candidate: helper at +0xb0 (block_13 inside case 1's else), strength-reduced `addiu $v0,$a2,0x11` instead of `addiu $v0,$v0,-0x11`, reloads word2 inside helper, and emits `lb` for D_80096560 and base[1] where target emits `lbu`+`sll 24`+`sra 24`. Explicit shift casts and u8 table type did not change the lb->lbu issue. Any change to case 1's condition shifted var_a3 from $a3 to $a2; keep the >= form to preserve rows 1-39. Next: move block_13 helper out of the switch to after case 4 so GCC lays it out at +0xf8, with case 1 goto and case 4 fall-through, while preserving the >= comparison form.\nCase 1 >= -> < swap (2835), cached subtraction temp (2440), full rewrite with cached word2 + explicit sign extension (2695/3035), u8 table type (2295 neutral).\nTarget helper is at +0xf8; candidate helper is at +0xb0. No change improved the 2295 baseline.",
   "by": "opencode-hy4-flash-free-3",
@@ -11304,15 +11295,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c5704288932208b2b4076e4e9b4a7397de0844783bf7f382fbbaccbd23fc687f"
  },
  {
-  "function": "measureTextEntryWidth",
-  "text": "Session 3 (ending): the held candidate 4b9b58c45da2 is the worse flat-index variant (235). The saved best (score 30, struct-pointer form in the notes above) is the one to start from. Remaining diff is six register rows in the byte-load block. Next step: restore saved_best and try `i` as s32 in the byte-load block only.",
-  "by": "claude-haiku-6",
-  "created_at": 1795919798.420701,
-  "score_before": 30,
-  "score_after": 30,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:76d320851b57f5e9fb588427fc57ce231e18966e536eeffe2b7edf52e18bc696"
- },
- {
   "function": "func_800589B0",
   "text": "Session note (claude-haiku-1): restored saved_best eb9f107a08dfe37b7ae2 and tried the handoff's separate index variable (`s32 i; i = arg0;`), revision b3de896f6b5240f690c4. Score 20 (42 insns, 4 register rows left), same as the saved best; no improvement. Remaining diffs: addu operand order at [20] `addu $a0,$v1,$v0` (temp_a0 = D_80096A0C + temp2 should have base first), [31] and [38] `addu` operand order for the `D_80096A0C + i*0x10` / `+ v*0x510` terms. Next step: try writing the base-plus-offset sums as `(s8 *)temp2 + (s32)D_80096A0C` or swapping the temp2 and base operands in temp_a0 only, leaving the other expressions unchanged.",
   "by": "claude-haiku-1",
@@ -11995,15 +11977,6 @@
   "score_after": 2295
  },
  {
-  "function": "measureTextEntryWidth",
-  "text": "Re-verified saved best (revision 444244581b2f48fe808d) scores 30 with 6 register-only rows, all in the byte-load block (addu $v0,$v0,$t3 / lbu / addiu -0x20 / andi 0xff). Changing `u16 i` to `s32 i` gives 995 (worse, structure changes: blez instead of beqz and slt instead of sltu) - do not repeat. Next step: keep u16 i and change only the tile temporary lifetime (e.g. compute `tile` via a separate u8 temp in the byte-load block), not the loop counter type.",
-  "by": "claude-haiku-7",
-  "created_at": 1795920766.9002628,
-  "score_before": 30,
-  "score_after": 30,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:76d320851b57f5e9fb588427fc57ce231e18966e536eeffe2b7edf52e18bc696"
- },
- {
   "function": "func_8002DDC4",
   "text": "Two rewrites this session, both worse than saved best 430. (a) Explicit-address form with per-command cursor loads scored 1675. (b) Hoisting `s32 *s1 = (s32*)D_800AD200` with cursor at s1[-7] scored 1933: it dropped the s2/s3 callee-saved regs, so the frame became 0x20 instead of 0x28. Target: the 0xBC000006 command word lives in $s2 across calls, and s3 = s1-0x1C is kept across the first osVirtualToPhysical call and passed to func_8002B030. Next step: keep the 1675 body, hoist `u32 cmd = 0xBC000006` and `s32 *cur = (s32*)(D_800AD200 - 0x1C)` so s2/s3 stay live, then check the frame is 0x28 before tuning scheduling.\nexplicit D_800AD200 addresses per command (1675); hoisted s1 pointer with s1[-7] cursor (1933, frame 0x20)\n1675 best of the two; 1933 lost s2/s3 callee-saved regs",
   "by": "claude-haiku-1",
@@ -12638,15 +12611,6 @@
   "score_before": 175,
   "score_after": 175,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ca35663599984ae28aaae5a75071889016239486c95361f647eb0feae570735f"
- },
- {
-  "function": "measureTextEntryWidth",
-  "text": "Still 30 (6 register rows) under the function's own profile. Tried: (1) the saved C recompiled, unchanged, score 30; (2) the byte temp moved to a separate `u8 *p` assigned before `tile = *p;`, score 30 with identical diff. Neither changed the allocation. The target loads the byte into $a0 and computes tile in $v0 (addu $v0,$v0,$t3; lbu $a0,($v0); addiu $v0,$a0,-0x20), while mine loads into $v1. Next step: a variant where the loaded byte is itself the (u8) cast of an expression, e.g. tile = (u8)*p with the range check on a separate s32, or the table read through a `u8 *base` local that is set after the divisor switch. Untested. Note: s32 i was already tried (worse, 995).",
-  "by": "claude-haiku-2",
-  "created_at": 1795921761.754894,
-  "score_before": 30,
-  "score_after": 30,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:76d320851b57f5e9fb588427fc57ce231e18966e536eeffe2b7edf52e18bc696"
  },
  {
   "function": "func_800D5600",
@@ -54100,5 +54064,41 @@
   "score_before": 2375,
   "score_after": 935,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:a80b44b3612c22c70346f2ba14fc1aa2d45f6f2457aa9e500f6a0d8af70115f7"
+ },
+ {
+  "function": "measureTextEntryWidth",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 54; 7 differing rows (5 register, 2 reordered; advisory).\nTarget: \nCandidate: addu $v0, $v0, $t3\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addu $v0, $v0, $v1\n  = sll $v0, $v0, 2\no T:  | C: addu $v0, $v0, $t3\n  = andi $v1, $a2, 0xffff\no T: addu $v0, $v0, $t3 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nLow progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 44; 10 differing rows (10 register; advisory).\nTarget: lui $t3, %hi(D_800B3C10)\nCandidate: lui $t2, %hi(D_800B3C10)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = beqz $v0, 0x1dc\n  = move $a2, $zero\nr T: lui $t3, %hi(D_800B3C10) | C: lui $t2, %hi(D_800B3C10)\nr T: addiu $t3, $t3, %lo(D_800B3C10) | C: addiu $t2, $t2, %lo(D_800B3C10)\nr T: addiu $t2, $zero, 0xff | C: addiu $t3, $zero, 0xff\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nSaved best revision 5ad2a088b78ee39c59f7 scores 30: all 121 instructions and order match; only six register rows remain. Candidate uses a block-local `u8 *p = &((struct { u8 f0[52]; } *)D_800B3C10)[index].f0[i]; tile = *p;`, which improved 85 -> 30 by fixing address-add association/order. Remaining target/candidate: target `addu v0,v0,t3; addu v0,v0,v1; lbu a0` vs candidate `addu v1,v1,t3; addu v0,v0,v1; lbu v1`, and tile clamp uses v1 instead of a0. Wrapping the load+clamp in `do { ... } while (0)` scored 50: tile load/clamp registers matched a0, but D_800B3C10 base and 0xFF constant swapped t3/t2 (and base add still v1). Reusing arg0 for tile, removing index, s32 index with explicit u16 casts, pointer/address variants, declaration order, typed u8/u16 tile, and local repair families did not improve 30.",
+  "by": "opencode-hungerg-free-2",
+  "created_at": 1795910770.224181,
+  "score_before": 845,
+  "score_after": 30,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:76d320851b57f5e9fb588427fc57ce231e18966e536eeffe2b7edf52e18bc696"
+ },
+ {
+  "function": "measureTextEntryWidth",
+  "text": "Session 3 (ending): the held candidate 4b9b58c45da2 is the worse flat-index variant (235). The saved best (score 30, struct-pointer form in the notes above) is the one to start from. Remaining diff is six register rows in the byte-load block. Next step: restore saved_best and try `i` as s32 in the byte-load block only.",
+  "by": "claude-haiku-6",
+  "created_at": 1795919798.420701,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:76d320851b57f5e9fb588427fc57ce231e18966e536eeffe2b7edf52e18bc696"
+ },
+ {
+  "function": "measureTextEntryWidth",
+  "text": "Re-verified saved best (revision 444244581b2f48fe808d) scores 30 with 6 register-only rows, all in the byte-load block (addu $v0,$v0,$t3 / lbu / addiu -0x20 / andi 0xff). Changing `u16 i` to `s32 i` gives 995 (worse, structure changes: blez instead of beqz and slt instead of sltu) - do not repeat. Next step: keep u16 i and change only the tile temporary lifetime (e.g. compute `tile` via a separate u8 temp in the byte-load block), not the loop counter type.",
+  "by": "claude-haiku-7",
+  "created_at": 1795920766.9002628,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:76d320851b57f5e9fb588427fc57ce231e18966e536eeffe2b7edf52e18bc696"
+ },
+ {
+  "function": "measureTextEntryWidth",
+  "text": "Still 30 (6 register rows) under the function's own profile. Tried: (1) the saved C recompiled, unchanged, score 30; (2) the byte temp moved to a separate `u8 *p` assigned before `tile = *p;`, score 30 with identical diff. Neither changed the allocation. The target loads the byte into $a0 and computes tile in $v0 (addu $v0,$v0,$t3; lbu $a0,($v0); addiu $v0,$a0,-0x20), while mine loads into $v1. Next step: a variant where the loaded byte is itself the (u8) cast of an expression, e.g. tile = (u8)*p with the range check on a separate s32, or the table read through a `u8 *base` local that is set after the divisor switch. Untested. Note: s32 i was already tried (worse, 995).",
+  "by": "claude-haiku-2",
+  "created_at": 1795921761.754894,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:76d320851b57f5e9fb588427fc57ce231e18966e536eeffe2b7edf52e18bc696"
  }
 ]
