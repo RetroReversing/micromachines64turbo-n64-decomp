@@ -70,7 +70,7 @@ extern void __osSetTimerIntr(OSTime);
 
 /* Arms timer t. A zero countdown means "first fire after one interval". The timer is linked into the
  * timer list; if it is now the head, the hardware timer interrupt is reprogrammed to its time. */
-int osSetTimer(OSTimer *timer, OSTime countdown, OSTime interval, OSMesgQueue *mq, OSMesg msg) {
+/* Arms a libultra timer: a zero countdown means first fire after one interval; if the timer becomes the list head, the hardware timer interrupt is reprogrammed. */ int osSetTimer(OSTimer *timer, OSTime countdown, OSTime interval, OSMesgQueue *mq, OSMesg msg) {
     OSTime time;
 
     timer->next = 0;
