@@ -1,6 +1,6 @@
-s32 func_80029910(f32, f32);
-s32 func_800494A0(s32);
-s32 func_80049530(s32);
+s32 atan2Angle12(f32, f32);
+s32 fixedSin12(s32);
+s32 fixedCos12(s32);
 void func_80067474(void *, void *);
 f32 cosRadians(f32);
 f32 sinRadians(f32);
@@ -61,7 +61,7 @@ void setupSceneCamera(const void *sceneObj)
   projMatrix = (((Field_s32 *) (((char *) renderCtx) + 0x11308))->v);
   renderCtx = renderState;
   (((Field_s32 *) (((char *) renderCtx) + 0x11308))->v) = (s32 *) (((((Field_s32 *) (((char *) renderCtx) + 0x11308))->v)) + 0x40);
-  guPerspective(projMatrix, &perspNorm, (f32) (2.0 * ((((f64) ((f32) func_80029910(D_800CDB30, D_800CDB34))) * D_800CDB38) / D_800CDB40)), 1.3333333730697632f, D_801005E0, D_801005E4, D_800CDB48);
+  guPerspective(projMatrix, &perspNorm, (f32) (2.0 * ((((f64) ((f32) atan2Angle12(D_800CDB30, D_800CDB34))) * D_800CDB38) / D_800CDB40)), 1.3333333730697632f, D_801005E0, D_801005E4, D_800CDB48);
   {
     GfxCmd **dlPtr;
     dlPtr = &gfxCursor.cursor;
@@ -96,8 +96,8 @@ void setupSceneCamera(const void *sceneObj)
     f32 upX;
     f32 upY;
     f32 focusScaledX;
-    upX = (f32) ((f64) func_800494A0(yaw) / (upScale = D_800CDB60));
-    upY = (f32) ((f64) (-func_80049530(yaw)) / upScale);
+    upX = (f32) ((f64) fixedSin12(yaw) / (upScale = D_800CDB60));
+    upY = (f32) ((f64) (-fixedCos12(yaw)) / upScale);
     eyeScaledX = ((f64) cameraEyePos[0]) * D_800CDB68;
     eyeScaledY = ((f64) cameraEyePos[1]) * D_800CDB68;
     eyeScaledZ = ((f64) cameraEyePos[2]) * D_800CDB68;
@@ -115,8 +115,8 @@ void setupSceneCamera(const void *sceneObj)
     f64 eyeScaledZ;
     f32 upX;
     f32 upY;
-    upX = (f32) ((f64) (-func_800494A0(yaw)) / (lookScale = D_800CDB70));
-    upY = (f32) ((f64) func_80049530(yaw) / lookScale);
+    upX = (f32) ((f64) (-fixedSin12(yaw)) / (lookScale = D_800CDB70));
+    upY = (f32) ((f64) fixedCos12(yaw) / lookScale);
     eyeScaledX = ((f64) cameraEyePos[0]) * D_800CDB78;
     eyeScaledY = ((f64) cameraEyePos[1]) * D_800CDB78;
     eyeScaledZ = ((f64) cameraEyePos[2]) * D_800CDB78;
