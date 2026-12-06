@@ -27,7 +27,7 @@ M2C_UNK func_802321FC_code_8022EED0();              /* extern */
 M2C_UNK emitHudPanelDisplayList();              /* extern */
 M2C_UNK drawTransformedObjectList();              /* extern */
 M2C_UNK drawRaceEndTitle();              /* extern */
-M2C_UNK func_80236590_code_8022EED0();              /* extern */
+M2C_UNK drawAiRacerModels();              /* extern */
 M2C_UNK getFlyCameraTarget();              /* extern */
 extern M2C_UNK D_30750D0;
 extern void *gameState;
@@ -70,7 +70,7 @@ block_4:
     emitRdpInitCommands();
     getFlyCameraTarget();
     func_80231A00_code_8022EED0();
-    func_80236590_code_8022EED0();
+    drawAiRacerModels();
     drawTransformedObjectList();
     func_802321FC_code_8022EED0();
     emitHudPanelDisplayList();

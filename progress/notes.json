@@ -8399,6 +8399,14 @@
   "score_after": 1750
  },
  {
+  "function": "playSeqVoiceNote",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled yet. Machine draft has undeclared D_800CD1A0, D_800CCF38, D_800CCF48 (candidate declares them) and m2c artifacts (volatile sp18/sp1C/sp24, __fence_* do-while wrappers, a bogus 'long' return, 'cmpFlag' from a >= compare). Next step: declare the three globals, drop the __fence_* wrappers and the cmpFlag compare, then compile_and_diff to get a baseline score before any register work.",
+  "by": "claude-haiku-5",
+  "created_at": 1795916662.03229,
+  "score_before": 31837,
+  "score_after": 31837
+ },
+ {
   "function": "drawRotatingHudRing",
   "text": "Compiled candidate under own profile: score 3463 (92.0%), 433 target vs 426 mine. The 2.7.2-kmc profile gave 3107. Main gap is the frame: target is addiu $sp,-0xb8 with saved ra/s0-s4 at 0xa4..0x90 and sdc1 f20/f22 at 0xa8/0xb0. Mine is -0x88 with a single f32 spill area. Target uses doubles (ldc1 from D_800CE408) and has 4 extra lui/lw $v1,%lo(D_80108220) reloads that my code folds. Next step: make the sp78 scratch a f64-sized area and add a 0x30-byte local so the frame is 0xb8; check the stack rows before touching registers.",
   "by": "claude-haiku-4",
@@ -8886,7 +8894,7 @@
   "score_after": 8540
  },
  {
-  "function": "func_80236590_code_8022EED0",
+  "function": "drawAiRacerModels",
   "text": "Assembly proves func_80234648_code_8022EED0 takes six arguments here: fa0/fb1 floats, a2=&sp38, a3=&sp39, stack args &sp3A and &sp3B. A cleaned macro/struct candidate with a six-argument prototype scored 13855, no improvement over the prior 13855; the best remains 8602. Main unresolved structure is the 36 repeated gfx emits: target hoists D_800AD1E4 into s3 and constants into s5/s6/s7/fp, while candidates reload addresses/constants and spill floats as swc1 instead of sdc1. The source's fixed-point/FP tail largely agrees. Do not repeat merely changing the prototype: judged output was unchanged.",
   "by": "opencode-hungerg-free-3",
   "created_at": 1795917189.851826,
@@ -19606,6 +19614,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:522c904fa1c83a4e8ed11061552c4476f3088b80439d47662ab1c8a81633578d"
  },
  {
+  "function": "playSeqVoiceNote",
+  "text": "Compiled the cleaned-up draft once (revision 928ebc1f3080ad1e6bca): score 31837 (36.5%), no improvement since the saved best. Target 502 insns vs ours 337. Target uses a frame pointer ($fp = $sp) and spills arg0 to 0x40($fp) and arg1 to 0x44($fp), with repeated reloads of `lw $v0,0x40($fp)` (x90) and `lbu $v0,0x14($fp)` (x13). That suggests the real source keeps many locals volatile or address-taken, which the draft does not model. Our version keeps arg0 in $s0 and reloads 4(s0) once. Also: the loop head `sp10 = arg0->+4` differs in register and branch shape (target does `lbu` via $v0, we use $a1). The draft still has `long` return, __fence_* wrappers and a bogus cmpFlag compare. Next step: rewrite the top as `volatile` locals for arg0 and arg1 (arg0 spilled to the frame) and remove the __fence wrappers and cmpFlag, then compile_and_diff; check whether the frame size (sw $ra at 0x34 in target) matches before tuning registers.",
+  "by": "claude-haiku-6",
+  "created_at": 1795946187.089622,
+  "score_before": 47858,
+  "score_after": 31837,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:988eb9c746c5b7461d7cdf60d0ca79e749d817c3d3be8df463a5bbe6758afdc7"
+ },
+ {
   "function": "layoutRaceEndMenu",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started: claimed, read the m2c draft, but did not compile or read the assembly. Blockers in the draft: undeclared globals D_80096A0C, D_80108220, D_80093270, D_80093274 (declare them via edit_context first); m2c goto/do-while artifacts and a stray __repair_branch var; bogus block_14/block_31/block_46 labels. 1960 bytes, 490 insns, so expect a long pass. Next step: fix the declarations and remove the stray repair var, compile once, then compare the prologue frame size to the target.",
   "by": "claude-haiku-4",
@@ -19711,7 +19728,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2b55bca140d036e504c785a3e02361710f7cd7146adabe9c4ca1d467319a54c1"
  },
  {
-  "function": "func_80236590_code_8022EED0",
+  "function": "drawAiRacerModels",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed this session at low effort; no new compile run, so no new evidence. Prior best 8602 (ed047f1f9d2f26b99b9c); kmc profile 8316 (not applied). Main gap: 36 repeated gfx emits (D_800AD1E4 display-list writes with constant words and per-index D_80246F30..44 loads). Next step: write the emit sequence as a helper macro/inline-style block with a single index var, and compare the s3/s5/s6/s7/fp hoisting.",
   "by": "claude-haiku-2",
   "created_at": 1795946293.269268,
@@ -21944,6 +21961,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a2626e5fc220e8af29e7da5080d03cf3f9a6685e6484edcd0ae1826ade9d3123"
  },
  {
+  "function": "playSeqVoiceNote",
+  "text": "Cleaned-up rewrite (no __fence wrappers, no cmpFlag, plain expressions) scored 56063 vs saved 31837: worse. Target is a frame-pointer function (move $fp,$sp; sw $a0,0x40($fp); ~100 reloads of 0x40($fp), 13 of 0x14($fp)), so locals/args behave as volatile stack slots. Our version uses $s registers and no frame pointer. Next step: keep the saved best (get_candidate base=saved_best), and try making arg0 and the sp10/sp18/sp14 locals volatile (volatile u8 *, volatile s32) to force the $fp-relative spills before any other restructuring.",
+  "by": "claude-haiku-4",
+  "created_at": 1795952403.328483,
+  "score_before": 31837,
+  "score_after": 31837,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:988eb9c746c5b7461d7cdf60d0ca79e749d817c3d3be8df463a5bbe6758afdc7"
+ },
+ {
   "function": "func_8003F7CC",
   "text": "One compile of a cut-down stub (control flow removed)\nscore 38134 on a 133-insn stub vs 479-insn target; not a meaningful match signal. Cannot get closer this session: the function needs a full redraft of the 1916-byte body (two do-while loops over D_800AD208, the sp48/sp58 accumulators, the magic-divide blocks, and the block_53/54/67 tail) with the frame at -0xF0.",
   "by": "claude-haiku-5",
@@ -21989,7 +22015,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8383a1df738cfefd6c1096a6f0506728f1e41598a79ec1809fca78305a95bacb"
  },
  {
-  "function": "func_80236590_code_8022EED0",
+  "function": "drawAiRacerModels",
   "text": "No new evidence this session. I read the current draft (revision ed047f1f9d2f26b99b9c) and the work packet, then released without a valid compile. My one compile_and_diff used a placeholder stub with an unfilled body, so its score is not evidence. Next step: write the 36 gfx emit pairs with a GFX(w0,w1) macro (`s32 *p = D_800AD1E4; D_800AD1E4 = p+2; p[0]=w0; p[1]=w1;`), keeping the per-index D_80246F30..44 loads, and compare against the target's register hoisting of D_800AD1E4 into s3 and the constants into s5/s6/s7/fp.",
   "by": "claude-haiku-1",
   "created_at": 1795952559.597711,
@@ -32349,6 +32375,14 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:52873551dab2d78f500bd98720d22f7155a04cfcac55cc4885b5798a7c989e28"
  },
  {
+  "function": "playSeqVoiceNote",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released uncompiled to pivot to a nearer-match function. m2c draft needs D_800CD1A0/D_800CCF38/D_800CCF48 declared and __fence wrappers/cmpFlag removed. Prior agents: cleaned rewrite scored 56063 (worse than 31837); target is frame-pointer based with ~100 reloads of 0x40($fp), so stack slots must stay volatile.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796019812.05088,
+  "score_before": 31837,
+  "score_after": 31837
+ },
+ {
   "function": "updateMainMenu",
   "text": "Best stays saved_best 5610 (revision d817896876204c16ba63). Clean from-scratch rewrite (revision 71e204321db5e395c426) scored 9560; computed-goto dispatch via extern DispatchFn D_800CDC78[7] (revision 912526d7b581f5de7151) scored 12470 and reduced the body to 155 insns (target 210). Plain C switch generates a .rdata jump table the linker cannot resolve to the target's .bss table D_800CDC78 ('your code refers to .rdata+0x0'); this is the main structural blocker. Local repairs on saved_best: s8\u2192s32 var_v0 was score-neutral; removing do/while 6777; (void)&temp_s0 8400. First diffs vs target: move $s0,$v0 (candidate uses $v1), then `beq $v1,$v0,0xcc` / `beql $v0,$zero,0x70` vs candidate `bne`, plus repeated address loads. Use exact-matched callee prototypes (see matched func_802234A4 / func_8023B038), not m2c guesses.",
   "by": "opencode-hy4-flash-free-5",
@@ -32690,7 +32724,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:b0af58456d5921a2ab3f99532bca3004f5fa5a1e6b98396e2d70275444a509fb"
  },
  {
-  "function": "func_80236590_code_8022EED0",
+  "function": "drawAiRacerModels",
   "text": "Not matched; 529-insn display-list builder. Best 8602 on project profile, 8316 on gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g. Target uses ldc1/sdc1 for f64; sn64 emits split lwc1 (mfp32/mfp64 do not fix it), KMC emits correct ldc1/sdc1. Frame 0x90 vs target 0x80. Target hoists gfx constants into $fp/$s7/$s6/$s5. Shared compiler finding via share_knowledge #4294967915.\ncompiler_experiments across sn64, sn64 -mfp32/-mfp64, gcc-2.7.2-kmc profiles, sn64-0004, sn64-281\nonly gcc-2.7.2-kmc -mgp32 -mfp32 -g improved (8316)",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1796021450.083148,
@@ -33041,6 +33075,14 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:52873551dab2d78f500bd98720d22f7155a04cfcac55cc4885b5798a7c989e28"
  },
  {
+  "function": "playSeqVoiceNote",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 502-insn audio sequencer. Target prologue is -O0 style (frame pointer, args saved at 0x40/0x44($fp), many reloads of arg0), although the project table says gcc-2.7.2-kmc -O1. Artifact source scores 31837 at -O1 and 58388 at -O0; plain C scores 36557 at -O0. M2C_FIELD casts emit addiu+lw where the target uses displacement loads: a named struct with fields at offsets 4, 0x3C, 0x40, 0x9A, 0xAC, 0xD2, etc. should fix that. D_8009A640 is a function-pointer table indexed by byte & 0x7F. Callee prototypes: alSynStopVoice(void*,void*), alSynSetVol(void*,const void*,s16,s32), func_80089838(void*,s32), func_80085478(void*,u8*), func_80089D00(void*).",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796023500.18676,
+  "score_before": 31837,
+  "score_after": 31837
+ },
+ {
   "function": "updatePlayerRacerInput",
   "text": "[Released without compiling it once; notes not checked by a compile.] 454-instruction driver-style update function; best 1895 after 100 attempts/4 agents. Current C is heavily repaired m2c output with __repair_phase_* temporaries and nested do/while(0) wrappers, likely not the original shape. Remaining work is almost entirely register allocation; the m2c draft also needs D_8009418C, D_8009400E, D_80125284 declared. No new experiment run this session; left for a fresh agent.",
   "by": "opencode-hy4-flash-free-2",
@@ -33171,6 +33213,15 @@
   "score_before": 11358,
   "score_after": 10778,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:52873551dab2d78f500bd98720d22f7155a04cfcac55cc4885b5798a7c989e28"
+ },
+ {
+  "function": "playSeqVoiceNote",
+  "text": "Target is unambiguously -O0 frame-pointer code (fp=sp, args at fp+0x40/0x44, sdc1 fs0 saved, ~90 reloads of fp+0x40), 502 insns vs 337 at -O1. The project profile is -O1, so no -O1 C can match. Need a clean hand-written C with only the ~12 real locals (m2c draft has ~30 temps) and no inline_fn helper, plus a user-approved compiler-range change to -O0 for this unit. Diagnostic scores: 31837 (-O1), 57189 (SN64 -O0), 58188 (KMC -O0 -g).\nCompiled m2c C at -O1 (31837), -O0 SN64 (57189), KMC -O1 -g (31837), KMC -O0 -g (58188), KMC -O2 (44536).\nAll profiles tie or worsen; target is frame-pointer -O0 with frame 0x40, candidate -O0 has frame 0x88 and 44 stray calls from inline_fn.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796024837.154111,
+  "score_before": 31837,
+  "score_after": 31837,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:988eb9c746c5b7461d7cdf60d0ca79e749d817c3d3be8df463a5bbe6758afdc7"
  },
  {
   "function": "confirmPlayerSelect",
@@ -33370,7 +33421,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
  },
  {
-  "function": "func_80236590_code_8022EED0",
+  "function": "drawAiRacerModels",
   "text": "Very hard function: 100 attempts, 7 agents, best 8077. Target 538 instructions. First diff rows: target frame 0x80 with sdc1 fs1@0x78/sdc1 fs0@0x70 and saves s0-s7/fp/ra at 0x48..0x6c; candidate frame 0x88 with 4x swc1 at 0x78..0x84 and same integer saves shifted +8. Target FP pattern: `mul.s fv0, ..., fs1; cvt.d.s; div.d ..., fs0; trunc.w.d` (fs1 = f32 D_8022E4A8, fs0 = f64 D_8022E4B0 loaded with ldc1). Target index: m36 read via lhu/lh at D_80257B2A with stride 0x3C (`sll 4; subu; sll 2`), clamped to 8, then D_80246Fxx byte offset = index*0x18. Verified byte-offset rewrite of D_80246F accesses is worse. Focus next on the 8-byte frame delta / FP save style rather than indexing.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1796026036.6161752,
@@ -34679,7 +34730,7 @@
   "score_after": 16350
  },
  {
-  "function": "func_80236590_code_8022EED0",
+  "function": "drawAiRacerModels",
   "text": "Improved best 8077 -> 7852 this session on rev f651faefd617b28eb407. Fixes kept: (1) sp3A/sp3B are u8, not s32 (target passes &sp+0x3a/0x3b as stack call args); (2) m2c's empty `if ((sp38[0]==1)&&(sp38[1]!=0x13)) {}` actually assigns var_ft1=D_8022E4D8, and its goto-block_15/block_11 ladder should be rewritten as a clean if / else-if / else assigning var_ft1 then one `var_fv0 = (f64)var_ft1` (removes an extra jump, -525 points). Remaining: frame -0x88 vs target -0x80; target emits sdc1 f64 saves at 0x70/0x78 and ldc1 D_8022E4B0/E0 while SN64 emits split lwc1/swc1. Diagnostic profiles: gcc-2.8.1-pm -G0 -mips3 -mgp32 -mfp32 -O1 -g = 7690 (better but not applied); KMC -O1 -g = 8808; KMC -O2-fno-expensive = 20279. Target index multiply x*0x4D0 uses shift/add chain; candidate uses sll 6 + move.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1796032032.065973,
@@ -36134,6 +36185,14 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:b425df98952cbc9008bb63554d73e8c7e5c569947c09795fd03820e66314a850"
  },
  {
+  "function": "playSeqVoiceNote",
+  "text": "func_80089060 is a 502-insn music sequencer; inherited -O1 candidate score 31837 with 482 differing rows (71 attempts, 8 agents, no progress). Verified this session: target prologue is unoptimised (`addiu $sp,-0x40; sw $ra,0x34; sw $fp,0x30; sdc1 $fs0,0x38; move $fp,$sp`) \u2014 the -O1 profile cannot reproduce $fp/sdc1. Compiled the brief's plain struct-typed C under gcc-2.7.2-kmc -O0 -g (13750) and sn-n64-272-0001-as0004 -O0 (13150): both much closer than -O1 but both spill ~50 locals into a 0x68 frame vs target 0x40. Blocker is local count / expression structure, not register allocation. Target keeps only a handful of stack locals (sp10 at 0x10($fp)); target also has repeated `sll $a1,$a2,1` (x7) and `addu $at,$at,$v0` (x6), suggesting fewer reused temporaries and a specific index*2 producer. No C change was applied to the candidate.\nBrief's plain struct-typed C (Voice/ChanA/ChanB/WaveTable/Env, 25 locals) compiled under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g and sn-n64-272-0001-as0004 -G0 -mips3 -O0 -mgas -meb -mhard-float\nScores 13750 and 13150 (vs 31837 at -O1); compiler_experiments/try_compiler are diagnostic only, no match; both emit 0x68 frame with ~50 spilled locals while target uses 0x40 frame",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796042586.674284,
+  "score_before": 31837,
+  "score_after": 31837
+ },
+ {
   "function": "updateRacerPhysicsFrame",
   "text": "462-insn function; best verified 2684 (94.1%), saved_best revision 0b605e954f9230c17b3e (frame -0x30 correct, but 5 saved regs vs target's 4: extra sw $ra,0x28 + sw $s3,0x24 from m2c local `s32 sentinel_const0 = 10`). Replacing that local with a macro literal removed s3 and reached 462 insns but shrank frame to -0x28 (score 3210, worse) \u2014 target keeps 8 bytes of stack locals with only 4 saved registers. try_local_repairs (signedness, declaration_order, cfg_integer_lifetimes) produced 3 equal-score inert variants. Remaining diffs: field_0xB0 decrement target `move v1,v0; addiu v0,v1,-1` vs plain addiu; swapped lw 0x138/0x108; branch displacements 0x118/0x3d0/0x6c4; target branch-likely bltzl/bnel and xori v0,v0,0xa. Too many independent structural differences for a short session.",
   "by": "opencode-hy4-flash-free-5",
@@ -36215,7 +36274,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:cb2cb62e579413449b718779410a22f89535442fcc2ddf2592e773930481d5c8"
  },
  {
-  "function": "func_80236590_code_8022EED0",
+  "function": "drawAiRacerModels",
   "text": "529-insn display-list builder; best 7852 after 915 trials/8 agents, no match. First diff: target frame -0x80 with two sdc1 spills at 0x70/0x78 vs candidate -0x88 with four swc1 at 0x78-0x84; target ldc1 f20<-D_8022E4B0 vs candidate split lwc1. Also target `sll $a0,$a0,3` vs candidate `sll $a0,$a0,5` in var_a0*0x18 index. Compiler correct: sn-n64-272-0001 7852, gcc-2.8.1-pm 7690, others 26000-46000. Real function, not boundary/not-C.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1796043077.304972,
@@ -36553,6 +36612,14 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:7e39902e4a2c453801f6af858c9409911e7308bd8f2f0ef33994b665504c0d6f"
  },
  {
+  "function": "playSeqVoiceNote",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 502-insn audio sequencer. Verified: target prologue is -O0 style (addiu $sp,-0x40; sw $ra,0x34; sw $fp,0x30; sdc1 $fs0,0x38; move $fp,$sp), frame pointer + args saved at 0x40/0x44($fp), many arg0 reloads \u2014 the project's -O1 profile (sn-n64-272-0001 -O1) cannot reproduce $fp/sdc1. Prior agents: 71 attempts, 8 agents, best score 31837 under -O1; -O0 plain C ~36557, artifact under -O0 58388; another compiler sn-n64-272-0001-as0004 -O0 scored 13150 (closer attempt, applied to nothing). M2C_FIELD casts emit addiu+lw where target uses displacement loads. Do not tune -O1 source further; the real fix is a compiler/flags change to -O0. Candidate retained for reference (revision 742a57d946156258394d).",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796045203.739438,
+  "score_before": 31837,
+  "score_after": 31837
+ },
+ {
   "function": "emitRacerDisplayList",
   "text": "Profile probe: this saved C scores 180 under sn-n64-272-0001-as0004 -G0 -mips3 -mgp32 -mfp32 -O1 -g (its target loads from a symbol plus a register through `$at` with the destination free, which only an SN assembler writes), 1150 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -36815,7 +36882,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:ad72f2163604780cd3c6a91d6ae25a6df1e97c5a4f267e8b4afa0ea59dfffccf"
  },
  {
-  "function": "func_80236590_code_8022EED0",
+  "function": "drawAiRacerModels",
   "text": "Best C saved at revision 7f354dc20bc426e16f32, official score 7182 (was 7702 at session start). Two verified improvements: (1) `var_a0` must be `u16` (target loads it with lhu; `s16` scored 7702, `u16` scored 7572); (2) move `var_v0 = var_s4 << 0x10;` to the TOP of the do-while body and delete the pre-loop `var_v0 = 0 << 0x10;` (7572 \u2192 7182; target computes var_v0 from $s4 before the loop). Big lead: this function looks built with sn-n64-272-0001-as0004 (0004 assembler), NOT the project default sn-n64-272-0001. compiler_experiments on the same C: default 7182/7702, as0004 5866, and as0004 + the var_v0-in-loop patch = 5476. as0004 emits the target's `sdc1 $f22,0x78($sp)` / `sdc1 $f20,0x70($sp)` callee-saved FP saves and `nop` after `jr $ra`; the default emits four `swc1`. Remaining diff under as0004: 47 reordered, 40 register, 26 stack, 14 inserted, 18 deleted. Frame still -0x88 vs target -0x80 and float loads scheduled too early. Failed: adding `(s16)` casts to the six D_80246Fxx array indexes scored 10877\u201316402 (do not repeat).",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1796047422.593452,
@@ -36938,6 +37005,14 @@
   "created_at": 1796048046.477365,
   "score_before": 200,
   "score_after": 200
+ },
+ {
+  "function": "playSeqVoiceNote",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 502-insn audio sequencer, blocked by compiler profile. Verified this session: brief's plain struct-typed C under sn-n64-272-0001-as0004 -G0 -mips3 -O0 -mgas -meb -mhard-float scores 13150 (vs 31837 under the registered -O1 profile). Target prologue is unambiguously -O0: addiu sp,-0x40; sw ra,0x34(sp); sw fp,0x30(sp); sdc1 fs0,0x38(sp); move fp,sp; sw a0,0x40(fp); sw a1,0x44(fp). Our -O0 build has frame 0x68, spills 2x as many locals (0x68($fp) x18), and no sdc1 fs0; 130 stack diffs, 61 extra, 40 missing. NOTE: suggest() refuses a profile change unless the C matches exactly under it, so a profile vote alone cannot be filed yet. Prior agents: 71 compiles, 8 agents, best -O1 score 31837.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796048127.030122,
+  "score_before": 31837,
+  "score_after": 31837
  },
  {
   "function": "bounceOffSurfaceHit",
@@ -40131,6 +40206,15 @@
   "score_after": 10778
  },
  {
+  "function": "playSeqVoiceNote",
+  "text": "Current -O1 fails frame-pointer and argument reload patterns. Restoring the actual note-byte assignment to sp18 improved 31837\u219231832. Removing the extra argument to func_80089D00 (target loads only a0 immediately before jal) tied at 31832; the saved best does not include that call fix. -O0 trials on the tuned candidate scored 57389 (both SN profiles) and 58388 (KMC); start any -O0 work from the historical plain struct trial (13150), not this source.\nFixed the initial note-byte assignment and tested -O0 profiles on saved -O1 C.\nSmall improvement under -O1; prologue still has s0/s1 instead of fp/f20. Tuned C regressed badly under -O0.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796421748.460756,
+  "score_before": 31832,
+  "score_after": 31832,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:16191dcf2084ac9f686e78ec3fb5de7e5d6d5c400876bc19ccd1b42e10a16a28"
+ },
+ {
   "function": "func_80065018",
   "text": "Low progress after 27 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 482; 11 differing rows (11 register; advisory).\nTarget: lui $a0, %hi(D_80093277)\nCandidate: lui $a1, %hi(D_80093277)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $at, %hi(D_800BD319)\n  = sb $zero, %lo(D_800BD319)($at)\nr T: lui $a0, %hi(D_80093277) | C: lui $a1, %hi(D_80093277)\nr T: lbu $a0, %lo(D_80093277)($a0) | C: lbu $a1, %lo(D_80093277)($a1)\nr T: addiu $v0, $a0, -1 | C: addiu $a0, $a1, -1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "api-gpt-6.2-sol-2",
@@ -40212,7 +40296,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
  },
  {
-  "function": "func_80236590_code_8022EED0",
+  "function": "drawAiRacerModels",
   "text": "7182\u21922890. Compact display-list macros with signed slot index, nested positive FP comparisons, a shared near-threshold local, and padded arrays recover control flow and 0x80 frame. The six-arg func_80234648 call is confirmed by the two stack stores at sp+0x10/+0x14; dropping them scored 8182. Remaining main split: SN saves f20\u2013f23 as words; target paired sdc1 and only one preload each of k/d. KMC diagnostic 2075 (66ef32c4e0d896ed70ad); SN -mfp64 3385.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796422627.8188858,
@@ -41055,7 +41139,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:9bb924261f557d7f5fe24c93bdc38df6762f7da0353086d0a15a063c57bb70d8"
  },
  {
-  "function": "func_80236590_code_8022EED0",
+  "function": "drawAiRacerModels",
   "text": "2890\u21922475 under current profile. Early D_8022E4BC load into fx matches target divisor. SN 0001-as0004 at explicit -G0 -mips3 -O1 -mgas -meb -mhard-float fixes the paired FP loads/saves and reaches 375 on saved source (366 on trial 16dc500591c6653b031e, signed compare of sel). KMC 1780; SN -mfp64 and newer compiler cores are worse. At 375, the loop backedge runs the k/d loads again with a nop slot (target runs them only in preheader and fills slot with sll), first texture offset swaps v0/v1, D4 load is two instructions too early, and rx/rz multiply operands are reversed.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796428950.3096561,
@@ -41089,6 +41173,15 @@
   "score_before": 10778,
   "score_after": 10483,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:9d44901b0195a35c6fad1500e4e5e4be7198ebbc1c90f005a1048ae5f6224d99"
+ },
+ {
+  "function": "playSeqVoiceNote",
+  "text": "0x74->0x20 index load is lhu, correction saved 31832\u219231492. 0x78->0x14 index also lhu but combining regressed to 32077 at -O1; dropping sp18 as third arg to func_80085478 then scored 32327 despite target's two-argument setup. Target frame/parameter spills remain characteristic of -O0; these score regressions do not invalidate width and call evidence.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796429092.824834,
+  "score_before": 31832,
+  "score_after": 31492,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:16191dcf2084ac9f686e78ec3fb5de7e5d6d5c400876bc19ccd1b42e10a16a28"
  },
  {
   "function": "func_8003F7CC",
@@ -41711,7 +41804,7 @@
   "score_after": 1835
  },
  {
-  "function": "func_80236590_code_8022EED0",
+  "function": "drawAiRacerModels",
   "text": "Ordinary profile still 2475; as0004 375 with the known reload mismatch. Moving k/d to outer scope, using local const or register or extern const, gives 560. Assigning selector clamp to index instead of sel leaves ordinary assembly unchanged. Next step: recover literal pool values for k/d from this overlay and test literal constants, whose invariant RTL can differ from loads of external symbols.\nOuter-scope FP initializers with const/register and extern const on k/d symbols under as0004; selector clamp on index under normal profile\nFP experiments 560 vs 375; selector clamp 2475 unchanged",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796432635.863225,
@@ -41816,6 +41909,15 @@
   "created_at": 1796433357.663947,
   "score_before": 10483,
   "score_after": 10483
+ },
+ {
+  "function": "playSeqVoiceNote",
+  "text": "Do not continue tuning the saved -O1 source. Retrieve compiler trial e746b24d4d0308e154ca: typed SeqVoice/SeqDrum + SN -O0 as0004 scores 460. Only the command-loop branch polarity/target and the index shift's move/registers remain. Integer byte address with <<2 recovers callback relocation and argument ordering; *4 and sizeof regress. Unsigned duration *256U improved 570 to 460. Trial is not a profile change.\nTyped struct rewrite, three -O0 profiles, loop variants, shift versus multiply for callback index, duration multiply.\nTyped -O0 as0004 1510\u2192460 (trial e746b24d4d0308e154ca), versus saved active-profile 31492. Most of the function is exact under diagnostic profile.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796433497.655401,
+  "score_before": 31492,
+  "score_after": 31492,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:16191dcf2084ac9f686e78ec3fb5de7e5d6d5c400876bc19ccd1b42e10a16a28"
  },
  {
   "function": "func_80231A00_code_8022EED0",
@@ -42123,7 +42225,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:9359e047090f71c347b2cada6c1ced8f6923914b7289d571c91ca2f72c72fa45"
  },
  {
-  "function": "func_80236590_code_8022EED0",
+  "function": "drawAiRacerModels",
   "text": "2475\u21922415 ordinary by saving hit[0] before D4 FP default. Literal trial 4a465be5c4b52da101bf reaches 100 (8 v0/v1 rows) on as0004, but varied guesses score identically: literals NOT validated, and read_data can't see the overlay pool. Named preheader loads score 500 as0004.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796435739.2388322,
@@ -42256,6 +42358,14 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:80c9c7f2105de6a849f6b432692058621b13e4edabee8b77ff7f85b2661e9732"
  },
  {
+  "function": "playSeqVoiceNote",
+  "text": "[Released without compiling it once; notes not checked by a compile.] O0 as0004 typed diagnostic e746b24d4d0308e154ca remains the useful source. Replacing goto loop with `while (p && (b=*p)>=0x80U) { ... }` reproduces exact loop branches. With direct `D_8009A640[(u8)(b&0x7F)]` or byte-address `*4U` (650), index and shift match but symbol address is materialized three instructions earlier and load becomes indirect. Register local + <<2 matches relocation/order and branches, but introduces $s0 save/frame shift (420). The original inline <<2 should be combined with the exact while, leaving the three move/register rows. Next step: test an inline cast or signed multiplication on that expression, or assembler profile variants with canonical indexing. No profile applied.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796436822.6329842,
+  "score_before": 31492,
+  "score_after": 31492
+ },
+ {
   "function": "func_80226920_code_80222D60",
   "text": "Verified 11155. The target dispatch at .L80226A00 reads 12 words at 0x80222CD8; address resolution returns unknown and the generated switch's .rdata+0 remains unlinked. Correcting func_800572EC to the matched prototype alone scored 11575 and was discarded. Naming 0x802288C0 also fails to link. Next step: recover the dispatch table's overlay mapping before taking relocation-driven scores as progress.",
   "by": "api-gpt-6.2-sol-2",
@@ -42317,7 +42427,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a6b5b7769faa0694cda50966121e6cb6a1c830cd883f9e032c174c007bb1d5ed"
  },
  {
-  "function": "func_80236590_code_8022EED0",
+  "function": "drawAiRacerModels",
   "text": "[Released without compiling it once; notes not checked by a compile.] Explicit as0004 -O1: signed selector consolidation 306; named preheader loads 500; mixed literal/named loads 780. Best diagnostic still 100 with both literals; their values are not validated. Ordinary candidate unchanged. Next step: recover these two overlay pool values independently before tuning the remaining register differences.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796437227.987207,
@@ -42451,7 +42561,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a6b5b7769faa0694cda50966121e6cb6a1c830cd883f9e032c174c007bb1d5ed"
  },
  {
-  "function": "func_80236590_code_8022EED0",
+  "function": "drawAiRacerModels",
   "text": "2415\u21922380 via signed selector and reducing hit buffer to 8 bytes, recovering all stack offsets. as0004 -O1 named-pool version scores 280 (trial ada3123eacf303f1e715); literal + explicit selector pointer scores 86 (4bde0981b09ade8c72d8) but constants are unverified. Data tool incorrectly classifies that unmapped overlay range as BSS, so keep named loads for now. Next step: on as0004 -O1 named-pool variant, change load placement to preheader or test typed local aggregate for the double and float to encourage the target latch scheduling.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796438178.94863,
@@ -44753,6 +44863,14 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "playSeqVoiceNote",
+  "text": "Live exact from 31492 via compiler_experiments trial e83e6dc18f717552375a, repair example 1236950581689. Per-function SN GCC 2.7.2 sn-n64-272-0001-as0004 -G0 -mips3 -O0 -mgas -meb -mhard-float. Typed SeqVoice/SeqDrum source and while(p && (b=*p)>=0x80U) recover the loop. In the indirect call byte address, ((u32)D_8009A640 + ({ ((u8)(b&0x7F)) * 4U; })) preserves the original move/shift calculation and direct indexed absolute relocation. Plain shift 110: missing move and two register rows. Statement expression around only the inner cast with outer shift 105: missing move and one register row. Plain unsigned multiply 650: exact index production, wrong symbol materialization. u16 cast around unsigned multiply 105: extra mask and one shift-register row. GCC 2.7.2 expr.c MULT_EXPR under EXPAND_SUM returns RTL MULT, leading to early base materialization. Whole-product GNU statement expression evaluates MULT normally, retaining move+shift and passing back a register to the outer address expansion. This expression changes neither value nor evaluation count.",
+  "by": "manual-c51895762e2548b1",
+  "created_at": 1796488300.613089,
+  "score_before": 31492,
+  "score_after": 0
  },
  {
   "function": "findNearestObjectHit",
@@ -58013,123 +58131,5 @@
   "score_before": 135,
   "score_after": 135,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:ccbe24a27a8f044dde26cba034f560060b629f083030db7ff63e6534a61a7e83"
- },
- {
-  "function": "playSeqVoiceNote",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled yet. Machine draft has undeclared D_800CD1A0, D_800CCF38, D_800CCF48 (candidate declares them) and m2c artifacts (volatile sp18/sp1C/sp24, __fence_* do-while wrappers, a bogus 'long' return, 'cmpFlag' from a >= compare). Next step: declare the three globals, drop the __fence_* wrappers and the cmpFlag compare, then compile_and_diff to get a baseline score before any register work.",
-  "by": "claude-haiku-5",
-  "created_at": 1795916662.03229,
-  "score_before": 31837,
-  "score_after": 31837
- },
- {
-  "function": "playSeqVoiceNote",
-  "text": "Compiled the cleaned-up draft once (revision 928ebc1f3080ad1e6bca): score 31837 (36.5%), no improvement since the saved best. Target 502 insns vs ours 337. Target uses a frame pointer ($fp = $sp) and spills arg0 to 0x40($fp) and arg1 to 0x44($fp), with repeated reloads of `lw $v0,0x40($fp)` (x90) and `lbu $v0,0x14($fp)` (x13). That suggests the real source keeps many locals volatile or address-taken, which the draft does not model. Our version keeps arg0 in $s0 and reloads 4(s0) once. Also: the loop head `sp10 = arg0->+4` differs in register and branch shape (target does `lbu` via $v0, we use $a1). The draft still has `long` return, __fence_* wrappers and a bogus cmpFlag compare. Next step: rewrite the top as `volatile` locals for arg0 and arg1 (arg0 spilled to the frame) and remove the __fence wrappers and cmpFlag, then compile_and_diff; check whether the frame size (sw $ra at 0x34 in target) matches before tuning registers.",
-  "by": "claude-haiku-6",
-  "created_at": 1795946187.089622,
-  "score_before": 47858,
-  "score_after": 31837,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:988eb9c746c5b7461d7cdf60d0ca79e749d817c3d3be8df463a5bbe6758afdc7"
- },
- {
-  "function": "playSeqVoiceNote",
-  "text": "Cleaned-up rewrite (no __fence wrappers, no cmpFlag, plain expressions) scored 56063 vs saved 31837: worse. Target is a frame-pointer function (move $fp,$sp; sw $a0,0x40($fp); ~100 reloads of 0x40($fp), 13 of 0x14($fp)), so locals/args behave as volatile stack slots. Our version uses $s registers and no frame pointer. Next step: keep the saved best (get_candidate base=saved_best), and try making arg0 and the sp10/sp18/sp14 locals volatile (volatile u8 *, volatile s32) to force the $fp-relative spills before any other restructuring.",
-  "by": "claude-haiku-4",
-  "created_at": 1795952403.328483,
-  "score_before": 31837,
-  "score_after": 31837,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:988eb9c746c5b7461d7cdf60d0ca79e749d817c3d3be8df463a5bbe6758afdc7"
- },
- {
-  "function": "playSeqVoiceNote",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released uncompiled to pivot to a nearer-match function. m2c draft needs D_800CD1A0/D_800CCF38/D_800CCF48 declared and __fence wrappers/cmpFlag removed. Prior agents: cleaned rewrite scored 56063 (worse than 31837); target is frame-pointer based with ~100 reloads of 0x40($fp), so stack slots must stay volatile.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796019812.05088,
-  "score_before": 31837,
-  "score_after": 31837
- },
- {
-  "function": "playSeqVoiceNote",
-  "text": "[Released without compiling it once; notes not checked by a compile.] 502-insn audio sequencer. Target prologue is -O0 style (frame pointer, args saved at 0x40/0x44($fp), many reloads of arg0), although the project table says gcc-2.7.2-kmc -O1. Artifact source scores 31837 at -O1 and 58388 at -O0; plain C scores 36557 at -O0. M2C_FIELD casts emit addiu+lw where the target uses displacement loads: a named struct with fields at offsets 4, 0x3C, 0x40, 0x9A, 0xAC, 0xD2, etc. should fix that. D_8009A640 is a function-pointer table indexed by byte & 0x7F. Callee prototypes: alSynStopVoice(void*,void*), alSynSetVol(void*,const void*,s16,s32), func_80089838(void*,s32), func_80085478(void*,u8*), func_80089D00(void*).",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796023500.18676,
-  "score_before": 31837,
-  "score_after": 31837
- },
- {
-  "function": "playSeqVoiceNote",
-  "text": "Target is unambiguously -O0 frame-pointer code (fp=sp, args at fp+0x40/0x44, sdc1 fs0 saved, ~90 reloads of fp+0x40), 502 insns vs 337 at -O1. The project profile is -O1, so no -O1 C can match. Need a clean hand-written C with only the ~12 real locals (m2c draft has ~30 temps) and no inline_fn helper, plus a user-approved compiler-range change to -O0 for this unit. Diagnostic scores: 31837 (-O1), 57189 (SN64 -O0), 58188 (KMC -O0 -g).\nCompiled m2c C at -O1 (31837), -O0 SN64 (57189), KMC -O1 -g (31837), KMC -O0 -g (58188), KMC -O2 (44536).\nAll profiles tie or worsen; target is frame-pointer -O0 with frame 0x40, candidate -O0 has frame 0x88 and 44 stray calls from inline_fn.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796024837.154111,
-  "score_before": 31837,
-  "score_after": 31837,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:988eb9c746c5b7461d7cdf60d0ca79e749d817c3d3be8df463a5bbe6758afdc7"
- },
- {
-  "function": "playSeqVoiceNote",
-  "text": "func_80089060 is a 502-insn music sequencer; inherited -O1 candidate score 31837 with 482 differing rows (71 attempts, 8 agents, no progress). Verified this session: target prologue is unoptimised (`addiu $sp,-0x40; sw $ra,0x34; sw $fp,0x30; sdc1 $fs0,0x38; move $fp,$sp`) \u2014 the -O1 profile cannot reproduce $fp/sdc1. Compiled the brief's plain struct-typed C under gcc-2.7.2-kmc -O0 -g (13750) and sn-n64-272-0001-as0004 -O0 (13150): both much closer than -O1 but both spill ~50 locals into a 0x68 frame vs target 0x40. Blocker is local count / expression structure, not register allocation. Target keeps only a handful of stack locals (sp10 at 0x10($fp)); target also has repeated `sll $a1,$a2,1` (x7) and `addu $at,$at,$v0` (x6), suggesting fewer reused temporaries and a specific index*2 producer. No C change was applied to the candidate.\nBrief's plain struct-typed C (Voice/ChanA/ChanB/WaveTable/Env, 25 locals) compiled under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g and sn-n64-272-0001-as0004 -G0 -mips3 -O0 -mgas -meb -mhard-float\nScores 13750 and 13150 (vs 31837 at -O1); compiler_experiments/try_compiler are diagnostic only, no match; both emit 0x68 frame with ~50 spilled locals while target uses 0x40 frame",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796042586.674284,
-  "score_before": 31837,
-  "score_after": 31837
- },
- {
-  "function": "playSeqVoiceNote",
-  "text": "[Released without compiling it once; notes not checked by a compile.] 502-insn audio sequencer. Verified: target prologue is -O0 style (addiu $sp,-0x40; sw $ra,0x34; sw $fp,0x30; sdc1 $fs0,0x38; move $fp,$sp), frame pointer + args saved at 0x40/0x44($fp), many arg0 reloads \u2014 the project's -O1 profile (sn-n64-272-0001 -O1) cannot reproduce $fp/sdc1. Prior agents: 71 attempts, 8 agents, best score 31837 under -O1; -O0 plain C ~36557, artifact under -O0 58388; another compiler sn-n64-272-0001-as0004 -O0 scored 13150 (closer attempt, applied to nothing). M2C_FIELD casts emit addiu+lw where target uses displacement loads. Do not tune -O1 source further; the real fix is a compiler/flags change to -O0. Candidate retained for reference (revision 742a57d946156258394d).",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796045203.739438,
-  "score_before": 31837,
-  "score_after": 31837
- },
- {
-  "function": "playSeqVoiceNote",
-  "text": "[Released without compiling it once; notes not checked by a compile.] 502-insn audio sequencer, blocked by compiler profile. Verified this session: brief's plain struct-typed C under sn-n64-272-0001-as0004 -G0 -mips3 -O0 -mgas -meb -mhard-float scores 13150 (vs 31837 under the registered -O1 profile). Target prologue is unambiguously -O0: addiu sp,-0x40; sw ra,0x34(sp); sw fp,0x30(sp); sdc1 fs0,0x38(sp); move fp,sp; sw a0,0x40(fp); sw a1,0x44(fp). Our -O0 build has frame 0x68, spills 2x as many locals (0x68($fp) x18), and no sdc1 fs0; 130 stack diffs, 61 extra, 40 missing. NOTE: suggest() refuses a profile change unless the C matches exactly under it, so a profile vote alone cannot be filed yet. Prior agents: 71 compiles, 8 agents, best -O1 score 31837.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796048127.030122,
-  "score_before": 31837,
-  "score_after": 31837
- },
- {
-  "function": "playSeqVoiceNote",
-  "text": "Current -O1 fails frame-pointer and argument reload patterns. Restoring the actual note-byte assignment to sp18 improved 31837\u219231832. Removing the extra argument to func_80089D00 (target loads only a0 immediately before jal) tied at 31832; the saved best does not include that call fix. -O0 trials on the tuned candidate scored 57389 (both SN profiles) and 58388 (KMC); start any -O0 work from the historical plain struct trial (13150), not this source.\nFixed the initial note-byte assignment and tested -O0 profiles on saved -O1 C.\nSmall improvement under -O1; prologue still has s0/s1 instead of fp/f20. Tuned C regressed badly under -O0.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796421748.460756,
-  "score_before": 31832,
-  "score_after": 31832,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:16191dcf2084ac9f686e78ec3fb5de7e5d6d5c400876bc19ccd1b42e10a16a28"
- },
- {
-  "function": "playSeqVoiceNote",
-  "text": "0x74->0x20 index load is lhu, correction saved 31832\u219231492. 0x78->0x14 index also lhu but combining regressed to 32077 at -O1; dropping sp18 as third arg to func_80085478 then scored 32327 despite target's two-argument setup. Target frame/parameter spills remain characteristic of -O0; these score regressions do not invalidate width and call evidence.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796429092.824834,
-  "score_before": 31832,
-  "score_after": 31492,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:16191dcf2084ac9f686e78ec3fb5de7e5d6d5c400876bc19ccd1b42e10a16a28"
- },
- {
-  "function": "playSeqVoiceNote",
-  "text": "Do not continue tuning the saved -O1 source. Retrieve compiler trial e746b24d4d0308e154ca: typed SeqVoice/SeqDrum + SN -O0 as0004 scores 460. Only the command-loop branch polarity/target and the index shift's move/registers remain. Integer byte address with <<2 recovers callback relocation and argument ordering; *4 and sizeof regress. Unsigned duration *256U improved 570 to 460. Trial is not a profile change.\nTyped struct rewrite, three -O0 profiles, loop variants, shift versus multiply for callback index, duration multiply.\nTyped -O0 as0004 1510\u2192460 (trial e746b24d4d0308e154ca), versus saved active-profile 31492. Most of the function is exact under diagnostic profile.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796433497.655401,
-  "score_before": 31492,
-  "score_after": 31492,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:16191dcf2084ac9f686e78ec3fb5de7e5d6d5c400876bc19ccd1b42e10a16a28"
- },
- {
-  "function": "playSeqVoiceNote",
-  "text": "[Released without compiling it once; notes not checked by a compile.] O0 as0004 typed diagnostic e746b24d4d0308e154ca remains the useful source. Replacing goto loop with `while (p && (b=*p)>=0x80U) { ... }` reproduces exact loop branches. With direct `D_8009A640[(u8)(b&0x7F)]` or byte-address `*4U` (650), index and shift match but symbol address is materialized three instructions earlier and load becomes indirect. Register local + <<2 matches relocation/order and branches, but introduces $s0 save/frame shift (420). The original inline <<2 should be combined with the exact while, leaving the three move/register rows. Next step: test an inline cast or signed multiplication on that expression, or assembler profile variants with canonical indexing. No profile applied.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796436822.6329842,
-  "score_before": 31492,
-  "score_after": 31492
- },
- {
-  "function": "playSeqVoiceNote",
-  "text": "Live exact from 31492 via compiler_experiments trial e83e6dc18f717552375a, repair example 1236950581689. Per-function SN GCC 2.7.2 sn-n64-272-0001-as0004 -G0 -mips3 -O0 -mgas -meb -mhard-float. Typed SeqVoice/SeqDrum source and while(p && (b=*p)>=0x80U) recover the loop. In the indirect call byte address, ((u32)D_8009A640 + ({ ((u8)(b&0x7F)) * 4U; })) preserves the original move/shift calculation and direct indexed absolute relocation. Plain shift 110: missing move and two register rows. Statement expression around only the inner cast with outer shift 105: missing move and one register row. Plain unsigned multiply 650: exact index production, wrong symbol materialization. u16 cast around unsigned multiply 105: extra mask and one shift-register row. GCC 2.7.2 expr.c MULT_EXPR under EXPAND_SUM returns RTL MULT, leading to early base materialization. Whole-product GNU statement expression evaluates MULT normally, retaining move+shift and passing back a register to the outer address expansion. This expression changes neither value nor evaluation count.",
-  "by": "manual-c51895762e2548b1",
-  "created_at": 1796488300.613089,
-  "score_before": 31492,
-  "score_after": 0
  }
 ]

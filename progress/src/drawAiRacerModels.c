@@ -16,7 +16,7 @@ extern IndexedRow aiPosX[];
 #define DL (*(u32 **)&gfxCursor)
 #define EMIT(w0,w1) { u32 *pkt=DL; DL=pkt+2; pkt[0]=(w0); pkt[1]=(w1); }
 #define LOADSLOT(n,tile) EMIT(0xFD100000, D_80246F30[index][n]); EMIT(0xE8000000,0); EMIT(tile,0x07000000); EMIT(0xE6000000,0); EMIT(0xF0000000,0x0703C000); EMIT(0xE7000000,0)
-void func_80236590_code_8022EED0(void) {
+/* Emits display list entries that draw each AI racer's model, placed from its track position and rotation. */ void drawAiRacerModels(void) {
  s32 pos[4]; s16 rot[4], scale[4]; u8 hit[8];
  s16 i;
  EMIT(0xE7000000,0); EMIT(0xB900031D,0x552230); EMIT(0xFC121824,0xFF33FFFF);
