@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 updateRacerSegmentProgress(void *, s32); /* matched callee */
 s32 findRacerSegmentIndex(s32); /* matched callee */
 void assignRacerPlaces(void); /* matched callee */
-void func_800405FC(void *); /* matched callee */
+void recordCheckpointSplit(void *); /* matched callee */
 void func_80040628(void *); /* matched callee */
 void updateLapDigit(s32); /* matched callee */
 void func_80066D1C(void); /* matched callee */
@@ -101,7 +101,7 @@ extern M2C_UNK startRaceEndFade;
                         M2C_FIELD(arg0, u16 *, 0x13E) = (u16) (M2C_FIELD(arg0, u16 *, 0x13E) + 1);
                         playSfxAtPosition(3, 0, 0x80, arg0 + 0xD4);
                         if (M2C_FIELD(arg0, s16 *, 0x216) < racerSlotCount) {
-                            func_800405FC(arg0);
+                            recordCheckpointSplit(arg0);
                             if ((s16) M2C_FIELD(arg0, u16 *, 0x13E) >= D_8009326C) {
                                 if (raceMode == 1) {
                                     assignNextRacerToPlace(arg0);
@@ -134,7 +134,7 @@ extern M2C_UNK startRaceEndFade;
                                 startRaceSplitDisplay();
                             }
                         } else {
-                            func_800405FC(arg0);
+                            recordCheckpointSplit(arg0);
                             if (((s16) M2C_FIELD(arg0, u16 *, 0x13E) >= D_8009326C) && (M2C_FIELD(arg0, u8 *, 0x130) == 0)) {
                                 M2C_FIELD(arg0, u8 *, 0x130) = 1U;
                                 releaseSecondaryFadeIfInactive(arg0);

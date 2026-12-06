@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 extern s32 raceStopwatchSnapshot;
 
-void func_800405FC(void *arg0) {
-    s32 temp_a1;
+/* Stores the stopwatch time at this checkpoint and keeps the racer's best split (the shortest time since the previous checkpoint). */ void recordCheckpointSplit(void *racer) {
+    s32 splitTime;
 
-    temp_a1 = raceStopwatchSnapshot - M2C_FIELD(arg0, s32 *, 0x23C);
-    M2C_FIELD(arg0, s32 *, 0x23C) = (s32) raceStopwatchSnapshot;
-    if (temp_a1 < M2C_FIELD(arg0, s32 *, 0x240)) {
-        M2C_FIELD(arg0, s32 *, 0x240) = temp_a1;
+    splitTime = raceStopwatchSnapshot - M2C_FIELD(racer, s32 *, 0x23C);
+    M2C_FIELD(racer, s32 *, 0x23C) = (s32) raceStopwatchSnapshot;
+    if (splitTime < M2C_FIELD(racer, s32 *, 0x240)) {
+        M2C_FIELD(racer, s32 *, 0x240) = splitTime;
     }
 }
