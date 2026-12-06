@@ -12,47 +12,47 @@ void __rmonHitBreak(void);
 void __rmonHitSpBreak(void);
 void __rmonHitCpuFault(void);
 
-extern s32 D_8009A5F0;
-extern OSMesgQueue D_800CB6F0;
-extern volatile u32 D_800CB730;
+extern s32 rmonReady;
+extern OSMesgQueue rmonEventQueue;
+extern volatile u32 rmonPendingFlags;
 extern u32 D_800CB740[];
 extern u8 D_800CBBA0;
 extern u8 D_800CBBA1;
 extern s32 D_800CBBA4;
 extern void *D_800CBBA8;
 
-/* Debug-monitor thread loop: waits for event messages, sets the pending flags, and dispatches break, SP break and CPU fault handling. */ /* Debug-monitor thread loop: waits for event messages, sets the pending flags, and dispatches break, SP break and CPU fault handling. */ void rmonMain(void *arg) {
-    OSMesg msg;
+/* Debug-monitor thread loop: waits for event messages, sets the pending flags, and dispatches break, SP break and CPU fault handling. */ /* Debug-monitor thread loop: waits for event messages, sets the pending flags, and dispatches break, SP break and CPU fault handling. */ /* Debug-monitor thread loop: waits for event messages, sets the pending flags, and dispatches break, SP break and CPU fault handling. */ void rmonMain(void *arg) {
+    OSMesg eventMsg;
 
-    D_800CBBA0 = D_800CBBA1 = D_800CB730 = 0;
+    D_800CBBA0 = D_800CBBA1 = rmonPendingFlags = 0;
 
     __rmonInit();
-    D_8009A5F0 = 1;
+    rmonReady = 1;
 
     for (D_800CBBA4 = 0, D_800CBBA8 = (void *)D_800CB740;;) {
-        osRecvMesg(&D_800CB6F0, &msg, 1);
+        osRecvMesg(&rmonEventQueue, &eventMsg, 1);
 
-        D_800CB730 |= (u32)msg;
+        rmonPendingFlags |= (u32)eventMsg;
 
-        if (D_800CB730 & 2) {
-            D_800CB730 &= ~2;
+        if (rmonPendingFlags & 2) {
+            rmonPendingFlags &= ~2;
             __rmonHitBreak();
         }
-        if (D_800CB730 & 4) {
-            D_800CB730 &= ~4;
+        if (rmonPendingFlags & 4) {
+            rmonPendingFlags &= ~4;
             __rmonHitSpBreak();
         }
-        if (D_800CB730 & 8) {
-            D_800CB730 &= ~8;
+        if (rmonPendingFlags & 8) {
+            rmonPendingFlags &= ~8;
             __rmonHitCpuFault();
         }
-        if (D_800CB730 & 0x10) {
-            D_800CB730;
-            D_800CB730 &= (u8)~0x10;
+        if (rmonPendingFlags & 0x10) {
+            rmonPendingFlags;
+            rmonPendingFlags &= (u8)~0x10;
         }
-        if (D_800CB730 & 0x20) {
-            D_800CB730;
-            D_800CB730 &= (u8)~0x20;
+        if (rmonPendingFlags & 0x20) {
+            rmonPendingFlags;
+            rmonPendingFlags &= (u8)~0x20;
         }
     }
 }
