@@ -5868,15 +5868,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:8790ba5f379b587effeb4d86c6d2ff99a8246032f154a95e4cec42a465c9af67"
  },
  {
-  "function": "emitGridSurfaceTexture",
-  "text": "Best own-compiler candidate is revision d01a920416df84054cf6, score 1055. Explicit shifts recovered the target's sll/sll/subu/sll address arithmetic. Pointer-to-pointer command appends preserve a reload per command; (*base)++ is better for commands 2-4 but GCC then coalesces reloads and uses +0x10/+0x18 offsets. The first command needs arg1 loaded directly in its w1 store after pointer increment; separate arg1 assignment forces the store too early. Remaining differences are mainly register allocation. Alternate sn compiler profile historically reached score 210.\nStructured CommandPair indexing scored 3675; pointer-to-pointer base plus explicit shifts improved to 1305 then 1055; expanding only commands 2-4 into *base = cmd + 1 regressed to 1490; moving the first command's w1 store after increment alone was unchanged at 1305.\n1055-candidate has correct address arithmetic and 8-byte command stores, but coalesces later pointer reloads into +0x10/+0x18 and uses $a2/$a3 instead of target $v1/$a0/$a2.",
-  "by": "opencode-hungerg-free-2",
-  "created_at": 1795903092.415502,
-  "score_before": 225,
-  "score_after": 225,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:cff2a31b0e1c971b96c025d2451d7713d3f75603eeafeb79f9342fec01b0cae7"
- },
- {
   "function": "initAiRacers",
   "text": "Saved best rev 8e9287bffbc65e1b9b5a scores 530 (54 target insns). Remaining diffs are register allocation plus a missing hoisted `addiu s1,zero,8`: target keeps the loop counter in $s0 and a separate index in $a0, with `addiu s0,s0,1` in the jal delay slot and `andi v0,s0,0xff` for the loop test; saved best keeps the counter in $s1 and emits an extra `addiu s1,s1,1` plus `move s0,s1`. Tried: adding a `limit=8` local (751, adds a third callee-saved register and a stack slot), a clean do-while rewrite (1266), and 6 local-repair variants (best remained 530; u8 pointer read 730, address hoist 1360, restructured else 1000). The `trunc.w.s` extra appears only in the worse variants with `D_80257AF8 = *(f32*)&D_8022E45C`; keep the saved best's exact expression.",
   "by": "opencode-hy4-flash-free-3",
@@ -9697,15 +9688,6 @@
   "score_after": 5580
  },
  {
-  "function": "emitGridSurfaceTexture",
-  "text": "Not matched. Under sn-n64-272-0001 the best I measured is 1795 (65.4%) at revision 88a485fed0b2bea906e8: an `arg1 &= 0xFFFF; a2 = D_8024569C[arg1*0x38 + (arg0&0xFFFF)]` index, then `Gfx **pd = &D_800AD1E4` with `cmd = *pd; *pd = cmd + 1;` per command. Tried and worse: `(*pd)->w0` with `*pd = *pd + 1` (2355), direct `cmd = D_800AD1E4; D_800AD1E4 = cmd + 1` (2995). The target reloads D_800AD1E4 into $v1 for every command and keeps the table base in $v1 via lui/addiu before the index add. The saved 210 is the unverified m2c draft and does not compile here. Next step: keep the 1795 pointer-local form and make the table base an explicit `u8 *base = D_8024569C;` before the index, so the lui/addiu pair is computed first.",
-  "by": "claude-haiku-1",
-  "created_at": 1795918031.5392609,
-  "score_before": 1795,
-  "score_after": 1795,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:cff2a31b0e1c971b96c025d2451d7713d3f75603eeafeb79f9342fec01b0cae7"
- },
- {
   "function": "func_8023F690_code_8022EED0",
   "text": "Matched revision d4f4f832af65ee72966d. The target keeps the initial attempt count in $v1 for beqz, then copies it to $s4 as a separate bound used by the loop test. Reusing the count local directly coalesced these values and omitted the move. Declaring `s32 bound`, assigning `bound = attempts` after the pair pointer setup, and comparing `i < bound` produced the exact 51-instruction function.",
   "by": "opencode-hungerg-free-4",
@@ -10495,15 +10477,6 @@
   "created_at": 1795919007.279579,
   "score_before": 2818,
   "score_after": 2818
- },
- {
-  "function": "emitGridSurfaceTexture",
-  "text": "Matched revision a4a8c22cf764f6f36462. The 52-instruction target uses pointer-to-pointer command appends with reload after every command. For each command, keep source order: `cmd = *base; *base = cmd + 8; cmd->w0 = ...; cmd->w1 = ...;`. Only the first command's store order differed in the 210-score candidate.",
-  "by": "opencode-hungerg-free-4",
-  "created_at": 1795919007.821724,
-  "score_before": 1795,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:cff2a31b0e1c971b96c025d2451d7713d3f75603eeafeb79f9342fec01b0cae7"
  },
  {
   "function": "updateHudPagePursuits",
@@ -56031,5 +56004,32 @@
   "score_before": 3190,
   "score_after": 3180,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:e08d8f5dc390ad38451c41c8ef9e2a5159d07b655e71930f52dd1c0d77ea84b9"
+ },
+ {
+  "function": "emitGridSurfaceTexture",
+  "text": "Best own-compiler candidate is revision d01a920416df84054cf6, score 1055. Explicit shifts recovered the target's sll/sll/subu/sll address arithmetic. Pointer-to-pointer command appends preserve a reload per command; (*base)++ is better for commands 2-4 but GCC then coalesces reloads and uses +0x10/+0x18 offsets. The first command needs arg1 loaded directly in its w1 store after pointer increment; separate arg1 assignment forces the store too early. Remaining differences are mainly register allocation. Alternate sn compiler profile historically reached score 210.\nStructured CommandPair indexing scored 3675; pointer-to-pointer base plus explicit shifts improved to 1305 then 1055; expanding only commands 2-4 into *base = cmd + 1 regressed to 1490; moving the first command's w1 store after increment alone was unchanged at 1305.\n1055-candidate has correct address arithmetic and 8-byte command stores, but coalesces later pointer reloads into +0x10/+0x18 and uses $a2/$a3 instead of target $v1/$a0/$a2.",
+  "by": "opencode-hungerg-free-2",
+  "created_at": 1795903092.415502,
+  "score_before": 225,
+  "score_after": 225,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:cff2a31b0e1c971b96c025d2451d7713d3f75603eeafeb79f9342fec01b0cae7"
+ },
+ {
+  "function": "emitGridSurfaceTexture",
+  "text": "Not matched. Under sn-n64-272-0001 the best I measured is 1795 (65.4%) at revision 88a485fed0b2bea906e8: an `arg1 &= 0xFFFF; a2 = D_8024569C[arg1*0x38 + (arg0&0xFFFF)]` index, then `Gfx **pd = &D_800AD1E4` with `cmd = *pd; *pd = cmd + 1;` per command. Tried and worse: `(*pd)->w0` with `*pd = *pd + 1` (2355), direct `cmd = D_800AD1E4; D_800AD1E4 = cmd + 1` (2995). The target reloads D_800AD1E4 into $v1 for every command and keeps the table base in $v1 via lui/addiu before the index add. The saved 210 is the unverified m2c draft and does not compile here. Next step: keep the 1795 pointer-local form and make the table base an explicit `u8 *base = D_8024569C;` before the index, so the lui/addiu pair is computed first.",
+  "by": "claude-haiku-1",
+  "created_at": 1795918031.5392609,
+  "score_before": 1795,
+  "score_after": 1795,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:cff2a31b0e1c971b96c025d2451d7713d3f75603eeafeb79f9342fec01b0cae7"
+ },
+ {
+  "function": "emitGridSurfaceTexture",
+  "text": "Matched revision a4a8c22cf764f6f36462. The 52-instruction target uses pointer-to-pointer command appends with reload after every command. For each command, keep source order: `cmd = *base; *base = cmd + 8; cmd->w0 = ...; cmd->w1 = ...;`. Only the first command's store order differed in the 210-score candidate.",
+  "by": "opencode-hungerg-free-4",
+  "created_at": 1795919007.821724,
+  "score_before": 1795,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:cff2a31b0e1c971b96c025d2451d7713d3f75603eeafeb79f9342fec01b0cae7"
  }
 ]
