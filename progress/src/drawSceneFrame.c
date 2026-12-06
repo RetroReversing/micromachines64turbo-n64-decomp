@@ -21,7 +21,7 @@ s32 queueActiveSlotsForSort();
 s32 func_80046518();
 s32 appendLightSetupCommands();
 s32 buildRotationMatrix();
-s32 func_8004AD28();
+s32 copyVec3ToObject();
 s32 func_8004DD60();
 s32 func_8005E3C8();
 s32 func_80060FEC();
@@ -57,7 +57,7 @@ void drawSceneFrame(void) {
     setupSceneCamera(&cameraState);
     setDefaultViewport();
     buildRotationMatrix(&D_800AD1B8, origin.rotMatrix);
-    func_8004AD28(origin.rotMatrix, &D_800AD1C0);
+    copyVec3ToObject(origin.rotMatrix, &D_800AD1C0);
     origin.originX += D_80100670[0];
     origin.originY += D_80100670[1];
     origin.originZ = origin.originZ;

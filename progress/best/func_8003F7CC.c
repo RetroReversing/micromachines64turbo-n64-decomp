@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 buildRotationMatrix(u16 *, s32 *);            /* extern */
-s32 func_8004AD28(s32 *, s32 *);        /* extern */
+s32 copyVec3ToObject(s32 *, s32 *);        /* extern */
 s32 loadTransformMatrix(s32 *);                   /* extern */
 s32 setTransformOrigin(s32 *);                       /* extern */
 s32 transformPointByMatrix(u16 *, s32 *);                /* extern */
@@ -124,7 +124,7 @@ s32 __repair_phase_temp_a0_2;
     sp30[0] = -sp68[0];
     buildRotationMatrix(sp30, sp10);
     buildRotationMatrix(sp68, &D_800B2800);
-    func_8004AD28(&D_800B2800, sp70);
+    copyVec3ToObject(&D_800B2800, sp70);
     if (raceStartInProgress != 0) {
         D_800B28A8 = 0.0f;
     } else {

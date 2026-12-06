@@ -13,7 +13,7 @@ s32 playSfxAtPosition(s32, s32, s32, s32);
 s32 emitObjectDisplayList(void *);
 s32 setTransformSlotPose(s32, void *, void *, void *);
 s32 buildRotationMatrix(s16 *, s32 *);
-s32 func_8004AD28(s32 *, s32 *);
+s32 copyVec3ToObject(s32 *, s32 *);
 s32 scaleThreeVec3ByAxis(s32 *, s32 *);
 s32 buildObjectMatrix(s32 *, s32);
 s32 isMenuAnimRunning();
@@ -469,7 +469,7 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
       sp60[1] = *((const s16 *) (&sp5A));
       sp60[2] = 0;
       buildRotationMatrix(sp80, &sp88);
-      func_8004AD28(&sp88, sp60);
+      copyVec3ToObject(&sp88, sp60);
       sp70[0] = 0x1400;
       sp70[1] = 0x1000;
       sp70[2] = 0x1000;

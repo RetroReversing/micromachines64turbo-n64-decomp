@@ -5,7 +5,7 @@ s32 releaseSlotFade();
 s32 func_80030D1C();
 s32 func_80030D2C();
 s32 buildRotationMatrix();
-s32 func_8004AD28();
+s32 copyVec3ToObject();
 s32 transformVec3ByObjectMatrix();
 s32 func_800EBB40();
 s32 playMenuAltSfx();
@@ -156,7 +156,7 @@ block_21:
         p2A = &D_8010812A;
         *p2A = -(s16) (*(u16 *)((s8 *)kart + 0x4E));
         buildRotationMatrix((s8 *)p24 - 4, rotMtx);
-        func_8004AD28(rotMtx, initialVec);
+        copyVec3ToObject(rotMtx, initialVec);
         transformVec3ByObjectMatrix(rotMtx, (s8 *)p2A - 2, moveDelta);
     }
     (*(s32 *)((s8 *)kart + 0)) -= moveDelta[0];

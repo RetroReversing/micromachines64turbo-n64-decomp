@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 setCameraToCurrentRacer();
 s32 func_80046518();
 s32 buildRotationMatrix();
-s32 func_8004AD28();
+s32 copyVec3ToObject();
 s32 copyStateWithDeltas();
 
 /* Resets the camera's motion fields and rebuilds its view rotation and projected view state. */ void resetCameraView(void *camera) {
@@ -31,6 +31,6 @@ s32 copyStateWithDeltas();
     M2C_FIELD(camera, s32 *, 0x10) = 0x6E3;
     copyStateWithDeltas(camera, deltaState);
     buildRotationMatrix(deltaState, rotMatrix);
-    func_8004AD28(rotMatrix, viewPoint);
+    copyVec3ToObject(rotMatrix, viewPoint);
     func_80046518(rotMatrix);
 }

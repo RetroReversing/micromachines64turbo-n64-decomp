@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void * func_8004AD28(void *arg0, void *arg1) {
-    do { M2C_FIELD(arg0, s32 *, 0x14) = (s32) M2C_FIELD(arg1, s32 *, 0); } while (0);
-    M2C_FIELD(arg0, s32 *, 0x18) = (s32) M2C_FIELD(arg1, s32 *, 4);
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) M2C_FIELD(arg1, s32 *, 8);
-    return arg0;
+/* Copies three words from src into obj at offset 0x14 and returns obj. */ void * copyVec3ToObject(void *obj, void *src) {
+    do { M2C_FIELD(obj, s32 *, 0x14) = (s32) M2C_FIELD(src, s32 *, 0); } while (0);
+    M2C_FIELD(obj, s32 *, 0x18) = (s32) M2C_FIELD(src, s32 *, 4);
+    M2C_FIELD(obj, s32 *, 0x1C) = (s32) M2C_FIELD(src, s32 *, 8);
+    return obj;
 }
