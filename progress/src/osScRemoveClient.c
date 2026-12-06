@@ -1,4 +1,4 @@
-s32 func_80083EA0(s32);
+s32 setInterruptState(s32);
 /* Unlinks the given client from the scheduler's client list (at offset 0x260) while interrupts are masked. */ void osScRemoveClient(void *scheduler, s32 client)
 {
   s32 *node;
@@ -6,7 +6,7 @@ s32 func_80083EA0(s32);
   s32 savedIntMask;
   node = *((s32 **) (((char *) scheduler) + 0x260));
   prevNode = NULL;
-  savedIntMask = func_80083EA0(1);
+  savedIntMask = setInterruptState(1);
   if (node != NULL)
   {
     loop_1:
@@ -32,6 +32,6 @@ s32 func_80083EA0(s32);
     }
 
   }
-  func_80083EA0(savedIntMask);
+  setInterruptState(savedIntMask);
 }
 

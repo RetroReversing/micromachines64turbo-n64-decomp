@@ -1,7 +1,7 @@
 s32 __osMotorAccess();
 s32 func_80037BC4();
 s32 func_80037BF0();
-s32 func_80083EA0();
+s32 setInterruptState();
 s32 osMotorInit();
 s32 osRecvMesg();
 s32 osSendMesg();
@@ -88,11 +88,11 @@ void rumbleThreadMain(void)
       break;
     }
     func_80037BF0();
-    prevIntState = func_80083EA0(1);
+    prevIntState = setInterruptState(1);
     rumbleMotorMask = motorMask;
     do { rumbleEffectMask = effectMask; } while (0);
     gRumbleDirty = 1;
-    func_80083EA0(prevIntState);
+    setInterruptState(prevIntState);
     if (needsAck == 0)
     {
       continue;

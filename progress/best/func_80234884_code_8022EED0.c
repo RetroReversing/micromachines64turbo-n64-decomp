@@ -439,11 +439,11 @@ void func_80234884_code_8022EED0(s32 arg0)
       case 8:
         {
           u8 i = 0;
-          u8 *p = *(s32 *)(u8 *volatile *)&gameState;
+          u8 *p = gameState;
           if (p[0x84]) do {
             if (p[0xB3 + i * 0x510]) ++var_s1;
             ++i;
-            p = *(s32 *)(u8 *volatile *)&gameState;
+            p = gameState;
           } while (i < p[0x84]);
         }
         if ((var_s1 & 0xFF) && ((*((u8 *) (((char *) gameState) + 0x70))) != 0xA))

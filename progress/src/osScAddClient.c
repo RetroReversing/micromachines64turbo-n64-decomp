@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80083EA0(s32);                             /* extern */
+s32 setInterruptState(s32);                             /* extern */
 
 /* Pushes a client onto the front of the scheduler's client list (at offset 0x260) with interrupts masked, storing its message queue pointer in the node. */ void osScAddClient(void *scheduler, void *client, s32 msgQueue) {
     s32 savedIntMask;
 
-    savedIntMask = func_80083EA0(1);
+    savedIntMask = setInterruptState(1);
     M2C_FIELD(client, s32 *, 4) = msgQueue;
     M2C_FIELD(client, M2C_UNK **, 0) = (void *) M2C_FIELD(scheduler, M2C_UNK **, 0x260);
     M2C_FIELD(scheduler, M2C_UNK **, 0x260) = client;
-    func_80083EA0(savedIntMask);
+    setInterruptState(savedIntMask);
 }

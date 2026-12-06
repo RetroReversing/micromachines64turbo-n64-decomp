@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80083EA0(s32);                             /* extern */
+s32 setInterruptState(s32);                             /* extern */
 
 /* Pushes a player onto the front of the synth's player list (head pointer at offset 0) with interrupts masked, and copies the synth's field at 0x20 into the player's field at 0x10. */ void alSynAddPlayer(void *synth, void *player) {
     s32 savedIntState;
 
-    savedIntState = func_80083EA0(1);
+    savedIntState = setInterruptState(1);
     M2C_FIELD(player, s32 *, 0x10) = (s32) M2C_FIELD(synth, s32 *, 0x20);
     M2C_FIELD(player, M2C_UNK **, 0) = (void *) M2C_FIELD(synth, M2C_UNK **, 0);
     M2C_FIELD(synth, M2C_UNK **, 0) = player;
-    func_80083EA0(savedIntState);
+    setInterruptState(savedIntState);
 }

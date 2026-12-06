@@ -16,16 +16,16 @@ extern void *freeObjectNodeList;
 extern void *activeObjectList;
 extern s32 raceStageCounter;
 
-void *popFreeObjectNode(void) {
-    void *temp_v1;
+/* Moves the first node off the free list onto the active object list, clears its 16-bit field at offset 0, and returns it (NULL if the free list is empty). */ void *popFreeObjectNode(void) {
+    void *node;
 
-    temp_v1 = freeObjectNodeList;
-    if (temp_v1 != NULL) {
-        freeObjectNodeList = M2C_FIELD(temp_v1, M2C_UNK **, 8);
-        M2C_FIELD(temp_v1, M2C_UNK **, 8) = (void *) activeObjectList;
-        activeObjectList = temp_v1;
-        M2C_FIELD(temp_v1, s16 *, 0) = 0;
+    node = freeObjectNodeList;
+    if (node != NULL) {
+        freeObjectNodeList = M2C_FIELD(node, M2C_UNK **, 8);
+        M2C_FIELD(node, M2C_UNK **, 8) = (void *) activeObjectList;
+        activeObjectList = node;
+        M2C_FIELD(node, s16 *, 0) = 0;
         raceStageCounter -= 1;
     }
-    return temp_v1;
+    return node;
 }
