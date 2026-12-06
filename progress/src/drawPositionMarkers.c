@@ -25,17 +25,17 @@ extern Slot_8011745A D_8011745A[];
 extern M2C_UNK D_8011745E;
 extern M2C_UNK D_8011ACCE;
 
-void func_800DD230(s16 arg0, s16 arg1) {
-    s16 temp_v1_6;
+/* Emits display-list commands that draw each active position marker (kind 1) whose X lies between minX and maxX, bracketed by render-mode setup and restore. */ void drawPositionMarkers(s16 maxX, s16 minX) {
+    s16 markerX;
     s16 var_v1;
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 temp_s3;
-    u16 var_s4;
-    int var_s4_entry;
-    u8 var_v0_2;
-    void *temp_a0;
-    void *temp_s1;
+    s32 vertexBlockPhys;
+    s32 vertexOffset;
+    s32 vertexBlock;
+    u16 markerIndex;
+    int markerIndexShifted;
+    u8 textureIndex;
+    void *cmdPtrA0;
+    void *marker;
     void *temp_v0;
     void *temp_v0_2;
     void *temp_v1;
@@ -81,40 +81,40 @@ void func_800DD230(s16 arg0, s16 arg1) {
         M2C_FIELD(temp_v0, s32 *, 0) = 0xE7000000;
         M2C_FIELD(temp_v0, s32 *, 4) = 0;
         func_8005E520(&D_20725A0, 0, 0, 0x20, 0x20);
-        var_s4 = M2C_FIELD(&D_8011ACCE, u16 *, -4);
-        var_s4_entry = (s32)((u32)var_s4 << 16);
+        markerIndex = M2C_FIELD(&D_8011ACCE, u16 *, -4);
+        markerIndexShifted = (s32)((u32)markerIndex << 16);
         {
-            while ((s16)var_s4 != -2) {
-                temp_s1 = (char *)&D_8011745E + (s16)var_s4 * 0x24;
-                if (M2C_FIELD(temp_s1, u8 *, 0x14) != 1) goto shift_index;
-                temp_v1_6 = M2C_FIELD(temp_s1, s16 *, 4);
-                if (temp_v1_6 >= arg0) goto shift_index;
-                if (temp_v1_6 >= arg1) {
+            while ((s16)markerIndex != -2) {
+                marker = (char *)&D_8011745E + (s16)markerIndex * 0x24;
+                if (M2C_FIELD(marker, u8 *, 0x14) != 1) goto shift_index;
+                markerX = M2C_FIELD(marker, s16 *, 4);
+                if (markerX >= maxX) goto shift_index;
+                if (markerX >= minX) {
                     {{
                             temp_v1_7 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
                             M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v1_7 + 8);
                             M2C_FIELD(temp_v1_7, s32 *, 0) = 0xE7000000;
                             M2C_FIELD(temp_v1_7, s32 *, 4) = 0;
-                            temp_a0 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
-                            M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_a0 + 8);
-                            M2C_FIELD(temp_a0, s32 *, 0) = 0xFA000000;
-                            M2C_FIELD(temp_a0, s32 *, 4) = (s32) (M2C_FIELD(temp_s1, u8 *, 9) | ~0xFF);
+                            cmdPtrA0 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
+                            M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (cmdPtrA0 + 8);
+                            M2C_FIELD(cmdPtrA0, s32 *, 0) = 0xFA000000;
+                            M2C_FIELD(cmdPtrA0, s32 *, 4) = (s32) (M2C_FIELD(marker, u8 *, 9) | ~0xFF);
                             temp_v1_8 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
                             M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v1_8 + 8);
                             M2C_FIELD(temp_v1_8, s32 *, 0) = 0xE7000000;
                             M2C_FIELD(temp_v1_8, s32 *, 4) = 0;
-                            temp_s3 = M2C_FIELD(renderState, s32 *, 0x1130C);
-                            M2C_FIELD(renderState, s32 *, 0x1130C) = (s32) (temp_s3 + 0x40);
-                            temp_s0 = osVirtualToPhysical(temp_s3);
-                            temp_s0_2 = (temp_s0 - osVirtualToPhysical(M2C_FIELD(&gfxCursor, s32 *, 0x1C))) + 0x01000000;
-                            if ((u8) M2C_FIELD(temp_s1, u8 *, 0xF) >= 8U) {
-                                var_v0_2 = M2C_FIELD(temp_s1, u8 *, 0xF) - 8;
+                            vertexBlock = M2C_FIELD(renderState, s32 *, 0x1130C);
+                            M2C_FIELD(renderState, s32 *, 0x1130C) = (s32) (vertexBlock + 0x40);
+                            vertexBlockPhys = osVirtualToPhysical(vertexBlock);
+                            vertexOffset = (vertexBlockPhys - osVirtualToPhysical(M2C_FIELD(&gfxCursor, s32 *, 0x1C))) + 0x01000000;
+                            if ((u8) M2C_FIELD(marker, u8 *, 0xF) >= 8U) {
+                                textureIndex = M2C_FIELD(marker, u8 *, 0xF) - 8;
                             } else {
-                                var_v0_2 = M2C_FIELD(temp_s1, u8 *, 0xF);
+                                textureIndex = M2C_FIELD(marker, u8 *, 0xF);
                             }
-                            func_8005E710(((var_v0_2 & 0xFF) << 0xB) + (u8 *)&D_20727A0, 0x40, 2, 1, 0x20, 0x20);
-                            buildSpriteVertexBlock(temp_s1, temp_s1 + 6, M2C_FIELD(temp_s1, s16 *, 0xC), 0x20, 0x20, temp_s3);
-                            if ((u8) M2C_FIELD(temp_s1, u8 *, 0xF) >= 8U) {
+                            func_8005E710(((textureIndex & 0xFF) << 0xB) + (u8 *)&D_20727A0, 0x40, 2, 1, 0x20, 0x20);
+                            buildSpriteVertexBlock(marker, marker + 6, M2C_FIELD(marker, s16 *, 0xC), 0x20, 0x20, vertexBlock);
+                            if ((u8) M2C_FIELD(marker, u8 *, 0xF) >= 8U) {
                                 temp_v1_9 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
                                 M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v1_9 + 8);
                                 M2C_FIELD(temp_v1_9, s32 *, 0) = 0xB2140000;
@@ -135,7 +135,7 @@ void func_800DD230(s16 arg0, s16 arg1) {
                             temp_v1_13 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
                             M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v1_13 + 8);
                             M2C_FIELD(temp_v1_13, s32 *, 0) = 0x0400103F;
-                            M2C_FIELD(temp_v1_13, s32 *, 4) = temp_s0_2;
+                            M2C_FIELD(temp_v1_13, s32 *, 4) = vertexOffset;
                             temp_v1_14 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
                             M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v1_14 + 8);
                             M2C_FIELD(temp_v1_14, s32 *, 0) = 0xB1000206;
@@ -144,8 +144,8 @@ void func_800DD230(s16 arg0, s16 arg1) {
                     }
                 }
 shift_index:
-                var_s4 = D_8011745A[(var_s4 * 0x10000) >> 0x10].f0;
-                var_s4_entry = (s32)((u32)var_s4 << 16);
+                markerIndex = D_8011745A[(markerIndex * 0x10000) >> 0x10].f0;
+                markerIndexShifted = (s32)((u32)markerIndex << 16);
             }
         }
         temp_v1_15 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);

@@ -17,7 +17,7 @@ s32 func_8005DE68();
 s32 func_8005F73C();
 s32 func_8006DB14();
 s32 func_800DABD4();
-s32 func_800DD230();
+s32 drawPositionMarkers();
 s32 drawRaceTrackTilemap();
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 extern Gfx *volatile gfxCursor;
@@ -75,7 +75,7 @@ void func_800DCB7C(s16 arg0, s16 arg1, u8 arg2) {
 switch (__repair_temp_v0_6_wide) {
                 case 0: func_8005C894((s16)(u16)arg0, (s16)(u16)arg1); break;
                 case 1: if (arg2 == 0) func_8005D6A0(var_fp & 0xFF, (s16)(u16)arg0, (s16)(u16)arg1); break;
-                case 2: if (arg2 == 0) func_800DD230((s16)(u16)arg0, (s16)(u16)arg1); break;
+                case 2: if (arg2 == 0) drawPositionMarkers((s16)(u16)arg0, (s16)(u16)arg1); break;
                 }
                 var_s7++;
              }
