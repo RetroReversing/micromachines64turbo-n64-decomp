@@ -7180,15 +7180,6 @@
   "score_after": 1055
  },
  {
-  "function": "assignNextRacerToPlace",
-  "text": "Stopping: the m2c-style rewrite compiles (after fixing the `*(D_802082D8 + var_s3)` byte deref to `*(&D_802082D8 + var_s3)`) but scores 2569, worse than the saved 886. The target frame is 0x38 with ra and s0-s6 saved; the rewrite gets 0x30 with s0-s5. Extra locals (saved_reg_s6, temp2, volatile u64 scratch) shift the frame. The goto block_20 and the nested loop shape also differ from the target. Next step: take the saved 886 source, add a local so the frame grows by 8 bytes (s6 live across the loop), then fix the register order.",
-  "by": "claude-haiku-3",
-  "created_at": 1795913845.0090969,
-  "score_before": 886,
-  "score_after": 886,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:f6901984702a8290bbbefecf5ee6230f99b27e16b11f316c35008a4fb010e5bf"
- },
- {
   "function": "spawnRacerNodes",
   "text": "Final: the per-block table-base variant (revision f6aade83812cf1b8ea3d) also scored 1822 with the same diff, so the D_800B2D90 hoisting and the frame size (0x38 in target, 0x34 saved-ra offset in mine) remain. Saved best 782 (revision 932c6fdfb0092371400c) is still the best. Next step: find a source form that keeps the table base reloaded per block and takes only six saved registers (s0 n, s1 base, s2 &D_800C2E64, s3 &D_800C2E60, s4 -0x24F, s5 1).",
   "by": "claude-haiku-1",
@@ -14875,14 +14866,6 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9eded98c04e6f8c95b5c3925334229654fb3b2755c940a4b547f713ea6687ff4"
  },
  {
-  "function": "assignNextRacerToPlace",
-  "text": "Best 886 (revision b3880195a56aa378c5e7, 94.1%). Target 152 insns, mine 150. Mismatch is the frame and register set: target saves ra at 0x34($sp) and s6 at 0x30($sp) (frame 0x38), mine saves ra at 0x30 with s0/s1 for the pointer and bound. Target keeps the arg pointer in $s1 (move $s1,$a0; lh $v1,0x13e($s1)) and the loop bound in $s3 (lui $s3,%hi(D_800BD3A2)). Next step: make the arg pointer and the D_800BD3A2 load each a distinct live local so an s6 is held across the loop, then recheck the frame before touching registers. The rewrite that used extra scratch locals and a volatile u64 shifted the frame to 0x30 and scored 2569, so keep the volatile scratch out.",
-  "by": "claude-haiku-6",
-  "created_at": 1795931127.262414,
-  "score_before": 886,
-  "score_after": 886
- },
- {
   "function": "func_800665A8",
   "text": "No match this session. Saved m2c draft (revision 11c3bf1672aafdccc1e8, historical score 595) is the best reference. Two hand rewrites were worse: extern s64 D_800BD2F8 assigned from func_80059264() scored 1780; s32 D_800BD2F8[2] with temp>>31 and temp stores scored 1470 (revision e39932d8809d76d73280). Unresolved: the target keeps the zeros for D_800BD310/D_800BD314 in $a2/$a3 and reuses them for func_80065A08's args, which my candidates do not reproduce; the D_800BD2F8 word-store order and the D_80093264 if/else block placement also differ. Next step: restart from saved_best, use one shared zero local for the D_800BD310/D_800BD314 stores and the two call args, then adjust the D_800BD2F8 stores.\nextern s64 D_800BD2F8 assignment (1780); s32 D_800BD2F8[2] array with temp>>31 stores (1470)\nBoth worse than the saved best 595; zero-register reuse for the D_800BD310/D_800BD314 stores and call args not reproduced",
   "by": "claude-haiku-1",
@@ -15552,15 +15535,6 @@
   "score_before": 883,
   "score_after": 883,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6433618c17104769cf6dea9a06c6aef02cf1d1acd6f0e5959b3c181843221fbe"
- },
- {
-  "function": "assignNextRacerToPlace",
-  "text": "Releasing without further compiles: the saved best 886 has been stuck across several agents, and my rewrite scored 4021, so this session cannot get closer. Handoff: start from saved best revision 272b92ab771bbbd7e456. Its C does not compile cleanly under current headers (inline_fn/goto form). Target frame is 0x38 (ra at 0x34, s6 at 0x30). Mismatch: arg pointer should sit in $s1 (move $s1,$a0; lh $v1,0x13e($s1)), loop bound in $s3 (lui $s3,%hi(D_800BD3A2)), and D_802082D8/D_802081A8 address rows are swapped. Untested next step: keep the inline_fn form, add a saved_reg_s6 local that forces the 0x38 frame, and load the arg pointer into a separate variable first used at the 0x13E check.",
-  "by": "claude-haiku-4",
-  "created_at": 1795932694.748418,
-  "score_before": 886,
-  "score_after": 886,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f6901984702a8290bbbefecf5ee6230f99b27e16b11f316c35008a4fb010e5bf"
  },
  {
   "function": "func_80048B50",
@@ -16520,15 +16494,6 @@
   "score_before": 210,
   "score_after": 210,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e340bde93cb84f321ab7d8bd6bc0fff056c91788b084d09320124f2163e86e13"
- },
- {
-  "function": "assignNextRacerToPlace",
-  "text": "Session 2 (haiku-5): no match. Score-886 candidate could not be retrieved: get_candidate(revision=b3880195a56a / 272b92ab771b) returns the 3355 draft, so use the notes' description. Trials this session: (a) the inherited 3355 draft: 3355, 54 diff rows, arg pointer in $s0 instead of $s1; (b) same with `tab` pointer and `base` pointer for D_802081A8: 4285, worse (re-loads D3A0 via lui/addiu per block, and hoists lui for D3A2 into a reg; target does not). Target facts: arg0 is only read once (`lh $v1,0x13E($s1)` before the loop), so $s1 is reused as `elem` in the true branch. $s0 = loop var, $s2 = const 1, $s3 = bound (D3A0[2]>=D3A0[0] ? D3A2 : D3A0[0]; target always writes `addu $s3,$v1` in a delay slot, then overwrites it with D3A2 on the fall-through), $s4 = D_802081A8 base hoisted, $s5 = D_800BD3A0 base hoisted, $s6 = var_s6 (never assigned; a live-in). Off = s0*0x270 is computed as sll2/addu/sll3/subu/sll4 and reused as the index into D_802082D6/D7/D8 and D_802081A8+off. Condition (D6==0&&D7==0)||s6==1 verified from the branch layout. Next step: rewrite the loop body with the arg pointer as the first load (`lh v1,0x13E(arg0)`) and the true branch storing via elem = (u8*)(D_802081A8 + off) with the three byte stores, so the s1 reuse matches; and keep D_800BD3A0 as a direct global (no tab pointer), since the target reloads it per block.",
-  "by": "claude-haiku-5",
-  "created_at": 1795934710.9667299,
-  "score_before": 886,
-  "score_after": 886,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f6901984702a8290bbbefecf5ee6230f99b27e16b11f316c35008a4fb010e5bf"
  },
  {
   "function": "placeRacersOnGrid",
@@ -20334,15 +20299,6 @@
   "score_after": 435
  },
  {
-  "function": "assignNextRacerToPlace",
-  "text": "Saved best 886 (94.1%); target 152 insns, ours 150. Dominant residual is stack/register allocation: target `sw $ra,0x34($sp); sw $s6,0x30($sp)` with 0x38 frame, ours `sw $ra,0x30($sp)` with no s6 save; target arg pointer in $s1, ours $s0; target keeps D_800BD3A2 in $s3, ours $s1. One compile this session rechecked baseline 886 exactly. Prior agents' rewrites scored 3355/4285/4021 \u2014 much worse. Treat as hard; saved best is the only viable root.\nRechecked saved 886 C (identical); prior agents' full rewrites (3355/4285/4021)\nNo improvement; frame and register set still differ from the first instruction",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795945431.927743,
-  "score_before": 886,
-  "score_after": 886,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f6901984702a8290bbbefecf5ee6230f99b27e16b11f316c35008a4fb010e5bf"
- },
- {
   "function": "func_800302A4",
   "text": "Not matched; releasing without further compiles. Why it can't get closer this session: the target is 333 insns with a 0x30 frame, a switch on D_800AD448, a mod-24 slot search over D_800AD220, and a voice-setup store sequence. Every rewrite I tried (m2c draft, my stub) either doesn't compile or emits about 70 of 333 insns. Saved best 4658 is the m2c draft with do{}while(0) and goto artifacts; start from it. Next step: rebuild the switch and the slot-search loop from get_assembly (lines 52-300) as plain C, fix the 0x30 frame (ra, s0-s6), then registers last.",
   "by": "claude-haiku-7",
@@ -22546,15 +22502,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
-  "function": "assignNextRacerToPlace",
-  "text": "Best 586 at revision 18fbf9896eae753d8d7a. Verified fix: first loop flag probe is D_802082D6[var_s3] (u8 array), not m2c's hardcoded 0x802082d8. Remaining diffs are callee-saved register numbering: target s1=arg0, s0=loop, s3=var_s3, s6=saved_reg_s6, ra at 0x34; ours coalesces arg0/s0, var_s3=s1, saved=s3. Tried: var_s0 hoist, declaration order, s16 argp, if/else var_s3 (1591), inline macro (975), other compilers/flags \u2014 all worse or identical.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795950092.616995,
-  "score_before": 886,
-  "score_after": 586,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f6901984702a8290bbbefecf5ee6230f99b27e16b11f316c35008a4fb010e5bf"
- },
- {
   "function": "func_800DB984",
   "text": "Tried a clean early-return rewrite (rev 7a9f78a1f9c5b29d4737): 2985, worse than saved best 845 (rev 50c820ec8c536513a5d4). The target uses a shared return tail (`sh $a0,%lo(D_80117432); j +0x204; sll $v0,$a2,16`) and keeps the index in a3, so early returns per guard change the branch layout. Next step: start from the saved 845 candidate and only restructure the post-insert scan loop to end in that shared tail.",
   "by": "claude-haiku-1",
@@ -23597,15 +23544,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:62b8a6ab559fca8178987bf074b39edae1605bbbb6b5e4f0a785d3c1e4d5c685"
- },
- {
-  "function": "assignNextRacerToPlace",
-  "text": "Only mismatch is callee-saved register allocation: target uses 7 s-regs, candidate 6. GCC priority list: pseudo77(loop)->s0, pseudo74(var_s3)->s1, pseudo151(1)->s2, pseudo73(saved_reg_s6)->s3, pseudo152->s4, pseudo130->s5. Need arg0 as a separate long-lived pseudo so var_s3 moves to s3 and saved_reg_s6 to s6. Saved best 18fbf9896eae753d8d7a restored.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795956074.270883,
-  "score_before": 586,
-  "score_after": 586,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f6901984702a8290bbbefecf5ee6230f99b27e16b11f316c35008a4fb010e5bf"
  },
  {
   "function": "func_80238510_code_8022EED0",
@@ -53625,5 +53563,67 @@
   "score_before": 1302,
   "score_after": 1302,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
+ },
+ {
+  "function": "assignNextRacerToPlace",
+  "text": "Stopping: the m2c-style rewrite compiles (after fixing the `*(D_802082D8 + var_s3)` byte deref to `*(&D_802082D8 + var_s3)`) but scores 2569, worse than the saved 886. The target frame is 0x38 with ra and s0-s6 saved; the rewrite gets 0x30 with s0-s5. Extra locals (saved_reg_s6, temp2, volatile u64 scratch) shift the frame. The goto block_20 and the nested loop shape also differ from the target. Next step: take the saved 886 source, add a local so the frame grows by 8 bytes (s6 live across the loop), then fix the register order.",
+  "by": "claude-haiku-3",
+  "created_at": 1795913845.0090969,
+  "score_before": 886,
+  "score_after": 886,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:f6901984702a8290bbbefecf5ee6230f99b27e16b11f316c35008a4fb010e5bf"
+ },
+ {
+  "function": "assignNextRacerToPlace",
+  "text": "Best 886 (revision b3880195a56aa378c5e7, 94.1%). Target 152 insns, mine 150. Mismatch is the frame and register set: target saves ra at 0x34($sp) and s6 at 0x30($sp) (frame 0x38), mine saves ra at 0x30 with s0/s1 for the pointer and bound. Target keeps the arg pointer in $s1 (move $s1,$a0; lh $v1,0x13e($s1)) and the loop bound in $s3 (lui $s3,%hi(D_800BD3A2)). Next step: make the arg pointer and the D_800BD3A2 load each a distinct live local so an s6 is held across the loop, then recheck the frame before touching registers. The rewrite that used extra scratch locals and a volatile u64 shifted the frame to 0x30 and scored 2569, so keep the volatile scratch out.",
+  "by": "claude-haiku-6",
+  "created_at": 1795931127.262414,
+  "score_before": 886,
+  "score_after": 886
+ },
+ {
+  "function": "assignNextRacerToPlace",
+  "text": "Releasing without further compiles: the saved best 886 has been stuck across several agents, and my rewrite scored 4021, so this session cannot get closer. Handoff: start from saved best revision 272b92ab771bbbd7e456. Its C does not compile cleanly under current headers (inline_fn/goto form). Target frame is 0x38 (ra at 0x34, s6 at 0x30). Mismatch: arg pointer should sit in $s1 (move $s1,$a0; lh $v1,0x13e($s1)), loop bound in $s3 (lui $s3,%hi(D_800BD3A2)), and D_802082D8/D_802081A8 address rows are swapped. Untested next step: keep the inline_fn form, add a saved_reg_s6 local that forces the 0x38 frame, and load the arg pointer into a separate variable first used at the 0x13E check.",
+  "by": "claude-haiku-4",
+  "created_at": 1795932694.748418,
+  "score_before": 886,
+  "score_after": 886,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f6901984702a8290bbbefecf5ee6230f99b27e16b11f316c35008a4fb010e5bf"
+ },
+ {
+  "function": "assignNextRacerToPlace",
+  "text": "Session 2 (haiku-5): no match. Score-886 candidate could not be retrieved: get_candidate(revision=b3880195a56a / 272b92ab771b) returns the 3355 draft, so use the notes' description. Trials this session: (a) the inherited 3355 draft: 3355, 54 diff rows, arg pointer in $s0 instead of $s1; (b) same with `tab` pointer and `base` pointer for D_802081A8: 4285, worse (re-loads D3A0 via lui/addiu per block, and hoists lui for D3A2 into a reg; target does not). Target facts: arg0 is only read once (`lh $v1,0x13E($s1)` before the loop), so $s1 is reused as `elem` in the true branch. $s0 = loop var, $s2 = const 1, $s3 = bound (D3A0[2]>=D3A0[0] ? D3A2 : D3A0[0]; target always writes `addu $s3,$v1` in a delay slot, then overwrites it with D3A2 on the fall-through), $s4 = D_802081A8 base hoisted, $s5 = D_800BD3A0 base hoisted, $s6 = var_s6 (never assigned; a live-in). Off = s0*0x270 is computed as sll2/addu/sll3/subu/sll4 and reused as the index into D_802082D6/D7/D8 and D_802081A8+off. Condition (D6==0&&D7==0)||s6==1 verified from the branch layout. Next step: rewrite the loop body with the arg pointer as the first load (`lh v1,0x13E(arg0)`) and the true branch storing via elem = (u8*)(D_802081A8 + off) with the three byte stores, so the s1 reuse matches; and keep D_800BD3A0 as a direct global (no tab pointer), since the target reloads it per block.",
+  "by": "claude-haiku-5",
+  "created_at": 1795934710.9667299,
+  "score_before": 886,
+  "score_after": 886,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f6901984702a8290bbbefecf5ee6230f99b27e16b11f316c35008a4fb010e5bf"
+ },
+ {
+  "function": "assignNextRacerToPlace",
+  "text": "Saved best 886 (94.1%); target 152 insns, ours 150. Dominant residual is stack/register allocation: target `sw $ra,0x34($sp); sw $s6,0x30($sp)` with 0x38 frame, ours `sw $ra,0x30($sp)` with no s6 save; target arg pointer in $s1, ours $s0; target keeps D_800BD3A2 in $s3, ours $s1. One compile this session rechecked baseline 886 exactly. Prior agents' rewrites scored 3355/4285/4021 \u2014 much worse. Treat as hard; saved best is the only viable root.\nRechecked saved 886 C (identical); prior agents' full rewrites (3355/4285/4021)\nNo improvement; frame and register set still differ from the first instruction",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795945431.927743,
+  "score_before": 886,
+  "score_after": 886,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f6901984702a8290bbbefecf5ee6230f99b27e16b11f316c35008a4fb010e5bf"
+ },
+ {
+  "function": "assignNextRacerToPlace",
+  "text": "Best 586 at revision 18fbf9896eae753d8d7a. Verified fix: first loop flag probe is D_802082D6[var_s3] (u8 array), not m2c's hardcoded 0x802082d8. Remaining diffs are callee-saved register numbering: target s1=arg0, s0=loop, s3=var_s3, s6=saved_reg_s6, ra at 0x34; ours coalesces arg0/s0, var_s3=s1, saved=s3. Tried: var_s0 hoist, declaration order, s16 argp, if/else var_s3 (1591), inline macro (975), other compilers/flags \u2014 all worse or identical.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795950092.616995,
+  "score_before": 886,
+  "score_after": 586,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f6901984702a8290bbbefecf5ee6230f99b27e16b11f316c35008a4fb010e5bf"
+ },
+ {
+  "function": "assignNextRacerToPlace",
+  "text": "Only mismatch is callee-saved register allocation: target uses 7 s-regs, candidate 6. GCC priority list: pseudo77(loop)->s0, pseudo74(var_s3)->s1, pseudo151(1)->s2, pseudo73(saved_reg_s6)->s3, pseudo152->s4, pseudo130->s5. Need arg0 as a separate long-lived pseudo so var_s3 moves to s3 and saved_reg_s6 to s6. Saved best 18fbf9896eae753d8d7a restored.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795956074.270883,
+  "score_before": 586,
+  "score_after": 586,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f6901984702a8290bbbefecf5ee6230f99b27e16b11f316c35008a4fb010e5bf"
  }
 ]
