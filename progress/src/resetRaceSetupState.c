@@ -17,7 +17,7 @@ extern void *gameState;
 extern s16 localPlayerSlot;
 extern s8 D_80125592;
 
-void func_80059AEC(void) {
+/* Resets the race setup fields in gameState and the local player slot, then refreshes the race slot tables. */ void resetRaceSetupState(void) {
     M2C_FIELD(gameState, s16 *, 0x34C0) = 2;
     localPlayerSlot = 0;
     D_80125592 = 1;
