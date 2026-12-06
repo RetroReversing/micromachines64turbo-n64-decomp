@@ -20,8 +20,8 @@ s32 addFormattedTextEntry(char *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_800684A0(void);
 s32 func_8006862C(s32);
 
-/* Checks controller pak readiness and updates the status screen and timeout. */ s32 updateControllerPakStatus(void) {
-    s32 sp28[4];
+/* Checks each controller pak, shows the pak-status or ready screen, and returns 1 once the pak check should be dismissed. */ /* Checks controller pak readiness and updates the status screen and timeout. */ s32 updateControllerPakStatus(void) {
+    s32 pakStatuses[4];
     s32 controllerIndex;
     s32 pakStatus;
     s32 allPaksReady;
@@ -45,7 +45,7 @@ s32 func_8006862C(s32);
     controllerIndex = 0;
     do {
         pakStatus = func_800364FC(controllerIndex & 0xFF);
-        sp28[controllerIndex & 0xFF] = pakStatus;
+        pakStatuses[controllerIndex & 0xFF] = pakStatus;
         if ((pakStatus == 0) || (pakStatus == 2) || (pakStatus == 8)) {
             allPaksReady = 0;
             D_800AD20F |= 1 << controllerIndex;
