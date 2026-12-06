@@ -50,7 +50,7 @@ extern f64 D_800CE4E0;
 extern f32 D_800CE4E8;
 extern f32 D_800CE4EC;
 extern s32 D_80108210;
-extern void *D_80108220;
+extern void *raceHudBase;
 extern u8 D_80125FEC;
 extern s32 D_80126000;
 extern s32 D_80202898;
@@ -158,23 +158,23 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
   *((s32 **) inline_fn(0)) = (void *) (temp_v1_6 + 8);
   *((s32 *) (((char *) temp_v1_6) + 0)) = 0x03880010;
   *((s32 **) (((char *) temp_v1_6) + 4)) = (void *) (((char *) (&D_80108210)) - 8);
-  temp_v1_7 = *((u8 *) (((char *) D_80108220) + 0x5D6));
+  temp_v1_7 = *((u8 *) (((char *) raceHudBase) + 0x5D6));
   switch (temp_v1_7)
   {
     case 0:
       D_80125FEC = 0;
       temp_s0 = func_800EA908(0x6A);
       sprintf(&D_80126000, temp_s0, func_800588E4(0U));
-      if ((!(isMenuAnimRunning(*((u8 *) (((char *) D_80108220) + 0x5C8))) & 0xFF)) && (!(isMenuAnimRunning(*((u8 *) (((char *) D_80108220) + 0xFCD))) & 0xFF)))
+      if ((!(isMenuAnimRunning(*((u8 *) (((char *) raceHudBase) + 0x5C8))) & 0xFF)) && (!(isMenuAnimRunning(*((u8 *) (((char *) raceHudBase) + 0xFCD))) & 0xFF)))
     {
-      *((u8 *) (((char *) D_80108220) + 0x5D6)) = 1U;
+      *((u8 *) (((char *) raceHudBase) + 0x5D6)) = 1U;
     }
       break;
 
     case 1:
-      *((u8 *) (((char *) D_80108220) + 0x5D6)) = 2U;
-      startMenuAnim(D_80108220 + 0x5CF, 1, 0xF, 0, -0xC8, 0x28, 1);
-      startMenuAnim(D_80108220 + 0x56C, 2, 0xF, 0, 0xA0, 0, 1);
+      *((u8 *) (((char *) raceHudBase) + 0x5D6)) = 2U;
+      startMenuAnim(raceHudBase + 0x5CF, 1, 0xF, 0, -0xC8, 0x28, 1);
+      startMenuAnim(raceHudBase + 0x56C, 2, 0xF, 0, 0xA0, 0, 1);
       break;
       block_33:
     startMenuAnim(var_a0, 2, 0xF, 0, -0xDC, 0x40, 1);
@@ -187,22 +187,22 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
 
     case 2:
       D_80125FEC = 0;
-      if (!(isMenuAnimRunning(*((u8 *) (((char *) D_80108220) + 0x5CF))) & 0xFF))
+      if (!(isMenuAnimRunning(*((u8 *) (((char *) raceHudBase) + 0x5CF))) & 0xFF))
     {
-      if ((*((u8 *) (((char *) D_80108220) + 0x5D7))) == (raceObjectCount - 1))
+      if ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) == (raceObjectCount - 1))
       {
         temp_v0 = temp_s2 * 0xC;
         if (((u8) (*((u8 *) (((char *) (temp_s3 + temp_v0)) + 0x39A)))) >= ((u8) (*((u8 *) (((char *) (temp_s4 + temp_v0)) + 0x39A)))))
         {
-          *((u8 *) (((char *) D_80108220) + 0x5D6)) = 5U;
-          startMenuAnim(D_80108220 + 0x5CA, 2, 0xF, 0, -0xC8, 0x3C, 1);
-          startMenuAnim(D_80108220 + 0x5CB, 3, 7, 7, 0x155, -0x2AA, 1);
-          startMenuAnim(D_80108220 + 0x5CC, 3, 7, 7, 0x1C7, 0, 1);
-          startMenuAnim(D_80108220 + 0x5CD, 3, 7, 7, 0, 0x1C7, 1);
+          *((u8 *) (((char *) raceHudBase) + 0x5D6)) = 5U;
+          startMenuAnim(raceHudBase + 0x5CA, 2, 0xF, 0, -0xC8, 0x3C, 1);
+          startMenuAnim(raceHudBase + 0x5CB, 3, 7, 7, 0x155, -0x2AA, 1);
+          startMenuAnim(raceHudBase + 0x5CC, 3, 7, 7, 0x1C7, 0, 1);
+          startMenuAnim(raceHudBase + 0x5CD, 3, 7, 7, 0, 0x1C7, 1);
         }
         else
         {
-          if ((*((u8 *) (((char *) D_80108220) + 0x5D7))) == (raceObjectCount - 1))
+          if ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) == (raceObjectCount - 1))
           {
             temp_v0_2 = temp_s2 * 0xC;
             var_s0 = *((u8 *) (((char *) (temp_s3 + temp_v0_2)) + 0x39A));
@@ -222,18 +222,18 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
       else
       {
         block_14:
-        *((u8 *) (((char *) D_80108220) + 0x5D6)) = 3U;
+        *((u8 *) (((char *) raceHudBase) + 0x5D6)) = 3U;
 
-        startMenuAnim(D_80108220 + 0x5C8, 1, 0x15, 0, 0, 0, 1);
-        startMenuAnim(D_80108220 + 0x5D1, 0, 7, 0xF, -0x2AA, -0x155, 1);
-        startMenuAnim(D_80108220 + 0x5D2, 0, 7, 0xF, 0, 0, 1);
-        startMenuAnim(D_80108220 + 0x5D3, 0, 7, 0xF, 0x1C7, 0xE3, 1);
-        startMenuAnim(D_80108220 + 0x5CE, 2, 0xF, 7, -0x55, 0x96, 1);
-        startMenuAnim(D_80108220 + 0x5CF, 2, 7, 7, 0x28, -0x6E, 1);
-        startMenuAnim(D_80108220 + 0x5D0, 2, 0xF, 7, 0x4B0, 0xBB8, 1);
+        startMenuAnim(raceHudBase + 0x5C8, 1, 0x15, 0, 0, 0, 1);
+        startMenuAnim(raceHudBase + 0x5D1, 0, 7, 0xF, -0x2AA, -0x155, 1);
+        startMenuAnim(raceHudBase + 0x5D2, 0, 7, 0xF, 0, 0, 1);
+        startMenuAnim(raceHudBase + 0x5D3, 0, 7, 0xF, 0x1C7, 0xE3, 1);
+        startMenuAnim(raceHudBase + 0x5CE, 2, 0xF, 7, -0x55, 0x96, 1);
+        startMenuAnim(raceHudBase + 0x5CF, 2, 7, 7, 0x28, -0x6E, 1);
+        startMenuAnim(raceHudBase + 0x5D0, 2, 0xF, 7, 0x4B0, 0xBB8, 1);
         func_800FEEAC_code_800F784C();
       }
-      if ((*((u8 *) (((char *) D_80108220) + 0x5D7))) == (raceObjectCount - 1))
+      if ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) == (raceObjectCount - 1))
       {
         temp_v0_3 = temp_s4 + (temp_s2 * 0xC);
         *((s8 *) (((char *) temp_v0_3) + 0x39A)) = 0;
@@ -253,16 +253,16 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
       break;
 
     case 3:
-      if (!(isMenuAnimRunning(*((u8 *) (((char *) D_80108220) + 0x5CF))) & 0xFF))
+      if (!(isMenuAnimRunning(*((u8 *) (((char *) raceHudBase) + 0x5CF))) & 0xFF))
     {
-      *((u8 *) (((char *) D_80108220) + 0x5D6)) = 4U;
-      startMenuAnim(D_80108220 + 0x5CF, 3, 6, 1, -0x6E, 0x64, 1);
-      startMenuAnim(D_80108220 + 0x56C, 3, 0xF, 0, 0, 0xA0, 1);
+      *((u8 *) (((char *) raceHudBase) + 0x5D6)) = 4U;
+      startMenuAnim(raceHudBase + 0x5CF, 3, 6, 1, -0x6E, 0x64, 1);
+      startMenuAnim(raceHudBase + 0x56C, 3, 0xF, 0, 0, 0xA0, 1);
     }
       break;
 
     case 4:
-      if (!(isMenuAnimRunning(*((u8 *) (((char *) D_80108220) + 0x5C8))) & 0xFF))
+      if (!(isMenuAnimRunning(*((u8 *) (((char *) raceHudBase) + 0x5C8))) & 0xFF))
     {
       func_800FA710_code_800F784C();
     }
@@ -270,54 +270,54 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
 
     case 5:
       D_80125FEC = 0;
-      if ((((!(isMenuAnimRunning(*((u8 *) (((char *) D_80108220) + 0x5CA))) & 0xFF)) && (!(isMenuAnimRunning(*((u8 *) (((char *) D_80108220) + 0x5CB))) & 0xFF))) && (!(isMenuAnimRunning(*((u8 *) (((char *) D_80108220) + 0x5CC))) & 0xFF))) && (!(isMenuAnimRunning(*((u8 *) (((char *) D_80108220) + 0x5CD))) & 0xFF)))
+      if ((((!(isMenuAnimRunning(*((u8 *) (((char *) raceHudBase) + 0x5CA))) & 0xFF)) && (!(isMenuAnimRunning(*((u8 *) (((char *) raceHudBase) + 0x5CB))) & 0xFF))) && (!(isMenuAnimRunning(*((u8 *) (((char *) raceHudBase) + 0x5CC))) & 0xFF))) && (!(isMenuAnimRunning(*((u8 *) (((char *) raceHudBase) + 0x5CD))) & 0xFF)))
     {
       func_8002FCDC(0x3E, 0, 0x7F, 0);
-      *((u8 *) (((char *) D_80108220) + 0x5D6)) = 6U;
-      *((s16 *) (((char *) D_80108220) + 0x5D4)) = 0x10;
+      *((u8 *) (((char *) raceHudBase) + 0x5D6)) = 6U;
+      *((s16 *) (((char *) raceHudBase) + 0x5D4)) = 0x10;
     }
       break;
 
     case 6:
       D_80125FEC = 1;
-      temp_v0_4 = *((s16 *) (((char *) D_80108220) + 0x5D4));
+      temp_v0_4 = *((s16 *) (((char *) raceHudBase) + 0x5D4));
       if (temp_v0_4 > 0)
     {
-      *((s16 *) (((char *) D_80108220) + 0x5D4)) = (s16) (temp_v0_4 - 1);
+      *((s16 *) (((char *) raceHudBase) + 0x5D4)) = (s16) (temp_v0_4 - 1);
     }
     else
     {
-      startMenuAnim(D_80108220 + 0x5CA, 3, 0xF, 0, -0x5C, -0xC8, 1);
-      startMenuAnim(D_80108220 + 0x5CE, 3, 0xF, 0, -0x55, -0xFA, 1);
-      startMenuAnim(D_80108220 + 0x5CF, 3, 0xF, 0, 0x28, 0x28, 1);
-      startMenuAnim(D_80108220 + 0x5D0, 3, 0xF, 0, 0x4B0, 0x4B0, 1);
-      startMenuAnim(D_80108220 + 0x56C, 3, 0xF, 0, 0, 0xA0, 1);
-      *((u8 *) (((char *) D_80108220) + 0x5D6)) = 7U;
+      startMenuAnim(raceHudBase + 0x5CA, 3, 0xF, 0, -0x5C, -0xC8, 1);
+      startMenuAnim(raceHudBase + 0x5CE, 3, 0xF, 0, -0x55, -0xFA, 1);
+      startMenuAnim(raceHudBase + 0x5CF, 3, 0xF, 0, 0x28, 0x28, 1);
+      startMenuAnim(raceHudBase + 0x5D0, 3, 0xF, 0, 0x4B0, 0x4B0, 1);
+      startMenuAnim(raceHudBase + 0x56C, 3, 0xF, 0, 0, 0xA0, 1);
+      *((u8 *) (((char *) raceHudBase) + 0x5D6)) = 7U;
     }
       break;
 
     case 7:
-      if (!(isMenuAnimRunning(*((u8 *) (((char *) D_80108220) + 0x5CA))) & 0xFF))
+      if (!(isMenuAnimRunning(*((u8 *) (((char *) raceHudBase) + 0x5CA))) & 0xFF))
     {
       func_800FA710_code_800F784C();
     }
       break;
 
     case 8:
-      if (!(isMenuAnimRunning(*((u8 *) (((char *) D_80108220) + 0x5C8))) & 0xFF))
+      if (!(isMenuAnimRunning(*((u8 *) (((char *) raceHudBase) + 0x5C8))) & 0xFF))
     {
-      *((u8 *) (((char *) D_80108220) + 0x5D6)) = 9U;
+      *((u8 *) (((char *) raceHudBase) + 0x5D6)) = 9U;
       func_80059058();
       func_800F676C_code_800F4F08();
       func_800F5A04_code_800F4F08(3);
-      startMenuAnim(D_80108220 + 0xFCC, 2, 0xF, 0x5A, 0x140, 0, 1);
-      startMenuAnim(D_80108220 + 0xFCD, 2, 0xF, 0, -0xDC, 0x40, 1);
+      startMenuAnim(raceHudBase + 0xFCC, 2, 0xF, 0x5A, 0x140, 0, 1);
+      startMenuAnim(raceHudBase + 0xFCD, 2, 0xF, 0, -0xDC, 0x40, 1);
     }
       break;
 
   }
 
-  temp_v1_8 = *((u8 *) (((char *) D_80108220) + 0x5D6));
+  temp_v1_8 = *((u8 *) (((char *) raceHudBase) + 0x5D6));
   switch (temp_v1_8)
   {
     case 0:
@@ -331,10 +331,10 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
   }
 
   temp_s0_2 = func_800EA908(0x6A);
-  sprintf(D_80108220 + 6, temp_s0_2, func_800588E4(0U));
-  func_800578C4(D_80108220 + 0x1AC, arg2, 0);
-  func_80057B60(&D_80126000, D_80108220 + 0x1AC, 0);
-  temp_v1_8 = *((u8 *) (((char *) D_80108220) + 0x5D6));
+  sprintf(raceHudBase + 6, temp_s0_2, func_800588E4(0U));
+  func_800578C4(raceHudBase + 0x1AC, arg2, 0);
+  func_80057B60(&D_80126000, raceHudBase + 0x1AC, 0);
+  temp_v1_8 = *((u8 *) (((char *) raceHudBase) + 0x5D6));
   if (((s32) temp_v1_8) < 8)
   {
     if (((s32) temp_v1_8) >= 2)
@@ -342,32 +342,32 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
       switch ((s32) temp_v1_8)
       {
         case 2:
-          *((s16 *) (((char *) (D_80108220 + ((*((u8 *) (((char *) D_80108220) + 0x5D7))) * 8))) + 0x570)) = func_80057108(*((u8 *) (((char *) D_80108220) + 0x5CF)));
+          *((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x570)) = func_80057108(*((u8 *) (((char *) raceHudBase) + 0x5CF)));
           break;
 
         case 3:
 
         case 4:
-          *((s16 *) (((char *) (D_80108220 + ((*((u8 *) (((char *) D_80108220) + 0x5D7))) * 8))) + 0x58E)) = func_80057108(*((u8 *) (((char *) D_80108220) + 0x5D1)));
-          *((s16 *) (((char *) (D_80108220 + ((*((u8 *) (((char *) D_80108220) + 0x5D7))) * 8))) + 0x590)) = func_80057108(*((u8 *) (((char *) D_80108220) + 0x5D2)));
-          *((s16 *) (((char *) (D_80108220 + ((*((u8 *) (((char *) D_80108220) + 0x5D7))) * 8))) + 0x592)) = func_80057108(*((u8 *) (((char *) D_80108220) + 0x5D3)));
-          var_a0_2 = *((u8 *) (((char *) D_80108220) + 0x5CE));
+          *((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x58E)) = func_80057108(*((u8 *) (((char *) raceHudBase) + 0x5D1)));
+          *((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x590)) = func_80057108(*((u8 *) (((char *) raceHudBase) + 0x5D2)));
+          *((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x592)) = func_80057108(*((u8 *) (((char *) raceHudBase) + 0x5D3)));
+          var_a0_2 = *((u8 *) (((char *) raceHudBase) + 0x5CE));
           goto read_ce;
 
         case 7:
-          var_a0_2 = *((u8 *) (((char *) D_80108220) + 0x5CE));
+          var_a0_2 = *((u8 *) (((char *) raceHudBase) + 0x5CE));
           read_ce:
-        *((s16 *) (((char *) (D_80108220 + ((*((u8 *) (((char *) D_80108220) + 0x5D7))) * 8))) + 0x56E)) = func_80057108(var_a0_2);
+        *((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x56E)) = func_80057108(var_a0_2);
 
-          *((s16 *) (((char *) (D_80108220 + ((*((u8 *) (((char *) D_80108220) + 0x5D7))) * 8))) + 0x570)) = func_80057108(*((u8 *) (((char *) D_80108220) + 0x5CF)));
-          *((s16 *) (((char *) (D_80108220 + ((*((u8 *) (((char *) D_80108220) + 0x5D7))) * 8))) + 0x572)) = func_80057108(*((u8 *) (((char *) D_80108220) + 0x5D0)));
+          *((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x570)) = func_80057108(*((u8 *) (((char *) raceHudBase) + 0x5CF)));
+          *((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x572)) = func_80057108(*((u8 *) (((char *) raceHudBase) + 0x5D0)));
           break;
 
       }
 
-      func_800578C4(D_80108220 + 0x54C, 0, func_80057108(*((u8 *) (((char *) D_80108220) + 0x56C))));
-      func_80057B60(func_800588E4(*((u8 *) (((char *) D_80108220) + 0x5D7))), D_80108220 + 0x54C, 0);
-      var_fs1 = (f32) (*((s16 *) (((char *) (D_80108220 + ((*((u8 *) (((char *) D_80108220) + 0x5D7))) * 8))) + 0x56E)));
+      func_800578C4(raceHudBase + 0x54C, 0, func_80057108(*((u8 *) (((char *) raceHudBase) + 0x56C))));
+      func_80057B60(func_800588E4(*((u8 *) (((char *) raceHudBase) + 0x5D7))), raceHudBase + 0x54C, 0);
+      var_fs1 = (f32) (*((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x56E)));
       if (var_fs1 < 0.0f)
       {
         var_fs1 = 0.0f;
@@ -399,19 +399,19 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
       *((s32 *) (((char *) temp_s2_2) + 0)) = 0x01040040;
       temp_s0_3 = osVirtualToPhysical(temp_s5);
       *((s32 *) (((char *) temp_s2_2) + 4)) = (s32) ((temp_s0_3 - osVirtualToPhysical(*((s32 *) inline_fn(0x1C)))) + 0x01000000);
-      temp_v0_5 = D_80108220 + ((*((u8 *) (((char *) D_80108220) + 0x5D7))) * 8);
+      temp_v0_5 = raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8);
       *((s16 *) (((char *) temp_v0_5) + 0x56E)) = (s16) ((s32) (((f32) (*((s16 *) (((char *) temp_v0_5) + 0x56E)))) * ((f32) (D_800CE4E0 / ((f64) var_fs0)))));
-      *((s16 *) (((char *) (D_80108220 + ((*((u8 *) (((char *) D_80108220) + 0x5D7))) * 8))) + 0x572)) = 0;
+      *((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x572)) = 0;
       if ((var_fs1 < D_800CE4E8) && (D_80125FEC == 0))
       {
-        temp_a2 = *((u8 *) (((char *) D_80108220) + 0x5D7));
+        temp_a2 = *((u8 *) (((char *) raceHudBase) + 0x5D7));
         ;
-        func_80046020(*((s32 *) (((char *) ((temp_a2 * 4) + D_80108220)) + 0x5B0)), ((temp_a2 * 8) + 0x56E) + D_80108220, ((temp_a2 * 8) + 0x58E) + D_80108220, D_80108220);
+        func_80046020(*((s32 *) (((char *) ((temp_a2 * 4) + raceHudBase)) + 0x5B0)), ((temp_a2 * 8) + 0x56E) + raceHudBase, ((temp_a2 * 8) + 0x58E) + raceHudBase, raceHudBase);
         sp70[0] = 0xCCC;
         sp70[1] = 0xCCC;
         sp70[2] = 0xCCC;
-        func_8004B210(((*((s32 *) (((char *) (((*((u8 *) (((char *) D_80108220) + 0x5D7))) * 4) + D_80108220)) + 0x5B0))) * 0x54) + ((char *) (&D_80202898)), sp70);
-        emitObjectDisplayList(((*((s32 *) (((char *) (((*((u8 *) (((char *) D_80108220) + 0x5D7))) * 4) + D_80108220)) + 0x5B0))) * 0x54) + ((char *) (&D_80202898)));
+        func_8004B210(((*((s32 *) (((char *) (((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 4) + raceHudBase)) + 0x5B0))) * 0x54) + ((char *) (&D_80202898)), sp70);
+        emitObjectDisplayList(((*((s32 *) (((char *) (((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 4) + raceHudBase)) + 0x5B0))) * 0x54) + ((char *) (&D_80202898)));
       }
       temp_v1_10 = *((s32 **) inline_fn(0));
       *((s32 **) inline_fn(0)) = (void *) (temp_v1_10 + 8);
@@ -419,24 +419,24 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
       *((s32 *) (((char *) temp_v1_10) + 4)) = 0;
     }
   }
-  temp_v1_11 = *((u8 *) (((char *) D_80108220) + 0x5D6));
+  temp_v1_11 = *((u8 *) (((char *) raceHudBase) + 0x5D6));
   if (((s32) temp_v1_11) < 8)
   {
     if (((s32) temp_v1_11) >= 5)
     {
-      sp80[0] = func_80057108(*((u8 *) (((char *) D_80108220) + 0x5CB)));
-      sp80[1] = func_80057108(*((u8 *) (((char *) D_80108220) + 0x5CC)));
-      sp80[2] = func_80057108(*((u8 *) (((char *) D_80108220) + 0x5CD)));
+      sp80[0] = func_80057108(*((u8 *) (((char *) raceHudBase) + 0x5CB)));
+      sp80[1] = func_80057108(*((u8 *) (((char *) raceHudBase) + 0x5CC)));
+      sp80[2] = func_80057108(*((u8 *) (((char *) raceHudBase) + 0x5CD)));
       sp5C = 0x1F4;
-      if ((*((u8 *) (((char *) D_80108220) + 0x5D6))) == 7)
+      if ((*((u8 *) (((char *) raceHudBase) + 0x5D6))) == 7)
       {
-        sp58 = func_80057108(*((u8 *) (((char *) D_80108220) + 0x5CA)));
+        sp58 = func_80057108(*((u8 *) (((char *) raceHudBase) + 0x5CA)));
         sp5A = 0x3C;
       }
       else
       {
         sp58 = -0x5C;
-        var_v0 = func_80057108(*((u8 *) (((char *) D_80108220) + 0x5CA)));
+        var_v0 = func_80057108(*((u8 *) (((char *) raceHudBase) + 0x5CA)));
         sp5A = var_v0;
       }
       temp_s3_2 = *((volatile s32 *) (((char *) renderState) + 0x11308));
@@ -499,7 +499,7 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
   *((s32 **) inline_fn(0)) = (void *) (temp_v1_16 + 8);
   *((s32 *) (((char *) temp_v1_16) + 0)) = 0xBD000000;
   *((s32 *) (((char *) temp_v1_16) + 4)) = 0;
-  if ((*((u8 *) (((char *) D_80108220) + 0x5D6))) != 9)
+  if ((*((u8 *) (((char *) raceHudBase) + 0x5D6))) != 9)
   {
     sp58 = 0x5A;
     sp5A = -0xF;
@@ -507,7 +507,7 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
     sp80[0] = 0xB6;
     sp80[1] = -0xEE;
     sp80[2] = 0;
-    temp_v1_17 = *((u8 *) (((char *) D_80108220) + 0x5D6));
+    temp_v1_17 = *((u8 *) (((char *) raceHudBase) + 0x5D6));
     if (((s32) temp_v1_17) >= 5)
     {
       goto move_x;
@@ -516,10 +516,10 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
     {
       goto move_x;
     }
-    sp5A = ((u16) sp5A) + func_80057108(*((u8 *) (((char *) D_80108220) + 0x5C8)));
+    sp5A = ((u16) sp5A) + func_80057108(*((u8 *) (((char *) raceHudBase) + 0x5C8)));
     goto done_move;
     move_x:
-    sp58 = ((u16) sp58) + func_80057108(*((u8 *) (((char *) D_80108220) + 0x5C8)));
+    sp58 = ((u16) sp58) + func_80057108(*((u8 *) (((char *) raceHudBase) + 0x5C8)));
 
     done_move:
     ;
@@ -556,9 +556,9 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
   {
     D_800AD1B0 = 1;
     func_800F784C_code_800F784C(0xC, 1, 0);
-    startMenuAnim(D_80108220 + 0xFCD, 3, 0xF, 0, 0x40, -0xDC, 1);
-    startMenuAnim(D_80108220 + 0x5C8, 3, 0xF, 0, 0, 0x2BC, 1);
-    startMenuAnim(D_80108220 + 0x5C9, 3, 0xF, 0, 0, 0x1000, 1);
+    startMenuAnim(raceHudBase + 0xFCD, 3, 0xF, 0, 0x40, -0xDC, 1);
+    startMenuAnim(raceHudBase + 0x5C8, 3, 0xF, 0, 0, 0x2BC, 1);
+    startMenuAnim(raceHudBase + 0x5C9, 3, 0xF, 0, 0, 0x1000, 1);
   }
 }
 

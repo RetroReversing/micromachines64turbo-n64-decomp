@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK startMenuAnim(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
-M2C_UNK func_800579AC(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
+M2C_UNK initHudPanel(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
 M2C_UNK func_80059360(M2C_UNK *, s32);              /* extern */
 M2C_UNK func_8005991C();                            /* extern */
 M2C_UNK func_800E6A18(s32, M2C_UNK, M2C_UNK);       /* extern */
@@ -49,8 +49,8 @@ void func_800E706C(void) {
     func_80059360(&D_80125540, func_800EA908(0xD3));
     func_80059360(&D_80125568, func_800EA908(0xD4));
     func_800E6C9C(5, 3);
-    func_800579AC(&D_800BBB50, 3, 2, 0, -0xA0, -0x46, 0x130, 0xC);
-    func_800579AC(&D_800BBB70, 1, 1, 1, 0, -0x20, 0x80, 0x30);
+    initHudPanel(&D_800BBB50, 3, 2, 0, -0xA0, -0x46, 0x130, 0xC);
+    initHudPanel(&D_800BBB70, 1, 1, 1, 0, -0x20, 0x80, 0x30);
     do {
         func_802248D4_code_80222D60((var_s0 * 0x38) + D_800BBB90, &D_800BD0A0, 3, 0, 0, 0xAA, -8, (s32) (s16) ((var_s0 * 0x14) - 0x23), 0xCE, 0x10);
         var_s0 += 1;

@@ -1,4 +1,4 @@
-s32 func_800579AC(s32 *, s32, s32, s32, s32, s32, s32, s32);
+s32 initHudPanel(s32 *, s32, s32, s32, s32, s32, s32, s32);
 s32 func_80057B60(s32 *, s32 *, s32);
 s32 func_80059360(s32 *, s32 *);
 s32 func_8006862C(s32);
@@ -88,8 +88,8 @@ s32 func_800686B4(s32 arg0_in)
   }
   if (var_v0 == 0)
   {
-    func_800579AC(&D_800BD930, 1, 1, 1, -0xA0, -0x66, 0x140, 0x90);
-    func_800579AC(&D_800BD950, 3, 1, 2, -0xA0, -0x84, 0x140, 0x90);
+    initHudPanel(&D_800BD930, 1, 1, 1, -0xA0, -0x66, 0x140, 0x90);
+    initHudPanel(&D_800BD950, 3, 1, 2, -0xA0, -0x84, 0x140, 0x90);
     if ((var_s3 & 0xFF) == 1)
     {
       func_80059360(&D_800BD970, &D_800271D0);

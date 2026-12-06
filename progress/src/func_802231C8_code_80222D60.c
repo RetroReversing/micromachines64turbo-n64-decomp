@@ -1,6 +1,6 @@
 s32 playSfx(s32);
 s32 startMenuAnim(void *, s32, s32, s32, s32, s32, s32);
-s32 func_800579AC(void *, s8, s8, s8, s32, s32, u16, u16);
+s32 initHudPanel(void *, s8, s8, s8, s32, s32, u16, u16);
 s32 func_800E6A18(s32, s32, s32);
 s32 func_800E6C9C(u32, s8);
 s32 func_800E8F1C(void *);
@@ -32,10 +32,10 @@ void func_802231C8_code_80222D60(void) {
     do {
         s32 off = var_s1 * 0x38;
         func_802248D4_code_80222D60((void *)(off + baseAddr), (s32) &D_800BD0A0, 3, 0, 0U, 0xAAU, -0x50, (s32) (s16) (var_s1 * 0x14 - 0x20), 0x62, 0x10);
-        func_800579AC((var_s1 << 5) + (u8 *) &D_800BBB90, 3, 0, 1, -0x60, (s32) (s16) (var_s1 * 0x14 - 0x30), 0x80U, 0xCU);
+        initHudPanel((var_s1 << 5) + (u8 *) &D_800BBB90, 3, 0, 1, -0x60, (s32) (s16) (var_s1 * 0x14 - 0x30), 0x80U, 0xCU);
         var_s1 += 1;
     } while (var_s1 < 7);
-    func_800579AC(&D_800BBB70, 3, 2, 0, -0xA0, -0x46, 0x130U, 0xCU);
+    initHudPanel(&D_800BBB70, 3, 2, 0, -0xA0, -0x46, 0x130U, 0xCU);
     func_802248D4_code_80222D60(&D_800BBDF8, (s32) &D_800BD0A0, 3, 0, 0U, 0xAAU, 0x74, 0x58, 0x38, 0x18);
     var_a0 = (s32) gameState;
     {

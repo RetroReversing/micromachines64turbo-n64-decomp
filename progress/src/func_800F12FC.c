@@ -1,4 +1,4 @@
-void func_800577C0(void *arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4, s16 arg5);
+void setHudPanelTint(void *arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4, s16 arg5);
 extern f32 D_800CE18C;
 extern f32 D_800CE190;
 extern f32 D_800CE194;
@@ -57,5 +57,5 @@ void func_800F12FC(void *arg0)
   {
     D_80108168 = 0.0f;
   }
-  func_800577C0(arg0, alpha, red, green, *((s32 *) (((s8 *) arg0) + 0x18)), *((s16 *) (((s8 *) arg0) + 0x1C)));
+  setHudPanelTint(arg0, alpha, red, green, *((s32 *) (((s8 *) arg0) + 0x18)), *((s16 *) (((s8 *) arg0) + 0x1C)));
 }

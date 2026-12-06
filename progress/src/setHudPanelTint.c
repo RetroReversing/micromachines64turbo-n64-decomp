@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800577C0(void *arg0, s8 arg1, s8 arg2, s8 arg3, s32 arg4, u16 arg5) {
+void setHudPanelTint(void *arg0, s8 arg1, s8 arg2, s8 arg3, s32 arg4, u16 arg5) {
     if (arg0 != NULL) {
         M2C_FIELD(arg0, s8 *, 0xA) = arg1;
         M2C_FIELD(arg0, s8 *, 0xB) = arg2;

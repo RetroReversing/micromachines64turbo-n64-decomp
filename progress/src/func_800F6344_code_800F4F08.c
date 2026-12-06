@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK func_800F5A04_code_800F4F08(M2C_UNK);       /* extern */
 extern void *gameState;
 extern s32 D_80108204;
-extern void *D_80108220;
+extern void *raceHudBase;
 
 void func_800F6344_code_800F4F08(void) {
     s32 var_v0;
@@ -52,6 +52,6 @@ void func_800F6344_code_800F4F08(void) {
         break;
 
 }
-    M2C_FIELD(D_80108220, s8 *, 0xFF3) = 0;
+    M2C_FIELD(raceHudBase, s8 *, 0xFF3) = 0;
     func_800F5A04_code_800F4F08(0);
 }

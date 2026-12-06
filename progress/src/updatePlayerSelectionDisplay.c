@@ -10,7 +10,7 @@ s32 func_800F784C_code_800F784C();
 s32 func_800FD614_code_800F784C();
 extern s32 raceObjectCount;
 extern void *gameState;
-extern void *D_80108220;
+extern void *raceHudBase;
 inline static u32 inline_fn(s8 *arg0)
 {
   return *((u8 *) (arg0 + 0x70));
@@ -27,52 +27,52 @@ inline static u32 inline_fn(s8 *arg0)
   s32 highlightOffset;
   s32 selectionPhase;
   baseY = arg2;
-  func_80057108(*((u8 *) (((s8 *) D_80108220) + 0x84C)));
-  selectionPhase = *((u8 *) (((s8 *) D_80108220) + 0x850));
+  func_80057108(*((u8 *) (((s8 *) raceHudBase) + 0x84C)));
+  selectionPhase = *((u8 *) (((s8 *) raceHudBase) + 0x850));
   switch (selectionPhase)
   {
     case 0:
-      if (!(isMenuAnimRunning(*((u8 *) (((s8 *) D_80108220) + 0xFCD))) & 0xFF) && !(isMenuAnimRunning(*((u8 *) (((s8 *) D_80108220) + 0xFCE))) & 0xFF))
+      if (!(isMenuAnimRunning(*((u8 *) (((s8 *) raceHudBase) + 0xFCD))) & 0xFF) && !(isMenuAnimRunning(*((u8 *) (((s8 *) raceHudBase) + 0xFCE))) & 0xFF))
       {
-        *((u8 *) (((s8 *) D_80108220) + 0x850)) = 1U;
-        startMenuAnim((s8 *) D_80108220 + 0x84C, 3, 0xF, 0, 0, 0x140, 1);
+        *((u8 *) (((s8 *) raceHudBase) + 0x850)) = 1U;
+        startMenuAnim((s8 *) raceHudBase + 0x84C, 3, 0xF, 0, 0, 0x140, 1);
       }
       break;
 
     case 1:
-      if (!(isMenuAnimRunning(*((u8 *) (((s8 *) D_80108220) + 0x84C))) & 0xFF))
+      if (!(isMenuAnimRunning(*((u8 *) (((s8 *) raceHudBase) + 0x84C))) & 0xFF))
       {
-        *((u8 *) (((s8 *) D_80108220) + 0x850)) = 2U;
-        *((s8 *) (((s8 *) D_80108220) + 0x84F)) = 0;
+        *((u8 *) (((s8 *) raceHudBase) + 0x850)) = 2U;
+        *((s8 *) (((s8 *) raceHudBase) + 0x84F)) = 0;
       }
       break;
 
     case 2:
-      blinkTimer = *((s8 *) (((s8 *) D_80108220) + 0x84F));
+      blinkTimer = *((s8 *) (((s8 *) raceHudBase) + 0x84F));
       if (blinkTimer > 0)
       {
-        *((s8 *) (((s8 *) D_80108220) + 0x84F)) = (s8) (blinkTimer - 1);
+        *((s8 *) (((s8 *) raceHudBase) + 0x84F)) = (s8) (blinkTimer - 1);
       }
       else
       {
         shownCount = 0;
-        if (*((s32 *) (((s8 *) D_80108220) + 0x52C + (*((s8 *) (((s8 *) D_80108220) + 0x84E)) * 4))) != 0)
+        if (*((s32 *) (((s8 *) raceHudBase) + 0x52C + (*((s8 *) (((s8 *) raceHudBase) + 0x84E)) * 4))) != 0)
         {
           do
           {
-            if (*((s32 *) (((s8 *) D_80108220) + 0x52C + (*((s8 *) (((s8 *) D_80108220) + 0x84E)) * 4))) != 0)
+            if (*((s32 *) (((s8 *) raceHudBase) + 0x52C + (*((s8 *) (((s8 *) raceHudBase) + 0x84E)) * 4))) != 0)
             {
               if (shownCount == 0)
               {
-                func_800F5CD0_code_800F4F08(*((s8 *) (((s8 *) D_80108220) + 0x84E)), 1, 1);
+                func_800F5CD0_code_800F4F08(*((s8 *) (((s8 *) raceHudBase) + 0x84E)), 1, 1);
               }
               else
               {
-                func_800F5CD0_code_800F4F08(*((s8 *) (((s8 *) D_80108220) + 0x84E)), 1, 0);
+                func_800F5CD0_code_800F4F08(*((s8 *) (((s8 *) raceHudBase) + 0x84E)), 1, 0);
               }
               shownCount += 1;
-              *((s8 *) (((s8 *) D_80108220) + 0x84F)) = 3;
-              *((s32 *) (((s8 *) D_80108220) + 0x52C + (*((s8 *) (((s8 *) D_80108220) + 0x84E)) * 4))) -= 1;
+              *((s8 *) (((s8 *) raceHudBase) + 0x84F)) = 3;
+              *((s32 *) (((s8 *) raceHudBase) + 0x52C + (*((s8 *) (((s8 *) raceHudBase) + 0x84E)) * 4))) -= 1;
             }
             else
             {
@@ -83,26 +83,26 @@ inline static u32 inline_fn(s8 *arg0)
         }
         else
         {
-          startMenuAnim((s8 *) D_80108220 + 0x84D, 3, 0xF, 0, 0, 0x140, 1);
-          *((s8 *) (((s8 *) D_80108220) + 0x850)) = 3;
+          startMenuAnim((s8 *) raceHudBase + 0x84D, 3, 0xF, 0, 0, 0x140, 1);
+          *((s8 *) (((s8 *) raceHudBase) + 0x850)) = 3;
         }
       }
       break;
 
     case 3:
-      if (!(isMenuAnimRunning(*((u8 *) (((s8 *) D_80108220) + 0x84D))) & 0xFF))
+      if (!(isMenuAnimRunning(*((u8 *) (((s8 *) raceHudBase) + 0x84D))) & 0xFF))
       {
-        *((s8 *) (((s8 *) D_80108220) + 0x84E)) = *((s8 *) (((s8 *) D_80108220) + 0x84E)) - 1;
-        if (*((s8 *) (((s8 *) D_80108220) + 0x84E)) < 0)
+        *((s8 *) (((s8 *) raceHudBase) + 0x84E)) = *((s8 *) (((s8 *) raceHudBase) + 0x84E)) - 1;
+        if (*((s8 *) (((s8 *) raceHudBase) + 0x84E)) < 0)
         {
           func_800F784C_code_800F784C(5, 0, 0);
           func_800F6910();
-          startMenuAnim((s8 *) D_80108220 + 0xFCE, 0, 1, 0, 0, 0, 1);
-          func_800FD614_code_800F784C((s8 *) D_80108220 + 0x20C, 5, baseY);
+          startMenuAnim((s8 *) raceHudBase + 0xFCE, 0, 1, 0, 0, 0, 1);
+          func_800FD614_code_800F784C((s8 *) raceHudBase + 0x20C, 5, baseY);
           return;
         }
-        startMenuAnim((s8 *) D_80108220 + 0x84D, 0, 1, 0, 0, 0, 1);
-        *((s8 *) (((s8 *) D_80108220) + 0x850)) = 1;
+        startMenuAnim((s8 *) raceHudBase + 0x84D, 0, 1, 0, 0, 0, 1);
+        *((s8 *) (((s8 *) raceHudBase) + 0x850)) = 1;
       }
       break;
   }
@@ -114,28 +114,28 @@ inline static u32 inline_fn(s8 *arg0)
 
   for (objectIndex = 0; objectIndex < raceObjectCount; ++objectIndex)
   {
-    selectedPlayer = (s8) (*((s8 *) (((s8 *) D_80108220) + 0x84E)));
+    selectedPlayer = (s8) (*((s8 *) (((s8 *) raceHudBase) + 0x84E)));
     highlightAmount = 0xC8;
     if ((selectedPlayer >= objectIndex) && ((highlightAmount = 0, objectIndex == selectedPlayer)))
     {
       highlightOffset = objectIndex << 5;
-      highlightAmount = func_80057108(*((u8 *) (((s8 *) D_80108220) + 0x84D)));
+      highlightAmount = func_80057108(*((u8 *) (((s8 *) raceHudBase) + 0x84D)));
     }
     else
     {
       highlightOffset = objectIndex << 5;
     }
-    func_800578C4((highlightOffset + 0x54C) + D_80108220, arg1, highlightAmount);
-    func_800578C4((highlightOffset + 0x64C) + D_80108220, arg1, highlightAmount);
-    func_800578C4((highlightOffset + 0x74C) + D_80108220, arg1, highlightAmount);
-    func_800578C4((highlightOffset + 0x20C) + D_80108220, baseY, 0);
-    func_800578C4((highlightOffset + 0x30C) + D_80108220, baseY, 0);
+    func_800578C4((highlightOffset + 0x54C) + raceHudBase, arg1, highlightAmount);
+    func_800578C4((highlightOffset + 0x64C) + raceHudBase, arg1, highlightAmount);
+    func_800578C4((highlightOffset + 0x74C) + raceHudBase, arg1, highlightAmount);
+    func_800578C4((highlightOffset + 0x20C) + raceHudBase, baseY, 0);
+    func_800578C4((highlightOffset + 0x30C) + raceHudBase, baseY, 0);
     highlightOffset += 0x40C;
-    func_800578C4(highlightOffset + D_80108220, baseY, 0);
+    func_800578C4(highlightOffset + raceHudBase, baseY, 0);
   }
 
-  func_800FD614_code_800F784C((s8 *) D_80108220 + 0x54C, 3, arg1);
+  func_800FD614_code_800F784C((s8 *) raceHudBase + 0x54C, 3, arg1);
   func_800F6230_code_800F4F08();
-  func_800FD614_code_800F784C((s8 *) D_80108220 + 0x20C, 5, baseY);
+  func_800FD614_code_800F784C((s8 *) raceHudBase + 0x20C, 5, baseY);
   func_800F5E14_code_800F4F08(0);
 }

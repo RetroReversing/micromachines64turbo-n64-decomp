@@ -9,7 +9,7 @@ extern f64 D_800CE408;
 extern f64 D_800CE410;
 extern f32 D_800CE418;
 extern f32 D_800CE41C;
-extern void *D_80108220;
+extern void *raceHudBase;
 extern char D_80108394[];
 extern char D_80108395[];
 extern char D_8010839C[];
@@ -108,7 +108,7 @@ void * __repair_operand;
   sp18 = 0;
   sp1C = 0;
   sp20 = arg1;
-  *((u16 *) (((char *) D_80108220) + 0x978)) = (u16) (((*((u16 *) (((char *) D_80108220) + 0x978))) + 1) % 40);
+  *((u16 *) (((char *) raceHudBase) + 0x978)) = (u16) (((*((u16 *) (((char *) raceHudBase) + 0x978))) + 1) % 40);
   sp48[0] = func_800F8FC8_code_800F784C(D_80108395) & 0xFF;
   sp48[4] = func_800F8FC8_code_800F784C(D_8010839D) & 0xFF;
   sp48[8] = func_800F8FC8_code_800F784C(D_801083A5) & 0xFF;
@@ -129,7 +129,7 @@ void * __repair_operand;
   {
     void *scene;
     angle = sp14;
-    scene = D_80108220;
+    scene = raceHudBase;
     temp_s0_3 = var_s2 * 8;
     temp_v1 = scene + temp_s0_3;
     sp78[0] = (f32) (*((s16 *) (((char *) temp_v1) + 0x54C)));
@@ -139,7 +139,7 @@ void * __repair_operand;
     sp78[2] = temp_fs0 - (sinRadians(temp_fs1) * sp78[1]);
     temp_fs0_2 = sinRadians(temp_fs1) * sp78[0];
     sp78[3] = temp_fs0_2 + (cosRadians(temp_fs1) * sp78[1]);
-    { void *base = D_80108220; s32 off = temp_s0_3; temp_v1_2 = base + off; }
+    { void *base = raceHudBase; s32 off = temp_s0_3; temp_v1_2 = base + off; }
     *((s16 *) (((char *) temp_v1_2) + 0x74C)) = (s16) ((s32) sp78[2]);
     *((s16 *) (((char *) temp_v1_2) + 0x74E)) = (s16) ((s32) sp78[3]);
     var_s2 += 1;
@@ -207,7 +207,7 @@ void * __repair_operand;
     *((u8 *) (((char *) temp_s1) + 0xD)) = (u8) sp48[4];
     *((u8 *) (((char *) temp_s1) + 0xE)) = (u8) sp48[8];
     *((u8 *) (((char *) temp_s1) + 0xF)) = 0xFF;
-    { void *base = D_80108220; s32 offset = var_s2 << 3; temp_v1_12 = base + offset; }
+    { void *base = raceHudBase; s32 offset = var_s2 << 3; temp_v1_12 = base + offset; }
     *((u16 *) (((char *) temp_s1) + 0x10)) = (u16) (*((u16 *) (((char *) temp_v1_12) + 0x74C)));
     *((u16 *) (((char *) temp_s1) + 0x12)) = (u16) (*((u16 *) (((char *) temp_v1_12) + 0x74E)));
     *((s16 *) (((char *) temp_s1) + 0x14)) = 0;
@@ -218,7 +218,7 @@ void * __repair_operand;
     *((u8 *) (((char *) temp_s1) + 0x1D)) = (u8) sp48[5];
     *((u8 *) (((char *) temp_s1) + 0x1E)) = (u8) sp48[9];
     *((u8 *) (((char *) temp_s1) + 0x1F)) = 0xFF;
-    __repair_operand = D_80108220;
+    __repair_operand = raceHudBase;
     temp_v1_13 = var_s2 + 2;
     var_v0 = temp_v1_13;
     if (temp_v1_13 < 0)
@@ -226,7 +226,7 @@ void * __repair_operand;
       var_v0 = var_s2 + 0x41;
     }
     *((u16 *) (((char *) temp_s1) + 0x20)) = (u16) (*((u16 *) (((char *) (__repair_operand + ((temp_v1_13 - ((var_v0 >> 6) << 6)) << 3))) + 0x74C)));
-    __repair_operand = D_80108220;
+    __repair_operand = raceHudBase;
     temp_v1_14 = var_s2 + 2;
     var_v0_2 = temp_v1_14;
     if (temp_v1_14 < 0)
@@ -242,7 +242,7 @@ void * __repair_operand;
     *((u8 *) (((char *) temp_s1) + 0x2D)) = (u8) sp48[6];
     *((u8 *) (((char *) temp_s1) + 0x2E)) = (u8) sp48[10];
     *((u8 *) (((char *) temp_s1) + 0x2F)) = 0xFF;
-    __repair_operand = D_80108220;
+    __repair_operand = raceHudBase;
     temp_v1_15 = var_s2 + 1;
     var_v0_3 = temp_v1_15;
     if (temp_v1_15 < 0)
@@ -250,7 +250,7 @@ void * __repair_operand;
       var_v0_3 = var_s2 + 0x40;
     }
     *((u16 *) (((char *) temp_s1) + 0x30)) = (u16) (*((u16 *) (((char *) (__repair_operand + ((temp_v1_15 - ((var_v0_3 >> 6) << 6)) << 3))) + 0x74C)));
-    __repair_operand = D_80108220;
+    __repair_operand = raceHudBase;
     temp_v1_16 = var_s2 + 1;
     var_v0_4 = temp_v1_16;
     if (temp_v1_16 < 0)

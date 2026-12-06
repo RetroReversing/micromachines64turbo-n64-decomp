@@ -1,11 +1,11 @@
 extern s32 raceObjectCount;
 extern u8 *gameState;
-extern s32 D_80108220;
+extern s32 raceHudBase;
 extern u16 D_8010816C[];
 extern u16 D_80108170[];
 s32 func_800F1D48(s32 a, s32 b, s32 c, s32 d);
 
-void func_800F1D94(s32 arg0) {
+void layoutRaceHudPlayer(s32 arg0) {
     s32 repair_dividend;
     u8 *rec;
     s32 s0;
@@ -20,7 +20,7 @@ s32 __repair_phase_v1;
 
     temp = (arg0 << 7) + 0x320;
     __repair_phase_x = temp;
-    rec = (u8 *)(__repair_phase_x + D_80108220);
+    rec = (u8 *)(__repair_phase_x + raceHudBase);
     c = gameState[0x71];
     if (c == 2) goto L1F0C;
     if (c < 3) {

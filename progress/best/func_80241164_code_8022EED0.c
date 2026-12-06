@@ -1,6 +1,6 @@
 s32 func_800366F0();
 s32 func_80057108();
-s32 func_800577C0();
+s32 setHudPanelTint();
 s32 func_800578C4();
 s32 func_80057B60();
 s32 *func_800EA908();
@@ -101,13 +101,13 @@ void func_80241164_code_8022EED0(unsigned int arg0)
   func_80057B60(((char *) (&D_800BCFB4)) + 3, (((char *) (&D_800BCFB4)) + 3) - 0x1167, 0);
   if ((*((u8 *) (((s8 *) (&D_800BD09E)) + 0))) == 0x16)
   {
-    func_800577C0((&D_800BD09E) - 0x126E, 0x80, 0x80, 0x80, 0, 0x1000);
+    setHudPanelTint((&D_800BD09E) - 0x126E, 0x80, 0x80, 0x80, 0, 0x1000);
     func_80057B60(func_800EA908(0x9F), (&D_800BD09E) - 0x126E, 0);
     return;
   }
   if ((*((u8 *) (&D_800BD09E))) == 0x17)
   {
-    func_800577C0((&D_800BD09E) - 0x126E, 0x80, 0x80, 0x80, 0, 0x1000);
+    setHudPanelTint((&D_800BD09E) - 0x126E, 0x80, 0x80, 0x80, 0, 0x1000);
     func_80057B60(func_800EA908(0x53), (&D_800BD09E) - 0x126E, 0);
     return;
   }
@@ -115,7 +115,7 @@ void func_80241164_code_8022EED0(unsigned int arg0)
     temp_v1 = (*((u8 *) (((s8 *) (&D_800BCFA9)) + 0))) * 0x134;
     if (((*((&D_800BC807) + temp_v1)) == 4) || ((*((&D_800BC806) + temp_v1)) == 4))
     {
-      func_800577C0(&D_800BBE30, 0x80, 0x80, 0x80, 0, 0x1000);
+      setHudPanelTint(&D_800BBE30, 0x80, 0x80, 0x80, 0, 0x1000);
       func_800578C4(&D_800BBE30, (s16) arg0, 0);
       func_80057B60(func_800EA908(0x9C), &D_800BBE30, 0xFFFF);
       func_80225034_code_80222D60((&D_800BD09E) - 0xC3E, (*((u8 *) (((s8 *) (&D_800BD09E)) + 0))) == 0xE, 0x1000);
@@ -278,7 +278,7 @@ void func_80241164_code_8022EED0(unsigned int arg0)
     var_a2 = 0xFFFF;
     goto block_58;
   }
-  func_800577C0((&D_800BD09E) - 0x126E, 0x80, 0x80, 0x80, 0, 0x1000);
+  setHudPanelTint((&D_800BD09E) - 0x126E, 0x80, 0x80, 0x80, 0, 0x1000);
   var_a0 = func_800EA908(0x53);
   var_a2 = 0;
   var_a1_2 = (&D_800BD09E) - 0x126E;

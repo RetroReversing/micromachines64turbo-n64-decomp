@@ -1,5 +1,5 @@
 s16 func_80057108(u8);
-s32 func_800577C0(s32 *, s32, s32, s32, s32, s32);
+s32 setHudPanelTint(s32 *, s32, s32, s32, s32, s32);
 s32 func_800578C4(s32 *, s16, s32);
 s32 func_80057B60(s32 *, s32 *, s32);
 u8 func_800E6A94();
@@ -113,7 +113,7 @@ extern s32 D_80222C30;
       else
       {
         rowRecord = (rowIndex << 5) + ((u8 *)&D_800BBB90);
-        func_800577C0(rowRecord, 0x80, 0x80, 0x80, 0, 0x1000);
+        setHudPanelTint(rowRecord, 0x80, 0x80, 0x80, 0, 0x1000);
         ((s32 (*)(s32 *, s32, s32)) func_800578C4)(rowRecord, labelX >> 0x10, 0);
         func_80057B60(func_800E8B6C(rowIndex), rowRecord, 1);
         entryIndex = 0;

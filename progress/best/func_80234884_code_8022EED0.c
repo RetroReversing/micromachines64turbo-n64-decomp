@@ -114,9 +114,9 @@ void func_80234884_code_8022EED0(s32 arg0)
   s32 temp;
   var_s1 = 0;
   func_800681C8(0);
-  temp_v0 = func_800684A0();
-  temp_v0_2 = temp_v0 ^ D_802440C4;
-  temp_v1 = temp_v0 & 0xFFFF;
+  var_a1 = func_800684A0();
+  temp_v0_2 = var_a1 ^ D_802440C4;
+  temp_v1 = var_a1 & 0xFFFF;
   D_802440C4 = temp_v1;
   temp_s3 = temp_v0_2 & temp_v1;
   temp_v0_3 = func_80068454();

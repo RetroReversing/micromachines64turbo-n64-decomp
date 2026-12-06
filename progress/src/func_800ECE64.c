@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_80108220;
+extern void *raceHudBase;
 
 void func_800ECE64(void) {
-    M2C_FIELD(D_80108220, s8 *, 0x893) = 1;
+    M2C_FIELD(raceHudBase, s8 *, 0x893) = 1;
 }

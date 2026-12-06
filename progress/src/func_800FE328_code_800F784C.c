@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800579AC(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
-extern s32 D_80108220;
+M2C_UNK initHudPanel(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
+extern s32 raceHudBase;
 
 void func_800FE328_code_800F784C(void) {
     s16 temp_s0;
@@ -32,13 +32,13 @@ void func_800FE328_code_800F784C(void) {
         s32 temp3;
         var_s1 = var_s2 << 5;
         temp = var_s1 + 0x20C;
-        temp3 = D_80108220;
-        func_800579AC(temp + temp3, 3, 0, 2, 0, (s32) (temp_s0 = (var_s2 * 0xE) - 0x26), 0x20, 0xC);
+        temp3 = raceHudBase;
+        initHudPanel(temp + temp3, 3, 0, 2, 0, (s32) (temp_s0 = (var_s2 * 0xE) - 0x26), 0x20, 0xC);
         temp2 = var_s1 + 0x30C;
-        func_800579AC(temp2 + D_80108220, 3, 0, 1, 0x14, (s32) temp_s0, 0x40, 0xC);
+        initHudPanel(temp2 + raceHudBase, 3, 0, 1, 0x14, (s32) temp_s0, 0x40, 0xC);
         temp4 = var_s1 + 0x40C;
-        func_800579AC(temp4 + D_80108220, 3, 0, 1, 0x5A, (s32) temp_s0, 0x40, 0xC);
-        M2C_FIELD((D_80108220 + var_s1), s8 *, 0x22B) = 0;
+        initHudPanel(temp4 + raceHudBase, 3, 0, 1, 0x5A, (s32) temp_s0, 0x40, 0xC);
+        M2C_FIELD((raceHudBase + var_s1), s8 *, 0x22B) = 0;
         var_s2 += 1;
     } while (var_s2 < 8);
 }

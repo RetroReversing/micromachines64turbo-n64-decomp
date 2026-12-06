@@ -15,7 +15,7 @@ void func_800F5810_code_800F4F08(s32);
 extern u8 D_80093268;
 extern u8 D_8009328E;
 extern s8 *gameState;
-extern s8 *D_80108220;
+extern s8 *raceHudBase;
 inline static int inline_fn(s32 arg0, int arg1)
 {
   return arg0 >= arg1;
@@ -53,7 +53,7 @@ void func_800F6594_code_800F4F08(void)
   *((s32 *) ((((s8 *) D_80126070) + i) + 0xC)) = temp_a3;
   if (D_8009328E == 0)
   {
-    temp_v0_2 = *((u8 *) (D_80108220 + 0xFF6));
+    temp_v0_2 = *((u8 *) (raceHudBase + 0xFF6));
     switch (temp_v0_2)
     {
       case 3:
@@ -122,5 +122,5 @@ void func_800F6594_code_800F4F08(void)
   *((s32 *) (ptr + 0x2984)) = temp_a1;
   *((s32 *) (ptr + 0x2988)) = temp_a2;
   *((s32 *) (ptr + 0x298C)) = temp_a3;
-  *((u8 *) (D_80108220 + 0x50C)) = 1;
+  *((u8 *) (raceHudBase + 0x50C)) = 1;
 }

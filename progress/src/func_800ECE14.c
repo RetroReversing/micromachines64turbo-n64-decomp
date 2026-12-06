@@ -16,11 +16,11 @@ s8 func_800411B0();
 extern s32 D_80093278;
 extern void *gameState;
 extern s8 D_80107ED0;
-extern void *D_80108220;
+extern void *raceHudBase;
 extern char D_801083B0[];
 
 void func_800ECE14(void) {
     D_80093278 = (s32) *(D_801083B0 + M2C_FIELD(gameState, u8 *, 0x72));
     D_80107ED0 = func_800411B0(0);
-    M2C_FIELD(D_80108220, s8 *, 0x893) = 0;
+    M2C_FIELD(raceHudBase, s8 *, 0x893) = 0;
 }

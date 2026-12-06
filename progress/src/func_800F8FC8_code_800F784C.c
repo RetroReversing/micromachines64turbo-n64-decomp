@@ -12,15 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_80108220;
+extern void *raceHudBase;
 
 s32 func_800F8FC8_code_800F784C(s32 arg0) {
     int temp;
     int temp2;
     u8 temp3;
 
-    temp2 = ((*(u16 *)((s8 *)D_80108220 + 0x978)) / 10) & 0xFFFF;
-    temp = ((((*(u16 *)((s8 *)D_80108220 + 0x978)) % 10) & 0xFFFF) * ((*(u8 *)((s8 *)(temp2 + arg0) + 1)) - (*(u8 *)((s8 *)(temp2 + arg0) + 0)))) / 10;
+    temp2 = ((*(u16 *)((s8 *)raceHudBase + 0x978)) / 10) & 0xFFFF;
+    temp = ((((*(u16 *)((s8 *)raceHudBase + 0x978)) % 10) & 0xFFFF) * ((*(u8 *)((s8 *)(temp2 + arg0) + 1)) - (*(u8 *)((s8 *)(temp2 + arg0) + 0)))) / 10;
     temp3 = *(u8 *)((s8 *)(temp2 + arg0) + 0);
     return (temp3 + temp) & 0xFF;
 }

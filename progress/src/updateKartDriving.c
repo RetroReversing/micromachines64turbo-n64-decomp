@@ -13,7 +13,7 @@ extern char D_800936E0[];
 extern void *gameState;
 extern s16 D_80108124;
 extern s16 D_8010812A;
-extern void *D_80108220;
+extern void *raceHudBase;
 extern char raceObjects[];
 
 /* Per-frame driving update for one kart: applies the button input (speed, steering, start
@@ -80,7 +80,7 @@ s32 __repair_phase_temp_a0;
                 __repair_phase_temp_a0 = (s32) ((s8 *)kart - 0x320);
 __repair_literal = 0x10;
 
-                trackSlot = (*(u8 *)((s8 *)(gameStatePtr + (((__repair_phase_temp_a0 - (s32)D_80108220) >> 7) * __repair_literal)) + 0x298C));
+                trackSlot = (*(u8 *)((s8 *)(gameStatePtr + (((__repair_phase_temp_a0 - (s32)raceHudBase) >> 7) * __repair_literal)) + 0x298C));
                 do { func_80030D2C(trackSlot & 0xFF); } while (0);
                 func_80030D1C(0);
                 (*(s16 *)((s8 *)kart + 0x5C)) = func_800302A4(*(s16 *)(D_800936E0 + (trackSlot * 2)), 1, 0, 0x7F, 0);
@@ -102,7 +102,7 @@ block_21:
         }
     }
     (*(u16 *)((s8 *)kart + 0x4C)) = newSteer;
-    if ((buttons & 0x1000) && ((*(u8 *)((s8 *)kart + 0x1C)) == 0) && ((*(u16 *)((s8 *)D_80108220 + 0x898)) == 8)) {
+    if ((buttons & 0x1000) && ((*(u8 *)((s8 *)kart + 0x1C)) == 0) && ((*(u16 *)((s8 *)raceHudBase + 0x898)) == 8)) {
         func_800FEE54_code_800F784C();
         if ((*(u8 *)((s8 *)gameState + 0x70)) == 9) {
             func_800EBB40();
@@ -176,6 +176,6 @@ block_21:
     }
     (*(s16 *)((s8 *)kart + 0x1A)) = (s16) (posCell - ((posCellAdj >> 5) << 5));
     __repair_temp_v1_2_2 = (s32) ((s8 *)kart - 0x320);
-    objPtr = (void *)((s32)raceObjects + (((__repair_temp_v1_2_2 - (s32)D_80108220) >> 7) * 0x270));
+    objPtr = (void *)((s32)raceObjects + (((__repair_temp_v1_2_2 - (s32)raceHudBase) >> 7) * 0x270));
     (*(u16 *)((s8 *)objPtr + 0xBC)) = (u16) (((*(u16 *)((s8 *)objPtr + 0xBC)) + ((((s16) (*(u16 *)((s8 *)kart + 0x4E)) * 0xBB8) / 2560) >> 3)) & 0x3FF);
 }

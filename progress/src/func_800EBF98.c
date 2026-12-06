@@ -24,37 +24,37 @@ M2C_UNK func_8006D748(s32);                         /* extern */
 M2C_UNK func_800EB9F4(void *, M2C_UNK, u8);         /* extern */
 extern void *gameState;
 extern u8 D_80096A10[];
-extern void *D_80108220;
+extern void *raceHudBase;
 extern M2C_UNK D_802082DE;
 
 void func_800EBF98(void) {
     s32 temp_s2;
 
-    temp_s2 = M2C_FIELD(D_80108220, u8 *, 0x31E);
-    M2C_FIELD(D_80108220, s16 *, 0x898) = 2;
+    temp_s2 = M2C_FIELD(raceHudBase, u8 *, 0x31E);
+    M2C_FIELD(raceHudBase, s16 *, 0x898) = 2;
     M2C_FIELD(gameState, s8 *, 0x6E) = 2;
-    startMenuAnim(D_80108220 + 0x310, 2, 0xF, 0, 0, 0x1000, 1);
-    startMenuAnim(D_80108220 + 0x311, 2, 0xF, 0, 0, 0, 1);
-    startMenuAnim(D_80108220 + 0x312, 2, 0xF, 0, 0, 0, 1);
-    startMenuAnim(D_80108220 + 0x313, 2, 0xF, 0, 0, 0, 1);
-    startMenuAnim(D_80108220 + 0x314, 2, 0xF, 0, 0x64, 0, 1);
-    startMenuAnim(D_80108220 + 0x315, 2, 0xF, 0, 0, 0, 1);
-    startMenuAnim(D_80108220 + 0x316, 2, 0xF, 0, 0, 0x1000, 1);
-    startMenuAnim(D_80108220 + 0x317, 2, 0xF, 0, 0, 0, 1);
-    startMenuAnim(D_80108220 + 0x318, 2, 0xF, 0, 0, 0, 1);
-    startMenuAnim(D_80108220 + 0x319, 2, 0xF, 0, 0, 0, 1);
-    startMenuAnim(D_80108220 + 0x31A, 2, 0xF, 0, 0x64, 0, 1);
-    startMenuAnim(D_80108220 + 0x31B, 2, 0xF, 0, 0, 0, 1);
-    startMenuAnim(D_80108220 + 0x31D, 2, 0xF, 0, 0x140, 0, 1);
-    startMenuAnim(D_80108220 + 0x31C, 0, 1, 0, 0x140, 0x140, 0);
-    func_8006D748(M2C_FIELD(D_80108220, s32 *, 0x410));
-    func_8006D748(M2C_FIELD(D_80108220, s32 *, 0x390));
+    startMenuAnim(raceHudBase + 0x310, 2, 0xF, 0, 0, 0x1000, 1);
+    startMenuAnim(raceHudBase + 0x311, 2, 0xF, 0, 0, 0, 1);
+    startMenuAnim(raceHudBase + 0x312, 2, 0xF, 0, 0, 0, 1);
+    startMenuAnim(raceHudBase + 0x313, 2, 0xF, 0, 0, 0, 1);
+    startMenuAnim(raceHudBase + 0x314, 2, 0xF, 0, 0x64, 0, 1);
+    startMenuAnim(raceHudBase + 0x315, 2, 0xF, 0, 0, 0, 1);
+    startMenuAnim(raceHudBase + 0x316, 2, 0xF, 0, 0, 0x1000, 1);
+    startMenuAnim(raceHudBase + 0x317, 2, 0xF, 0, 0, 0, 1);
+    startMenuAnim(raceHudBase + 0x318, 2, 0xF, 0, 0, 0, 1);
+    startMenuAnim(raceHudBase + 0x319, 2, 0xF, 0, 0, 0, 1);
+    startMenuAnim(raceHudBase + 0x31A, 2, 0xF, 0, 0x64, 0, 1);
+    startMenuAnim(raceHudBase + 0x31B, 2, 0xF, 0, 0, 0, 1);
+    startMenuAnim(raceHudBase + 0x31D, 2, 0xF, 0, 0x140, 0, 1);
+    startMenuAnim(raceHudBase + 0x31C, 0, 1, 0, 0x140, 0x140, 0);
+    func_8006D748(M2C_FIELD(raceHudBase, s32 *, 0x410));
+    func_8006D748(M2C_FIELD(raceHudBase, s32 *, 0x390));
     M2C_FIELD(&D_802082DE, s16 *, 0) = (s16) *(D_80096A10 + temp_s2);
     M2C_FIELD(&D_802082DE, s16 *, 0x270) = (s16) *(D_80096A10 + temp_s2);
     M2C_FIELD(&D_802082DE, s16 *, -0x18) = 0;
     M2C_FIELD(&D_802082DE, s16 *, 0x258) = 1;
-    func_800EB9F4(D_80108220 + 0x320, 0, *(D_80096A10 + temp_s2));
-    func_800EB9F4(D_80108220 + 0x3A0, 1, *(D_80096A10 + temp_s2));
+    func_800EB9F4(raceHudBase + 0x320, 0, *(D_80096A10 + temp_s2));
+    func_800EB9F4(raceHudBase + 0x3A0, 1, *(D_80096A10 + temp_s2));
     func_80043E4C();
     func_80043E70();
     func_800685E4(gameState + 0x79);

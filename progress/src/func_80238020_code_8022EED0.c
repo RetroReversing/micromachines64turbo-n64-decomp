@@ -1,6 +1,6 @@
 s32 playSfx(s32);
 s32 startMenuAnim(s8 *, s32, s32, s32, s32, s32, s32);
-s32 func_800579AC(s32 *, s32, s32, s32, s32, s32, s32, s32);
+s32 initHudPanel(s32 *, s32, s32, s32, s32, s32, s32, s32);
 s32 func_800E6A18(s32 *, s32, s32);
 s32 func_800E6C9C(s32, s32, s32 *);
 extern s32 D_305A3A0;
@@ -49,7 +49,7 @@ void func_80238020_code_8022EED0(void) {
         var_v1 += 1;
     } while (var_v1 != 5);
     func_800E6C9C(5, 3, __base_D_305A3A0);
-    func_800579AC(&D_800BBB50, 1, 1, 1, -0xA0, -0x30, 0x140, 0x40);
+    initHudPanel(&D_800BBB50, 1, 1, 1, -0xA0, -0x30, 0x140, 0x40);
     p = &D_800BBC4C;
     *p = 0;
     startMenuAnim(p + 1, 2, 0xF, 0, 0x140, 0, 1);

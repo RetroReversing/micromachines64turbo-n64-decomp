@@ -7,7 +7,7 @@ s32 func_800F784C_code_800F784C(s32, s32, s32);
 s32 func_800F8664_code_800F784C();
 s32 func_800F9708_code_800F784C(void *);
 s32 updateGameOverScreen(s32, s16, s16);
-s32 func_800FA2B4_code_800F784C(s32, s16, s16);
+s32 updateRaceEndHud(s32, s16, s16);
 s32 func_800FA810_code_800F784C(s32, s16, s16);
 s32 func_800FBB68_code_800F784C(s32, s16, s16);
 s32 func_800FC784_code_800F784C(s32, s16, s16);
@@ -18,7 +18,7 @@ s32 func_800FD6DC_code_800F784C(s32, s32, s16);
 s32 updatePlayerSelectionDisplay(s32, s16, s16);
 extern void *gameState;
 extern u8 D_800AD1B0;
-extern void *D_80108220;
+extern void *raceHudBase;
 extern u16 D_8010824A;
 /* Updates the game-over menu animations, dispatches the current menu state's handler, and returns the screen result. */ /* Updates shared menu animations and dispatches the current game-over screen state. */ s32 updateGameOverFlow(void)
 {
@@ -37,19 +37,19 @@ extern u16 D_8010824A;
   u8 playerTypeForExit;
   u32 menuState;
   playerIndex = 0;
-  inputFade = func_80057108(*((u8 *) (((s8 *) D_80108220) + 0xFCD)));
+  inputFade = func_80057108(*((u8 *) (((s8 *) raceHudBase) + 0xFCD)));
   shiftedInputFade = inputFade << 0x10;
-  __repair_call_argument = *((u8 *) (((s8 *) D_80108220) + 0xFCE));
+  __repair_call_argument = *((u8 *) (((s8 *) raceHudBase) + 0xFCE));
   do
   {
     otherInputFade = func_80057108(__repair_call_argument);
   }
   while (0);
-  func_800578C4(D_80108220 + 0x1CC, 0, otherInputFade);
-  func_800578C4(D_80108220 + 0x1AC, (s16) (-inputFade), 0);
+  func_800578C4(raceHudBase + 0x1CC, 0, otherInputFade);
+  func_800578C4(raceHudBase + 0x1AC, (s16) (-inputFade), 0);
   inputFadeValue = shiftedInputFade >> 0x10;
-  func_800578C4(D_80108220 + 0x18C, (s16) inputFadeValue, 0);
-  func_800578C4(D_80108220 + 0x1EC, (s16) inputFadeValue, 0);
+  func_800578C4(raceHudBase + 0x18C, (s16) inputFadeValue, 0);
+  func_800578C4(raceHudBase + 0x1EC, (s16) inputFadeValue, 0);
   do
   {
     do
@@ -73,25 +73,25 @@ extern u16 D_8010824A;
       while (0);
     }
     while (0);
-    func_800578C4((playerOffset + 0x20C) + D_80108220, otherInputFade, 0);
-    func_800578C4((playerOffset + 0x30C) + D_80108220, otherInputFade, 0);
-    func_800578C4((playerOffset + 0x40C) + D_80108220, otherInputFade, 0);
+    func_800578C4((playerOffset + 0x20C) + raceHudBase, otherInputFade, 0);
+    func_800578C4((playerOffset + 0x30C) + raceHudBase, otherInputFade, 0);
+    func_800578C4((playerOffset + 0x40C) + raceHudBase, otherInputFade, 0);
     playerIndex += 1;
   }
   while (playerIndex < 8);
-  rawMenuKey = *((u8 *) (((s8 *) D_80108220) + 0xFF5));
+  rawMenuKey = *((u8 *) (((s8 *) raceHudBase) + 0xFF5));
   switch (rawMenuKey)
   {
     case 1:
-      menuState = *((u8 *) (((s8 *) D_80108220) + 0xFF6));
+      menuState = *((u8 *) (((s8 *) raceHudBase) + 0xFF6));
       break;
 
     case 2:
-      menuState = *((u8 *) (((s8 *) D_80108220) + 0xFF4));
+      menuState = *((u8 *) (((s8 *) raceHudBase) + 0xFF4));
       break;
 
     default:
-      menuState = *((u8 *) (((s8 *) D_80108220) + 0xFF5));
+      menuState = *((u8 *) (((s8 *) raceHudBase) + 0xFF5));
       break;
 
   }
@@ -119,7 +119,7 @@ extern u16 D_8010824A;
       break;
 
     case 9:
-      func_800FA2B4_code_800F784C(menuState, inputFade, otherInputFade);
+      updateRaceEndHud(menuState, inputFade, otherInputFade);
       break;
 
     case 10:
@@ -133,8 +133,8 @@ extern u16 D_8010824A;
     case 11:
       if (func_800F8664_code_800F784C() & 0xFF)
       {
-        D_800AD1B0 = (*((u8 *) (((s8 *) D_80108220) + 0xFF2))) == 0;
-        *((s8 *) (((s8 *) D_80108220) + 0xFC4)) = 0;
+        D_800AD1B0 = (*((u8 *) (((s8 *) raceHudBase) + 0xFF2))) == 0;
+        *((s8 *) (((s8 *) raceHudBase) + 0xFC4)) = 0;
         if (D_800AD1B0 == 0)
         {
           playerTypeForExit = *((u8 *) (((s8 *) gameState) + 0x70));
@@ -158,7 +158,7 @@ extern u16 D_8010824A;
 
 
               func_800F784C_code_800F784C(6, 1, 1);
-              *((s8 *) (((s8 *) D_80108220) + 0x6D7)) = 1;
+              *((s8 *) (((s8 *) raceHudBase) + 0x6D7)) = 1;
               break;
               switch_2_22:
             case 8:
@@ -238,12 +238,12 @@ extern u16 D_8010824A;
   func_8004DD60();
   if (menuState == 3)
   {
-    postMenuState = *((u8 *) (((s8 *) D_80108220) + 0x977));
+    postMenuState = *((u8 *) (((s8 *) raceHudBase) + 0x977));
     if ((postMenuState != 0) & (postMenuState != 5))
     {
-      if ((*((u8 *) (((s8 *) D_80108220) + 0x977))) != 6)
+      if ((*((u8 *) (((s8 *) raceHudBase) + 0x977))) != 6)
       {
-        func_800F9708_code_800F784C(D_80108220);
+        func_800F9708_code_800F784C(raceHudBase);
         goto block_38;
       }
     }

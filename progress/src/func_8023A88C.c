@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 
 s32 playSfx(s32);                     /* extern */
 s32 startMenuAnim(void *, s32, s32, s32, s32, s32, s32); /* extern */
-s32 func_800577C0(s32 *, s32, s32, s32, s32, s32); /* extern */
-s32 func_800579AC(s32 *, s32, s32, s32, s32, s32, s32, s32); /* extern */
+s32 setHudPanelTint(s32 *, s32, s32, s32, s32, s32); /* extern */
+s32 initHudPanel(s32 *, s32, s32, s32, s32, s32, s32, s32); /* extern */
 extern s32 D_800BBE10;
 extern s32 D_800BC310;
 extern s32 D_800BC330;
@@ -42,11 +42,11 @@ void func_8023A88C(void) {
     var_s1 = 0;
     do {
         temp_s0 = (void *)((var_s1 << 5)); temp_s0 = (void *)((char *)temp_s0 + (s32)(&D_800BBE10));
-        func_800579AC(temp_s0, 3, 1, 1, (s32) (s16) (((var_s1 % 10) * 0xC) - 0x8C), (s32) (s16) (((var_s1 / 10) * 0xE) + 8), 0xC, 0xE);
-        func_800577C0(temp_s0, 0x40, 0x40, 0x40, 0, 0x1000);
+        initHudPanel(temp_s0, 3, 1, 1, (s32) (s16) (((var_s1 % 10) * 0xC) - 0x8C), (s32) (s16) (((var_s1 / 10) * 0xE) + 8), 0xC, 0xE);
+        setHudPanelTint(temp_s0, 0x40, 0x40, 0x40, 0, 0x1000);
         var_s1 += 1;
         
     } while (var_s1 < 0x28);
-    func_800579AC(&D_800BC310, 3, 1, 1, -0xA0, 0x40, 0x9C, 0x10);
-    func_800579AC(&D_800BC330, 3, 0, 1, -0x70, 0x50, 0x60, 0x10);
+    initHudPanel(&D_800BC310, 3, 1, 1, -0xA0, 0x40, 0x9C, 0x10);
+    initHudPanel(&D_800BC330, 3, 0, 1, -0x70, 0x50, 0x60, 0x10);
 }

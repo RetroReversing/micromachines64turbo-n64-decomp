@@ -13,7 +13,7 @@ extern s32 D_80093270;
 extern s32 raceObjectCount;
 extern u8 D_8009328E;
 extern void *gameState;
-extern void *D_80108220;
+extern void *raceHudBase;
 
 typedef struct { u16 v; } Field_u16;
 void func_800F5E14_code_800F4F08(s32 arg0) {
@@ -116,7 +116,7 @@ void *__repair_phase_temp_a0;
         }
         __repair_phase_var_s0_3 = 0;
         do {
-            ((s32 (*)[0x1]) D_80108220)[__repair_phase_var_s0_3][0x14b] = 0;
+            ((s32 (*)[0x1]) raceHudBase)[__repair_phase_var_s0_3][0x14b] = 0;
             __repair_phase_var_s0_3 += 1;
         } while (__repair_phase_var_s0_3 < 8);
         if (D_8009328E != 0) {
@@ -124,7 +124,7 @@ void *__repair_phase_temp_a0;
                 __repair_phase_var_s0_3 = 0;
                 if (((s32) raceObjectCount / 2) > 0) {
 loop_35:
-                    (*(s32 *)((char *)(((__repair_phase_var_s0_3 * 4) + D_80108220)) + 0x52C)) = func_800F5C2C_code_800F4F08(__repair_phase_var_s0_3);
+                    (*(s32 *)((char *)(((__repair_phase_var_s0_3 * 4) + raceHudBase)) + 0x52C)) = func_800F5C2C_code_800F4F08(__repair_phase_var_s0_3);
                     __repair_phase_var_s0_3 += 1;
                     if (__repair_phase_var_s0_3 < ((s32) raceObjectCount / 2)) {
                         goto loop_35;
@@ -139,7 +139,7 @@ loop_35:
                 __repair_phase_var_s0_3 = 0;
                 if (__repair_phase_var_s0_3 < D_80093270) {
 loop_40:
-                    (*(s32 *)((char *)(((__repair_phase_var_s0_3 * 4) + D_80108220)) + 0x52C)) = func_800F5B88_code_800F4F08(__repair_phase_var_s0_3);
+                    (*(s32 *)((char *)(((__repair_phase_var_s0_3 * 4) + raceHudBase)) + 0x52C)) = func_800F5B88_code_800F4F08(__repair_phase_var_s0_3);
                     __repair_phase_var_s0_3 += 1;
                     if (__repair_phase_var_s0_3 < D_80093270) {
                         goto loop_40;
@@ -147,7 +147,7 @@ loop_40:
                 }
             } else {
 block_42:
-                (*(s32 *)((char *)(D_80108220) + 0x52C)) = 1;
+                (*(s32 *)((char *)(raceHudBase) + 0x52C)) = 1;
             }
         }
     }

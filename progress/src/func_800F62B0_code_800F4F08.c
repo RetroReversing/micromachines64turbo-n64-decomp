@@ -1,14 +1,14 @@
 s32 startMenuAnim();
-extern void *D_80108220;
+extern void *raceHudBase;
 extern s8 D_80108224;
 void func_800F62B0_code_800F4F08(void)
 {
   s16 sp[3];
   char *p;
-  startMenuAnim(D_80108220 + 0x97B, 1, 0xF, 0, -0x3E8, 0, 1);
+  startMenuAnim(raceHudBase + 0x97B, 1, 0xF, 0, -0x3E8, 0, 1);
   *((u8 *) (&D_80108224)) = 0xFF;
-  *((s8 *) (((char *) D_80108220) + 0xFF3)) = 1;
-  p = (char *) D_80108220;
+  *((s8 *) (((char *) raceHudBase) + 0xFF3)) = 1;
+  p = (char *) raceHudBase;
   sp[0] = 0;
   *((s32 *) (p + 0xC4)) = 0;
   sp[1] = 0;

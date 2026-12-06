@@ -8,8 +8,8 @@ s32 func_80059EE0(s32,s16,s32,s32,s32 *,s32 *,s32);
 void func_800EFF40(s32 *,s16 *,f32,s32,u8);
 extern s32 D_020EA270,D_020EAA70,D_020EAA90,D_020EB290;
 extern f64 D_800CE120;
-extern void *D_80108220;
-#define BYTE(off) (((u8 *)D_80108220)[off])
+extern void *raceHudBase;
+#define BYTE(off) (((u8 *)raceHudBase)[off])
 void initializeVehicleSelectionScreen(void) {
     s16 angles[3];
     s32 pos[3];
@@ -17,14 +17,14 @@ void initializeVehicleSelectionScreen(void) {
     s16 y,x;
     y = func_80057108(BYTE(0x31C));
     x = func_80057108(BYTE(0x31D));
-    func_800578C4(D_80108220 + 0xA8, x, 0);
-    func_800578C4(D_80108220 + 0x2C8, 0x20, y);
-    func_800578C4(D_80108220 + 0x2E8, -0x1B, y);
-    func_80057B60(func_800588E4(BYTE(0x31E)*2), D_80108220 + 0xA8, 1);
-    func_80057B60(func_800EA908(0x30), D_80108220 + 0x2C8, 1);
-    func_80057B60(func_800EA908(0x31), D_80108220 + 0x2E8, 1);
-    if (*(u16 *)(D_80108220 + 0x898) == 8 && func_800F557C_code_800F4F08()) {
-        func_80057B60(func_800EA908(0x32), D_80108220 + 0x2A8, 1);
+    func_800578C4(raceHudBase + 0xA8, x, 0);
+    func_800578C4(raceHudBase + 0x2C8, 0x20, y);
+    func_800578C4(raceHudBase + 0x2E8, -0x1B, y);
+    func_80057B60(func_800588E4(BYTE(0x31E)*2), raceHudBase + 0xA8, 1);
+    func_80057B60(func_800EA908(0x30), raceHudBase + 0x2C8, 1);
+    func_80057B60(func_800EA908(0x31), raceHudBase + 0x2E8, 1);
+    if (*(u16 *)(raceHudBase + 0x898) == 8 && func_800F557C_code_800F4F08()) {
+        func_80057B60(func_800EA908(0x32), raceHudBase + 0x2A8, 1);
     }
     angles[0] = func_80057108(BYTE(0x310));
     angles[1] = func_80057108(BYTE(0x311));

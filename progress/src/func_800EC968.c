@@ -7,7 +7,7 @@ extern void *gameState;
 extern s32 D_800CDF54;
 extern s32 D_800CDF5C;
 extern s32 D_800CDF68;
-extern s32 D_80108220;
+extern s32 raceHudBase;
 inline static s8 *inline_fn(void *arg0, s32 arg1)
 {
   return ((s8 *) (arg0 + (arg1 * 0x10))) + 0x298A;
@@ -96,11 +96,11 @@ void func_800EC968(s8 *arg0, s32 arg1)
           if (base[0x6f] == 1) {
             u8 *slot = base + var_s1 * 16;
             u8 *row = base + slot[0x298a] * 0x510;
-            func_800591A0(*(s32 *)(base[0x72] * 4 + row + 0x20c), D_80108220 + 0x6a);
+            func_800591A0(*(s32 *)(base[0x72] * 4 + row + 0x20c), raceHudBase + 0x6a);
           } else {
             u8 *slot = base + var_s1 * 16;
             u8 *row = base + slot[0x298a] * 0x510;
-            func_800591A0(*(s32 *)(base[0x72] * 4 + row + 0x2b8), D_80108220 + 0x6a);
+            func_800591A0(*(s32 *)(base[0x72] * 4 + row + 0x2b8), raceHudBase + 0x6a);
           }
           goto formatted;
         }
@@ -109,15 +109,15 @@ void func_800EC968(s8 *arg0, s32 arg1)
           if (base[0x6f] == 1) {
             u8 *slot = base + var_s1 * 16;
             u8 *row = base + slot[0x298a] * 0x510;
-            func_800591A0(*(s32 *)(base[0x72] * 4 + row + 0xb4), D_80108220 + 0x6a);
+            func_800591A0(*(s32 *)(base[0x72] * 4 + row + 0xb4), raceHudBase + 0x6a);
           } else {
             u8 *slot = base + var_s1 * 16;
             u8 *row = base + slot[0x298a] * 0x510;
-            func_800591A0(*(s32 *)(base[0x72] * 4 + row + 0x160), D_80108220 + 0x6a);
+            func_800591A0(*(s32 *)(base[0x72] * 4 + row + 0x160), raceHudBase + 0x6a);
           }
         }
           formatted:
-          var_s0 = &var_s0[sprintf(var_s0, &D_800CDF68, D_80108220 + 0x6A)];
+          var_s0 = &var_s0[sprintf(var_s0, &D_800CDF68, raceHudBase + 0x6A)];
           break;
       }
       var_s1 += 2;

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800579AC(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
+M2C_UNK initHudPanel(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
 M2C_UNK func_80068150();                            /* extern */
 M2C_UNK func_800E6A18(s32, M2C_UNK, M2C_UNK);       /* extern */
 s32 func_800EA908(M2C_UNK);                         /* extern */
@@ -40,11 +40,11 @@ void func_8023CD20(void) {
     s32 var_a0;
 
     func_80068150();
-    func_800579AC(&D_800BBB54, 3, 1, 1, -0x20, -0x58, 0x80, 0xC);
-    func_800579AC(&D_800BBB74, 1, 1, 0, 0x12, 0, 0x70, 0x50);
-    func_800579AC(&D_800BBB94, 3, 0, 2, 0xE, -0x4E, 0x70, 0x50);
-    func_800579AC(&D_800BBBB4, 3, 2, 2, 0x1A, -0x4E, 0x70, 0x50);
-    func_800579AC(&D_800BBBD4, 1, 1, 0, -0xA0, -0x28, 0x140, 0xF0);
+    initHudPanel(&D_800BBB54, 3, 1, 1, -0x20, -0x58, 0x80, 0xC);
+    initHudPanel(&D_800BBB74, 1, 1, 0, 0x12, 0, 0x70, 0x50);
+    initHudPanel(&D_800BBB94, 3, 0, 2, 0xE, -0x4E, 0x70, 0x50);
+    initHudPanel(&D_800BBBB4, 3, 2, 2, 0x1A, -0x4E, 0x70, 0x50);
+    initHudPanel(&D_800BBBD4, 1, 1, 0, -0xA0, -0x28, 0x140, 0xF0);
     func_802248D4_code_80222D60(&D_800BBBF4, &D_800BD0A0, 3, 0, 0, 0xAA, 0x3D, 0x5D, 0x18, 0x18);
     func_802248D4_code_80222D60(&D_800BBC2C, &D_800BD0A0, 3, 0, 0, 0xAA, 0x60, 0x58, 0x14, 0x10);
     func_802248D4_code_80222D60(&D_800BBC64, &D_800BD0A0, 3, 0, 0, 0xAA, 0x7B, 0x5D, 0x18, 0x18);

@@ -22,7 +22,7 @@ s32 func_80031594();                            /* extern */
 s32 func_8004DD60();                            /* extern */
 s32 startMenuAnim(void *, s32, s32, s32, s32, s32, s32); /* extern */
 s32 func_800575DC();                            /* extern */
-s32 func_800579AC(void *, s32, s32, s32, s32, s32, s32, s32); /* extern */
+s32 initHudPanel(void *, s32, s32, s32, s32, s32, s32, s32); /* extern */
 s32 func_80058CE4();                            /* extern */
 s32 func_80059094();                            /* extern */
 s32 func_800684A0();                                /* extern */
@@ -49,7 +49,7 @@ extern s16 D_80107ED2;
 extern s16 D_801080C6;
 extern s16 D_801080C8;
 extern u8 transitionNeedsInit;
-extern void *D_80108220;
+extern void *raceHudBase;
 extern u8 D_801083B0[];
 extern s32 D_801083DC;
 extern s32 D_801083E0;
@@ -80,39 +80,39 @@ extern u16 transitionTimer;
         func_80058CE4();
         func_800575DC();
         func_800F2F9C();
-        p = D_80108220;
+        p = raceHudBase;
         *(s32 *)p = 0;
         p[0x893] = 0;
-        q = D_80108220;
+        q = raceHudBase;
         showAlternateLayout = 0;
         if ((D_8009328D == 0) && ((mode = (*(u8 *)((s8 *)gameState + 0x70)), (((mode == 0xB) | (mode == 3)) != 0)) || (((mode == 5) | (mode == 9)) != 0) || ((((*(u8 *)((s8 *)gameState + 0x70))) == 7)) || ((((*(u8 *)((s8 *)gameState + 0x70))) == 8) && ((((u8) (*(u8 *)((s8 *)gameState + 0x6E)) < 5U) && (((*(s32 *)((s8 *)gameState + 0x297C)) & 0xFFFF00) == 0x10000)) || (((*(u8 *)((s8 *)gameState + 0x70)) == 8) && ((u8) (*(u8 *)((s8 *)gameState + 0x6E)) >= 5U) && !((*(s32 *)((s8 *)gameState + 0x297C)) & 0xFFFF00)))))) {
             showAlternateLayout = 1;
         }
         q[0x894] = showAlternateLayout;
-        if ((*(u8 *)((s8 *)D_80108220 + 0x894)) != 0) {
+        if ((*(u8 *)((s8 *)raceHudBase + 0x894)) != 0) {
             layoutParam = D_800939B4;
         } else {
             layoutParam = D_800939BC;
         }
         func_8003155C(layoutParam);
         func_80031594();
-        startMenuAnim(D_80108220 + 0x88C, 2, 0xF, 0, -0x140, 0, 1);
-        startMenuAnim(D_80108220 + 0x88D, 2, 0xF, 0, 0x140, 0, 1);
+        startMenuAnim(raceHudBase + 0x88C, 2, 0xF, 0, -0x140, 0, 1);
+        startMenuAnim(raceHudBase + 0x88D, 2, 0xF, 0, 0x140, 0, 1);
         func_800F207C();
-        startMenuAnim(D_80108220 + 0x890, 4, 7, 0, -0x100, 0, 1);
-        startMenuAnim(D_80108220 + 0x88F, 2, 7, 0, 0, 0x1000, 1);
+        startMenuAnim(raceHudBase + 0x890, 4, 7, 0, -0x100, 0, 1);
+        startMenuAnim(raceHudBase + 0x88F, 2, 7, 0, 0, 0x1000, 1);
         func_800E6C9C(5, 3);
         func_80059094();
-        func_800579AC(D_80108220 + 0xA8, 3, 2, 0, -0xA0, -0x46, 0x130, 0xC);
-        func_800579AC(D_80108220 + 0xC8, 1, 1, 1, -0x88, 0x46, 0x110, 0x10);
+        initHudPanel(raceHudBase + 0xA8, 3, 2, 0, -0xA0, -0x46, 0x130, 0xC);
+        initHudPanel(raceHudBase + 0xC8, 1, 1, 1, -0x88, 0x46, 0x110, 0x10);
         D_80107ED2 = 0;
         D_801080C6 = 0x80;
         D_801080C8 = 0x80;
-        func_800579AC(D_80108220 + 0xE8, 3, 0, 2, -0x8B, -0x42, 0x60, 0x80);
-        func_800579AC(D_80108220 + 0x108, 3, 0, 2, -0x8B, -0x43, 0x60, (s32) D_801080C8);
-        func_800579AC(D_80108220 + 0x128, 3, 2, 2, 0x2B, -0x42, 0x60, (s32) D_801080C6);
-        func_800579AC(D_80108220 + 0x148, 3, 2, 2, 0x2B, -0x43, 0x60, (s32) D_801080C8);
-        if ((*(u8 *)((s8 *)D_80108220 + 0x894)) != 0) {
+        initHudPanel(raceHudBase + 0xE8, 3, 0, 2, -0x8B, -0x42, 0x60, 0x80);
+        initHudPanel(raceHudBase + 0x108, 3, 0, 2, -0x8B, -0x43, 0x60, (s32) D_801080C8);
+        initHudPanel(raceHudBase + 0x128, 3, 2, 2, 0x2B, -0x42, 0x60, (s32) D_801080C6);
+        initHudPanel(raceHudBase + 0x148, 3, 2, 2, 0x2B, -0x43, 0x60, (s32) D_801080C8);
+        if ((*(u8 *)((s8 *)raceHudBase + 0x894)) != 0) {
             func_800F2D24();
         } else {
             trackOffset = (*(u8 *)((s8 *)gameState + 0x72)) * 0x14;

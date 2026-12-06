@@ -3,7 +3,7 @@
 typedef s32 M2C_UNK;
 #endif
 
-void func_800579AC(void *, s8, s8, s8, s32, s32, u16, u16);
+void initHudPanel(void *, s8, s8, s8, s32, s32, u16, u16);
 void func_800E6A18(s32, s32, s32);
 s32 func_800EA908(s16);
 void func_802248D4_code_80222D60(void *, s32, s8, s8, u8, u8, s32, s32, s32, s32);
@@ -67,12 +67,12 @@ void func_802424D8(u8 arg0, s32 arg1) {
     if (var_fp & 0x80) {
         var_fp = *((u8 *)gameState + 0x84) - 1;
     }
-    func_800579AC(&D_8025C140, 3, 1, 1, -0x64, -0x28, 0xC8U, 0x64U);
-    func_800579AC(&D_800BBE10, 1, 1, 1, -0xA0, -0x70, 0x140U, 0x20U);
-    func_800579AC(&D_800BBE30, 1, 1, 0, -0x8C, -0x34, 0xC0U, 0x88U);
-    func_800579AC(&D_800BBE50, 3, 1, 1, -0x8C, -0x41, 0xC0U, 0xCU);
-    func_800579AC(&D_800BC1F0, 3, 1, 1, 0x44, -0x41, 0x50U, 0xCU);
-    func_800579AC(&D_800BC3D0, 3, 1, 1, 0x44, 8, 0x50U, 0xCU);
+    initHudPanel(&D_8025C140, 3, 1, 1, -0x64, -0x28, 0xC8U, 0x64U);
+    initHudPanel(&D_800BBE10, 1, 1, 1, -0xA0, -0x70, 0x140U, 0x20U);
+    initHudPanel(&D_800BBE30, 1, 1, 0, -0x8C, -0x34, 0xC0U, 0x88U);
+    initHudPanel(&D_800BBE50, 3, 1, 1, -0x8C, -0x41, 0xC0U, 0xCU);
+    initHudPanel(&D_800BC1F0, 3, 1, 1, 0x44, -0x41, 0x50U, 0xCU);
+    initHudPanel(&D_800BC3D0, 3, 1, 1, 0x44, 8, 0x50U, 0xCU);
     func_802248D4_code_80222D60(&D_800BC428, (s32)((u8 *)&D_800BC428 - 0x8D7), 3, 0, 0U, 0xAAU, -0x89, 0x60, 0x18, 0x10);
     func_802248D4_code_80222D60(&D_800BC460, (s32)((u8 *)&D_800BC460 - 0x90F), 3, 0, 0U, 0xAAU, -0x2C, 0x5F, 0x8C, 0x10);
     func_802248D4_code_80222D60(&D_800BC498, (s32)((u8 *)&D_800BC498 - 0x947), 3, 0, 0U, 0xAAU, 0x28, 0x60, 0x18, 0x10);

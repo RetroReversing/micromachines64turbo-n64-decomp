@@ -1,4 +1,4 @@
-u16 func_80057108(u8);
+s32 func_80057108(u8);
 s32 func_800578C4(u16 *, s16, s16);
 s32 func_8022489C_code_80222D60(u16 *, s16, s16);
 s32 func_80225150_code_80222D60(u16);
@@ -62,7 +62,7 @@ int func_80225A84_code_80222D60(void)
         }
         goto block_23;
       }
-      if (var_v1 == 7)
+      if (var_v1 != 7) goto block_23;
       {
         __base_D_800BBE04 = &D_800BBE04;
         block_17:
@@ -106,9 +106,7 @@ int func_80225A84_code_80222D60(void)
       *((u16 *) (((s8 *) __base_D_800BBE04) + (-8))) = temp_s2;
       var_a0 = __base_D_800BBE04 - 0x88;
 
-      func_800578C4(var_a0, var_s0, 0);
-
-      return var_s3;
+      goto common_call;
     }
     return var_s3;
     block_23:
@@ -122,6 +120,7 @@ int func_80225A84_code_80222D60(void)
     func_800578C4(&D_800BBC04, var_s0, 0);
     var_a0 = &D_800BBC44;
     {
+common_call:
 func_800578C4(var_a0, var_s0, 0);
 return var_s3;
 }

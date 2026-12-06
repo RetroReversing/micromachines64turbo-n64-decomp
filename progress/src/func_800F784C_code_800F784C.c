@@ -9,7 +9,7 @@ extern u8 D_8009328E;
 extern s32 D_800939C4;
 extern s32 D_800939E4;
 extern void *gameState;
-extern void *D_80108220;
+extern void *raceHudBase;
 extern s16 D_8010824A;
 extern s8 D_80108338;
 void func_800F784C_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
@@ -17,19 +17,19 @@ void func_800F784C_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
   u32 temp_a0;
   s32 temp_v1;
   D_80108338 = 0;
-  *((u8 *) (((s8 *) D_80108220) + 0xFF4)) = (u8) (*((u8 *) (((s8 *) D_80108220) + 0xFF5)));
-  *((u8 *) (((s8 *) D_80108220) + 0xFF5)) = 2U;
-  *((s8 *) (((s8 *) D_80108220) + 0xFF6)) = arg0;
-  *((s8 *) (((s8 *) D_80108220) + 0x50C)) = 0;
+  *((u8 *) (((s8 *) raceHudBase) + 0xFF4)) = (u8) (*((u8 *) (((s8 *) raceHudBase) + 0xFF5)));
+  *((u8 *) (((s8 *) raceHudBase) + 0xFF5)) = 2U;
+  *((s8 *) (((s8 *) raceHudBase) + 0xFF6)) = arg0;
+  *((s8 *) (((s8 *) raceHudBase) + 0x50C)) = 0;
   if (arg1 & 0xFF)
   {
-    startMenuAnim(D_80108220 + 0xFCD, 3, 0xF, 0, 0, -0x140, 1);
+    startMenuAnim(raceHudBase + 0xFCD, 3, 0xF, 0, 0, -0x140, 1);
   }
   if (arg2 & 0xFF)
   {
-    startMenuAnim(D_80108220 + 0xFCE, 3, 0xF, 0, 0, 0x140, 1);
+    startMenuAnim(raceHudBase + 0xFCE, 3, 0xF, 0, 0, 0x140, 1);
   }
-  startMenuAnim(D_80108220 + 0xFCC, 3, 0xF, 0, 0, 0x140, 1);
+  startMenuAnim(raceHudBase + 0xFCC, 3, 0xF, 0, 0, 0x140, 1);
   func_800FEEAC_code_800F784C();
   temp_a0 = arg0 - 4;
   if (temp_a0 < 0xAU)
@@ -73,7 +73,7 @@ void func_800F784C_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
         return;
 
       case 2:
-        *((s8 *) (((s8 *) D_80108220) + 0x6D7)) = 0;
+        *((s8 *) (((s8 *) raceHudBase) + 0x6D7)) = 0;
         temp_v1 = *((u8 *) (((s8 *) gameState) + 0x70));
         if (temp_v1 != 4)
       {
@@ -93,9 +93,9 @@ void func_800F784C_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
       else
       {
         block_21:
-        if ((*((u8 *) (((s8 *) D_80108220) + 0xFF4))) == 9)
+        if ((*((u8 *) (((s8 *) raceHudBase) + 0xFF4))) == 9)
         {
-          *((s8 *) (((s8 *) D_80108220) + 0x6D7)) = 1;
+          *((s8 *) (((s8 *) raceHudBase) + 0x6D7)) = 1;
           func_800FED24_code_800F784C(func_800EA908(0x61), 0);
           return;
         }

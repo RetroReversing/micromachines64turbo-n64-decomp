@@ -3,7 +3,7 @@ extern void *gfxCursor;
 extern u8 D_801080CA;
 extern s32 *D_80108140;
 extern s32 *D_80108144;
-extern void *D_80108220;
+extern void *raceHudBase;
 extern u8 D_801083B0[];
 extern s32 D_E038AA0;
 extern s32 D_E0416A0;
@@ -78,7 +78,7 @@ void func_800EDE28(unsigned int arg0, unsigned int arg1, s16 arg2)
   s32 temp2;
   s32 var_a1;
   var_a1 = D_801083B0[*((u8 *) (((char *) gameState) + 0x72))];
-  temp_v1 = *((u16 *) (((char *) D_80108220) + 0x898));
+  temp_v1 = *((u16 *) (((char *) raceHudBase) + 0x898));
   temp2 = (s32) temp_v1;
   temp = temp2;
   if (temp < 0x15)

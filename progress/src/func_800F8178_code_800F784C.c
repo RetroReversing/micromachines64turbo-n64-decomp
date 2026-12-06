@@ -14,7 +14,7 @@ extern u8 D_80093299;
 extern u8 D_8009329A;
 extern s32 D_800939EC;
 extern void *gameState;
-extern void *D_80108220;
+extern void *raceHudBase;
 extern volatile u8 D_8010824C;
 
 s32 func_800F8178_code_800F784C(void)
@@ -36,7 +36,7 @@ s32 func_800F8178_code_800F784C(void)
     if (((u8 *)gameState)[0x71]) {
         return 0;
     }
-    p = (u8 *)D_80108220;
+    p = (u8 *)raceHudBase;
     if (((p[0xFF5] == 3) & ((u8)v != 0)) == 0) {
         return 0;
     }
@@ -94,6 +94,6 @@ body:
     }
     return s0 & 0xFF;
 store:
-    ((u8 *)D_80108220)[0x977] = 6;
+    ((u8 *)raceHudBase)[0x977] = 6;
     return 0;
 }

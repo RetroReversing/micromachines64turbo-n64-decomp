@@ -5,7 +5,7 @@ typedef struct {
 } S_D_800BBE10;
 
 extern u16 D_80096C4E;
-void func_800577C0(void *arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4, s16 arg5);
+void setHudPanelTint(void *arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4, s16 arg5);
 
 void func_80059790(void *arg0, s32 arg1) {
     S_D_800BBE10 *obj = arg0;
@@ -21,8 +21,8 @@ void func_80059790(void *arg0, s32 arg1) {
             color = D_80096C4E + 0x9A;
         }
         color &= 0xFF;
-        func_800577C0(obj, color, color, color, obj->f18, obj->f1C);
+        setHudPanelTint(obj, color, color, color, obj->f18, obj->f1C);
     } else {
-        func_800577C0(obj, 0x40, 0x40, 0x40, obj->f18, obj->f1C);
+        setHudPanelTint(obj, 0x40, 0x40, 0x40, obj->f18, obj->f1C);
     }
 }

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void playSfx(s32); /* matched callee */
 s32 isMenuAnimRunning(s32); /* matched callee */
-void func_800579AC(void *, s8, s8, s8, s32, s32, u16, u16); /* matched callee */
+void initHudPanel(void *, s8, s8, s8, s32, s32, u16, u16); /* matched callee */
 void runMenuTransition(s32); /* matched callee */
 void raiseMenuConfirmFlag(void); /* matched callee */
 u8 getMenuConfirmFlag(void); /* matched callee */
@@ -181,7 +181,7 @@ block_52:
         u8 *p = &D_800BBE0B;
         if (!(func_8023AA74(p[0]) & 0xFF) /****/ && (var_v0_3 = -0xA0)) goto block_76;
         var_v0_3 = -0xA0;
-        func_800579AC(p - 0x247, 3, 1, 1, var_v0_3, 8, 0x9CU, 0x20U);
+        initHudPanel(p - 0x247, 3, 1, 1, var_v0_3, 8, 0x9CU, 0x20U);
         func_802248D4_code_80222D60(p - 0x27F, (s32) &D_800BD0A0, 3, 0, 0U, 0xAAU, -0x52, 0x3C, 0x40, 0x14);
         func_802248D4_code_80222D60(p - 0x2B7, (s32) &D_800BD0A0, 3, 0, 0U, 0xAAU, -0x52, 0x5C, 0x40, 0x14);
         p[4] = 0;
@@ -191,7 +191,7 @@ block_52:
     }
     case 8:
         var_v0_3 = -0xA0;
-        func_800579AC(&D_800BBBC4, 3, 1, 1, var_v0_3, 8, 0x9CU, 0x20U);
+        initHudPanel(&D_800BBBC4, 3, 1, 1, var_v0_3, 8, 0x9CU, 0x20U);
         func_802248D4_code_80222D60(&D_800BBB8C, (s32) &D_800BD0A0, 3, 0, 0U, 0xAAU, -0x52, 0x3C, 0x40, 0x14);
         func_802248D4_code_80222D60(&D_800BBB54, (s32) &D_800BD0A0, 3, 0, 0U, 0xAAU, -0x52, 0x5C, 0x40, 0x14);
         M2C_FIELD(&D_800BBE0F, u8 *, 0) = 0U;

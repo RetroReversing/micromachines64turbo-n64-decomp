@@ -1,6 +1,6 @@
 s32 func_80044A90();
-s32 func_800577C0(void *, s32, s32, s32, s32, s32);
-s32 func_800579AC(void *, s32, s32, s32, s32, s32, s32, s32);
+s32 setHudPanelTint(void *, s32, s32, s32, s32, s32);
+s32 initHudPanel(void *, s32, s32, s32, s32, s32, s32, s32);
 s32 func_800588E4(s32);
 s32 func_800589B0(s32);
 s32 func_80058A58();
@@ -9,10 +9,10 @@ s32 func_80059094();
 s32 func_8006D630();
 s32 func_800EB9F4(void *, u8, u8);
 s32 func_800EBABC(void);
-s32 func_800F1D94(s32);
+s32 layoutRaceHudPlayer(s32);
 extern s32 raceObjectCount;
 extern void *gameState;
-extern void *D_80108220;
+extern void *raceHudBase;
 struct __rows_D_80096A0C_10
 {
   char pad[0x2980];
@@ -29,19 +29,19 @@ inline static void *inline_fn_r(s32 off, s32 base)
   return (void *)(off + base);
 }
 
-/* Initializes each player's race HUD and adds panels for special screen layouts. */ void initializeRaceHudPlayers(void)
+/* Initializes each player's race HUD and adds panels for special screen layouts. */ /* Initializes each player's race HUD and adds panels for special screen layouts. */ void initializeRaceHudPlayers(void)
 {
   s32 __repair_temp_v1_3_wide;
   int __repair_literal;
-  s16 playerRank;
+  s16 hudRank;
   s32 roundedLapCount;
   s32 playerIndex;
   s32 playerHudOffset;
   s32 lapCount;
   u8 temp_v0_2;
   void *playerHud;
-  void *hudElements;
-  void *positionData;
+  void *hudPanel;
+  void *playerPosition;
   func_80059094();
   playerIndex = 0;
   func_80058A58();
@@ -53,17 +53,17 @@ inline static void *inline_fn_r(s32 off, s32 base)
     do
     {
       playerHudOffset = playerIndex << 7;
-      playerHud = inline_fn_r(playerHudOffset + 0x320, (s32) D_80108220);
-      func_800F1D94(playerIndex);
+      playerHud = inline_fn_r(playerHudOffset + 0x320, (s32) raceHudBase);
+      layoutRaceHudPlayer(playerIndex);
       *((s32 *) (((s8 *) playerHud) + 0)) = 0;
       *((s32 *) (((s8 *) playerHud) + 4)) = 0;
       *((s16 *) (((s8 *) playerHud) + 0x18)) = 0;
       *((s16 *) (((s8 *) playerHud) + 0x1A)) = 0;
       *((s16 *) (((s8 *) playerHud) + 0x5C)) = -1;
       *((s16 *) (((s8 *) playerHud) + 0x24)) = 0;
-      positionData = ((playerIndex * 0x2C) + 0x72C) + D_80108220;
-      *((s32 **) (((s8 *) playerHud) + 0x74)) = positionData;
-      *((s32 *) (((s8 *) positionData) + 0x1C)) = 0;
+      playerPosition = ((playerIndex * 0x2C) + 0x72C) + raceHudBase;
+      *((s32 **) (((s8 *) playerHud) + 0x74)) = playerPosition;
+      *((s32 *) (((s8 *) playerPosition) + 0x1C)) = 0;
       *((s32 *) (((s8 *) (*((s32 **) (((s8 *) playerHud) + 0x74)))) + 0x20)) = 0;
       *((s32 *) (((s8 *) (*((s32 **) (((s8 *) playerHud) + 0x74)))) + 0x24)) = -0x1F4;
       *((s16 *) (((s8 *) (*((s32 **) (((s8 *) playerHud) + 0x74)))) + 0x14)) = -0x2AA;
@@ -95,13 +95,13 @@ inline static void *inline_fn_r(s32 off, s32 base)
         *((s8 *) (((s8 *) playerHud) + 0x1C)) = 0;
         if ((*((u8 *) (((s8 *) gameState) + 0x71))) == 2)
         {
-          playerRank = (playerIndex / 2) + 0xC;
+          hudRank = (playerIndex / 2) + 0xC;
         }
         else
         {
-          playerRank = func_800589B0(playerIndex) & 0xFF;
+          hudRank = func_800589B0(playerIndex) & 0xFF;
         }
-        *((s16 *) (((s8 *) playerHud) + 0x1E)) = playerRank;
+        *((s16 *) (((s8 *) playerHud) + 0x1E)) = hudRank;
         func_800EB9F4(playerHud, ((struct __rows_D_80096A0C_10 *) gameState)->e[playerIndex].mc, ((struct __rows_D_80096A0C_10 *) gameState)->e[playerIndex].mb);
       }
       *((s8 *) (((s8 *) playerHud) + 0x7E)) = 0;
@@ -112,9 +112,9 @@ inline static void *inline_fn_r(s32 off, s32 base)
         lapCount = roundedLapCount + 3;
       }
       *((s8 *) (((s8 *) playerHud) + 0x7F)) = (s8) ((roundedLapCount - ((lapCount >> 2) * 4)) + 4);
-      hudElements = playerHud + 0x28;
-      func_800579AC(hudElements, 3, 1, 0, 0, -1, 0x40, 0x58);
-      func_800577C0(hudElements, 0x80, 0x80, 0x80, 0, 0x1000);
+      hudPanel = playerHud + 0x28;
+      initHudPanel(hudPanel, 3, 1, 0, 0, -1, 0x40, 0x58);
+      setHudPanelTint(hudPanel, 0x80, 0x80, 0x80, 0, 0x1000);
       playerIndex += 1;
     }
     while (playerIndex < raceObjectCount);
@@ -137,18 +137,18 @@ inline static void *inline_fn_r(s32 off, s32 base)
       if (__repair_temp_v1_3_wide == 0xB)
     {
       block_22:
-      func_800579AC(D_80108220 + 0x2B0, 3, 1, 1, 0x1C, -0x10, 0x40, 0x10);
+      initHudPanel(raceHudBase + 0x2B0, 3, 1, 1, 0x1C, -0x10, 0x40, 0x10);
 
-      func_800579AC(D_80108220 + 0x290, 3, 1, 1, 0x1C, 2, 0x40, 0xC);
-      func_800579AC(D_80108220 + 0x2F0, 3, 1, 1, -0x80, 0x44, 0x80, 0xC);
-      func_800579AC(D_80108220 + 0x2D0, 1, 1, 1, -0x80, 0x58, 0x80, 0x10);
+      initHudPanel(raceHudBase + 0x290, 3, 1, 1, 0x1C, 2, 0x40, 0xC);
+      initHudPanel(raceHudBase + 0x2F0, 3, 1, 1, -0x80, 0x44, 0x80, 0xC);
+      initHudPanel(raceHudBase + 0x2D0, 1, 1, 1, -0x80, 0x58, 0x80, 0x10);
     }
   }
   else
   {
-    func_800579AC(D_80108220 + 0x2A8, 3, 1, 1, -0x20, -0x38, 0x40, 0x40);
-    func_800579AC(D_80108220 + 0x2C8, 3, 0, 0, -0x60, 0xC, 0x40, 0x40);
-    func_800579AC(D_80108220 + 0x2E8, 3, 2, 0, 0x20, 0xC, 0x40, 0x40);
-    *((s8 *) (((s8 *) D_80108220) + 0x31E)) = 0;
+    initHudPanel(raceHudBase + 0x2A8, 3, 1, 1, -0x20, -0x38, 0x40, 0x40);
+    initHudPanel(raceHudBase + 0x2C8, 3, 0, 0, -0x60, 0xC, 0x40, 0x40);
+    initHudPanel(raceHudBase + 0x2E8, 3, 2, 0, 0x20, 0xC, 0x40, 0x40);
+    *((s8 *) (((s8 *) raceHudBase) + 0x31E)) = 0;
   }
 }

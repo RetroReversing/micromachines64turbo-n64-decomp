@@ -1,0 +1,121 @@
+typedef s32 M2C_UNK;
+typedef struct { u8 raw[8]; } Blk8;
+typedef union { Blk8 blk; s16 h[4]; } Pair8;
+s32 isMenuAnimRunning();
+s32 func_80057108();
+M2C_UNK startMenuAnim(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
+M2C_UNK func_800578C4(void *, M2C_UNK, s16);
+M2C_UNK func_80057B60(M2C_UNK *, void *, M2C_UNK);
+M2C_UNK func_80059360(void *, M2C_UNK *);
+s32 func_800684A0();
+M2C_UNK func_800E6C9C(M2C_UNK, M2C_UNK);
+s32 func_800E8B6C(s32);
+M2C_UNK *func_800EA908(M2C_UNK);
+M2C_UNK func_800EFB58(s32 *, M2C_UNK, M2C_UNK);
+s32 func_800F557C_code_800F4F08();
+M2C_UNK func_800F62B0_code_800F4F08();
+M2C_UNK func_800F784C_code_800F784C(M2C_UNK, M2C_UNK, M2C_UNK);
+M2C_UNK func_800F87FC_code_800F784C(s32, s32);
+M2C_UNK sprintf();
+extern void *gameState;
+extern Blk8 D_800CE270;
+extern M2C_UNK D_800CE454;
+extern f64 D_800CE460;
+extern M2C_UNK D_801081EC[];
+extern s32 D_80108204;
+extern void *raceHudBase;
+/* Updates the race-end results HUD: timer and place text, menu transitions, and the end-of-race menu choice. */ void updateRaceEndHud(s32 screenX, s16 baseX, s16 baseY) {
+    int __repair_literal;
+    Pair8 p;
+    s32 sp28[10];
+    Blk8 sp3C;
+    M2C_UNK *textFormat;
+    M2C_UNK menuId;
+    s16 timeSeconds;
+    s32 placeText;
+    s32 placeValue;
+    u8 gameMode;
+    s8 flagValue;
+    s32 placeIndex;
+    p.blk = D_800CE270;
+    func_80057108(*(u8 *)(raceHudBase + 0xFCC));
+    if (*(u8 *)(raceHudBase + 0xFF3) != 0) {
+        *(s16 *)(raceHudBase + 0xBE) = (s16) (s32) ((f64) *(s16 *)(raceHudBase + 0xBE) + D_800CE460);
+        p.h[0] = 0x3C;
+        timeSeconds = func_80057108(*(u8 *)(raceHudBase + 0x97B)) - 0x11;
+        p.h[1] = timeSeconds;
+        p.h[2] = 0;
+        sp28[7] = (s32) p.h[0];
+        sp28[8] = (s32) timeSeconds;
+        sp28[9] = 0;
+        *(Blk8 *)&sp28[5] = *(Blk8 *)(raceHudBase + 0xBC);
+        if (D_80108204 == 2) {
+            sp28[3] = sp28[2] = sp28[1] = 0xC00;
+        } else {
+            sp28[3] = sp28[2] = sp28[1] = 0x1333;
+        }
+        sp28[0] = D_801081EC[D_80108204];
+        func_800EFB58(sp28, 0, 0);
+    } else {
+        if (!(isMenuAnimRunning(*(u8 *)(raceHudBase + 0xFCD)) & 0xFF)) {
+            if (!(isMenuAnimRunning(*(u8 *)(raceHudBase + 0xFCE)) & 0xFF)) {
+                func_800F62B0_code_800F4F08();
+                startMenuAnim(raceHudBase + 0xFCC, 2, 0xF, 0x5A, 0x140, 0, 1);
+            }
+        }
+    }
+    func_800F87FC_code_800F784C(screenX, (s16) baseX);
+    func_800578C4(raceHudBase + 0x54C, 0, (s16) (baseX + 0x1E));
+    func_800578C4(raceHudBase + 0x56C, 0, (s16) (baseY - 0xA));
+    gameMode = *(u8 *)(gameState + 0x70);
+    switch (gameMode) {
+    case 4:
+    case 6:
+        if (*(u8 *)(gameState + 0x71) == 2) {
+            placeIndex = *(u8 *)(gameState + 0x2950);
+        } else {
+            placeIndex = *(u8 *)(gameState + 0x2950);
+        }
+        placeText = func_800E8B6C(placeIndex);
+        sprintf(raceHudBase + 6, &D_800CE454, placeText, func_800EA908(0x3F));
+        break;
+    case 0:
+    case 1:
+    case 2:
+        textFormat = func_800EA908(0x45);
+        sprintf(raceHudBase + 6, textFormat, func_800E8B6C(*(u8 *)(gameState + 0x2950)));
+        break;
+    case 8:
+        func_80059360(raceHudBase + 6, func_800EA908(0x44));
+        break;
+    case 3:
+    case 5:
+    case 7:
+        break;
+    }
+    func_80057B60(raceHudBase + 6, raceHudBase + 0x54C, 0);
+    if (func_800F557C_code_800F4F08() != 0) {
+        func_80057B60(func_800EA908(0x69), raceHudBase + 0x56C, 0);
+    }
+    if ((*(u8 *)(raceHudBase + 0xFF5) == 9) && (func_800684A0() & 0x9000) && !(isMenuAnimRunning(*(u8 *)(raceHudBase + 0xFCC)) & 0xFF)) {
+        switch ((s32)*(u8 *)(gameState + 0x70)) {
+        case 0:
+        case 1:
+        case 2:
+            if (*(u8 *)(gameState + 0x2950) == 5) {
+                menuId = 0xA;
+            } else {
+                *(s8 *)(raceHudBase + 0xFC4) = 0;
+                func_800E6C9C(5, 3);
+                menuId = 6;
+            }
+            break;
+        default:
+            *(s8 *)(raceHudBase + 0xFC4) = 0;
+            func_800E6C9C(5, 3);
+            menuId = 0xB;
+        }
+        func_800F784C_code_800F784C(menuId, 1, 1);
+        startMenuAnim(raceHudBase + 0x97B, 3, 0xF, 0, 0, 0x3E8, 1);
+    }
+}

@@ -20,18 +20,18 @@ M2C_UNK startMenuAnim(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* exte
 M2C_UNK func_800F6594_code_800F4F08(void);        /* extern */
 extern s8 D_80093277;
 extern void *gameState;
-extern void *D_80108220;
+extern void *raceHudBase;
 
 void func_800FA710_code_800F784C(void) {
   char wide_sum;
-    wide_sum = M2C_FIELD(D_80108220, u8 *, 0x5D7) + (D_80093277 - 1);
-    M2C_FIELD(D_80108220, u8 *, 0x5D7) = (u8) wide_sum;
-    if ((u8) M2C_FIELD(D_80108220, u8 *, 0x5D7) < (u8) M2C_FIELD(gameState, u8 *, 0x6E)) {
-        M2C_FIELD(D_80108220, s8 *, 0x5D6) = 1;
+    wide_sum = M2C_FIELD(raceHudBase, u8 *, 0x5D7) + (D_80093277 - 1);
+    M2C_FIELD(raceHudBase, u8 *, 0x5D7) = (u8) wide_sum;
+    if ((u8) M2C_FIELD(raceHudBase, u8 *, 0x5D7) < (u8) M2C_FIELD(gameState, u8 *, 0x6E)) {
+        M2C_FIELD(raceHudBase, s8 *, 0x5D6) = 1;
         return;
     }
-    M2C_FIELD(D_80108220, s8 *, 0x5D6) = 8;
+    M2C_FIELD(raceHudBase, s8 *, 0x5D6) = 8;
     func_800F6594_code_800F4F08();
-    startMenuAnim(D_80108220 + 0xFCE, 3, 0xF, 0, 0, 0x140, 1);
-    startMenuAnim(D_80108220 + 0x5C8, 3, 0xF, 0, 0, 0x2BC, 1);
+    startMenuAnim(raceHudBase + 0xFCE, 3, 0xF, 0, 0, 0x140, 1);
+    startMenuAnim(raceHudBase + 0x5C8, 3, 0xF, 0, 0, 0x2BC, 1);
 }

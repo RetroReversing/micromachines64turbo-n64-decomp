@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800579AC(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
+M2C_UNK initHudPanel(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
 M2C_UNK func_800F8E94_code_800F784C();              /* extern */
 M2C_UNK func_800FE328_code_800F784C();              /* extern */
 M2C_UNK func_800FE45C_code_800F784C();              /* extern */
 M2C_UNK func_800FE524_code_800F784C();              /* extern */
 M2C_UNK func_802248D4_code_80222D60(s32, s32, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
 extern void *gameState;
-extern s32 D_80108220;
+extern s32 raceHudBase;
 
 void func_800FE61C_code_800F784C(void) {
     u8 temp_v0;
@@ -52,12 +52,12 @@ void func_800FE61C_code_800F784C(void) {
         }
         break;
     }
-    func_802248D4_code_80222D60(D_80108220 + 0xDC, D_80108220 + 0xA4, 3, 0, 0, 0xAA, 0x40, 0x58, 0x30, 0x18);
-    func_802248D4_code_80222D60(D_80108220 + 0x114, D_80108220 + 0xA4, 3, 0, 0, 0xAA, 0x78, 0x58, 0x30, 0x18);
-    func_800579AC(D_80108220 + 0x18C, 1, 1, 1, -0x80, 0x54, 0x80, 0x10);
-    func_800579AC(D_80108220 + 0x1AC, 3, 2, 0, -0xA0, -0x46, 0x130, 0xC);
-    func_800579AC(D_80108220 + 0x1EC, 3, 1, 1, -0x80, 0x42, 0x80, 0xC);
-    func_800579AC(D_80108220 + 0x1CC, 1, 1, 1, 0x10, -0x40, 0x80, 0x80);
+    func_802248D4_code_80222D60(raceHudBase + 0xDC, raceHudBase + 0xA4, 3, 0, 0, 0xAA, 0x40, 0x58, 0x30, 0x18);
+    func_802248D4_code_80222D60(raceHudBase + 0x114, raceHudBase + 0xA4, 3, 0, 0, 0xAA, 0x78, 0x58, 0x30, 0x18);
+    initHudPanel(raceHudBase + 0x18C, 1, 1, 1, -0x80, 0x54, 0x80, 0x10);
+    initHudPanel(raceHudBase + 0x1AC, 3, 2, 0, -0xA0, -0x46, 0x130, 0xC);
+    initHudPanel(raceHudBase + 0x1EC, 3, 1, 1, -0x80, 0x42, 0x80, 0xC);
+    initHudPanel(raceHudBase + 0x1CC, 1, 1, 1, 0x10, -0x40, 0x80, 0x80);
     if (M2C_FIELD(gameState, u8 *, 0x70) != 7) {
         func_800F8E94_code_800F784C();
     }

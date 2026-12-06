@@ -1,7 +1,7 @@
 extern s8 menuState[];
 s32 playSfx();
 s32 startMenuAnim();
-s32 func_800579AC();
+s32 initHudPanel();
 s32 func_800E6A18();
 s32 func_800E6C9C();
 s32 func_800EA908();
@@ -31,20 +31,20 @@ void func_800E9E58(void) {
 
     prevButtons = 0xFFFF;
     func_800E6C9C(5, 3);
-    func_800579AC(D_800BBB50, 1, 1, 1, -0x18, -0x38, 0x50, 0x10);
-    func_800579AC(D_800BBB70, 1, 1, 1, 0x40, -0x38, 0x50, 0x10);
-    func_800579AC(D_800BBB90, 3, 2, 0, -0xA0, -0x46, 0x130, 0xC);
+    initHudPanel(D_800BBB50, 1, 1, 1, -0x18, -0x38, 0x50, 0x10);
+    initHudPanel(D_800BBB70, 1, 1, 1, 0x40, -0x38, 0x50, 0x10);
+    initHudPanel(D_800BBB90, 3, 2, 0, -0xA0, -0x46, 0x130, 0xC);
     func_802248D4_code_80222D60(D_800BBD30, D_800BD0A0, 3, 0, 0, 0xAA, 0x4A, 0x65, 0x18, 0x18);
     func_802248D4_code_80222D60(D_800BBD68, D_800BD0A0, 3, 0, 0, 0xAA, 0x6C, 0x60, 0x14, 0x12);
     func_802248D4_code_80222D60(D_800BBDA0, D_800BD0A0, 3, 0, 0, 0xAA, 0x84, 0x65, 0x18, 0x18);
     var_s2 = 0;
     do {
         __base_D_800BBBB0 = D_800BBBB0;
-        func_800579AC((var_s2 * 0x60) + __base_D_800BBBB0, 3, 0, 1, -0x88, (s32) (s16) ((var_s2 * 0x1C) - 0x24), 0x80, 0x18);
-        func_800579AC((var_s2 * 0x60) + (D_800BBBB0 + 0x20), 3, 1, 0, -0x18, (s32) (temp_s0_2 = (var_s2 * 0x1C) - 0x1E), 0x50, 0x18);
+        initHudPanel((var_s2 * 0x60) + __base_D_800BBBB0, 3, 0, 1, -0x88, (s32) (s16) ((var_s2 * 0x1C) - 0x24), 0x80, 0x18);
+        initHudPanel((var_s2 * 0x60) + (D_800BBBB0 + 0x20), 3, 1, 0, -0x18, (s32) (temp_s0_2 = (var_s2 * 0x1C) - 0x1E), 0x50, 0x18);
         addr3 = (s32) __base_D_800BBBB0 + 0x40;
         addr3 += var_s2 * 0x60;
-        func_800579AC((char *) addr3, 3, 1, 0, 0x40, (s32) temp_s0_2, 0x50, 0x18);
+        initHudPanel((char *) addr3, 3, 1, 0, 0x40, (s32) temp_s0_2, 0x50, 0x18);
         __base_D_800BBF6B = D_800BBF6B;
         startMenuAnim((char *)(var_s2 + (int) __base_D_800BBF6B), 2, 0x1E, var_s2 * 4, 0x140, 0, 1);
         var_s2 += 1;

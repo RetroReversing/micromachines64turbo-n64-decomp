@@ -62,7 +62,7 @@ extern f32 D_800CE188;
 extern M2C_UNK D_801005E8;
 extern M2C_UNK D_80107EC0;
 extern M2C_UNK D_80108160;
-extern s32 D_80108220;
+extern s32 raceHudBase;
 extern M2C_UNK D_80202898;
 
 u8 func_800F0810(u32 arg0, s32 arg1) {
@@ -114,7 +114,7 @@ u8 func_800F0810(u32 arg0, s32 arg1) {
     void *temp_v1_9;
 
     sp74 = arg1;
-    sp7F = arg0 < (u32) ((D_80093270 << 7) + (D_80108220 + 0x320));
+    sp7F = arg0 < (u32) ((D_80093270 << 7) + (raceHudBase + 0x320));
     { typedef struct { s32 f[4]; } Copy16;
       *(Copy16 *)sp28 = *(Copy16 *)&D_800CDF3C; }
     sp38 = *(Copy8 *)&D_800CE0E0;
@@ -281,8 +281,8 @@ u8 func_800F0810(u32 arg0, s32 arg1) {
         func_800EABB0(0, 0, 0x140, 0xF0);
         if (M2C_FIELD(gameState, u8 *, 0x71) == 2) {
             u32 obj;
-            sprintf(D_80108220 + 6, func_800EA908(0x11), (((s32) ((obj = arg0 - 0x320) - (u32)D_80108220) >> 7) & 1) + 1);
-            addFormattedTextEntry(&D_800CE130, (s16) (sp9E + ((s32) (0x44 - func_800576E4(3, 0, D_80108220 + 6)) / 2)), (s16) (spA6 - 6), 0, 0, 0, 0, 0, 0, D_80108220 + 6);
+            sprintf(raceHudBase + 6, func_800EA908(0x11), (((s32) ((obj = arg0 - 0x320) - (u32)raceHudBase) >> 7) & 1) + 1);
+            addFormattedTextEntry(&D_800CE130, (s16) (sp9E + ((s32) (0x44 - func_800576E4(3, 0, raceHudBase + 6)) / 2)), (s16) (spA6 - 6), 0, 0, 0, 0, 0, 0, raceHudBase + 6);
         } else {
             addFormattedTextEntry(&D_800CE130, (s16) ((sp9E + ((s32) (0x44 - func_800576E4(3, 0, M2C_FIELD(arg0, s32 *, 0x48))) / 2)) - 1), (s16) (spA6 - 6), 0, 0, 0, 0, 0, 0, M2C_FIELD(arg0, s32 *, 0x48));
         }

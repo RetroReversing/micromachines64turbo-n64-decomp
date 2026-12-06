@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK playSfx(M2C_UNK);                     /* extern */
 M2C_UNK startMenuAnim(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
-M2C_UNK func_800579AC(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
+M2C_UNK initHudPanel(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
 M2C_UNK func_800E6A18(s32, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK func_800E6C9C(M2C_UNK, M2C_UNK);            /* extern */
 s32 func_800EA908(M2C_UNK);                         /* extern */
@@ -50,10 +50,10 @@ extern M2C_UNK D_8025A7B0;
     M2C_FIELD(&D_8025A7B0, s8 *, 2) = 1;
     M2C_FIELD(&D_8025A7B0, s8 *, 3) = 1;
     D_80247A94 = 0xFFFF;
-    func_800579AC(&D_800BBB50, 1, 1, 1, -0xA0, -0x10, 0x140, 0x30);
-    func_800579AC(&D_800BBB70, 1, 1, 1, -0xA0, -0x14, 0x140, 0x40);
-    func_800579AC(&D_800BBB90, 1, 1, 1, -0xA0, -0x38, 0x140, 0x10);
-    func_800579AC(&D_800BBBB0, 1, 1, 1, -0xA0, 0x28, 0x140, 0x40);
+    initHudPanel(&D_800BBB50, 1, 1, 1, -0xA0, -0x10, 0x140, 0x30);
+    initHudPanel(&D_800BBB70, 1, 1, 1, -0xA0, -0x14, 0x140, 0x40);
+    initHudPanel(&D_800BBB90, 1, 1, 1, -0xA0, -0x38, 0x140, 0x10);
+    initHudPanel(&D_800BBBB0, 1, 1, 1, -0xA0, 0x28, 0x140, 0x40);
     func_802248D4_code_80222D60(&D_800BBBD0, &D_800BD0A0, 3, 0, 0, 0xAA, -0x24, 0x40, 0x24, 0x18);
     func_802248D4_code_80222D60(&D_800BBC08, &D_800BD0A0, 3, 0, 0, 0xAA, 0x24, 0x40, 0x24, 0x18);
     func_802248D4_code_80222D60(&D_800BBD58, &D_800BD0A0, 3, 0, 0, 0xAA, -0x24, 0x40, 0x3E, 0x18);

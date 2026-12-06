@@ -23,7 +23,7 @@ extern f64 D_800CE3F0;
 extern f64 D_800CE3F8;
 extern f32 D_800CE400;
 extern f32 D_800CE404;
-extern s32 D_80108220;
+extern s32 raceHudBase;
 
 void func_800F8E94_code_800F784C(void) {
 s32 __repair_operand;
@@ -53,7 +53,7 @@ s32 __repair_operand;
         sp10[2] = temp_fs0 - (sinRadians(temp_fs1) * sp10[1]);
         temp_fs0_2 = sinRadians(temp_fs1) * sp10[0];
         sp10[3] = temp_fs0_2 + (cosRadians(temp_fs1) * sp10[1]);
-        __repair_operand = D_80108220;
+        __repair_operand = raceHudBase;
         temp = var_s0 * 8;
         temp_v1 = __repair_operand + temp;
         M2C_FIELD(temp_v1, s16 *, 0x54C) = (s16) (s32) sp10[2];

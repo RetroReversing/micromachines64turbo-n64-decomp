@@ -16,7 +16,7 @@ u8 func_8022B190();
 extern u8 D_80093260;
 extern void *gameState;
 extern u8 D_800AD1B0;
-extern void *D_80108220;
+extern void *raceHudBase;
 extern char D_801083AC[];
 extern volatile u8 D_801260F0;
 extern u8 D_801260F1;
@@ -43,7 +43,7 @@ s32 func_800FF550_code_800F784C(void) {
 
 block_5:
     s0 = 1;
-    if (*((u8 *)D_80108220 + 0xFF5) == 0xC) {
+    if (*((u8 *)raceHudBase + 0xFF5) == 0xC) {
         if (D_801260F0 != 0) {
             if (D_801260F1 == 0) {
                 s0 -= 1;
@@ -51,9 +51,9 @@ block_5:
         }
     }
     if (s0 != 0) {
-        *((u16 *)((s8 *)D_80108220 + 4)) += 1;
+        *((u16 *)((s8 *)raceHudBase + 4)) += 1;
         D_801260F0 = updateGameOverFlow();
-        switch (*((u8 *)D_80108220 + 0xFF5)) {
+        switch (*((u8 *)raceHudBase + 0xFF5)) {
         case 0:
             if (D_801260F0 != 0) {
                 a0 = 0xB;
@@ -66,18 +66,18 @@ block_5:
             }
             break;
         case 1:
-            if (!(isMenuAnimRunning(*((u8 *)D_80108220 + 0xFCD)) & 0xFF) && !(isMenuAnimRunning(*((u8 *)D_80108220 + 0xFCE)) & 0xFF) && D_801260F0 != 0) {
-                *((u8 *)D_80108220 + 0xFF5) = *((u8 *)D_80108220 + 0xFF6);
+            if (!(isMenuAnimRunning(*((u8 *)raceHudBase + 0xFCD)) & 0xFF) && !(isMenuAnimRunning(*((u8 *)raceHudBase + 0xFCE)) & 0xFF) && D_801260F0 != 0) {
+                *((u8 *)raceHudBase + 0xFF5) = *((u8 *)raceHudBase + 0xFF6);
             }
             break;
         case 2:
-            if (!(isMenuAnimRunning(*((u8 *)D_80108220 + 0xFCD)) & 0xFF) && !(isMenuAnimRunning(*((u8 *)D_80108220 + 0xFCE)) & 0xFF) && D_801260F0 != 0) {
+            if (!(isMenuAnimRunning(*((u8 *)raceHudBase + 0xFCD)) & 0xFF) && !(isMenuAnimRunning(*((u8 *)raceHudBase + 0xFCE)) & 0xFF) && D_801260F0 != 0) {
                 func_800F6910();
             }
             break;
         }
         func_80031624();
-        D_801260F1 = func_8022B190(*((u8 *)D_80108220 + 0xFC4));
+        D_801260F1 = func_8022B190(*((u8 *)raceHudBase + 0xFC4));
         func_800F58E0_code_800F4F08();
     }
     func_8004DD60();

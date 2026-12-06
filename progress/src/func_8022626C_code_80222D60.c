@@ -20,11 +20,11 @@ void func_8022626C_code_80222D60(void) {
     func_802253FC_code_80222D60();
     func_802248D4_code_80222D60(D_800BBB8C, D_800BD0A0, 3, 0, 0, 0, 0, 0x18, 0x50, 0x18);
     func_802248D4_code_80222D60(D_800BBB54, D_800BD0A0, 3, 0, 0, 0, 0, 0x38, 0x50, 0x18);
-    func_800579AC(D_800BBBC4, 1, 1, 1, -0xA0, -0x14, 0x140, 0x18);
-    func_800579AC(D_800BBBE4, 3, 1, 1, -0xA0, -0x28, 0x9C, 0x20);
-    func_800579AC(D_800BBC04, 1, 1, 1, -0xA0, -0x18, 0x9C, 0x20);
-    func_800579AC(D_800BBC24, 1, 1, 1, -0xA0, 8, 0x9C, 0x40);
-    func_800579AC(D_800BBC44, 3, 1, 1, -0xA0, 0x20, 0x9C, 0x40);
+    initHudPanel(D_800BBBC4, 1, 1, 1, -0xA0, -0x14, 0x140, 0x18);
+    initHudPanel(D_800BBBE4, 3, 1, 1, -0xA0, -0x28, 0x9C, 0x20);
+    initHudPanel(D_800BBC04, 1, 1, 1, -0xA0, -0x18, 0x9C, 0x20);
+    initHudPanel(D_800BBC24, 1, 1, 1, -0xA0, 8, 0x9C, 0x40);
+    initHudPanel(D_800BBC44, 3, 1, 1, -0xA0, 0x20, 0x9C, 0x40);
     func_800E6C9C(5, 3);
     startMenuAnim((char *)D_800BBE04 + 1, 0, 1, 0, 0, 0, 0);
     startMenuAnim((char *)D_800BBE04 + 3, 0, 1, 0, 0x3FFF, 0x3FFF, 1);

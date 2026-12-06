@@ -1,6 +1,6 @@
 s32 playSfx(s32);
 s32 startMenuAnim(void *, s32, s32, s32, s32, s32, s32);
-s32 func_800579AC(s32 *, s32, s32, s32, s32, s32, s32, s32);
+s32 initHudPanel(s32 *, s32, s32, s32, s32, s32, s32, s32);
 s32 func_800685E4(s32 *);
 s32 func_800E6A18(s32 *, s32, s32);
 s32 func_800E6C9C(s32, s32);
@@ -28,7 +28,7 @@ void func_80056748(void)
     char unused[8];
 
     D_80096520 = 0xFFFF;
-    func_800579AC(&D_800BBB50, 3, 2, 1, -0xA0, -0x46, 0x130, 0xC);
+    initHudPanel(&D_800BBB50, 3, 2, 1, -0xA0, -0x46, 0x130, 0xC);
     func_802248D4_code_80222D60(&D_800BBB70, &D_800BD0A0, 3, 0, 0, 0xAA, 0, 0x58, 0xC0, 0x18);
     *((s8 *)(&secondaryMenuState) + 0) = 0;
     *((s8 *)(&secondaryMenuState) + 1) = 0;

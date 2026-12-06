@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_800F5810_code_800F4F08();              /* extern */
-extern void *D_80108220;
+extern void *raceHudBase;
 
 void func_800F5A04_code_800F4F08(s8 arg0) {
-    M2C_FIELD(D_80108220, s8 *, 0x528) = arg0;
-    M2C_FIELD(D_80108220, s32 *, 0x524) = 0x78;
+    M2C_FIELD(raceHudBase, s8 *, 0x528) = arg0;
+    M2C_FIELD(raceHudBase, s32 *, 0x524) = 0x78;
     func_800F5810_code_800F4F08();
-    if ((M2C_FIELD(D_80108220, u8 *, 0xFF5) == 3) && (M2C_FIELD(D_80108220, s8 *, 0x974) >= 0)) {
-        M2C_FIELD(D_80108220, s32 *, 0x524) = -1;
+    if ((M2C_FIELD(raceHudBase, u8 *, 0xFF5) == 3) && (M2C_FIELD(raceHudBase, s8 *, 0x974) >= 0)) {
+        M2C_FIELD(raceHudBase, s32 *, 0x524) = -1;
     }
 }

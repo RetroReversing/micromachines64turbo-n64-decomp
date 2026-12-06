@@ -3,7 +3,7 @@ typedef struct { s32 x, y, z, pad; } HudVec32;
 extern u8 *renderState;
 extern u8 gfxCursor[];
 #define DL (*(u32 **)gfxCursor)
-extern u8 *gameState, *D_80108220;
+extern u8 *gameState, *raceHudBase;
 extern u8 D_80093268, D_8009328E;
 extern u8 D_80108210[], D_8010838C[], D_80202898[];
 extern f32 D_800CE3D8, D_800CE3DC, D_800CE3E0;
@@ -22,17 +22,17 @@ void func_800F87FC_code_800F784C(s32 arg0, s16 arg1) {
     s32 msg;
     rot[0].x = 0xaaa;
     rot[0].y = 0;
-    rot[0].z = ((-HUDVAL(D_80108220,s16,0x520)) << 12) / 360;
+    rot[0].z = ((-HUDVAL(raceHudBase,s16,0x520)) << 12) / 360;
     rot[1].x = 0xaaa;
     rot[1].y = 0;
-    rot[1].z = (HUDVAL(D_80108220,s16,0x520) << 12) / 360;
+    rot[1].z = (HUDVAL(raceHudBase,s16,0x520) << 12) / 360;
     pos[0].x = arg1 - 45;
     pos[0].y = 50;
     pos[0].z = 200;
     pos[1].x = arg1 - 135;
     pos[1].y = 50;
     pos[1].z = 200;
-    func_800578C4(D_80108220 + 0x1ec, (s16)arg1, 0);
+    func_800578C4(raceHudBase + 0x1ec, (s16)arg1, 0);
     if ((D_8009328E != 0) & (arg0 != 9)) {
         s32 matrix, phys, i;
         u32 *p;
@@ -57,14 +57,14 @@ void func_800F87FC_code_800F784C(s32 arg0, s16 arg1) {
         CMD(0x03880010,D_80108210-8);
         i = 0;
         do {
-            func_80046020(({ u8 *base = D_80108220; base += i << 3; *(s32 *)(base+0x510); }), &pos[i], &rot[i]);
-            emitObjectDisplayList(D_80202898 + *(s32 *)((u32)D_80108220 - (0u - ((u32)i << 3)) + 0x510)*84);
+            func_80046020(({ u8 *base = raceHudBase; base += i << 3; *(s32 *)(base+0x510); }), &pos[i], &rot[i]);
+            emitObjectDisplayList(D_80202898 + *(s32 *)((u32)raceHudBase - (0u - ((u32)i << 3)) + 0x510)*84);
         } while (++i < 2);
         CMD(0xE7000000,0);
         CMD(0xB6000000,0x20000);
         CMD(0xBD000000,0);
-        HUDVAL(D_80108220,s16,0x520) += 3;
-        func_80057B60(func_800588E4(0), D_80108220+0x1ec, 0);
+        HUDVAL(raceHudBase,s16,0x520) += 3;
+        func_80057B60(func_800588E4(0), raceHudBase+0x1ec, 0);
         if (arg0 == 3 || (arg0 == 5 && gameState[0x70] == 6 && HUDVAL(gameState,u16,0x295a+(gameState[0x298a]&0xfe)) >= func_800E909C(gameState[0x2950]))) {
             if (func_800F557C_code_800F4F08()) { msg = 63; goto show; }
         }
@@ -84,7 +84,7 @@ void func_800F87FC_code_800F784C(s32 arg0, s16 arg1) {
             func_80227A24_code_80222D60(x16,h16,0,y,y,y,D_801081E4,0);
             func_80227A24_code_80222D60(x16,h16,0,0.8f,y,y,11,D_801081E4);
         }
-        func_80057B60(D_80125FF0,D_80108220+0x1ec,0);
+        func_80057B60(D_80125FF0,raceHudBase+0x1ec,0);
         func_800EAD20(D_8010838C,0,(s16)(span-40),183);
         func_800EABB0(0,0,320,240);
         func_80227A24_code_80222D60((s16)x,height,0,D_800CE3E0,D_800CE3E0,D_800CE3E0,10,0);
@@ -95,5 +95,5 @@ void func_800F87FC_code_800F784C(s32 arg0, s16 arg1) {
     }
     return;
 show:
-    func_80057B60(func_800EA908(msg),D_80108220+0x18c,0);
+    func_80057B60(func_800EA908(msg),raceHudBase+0x18c,0);
 }

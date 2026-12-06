@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800579AC(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
-extern s32 D_80108220;
+M2C_UNK initHudPanel(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
+extern s32 raceHudBase;
 
 void func_800FE45C_code_800F784C(void) {
-    func_800579AC(D_80108220 + 0x30C, 1, 1, 1, 0, -0x20, 0x80, 0xC);
-    func_800579AC(D_80108220 + 0x32C, 3, 1, 1, 0, 0x10, 0x80, 0xC);
-    func_800579AC(D_80108220 + 0x42C, 1, 1, 1, 0, 0x20, 0x80, 0x10);
+    initHudPanel(raceHudBase + 0x30C, 1, 1, 1, 0, -0x20, 0x80, 0xC);
+    initHudPanel(raceHudBase + 0x32C, 3, 1, 1, 0, 0x10, 0x80, 0xC);
+    initHudPanel(raceHudBase + 0x42C, 1, 1, 1, 0, 0x20, 0x80, 0x10);
 }

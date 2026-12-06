@@ -16,17 +16,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_80108220;
+extern void *raceHudBase;
 
 s32 func_800F557C_code_800F4F08(void) {
     s32 var_v0;
 
     var_v0 = 1;
-    if ((u16) M2C_FIELD(D_80108220, u16 *, 4) < 0xFU) {
+    if ((u16) M2C_FIELD(raceHudBase, u16 *, 4) < 0xFU) {
         return var_v0;
     }
-    if ((u16) M2C_FIELD(D_80108220, u16 *, 4) >= 0x14U) {
-        M2C_FIELD(D_80108220, u16 *, 4) = 0U;
+    if ((u16) M2C_FIELD(raceHudBase, u16 *, 4) >= 0x14U) {
+        M2C_FIELD(raceHudBase, u16 *, 4) = 0U;
     }
     var_v0 = 0;
     return var_v0;

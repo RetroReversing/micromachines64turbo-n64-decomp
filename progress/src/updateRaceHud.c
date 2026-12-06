@@ -12,7 +12,7 @@ extern void *gfxCursor;
 extern s32 D_800CE0E0;
 extern s16 D_80107EA8;
 extern s32 D_80108158;
-extern void *D_80108220;
+extern void *raceHudBase;
 extern void *D_80125F80;
 extern s32 D_E008AD0;
 
@@ -39,21 +39,21 @@ void *__repair_phase_temp_v1_2;
     
     void **gfxCursorPtr;
 
-    swayAmount = func_80057108(*(u8 *)((u8 *)D_80108220 + 0x88C));
+    swayAmount = func_80057108(*(u8 *)((u8 *)raceHudBase + 0x88C));
     dl.c8a = *(Copy8 *)&D_800CE0E0;
     suppressMessage = 1;
     if (*(s16 *)((u8 *)&D_80108158) < 0xA0) {
-        suppressMessage = (isMenuAnimRunning((s32) *((u8 *)D_80108220 + 0x28C)) & 0xFF) != 0;
+        suppressMessage = (isMenuAnimRunning((s32) *((u8 *)raceHudBase + 0x28C)) & 0xFF) != 0;
     }
-    func_800591A0(*progress, (u8 *)D_80108220 + 0x6A);
+    func_800591A0(*progress, (u8 *)raceHudBase + 0x6A);
     if (*progress == 0x7FFFFFFF) {
         if ((func_800F557C_code_800F4F08() != 0) && !(suppressMessage & 0xFF)) {
             if (((D_80107EA8 == 3) | (D_80107EA8 == 1)) != 0) {
-                *((s8 *)D_80108220 + 0x2AF) = 0;
+                *((s8 *)raceHudBase + 0x2AF) = 0;
             }
-            func_80057B60(func_800EA908(0x6E), (u8 *)D_80108220 + 0x290, 0);
+            func_80057B60(func_800EA908(0x6E), (u8 *)raceHudBase + 0x290, 0);
             if (((D_80107EA8 == 3) | (D_80107EA8 == 1)) != 0) {
-                *((s8 *)D_80108220 + 0x2AF) = 1;
+                *((s8 *)raceHudBase + 0x2AF) = 1;
             }
         }
     } else {
@@ -82,34 +82,34 @@ void *__repair_phase_temp_v1_2;
             messageSource = D_80125F80;
         }
         if (!(suppressMessage & 0xFF)) {
-            func_80057B60(messageSource, (u8 *)D_80108220 + 0x290, 0);
+            func_80057B60(messageSource, (u8 *)raceHudBase + 0x290, 0);
         }
         if (((*((u8 *)gameState + 0x296D) == 0) || ((*progress < progressLimit) != 0) || (func_800F557C_code_800F4F08() != 0)) && ((suppressMessage & 0xFF) == 0)) {
-            func_80057B60((u8 *)D_80108220 + 0x6A, (u8 *)D_80108220 + 0x2B0, 0);
+            func_80057B60((u8 *)raceHudBase + 0x6A, (u8 *)raceHudBase + 0x2B0, 0);
         }
     }
-    func_800578C4((u8 *)D_80108220 + 0x2F0, (s16) (-swayAmount), 0);
-    func_800578C4((u8 *)D_80108220 + 0x2D0, 0, (s16) swayAmount);
+    func_800578C4((u8 *)raceHudBase + 0x2F0, (s16) (-swayAmount), 0);
+    func_800578C4((u8 *)raceHudBase + 0x2D0, 0, (s16) swayAmount);
     if ((*(s32 *)((u8 *)gameState + 0x296C) & 0xFFFF0000) && (*((u8 *)gameState + 0x296D) != 0)) {
         if ((*progress >= progressLimit) & (progressLimit <= 0x7FFFFFFE)) {
             if (func_800F557C_code_800F4F08() != 0) {
-                *((s8 *)D_80108220 + 0x2EF) = 0;
-                func_80057B60(func_800EA908(6), (u8 *)D_80108220 + 0x2D0, 0);
-                *((s8 *)D_80108220 + 0x2EF) = 1;
+                *((s8 *)raceHudBase + 0x2EF) = 0;
+                func_80057B60(func_800EA908(6), (u8 *)raceHudBase + 0x2D0, 0);
+                *((s8 *)raceHudBase + 0x2EF) = 1;
             }
             D_80125F80 = func_800588E4(0);
             *progress = progressLimit;
         } else {
-            func_80057B60(func_800EA908(7), (u8 *)D_80108220 + 0x2D0, 0);
+            func_80057B60(func_800EA908(7), (u8 *)raceHudBase + 0x2D0, 0);
             if (func_800F557C_code_800F4F08() != 0) {
-                func_800591A0(progressLimit, (u8 *)D_80108220 + 0x6A);
-                func_80057B60((u8 *)D_80108220 + 0x6A, (u8 *)D_80108220 + 0x2F0, 1);
+                func_800591A0(progressLimit, (u8 *)raceHudBase + 0x6A);
+                func_80057B60((u8 *)raceHudBase + 0x6A, (u8 *)raceHudBase + 0x2F0, 1);
             }
         }
     }
-    dl.c8a.f[1] += func_80057108(*((u8 *)D_80108220 + 0x28D));
+    dl.c8a.f[1] += func_80057108(*((u8 *)raceHudBase + 0x28D));
 
-    messageSource = func_80057108(*((u8 *)D_80108220 + 0x28C));
+    messageSource = func_80057108(*((u8 *)raceHudBase + 0x28C));
     *(s16 *)((u8 *)&D_80108158) = (s16) (messageSource + 0x39);
     dl.a = (s32)(s16) (messageSource + 0x39);
     dl.b = (s32) *(s16 *)((u8 *)&D_80108158 + 2);
