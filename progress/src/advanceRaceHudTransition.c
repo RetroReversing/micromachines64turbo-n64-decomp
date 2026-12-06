@@ -13,7 +13,7 @@ s32 func_800FE61C_code_800F784C();
 s32 func_800FEED8_code_800F784C();
 s32 func_802273C8_code_80222D60();
 s32 func_8022B2C4();
-extern s8 D_80093260;
+extern s8 raceTransitionPending;
 extern u8 altSoundMode;
 extern u8 D_8009328D;
 extern u8 cheatPending0;
@@ -25,7 +25,7 @@ extern s32 D_801081E8;
 extern void *raceHudBase;
 extern s8 D_80108224;
 extern s8 cheatHudActive;
-extern s8 D_801260F0;
+extern s8 raceFlowReady;
 extern s8 D_801260F1;
 inline static int inline_fn()
 {
@@ -47,14 +47,14 @@ s32 slotIndex;
   u8 temp_v1_2;
   void *slotPtr;
   D_801081E8 = 0xFFFF;
-  D_80093260 = 0;
+  raceTransitionPending = 0;
   anyRaceFlagSet = 0;
   if (((cheatPending2 != 0) || (cheatPending0 != 0)) || (cheatPending5 != 0))
   {
     anyRaceFlagSet = 1;
   }
   cheatHudActive = anyRaceFlagSet;
-  D_801260F0 = 1;
+  raceFlowReady = 1;
   D_801260F1 = 1;
   func_802273C8_code_80222D60(0);
   initResourceSlotTable();
@@ -148,7 +148,7 @@ s32 slotIndex;
 
             goto block_35;
           }
-          D_80093260 = 1;
+          raceTransitionPending = 1;
           return 1;
         }
         goto block_34;

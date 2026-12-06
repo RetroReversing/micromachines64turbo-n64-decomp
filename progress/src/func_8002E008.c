@@ -76,7 +76,7 @@ s32 func_800E90D8();
 s32 renderEnvironmentOverlay();
 s32 func_800F3998();
 s32 updateRaceTransition();
-s32 func_800FF550_code_800F784C();
+s32 updateRaceHudScreenState();
 s32 osGetTime();
 s32 osRecvMesg();
 s32 osSendMesg();
@@ -85,7 +85,7 @@ extern char D_80093210[];
 extern u8 D_80093218;
 extern s32 D_80093230;
 extern char D_80093240[];
-extern u8 D_80093260;
+extern u8 raceTransitionPending;
 extern u8 altSoundMode;
 extern u8 D_80093285;
 extern u8 D_80093286;
@@ -399,7 +399,7 @@ else
             }
             break;
         case 8:                                     /* switch 2 */
-            if (func_800FF550_code_800F784C() & 0xFF)
+            if (updateRaceHudScreenState() & 0xFF)
             {
                 if (D_800AD1B0 != 0)
                 {
@@ -417,7 +417,7 @@ else
                 else
                 {
                     var_s1 = 5;
-                    if (D_80093260 != 0)
+                    if (raceTransitionPending != 0)
                         var_s1 = 6;
                 }
             }

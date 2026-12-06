@@ -7491,7 +7491,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:43b2d327f9203bfd948202ee67c272f741e329a9015c7f6c5f24bc2b40ab1fe5"
  },
  {
-  "function": "func_800FF550_code_800F784C",
+  "function": "updateRaceHudScreenState",
   "text": "Best 1695 (89.7%), revision 958e485af2b16c965bc7. The C is a switch on *(u8*)(D_80108220+0xFF5) with source order case 0, case 2, case 1 (per proposal 4294967437). That order fixed most of the branch layout (3940 -> 1695). Remaining: the target tests v1==1 first (beq to the case1 block, slti/beql), and the case-1 body (ff5 = ff6) sits before the post-switch call; also the s0 flag is in $s0 via andi. Next step: try a switch with case 1 written first but with the empty `case 0:` body kept, or keep the source order and compare the case-1 block layout with last_diff. Early returns: func_800FF104 nonzero or D_80093260 nonzero return 1 (delay slot sets v0=1). repair_exit: D_801083AE=1; func_800FF7E8(); return 1. Else return 0.",
   "by": "claude-haiku-7",
   "created_at": 1795914547.6639092,
@@ -7569,6 +7569,15 @@
   "score_before": 9730,
   "score_after": 9730,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:89971307e7b67662ae861f486e5c060bbd25b2aa3eb830ad6c424a3f0797dca8"
+ },
+ {
+  "function": "updateRaceTimeDisplay",
+  "text": "Best current candidate: revision 4a0d9bba312d22e07604, score 660 (96.0%); saved best 630. The `u8 m` -> `s32 m` change for the byte at D_80096A0C+0x70 helped (965 -> 660) by giving the signed slti. The remaining diff is the m-dispatch branch shape: the target does `slti m,4; beqz` to the m>=4 path, then `beq m,v0` (v0=2 or 3) and a `j` to the common tail. Tried reversing the order (`if (m>=4) ... else if (m==3)`): 1290, worse. Left the flag-setting prefix alone (D_80093297/96/9A -> D_8010824C matches). Not yet tried: an `if (m == 2)` nested form, which I didn't get to because the candidate reverted. Next step: from 4a0d9bba312d22e07604, try the m==2 nesting, then restore saved_best (630) if that does not improve.",
+  "by": "claude-haiku-6",
+  "created_at": 1795914613.5576708,
+  "score_before": 965,
+  "score_after": 660,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
  },
  {
   "function": "updateVehicleMotion",
@@ -16204,6 +16213,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6ba42194c631b77cbf4bea2e036856183bb0390ba4f80516d6a7c494e2f45411"
  },
  {
+  "function": "updateRaceTimeDisplay",
+  "text": "claude-haiku-2: Not matched. Rechecked the inherited candidate at 660 (revision 87db539e12c0); saved best is 630. Tried one restructure of the m dispatch, `if (temp_v1 == 3) ... if (temp < 4) { if (temp_v1 == 2) ... } else if (temp_v1 == 0xB) ...`. It scored 1040, worse, with extra j/nop and the beq target moved. Discarded. Remaining mismatch is the branch shape after the temp_v1==3 test. The target uses beqz on slti(temp,4) to a >=4 path, then beq against 2 or 3 with a shared j to the epilogue. Next step: restore saved_best 630 and try a single early `return` after the 0xB call, so the >=4 path falls through to the same epilogue as the 2-path.",
+  "by": "claude-haiku-2",
+  "created_at": 1795933590.290426,
+  "score_before": 630,
+  "score_after": 630,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
+ },
+ {
   "function": "func_80058A58",
   "text": "Still 230 (98.3%) at revision 844511ad23fe61eb377e; no change this session. Tried: writing the loads as pointer arithmetic `*(D_80096A0C + j*0x10 + 0x298B) == *(D_80096A0C + i*0x10 + 0x298B)` (280, worse; the operand order of the addu flipped the wrong way on the inner-loop compare). Remaining diffs: addu operand order for the D_80096A0C index (target `addu $v0,$v0,$a0`, base last), andi $v1 vs $v0 placement, and the final `j` at the search exit (+0x1f4). Next step: keep the indexed-array form and change only the inner-loop compare operand order (swap the two sides of the == ) to test whether the addu order flips without moving the andi.",
   "by": "claude-haiku-6",
@@ -16230,7 +16248,7 @@
   "score_after": 1055
  },
  {
-  "function": "func_800FF550_code_800F784C",
+  "function": "updateRaceHudScreenState",
   "text": "Best 1185 (92.8%), revision 6248d074d4f51b9ed207. Source needed: `u8 s0;` (not s32), which fixed the andi-on-s0 tests (1695 -> 1185). Remaining diff at the first flag: target does `beql $v0,$zero` on D_801260F1 with delay-slot `move $s0,$zero` (branch-likely); ours computes `sltu $v0,$zero,$v0` then `bnel`. Tried with no change: nesting `if (F0 != 0) { if (F1 == 0) s0 = 0; }` and an else `s0 = 1` (both 1185). Not yet tested: the switch case order (case 1 body before case 0, since target tests v1==1 first). Note the case-1/case-2 bodies are unchanged from the previous handoff.\nu8 s0 declaration; nested F0/F1 if; else s0 = 1 branch\n1695 -> 1185 for u8 s0; the nested and else forms left it at 1185",
   "by": "claude-haiku-3",
   "created_at": 1795933614.767966,
@@ -17288,7 +17306,7 @@
   "score_after": 1285
  },
  {
-  "function": "func_800FF550_code_800F784C",
+  "function": "updateRaceHudScreenState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best 1185 (92.8%), revision 6248d074d4f51b9ed207 (the shown candidate, with `u8 s0`). Remaining diff at the first flag test: the target uses `beql $v0,$zero` on D_801260F1 with `move $s0,$zero` in the delay slot; mine computes `sltu $v0,$zero,$v0` then `bnel`. The nested `if (F0 != 0) { if (F1 == 0) s0 = 0; }` form and an else `s0 = 1` were already tried without change. Next step: a try_local_repairs(compare=true) pass on revision 6248d074d4f51b9ed207 to probe the branch form of the D_801260F1 test before rewriting the switch.",
   "by": "claude-haiku-1",
   "created_at": 1795937972.577523,
@@ -17391,6 +17409,15 @@
   "score_before": 750,
   "score_after": 750,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "updateRaceTimeDisplay",
+  "text": "Not matched. Tried a shared-tail layout for the m dispatch: `if (m==3) goto call_b;` then `temp<4` block with `if (m==2)` and `return`, then `if (m!=0xB) return; call_b: func_800F784C(0xB,1,1);`. Scored 1040 (worse than saved 630). The target's `beq m,v0` jumps forward to the shared 0xB call block placed after the `m!=0xB` test, but GCC placed the join differently (beq 0x26c vs 0x240). Also tested earlier: `if (m==3)` as outer test scored 1040. Saved best 630 (revision 4a0d9bba312d is 660 with s32 m). Next step: start from saved best, keep `s32 m` (not u8) for the slti, and try making the m==3 and m==0xB calls a single if (m==3 || m==0xB) with the m<4 block as the else arm, to see whether GCC emits the shared call block before the return.",
+  "by": "claude-haiku-7",
+  "created_at": 1795938145.625195,
+  "score_before": 630,
+  "score_after": 630,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
  },
  {
   "function": "updateRacerTrackTarget",
@@ -18107,7 +18134,7 @@
   "score_after": 230
  },
  {
-  "function": "func_800FF550_code_800F784C",
+  "function": "updateRaceHudScreenState",
   "text": "Saved best 1185 (92.8%) kept; the current candidate 1ac89ecd424faa106192 is 1425 and worse, do not inherit it. Confirmed from this compile: the target tests D_801260F0 first (lbu; beqz skips), then D_801260F1 with `beql $v0,$zero` and `move $s0,$zero` in the delay slot. The nested form `if (F0 != 0) { if (F1 == 0) s0 = 0; }` compiles to `bnez` + `sltiu $v0,$v0,1`, not the branch-likely. Also the flag test order inside the switch block differs (jal D_800F6910 is placed before the 0xff6 load in the target). Next step: keep the saved best and try the flag condition as `s0 = 1; if (F0 != 0) { if (F1 != 0) s0 = 1; else s0 = 0; }` to get a branch-likely; leave the switch placement for last.",
   "by": "claude-haiku-4",
   "created_at": 1795939891.240274,
@@ -18140,6 +18167,15 @@
   "score_before": 3035,
   "score_after": 2330,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
+ },
+ {
+  "function": "updateRaceTimeDisplay",
+  "text": "Claude-haiku-8: re-checked the saved candidate (revision 87db539e12c0, score 660; saved best 630 still stands). No new variant tried beyond the inherited one. The remaining diff is the branch shape at `if (temp >= 4)` (target `beqz $v0` to the else block, ours `bnez`) and the `temp_v1 != 2` branch (target `beq $v1,$v0` forward to a shared tail, ours `bne` with a nop). Previous attempts (shared-tail goto, if(temp<4) swap) scored 1040. Next step: start from the saved best 630 source, not 660, and try only the `temp_v1 != 2` test as `if (temp_v1 == 2) { ... } return;` with the 0xB call kept in the >=4 arm, one compile.",
+  "by": "claude-haiku-8",
+  "created_at": 1795939967.680943,
+  "score_before": 630,
+  "score_after": 630,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
  },
  {
   "function": "func_800E3C3C",
@@ -20932,6 +20968,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0132072761b37a5eaa63c7d4740c2b8711b10d19b11d5bdc4a4b091f21e5ba6d"
  },
  {
+  "function": "updateRaceTimeDisplay",
+  "text": "Claude-haiku-5-5: restored saved_best (rev 74b81d2cde56, score 630). Tried the handoff's shared-tail idea: `if (temp_v1==3) goto call_b;` with the `temp<4` block ending in returns and `if (temp_v1 != 0xB) return; call_b: func_800F784C(0xB,1,1);`. Scored 1040 (rev b79ad5e9c080). The target keeps `beq $v1,$v0,0x240` forward to a shared tail; ours is `bne` to 0x27c, so the join is still laid out wrongly. Same result as the earlier shared-tail attempts, so this pattern is exhausted.\nNext step: stay with saved_best 630 and only try register or temporary-lifetime changes (try_local_repairs), not further branch restructuring.\nshared-tail layout for temp_v1==3 / temp_v1==0xB call\n1040 (worse than saved 630); branch target still mismatched",
+  "by": "claude-haiku-4",
+  "created_at": 1795946523.98249,
+  "score_before": 630,
+  "score_after": 630,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
+ },
+ {
   "function": "func_8023CFC4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled (claude-haiku-7). The draft's jal to func_84283428 is not a valid address for this ROM, so the extent or call target is probably wrong. Check the boundary with get_boundary_evidence before drafting. Next step: confirm the end of the function, then draft from the assembly under the brief's KMC gcc-2.7.2 profile.",
   "by": "claude-haiku-7",
@@ -21515,6 +21560,15 @@
   "created_at": 1795947767.3767948,
   "score_before": 575,
   "score_after": 575
+ },
+ {
+  "function": "updateRaceTimeDisplay",
+  "text": "Claude-haiku-5-5: restored saved_best (rev 74b81d2cde56, 630). Tried a nested else-if rewrite (`if ==3 / else if (temp<4) {if ==2 ...} else if ==0xB`) at rev 9b6221ba75c5: scored 1040, no change. Target lays out the `==3` call-B block out of line (`beq v1,3 -> E74`, shared with the 0xB case via fallthrough from the `temp>=4` arm), and the `==2` case behind `beq v1,2 -> E8C` followed by `j end`. Our compiles always emit `bne` for the ==3 test with the body inline. Next step: try a source where the ==3 and 0xB cases share one `callB:` label reached by goto, and the temp<4 arm ends with `if (temp_v1 != 2) return;` (this variant was already tried by an earlier agent at 1040, so change the shape of the 2-case block, e.g. wrap it in `if (temp_v1 == 2) { ... } else return;`).",
+  "by": "claude-haiku-5",
+  "created_at": 1795947782.891071,
+  "score_before": 630,
+  "score_after": 630,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
  },
  {
   "function": "initializeRaceHudSprites",
@@ -22233,6 +22287,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
  },
  {
+  "function": "updateRaceTimeDisplay",
+  "text": "Session haiku-1: restored saved best (630, rev 74b81d2cde56). Tried swapping the temp>=4 test to `if (temp < 4)` with arms exchanged (no inline_fn), rev cfe49e11e3ca: scored 1040, worse. Target branches `beq v1,3 -> call_B` at row 133 and `beqz` on slti(temp<4) at row 135, then shares the call_B tail with the 0xB case via `j`. Ours emits `bne v1,0xB` with its own copy of the call. Unresolved: the 630 layout vs the target's shared-tail layout; the goto-based shared tail also scored 1040. Next step: try_local_repairs on the 630 candidate for register/temp lifetime of temp_v1 (the target keeps the `0xB` constant in v0 for both calls), not further branch restructuring.",
+  "by": "claude-haiku-1",
+  "created_at": 1795949019.8392031,
+  "score_before": 630,
+  "score_after": 630,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
+ },
+ {
   "function": "func_800E6A94",
   "text": "Improved best 2880 -> 2335 (130 insns). Removed bogus leading D_80125428=4 store; added D_80125428=4 to shared block_12. KMC flags worse (3280/4080). Jump table still .rdata vs D_800CDC30 (.bss). Rejected: computed goto stub, static label table 3799, clean switch 3799, s32 sum neutral, D_8012542C reload patch 3075, case6 restructure 2745.",
   "by": "opencode-hy4-flash-free-3",
@@ -22649,6 +22712,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:963a523b944c2eba26fd0404920a79a0ba16cbdb2643cdf2fd512a317d1d016d"
  },
  {
+  "function": "updateRaceTimeDisplay",
+  "text": "Session haiku-5-5 (2nd agent this session): restored saved best (rev 74b81d2cde56, score 630). try_local_repairs families=[\"branch_orientation\"] returned one variant (moving the `temp_v1==3` arm to the end via `if (temp_v1 != 3)` ... `else { call_B }`): score 1320, worse. Target's first mismatch is row 135 (`beqz` on slti(temp<4)), target shares the call_B tail via a `j`; the 0xB call is not duplicated in target. Earlier agents' shared-tail (goto) attempt scored 1040. Next step: the branch structure seems exhausted at this layout; try a compile_variants batch of the `temp>=4` test as `if (temp < 4)` with the 0xB call hoisted into a shared tail written with `goto`-free duplicated-return form, or stop and leave as 630.",
+  "by": "claude-haiku-3",
+  "created_at": 1795950467.5358222,
+  "score_before": 630,
+  "score_after": 630,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
+ },
+ {
   "function": "setupRaceObject",
   "text": "Saved best 455 unchanged. Tried this session, all still 455 with the same case-7 row (subu $a1 vs target subu $a2): (1) split the multiply as m = d*5; temp_a2 = (m<<4) - m (combined two-part patch, score 455); (2) temp_a2 = (d*5)*15 (score 455); (3) t computed from temp_a2 instead of temp_v0 (score 455). The multiply shape is not what picks the register; the allocator keeps the subtraction result in $a1 because temp_a2 is reused for the sign-adjusted value later. Next step: give the sign-adjusted path its own variable (e.g. s32 adj = temp_a2 for the `temp_a2 = hpu & 3` branch) so temp_a2 is only live from the multiply to the t store, and re-diff.",
   "by": "claude-haiku-8",
@@ -22816,7 +22888,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:53f5b0776342cdc35ebb95589db7e4d542776c161b8188b491af1f2b7dc51482"
  },
  {
-  "function": "func_800FF550_code_800F784C",
+  "function": "updateRaceHudScreenState",
   "text": "Best 1185 (92.8%), rev 6248d074d4f51b9ed207 restored. This session: 4 boolean forms of the F0/F1 flag test all stayed 1185 or regressed (1860); switch case order 1,0,2 regressed to 1915; case 0,2,1 is best. 15 rows remain: target beql v0,0 + s0=0 delay slot vs sltu/bnel; switch branch targets and jal D_800F6910 vs ff6 load order.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795951583.703941,
@@ -24403,6 +24475,15 @@
   "score_before": 2520,
   "score_after": 1030,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6d5984a18ea822e9a42b162ab2654094d786e05bc78d23faa587055e5d81c65f"
+ },
+ {
+  "function": "updateRaceTimeDisplay",
+  "text": "Matched with a plain switch on the u8 temp: `switch (temp_v1) { case 3: case 0xB: func_800F784C_code_800F784C(0xB,1,1); break; case 2: ...; break; }`. Do not revert to the old if/else + goto shared-tail variants (630/1040/1320); they never produce the target's beq/slti/bne decision tree with one shared call site.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795968744.468632,
+  "score_before": 630,
+  "score_after": 0,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
  },
  {
   "function": "updateRaceStartTimer",
@@ -27190,7 +27271,7 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:07a8ebe3d3571b3e2b9dfefe5baec248a38997b26c6c14238bacf5409847a314"
  },
  {
-  "function": "func_800FF550_code_800F784C",
+  "function": "updateRaceHudScreenState",
   "text": "Reordering switch cases from 0,2,1 to 0,1,2 (revision 60f7e62750cc7366c470) is the key win: 1185 -> 405. Remaining 3 rows: target uses `beql $v0, $zero, .L800FF5F8; addu $s0, $zero, $zero` after loading D_801260F1, while candidate uses if-conversion `sltu $v0, $zero, $v0; move $s0, $v0`. Try a goto/CFG form that stops GCC folding `if (cond) s0=0;` into a boolean assignment. Repair example #4294968183 (bnez vs bnel via break/return restructure) is a useful reference.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795981598.895759,
@@ -29124,7 +29205,7 @@
   "score_after": 1050
  },
  {
-  "function": "func_800FF550_code_800F784C",
+  "function": "updateRaceHudScreenState",
   "text": "Improved 405 -> 205 via tail rewrite (invert final if). Only 2 rows remain: target beql v0,zero,join; addu s0,zero,zero vs candidate sltu v0,zero,v0; move s0,v0 for the `if (F1==0) s0=0` flag. Tried nested ifs, goto forms, combined condition, s32 s0, condition variants, local repairs: all identical or worse.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795993379.835029,
@@ -29820,7 +29901,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8289de7933ed1cb6640f5ee1b90a670b4d79a493994c555ba774a87a60460e07"
  },
  {
-  "function": "func_800FF550_code_800F784C",
+  "function": "updateRaceHudScreenState",
   "text": "Near-match at 205 (2 rows only). Target: `beql $v0,$zero,0xa8; move $s0,$zero` after `lbu $v0,D_801260F1`; candidate if-converts to `sltu $v0,$zero,$v0; move $s0,$v0`. My 6 variants this lease: nested ifs / explicit else s0=1 / goto form all stayed 205 with identical instructions; u8 tmp local 545; ternary 880; `if (!D_801260F1)` 905 (also drops the D_801260F0 test entirely). Prior agents tried the same shapes plus s32 s0 and local repairs. This looks like GCC choosing between branch-likely and boolean if-conversion with no C-level lever found so far.\ncompile_variants with nested if, explicit else, goto form, u8 tmp, ternary, and `if (!D_801260F1)`; none beat 205. Repair example 4294968097 (func_800D1310) turned `beqz` into `beql` by removing an assignment embedded in a comma expression from an `||` condition.\nAll control-flow shapes produced identical 2-row diff; the `!D_801260F1` form additionally deleted the D_801260F0 test (905).",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1795996961.6822689,
@@ -30446,7 +30527,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
-  "function": "func_800FF550_code_800F784C",
+  "function": "updateRaceHudScreenState",
   "text": "Best 205 (2 rows). D_801083AE must be a separate `extern unsigned char` global \u2014 rewriting it as D_801083AC[2] drops to 710 (GCC keeps its address in $s0). The only remaining diff is GCC if-converting `if (F0 != 0 && F1 == 0) s0 = 0;` into `sltu $v0,$zero,$v0; addu $s0,$zero,$v0` instead of target's `beql $v0,$zero,.L; addu $s0,$zero,$zero`. Tried with NO change (205): nested ifs, explicit else at both levels, goto merge form, volatile F1, s8/u16 variants made it worse. s32/u32 s0 -> 720. search_flags: all 12 flag variants 205.\n\nNear-match at 205 (98.7%, only 2 rows). Saved best C is aaaa3182c89c19b42622; equivalent nested-if revision 3241da36ac806eaae8b3. Remaining diff: after `lbu $v0,D_801260F1`, target has `beql $v0,$zero,.L800FF5F8` with `addu $s0,$zero,$zero` in the delay slot; ours if-converts to `sltu $v0,$zero,$v0; addu $s0,$zero,$v0`. Behavior is identical, only codegen differs. Many C shapes and declarations tried (see add_note). `extern volatile u8 D_801260F0;` and separate `extern unsigned char D_801083AE;` are both required. D_801083AC[2] instead of D_801083AE is a known trap (710). Next: try compiler_experiments across sn-n64-272-0004/0006/281 and gcc-2.8.1-pm on the saved best C, or try_local_repairs(compare=true) on revision 3241da36ac806eaae8b3; if none flips the branch, leave at 205.\nNested ifs, explicit else at inner/outer levels, goto-to-merge label, volatile F1 all stayed 205 with identical 2-row diff; s32/u32 s0 720; s8 F1 405; u16 F1 705; D_801083AC[2] alias 710; all 12 flag variants 205.\nTarget still expects `beql $v0,$zero,0xa8; addu $s0,$zero,$zero` after loading D_801260F1; candidate emits `sltu $v0,$zero,$v0; move $s0,$v0`. No source shape found that flips GCC's if-conversion choice.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1796001319.2468631,
@@ -30666,7 +30747,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
  },
  {
-  "function": "func_800FF550_code_800F784C",
+  "function": "updateRaceHudScreenState",
   "text": "Best 205 (2 diff rows only): target beql $v0,$zero,.L / addu $s0,$zero,$zero; candidate sltu $v0,$zero,$v0 / move $s0,$v0. GCC if-converts `if(F0!=0 && F1==0) s0=0;`. Nested if, else, goto, ternary, u8 tmp all 205 or worse; 12k+ repair trials no gain.\nbranch-else, nested-if, goto, ternary, global-copy variants\nall 205 or worse; sltu/move persists",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1796003356.601127,
@@ -38603,7 +38684,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:625306b9841d3dc0354a032ec461328c5289dfefc2189d99f4a80b002ced26c1"
  },
  {
-  "function": "func_800FF550_code_800F784C",
+  "function": "updateRaceHudScreenState",
   "text": "Best 205 (98.7%): only 2 diff rows, both in the innermost `if (D_801260F0 != 0 && D_801260F1 == 0) s0 = 0;`. Target emits `beql $v0,$zero,0xa8; addu $s0,$zero,$zero` (optimize_skip branch-likely with the zeroing in the annulled delay slot); ours if-converts to `sltu $v0,$zero,$v0; move $s0,$v0`. Our u8 s0 is correct; u32/s32 s0 score 720 (8 diffs). This session: u32/s32 s0 (720), goto-to-label x2, do-while(0), `!D_801260F1`, nested-if, local repair switch_case_order (205, same diff), asm_symbol_access_type (605), default_into_then (900) \u2014 all worse or identical. Flag experiments: -fno-if-conversion/-fno-if-conversion2/-fno-crossjumping unsupported by sn-n64-272-0001; -fno-delayed-branch 3265; -O2 1310. Compiler experiments: gcc-2.7.2-kmc 2437, sn-0004/0006 4677, gcc-2.8.1-pm-sn-as 765, sn-970404 6347, sn-0001-as0004 205 \u2014 current profile correct. compile_and_diff says move on at 4/4.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1796049312.222075,
@@ -53387,86 +53468,5 @@
   "score_before": 3865,
   "score_after": 2990,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:7ec3dd5e749109b4daa18ff95836052fd4875f0e0b19787a291e4acdf5adde76"
- },
- {
-  "function": "updateRaceTimeDisplay",
-  "text": "Best current candidate: revision 4a0d9bba312d22e07604, score 660 (96.0%); saved best 630. The `u8 m` -> `s32 m` change for the byte at D_80096A0C+0x70 helped (965 -> 660) by giving the signed slti. The remaining diff is the m-dispatch branch shape: the target does `slti m,4; beqz` to the m>=4 path, then `beq m,v0` (v0=2 or 3) and a `j` to the common tail. Tried reversing the order (`if (m>=4) ... else if (m==3)`): 1290, worse. Left the flag-setting prefix alone (D_80093297/96/9A -> D_8010824C matches). Not yet tried: an `if (m == 2)` nested form, which I didn't get to because the candidate reverted. Next step: from 4a0d9bba312d22e07604, try the m==2 nesting, then restore saved_best (630) if that does not improve.",
-  "by": "claude-haiku-6",
-  "created_at": 1795914613.5576708,
-  "score_before": 965,
-  "score_after": 660,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
- },
- {
-  "function": "updateRaceTimeDisplay",
-  "text": "claude-haiku-2: Not matched. Rechecked the inherited candidate at 660 (revision 87db539e12c0); saved best is 630. Tried one restructure of the m dispatch, `if (temp_v1 == 3) ... if (temp < 4) { if (temp_v1 == 2) ... } else if (temp_v1 == 0xB) ...`. It scored 1040, worse, with extra j/nop and the beq target moved. Discarded. Remaining mismatch is the branch shape after the temp_v1==3 test. The target uses beqz on slti(temp,4) to a >=4 path, then beq against 2 or 3 with a shared j to the epilogue. Next step: restore saved_best 630 and try a single early `return` after the 0xB call, so the >=4 path falls through to the same epilogue as the 2-path.",
-  "by": "claude-haiku-2",
-  "created_at": 1795933590.290426,
-  "score_before": 630,
-  "score_after": 630,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
- },
- {
-  "function": "updateRaceTimeDisplay",
-  "text": "Not matched. Tried a shared-tail layout for the m dispatch: `if (m==3) goto call_b;` then `temp<4` block with `if (m==2)` and `return`, then `if (m!=0xB) return; call_b: func_800F784C(0xB,1,1);`. Scored 1040 (worse than saved 630). The target's `beq m,v0` jumps forward to the shared 0xB call block placed after the `m!=0xB` test, but GCC placed the join differently (beq 0x26c vs 0x240). Also tested earlier: `if (m==3)` as outer test scored 1040. Saved best 630 (revision 4a0d9bba312d is 660 with s32 m). Next step: start from saved best, keep `s32 m` (not u8) for the slti, and try making the m==3 and m==0xB calls a single if (m==3 || m==0xB) with the m<4 block as the else arm, to see whether GCC emits the shared call block before the return.",
-  "by": "claude-haiku-7",
-  "created_at": 1795938145.625195,
-  "score_before": 630,
-  "score_after": 630,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
- },
- {
-  "function": "updateRaceTimeDisplay",
-  "text": "Claude-haiku-8: re-checked the saved candidate (revision 87db539e12c0, score 660; saved best 630 still stands). No new variant tried beyond the inherited one. The remaining diff is the branch shape at `if (temp >= 4)` (target `beqz $v0` to the else block, ours `bnez`) and the `temp_v1 != 2` branch (target `beq $v1,$v0` forward to a shared tail, ours `bne` with a nop). Previous attempts (shared-tail goto, if(temp<4) swap) scored 1040. Next step: start from the saved best 630 source, not 660, and try only the `temp_v1 != 2` test as `if (temp_v1 == 2) { ... } return;` with the 0xB call kept in the >=4 arm, one compile.",
-  "by": "claude-haiku-8",
-  "created_at": 1795939967.680943,
-  "score_before": 630,
-  "score_after": 630,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
- },
- {
-  "function": "updateRaceTimeDisplay",
-  "text": "Claude-haiku-5-5: restored saved_best (rev 74b81d2cde56, score 630). Tried the handoff's shared-tail idea: `if (temp_v1==3) goto call_b;` with the `temp<4` block ending in returns and `if (temp_v1 != 0xB) return; call_b: func_800F784C(0xB,1,1);`. Scored 1040 (rev b79ad5e9c080). The target keeps `beq $v1,$v0,0x240` forward to a shared tail; ours is `bne` to 0x27c, so the join is still laid out wrongly. Same result as the earlier shared-tail attempts, so this pattern is exhausted.\nNext step: stay with saved_best 630 and only try register or temporary-lifetime changes (try_local_repairs), not further branch restructuring.\nshared-tail layout for temp_v1==3 / temp_v1==0xB call\n1040 (worse than saved 630); branch target still mismatched",
-  "by": "claude-haiku-4",
-  "created_at": 1795946523.98249,
-  "score_before": 630,
-  "score_after": 630,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
- },
- {
-  "function": "updateRaceTimeDisplay",
-  "text": "Claude-haiku-5-5: restored saved_best (rev 74b81d2cde56, 630). Tried a nested else-if rewrite (`if ==3 / else if (temp<4) {if ==2 ...} else if ==0xB`) at rev 9b6221ba75c5: scored 1040, no change. Target lays out the `==3` call-B block out of line (`beq v1,3 -> E74`, shared with the 0xB case via fallthrough from the `temp>=4` arm), and the `==2` case behind `beq v1,2 -> E8C` followed by `j end`. Our compiles always emit `bne` for the ==3 test with the body inline. Next step: try a source where the ==3 and 0xB cases share one `callB:` label reached by goto, and the temp<4 arm ends with `if (temp_v1 != 2) return;` (this variant was already tried by an earlier agent at 1040, so change the shape of the 2-case block, e.g. wrap it in `if (temp_v1 == 2) { ... } else return;`).",
-  "by": "claude-haiku-5",
-  "created_at": 1795947782.891071,
-  "score_before": 630,
-  "score_after": 630,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
- },
- {
-  "function": "updateRaceTimeDisplay",
-  "text": "Session haiku-1: restored saved best (630, rev 74b81d2cde56). Tried swapping the temp>=4 test to `if (temp < 4)` with arms exchanged (no inline_fn), rev cfe49e11e3ca: scored 1040, worse. Target branches `beq v1,3 -> call_B` at row 133 and `beqz` on slti(temp<4) at row 135, then shares the call_B tail with the 0xB case via `j`. Ours emits `bne v1,0xB` with its own copy of the call. Unresolved: the 630 layout vs the target's shared-tail layout; the goto-based shared tail also scored 1040. Next step: try_local_repairs on the 630 candidate for register/temp lifetime of temp_v1 (the target keeps the `0xB` constant in v0 for both calls), not further branch restructuring.",
-  "by": "claude-haiku-1",
-  "created_at": 1795949019.8392031,
-  "score_before": 630,
-  "score_after": 630,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
- },
- {
-  "function": "updateRaceTimeDisplay",
-  "text": "Session haiku-5-5 (2nd agent this session): restored saved best (rev 74b81d2cde56, score 630). try_local_repairs families=[\"branch_orientation\"] returned one variant (moving the `temp_v1==3` arm to the end via `if (temp_v1 != 3)` ... `else { call_B }`): score 1320, worse. Target's first mismatch is row 135 (`beqz` on slti(temp<4)), target shares the call_B tail via a `j`; the 0xB call is not duplicated in target. Earlier agents' shared-tail (goto) attempt scored 1040. Next step: the branch structure seems exhausted at this layout; try a compile_variants batch of the `temp>=4` test as `if (temp < 4)` with the 0xB call hoisted into a shared tail written with `goto`-free duplicated-return form, or stop and leave as 630.",
-  "by": "claude-haiku-3",
-  "created_at": 1795950467.5358222,
-  "score_before": 630,
-  "score_after": 630,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
- },
- {
-  "function": "updateRaceTimeDisplay",
-  "text": "Matched with a plain switch on the u8 temp: `switch (temp_v1) { case 3: case 0xB: func_800F784C_code_800F784C(0xB,1,1); break; case 2: ...; break; }`. Do not revert to the old if/else + goto shared-tail variants (630/1040/1320); they never produce the target's beq/slti/bne decision tree with one shared call site.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795968744.468632,
-  "score_before": 630,
-  "score_after": 0,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
  }
 ]
