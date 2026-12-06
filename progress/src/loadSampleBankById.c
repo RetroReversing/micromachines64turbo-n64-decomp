@@ -27,11 +27,11 @@ typedef struct {
     s32 m34;
 } Rec_func_80090954_D_800CCFA0;
 
-s32 loadSampleBankById(s32 arg0) {
-    if (arg0 >= D_8009ABB0) {
+/* Loads the sample bank with the given id if it exists, then starts its playback. */ s32 loadSampleBankById(s32 bankId) {
+    if (bankId >= D_8009ABB0) {
         return 1;
     }
-    loadSampleBankTable(*(s32 *)((arg0 * 4) + D_8009ABB4));
+    loadSampleBankTable(*(s32 *)((bankId * 4) + D_8009ABB4));
     func_8008ED44((((Rec_func_80090954_D_800CCFA0 *) D_800CCFA0)->m34) + 0x20, 1, (((Rec_func_80090954_D_800CCFA0 *) D_800CCFA0)->m34));
     return 0;
 }
