@@ -8484,7 +8484,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
  },
  {
-  "function": "func_800EC3C4",
+  "function": "updateKartDriving",
   "text": "Not matched. Best rewrite I compiled (revision f948c1f5bacaa87b5283, score 6158) is a cleaned-up version of the m2c draft; saved best is 5433. Main structural diff: target frame is 0x80 (addiu $sp,-0x80) and mine is 0x98, so the local arrays are too large (sp18[4], sp28[2], sp38[0x30] total too much). Target passes &D_800CDF3C-style address (addiu $a1,%lo(D_800CDF3C)) to a helper, and copies the first word via lw, so sp18 may not be a 4-element copy at all. Next step: shrink/reshape the locals so the frame is 0x80 before touching register allocation; try a 16-byte struct copy for sp18 (needs a typedef declared at file scope, which compile_patch can't add inside the function).",
   "by": "claude-haiku-6",
   "created_at": 1795916128.061017,
@@ -9411,6 +9411,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
  },
  {
+  "function": "setupSceneCamera",
+  "text": "Diagnostic under sn-n64-272-0001-as0004 -G0 -mips3 -mfp64 -O1 -mgas -meb -mhard-float improved 8285(current profile) -> 5397. Key source evidence: target sp58 at 0x58 requires `s32 sp28[12]` (not [3]); explicit `temp_fs2 = (f32)sp28[0/1]` before each sin/cos call produces saved f24; scoped `GfxCmd **dl = &D_800AD1E4` around each display-list sequence matches address-register reuse. Combined diagnostic reached 2889 (90.5%), frame 0x98 vs target 0x90; remaining structural issue was CSE of `(char *)dl + 0x1C` into an addiu held across osVirtualToPhysical instead of two `lw a0,0x1c(s1)`, costing an extra saved GPR. Current saved candidate 80791d9b4d26fad2c6f5 only has bottom scoped dl and scores 6810 under project profile.",
+  "by": "opencode-hungerg-free-1",
+  "created_at": 1795917165.37922,
+  "score_before": 8285,
+  "score_after": 6810,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:46abbf6fa1da280a20ab408a0253b55a14e3281790a3c25f782189bd62fbe01d"
+ },
+ {
   "function": "func_800EE494",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth. The saved draft does not compile (temp_s0_3/4/5 and D_800CE04C are undeclared and several pointer/int casts are wrong), and the target is 741 lines with a 0x128 non-$fp frame and a large switch, so it needs a fresh, carefully split draft. Suggest trying sn-n64-272-0001 -O1 first on a cleaned-up draft, and splitting the switch into a helper if it is too large to judge at once.",
   "by": "claude-haiku-7",
@@ -9935,6 +9944,14 @@
   "created_at": 1795917956.5268521,
   "score_before": null,
   "score_after": null
+ },
+ {
+  "function": "setupSceneCamera",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (try_compiler, not saved): closer-attempt C scored 2766. Adding `f32 temp_fs2; temp_fs2 = (f32) sp28[0];` before the D_80125008[0] line (with sp28[12]) scored 2158 but frame is 0x98 vs target 0x90 (one extra 8-byte slot; f24 spill at 0x90 instead of 0x88). Reducing sp28 to [10] gives frame 0x90 but moves sp58 to 0x50 (target 0x58), so the array must stay [12]. Remaining diffs: target loads `lwc1 $f24,0x28($sp)` + cvt.s.w into f24 and `lwc1 $f22,0x70($s0)`; register allocation of $s2/$s4 and the `lw $a0,0x1c($s1)` pair are unaddressed. Next step: keep sp28[12] and remove the extra f32 local (e.g. compute the float from sp28[0] in the same expression, or scope the temp in a block) so the frame drops to 0x90 before tuning registers.",
+  "by": "claude-haiku-3",
+  "created_at": 1795917960.429612,
+  "score_before": 5580,
+  "score_after": 5580
  },
  {
   "function": "func_80231394_code_8022EED0",
@@ -20182,7 +20199,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
  },
  {
-  "function": "func_800EC3C4",
+  "function": "updateKartDriving",
   "text": "Not matched. This session I tried a stripped-down version (globals + the three helper calls only, no control flow): score 27027, a stub with 61 of 303 target instructions, so it tells us nothing about the body. Do not use that approach. Target frame is 0x80 with ra, s0-s3 saved at 0x78..0x68; the saved-best C (5433) uses a 0x98 frame, so its local arrays are oversized. Next step: rebuild the full control flow from get_assembly, starting from the saved best, and resize sp18/sp28/sp38 until the prologue shows addiu $sp,-0x80 before tuning registers.",
   "by": "claude-haiku-4",
   "created_at": 1795944374.2544398,
@@ -20233,6 +20250,15 @@
   "score_before": 2765,
   "score_after": 2765,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7381aec9257e7b90e914c9c831fff6ab9c04253d910054ce33ee3b8145a25d49"
+ },
+ {
+  "function": "setupSceneCamera",
+  "text": "Not matched. Best 5580 (314 vs 304 insns), same source re-checked this session. Main differing rows: target loads D_800CDB38 with `ldc1` x8 and keeps f64 temporaries in $f24 spilled via sdc1/ldc1 at 0x88($sp); ours uses `lwc1 %lo(D_800CDB38)` x16 and swc1 spills, so our f64 constants are being loaded as f32 words. Also frame: target $ra at 0x70 (frame 0x90), ours at 0x78. Closer-attempt C (score 2158 under sn-n64-272-0001-as0004) adds an f32 temp for (f32)sp28[0] but frame becomes 0x98. Next step: find which expression makes the constant load width f32 (try declaring the D_800CDB38/40/50/58 uses through an f64 temp per statement, as the target's ldc1 pattern suggests), keep sp28[12] and the scoped dl blocks.",
+  "by": "claude-haiku-8",
+  "created_at": 1795944415.709468,
+  "score_before": 5580,
+  "score_after": 5580,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:46abbf6fa1da280a20ab408a0253b55a14e3281790a3c25f782189bd62fbe01d"
  },
  {
   "function": "func_8003E01C",
@@ -21746,7 +21772,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7381aec9257e7b90e914c9c831fff6ab9c04253d910054ce33ee3b8145a25d49"
  },
  {
-  "function": "func_800EC3C4",
+  "function": "updateKartDriving",
   "text": "Compiled the current m2c-cleaned candidate once (revision e6b52c64fb77bff197ad, score 5653; saved best 5433 still better). Remaining diff is structural: target frame is 0x80 (saved ra/s0-s3 at 0x78..0x68, so only about 0x18 of saved area plus locals), mine is 0x98. The target does not spill sp18/sp28/sp38 as I wrote them. Target loads D_800CDF3C via `lui $a1` + `addiu $a1,%lo` + `lw $v0,($a1)` (base pointer in $a1), while mine uses `lui $v0` per access. Target also keeps arg1 in a register before copying args (move $s2,$a0; move $a3,$a1; move $s1,$a3). Next step: shrink locals first. Try sp18 as s32[4] only, sp28 as s32[2] only, and sp38 as a plain s32[12] (0x30 bytes), then check the frame reaches 0x80 before touching register order. Also compare the first `lui $a1` with D_800CDF3C by making sp18 initialised via a local base pointer.",
   "by": "claude-haiku-2",
   "created_at": 1795947885.678358,
@@ -21770,6 +21796,15 @@
   "created_at": 1795947887.0761821,
   "score_before": 2890,
   "score_after": 2890
+ },
+ {
+  "function": "setupSceneCamera",
+  "text": "Re-checked this session: the complete candidate (revision 07975accec1211655189) scores 5580 (314 vs 304 insns). It is not an improvement. Remaining gaps: (1) target loads D_800CDB38/D_800CDB40/etc. with `ldc1` (f64 pair loads), while ours emits `lwc1` word pairs, and the 0x3FAAAAAB guPerspective path also differs; (2) frame is 0x90 in the target, ours 0x98 (ra at 0x70 vs 0x78); (3) target spills f24/f22/f20 with sdc1 at 0x88/0x80/0x78, ours uses swc1 pairs. The claim-level budget for unimproved compiles ran out (0/10 improvements). Next step: check whether the f64 constants are read through a typed global like `D_800CDB38` declared as `f64` in the shared header; if not, try declaring the four f64 constants with a local `f64 temp` copy before the guPerspective call to force ldc1. Do not re-compile the candidate as-is.",
+  "by": "claude-haiku-5",
+  "created_at": 1795947898.954249,
+  "score_before": 5580,
+  "score_after": 5580,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:46abbf6fa1da280a20ab408a0253b55a14e3281790a3c25f782189bd62fbe01d"
  },
  {
   "function": "func_800E78E8",
@@ -26054,7 +26089,7 @@
   "score_after": 5980
  },
  {
-  "function": "func_800EC3C4",
+  "function": "updateKartDriving",
   "text": "Profile probe: this saved C scores 4888 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float -fforce-addr (the target reads offsets off a register holding a symbol's address), 5513 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795865768.83315,
@@ -31029,6 +31064,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
  },
  {
+  "function": "setupSceneCamera",
+  "text": "Best under the project's default profile is 5580 (revision 69484a0fef569e9ab077, 119+ attempts by 7 agents). Blocker: the target loads every f64 constant with `ldc1` and spills 3 f64 callee-saved regs with `sdc1` at 0x78/0x80/0x88; the default sn-n64-272-0001 profile emits two `lwc1` words per f64 and `swc1` spills, which no source edit has fixed. The identical C built with sn-n64-272-0001-as0004 emits the target's ldc1/sdc1 shape and scores 2158-1813 (94%). Correction found this session: the target calls `osVirtualToPhysical` with the *loaded pointer value* at D_800AD1E4+0x1C (`lw $a0,0x1c($s1)`), not with `&D_800AD1E4+0x1C`; declare `s32 osVirtualToPhysical(s32);` and pass `*(s32*)((char*)dl + 0x1C)` in both display-list commands. That change improved as0004 from 2158 to 1813 but made the default profile slightly worse (5580 -> 5607). Remaining under as0004: frame -0x98 vs target -0x90 (8 bytes), f32 temp swap (target f24 = sp28[0] at 0x28, f22 = arg0+0x70; ours the reverse), `lui $s2,%hi(D_80125008)` scheduling, ~41 regalloc rows. `suggest()` refuses a profile change until the C matches exactly under that profile.\nDiagnostic try_compiler under sn-n64-272-0001-as0004 with the osVirtualToPhysical argument corrected to the loaded value at D_800AD1E4+0x1C and with temp_fs2 present\nas0004 score 2158 -> 1813 (ldc1/sdc1 shape now matches); default profile 5580 -> 5607 (worse, still lwc1 pairs)",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796003459.120865,
+  "score_before": 5580,
+  "score_after": 5580,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:46abbf6fa1da280a20ab408a0253b55a14e3281790a3c25f782189bd62fbe01d"
+ },
+ {
   "function": "func_800353E4",
   "text": "[Released without compiling it once; notes not checked by a compile.] BLOCKED on extent: this 772-byte region contains THREE routines. func_800353E4's own epilogue (addu $sp,$fp; lw $ra; lw $fp; addiu $sp,0x20; jr $ra; nop) ends at 0x800355CC (offset 0x1E8, 122 insns). 0x800355CC starts a separate 32-bit-serialization routine (prologue addiu $sp,-0x8; sw $fp,0($sp); stores bytes of $a0 via srl 24/16/8), then a third routine stores a u16 argument. A split_gap proposal at 0x800355CC is already pending user approval. Also: target uses $fp and all locals spill to stack => it was compiled -O0 -g (10/12 nearest matched neighbours use gcc-2.7.2-kmc -O0 -g, not this range's -O1). The -O0 candidate previously scored 7560 vs 12215 under -O1; try_compiler with -O0 -g is the right profile. The current saved C has a broken `while ((sp14 = 0) < n)` (infinite loop); m2c draft has the correct `goto loop_1` shape and the Ent struct layout {pad[6], u16 f6, pad[2], u16 fA, pad[0xC]} with sp10++ (stride 0x18).",
   "by": "opencode-hy4-flash-free-7",
@@ -31055,7 +31099,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:63ddd96eea8f5f61b51a490fe3edfe0f66418b0607529c5a4de7828e775aba75"
  },
  {
-  "function": "func_800EC3C4",
+  "function": "updateKartDriving",
   "text": "Cannot get closer under the project's fixed profile: best C scores 4343 with sn-n64-272-0001 -O1; every source-level tweak tried (temp2 removal 4348) is neutral or worse. The target appears built with -fforce-addr: same source scores 3708 with -fforce-addr, which the project profile cannot apply via compile_and_diff and which suggest() would refuse without an exact match. Other profiles all worse (-O2 13735, gcc-2.7.2-kmc -O1 4518, sn-n64-272-0004/0006 >5800). A profile suggestion for this function/range is the real blocker; hand this function to a later pass after that is resolved. Current saved best revision 4d031538cc6d6e4c67f3 (4343).",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1796003667.415431,
@@ -31805,7 +31849,7 @@
   "score_after": 21012
  },
  {
-  "function": "func_800EC3C4",
+  "function": "updateKartDriving",
   "text": "[Released without compiling it once; notes not checked by a compile.] Hard 300+ instruction function. Handoff from previous agents: -fforce-addr profile gives 3708-4888 vs 4343 under project -O1; no exact result yet. Not attempted this session; switching to small functions.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1796009037.5035741,
@@ -31927,6 +31971,14 @@
   "score_before": 3099,
   "score_after": 3099,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:90c2bcc30bcc278fb2c773dfb165a0a11daa12a6dd02ff9703fce8af375653c3"
+ },
+ {
+  "function": "setupSceneCamera",
+  "text": "Compiler-profile evidence (diagnostic only, not applied): the recorded 'closer attempt' C scores 1813/94% under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float versus 5580/83% under the project default 0001 on the same shape. Current saved C: 2392 under as0004; under as0004, 0004=10532, 0006=15787, KMC -O1 -g=3922, as0004 -O2=24207. Target has ldc1 for all f64 constants and three sdc1 spills (fs0/1/2 at 0x78/0x80/0x88); default profile emits lwc1 pairs/swc1. The third spill requires an f32 temp_fs2 kept live across the two trig calls, but that grows the frame 0x90 -> 0x98. Reducing sp28[12] to sp28[10] restores frame 0x90 and target saved-register offsets but moves sp58 from 0x58 to 0x50 (score 1936 instead of 1813). `register f32 temp_fs2` has no effect. Replacing the tail's D_800AD200 operand with dl[7] (dl=&D_800AD1E4) or a fake struct at D_800AD1E4 does NOT stop GCC canonicalizing it to `lw $a0,%lo(D_800AD200)($a0)`; a struct rewrite plus an f32* dst pointer scored 5243 (much worse; GCC based D_80125008 accesses on D_8012500C/D_80125010).\n\n[Released without compiling it once; notes not checked by a compile.] Hard structural case (~120 attempts by prior agents). Best recorded C is the 'closer attempt' in get_function(section='brief'), score 1813 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (default 0001 gives 5580 on the same shape). I confirmed 1813, and tried: sp28[10] (frame fixed but sp58 moves 0x58->0x50, score 1936); `register f32 temp_fs2` (no change); dl[7] instead of *(s32*)((char*)dl+0x1C) (no change); fake struct at D_800AD1E4 with field at 0x1C plus f32* dst for D_80125008 (much worse, 5243). Remaining diffs: target `lw $a0,0x1c($s1)` x2 (ours canonicalizes to D_800AD200), target's single `lui $s2,%hi(D_80125008)` before the loads (ours has two later), f24/f22 swap, frame 0x90 vs 0x98 with temp_fs2, and temp_s1 loaded into $s1 rather than $v1. See add_note for compiler-profile evidence.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796009584.548717,
+  "score_before": 5580,
+  "score_after": 5580
  },
  {
   "function": "func_800DD690",
@@ -32534,6 +32586,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:bca043fe816732c582bd749145e0dea05c102a1687889f80eff09393cd16e157"
  },
  {
+  "function": "setupSceneCamera",
+  "text": "Best project-profile score 5580/5607; correct profile is sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float, where the same shape scores 1813 (94%) but not 0. Target frame 0x90 with sdc1 spills f20/f22/f24 at 0x78/0x80/0x88; ours frame 0x98 with spills at 0x80/0x88/0x90 \u2014 an extra 8-byte slot (from `temp_fs2`) pushes the save area. Other differences: `lui $s2,%hi(D_80125008)` must be emitted early (target) but ours emits it just before first D_80125008 use; f24/f22 swapped for `(f32)sp28[0]` vs `(f32)arg0->0x70`; `lh $s1,4($s0)` vs ours `lh $v1`; tail wants `lw $a0,0x1c($s1)` instead of reloading D_800AD200. Tried this session (all judged under as0004): baseline 1813; swapping temp_fs1/temp_fs2 order 1953; early p25008 local 1813; extra declaration 1813; temp_fs2 removal 2392; inline (f32)sp28[0] 2283; tail p800AD200 2058; a4 temporary 1813; declaration order 1813; local repairs 5607/6002/7042 (project). Other compilers far worse: 970404 10650, sn-n64-281 15100, gcc-2.8.1-pm-sn-as 7065, KMC -O1 -g 3343.\nJudged the saved candidate and 11 source/profile variants under sn-n64-272-0001-as0004; baseline 1813, none improved. Tested temp_fs2 reorder, local p25008, tail pointer, a4 temporary, declaration order, and local repairs.\nFrame stays 0x98 with sdc1 f20/f22/f24 at 0x80/0x88/0x90 (target 0x90 with 0x78/0x80/0x88); no variant reached 0 or improved 1813.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796012138.890107,
+  "score_before": 5607,
+  "score_after": 5607,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:46abbf6fa1da280a20ab408a0253b55a14e3281790a3c25f782189bd62fbe01d"
+ },
+ {
   "function": "func_8003BFA0",
   "text": "Near-match, score 15, 165/165 insns. Only 3 register rows in tail: target `subu $v0,$v1,$v0; bgez $v0; move $a2,$v0` vs ours `subu $a2,$v1,$v0; bgez $a2; move $v0,$a2` (the *75 product lives in $a2 instead of $v0). Tried this session: declaration reorder of temp_v0/var_a2 (neutral, same diff reached 42 times by 5 agents), restructure to compute product in temp_v0 and adjusted value in var_a2 via if/else or ternary (320-335, GCC copy-propagates the two pseudos and emits bltzl), `temp_v1*75` (335). Prior handoff: seven tail rewrites and three repair families also stayed at 15.",
   "by": "opencode-hy4-flash-free-3",
@@ -32906,7 +32967,7 @@
   "score_after": 1120
  },
  {
-  "function": "func_800EC3C4",
+  "function": "updateKartDriving",
   "text": "Best 766 at revision a4478df1b50a36d2e32a (baseline 778). KEY FIND: declaring the scratch buffer as `u8 sp38[0x20]` instead of `[0x30]` fixes the frame (-0x80 target vs -0x90) and removes all 6 frame-row mismatches; s64/double/aligned variants add nothing. Remaining 27 rows: regalloc, 6 reorders, 2 missing shifts, and `addiu $s0,$sp,0x38` target vs 0x30 candidate (an 8-byte hole at 0x30..0x37 in the original). Target's final angle math computes 2999*a via shifts (3a,<<4-a,<<3-a,<<3-a) then divides by 20480 (magic 0x66666667, sra 10, sign fix, sra 3); current C uses ((a*3000)>>3)/2560 \u2014 my direct 2999/20480 rewrite scored 928 (worse). A literal -0x500 store also scored 1256 (worse). More than 2800 prior repair trials exist; avoid repeating them.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1796013769.1201909,
@@ -35495,7 +35556,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:963a523b944c2eba26fd0404920a79a0ba16cbdb2643cdf2fd512a317d1d016d"
  },
  {
-  "function": "func_800EC3C4",
+  "function": "updateKartDriving",
   "text": "Best 766 (97.4%). Large 303-insn function. Target frame -0x80; locals: sp18 at 0x18, sp28 at 0x28, sp38 at 0x38 (8-byte gap at 0x30-0x37 that candidate lacks). Register differences: D_80096A0C base in $a0 (not $v1), D_80108220 in $v1 (not $v0), clamp constant in $v0. -fforce-addr profile was also tried by earlier agents (worse).",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1796027118.25388,
@@ -35511,6 +35572,14 @@
   "score_before": 45,
   "score_after": 45,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:c8b1301a0aec9948ab910ef5c2f4ca427dd29e0b46fca372cf9e600e95acedae"
+ },
+ {
+  "function": "setupSceneCamera",
+  "text": "Large 304-insn function. Default profile sn-n64-272-0001 best 5580 (12 agents, ~7445 trials). KEY LEAD: built with the 0004 assembler \u2014 try_compiler(compiler=\"sn-n64-272-0001-as0004\", flags=\"-G0 -mips3 -O1 -mgas -meb -mhard-float\") on the \"closer attempt\" C in section=brief reproduces score 1813 (94%). To save an exact as0004 result use suggest(function, compiler, flags, source, text). Verified structural deltas at 1813: target frame -0x90 vs candidate -0x98 (8-byte local excess); target has NO `lui $s2,%hi(D_80125008)` x2 / `addiu $s2,$s2,%lo(...)` that candidate emits; target has `lw $a0,0x1c($s1)` x2 vs candidate `lw $a0,%lo(D_800AD200)($a0)` x2; target cvt.s.w $f24,$f24 and lwc1 $f22,0x70($s0) (candidate swaps f22/f24); guPerspective call/delay-slot `addiu $a1,$sp,0x58` ordering differs; `lh $s1,4($s0)` vs candidate `lh $v1,4($s0)`. Prototype disputes: matched callee osVirtualToPhysical is s32(s32) not s32(s32*); func_8002DA88 caller declares this function s32() (void return unproven).",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796027217.0768142,
+  "score_before": 5580,
+  "score_after": 5580
  },
  {
   "function": "func_8006DD14",
@@ -36849,7 +36918,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:324c319f9a0cbea117eabcc93971d4068358f350486def25e4ab339bf7c1edf9"
  },
  {
-  "function": "func_800EC3C4",
+  "function": "updateKartDriving",
   "text": "Best stays 766 (rev a4478df1b50a36d2e32a), 303 target vs 301 candidate insns; diff is overwhelmingly register allocation plus stack offsets. Compiler map suggests gcc-2.7.2-kmc -O1 -g but try_compiler gives 1241 there vs 766 under project SN64 -O1, so SN64 is correct. Tried three independent patches: (1) `>>3 /2560` -> `/20480` had a syntax error when applied with full expression; corrected patch scored 828 (target frame 0x80, ours 0x78; sra $v1,$t0,0xa vs 0xd). (2) direct `= 0xFE00U` for the -0x500 clamp -> 1256. (3) single-expression index for the 0x298C byte load -> 1231. Target's final arithmetic is `lh v1,0x4e(s2); v1*3000 via sll1/addu/sll4-subu/sll3-subu/sll3; magic 0x66666667; mfhi; sra v1,t0,0xa; sra v0,v0,31; subu; sra v1,v1,3` \u2014 that is `((x*3000)/2560)>>3`, NOT `(x*3000>>3)/2560` and NOT `/20480`. Target also needs `beql` (not `beq`) for switch case 1 and `addiu s0,sp,0x38` (ours 0x30, frame 0x78 vs 0x80).",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1796033945.5035079,
@@ -36865,6 +36934,14 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
+ },
+ {
+  "function": "setupSceneCamera",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Move-on reached (7 compiles at best, score 5580; ~7445 trials by 12 agents). Key lead: get_function(section='brief') 'closer attempt' C scores 1813 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float vs 5580 under default 0001; exact as0004 result must be saved via suggest(function, compiler, flags, source, text). Third sdc1 spill needs a live f32 temp_fs2 but grows frame -0x90 to -0x98. Prototypes: matched osVirtualToPhysical s32(s32); caller func_8002DA88 declares this function s32().",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796034061.614764,
+  "score_before": 5580,
+  "score_after": 5580
  },
  {
   "function": "func_80050B80",
@@ -37040,6 +37117,14 @@
   "created_at": 1796035060.586484,
   "score_before": 20,
   "score_after": 20
+ },
+ {
+  "function": "setupSceneCamera",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this session. Profile-blocked like func_800E78E8: default sn-n64-272-0001 best 5580; try_compiler with sn-n64-272-0001-as0004 on brief's closer C reproduces score 1813 (94%). Exact as0004 result must be saved via suggest(function, compiler='sn-n64-272-0001-as0004', flags='-G0 -mips3 -O1 -mgas -meb -mhard-float', source=<closer C>, text=...). Prior leads: frame -0x98 vs target -0x90; two D_80125008 base loads where target has one; FPU register swap var_ft3; tail lw $a0,0x1c($s1); osVirtualToPhysical prototype should be s32(s32*) in draft's final calls. See existing handoff for details.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796035070.099,
+  "score_before": 5580,
+  "score_after": 5580
  },
  {
   "function": "func_80225A84_code_80222D60",
@@ -39163,7 +39248,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ec42cea213d3cac05268b93fd849b0c48a7766a2330b7003a8c7acded24718d9"
  },
  {
-  "function": "func_800EC3C4",
+  "function": "updateKartDriving",
   "text": "303-insn function, best 766 (97.4%) after 104+ attempts. Remaining 27 rows: 1 opcode (target `beql $v1,$v0,0x318` vs ours `beq ... 0x314`), 1 stack (`addiu $s0,$sp,0x38` target vs `0x30` ours \u2014 the sp38 buffer sits 8 bytes too low), 17 regalloc, 6 reordered, 2 deleted. Compiler map says this range looks like KMC GCC 2.7.2, but try_compiler gcc-2.7.2-kmc -O1 -g scored 1241, worse than the SN64 -O1 baseline 766; SN64 is the correct profile. Branch-orientation local repairs all regressed badly. Highest-value next step: change the local layout so sp38 lands at sp+0x38 (add 8 bytes of preceding locals / reorder declarations), then separately rewrite the switch as an if/else chain to probe the beql. Do not repeat the branch_orientation variants.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1796050818.176658,
@@ -39691,6 +39776,14 @@
   "created_at": 1796058036.6785228,
   "score_before": 20047,
   "score_after": 285
+ },
+ {
+  "function": "setupSceneCamera",
+  "text": "Profile probe: this saved C scores 3922 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (598 functions of this project were built with it), 5580 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1796063528.627771,
+  "score_before": 5580,
+  "score_after": 3922
  },
  {
   "function": "updateFlyCamera",
@@ -41747,6 +41840,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:92c4a6b21d04804cea21a3a2ea02cd469db9655a78e0149910458e34fc7492ec"
  },
  {
+  "function": "setupSceneCamera",
+  "text": "Recovered this separate live claim after restart and measured its load/index objective before returning to the requested func_8003DA10. Saved best rechecked at 5327. Uniform typed inline pointer increments worsened to 7392 by sharing the effective address and eliminating separate large-displacement accesses; FP loads/saves still differ from target.\nUse the same inline s32** accessor for each read and +=16 update.\n7392 vs 5327: shared computed address and more large-displacement mismatches; FP word vs doubleword instructions persist.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796418212.583238,
+  "score_before": 5327,
+  "score_after": 5327,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:46abbf6fa1da280a20ab408a0253b55a14e3281790a3c25f782189bd62fbe01d"
+ },
+ {
   "function": "findNearestObjectHit",
   "text": "Improved 1041\u2192730. Fixed second transform input from &D_800B2744-2 bytes to -4 (target uses fp-4) and restored all three missing halfword reloads in first result-copy block with narrowly scoped volatile reads. Backedge and first-result branch displacements now agree. Remaining mismatch is overwhelmingly callee-saved register allocation plus transient registers in both tile lookups. Moving initial best-height assignment later worsened score; volatile on second branch arg0 halfword loads did not change output; dead-copy trial was neutral.",
   "by": "api-gpt-6.2-sol-2",
@@ -42814,6 +42916,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:92c4a6b21d04804cea21a3a2ea02cd469db9655a78e0149910458e34fc7492ec"
  },
  {
+  "function": "setupSceneCamera",
+  "text": "Explicit x/y float conversions before trig calls get the third saved FPR and correct frame size, but 5327\u21925555 on active profile; improve 3537\u21923105 on KMC (trial a2b113589d525beb36fc). SN -mfp64 alone worsens. Changing 80029910 to f32 worsens; keep integer return. Remaining FPR width/scheduling differences strongly profile-sensitive.\nMeasured explicit early x/y conversions and KMC vs SN profiles.\nKMC diagnostic 3105 with early conversions; no active-profile improvement.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796427644.008178,
+  "score_before": 5327,
+  "score_after": 5327,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:46abbf6fa1da280a20ab408a0253b55a14e3281790a3c25f782189bd62fbe01d"
+ },
+ {
   "function": "findNearestObjectHit",
   "text": "Verified inherited 720. Removing the fourth call argument increases score to 1440; reversing the zero-store branch gives 1020. Sharing the two height temporaries or storing the winning height through var_s4 ties at 720; splitting the second tile index makes 740. Remaining 112 register mismatches dominate.",
   "by": "api-gpt-6.2-sol-2",
@@ -43659,6 +43770,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  },
  {
+  "function": "setupSceneCamera",
+  "text": "Typed pool struct, with and without volatile cursor, worsened to 5367. Explicit tail accumulator using cast struct produced 5197 and still loaded D_800AD200 absolutely. The largest advance is diagnostic: sn-n64-272-0001-as0004 with unchanged ABI flags reaches 1617 (ab7179c1a1e57a978caf), versus 5197 active for identical C. as0004 plus early x/y conversions and -mfp64 gives 1580 (c1997cf06e1a289962ea). Next use that exact source without -mfp64.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796432973.9605708,
+  "score_before": 5167,
+  "score_after": 5167,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:46abbf6fa1da280a20ab408a0253b55a14e3281790a3c25f782189bd62fbe01d"
+ },
+ {
   "function": "addHighScoreEntry",
   "text": "Counter writeback alone scores 4730 (90b56af41e8d79d5a229); also fixing uninitialized first destination by computing offset scores 5508. First-arm old-record snapshot with explicit goto scores 6407 and loses saved s5. The ROM keeps old record in v1 for both comparisons, then reloads data base and redoes signed index on update. Next isolate the first update in a static inline helper that accepts s8 index and reloads base, on the counter-corrected source.",
   "by": "api-gpt-6.2-sol-2",
@@ -43838,6 +43958,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a80b44b3612c22c70346f2ba14fc1aa2d45f6f2457aa9e500f6a0d8af70115f7"
  },
  {
+  "function": "setupSceneCamera",
+  "text": "Active profile remained 5167; volatile tail cursor and scratch struct tied. Diagnostic as0004 with explicit -O1 (no -mfp64) and early conversions reached 1175, then compound multiply/subtract and reused FPR temporary reached 795 (trial 3552c6b40aa6b97636bf). Other SN versions score >9200. The judge won't accept the nonexact toolchain suggestion; continue on as0004 diagnostic rather than optimizing for active paired-single transfers.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796434508.413857,
+  "score_before": 5167,
+  "score_after": 5167,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:46abbf6fa1da280a20ab408a0253b55a14e3281790a3c25f782189bd62fbe01d"
+ },
+ {
   "function": "func_80241A88_code_8022EED0",
   "text": "15417\u219213812 by moving loop lookup ahead of the indexed pointer, passing var_s2 directly, and widening var_s6 to remove spurious masks. First switch still lacks an entire case path assigning var_s1, and .rdata jump-table address linking is unresolved. read_data cannot map D_8022EC60; get_data_unit incorrectly treats it as BSS despite the indexed indirect jump. Next step: obtain exact overlay ROM mapping for the tables before adding cases.",
   "by": "api-gpt-6.2-sol-2",
@@ -43988,6 +44117,15 @@
   "score_before": 2280,
   "score_after": 1920,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
+ },
+ {
+  "function": "setupSceneCamera",
+  "text": "Split angle load from subtract/mask improved active 5167\u21925157. Active -mfp64 worsened to 5492. Combining the split with early conversions, compound float math, and an explicit eye pointer gave as0004 score 915 (4ef8a39acd6244699aad), worse than diagnostic 795. A first-tail-argument offset/compound rewrite alone against active C with as0004 yielded 1607. Most active divergence still comes from paired FPR accesses instead of ldc1/sdc1.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796435546.102964,
+  "score_before": 5167,
+  "score_after": 5157,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:46abbf6fa1da280a20ab408a0253b55a14e3281790a3c25f782189bd62fbe01d"
  },
  {
   "function": "func_80236E40_code_8022EED0",
@@ -44185,6 +44323,14 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:04b4a96870fd55f8b6404154be03abc3e59b2125962f9de188c08bfba717abc9"
  },
  {
+  "function": "setupSceneCamera",
+  "text": "[Released without compiling it once; notes not checked by a compile.] as0004 must be given explicit -O1; omitted flags use O2 (23257). Split angle plus compound XY diagnostic improves 795\u2192785; staging guPerspective against active C yields 2047 with as0004. Active still 5157 and differs in FP save width/frame.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796437124.8243892,
+  "score_before": 5157,
+  "score_after": 5157
+ },
+ {
   "function": "func_800F9044_code_800F784C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Normal compiler rechecked at 1845. Explicit -O1 as0004 still 45 with named double height conversion, separate left/right shifts, or register-parameter hints; mutating arg0 before the right shift gives 55. Alternate diagnostic trials require explicit -O1 (defaulted to -O2 in this session). Next step: inspect pseudo lifetimes and register allocation around the incoming arg copies and angle shifts; the late loop body already matches under as0004.",
   "by": "api-gpt-6.2-sol-2",
@@ -44316,6 +44462,15 @@
   "score_before": 12952,
   "score_after": 11725,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:cb2d8927bf55faf34fa592b0e7a50a58ea1a6a5b52009f95123e795d4701c144"
+ },
+ {
+  "function": "setupSceneCamera",
+  "text": "Active score remains 5157. Staging angle/norm and deriving both tail arena reads from dl+0x1c (including a local global-state struct alias) produced byte-identical code. AS0004 diagnostic on active plus both offset reads 1577, not an improvement over prior 785 seed. Target keeps s1 across the tail calls and uses lw a0,0x1c(s1), while direct/constant-folded addressing in active uses absolute relocation.\nOffset reads from constant dl base, struct alias, and staging guPerspective arguments on active.\nNo active instruction change; diagnostic 785 is still the useful seed.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796438084.487228,
+  "score_before": 5157,
+  "score_after": 5157,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:46abbf6fa1da280a20ab408a0253b55a14e3281790a3c25f782189bd62fbe01d"
  },
  {
   "function": "func_8003F7CC",
@@ -45414,6 +45569,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:4d47f4d06f0d1a9673fd31b7adfcd7af9fe0737fbf57cf6e5b7bd5bce5be3ee8"
  },
  {
+  "function": "setupSceneCamera",
+  "text": "First pool read expressed as a typed field still scores 5157. Further splitting yaw costs 10. Main active-profile divergence is paired word FP loads/saves vs ldc1/sdc1; prioritize the already closer as0004 diagnostic rather than C tuning against active profile.\nTyped matrix-pool field read; split yaw subtraction and mask.\n5157 unchanged for field; 5167 for yaw.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796482341.247506,
+  "score_before": 5157,
+  "score_after": 5157,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:46abbf6fa1da280a20ab408a0253b55a14e3281790a3c25f782189bd62fbe01d"
+ },
+ {
   "function": "func_800FD000_code_800F784C",
   "text": "Retained verified 600. Final selector has right first two branch shapes, but allocates index in a0 and routes compare failure past the first fallback instruction; target regenerates index in v0 in compare-failure delay slot. Explicit exit labels scored 800; assigning index after saving compare boolean scored 990. Six automated local repairs did not improve.\nExplicit selector exits, late index assignment via saved truth, separate name call before slot indexing.\n800, 990, and 935 respectively versus 600. Last edit changes final call scheduling but perturbs register allocation elsewhere.",
   "by": "api-gpt-6.2-sol-2",
@@ -45872,6 +46036,15 @@
   "score_before": 3607,
   "score_after": 3607,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a80b44b3612c22c70346f2ba14fc1aa2d45f6f2457aa9e500f6a0d8af70115f7"
+ },
+ {
+  "function": "setupSceneCamera",
+  "text": "as0004 is still the better route (785 historical). Matched func_800E0AF8 establishes the float aspect prototype; changing it on the worse exploratory root scored 1957 under as0004.\nPool compound and explicit byte-pointer assignments; tail relative alias.\n7232, 5657, and 5157; saved best unchanged.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796485139.256052,
+  "score_before": 5157,
+  "score_after": 5157,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:46abbf6fa1da280a20ab408a0253b55a14e3281790a3c25f782189bd62fbe01d"
  },
  {
   "function": "func_800FF104_code_800F784C",
@@ -47938,6 +48111,14 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:4d47f4d06f0d1a9673fd31b7adfcd7af9fe0737fbf57cf6e5b7bd5bce5be3ee8"
+ },
+ {
+  "function": "setupSceneCamera",
+  "text": "Durable alternate trial d37a53dadd8ad29737ef verified 45/304 on sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float, active source and profile unchanged. Archived 785 replay: use actual f32 guPerspective aspect 1.3333333730697632f to recover delay-slot argument setup; declare display-list state as {cursor, 24-byte gap, arena pointer} and read D_800AD1E4.arena in both tail calls to recover 0x1c(s1). Assign to original D_80125008[0] with comma-sequenced existing x load, radius load, angle calculation and trig call, ending in in-place xy -= radius*trig to recover exact address setup and f24. Only nine linked register mismatches survive: bias s0 vs s3, and paired move/subu/addu/sw use s3/v0 vs s0. LREG assigns bias (constant 0x01000000) to s0 before global allocator, so raw status pseudo already conflicts with hard s0. Separate real result holders, destructive arithmetic scopes, and typed true arena pointer aliases did not improve. No inserted/missing/order/operand outstanding.",
+  "by": "manual-e13d95c128d34c36",
+  "created_at": 1796493576.66174,
+  "score_before": 5157,
+  "score_after": 5157
  },
  {
   "function": "func_80065AD8",
@@ -52426,184 +52607,12 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:f204a27a6ce5e9f78a123715c8dec317b7c6c815d8850f6db91ae69a27c5aae8"
  },
  {
-  "function": "setupSceneCamera",
-  "text": "Diagnostic under sn-n64-272-0001-as0004 -G0 -mips3 -mfp64 -O1 -mgas -meb -mhard-float improved 8285(current profile) -> 5397. Key source evidence: target sp58 at 0x58 requires `s32 sp28[12]` (not [3]); explicit `temp_fs2 = (f32)sp28[0/1]` before each sin/cos call produces saved f24; scoped `GfxCmd **dl = &D_800AD1E4` around each display-list sequence matches address-register reuse. Combined diagnostic reached 2889 (90.5%), frame 0x98 vs target 0x90; remaining structural issue was CSE of `(char *)dl + 0x1C` into an addiu held across osVirtualToPhysical instead of two `lw a0,0x1c(s1)`, costing an extra saved GPR. Current saved candidate 80791d9b4d26fad2c6f5 only has bottom scoped dl and scores 6810 under project profile.",
-  "by": "opencode-hungerg-free-1",
-  "created_at": 1795917165.37922,
-  "score_before": 8285,
-  "score_after": 6810,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:46abbf6fa1da280a20ab408a0253b55a14e3281790a3c25f782189bd62fbe01d"
- },
- {
-  "function": "setupSceneCamera",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (try_compiler, not saved): closer-attempt C scored 2766. Adding `f32 temp_fs2; temp_fs2 = (f32) sp28[0];` before the D_80125008[0] line (with sp28[12]) scored 2158 but frame is 0x98 vs target 0x90 (one extra 8-byte slot; f24 spill at 0x90 instead of 0x88). Reducing sp28 to [10] gives frame 0x90 but moves sp58 to 0x50 (target 0x58), so the array must stay [12]. Remaining diffs: target loads `lwc1 $f24,0x28($sp)` + cvt.s.w into f24 and `lwc1 $f22,0x70($s0)`; register allocation of $s2/$s4 and the `lw $a0,0x1c($s1)` pair are unaddressed. Next step: keep sp28[12] and remove the extra f32 local (e.g. compute the float from sp28[0] in the same expression, or scope the temp in a block) so the frame drops to 0x90 before tuning registers.",
-  "by": "claude-haiku-3",
-  "created_at": 1795917960.429612,
-  "score_before": 5580,
-  "score_after": 5580
- },
- {
-  "function": "setupSceneCamera",
-  "text": "Not matched. Best 5580 (314 vs 304 insns), same source re-checked this session. Main differing rows: target loads D_800CDB38 with `ldc1` x8 and keeps f64 temporaries in $f24 spilled via sdc1/ldc1 at 0x88($sp); ours uses `lwc1 %lo(D_800CDB38)` x16 and swc1 spills, so our f64 constants are being loaded as f32 words. Also frame: target $ra at 0x70 (frame 0x90), ours at 0x78. Closer-attempt C (score 2158 under sn-n64-272-0001-as0004) adds an f32 temp for (f32)sp28[0] but frame becomes 0x98. Next step: find which expression makes the constant load width f32 (try declaring the D_800CDB38/40/50/58 uses through an f64 temp per statement, as the target's ldc1 pattern suggests), keep sp28[12] and the scoped dl blocks.",
-  "by": "claude-haiku-8",
-  "created_at": 1795944415.709468,
-  "score_before": 5580,
-  "score_after": 5580,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:46abbf6fa1da280a20ab408a0253b55a14e3281790a3c25f782189bd62fbe01d"
- },
- {
-  "function": "setupSceneCamera",
-  "text": "Re-checked this session: the complete candidate (revision 07975accec1211655189) scores 5580 (314 vs 304 insns). It is not an improvement. Remaining gaps: (1) target loads D_800CDB38/D_800CDB40/etc. with `ldc1` (f64 pair loads), while ours emits `lwc1` word pairs, and the 0x3FAAAAAB guPerspective path also differs; (2) frame is 0x90 in the target, ours 0x98 (ra at 0x70 vs 0x78); (3) target spills f24/f22/f20 with sdc1 at 0x88/0x80/0x78, ours uses swc1 pairs. The claim-level budget for unimproved compiles ran out (0/10 improvements). Next step: check whether the f64 constants are read through a typed global like `D_800CDB38` declared as `f64` in the shared header; if not, try declaring the four f64 constants with a local `f64 temp` copy before the guPerspective call to force ldc1. Do not re-compile the candidate as-is.",
-  "by": "claude-haiku-5",
-  "created_at": 1795947898.954249,
-  "score_before": 5580,
-  "score_after": 5580,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:46abbf6fa1da280a20ab408a0253b55a14e3281790a3c25f782189bd62fbe01d"
- },
- {
-  "function": "setupSceneCamera",
-  "text": "Best under the project's default profile is 5580 (revision 69484a0fef569e9ab077, 119+ attempts by 7 agents). Blocker: the target loads every f64 constant with `ldc1` and spills 3 f64 callee-saved regs with `sdc1` at 0x78/0x80/0x88; the default sn-n64-272-0001 profile emits two `lwc1` words per f64 and `swc1` spills, which no source edit has fixed. The identical C built with sn-n64-272-0001-as0004 emits the target's ldc1/sdc1 shape and scores 2158-1813 (94%). Correction found this session: the target calls `osVirtualToPhysical` with the *loaded pointer value* at D_800AD1E4+0x1C (`lw $a0,0x1c($s1)`), not with `&D_800AD1E4+0x1C`; declare `s32 osVirtualToPhysical(s32);` and pass `*(s32*)((char*)dl + 0x1C)` in both display-list commands. That change improved as0004 from 2158 to 1813 but made the default profile slightly worse (5580 -> 5607). Remaining under as0004: frame -0x98 vs target -0x90 (8 bytes), f32 temp swap (target f24 = sp28[0] at 0x28, f22 = arg0+0x70; ours the reverse), `lui $s2,%hi(D_80125008)` scheduling, ~41 regalloc rows. `suggest()` refuses a profile change until the C matches exactly under that profile.\nDiagnostic try_compiler under sn-n64-272-0001-as0004 with the osVirtualToPhysical argument corrected to the loaded value at D_800AD1E4+0x1C and with temp_fs2 present\nas0004 score 2158 -> 1813 (ldc1/sdc1 shape now matches); default profile 5580 -> 5607 (worse, still lwc1 pairs)",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796003459.120865,
-  "score_before": 5580,
-  "score_after": 5580,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:46abbf6fa1da280a20ab408a0253b55a14e3281790a3c25f782189bd62fbe01d"
- },
- {
-  "function": "setupSceneCamera",
-  "text": "Compiler-profile evidence (diagnostic only, not applied): the recorded 'closer attempt' C scores 1813/94% under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float versus 5580/83% under the project default 0001 on the same shape. Current saved C: 2392 under as0004; under as0004, 0004=10532, 0006=15787, KMC -O1 -g=3922, as0004 -O2=24207. Target has ldc1 for all f64 constants and three sdc1 spills (fs0/1/2 at 0x78/0x80/0x88); default profile emits lwc1 pairs/swc1. The third spill requires an f32 temp_fs2 kept live across the two trig calls, but that grows the frame 0x90 -> 0x98. Reducing sp28[12] to sp28[10] restores frame 0x90 and target saved-register offsets but moves sp58 from 0x58 to 0x50 (score 1936 instead of 1813). `register f32 temp_fs2` has no effect. Replacing the tail's D_800AD200 operand with dl[7] (dl=&D_800AD1E4) or a fake struct at D_800AD1E4 does NOT stop GCC canonicalizing it to `lw $a0,%lo(D_800AD200)($a0)`; a struct rewrite plus an f32* dst pointer scored 5243 (much worse; GCC based D_80125008 accesses on D_8012500C/D_80125010).\n\n[Released without compiling it once; notes not checked by a compile.] Hard structural case (~120 attempts by prior agents). Best recorded C is the 'closer attempt' in get_function(section='brief'), score 1813 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (default 0001 gives 5580 on the same shape). I confirmed 1813, and tried: sp28[10] (frame fixed but sp58 moves 0x58->0x50, score 1936); `register f32 temp_fs2` (no change); dl[7] instead of *(s32*)((char*)dl+0x1C) (no change); fake struct at D_800AD1E4 with field at 0x1C plus f32* dst for D_80125008 (much worse, 5243). Remaining diffs: target `lw $a0,0x1c($s1)` x2 (ours canonicalizes to D_800AD200), target's single `lui $s2,%hi(D_80125008)` before the loads (ours has two later), f24/f22 swap, frame 0x90 vs 0x98 with temp_fs2, and temp_s1 loaded into $s1 rather than $v1. See add_note for compiler-profile evidence.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796009584.548717,
-  "score_before": 5580,
-  "score_after": 5580
- },
- {
-  "function": "setupSceneCamera",
-  "text": "Best project-profile score 5580/5607; correct profile is sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float, where the same shape scores 1813 (94%) but not 0. Target frame 0x90 with sdc1 spills f20/f22/f24 at 0x78/0x80/0x88; ours frame 0x98 with spills at 0x80/0x88/0x90 \u2014 an extra 8-byte slot (from `temp_fs2`) pushes the save area. Other differences: `lui $s2,%hi(D_80125008)` must be emitted early (target) but ours emits it just before first D_80125008 use; f24/f22 swapped for `(f32)sp28[0]` vs `(f32)arg0->0x70`; `lh $s1,4($s0)` vs ours `lh $v1`; tail wants `lw $a0,0x1c($s1)` instead of reloading D_800AD200. Tried this session (all judged under as0004): baseline 1813; swapping temp_fs1/temp_fs2 order 1953; early p25008 local 1813; extra declaration 1813; temp_fs2 removal 2392; inline (f32)sp28[0] 2283; tail p800AD200 2058; a4 temporary 1813; declaration order 1813; local repairs 5607/6002/7042 (project). Other compilers far worse: 970404 10650, sn-n64-281 15100, gcc-2.8.1-pm-sn-as 7065, KMC -O1 -g 3343.\nJudged the saved candidate and 11 source/profile variants under sn-n64-272-0001-as0004; baseline 1813, none improved. Tested temp_fs2 reorder, local p25008, tail pointer, a4 temporary, declaration order, and local repairs.\nFrame stays 0x98 with sdc1 f20/f22/f24 at 0x80/0x88/0x90 (target 0x90 with 0x78/0x80/0x88); no variant reached 0 or improved 1813.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796012138.890107,
-  "score_before": 5607,
-  "score_after": 5607,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:46abbf6fa1da280a20ab408a0253b55a14e3281790a3c25f782189bd62fbe01d"
- },
- {
-  "function": "setupSceneCamera",
-  "text": "Large 304-insn function. Default profile sn-n64-272-0001 best 5580 (12 agents, ~7445 trials). KEY LEAD: built with the 0004 assembler \u2014 try_compiler(compiler=\"sn-n64-272-0001-as0004\", flags=\"-G0 -mips3 -O1 -mgas -meb -mhard-float\") on the \"closer attempt\" C in section=brief reproduces score 1813 (94%). To save an exact as0004 result use suggest(function, compiler, flags, source, text). Verified structural deltas at 1813: target frame -0x90 vs candidate -0x98 (8-byte local excess); target has NO `lui $s2,%hi(D_80125008)` x2 / `addiu $s2,$s2,%lo(...)` that candidate emits; target has `lw $a0,0x1c($s1)` x2 vs candidate `lw $a0,%lo(D_800AD200)($a0)` x2; target cvt.s.w $f24,$f24 and lwc1 $f22,0x70($s0) (candidate swaps f22/f24); guPerspective call/delay-slot `addiu $a1,$sp,0x58` ordering differs; `lh $s1,4($s0)` vs candidate `lh $v1,4($s0)`. Prototype disputes: matched callee osVirtualToPhysical is s32(s32) not s32(s32*); func_8002DA88 caller declares this function s32() (void return unproven).",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796027217.0768142,
-  "score_before": 5580,
-  "score_after": 5580
- },
- {
-  "function": "setupSceneCamera",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Move-on reached (7 compiles at best, score 5580; ~7445 trials by 12 agents). Key lead: get_function(section='brief') 'closer attempt' C scores 1813 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float vs 5580 under default 0001; exact as0004 result must be saved via suggest(function, compiler, flags, source, text). Third sdc1 spill needs a live f32 temp_fs2 but grows frame -0x90 to -0x98. Prototypes: matched osVirtualToPhysical s32(s32); caller func_8002DA88 declares this function s32().",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796034061.614764,
-  "score_before": 5580,
-  "score_after": 5580
- },
- {
-  "function": "setupSceneCamera",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this session. Profile-blocked like func_800E78E8: default sn-n64-272-0001 best 5580; try_compiler with sn-n64-272-0001-as0004 on brief's closer C reproduces score 1813 (94%). Exact as0004 result must be saved via suggest(function, compiler='sn-n64-272-0001-as0004', flags='-G0 -mips3 -O1 -mgas -meb -mhard-float', source=<closer C>, text=...). Prior leads: frame -0x98 vs target -0x90; two D_80125008 base loads where target has one; FPU register swap var_ft3; tail lw $a0,0x1c($s1); osVirtualToPhysical prototype should be s32(s32*) in draft's final calls. See existing handoff for details.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796035070.099,
-  "score_before": 5580,
-  "score_after": 5580
- },
- {
-  "function": "setupSceneCamera",
-  "text": "Profile probe: this saved C scores 3922 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (598 functions of this project were built with it), 5580 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1796063528.627771,
-  "score_before": 5580,
-  "score_after": 3922
- },
- {
-  "function": "setupSceneCamera",
-  "text": "Recovered this separate live claim after restart and measured its load/index objective before returning to the requested func_8003DA10. Saved best rechecked at 5327. Uniform typed inline pointer increments worsened to 7392 by sharing the effective address and eliminating separate large-displacement accesses; FP loads/saves still differ from target.\nUse the same inline s32** accessor for each read and +=16 update.\n7392 vs 5327: shared computed address and more large-displacement mismatches; FP word vs doubleword instructions persist.",
+  "function": "func_8004DB9C",
+  "text": "Reverified 755 under active 0001 and 155 with identical C and AS0004 -O1. Cleaned diagnostic variant with separate return (s8)t reverified 10, with second mfc1/sll still using v1. Changing that carrier to out perturbed common return layout (510); using a scoped conversion width tail-merges both conversions (500). Main profile's paired lwc1 vs ROM ldc1 cannot be addressed by those source changes.",
   "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796418212.583238,
-  "score_before": 5327,
-  "score_after": 5327,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:46abbf6fa1da280a20ab408a0253b55a14e3281790a3c25f782189bd62fbe01d"
- },
- {
-  "function": "setupSceneCamera",
-  "text": "Explicit x/y float conversions before trig calls get the third saved FPR and correct frame size, but 5327\u21925555 on active profile; improve 3537\u21923105 on KMC (trial a2b113589d525beb36fc). SN -mfp64 alone worsens. Changing 80029910 to f32 worsens; keep integer return. Remaining FPR width/scheduling differences strongly profile-sensitive.\nMeasured explicit early x/y conversions and KMC vs SN profiles.\nKMC diagnostic 3105 with early conversions; no active-profile improvement.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796427644.008178,
-  "score_before": 5327,
-  "score_after": 5327,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:46abbf6fa1da280a20ab408a0253b55a14e3281790a3c25f782189bd62fbe01d"
- },
- {
-  "function": "setupSceneCamera",
-  "text": "Typed pool struct, with and without volatile cursor, worsened to 5367. Explicit tail accumulator using cast struct produced 5197 and still loaded D_800AD200 absolutely. The largest advance is diagnostic: sn-n64-272-0001-as0004 with unchanged ABI flags reaches 1617 (ab7179c1a1e57a978caf), versus 5197 active for identical C. as0004 plus early x/y conversions and -mfp64 gives 1580 (c1997cf06e1a289962ea). Next use that exact source without -mfp64.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796432973.9605708,
-  "score_before": 5167,
-  "score_after": 5167,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:46abbf6fa1da280a20ab408a0253b55a14e3281790a3c25f782189bd62fbe01d"
- },
- {
-  "function": "setupSceneCamera",
-  "text": "Active profile remained 5167; volatile tail cursor and scratch struct tied. Diagnostic as0004 with explicit -O1 (no -mfp64) and early conversions reached 1175, then compound multiply/subtract and reused FPR temporary reached 795 (trial 3552c6b40aa6b97636bf). Other SN versions score >9200. The judge won't accept the nonexact toolchain suggestion; continue on as0004 diagnostic rather than optimizing for active paired-single transfers.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796434508.413857,
-  "score_before": 5167,
-  "score_after": 5167,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:46abbf6fa1da280a20ab408a0253b55a14e3281790a3c25f782189bd62fbe01d"
- },
- {
-  "function": "setupSceneCamera",
-  "text": "Split angle load from subtract/mask improved active 5167\u21925157. Active -mfp64 worsened to 5492. Combining the split with early conversions, compound float math, and an explicit eye pointer gave as0004 score 915 (4ef8a39acd6244699aad), worse than diagnostic 795. A first-tail-argument offset/compound rewrite alone against active C with as0004 yielded 1607. Most active divergence still comes from paired FPR accesses instead of ldc1/sdc1.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796435546.102964,
-  "score_before": 5167,
-  "score_after": 5157,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:46abbf6fa1da280a20ab408a0253b55a14e3281790a3c25f782189bd62fbe01d"
- },
- {
-  "function": "setupSceneCamera",
-  "text": "[Released without compiling it once; notes not checked by a compile.] as0004 must be given explicit -O1; omitted flags use O2 (23257). Split angle plus compound XY diagnostic improves 795\u2192785; staging guPerspective against active C yields 2047 with as0004. Active still 5157 and differs in FP save width/frame.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796437124.8243892,
-  "score_before": 5157,
-  "score_after": 5157
- },
- {
-  "function": "setupSceneCamera",
-  "text": "Active score remains 5157. Staging angle/norm and deriving both tail arena reads from dl+0x1c (including a local global-state struct alias) produced byte-identical code. AS0004 diagnostic on active plus both offset reads 1577, not an improvement over prior 785 seed. Target keeps s1 across the tail calls and uses lw a0,0x1c(s1), while direct/constant-folded addressing in active uses absolute relocation.\nOffset reads from constant dl base, struct alias, and staging guPerspective arguments on active.\nNo active instruction change; diagnostic 785 is still the useful seed.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796438084.487228,
-  "score_before": 5157,
-  "score_after": 5157,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:46abbf6fa1da280a20ab408a0253b55a14e3281790a3c25f782189bd62fbe01d"
- },
- {
-  "function": "setupSceneCamera",
-  "text": "First pool read expressed as a typed field still scores 5157. Further splitting yaw costs 10. Main active-profile divergence is paired word FP loads/saves vs ldc1/sdc1; prioritize the already closer as0004 diagnostic rather than C tuning against active profile.\nTyped matrix-pool field read; split yaw subtraction and mask.\n5157 unchanged for field; 5167 for yaw.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796482341.247506,
-  "score_before": 5157,
-  "score_after": 5157,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:46abbf6fa1da280a20ab408a0253b55a14e3281790a3c25f782189bd62fbe01d"
- },
- {
-  "function": "setupSceneCamera",
-  "text": "as0004 is still the better route (785 historical). Matched func_800E0AF8 establishes the float aspect prototype; changing it on the worse exploratory root scored 1957 under as0004.\nPool compound and explicit byte-pointer assignments; tail relative alias.\n7232, 5657, and 5157; saved best unchanged.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796485139.256052,
-  "score_before": 5157,
-  "score_after": 5157,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:46abbf6fa1da280a20ab408a0253b55a14e3281790a3c25f782189bd62fbe01d"
- },
- {
-  "function": "setupSceneCamera",
-  "text": "Durable alternate trial d37a53dadd8ad29737ef verified 45/304 on sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float, active source and profile unchanged. Archived 785 replay: use actual f32 guPerspective aspect 1.3333333730697632f to recover delay-slot argument setup; declare display-list state as {cursor, 24-byte gap, arena pointer} and read D_800AD1E4.arena in both tail calls to recover 0x1c(s1). Assign to original D_80125008[0] with comma-sequenced existing x load, radius load, angle calculation and trig call, ending in in-place xy -= radius*trig to recover exact address setup and f24. Only nine linked register mismatches survive: bias s0 vs s3, and paired move/subu/addu/sw use s3/v0 vs s0. LREG assigns bias (constant 0x01000000) to s0 before global allocator, so raw status pseudo already conflicts with hard s0. Separate real result holders, destructive arithmetic scopes, and typed true arena pointer aliases did not improve. No inserted/missing/order/operand outstanding.",
-  "by": "manual-e13d95c128d34c36",
-  "created_at": 1796493576.66174,
-  "score_before": 5157,
-  "score_after": 5157
+  "created_at": 1796522945.023191,
+  "score_before": 755,
+  "score_after": 755,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
  }
 ]

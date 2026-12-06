@@ -23,8 +23,8 @@ s32 func_800480EC(void *, s32);             /* extern */
 s32 func_80048A18(void *, s32);             /* extern */
 s32 func_80048D94(void *, s32);                 /* extern */
 s32 func_80049148(void *, s32);                 /* extern */
-s32 func_800494A0(s16);                             /* extern */
-s32 func_80049530();                        /* extern */
+s32 fixedSin12(s16);                             /* extern */
+s32 fixedCos12();                        /* extern */
 s32 handleVehicleCollision(void *, s32);                 /* extern */
 s32 func_80054824(void *, s32);             /* extern */
 s32 func_8006EE64(void *);                      /* extern */
@@ -150,8 +150,8 @@ block_95:
                 var_s1 = 0x3A98;
             }
             temp_s2 = (*(s16 *)((s8 *)arg0 + 0x90));
-            (*(s16 *)((s8 *)arg0 + 0x3C)) = (s16) ((s32) (var_s1 * func_80049530(temp_s2)) / 4096);
-            (*(s16 *)((s8 *)arg0 + 0x3E)) = (s16) ((s32) (var_s1 * func_800494A0(temp_s2)) / 4096);
+            (*(s16 *)((s8 *)arg0 + 0x3C)) = (s16) ((s32) (var_s1 * fixedCos12(temp_s2)) / 4096);
+            (*(s16 *)((s8 *)arg0 + 0x3E)) = (s16) ((s32) (var_s1 * fixedSin12(temp_s2)) / 4096);
             temp_v1 = (*(s32 *)((s8 *)arg0 + 0x1DC));
             if (temp_v1 < var_s1) {
                 (*(s32 *)((s8 *)arg0 + 0x84)) = temp_v1;
@@ -190,8 +190,8 @@ block_95:
                     temp_v1_16 = 0x1388;
                 }
                 temp_s2_2 = (*(s16 *)((s8 *)arg0 + 0x90));
-                (*(s16 *)((s8 *)arg0 + 0x3C)) = (s16) ((s32) (temp_v1_16 * func_80049530(temp_s2_2, temp_a1)) / 4096);
-                (*(s16 *)((s8 *)arg0 + 0x3E)) = (s16) ((s32) (temp_v1_16 * func_800494A0(temp_s2_2)) / 4096);
+                (*(s16 *)((s8 *)arg0 + 0x3C)) = (s16) ((s32) (temp_v1_16 * fixedCos12(temp_s2_2, temp_a1)) / 4096);
+                (*(s16 *)((s8 *)arg0 + 0x3E)) = (s16) ((s32) (temp_v1_16 * fixedSin12(temp_s2_2)) / 4096);
                 temp_v1_2 = (*(s32 *)((s8 *)arg0 + 0x1DC));
                 if (temp_v1_2 < temp_v1_16) {
                     (*(s32 *)((s8 *)arg0 + 0x84)) = temp_v1_2;

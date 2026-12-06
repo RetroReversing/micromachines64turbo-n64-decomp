@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800494A0(s32);
-s32 func_80049530(s32);
+s32 fixedSin12(s32);
+s32 fixedCos12(s32);
 s32 osVirtualToPhysical(s32);
 s32 addFormattedTextEntry(s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_8007B520(s32, s32, f32, f32, f32, f32, f32, f32, s32, f32, s32);
@@ -73,10 +73,10 @@ typedef struct { unsigned int w0; unsigned int w1; } M2CCommandPair;
     (*(s32 *)((s8 *)perspectiveCommand + 0)) = 0xBC00000E;
     (*(s32 *)((s8 *)perspectiveCommand + 4)) = (s32) perspectiveNorm;
     angle = -((0x1800 - (*(s32 *)((s8 *)camera + 0x6C))) & 0xFFF);
-    cameraOffsetX = (f32) ((f64) -(func_800494A0(angle) * (*(s32 *)((s8 *)camera + 0x70))) / (angleScale = D_8022E270));
+    cameraOffsetX = (f32) ((f64) -(fixedSin12(angle) * (*(s32 *)((s8 *)camera + 0x70))) / (angleScale = D_8022E270));
     cameraPosition[0] = cameraOffsetX;
     cameraPosition[1] = (f32) -(*(s32 *)((s8 *)camera + 0x10));
-    cameraOffsetZ = (f32) ((f64) (func_80049530(angle) * (*(s32 *)((s8 *)camera + 0x70))) / angleScale);
+    cameraOffsetZ = (f32) ((f64) (fixedCos12(angle) * (*(s32 *)((s8 *)camera + 0x70))) / angleScale);
     cameraPosition[2] = cameraOffsetZ;
     viewX = (f32) (*(s32 *)((s8 *)camera + 0x18)) - cameraPosition[0];
     cameraPosition[0] = viewX;

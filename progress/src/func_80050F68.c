@@ -1,5 +1,5 @@
-s32 func_800494A0(s32);
-s32 func_80049530(s32);
+s32 fixedSin12(s32);
+s32 fixedCos12(s32);
 s32 func_8005107C();
 void func_80051B3C(void);
 void func_80051B60(s32 *);
@@ -22,7 +22,7 @@ void func_80050F68(void) {
         func_80051B3C();
         return;
     }
-    s0 = func_800494A0(D_800B844A) >> 4;
+    s0 = fixedSin12(D_800B844A) >> 4;
     p = &D_800B84EC;
     v2 = s0 + *p;
     *p = v2;
@@ -31,7 +31,7 @@ void func_80050F68(void) {
     v3 = s0 + *p;
     *p = v3;
     if (v3 <= 0) { func_80051BC4(p); }
-    s0 = func_80049530(D_800B844A) >> 4;
+    s0 = fixedCos12(D_800B844A) >> 4;
     p = &D_800B84E8;
     v4 = s0 + *p;
     *p = v4;

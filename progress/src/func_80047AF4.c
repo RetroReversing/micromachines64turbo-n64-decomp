@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80030A40(s16);                         /* extern */
 M2C_UNK func_80030B88(s16, void *, M2C_UNK);        /* extern */
-s32 func_800494A0(s32);                             /* extern */
+s32 fixedSin12(s32);                             /* extern */
 M2C_UNK func_8006ED68(void *);                      /* extern */
 extern s32 D_80093278;
 extern u8 D_8009418C;
@@ -109,7 +109,7 @@ void func_80047AF4(void *arg0) {
                     var_s2 = temp_v1;
                 }
                 temp_a0_arm = (u16)((u16) M2C_FIELD(arg0, s16 *, 0x1E4));
-                temp_lo = (s32) (var_s2 * 0xE00) / (s32) (func_800494A0((s32) ((s16) temp_a0_arm + ((u32) (temp_a0_arm << 0x10) >> 0x1F)) >> 1) * 2);
+                temp_lo = (s32) (var_s2 * 0xE00) / (s32) (fixedSin12((s32) ((s16) temp_a0_arm + ((u32) (temp_a0_arm << 0x10) >> 0x1F)) >> 1) * 2);
                 if ((temp_lo < M2C_FIELD(arg0, s32 *, 0x1DC)) && (temp_lo < M2C_FIELD(arg0, s32 *, 0x84))) {
                     M2C_FIELD(arg0, s32 *, 0x84) = temp_lo;
                 } else {
@@ -135,7 +135,7 @@ void func_80047AF4(void *arg0) {
                     var_s2 = temp_v1_2;
                 }
                 temp_a0_arm = (u16)((u16) M2C_FIELD(arg0, s16 *, 0x1E4));
-                temp_lo_2 = (s32) (var_s2 * 0xE00) / (s32) (func_800494A0((s32) ((s16) temp_a0_arm + ((u32) (temp_a0_arm << 0x10) >> 0x1F)) >> 1) * 2);
+                temp_lo_2 = (s32) (var_s2 * 0xE00) / (s32) (fixedSin12((s32) ((s16) temp_a0_arm + ((u32) (temp_a0_arm << 0x10) >> 0x1F)) >> 1) * 2);
                 if (temp_lo_2 < var_s1) {
                     var_s1 = temp_lo_2;
                 }

@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern unsigned short D_80100456;
-s32 func_800494A0();
-s32 func_80049530();
+s32 fixedSin12();
+s32 fixedCos12();
 s32 loadTransformMatrix();
 s32 setTransformOrigin();
 s32 transformPointByMatrix();
@@ -35,8 +35,8 @@ void func_800D89B8(void *arg0) {
         if ((s16) temp_v1 >= 0x1001) {
             D_80100456 = (u16) (temp_v1 - 0x1000);
         }
-        sp10[0] = func_800494A0((s16) D_80100456) * 3;
-        sp10[1] = func_80049530((s16) D_80100456) * 2;
+        sp10[0] = fixedSin12((s16) D_80100456) * 3;
+        sp10[1] = fixedCos12((s16) D_80100456) * 2;
         sp10[2] = 0;
         loadTransformMatrix(arg0 + 0x54);
         setTransformOrigin(viewCamera);

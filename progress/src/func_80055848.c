@@ -6,7 +6,7 @@ extern u16 D_800B8654;
 extern s32 D_801252A0;
 extern s8 D_801252E6;
 void func_8002FCDC(s32, s32, s32, void *);
-s32 func_800494A0(s32);
+s32 fixedSin12(s32);
 void func_80054190(void *);
 
 void func_80055848(void *arg0) {
@@ -99,12 +99,12 @@ void func_80055848(void *arg0) {
     *(s16 *)(temp_s1 + 0xA) = (u16)*(s16 *)(temp_s1 + 0xA) - 1;
     *(s32 *)((s8 *)arg0 + 0xDC) = *(s32 *)((s8 *)arg0 + 8) / 256;
     D_801252A0 = *(s32 *)(temp_s1 + 0x14) / 256;
-    *(s16 *)((s8 *)arg0 + 0xCA) = -(func_800494A0((*(s16 *)((s8 *)arg0 + 0x16E) * 0xAB) + 0x800) / 16);
+    *(s16 *)((s8 *)arg0 + 0xCA) = -(fixedSin12((*(s16 *)((s8 *)arg0 + 0x16E) * 0xAB) + 0x800) / 16);
     *(s16 *)((s8 *)arg0 + 0xCE) = D_800B8654 + (((s16)D_80096518 * (s16)*(u16 *)(temp_s1 + 0x10)) / 12);
-    var_v0_3 = func_800494A0(*(s16 *)((s8 *)arg0 + 0x16E) * 0x55);
+    var_v0_3 = fixedSin12(*(s16 *)((s8 *)arg0 + 0x16E) * 0x55);
     { s32 q = var_v0_3 / 16;
     *(s16 *)((s8 *)arg0 + 0xCE) = D_800B8654 + q; }
-    *(s16 *)((s8 *)arg0 + 0xCC) = func_800494A0(*(s16 *)((s8 *)arg0 + 0x16E) * 0x55) / 12;
+    *(s16 *)((s8 *)arg0 + 0xCC) = fixedSin12(*(s16 *)((s8 *)arg0 + 0x16E) * 0x55) / 12;
     temp_v0_6 = (u16)*(s16 *)((s8 *)arg0 + 0x16E) + 1;
     *(s16 *)((s8 *)arg0 + 0x16E) = temp_v0_6;
     if (temp_v0_6 == 0x5A) {

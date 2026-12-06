@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80030B88();
-s16 func_800494A0();
-u32 func_80049530();
+s16 fixedSin12();
+u32 fixedCos12();
 s32 loadTransformMatrix();
 s32 setTransformOrigin();
 s32 transformPointByMatrix();
@@ -38,8 +38,8 @@ void updateVehicleMotionEffect(void *object) {
 
     temp_s1 = (*(u16 *)((s8 *)object + 0x7C));
     func_800E78E8(((*(u8 *)((s8 *)object + 0x86)) * 0x4D0) + D_800BFE40);
-    sp10[0] = func_800494A0((*(s16 *)((s8 *)object + 0x78)));
-    temp_v0 = func_80049530((*(s16 *)((s8 *)object + 0x78)));
+    sp10[0] = fixedSin12((*(s16 *)((s8 *)object + 0x78)));
+    temp_v0 = fixedCos12((*(s16 *)((s8 *)object + 0x78)));
     sp10[1] = ((s16) ((s32) ((temp_v0 >> 0x1F) + temp_v0) >> 1));
     sp10[2] = 0;
     loadTransformMatrix(object + 0x58);

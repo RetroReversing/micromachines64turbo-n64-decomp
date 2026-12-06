@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800494A0();
+s32 fixedSin12();
 void func_8004B210();
 void func_80054190();
 void func_8006EA0C();
@@ -52,7 +52,7 @@ void func_80055130(void *arg0) {
     }
     (*(s16 *)((s8 *)arg0 + 0x17E)) = var_a0;
     func_8006EA0C((*(s32 **)((s8 *)arg0 + 0x16C)), ((0x46 - (*(s16 *)((s8 *)arg0 + 0x176))) * 2) & 0xFF);
-    temp_a2_web = 0xAA - (func_800494A0((*(s16 *)((s8 *)arg0 + 0x176)) * 0x22) / 40);
+    temp_a2_web = 0xAA - (fixedSin12((*(s16 *)((s8 *)arg0 + 0x176)) * 0x22) / 40);
     (*(s16 *)((s8 *)arg0 + 0x172)) = temp_a2_web;
     func_8006EA48((*(s32 **)((s8 *)arg0 + 0x16C)), temp_a2_web, temp_a2_web);
     (*(u16 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x16C)) + 0xC)) = (u16) (*(u16 *)((s8 *)arg0 + 0x170));

@@ -1,4 +1,4 @@
-s32 func_800494A0(s32);
+s32 fixedSin12(s32);
 extern u8 D_80093290;
 extern s32 D_80094434;
 extern s16 D_80094436;
@@ -16,7 +16,7 @@ void func_80047418(void) {
     s32 var_v0_2;
 
     if (D_80093290 != 0) {
-        D_80094444 = func_800494A0(D_800B2FE4 << 5) - 0x7D00;
+        D_80094444 = fixedSin12(D_800B2FE4 << 5) - 0x7D00;
     } else {
         s32 *q = &D_80094444;
         s32 t = *q + D_800B2FD8;

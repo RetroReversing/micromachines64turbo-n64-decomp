@@ -1,7 +1,7 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
-s32 func_800494A0(s32);
-s32 func_80049530(s32);
+s32 fixedSin12(s32);
+s32 fixedCos12(s32);
 s32 func_800D5364(void *, s32, s32);
 
 void func_800D51A0(void *arg0, void *arg1) {
@@ -18,25 +18,25 @@ void func_800D51A0(void *arg0, void *arg1) {
         s0 = t & 0xC00;
         s5 = s0;
         if (M2C_FIELD(arg0, s16 *, 0x30) > 0) {
-            s1 = func_80049530(s0 + 0x800) >> 12;
-            v = -func_800494A0(s0);
+            s1 = fixedCos12(s0 + 0x800) >> 12;
+            v = -fixedSin12(s0);
         
         s3 = func_800D5364(arg1, s1, v >> 12);} else {
             s0 = s5;
-            s1 = func_80049530(s0) >> 12;
-            v = func_800494A0(s0);
+            s1 = fixedCos12(s0) >> 12;
+            v = fixedSin12(s0);
         
         s3 = func_800D5364(arg1, s1, v >> 12);}
         s0 = s5;
         if (M2C_FIELD(arg0, s16 *, 0x32) > 0) {
-            s1 = func_800494A0(s0) >> 12;
-            v = func_80049530(s0 + 0x800);
+            s1 = fixedSin12(s0) >> 12;
+            v = fixedCos12(s0 + 0x800);
             a0 = func_800D5364(arg1, s1, v >> 12);
         } else {
             s1 = s5;
-            v = func_800494A0(s1);
+            v = fixedSin12(s1);
             s0 = (-v) >> 12;
-            v = func_80049530(s1);
+            v = fixedCos12(s1);
             a0 = func_800D5364(arg1, s0, v >> 12);
         }
     }

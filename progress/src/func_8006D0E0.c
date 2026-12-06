@@ -1,5 +1,5 @@
-s32 func_800494A0(s32);
-s32 func_80049530(s32);
+s32 fixedSin12(s32);
+s32 fixedCos12(s32);
 s32 func_800689B0(s32, s32);
 void func_8006D534(void *);
 f32 sqrtf(f32);
@@ -62,8 +62,8 @@ void func_8006D0E0(void *arg0, void *arg1)
         if ((*((u8 *) (((char *) arg0) + 0x12D))) == 0)
         {
           temp_fv0 = 0x82;
-          *((s32 *) (((char *) arg0) + 0)) = (s32) (((((s32) (func_80049530(temp_v0) * temp_fv0)) / 4096) + (*((s32 *) (((char *) arg1) + 0)))) << 8);
-          *((s32 *) (((char *) arg0) + 4)) = (s32) (((((s32) (func_800494A0(temp_v0) * temp_fv0)) / 4096) + (*((s32 *) (((char *) arg1) + 4)))) << 8);
+          *((s32 *) (((char *) arg0) + 0)) = (s32) (((((s32) (fixedCos12(temp_v0) * temp_fv0)) / 4096) + (*((s32 *) (((char *) arg1) + 0)))) << 8);
+          *((s32 *) (((char *) arg0) + 4)) = (s32) (((((s32) (fixedSin12(temp_v0) * temp_fv0)) / 4096) + (*((s32 *) (((char *) arg1) + 4)))) << 8);
           *((u8 *) (((char *) arg0) + 0x12D)) = 1U;
           *((s16 *) (((char *) arg0) + 0x3C)) = 0;
           *((s16 *) (((char *) arg0) + 0x3E)) = 0;
@@ -105,14 +105,14 @@ void func_8006D0E0(void *arg0, void *arg1)
     else
     {
       block_20:
-      var_v0_3 = func_80049530(temp_v0) * var_s1;
+      var_v0_3 = fixedCos12(temp_v0) * var_s1;
 
       if (var_v0_3 < 0)
       {
         var_v0_3 += 0xFFF;
       }
       *((s32 *) (((char *) arg0) + 0)) = (s32) ((*((s32 *) (((char *) arg0) + 0))) - (var_v0_3 >> 0xC));
-      var_v0_4 = func_800494A0(temp_v0) * var_s1;
+      var_v0_4 = fixedSin12(temp_v0) * var_s1;
       if (var_v0_4 < 0)
       {
         var_v0_4 += 0xFFF;

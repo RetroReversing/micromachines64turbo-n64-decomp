@@ -23,13 +23,13 @@ void func_8004AAC0(void *arg0, void *arg1) {
     s16 temp_v0;
     int temp;
 
-    temp_s2 = func_800494A0(M2C_FIELD(arg0, s16 *, 0));
-    temp_s3 = func_80049530(M2C_FIELD(arg0, s16 *, 0));
-    temp_s4 = func_800494A0(M2C_FIELD(arg0, s16 *, 2));
+    temp_s2 = fixedSin12(M2C_FIELD(arg0, s16 *, 0));
+    temp_s3 = fixedCos12(M2C_FIELD(arg0, s16 *, 0));
+    temp_s4 = fixedSin12(M2C_FIELD(arg0, s16 *, 2));
     temp_s7 = temp_s4;
-    temp_s5 = func_80049530(M2C_FIELD(arg0, s16 *, 2));
-    temp_s0 = func_800494A0(M2C_FIELD(arg0, s16 *, 4));
-    temp_v0 = func_80049530(M2C_FIELD(arg0, s16 *, 4));
+    temp_s5 = fixedCos12(M2C_FIELD(arg0, s16 *, 2));
+    temp_s0 = fixedSin12(M2C_FIELD(arg0, s16 *, 4));
+    temp_v0 = fixedCos12(M2C_FIELD(arg0, s16 *, 4));
     M2C_FIELD(arg1, s16 *, 0) = (s16) ((s32) (temp_s5 * temp_v0) >> 0xC);
     temp = -temp_s5;
     temp_a1 = temp;

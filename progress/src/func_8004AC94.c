@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800494A0();                                /* extern */
-s16 func_80049530(s32);                             /* extern */
+s32 fixedSin12();                                /* extern */
+s16 fixedCos12(s32);                             /* extern */
 M2C_UNK func_8004B0A0(s16 *, s32, s32);             /* extern */
 
 s32 func_8004AC94(s32 arg0, s32 arg1) {
@@ -21,8 +21,8 @@ s32 func_8004AC94(s32 arg0, s32 arg1) {
     s16 temp_s0;
     s16 temp_v0;
 
-    temp_s0 = func_800494A0();
-    temp_v0 = func_80049530(arg0);
+    temp_s0 = fixedSin12();
+    temp_v0 = fixedCos12(arg0);
     sp10[0] = temp_v0;
     temp_v0 = sp10[0];
     sp10[1] = -temp_s0;

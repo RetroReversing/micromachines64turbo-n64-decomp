@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80049530(s32);                             /* extern */
+s32 fixedCos12(s32);                             /* extern */
 M2C_UNK loadTransformMatrix(void *);                      /* extern */
 M2C_UNK setTransformOrigin(void *);                      /* extern */
 M2C_UNK transformPointByMatrix(void *, M2C_UNK *);           /* extern */
@@ -65,7 +65,7 @@ void func_8003BFA0(void *arg0, void *arg1) {
                         M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0xEC), u16 *, 8) = (u16) -(s32) M2C_FIELD(temp_s2, u16 *, 8);
                     }
                     if (M2C_FIELD(arg0, s16 *, 0x11C) == 6) {
-                        temp_v0 = func_80049530((s32) (M2C_FIELD(arg0, s16 *, 0x7C) * 3) >> 1) * 75; func_8006EA48(M2C_FIELD(arg0, M2C_UNK **, 0xEC), 0x4B, temp_v0 >> 12);
+                        temp_v0 = fixedCos12((s32) (M2C_FIELD(arg0, s16 *, 0x7C) * 3) >> 1) * 75; func_8006EA48(M2C_FIELD(arg0, M2C_UNK **, 0xEC), 0x4B, temp_v0 >> 12);
                     }
                     temp_v1 = M2C_FIELD(arg0, s32 *, 0x1F4);
                     if (temp_v1 != M2C_FIELD(arg0, s32 *, 0x1F8)) {

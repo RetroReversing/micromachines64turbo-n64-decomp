@@ -1,5 +1,5 @@
-s32 func_800494A0(s16);
-s32 func_80049530(s16);
+s32 fixedSin12(s16);
+s32 fixedCos12(s16);
 s32 loadTransformMatrix(void *);
 s32 setTransformOrigin(s32 *);
 s32 transformPointByMatrix(s16 *, s32 *);
@@ -18,8 +18,8 @@ void func_800D998C(void *arg0)
   s32 __repair_temp_v0_arm;
   s32 var_v0;
   temp_s1 = *((u16 *) (((s8 *) arg0) + 0x82));
-  sp10[0] = func_800494A0(*((s16 *) (((s8 *) arg0) + 0x80))) * 4;
-  sp10[1] = func_80049530(*((s16 *) (((s8 *) arg0) + 0x80))) * 2;
+  sp10[0] = fixedSin12(*((s16 *) (((s8 *) arg0) + 0x80))) * 4;
+  sp10[1] = fixedCos12(*((s16 *) (((s8 *) arg0) + 0x80))) * 2;
   sp10[2] = 0;
   loadTransformMatrix(arg0 + 0x60);
   setTransformOrigin(&viewCamera);

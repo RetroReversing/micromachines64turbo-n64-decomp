@@ -2,8 +2,8 @@ s32 func_800296B0();
 s32 func_8002FCDC();
 s16 func_800302A4();
 s32 func_80030A40();
-s32 func_800494A0();
-s16 func_80049530();
+s32 fixedSin12();
+s16 fixedCos12();
 s32 func_8004AAC0();
 s32 loadTransformMatrix();
 s32 setTransformOrigin();
@@ -97,8 +97,8 @@ void func_800D8CB0(void *arg0)
       }
       else
       {
-        sp18[0] = func_800494A0(D_8010FB98);
-        sp18[1] = func_80049530(D_8010FB98);
+        sp18[0] = fixedSin12(D_8010FB98);
+        sp18[1] = fixedCos12(D_8010FB98);
         sp18[2] = 0;
         loadTransformMatrix(arg0 + 0x54);
         setTransformOrigin(viewCamera);
@@ -116,7 +116,7 @@ void func_800D8CB0(void *arg0)
           *((s16 *) (((char *) arg0) + 0x78)) = (s16) (sp28[0] >> 0xB);
           *((s16 *) (((char *) arg0) + 0x7A)) = (s16) (sp28[0] >> 0xB);
         }
-        var_v0 = func_800494A0(D_8010FB98);
+        var_v0 = fixedSin12(D_8010FB98);
         temp_s0 = *((s32 **) (((char *) arg0) + 0x4C));
         temp_a0 = ((s32) (*((s32 *) (((char *) arg0) + 8)))) >> 8;
         temp_a0 = (temp_a0 - abs(var_v0)) >> 8;

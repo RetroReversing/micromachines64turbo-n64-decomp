@@ -1,5 +1,5 @@
-s32 func_800494A0();
-s32 func_80049530();
+s32 fixedSin12();
+s32 fixedCos12();
 s32 func_80049630();
 s32 func_80054824();
 s32 func_800689B0();
@@ -66,13 +66,13 @@ void func_8003FF48(void *arg0, s32 arg1)
             temp_v0 = func_80049630(temp_s3, temp_s2);
           }
           while (0);
-          var_v0 = func_80049530(temp_v0);
+          var_v0 = fixedCos12(temp_v0);
           temp_a0_2 = var_s1 * 0x270;
           temp_lo = var_s1 * 0x270;
           var_v1 = temp_a0_1 * inline_fn(var_v0, 8);
           if (var_v1 < 0) { var_v1 += 0xFFF; }
           *((u16 *) (D_802081E4 + temp_a0_2)) = (*((u16 *) (D_802081E4 + temp_lo))) - (var_v1 >> 0xC);
-          var_v0 = func_800494A0(temp_v0);
+          var_v0 = fixedSin12(temp_v0);
           temp_a0_3 = var_s1 * 0x270;
           temp_lo_2 = var_s1 * 0x270;
           var_v0_2 = temp_a0_1 * inline_fn(var_v0, 8);

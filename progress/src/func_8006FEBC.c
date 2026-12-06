@@ -5,8 +5,8 @@ extern char D_802081E6[];
 extern char D_8020827C[];
 extern char D_80208280[];
 
-s32 func_800494A0(s32);
-s32 func_80049530(s32);
+s32 fixedSin12(s32);
+s32 fixedCos12(s32);
 s32 func_80049630(s32, s32);
 s32 func_800689B0(s32, s32);
 void func_8002FCDC(s32, s32, s32, void *);
@@ -38,11 +38,11 @@ void func_8006FEBC(void *arg0) {
                     spd = 0x3E8;
                 }
                 dz = func_80049630(dx, dz);
-                t = func_80049530(dz);
+                t = fixedCos12(dz);
                 off = ((i * 5) * 8 - i) * 16;
                 off2 = off;
                 *(u16 *)(D_802081E4 + off) = *(u16 *)(D_802081E4 + off2) - ((spd * (t << 3)) / 0x1000);
-                t = func_800494A0(dz);
+                t = fixedSin12(dz);
                 t2 = (i * 5) * 8 - i;
                 off = t2 * 16;
                 off2 = off;

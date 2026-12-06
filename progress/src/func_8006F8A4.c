@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800494A0();
-s32 func_80049530();
+s32 fixedSin12();
+s32 fixedCos12();
 extern char raceObjects[];
 extern char D_802081AC[];
 extern char D_802081B0[];
@@ -40,8 +40,8 @@ void func_8006F8A4(void *arg0) {
     temp2 = (*(s16 *)((s8 *)arg0 + 0x26A)) << 8;
     *(s32 *)(D_802081AC + temp_s0) = temp2;
     temp_s3 = arg0 + 0x258;
-    *(s16 *)(D_802081E4 + temp_s0) = (*(u16 *)((s8 *)arg0 + 0x3C)) - ((s32) (func_800494A0((*(s16 *)((s8 *)arg0 + 0xCE))) * 0x6AA) / 4096);
-    D_802081E6[temp_v0].f0 = (*(u16 *)((s8 *)arg0 + 0x3E)) + ((s32) (func_80049530((*(s16 *)((s8 *)arg0 + 0xCE))) * 0x6AA) / 4096);
+    *(s16 *)(D_802081E4 + temp_s0) = (*(u16 *)((s8 *)arg0 + 0x3C)) - ((s32) (fixedSin12((*(s16 *)((s8 *)arg0 + 0xCE))) * 0x6AA) / 4096);
+    D_802081E6[temp_v0].f0 = (*(u16 *)((s8 *)arg0 + 0x3E)) + ((s32) (fixedCos12((*(s16 *)((s8 *)arg0 + 0xCE))) * 0x6AA) / 4096);
     if (((*(s16 *)((s8 *)temp_s3 + 2)) < 0x64) && ((*(s16 *)((s8 *)temp_s3 + 0xC)) < 0) && ((*(s16 *)((s8 *)arg0 + 0x40)) >= -0x63)) {
         temp_v0_2 = temp_v0 * 0x270;
         *(s16 *)(D_802081E8 + temp_v0_2) = -0x3E8;

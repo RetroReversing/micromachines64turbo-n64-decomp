@@ -17,8 +17,8 @@ void func_80037FE4(s32, s32, s32, s32, u8); /* extern */
 s32 findNearestObjectHit(void *, void *);           /* extern */
 s32 func_80048B50(void *, s32, s32);                /* extern */
 void func_800493F4(void *);                      /* extern */
-s32 func_800494A0(s32);                             /* extern */
-s32 func_80049530(s32);                             /* extern */
+s32 fixedSin12(s32);                             /* extern */
+s32 fixedCos12(s32);                             /* extern */
 void func_80054824(void *, s16);             /* extern */
 extern u8 D_80093268;
 extern u8 D_8009418C;
@@ -62,23 +62,23 @@ block_7:
         temp2 &= (((*(u16 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x138)) + 0xC)) + 0x200));
         temp_s0 = temp2;
         if ((*(s16 *)((s8 *)arg0 + 0x3C)) > 0) {
-            var_s1 = func_80049530(temp2 + 0x800) >> 0xC;
-            var_v0_2 = -func_800494A0(temp2);
+            var_s1 = fixedCos12(temp2 + 0x800) >> 0xC;
+            var_v0_2 = -fixedSin12(temp2);
         } else {
             temp2 = temp_s0;
-            var_s1 = func_80049530(temp2) >> 0xC;
-            var_v0_2 = func_800494A0(temp2);
+            var_s1 = fixedCos12(temp2) >> 0xC;
+            var_v0_2 = fixedSin12(temp2);
         }
         temp_s4 = func_80048B50(arg0, var_s1, var_v0_2 >> 0xC);
         if ((*(s16 *)((s8 *)arg0 + 0x3E)) > 0) {
             temp2 = temp_s0;
-            do { do { temp_s1 = func_800494A0(temp2) >> 0xC; } while (0); } while (0);
-            var_v0_3 = func_80049530(temp2 + 0x800);
+            do { do { temp_s1 = fixedSin12(temp2) >> 0xC; } while (0); } while (0);
+            var_v0_3 = fixedCos12(temp2 + 0x800);
             temp_v0 = func_80048B50(arg0, temp_s1, var_v0_3 >> 0xC);
         } else {
             temp_s1 = temp_s0;
-            temp2 = (s32) -func_800494A0(temp_s1) >> 0xC;
-            var_v0_3 = func_80049530(temp_s1);
+            temp2 = (s32) -fixedSin12(temp_s1) >> 0xC;
+            var_v0_3 = fixedCos12(temp_s1);
             temp_v0 = func_80048B50(arg0, temp2, var_v0_3 >> 0xC);
         }
         if (((temp_s4 & 0xFF) != 0) & ((temp_v0 & 0xFF) == 0)) {

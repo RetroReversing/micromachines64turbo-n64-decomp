@@ -3,8 +3,8 @@ s32 func_80037FE4(s32, s32, s32, s32, s32);
 s32 func_80047EBC(void *);
 s32 func_80048B50(void *, s32, s32);
 s32 func_800493F4(void *);
-s32 func_800494A0(s32);
-s32 func_80049530(s32);
+s32 fixedSin12(s32);
+s32 fixedCos12(s32);
 s32 func_80054824(void *, s32);
 extern u8 D_80093268;
 extern u8 D_8009418C;
@@ -37,8 +37,8 @@ block_7:
         }
         func_80047EBC(arg0);
         temp_s0 = ((*(u16 *)((s8 *)arg0 + 0x166) << 8) - *(s16 *)((s8 *)(*(void **)((s8 *)arg0 + 0x138)) + 0xC)) - 0x400;
-        *(s32 *)((s8 *)arg0 + 0) = (s32) ((func_80049530(temp_s0) >> 4) + *(s32 *)((s8 *)arg0 + 0));
-        *(s32 *)((s8 *)arg0 + 4) = (s32) ((func_800494A0(temp_s0) >> 4) + *(s32 *)((s8 *)arg0 + 4));
+        *(s32 *)((s8 *)arg0 + 0) = (s32) ((fixedCos12(temp_s0) >> 4) + *(s32 *)((s8 *)arg0 + 0));
+        *(s32 *)((s8 *)arg0 + 4) = (s32) ((fixedSin12(temp_s0) >> 4) + *(s32 *)((s8 *)arg0 + 4));
         if ((u32) (((*(s16 *)((s8 *)arg0 + 0x90) - temp_s0) & 0xFFF) - 0x401) < 0x7FFU) {
             if (*(s16 *)((s8 *)arg0 + 0x3C) > 0) {
                 temp_s0_2 = func_80048B50(arg0, (-1), 0);

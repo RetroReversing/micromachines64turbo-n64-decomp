@@ -42,7 +42,7 @@ s32 func_800EBABC();
 s32 initializeRaceHudSprites();
 s32 func_800EBF98();
 s32 func_800EC308();
-s32 func_800EC3C4();
+s32 updateKartDriving();
 s32 func_800EE494();
 void updateRaceHud();
 s32 initializeVehicleSelectionScreen();
@@ -205,7 +205,7 @@ block_37:
                                 }
                                 var_a2 = M2C_FIELD(var_s3, s16 *, 0x12);
                                 var_a1 = temp_v1 & 0xFFFF;
-                              func_800EC3C4(temp_s2, var_a1, var_a2);
+                              updateKartDriving(temp_s2, var_a1, var_a2);
                             } else {
                                 if (M2C_FIELD(temp_s2, u8 *, 0x7F) != 0) {
                                     if (M2C_FIELD(temp_s2, u8 *, 0x7E) != 0) {
@@ -222,7 +222,7 @@ block_37:
                                 var_a1 = M2C_FIELD(temp_s2, u16 *, 0x7C);
 block_45:
                                 var_a2 = 0;
-                              func_800EC3C4(temp_s2, var_a1, var_a2);
+                              updateKartDriving(temp_s2, var_a1, var_a2);
                             }
                         }
                         M2C_FIELD(temp_s2, s16 *, 0x62) = (s16) (bounds->x + M2C_FIELD(temp_s2, u16 *, 0x5E) + var_s4);

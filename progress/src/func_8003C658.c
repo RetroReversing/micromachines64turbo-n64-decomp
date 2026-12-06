@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 s32 func_8003C9B4(void *);                      /* extern */
 s32 func_8003CA1C(void *);                      /* extern */
 s32 func_8003CD38(void *, s32);                 /* extern */
-s32 func_800494A0();                  /* extern */
-s32 func_80049530(int);                             /* extern */
+s32 fixedSin12();                  /* extern */
+s32 fixedCos12(int);                             /* extern */
 s32 func_80049630(s16, s16);                        /* extern */
 s32 loadTransformMatrix(void *);                      /* extern */
 s32 setTransformOrigin(s32 *);                   /* extern */
@@ -62,9 +62,9 @@ s32 __repair_phase_var_v0_2;
     }
     temp_s0 = temp_s0 - ((var_v0 >> 0xC) << 0xC);
     if ((D_8009418C != 0) && ((*(s16 *)((s8 *)arg0 + 0xA6)) == 0)) {
-        var_v0_2 = func_800494A0(temp_s0) * (*(s32 *)((s8 *)arg0 + 0x84));
+        var_v0_2 = fixedSin12(temp_s0) * (*(s32 *)((s8 *)arg0 + 0x84));
         var_s2 = (var_v0_2 / 0x1000) + ((*(u16 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x138)) + 0x10)) << 8);
-        __repair_phase_var_v0_2 = func_80049530(temp_s0) * (*(s32 *)((s8 *)arg0 + 0x84));
+        __repair_phase_var_v0_2 = fixedCos12(temp_s0) * (*(s32 *)((s8 *)arg0 + 0x84));
         var_s0 = (__repair_phase_var_v0_2 / 0x1000) + ((*(u16 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x138)) + 0x12)) << 8);
     } else {
         temp_v0 = (*(s32 **)((s8 *)arg0 + 0x138));
@@ -89,8 +89,8 @@ s32 __repair_phase_var_v0_2;
     } else {
         { func_8003CD38(arg0, temp_v1 - (*(s32 *)((s8 *)arg0 + 0x200))); }
         temp_v0_3 = func_80049630(temp_s4, temp_s3);
-        do { { s32 val = func_80049530(temp_v0_3); s32 *p2710 = &D_800B2710; s32 *load = p2710; var_v0_4 = val * (*(s32 *)((s8 *)arg0 + 0x204)); if (var_v0_4 < 0) var_v0_4 += 0xFFF; *p2710 = (var_v0_4 >> 12) + *load; }
-        { s32 val = func_800494A0(temp_v0_3); s32 *p = D_800B2714; s32 *q = p; var_v0_4 = val * (*(s32 *)((s8 *)arg0 + 0x204)); *p = *q + var_v0_4 / 0x1000; }
+        do { { s32 val = fixedCos12(temp_v0_3); s32 *p2710 = &D_800B2710; s32 *load = p2710; var_v0_4 = val * (*(s32 *)((s8 *)arg0 + 0x204)); if (var_v0_4 < 0) var_v0_4 += 0xFFF; *p2710 = (var_v0_4 >> 12) + *load; }
+        { s32 val = fixedSin12(temp_v0_3); s32 *p = D_800B2714; s32 *q = p; var_v0_4 = val * (*(s32 *)((s8 *)arg0 + 0x204)); *p = *q + var_v0_4 / 0x1000; }
         if (((*(s32 *)((s8 *)arg0 + 0x1CC)) != 5) && ((*(s16 *)((s8 *)arg0 + 0xBE)) >= 0x1E)) {
             temp_v1_2 = (*(s32 *)((s8 *)arg0 + 0x84));
             __repair_result_var_v0 = abs((*(s32 *)((s8 *)arg0 + 0x84)));
