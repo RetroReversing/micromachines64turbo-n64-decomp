@@ -1,4 +1,4 @@
-s32 func_8004EB70(s32, s32 *, s32 *);
+s32 updateVehicleTrackPosition(s32, s32 *, s32 *);
 extern s16 D_800B8420;
 extern s32 D_800B8424;
 extern s32 D_800B8458;
@@ -40,7 +40,7 @@ void func_8004EDF8(void)
           {
             if (temp_v1 < max)
             {
-              func_8004EB70(0, &D_800B8478, &D_800B8458);
+              updateVehicleTrackPosition(0, &D_800B8478, &D_800B8458);
               if (D_800B84A0 != 0)
               {
                 D_800B8550 = (s16) ((D_800B8420 * D_800B8424) >> 0xC);

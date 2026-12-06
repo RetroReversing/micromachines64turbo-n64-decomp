@@ -1,7 +1,7 @@
 s32 playSfxAtPosition(s32, s32, s32, void *);
 s32 queueSfxSlot(s32, s32, s32, s32, s32);
 s32 updateRecoveryTimer(void *);
-s32 func_8004EB70(s32, void *, void *);
+s32 updateVehicleTrackPosition(s32, void *, void *);
 s32 func_8004EDF8(void *);
 s32 func_800523F4(void *, s32);
 s32 handleVehicleCollision(void *, s32);
@@ -68,7 +68,7 @@ extern s32 engineSfxTable[];
         negativeLimit = -collisionLimit;
         if ((negativeLimit < scratchPosX) && (scratchPosX < collisionLimit) && (negativeLimit < scratchPosZ) && (scratchPosZ < collisionLimit))
         {
-          func_8004EB70((*(s32 *)((s8 *)collisionNode + 0x10)), collisionNode + 0x24, collisionNode + 0x44);
+          updateVehicleTrackPosition((*(s32 *)((s8 *)collisionNode + 0x10)), collisionNode + 0x24, collisionNode + 0x44);
           if (D_800B84A0 != 0)
           {
             lastCollidedNode = collisionNode;

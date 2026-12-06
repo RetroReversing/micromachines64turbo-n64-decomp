@@ -16,18 +16,18 @@ extern u16 D_800B853A;
 extern u16 D_800B853C;
 extern s32 D_80209528;
 
-void func_8004EB70(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_a1;
-    s16 temp_v1;
-    void *temp_v0;
+/* Maps the vehicle's track record (0x18 bytes each, indexed by recordIndex) into scratch world position and updates its move delta. */ void updateVehicleTrackPosition(s32 recordIndex, s32 matrixIndex, s32 restoreMatrixIndex) {
+    s32 offsetX;
+    s16 offsetZ;
+    void *record;
 
-    temp_v0 = (void *)((arg0 * 0x18)); temp_v0 = (void *)((char *)temp_v0 + (s32)(&D_80209528));
-    D_800B8514 = temp_v0;
-    if ((*(s32 *)((s8 *)temp_v0 + 0x14)) != 0) {
+    record = (void *)((recordIndex * 0x18)); record = (void *)((char *)record + (s32)(&D_80209528));
+    D_800B8514 = record;
+    if ((*(s32 *)((s8 *)record + 0x14)) != 0) {
         (*(s16 *)((s8 *)&D_800B83E0 + 0)) = (s16) ((s32) scratchPosX >> 4);
         (*(s16 *)((s8 *)&D_800B83E0 + 2)) = (s16) ((s32) scratchPosZ >> 4);
         setTransformOrigin(&viewCamera);
-        loadTransformMatrix(arg1);
+        loadTransformMatrix(matrixIndex);
         transformPointByMatrix(&D_800B83E0, &D_800B83F0);
         scratchPosX = (((*(s16 *)((s8 *)D_800B8514 + 4)) * 8) + (*(s32 *)((s8 *)&D_800B83F0 + 0))) * 0x10;
         scratchPosZ = (((*(s16 *)((s8 *)D_800B8514 + 6)) * 8) + (*(s32 *)((s8 *)&D_800B83F0 + 4))) * 0x10;
@@ -38,14 +38,14 @@ void func_8004EB70(s32 arg0, s32 arg1, s32 arg2) {
             D_800B8536 = 1;
             D_800B84A0 = 1;
         }
-        (*(s16 *)((s8 *)&D_800B83E0 + 0)) = (temp_a1 = ((s32) scratchPosX >> 4) - ((u16) (*(s16 *)((s8 *)D_800B8514 + 4)) * 8));
-        temp_v1 = ((s32) scratchPosZ >> 4) - ((u16) (*(s16 *)((s8 *)D_800B8514 + 6)) * 8);
-        (*(s16 *)((s8 *)&D_800B83E0 + 2)) = temp_v1;
+        (*(s16 *)((s8 *)&D_800B83E0 + 0)) = (offsetX = ((s32) scratchPosX >> 4) - ((u16) (*(s16 *)((s8 *)D_800B8514 + 4)) * 8));
+        offsetZ = ((s32) scratchPosZ >> 4) - ((u16) (*(s16 *)((s8 *)D_800B8514 + 6)) * 8);
+        (*(s16 *)((s8 *)&D_800B83E0 + 2)) = offsetZ;
         if (D_800B84A0 != 0) {
-            (*(s16 *)((s8 *)&D_800B83E0 + 0)) = (s16) (temp_a1 + ((s32) (D_800B853A << 0x10) >> 0x17));
-            (*(s16 *)((s8 *)&D_800B83E0 + 2)) = (s16) (temp_v1 + ((s32) (D_800B853C << 0x10) >> 0x17));
+            (*(s16 *)((s8 *)&D_800B83E0 + 0)) = (s16) (offsetX + ((s32) (D_800B853A << 0x10) >> 0x17));
+            (*(s16 *)((s8 *)&D_800B83E0 + 2)) = (s16) (offsetZ + ((s32) (D_800B853C << 0x10) >> 0x17));
         }
-        loadTransformMatrix(arg2); } while (0);
+        loadTransformMatrix(restoreMatrixIndex); } while (0);
         transformPointByMatrix(&D_800B83E0, &D_800B83F0);
         scratchPosX = (s32) (((*(s32 *)((s8 *)&D_800B83F0 + 0)) << 4) * (*(s32 *)((s8 *)D_800B8514 + 0x10))) >> 0xC;
         scratchPosZ = (s32) (((*(s32 *)((s8 *)&D_800B83F0 + 4)) << 4) * (*(s32 *)((s8 *)D_800B8514 + 0x10))) >> 0xC;

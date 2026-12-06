@@ -1,7 +1,7 @@
 s32 loadTransformMatrix();
 s32 setTransformOrigin(s32 *, s32, s32);
 s32 transformPointByMatrix(s32 *, s32 *);
-s32 func_8004EB70(s32, s32 *, s32 *);
+s32 updateVehicleTrackPosition(s32, s32 *, s32 *);
 s32 func_8004F364();
 s32 func_800523F4(void *, s32);
 extern s32 viewCamera;
@@ -151,7 +151,7 @@ void func_80051E08(void *arg0)
           if (temp_a0_2 <= -hi) goto restore;
           if (hi <= temp_a0_2) goto restore;
         }
-        func_8004EB70(0, &D_800B8478, &D_800B8458);
+        updateVehicleTrackPosition(0, &D_800B8478, &D_800B8458);
         if (D_800B84A0 != 0)
         {
           s32 p = D_800B8420; p *= D_800B8424; D_800B8550 = p >> 12;
