@@ -4,8 +4,8 @@
 u32 piReadWord(u32);
 u8 piReadByte(u32);
 
-void piReadBlock(u32 romAddr, u8 *dest, u32 len) {
-    u32 word;
+/* Copies len bytes from cartridge ROM at romAddr into dest through the PI bus, using byte reads for unaligned edges and word reads in between. */ void piReadBlock(u32 romAddr, u8 *dest, u32 len) {
+    u32 wordBuf;
 
     /* Copies len bytes from cartridge ROM at romAddr into dest, reading through the PI bus. */
     while (len != 0 && (romAddr & 3)) {
@@ -13,11 +13,11 @@ void piReadBlock(u32 romAddr, u8 *dest, u32 len) {
         len--;
     }
     while (len >= 4) {
-        word = piReadWord(romAddr);
-        *dest++ = word >> 24;
-        *dest++ = word >> 16;
-        *dest++ = word >> 8;
-        *dest++ = word;
+        wordBuf = piReadWord(romAddr);
+        *dest++ = wordBuf >> 24;
+        *dest++ = wordBuf >> 16;
+        *dest++ = wordBuf >> 8;
+        *dest++ = wordBuf;
         romAddr += 4;
         len -= 4;
     }
