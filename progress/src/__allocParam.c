@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 
 extern void *sndSynthPtr;
 
-M2C_UNK *__allocParam(void) {
-    M2C_UNK *temp_v0;
-    M2C_UNK *var_v1;
+/* Pops the first parameter block off the synth's free list, or returns NULL if the list is empty. */ M2C_UNK *__allocParam(void) {
+    M2C_UNK *freeHead;
+    M2C_UNK *param;
 
-    temp_v0 = M2C_FIELD(sndSynthPtr, M2C_UNK **, 0x2C);
-    var_v1 = NULL;
-    if (temp_v0 != NULL) {
-        var_v1 = temp_v0;
-        M2C_FIELD(sndSynthPtr, M2C_UNK **, 0x2C) = (M2C_UNK *) *var_v1;
-        *var_v1 = NULL;
+    freeHead = M2C_FIELD(sndSynthPtr, M2C_UNK **, 0x2C);
+    param = NULL;
+    if (freeHead != NULL) {
+        param = freeHead;
+        M2C_FIELD(sndSynthPtr, M2C_UNK **, 0x2C) = (M2C_UNK *) *param;
+        *param = NULL;
     }
-    return var_v1;
+    return param;
 }
