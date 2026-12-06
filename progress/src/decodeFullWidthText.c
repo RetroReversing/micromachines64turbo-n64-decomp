@@ -1,44 +1,44 @@
-s8 *decodeFullWidthText(u8 *arg0, s8 *arg1) {
-    u8 *p;
-    s8 *out;
-    u16 c;
-    u16 hi;
+/* Converts a Shift-JIS full-width text run (after the 0x8169 start marker, up to 0x816A) to single-byte ASCII in dstBuf and returns dstBuf. */ s8 *decodeFullWidthText(u8 *srcText, s8 *dstBuf) {
+    u8 *src;
+    s8 *outPtr;
+    u16 code;
+    u16 hiByte;
 
-    p = arg0;
-    out = arg1;
-    hi = p[0] << 8;
-    p++;
-    c = hi | p[0];
-    p++;
-    while (c != 0x8169) {
-        hi = p[0] << 8;
-        p++;
-        c = hi | p[0];
-        p++;
+    src = srcText;
+    outPtr = dstBuf;
+    hiByte = src[0] << 8;
+    src++;
+    code = hiByte | src[0];
+    src++;
+    while (code != 0x8169) {
+        hiByte = src[0] << 8;
+        src++;
+        code = hiByte | src[0];
+        src++;
     }
-    hi = p[0] * 256;
-    p++;
-    c = hi | p[0];
-    p++;
-    if (c != 0x816A) {
+    hiByte = src[0] * 256;
+    src++;
+    code = hiByte | src[0];
+    src++;
+    if (code != 0x816A) {
         do {
-            if ((u16) (c + 0x7DA0) < 0x1A) {
-                *out++ = c + 0xE1;
-            } else if ((u16) (c + 0x7DB1) < 0xA) {
-                *out++ = c + 0xE1;
-            } else if (c == 0x8144) {
-                *out++ = 0x2E;
-            } else if (c == 0x8149) {
-                *out++ = 0x2E;
+            if ((u16) (code + 0x7DA0) < 0x1A) {
+                *outPtr++ = code + 0xE1;
+            } else if ((u16) (code + 0x7DB1) < 0xA) {
+                *outPtr++ = code + 0xE1;
+            } else if (code == 0x8144) {
+                *outPtr++ = 0x2E;
+            } else if (code == 0x8149) {
+                *outPtr++ = 0x2E;
             } else {
-                *out++ = 0x3F;
+                *outPtr++ = 0x3F;
             }
-            hi = p[0] << 8;
-            p++;
-            c = hi | p[0];
-            p++;
-        } while (c != 0x816A);
+            hiByte = src[0] << 8;
+            src++;
+            code = hiByte | src[0];
+            src++;
+        } while (code != 0x816A);
     }
-    *out = 0;
-    return arg1;
+    *outPtr = 0;
+    return dstBuf;
 }
