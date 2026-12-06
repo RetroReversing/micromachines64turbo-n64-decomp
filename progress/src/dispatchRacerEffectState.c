@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK startMatchingTriggerEffects(void *);                      /* extern */
 M2C_UNK releaseRacerEffectSlots(void *);                      /* extern */
-M2C_UNK func_8006FE80(void *);                      /* extern */
+M2C_UNK resetObjectEffectState(void *);                      /* extern */
 M2C_UNK func_80070278(void *);                      /* extern */
 M2C_UNK stopRacerEffect(void *);                      /* extern */
 M2C_UNK func_80070588(void *);                      /* extern */
@@ -36,7 +36,7 @@ M2C_UNK resolvePendingEvent(void *);                      /* extern */
         releaseRacerEffectSlots(racer);
         break;
     case 2:
-        func_8006FE80(racer);
+        resetObjectEffectState(racer);
         break;
     case 3:
         func_80070278(racer);
