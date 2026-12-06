@@ -296,7 +296,8 @@ tail_loaded:
         switch (temp_v1_2) {
         case 9: {
             volatile u16 *index = &selectCursor;
-            *index = *index == temp_s6 ? 0 : *index + 1;
+            u32 n = *(const u16 *)index;
+            *index = n == temp_s6 ? 0 : *index + 1;
         }
             state[0] = state[1];
             state[2] = 0xB;
@@ -314,10 +315,11 @@ tail_loaded:
             var_v0_3 = -0x44;
             break;
         default:
-            return (u8)var_s7_arm;
+            goto tail_return;
         }
         startMenuAnim((s32 *)(state - 3), 0, 7, 0, var_v0_3, 0, 1);
         startMenuAnim((s32 *)(state - 4), 2, 7, 0, -0xA0, 0, 0);
+    tail_return:
         return (u8)var_s7_arm;
     }
     }

@@ -102,7 +102,7 @@ s32 func_800F3998(void) {
     s32 var_s0_5;
     s32 var_s0_6;
     s32 var_s0_7;
-    s32 var_s6;
+    u8 var_s6;
     s32 var_v0_2;
     s32 var_v1;
     s8 temp_s0;
@@ -190,7 +190,9 @@ check_racers:;
                                 }
                                 if (M2C_FIELD(gameState, u8 *, 0x70) == 8) {
                                     if (var_s0 == 0) {
-                                        var_s3 = getPadInput() + (M2C_FIELD(gameState, u8 *, 0x297B) * 0x18);
+                                        var_v0_2 = getPadInput();
+                                        var_a0_3 = M2C_FIELD(gameState, u8 *, 0x297B);
+                                        var_s3 = (void *)(var_v0_2 + var_a0_3 * 0x18);
                                     }
                                     if (var_s0 == 1) {
                                         var_v0_2 = getPadInput();
@@ -345,26 +347,7 @@ switch_1_12:
                     }
                 }
             default:                                /* switch 2 */
-block_145:
-                if ((D_8009328D == 0) && (M2C_FIELD(raceHudBase, u16 *, 0x898) == 0xB) && (M2C_FIELD(gameState, u8 *, 0x70) == 9)) {
-                    if ((M2C_FIELD(raceHudBase, u8 *, 0x31E) + 1) < (s32) ((u8) M2C_FIELD(raceHudBase, u8 *, 0x891) >> 1)) {
-                        M2C_FIELD(raceHudBase, u8 *, 0x31E) += 1;
-                        initRaceHud();
-                    } else {
-                        M2C_FIELD(gameState, u8 *, 0x6E) = (u8) M2C_FIELD(raceHudBase, u8 *, 0x891);
-                        clearMenuPickSlots(gameState + 0x79);
-                        var_s0_3 = 0;
-                        if ((s32) ((u8) M2C_FIELD(gameState, u8 *, 0x6E) >> 1) > 0) {
-                            var_v0_3 = gameState;
-                            do {
-                                M2C_FIELD((gameState + M2C_FIELD(var_v0_3, u8 *, 0x2964)), s8 *, 0x79) = var_s0_3;
-                                var_s0_3 += 1;
-                                var_v0_3 = gameState + var_s0_3;
-                            } while (var_s0_3 < (s32) ((u8) M2C_FIELD(gameState, u8 *, 0x6E) >> 1));
-                        }
-                    }
-                }
-                break;
+                goto block_145;
             case 2:                                 /* switch 2 */
 switch_1_14:
                 if (!(isMenuAnimRunning(M2C_FIELD(raceHudBase, u8 *, 0x310)) & 0xFF)) {
@@ -557,7 +540,25 @@ block_144:
                 }
                 goto block_145;
             }
-after_switch_2:;
+block_145:
+                if ((D_8009328D == 0) && (M2C_FIELD(raceHudBase, u16 *, 0x898) == 0xB) && (M2C_FIELD(gameState, u8 *, 0x70) == 9)) {
+                    if ((M2C_FIELD(raceHudBase, u8 *, 0x31E) + 1) < (s32) ((u8) M2C_FIELD(raceHudBase, u8 *, 0x891) >> 1)) {
+                        M2C_FIELD(raceHudBase, u8 *, 0x31E) += 1;
+                        initRaceHud();
+                    } else {
+                        M2C_FIELD(gameState, u8 *, 0x6E) = (u8) M2C_FIELD(raceHudBase, u8 *, 0x891);
+                        clearMenuPickSlots(gameState + 0x79);
+                        var_s0_3 = 0;
+                        if ((s32) ((u8) M2C_FIELD(gameState, u8 *, 0x6E) >> 1) > 0) {
+                            var_v0_3 = gameState;
+                            do {
+                                M2C_FIELD((gameState + M2C_FIELD(var_v0_3, u8 *, 0x2964)), s8 *, 0x79) = var_s0_3;
+                                var_s0_3 += 1;
+                                var_v0_3 = gameState + var_s0_3;
+                            } while (var_s0_3 < (s32) ((u8) M2C_FIELD(gameState, u8 *, 0x6E) >> 1));
+                        }
+                    }
+                }
         }
     }
     {

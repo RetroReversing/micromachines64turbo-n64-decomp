@@ -30,7 +30,7 @@ extern s32 isPointOnScreen();
 #define YAW(off) SLOT(D_802468C6, u16, off)
 #define MODEL(off) SLOT(D_802468BE, u8, off)
 #define CMD(op, arg) do { RenderCmd *cmd = render->head++; cmd->w0 = (op); cmd->w1 = (u32)(arg); } while (0)
-#define MATRIX_CMD(mat) do { RenderCmd *cmd = render->head++; s32 phys; cmd->w0 = 0x01040040; phys = osVirtualToPhysical((s32)(mat)); cmd->w1 = phys - osVirtualToPhysical(render->segmentBase) + 0x01000000; } while (0)
+#define MATRIX_CMD(mat) do { RenderCmd *cmd = render->head++; s32 phys, base; cmd->w0 = 0x01040040; phys = osVirtualToPhysical((s32)(mat)); base = osVirtualToPhysical(render->segmentBase); phys -= base; phys += 0x01000000; cmd->w1 = phys; } while (0)
 
 #define SPECIAL(m) ((m)->model == &D_3049480 || (m)->model == &D_3025BD8)
 #define SCALE_MODEL(m) (scale[0] = scale[1] = scale[2] = (s16)(s32)((f64)(m)->scale * modelScale * modelFactor))
@@ -118,7 +118,7 @@ void func_802321FC_code_8022EED0(void) {
               s32 secondOff = i * 20;
               s32 firstOff = index * 20;
             for (j = 0; (u16)j != 2; ++j) {
-                m = D_8024C2E0 + MODEL((u16)i * 20) + (u16)j;
+                m = D_8024C2E0 + MODEL(index * 20) + (u16)j;
                 if (SPECIAL(m)) {
                     CMD(0xE7000000, 0);
                     CMD(0xB900031D, 0x552038);
@@ -143,7 +143,8 @@ void func_802321FC_code_8022EED0(void) {
     z = Z(idx); \
 } while (0)
                     if ((i == 13) | (i == 18)) {
-                        OFFSET_XY(third, thirdOff);
+                        s32 blockOff = thirdOff;
+                        OFFSET_XY(third, blockOff);
                     } else if ((u16)(i - 8) < 2) {
                         OFFSET_XY(second, secondOff);
                     } else {

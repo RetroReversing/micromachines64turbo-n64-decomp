@@ -61,6 +61,11 @@ inline static char *inline_fn(int arg0)
   return ((char *) (&gfxCursor)) + arg0;
 }
 
+inline static s16 inline_fn2(u8 arg0)
+{
+  return getHudSlotValue(arg0);
+}
+
 void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
 {
   struct 
@@ -342,7 +347,12 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
       switch ((s32) temp_v1_8)
       {
         case 2:
-          { s16 value = getHudSlotValue(((u8 *)raceHudBase)[0x5CF]); u8 *hud = raceHudBase; hud += hud[0x5D7] * 8; *(s16 *)(hud + 0x570) = value; }
+        {
+          s16 value = getHudSlotValue(((u8 *) raceHudBase)[0x5CF]);
+          u8 *hud = raceHudBase;
+          hud += hud[0x5D7] * 8;
+          *((s16 *) (hud + 0x570)) = value;
+        }
           break;
 
         case 3:
@@ -350,24 +360,29 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
         case 4:
           *((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x58E)) = getHudSlotValue(*((u8 *) (((char *) raceHudBase) + 0x5D1)));
           *((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x590)) = getHudSlotValue(*((u8 *) (((char *) raceHudBase) + 0x5D2)));
-          *((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x592)) = getHudSlotValue(*((u8 *) (((char *) raceHudBase) + 0x5D3)));
+          *((s16 *) (((char *) (raceHudBase - (-((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8)))) + 0x592)) = getHudSlotValue(*((u8 *) (((char *) raceHudBase) + 0x5D3)));
           var_a0_2 = *((u8 *) (((char *) raceHudBase) + 0x5CE));
           goto read_ce;
 
         case 7:
           var_a0_2 = *((u8 *) (((char *) raceHudBase) + 0x5CE));
           read_ce:
-        *((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x56E)) = getHudSlotValue(var_a0_2);
+        *((s16 *) (((char *) (raceHudBase - (-((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8)))) + 0x56E)) = getHudSlotValue(var_a0_2);
 
-          *((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x570)) = getHudSlotValue(*((u8 *) (((char *) raceHudBase) + 0x5CF)));
-          *((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x572)) = getHudSlotValue(*((u8 *) (((char *) raceHudBase) + 0x5D0)));
+          *((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x570)) = inline_fn2(*((u8 *) (((char *) raceHudBase) + 0x5CF)));
+        {
+          s16 v = getHudSlotValue(((u8 *) raceHudBase)[0x5D0]);
+          u8 *hud = raceHudBase;
+          hud += hud[0x5D7] * 8;
+          *((s16 *) (hud + 0x572)) = v;
+        }
           break;
 
       }
 
       setHudElementPos(raceHudBase + 0x54C, 0, getHudSlotValue(*((u8 *) (((char *) raceHudBase) + 0x56C))));
       drawHudText(getRacerName(*((u8 *) (((char *) raceHudBase) + 0x5D7))), raceHudBase + 0x54C, 0);
-      var_fs1 = (f32) (*((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x56E)));
+      { char *hud = raceHudBase; hud += ((u8 *)hud)[0x5D7] * 8; var_fs1 = (f32)*(s16 *)(hud + 0x56E); }
       if (var_fs1 < 0.0f)
       {
         var_fs1 = 0.0f;
@@ -400,9 +415,12 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
       temp_s0_3 = osVirtualToPhysical(temp_s5);
       *((s32 *) (((char *) temp_s2_2) + 4)) = (s32) ((temp_s0_3 - osVirtualToPhysical(*((s32 *) inline_fn(0x1C)))) + 0x01000000);
       {
-        f32 ratio = (f32)(D_800CE4E0 / (f64)var_fs0);
-        { char *base = raceHudBase; temp_v0_5 = base + base[0x5D7] * 8; }
-        *((s16 *) (((char *) temp_v0_5) + 0x56E)) = (s16)(s32)((f32)*(s16 *)((char *)temp_v0_5 + 0x56E) * ratio);
+        f32 ratio = (f32) (D_800CE4E0 / ((f64) var_fs0));
+        {
+          char *base = raceHudBase;
+          temp_v0_5 = base + (base[0x5D7] * 8);
+        }
+        *((s16 *) (((char *) temp_v0_5) + 0x56E)) = (s16) ((s32) (((f32) (*((s16 *) (((char *) temp_v0_5) + 0x56E)))) * ratio));
       }
       *((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x572)) = 0;
       if ((var_fs1 < D_800CE4E8) && (D_80125FEC == 0))
@@ -413,12 +431,12 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
         {
           char *hud = raceHudBase;
           u8 index = hud[0x5D7];
-          s32 object = *(s32 *)(hud + index * 4 + 0x5B0);
-          char *entry = (char *)&transformSlots + object * 0x54;
+          s32 object = *((s32 *) ((hud + (index * 4)) + 0x5B0));
+          char *entry = ((char *) (&transformSlots)) + (object * 0x54);
           sp70[0] = 0xCCC;
           sp70[1] = 0xCCC;
           sp70[2] = 0xCCC;
-          scaleThreeVec3ByAxis((s32 *)entry, sp70);
+          scaleThreeVec3ByAxis((s32 *) entry, sp70);
         }
         emitObjectDisplayList(((*((s32 *) (((char *) (((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 4) + raceHudBase)) + 0x5B0))) * 0x54) + ((char *) (&transformSlots)));
       }
@@ -452,8 +470,8 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
       *((volatile s32 *) (((char *) renderState) + 0x11308)) = temp_s3_2 + 0x40;
       {
         char *state = renderState;
-        temp_s5 = *(volatile s32 *)(state + 0x11308);
-        *(volatile s32 *)(state + 0x11308) = temp_s5 + 0x40;
+        temp_s5 = *((volatile s32 *) (state + 0x11308));
+        *((volatile s32 *) (state + 0x11308)) = temp_s5 + 0x40;
       }
       sp38[0] = -0x320000;
       sp38[1] = 0;
@@ -536,6 +554,9 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
     done_move:
     ;
 
+    ;
+    ;
+    ;
     ;
     ;
     temp_s5 = *((s32 *) (((char *) renderState) + 0x11308));

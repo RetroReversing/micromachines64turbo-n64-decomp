@@ -29,7 +29,7 @@ inline static s16 inline_fn()
 
 s32 func_8004FCA0(void)
 {
-  struct { s32 words[6]; } scratch;
+  struct { s32 words[4]; } scratch;
   s16 temp_v0;
   s16 temp_v0_2;
   s16 temp_v0_3;
@@ -101,12 +101,13 @@ unsigned int __repair_phase_var_v0;
           }
           if ((s16) var_a1 >= 0)
           {
+            int temp_a1;
             bestTargetInitDone = 0;
             stopOnFirstSelect = 0;
             do
             {
               temp_v0_3_copy = temp_v0_3;
-              temp = (temp_v0_3_copy - ((s16) racerWrapCountZ)); cellOffsetZ = temp << 0xD;
+              temp_a1 = (temp_v0_3_copy - ((s16) racerWrapCountZ)); cellOffsetZ = temp_a1 << 0xD;
             }
             while (0);
             do

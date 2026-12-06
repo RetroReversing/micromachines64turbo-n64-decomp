@@ -48,7 +48,13 @@ extern s32 D_BFF00004;
 extern s32 func_8007F720;
 
 void initBootHardware(void) {
-    s32 t_gk;
+    s32 t_gk_1;
+    s32 t_gk_2;
+    s32 t_gk_3;
+    s32 t_gk_4;
+    s32 t_gk_5;
+    s32 t_gk_6;
+    s32 t_gk_7;
     s32 sp10;
     u32 sp14;
     s64 ret;
@@ -93,7 +99,7 @@ void initBootHardware(void) {
         carry = thrice_lo < lo;
         twice_hi += hi;
         twice_hi += carry;
-        ret = unsignedDiv64(twice_hi, thrice_lo, 0, 4);
+        ret = unsignedDiv64(twice_hi, thrice_lo, (u64)4);
     }
     temp_a0 = D_8000030C;
     *(s64 *)&D_8009A600 = ret;
@@ -101,42 +107,44 @@ void initBootHardware(void) {
     if (temp_a0 == 0) {
         bzero(D_8000031C, 0x40);
     }
-    temp_a0 = D_80000300;
-    if (temp_a0 == 0) {
+    { s32 tv = D_80000300;
+    if (tv == 0) {
         osViClock = 0x02F5B2D2;
-    } else if (temp_a0 == 2) {
+    } else if (tv == 2) {
         osViClock = 0x02E6025C;
     } else {
         osViClock = 0x02E6D354;
     }
 
+    }
     if ((D_800CCC30 == 0) && (D_BFF00000 == 0x4B4D4300)) {
         reg = (volatile s32 *)0xBFF08004;
         cart = &D_BFF00000;
         p = (s32 *)&func_8007F720 + 4;
-        t_gk = *p; p++; D_80000180 = t_gk;
-        t_gk = *p; p++; D_80000184 = t_gk;
-        t_gk = *p; p += 3; D_80000188 = t_gk;
-        D_80000194 = *p++;
-        D_80000198 = *p++;
-        t_gk = *p;
-        D_8000019C = t_gk;
-        t_gk = *(p + 1);
-        D_800001A0 = t_gk;
+        t_gk_1 = *p; p++; D_80000180 = t_gk_1;
+        t_gk_2 = *p; p++; D_80000184 = t_gk_2;
+        t_gk_3 = *p; p += 3; D_80000188 = t_gk_3;
+        t_gk_4 = *p; p++; D_80000194 = t_gk_4;
+        t_gk_4 = *p; p++; D_80000198 = t_gk_4;
+        t_gk_4 = ((volatile s32 *)p)[0];
+        D_8000019C = t_gk_4;
+        t_gk_5 = ((volatile s32 *)p)[1];
+        D_800001A0 = t_gk_5;
         osWritebackDCache(0x80000180, 0x24);
         osInvalICache(0x80000180, 0x24);
-        t_gk = *reg;
+        t_gk_6 = *reg;
         D_800CCC30 = 1;
-        if (!(t_gk & 0x10)) {
+        if (!(t_gk_6 & 0x10)) {
             s32 dest = D_BFF00004;
             if (dest != cart) {
                 s32 *d = (s32 *)(dest | 0x20000000);
-                s32 *s = &D_BFF00000;
+                s32 *s;
                 var_a0 = 0x800;
+                s = (s32 *)((char *)&D_BFF00004 - 4);
                 do {
-                    t_gk = *s++;
+                    t_gk_7 = *s++;
                     var_a0--;
-                    *d = t_gk;
+                    *d = t_gk_7;
                     d++;
                 } while (var_a0 != 0);
             }

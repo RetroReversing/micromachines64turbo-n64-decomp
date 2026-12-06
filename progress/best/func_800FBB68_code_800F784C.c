@@ -238,13 +238,17 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
       do
       {
         temp_a0 = var_s1_2 << 5;
-        if (var_s1_2 == (*((u8 *) (((s8 *) gameState) + 0x2950))))
+        if (var_s1_2 == ((u8 *)gameState)[0x2950])
         {
-          setHudPanelTint((temp_a0 + 0x30C) + temp_v1_4, 0xFF, 0xFF, 0xFF, 0, 0x1000);
+          u32 p = temp_a0 + 0x30C;
+          p += (u32)temp_v1_4;
+          setHudPanelTint((void *)p, 0xFF, 0xFF, 0xFF, 0, 0x1000);
         }
         else
         {
-          setHudPanelTint((temp_a0 + 0x30C) + raceHudBase, 0xB4, 0xB4, 0xFF, 0, 0x1000);
+          u32 p = temp_a0 + 0x30C;
+          p += (u32)raceHudBase;
+          setHudPanelTint((void *)p, 0xB4, 0xB4, 0xFF, 0, 0x1000);
         }
         temp_s0_4 = inline_fn(var_s1_2) + 0x30C;
         setHudElementPos(temp_s0_4 + raceHudBase, (s16) saved.x, 0);

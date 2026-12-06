@@ -33,15 +33,14 @@ void func_80231A00_code_8022EED0(void) {
     struct {
         volatile s32 p10[3]; s32 pad10;
         s32 p20[4], p30[4], p40[4], p50[4];
-        s16 p60[4], p68[4];
+        u16 p60[4]; s16 p68[4];
         s32 p70[4], p80[4], p90[4], pA0[4], pB0[4];
         u8 padC[7], c7, padD[7], cf, padE[7], d7, padF[7], df;
         u8 padG[6]; volatile u16 e6;
         u8 padH[6]; volatile u16 ee;
         u8 padI[7], f7;
-        s32 padJ; volatile s32 fc;
-        s32 padK; volatile s32 l104;
-        s32 padL; volatile s32 l10c;
+        s32 padJ; s32 fc;
+
     } locals;
 #define sp10 locals.p10
 #define sp20 locals.p20
@@ -65,8 +64,7 @@ void func_80231A00_code_8022EED0(void) {
 #define spFC locals.fc
 #define sp104 locals.l104
 #define sp10C locals.l10c
-    s16 *sp114;
-    s16 *sp11C;
+
     
     s32 temp_s0;
     s32 temp_s0_2;
@@ -204,14 +202,13 @@ void func_80231A00_code_8022EED0(void) {
         var_s0 = 0;
         temp = var_s0 & 0xFFFF;
         temp_v0_2 = var_s4 & 0xFFFF;
-        temp_s6 = (temp_v0_2 * 0x20) + 0x80;
-        temp_s5 = (temp_v0_2 * 0x20) + 0x40;
-        sp104 = temp_v0_2 < 0x11U;
-        sp10C = temp_v0_2 == 0x20;
-        sp10[0] = temp_v0_2 * 0x20;
-#define X_LT sp104
-#define X_EQ sp10C
-loop_6:
+        {
+        s32 x = temp_v0_2 << 5;
+        temp_s6 = x + 0x80;
+        temp_s5 = x + 0x40;
+
+        do {
+        sp10[0] = x;
         sp10[1] = 0;
         temp_s2 = var_s0 & 0xFFFF;
         temp = temp_s2 << 5;
@@ -219,7 +216,7 @@ loop_6:
         sp20[0] = temp_s6;
         sp20[1] = 0;
         sp20[2] = temp;
-        sp30[0] = (temp_v0_2 * 0x20);
+        sp30[0] = x;
         sp30[1] = 0;
         temp_v1 = temp + 0x80;
         sp30[2] = temp_v1;
@@ -230,7 +227,7 @@ loop_6:
         sp70[1] = 0;
         temp_v0_3 = temp + 0x40;
         sp70[2] = temp_v0_3;
-        sp80[0] = (temp_v0_2 * 0x20);
+        sp80[0] = x;
         sp80[1] = 0;
         sp80[2] = temp_v0_3;
         sp90[0] = temp_s6;
@@ -242,7 +239,7 @@ loop_6:
         spB0[0] = temp_s5;
         spB0[1] = 0;
         spB0[2] = temp_v1;
-        spC7 = isPointOnScreen((temp_v0_2 * 0x20), 0, temp);
+        spC7 = isPointOnScreen(x, 0, temp);
         spCF = isPointOnScreen(sp20[0], sp20[1], sp20[2]);
         spD7 = isPointOnScreen(sp30[0], sp30[1], sp30[2]);
         spDF = isPointOnScreen(sp40[0], sp40[1], sp40[2]);
@@ -262,8 +259,7 @@ loop_6:
             buildGridSurfaceDisplayList(var_s4 & 0xFFFF, var_s0 & 0xFFFF);
         }
         var_s0 += 4;
-        if ((var_s0 & 0xFFFF) != 0x30) {
-            goto loop_6;
+        } while ((var_s0 & 0xFFFF) != 0x30);
         }
         var_s4 += 4;
     } while ((var_s4 & 0xFFFF) != 0x38);

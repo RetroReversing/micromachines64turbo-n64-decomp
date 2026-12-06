@@ -79,10 +79,10 @@ void func_80234884_code_8022EED0(s32 arg0)
   s16 temp_v0_19;
   s16 temp_v0_5;
   s16 var_s2;
-  s16 var_s2_2;
-  s16 var_s2_3;
-  s16 var_s2_4;
-  s16 var_s2_5;
+#define var_s2_2 var_s2
+#define var_s2_3 var_s2
+#define var_s2_4 var_s2
+#define var_s2_5 var_s2
   s32 temp_a0;
   s32 temp_s0_3;
   s32 temp_s1;
@@ -118,15 +118,15 @@ void func_80234884_code_8022EED0(s32 arg0)
   u8 temp_v0_9;
   u8 temp_v1_2;
   u8 temp_v1_3;
-  u8 var_a0;
+  s32 var_a0;
   u8 var_v0_2;
   void *temp_s0;
   void *temp_s0_2;
-  void *temp_v0_10;
-  void *temp_v0_16;
-  void *temp_v0_17;
-  void *temp_v0_18;
-  void *temp_v0_4;
+#define temp_v0_10 temp_s0
+#define temp_v0_16 temp_s0
+#define temp_v0_17 temp_s0
+#define temp_v0_18 temp_s0
+#define temp_v0_4 temp_s0
   s32 temp;
   var_s1 = 0;
   updatePadInput(0);
@@ -152,7 +152,7 @@ void func_80234884_code_8022EED0(s32 arg0)
     {
       var_v1_2 += 0x1F;
     }
-    if (((((sp18 != 3) && (((((s16) (((u32) var_v1) >> 5)) != 4) | (((s16) (var_v1_2 >> 5)) != 0x17)) != 0)) && ((D_80248124 != 0) & (D_80248124 != 0x13))) && ((((*(s32 *)&D_80100AC4) == 5) | ((*(s32 *)&D_80100AC4) == 2)) != 0)) && (temp_s3 & 0x4000))
+    if (((((sp18 != 3) && (((((s16) var_v1) != 4) | (((s16) var_v1_2) != 0x17)) != 0)) && ((D_80248124 != 0) & (D_80248124 != 0x13))) && ((((*(s32 *)&D_80100AC4) == 5) | ((*(s32 *)&D_80100AC4) == 2)) != 0)) && (temp_s3 & 0x4000))
     {
       if ((*(s32 *)&D_80100AC4) == 5)
       {
@@ -225,15 +225,15 @@ void func_80234884_code_8022EED0(s32 arg0)
                 var_v0_2 = 0x15;
                 break;
               default:
-                D_80100AC4 = 3;
-                D_80248124 = 0x17;
-                goto end_location_switch;
+                goto default_cell;
             }
             D_80248124 = var_v0_2;
           case 1:
             D_80100AC4 = 3;
             break;
-          end_location_switch:
+          default_cell:
+            D_80100AC4 = 3;
+            D_80248124 = 0x17;
             break;
 
         }
@@ -305,7 +305,8 @@ void func_80234884_code_8022EED0(s32 arg0)
         {
           var_a0_2 += 0x1F;
         }
-        if (!(((((s16) temp_a1) == 4) | (((s16) temp_a1) == 0xC)) & ((((s32) (var_a0_2 << 0xB)) >> 0x10) == 0x17)))
+        if (((((s16) temp_a1) == 4) | (((s16) temp_a1) == 0xC)) & ((((s32) (var_a0_2 << 0xB)) >> 0x10) == 0x17)) break;
+        if (1)
         {
           (*(s32 *)&D_80100AC4) = 6;
           playSfx(7);
@@ -381,7 +382,8 @@ void func_80234884_code_8022EED0(s32 arg0)
           if (((u32) (D_80248124 - 0x14)) < 2U)
           {
             temp_v1_3 = *((u8 *) (((char *) gameState) + 0x70));
-            if ((temp_v1_3 == 2) || (temp_v1_3 == 4))
+            if (temp_v1_3 == 2) goto special_mode;
+            if (temp_v1_3 == 4) special_mode:
             {
               D_80248124 = 0x17;
               beginMenuTransition(0x17U, &D_80257AE8, &D_80248148);
@@ -470,13 +472,12 @@ void func_80234884_code_8022EED0(s32 arg0)
     temp_v1_4 = (s32)((f64)*(f32 *)((char *)temp_v0_18 + 0xC) + D_8022E440);
     if (temp_v1_4 < 0) temp_v1_4 += 31;
     temp_v1_4 >>= 5;
-    var_v0_6 = temp_s3 & 0xFFFF;
     if ((((s16) temp_a1_2) == 0xC) & (((s16) temp_v1_4) == 0x17))
     {
       *((s8 *) (((char *) gameState) + 0x71)) = 0;
       *((u8 *) (((char *) gameState) + 0x70)) = 0U;
-      var_v0_6 = temp_s3 & 0xFFFF;
     }
+    var_v0_6 = temp_s3 & 0xFFFF;
     if (((var_v0_6 == 0) & (temp_v0_3 == 0)) && ((*(s32 *)&D_80100AC4) == 2))
     {
       temp_a0_2 = D_80246152 + 1;
@@ -522,6 +523,7 @@ void func_80234884_code_8022EED0(s32 arg0)
     {
       if (D_80246F24 != 0)
       {
+        var_s2_5 = 0;
         do {
           func_800E78E8(var_s2_5 * 0x4D0 + D_8024C2E0);
           ++var_s2_5;

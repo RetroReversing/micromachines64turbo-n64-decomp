@@ -303,7 +303,13 @@ loop_33:
                         gfxCursor = (Gfx *)var_a0_3 + 1;
                         var_v0_6 = ((u32) ((M2C_FIELD(__repair_entry_temp_s0, u8 *, 0) * 2) + 7) >> 3) << 9;
                         var_v1_4 = 0xF5100000;
-                        goto block_88;
+                        M2C_FIELD(var_a0_3, s32 *, 0) = var_v0_6 | var_v1_4;
+                        M2C_FIELD(var_a0_3, s32 *, 4) = 0x94250;
+                        temp_a0_3 = gfxCursor;
+                        gfxCursor = (s8 *) temp_a0_3 + 8;
+                        M2C_FIELD(temp_a0_3, s32 *, 0) = 0xF2000000;
+                        M2C_FIELD(temp_a0_3, s32 *, 4) = (s32) (((((M2C_FIELD(__repair_entry_temp_s0, u8 *, 0) - 1) * 4) & 0xFFF) << 0xC) | (((M2C_FIELD(__repair_entry_temp_s0, u8 *, 1) - 1) * 4) & 0xFFF));
+                        break;
                     case 1:                         /* switch 2 */
                         gDPSetTextureImage(gfxCursor++, 2, 2, 1, (((temp_v0_2 & 0xFF) * M2C_FIELD(__repair_entry_temp_s0, u8 *, 0) * M2C_FIELD(__repair_entry_temp_s0, u8 *, 1)) >> 1) + M2C_FIELD(__repair_entry_temp_s0, s32 *, 0xC));
                         gRawWords(gfxCursor++, 0xF5500000, 0x07094250);
@@ -335,7 +341,13 @@ loop_33:
                         gfxCursor = (Gfx *)var_a0_3 + 1;
                         var_v0_6 = ((u32) (((u8) M2C_FIELD(__repair_entry_temp_s0, u8 *, 0) >> 1) + 7) >> 3) << 9;
                         var_v1_4 = 0xF5400000;
-                        goto block_88;
+                        M2C_FIELD(var_a0_3, s32 *, 0) = var_v0_6 | var_v1_4;
+                        M2C_FIELD(var_a0_3, s32 *, 4) = 0x94250;
+                        temp_a0_3 = gfxCursor;
+                        gfxCursor = (s8 *) temp_a0_3 + 8;
+                        M2C_FIELD(temp_a0_3, s32 *, 0) = 0xF2000000;
+                        M2C_FIELD(temp_a0_3, s32 *, 4) = (s32) (((((M2C_FIELD(__repair_entry_temp_s0, u8 *, 0) - 1) * 4) & 0xFFF) << 0xC) | (((M2C_FIELD(__repair_entry_temp_s0, u8 *, 1) - 1) * 4) & 0xFFF));
+                        break;
                     case 2:                         /* switch 2 */
                         temp_a0_5 = (s32 *)gfxCursor++;
                         M2C_FIELD(temp_a0_5, s32 *, 0) = 0xFD900000;
@@ -376,7 +388,6 @@ loop_33:
                         gfxCursor = (Gfx *)var_a0_3 + 1;
                         var_v0_6 = ((u32) (((u8) M2C_FIELD(__repair_entry_temp_s0, u8 *, 0) >> 1) + 7) >> 3) << 9;
                         var_v1_4 = 0xF5800000;
-block_88:
                         M2C_FIELD(var_a0_3, s32 *, 0) = var_v0_6 | var_v1_4;
                         M2C_FIELD(var_a0_3, s32 *, 4) = 0x94250;
                         temp_a0_3 = gfxCursor;
