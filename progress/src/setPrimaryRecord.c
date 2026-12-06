@@ -7,11 +7,11 @@ extern void *gPrimaryRecord;
 
 /* Makes rec the primary record when its top flag bit is set, then returns the primary record. */
 void *setPrimaryRecord(void *rec) {
-    void *sp0;
+    void *record;
     if (rec != NULL) {
-        sp0 = rec;
-        if (((Rec_func_800881C0_arg0 *)sp0)->flags & 0x80000000) {
-            gPrimaryRecord = sp0;
+        record = rec;
+        if (((Rec_func_800881C0_arg0 *)record)->flags & 0x80000000) {
+            gPrimaryRecord = record;
         }
     }
     return gPrimaryRecord;
