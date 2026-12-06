@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 extern s32 raceHudPage;
 extern M2C_UNK D_801DE134;
 
-/* During race HUD page 12, pulls an object that belongs to the HUD sentinel forward by 100 in sort depth; otherwise returns the depth unchanged. */ s32 adjustSortDepthForRaceHud(void *object, s32 sortDepth) {
+/* On race HUD page 12, objects owned by the HUD sentinel have 100 subtracted from their sort depth; all others keep their depth. */ /* During race HUD page 12, pulls an object that belongs to the HUD sentinel forward by 100 in sort depth; otherwise returns the depth unchanged. */ s32 adjustSortDepthForRaceHud(void *object, s32 sortDepth) {
     s32 result;
     s32 adjustedDepth;
     void *owner;
