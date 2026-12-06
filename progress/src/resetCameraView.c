@@ -18,19 +18,19 @@ s32 buildRotationMatrix();
 s32 func_8004AD28();
 s32 copyStateWithDeltas();
 
-void func_80047674(void *arg0) {
-    u8 sp10[0x8];
-    u8 sp18[0x10];
-    u8 sp28[0x20];
+/* Resets the camera's motion fields and rebuilds its view rotation and projected view state. */ void resetCameraView(void *camera) {
+    u8 deltaState[0x8];
+    u8 viewPoint[0x10];
+    u8 rotMatrix[0x20];
 
     func_80041144();
-    M2C_FIELD(arg0, s32 *, 0x6C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x70) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0x6E3;
-    copyStateWithDeltas(arg0, sp10);
-    buildRotationMatrix(sp10, sp28);
-    func_8004AD28(sp28, sp18);
-    func_80046518(sp28);
+    M2C_FIELD(camera, s32 *, 0x6C) = 0;
+    M2C_FIELD(camera, s32 *, 0x70) = 0;
+    M2C_FIELD(camera, s32 *, 8) = 0;
+    M2C_FIELD(camera, s32 *, 0xC) = 0;
+    M2C_FIELD(camera, s32 *, 0x10) = 0x6E3;
+    copyStateWithDeltas(camera, deltaState);
+    buildRotationMatrix(deltaState, rotMatrix);
+    func_8004AD28(rotMatrix, viewPoint);
+    func_80046518(rotMatrix);
 }

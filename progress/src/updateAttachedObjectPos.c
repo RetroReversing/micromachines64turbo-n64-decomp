@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 fixedSin12();
 s32 fixedCos12();
-s32 func_800495C0();
+s32 lookupSin12();
 
 /* Positions an object relative to its parent track point: while on the path it follows the path point and offsets by the object's lateral and forward distance; otherwise it snaps to the parent with a heading-rotated offset. */ void updateAttachedObjectPos(void *object, s32 segmentIndex, s32 pointIndex) {
     s32 heading;
@@ -34,8 +34,8 @@ s32 func_800495C0();
     heading = (*(s16 *)((s8 *)parent + 0xC));
     } while (0);
     if (((*(s16 *)((s8 *)object + 0xC)) + (*(s16 *)((s8 *)object + 0xE))) < (*(s32 *)((s8 *)parent + 0x80))) {
-        newPos = (*(s16 *)((s8 *)attach + 2)) + ((s32) ((*(s16 *)((s8 *)object + 0xC)) * func_800495C0(-(*(s16 *)((s8 *)attach + 0xE)))) / 4096);
-        { newPos = newPos + ((s32) ((*(s16 *)((s8 *)object + 0xE)) * func_800495C0((*(s16 *)((s8 *)attach + 0xC)))) / 4096); }
+        newPos = (*(s16 *)((s8 *)attach + 2)) + ((s32) ((*(s16 *)((s8 *)object + 0xC)) * lookupSin12(-(*(s16 *)((s8 *)attach + 0xE)))) / 4096);
+        { newPos = newPos + ((s32) ((*(s16 *)((s8 *)object + 0xE)) * lookupSin12((*(s16 *)((s8 *)attach + 0xC)))) / 4096); }
         temp_s0_3 = fixedCos12(heading);
         (*(s16 *)((s8 *)object + 0x22)) = (s16) ((s32) (((*(s16 *)((s8 *)attach + 0xC)) * temp_s0_3) - ((*(s16 *)((s8 *)attach + 0xE)) * fixedSin12(heading))) / 4096);
         temp_s0_3 = fixedCos12(heading);
@@ -44,11 +44,11 @@ s32 func_800495C0();
     } else {
       s32 pathOffset;
       s32 cosHeading;
-        cosHeading = func_800495C0(-(*(s16 *)((s8 *)attach + 0x12)));
+        cosHeading = lookupSin12(-(*(s16 *)((s8 *)attach + 0x12)));
         pathOffset = (segmentIndex + 1) * (*(s32 *)((s8 *)parent + 0x7C));
         pathTable = (*(s32 *)((s8 *)parent + 0x98));
         pathPos = (*(s16 *)((s8 *)((pathOffset + pointIndex) * 0x14 + pathTable + 0x16))) + ((s32) (((*(s16 *)((s8 *)object + 0xC)) - (*(s32 *)((s8 *)parent + 0x80))) * cosHeading) / 4096);
-        newPos = pathPos + ((s32) (((*(s16 *)((s8 *)object + 0xE)) - (*(s32 *)((s8 *)parent + 0x84))) * func_800495C0((*(s16 *)((s8 *)attach + 0x10)))) / 4096);
+        newPos = pathPos + ((s32) (((*(s16 *)((s8 *)object + 0xE)) - (*(s32 *)((s8 *)parent + 0x84))) * lookupSin12((*(s16 *)((s8 *)attach + 0x10)))) / 4096);
         temp_s0_4 = fixedCos12(heading);
         { { (*(s16 *)((s8 *)object + 0x22)) = (s16) ((s32) (((*(s16 *)((s8 *)attach + 0x10)) * temp_s0_4) - ((*(s16 *)((s8 *)attach + 0x12)) * fixedSin12(heading))) / 4096); } }
         temp_s0_5 = fixedCos12(heading);

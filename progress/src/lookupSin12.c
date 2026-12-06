@@ -1,7 +1,7 @@
 extern char D_80093CC4[];
 extern char atan2Table[];
 
-int func_800495C0(s32 arg0) {
+int lookupSin12(s32 arg0) {
     char *__base_D_80093CC4;
     s32 temp_a0;
     s32 var_v0;

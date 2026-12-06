@@ -5,7 +5,7 @@ s32 func_80044A68(s16, s32);
 s16 spawnSceneObject();
 s32 fixedSin12(s32);
 s32 fixedCos12(s32);
-s32 func_800495C0(s32);
+s32 lookupSin12(s32);
 s32 spawnTableEffect(u16, s32, s32);
 s32 func_80071B70();
 s32 findTrackCellById(void *, s32);
@@ -305,9 +305,9 @@ void func_8003A25C(void)
     var_s1 = gElevationAngle;
   }
   var_s0 = fixedSin12(gHeadingAngle);
-  D_800B2850 = ((s32) (var_s0 * 0xC)) / func_800495C0(var_s1);
+  D_800B2850 = ((s32) (var_s0 * 0xC)) / lookupSin12(var_s1);
   temp_s0_2 = fixedCos12(gHeadingAngle);
-  D_800B2854 = ((s32) ((-temp_s0_2) * 0xC)) / func_800495C0(var_s1);
+  D_800B2854 = ((s32) ((-temp_s0_2) * 0xC)) / lookupSin12(var_s1);
   rankedRacerCount = 0;
   gridRotation = 0;
   inputLocked = 1;

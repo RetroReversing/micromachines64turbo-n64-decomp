@@ -21,9 +21,9 @@ typedef struct {
 extern State740 contPollCount;
 extern struct { signed char value; } contConnectedMask;
 s32 updateRacerSlotFlags();
-extern char D_8009B648[];
-extern char D_8009B64A[];
-extern char D_8009B64B[];
+extern char padPrevButtons[];
+extern char padPrevStickX[];
+extern char padPrevStickY[];
 extern char D_8009B658[];
 extern char D_8009B65A[];
 extern char D_8009B65B[];
@@ -44,10 +44,10 @@ extern char racerSlotTable[];
         updateRacerSlotFlags(padIndex);
         padOffsetRaw = padIndex * 4;
         padOffset = padOffsetRaw;
-        *(D_8009B65B + padOffset) = *(D_8009B64B + padOffset);
-        *(s16 *)(D_8009B658 + padOffset) = *(u16 *)(D_8009B648 + padOffset);
-        *(D_8009B65A + padOffset) = *(D_8009B64A + padOffset);
-        if (*(D_8009B64B + padOffset) == 0) {
+        *(D_8009B65B + padOffset) = *(padPrevStickY + padOffset);
+        *(s16 *)(D_8009B658 + padOffset) = *(u16 *)(padPrevButtons + padOffset);
+        *(D_8009B65A + padOffset) = *(padPrevStickX + padOffset);
+        if (*(padPrevStickY + padOffset) == 0) {
             contConnectedMask.value |= 1 << padIndex;
         }
         padIndex += 1;

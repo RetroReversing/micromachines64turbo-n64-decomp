@@ -6,7 +6,7 @@ typedef struct { u8 code, len; } SeqPair;
 #define PREFIX() do { s32 doubled=(u8)pos*2; rows[0].code=9; rows[0].len=1; rows[1].code=0; rows[1].len=doubled; n=2; } while(0)
 #define FIND_END() do { for (;;) { u8 c=p->code; if (c==255) { --p; break; } p=p+1; } } while(0)
 #define WALK_BACK() do { if (p->code==10) --p; else { if(p->len>=left) { rows[n].code=p->code; rows[n].len=left; } else { rows[n].code=p->code; rows[n].len=p->len; --p; } left-=rows[n].len; ++n; } } while(left>0)
-#define REVERSE() do { s16 last; if(n) { s16 count=n; last=count-1; i=0; do { SeqPair *q=rows+(last-i); s8 a=((volatile s8 *)&rows[i])[0], b=((volatile s8 *)&rows[i])[1]; ((u8 *)&buf)[40+2*(last-i)]=a; ((u8 *)&buf)[41+2*(last-i)]=b; } while(++i!=n); i=0; if(n) { do { s8 a=((volatile s8 *)&rev[i])[0], b=((volatile s8 *)&rev[i])[1]; rows[i].code=a; rows[i].len=b; } while(++i!=n); } } } while(0)
+#define REVERSE() do { s16 last; if(n) { s16 count=n; last=count-1; i=0; do { SeqPair *q=rows+(last-i); typedef struct { s8 a,b; } SignedPair; *(SignedPair *)((u8 *)q+40) = *(SignedPair *)&rows[i]; } while(++i!=n); i=0; if(n) { do { s8 a=((volatile s8 *)&rev[i])[0], b=((volatile s8 *)&rev[i])[1]; rows[i].code=a; rows[i].len=b; } while(++i!=n); } } } while(0)
 void func_80235918_code_8022EED0(u8 id,s32 pos) {
  struct { SeqPair rows[20]; SeqPair rev[20]; } buf;
  #define rows buf.rows
@@ -28,7 +28,7 @@ void func_80235918_code_8022EED0(u8 id,s32 pos) {
   for (;; ++p) {
       if(p->code==255) goto done;
       if(p->code==9 && (u8)pos) continue;
-      { SeqPair *dst=rows+n; s8 a=((volatile s8 *)p)[0], b=((volatile s8 *)p)[1]; dst->code=a; dst->len=b; }
+      { typedef struct { s8 a,b; } SignedPair; *(SignedPair *)(rows+n) = *(SignedPair *)p; }
       ++n;
   }
  case 3:
