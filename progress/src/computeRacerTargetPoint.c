@@ -19,7 +19,7 @@ s32 isRacerTargetWithinBounds(void);
 s32 isRacerZInRange(void);
 s32 updateRacerTargetFromBoundary(void);
 s32 func_80050F04(void);
-s32 func_80050F34(void);
+s32 stopAtSelectedCell(void);
 s32 updateRacerExitTarget(void);
 int abs(int);
 
@@ -28,7 +28,7 @@ int abs(int);
     s32 scaledDelta;
     s32 q;
 
-    if (D_800B84E4 == 0) return func_80050F34() & 0xFF;
+    if (D_800B84E4 == 0) return stopAtSelectedCell() & 0xFF;
     if (D_800B853E == D_800B8530) return updateRacerExitTarget() & 0xFF;
     if (D_800B8542 == D_800B8534) return isRacerZInRange() & 0xFF;
     if (D_800B8544 == D_800B8538) {
@@ -45,9 +45,9 @@ int abs(int);
 cont0:
     scaledDelta = (scaledDelta >> 8) + racerBoundaryZ;
     if (D_800B84E4 == 0x40) {
-        if (racerZ < scaledDelta) return func_80050F34() & 0xFF;
+        if (racerZ < scaledDelta) return stopAtSelectedCell() & 0xFF;
     } else if (scaledDelta < racerZ) {
-        return func_80050F34() & 0xFF;
+        return stopAtSelectedCell() & 0xFF;
     }
     if (racerLineSlope == racerLineSlopeB) return func_80050F04() & 0xFF;
     racerTargetX = racerX.v0 + (((scaledDelta - racerX.v1) << 8) / (racerLineSlope - racerLineSlopeB));

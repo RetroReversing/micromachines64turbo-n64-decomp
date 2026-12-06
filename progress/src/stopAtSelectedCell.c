@@ -5,7 +5,7 @@ extern s32 gridPos;
 extern s32 cellIndex;
 extern s8 stopOnFirstSelect;
 
-s32 func_80050F34(void) {
+/* Latches stopOnFirstSelect and copies the selected cell's segment and grid position into the current-target globals; returns state 0. */ s32 stopAtSelectedCell(void) {
     stopOnFirstSelect = 1;
     currentSegment = selectedCellEntry;
     gridPos = cellIndex;
