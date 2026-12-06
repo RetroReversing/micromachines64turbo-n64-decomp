@@ -1,4 +1,4 @@
-s32 func_800D449C();
+s32 lzReadBits();
 s32 initHuffmanTables();
 s32 decodeHuffmanSymbol();
 extern s16 gHuffClassBits[];
@@ -51,7 +51,7 @@ inline static int inline_fn(s32 arg0, s32 arg1)
       {
         temp_s0 = (((s32) symbol) - ((s32) 0x101)) / 62;
         temp_s2 = symbol - inline_fn(temp_s0 * 0x3E, 0xFE);
-        var_a0 = ringPos - inline_fn(inline_fn(func_800D449C(arg0, *((s16 *) ((temp_s0 * 2) + __base_D_800FFCA0))), temp_s2), *((s32 *) ((temp_s0 * 4) + gHuffClassFirst)));
+        var_a0 = ringPos - inline_fn(inline_fn(lzReadBits(arg0, *((s16 *) ((temp_s0 * 2) + __base_D_800FFCA0))), temp_s2), *((s32 *) ((temp_s0 * 4) + gHuffClassFirst)));
         var_a1 = ringPos;
         if (var_a0 < 0)
         {
