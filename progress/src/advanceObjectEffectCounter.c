@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void advanceObjectEffectCounter(void *arg0) {
-    u16 temp_v0;
+/* If the object's effect flag (+0x12C) is set, advances its 16-step effect counter at +0x25A, wrapping back to zero at 16. */ void advanceObjectEffectCounter(void *obj) {
+    u16 counter;
 
-    if (M2C_FIELD(arg0, u8 *, 0x12C) != 0) {
-        temp_v0 = M2C_FIELD(arg0, u16 *, 0x25A) + 1;
-        M2C_FIELD(arg0, u16 *, 0x25A) = temp_v0;
-        if ((s16) temp_v0 == 0x10) {
-            M2C_FIELD(arg0, u16 *, 0x25A) = 0U;
+    if (M2C_FIELD(obj, u8 *, 0x12C) != 0) {
+        counter = M2C_FIELD(obj, u16 *, 0x25A) + 1;
+        M2C_FIELD(obj, u16 *, 0x25A) = counter;
+        if ((s16) counter == 0x10) {
+            M2C_FIELD(obj, u16 *, 0x25A) = 0U;
         }
     }
 }
