@@ -1,6 +1,6 @@
 s32 setRaceHudPageCodes();
 s32 spawnRaceStartGate(s32 *, s32, s32, s32, s32, s32, s32, s32);
-s32 func_800D3560();
+s32 spawnRaceHudObject();
 s32 startSwayTask();
 s32 func_800D38EC();
 s32 spawnEffectCycle(s32);
@@ -20,7 +20,7 @@ extern s32 D_801DDED0;
   switch (eventId)
   {
     case 0x2:
-      func_800D3560();
+      spawnRaceHudObject();
       *((s16 *) (((s8 *) (&D_8012509E)) + 0)) = 0x320;
       *((s16 *) (((s8 *) (&D_8012509E)) + (-4))) = 0x12C;
       if (raceMode == 1)
@@ -38,7 +38,7 @@ extern s32 D_801DDED0;
       return;
 
     case 0x5:
-      func_800D3560();
+      spawnRaceHudObject();
       return;
 
     case 0x7:

@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 void *popFreeObjectNode();                              /* extern */
 extern M2C_UNK updateRaceHudFlags;
 
-void func_800D3560(void) {
-    void *temp_v0;
+/* Takes a free object node, tags it as type 0x1B, and sets its update callback to updateRaceHudFlags. */ void spawnRaceHudObject(void) {
+    void *node;
 
-    temp_v0 = popFreeObjectNode();
-    M2C_FIELD(temp_v0, s16 *, 0) = 0x1B;
-    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &updateRaceHudFlags;
+    node = popFreeObjectNode();
+    M2C_FIELD(node, s16 *, 0) = 0x1B;
+    M2C_FIELD(node, M2C_UNK **, 4) = &updateRaceHudFlags;
 }
