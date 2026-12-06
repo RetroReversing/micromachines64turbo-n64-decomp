@@ -7713,15 +7713,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:11ea39be90bf93ccdba2549251182933a7ccd5252357346da76fc6780fad77eb"
  },
  {
-  "function": "drawRaceHudPanel",
-  "text": "Best verified score 100 (99.5%), revision 9161cfa85529dc59f7af (saved_best). ONLY remaining diff: at instruction row 52 the target's bnez $v0,0x2d8 delay slot is `addiu $s2,$zero,-0xa0`; ours has an extra `andi $v0,$s4,0xff` in that delay slot before `addiu $s2`. Tried and FAILED (no improvement): `return var_v0;` (score 230, introduces move $v0,$v1), `var_v0 = var_s4 & 0xFF; return var_v0;`, removing any of the three `{ var_v0 = var_s4 & 0xFF; }` assignments, var_s4 as u8, `if ((u8)var_s4)`, signed-cast mask, `&&` form, branch_orientation/hoist/signedness local families. What WORKED: u32 switch selector temp (removes extra andi + fixes jump table 0x80068718), default case assigning var_s3 not var_s4, `if (var_s4 & 0xFF)` (not held_1), and a named `s32 mask` local (`mask = -((u32)((temp_a0&0xFF) >= temp_v1)); var_s4 = var_s4 & mask;`) which fixes the `and $s4,$s4,$v0` operand order. Next step: find a source form where the return-value `andi $v0,$s4,0xff` is not schedulable into the `if (var_v0 == 0)` bnez delay slot (e.g. make the returned value depend on something assigned inside the if body, then restore the final `andi` at .L80068988).\n\nSaved_best revision 9161cfa85529dc59f7af (score 100, 99.5%). One extra instruction: `andi $v0,$s4,0xff` in the delay slot of `bnez $v0,0x2d8`; target fills it with `addiu $s2,$zero,-0xa0`. All three var_v0 assignments are dead (removing them keeps score 100), so the fifth mask andi comes from the return expression. `return var_v0;` alone scores 230 because var_v0 lands in v1 and adds `move $v0,$v1`; try declaring var_v0 first among locals so it is allocated $v0, then return it. See the added function note for the full fix/failure list.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795914938.101035,
-  "score_before": 230,
-  "score_after": 100,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:95b70335b24aca39653bcde1d6ca9524c5b35c69217abe2dd7e40e4d19ad3398"
- },
- {
   "function": "func_800E0300",
   "text": "Best saved candidate 87731df9c5e6366ed0f6 rechecked at 750 (171 target vs 169 candidate instructions). Remaining normalized diff is chiefly register allocation: target saves arg3 in $t2 and keeps 0xE6000000 in $t1; candidate uses $t1 and $a3 respectively. Candidate also has one extra andi $v0,0xffff from u16 temp_v0_3. Tested: u16->s32 removed that andi but scored 800 and changed branch layout; rewriting only final D_800AD1E4 allocation directly scored 1240; simplifying var_a2 to -temp_v0_4*0x10000 let GCC fold the mask and scored 1150; merging temp_v0_4 lifetimes scored 820. Historical automatic search already has ~4000 trials, so avoid replaying declaration permutations.",
   "by": "opencode-hungerg-free-4",
@@ -53241,5 +53232,14 @@
   "score_before": 445,
   "score_after": 445,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:e7ddb8b494e46b0f066011e626b9eb8771f23674b48063bfca2b28a215ba9141"
+ },
+ {
+  "function": "drawRaceHudPanel",
+  "text": "Best verified score 100 (99.5%), revision 9161cfa85529dc59f7af (saved_best). ONLY remaining diff: at instruction row 52 the target's bnez $v0,0x2d8 delay slot is `addiu $s2,$zero,-0xa0`; ours has an extra `andi $v0,$s4,0xff` in that delay slot before `addiu $s2`. Tried and FAILED (no improvement): `return var_v0;` (score 230, introduces move $v0,$v1), `var_v0 = var_s4 & 0xFF; return var_v0;`, removing any of the three `{ var_v0 = var_s4 & 0xFF; }` assignments, var_s4 as u8, `if ((u8)var_s4)`, signed-cast mask, `&&` form, branch_orientation/hoist/signedness local families. What WORKED: u32 switch selector temp (removes extra andi + fixes jump table 0x80068718), default case assigning var_s3 not var_s4, `if (var_s4 & 0xFF)` (not held_1), and a named `s32 mask` local (`mask = -((u32)((temp_a0&0xFF) >= temp_v1)); var_s4 = var_s4 & mask;`) which fixes the `and $s4,$s4,$v0` operand order. Next step: find a source form where the return-value `andi $v0,$s4,0xff` is not schedulable into the `if (var_v0 == 0)` bnez delay slot (e.g. make the returned value depend on something assigned inside the if body, then restore the final `andi` at .L80068988).\n\nSaved_best revision 9161cfa85529dc59f7af (score 100, 99.5%). One extra instruction: `andi $v0,$s4,0xff` in the delay slot of `bnez $v0,0x2d8`; target fills it with `addiu $s2,$zero,-0xa0`. All three var_v0 assignments are dead (removing them keeps score 100), so the fifth mask andi comes from the return expression. `return var_v0;` alone scores 230 because var_v0 lands in v1 and adds `move $v0,$v1`; try declaring var_v0 first among locals so it is allocated $v0, then return it. See the added function note for the full fix/failure list.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795914938.101035,
+  "score_before": 230,
+  "score_after": 100,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:95b70335b24aca39653bcde1d6ca9524c5b35c69217abe2dd7e40e4d19ad3398"
  }
 ]
