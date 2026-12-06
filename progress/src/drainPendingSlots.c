@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK completePendingSlots(M2C_UNK, M2C_UNK);            /* extern */
 s32 countSlotsByFilter(M2C_UNK);                         /* extern */
 
-void drainPendingSlots(void) {
+/* Completes pending requests on category-0 slots, then spins until no slot with a linked entry remains. */ void drainPendingSlots(void) {
     completePendingSlots(3, 0);
     do {
 
