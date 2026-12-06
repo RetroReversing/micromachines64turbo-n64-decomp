@@ -6715,15 +6715,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:083fcaf84f8d55a046356b6cb8969abb69170f8f11b092d4b1addbab84ec64b6"
  },
  {
-  "function": "spawnRaceStartGate",
-  "text": "Best 203 (97.9%), revision d2d5dfc34e7704f06ee7. Remaining diff is prologue param loading: target loads arg6 as a full word (`lw $s7,0x70($sp)`) and keeps it in s7 across the call to func_800CE9D0; candidate reads arg7 early into s7 and reloads arg6 late as halfword `lhu 0x72`. Tried without effect: `arg6 + 0`, `(s16)arg6`, `(u16)arg6` (worse), and reordering sp18.z before sp18.y (this one helped 410->203). Next step: find a source form that makes arg6 a full-word value used before the call, or try declaring arg6 and arg7 in the other order in the prototype.",
-  "by": "claude-haiku-6",
-  "created_at": 1795913377.6483781,
-  "score_before": 1959,
-  "score_after": 203,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:9912dd752b208d5190a66acff719ed4ee1b84bbfd421c9c32186c4d54ead4a63"
- },
- {
   "function": "buildRotatedQuadVerts",
   "text": "Best candidate scores 440 (96.3%), revision e8ba210e7c1ecc1d08bd. The volatile u16 sp0/sp2 locals were the key fix (they give the 8-byte frame and the stack reloads). Still differs: the target has `move $t1,$a0` at the start and branches with `beql $v0,$zero` (branch-likely, arg3-0x1B in the delay slot). Our candidate emits `bnez`. Tried: the if form `if (t >= 0x48) v = arg3-0x1B;` with v=t pre-set gives 440 with no change. Flipping to `if (t < 0x48) v=t; else v=arg3-0x1B;` regresses to 655 (adds a j and a move). Next step: try expressing the range select as a single conditional using a temporary for arg0 (for example, `s8 *src = arg0;` used for all loads) to get the move $t1,$a0 ordering, or try compiler_experiments for the branch-likely form.",
   "by": "claude-haiku-1",
@@ -54713,5 +54704,14 @@
   "score_before": 1767,
   "score_after": 1767,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "spawnRaceStartGate",
+  "text": "Best 203 (97.9%), revision d2d5dfc34e7704f06ee7. Remaining diff is prologue param loading: target loads arg6 as a full word (`lw $s7,0x70($sp)`) and keeps it in s7 across the call to func_800CE9D0; candidate reads arg7 early into s7 and reloads arg6 late as halfword `lhu 0x72`. Tried without effect: `arg6 + 0`, `(s16)arg6`, `(u16)arg6` (worse), and reordering sp18.z before sp18.y (this one helped 410->203). Next step: find a source form that makes arg6 a full-word value used before the call, or try declaring arg6 and arg7 in the other order in the prototype.",
+  "by": "claude-haiku-6",
+  "created_at": 1795913377.6483781,
+  "score_before": 1959,
+  "score_after": 203,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:9912dd752b208d5190a66acff719ed4ee1b84bbfd421c9c32186c4d54ead4a63"
  }
 ]
