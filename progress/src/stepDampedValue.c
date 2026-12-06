@@ -8,38 +8,38 @@ extern s16 gDampVelocity;
 extern s16 gDampDirection;
 
 int abs(int);
-/* Eases the damped value toward the signed velocity target: snaps when close enough, otherwise moves by a table-scaled step and updates the velocity in the current direction. */ void stepDampedValue(void) {
-    s32 target;
+void stepDampedValue(void) {
+    s32 var_a0;
     
     
     
-    s32 tableOffset;
+    s32 temp_v1;
     
-    int step;
+    int temp;
 int __repair_phase_temp;
 
     if (gDampDirection != 0) {
-        target = gDampVelocity;
+        var_a0 = gDampVelocity;
     } else {
-        step = -gDampVelocity;
-        target = step;
+        temp = -gDampVelocity;
+        var_a0 = temp;
     }
-    __repair_phase_temp = abs(target - gDampedValue);
+    __repair_phase_temp = abs(var_a0 - gDampedValue);
     if (__repair_phase_temp < (s32) *(u16 *)(gDampSnapTable + (gDampLevel * 2))) {
-        gDampedValue = target;
+        gDampedValue = var_a0;
         return;
     }
-    tableOffset = gDampLevel * 2;
-    step = (s32) (target * *(u16 *)(gDampGainTable + tableOffset)) >> 8;
-    gDampedValue = (u16) gDampedValue + step;
-    target = step >> *(u16 *)(gDampShiftTable + tableOffset);
+    temp_v1 = gDampLevel * 2;
+    temp = (s32) (var_a0 * *(u16 *)(gDampGainTable + temp_v1)) >> 8;
+    gDampedValue = (u16) gDampedValue + temp;
+    var_a0 = temp >> *(u16 *)(gDampShiftTable + temp_v1);
     if (gDampDirection != 0) {
-        s32 decayedVelocity;
-        decayedVelocity = (u16) gDampVelocity - target;
-        gDampVelocity = decayedVelocity;
+        s32 var_a0_a1;
+        var_a0_a1 = (u16) gDampVelocity - var_a0;
+        gDampVelocity = var_a0_a1;
     } else {
-        s32 acceleratedVelocity;
-        acceleratedVelocity = (u16) gDampVelocity + target;
-        gDampVelocity = acceleratedVelocity;
+        s32 var_a0_a2;
+        var_a0_a2 = (u16) gDampVelocity + var_a0;
+        gDampVelocity = var_a0_a2;
     }
 }
