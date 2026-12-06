@@ -1,4 +1,4 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 readSpStatusReg(void) {
+/* Reads the RSP status register (SP_STATUS at 0xA4040010). */ s32 readSpStatusReg(void) {
     return *(volatile s32 *)0xA4040010;
 }
