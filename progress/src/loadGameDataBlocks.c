@@ -18,7 +18,7 @@ extern s32 D_80094254;
 extern s32 D_80094258;
 extern u32 D_800B2D6C;
 extern s32 D_800B2D7C;
-extern s32 D_800B2D80;
+extern s32 sHudBufferBase;
 extern u32 D_800B2D84;
 extern s32 gTrackDataEnd;
 extern u8 D_800B2D94;
@@ -50,10 +50,10 @@ extern s32 gTrackDataBase;
     hudSlotTable = func_800E61EC(blockSize, 0);
     func_80043928(hudSlotTable, heapCursor, blockSize);
     heapCursor = (heapCursor + blockSize + 0xF) & ~0xF;
-    func_8004383C(&heapCursor, &D_800B2D80);
+    func_8004383C(&heapCursor, &sHudBufferBase);
     if (D_800B2D94 == 5) {
         blockPtr = loadRaceHudPage();
-        func_800E6240(func_800E6270(1) - (blockPtr += D_800B2D80));
+        func_800E6240(func_800E6270(1) - (blockPtr += sHudBufferBase));
     }
     heapCursor = (heapCursor + 0xF) & ~0xF;
     func_8004383C(&heapCursor, &D_800B2D98);

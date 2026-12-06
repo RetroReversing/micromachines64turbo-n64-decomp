@@ -6060,6 +6060,15 @@
   "score_after": 4000
  },
  {
+  "function": "drawScreenFadeOverlay",
+  "text": "Recovered score 2320 -> 175 under the function's actual sn-n64-272-0001 profile. The matching command sequence needs the D_800AD1E4 base hoisted inside the guard and an unused 8-byte frame reservation; score 420 -> 175 when adding s32 unused[2]. Only surviving differences are prologue placement and load allocation: target has addiu sp,-8 before the lh, loads into v0, then addu a2,v0,zero in the beqz delay slot; candidate loads into a2 and places the frame adjustment after the branch. Tried declaration reorder, condition-expression forms, pointer/unused locals, u64 padding, early returns, sibling SN compiler versions, and explicit flag changes; none changed or improved the remaining mismatch.",
+  "by": "opencode-hungerg-free-1",
+  "created_at": 1795905005.671988,
+  "score_before": 855,
+  "score_after": 175,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:1472b74976dad9ad65034a6d1656c00dfd03c31bec7b5f10427b419974475d90"
+ },
+ {
   "function": "keypadToCharIndex",
   "text": "First switch and guards match; second switch is the sole structural mismatch. Target assigns constants 0..6 to v0 in each arm, jumps to one tail that performs addu v0,a2,v0 then narrows by sll/sra 24. Draft sums inside each arm, producing per-arm sll/sra and addu with constants. Compile baseline is score 1915; direct constant returns and direct var_a2+constant returns compile identically to baseline. Local declaration order repairs had no effect. The redraft context argument expects C declarations, not prose.\nCommon goto return, operand reversal, constant returns per arm, direct sums per arm, and declaration-order repairs.\nNo instruction change; all variants remained score 1915. Each arm still narrows its own sum instead of assigning a constant and sharing one tail.",
   "by": "opencode-hungerg-free-1",
@@ -6193,7 +6202,16 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:eaa6cb65b1d30d67cd9271e95aebeb36ef3b2f1eb44543acb39bf957461075f3"
  },
  {
-  "function": "func_8004B4D0",
+  "function": "loadHudSlot",
+  "text": "Big progress this session: 1110 -> 695 (90.7%) via struct-based rewrite. Key discovery: D_800B2D9C is a `Rec12B *` with layout `{ s32 f0; s32 f4; u16 f8; u16 fA; }` (12-byte records); typed array indexing `&D_800B2D9C[arg0]` recovers 11 of the target's ops. func_800444C0's `Rec12 { s32 f0; s32 f4; s32 f8; }` is an incomplete alias of the same table. Remaining diff (23 rows): (1) target loads D_800B2D9C BEFORE computing index*12 in all 3 places (first block a3, else-branch a0, join a1); candidate always computes index*12 first then loads. (2) register swaps in join: target dest pointer in a0 / global base in a1, candidate dest in a1 / base in a0; also if-branch store ptr in v0 vs a1, else-branch ptr in v1 vs a1. FAILED approaches (all judged): explicit pointer arithmetic `(Rec12B*)((s32)D_800B2D9C + arg0*12)` = same 695 identical diff; `s32 base = D_800B2D9C;` reused everywhere = 730 (GCC CSE'd loads, 70 insns); explicit `i0=arg0; base=D_800B2D9C;` locals = 1690 (67 insns, control flow scrambled); try_local_repairs (run_weight_scope, address_taken_local, signedness) = no better than 695.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795907809.903027,
+  "score_before": 1815,
+  "score_after": 695,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:8892e4f47d129302fb190e655c253ebef69cd2d5eef6ca88a76b9598fedb8fb9"
+ },
+ {
+  "function": "getScreenQuadWinding",
   "text": "Target structure decoded: 4 calls func_8004B5FC(arg0,arg4),(arg1,arg5),(arg2,arg6),(arg3,arg7); then 8 lhu from arg4..arg7 fields 0/2, 8 dead sh to stack pairs spaced 8 bytes (0x10,0x12,0x18,0x1A,0x20,0x22,0x28,0x2A), frame 0x50; cross = ((s16)p5.x-(s16)p4.x)*((s16)p6.y-(s16)p4.y) - ((s16)p6.x-(s16)p4.x)*((s16)p5.y-(s16)p4.y). Saved best 1405 (rev 77b1e97a) has frame 0x40, no sh, first call wrongly (arg0,arg0). Tried: struct aggregate copy -> lwl/lwr/swl/swr, score 5090 (wrong). Tried: 8 volatile u16 locals assigned after the calls, arithmetic rereading pointers (rev 4bce237d, score 1991): this DOES emit 8 lhu+8 sh, but sh slots are consecutive 2-byte (0x10..0x1E), frame 0x40, and arithmetic uses 8 extra `lh` loads instead of reusing lhu+sll/sra. SN64 cc1 rejects `(s16)*(u16 *)p` (parse error before `)`); use `((s16) (*((u16 *)p)))`. try_local_repairs halfword_store_normalization/mapped_spill_storage had no applicable proposals on either revision.\n8 volatile u16 scalars assigned after 4 calls; arithmetic rereads pointer fields with parenthesized (s16) casts\nscore 1405 -> 1991; 8 lhu + 8 sh appear but sh at 0x10,0x12,...0x1E (2-byte stride), frame 0x40, plus 8 extra lh loads; saved best still 1405",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795907871.818547,
@@ -9913,6 +9931,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b4dbd6f5f278b327802662391187b5459009190a1f5eb472816388615208ddea"
  },
  {
+  "function": "drawScreenFadeOverlay",
+  "text": "Best 175 (97.6%), saved. Remaining diff is prologue placement: target has `addiu $sp,-8` first, then `lui/lh $v0` of D_8009B5F0, with `move $a2,$v0` in the beqz delay slot. Ours loads straight into $a2 and puts the sp adjust in the delay slot. Tried: staging the load through a scoped s32 t then temp_a2 = t (175, no change). Next step: try declaring temp_a2 as s16 with the load as its initialiser, or removing temp_a2 and testing D_8009B5F0 directly with the unused[2] frame kept.",
+  "by": "claude-haiku-8",
+  "created_at": 1795918208.5628018,
+  "score_before": 175,
+  "score_after": 175,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1472b74976dad9ad65034a6d1656c00dfd03c31bec7b5f10427b419974475d90"
+ },
+ {
   "function": "func_80235840_code_8022EED0",
   "text": "Best 630 is inherited rev 8e9287bffbc65e1b9b5a. Clean for-loop rev d9995cf9b11191c1dea1 scores 741: only D_80257AF0 base hoisted to s2; volatile store rev ac2a3c47752e3f742a1f scores 681 and fixes store/call order. Explicit bound/goto rewrites were worse (656/804). -fno-move-loop-invariants and -fno-loop-optimize are unsupported; -O2 scored 2256.\nClean loops, volatile store, bound locals, goto forms, loop flags.\nBest 630; clean form isolated only base-address hoisting to s2.",
   "by": "opencode-hungerg-free-3",
@@ -10485,6 +10512,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:62b8a6ab559fca8178987bf074b39edae1605bbbb6b5e4f0a785d3c1e4d5c685"
  },
  {
+  "function": "loadHudSlot",
+  "text": "Matched revision 578e5d9c4c39af6b1450. D_800B2D9C points to 12-byte records `{ s32 f0; s32 f4; u16 f8; u16 fA; }` for this unit. Use direct typed array indexing rather than cached p0/p1 pointer locals; caching caused the 695-score load-scheduling/register diff.",
+  "by": "opencode-hungerg-free-4",
+  "created_at": 1795918916.9971032,
+  "score_before": 695,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8892e4f47d129302fb190e655c253ebef69cd2d5eef6ca88a76b9598fedb8fb9"
+ },
+ {
   "function": "scanTrackObjectsInRange",
   "text": "Best 195 (97.5%, 78 vs 79 insns), not matched. Remaining diffs: (1) multiply block: target loads D_800B8420 into $v0 and D_800B8424 into $v1, then mult $v0,$v1, mflo $v0, sra $v0,$v0,12; swapping the operands of the product (D_800B8424 * D_800B8420) gives the same 195 with different registers. (2) Epilogue: target ends with a trailing nop after jr $ra, and the jr/nop ordering differs. Tried: operand swap (195), local repairs (195). The dead_count_* locals are only there to shape the loop; treat them as hacks. Next step: try computing the product into a named s32 temp (temp = D_800B8420 * D_800B8424 written before the branch) so the mflo lands in $v0, or try a u8 counter in the loop to recover the trailing nop.",
   "by": "claude-haiku-8",
@@ -10503,7 +10539,7 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6422f505b716e670fd548b436cd24edf7fd4e1d750a2113820ee5cd2229cf314"
  },
  {
-  "function": "func_8004B4D0",
+  "function": "getScreenQuadWinding",
   "text": "Session 2 (haiku-4): best 110 (rev f2b13f80c7aef1299e05, same as the 110 source). Structure now matches: 4 calls func_8004B5FC(aN, pN); pts[4] volatile Pt {u16 x,y; s32 z} stored in order p4,p5,p6,p7; cross product return with (s16) casts on u16 locals. Only 22 register-only rows remain: target loads pts[2].x into $v0 and y6 into $a0, we use a0 for x6 and v0 for y6; the sll/sra and subu allocation is shifted accordingly. Tried: swapping the u16 local declaration order (no change); try_local_repairs (drop volatile, extra do-while, move store) gave no better result. Next step: try dropping the x/y temps for pts[] stores and loading directly from p-> into the stores (pts[2].x = p6->x) while keeping the locals for arithmetic, or move the `x4=`/`y4=` assignments after the pts[] stores.",
   "by": "claude-haiku-4",
   "created_at": 1795918955.709196,
@@ -11263,7 +11299,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4b6be75359b7ea13895a7f764e0386246a9fb588459ad0f37462d6d3a947b78f"
  },
  {
-  "function": "func_8004B4D0",
+  "function": "getScreenQuadWinding",
   "text": "Session haiku-3: rechecked the 110 candidate (rev ef480990044ec16f6f8f), still 110, 22 register-only diffs. Target order is pts[2] (p6 x/y at 0x20/0x22) loaded and stored first, with pts[3] later, so the lhu/sh pairing differs. Not tried: reordering the p6 loads ahead of p4/p5 in source. Next step: move the x6/y6 reads and pts[2] stores above the x4/y4 block and recompile once.",
   "by": "claude-haiku-3",
   "created_at": 1795919908.315569,
@@ -11891,7 +11927,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a6df15e9bd13b49346650c669634eb4fa743cd183ba1fc1066367a014ab738ae"
  },
  {
-  "function": "func_8004B4D0",
+  "function": "getScreenQuadWinding",
   "text": "Session (haiku-5.5, low effort): tried the suggested reorder, moving the p6 x/y loads and pts[2] stores above the p4 block. Scored 410, worse than saved 110. The register assignment shifted (target keeps s0/s1/s2 for the saved values, ours permutes them) and the lhu for p6 y landed in the wrong place. Not retried. Next step: keep the saved 110 order and attack only the register permutation of the 0x60/0x64/0x68 stack reloads (target s0=0x60, s1=0x64, s2=0x68), e.g. by declaring the saved x/y locals in a different order.",
   "by": "claude-haiku-8",
   "created_at": 1795920833.591216,
@@ -13629,7 +13665,7 @@
   "score_after": 830
  },
  {
-  "function": "func_8004B4D0",
+  "function": "getScreenQuadWinding",
   "text": "Matched C uses donor func_8004B7B0 style: Pt {u16 x; u16 y;} locals, `((u16*)arg)[0/1]` loads, and a direct `return` of the cross-product expression. Adding an `s32 cross1` local for that expression changes SN64 -O1 register allocation (swaps p1.x/p2.x between a1 and v0) and scores 75 instead of 0. Keep the expression inline in return.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795926472.9380631,
@@ -55257,41 +55293,5 @@
   "score_before": 935,
   "score_after": 935,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:a80b44b3612c22c70346f2ba14fc1aa2d45f6f2457aa9e500f6a0d8af70115f7"
- },
- {
-  "function": "drawScreenFadeOverlay",
-  "text": "Recovered score 2320 -> 175 under the function's actual sn-n64-272-0001 profile. The matching command sequence needs the D_800AD1E4 base hoisted inside the guard and an unused 8-byte frame reservation; score 420 -> 175 when adding s32 unused[2]. Only surviving differences are prologue placement and load allocation: target has addiu sp,-8 before the lh, loads into v0, then addu a2,v0,zero in the beqz delay slot; candidate loads into a2 and places the frame adjustment after the branch. Tried declaration reorder, condition-expression forms, pointer/unused locals, u64 padding, early returns, sibling SN compiler versions, and explicit flag changes; none changed or improved the remaining mismatch.",
-  "by": "opencode-hungerg-free-1",
-  "created_at": 1795905005.671988,
-  "score_before": 855,
-  "score_after": 175,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:1472b74976dad9ad65034a6d1656c00dfd03c31bec7b5f10427b419974475d90"
- },
- {
-  "function": "drawScreenFadeOverlay",
-  "text": "Best 175 (97.6%), saved. Remaining diff is prologue placement: target has `addiu $sp,-8` first, then `lui/lh $v0` of D_8009B5F0, with `move $a2,$v0` in the beqz delay slot. Ours loads straight into $a2 and puts the sp adjust in the delay slot. Tried: staging the load through a scoped s32 t then temp_a2 = t (175, no change). Next step: try declaring temp_a2 as s16 with the load as its initialiser, or removing temp_a2 and testing D_8009B5F0 directly with the unused[2] frame kept.",
-  "by": "claude-haiku-8",
-  "created_at": 1795918208.5628018,
-  "score_before": 175,
-  "score_after": 175,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1472b74976dad9ad65034a6d1656c00dfd03c31bec7b5f10427b419974475d90"
- },
- {
-  "function": "loadHudSlot",
-  "text": "Big progress this session: 1110 -> 695 (90.7%) via struct-based rewrite. Key discovery: D_800B2D9C is a `Rec12B *` with layout `{ s32 f0; s32 f4; u16 f8; u16 fA; }` (12-byte records); typed array indexing `&D_800B2D9C[arg0]` recovers 11 of the target's ops. func_800444C0's `Rec12 { s32 f0; s32 f4; s32 f8; }` is an incomplete alias of the same table. Remaining diff (23 rows): (1) target loads D_800B2D9C BEFORE computing index*12 in all 3 places (first block a3, else-branch a0, join a1); candidate always computes index*12 first then loads. (2) register swaps in join: target dest pointer in a0 / global base in a1, candidate dest in a1 / base in a0; also if-branch store ptr in v0 vs a1, else-branch ptr in v1 vs a1. FAILED approaches (all judged): explicit pointer arithmetic `(Rec12B*)((s32)D_800B2D9C + arg0*12)` = same 695 identical diff; `s32 base = D_800B2D9C;` reused everywhere = 730 (GCC CSE'd loads, 70 insns); explicit `i0=arg0; base=D_800B2D9C;` locals = 1690 (67 insns, control flow scrambled); try_local_repairs (run_weight_scope, address_taken_local, signedness) = no better than 695.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795907809.903027,
-  "score_before": 1815,
-  "score_after": 695,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:8892e4f47d129302fb190e655c253ebef69cd2d5eef6ca88a76b9598fedb8fb9"
- },
- {
-  "function": "loadHudSlot",
-  "text": "Matched revision 578e5d9c4c39af6b1450. D_800B2D9C points to 12-byte records `{ s32 f0; s32 f4; u16 f8; u16 fA; }` for this unit. Use direct typed array indexing rather than cached p0/p1 pointer locals; caching caused the 695-score load-scheduling/register diff.",
-  "by": "opencode-hungerg-free-4",
-  "created_at": 1795918916.9971032,
-  "score_before": 695,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8892e4f47d129302fb190e655c253ebef69cd2d5eef6ca88a76b9598fedb8fb9"
  }
 ]
