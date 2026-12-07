@@ -1172,15 +1172,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:7381aec9257e7b90e914c9c831fff6ab9c04253d910054ce33ee3b8145a25d49"
  },
  {
-  "function": "playSfxAtPosition",
-  "text": "Profile probe: this saved C scores 11455 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 14215 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1795636327.162287,
-  "score_before": 14215,
-  "score_after": 11455,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
- },
- {
   "function": "resetSlotsAndForward",
   "text": "byte match with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g; review compiler settings before accepting\nCandidate C:\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_80044AB8();                            /* extern */\nM2C_UNK func_800475D8();                            /* extern */\n\nvoid func_80044A90(void) {\n    func_80044AB8();\n    func_800475D8();\n}",
   "by": "autopilot",
@@ -8044,15 +8035,6 @@
   "score_before": 19284,
   "score_after": 19284,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:064eccadf4c503b56b04e037db6c23d03d7bebb1ab373c04da5c5556e303c537"
- },
- {
-  "function": "playSfxAtPosition",
-  "text": "Releasing early: this session has low effort and the target needs a full hand redraft (370 insns, 0x48 frame, nested gotos from the machine draft). The current candidate does not compile, and the only compiling candidate (saved_best 3470) is a stub-level draft far from the target. Partial rewrite parse error at context line 157 is unresolved. Next step: restore saved_best, check get_context for existing prototypes of func_8002F9D0/func_80087C70/func_80087E34 and D_800AD240 family, then redraft block by block from get_assembly.",
-  "by": "claude-haiku-7",
-  "created_at": 1795916312.525406,
-  "score_before": 36353,
-  "score_after": 36353,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
  },
  {
   "function": "updateControllerPakStatus",
@@ -18831,15 +18813,6 @@
   "score_after": 7984
  },
  {
-  "function": "playSfxAtPosition",
-  "text": "Compiles at revision 0acd20c367ed0816d479 (score 3495); saved best 3470 is still better. Target is 1480 bytes, about 370 insns; candidate has 374. Differences are mostly register allocation and order. First structural mismatch: target uses `sdc1 $f20,0x40($sp)`, candidate uses `swc1 $f21` plus `swc1 $f20,0x44`. Also `lui $s6` vs `$s3` for D_800936DE, arg moves (`move $s6,$a3`, `move $s4,$s1`), and candidate uses lwc1 x4 on D_80025DE8 where target uses ldc1 x2. `saved_reg_fp` is read uninitialized; it should be the value stored at D_800AD240. Next step: restore saved_best 3470, then try f64 locals for the D_80025DE8/D_80025DF8 products to get the ldc1 pattern.",
-  "by": "claude-haiku-3",
-  "created_at": 1795945415.13396,
-  "score_before": 3470,
-  "score_after": 3470,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
- },
- {
   "function": "drawTiledTextureRegion",
   "text": "Function is a display-list builder: each command is 8 bytes written via the pointer at D_800AD1E4[0]. Saved best 2645 is still better than the current candidate; restore it with get_candidate(base=\"saved_best\") before continuing from this revision.\nReplaced the per-command D_800AD1E4[0] access with a CMD macro that goes through a local `Gfx **pp = D_800AD1E4;`, with the 0x10-stepped loops written as for-loops.\nScore 3930 -> 2705 (saved best 2645). The lui/addiu of D_800AD1E4 is now hoisted. Remaining diffs are register and stack: target spills s3 at 0x1c($sp) and does `move $s3,$a2` / `lw $s2,0x30($sp)`, which we do not. We also have 5 extra sll/andi/addiu pairs in the loop body.",
   "by": "claude-haiku-1",
@@ -20210,15 +20183,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
  },
  {
-  "function": "playSfxAtPosition",
-  "text": "Not matched. Best compiling candidate is still the saved best (3470); my compile of the m2c-derived source (revision f05484cd5da5ea21fc6a, score 3605, 375 vs 370 insns) is worse. The source keeps the m2c goto structure (block_14, loop_26, block_28, block_37) and uses `saved_reg_fp` as a stand-in, which is initialised to 0 so it compiles. Remaining diffs: frame layout (target `sdc1 $f20,0x40($sp)` with one double-float spill; candidate has two swc1 spills), `ldc1` for the D_80025DE8 / D_80025DF8 constants (candidate reloads with lwc1 x4), `andi $v0,$v0,0xffff` missing before the queue index, and register assignment ($s1/$s7/$s6/$s4 ordering for arg0..arg3). Next step: change the two f64 constants from f32 table reads to plain f64 products (`(f64)var_s1 * D_80025DE8`) so the compiler emits ldc1, then add the andi on the `arg0 - 0x18` index; leave register order for last.",
-  "by": "claude-haiku-5",
-  "created_at": 1795948181.471436,
-  "score_before": 3470,
-  "score_after": 3470,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
- },
- {
   "function": "resolveVehicleTrackCollision",
   "text": "Still 2470 (93.4%) on candidate revision f09475bae813808be29c, 119 differing rows. Target keeps arg0 in $s1 (move $s1,$a0 at the top), while candidate copies it to $s4, so every later lhu/lw through the pointer shifts registers. Target also loads D_800B2FF8 via $s0 and hoists the D_800B8400 base into $s5 before the first loop; candidate reaches D_800B8400 later. Next step: rewrite the entry so arg0 lives in a dedicated s32 local (s1) assigned before any global store, then recheck the first 12 rows before touching the loop body.",
   "by": "claude-haiku-8",
@@ -20666,15 +20630,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e340bde93cb84f321ab7d8bd6bc0fff056c91788b084d09320124f2163e86e13"
  },
  {
-  "function": "playSfxAtPosition",
-  "text": "Releasing: best is revision 994993b9ef179df08f6f (score 3370). The remaining diff is structural (370-insn target, double kept in $f20 across calls with sdc1 at 0x40($sp), ours spills singles; saved_reg_fp stand-in unresolved), and a full hand redraft is needed. Next step: redraft from the target assembly with a proper f64 local for the carried value, then compile.",
-  "by": "claude-haiku-2",
-  "created_at": 1795949153.631077,
-  "score_before": 3470,
-  "score_after": 3370,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
- },
- {
   "function": "addHighScoreEntry",
   "text": "Clean draft compiles (revision 3132fbfdedde8c269ee8, score 6753), replacing the inherited non-compiling candidate. Structure from assembly: idx=D_80096A0C[0x84]; s2=base+idx*0x510+0xA8; s3=base+idx*5+0x2928; early return 0 if idx==8 or D_800BC6D4[15*D_800BCFAA+308*D_800BCFA9[0]]!=0; table fills s3[1..4] from D_800BC6D7/D8/D9/D6 at index 15*arg0+308*c; sprintf(D_800BCFA9+0xD6, D_8022E958, D_8022E950, ...); func_80059360 call; do-while on func_802304B0 (args 0x580,0); func_800E5300(0,D_8025A7F0,0x510,s2); four compare-and-copy blocks over i=0..0x2A (offsets 0xC/0x2A00, 0xB8/0x2A10, 0x164/0x2A20, 0x210/0x2A30). Remaining diff: frame is 0x38 in target (draft gives 0x30), and the s-register save order / 0x510 held in $s5 across calls. Tried a local `n=0x510` for the constant: worse (13182), reverted. Next step: fix the frame size first (add a 0x38 local or the 4 locals), then the save-register order.",
   "by": "claude-haiku-5",
@@ -21025,14 +20980,6 @@
   "score_before": 7194,
   "score_after": 7194,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b50596668871b5b341d2a966f880a672f5bbc2241e3bb38ecf150eeb2511a8b"
- },
- {
-  "function": "playSfxAtPosition",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this claim; I read the saved draft only. The saved best (3370, rev 994993b9ef179df08f6f) is a machine draft with saved_reg_fp and unresolved temps; it needs a full hand redraft from the 370-instruction target, not local repairs. Next step: redraft the f64 carried value (kept in $f20 across calls, sdc1 at 0x40($sp)) as a proper f64 local, and resolve the saved_reg_fp stand-in before compiling.",
-  "by": "claude-haiku-8",
-  "created_at": 1795950581.328248,
-  "score_before": 3370,
-  "score_after": 3370
  },
  {
   "function": "updatePlayerSelectionDisplay",
@@ -22016,14 +21963,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ec42cea213d3cac05268b93fd849b0c48a7766a2330b7003a8c7acded24718d9"
  },
  {
-  "function": "playSfxAtPosition",
-  "text": "Compiler profile discovery: target uses ldc1/sdc1 (double FP ops), which sn-n64-272-0001 cannot emit. Same C (rev 994993b9ef179df08f6f) scores 3370 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float but 2165 under sn-n64-272-0001-as0004 with identical flags (trial b3f5b5bda903485b4cbe). Use as0004 with try_compiler for this function; plain 0001 can never match the ldc1/sdc1 opcodes. Suggest(trial) needs an exact trial to apply the range.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795959388.345935,
-  "score_before": 3370,
-  "score_after": 2637
- },
- {
   "function": "loadSlotEntries",
   "text": "Best remains 405 (revision 08acc21bfae314e0d934), 261 target insns vs 263 candidate. The differing rows are almost entirely register allocation: target holds $s6=arg0, $s4=loop counter, $s2=arg0&0xffff, $s5=D_800BCE06, $s7=D_800BCF66, $s3=D_800BCBA8, $fp=D_800BBB50 and hoists all five base addresses before the loop; candidate holds $s7=arg0, $s6=counter, $s4=arg0&0xffff, $s5=D_800BCBA8, $fp=D_800BCE06 and rematerializes D_800BCF66/D_800BBB50 with lui/addiu inside the loop (7 extra insns). Remaining control difference: target uses plain `beqz $v0,0xfc` + `addiu $t0,$zero,0x200` in the delay slot of the empty inner loop; candidate uses `beql` + `sw`. Tried this session: (a) simplified func_8005944C arg to (var_v0*0x16)+D_800BCE06 and used held_D_800BCF66 in the func_802304B0 call -> 410; (b) additionally moved the three held-pointer assignments inside the guarded branch -> 1045 (bad); (c) try_local_repairs compare on saved_best: branch_orientation variant 405, brace-style 870, redundant-copy removal 405; no gain. An earlier agent's hoist-by-duplication scored 2825. Nothing here is an exhaustive disproof; saved_best was restored before release.",
   "by": "opencode-hy4-flash-free-2",
@@ -22031,15 +21970,6 @@
   "score_before": 405,
   "score_after": 405,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a7a1e64e5103e6922652db47be28674d04dd2c95bd699858e631129b9d817c48"
- },
- {
-  "function": "playSfxAtPosition",
-  "text": "Compiler profile wrong for this function: target has ldc1/sdc1; use sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (trial b3f5b5bda903485b4cbe: 0001=3370, as0004=2165 on old source). rev 58888e6114ee990d7d3d fixes: D_80125340/44/48 as one s32[3] array (target `addiu $v1,%lo; lw 0/4/8($v1)`); second D_80093446 load signed (`lh`); D_800936D8 loop bound hoisted into a local (target keeps original index in $a1). Under as0004 that C scores 1439. Remaining: target maps arg3->$s6, var_s3->$s3, var_s2->$s2; ours arg3->$s2, var_s3->$s6, var_s2->$s3. Frame target 0x48 with sdc1 at 0x40 (8-byte hole at 0x10-0x17) vs ours 0x40 with sdc1 at 0x38. Target stores incoming $fp into D_800AD240 (uninitialized saved_reg_fp stand-in must land in $fp). Check `(s16) D_800936DC` comparison emits lh (target line 237).",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795959516.84731,
-  "score_before": 3370,
-  "score_after": 2637,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
  },
  {
   "function": "loadAssetRecordBlock",
@@ -22326,14 +22256,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:89971307e7b67662ae861f486e5c060bbd25b2aa3eb830ad6c424a3f0797dca8"
  },
  {
-  "function": "playSfxAtPosition",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Compiler experiment on current best C (rev 58888e6114ee990d7d3d): sn-n64-272-0001-as0004=1439, own 0001 profile=2637, gcc-2.7.2-kmc=3804, 0004/0006=8555, sn-n64-281=8773. as0004 is the only plausible profile (target has ldc1/sdc1 which 0001 cannot emit); gcc-2.7.2-kmc despite 8/12 matched neighbours is far worse. 119 attempts / 2237 automatic trials have failed to reach near-match (best 1439 >> 50). Remaining diff is structural: register map target arg3->$s6,var_s3->$s3,var_s2->$s2 vs ours arg3->$s2,var_s3->$s6,var_s2->$s3; frame target 0x48 with sdc1 $f20 at 0x40 (8-byte hole 0x10-0x17) vs ours 0x40; target stores incoming $fp into D_800AD240 (saved_reg_fp stand-in is uninitialized). Full hand redraft needed; local repairs/permutations exhausted.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795964948.7439291,
-  "score_before": 2637,
-  "score_after": 2637
- },
- {
   "function": "updateHudAnimation",
   "text": "Hard FP-heavy function, 281 insns. Saved best 1435 (revision 1c0b6c2d3bc20218e881) under sn-n64-272-0001. Target bottom-of-loop decoded exactly from get_assembly(start=228): `addiu $v0,$s2,1`; `addu $s2,$v0,$zero`; `sll $v0,$v0,0x10`; `sra $v0,$v0,0x10`; `lw $v1,0x87C($s1)`; `bne $v0,$v1,.L800E83A0`; delay `sll $v1,$s2,0x10`. Prologue has `sll $v1,$s2,0x10` after the ldc1 (candidate emits `move $v1,$zero` from `var_v1 = 0 << 0x10`). The f64 global D_800CDCB8 must be `ldc1 $f20`/`sdc1 $f20,0x38($sp)`; plain sn-n64-272-0001 emits lwc1/swc1 pairs. try_compiler with sn-n64-272-0001-as0004 (same flags) scores 535 on identical source and emits the target ldc1/sdc1. Tested this session: s16 var_s2+var_v0 (default profile) 1660; s32 vars with `while ((s16)var_v0 != limit)` 1565; try_compiler as0004 with `var_v1 = var_s2<<0x10` 535 (unchanged) and with the (s16) loop cast 665 (worse). No improvement over 1435. Saved best restored as revision 1c0b6c2d3bc20218e881.",
   "by": "opencode-hy4-flash-free-2",
@@ -22404,14 +22326,6 @@
   "score_before": 1435,
   "score_after": 1435,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7381aec9257e7b90e914c9c831fff6ab9c04253d910054ce33ee3b8145a25d49"
- },
- {
-  "function": "playSfxAtPosition",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Re-verified with try_compiler under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float: revision 58888e6114ee990d7d3d scores 1439 (96.1%) there; 0001 gives 2637. as0004 is mandatory (target has ldc1/sdc1). First diffs under as0004: target frame -0x48 with 10 saved regs at 0x18..0x3C and sdc1 $fs0 at 0x40; ours frame -0x40, same saves shifted down 8 bytes (0x10..0x34, sdc1 at 0x38) \u2014 the target has an extra 8-byte local area below the saves. Registers differ systematically: target var_s3=lui D_800936DE in $s3 and var_s2 in $s2, arg3 in $s6, arg2(temp_s7) in $s7, arg0 in $s4; ours var_s3 in $s6, var_s2 in $s3, arg3 in $s7. Target reads D_800936D8 with lh (signed), ours with the same, but `saved_reg_fp` is genuinely uninitialized in the target too ($fp is never written before `sh $fp, D_800AD240+...`) \u2014 do not 'fix' it. Target's double products use cvt.d.s/ldc1/mul.d/trunc.w.d exactly as the current C spells them.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795966389.913915,
-  "score_before": 2637,
-  "score_after": 2637
  },
  {
   "function": "drawRotatingHudRing",
@@ -23814,14 +23728,6 @@
   "created_at": 1795859042.974784,
   "score_before": 2290,
   "score_after": 1550
- },
- {
-  "function": "playSfxAtPosition",
-  "text": "Profile probe: this saved C scores 3675 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (260 functions of this project were built with it), 4705 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795860066.8236952,
-  "score_before": 4705,
-  "score_after": 3675
  },
  {
   "function": "updateRaceHudMenu",
@@ -28674,14 +28580,6 @@
   "score_after": 6355
  },
  {
-  "function": "playSfxAtPosition",
-  "text": "Hard plateau: 370 insns, best 2215 under current profile (1015 under sn-n64-272-0001-as0004). Diff is 26 regalloc + 1 different + 1 extra: target has sdc1 $f20,0x40($sp) (one live FP callee-saved local) and ldc1 for D_80025DE8/D_80025DF8; candidate has 2x swc1 (f20+f21 live) and 2x lwc1 per double. Target reg map: s1=a0, s4=a0dup, s7=a1, s5=arg2, s6=arg3, s3=var_s3, s2=var_s2; candidate swaps s2<->s6 for arg3/var_s3 and s3/var_s2. Target stores sh $fp into D_800AD240: the m2c 'saved_reg_fp' uninitialized local is real original code (a bug) and must stay uninitialized while being allocated to $fp. Target's final func_80087E34 call passes the float as an INTEGER in $a1 (mfc1 $a1,$fs0), so this caller needs an s32 second parameter (old-style declaration), not f32. Target also reloads D_800936D8 in the search loop (already fixed by accepted edit temp_v1 != D_800936D8). Tried: compiler_experiments 11 profile/flag combos: as0004 1015 (best), current 2215, -mfp32 unchanged, -mfp64 worse (2305/1115), gcc-2.7.2-kmc 3385, 0004/0006 8070, gcc-2.8.1-pm 3994, 970404 9770. No match.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796005798.9381409,
-  "score_before": 2215,
-  "score_after": 2215
- },
- {
   "function": "updateHudAnimation",
   "text": "Saved best c7bf89b45b692c46e137 (own profile 925) restored before release. Under sn-n64-272-0001-as0004 this exact C scores 25 (99.9%): only 5 register rows differ \u2014 target `addiu $v0,$s2,1` x3 / `move $s2,$v0` / `sll $v0,$v0,0x10` vs ours `addiu $a1,$s2,1` x3 / `move $s2,$a1` / `sll $v0,$s2,0x10`. Own profile can never reach 0: it compiles f64 D_800CDCB8 to lwc1/swc1 while the ROM has ldc1/sdc1. Failed approaches (all judged): s16 phi var_v1 (610); var_v0 s32 (1571); while(var_v0!=count) (330); s32 var_v0 with (s16) casts + while((s16)var_v0) (1060); declaration/initializer/dummy-local probes and explicit casts (no gain over 25); -O2 (9785); sn-n64-272-0004/0006 (125, global $s1/$s2 swap); for(;;)+break restructure (2344, worse; parse error when patched only halfway); local repair families 1-3 (all worse or equal). Shared knowledge proposed about the as0004 float-op requirement.",
   "by": "opencode-hy4-flash-free-5",
@@ -32766,14 +32664,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
  },
  {
-  "function": "playSfxAtPosition",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Hard plateau: 370 insns; best 2215 under profile sn-n64-272-0001, 1015 under sn-n64-272-0001-as0004 (target has ldc1/sdc1, which 0001 cannot emit \u2014 likely wrong profile for this function). 9 agents, 100+ attempts, 2254 automatic trials, no near-match. Structural diffs in get_function(section=\"notes\"): target frame 0x48 with sdc1 $f20 at 0x40; target reg map s1=a0, s4=a0dup, s7=a1, s5=arg2, s6=arg3, s3=var_s3, s2=var_s2; uninitialized saved_reg_fp is original code (stored to D_800AD240); final func_80087E34 float passed as s32 in $a1. Next step: redraft from the machine draft with a proper f64 local (f20/sdc1 at 0x40) preserving register order, test with try_compiler under as0004; if byte-exact, use suggest(trial) to apply that profile for this function only.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796028599.687676,
-  "score_before": 2215,
-  "score_after": 2215
- },
- {
   "function": "projectVehicleQuads",
   "text": "Current saved best rev 5f9b3a582111d219047d rechecked 1225. I re-sent its full C to compile_and_diff and got a C89 parse error at /privatefunc.sn.i:195-196 (my transcription, not the saved source \u2014 do not treat the saved best as broken). Earlier agents: thousands of local-repair trials, 0 improvement; frame 904/904 correct; remaining 44 diffs are register/order. Next step: use compile_patch on rev 5f9b3a582111d219047d rather than resending full source, starting with the pre-loop beqz delay slot (target `addu $a3,$zero,$zero`, candidate extra `move $v0,$s3`), and check the hoisted `lui $t5` for D_800B3888 that target does not have.\nResending the saved best as a full compile_and_diff source produced a parse error (my transcription); prior agents tried scalar locals (22638), var_a3 hoist (1535), f32[] scaled stores (6270), var_v0_4 removal (1225) and thousands of local repairs without improvement.\nNo verified source improvement; saved best 1225 stands.",
   "by": "opencode-hy4-flash-free-5",
@@ -34189,15 +34079,6 @@
   "score_before": 9567,
   "score_after": 9567,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:027b71939484cd97c480a1128724acdd98e1e2a419220eed083c86db9f9ccec3"
- },
- {
-  "function": "playSfxAtPosition",
-  "text": "Hard plateau (100+ attempts, 9 agents). Target has native ldc1/sdc1; correct profile is sn-n64-272-0001-as0004, which scores 1015 on the saved best vs 2215 under 0001. Compiler sweep (compiler_experiments): gcc-2.7.2-kmc O1 -g 3385, kmc O2 12510, gcc-2.8.1-pm-sn-as 3994, sn-n64-272-0006 8070, as0004 O2 11020, as0004 -g inert 1015. Structural diff under as0004 is 57 register + 4 reorder + 3 insert + 3 delete + 1 branch target, cascading from prologue: target a3->$s6, var_s2->$s2, var_s3->$s3; candidate a3->$s2, var_s2->$s3, var_s3->$s6. Failed/inert source trials under as0004: u16->s16 for temp_s3/var_s2/var_s3 regressed to 1874; u16 declaration-order swap, removing orig_idx assignment, removing do/while(0) wrappers, arg3 type s32/u32/char*/S_func_8002FCDC_arg3*, M2C_FIELD->direct field access all stayed at 1015 (no output change). Merging the three func_80087E34 calls into one shared call regressed to 1980 and changed 5.0f from `lui $a1,0x40a0` to a .rdata lwc1. Full m2c draft regressed to 7489 (M2C_UNK globals -> lw/lh and sll 3 instead of sll 1, frame 0x40 instead of 0x48). saved_reg_fp is genuinely an uninitialized local: target stores `$fp` directly via `sh $fp` at D_800AD240 \u2014 do not \"fix\" it.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796037908.0139,
-  "score_before": 2215,
-  "score_after": 2215,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
  },
  {
   "function": "resetSoundTriggers",
@@ -38254,15 +38135,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  },
  {
-  "function": "playSfxAtPosition",
-  "text": "Active 0001 splits double loads/spill into single-word instructions. Sharing the volume/pitch tail scored 2290 on active profile, 1090 on as0004 with explicit -G0 -mips3 -O1 -mgas -meb -mhard-float (trial 7b6de6a80cc16bc7ae83); implicit as0004 -O2 scored 9710. Exact-only suggest refused the trial. ROM uses s5 for clamped/scaled volume and s7 for pitch across the distance call; fp written to D_800AD240 has no visible definition in the target.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796419661.289345,
-  "score_before": 2215,
-  "score_after": 2215,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
- },
- {
   "function": "drawRaceHudSlotPanel",
   "text": "3749\u21923267: reload display-list cursor after the loop's rectangle before emitting B4; apply postincrement directly to pipe-sync macro. Remaining: same frame size but arg1/arg3 slots +8, sp34 at 0x18 vs 0x34 and sp2E at 0x36 vs 0x2e. Forcing volatile sp34/sp2E, moving declarations, or union copy did not help overall. Target loop constructs (20+0x23)<<14 and (20+0x21)<<14 at runtime; ours folds the constants and reassociates second coordinate subtract, shifting register allocation.",
   "by": "api-gpt-6.2-sol-2",
@@ -39125,15 +38997,6 @@
   "score_before": 3108,
   "score_after": 2683,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
- },
- {
-  "function": "playSfxAtPosition",
-  "text": "Structured do/while voice-slot scan saved 1425 from 2215. Same source with as0004 explicit -O1 flags is 225, strictly register differences; position local is 220, trial 5e4a2350a756819fc96e. -g/-g2 no change, merging voice bank index/handle 856. Target's fp store has no preceding fp definition; assigning arg0 worsens. Next step: start from the 220 trial and use a full-width pitch local initialized from arg1 after the position/sound copies, narrowing explicitly only in the pitch calculation.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796428686.215553,
-  "score_before": 2215,
-  "score_after": 1425,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
  },
  {
   "function": "unsignedDivMod64",
@@ -40483,15 +40346,6 @@
   "score_before": 580,
   "score_after": 460,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:6b3db2279a658eeea2643f25a5b0889950dcc5622f83711490eee3c2a03e7c25"
- },
- {
-  "function": "playSfxAtPosition",
-  "text": "Active 0001 still scores 1425, first mismatch split FP saves/loads. -mfp64 scored 1515, 0004/0006 7620. 0001-as0004 explicit -O1 with in-place arg1 pitch update scored 215 (bfd1d447921ec000850a); active operand swaps gave 1425 or worse. Target stores inherited $fp to D_800AD240; initializing saved_reg_fp to arg0 worsened to 2257 and is not supported by target. Next step: on diagnostic trial 215, test a separate signed-short entry copy of the sound ID used only after the bank-selection block, to steer the $s1/$s4 split without modifying the interface.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796477236.025464,
-  "score_before": 1425,
-  "score_after": 1425,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
  },
  {
   "function": "updateSlotFadeOffset",
@@ -41855,15 +41709,6 @@
   "score_after": 10114
  },
  {
-  "function": "playSfxAtPosition",
-  "text": "Signed 16-bit pitch argument and signed table load led to 1415 (was 1425); alternate as0004 remains 215. Target stores inherited $fp; reported saved-C initialization caveat without guessing a new value. Normal assembler still splits four double FP memory ops.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796487184.084098,
-  "score_before": 1425,
-  "score_after": 1415,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
- },
- {
   "function": "stepSlotMenuCursor",
   "text": "Confirmed saved score 10 (only sll $a2 vs $v0) and 220 (0 regalloc diffs, reorg picks target sll $v0,$s0,24 over fallthrough sll $v0,$a0,4). Compared with matched look-alike func_8023E81C_code_8022EED0 (same sn-n64-272-0001 -O1 profile, which DOES put sll $v0,$a0,4 in beqz delay slot via two-label separation across NOTE_INSN_BLOCK_END). Replicating the exact two-label jump2 structure (bnez->label172, beqz->label181) in vA still scored 220; for(;;) and do-while(0) wrappers did not flip mostly_true_jump for beqz. Leaving at saved 10.",
   "by": "manual-7f09ea6561f54002",
@@ -42471,15 +42316,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8f2b77da000f20d8d02259b4a4bee72747c9f9b70e81caff25330d7984955b66"
  },
  {
-  "function": "playSfxAtPosition",
-  "text": "In-place signed pitch update using unsigned halfword table load improved active 1415\u21921400. Exact same C under as0004 explicit -O1 is 200 (3379632cc4d7ca3861b4), only register differences, notably a cycle target s6/s3/s2 versus candidate s2/s6/s3. Swap declaration order and -g unchanged, making both bank and sample locals signed worsened. Inherited $fp store still unresolved and saved C should not be treated as valid portable C.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796489651.689248,
-  "score_before": 1415,
-  "score_after": 1400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
- },
- {
   "function": "drawCountdownTile",
   "text": "Existing SN 0001 -G0 -mips3 -O1 -mgas -meb -mhard-float score 85 reverified. Tried genuine in-place overwrite of the incoming arg3 into the word-2 sign mask after saving y for the late branch. Steps were unsigned scale/left shift, interpreted signed right shift and complement, preserving the existing mask/output. 130 bounded variants over old assignment site, scope and saved-y width found no gain. Independently tried carrying the already existing final B3 base address through the dead post-B4 signed offsets or through preceding typed pointer locals to target a0. 61 variants also no gain. No candidate or compiler profile changed.",
   "by": "manual-2e154c15ee984d48",
@@ -43064,15 +42900,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:673b43992740b2a06d2187635aae1bdb642b97c02fe3db7c7eac68f516f2c6b5"
  },
  {
-  "function": "playSfxAtPosition",
-  "text": "Active 1400, as0004 O1 200. Changing saved_reg_fp width, temp_s5 signedness or bank width left 200. Canonical (s16)var_s2 != -1 worsened to 260; reversed compare unchanged. Zeroing the unresolved fp-derived store scores 491 and is not justified by target. Next step: inspect greg allocation priorities under as0004 if available, especially live ranges of arg3 and both bank/sample locals.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796492971.287976,
-  "score_before": 1400,
-  "score_after": 1400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
- },
- {
   "function": "func_80225A84_code_80222D60",
   "text": "Use reported_corrected, not the uninitialized best. On -fforce-addr, as0004 and final return via BYTE(0) unchanged at 2080; merging the short-arm call raises score to 2400; s32 width to 2715 (stock 5506). Next step: keep u16 width and make branch-local BB E04 bases carry a real aggregate layout, checking whether offset loads survive without -fforce-addr.\nShared first short-arm call, s32 width, as0004 and final return BYTE(0) on corrected candidate.\n2080 unchanged on the latter two; call merge 2400, width 2715 under -fforce-addr.",
   "by": "api-gpt-6.2-sol-2",
@@ -43375,15 +43202,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:6dc2018191b2fe7b26ec9a45162dcd47de7ffd716ff0f8bda8658826a6e3eca5"
  },
  {
-  "function": "playSfxAtPosition",
-  "text": "1400 active, 200 AS0004. Full target has no definition of fp before sh at the common tail, consistent with an uninitialized original source value; do not infer a zero initializer. Reusing bank local in 0x3E path scores 1405/205; pointer type/zero comparison neutral in AS0004.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796494677.962692,
-  "score_before": 1400,
-  "score_after": 1400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
- },
- {
   "function": "projectVehicleQuads",
   "text": "Active 460 reverified on sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. The matched nested clipping callee reads input count at +0xC0 and writes both output counts there. Faithful explicit layout ties 460: replace f32 sp10[48] + separate volatile spD0 with struct {f32 xyz[48]; volatile s32 count;} sp10; replace u8 sp1A0[0xC0] + separate volatile sp260 with same shaped sp1A0; use sp10.xyz/count, sp1A0.xyz/count and pass &sp10, &sp1A0 to clip. This avoids relying on accesses across standalone objects. Already computed 2*write_index carried explicitly at initial/latch/join or splitting early/near vertex offset all tied 460. Target still places separate shifts on near and latch, candidate moves raw s3 in preheader. -da shows x-center pseudo86 priority .100 chooses t1 before first-vertex base pseudo237 priority .075 chooses t3 (target swapped); weighting actual first address uses and staging both dimension halves before loop tied or worsened. No live profile or source changes.",
   "by": "manual-9cebc66a2b494661",
@@ -43547,15 +43365,6 @@
   "created_at": 1796495502.528927,
   "score_before": 250,
   "score_after": 250
- },
- {
-  "function": "playSfxAtPosition",
-  "text": "Active 1400 unchanged; AS0004 O1 200. Explicit pointer-null and slot-index rewrites neutral; removing narrow bank comparison 2597 active; signed sample/bank pair 1059 AS0004, swapping initial assignments 260 AS0004. Main profile-independent differences are s2/s3/s6 cycle and v0/v1 swap for sample sentinel.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796495528.7037818,
-  "score_before": 1400,
-  "score_after": 1400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
  },
  {
   "function": "runGameStateLoop",
@@ -44075,15 +43884,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  },
  {
-  "function": "playSfxAtPosition",
-  "text": "Reconfirmed exact O1 AS0004 profile gets 200 vs 1400 active; default diagnostic O2 is 11075, so pass flags explicitly. Reversed sentinel operands, explicit early return at sentinel, and typed halfword table indexed access each leave identical active output. Reordering FS0 initialization worsens to 1615. The fp store remains semantically unresolved.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796501556.603144,
-  "score_before": 1400,
-  "score_after": 1400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
- },
- {
   "function": "spaceScriptSlotTimers",
   "text": "Only omitted nop after tag mismatch branch and consequent backedge displacement. Using an explicit pair pointer in gather scores 110; postincrement with a saved index scores 465. Historical dbr confirms scheduler fills the slot.",
   "by": "api-gpt-6.2-sol-2",
@@ -44364,15 +44164,6 @@
   "created_at": 1796505895.9545531,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "playSfxAtPosition",
-  "text": "Active 1400 retained. AS0004 200; 0004 and 0006 each 7620, 970404 8925 at identical flags. On AS0004 a pointer parameter copy gets 210, swapping bank/sample declarations 200, direct signed sentinel 260. Uninitialized fp store remains a quality issue apparent in the original target too.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796505922.170789,
-  "score_before": 1400,
-  "score_after": 1400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
  },
  {
   "function": "func_8023CFC4",
@@ -44815,15 +44606,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:04b4a96870fd55f8b6404154be03abc3e59b2125962f9de188c08bfba717abc9"
  },
  {
-  "function": "playSfxAtPosition",
-  "text": "Verified 1400; signed halfword loads preserve identical output, volume /128 rewrite worsens to 1910. AS0004 still 200 with unused fifth parameter probe (the inner local shadows it); target does not initialize fp in its body, so do not treat successful assembly matching as resolution of this quality issue.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796509142.22451,
-  "score_before": 1400,
-  "score_after": 1400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
- },
- {
   "function": "func_800EDE28",
   "text": "Work from reported_corrected, not the incorrect 1575 Y math. Rechecked corrected 1712. OR/add of bounded row index before Y shift both 1812; forcing same pattern for arg2 creates an unwanted .rodata reference and 3635. No new applicable stack families. Try disabling GCC loop optimization diagnostically and compare narrowing placement independently of constant hoisting.\nBounded row-index add/OR before the coordinate sign-extension.\nY trials worsened 100; arg2 trials worsened 1923 with new .rodata reference.",
   "by": "api-gpt-6.2-sol-2",
@@ -45197,15 +44979,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b58178acd9c13141eacca26a145388e925e31e128b638bb289bb27694e041c76"
  },
  {
-  "function": "playSfxAtPosition",
-  "text": "AS0004 -O1 still 200 with separate signed sentinel local; widening sample index to s32 got 495 and comparing the full shifted word got 490. Active profile 1400, with doubleword FP save/load split into pairs. Target saves/restores fp but stores its incoming value to D_800AD240 without assigning it, so this remains a source validity issue. Next step: inspect callers for incoming fp provenance before tuning the s2/s3/s6 register cycle further.\nIntroduced orig_idx for signed sentinel separately from raw sample; widened raw sample and compared shifted value in independent AS0004 trials.\n200 tie, 495 and 490 respectively.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796512140.160613,
-  "score_before": 1400,
-  "score_after": 1400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
- },
- {
   "function": "func_800FA810_code_800F784C",
   "text": "Flipped state-7 position branches; active 4736\u21924165, AS0004 -O1 on same C 1665 (ccbeb426cc1bce9b0bb7). Initial address integer arithmetic tied or worsened AS0004. Remaining opening differences are swapped ADDU operands and jump-table .rdata relocation; use AS0004 at explicit -O1 for diagnostics (omitting flags picked -O2).",
   "by": "api-gpt-6.2-sol-2",
@@ -45337,15 +45110,6 @@
   "score_before": 720,
   "score_after": 535,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:88021c7d48b453cb09d7758d7cbb274998eac9289aec97d2f44c281b3bc14088"
- },
- {
-  "function": "playSfxAtPosition",
-  "text": "Active baseline 1400, alternate AS0004 -O1 200. Explicit signed-extended sample index worsens AS0004 to 786; indexed u16 expression is neutral. Inspected five callers: no extra input established for fp. D_800AD240 has only two mapped users, both writers that store an unmodified incoming callee-saved register (this function fp; func_800302A4 s6). Do not view an uninitialized C local as a verified semantic reconstruction.\nInspected caller argument setup and both mapped users of D_800AD240; tried explicit sign extension for D_80093958 and zero as a diagnostic store value.\nIndexed u16 expression neutral; AS0004 sign extension 786, explicit zero 491 vs AS0004 200. No C input for the register value established.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796513243.543006,
-  "score_before": 1400,
-  "score_after": 1400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
  },
  {
   "function": "func_802397E8_code_8022EED0",
@@ -46794,14 +46558,6 @@
   "score_after": 0
  },
  {
-  "function": "playSfxAtPosition",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Reverified AS0004 -O1 score 200 (40 register-only differences); AS0004 defaults to -O2 in compiler_experiments, so always give explicit flags. Arg3, bank, and sample show a cyclic s2/s3/s6 allocation. Register qualifiers and debug flag were neutral; signed sample or explicit signed-ID staging worsened. Existing raw $fp store concern remains; no defined C source for that value established.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796522694.887213,
-  "score_before": 1400,
-  "score_after": 1400
- },
- {
   "function": "func_8003F7CC",
   "text": "Combined abs/iteration test reverified 2116. AS0004 -O1 trial ec21aba5133621ee5b78 scores 1516, consistent with five extra default-assembler nops after mflo. Remaining meaningful differences: counter spill 0xbc vs 0x9c, folded global base addends vs explicit addiu, and scan register/shift shape. Grouping stack locals in structs, counter volatile, separate scan index and uintptr staging all worsened.\nForced counter placement with a partial or full aggregate, changed local ordering and volatility, and rejudged compact array indexing under default and AS0004.\nNo improvement over default 2116 or AS0004 1516; partial aggregate scored 2189 and compact array indexing 1551 under AS0004.",
   "by": "api-gpt-6.2-sol-2",
@@ -46945,14 +46701,6 @@
   "score_before": 1520,
   "score_after": 1520,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:b74c89cad64de9fbf4700e09b805d166dbc8a095f9a74160d6f957b92474af16"
- },
- {
-  "function": "playSfxAtPosition",
-  "text": "[Released without compiling it once; notes not checked by a compile.] AS0004 -O1 still best diagnostic at 200; staged xyz gives 245, typed pointer 200, alias macro 210, ternary 705. No-caller-saves and no-strength-reduce tie. Source quality concern remains: the ROM stores inherited fp, not a defined C value.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796523638.1629162,
-  "score_before": 1400,
-  "score_after": 1400
  },
  {
   "function": "selectRacerSlotView",
@@ -48195,15 +47943,6 @@
   "score_after": 10114
  },
  {
-  "function": "playSfxAtPosition",
-  "text": "The AS0004 diagnostic holds at 200; source still has an undefined stand-in for the inherited fp store. Default toolchain uses paired swc1 rather than sdc1 and holds at 1400. Investigate the origin and consumers of the stored halfword before accepting a matching draft.\nAS0004 declaration order, bank widening, typed vector pointer, and entry position alias; default profile !arg3 and bank widening.\nFirst three AS0004 variants tied at 200; alias regressed to 210. Default variants both 1400.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796528970.6107671,
-  "score_before": 1400,
-  "score_after": 1400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
- },
- {
   "function": "drawRotatedSpriteQuad",
   "text": "Not matched; best 680 (95.4%, saved; revision 4026fc3a5f0d36e59ae8 is the same score). Structure is right: 16-byte Vtx-like records (ob[3], flag, tc[2], cn[4]) filled from func_800D9F00/F34 output u16 out[3] at sp+0x10; sp18/sp20 are 8-byte arrays passed to F68/F34; vertex C is tc[0]=arg2<<6, tc[1]=arg3<<6; vertex D tc[0]=0, tc[1]=arg3<<6; DL words 0x0400103F/phys and 0xB1000206/0x00060204 are written through the pointer at D_800AD200-0x1C. Remaining diff is register/load shape only: the target loads base with `lui v1; lw v1,%lo(D_800AD200)` and keeps &D_800AD200 in s6 for the second osVirtualToPhysical arg and the -0x1C DL accesses; ours keeps the address in s4. Tried: `extern char *D_800AD200` (1196, worse); separate `u32 **pdl` pointer for the DL block (680, no change). Next step: try writing the second osVirtualToPhysical arg as a direct symbol load and moving the vt computation after the phys calls, to see if the target's s6 reuse appears.",
   "by": "claude-haiku-4",
@@ -48705,15 +48444,6 @@
   "score_before": 6115,
   "score_after": 6115,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:fd7eec842d32136e3dd92e6266a465ac57ad25c509260e3455710f3b2ab3481f"
- },
- {
-  "function": "playSfxAtPosition",
-  "text": "D_800AD240 is a 24-halfword BSS array whose only mapped users are this function and func_800302A4. Both only store an inherited callee-saved register's low half ($fp here, $s6 there); no mapped reader. Likely a dead bookkeeping field with an originally indeterminate local, not a hidden argument. Initializing it from arg0 gives 2267 vs 1400 and removes the fp save; do not treat that as a reconstruction.\nInitialize the orphaned slot value from arg0 and inspect the second user of D_800AD240.\n2267 vs 1400; lost fp save; other user writes inherited s6.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796530252.753628,
-  "score_before": 1400,
-  "score_after": 1400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
  },
  {
   "function": "func_80042568",
@@ -49318,15 +49048,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:311092d5fe31009b78803b9018dd28c3ce865f97a46fb951a79ade8240e0d70b"
  },
  {
-  "function": "playSfxAtPosition",
-  "text": "The verified best 1400 reads an uninitialized local; initializing to arg0/0/arg2 instead scores 2267/1515/1600. Target $fp has no definition (save/store/restore only), so changing initialization cannot reproduce the original store. AS0004 improves to historic 200 but does not solve source quality.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796533058.680586,
-  "score_before": 2267,
-  "score_after": 1515,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
- },
- {
   "function": "func_8023BA68",
   "text": "[Released without compiling it once; notes not checked by a compile.] Existing split_gap proposal remains the blocker. Original epilogue ends with jr/nop at 8023C154/158; lone unmapped jump at 8023C15C precedes the matched 8023C160 prologue. Scan does not rule out indirect references. Next: redraft after boundary review.",
   "by": "api-gpt-6.2-sol-2",
@@ -49573,15 +49294,6 @@
   "score_before": 957,
   "score_after": 935,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:a80b44b3612c22c70346f2ba14fc1aa2d45f6f2457aa9e500f6a0d8af70115f7"
- },
- {
-  "function": "playSfxAtPosition",
-  "text": "AS0004 O1 remains at 200: local positional-pointer alias 210, volatile saved_reg_fp 608, inner scope of bank/sample 200. Substituting arg0, zero or handle for inherited fp gave 1767/1767/1857 under active profile; these are not known semantic fixes. Target sh at 0x8003020C uses incoming fp; first inspected callers set only a0\u2013a3. Next step: inspect readers/writers of D_800AD240, including whether the slot field is read when D_800AD220 is zero, before attempting to match the inherited register store.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796534213.985238,
-  "score_before": 1767,
-  "score_after": 1767,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
  },
  {
   "function": "drawTextLine",
@@ -50140,15 +49852,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
  },
  {
-  "function": "playSfxAtPosition",
-  "text": "D_800AD240 is a separate 48-byte BSS array preceding slotFadeTargets. Its only indexed users reported by get_data_unit are this routine and func_800302A4, which analogously writes inherited s6. Changing its declaration alone scored 1505 (best 1400); explicit typed zero or __builtin_frame_address(1) under AS0004 O1 scored 711/821 versus historical 200. Neither reproduces original value; no proof of a C match blocker beyond inherited-register semantics.\nInspect other BSS array users; test typed array and frame-address builtin.\nSecond user also writes an inherited register. Typed array alone did not improve score, and builtin changes prologue/allocation.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796537536.353773,
-  "score_before": 1400,
-  "score_after": 1400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
- },
- {
   "function": "findFreeSlotByParity",
   "text": "Not matched after 5 compiles. Best saved 1111 (different source); this session's best current 1675 (s8 s0 / pointer-local variants). Confirmed: signature void(s8 arg0, s8 arg1) since both args flow into the tail call func_8023E4E8 when D_800BCFAA&1. Loop: t=(D_800BCFAA|1)+a1; s0=t%16; a0=(s8)s0; compare a0 < D_800BC805[D_800BCFA9[0]*0x134]; if D_800BC6D4[idx+a0*15]==0, call func_80031B14(0), store 9 to D_800BCFA9+0xF5 and s0 to D_800BCFA9+1, return; else a1+=2 while (s8)a1<16. Remaining diff: GCC hoists lui/addiu bases for D_800BC805 and D_800BC6D4 out of the loop and keeps them in $a2/$a3, while the target recomputes lui $at per access; the target's tail branch is at 0xf4 (ours 0x100), so ours has extra hoisted prologue instructions. Variant with idx local (1865) and s32 s0 were worse.\nNext step: find a source form where the array bases are not loop-invariant (e.g. index through D_800BCFA9 pointer computed inside the expression each iteration), or test compiler_experiments with a different profile.",
   "by": "claude-haiku-1",
@@ -50485,15 +50188,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:ccbe24a27a8f044dde26cba034f560060b629f083030db7ff63e6534a61a7e83"
  },
  {
-  "function": "playSfxAtPosition",
-  "text": "Target stores incoming fp at 0x8003020C; no observed assignment to fp or fifth argument on the inspected calls. A fifth short parameter scored 1500, destructive float accumulation 3630, u16 volume cast unchanged at 1400. AS0004 historical 200 remains diagnostic, with no source for the inherited value.\nFifth short parameter in place of uninitialized local\n1500 versus 1400; introduced a real stack argument load not present in target",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796538524.6787279,
-  "score_before": 1400,
-  "score_after": 1400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
- },
- {
   "function": "func_80242BBC",
   "text": "45 retained: nine register-only rows. Explicit old-value reuse scored 60, swapping three declarations and explicit goto tied 45.\nPad old-value lifetime and declaration changes; explicit goto to block_118\nBest unchanged at 45; explicit lifetime reuse adds three register mismatches",
   "by": "api-gpt-6.2-sol-2",
@@ -50715,15 +50409,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:f204a27a6ce5e9f78a123715c8dec317b7c6c815d8850f6db91ae69a27c5aae8"
  },
  {
-  "function": "playSfxAtPosition",
-  "text": "Reverified 1400 after six local trials; narrow signed comparison changed the code (2475), float-zero and macro expansion were neutral. The first mismatch is paired float saves vs sdc1. The inherited fp halfword remains unresolved, so the historical AS0004 200 with an uninitialized local is not suitable to apply.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796539797.8488681,
-  "score_before": 1400,
-  "score_after": 1400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
- },
- {
   "function": "updateHudMessages",
   "text": "Score 100, missing nop before marker stride. Range guard restores nop but inserts bltz. No-delayed-branch scores 9036; explicit stride and goto are neutral.",
   "by": "api-gpt-6.2-sol-2",
@@ -50870,15 +50555,6 @@
   "created_at": 1795831005.4524958,
   "score_before": 2281,
   "score_after": 825
- },
- {
-  "function": "playSfxAtPosition",
-  "text": "Replacing the indeterminate store with arg1, arg2, or arg3 yielded 1600, 1600, and 1515 vs 1400; none has ROM support. Target stores incoming fp, and the second mapped writer stores incoming s6. AS0004 corrects paired FP spills diagnostically but does not resolve source validity.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796540742.821433,
-  "score_before": 1400,
-  "score_after": 1400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
  },
  {
   "function": "drawRaceHudSlotPanel",
@@ -51229,15 +50905,6 @@
   "score_before": 3875,
   "score_after": 3860,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:549bb2ea44e56f1e03c144ac6a30f3a45a113407685e1c4f86e50f871d7b3cd5"
- },
- {
-  "function": "playSfxAtPosition",
-  "text": "The best C has a reported uninitialized halfword store. None of zero, arg0, or retaining the old value gave matching assembly. Four inspected callers do not establish an extra argument; in particular the menu cursor caller sets only a0\u2013a3 at the call.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796542830.7270029,
-  "score_before": 1400,
-  "score_after": 1400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
  },
  {
   "function": "drawRaceRankList",
@@ -51603,15 +51270,6 @@
   "score_before": 8760,
   "score_after": 7580,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:66164dd9a98de967726f39920aab4d367e02326be86fce7966d3199cf9b558f6"
- },
- {
-  "function": "playSfxAtPosition",
-  "text": "Data-unit cross-references show exactly two mapped users of D_800AD240, both writers. The twin has only save/store/restore references to s6, just as this target has only save/store/restore references to fp. Replacing the value with the sound handle or -1 scored 1857/1867 versus historical 1400 and is not supported by the ROM. Do not accept a source match that relies on an uninitialized automatic.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796544989.948975,
-  "score_before": 1400,
-  "score_after": 1400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
  },
  {
   "function": "doModFunc",
@@ -52249,15 +51907,6 @@
   "score_before": 477,
   "score_after": 477,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:29c7464287624216afbb6d650bfa7a85624800f62aaf3ac1055c3c132becb96c"
- },
- {
-  "function": "playSfxAtPosition",
-  "text": "Slot halfword is now labelled slotFadeTargets in the data view; mapped users still only the two writers. Testing old slot value via volatile read missed at 2067 and removed the fp save. No verified pure-C representation of the incoming fp halfword; do not submit the UB candidate as a match.\nPreserve existing halfword with a volatile self-read\n2067; lost fp save and inserted a read the ROM lacks",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796548078.439789,
-  "score_before": 1400,
-  "score_after": 1400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
  },
  {
   "function": "func_800FA810_code_800F784C",
@@ -52903,15 +52552,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
  },
  {
-  "function": "playSfxAtPosition",
-  "text": "Verified 1400 in active profile: paired FP save/restore lost plus 40 register rows. Three declaration swaps unchanged; staging symbol base addresses worsened to 1777\u20132427. Main blocker remains the ROM storing incoming $fp as a halfword; existing C reads an uninitialized local and should not be accepted on exact bytes alone.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796552419.291879,
-  "score_before": 1400,
-  "score_after": 1400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
- },
- {
   "function": "drawCenteredFillRect",
   "text": "[Released without compiling it once; notes not checked by a compile.] Original extent still includes a second unreachable jr/nop after the return/store delay pair at 0x800EB098/9C. The existing proposal remains pending; scan finds direct calls to next prologue 0x800EB0A8 but no direct entry at 0x800EB0A0. Indirect references are unresolved.",
   "by": "api-gpt-6.2-sol-2",
@@ -53415,15 +53055,6 @@
   "score_after": 9729
  },
  {
-  "function": "playSfxAtPosition",
-  "text": "ROM stores incoming $fp at 0x8003020C; initializing the undefined local to zero scored 1767, and signed /128 scored 1910. Saved 1400 remains flagged for uninitialized read. Next step: trace callers' $fp and consumers of D_800AD240 in the emulator before more register tuning.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796553503.616595,
-  "score_before": 1400,
-  "score_after": 1400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
- },
- {
   "function": "drawSlotSelectMenu",
   "text": "140 reverified, 28 register-only rows in prologue, sprintf name offset, two HUD row addressing expressions and capacity offset. Loop-weight variants and 31 combinations of parameter copy/address accumulator changes did not improve. Integer sprintf accumulator improved that region but induced broad churn (1440).",
   "by": "api-gpt-6.2-sol-2",
@@ -53668,15 +53299,6 @@
   "score_before": 180,
   "score_after": 180,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:181f74de7b20930b25490070fb558a5aab56600ed9b3bbcd21a83cbf5ffb911f"
- },
- {
-  "function": "playSfxAtPosition",
-  "text": "ROM uses $fp only for save, restore and the 0x8003020C store. Data crossrefs to D_800AD240 list only this routine and startPositionalSound, which also only stores to it. Removing the apparently write-only store scored 2382 in the active profile. VI 0 emulator hits were BSS clear only. Do not accept an uninitialized C local as a semantic fix.\nRemoved the D_800AD240 store in an ordinary compile; inspected its only other mapped user.\nScore 2382; removed store and changed frame. startPositionalSound writes $s6 to the same array.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796554888.4555242,
-  "score_before": 1400,
-  "score_after": 1400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
  },
  {
   "function": "setHudSlotEntry",
@@ -54074,15 +53696,6 @@
   "created_at": 1796557382.612957,
   "score_before": 124181,
   "score_after": 124181
- },
- {
-  "function": "playSfxAtPosition",
-  "text": "ROM writes incoming $fp to D_800AD240; the sibling startPositionalSound writes incoming $s6 to the same table, strengthening the evidence of a shared uninitialized source in the original. No defined pure-C equivalent identified. Frame/return-address builtins are non-equivalent and do not remove the added load or setup. Next step: trace live writes during gameplay to determine whether a consistent meaningful value exists.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796557453.8777988,
-  "score_before": 1400,
-  "score_after": 1400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
  },
  {
   "function": "startPositionalSound",
@@ -54609,15 +54222,6 @@
   "score_before": 135,
   "score_after": 135,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:ccbe24a27a8f044dde26cba034f560060b629f083030db7ff63e6534a61a7e83"
- },
- {
-  "function": "playSfxAtPosition",
-  "text": "Tried initializing the uninitialized $fp stand-in from the old table value as a diagnostic: score 2000 vs saved 1400, adds a six-instruction entry load and disturbs allocation; not equivalent. Call sites sampled pass four regular args and do not explicitly supply this value. Saved source still has a reported undefined read. Assembler variant previously reached 200 but does not resolve validity.\nSeeded the $fp stand-in from D_800AD240[D_800936D8] at entry.\nScore 2000; extra load/address sequence and $s2/$s6 allocation shift.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796571408.542651,
-  "score_before": 1400,
-  "score_after": 1400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
  },
  {
   "function": "drawCountdownTile",
@@ -60146,5 +59750,401 @@
   "score_before": 2725,
   "score_after": 2500,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "Profile probe: this saved C scores 11455 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 14215 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1795636327.162287,
+  "score_before": 14215,
+  "score_after": 11455,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "Releasing early: this session has low effort and the target needs a full hand redraft (370 insns, 0x48 frame, nested gotos from the machine draft). The current candidate does not compile, and the only compiling candidate (saved_best 3470) is a stub-level draft far from the target. Partial rewrite parse error at context line 157 is unresolved. Next step: restore saved_best, check get_context for existing prototypes of func_8002F9D0/func_80087C70/func_80087E34 and D_800AD240 family, then redraft block by block from get_assembly.",
+  "by": "claude-haiku-7",
+  "created_at": 1795916312.525406,
+  "score_before": 36353,
+  "score_after": 36353,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "Compiles at revision 0acd20c367ed0816d479 (score 3495); saved best 3470 is still better. Target is 1480 bytes, about 370 insns; candidate has 374. Differences are mostly register allocation and order. First structural mismatch: target uses `sdc1 $f20,0x40($sp)`, candidate uses `swc1 $f21` plus `swc1 $f20,0x44`. Also `lui $s6` vs `$s3` for D_800936DE, arg moves (`move $s6,$a3`, `move $s4,$s1`), and candidate uses lwc1 x4 on D_80025DE8 where target uses ldc1 x2. `saved_reg_fp` is read uninitialized; it should be the value stored at D_800AD240. Next step: restore saved_best 3470, then try f64 locals for the D_80025DE8/D_80025DF8 products to get the ldc1 pattern.",
+  "by": "claude-haiku-3",
+  "created_at": 1795945415.13396,
+  "score_before": 3470,
+  "score_after": 3470,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "Not matched. Best compiling candidate is still the saved best (3470); my compile of the m2c-derived source (revision f05484cd5da5ea21fc6a, score 3605, 375 vs 370 insns) is worse. The source keeps the m2c goto structure (block_14, loop_26, block_28, block_37) and uses `saved_reg_fp` as a stand-in, which is initialised to 0 so it compiles. Remaining diffs: frame layout (target `sdc1 $f20,0x40($sp)` with one double-float spill; candidate has two swc1 spills), `ldc1` for the D_80025DE8 / D_80025DF8 constants (candidate reloads with lwc1 x4), `andi $v0,$v0,0xffff` missing before the queue index, and register assignment ($s1/$s7/$s6/$s4 ordering for arg0..arg3). Next step: change the two f64 constants from f32 table reads to plain f64 products (`(f64)var_s1 * D_80025DE8`) so the compiler emits ldc1, then add the andi on the `arg0 - 0x18` index; leave register order for last.",
+  "by": "claude-haiku-5",
+  "created_at": 1795948181.471436,
+  "score_before": 3470,
+  "score_after": 3470,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "Releasing: best is revision 994993b9ef179df08f6f (score 3370). The remaining diff is structural (370-insn target, double kept in $f20 across calls with sdc1 at 0x40($sp), ours spills singles; saved_reg_fp stand-in unresolved), and a full hand redraft is needed. Next step: redraft from the target assembly with a proper f64 local for the carried value, then compile.",
+  "by": "claude-haiku-2",
+  "created_at": 1795949153.631077,
+  "score_before": 3470,
+  "score_after": 3370,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this claim; I read the saved draft only. The saved best (3370, rev 994993b9ef179df08f6f) is a machine draft with saved_reg_fp and unresolved temps; it needs a full hand redraft from the 370-instruction target, not local repairs. Next step: redraft the f64 carried value (kept in $f20 across calls, sdc1 at 0x40($sp)) as a proper f64 local, and resolve the saved_reg_fp stand-in before compiling.",
+  "by": "claude-haiku-8",
+  "created_at": 1795950581.328248,
+  "score_before": 3370,
+  "score_after": 3370
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "Compiler profile discovery: target uses ldc1/sdc1 (double FP ops), which sn-n64-272-0001 cannot emit. Same C (rev 994993b9ef179df08f6f) scores 3370 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float but 2165 under sn-n64-272-0001-as0004 with identical flags (trial b3f5b5bda903485b4cbe). Use as0004 with try_compiler for this function; plain 0001 can never match the ldc1/sdc1 opcodes. Suggest(trial) needs an exact trial to apply the range.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795959388.345935,
+  "score_before": 3370,
+  "score_after": 2637
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "Compiler profile wrong for this function: target has ldc1/sdc1; use sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (trial b3f5b5bda903485b4cbe: 0001=3370, as0004=2165 on old source). rev 58888e6114ee990d7d3d fixes: D_80125340/44/48 as one s32[3] array (target `addiu $v1,%lo; lw 0/4/8($v1)`); second D_80093446 load signed (`lh`); D_800936D8 loop bound hoisted into a local (target keeps original index in $a1). Under as0004 that C scores 1439. Remaining: target maps arg3->$s6, var_s3->$s3, var_s2->$s2; ours arg3->$s2, var_s3->$s6, var_s2->$s3. Frame target 0x48 with sdc1 at 0x40 (8-byte hole at 0x10-0x17) vs ours 0x40 with sdc1 at 0x38. Target stores incoming $fp into D_800AD240 (uninitialized saved_reg_fp stand-in must land in $fp). Check `(s16) D_800936DC` comparison emits lh (target line 237).",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795959516.84731,
+  "score_before": 3370,
+  "score_after": 2637,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Compiler experiment on current best C (rev 58888e6114ee990d7d3d): sn-n64-272-0001-as0004=1439, own 0001 profile=2637, gcc-2.7.2-kmc=3804, 0004/0006=8555, sn-n64-281=8773. as0004 is the only plausible profile (target has ldc1/sdc1 which 0001 cannot emit); gcc-2.7.2-kmc despite 8/12 matched neighbours is far worse. 119 attempts / 2237 automatic trials have failed to reach near-match (best 1439 >> 50). Remaining diff is structural: register map target arg3->$s6,var_s3->$s3,var_s2->$s2 vs ours arg3->$s2,var_s3->$s6,var_s2->$s3; frame target 0x48 with sdc1 $f20 at 0x40 (8-byte hole 0x10-0x17) vs ours 0x40; target stores incoming $fp into D_800AD240 (saved_reg_fp stand-in is uninitialized). Full hand redraft needed; local repairs/permutations exhausted.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795964948.7439291,
+  "score_before": 2637,
+  "score_after": 2637
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Re-verified with try_compiler under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float: revision 58888e6114ee990d7d3d scores 1439 (96.1%) there; 0001 gives 2637. as0004 is mandatory (target has ldc1/sdc1). First diffs under as0004: target frame -0x48 with 10 saved regs at 0x18..0x3C and sdc1 $fs0 at 0x40; ours frame -0x40, same saves shifted down 8 bytes (0x10..0x34, sdc1 at 0x38) \u2014 the target has an extra 8-byte local area below the saves. Registers differ systematically: target var_s3=lui D_800936DE in $s3 and var_s2 in $s2, arg3 in $s6, arg2(temp_s7) in $s7, arg0 in $s4; ours var_s3 in $s6, var_s2 in $s3, arg3 in $s7. Target reads D_800936D8 with lh (signed), ours with the same, but `saved_reg_fp` is genuinely uninitialized in the target too ($fp is never written before `sh $fp, D_800AD240+...`) \u2014 do not 'fix' it. Target's double products use cvt.d.s/ldc1/mul.d/trunc.w.d exactly as the current C spells them.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795966389.913915,
+  "score_before": 2637,
+  "score_after": 2637
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "Profile probe: this saved C scores 3675 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (260 functions of this project were built with it), 4705 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795860066.8236952,
+  "score_before": 4705,
+  "score_after": 3675
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "Hard plateau: 370 insns, best 2215 under current profile (1015 under sn-n64-272-0001-as0004). Diff is 26 regalloc + 1 different + 1 extra: target has sdc1 $f20,0x40($sp) (one live FP callee-saved local) and ldc1 for D_80025DE8/D_80025DF8; candidate has 2x swc1 (f20+f21 live) and 2x lwc1 per double. Target reg map: s1=a0, s4=a0dup, s7=a1, s5=arg2, s6=arg3, s3=var_s3, s2=var_s2; candidate swaps s2<->s6 for arg3/var_s3 and s3/var_s2. Target stores sh $fp into D_800AD240: the m2c 'saved_reg_fp' uninitialized local is real original code (a bug) and must stay uninitialized while being allocated to $fp. Target's final func_80087E34 call passes the float as an INTEGER in $a1 (mfc1 $a1,$fs0), so this caller needs an s32 second parameter (old-style declaration), not f32. Target also reloads D_800936D8 in the search loop (already fixed by accepted edit temp_v1 != D_800936D8). Tried: compiler_experiments 11 profile/flag combos: as0004 1015 (best), current 2215, -mfp32 unchanged, -mfp64 worse (2305/1115), gcc-2.7.2-kmc 3385, 0004/0006 8070, gcc-2.8.1-pm 3994, 970404 9770. No match.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796005798.9381409,
+  "score_before": 2215,
+  "score_after": 2215
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Hard plateau: 370 insns; best 2215 under profile sn-n64-272-0001, 1015 under sn-n64-272-0001-as0004 (target has ldc1/sdc1, which 0001 cannot emit \u2014 likely wrong profile for this function). 9 agents, 100+ attempts, 2254 automatic trials, no near-match. Structural diffs in get_function(section=\"notes\"): target frame 0x48 with sdc1 $f20 at 0x40; target reg map s1=a0, s4=a0dup, s7=a1, s5=arg2, s6=arg3, s3=var_s3, s2=var_s2; uninitialized saved_reg_fp is original code (stored to D_800AD240); final func_80087E34 float passed as s32 in $a1. Next step: redraft from the machine draft with a proper f64 local (f20/sdc1 at 0x40) preserving register order, test with try_compiler under as0004; if byte-exact, use suggest(trial) to apply that profile for this function only.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796028599.687676,
+  "score_before": 2215,
+  "score_after": 2215
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "Hard plateau (100+ attempts, 9 agents). Target has native ldc1/sdc1; correct profile is sn-n64-272-0001-as0004, which scores 1015 on the saved best vs 2215 under 0001. Compiler sweep (compiler_experiments): gcc-2.7.2-kmc O1 -g 3385, kmc O2 12510, gcc-2.8.1-pm-sn-as 3994, sn-n64-272-0006 8070, as0004 O2 11020, as0004 -g inert 1015. Structural diff under as0004 is 57 register + 4 reorder + 3 insert + 3 delete + 1 branch target, cascading from prologue: target a3->$s6, var_s2->$s2, var_s3->$s3; candidate a3->$s2, var_s2->$s3, var_s3->$s6. Failed/inert source trials under as0004: u16->s16 for temp_s3/var_s2/var_s3 regressed to 1874; u16 declaration-order swap, removing orig_idx assignment, removing do/while(0) wrappers, arg3 type s32/u32/char*/S_func_8002FCDC_arg3*, M2C_FIELD->direct field access all stayed at 1015 (no output change). Merging the three func_80087E34 calls into one shared call regressed to 1980 and changed 5.0f from `lui $a1,0x40a0` to a .rdata lwc1. Full m2c draft regressed to 7489 (M2C_UNK globals -> lw/lh and sll 3 instead of sll 1, frame 0x40 instead of 0x48). saved_reg_fp is genuinely an uninitialized local: target stores `$fp` directly via `sh $fp` at D_800AD240 \u2014 do not \"fix\" it.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796037908.0139,
+  "score_before": 2215,
+  "score_after": 2215,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "Active 0001 splits double loads/spill into single-word instructions. Sharing the volume/pitch tail scored 2290 on active profile, 1090 on as0004 with explicit -G0 -mips3 -O1 -mgas -meb -mhard-float (trial 7b6de6a80cc16bc7ae83); implicit as0004 -O2 scored 9710. Exact-only suggest refused the trial. ROM uses s5 for clamped/scaled volume and s7 for pitch across the distance call; fp written to D_800AD240 has no visible definition in the target.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796419661.289345,
+  "score_before": 2215,
+  "score_after": 2215,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "Structured do/while voice-slot scan saved 1425 from 2215. Same source with as0004 explicit -O1 flags is 225, strictly register differences; position local is 220, trial 5e4a2350a756819fc96e. -g/-g2 no change, merging voice bank index/handle 856. Target's fp store has no preceding fp definition; assigning arg0 worsens. Next step: start from the 220 trial and use a full-width pitch local initialized from arg1 after the position/sound copies, narrowing explicitly only in the pitch calculation.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796428686.215553,
+  "score_before": 2215,
+  "score_after": 1425,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "Active 0001 still scores 1425, first mismatch split FP saves/loads. -mfp64 scored 1515, 0004/0006 7620. 0001-as0004 explicit -O1 with in-place arg1 pitch update scored 215 (bfd1d447921ec000850a); active operand swaps gave 1425 or worse. Target stores inherited $fp to D_800AD240; initializing saved_reg_fp to arg0 worsened to 2257 and is not supported by target. Next step: on diagnostic trial 215, test a separate signed-short entry copy of the sound ID used only after the bank-selection block, to steer the $s1/$s4 split without modifying the interface.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796477236.025464,
+  "score_before": 1425,
+  "score_after": 1425,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "Signed 16-bit pitch argument and signed table load led to 1415 (was 1425); alternate as0004 remains 215. Target stores inherited $fp; reported saved-C initialization caveat without guessing a new value. Normal assembler still splits four double FP memory ops.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796487184.084098,
+  "score_before": 1425,
+  "score_after": 1415,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "In-place signed pitch update using unsigned halfword table load improved active 1415\u21921400. Exact same C under as0004 explicit -O1 is 200 (3379632cc4d7ca3861b4), only register differences, notably a cycle target s6/s3/s2 versus candidate s2/s6/s3. Swap declaration order and -g unchanged, making both bank and sample locals signed worsened. Inherited $fp store still unresolved and saved C should not be treated as valid portable C.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796489651.689248,
+  "score_before": 1415,
+  "score_after": 1400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "Active 1400, as0004 O1 200. Changing saved_reg_fp width, temp_s5 signedness or bank width left 200. Canonical (s16)var_s2 != -1 worsened to 260; reversed compare unchanged. Zeroing the unresolved fp-derived store scores 491 and is not justified by target. Next step: inspect greg allocation priorities under as0004 if available, especially live ranges of arg3 and both bank/sample locals.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796492971.287976,
+  "score_before": 1400,
+  "score_after": 1400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "1400 active, 200 AS0004. Full target has no definition of fp before sh at the common tail, consistent with an uninitialized original source value; do not infer a zero initializer. Reusing bank local in 0x3E path scores 1405/205; pointer type/zero comparison neutral in AS0004.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796494677.962692,
+  "score_before": 1400,
+  "score_after": 1400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "Active 1400 unchanged; AS0004 O1 200. Explicit pointer-null and slot-index rewrites neutral; removing narrow bank comparison 2597 active; signed sample/bank pair 1059 AS0004, swapping initial assignments 260 AS0004. Main profile-independent differences are s2/s3/s6 cycle and v0/v1 swap for sample sentinel.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796495528.7037818,
+  "score_before": 1400,
+  "score_after": 1400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "Reconfirmed exact O1 AS0004 profile gets 200 vs 1400 active; default diagnostic O2 is 11075, so pass flags explicitly. Reversed sentinel operands, explicit early return at sentinel, and typed halfword table indexed access each leave identical active output. Reordering FS0 initialization worsens to 1615. The fp store remains semantically unresolved.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796501556.603144,
+  "score_before": 1400,
+  "score_after": 1400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "Active 1400 retained. AS0004 200; 0004 and 0006 each 7620, 970404 8925 at identical flags. On AS0004 a pointer parameter copy gets 210, swapping bank/sample declarations 200, direct signed sentinel 260. Uninitialized fp store remains a quality issue apparent in the original target too.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796505922.170789,
+  "score_before": 1400,
+  "score_after": 1400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "Verified 1400; signed halfword loads preserve identical output, volume /128 rewrite worsens to 1910. AS0004 still 200 with unused fifth parameter probe (the inner local shadows it); target does not initialize fp in its body, so do not treat successful assembly matching as resolution of this quality issue.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796509142.22451,
+  "score_before": 1400,
+  "score_after": 1400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "AS0004 -O1 still 200 with separate signed sentinel local; widening sample index to s32 got 495 and comparing the full shifted word got 490. Active profile 1400, with doubleword FP save/load split into pairs. Target saves/restores fp but stores its incoming value to D_800AD240 without assigning it, so this remains a source validity issue. Next step: inspect callers for incoming fp provenance before tuning the s2/s3/s6 register cycle further.\nIntroduced orig_idx for signed sentinel separately from raw sample; widened raw sample and compared shifted value in independent AS0004 trials.\n200 tie, 495 and 490 respectively.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796512140.160613,
+  "score_before": 1400,
+  "score_after": 1400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "Active baseline 1400, alternate AS0004 -O1 200. Explicit signed-extended sample index worsens AS0004 to 786; indexed u16 expression is neutral. Inspected five callers: no extra input established for fp. D_800AD240 has only two mapped users, both writers that store an unmodified incoming callee-saved register (this function fp; func_800302A4 s6). Do not view an uninitialized C local as a verified semantic reconstruction.\nInspected caller argument setup and both mapped users of D_800AD240; tried explicit sign extension for D_80093958 and zero as a diagnostic store value.\nIndexed u16 expression neutral; AS0004 sign extension 786, explicit zero 491 vs AS0004 200. No C input for the register value established.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796513243.543006,
+  "score_before": 1400,
+  "score_after": 1400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Reverified AS0004 -O1 score 200 (40 register-only differences); AS0004 defaults to -O2 in compiler_experiments, so always give explicit flags. Arg3, bank, and sample show a cyclic s2/s3/s6 allocation. Register qualifiers and debug flag were neutral; signed sample or explicit signed-ID staging worsened. Existing raw $fp store concern remains; no defined C source for that value established.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796522694.887213,
+  "score_before": 1400,
+  "score_after": 1400
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "[Released without compiling it once; notes not checked by a compile.] AS0004 -O1 still best diagnostic at 200; staged xyz gives 245, typed pointer 200, alias macro 210, ternary 705. No-caller-saves and no-strength-reduce tie. Source quality concern remains: the ROM stores inherited fp, not a defined C value.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796523638.1629162,
+  "score_before": 1400,
+  "score_after": 1400
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "The AS0004 diagnostic holds at 200; source still has an undefined stand-in for the inherited fp store. Default toolchain uses paired swc1 rather than sdc1 and holds at 1400. Investigate the origin and consumers of the stored halfword before accepting a matching draft.\nAS0004 declaration order, bank widening, typed vector pointer, and entry position alias; default profile !arg3 and bank widening.\nFirst three AS0004 variants tied at 200; alias regressed to 210. Default variants both 1400.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796528970.6107671,
+  "score_before": 1400,
+  "score_after": 1400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "D_800AD240 is a 24-halfword BSS array whose only mapped users are this function and func_800302A4. Both only store an inherited callee-saved register's low half ($fp here, $s6 there); no mapped reader. Likely a dead bookkeeping field with an originally indeterminate local, not a hidden argument. Initializing it from arg0 gives 2267 vs 1400 and removes the fp save; do not treat that as a reconstruction.\nInitialize the orphaned slot value from arg0 and inspect the second user of D_800AD240.\n2267 vs 1400; lost fp save; other user writes inherited s6.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796530252.753628,
+  "score_before": 1400,
+  "score_after": 1400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "The verified best 1400 reads an uninitialized local; initializing to arg0/0/arg2 instead scores 2267/1515/1600. Target $fp has no definition (save/store/restore only), so changing initialization cannot reproduce the original store. AS0004 improves to historic 200 but does not solve source quality.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796533058.680586,
+  "score_before": 2267,
+  "score_after": 1515,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "AS0004 O1 remains at 200: local positional-pointer alias 210, volatile saved_reg_fp 608, inner scope of bank/sample 200. Substituting arg0, zero or handle for inherited fp gave 1767/1767/1857 under active profile; these are not known semantic fixes. Target sh at 0x8003020C uses incoming fp; first inspected callers set only a0\u2013a3. Next step: inspect readers/writers of D_800AD240, including whether the slot field is read when D_800AD220 is zero, before attempting to match the inherited register store.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796534213.985238,
+  "score_before": 1767,
+  "score_after": 1767,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "D_800AD240 is a separate 48-byte BSS array preceding slotFadeTargets. Its only indexed users reported by get_data_unit are this routine and func_800302A4, which analogously writes inherited s6. Changing its declaration alone scored 1505 (best 1400); explicit typed zero or __builtin_frame_address(1) under AS0004 O1 scored 711/821 versus historical 200. Neither reproduces original value; no proof of a C match blocker beyond inherited-register semantics.\nInspect other BSS array users; test typed array and frame-address builtin.\nSecond user also writes an inherited register. Typed array alone did not improve score, and builtin changes prologue/allocation.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796537536.353773,
+  "score_before": 1400,
+  "score_after": 1400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "Target stores incoming fp at 0x8003020C; no observed assignment to fp or fifth argument on the inspected calls. A fifth short parameter scored 1500, destructive float accumulation 3630, u16 volume cast unchanged at 1400. AS0004 historical 200 remains diagnostic, with no source for the inherited value.\nFifth short parameter in place of uninitialized local\n1500 versus 1400; introduced a real stack argument load not present in target",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796538524.6787279,
+  "score_before": 1400,
+  "score_after": 1400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "Reverified 1400 after six local trials; narrow signed comparison changed the code (2475), float-zero and macro expansion were neutral. The first mismatch is paired float saves vs sdc1. The inherited fp halfword remains unresolved, so the historical AS0004 200 with an uninitialized local is not suitable to apply.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796539797.8488681,
+  "score_before": 1400,
+  "score_after": 1400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "Replacing the indeterminate store with arg1, arg2, or arg3 yielded 1600, 1600, and 1515 vs 1400; none has ROM support. Target stores incoming fp, and the second mapped writer stores incoming s6. AS0004 corrects paired FP spills diagnostically but does not resolve source validity.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796540742.821433,
+  "score_before": 1400,
+  "score_after": 1400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "The best C has a reported uninitialized halfword store. None of zero, arg0, or retaining the old value gave matching assembly. Four inspected callers do not establish an extra argument; in particular the menu cursor caller sets only a0\u2013a3 at the call.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796542830.7270029,
+  "score_before": 1400,
+  "score_after": 1400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "Data-unit cross-references show exactly two mapped users of D_800AD240, both writers. The twin has only save/store/restore references to s6, just as this target has only save/store/restore references to fp. Replacing the value with the sound handle or -1 scored 1857/1867 versus historical 1400 and is not supported by the ROM. Do not accept a source match that relies on an uninitialized automatic.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796544989.948975,
+  "score_before": 1400,
+  "score_after": 1400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "Slot halfword is now labelled slotFadeTargets in the data view; mapped users still only the two writers. Testing old slot value via volatile read missed at 2067 and removed the fp save. No verified pure-C representation of the incoming fp halfword; do not submit the UB candidate as a match.\nPreserve existing halfword with a volatile self-read\n2067; lost fp save and inserted a read the ROM lacks",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796548078.439789,
+  "score_before": 1400,
+  "score_after": 1400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "Verified 1400 in active profile: paired FP save/restore lost plus 40 register rows. Three declaration swaps unchanged; staging symbol base addresses worsened to 1777\u20132427. Main blocker remains the ROM storing incoming $fp as a halfword; existing C reads an uninitialized local and should not be accepted on exact bytes alone.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796552419.291879,
+  "score_before": 1400,
+  "score_after": 1400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "ROM stores incoming $fp at 0x8003020C; initializing the undefined local to zero scored 1767, and signed /128 scored 1910. Saved 1400 remains flagged for uninitialized read. Next step: trace callers' $fp and consumers of D_800AD240 in the emulator before more register tuning.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796553503.616595,
+  "score_before": 1400,
+  "score_after": 1400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "ROM uses $fp only for save, restore and the 0x8003020C store. Data crossrefs to D_800AD240 list only this routine and startPositionalSound, which also only stores to it. Removing the apparently write-only store scored 2382 in the active profile. VI 0 emulator hits were BSS clear only. Do not accept an uninitialized C local as a semantic fix.\nRemoved the D_800AD240 store in an ordinary compile; inspected its only other mapped user.\nScore 2382; removed store and changed frame. startPositionalSound writes $s6 to the same array.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796554888.4555242,
+  "score_before": 1400,
+  "score_after": 1400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "ROM writes incoming $fp to D_800AD240; the sibling startPositionalSound writes incoming $s6 to the same table, strengthening the evidence of a shared uninitialized source in the original. No defined pure-C equivalent identified. Frame/return-address builtins are non-equivalent and do not remove the added load or setup. Next step: trace live writes during gameplay to determine whether a consistent meaningful value exists.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796557453.8777988,
+  "score_before": 1400,
+  "score_after": 1400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
+ },
+ {
+  "function": "playSfxAtPosition",
+  "text": "Tried initializing the uninitialized $fp stand-in from the old table value as a diagnostic: score 2000 vs saved 1400, adds a six-instruction entry load and disturbs allocation; not equivalent. Call sites sampled pass four regular args and do not explicitly supply this value. Saved source still has a reported undefined read. Assembler variant previously reached 200 but does not resolve validity.\nSeeded the $fp stand-in from D_800AD240[D_800936D8] at entry.\nScore 2000; extra load/address sequence and $s2/$s6 allocation shift.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796571408.542651,
+  "score_before": 1400,
+  "score_after": 1400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
  }
 ]
