@@ -75,7 +75,7 @@ void func_80241A88_code_8022EED0(void) {
     s32 var_s5;
     s32 temp_a2;
     s32 var_a2;
-#define var_s2_2 var_s1
+#define var_s2_2 var_s2_3
     u8 var_s2_3;
     s32 var_v0;
     s8 *temp_s0_2;
@@ -97,7 +97,7 @@ void func_80241A88_code_8022EED0(void) {
     var_s6 = *(u8 *)&gSlotMenuState;
     D_80247DCA = 0;
     var_s5 = 0;
-    if ((u32)(var_s6 - 3) < 2U) {
+    if (*(u8 *)&gSlotMenuState == 3 || *(u8 *)&gSlotMenuState == 4) {
         if (*(u8 *)&gSlotMenuState == 3) {
             var_s6 = *(u8 *)((s8 *)&gSlotMenuState + 1);
             var_v1 = var_s6 - 1;
@@ -119,12 +119,10 @@ block_14:
             var_s5 = -0xC8;
             var_s2 = getHudSlotValue(*(u8 *)&D_800BCFAC);
             goto block_14;
-        case 40:
+        case 19: case 20: case 21: case 22: case 24: case 25: case 26: case 27: case 29: case 30: case 31: case 32: case 33: case 34: case 35: case 36: case 37: case 38: case 39: case 40:
             var_s1 = getHudSlotValue(*(u8 *)&D_800BCFAC);
             if (*(u8 *)((s8 *)&D_800BCFAC + 8) != 0) var_s1 = -var_s1;
             goto block_14;
-        case 2: case 4: case 6: case 8: case 10: case 12: case 14: case 16: case 18: case 20:
-        case 22: case 24: case 26: case 28: case 30: case 32: case 34: case 36: case 38:
         default:
             var_s5 = getHudSlotValue(*(u8 *)&D_800BCFAC);
             if (*(u8 *)((s8 *)&D_800BCFAC + 8) != 0) {
@@ -173,28 +171,29 @@ block_14:
         u8 *panelFlag = &D_800BCFB5;
         if (*panelFlag != 0) {
             drawHudText(TEXT(0x8C), panelFlag - 0xDC5, 0);
-            var_s3_2 = 0;
+            var_s3 = 0;
             do {
-                drawFillRect(&D_80247E24, 0xFFFF, (s16)(*(u16 *)&D_800BC1F0 + *(u16 *)((s8 *)&D_800BC1F0 + 0x12) + 0xA0), (s16)(D_800BC210[var_s3_2].y + 0x79));
-                if (var_s3_2 < *(u8 *)((s8 *)gameState + 0x84)) {
+                drawFillRect(&D_80247E24, 0xFFFF, (s16)(*(u16 *)&D_800BC1F0 + *(u16 *)((s8 *)&D_800BC1F0 + 0x12) + 0xA0), (s16)(D_800BC210[var_s3].y + 0x79));
+                if (var_s3 < *(u8 *)((s8 *)gameState + 0x84)) {
                     var_s2_3 = 0;
                     if (*(u8 *)((s8 *)&D_800BC1F0 + 0xEAE) == 0xA) {
-                        var_s2_3 = var_s3_2 == *(u8 *)((s8 *)&D_800BC1F0 + 0xDBB);
+                        var_s2_3 = var_s3 == *(u8 *)((s8 *)&D_800BC1F0 + 0xDBB);
                     }
-                    var_v0 = (-((hasSlotWithId(var_s3_2) & 0xFF) == 0) & 0xFF) | 0x7F;
-                    temp_s0_2 = (var_s3_2 * 0x38) + (s8 *)&D_800BC210;
+                    var_v0 = (-((hasSlotWithId(var_s3) & 0xFF) == 0) & 0xFF) | 0x7F;
+                    temp_s0_2 = (var_s3 * 0x38) + (s8 *)&D_800BC210;
                     setMenuItemValue((char *)temp_s0_2, var_v0);
                     drawPulsingHighlight(temp_s0_2, var_s2_3 & 0xFF, 0x1000);
-                    drawMenuCursor((s32 *)((var_s3_2 * 0x510) + (s8 *)gameState + 0xA9), temp_s0_2, 0);
+                    drawMenuCursor((s32 *)((var_s3 * 0x510) + (s8 *)gameState + 0xA9), temp_s0_2, 0);
                 }
-                temp_v0_2 = var_s3_2 + 1;
-                var_s3_2 = temp_v0_2;
+                temp_v0_2 = var_s3 + 1;
+                var_s3 = temp_v0_2;
                 var_a0 = 0xDD;
             } while (temp_v0_2 < 8);
         } else {
             temp_s0_3 = (*(u8 *)((s8 *)&D_800BCFB6) * 0x510) + 0xA8 + (s8 *)gameState;
             drawFillRect(&D_80247E2C, 0, (s16)(*(u16 *)((s8 *)&D_800BCFB6 - 0xDC6) + *(u16 *)((s8 *)&D_800BCFB6 - 0xDB4) + 0xA0), (s16)(*(u16 *)((s8 *)&D_800BCFB6 - 0xD90) + 0x79));
-            drawHudText(temp_s0_3 + 1, (u8 *)&D_800BCFB6 - 0xDC6, 0xFFFF);
+            var_s1 = (s32)((u8 *)&D_800BCFB6 - 0xDC6);
+            drawHudText(temp_s0_3 + 1, (u8 *)var_s1, 0xFFFF);
             temp_a2 = *(u16 *)((s8 *)&D_800BCFB6 - 0xDC6) + *(u16 *)((s8 *)&D_800BCFB6 - 0xDB4);
             temp_s3 = temp_a2 + 0x22;
             temp_s1 = *(u16 *)((s8 *)&D_800BCFB6 - 0xD90) + 0x33;
@@ -323,8 +322,9 @@ block_76:
 block_77:
             drawHudText(var_a0_2, var_a1, 0);
             return;
+        case 1: case 5: case 6: case 7: case 8: case 24: case 31: case 34: case 35: case 38: case 40: case 42:
+            return;
         default:
-        case 1: case 42:
             drawSlotSelectMenu(var_s5);
             return;
         }
