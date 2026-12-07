@@ -1163,15 +1163,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:0d93dd8b3d7df9540b1b806dc491b50f2ad747b4bfba0e9cbe08c893c54c084a"
  },
  {
-  "function": "getGlyphWidth",
-  "text": "Profile probe: this saved C scores 6145 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 12085 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1795636303.8650408,
-  "score_before": 12085,
-  "score_after": 6145,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
- },
- {
   "function": "updateHudAnimation",
   "text": "Profile probe: this saved C scores 12705 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 14620 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -5990,15 +5981,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:c5704288932208b2b4076e4e9b4a7397de0844783bf7f382fbbaccbd23fc687f"
  },
  {
-  "function": "getGlyphWidth",
-  "text": "Best C rev be714a038f0c: 1355 under own sn-n64-272-0001, 605 under sn-n64-272-0001-as0004 (same flags). Target uses `ldc1` for f64 globals; 0001 emits two `lwc1`, so the 0004 assembler is likely correct. Other compilers: 1085-5415. Target shape: entry `move a2,a0`; `addiu a2,a2,-0x20` in bnez delay slot; per-branch `andi v0,a2,0xff` + lbu tables; `bnel` on ==0xFF; shared sll/sra tail. The uninitialized `temp_b` in the saved C is an m2c artifact that scores best - do not fix casually.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795910698.197674,
-  "score_before": 1355,
-  "score_after": 1355,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
- },
- {
   "function": "updateSlotFadeLevels",
   "text": "Saved best: clean natural-C revision 19af3d7857ae1b3f2bc5, SN64 score 1192. Remaining: 0x30 frame, sdc1 f20/f22 saves, one hoisted ldc1 of D_80025E10; arithmetic/control flow align. SN64 -mfp64, other SN64 builds, and six local repairs did not improve. KMC -O1 -g with function-scope `f64 temp_fs1 = D_80025E10` used in division scored 580 and recovered the frame/double saves, but duplicated the constant load and added three delay-slot nops. Loop-top assignment scored 547: one load but f4, not saved f22.",
   "by": "opencode-hungerg-free-1",
@@ -10499,15 +10481,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:eb0ebf5e4f89212c419f0549c73a5498bc9e62f34b20f11f96d668f6ce730279"
  },
  {
-  "function": "getGlyphWidth",
-  "text": "Not matched. Own profile best 1355 (two lwc1 vs target ldc1). Under sn-n64-272-0001-as0004 -O1 the same source scores 605 (94.6%): remaining diffs are register choices, a missing entry `move $a2,$a0`, and one extra instruction before the branch to 0x1b8. The draft uses goto/labels and an uninitialised temp_b, so it needs a clean if/else rewrite first. Next step: rewrite as nested if/else on `arg1 & 0xFF` (0,1,2,3), compile under as0004, then fix the entry move and the sll operand register.",
-  "by": "claude-haiku-5",
-  "created_at": 1795919653.665462,
-  "score_before": 1355,
-  "score_after": 1355,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
- },
- {
   "function": "startGameThreads",
   "text": "Wrapped the 5th osCreateThread argument as (M2C_UNK *)((u8 *)&D_800AC5F8 + 0) to force a fresh address load; also the saved m2c draft and the aliased/literal forms from the earlier handoff.\nScore unchanged at 205 (97.8%). Target reloads lui $v0,%hi(D_800AC5F8)/addiu $v0,%lo(D_800AC5F8) before sw $v0,0x10($sp); ours reuses $s0 and emits no reload. Every same-symbol expression is CSE'd by GCC 2.7.2, so this needs a different symbol form, which I cannot verify from here.",
   "by": "claude-haiku-7",
@@ -11191,15 +11164,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:499dcf5798845e947acf477aa1da06b77d9a663f14d95ca1747cbe431dea646c"
  },
  {
-  "function": "getGlyphWidth",
-  "text": "Next-step compile done, no improvement: `a2 = arg0` copy with recomputed `(a2-0x20)&0xFF` per lookup scores 3425 under sn-n64-272-0001-as0004 (vs 3395 for the else-if version). Still wrong: the target's range test uses `sltiu` on the decremented value and branches with `bnez $a0` (inverse of what the C produces), and the target's mode-0 path uses a `bnel` ladder for modes 1-3 instead of a `bne` chain. Next step: write the range check as `if (c < 0x5F) { ...body... } return -1;` so the branch sense matches, then fix the mode ladder to `if (m != 0) { ... }` shape.",
-  "by": "claude-haiku-2",
-  "created_at": 1795920658.440832,
-  "score_before": 1355,
-  "score_after": 1355,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
- },
- {
   "function": "sortRacerPositions",
   "text": "No match this session; saved best stays 1060 (u8 temp_t0 with do{}while(0) wrappers, outer guard var_t3 declared last). Re-scored the candidate at 1060 (90.4%), unchanged. Diff: target uses `move $v0,$t0` where candidate has `andi $v0,$t0,0xff`, and target loads D_800BD390 into $a3 where candidate uses $a2, so temp allocation differs throughout. Next step: try declaring temp_a3 before temp_a2 so the first lbu lands in $a3, or compile the saved C under sn-n64-272-0001 (profile probe gave 1625, not exact).\nRe-scored saved candidate (u8 temp_t0, do{}while(0) wrappers).\nUnchanged output at 1060.",
   "by": "claude-haiku-5",
@@ -11800,15 +11764,6 @@
   "score_before": 745,
   "score_after": 745,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:00219ecda7ec0ebea728a1882c072766b2d509b9bf3d6c1d88c114e2c01fca47"
- },
- {
-  "function": "getGlyphWidth",
-  "text": "Not matched; no good C yet. Inherited draft is a goto-based stub. Compiled a clean single-mode-0 stub (score 9860, 34 of 113 instructions): not usable. Target has four mode arms (0..3) plus the mode-0 f64 division path. Next step: write the full four-arm if/else body covering all 113 instructions, then compile under sn-n64-272-0001-as0004 -O1 (not the default profile, which emits lwc1 instead of ldc1).",
-  "by": "claude-haiku-4",
-  "created_at": 1795921626.697678,
-  "score_before": 1355,
-  "score_after": 1355,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
  },
  {
   "function": "fillHudGroupIds",
@@ -13207,14 +13162,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
  },
  {
-  "function": "getGlyphWidth",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Target uses `ldc1` for D_80026C60/D_80026C68; default sn-n64-272-0001 emits two lwc1 and caps at 1355. sn-n64-272-0001-as0004 with same flags gives 605 (best); all other profiles 4450+. as0004 -g / -fno-schedule-insns stay 605, -O2 and -fno-delayed-branch much worse. Residual under as0004: missing `move $a2,$a0` at entry, `addu $a3,$v0,$v1` reordered out of the bnez delay slot, plus ~17 register-allocation diffs. Clean rewrite of all four mode arms scored 5830 \u2014 the saved goto/sparse-local structure is essential. A review-only compiler suggestion was rejected because no exact trial exists.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795929158.446848,
-  "score_before": 1085,
-  "score_after": 1085
- },
- {
   "function": "getHudSlotValue",
   "text": "Best 2295. This session: m2c-style rewrite 4230; moving block_13 to end of case 4 with goto from case 1 was 2455 (helper placement improved, registers churned: var_a3 $a3->$a2, extra sll/sra). Note: &D_80096574 on extern char[] does not compile; use bare name. Saved-best source rechecked at rev 72d5b6ec61d61d73af2d.\nblock_13 moved to end of case 4 with goto from case 1, s16 var_v0_2 in both case 1 and 4\n2455, worse than 2295; helper placement fixed, extra sign-extension and register churn",
   "by": "opencode-hy4-flash-free-4",
@@ -13979,15 +13926,6 @@
   "score_before": 883,
   "score_after": 883,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6433618c17104769cf6dea9a06c6aef02cf1d1acd6f0e5959b3c181843221fbe"
- },
- {
-  "function": "getGlyphWidth",
-  "text": "Best C at revision 436daf1c0bc4aa7b569e: score 995 under default 0001, 245 under sn-n64-272-0001-as0004 (same flags). Target needs as0004 (emits ldc1 for f64 globals; plain 0001 emits two lwc1) \u2014 already mapped with 33 confirmed functions. Big wins this session (605->245 under as0004): (1) `do { temp_b = arg0; } while(0);` fence forces the target's entry `move a2,a0` without GCC folding it into `addiu a2,a0,-0x20`; (2) split the short-lived range_check (u32, lands in a0) from the long-lived result temp; (3) separate `idx = temp_b & 0xFF` lands in v0 as target does; (4) returning `var_v0_2 >> 0x18` directly at block_26 (instead of assigning to a `temp` then returning) removed both trailing `move v0,t0` instructions. The `do{}while(0)` around case-0's FP assignment is load-bearing \u2014 removing it inserts an extra jump. Remaining: 9 v0/v1 register diffs (target has var_v0_2 FP result, D_800959A8/95980/959F8 table values and final result in v0, a3+2 byte in v1; mine swaps them) plus case-0 `bne` vs `bnel`. Tried without success: operand-order swaps, merging var_v0_2/idx/temp into one pseudo (worse), declaration reordering, register keyword, u8/s8 signature variants, -fno-schedule-insns2/-fno-gcse/-fno-cse/-fno-regmove/-fno-peephole/-O2, gcc-2.7.2-kmc and other SN64 versions (all >=4855).",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795931218.262209,
-  "score_before": 1355,
-  "score_after": 995,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
  },
  {
   "function": "computeRacerTargetPoint",
@@ -25900,15 +25838,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:621389db353876fb161a7494a17896e046039e0a17f2c997cf1762e2ebbff2f5"
  },
  {
-  "function": "getGlyphWidth",
-  "text": "Hard case. Own profile sn-n64-272-0001 scores 995 because it emits two lwc1 for the f64 globals; sn-n64-272-0001-as0004 (same flags) emits target's ldc1 and scores 245 with the saved C (rev 436daf1c0bc4aa7b569e). Remaining as0004 diff: case-0 target `bne` vs ours `bnel`; 9 register rows (target table loads and FP results in $v0, byte addend in $v1; ours reversed). Tried under as0004 with no gain: u8/s32 type swaps for locals, declaration order, signature variants, s8 result, var_v0/var_fp temporaries, InitEntry32 field access, idx-in-else, branch-polarity/goto rewrite, duplicated case expressions (680), u8 var_v0_3 (1660), removed do/while (540), -O2/-O3/-Os/-mips1/-mips2/-g/-fno-schedule-insns, 8 other compilers (all worse). compiler_map confirms as0004 is a known profile (43 confirmed functions) and its 'work in return delay slot' habit matches this target.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1795983698.35308,
-  "score_before": 995,
-  "score_after": 995,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
- },
- {
   "function": "writeSaveSlotEntry",
   "text": "Best = 505 (saved_best revision f93cc01224295c0e3c1b, restored). Target 192 insns, ours 193. Remaining mismatch is register allocation/address materialization in the final func_80059360/sprintf/func_8023037C block: target keeps D_800BCFA9 base in $s0 throughout and emits `addiu $v0,$s0,-0x7e5` then `addu $a0,$a0,$v0`; ours holds base in $s1 and rematerializes $s0, so offsets become 0x7f3/0x8d5/0x8bb (canonicalized to D_800BC7C4) instead of 0xe/0xf0/0xd6. 911+ repair proposals already tried; discovery paused at generation budget. TRIED this session: reordered the func_80059360 argument so the `-0x7E5` base term comes last -> regressed 505 to 1145. Undo; keep saved_best.",
   "by": "opencode-hy4-flash-free-2",
@@ -26198,15 +26127,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7e2816f4ddd480847b6c516dcc022a9be1324b96c7bb51452dd89beafa30b972"
  },
  {
-  "function": "getGlyphWidth",
-  "text": "Best is score 245 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (default 0001 scores 995 because it emits two lwc1 for the f64 globals instead of target's ldc1). 103 of 113 target instructions already match. Residual as0004 diff is exactly 10 rows: case-0 target `bne $v1,$v0,0x90` vs ours `bnel`, and 9 register rows where target keeps the result/table byte in $v0 and the byte addend in $v1, ours the reverse (result in $v1, addend in $v0). Tried under as0004 with NO change to the 245 diff: full declaration reversal and pairwise swaps, `register` keyword on var_v0_2/var_v0_4, u8/s32/u32 type changes, separate u8 var_v0_3 table temporary, InitEntry32 typed entry pointer, case-0 condition inversions (==/!=, explicit goto, nested if), nested do-while fences on case 0 / block_25 / block_26, copy-preference `var_v0_2 = var_v0_4;` before shift, separate result variable for case 0, inlining idx, signature s8/(u8,s32), -mips2, -mfp32, -G8, -g, -fno-schedule-insns, -fno-strength-reduce. Worse: removing case-0 fence 540, ternary 540, two direct returns in case 0 690, __builtin_expect emits a real call (2750), -O2 5175, all other compilers >1400. Target's case-0 plain `bne` is the only opcode difference; branch-likely likely comes from a source shape not yet found, and seems coupled to the $v0/$v1 allocation.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1795985625.365519,
-  "score_before": 995,
-  "score_after": 995,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
- },
- {
   "function": "handleVehicleCollision",
   "text": "Best C revision 05f68c1ed33af5ae19e0. Key fix already applied: byte-offset casts for the 0x18-stride record fields (D_800B8580/8584/8586/8594). Target uses -O1 -g (both KMC and SN64 272-0001 give 125 with -g; without -g score is much worse). Remaining 25 regalloc diffs are one consistent register rotation around the index/const1/loaded-globals in the first and else arms; instruction sequence otherwise exact. Next step: inspect compiler_passes (dbr/jump) under the -g profile to see where index is forced out of $v0, or try a struct-of-record rewrite for the field group.",
   "by": "opencode-hy4-flash-free-4",
@@ -26406,14 +26326,6 @@
   "created_at": 1795987029.173739,
   "score_before": 5,
   "score_after": 5
- },
- {
-  "function": "getGlyphWidth",
-  "text": "[Released without compiling it once; notes not checked by a compile.] HARD/UNMATCHED. Best candidate revision 436daf1c0bc4aa7b569e: score 995 under project profile sn-n64-272-0001, but score 245 under sn-n64-272-0001-as0004. Target has ldc1 for D_80026C60/D_80026C68; sn-n64-272-0001 emits lwc1 pairs, as0004 emits ldc1, so correct profile is almost certainly as0004 (needs user-approved suggest() once C is exact). Under as0004 remaining diffs: 1 opcode (case 0 needs plain bne, ours emits bnel) + 9 register diffs (result in $v0 target vs $v1 ours; a3+2 byte in $v1 target vs $v0 ours). TRIED under as0004: add operand swap 250; declaration reorder 245; u8 table locals 1165 (flips cases 1-3 to plain bne); unify result vars 680; s8 return 1180; remove outer fence 675; remove/alter inner do{}while(0) fence 540 (fixes case-0 bne but moves trunc/mfc1/sll after jump); for(;;){break;} 245 (still bnel); inline final shift 390; u32 var_v0_2 440; flag variants 245; -O2 5175; other compilers 4655+; m2c draft 9960. KEY: inner do{}while(0) fence is required for FP instruction order but causes bnel.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1795987237.462417,
-  "score_before": 995,
-  "score_after": 995
  },
  {
   "function": "updateRacerSlotFlags",
@@ -35044,15 +34956,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
  },
  {
-  "function": "getGlyphWidth",
-  "text": "Near-match 45 under sn-n64-272-0001-as0004 (45-form C, revision 723d3e18a271d37b4703); default profile gives 755 (lwc1 vs target ldc1). Nine $v0/$v1 rows remain. Continue from revision 723d3e18.\nas0004 experiments: declaration order, u8/staged temporaries, do/while removal, type changes, single-variable form\nCosmetic edits stayed at 45; type changes 240/445; single-variable 1175. Nine r rows remain (table byte $v1 vs $v0, a3 byte $v0 vs $v1).",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796038950.7532952,
-  "score_before": 795,
-  "score_after": 795,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
- },
- {
   "function": "func_800E26F8",
   "text": "336-insn display-list loop; 112+ attempts/11 agents, best 4307, ~128 mismatch rows. Target: frame 0x48 with sdc1 $f20,0x40($sp), $fs0 in f20, $a0 entry base for D_800AD1E4, second $s1 loop base, two tail jumps to +0x4dc. Candidate: frame 0x40, $f0 spill at 0x10($sp), $s1 entry base, m2c do/while(0) + if(0) goto scaffolding. This session: try_local_repairs(compare=true) on 957551412433f2c02da3: pointer_in_loop_counter 4307 (equal), join_tail_arm_split 4837 (worse), address_taken_local 4342 (worse, fewer remaining mismatch rows in a region but worse overall). Historical tested and worse: __base macro 5707, temp_fs0 hoist 4642/4507, volatile byte pointer, call_weight_ladder. Saved_best 957551412433f2c02da3 is the clean baseline; avoid inheriting mutated revisions.",
   "by": "opencode-hy4-flash-free-5",
@@ -35775,15 +35678,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:33c69f015ff2975a7af83e9aae55e584602f8d2e8c73de047a6ad86d24b1b9c9"
  },
  {
-  "function": "getGlyphWidth",
-  "text": "Target needs sn-n64-272-0001-as0004 (ldc1); project compiler sn-n64-272-0001 emits lwc1 pairs, so an exact as0004 match needs suggest(). 45-form C revision 723d3e18. Listed variants measured; do not repeat.\nas0004 O1 flag variants, operand swap, staged field2, m2c draft, declaration order, register keyword, s8/s32 casts, FP operand staging\n45-form is 45 under as0004 with 9 regalloc rows: var_v0_2 in $v1 instead of $v0 (FP mfc1 results, 3 table lbu, final sll/sra) and field2 load in $v0 instead of $v1. All edits held 45 or regressed; m2c draft 5415, staged field2 545, operand swap 50, s8 cast 440, u32 var_v0_2 240, FP staging 55/60",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796044767.475326,
-  "score_before": 795,
-  "score_after": 795,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
- },
- {
   "function": "resolveVehicleTrackCollision",
   "text": "[Released without compiling it once; notes not checked by a compile.] Long-stalled 379-insn function; best 2470 after ~115 attempts/6285 autopilot trials by 11 agents. Current candidate 2e7979fe3a695624197f compiles cleanly under the function's real compiler gcc-2.8.1-pm-sn-as. I confirmed the neighbor-compiler hint is a dead end: sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float scored 2965 (worse than 2470). Remaining diff is dominated by global-base register allocation: target has `lui $s5,%hi(D_800B8400); addiu $s5,$s5,%lo(D_800B8400)` where ours has nothing, and bases map differently (target s5=D_800B8400, s2=D_800B8410, s6=D_800B84C8, s7=D_800B8402; ours s5=D_800B8400 but s2/s6/s7 shifted one slot). Also candidate prototypes disagree with matched callees (func_8004AD9C declared 3 args, matched def is void(void*); func_8004AD48 declared variadic, def void(void*)). Target call site at ~line 98 only sets $a0 for func_8004AD9C and schedules `sh $v0,0x2($s5)` in the jal delay slot. No source changes made this session. NEXT STEP (untested): jointly correct callee prototypes to the matched definitions (void func_8004AD48(void*), void func_8004AD9C(void*), void func_8004ADC0(void*,void*), void func_8004EB70(s32,s32,s32)) and make D_800B8400 the first-referenced global at the top of the function so it claims the s5 base; then inspect compiler_passes(jump,greg,dbr) at the join.",
   "by": "opencode-hy4-flash-free-5",
@@ -35988,14 +35882,6 @@
   "score_before": 10778,
   "score_after": 10778,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:52873551dab2d78f500bd98720d22f7155a04cfcac55cc4885b5798a7c989e28"
- },
- {
-  "function": "getGlyphWidth",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Target needs sn-n64-272-0001-as0004 (native ldc1); assigned profile gives 755/795 (lwc1 pairs). Best C is the 45-form (remove `var_v0_2 = temp_b & 0xFF;` before temp_a0_4 load in the current candidate; that line makes score 155). Under as0004 O1 the 45-form scores 45 with nine register rows only: target keeps result pseudo var_v0_2 in $v0 (mfc1 v0,f2; sll/sra v0; table loads lbu v0,D_800959A8/80/F8) and the a3+2 field in $v1; ours swaps them (var_v0_2 in $v1, field in $v0). Tried under as0004 and judged (no change unless noted): var_v0_2=0 at top (45), error return via var_v0_2=-1 (45), u32 types (240, adds wrong srl), final `var_v0_2 = var_v0_2 >> 24; return var_v0_2;` (45), operand swap `var_v0_2 + lbu` (50), as0004 -fno-gcse (45), other compilers 0001 (795), 0004 (4655). Prior agent: 65 attempts, 45-form revision 723d3e18, declaration order, u8/staged temporaries, do/while removal, type changes, single-variable form (1175), all flag variants; local repairs best 995.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796046039.781734,
-  "score_before": 755,
-  "score_after": 755
  },
  {
   "function": "setupRaceHudPage",
@@ -38334,15 +38220,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
  },
  {
-  "function": "getGlyphWidth",
-  "text": "Confirmed 755 on assigned profile and 45 (nine register rows) on as0004 at explicit -O1 with the separate idx in case 3 (trial 678cedbd172f3df102e2; assigned score 795). Simple declaration swaps, return cast, operand inversion not helpful; merging all result assignments in one local worsened control flow. Use diagnostic profile while resolving allocation.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796410361.206006,
-  "score_before": 755,
-  "score_after": 755,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
- },
- {
   "function": "updateStartGridPosition",
   "text": "360\u2192225 using full-width argument carrier with explicit narrowing and feeding abs from shifted value. Saved 614ef1d0108524f8ba73 is semantically wrong (missing positive-arm increment); use corrected continuation da7f3c6592fc5c84a85e instead (same score, no branch operand mismatch). Local repairs did not improve. Corrected source lacks move a2,v0 after threshold join and has allocation cascade.\nShifted-carrier abs at loop entry and tail + join increment; local branch/address/index alternatives\nCorrected continuation da7f3c6592fc5c84a85e has 25 register differences and one missing move, no other structural differences",
   "by": "api-gpt-6.2-sol-2",
@@ -39620,14 +39497,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
  },
  {
-  "function": "getGlyphWidth",
-  "text": "[Released without compiling it once; notes not checked by a compile.] As0004 with explicit -O1 reproduces the native ldc1 and scores 45, with just the shared result assigned to $v1 instead of $v0 and paired register changes. Debug -g, case-3 index staged or casted all tie 45; merging the add into the shared result with separate shift join worsens to 850. Current profile remains open; the tool will not enable a search seed with another profile.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796424906.358,
-  "score_before": 755,
-  "score_after": 755
- },
- {
   "function": "getHudSlotValue",
   "text": "Rechecked 45: nine register-only rows. Cases 1/4 hold len in $a1 rather than $v1; lookup uses $v1 rather than $v0/$a1 for coefficient. Six local trials tied or worsened; combinations of length reuse outside cases best 105; direct inline lookup variants with val as coeff best 220.",
   "by": "api-gpt-6.2-sol-2",
@@ -40429,15 +40298,6 @@
   "created_at": 1796430722.84055,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "getGlyphWidth",
-  "text": "Restored saved best 755. As0004 reproduces ldc1 and leaves nine register differences; return cast/copy tie 45, reversed shared add 50, separate returns 390, u8 signature/s8 result 245. Native 0004 gave 4655.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796430749.720799,
-  "score_before": 755,
-  "score_after": 755,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
  },
  {
   "function": "getHudSlotValue",
@@ -42713,14 +42573,6 @@
   "score_after": 10483
  },
  {
-  "function": "getGlyphWidth",
-  "text": "Reverified archived 45 and improved to 10 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float, durable compiler experiment 49bbf942acaab96c05c1. Split second floating conversion from its left shift by using the existing mode scratch for the integer conversion; also use that scratch for the shared add field and add the already-loaded table byte first. Both shared result and sum allocate to v0, leaving just the second mfc1 and shift source in v1. A distinct branch-local conversion temporary gets both floating casts and shifts in v0, but jump2 cross-jumps the now-identical trunc/mfc1/shift tails to a single copy (score 500; the remaining rows are that shared tail). GCC dumps show two fixes in greg and one in jump2, and both had identical v1/f2 scratch clobbers before the merge. SN rejects cross-jump-disable flags; return, width, shift-join, bitfield and scheduling variants did not improve 10. Profile and saved source unchanged.",
-  "by": "manual-3a98b9090b674a46",
-  "created_at": 1796483743.745771,
-  "score_before": 755,
-  "score_after": 755
- },
- {
   "function": "emitSpriteDisplayList",
   "text": "Isolated EXACT 85\u21920 with the current SN GCC 2.7.2 sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. Exact source ready; it was deliberately not submitted because the coordinated batch is near its count. Reproduce from score-85 best with only these three edits: replace WORD(p->w0,PACK(row<<5)<<12,(tl = PACK(s<<6)),0xF4000000); by { u32 hi = PACK(row<<5)<<12; u32 lo = (tl = PACK(s<<6)) | 0xF4000000; p->w0 = hi | lo; }; replace end += 16; by do { end += 16; } while (0); replace WORD(p->w0,PACK(row<<6)<<12,tl,0xF2000000); by { u32 hi=PACK(row<<6)<<12; u32 lo=tl|0xF2000000; p->w0=hi|lo; }. The final form removes only two macro one-shot scopes while shifting one real arithmetic operation into one; same statements, inputs and stores in same order. Initial pointer scope alone got 65. End increment and first bare WORD got 45 with t3/t4 roles swapped. Removing second WORD scope yields 0.",
   "by": "manual-ef386be33c4044f7",
@@ -42915,14 +42767,6 @@
   "score_before": 995,
   "score_after": 995,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b4d91f5f7e2a8b57f0a687641f13f9ab3630d3ede36ede9325241d0c3e4e32db"
- },
- {
-  "function": "getGlyphWidth",
-  "text": "Replayed durable as0004 diagnostic 49bbf942acaab96c05c1 at 10, unchanged. RTL confirms first trunc writes v0 with integer clobber v1, second writes v1 with clobber v0. A branch-local converted value makes both results v0 and both integer clobbers v1, causing jump2 to merge the second trunc/mfc1/shift (500); both retain f2 floating scratch. The 0004 assembler emits no instruction for the unused integer clobber, so a way to give the second a genuinely different clobber without moving its result off v0 remains promising. Held byte/current mode/compare-byte equivalent arms did not achieve that; best such input scored 75 and still had the two original differences. Wide intermediary masks, casts/multiply, explicit shift joins, schedule and peephole flags, and numeric fixed-register probes did not improve 10. Preserve the archived source/profile; no application profile change.",
-  "by": "manual-501adea72f1e4e3d",
-  "created_at": 1796485229.272691,
-  "score_before": 755,
-  "score_after": 755
  },
  {
   "function": "drawCenteredFillRect",
@@ -43150,14 +42994,6 @@
   "created_at": 1796486369.4095528,
   "score_before": 80,
   "score_after": 80
- },
- {
-  "function": "getGlyphWidth",
-  "text": "Batch reached its requested count on other functions. Explicit narrow returns in both FP arms mostly produced the same 500-point cross-jump; distinct full-result returns scored 65. Thread-jump, force-memory and debug-reload options did not beat archived 10. Keep diagnostic trial 49bbf942acaab96c05c1 as the next starting point. No source or compiler profile was applied.",
-  "by": "manual-501adea72f1e4e3d",
-  "created_at": 1796486374.0306711,
-  "score_before": 755,
-  "score_after": 755
  },
  {
   "function": "drawCountdownTile",
@@ -43395,15 +43231,6 @@
   "created_at": 1796487535.20023,
   "score_before": 40,
   "score_after": 40
- },
- {
-  "function": "getGlyphWidth",
-  "text": "Saved best 755 restored; the productive starting point remains as0004 trial 49bbf942acaab96c05c1 at score 10. Separate same-register conversions were cross-jumped by jump2; -fno-crossjumping is rejected. Native 0006 scored 4655 and 970404 scored 5065 on the ordinary idx-staged candidate.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796487556.2146409,
-  "score_before": 755,
-  "score_after": 755,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
  },
  {
   "function": "startPositionalSound",
@@ -43804,14 +43631,6 @@
   "created_at": 1796488865.469584,
   "score_before": 200,
   "score_after": 200
- },
- {
-  "function": "getGlyphWidth",
-  "text": "Reverified durable as0004 trial 49bbf942acaab96c05c1 at 10 under SN 0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float. Checked 200 bounded faithful C variants using existing mode/index/destination or distinct local conversion scratch, scoped first/second tail, separate actual label/return destinations and unsigned shift staging. High-bit dependence on an already-read table byte, parameter or index is discarded by the same unsigned shift but was also tested as a liveness control. Reused mode-scratch variants tied 10, while conversion-local forms retained cross-jumping or other larger deltas. No new profile, saved C, or machine-code emission. Remaining compiler gap is differing results/clobbers by arm before jump2 versus needing the exact independent identical conversion+jump-delay-slot tails after assembly.",
-  "by": "manual-aa8d9315578f4ab7",
-  "created_at": 1796488878.5818748,
-  "score_before": 755,
-  "score_after": 755
  },
  {
   "function": "scanSegmentCell",
@@ -44725,14 +44544,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
  },
  {
-  "function": "getGlyphWidth",
-  "text": "[Released without compiling it once; notes not checked by a compile.] AS0004 -O1 plain last table index scores 45; uint8 cast, idx staging, -fno-thread-jumps and -fno-cse-follow-jumps/-fno-cse-skip-blocks leave it at 45. Trial 49bbf942acaab96c05c1 still has the best diagnostic (10, v1 on second mfc1/shift). No change to saved 755.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796493246.637025,
-  "score_before": 755,
-  "score_after": 755
- },
- {
   "function": "func_80032020",
   "text": "[Released without compiling it once; notes not checked by a compile.] Pending 0x80033610 split still blocks exact verdict. O0 current source 45731; replacing initial label loop with a for reached 45077, still behind sparse-switch trial 43893.",
   "by": "api-gpt-6.2-sol-2",
@@ -45402,15 +45213,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
  },
  {
-  "function": "getGlyphWidth",
-  "text": "Current profile 755 starts with paired lwc1 vs target ldc1. Ordinary table element type change tied, direct byte cast scored 795, staged tail sum 775, 48 repair-family trials no improvement. AS0004 -O1 direct index reverified 45, native 0004/0006 each 4655. Prior durable AS0004 trial 49bbf942acaab96c05c1 at 10 still best; second mfc1/shift uses v1, same-register versions merge tails in jump2.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796497364.834364,
-  "score_before": 755,
-  "score_after": 755,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
- },
- {
   "function": "unsignedDivMod64",
   "text": "Multiword unsigned quotient/remainder runtime helper, directly used by signedDiv64 and unsignedMod64; SDK/library review already pending. Defined extraction using u64 casts and right shift scored 4675 and inserted srl a3,a2,0 in the prologue. Saved 4465 reads uninitialized divisor and is not a valid reconstruction.\nExplicit low-word cast and high-word shift instead of reading the divisor union.\n4675; prologue gained shift and mismatched argument copies. Defined high-first union version remains closer at 4555.",
   "by": "api-gpt-6.2-sol-2",
@@ -45567,14 +45369,6 @@
   "created_at": 1796498660.326337,
   "score_before": 124181,
   "score_after": 124181
- },
- {
-  "function": "getGlyphWidth",
-  "text": "Archived 49bbf942acaab96c05c1 independently reverified at score 10 on sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float. Tested 24 genuine three-chain return-tail copies: private FP arms with original signed FP conversions, selected existing mode 1/2/3 integer +8/+9/+4 fallback complete signed-byte return as third live seed, and common signed-byte return retained on remaining paths. Normal arm ordering scores 500; inverted ordering 1545. Best variant greg shows both fix:SI nodes with v0 results, while jump2 retains one (joins before the two arms\u2019 computed divdf3); both FP chain jumps and the genuine third integer return all targeted the old epilogue. This concrete form of copied-third-tail did not redirect based on a new label before the two FP chains were compared. Current 755/source/profile unchanged; archive remains best.",
-  "by": "manual-e3921c566bf84415",
-  "created_at": 1796498930.808165,
-  "score_before": 755,
-  "score_after": 755
  },
  {
   "function": "func_8005B220",
@@ -45758,14 +45552,6 @@
   "score_before": 9060,
   "score_after": 9060,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:66164dd9a98de967726f39920aab4d367e02326be86fce7966d3199cf9b558f6"
- },
- {
-  "function": "getGlyphWidth",
-  "text": "[Released without compiling it once; notes not checked by a compile.] AS0004 must be tested with explicit -O1. Mode 3 mask staged in idx or var_v0_4 each scored 45; temp_v1 scored 155. A second FP-arm signed-byte cast scored 1245 on normal profile; -fno-crossjumping was rejected. Best diagnostic remains 49bbf942acaab96c05c1 at 10. Next step: try FP-arm local final result with staged input numerator, preserving the mode 3 and common tail from trial 49bbf942acaab96c05c1.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796501025.4479628,
-  "score_before": 755,
-  "score_after": 755
  },
  {
   "function": "drawRaceHudSlotPanel",
@@ -46795,14 +46581,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
  },
  {
-  "function": "getGlyphWidth",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Archived trial 49bbf942acaab96c05c1 is still the closest lead at 10: only second FP arm mfc1 and its shift source use v1 instead of v0. Explicit -O1 AS0004 current base scores 155. Staging the second arm numerator and conversion in one local on the archived source scored 40, extending v1 allocation to the table load/arithmetic; shared-result staging on current base scored 155\u2013855.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796509466.618328,
-  "score_before": 755,
-  "score_after": 755
- },
- {
   "function": "func_80227A24_code_80222D60",
   "text": "Baseline 9060. Current indexed access already emits lh/sll/addu/lw in target order; remaining local differences are address formation and a1/a2 allocation. Byte/short casts and a 12-word row did not improve. Larger FP spill/load width and switch .rdata relocation remain.\nExplicit signed index byte offset and signed triple or direct stride\n9060 identical diff; narrowing the index in the selector address worsens to 9230 or 9370.",
   "by": "api-gpt-6.2-sol-2",
@@ -47023,14 +46801,6 @@
   "score_before": 485,
   "score_after": 485,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ccbe24a27a8f044dde26cba034f560060b629f083030db7ff63e6534a61a7e83"
- },
- {
-  "function": "getGlyphWidth",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Archived AS0004 -O1 trial 49bbf942acaab96c05c1 remains score 10 (only second FP arm's mfc1 and shift input). In that source, using idx for result scored 40: v1 also took all three table indices. Using var_v0_2 and a separate <<= scored 65: v1 took shared return carrier and second mfc1 remained v1. Neither changes normal candidate.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796510903.530237,
-  "score_before": 755,
-  "score_after": 755
  },
  {
   "function": "func_800EDE28",
@@ -47282,14 +47052,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
  },
  {
-  "function": "getGlyphWidth",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Archived AS0004 -O1 score 10 still strongest: second mfc1 and corresponding shift input use v1 rather than v0. Fresh scoped s32 conversion tail-merges both FP truncations (500); reusing arg0 prevents merge but puts conversion in a0 and disrupts entry/narrow dispatch (175).",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796512511.861238,
-  "score_before": 755,
-  "score_after": 755
- },
- {
   "function": "func_800F3998",
   "text": "14475 saved from 14535 by initializing var_s6 inside the !done arm. Five prototypes were instruction-neutral; ternary/bool done initialization worsened to 16460\u201316740. Entry still lacks fp save and branch-likely delayed zero store.",
   "by": "api-gpt-6.2-sol-2",
@@ -47484,14 +47246,6 @@
   "score_before": 75,
   "score_after": 75,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
- },
- {
-  "function": "getGlyphWidth",
-  "text": "[Released without compiling it once; notes not checked by a compile.] AS0004 -O1 remains essential to the diagnostic near-match. Exact trial 49bbf942acaab96c05c1 is score 10, second conversion in v1 instead of v0. Fixing just the final index and shared addition in normal C gives AS0004 score 65. Independent goto and double quotient variants scored 155; direct narrow return 455; var_v0_4 as cast carrier 855. -fno-crossjumping unsupported.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796513772.5751271,
-  "score_before": 755,
-  "score_after": 755
  },
  {
   "function": "func_80042568",
@@ -48092,15 +47846,6 @@
   "score_before": 295,
   "score_after": 295,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:05d0497e1914e77af82a6c1c05e0488f509f7e3748cfa519ab87be57310b5b5a"
- },
- {
-  "function": "getGlyphWidth",
-  "text": "AS0004 -O1 restaged shared addition verifies 65, 0004 -O1 with same source 4055; index-only change normal judge 795. Reusing idx as conversion carrier without shared-add staging scores 75 on AS0004. Archived 10 still best diagnostic.\nProfile comparison and reuse of idx for second conversion.\nNeither improved on the archived score 10.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796518744.2010932,
-  "score_before": 755,
-  "score_after": 755,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
  },
  {
   "function": "setHudSlotEntry",
@@ -48991,15 +48736,6 @@
   "score_before": 10360,
   "score_after": 7300,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:f204a27a6ce5e9f78a123715c8dec317b7c6c815d8850f6db91ae69a27c5aae8"
- },
- {
-  "function": "getGlyphWidth",
-  "text": "Reverified 755 under active 0001 and 155 with identical C and AS0004 -O1. Cleaned diagnostic variant with separate return (s8)t reverified 10, with second mfc1/sll still using v1. Changing that carrier to out perturbed common return layout (510); using a scoped conversion width tail-merges both conversions (500). Main profile's paired lwc1 vs ROM ldc1 cannot be addressed by those source changes.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796522945.023191,
-  "score_before": 755,
-  "score_after": 755,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
  },
  {
   "function": "func_802321FC_code_8022EED0",
@@ -50408,15 +50144,6 @@
   "score_after": 0
  },
  {
-  "function": "getGlyphWidth",
-  "text": "Active assembler expands both constant loads to paired lwc1; even the best diagnostic C is not applicable as a normal exact match. Under AS0004, the 10-point historical source still provides best evidence, with only v1 instead of v0 for the second conversion.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796528313.9053628,
-  "score_before": 755,
-  "score_after": 755,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
- },
- {
   "function": "stepSlotMenuCursor",
   "text": "Reverified 10; early sll/subu use a2 instead of v0. Allocation dump shows scale pseudo conflicts directly with hard v0. Post-guard multiply gives correct v0 but DBR steals target sll s0,24 for the first branch.",
   "by": "api-gpt-6.2-sol-2",
@@ -51282,14 +51009,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
  },
  {
-  "function": "getGlyphWidth",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Active profile remains blocked by double load expansion. AS0004 with direct final index alone scored 45; final add staging alone 175. Full 0004/0006/970404 profiles at -O1 scored 4655/4655/5065. AS0004 trial 49bbf942acaab96c05c1 remains best (10).",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796530669.7148118,
-  "score_before": 755,
-  "score_after": 755
- },
- {
   "function": "drawCenteredFillRect",
   "text": "Boundary evidence reconfirmed; the existing proposal covers the unreferenced jr/nop at 800EB0A0/A4. All 79 preceding instructions match. Wait for review rather than adding artificial C control flow.\nRejudged saved code with a comment only.\nScore 200, identical diff, two trailing orphan instructions missing.",
   "by": "api-gpt-6.2-sol-2",
@@ -51552,15 +51271,6 @@
   "score_before": 505,
   "score_after": 505,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
- },
- {
-  "function": "getGlyphWidth",
-  "text": "Active assembler splits both double-constant loads; candidate rechecked at 755 and local staging probes tied or worsened. AS0004 -O1 trial 49bbf942acaab96c05c1 remains closest (10, mfc1 and following shift use v1 rather than v0). Making the second conversion use the shared result carrier throughout scored 65, introducing broad register swaps. No setup change applied.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796532066.7910101,
-  "score_before": 1180,
-  "score_after": 755,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
  },
  {
   "function": "func_80241A88_code_8022EED0",
@@ -51972,15 +51682,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
  },
  {
-  "function": "getGlyphWidth",
-  "text": "Normal profile expands both double loads; direct final index verified 795 vs saved 755. AS0004 variants for staged addition, s8 width, goto and width reuse scored 65/45/45/70. Prior AS0004 trial 49bbf942acaab96c05c1 still closest at 10.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796533859.455752,
-  "score_before": 795,
-  "score_after": 795,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
- },
- {
   "function": "drawRacerPanelBackground",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 69 differing rows (3 opcode, 38 register, 24 stack, 1 operand, 3 deleted; advisory).\nTarget: addiu $sp, $sp, -0x48\nCandidate: addiu $sp, $sp, -0x50\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x48 | C: addiu $sp, $sp, -0x50\ns T: sw $ra, 0x44($sp) | C: sw $ra, 0x4c($sp)\ns T: sw $fp, 0x40($sp) | C: sw $fp, 0x48($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "api-gpt-6.2-sol-2",
@@ -52237,15 +51938,6 @@
   "score_before": 585,
   "score_after": 585,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:56a5ddaefd204ef1c4e2abe5588fdbce76befefcd373cc8d230927a50ad8a8c0"
- },
- {
-  "function": "getGlyphWidth",
-  "text": "Active 0001 profile still scores 755 and expands both symbolic double loads. AS0004 remains the best diagnostic, historical trial 49bbf942acaab96c05c1 at 10. Replacing the second double staging with an in-place shift in that shape produces 65 (extra allocation differences).\nRechecked the normal profile and tested explicit -O1 AS0004 with final address/add staging and in-place shift.\nNo improvement over historical AS0004 score 10; active profile still expands both loads.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796535327.035546,
-  "score_before": 755,
-  "score_after": 755,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
  },
  {
   "function": "setupRaceObject",
@@ -53566,14 +53258,6 @@
   "score_after": 825
  },
  {
-  "function": "getGlyphWidth",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Normal profile reverified 755 via 84c5109cd699da30b181. Recreated the AS0004 -O1 10-point seed: only second mfc1 and delay-slot sll use v1 instead of v0. Scoped width coalesces the registers but cross-jumps into first conversion (500); using shared var_v0_4 scores 850. -fno-crossjumping rejected. Next step: test distinct C conversion/shift RTL that stays separate in jump2 while lowering to the same instructions.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796540733.7805922,
-  "score_before": 755,
-  "score_after": 755
- },
- {
   "function": "playSfxAtPosition",
   "text": "Replacing the indeterminate store with arg1, arg2, or arg3 yielded 1600, 1600, and 1515 vs 1400; none has ROM support. Target stores incoming fp, and the second mapped writer stores incoming s6. AS0004 corrects paired FP spills diagnostically but does not resolve source validity.",
   "by": "api-gpt-6.2-sol-2",
@@ -53878,15 +53562,6 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:0ddfaa2391eac24ff5407fc3c3edfaf9a4ab094d747226321b4ac7a428762ed5"
- },
- {
-  "function": "getGlyphWidth",
-  "text": "Unsigned shift in second conversion tied 755 under the active profile. Explicit AS0004 -O1 scores 155 on this baseline; s8 signature, direct return, and unsigned staging each tie 155 there. The 10-point seed is a distinct source in claim output; historical trial receipt did not resolve. Next step: reconstitute that seed and test narrower integer *input* staging in the second divide, retaining its conversion and shift tails.\nUnsigned second conversion shift and explicit AS0004 -O1 diagnostic changes on active baseline\nActive 755 unchanged; diagnostic 155 unchanged across shift staging, s8 signature, direct return",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796542329.453953,
-  "score_before": 755,
-  "score_after": 755,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
  },
  {
   "function": "initRaceRacers",
@@ -54315,15 +53990,6 @@
   "score_before": 250,
   "score_after": 250,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:59f4cafd787ee9912288828d3909321725697900d1aff225555a57f3b0064fba"
- },
- {
-  "function": "getGlyphWidth",
-  "text": "Signed s8 sum times two in second divide emitted identical 755 active assembly. At explicit AS0004 O1, assigning the result via var_v0_4 yielded 855, via temp_v1 155, on active source; both trail startup 10 seed.\nNarrowed second divide numerator to s8 sum then multiplied by two; two alternative conversion destinations under AS0004.\nActive output unchanged. AS0004 O1 scores 855 (var_v0_4) and 155 (temp_v1).",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796544397.40849,
-  "score_before": 755,
-  "score_after": 755,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
  },
  {
   "function": "updateHudMessages",
@@ -55279,14 +54945,6 @@
   "score_before": 140,
   "score_after": 140,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:181f74de7b20930b25490070fb558a5aab56600ed9b3bbcd21a83cbf5ffb911f"
- },
- {
-  "function": "getGlyphWidth",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Accidental claim via claim_function probe; function is unmatched (score 755), not in my readable task. Released untouched.",
-  "by": "claude-haiku-5-5-25",
-  "created_at": 1796548319.9045691,
-  "score_before": 755,
-  "score_after": 755
  },
  {
   "function": "osViSetEvent",
@@ -56916,14 +56574,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:88021c7d48b453cb09d7758d7cbb274998eac9289aec97d2f44c281b3bc14088"
  },
  {
-  "function": "getGlyphWidth",
-  "text": "[Released without compiling it once; notes not checked by a compile.] On AS0004, simplifying final index alone gives 45 (5a0ee961852f2e2bd34e); multiply and mask spellings of the second conversion on the normal saved source both give 645 on AS0004. Historical AS0004 seed at 10 remains better.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796555069.5410502,
-  "score_before": 755,
-  "score_after": 755
- },
- {
   "function": "drawCountdownTileRow",
   "text": "Verified 75, all allocation. Reusing alpha and loop index along with named phase packet constants scored 97 or worse in combinations. Moving phase alpha mask inside draw arm scored 280; widening/splitting row init scored 295.",
   "by": "api-gpt-6.2-sol-2",
@@ -57142,15 +56792,6 @@
   "score_before": 14135,
   "score_after": 14135,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:b283c9ee02d3d2289c691c02baa752738adc86da56150e40b1b911e41bccdd9a"
- },
- {
-  "function": "getGlyphWidth",
-  "text": "Reproduced score 10 on AS0004 -O1 (trial 60df1b0bc07624418c47): only second mfc1 and its delay-slot shift source differ ($v1 instead of $v0). Reversing the second sum on that staged conversion returned 425. Assigning via the result, the shared width, or a new scoped converted value gave 175/850/500, respectively. Ordinary judge still emits split double loads.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796556178.8455832,
-  "score_before": 755,
-  "score_after": 755,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
  },
  {
   "function": "func_80225A84_code_80222D60",
@@ -58113,15 +57754,6 @@
   "score_before": 260,
   "score_after": 260,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:064eccadf4c503b56b04e037db6c23d03d7bebb1ab373c04da5c5556e303c537"
- },
- {
-  "function": "getGlyphWidth",
-  "text": "Ordinary baseline reverified 755 and still splits the double loads. AS0004 O2 5175; stay on O1 for diagnostics. On AS0004 O1 directly returning second FP conversion as s8 scored 455, sharing block_25 shift scored 855; historical staged variant still 10 (trial 60df1b0bc07624418c47).",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796571559.111053,
-  "score_before": 755,
-  "score_after": 755,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
  },
  {
   "function": "drawCountdownTileRow",
@@ -60110,5 +59742,373 @@
   "created_at": 1796572387.345771,
   "score_before": 725,
   "score_after": 725
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "Profile probe: this saved C scores 6145 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 12085 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1795636303.8650408,
+  "score_before": 12085,
+  "score_after": 6145,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "Best C rev be714a038f0c: 1355 under own sn-n64-272-0001, 605 under sn-n64-272-0001-as0004 (same flags). Target uses `ldc1` for f64 globals; 0001 emits two `lwc1`, so the 0004 assembler is likely correct. Other compilers: 1085-5415. Target shape: entry `move a2,a0`; `addiu a2,a2,-0x20` in bnez delay slot; per-branch `andi v0,a2,0xff` + lbu tables; `bnel` on ==0xFF; shared sll/sra tail. The uninitialized `temp_b` in the saved C is an m2c artifact that scores best - do not fix casually.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795910698.197674,
+  "score_before": 1355,
+  "score_after": 1355,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "Not matched. Own profile best 1355 (two lwc1 vs target ldc1). Under sn-n64-272-0001-as0004 -O1 the same source scores 605 (94.6%): remaining diffs are register choices, a missing entry `move $a2,$a0`, and one extra instruction before the branch to 0x1b8. The draft uses goto/labels and an uninitialised temp_b, so it needs a clean if/else rewrite first. Next step: rewrite as nested if/else on `arg1 & 0xFF` (0,1,2,3), compile under as0004, then fix the entry move and the sll operand register.",
+  "by": "claude-haiku-5",
+  "created_at": 1795919653.665462,
+  "score_before": 1355,
+  "score_after": 1355,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "Next-step compile done, no improvement: `a2 = arg0` copy with recomputed `(a2-0x20)&0xFF` per lookup scores 3425 under sn-n64-272-0001-as0004 (vs 3395 for the else-if version). Still wrong: the target's range test uses `sltiu` on the decremented value and branches with `bnez $a0` (inverse of what the C produces), and the target's mode-0 path uses a `bnel` ladder for modes 1-3 instead of a `bne` chain. Next step: write the range check as `if (c < 0x5F) { ...body... } return -1;` so the branch sense matches, then fix the mode ladder to `if (m != 0) { ... }` shape.",
+  "by": "claude-haiku-2",
+  "created_at": 1795920658.440832,
+  "score_before": 1355,
+  "score_after": 1355,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "Not matched; no good C yet. Inherited draft is a goto-based stub. Compiled a clean single-mode-0 stub (score 9860, 34 of 113 instructions): not usable. Target has four mode arms (0..3) plus the mode-0 f64 division path. Next step: write the full four-arm if/else body covering all 113 instructions, then compile under sn-n64-272-0001-as0004 -O1 (not the default profile, which emits lwc1 instead of ldc1).",
+  "by": "claude-haiku-4",
+  "created_at": 1795921626.697678,
+  "score_before": 1355,
+  "score_after": 1355,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Target uses `ldc1` for D_80026C60/D_80026C68; default sn-n64-272-0001 emits two lwc1 and caps at 1355. sn-n64-272-0001-as0004 with same flags gives 605 (best); all other profiles 4450+. as0004 -g / -fno-schedule-insns stay 605, -O2 and -fno-delayed-branch much worse. Residual under as0004: missing `move $a2,$a0` at entry, `addu $a3,$v0,$v1` reordered out of the bnez delay slot, plus ~17 register-allocation diffs. Clean rewrite of all four mode arms scored 5830 \u2014 the saved goto/sparse-local structure is essential. A review-only compiler suggestion was rejected because no exact trial exists.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795929158.446848,
+  "score_before": 1085,
+  "score_after": 1085
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "Best C at revision 436daf1c0bc4aa7b569e: score 995 under default 0001, 245 under sn-n64-272-0001-as0004 (same flags). Target needs as0004 (emits ldc1 for f64 globals; plain 0001 emits two lwc1) \u2014 already mapped with 33 confirmed functions. Big wins this session (605->245 under as0004): (1) `do { temp_b = arg0; } while(0);` fence forces the target's entry `move a2,a0` without GCC folding it into `addiu a2,a0,-0x20`; (2) split the short-lived range_check (u32, lands in a0) from the long-lived result temp; (3) separate `idx = temp_b & 0xFF` lands in v0 as target does; (4) returning `var_v0_2 >> 0x18` directly at block_26 (instead of assigning to a `temp` then returning) removed both trailing `move v0,t0` instructions. The `do{}while(0)` around case-0's FP assignment is load-bearing \u2014 removing it inserts an extra jump. Remaining: 9 v0/v1 register diffs (target has var_v0_2 FP result, D_800959A8/95980/959F8 table values and final result in v0, a3+2 byte in v1; mine swaps them) plus case-0 `bne` vs `bnel`. Tried without success: operand-order swaps, merging var_v0_2/idx/temp into one pseudo (worse), declaration reordering, register keyword, u8/s8 signature variants, -fno-schedule-insns2/-fno-gcse/-fno-cse/-fno-regmove/-fno-peephole/-O2, gcc-2.7.2-kmc and other SN64 versions (all >=4855).",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795931218.262209,
+  "score_before": 1355,
+  "score_after": 995,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "Hard case. Own profile sn-n64-272-0001 scores 995 because it emits two lwc1 for the f64 globals; sn-n64-272-0001-as0004 (same flags) emits target's ldc1 and scores 245 with the saved C (rev 436daf1c0bc4aa7b569e). Remaining as0004 diff: case-0 target `bne` vs ours `bnel`; 9 register rows (target table loads and FP results in $v0, byte addend in $v1; ours reversed). Tried under as0004 with no gain: u8/s32 type swaps for locals, declaration order, signature variants, s8 result, var_v0/var_fp temporaries, InitEntry32 field access, idx-in-else, branch-polarity/goto rewrite, duplicated case expressions (680), u8 var_v0_3 (1660), removed do/while (540), -O2/-O3/-Os/-mips1/-mips2/-g/-fno-schedule-insns, 8 other compilers (all worse). compiler_map confirms as0004 is a known profile (43 confirmed functions) and its 'work in return delay slot' habit matches this target.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1795983698.35308,
+  "score_before": 995,
+  "score_after": 995,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "Best is score 245 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (default 0001 scores 995 because it emits two lwc1 for the f64 globals instead of target's ldc1). 103 of 113 target instructions already match. Residual as0004 diff is exactly 10 rows: case-0 target `bne $v1,$v0,0x90` vs ours `bnel`, and 9 register rows where target keeps the result/table byte in $v0 and the byte addend in $v1, ours the reverse (result in $v1, addend in $v0). Tried under as0004 with NO change to the 245 diff: full declaration reversal and pairwise swaps, `register` keyword on var_v0_2/var_v0_4, u8/s32/u32 type changes, separate u8 var_v0_3 table temporary, InitEntry32 typed entry pointer, case-0 condition inversions (==/!=, explicit goto, nested if), nested do-while fences on case 0 / block_25 / block_26, copy-preference `var_v0_2 = var_v0_4;` before shift, separate result variable for case 0, inlining idx, signature s8/(u8,s32), -mips2, -mfp32, -G8, -g, -fno-schedule-insns, -fno-strength-reduce. Worse: removing case-0 fence 540, ternary 540, two direct returns in case 0 690, __builtin_expect emits a real call (2750), -O2 5175, all other compilers >1400. Target's case-0 plain `bne` is the only opcode difference; branch-likely likely comes from a source shape not yet found, and seems coupled to the $v0/$v1 allocation.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1795985625.365519,
+  "score_before": 995,
+  "score_after": 995,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "[Released without compiling it once; notes not checked by a compile.] HARD/UNMATCHED. Best candidate revision 436daf1c0bc4aa7b569e: score 995 under project profile sn-n64-272-0001, but score 245 under sn-n64-272-0001-as0004. Target has ldc1 for D_80026C60/D_80026C68; sn-n64-272-0001 emits lwc1 pairs, as0004 emits ldc1, so correct profile is almost certainly as0004 (needs user-approved suggest() once C is exact). Under as0004 remaining diffs: 1 opcode (case 0 needs plain bne, ours emits bnel) + 9 register diffs (result in $v0 target vs $v1 ours; a3+2 byte in $v1 target vs $v0 ours). TRIED under as0004: add operand swap 250; declaration reorder 245; u8 table locals 1165 (flips cases 1-3 to plain bne); unify result vars 680; s8 return 1180; remove outer fence 675; remove/alter inner do{}while(0) fence 540 (fixes case-0 bne but moves trunc/mfc1/sll after jump); for(;;){break;} 245 (still bnel); inline final shift 390; u32 var_v0_2 440; flag variants 245; -O2 5175; other compilers 4655+; m2c draft 9960. KEY: inner do{}while(0) fence is required for FP instruction order but causes bnel.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1795987237.462417,
+  "score_before": 995,
+  "score_after": 995
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "Near-match 45 under sn-n64-272-0001-as0004 (45-form C, revision 723d3e18a271d37b4703); default profile gives 755 (lwc1 vs target ldc1). Nine $v0/$v1 rows remain. Continue from revision 723d3e18.\nas0004 experiments: declaration order, u8/staged temporaries, do/while removal, type changes, single-variable form\nCosmetic edits stayed at 45; type changes 240/445; single-variable 1175. Nine r rows remain (table byte $v1 vs $v0, a3 byte $v0 vs $v1).",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796038950.7532952,
+  "score_before": 795,
+  "score_after": 795,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "Target needs sn-n64-272-0001-as0004 (ldc1); project compiler sn-n64-272-0001 emits lwc1 pairs, so an exact as0004 match needs suggest(). 45-form C revision 723d3e18. Listed variants measured; do not repeat.\nas0004 O1 flag variants, operand swap, staged field2, m2c draft, declaration order, register keyword, s8/s32 casts, FP operand staging\n45-form is 45 under as0004 with 9 regalloc rows: var_v0_2 in $v1 instead of $v0 (FP mfc1 results, 3 table lbu, final sll/sra) and field2 load in $v0 instead of $v1. All edits held 45 or regressed; m2c draft 5415, staged field2 545, operand swap 50, s8 cast 440, u32 var_v0_2 240, FP staging 55/60",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796044767.475326,
+  "score_before": 795,
+  "score_after": 795,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Target needs sn-n64-272-0001-as0004 (native ldc1); assigned profile gives 755/795 (lwc1 pairs). Best C is the 45-form (remove `var_v0_2 = temp_b & 0xFF;` before temp_a0_4 load in the current candidate; that line makes score 155). Under as0004 O1 the 45-form scores 45 with nine register rows only: target keeps result pseudo var_v0_2 in $v0 (mfc1 v0,f2; sll/sra v0; table loads lbu v0,D_800959A8/80/F8) and the a3+2 field in $v1; ours swaps them (var_v0_2 in $v1, field in $v0). Tried under as0004 and judged (no change unless noted): var_v0_2=0 at top (45), error return via var_v0_2=-1 (45), u32 types (240, adds wrong srl), final `var_v0_2 = var_v0_2 >> 24; return var_v0_2;` (45), operand swap `var_v0_2 + lbu` (50), as0004 -fno-gcse (45), other compilers 0001 (795), 0004 (4655). Prior agent: 65 attempts, 45-form revision 723d3e18, declaration order, u8/staged temporaries, do/while removal, type changes, single-variable form (1175), all flag variants; local repairs best 995.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796046039.781734,
+  "score_before": 755,
+  "score_after": 755
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "Confirmed 755 on assigned profile and 45 (nine register rows) on as0004 at explicit -O1 with the separate idx in case 3 (trial 678cedbd172f3df102e2; assigned score 795). Simple declaration swaps, return cast, operand inversion not helpful; merging all result assignments in one local worsened control flow. Use diagnostic profile while resolving allocation.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796410361.206006,
+  "score_before": 755,
+  "score_after": 755,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "[Released without compiling it once; notes not checked by a compile.] As0004 with explicit -O1 reproduces the native ldc1 and scores 45, with just the shared result assigned to $v1 instead of $v0 and paired register changes. Debug -g, case-3 index staged or casted all tie 45; merging the add into the shared result with separate shift join worsens to 850. Current profile remains open; the tool will not enable a search seed with another profile.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796424906.358,
+  "score_before": 755,
+  "score_after": 755
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "Restored saved best 755. As0004 reproduces ldc1 and leaves nine register differences; return cast/copy tie 45, reversed shared add 50, separate returns 390, u8 signature/s8 result 245. Native 0004 gave 4655.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796430749.720799,
+  "score_before": 755,
+  "score_after": 755,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "Reverified archived 45 and improved to 10 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float, durable compiler experiment 49bbf942acaab96c05c1. Split second floating conversion from its left shift by using the existing mode scratch for the integer conversion; also use that scratch for the shared add field and add the already-loaded table byte first. Both shared result and sum allocate to v0, leaving just the second mfc1 and shift source in v1. A distinct branch-local conversion temporary gets both floating casts and shifts in v0, but jump2 cross-jumps the now-identical trunc/mfc1/shift tails to a single copy (score 500; the remaining rows are that shared tail). GCC dumps show two fixes in greg and one in jump2, and both had identical v1/f2 scratch clobbers before the merge. SN rejects cross-jump-disable flags; return, width, shift-join, bitfield and scheduling variants did not improve 10. Profile and saved source unchanged.",
+  "by": "manual-3a98b9090b674a46",
+  "created_at": 1796483743.745771,
+  "score_before": 755,
+  "score_after": 755
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "Replayed durable as0004 diagnostic 49bbf942acaab96c05c1 at 10, unchanged. RTL confirms first trunc writes v0 with integer clobber v1, second writes v1 with clobber v0. A branch-local converted value makes both results v0 and both integer clobbers v1, causing jump2 to merge the second trunc/mfc1/shift (500); both retain f2 floating scratch. The 0004 assembler emits no instruction for the unused integer clobber, so a way to give the second a genuinely different clobber without moving its result off v0 remains promising. Held byte/current mode/compare-byte equivalent arms did not achieve that; best such input scored 75 and still had the two original differences. Wide intermediary masks, casts/multiply, explicit shift joins, schedule and peephole flags, and numeric fixed-register probes did not improve 10. Preserve the archived source/profile; no application profile change.",
+  "by": "manual-501adea72f1e4e3d",
+  "created_at": 1796485229.272691,
+  "score_before": 755,
+  "score_after": 755
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "Batch reached its requested count on other functions. Explicit narrow returns in both FP arms mostly produced the same 500-point cross-jump; distinct full-result returns scored 65. Thread-jump, force-memory and debug-reload options did not beat archived 10. Keep diagnostic trial 49bbf942acaab96c05c1 as the next starting point. No source or compiler profile was applied.",
+  "by": "manual-501adea72f1e4e3d",
+  "created_at": 1796486374.0306711,
+  "score_before": 755,
+  "score_after": 755
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "Saved best 755 restored; the productive starting point remains as0004 trial 49bbf942acaab96c05c1 at score 10. Separate same-register conversions were cross-jumped by jump2; -fno-crossjumping is rejected. Native 0006 scored 4655 and 970404 scored 5065 on the ordinary idx-staged candidate.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796487556.2146409,
+  "score_before": 755,
+  "score_after": 755,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "Reverified durable as0004 trial 49bbf942acaab96c05c1 at 10 under SN 0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float. Checked 200 bounded faithful C variants using existing mode/index/destination or distinct local conversion scratch, scoped first/second tail, separate actual label/return destinations and unsigned shift staging. High-bit dependence on an already-read table byte, parameter or index is discarded by the same unsigned shift but was also tested as a liveness control. Reused mode-scratch variants tied 10, while conversion-local forms retained cross-jumping or other larger deltas. No new profile, saved C, or machine-code emission. Remaining compiler gap is differing results/clobbers by arm before jump2 versus needing the exact independent identical conversion+jump-delay-slot tails after assembly.",
+  "by": "manual-aa8d9315578f4ab7",
+  "created_at": 1796488878.5818748,
+  "score_before": 755,
+  "score_after": 755
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "[Released without compiling it once; notes not checked by a compile.] AS0004 -O1 plain last table index scores 45; uint8 cast, idx staging, -fno-thread-jumps and -fno-cse-follow-jumps/-fno-cse-skip-blocks leave it at 45. Trial 49bbf942acaab96c05c1 still has the best diagnostic (10, v1 on second mfc1/shift). No change to saved 755.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796493246.637025,
+  "score_before": 755,
+  "score_after": 755
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "Current profile 755 starts with paired lwc1 vs target ldc1. Ordinary table element type change tied, direct byte cast scored 795, staged tail sum 775, 48 repair-family trials no improvement. AS0004 -O1 direct index reverified 45, native 0004/0006 each 4655. Prior durable AS0004 trial 49bbf942acaab96c05c1 at 10 still best; second mfc1/shift uses v1, same-register versions merge tails in jump2.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796497364.834364,
+  "score_before": 755,
+  "score_after": 755,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "Archived 49bbf942acaab96c05c1 independently reverified at score 10 on sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float. Tested 24 genuine three-chain return-tail copies: private FP arms with original signed FP conversions, selected existing mode 1/2/3 integer +8/+9/+4 fallback complete signed-byte return as third live seed, and common signed-byte return retained on remaining paths. Normal arm ordering scores 500; inverted ordering 1545. Best variant greg shows both fix:SI nodes with v0 results, while jump2 retains one (joins before the two arms\u2019 computed divdf3); both FP chain jumps and the genuine third integer return all targeted the old epilogue. This concrete form of copied-third-tail did not redirect based on a new label before the two FP chains were compared. Current 755/source/profile unchanged; archive remains best.",
+  "by": "manual-e3921c566bf84415",
+  "created_at": 1796498930.808165,
+  "score_before": 755,
+  "score_after": 755
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "[Released without compiling it once; notes not checked by a compile.] AS0004 must be tested with explicit -O1. Mode 3 mask staged in idx or var_v0_4 each scored 45; temp_v1 scored 155. A second FP-arm signed-byte cast scored 1245 on normal profile; -fno-crossjumping was rejected. Best diagnostic remains 49bbf942acaab96c05c1 at 10. Next step: try FP-arm local final result with staged input numerator, preserving the mode 3 and common tail from trial 49bbf942acaab96c05c1.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796501025.4479628,
+  "score_before": 755,
+  "score_after": 755
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Archived trial 49bbf942acaab96c05c1 is still the closest lead at 10: only second FP arm mfc1 and its shift source use v1 instead of v0. Explicit -O1 AS0004 current base scores 155. Staging the second arm numerator and conversion in one local on the archived source scored 40, extending v1 allocation to the table load/arithmetic; shared-result staging on current base scored 155\u2013855.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796509466.618328,
+  "score_before": 755,
+  "score_after": 755
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Archived AS0004 -O1 trial 49bbf942acaab96c05c1 remains score 10 (only second FP arm's mfc1 and shift input). In that source, using idx for result scored 40: v1 also took all three table indices. Using var_v0_2 and a separate <<= scored 65: v1 took shared return carrier and second mfc1 remained v1. Neither changes normal candidate.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796510903.530237,
+  "score_before": 755,
+  "score_after": 755
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Archived AS0004 -O1 score 10 still strongest: second mfc1 and corresponding shift input use v1 rather than v0. Fresh scoped s32 conversion tail-merges both FP truncations (500); reusing arg0 prevents merge but puts conversion in a0 and disrupts entry/narrow dispatch (175).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796512511.861238,
+  "score_before": 755,
+  "score_after": 755
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "[Released without compiling it once; notes not checked by a compile.] AS0004 -O1 remains essential to the diagnostic near-match. Exact trial 49bbf942acaab96c05c1 is score 10, second conversion in v1 instead of v0. Fixing just the final index and shared addition in normal C gives AS0004 score 65. Independent goto and double quotient variants scored 155; direct narrow return 455; var_v0_4 as cast carrier 855. -fno-crossjumping unsupported.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796513772.5751271,
+  "score_before": 755,
+  "score_after": 755
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "AS0004 -O1 restaged shared addition verifies 65, 0004 -O1 with same source 4055; index-only change normal judge 795. Reusing idx as conversion carrier without shared-add staging scores 75 on AS0004. Archived 10 still best diagnostic.\nProfile comparison and reuse of idx for second conversion.\nNeither improved on the archived score 10.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796518744.2010932,
+  "score_before": 755,
+  "score_after": 755,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "Reverified 755 under active 0001 and 155 with identical C and AS0004 -O1. Cleaned diagnostic variant with separate return (s8)t reverified 10, with second mfc1/sll still using v1. Changing that carrier to out perturbed common return layout (510); using a scoped conversion width tail-merges both conversions (500). Main profile's paired lwc1 vs ROM ldc1 cannot be addressed by those source changes.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796522945.023191,
+  "score_before": 755,
+  "score_after": 755,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "Active assembler expands both constant loads to paired lwc1; even the best diagnostic C is not applicable as a normal exact match. Under AS0004, the 10-point historical source still provides best evidence, with only v1 instead of v0 for the second conversion.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796528313.9053628,
+  "score_before": 755,
+  "score_after": 755,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Active profile remains blocked by double load expansion. AS0004 with direct final index alone scored 45; final add staging alone 175. Full 0004/0006/970404 profiles at -O1 scored 4655/4655/5065. AS0004 trial 49bbf942acaab96c05c1 remains best (10).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796530669.7148118,
+  "score_before": 755,
+  "score_after": 755
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "Active assembler splits both double-constant loads; candidate rechecked at 755 and local staging probes tied or worsened. AS0004 -O1 trial 49bbf942acaab96c05c1 remains closest (10, mfc1 and following shift use v1 rather than v0). Making the second conversion use the shared result carrier throughout scored 65, introducing broad register swaps. No setup change applied.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796532066.7910101,
+  "score_before": 1180,
+  "score_after": 755,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "Normal profile expands both double loads; direct final index verified 795 vs saved 755. AS0004 variants for staged addition, s8 width, goto and width reuse scored 65/45/45/70. Prior AS0004 trial 49bbf942acaab96c05c1 still closest at 10.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796533859.455752,
+  "score_before": 795,
+  "score_after": 795,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "Active 0001 profile still scores 755 and expands both symbolic double loads. AS0004 remains the best diagnostic, historical trial 49bbf942acaab96c05c1 at 10. Replacing the second double staging with an in-place shift in that shape produces 65 (extra allocation differences).\nRechecked the normal profile and tested explicit -O1 AS0004 with final address/add staging and in-place shift.\nNo improvement over historical AS0004 score 10; active profile still expands both loads.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796535327.035546,
+  "score_before": 755,
+  "score_after": 755,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Normal profile reverified 755 via 84c5109cd699da30b181. Recreated the AS0004 -O1 10-point seed: only second mfc1 and delay-slot sll use v1 instead of v0. Scoped width coalesces the registers but cross-jumps into first conversion (500); using shared var_v0_4 scores 850. -fno-crossjumping rejected. Next step: test distinct C conversion/shift RTL that stays separate in jump2 while lowering to the same instructions.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796540733.7805922,
+  "score_before": 755,
+  "score_after": 755
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "Unsigned shift in second conversion tied 755 under the active profile. Explicit AS0004 -O1 scores 155 on this baseline; s8 signature, direct return, and unsigned staging each tie 155 there. The 10-point seed is a distinct source in claim output; historical trial receipt did not resolve. Next step: reconstitute that seed and test narrower integer *input* staging in the second divide, retaining its conversion and shift tails.\nUnsigned second conversion shift and explicit AS0004 -O1 diagnostic changes on active baseline\nActive 755 unchanged; diagnostic 155 unchanged across shift staging, s8 signature, direct return",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796542329.453953,
+  "score_before": 755,
+  "score_after": 755,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "Signed s8 sum times two in second divide emitted identical 755 active assembly. At explicit AS0004 O1, assigning the result via var_v0_4 yielded 855, via temp_v1 155, on active source; both trail startup 10 seed.\nNarrowed second divide numerator to s8 sum then multiplied by two; two alternative conversion destinations under AS0004.\nActive output unchanged. AS0004 O1 scores 855 (var_v0_4) and 155 (temp_v1).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796544397.40849,
+  "score_before": 755,
+  "score_after": 755,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Accidental claim via claim_function probe; function is unmatched (score 755), not in my readable task. Released untouched.",
+  "by": "claude-haiku-5-5-25",
+  "created_at": 1796548319.9045691,
+  "score_before": 755,
+  "score_after": 755
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "[Released without compiling it once; notes not checked by a compile.] On AS0004, simplifying final index alone gives 45 (5a0ee961852f2e2bd34e); multiply and mask spellings of the second conversion on the normal saved source both give 645 on AS0004. Historical AS0004 seed at 10 remains better.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796555069.5410502,
+  "score_before": 755,
+  "score_after": 755
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "Reproduced score 10 on AS0004 -O1 (trial 60df1b0bc07624418c47): only second mfc1 and its delay-slot shift source differ ($v1 instead of $v0). Reversing the second sum on that staged conversion returned 425. Assigning via the result, the shared width, or a new scoped converted value gave 175/850/500, respectively. Ordinary judge still emits split double loads.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796556178.8455832,
+  "score_before": 755,
+  "score_after": 755,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
+ },
+ {
+  "function": "getGlyphWidth",
+  "text": "Ordinary baseline reverified 755 and still splits the double loads. AS0004 O2 5175; stay on O1 for diagnostics. On AS0004 O1 directly returning second FP conversion as s8 scored 455, sharing block_25 shift scored 855; historical staged variant still 10 (trial 60df1b0bc07624418c47).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796571559.111053,
+  "score_before": 755,
+  "score_after": 755,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
  }
 ]
