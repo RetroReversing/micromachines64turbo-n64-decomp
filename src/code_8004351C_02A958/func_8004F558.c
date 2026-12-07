@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,26 +14,26 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80051B60(s32 *);                       /* extern */
-M2C_UNK func_80051BC4(M2C_UNK *);                   /* extern */
-extern s32 D_800B84F0;
-extern M2C_UNK D_800B84F4;
+M2C_UNK wrapRacerX(s32 *);                       /* extern */
+M2C_UNK wrapRacerZ(M2C_UNK *);                   /* extern */
+extern s32 gRacerShadowX;
+extern M2C_UNK gRacerShadowZ;
 
-void func_8004F558(void) {
-    s32 *__base_D_800B84F0;
-    s32 temp_v1;
+/* Steps the racer shadow sample values by 0x80 each and calls the reset helpers when a value has run out (is at or below zero). */ void func_8004F558(void) {
+    s32 *shadowXPtr;
+    s32 newShadowZ;
 
-    temp_v1 = M2C_FIELD(&D_800B84F4, s32 *, 0) + 0x80;
-    M2C_FIELD(&D_800B84F4, s32 *, 0) = temp_v1;
-    M2C_FIELD(&D_800B84F4, s32 *, -4) = (s32) (M2C_FIELD(&D_800B84F4, s32 *, -4) - 0x80);
-    M2C_FIELD(&D_800B84F4, s32 *, -8) = (s32) (M2C_FIELD(&D_800B84F4, s32 *, -8) + 0x80);
-    M2C_FIELD(&D_800B84F4, s32 *, -0xC) = (s32) (M2C_FIELD(&D_800B84F4, s32 *, -0xC) - 0x80);
-    if (temp_v1 <= 0) {
-        func_80051BC4(&D_800B84F4);
+    newShadowZ = M2C_FIELD(&gRacerShadowZ, s32 *, 0) + 0x80;
+    M2C_FIELD(&gRacerShadowZ, s32 *, 0) = newShadowZ;
+    M2C_FIELD(&gRacerShadowZ, s32 *, -4) = (s32) (M2C_FIELD(&gRacerShadowZ, s32 *, -4) - 0x80);
+    M2C_FIELD(&gRacerShadowZ, s32 *, -8) = (s32) (M2C_FIELD(&gRacerShadowZ, s32 *, -8) + 0x80);
+    M2C_FIELD(&gRacerShadowZ, s32 *, -0xC) = (s32) (M2C_FIELD(&gRacerShadowZ, s32 *, -0xC) - 0x80);
+    if (newShadowZ <= 0) {
+        wrapRacerZ(&gRacerShadowZ);
     }
-    __base_D_800B84F0 = &D_800B84F0;
-    if ((*__base_D_800B84F0) <= 0) {
-        func_80051B60(__base_D_800B84F0);
+    shadowXPtr = &gRacerShadowX;
+    if ((*shadowXPtr) <= 0) {
+        wrapRacerX(shadowXPtr);
     }
 }
 

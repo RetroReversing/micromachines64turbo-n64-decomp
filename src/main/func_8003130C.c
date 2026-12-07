@@ -14,27 +14,27 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800870A4(s32);                             /* extern */
-s32 func_80087BA4(s32);                             /* extern */
-M2C_UNK func_80087C70(s32, s32);                    /* extern */
-M2C_UNK func_80087E34(s32, f32);                /* extern */
-M2C_UNK func_800881C0(s32);                         /* extern */
-extern f32 D_80025E48;
-extern s32 D_80093994;
-extern u8 D_8009399C;
-extern f32 D_800AD3F4;
-extern s32 D_800AD438;
-extern s32 D_800AD43C;
+s32 spawnGroupAndQueueEvent(s32);                             /* extern */
+s32 countGroupSlots(s32);                             /* extern */
+M2C_UNK setSlotLevelByObjectId(s32, s32);                    /* extern */
+M2C_UNK setOwnedSlotOffset(s32, f32);                /* extern */
+M2C_UNK setPrimaryRecord(s32);                         /* extern */
+extern f32 groupLevelFactor;
+extern s32 currentGroupSlot;
+extern u8 groupRespawnEnabled;
+extern f32 groupLevelScale;
+extern s32 groupOwnerId;
+extern s32 segmentLoadBase;
 
-void func_8003130C(void) {
-    s32 temp_v0;
+/* When group respawn is enabled and the current group slot has no live objects, spawns a replacement slot for the group owner and sets its level and offset. */ void func_8003130C(void) {
+    s32 newSlotId;
 
-    if ((D_8009399C != 0) && (D_80093994 != 0) && (func_80087BA4(D_80093994) == 0)) {
-        func_800881C0(D_800AD43C);
-        temp_v0 = func_800870A4(D_800AD438);
-        D_80093994 = temp_v0;
-        func_80087C70(temp_v0, (s32) (D_800AD3F4 * D_80025E48));
-        func_80087E34(D_80093994, -6.45f);
+    if ((groupRespawnEnabled != 0) && (currentGroupSlot != 0) && (countGroupSlots(currentGroupSlot) == 0)) {
+        setPrimaryRecord(segmentLoadBase);
+        newSlotId = spawnGroupAndQueueEvent(groupOwnerId);
+        currentGroupSlot = newSlotId;
+        setSlotLevelByObjectId(newSlotId, (s32) (groupLevelScale * groupLevelFactor));
+        setOwnedSlotOffset(currentGroupSlot, -6.45f);
     }
 }
 

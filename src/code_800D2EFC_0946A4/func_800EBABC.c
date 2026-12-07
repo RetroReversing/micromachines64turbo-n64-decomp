@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,22 +14,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003A194();                            /* extern */
-M2C_UNK func_80041D78();                            /* extern */
-M2C_UNK func_80043E4C();                            /* extern */
-M2C_UNK func_80043E70();                            /* extern */
-u8 func_800589B0(M2C_UNK);                          /* extern */
-M2C_UNK func_800EB9F4(s32, u8, u8);                 /* extern */
-extern void *D_80096A0C;
-extern s32 D_80108220;
+M2C_UNK fillRaceObjectRecords();                            /* extern */
+M2C_UNK initAssetHeaps();                            /* extern */
+M2C_UNK initRacerAssetHeapCursor();                            /* extern */
+M2C_UNK loadRacerAssetBuffers();                            /* extern */
+u8 getRacerPlace(M2C_UNK);                          /* extern */
+M2C_UNK initRacerHudEntry(s32, u8, u8);                 /* extern */
+extern void *gameState;
+extern s32 raceHudBase;
 
-void func_800EBABC(void) {
-    M2C_FIELD(D_80096A0C, u8 *, 0x298A) = (u8) M2C_FIELD((D_80096A0C + M2C_FIELD(D_80096A0C, u8 *, 0x296C)), u8 *, 0x2964);
-    M2C_FIELD(D_80096A0C, u8 *, 0x298B) = func_800589B0(0);
-    func_800EB9F4(D_80108220 + 0x320, M2C_FIELD(D_80096A0C, u8 *, 0x298C), M2C_FIELD(D_80096A0C, u8 *, 0x298B));
-    func_80041D78();
-    func_8003A194();
-    func_80043E4C();
-    func_80043E70();
+/* Sets the local player's race place and HUD entry, then initialises the race asset heaps and object records. */ void func_800EBABC(void) {
+    M2C_FIELD(gameState, u8 *, 0x298A) = (u8) M2C_FIELD((gameState + M2C_FIELD(gameState, u8 *, 0x296C)), u8 *, 0x2964);
+    M2C_FIELD(gameState, u8 *, 0x298B) = getRacerPlace(0);
+    initRacerHudEntry(raceHudBase + 0x320, M2C_FIELD(gameState, u8 *, 0x298C), M2C_FIELD(gameState, u8 *, 0x298B));
+    initAssetHeaps();
+    fillRaceObjectRecords();
+    initRacerAssetHeapCursor();
+    loadRacerAssetBuffers();
 }
 

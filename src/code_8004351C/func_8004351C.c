@@ -1,42 +1,42 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_800476F0();
-s32 func_800477F8();
-extern s32 D_800B2D54;
-extern s32 D_800B2D58;
-extern s32 D_800B2D5C;
-extern u32 D_800B2D74;
+s32 clearTrackGridCells();
+s32 readTrackGrid();
+extern s32 gTrackGridStream;
+extern s32 gTrackGridSelect;
+extern s32 gTrackGridCursor;
+extern u32 gTrackGridCount;
 extern s32 D_800B3000;
-extern s32 D_800B3004;
+extern s32 gTrackGridIndex;
 extern s32 D_800B3008;
 extern char D_80209528[];
 
-s32 func_8004351C(void) {
-    s32 var_s1;
-    s32 var_s2;
-    u32 var_s0;
-    void *temp_a1;
+/* Resets the grid tables, parses each track grid from the stream (or the default grid when its select byte is zero), and returns how many grids were loaded. */ s32 func_8004351C(void) {
+    s32 loadedCount;
+    s32 streamPos;
+    u32 selectIndex;
+    void *gridSlot;
 
-    func_800476F0();
-    D_800B3004 = 0;
+    clearTrackGridCells();
+    gTrackGridIndex = 0;
     D_800B3008 = 0;
     D_800B3000 = 0;
-    var_s2 = D_800B2D5C;
-    var_s0 = 0;
-    var_s1 = 0;
-    if (var_s0 < D_800B2D74) {
+    streamPos = gTrackGridCursor;
+    selectIndex = 0;
+    loadedCount = 0;
+    if (selectIndex < gTrackGridCount) {
         do {
-            temp_a1 = (D_800B3004 * 0x18) + D_80209528;
-            D_800B3004 += 1;
-            if (*(u8 *)(D_800B2D58 + var_s0) != 0) {
-                var_s2 = func_800477F8(var_s2, temp_a1);
+            gridSlot = (gTrackGridIndex * 0x18) + D_80209528;
+            gTrackGridIndex += 1;
+            if (*(u8 *)(gTrackGridSelect + selectIndex) != 0) {
+                streamPos = readTrackGrid(streamPos, gridSlot);
             } else {
-                func_800477F8(D_800B2D54, temp_a1);
+                readTrackGrid(gTrackGridStream, gridSlot);
             }
-            var_s0 += 1;
-            var_s1 += 1;
-        } while (var_s0 < (u32) D_800B2D74);
+            selectIndex += 1;
+            loadedCount += 1;
+        } while (selectIndex < (u32) gTrackGridCount);
     }
-    return var_s1;
+    return loadedCount;
 }
 

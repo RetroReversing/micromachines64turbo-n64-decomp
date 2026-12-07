@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,24 +14,24 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8003E7D8();
-s32 func_8003EE04();
-s32 func_8004817C();
-s32 func_80066C60();
+s32 maybeSwapRacerBuffer();
+s32 placeObjectNearTrackPoint();
+s32 updateRacerStateMachine();
+s32 updateLapDigit();
 
-void func_8003E854(void *arg0) {
-    s16 temp_a0;
+/* Updates a racer's track position, lap digit, state machine and double buffer for one frame. */ void func_8003E854(void *racer) {
+    s16 lapValue;
 
-    func_8003EE04(arg0, arg0 + 0x148, 0, 0);
-    temp_a0 = M2C_FIELD(arg0, s16 *, 0x140);
-    if (M2C_FIELD(arg0, s16 *, 0x13E) != temp_a0) {
-        M2C_FIELD(arg0, s16 *, 0x13E) = temp_a0;
-        if (M2C_FIELD(arg0, s16 *, 0x120) == 0) {
-            func_80066C60(temp_a0);
+    placeObjectNearTrackPoint(racer, racer + 0x148, 0, 0);
+    lapValue = M2C_FIELD(racer, s16 *, 0x140);
+    if (M2C_FIELD(racer, s16 *, 0x13E) != lapValue) {
+        M2C_FIELD(racer, s16 *, 0x13E) = lapValue;
+        if (M2C_FIELD(racer, s16 *, 0x120) == 0) {
+            updateLapDigit(lapValue);
         }
     }
-    func_8004817C(arg0);
-    func_8003E7D8(arg0, M2C_FIELD(arg0, s32 *, 0x1CC));
-    M2C_FIELD(arg0, u16 *, 0x142) = (u16) M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x150), u16 *, 4);
+    updateRacerStateMachine(racer);
+    maybeSwapRacerBuffer(racer, M2C_FIELD(racer, s32 *, 0x1CC));
+    M2C_FIELD(racer, u16 *, 0x142) = (u16) M2C_FIELD(M2C_FIELD(racer, s32 **, 0x150), u16 *, 4);
 }
 

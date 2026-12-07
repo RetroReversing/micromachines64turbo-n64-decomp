@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,49 +15,49 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern u8 D_8009328E;
-extern s32 D_80097430;
-extern s32 D_800AD208;
+extern s32 gRacerCount;
+extern s32 racerSlotCount;
 extern char D_800BD378[];
 extern s16 D_800BD398;
-extern u16 D_800BD39C;
-extern char D_800BD3A0[];
+extern u16 gGridSpacing;
+extern char startGridPositions[];
 
-void func_80066350(void) {
+/* Sets the start grid spacing from the racer count, then fills each racer's grid position and sets the grid start offset. */ void func_80066350(void) {
     s32 var_a0;
-    s32 var_a1;
-    s32 var_v0_2;
+    s32 racerIndex;
+    s32 halfOffset;
     s32 var_v0_3;
-    u16 var_v0;
-    void *temp_a0;
+    u16 spacing;
+    void *gridEntry;
 
-    if (D_80097430 >= 2) {
-        var_v0 = (((D_80097430 - 2) * 2) & 0xFE) + 8;
+    if (gRacerCount >= 2) {
+        spacing = (((gRacerCount - 2) * 2) & 0xFE) + 8;
     } else {
-        var_v0 = 8;
+        spacing = 8;
     }
-    D_800BD39C = var_v0;
-    var_a1 = 0;
-    if (var_a1 < D_80097430) {
+    gGridSpacing = spacing;
+    racerIndex = 0;
+    if (racerIndex < gRacerCount) {
         do {
-            temp_a0 = (var_a1 * 2) + D_800BD3A0;
-            M2C_FIELD(temp_a0, s16 *, 0) = (s16) ((s16) D_800BD39C / 2);
-            *(D_800BD378 + var_a1) = M2C_FIELD(temp_a0, u8 *, 1);
-            var_a1 += 1;
+            gridEntry = (racerIndex * 2) + startGridPositions;
+            M2C_FIELD(gridEntry, s16 *, 0) = (s16) ((s16) gGridSpacing / 2);
+            *(D_800BD378 + racerIndex) = M2C_FIELD(gridEntry, u8 *, 1);
+            racerIndex += 1;
             
-        } while (var_a1 < D_80097430);
+        } while (racerIndex < gRacerCount);
     }
     if (D_8009328E != 0) {
-      s32 var_v0_3_1;
-        var_v0_2 = -D_800AD208;
-        if (var_v0_2 < 0) {
-            var_v0_2 += 3;
+      s32 oddOffset;
+        halfOffset = -racerSlotCount;
+        if (halfOffset < 0) {
+            halfOffset += 3;
         }
-        var_v0_3_1 = var_v0_2 >> 2;
-      D_800BD398 = (s16) var_v0_3_1;
+        oddOffset = halfOffset >> 2;
+      D_800BD398 = (s16) oddOffset;
     } else {
-      s32 var_v0_3_2;
-        var_v0_3_2 = (s32) -D_800AD208 / 2;
-      D_800BD398 = (s16) var_v0_3_2;
+      s32 evenOffset;
+        evenOffset = (s32) -racerSlotCount / 2;
+      D_800BD398 = (s16) evenOffset;
     }
 }
 

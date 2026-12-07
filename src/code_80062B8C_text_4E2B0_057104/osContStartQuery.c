@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,24 +16,24 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK __osPackRequestData(M2C_UNK);               /* extern */
 s32 __osSiRawStartDma(M2C_UNK, M2C_UNK *);          /* extern */
-M2C_UNK func_800774C4();                            /* extern */
-M2C_UNK func_80077530();                            /* extern */
+M2C_UNK __osSiGetAccess();                            /* extern */
+M2C_UNK __osSiRelAccess();                            /* extern */
 M2C_UNK osRecvMesg(s32, M2C_UNK, M2C_UNK);          /* extern */
-extern M2C_UNK D_800C68B0;
-extern u8 D_800C68F0;
+extern M2C_UNK __osContPifRam;
+extern u8 __osContLastCmd;
 
-s32 osContStartQuery(s32 arg0) {
-    s32 temp_v0;
+/* Starts a controller status query over the PIF; if the last command was not a query, it first sends one and waits for its reply. */ s32 osContStartQuery(s32 mq) {
+    s32 ret;
 
-    func_800774C4();
-    if (D_800C68F0 != 0) {
+    __osSiGetAccess();
+    if (__osContLastCmd != 0) {
         __osPackRequestData(0);
-        __osSiRawStartDma(1, &D_800C68B0);
-        osRecvMesg(arg0, 0, 1);
+        __osSiRawStartDma(1, &__osContPifRam);
+        osRecvMesg(mq, 0, 1);
     }
-    temp_v0 = __osSiRawStartDma(0, &D_800C68B0);
-    D_800C68F0 = 0;
-    func_80077530();
-    return temp_v0;
+    ret = __osSiRawStartDma(0, &__osContPifRam);
+    __osContLastCmd = 0;
+    __osSiRelAccess();
+    return ret;
 }
 

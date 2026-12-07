@@ -1,28 +1,29 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_8005939C(u8 *);
-inline static int inline_fn(u8 arg0, u8 *arg1)
+s32 stringLength(u8 *);
+inline static int charMatchMask(u8 expected, u8 *actual)
 {
-  return -(arg0 == (*arg1));
+  return -(expected == (*actual));
 }
 
-s32 func_8005944C(u8 *arg0, u8 *arg1, s32 arg2)
+/* Returns 1 if the first maxLen characters of str1 and str2 match (stopping at NUL), else 0. Both strings must have equal length when either is shorter than maxLen. */
+s32 func_8005944C(u8 *str1, u8 *str2, s32 maxLen)
 {
-  u8 *s1;
-  u8 *s2;
+  u8 *p1;
+  u8 *p2;
   s32 limit;
-  s32 result;
-  s32 i;
+  s32 matches;
+  s32 index;
   s32 len1;
   s32 len2;
-  u8 c;
-  s1 = arg0;
-  s2 = arg1;
-  limit = arg2;
-  do { result = 1; } while (0);
-  i = 0;
-  len1 = func_8005939C(s1);
-  len2 = func_8005939C(s2);
+  u8 ch;
+  p1 = str1;
+  p2 = str2;
+  limit = maxLen;
+  do { matches = 1; } while (0);
+  index = 0;
+  len1 = stringLength(p1);
+  len2 = stringLength(p2);
   if ((len1 < limit) | (len2 < limit))
   {
     if (len1 != len2)
@@ -30,21 +31,19 @@ s32 func_8005944C(u8 *arg0, u8 *arg1, s32 arg2)
       return 0;
     }
   }
-  c = *s1;
-  while ((c != 0) & (i < limit))
+  ch = *p1;
+  while ((ch != 0) & (index < limit))
   {
-    result &= inline_fn(c, s2);
-    s1 += 1;
-    s2 += 1;
-    i += 1;
-    c = *s1;
+    matches &= charMatchMask(ch, p2);
+    p1 += 1;
+    p2 += 1;
+    index += 1;
+    ch = *p1;
   }
 
-  if (i == limit)
+  if (index == limit)
   {
-    return result & 0xFF;
+    return matches & 0xFF;
   }
   return 0;
 }
-
-

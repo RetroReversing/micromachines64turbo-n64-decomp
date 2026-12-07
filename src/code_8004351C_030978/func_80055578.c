@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 typedef struct {
     u8 pad0[0xD6];
@@ -20,20 +20,20 @@ typedef struct {
     s16 unk_178;
 } S_80055578;
 
-void func_80055578(volatile S_80055578 *arg0) {
-    s16 sp[3];
+/* Sets up a racer's recovery target at its current X and Y with a fixed Z of -1000. */ void func_80055578(volatile S_80055578 *racer) {
+    s16 targetVec[3];
 
-    sp[0] = arg0->unk_D6;
-    sp[1] = arg0->unk_DA;
-    sp[2] = -1000;
-    arg0->unk_160 = 8;
-    arg0->unk_168 = 0;
-    arg0->unk_16A = 0;
-    arg0->unk_16C = 10;
-    arg0->unk_170 = sp[2];
-    arg0->unk_174 = sp[0] - arg0->unk_D6;
-    arg0->unk_176 = sp[1] - arg0->unk_DA;
-    arg0->unk_178 = sp[2] - arg0->unk_DE;
-    arg0->unk_16E = 0;
+    targetVec[0] = racer->unk_D6;
+    targetVec[1] = racer->unk_DA;
+    targetVec[2] = -1000;
+    racer->unk_160 = 8;
+    racer->unk_168 = 0;
+    racer->unk_16A = 0;
+    racer->unk_16C = 10;
+    racer->unk_170 = targetVec[2];
+    racer->unk_174 = targetVec[0] - racer->unk_D6;
+    racer->unk_176 = targetVec[1] - racer->unk_DA;
+    racer->unk_178 = targetVec[2] - racer->unk_DE;
+    racer->unk_16E = 0;
 }
 

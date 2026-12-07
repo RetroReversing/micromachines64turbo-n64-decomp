@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,27 +19,27 @@ M2C_UNK __rmonExecute(M2C_UNK *);                   /* extern */
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSetEventMesg(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern M2C_UNK D_800C6A90;
-extern M2C_UNK D_800C6AA8;
-extern M2C_UNK *D_800C6AB0;
-extern M2C_UNK D_800C6AB8;
+extern M2C_UNK __rmonMesgQueue;
+extern M2C_UNK __rmonMesgBuf;
+extern M2C_UNK *__rmonCmdPtr;
+extern M2C_UNK __rmonCmdBuf;
 
-void __rmonIOhandler(void) {
-    M2C_UNK sp10;
-    s32 var_s0;
+/* Message-loop thread for the rmon debugger: waits for an event, runs the received command, then sends the reply over the debug link until it is accepted. */ void __rmonIOhandler(void) {
+    M2C_UNK rdbHeader;
+    s32 sent;
 
-    osCreateMesgQueue(&D_800C6A90, &D_800C6AA8, 1);
-    osSetEventMesg(0x14, &D_800C6A90, 0);
-    D_800C6AB0 = &D_800C6AB8;
+    osCreateMesgQueue(&__rmonMesgQueue, &__rmonMesgBuf, 1);
+    osSetEventMesg(0x14, &__rmonMesgQueue, 0);
+    __rmonCmdPtr = &__rmonCmdBuf;
 for (;;)
 {
-    osRecvMesg(&D_800C6A90, 0, 1);
-    __rmonExecute(&D_800C6AB8);
-    D_800C6AB0 = &D_800C6AB8;
-    var_s0 = 0;
+    osRecvMesg(&__rmonMesgQueue, 0, 1);
+    __rmonExecute(&__rmonCmdBuf);
+    __rmonCmdPtr = &__rmonCmdBuf;
+    sent = 0;
     do {
-        var_s0 += __osRdbSend(&sp10, 1, 0xB);
-    } while (var_s0 <= 0);
+        sent += __osRdbSend(&rdbHeader, 1, 0xB);
+    } while (sent <= 0);
     continue;
 break;
 }

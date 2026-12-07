@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,37 +18,38 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80059264();                                /* extern */
-extern void *D_80096A0C;
+s32 getRaceResultValue();                                /* extern */
+extern void *gameState;
 
-s32 func_800F5750_code_800F4F08(s32 *arg0, s32 *arg1) {
-    u8 temp_v1;
+/* Stores the current race result in currentTime and the stored time for this player in
+ * bestTime (picked by the player flag at 0x6F). Returns 1 if the stored time is lower. */
+s32 func_800F5750_code_800F4F08(s32 *bestTime, s32 *currentTime) {
+    u8 raceMode;
 
-    *arg1 = func_80059264();
-    temp_v1 = (*(u8 *)((s8 *)D_80096A0C + 0x70));
-    switch (temp_v1) {
+    *currentTime = getRaceResultValue();
+    raceMode = (*(u8 *)((s8 *)gameState + 0x70));
+    switch (raceMode) {
         case 0xb:
-            if ((*(u8 *)((s8 *)D_80096A0C + 0x6F)) == 1) {
-                *arg0 = (*(s32 *)((s8 *)D_80096A0C + 0x2980));
+            if ((*(u8 *)((s8 *)gameState + 0x6F)) == 1) {
+                *bestTime = (*(s32 *)((s8 *)gameState + 0x2980));
             } else {
-                *arg0 = (*(s32 *)((s8 *)D_80096A0C + 0x2984));
+                *bestTime = (*(s32 *)((s8 *)gameState + 0x2984));
             }
             break;
         case 2:
-            if ((*(u8 *)((s8 *)D_80096A0C + 0x6F)) == 1) {
-                *arg0 = (*(s32 *)((s8 *)D_80096A0C + 0x2980));
+            if ((*(u8 *)((s8 *)gameState + 0x6F)) == 1) {
+                *bestTime = (*(s32 *)((s8 *)gameState + 0x2980));
             } else {
-                *arg0 = (*(s32 *)((s8 *)D_80096A0C + 0x2984));
+                *bestTime = (*(s32 *)((s8 *)gameState + 0x2984));
             }
             break;
         default:
-            if ((*(u8 *)((s8 *)D_80096A0C + 0x6F)) == 1) {
-                *arg0 = (*(s32 *)((s8 *)D_80096A0C + 0x2980));
+            if ((*(u8 *)((s8 *)gameState + 0x6F)) == 1) {
+                *bestTime = (*(s32 *)((s8 *)gameState + 0x2980));
             } else {
-                *arg0 = (*(s32 *)((s8 *)D_80096A0C + 0x2984));
+                *bestTime = (*(s32 *)((s8 *)gameState + 0x2984));
             }
             break;
     }
-    return *arg0 < *arg1;
+    return *bestTime < *currentTime;
 }
-

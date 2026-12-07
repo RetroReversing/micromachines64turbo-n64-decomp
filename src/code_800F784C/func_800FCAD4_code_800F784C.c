@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,41 +18,41 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80057B60(s32, s32, M2C_UNK);           /* extern */
-s32 func_800588E4(M2C_UNK);                         /* extern */
-s32 func_800EA908(M2C_UNK);                         /* extern */
-s32 func_800F557C_code_800F4F08();                  /* extern */
-s32 func_800F5A64_code_800F4F08(M2C_UNK *);         /* extern */
-M2C_UNK func_800F7B2C_code_800F784C();              /* extern */
-M2C_UNK func_800F7BAC_code_800F784C();              /* extern */
-s32 func_800F844C_code_800F784C(M2C_UNK);           /* extern */
-M2C_UNK func_800F87FC_code_800F784C(M2C_UNK, s16);  /* extern */
+M2C_UNK drawHudText(s32, s32, M2C_UNK);           /* extern */
+s32 getRacerName(M2C_UNK);                         /* extern */
+s32 getHudString(M2C_UNK);                         /* extern */
+s32 updateBlinkPhase();                  /* extern */
+s32 checkPlayerRaceResult(M2C_UNK *);         /* extern */
+M2C_UNK showRaceEndHudScreen();              /* extern */
+M2C_UNK refreshRaceHudScreen();              /* extern */
+s32 updateRaceMenuChoice(M2C_UNK);           /* extern */
+M2C_UNK drawRaceRankPanel(M2C_UNK, s16);  /* extern */
 M2C_UNK sprintf(s32, M2C_UNK *, s32, s32);          /* extern */
 extern M2C_UNK D_800CE54C;
-extern s32 D_80108220;
+extern s32 raceHudBase;
 extern s32 D_80108228;
 
-void func_800FCAD4_code_800F784C(s32 arg0, s16 arg1) {
-    M2C_UNK sp10;
+/* Draws the race result screen when it is in state 3 (rank panel, labels, blinking prompt) and acts on the player's menu choice. */ void func_800FCAD4_code_800F784C(s32 screenState, s16 rankPanelOffset) {
+    M2C_UNK raceResult;
 
-    if (arg0 == 3) {
-        func_80057B60(func_800EA908(0x3D), D_80108220 + 0x1AC, 0);
-        func_800F87FC_code_800F784C(3, arg1);
-        if (func_800F557C_code_800F4F08() != 0) {
-            sprintf(D_80108220 + 6, &D_800CE54C, D_80108228, func_800588E4(0));
-            func_80057B60(D_80108220 + 6, D_80108220 + 0x30C, 0);
+    if (screenState == 3) {
+        drawHudText(getHudString(0x3D), raceHudBase + 0x1AC, 0);
+        drawRaceRankPanel(3, rankPanelOffset);
+        if (updateBlinkPhase() != 0) {
+            sprintf(raceHudBase + 6, &D_800CE54C, D_80108228, getRacerName(0));
+            drawHudText(raceHudBase + 6, raceHudBase + 0x30C, 0);
         }
-        func_80057B60(func_800EA908(0x6B), D_80108220 + 0x32C, 0);
-        func_80057B60(func_800588E4(1), D_80108220 + 0x42C, 0);
-        if (func_800F557C_code_800F4F08() != 0) {
-            func_80057B60(func_800EA908(0x3E), D_80108220 + 0x18C, 0);
+        drawHudText(getHudString(0x6B), raceHudBase + 0x32C, 0);
+        drawHudText(getRacerName(1), raceHudBase + 0x42C, 0);
+        if (updateBlinkPhase() != 0) {
+            drawHudText(getHudString(0x3E), raceHudBase + 0x18C, 0);
         }
-        if (func_800F844C_code_800F784C(0) & 0xFF) {
-            if (func_800F5A64_code_800F4F08(&sp10) & 0xFF) {
-                func_800F7B2C_code_800F784C();
+        if (updateRaceMenuChoice(0) & 0xFF) {
+            if (checkPlayerRaceResult(&raceResult) & 0xFF) {
+                showRaceEndHudScreen();
                 return;
             }
-            func_800F7BAC_code_800F784C();
+            refreshRaceHudScreen();
         }
     }
 }

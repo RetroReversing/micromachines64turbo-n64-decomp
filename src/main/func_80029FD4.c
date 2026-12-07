@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,12 +13,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80029FD4(void *arg0, void *arg1, s32 arg2) {
-    f32 temp_fv1;
+/* Converts the three f32 components of src to s32 fixed point in dst, scaling each by 1 << fracBits. */
+void func_80029FD4(void *src, void *dst, s32 fracBits) {
+    f32 scale;
 
-    temp_fv1 = (f32) (1 << arg2);
-    M2C_FIELD(arg1, s32 *, 0) = (s32) (temp_fv1 * M2C_FIELD(arg0, f32 *, 0));
-    M2C_FIELD(arg1, s32 *, 4) = (s32) (temp_fv1 * M2C_FIELD(arg0, f32 *, 4));
-    M2C_FIELD(arg1, s32 *, 8) = (s32) (temp_fv1 * M2C_FIELD(arg0, f32 *, 8));
+    scale = (f32) (1 << fracBits);
+    M2C_FIELD(dst, s32 *, 0) = (s32) (scale * M2C_FIELD(src, f32 *, 0));
+    M2C_FIELD(dst, s32 *, 4) = (s32) (scale * M2C_FIELD(src, f32 *, 4));
+    M2C_FIELD(dst, s32 *, 8) = (s32) (scale * M2C_FIELD(src, f32 *, 8));
 }
 

@@ -1,15 +1,15 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_800577C0();
-void func_802247E8_code_80222D60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, volatile unsigned int arg7)
+s32 setHudPanelTint();
+/* Forwards a highlight panel's colour and alpha to setHudPanelTint, using the panel's sub-struct at offset 0x14. */ void func_802247E8_code_80222D60(s32 panel, s32 red, s32 green, s32 blue, s32 unusedA, s32 unusedB, s32 alpha, volatile unsigned int tintParam)
 {
-  s16 temp;
+  s16 tint;
   do
   {
-    temp = (s16) arg7;
+    tint = (s16) tintParam;
   }
   while (0);
-  func_800577C0(arg0 + 0x14, arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF, arg6, (s32) temp);
+  setHudPanelTint(panel + 0x14, red & 0xFF, green & 0xFF, blue & 0xFF, alpha, (s32) tint);
 }
 
 

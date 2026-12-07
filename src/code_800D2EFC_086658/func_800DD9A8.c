@@ -1,19 +1,19 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
+#include "decompdecomp_sync_c4f6524442afd6f65d9a.h"
 #line 1 "func.c"
 s32 osVirtualToPhysical();
 extern struct
 {
   void *block;
-} D_800AD1E4;
-extern void *D_800AD200;
-extern char D_8011745E[];
+} gfxCursor;
+extern void *renderState;
+extern char polyVertRows[];
 typedef struct
 {
   u16 f0;
   u8 pad[6];
-} Slot_8011ACC2;
-extern Slot_8011ACC2 D_8011ACC2[];
-extern char D_8011ACC7[];
+} PolySlotStart;
+extern PolySlotStart polySlotStarts[];
+extern char polySlotCounts[];
 typedef struct
 {
   u16 m0;
@@ -21,90 +21,94 @@ typedef struct
   u8 mF;
   char pad10[0x14];
 } IndexedRow;
-extern IndexedRow D_8011745A[];
+extern IndexedRow polyRows[];
 inline static void *inline_fn(void *arg0)
 {
   return arg0;
 }
 
-void func_800DD9A8(s32 arg0)
+/* Builds one polygon strip for a slot: copies its linked vertex rows into the
+ * vertex buffer, then emits a vertex-load command and the triangle commands. */
+void func_800DD9A8(s32 slot)
 {
-  s32 temp_a0_2;
-  s32 temp_a1;
-  s32 temp_s0;
-  s32 temp_s0_2;
-  s32 temp_s3;
-  s32 var_a2;
+  s32 nVerts;
+  s32 rowOffset;
+  s32 vertBufPhysStart;
+  s32 vertBufSeg;
+  s32 vertBufCount;
+  s32 i;
   s32 __repair_phase_var_a2_2;
-  u16 var_a3;
-  u32 temp_s1;
-  u8 temp_s4;
-  void *temp_a0;
-  void *temp_a1_2;
-  void *temp_a4;
-  void *temp_s2;
-  void *temp_v0;
-  void *temp_v1;
-  temp_s4 = *(D_8011ACC7 + ((arg0 & 0xFF) * 8));
-  temp_s1 = temp_s4 & 0xFF;
-  if (temp_s1 >= 2U)
+  u16 rowIdx;
+  u32 vertCountU;
+  u8 vertCount;
+  void *srcRow;
+  void *dlCmd;
+  void *dlCmdNext;
+  void *triCmd;
+  void *vertBuf;
+  void *dstVert;
+  s32 vertBufPhys;
+
+  vertCount = *(polySlotCounts + ((slot & 0xFF) * 8));
+  vertCountU = vertCount & 0xFF;
+  if (vertCountU >= 2U)
   {
-    temp_s2 = *((s32 **) (((char *) D_800AD200) + 0x1130C));
-    *((s32 **) (((char *) D_800AD200) + 0x1130C)) = (void *) inline_fn((temp_s1 * 0x10) + temp_s2);
-    temp_s0 = osVirtualToPhysical(temp_s2);
-    temp_s0_2 = (temp_s0 - osVirtualToPhysical(D_800AD200)) + 0x01000000;
-    var_a3 = D_8011ACC2[arg0 & 0xFF].f0;
-    var_a2 = 0;
-    if (temp_s1 != 0)
+    vertBuf = *((s32 **) (((char *) renderState) + 0x1130C));
+    *((s32 **) (((char *) renderState) + 0x1130C)) = (void *) inline_fn((vertCountU * 0x10) + vertBuf);
+    vertBufPhys = osVirtualToPhysical(vertBuf);
+    vertBufSeg = (vertBufPhys - osVirtualToPhysical(renderState)) + 0x01000000;
+    rowIdx = polySlotStarts[slot & 0xFF].f0;
+    i = 0;
+    if (vertCountU != 0)
     {
       do
       {
-        temp_a1 = (s16) var_a3 * 0x24;
-        temp_a0 = temp_a1 + D_8011745E;
-        __repair_phase_var_a2_2 = var_a2 & 0xFF;
-        temp_v1 = (void *) ((__repair_phase_var_a2_2 * 0x10) + ((s32) temp_s2));
-        *((u16 *) (((char *) temp_v1) + 0)) = (u16) (*((u16 *) (((char *) temp_a0) + 0)));
-        *((u16 *) (((char *) temp_v1) + 2)) = (u16) (*((u16 *) (((char *) temp_a0) + 2)));
-        *((s16 *) (((char *) temp_v1) + 4)) = (s16) ((*((u16 *) (((char *) temp_a0) + 4))) - 5);
-        *((s16 *) (((char *) temp_v1) + 6)) = 0;
-        *((s16 *) (((char *) temp_v1) + 8)) = 0;
-        *((s16 *) (((char *) temp_v1) + 0xA)) = 0;
-        *((u8 *) (((char *) temp_v1) + 0xC)) = (u8) (*((u8 *) (((char *) temp_a0) + 6)));
-        *((u8 *) (((char *) temp_v1) + 0xD)) = (u8) (*((u8 *) (((char *) temp_a0) + 7)));
-        *((u8 *) (((char *) temp_v1) + 0xE)) = (u8) (*((u8 *) (((char *) temp_a0) + 8)));
-        *((u8 *) (((char *) temp_v1) + 0xF)) = (u8) (*((u8 *) (((char *) temp_a0) + 9)));
-        var_a3 = D_8011745A[(s16) var_a3].m0;
-        var_a2 += 1;
+        rowOffset = (s16) rowIdx * 0x24;
+        srcRow = rowOffset + polyVertRows;
+        __repair_phase_var_a2_2 = i & 0xFF;
+        dstVert = (void *) ((__repair_phase_var_a2_2 * 0x10) + ((s32) vertBuf));
+        *((u16 *) (((char *) dstVert) + 0)) = (u16) (*((u16 *) (((char *) srcRow) + 0)));
+        *((u16 *) (((char *) dstVert) + 2)) = (u16) (*((u16 *) (((char *) srcRow) + 2)));
+        *((s16 *) (((char *) dstVert) + 4)) = (s16) ((*((u16 *) (((char *) srcRow) + 4))) - 5);
+        *((s16 *) (((char *) dstVert) + 6)) = 0;
+        *((s16 *) (((char *) dstVert) + 8)) = 0;
+        *((s16 *) (((char *) dstVert) + 0xA)) = 0;
+        *((u8 *) (((char *) dstVert) + 0xC)) = (u8) (*((u8 *) (((char *) srcRow) + 6)));
+        *((u8 *) (((char *) dstVert) + 0xD)) = (u8) (*((u8 *) (((char *) srcRow) + 7)));
+        *((u8 *) (((char *) dstVert) + 0xE)) = (u8) (*((u8 *) (((char *) srcRow) + 8)));
+        *((u8 *) (((char *) dstVert) + 0xF)) = (u8) (*((u8 *) (((char *) srcRow) + 9)));
+        rowIdx = polyRows[(s16) rowIdx].m0;
+        i += 1;
       }
-      while (((u32) (var_a2 & 0xFF)) < ((u32) (temp_s4 & 0xFF)));
+      while (((u32) (i & 0xFF)) < ((u32) (vertCount & 0xFF)));
     }
-    temp_a1_2 = D_800AD1E4.block;
-    D_800AD1E4.block = temp_a1_2 + 8;
-    temp_a0_2 = temp_s4 & 0xFF;
-    *((s32 *) (((char *) temp_a1_2) + 0)) = (s32) ((((temp_a0_2 << 0xA) | ((temp_a0_2 * 0x10) - 1)) & 0xFFFF) | 0x04000000);
-    *((s32 *) (((char *) temp_a1_2) + 4)) = temp_s0_2;
-    var_a2 = 0;
-    var_a3 = D_8011ACC2[arg0 & 0xFF].f0;
-    if ((temp_a0_2 - 1) > 0)
+    dlCmd = gfxCursor.block;
+    gfxCursor.block = dlCmd + 8;
+    vertBufCount = vertCount & 0xFF;
+    *((s32 *) (((char *) dlCmd) + 0)) = (s32) ((((vertBufCount << 0xA) | ((vertBufCount * 0x10) - 1)) & 0xFFFF) | 0x04000000);
+    *((s32 *) (((char *) dlCmd) + 4)) = vertBufSeg;
+    i = 0;
+    rowIdx = polySlotStarts[slot & 0xFF].f0;
+    if ((vertBufCount - 1) > 0)
     {
       do
       {
-        temp_v0 = D_800AD1E4.block;
-        D_800AD1E4.block = temp_v0 + 8;
-        temp_a4 = temp_v0;
-        *((s32 *) (((char *) temp_a4) + 0)) = 0xB5000000;
-        if ((var_a2 & 0xFF) == 0)
+        dlCmdNext = gfxCursor.block;
+        gfxCursor.block = dlCmdNext + 8;
+        triCmd = dlCmdNext;
+        *((s32 *) (((char *) triCmd) + 0)) = 0xB5000000;
+        if ((i & 0xFF) == 0)
         {
-          *((s32 *) (((char *) temp_a4) + 4)) = (s32) (D_8011745A[(s16) var_a3].mF | 0x200);
+          *((s32 *) (((char *) triCmd) + 4)) = (s32) (polyRows[(s16) rowIdx].mF | 0x200);
         }
         else
         {
-          *((s32 *) (((char *) temp_a4) + 4)) = (s32) (((((((var_a2 & 0xFF) + 1) * 2) & 0xFF) << 0x10) | (((var_a2 & 0xFF) << 9) & 0xFE00)) | D_8011745A[(s16) var_a3].mF);
+          *((s32 *) (((char *) triCmd) + 4)) = (s32) (((((((i & 0xFF) + 1) * 2) & 0xFF) << 0x10) | (((i & 0xFF) << 9) & 0xFE00)) | polyRows[(s16) rowIdx].mF);
         }
-        var_a3 = D_8011745A[(s16) var_a3].m0;
-        var_a2 += 1;
+        rowIdx = polyRows[(s16) rowIdx].m0;
+        i += 1;
       }
-      while ((var_a2 & 0xFF) < ((temp_s4 & 0xFF) - 1));
+      while ((i & 0xFF) < ((vertCount & 0xFF) - 1));
     }
   }
 }

@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,20 +13,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800B3320;
+extern void *freeBoundsNodes;
 
-void func_80049A2C(void *arg0) {
-    void *var_v1;
+/* Pushes a chain of bounds nodes, linked through their 0x6C next pointer, onto the freeBoundsNodes list. */
+void func_80049A2C(void *firstNode) {
+    void *lastNode;
 
-    if (arg0 != NULL) {
-        var_v1 = arg0;
-        if (M2C_FIELD(arg0, s32 *, 0x6C) != 0) {
+    if (firstNode != NULL) {
+        lastNode = firstNode;
+        if (M2C_FIELD(firstNode, s32 *, 0x6C) != 0) {
             do {
-                var_v1 = M2C_FIELD(var_v1, M2C_UNK **, 0x6C);
-            } while (M2C_FIELD(var_v1, s32 *, 0x6C) != 0);
+                lastNode = M2C_FIELD(lastNode, M2C_UNK **, 0x6C);
+            } while (M2C_FIELD(lastNode, s32 *, 0x6C) != 0);
         }
-        M2C_FIELD(var_v1, M2C_UNK **, 0x6C) = (void *) D_800B3320;
-        D_800B3320 = arg0;
+        M2C_FIELD(lastNode, M2C_UNK **, 0x6C) = (void *) freeBoundsNodes;
+        freeBoundsNodes = firstNode;
     }
 }
-

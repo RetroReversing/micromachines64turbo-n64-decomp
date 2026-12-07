@@ -2,11 +2,12 @@
 #line 1 "func.c"
 typedef struct {
     char pad0[0xBD];
-    s8 mBD;
-} Rec_func_80086394_arg0;
+    s8 halfValue;
+} HalfByteRecord;
 
-u8 *func_80086394(void *arg0, u8 *arg1) {
-    ((Rec_func_80086394_arg0 *)arg0)->mBD = (s8)(*arg1++ / 2);
-    return arg1;
+/* Reads one byte from the stream, stores half of it (signed) at record offset 0xBD, and returns the advanced stream pointer. */
+u8 *func_80086394(void *record, u8 *stream) {
+    ((HalfByteRecord *)record)->halfValue = (s8)(*stream++ / 2);
+    return stream;
 }
 

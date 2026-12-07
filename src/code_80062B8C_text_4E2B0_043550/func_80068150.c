@@ -1,21 +1,21 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-extern s32 D_800BD9E0[];
-extern s32 D_80096A0C;
+extern s32 engineSfxTable[];
+extern s32 gameState;
 
-void func_80068150(void) {
-    s32 i;
-    u8 *p;
+/* Clears the engine SFX table, then maps each car id from gameState to its player index. */ void func_80068150(void) {
+    s32 playerIndex;
+    u8 *gameStateBytes;
 
-    for (i = 0; i < 4; i++) {
-        D_800BD9E0[i] = -1;
+    for (playerIndex = 0; playerIndex < 4; playerIndex++) {
+        engineSfxTable[playerIndex] = -1;
     }
-    i = 0;
-    p = (u8 *) D_80096A0C;
-    for (; i < 4; i++) {
-        u8 a = *(u8 *)(p + i + 0x79);
-        if (a < 8) {
-            D_800BD9E0[(s8) a] = i;
+    playerIndex = 0;
+    gameStateBytes = (u8 *) gameState;
+    for (; playerIndex < 4; playerIndex++) {
+        u8 carId = *(u8 *)(gameStateBytes + playerIndex + 0x79);
+        if (carId < 8) {
+            engineSfxTable[(s8) carId] = playerIndex;
         }
     }
 }

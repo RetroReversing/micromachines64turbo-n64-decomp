@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,44 +14,44 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800296B0(s32);                         /* extern */
-s32 func_8006D79C(void *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
-void *func_800D55A4();                              /* extern */
-extern s32 D_800C40E4;
+s32 lcgRandomMod(s32);                         /* extern */
+s32 spawnEffect(void *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
+void *allocObjectNode();                              /* extern */
+extern s32 effectFreeCount;
 extern s32 D_8010FAF8;
 
-void func_800D6200(void *arg0) {
-    s32 temp_s3;
-    s32 var_s2;
-    void *temp_v0;
+/* Spawns a burst of 4 to 7 debris objects at pos, each with a random velocity and a fixed lifetime, while effectFreeCount is positive. */ /* Spawns a burst of 4 to 7 debris objects at pos (16.8 fixed point), each with random velocity and a fixed lifetime, while effectFreeCount is positive. */ void func_800D6200(void *pos) {
+    s32 burstCount;
+    s32 burstIndex;
+    void *debris;
 
     (*(s16 *)((s8 *)&D_8010FAF8 + 0)) = 0;
     (*(s16 *)((s8 *)&D_8010FAF8 + 2)) = 0;
     (*(s16 *)((s8 *)&D_8010FAF8 + 4)) = 0;
-    temp_s3 = func_800296B0(4) + 4;
-    var_s2 = 0;
-    if (var_s2 < temp_s3) {
+    burstCount = lcgRandomMod(4) + 4;
+    burstIndex = 0;
+    if (burstIndex < burstCount) {
         do {
-            if (D_800C40E4 > 0) {
-                temp_v0 = func_800D55A4();
-                if (temp_v0 != NULL) {
-                    (*(s32 *)((s8 *)temp_v0 + 0)) = (s32) ((*(s32 *)((s8 *)arg0 + 0)) << 8);
-                    (*(s32 *)((s8 *)temp_v0 + 4)) = (s32) ((*(s32 *)((s8 *)arg0 + 4)) << 8);
-                    (*(s32 *)((s8 *)temp_v0 + 8)) = (s32) (((*(s32 *)((s8 *)arg0 + 8)) - 4) << 8);
-                    (*(s32 *)((s8 *)temp_v0 + 0x10)) = (s32) ((s32) (*(s32 *)((s8 *)temp_v0 + 0)) >> 8);
-                    (*(s32 *)((s8 *)temp_v0 + 0x14)) = (s32) ((s32) (*(s32 *)((s8 *)temp_v0 + 4)) >> 8);
-                    (*(s32 *)((s8 *)temp_v0 + 0x18)) = (s32) ((s32) (*(s32 *)((s8 *)temp_v0 + 8)) >> 8);
-                    (*(s16 *)((s8 *)temp_v0 + 0x30)) = (s16) (func_800296B0(0x320) - 0x190);
-                    (*(s16 *)((s8 *)temp_v0 + 0x32)) = (s16) (func_800296B0(0x320) - 0x190);
-                    (*(s16 *)((s8 *)temp_v0 + 0x34)) = (s16) (0xF448U - func_800296B0(0x3E8));
-                    (*(s16 *)((s8 *)temp_v0 + 0x3C)) = 0;
-                    (*(s16 *)((s8 *)temp_v0 + 0x46)) = 0x11;
-                    (*(s8 *)((s8 *)temp_v0 + 0x44)) = 1;
-                    (*(s32 *)((s8 *)temp_v0 + 0x4C)) = func_8006D79C(arg0, &D_8010FAF8, 0x14, 0x14, 1, 1, 0xFF, 0xFF, 0xFF, 0xC8, 0x2F);
+            if (effectFreeCount > 0) {
+                debris = allocObjectNode();
+                if (debris != NULL) {
+                    (*(s32 *)((s8 *)debris + 0)) = (s32) ((*(s32 *)((s8 *)pos + 0)) << 8);
+                    (*(s32 *)((s8 *)debris + 4)) = (s32) ((*(s32 *)((s8 *)pos + 4)) << 8);
+                    (*(s32 *)((s8 *)debris + 8)) = (s32) (((*(s32 *)((s8 *)pos + 8)) - 4) << 8);
+                    (*(s32 *)((s8 *)debris + 0x10)) = (s32) ((s32) (*(s32 *)((s8 *)debris + 0)) >> 8);
+                    (*(s32 *)((s8 *)debris + 0x14)) = (s32) ((s32) (*(s32 *)((s8 *)debris + 4)) >> 8);
+                    (*(s32 *)((s8 *)debris + 0x18)) = (s32) ((s32) (*(s32 *)((s8 *)debris + 8)) >> 8);
+                    (*(s16 *)((s8 *)debris + 0x30)) = (s16) (lcgRandomMod(0x320) - 0x190);
+                    (*(s16 *)((s8 *)debris + 0x32)) = (s16) (lcgRandomMod(0x320) - 0x190);
+                    (*(s16 *)((s8 *)debris + 0x34)) = (s16) (0xF448U - lcgRandomMod(0x3E8));
+                    (*(s16 *)((s8 *)debris + 0x3C)) = 0;
+                    (*(s16 *)((s8 *)debris + 0x46)) = 0x11;
+                    (*(s8 *)((s8 *)debris + 0x44)) = 1;
+                    (*(s32 *)((s8 *)debris + 0x4C)) = spawnEffect(pos, &D_8010FAF8, 0x14, 0x14, 1, 1, 0xFF, 0xFF, 0xFF, 0xC8, 0x2F);
                 }
             }
-            var_s2 += 1;
-        } while (var_s2 < temp_s3);
+            burstIndex += 1;
+        } while (burstIndex < burstCount);
     }
 }
 

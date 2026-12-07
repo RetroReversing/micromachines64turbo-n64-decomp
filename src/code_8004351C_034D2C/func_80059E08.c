@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800685E4(s32);                         /* extern */
-extern s32 D_80096A0C;
-extern s8 D_80125591;
+M2C_UNK clearMenuPickSlots(s32);                         /* extern */
+extern s32 gameState;
+extern s8 menuEntryMode;
 
-void func_80059E08(void) {
-    D_80125591 = 1;
-    func_800685E4(D_80096A0C + 0x79);
+/* Sets the menu-pick flag at menuEntryMode and empties the eight pick slots in the game state's pick table at offset 0x79. */ void func_80059E08(void) {
+    menuEntryMode = 1;
+    clearMenuPickSlots(gameState + 0x79);
 }
 

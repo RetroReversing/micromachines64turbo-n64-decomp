@@ -1,40 +1,40 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_80083EA0(s32);
-void osScRemoveClient(void *arg0, s32 arg1)
+s32 setInterruptState(s32);
+/* Unlinks the given client from the scheduler's client list (at offset 0x260) while interrupts are masked. */ void osScRemoveClient(void *scheduler, s32 client)
 {
-  s32 *var_s0;
-  s32 *var_s1;
-  s32 temp_a0;
-  var_s0 = *((s32 **) (((char *) arg0) + 0x260));
-  var_s1 = NULL;
-  temp_a0 = func_80083EA0(1);
-  if (var_s0 != NULL)
+  s32 *node;
+  s32 *prevNode;
+  s32 savedIntMask;
+  node = *((s32 **) (((char *) scheduler) + 0x260));
+  prevNode = NULL;
+  savedIntMask = setInterruptState(1);
+  if (node != NULL)
   {
     loop_1:
-    if (!(var_s0 != arg1))
+    if (!(node != client))
     {
-      if (var_s1 != NULL)
+      if (prevNode != NULL)
       {
-        *var_s1 = *var_s0;
+        *prevNode = *node;
       }
       else
       {
-        *((s32 **) (((char *) arg0) + 0x260)) = (s32 *) (*var_s0);
+        *((s32 **) (((char *) scheduler) + 0x260)) = (s32 *) (*node);
       }
     }
     else
     {
-      var_s1 = var_s0;
-      var_s0 = *var_s0;
-      if (var_s0 != NULL)
+      prevNode = node;
+      node = *node;
+      if (node != NULL)
       {
         goto loop_1;
       }
     }
 
   }
-  func_80083EA0(temp_a0);
+  setInterruptState(savedIntMask);
 }
 
 

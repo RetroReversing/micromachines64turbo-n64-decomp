@@ -1,41 +1,41 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-extern s32 D_800B2824;
-s32 func_80028C44(s32, u8 *, s32);
-s32 func_80039D2C(u8);
+extern s32 romReadPos;
+s32 piReadChunked(s32 arg0, u8 *arg1, s32 arg2);
+s32 isNumberChar(u8);
 
-s32 func_80039BEC(u8 arg0) {
-    char sp10[16];
-    u8 sp20;
+/* Parses a signed decimal integer from ROM data, starting with the first character already read (firstChar). Reads the rest of the digits from romReadPos one byte at a time. */
+s32 func_80039BEC(u8 firstChar) {
+    char digits[16];
+    u8 ch;
     s32 result;
     s32 scale;
-    s32 n;
-    s32 neg;
+    s32 digitCount;
+    s32 isNegative;
     s32 i;
 
-    sp20 = arg0;
+    ch = firstChar;
     result = 0;
     scale = 1;
-    n = 0;
-    neg = 0;
-    if (sp20 == 0x2D) {
-        func_80028C44(D_800B2824, &sp20, 1);
-        neg = 1;
+    digitCount = 0;
+    isNegative = 0;
+    if (ch == 0x2D) {
+        piReadChunked(romReadPos, &ch, 1);
+        isNegative = 1;
     }
     do {
-        sp10[n] = sp20 - 0x30;
-        n++;
-        func_80028C44(D_800B2824, &sp20, 1);
+        digits[digitCount] = ch - 0x30;
+        digitCount++;
+        piReadChunked(romReadPos, &ch, 1);
         scale *= 10;
-    } while (func_80039D2C(sp20) & 0xFF);
+    } while (isNumberChar(ch) & 0xFF);
     scale = scale / 10;
-    for (i = 0; i < n; i++) {
-        result += scale * sp10[i];
+    for (i = 0; i < digitCount; i++) {
+        result += scale * digits[i];
         scale = scale / 10;
     }
-    if (neg & 0xFF) {
+    if (isNegative & 0xFF) {
         result = -result;
     }
     return result;
 }
-

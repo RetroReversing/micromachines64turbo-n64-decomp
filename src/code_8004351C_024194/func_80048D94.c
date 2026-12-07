@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,112 +14,112 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002FCDC(s32, s32, s32, void *); /* extern */
-void func_80037FE4(s32, s32, s32, s32, u8); /* extern */
-s32 func_8003DA10(void *, void *);           /* extern */
-s32 func_80048B50(void *, s32, s32);                /* extern */
-void func_800493F4(void *);                      /* extern */
-s32 func_800494A0(s32);                             /* extern */
-s32 func_80049530(s32);                             /* extern */
-void func_80054824(void *, s16);             /* extern */
-extern u8 D_80093268;
-extern u8 D_8009418C;
-extern s32 D_800944B4;
-extern s32 D_800BD9E0[];
+s32 playSfxAtPosition(s32, s32, s32, void *); /* extern */
+void queueRumbleEffect(s32, s32, s32, s32, u8); /* extern */
+s32 findNearestObjectHit(void *, void *);           /* extern */
+s32 isNeighbourTrackCellOpen(void *, s32, s32);                /* extern */
+void updateRecoveryTimer(void *);                      /* extern */
+s32 fixedSin12(s32);                             /* extern */
+s32 fixedCos12(s32);                             /* extern */
+void respawnCarOnTrack(void *, s16);             /* extern */
+extern u8 altSoundMode;
+extern u8 racePhysicsActive;
+extern s32 engineSoundPitch;
+extern s32 engineSfxTable[];
 int abs(int);
 
-void func_80048D94(void *arg0) {
-    s32 sp18[10];
-    s32 temp_s0;
+/* Per-frame update for one car: probes the track tiles ahead and to the side, reverses direction when blocked, finds the nearest track object hit, and plays engine, bump and recovery sounds. */ void func_80048D94(void *car) {
+    s32 hitInfo[10];
+    s32 angleCopy;
 
-    s32 temp_s1;
-    s32 temp_s4;
-    s32 temp_v0;
-    s32 var_a2;
-    s32 var_s1;
+    s32 sideX;
+    s32 frontBlocked;
+    s32 sideBlocked;
+    s32 speedValue;
+    s32 frontX;
     s32 var_v0;
-    s32 var_v0_2;
-    s32 var_v0_3;
-    u16 temp_v0_2;
-    void *temp_s0_3;
-    s32 temp;
-    s32 temp2;
+    s32 frontZ;
+    s32 sideZ;
+    u16 bumpCounter;
+    void *carPos;
+    s32 speedMagnitude;
+    s32 angle;
 
-    if (D_8009418C != 0) {
-        temp = abs(*(s32 *)((s8 *)arg0 + 0x1DC));
-        D_800944B4 = (s32) (*(s32 *)((s8 *)arg0 + 0x88)) / (s32) (temp / 5);
-        if (D_80093268 == 0) {
-            if ((*(s16 *)((s8 *)arg0 + 0x120)) != 0) {
+    if (racePhysicsActive != 0) {
+        speedMagnitude = abs(*(s32 *)((s8 *)car + 0x1DC));
+        engineSoundPitch = (s32) (*(s32 *)((s8 *)car + 0x88)) / (s32) (speedMagnitude / 5);
+        if (altSoundMode == 0) {
+            if ((*(s16 *)((s8 *)car + 0x120)) != 0) {
 
             } else {
                 goto block_7;
             }
         } else {
-            if ((*(s16 *)((s8 *)arg0 + 0x216)) == 0) {
+            if ((*(s16 *)((s8 *)car + 0x216)) == 0) {
 block_7:
-                func_80037FE4(D_800944B4, 0, 1, *((s32 *)((s8 *)&D_800BD9E0 + ((*(s16 *)((s8 *)arg0 + 0x216)) * 4))), 0xA);
+                queueRumbleEffect(engineSoundPitch, 0, 1, *((s32 *)((s8 *)&engineSfxTable + ((*(s16 *)((s8 *)car + 0x216)) * 4))), 0xA);
             }
         }
-        temp2 = 0xC00;
-        temp2 &= (((*(u16 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x138)) + 0xC)) + 0x200));
-        temp_s0 = temp2;
-        if ((*(s16 *)((s8 *)arg0 + 0x3C)) > 0) {
-            var_s1 = func_80049530(temp2 + 0x800) >> 0xC;
-            var_v0_2 = -func_800494A0(temp2);
+        angle = 0xC00;
+        angle &= (((*(u16 *)((s8 *)(*(s32 **)((s8 *)car + 0x138)) + 0xC)) + 0x200));
+        angleCopy = angle;
+        if ((*(s16 *)((s8 *)car + 0x3C)) > 0) {
+            frontX = fixedCos12(angle + 0x800) >> 0xC;
+            frontZ = -fixedSin12(angle);
         } else {
-            temp2 = temp_s0;
-            var_s1 = func_80049530(temp2) >> 0xC;
-            var_v0_2 = func_800494A0(temp2);
+            angle = angleCopy;
+            frontX = fixedCos12(angle) >> 0xC;
+            frontZ = fixedSin12(angle);
         }
-        temp_s4 = func_80048B50(arg0, var_s1, var_v0_2 >> 0xC);
-        if ((*(s16 *)((s8 *)arg0 + 0x3E)) > 0) {
-            temp2 = temp_s0;
-            do { do { temp_s1 = func_800494A0(temp2) >> 0xC; } while (0); } while (0);
-            var_v0_3 = func_80049530(temp2 + 0x800);
-            temp_v0 = func_80048B50(arg0, temp_s1, var_v0_3 >> 0xC);
+        frontBlocked = isNeighbourTrackCellOpen(car, frontX, frontZ >> 0xC);
+        if ((*(s16 *)((s8 *)car + 0x3E)) > 0) {
+            angle = angleCopy;
+            do { do { sideX = fixedSin12(angle) >> 0xC; } while (0); } while (0);
+            sideZ = fixedCos12(angle + 0x800);
+            sideBlocked = isNeighbourTrackCellOpen(car, sideX, sideZ >> 0xC);
         } else {
-            temp_s1 = temp_s0;
-            temp2 = (s32) -func_800494A0(temp_s1) >> 0xC;
-            var_v0_3 = func_80049530(temp_s1);
-            temp_v0 = func_80048B50(arg0, temp2, var_v0_3 >> 0xC);
+            sideX = angleCopy;
+            angle = (s32) -fixedSin12(sideX) >> 0xC;
+            sideZ = fixedCos12(sideX);
+            sideBlocked = isNeighbourTrackCellOpen(car, angle, sideZ >> 0xC);
         }
-        if (((temp_s4 & 0xFF) != 0) & ((temp_v0 & 0xFF) == 0)) {
-            (*(s16 *)((s8 *)arg0 + 0x3E)) = (s16) ((s32) ((-(*(s16 *)((s8 *)arg0 + 0x3E))) * 0xC80) / 4096);
+        if (((frontBlocked & 0xFF) != 0) & ((sideBlocked & 0xFF) == 0)) {
+            (*(s16 *)((s8 *)car + 0x3E)) = (s16) ((s32) ((-(*(s16 *)((s8 *)car + 0x3E))) * 0xC80) / 4096);
             goto block_19;
         }
-        if (((temp_v0 & 0xFF) != 0) & ((temp_s4 & 0xFF) == 0)) {
-            (*(s16 *)((s8 *)arg0 + 0x3C)) = (s16) ((s32) ((-(*(s16 *)((s8 *)arg0 + 0x3C))) * 0xC80) / 4096);
-            (*(s32 *)((s8 *)arg0 + 0)) = (s32) (*(s32 *)((s8 *)arg0 + 0xC));
+        if (((sideBlocked & 0xFF) != 0) & ((frontBlocked & 0xFF) == 0)) {
+            (*(s16 *)((s8 *)car + 0x3C)) = (s16) ((s32) ((-(*(s16 *)((s8 *)car + 0x3C))) * 0xC80) / 4096);
+            (*(s32 *)((s8 *)car + 0)) = (s32) (*(s32 *)((s8 *)car + 0xC));
         } else {
-            (*(s16 *)((s8 *)arg0 + 0x3C)) = (s16) ((s32) ((-(*(s16 *)((s8 *)arg0 + 0x3C))) * 0xC80) / 4096);
-            (*(s16 *)((s8 *)arg0 + 0x3E)) = (s16) ((s32) ((-(*(s16 *)((s8 *)arg0 + 0x3E))) * 0xC80) / 4096);
-            (*(s32 *)((s8 *)arg0 + 0)) = (s32) (*(s32 *)((s8 *)arg0 + 0xC));
+            (*(s16 *)((s8 *)car + 0x3C)) = (s16) ((s32) ((-(*(s16 *)((s8 *)car + 0x3C))) * 0xC80) / 4096);
+            (*(s16 *)((s8 *)car + 0x3E)) = (s16) ((s32) ((-(*(s16 *)((s8 *)car + 0x3E))) * 0xC80) / 4096);
+            (*(s32 *)((s8 *)car + 0)) = (s32) (*(s32 *)((s8 *)car + 0xC));
 block_19:
-            (*(s32 *)((s8 *)arg0 + 4)) = (s32) (*(s32 *)((s8 *)arg0 + 0x10));
+            (*(s32 *)((s8 *)car + 4)) = (s32) (*(s32 *)((s8 *)car + 0x10));
         }
-        (*(s32 *)((s8 *)arg0 + 0xD4)) = (s32) ((s32) (*(s32 *)((s8 *)arg0 + 0)) / 256);
-        (*(s32 *)((s8 *)arg0 + 0xD8)) = (s32) ((s32) (*(s32 *)((s8 *)arg0 + 4)) / 256);
-        (*(s32 *)((s8 *)arg0 + 0xDC)) = (s32) ((s32) (*(s32 *)((s8 *)arg0 + 8)) / 256);
-        temp_s0_3 = arg0 + 0xD4;
-        func_8003DA10(temp_s0_3, sp18);
-        if (((u16 *)sp18)[19] == 1) {
-            temp_v0_2 = (*(u16 *)((s8 *)arg0 + 0xAA)) + 2;
-            (*(u16 *)((s8 *)arg0 + 0xAA)) = temp_v0_2;
-            if ((s16) temp_v0_2 >= 0x15) {
-                func_8002FCDC(0x28, 0, 0x80, temp_s0_3);
-                func_80054824(arg0, 1);
+        (*(s32 *)((s8 *)car + 0xD4)) = (s32) ((s32) (*(s32 *)((s8 *)car + 0)) / 256);
+        (*(s32 *)((s8 *)car + 0xD8)) = (s32) ((s32) (*(s32 *)((s8 *)car + 4)) / 256);
+        (*(s32 *)((s8 *)car + 0xDC)) = (s32) ((s32) (*(s32 *)((s8 *)car + 8)) / 256);
+        carPos = car + 0xD4;
+        findNearestObjectHit(carPos, hitInfo);
+        if (((u16 *)hitInfo)[19] == 1) {
+            bumpCounter = (*(u16 *)((s8 *)car + 0xAA)) + 2;
+            (*(u16 *)((s8 *)car + 0xAA)) = bumpCounter;
+            if ((s16) bumpCounter >= 0x15) {
+                playSfxAtPosition(0x28, 0, 0x80, carPos);
+                respawnCarOnTrack(car, 1);
             }
         }
-        if ((*(s16 *)((s8 *)arg0 + 0x120)) != 0) {
-            func_800493F4(arg0);
+        if ((*(s16 *)((s8 *)car + 0x120)) != 0) {
+            updateRecoveryTimer(car);
         }
-        if ((*(s16 *)((s8 *)arg0 + 0xA8)) == 0) {
-            var_a2 = (*(s32 *)((s8 *)arg0 + 0x88));
-            if (var_a2 < 0) {
-                var_a2 += 0xF;
+        if ((*(s16 *)((s8 *)car + 0xA8)) == 0) {
+            speedValue = (*(s32 *)((s8 *)car + 0x88));
+            if (speedValue < 0) {
+                speedValue += 0xF;
             }
-            func_8002FCDC(0x46, 0, var_a2 >> 4, arg0 + 0xD4);
-            (*(s16 *)((s8 *)arg0 + 0xA8)) = 0x14;
+            playSfxAtPosition(0x46, 0, speedValue >> 4, car + 0xD4);
+            (*(s16 *)((s8 *)car + 0xA8)) = 0x14;
         }
     }
 }

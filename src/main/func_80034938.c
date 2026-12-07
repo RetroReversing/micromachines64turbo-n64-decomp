@@ -1,28 +1,28 @@
 #include "decompdecomp_sync_dc6189095b124fa1b61b.h"
 #line 1 "func.c"
-extern s32 D_800B00B0[];
-extern s8 D_800B00C0;
-extern s32 D_800B01C8[];
-extern s8 D_800B01D8[4][0x10];
-extern s32 D_800B0228[];
+extern s32 padPrimaryIndex[];
+extern s8 padBlockedMask;
+extern s32 menuSlotLookup[];
+extern s8 padBuffers[4][0x10];
+extern s32 padSecondaryIndex[];
 
-void func_80034938(void)
+/* Clears the blocked-pad mask, the three per-pad index tables and each pad's 16-byte read buffer. */ void func_80034938(void)
 {
-    s32 sp0;
-    s32 sp4;
+    s32 pad;
+    s32 byteIndex;
 
-    D_800B00C0 = 0;
-    sp0 = 0;
-    while (sp0 < 4) {
-        D_800B00B0[sp0] = -1;
-        D_800B0228[sp0] = -1;
-        D_800B01C8[sp0] = -1;
-        sp4 = 0;
-        while (sp4 < 0x10) {
-            D_800B01D8[sp0][sp4] = 0;
-            sp4++;
+    padBlockedMask = 0;
+    pad = 0;
+    while (pad < 4) {
+        padPrimaryIndex[pad] = -1;
+        padSecondaryIndex[pad] = -1;
+        menuSlotLookup[pad] = -1;
+        byteIndex = 0;
+        while (byteIndex < 0x10) {
+            padBuffers[pad][byteIndex] = 0;
+            byteIndex++;
         }
-        sp0++;
+        pad++;
     }
 }
 

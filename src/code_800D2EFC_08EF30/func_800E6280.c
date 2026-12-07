@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,30 +14,30 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s8 func_8004DB9C(u8, M2C_UNK);                      /* extern */
+s8 getGlyphWidth(u8, M2C_UNK);                      /* extern */
 
-s32 func_800E6280(u8 *arg0, s32 arg1) {
-    s32 var_s0;
-    s32 var_s2;
-    s32 temp_v0;
-    u8 *var_s1;
-    u8 temp_a0;
+/* Returns the total glyph width of the first length characters of text, skipping NUL and newline */ s32 func_800E6280(u8 *text, s32 length) {
+    s32 remaining;
+    s32 width;
+    s32 nextWidth;
+    u8 *cursor;
+    u8 ch;
 
-    var_s1 = arg0;
-    var_s0 = arg1;
-    var_s2 = 0;
-    if (var_s0 > 0) {
+    cursor = text;
+    remaining = length;
+    width = 0;
+    if (remaining > 0) {
         do {
-            temp_a0 = *var_s1;
-            if ((temp_a0 != 0) & (temp_a0 != 0xA)) {
-                temp_v0 = func_8004DB9C(temp_a0, 0) + var_s2;
-                var_s2 = temp_v0;
+            ch = *cursor;
+            if ((ch != 0) & (ch != 0xA)) {
+                nextWidth = getGlyphWidth(ch, 0) + width;
+                width = nextWidth;
             }
-            var_s0 -= 1;
-            var_s1 += 1;
-        } while (var_s0 > 0);
+            remaining -= 1;
+            cursor += 1;
+        } while (remaining > 0);
     }
-    return var_s2 & 0xFFFF;
+    return width & 0xFFFF;
 }
 
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800CEA20(s32);                         /* extern */
-s32 func_800CEB10(M2C_UNK);                         /* extern */
+M2C_UNK freeObjectNode(s32);                         /* extern */
+s32 findActiveObjectByKey(M2C_UNK);                         /* extern */
 
-void func_800D4370(void) {
-    s32 temp_v0;
+/* Finds the active object with key 0x16 and returns it to the free list. */ void func_800D4370(void) {
+    s32 object;
 
-    temp_v0 = func_800CEB10(0x16);
-    if (temp_v0 != 0) {
-        func_800CEA20(temp_v0);
+    object = findActiveObjectByKey(0x16);
+    if (object != 0) {
+        freeObjectNode(object);
     }
 }
 

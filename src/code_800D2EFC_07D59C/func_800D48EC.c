@@ -1,27 +1,26 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
-s32 func_800D4408();
-s32 func_800D470C();
-extern char D_80108760[];
-extern char D_80108C50[];
+s32 readInputBit();
+s32 updateHuffmanSymbol();
+extern char gHuffChild0[];
+extern char gHuffChild1[];
 
-s32 func_800D48EC(s32 arg0) {
-    s16 *var_v0;
-    s32 var_s0;
-    s32 temp_s0;
+/* Walks the adaptive Huffman tree from the root (node 1), taking one input bit per level, until it reaches a leaf (leaf nodes are numbered from 0x275); then updates the model for that symbol and returns it. */
+s32 func_800D48EC(s32 input) {
+    s16 *childPtr;
+    s32 node;
+    s32 symbol;
 
-    var_s0 = 1;
+    node = 1;
     do {
-        if (func_800D4408(arg0) != 0) {
-            var_v0 = (var_s0 * 2) + D_80108C50;
+        if (readInputBit(input) != 0) {
+            childPtr = (node * 2) + gHuffChild1;
         } else {
-            var_v0 = (var_s0 * 2) + D_80108760;
+            childPtr = (node * 2) + gHuffChild0;
         }
-        var_s0 = *var_v0;
-    } while (var_s0 < 0x275);
-    temp_s0 = var_s0 - 0x275;
-    func_800D470C(temp_s0);
-    return temp_s0;
+        node = *childPtr;
+    } while (node < 0x275);
+    symbol = node - 0x275;
+    updateHuffmanSymbol(symbol);
+    return symbol;
 }
-

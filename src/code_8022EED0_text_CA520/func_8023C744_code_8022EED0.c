@@ -1,0 +1,74 @@
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#line 1 "func.c"
+extern u8 gHudState[];
+extern u8 itemHudState;
+extern u8 D_800BC126[];
+extern s32 gameState;
+extern s16 localPlayerSlot;
+extern s32 D_800BBB54;
+extern s32 D_800BBB74;
+extern s32 D_800BBB94;
+extern s32 D_800BBBB4;
+extern s32 D_8022E884;
+extern s32 D_8022E888;
+extern s32 hudPanelY;
+extern f32 objectBobAmount;
+s32 getHudSlotValue(u8);
+void *getHudString(s32);
+void setHudElementPos(void *, s16, s32);
+void drawHudText(void *, void *, s32);
+s32 updateMenuTransition(void);
+void setMenuHudPos(void *, s32, s16);
+void drawMenuCursor(void *, void *, s32);
+void drawPulsingHighlight(void *, s32, s32);
+void drawItemDetailHud(u16);
+void drawHudStatePanel(void);
+void drawSceneObjectDl(void);
+
+/* Draws the race HUD overlay for the current HUD mode, then returns the menu state flag. */ s32 func_8023C744_code_8022EED0(void) {
+    s32 hudSlotX;
+
+    getHudSlotValue(D_800BC126[0]);
+    hudSlotX = getHudSlotValue(D_800BC126[2]);
+    getHudSlotValue(D_800BC126[3]);
+    hudPanelY = (s16) getHudSlotValue(D_800BC126[1]);
+    if ((u32)(D_800BC126[-4] - 9) < 2U) {
+        setHudElementPos(D_800BC126 - 0x552, hudSlotX, 0);
+        setMenuHudPos(D_800BC126 - 0x48A, 0, hudSlotX);
+        drawHudText(getHudString(0x57), D_800BC126 - 0x552, 0);
+        drawPulsingHighlight(D_800BC126 - 0x48A, 1, 0x1800);
+        drawMenuCursor(getHudString(0), D_800BC126 - 0x48A, 0);
+    } else {
+        if ((u32)(gHudState[0] - 0xB) < 2U) {
+            setMenuHudPos(gHudState - 0x52E, 0, hudSlotX);
+            setMenuHudPos(gHudState - 0x4F6, 0, hudSlotX);
+            setMenuHudPos(gHudState - 0x4BE, 0, hudSlotX);
+            setHudElementPos(gHudState - 0x5CE, -hudSlotX, 0);
+        } else {
+            setHudElementPos(&D_800BBB74, hudSlotX, 0);
+            setHudElementPos(&D_800BBB94, hudSlotX, 0);
+            setHudElementPos(&D_800BBBB4, hudSlotX, 0);
+        }
+        if ((objectBobAmount > 0.0f) && (itemHudState != 0)) {
+            drawSceneObjectDl();
+        }
+        {
+            s32 gameBase = gameState;
+            s32 playerOffset = localPlayerSlot * 16;
+            s32 hudTextIndex = *(u8 *)(gameBase + playerOffset + 0x298A);
+            drawHudText((void *)(hudTextIndex * 0x510 + gameBase + 0xA9), &D_800BBB54, 0);
+        }
+        if ((u32)(gHudState[0] - 0xB) >= 2U) {
+            drawItemDetailHud(*(u16 *)(gHudState + gHudState[1] * 2 - 0x3E));
+        }
+        drawHudStatePanel();
+        drawPulsingHighlight(gHudState - 0x52E, gHudState[0] == 0, 0x1000);
+        drawPulsingHighlight(gHudState - 0x4F6, gHudState[0] == 1, 0x1000);
+        drawPulsingHighlight(gHudState - 0x4BE, gHudState[0] == 2, 0x1000);
+        drawMenuCursor(&D_8022E884, gHudState - 0x52E, 0);
+        drawMenuCursor(getHudString(0), gHudState - 0x4F6, 0);
+        drawMenuCursor(&D_8022E888, gHudState - 0x4BE, 0);
+    }
+    return updateMenuTransition() & 0xFF;
+}
+

@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-/* identical to func_8007C4C0 (matched), with its names changed by decompdecomp */
+/* identical to __osContGetInitData (matched), with its names changed by decompdecomp */
 /* identical to func_8001FD60 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80059130 in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800882D0 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
@@ -79,30 +79,30 @@ typedef struct {
     u8  errno;
 } OSContStatus;
 
-extern u8 D_800C6A00[];
-extern u8 D_800C68AC;
+extern u8 osPifRam[];
+extern u8 __osMaxControllers;
 
-void func_8007E650(u8 *pattern, OSContStatus *data)
+/* Reads each controller channel's reply from osPifRam: sets its errno in contStatus, fills type and status when there is no error, and writes the mask of connected channels to connectedMask. */ void func_8007E650(u8 *connectedMask, OSContStatus *contStatus)
 {
-    u8 *ptr;
-    __OSContRequesFormat requestformat;
-    int i;
-    u8 bits = 0;
+    u8 *reqPtr;
+    __OSContRequesFormat reqFormat;
+    int channel;
+    u8 connectedBits = 0;
 
-    ptr = D_800C6A00;
+    reqPtr = osPifRam;
 
-    for (i = 0; i < D_800C68AC; i++, ptr += sizeof(requestformat), data++) {
-        requestformat = *((__OSContRequesFormat *)ptr);
-        data->errno = ((requestformat.rxsize & 0xC0) >> 4);
+    for (channel = 0; channel < __osMaxControllers; channel++, reqPtr += sizeof(reqFormat), contStatus++) {
+        reqFormat = *((__OSContRequesFormat *)reqPtr);
+        contStatus->errno = ((reqFormat.rxsize & 0xC0) >> 4);
 
-        if (data->errno != 0) {
+        if (contStatus->errno != 0) {
             continue;
         }
 
-        data->type = (requestformat.typel << 8) | requestformat.typeh;
-        data->status = requestformat.status;
-        bits |= (1 << i);
+        contStatus->type = (reqFormat.typel << 8) | reqFormat.typeh;
+        contStatus->status = reqFormat.status;
+        connectedBits |= (1 << channel);
     }
-    *pattern = bits;
+    *connectedMask = connectedBits;
 }
 

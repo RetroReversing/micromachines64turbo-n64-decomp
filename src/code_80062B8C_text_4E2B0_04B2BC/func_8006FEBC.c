@@ -1,61 +1,61 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-extern s32 D_80093274;
-extern char D_802081A8[];
+extern s32 raceObjectCount;
+extern char raceObjects[];
 extern char D_802081E4[];
 extern char D_802081E6[];
-extern char D_8020827C[];
-extern char D_80208280[];
+extern char racerPosX[];
+extern char racerPosZ[];
 
-s32 func_800494A0(s32);
-s32 func_80049530(s32);
-s32 func_80049630(s32, s32);
-s32 func_800689B0(s32, s32);
-void func_8002FCDC(s32, s32, s32, void *);
+s32 fixedSin12(s32);
+s32 fixedCos12(s32);
+s32 atan2Angle(s32, s32);
+s32 vec2LengthSquared(s32, s32);
+void playSfxAtPosition(s32, s32, s32, void *);
 
-void func_8006FEBC(void *arg0) {
-    s32 i;
-    s32 off;
-    s32 off2;
-    s32 t2;
-    s32 dx;
-    s32 dz;
-    s32 spd;
-    s32 t;
+/* Nudges every other race object's position by a speed-scaled step away from this racer, then updates this racer's spacing fields and plays its sound. */
+void func_8006FEBC(void *racer) {
+    s32 objIndex;
+    s32 destOffset;
+    s32 srcOffset;
+    s32 recordIndex;
+    s32 deltaX;
+    s32 deltaZ;
+    s32 speed;
+    s32 trigValue;
     s32 pad[2];
 
-    i = 0;
-    if (D_80093274 > 0) {
+    objIndex = 0;
+    if (raceObjectCount > 0) {
         do {
-            if ((D_802081A8 + ((i * 5) * 8 - i) * 16) != arg0) {
-                dx = *(s32 *)((char *) arg0 + 0xD4) - *(s32 *)(D_8020827C + ((i * 5) * 8 - i) * 16);
-                dz = *(s32 *)((char *) arg0 + 0xD8) - *(s32 *)(D_80208280 + ((i * 5) * 8 - i) * 16);
-                spd = func_800689B0(dx, dz) / 600;
-                if (spd == 0) {
-                    spd = 0x3E8;
+            if ((raceObjects + ((objIndex * 5) * 8 - objIndex) * 16) != racer) {
+                deltaX = *(s32 *)((char *) racer + 0xD4) - *(s32 *)(racerPosX + ((objIndex * 5) * 8 - objIndex) * 16);
+                deltaZ = *(s32 *)((char *) racer + 0xD8) - *(s32 *)(racerPosZ + ((objIndex * 5) * 8 - objIndex) * 16);
+                speed = vec2LengthSquared(deltaX, deltaZ) / 600;
+                if (speed == 0) {
+                    speed = 0x3E8;
                 } else {
-                    spd = (*(s16 *)((char *) arg0 + 0x258) * 100) / spd;
+                    speed = (*(s16 *)((char *) racer + 0x258) * 100) / speed;
                 }
-                if (spd >= 0x3E9) {
-                    spd = 0x3E8;
+                if (speed >= 0x3E9) {
+                    speed = 0x3E8;
                 }
-                dz = func_80049630(dx, dz);
-                t = func_80049530(dz);
-                off = ((i * 5) * 8 - i) * 16;
-                off2 = off;
-                *(u16 *)(D_802081E4 + off) = *(u16 *)(D_802081E4 + off2) - ((spd * (t << 3)) / 0x1000);
-                t = func_800494A0(dz);
-                t2 = (i * 5) * 8 - i;
-                off = t2 * 16;
-                off2 = off;
-                *(u16 *)(D_802081E6 + off) = *(u16 *)(D_802081E6 + off2) - ((spd * (t << 3)) / 0x1000);
+                deltaZ = atan2Angle(deltaX, deltaZ);
+                trigValue = fixedCos12(deltaZ);
+                destOffset = ((objIndex * 5) * 8 - objIndex) * 16;
+                srcOffset = destOffset;
+                *(u16 *)(D_802081E4 + destOffset) = *(u16 *)(D_802081E4 + srcOffset) - ((speed * (trigValue << 3)) / 0x1000);
+                trigValue = fixedSin12(deltaZ);
+                recordIndex = (objIndex * 5) * 8 - objIndex;
+                destOffset = recordIndex * 16;
+                srcOffset = destOffset;
+                *(u16 *)(D_802081E6 + destOffset) = *(u16 *)(D_802081E6 + srcOffset) - ((speed * (trigValue << 3)) / 0x1000);
             }
-            i++;
-        } while (i < D_80093274);
+            objIndex++;
+        } while (objIndex < raceObjectCount);
     }
-    *(u16 *)((char *) arg0 + 0x260) = (*(s16 *)((char *) arg0 + 0x258) * 4) / 10;
-    *(u16 *)((char *) arg0 + 0x25E) = *(s16 *)((char *) arg0 + 0x258) * 2;
-    func_8002FCDC(0x27, 0, 0x80, (char *) arg0 + 0xD4);
-    *(u16 *)((char *) arg0 + 0x268) = 0;
+    *(u16 *)((char *) racer + 0x260) = (*(s16 *)((char *) racer + 0x258) * 4) / 10;
+    *(u16 *)((char *) racer + 0x25E) = *(s16 *)((char *) racer + 0x258) * 2;
+    playSfxAtPosition(0x27, 0, 0x80, (char *) racer + 0xD4);
+    *(u16 *)((char *) racer + 0x268) = 0;
 }
-

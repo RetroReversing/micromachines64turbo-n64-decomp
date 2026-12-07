@@ -1,29 +1,29 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_8002FCDC();
-s32 func_80040FD8();
-s32 func_80054824();
-s32 func_8006EFB0();
-s32 func_80071AD8();
-extern char D_802081A8[];
+s32 playSfxAtPosition();
+s32 releaseRacerFade();
+s32 respawnCarOnTrack();
+s32 drainRacerEffectState();
+s32 clearSecondaryFadeSlot();
+extern char raceObjects[];
 extern char D_802082D5[];
-extern char D_802082D6[];
+extern char racerSlotEntries[];
 extern char D_802083CA[];
 
-void func_800D0374(s32 arg0) {
-    s32 temp_s0;
-    void *temp_s1;
+/* Resets one racer's respawn flags, respawns the car on the track in mode 2, plays the respawn sound and clears its effect and timer state. */ void func_800D0374(s32 racerIndex) {
+    s32 racerOffset;
+    void *racer;
 
-    temp_s0 = arg0 * 0x270;
-    temp_s1 = temp_s0 + D_802081A8;
-    func_80054824(temp_s1, 2);
-    *(D_802082D5 + temp_s0) = 1;
-    *(D_802082D6 + temp_s0) = 1;
-    *(u16 *)(D_802083CA + temp_s0) = 0;
-    func_8002FCDC(0x2F, 6, 0x64, 0);
-    func_80071AD8(temp_s1);
-    func_80040FD8(temp_s1);
-    func_8006EFB0(temp_s1);
+    racerOffset = racerIndex * 0x270;
+    racer = racerOffset + raceObjects;
+    respawnCarOnTrack(racer, 2);
+    *(D_802082D5 + racerOffset) = 1;
+    *(racerSlotEntries + racerOffset) = 1;
+    *(u16 *)(D_802083CA + racerOffset) = 0;
+    playSfxAtPosition(0x2F, 6, 0x64, 0);
+    clearSecondaryFadeSlot(racer);
+    releaseRacerFade(racer);
+    drainRacerEffectState(racer);
 }
 

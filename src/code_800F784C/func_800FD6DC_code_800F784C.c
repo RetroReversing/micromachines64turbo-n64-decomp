@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,99 +17,99 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80057B60(s32, s32, s32);
-s32 func_800E89D0(u8);
-s32 func_800E909C(u8);
-s32 func_800EA908(s32);
-s32 func_800F5A64_code_800F4F08(s32 *);
-s32 func_800F784C_code_800F784C(s32, s32, s32);
-s32 func_800F7AF8_code_800F784C();
-s32 func_800F7B2C_code_800F784C();
-s32 func_800F7BAC_code_800F784C();
-s32 func_800F844C_code_800F784C(s32);
-s32 func_800F87FC_code_800F784C(s32, s16);
-s32 func_800FD614_code_800F784C(s32, s32, s16);
+s32 drawHudText(s32, s32, s32);
+s32 getCupRaceCount(u8);
+s32 getMenuSelectionLimit(u8);
+s32 getHudString(s32);
+s32 checkPlayerRaceResult(s32 *);
+s32 setRaceHudScreen(s32, s32, s32);
+s32 beginRaceResultsScreen();
+s32 showRaceEndHudScreen();
+s32 refreshRaceHudScreen();
+s32 updateRaceMenuChoice(s32);
+s32 drawRaceRankPanel(s32, s16);
+s32 drawRacerHudRows(s32, s32, s16);
 s32 sprintf(s32, s32, s32);
 extern u8 D_8009328E;
-extern void *D_80096A0C;
-extern s32 D_80108220;
+extern void *gameState;
+extern s32 raceHudBase;
 
-void func_800FD6DC_code_800F784C(s32 arg0, s16 arg1, s16 arg2) {
-  s32 sp10;
-  s32 var_a0;
-  u16 var_a0_3;
-  s32 temp_s0;
-  s32 var_a0_2;
-  u16 temp_s0_2;
-  u8 temp_s0_4;
-  u8 temp_v0;
-  if (arg0 == 3) {
-    var_a0 = 0x3D;
+/* Draws the race end prompt text, shows the result screen when a button is pressed, and advances or leaves the end-of-race prompt based on the game mode. */ void func_800FD6DC_code_800F784C(s32 promptScreen, s16 slideLeftPanel, s16 slideRightPanel) {
+  s32 pendingResult;
+  s32 hudStringId;
+  u16 unusedStringId;
+  s32 lapTextString;
+  s32 hudString;
+  u16 storedValue;
+  u8 promptCount;
+  u8 gameModeValue;
+  if (promptScreen == 3) {
+    hudStringId = 0x3D;
     goto block_6;
   }
-  temp_v0 = *(u8 *)((s8 *)D_80096A0C + 0x70);
-  if (((temp_v0 == 6) | (temp_v0 == 4)) != 0) {
-    temp_s0 = func_800EA908(0x71);
-    sprintf(D_80108220 + 6, temp_s0, func_800E909C(*(u8 *)((s8 *)D_80096A0C + 0x2950)));
-    func_80057B60(D_80108220 + 6, D_80108220 + 0x1AC, 0);
+  gameModeValue = *(u8 *)((s8 *)gameState + 0x70);
+  if (((gameModeValue == 6) | (gameModeValue == 4)) != 0) {
+    lapTextString = getHudString(0x71);
+    sprintf(raceHudBase + 6, lapTextString, getMenuSelectionLimit(*(u8 *)((s8 *)gameState + 0x2950)));
+    drawHudText(raceHudBase + 6, raceHudBase + 0x1AC, 0);
   } else {
-    var_a0 = 0x3C;
+    hudStringId = 0x3C;
 block_6:
-    var_a0_2 = func_800EA908(var_a0);
-    func_80057B60(var_a0_2, D_80108220 + 0x1AC, 0);
+    hudString = getHudString(hudStringId);
+    drawHudText(hudString, raceHudBase + 0x1AC, 0);
   }
-  func_800F87FC_code_800F784C(arg0, arg1);
-  func_800FD614_code_800F784C(D_80108220 + 0x20C, arg0, arg2);
-  if (func_800F844C_code_800F784C(0) & 0xFF) {
-    if (arg0 == 3) {
-      temp_v0 = *(u8 *)((s8 *)D_80096A0C + 0x70);
-      if (temp_v0 == 0) goto block_zero;
-      if (temp_v0 == 7) goto block_seven;
+  drawRaceRankPanel(promptScreen, slideLeftPanel);
+  drawRacerHudRows(raceHudBase + 0x20C, promptScreen, slideRightPanel);
+  if (updateRaceMenuChoice(0) & 0xFF) {
+    if (promptScreen == 3) {
+      gameModeValue = *(u8 *)((s8 *)gameState + 0x70);
+      if (gameModeValue == 0) goto block_zero;
+      if (gameModeValue == 7) goto block_seven;
       goto block_other;
 block_zero:
-      if (func_800F5A64_code_800F4F08(&sp10) & 0xFF) {
-        func_800F7B2C_code_800F784C();
+      if (checkPlayerRaceResult(&pendingResult) & 0xFF) {
+        showRaceEndHudScreen();
         return;
       }
-      func_800F7BAC_code_800F784C();
+      refreshRaceHudScreen();
       return;
 block_seven:
-      func_800F784C_code_800F784C(7, 0, 1);
+      setRaceHudScreen(7, 0, 1);
       return;
 block_other:
-      func_800F784C_code_800F784C(4, 1, 0);
+      setRaceHudScreen(4, 1, 0);
       return;
     }
-    if (((*(u8 *)((s8 *)D_80096A0C + 0x70)) == 6) | ((*(u8 *)((s8 *)D_80096A0C + 0x70)) == 4)) {
+    if (((*(u8 *)((s8 *)gameState + 0x70)) == 6) | ((*(u8 *)((s8 *)gameState + 0x70)) == 4)) {
       if (D_8009328E != 0) {
-        temp_s0_2 = *(u16 *)((s8 *)(((*(u8 *)((s8 *)D_80096A0C + 0x298A)) & 0xFE) + (s32)D_80096A0C) + 0x295A);
-        if ((s32)temp_s0_2 < func_800E909C(*(u8 *)((s8 *)D_80096A0C + 0x2950))) {
+        storedValue = *(u16 *)((s8 *)(((*(u8 *)((s8 *)gameState + 0x298A)) & 0xFE) + (s32)gameState) + 0x295A);
+        if ((s32)storedValue < getMenuSelectionLimit(*(u8 *)((s8 *)gameState + 0x2950))) {
           if (D_8009328E == 0) goto block_24;
           goto block_26;
         }
-        func_800F7AF8_code_800F784C();
+        beginRaceResultsScreen();
         return;
       }
 block_24:
       {
-        u8 *base = D_80096A0C;
+        u8 *base = gameState;
         s32 idx = base[0x298A];
-        u16 temp_s0_3 = *(u16 *)(base + ((idx * 81) << 4) + 0x416);
-        if ((s32)temp_s0_3 >= func_800E909C(*(u8 *)((s8 *)D_80096A0C + 0x2950))) {
-          func_800F7AF8_code_800F784C();
+        u16 storedSlotValue = *(u16 *)(base + ((idx * 81) << 4) + 0x416);
+        if ((s32)storedSlotValue >= getMenuSelectionLimit(*(u8 *)((s8 *)gameState + 0x2950))) {
+          beginRaceResultsScreen();
           return;
         }
       }
 block_26:
-      *(u8 *)((s8 *)D_80096A0C + 0x2951) = *(u8 *)((s8 *)D_80096A0C + 0x2951) + 1;
-      temp_s0_4 = *(u8 *)((s8 *)D_80096A0C + 0x2951);
-      if ((s32)temp_s0_4 >= func_800E89D0(*(u8 *)((s8 *)D_80096A0C + 0x2950))) {
-        *(u8 *)((s8 *)D_80096A0C + 0x2951) = 0;
+      *(u8 *)((s8 *)gameState + 0x2951) = *(u8 *)((s8 *)gameState + 0x2951) + 1;
+      promptCount = *(u8 *)((s8 *)gameState + 0x2951);
+      if ((s32)promptCount >= getCupRaceCount(*(u8 *)((s8 *)gameState + 0x2950))) {
+        *(u8 *)((s8 *)gameState + 0x2951) = 0;
       }
-      func_800F784C_code_800F784C(0xC, 1, 1);
+      setRaceHudScreen(0xC, 1, 1);
       return;
     }
-    func_800F784C_code_800F784C(0xB, 1, 1);
+    setRaceHudScreen(0xB, 1, 1);
   }
 }
 

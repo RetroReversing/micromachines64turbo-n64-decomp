@@ -1,51 +1,51 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_800E4350(s16, void *, s16);
-extern u8 D_8010066B;
+s32 updateTrackProbe(s16, void *, s16);
+extern u8 cameraHoldFlag;
 extern s32 D_8012502A;
-void func_800E4120(void *arg0, s16 arg1, long arg2, s16 arg3, u16 arg4)
+/* Places a racer's three track probes along its track position, wrapping the third probe's position to the nearest lap-half. */ void func_800E4120(void *racer, s16 probeX0, long probeX1, s16 trackPos, u16 probeRange)
 {
-  s16 var_a0;
-  s16 var_a2;
-  s32 temp_v0;
-  void *var_a1;
+  s16 probeX2;
+  s16 wrappedPos;
+  s32 racerProbePos;
+  void *probeTarget;
   void *__repair_phase_var_a1;
-  var_a2 = arg3;
-  if (D_8010066B != 0)
+  wrappedPos = trackPos;
+  if (cameraHoldFlag != 0)
   {
-    func_800E4350(*((s16 *) (((char *) (&D_8012502A)) + 0)), arg0 + 0x80, 0x46);
-    func_800E4350(*((s16 *) (((char *) (&D_8012502A)) + 2)), arg0 + 0x94, 0x46);
-    var_a0 = *((s16 *) (((char *) (&D_8012502A)) + (-2)));
-    var_a1 = arg0 + 0xA8;
-    var_a2 = 0x46;
-    func_800E4350(var_a0, var_a1, var_a2);
+    updateTrackProbe(*((s16 *) (((char *) (&D_8012502A)) + 0)), racer + 0x80, 0x46);
+    updateTrackProbe(*((s16 *) (((char *) (&D_8012502A)) + 2)), racer + 0x94, 0x46);
+    probeX2 = *((s16 *) (((char *) (&D_8012502A)) + (-2)));
+    probeTarget = racer + 0xA8;
+    wrappedPos = 0x46;
+    updateTrackProbe(probeX2, probeTarget, wrappedPos);
   }
   else
   {
-    int temp;
-    func_800E4350(arg1, arg0 + 0x80, (s16) arg4);
-    func_800E4350(arg2, arg0 + 0x94, (s16) arg4);
-    temp = var_a2 - 0x800;
-    { s32 CARRY;
-temp_v0=*((s32 *) (((char *) arg0) + 0xA8)); CARRY=temp_v0; if ((temp_v0 >> 8) < temp)
+    int posDelta;
+    updateTrackProbe(probeX0, racer + 0x80, (s16) probeRange);
+    updateTrackProbe(probeX1, racer + 0x94, (s16) probeRange);
+    posDelta = wrappedPos - 0x800;
+    { s32 carryPos;
+racerProbePos=*((s32 *) (((char *) racer) + 0xA8)); carryPos=racerProbePos; if ((racerProbePos >> 8) < posDelta)
     {
       do
       {
-        var_a2 = var_a2 - 0x1000;
+        wrappedPos = wrappedPos - 0x1000;
       }
-      while ((CARRY >> 8) < (((short) var_a2) - 0x800));
+      while ((carryPos >> 8) < (((short) wrappedPos) - 0x800));
     }
 
     }
-    while ((var_a2 + 0x800) < ((*((s32 *) (((char *) arg0) + 0xA8))) >> 8)) {
-      var_a2 = var_a2 + 0x1000;
+    while ((wrappedPos + 0x800) < ((*((s32 *) (((char *) racer) + 0xA8))) >> 8)) {
+      wrappedPos = wrappedPos + 0x1000;
     }
-    temp_v0=var_a2;
-    var_a0 = temp_v0;
-    __repair_phase_var_a1 = arg0 + 0xA8;
+    racerProbePos=wrappedPos;
+    probeX2 = racerProbePos;
+    __repair_phase_var_a1 = racer + 0xA8;
     
-    func_800E4350(var_a0, __repair_phase_var_a1, ((s16) arg4));
+    updateTrackProbe(probeX2, __repair_phase_var_a1, ((s16) probeRange));
   }
-  *((s16 *) (((char *) arg0) + 0xBC)) = 0;
+  *((s16 *) (((char *) racer) + 0xBC)) = 0;
 }
 

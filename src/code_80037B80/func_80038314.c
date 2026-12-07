@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,118 +14,118 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002C52C();
-s32 func_8002C53C();
-s32 func_80037DF8();
-s32 func_80037E78();
-s32 func_80037ED0();
-s32 func_8003824C();
-extern s32 D_80093B90;
-extern u8 D_800B25D0;
-extern u8 D_800B25D1;
-extern char D_800B2620[];
-extern char D_800B2634[];
-extern s8 D_800B2680;
-extern u8 D_800B2682;
-extern u8 D_800B2683;
+s32 getPadStatusTable();
+s32 getActivePadMask();
+s32 rumbleResetChannel();
+s32 rumbleMotorOn();
+s32 rumbleMotorOff();
+s32 rumbleStopAllChannels();
+extern s32 rumblePulseTick;
+extern u8 rumbleMotorMask;
+extern u8 rumbleEffectMask;
+extern char rumbleChannels[];
+extern char rumbleChannelActive[];
+extern s8 rumbleUpdated;
+extern u8 rumbleDisabled;
+extern u8 rumbleStopped;
 
-void func_80038314(void) {
-    s32 temp_s4;
-    s32 temp_s5;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-    s32 temp_v0_4;
-    s32 temp_v0_5;
-    s32 temp_v0_6;
-    s32 var_s1;
-    s32 var_s3;
-    s32 var_v0;
-    void *temp_s0;
-    void *temp_v1;
+/* Per-frame rumble update: stops all channels when rumble is disabled, otherwise advances each port's pulse pattern and sends motor on/off commands. */ void func_80038314(void) {
+    s32 padStatusTable;
+    s32 activePadMask;
+    s32 tickCount;
+    s32 channelOffset;
+    s32 onTicksLeft;
+    s32 offTicksReload;
+    s32 offTicksLeft;
+    s32 onTicksReload;
+    s32 channel;
+    s32 tickDue;
+    s32 channelBit;
+    void *channelState;
+    void *statusEntry;
 
-    D_800B2680 = 0;
-    temp_s5 = func_8002C53C() & 0xFF;
-    temp_s4 = func_8002C52C();
-    if (D_800B2682 != 0) {
-        if (D_800B2683 == 0) {
-            func_8003824C();
+    rumbleUpdated = 0;
+    activePadMask = getActivePadMask() & 0xFF;
+    padStatusTable = getPadStatusTable();
+    if (rumbleDisabled != 0) {
+        if (rumbleStopped == 0) {
+            rumbleStopAllChannels();
         }
-        D_800B2683 = 1;
+        rumbleStopped = 1;
         return;
     }
-    temp_v0 = D_80093B90;
-    D_80093B90 = temp_v0 + 1;
-    var_s3 = 0;
-    if (temp_v0 >= 0x14) {
-        D_80093B90 = 0;
-        var_s3 = 1;
+    tickCount = rumblePulseTick;
+    rumblePulseTick = tickCount + 1;
+    tickDue = 0;
+    if (tickCount >= 0x14) {
+        rumblePulseTick = 0;
+        tickDue = 1;
     }
-    do { var_s1 = 0; } while (0);
+    do { channel = 0; } while (0);
     do {
-        var_v0 = 1 << var_s1;
-        if ((temp_s5 & var_v0) && (temp_v1 = (var_s1 * 4) + temp_s4, ((M2C_FIELD(temp_v1, u16 *, 0) & 4) != 0)) && (M2C_FIELD(temp_v1, u8 *, 2) & 1)) {
-            if (!(((s32) D_800B25D1 >> var_s1) & 1)) {
-                do { temp_v0_2 = var_s1 * 0x18; } while (0);
-                *(s32 *)(D_800B2620 + temp_v0_2) = 0;
-                *(D_800B2634 + temp_v0_2) = 0;
-                D_800B2680 = 1;
-                do { func_80037DF8(var_s1, 0); } while (0);
-                do { var_s1 += 1; } while (0);
+        channelBit = 1 << channel;
+        if ((activePadMask & channelBit) && (statusEntry = (channel * 4) + padStatusTable, ((M2C_FIELD(statusEntry, u16 *, 0) & 4) != 0)) && (M2C_FIELD(statusEntry, u8 *, 2) & 1)) {
+            if (!(((s32) rumbleEffectMask >> channel) & 1)) {
+                do { channelOffset = channel * 0x18; } while (0);
+                *(s32 *)(rumbleChannels + channelOffset) = 0;
+                *(rumbleChannelActive + channelOffset) = 0;
+                rumbleUpdated = 1;
+                do { rumbleResetChannel(channel, 0); } while (0);
+                do { channel += 1; } while (0);
             } else {
-                if (var_s3 & 0xFF) {
-                    D_800B2680 = 1;
-                    do { func_80037DF8(var_s1, 0); } while (0);
+                if (tickDue & 0xFF) {
+                    rumbleUpdated = 1;
+                    do { rumbleResetChannel(channel, 0); } while (0);
                 }
-                do { temp_s0 = (var_s1 * 0x18) + D_800B2620; } while (0);
-                if (M2C_FIELD(temp_s0, s32 *, 0) != 0) {
-                    if (M2C_FIELD(temp_s0, s32 *, 0xC) != 0) {
-                        if (!(((s32) D_800B25D0 >> var_s1) & 1)) {
-                            do { func_80037E78(var_s1); } while (0);
+                do { channelState = (channel * 0x18) + rumbleChannels; } while (0);
+                if (M2C_FIELD(channelState, s32 *, 0) != 0) {
+                    if (M2C_FIELD(channelState, s32 *, 0xC) != 0) {
+                        if (!(((s32) rumbleMotorMask >> channel) & 1)) {
+                            do { rumbleMotorOn(channel); } while (0);
                         }
-                        temp_v0_3 = M2C_FIELD(temp_s0, s32 *, 0xC) - 1;
-                        M2C_FIELD(temp_s0, s32 *, 0xC) = temp_v0_3;
-                        if (temp_v0_3 == 0) {
-                            temp_v0_4 = M2C_FIELD(temp_s0, s32 *, 8);
-                            if (temp_v0_4 != 0) {
-                                M2C_FIELD(temp_s0, s32 *, 0x10) = temp_v0_4;
+                        onTicksLeft = M2C_FIELD(channelState, s32 *, 0xC) - 1;
+                        M2C_FIELD(channelState, s32 *, 0xC) = onTicksLeft;
+                        if (onTicksLeft == 0) {
+                            offTicksReload = M2C_FIELD(channelState, s32 *, 8);
+                            if (offTicksReload != 0) {
+                                M2C_FIELD(channelState, s32 *, 0x10) = offTicksReload;
                             } else {
-                                M2C_FIELD(temp_s0, s32 *, 0) -= 1;
-                                M2C_FIELD(temp_s0, s32 *, 0xC) = (s32) M2C_FIELD(temp_s0, s32 *, 4);
+                                M2C_FIELD(channelState, s32 *, 0) -= 1;
+                                M2C_FIELD(channelState, s32 *, 0xC) = (s32) M2C_FIELD(channelState, s32 *, 4);
                             }
                         }
                     } else {
-                        if (((s32) D_800B25D0 >> var_s1) & 1) {
-                            do { func_80037ED0(var_s1); } while (0);
+                        if (((s32) rumbleMotorMask >> channel) & 1) {
+                            do { rumbleMotorOff(channel); } while (0);
                         }
-                        temp_v0_5 = M2C_FIELD(temp_s0, s32 *, 0x10) - 1;
-                        M2C_FIELD(temp_s0, s32 *, 0x10) = temp_v0_5;
-                        if (temp_v0_5 == 0) {
-                            M2C_FIELD(temp_s0, s32 *, 0) -= 1;
-                            temp_v0_6 = M2C_FIELD(temp_s0, s32 *, 4);
-                            if (temp_v0_6 != 0) {
-                                M2C_FIELD(temp_s0, s32 *, 0xC) = temp_v0_6;
+                        offTicksLeft = M2C_FIELD(channelState, s32 *, 0x10) - 1;
+                        M2C_FIELD(channelState, s32 *, 0x10) = offTicksLeft;
+                        if (offTicksLeft == 0) {
+                            M2C_FIELD(channelState, s32 *, 0) -= 1;
+                            onTicksReload = M2C_FIELD(channelState, s32 *, 4);
+                            if (onTicksReload != 0) {
+                                M2C_FIELD(channelState, s32 *, 0xC) = onTicksReload;
                             } else {
-                                M2C_FIELD(temp_s0, s32 *, 0x10) = (s32) M2C_FIELD(temp_s0, s32 *, 8);
+                                M2C_FIELD(channelState, s32 *, 0x10) = (s32) M2C_FIELD(channelState, s32 *, 8);
                             }
                         }
                     }
                     goto block_33;
                 } else {
-                    M2C_FIELD(temp_s0, s8 *, 0x14) = 0;
-                    if (((s32) D_800B25D0 >> var_s1) & 1) {
-                        do { func_80037ED0(var_s1); } while (0);
-                        do { var_s1 += 1; } while (0);
+                    M2C_FIELD(channelState, s8 *, 0x14) = 0;
+                    if (((s32) rumbleMotorMask >> channel) & 1) {
+                        do { rumbleMotorOff(channel); } while (0);
+                        do { channel += 1; } while (0);
                     } else {
                         goto block_33;
                     }
                 }
             }
         } else {
-            do { D_800B25D1 &= ~(1 << var_s1); } while (0);
+            do { rumbleEffectMask &= ~(1 << channel); } while (0);
 block_33:
-            var_s1 += 1;
+            channel += 1;
         }
-    } while (var_s1 < 4);
+    } while (channel < 4);
 }
 

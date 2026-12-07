@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,32 +14,32 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800E76F4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 temp_v0;
+/* Stores value and the slot count in racer, then resets each of its slots to default values (the last three fields to 0x100). */ void func_800E76F4(void *racer, s32 value, s32 arg2, s32 slotCount) {
+    s32 count;
     s32 var_v0;
-    s32 var_v1;
-    void *temp_v0_3;
+    s32 slot;
+    void *entry;
 
-    M2C_FIELD(arg0, s32 *, 0x3B4) = arg1;
-    temp_v0 = arg3 & 0xFF;
-    M2C_FIELD(arg0, s32 *, 0x3C8) = temp_v0;
-    M2C_FIELD(arg0, s32 *, 0x3B0) = 0;
-    do { var_v1 = 0; } while (0);
-    if (temp_v0 != 0) {
+    M2C_FIELD(racer, s32 *, 0x3B4) = value;
+    count = slotCount & 0xFF;
+    M2C_FIELD(racer, s32 *, 0x3C8) = count;
+    M2C_FIELD(racer, s32 *, 0x3B0) = 0;
+    do { slot = 0; } while (0);
+    if (count != 0) {
         do {
-            temp_v0_3 = arg0 + ((var_v1 & 0xFF) << 5);
-            do { M2C_FIELD(temp_v0_3, s16 *, 0x3DC) = 0; } while (0);
-            do { do { do { M2C_FIELD(temp_v0_3, s16 *, 0x3DE) = 0; } while (0); } while (0); } while (0);
-            do { do { do { M2C_FIELD(temp_v0_3, s16 *, 0x3E0) = 0; } while (0); } while (0); } while (0);
-            do { do { do { M2C_FIELD(temp_v0_3, s16 *, 0x3E2) = 0; } while (0); } while (0); } while (0);
-            do { do { do { M2C_FIELD(temp_v0_3, s16 *, 0x3E4) = 0; } while (0); } while (0); } while (0);
-            do { do { do { M2C_FIELD(temp_v0_3, s16 *, 0x3E6) = 0; } while (0); } while (0); } while (0);
-            do { do { do { M2C_FIELD(temp_v0_3, s16 *, 0x3E8) = 0x100; } while (0); } while (0); } while (0);
-            do { do { do { M2C_FIELD(temp_v0_3, s16 *, 0x3EA) = 0x100; } while (0); } while (0); } while (0);
-            do { do { do { M2C_FIELD(temp_v0_3, s16 *, 0x3EC) = 0x100; } while (0); } while (0); } while (0);
-            do { do { do { var_v1 += 1; } while (0); } while (0); } while (0);
+            entry = racer + ((slot & 0xFF) << 5);
+            do { M2C_FIELD(entry, s16 *, 0x3DC) = 0; } while (0);
+            do { do { do { M2C_FIELD(entry, s16 *, 0x3DE) = 0; } while (0); } while (0); } while (0);
+            do { do { do { M2C_FIELD(entry, s16 *, 0x3E0) = 0; } while (0); } while (0); } while (0);
+            do { do { do { M2C_FIELD(entry, s16 *, 0x3E2) = 0; } while (0); } while (0); } while (0);
+            do { do { do { M2C_FIELD(entry, s16 *, 0x3E4) = 0; } while (0); } while (0); } while (0);
+            do { do { do { M2C_FIELD(entry, s16 *, 0x3E6) = 0; } while (0); } while (0); } while (0);
+            do { do { do { M2C_FIELD(entry, s16 *, 0x3E8) = 0x100; } while (0); } while (0); } while (0);
+            do { do { do { M2C_FIELD(entry, s16 *, 0x3EA) = 0x100; } while (0); } while (0); } while (0);
+            do { do { do { M2C_FIELD(entry, s16 *, 0x3EC) = 0x100; } while (0); } while (0); } while (0);
+            do { do { do { slot += 1; } while (0); } while (0); } while (0);
             
-        } while ((var_v1 & 0xFF) != (arg3 & 0xFF));
+        } while ((slot & 0xFF) != (slotCount & 0xFF));
     }
 }
 

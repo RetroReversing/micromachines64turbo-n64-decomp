@@ -1,13 +1,13 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern s8 D_800B84A8;
-extern s8 D_800B84E0;
-extern s8 D_800B8524;
+extern s8 gRacerRunDone;
+extern s8 stopOnFirstSelect;
+extern s8 bestTargetInitDone;
 
-void func_80051B3C(void) {
-    D_800B84E0 = 0;
-    D_800B8524 = 0;
-    D_800B84A8 = 1;
+/* Ends the current racer run: clears the stop and best-target flags and marks the run as done. */ void func_80051B3C(void) {
+    stopOnFirstSelect = 0;
+    bestTargetInitDone = 0;
+    gRacerRunDone = 1;
 }
 

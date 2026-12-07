@@ -3,38 +3,38 @@
 extern f64 D_80025CB0;
 extern f32 D_80025CB8;
 extern f32 D_80025CBC;
-extern char D_800929C0[];
+extern char gAtanAngleTable[];
 
-s32 func_80029838(f32 arg0) {
-    f32 var_ft0;
-    f64 temp_fv1;
-    s32 var_v0;
-    s32 var_v0_1;
+/* Returns the signed angle for a ratio (y/x) by looking it up in gAtanAngleTable. Ratios beyond 1 use the complement (0x4000 - table entry), and the sign follows the input. */
+s32 func_80029838(f32 ratio) {
+    f32 magnitude;
+    f64 absValue;
+    s32 angle;
+    s32 angleExact;
 
-    var_ft0 = arg0;
-    if (!(arg0 > 0.0f)) {
-        var_ft0 = -arg0;
+    magnitude = ratio;
+    if (!(ratio > 0.0f)) {
+        magnitude = -ratio;
     }
-    temp_fv1 = (f64) var_ft0;
-    if (D_80025CB0 < temp_fv1) {
-        var_ft0 = (f32) (D_80025CB0 / temp_fv1);
-        var_v0 = 0x4000 - *(u16 *)(D_800929C0 + ((s32) (var_ft0 * D_80025CB8) * 2));
+    absValue = (f64) magnitude;
+    if (D_80025CB0 < absValue) {
+        magnitude = (f32) (D_80025CB0 / absValue);
+        angle = 0x4000 - *(u16 *)(gAtanAngleTable + ((s32) (magnitude * D_80025CB8) * 2));
         goto block_8;
     }
-    if (temp_fv1 == D_80025CB0) {
-        var_v0_1 = -0x2000U;
-        if (arg0 > 0.0f) {
+    if (absValue == D_80025CB0) {
+        angleExact = -0x2000U;
+        if (ratio > 0.0f) {
             return 0x2000;
         }
-        return (s32) var_v0_1;
+        return (s32) angleExact;
     }
-    var_v0 = *(u16 *)(D_800929C0 + ((s32) (var_ft0 * D_80025CBC) * 2));
+    angle = *(u16 *)(gAtanAngleTable + ((s32) (magnitude * D_80025CBC) * 2));
 block_8:
-    if (!(arg0 > 0.0f)) {
+    if (!(ratio > 0.0f)) {
         goto negate;
     }
-    return var_v0;
+    return angle;
 negate:
-    return -var_v0;
+    return -angle;
 }
-

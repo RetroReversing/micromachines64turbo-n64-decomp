@@ -1,41 +1,42 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_80044280();
-s32 func_800442FC();
-extern u8 D_80093268;
-extern s32 D_80093274;
-extern char D_802081A8[];
-extern s16 D_800B2868[][4];
+s32 storeRacerBufferVec3();
+s32 toggleRacerBufferDirty();
+extern u8 altSoundMode;
+extern s32 raceObjectCount;
+extern char raceObjects[];
+extern s16 soundSlotTable[][4];
 inline static s16 *inline_fn(s32 arg0)
 {
-  return *(D_800B2868 + arg0);
+  return *(soundSlotTable + arg0);
 }
 
+/* Updates each race object's sound: picks three channel levels from a pan table by the object's level and plays them. Only the first object plays when alternate sound mode is on. */
 void func_80040AD0(void)
 {
-  u8 sp10[0x10];
-  s16 temp_v0;
-  s32 var_a3;
-  s32 temp_a3;
-  s32 var_a2;
-  s32 var_s0;
-  s32 var_s1;
-  s32 temp_row;
-  void *temp_a0;
-  var_s1 = 1;
-  if (D_80093268 == 0)
+  u8 channelLevels[0x10];
+  s16 soundType;
+  s32 level;
+  s32 tableIndex;
+  s32 ch;
+  s32 objIndex;
+  s32 objLimit;
+  s32 tableRow;
+  void *obj;
+  objLimit = 1;
+  if (altSoundMode == 0)
   {
-    var_s1 = D_80093274;
+    objLimit = raceObjectCount;
   }
-  var_s0 = 0;
-  if ((var_s0 + 1) <= var_s1)
+  objIndex = 0;
+  if ((objIndex + 1) <= objLimit)
   {
     do
     {
-      temp_a0 = (((((var_s0 * 4) + var_s0) * 8) - var_s0) * 0x10) + D_802081A8;
-      var_a3 = *((const s16 *) (((s8 *) temp_a0) + 0xBC));
-      temp_v0 = (*((const u16 *) (((s8 *) temp_a0) + 0x11C))) - 4;
-      switch (temp_v0)
+      obj = (((((objIndex * 4) + objIndex) * 8) - objIndex) * 0x10) + raceObjects;
+      level = *((const s16 *) (((s8 *) obj) + 0xBC));
+      soundType = (*((const u16 *) (((s8 *) obj) + 0x11C))) - 4;
+      switch (soundType)
       {
         case 0:
 
@@ -44,7 +45,7 @@ void func_80040AD0(void)
         case 7:
 
         case 21:
-          var_a3 = 0x3FF - var_a3;
+          level = 0x3FF - level;
 
         case 12:
 
@@ -55,26 +56,25 @@ void func_80040AD0(void)
         case 19:
 
         case 24:
-          temp_row = *((const s16 *) (((s8 *) temp_a0) + 0x11E));
+          tableRow = *((const s16 *) (((s8 *) obj) + 0x11E));
           {
-          var_a3 = var_a3 / 341;
-          var_a2 = 0;
+          level = level / 341;
+          ch = 0;
           do
           {
-            *((s16 *) ((var_a2 * 2) + sp10)) = *({ temp_a3 = var_a3 + var_a2; temp_a3 %= 3; (s16 *)((temp_a3 * 2) + (s32)inline_fn(temp_row)); });
-            var_a2 += 1;
+            *((s16 *) ((ch * 2) + channelLevels)) = *({ tableIndex = level + ch; tableIndex %= 3; (s16 *)((tableIndex * 2) + (s32)inline_fn(tableRow)); });
+            ch += 1;
           }
-          while (var_a2 < 3);
-          func_800442FC(var_s0);
-          func_80044280(var_s0, sp10);
+          while (ch < 3);
+          toggleRacerBufferDirty(objIndex);
+          storeRacerBufferVec3(objIndex, channelLevels);
         }
           break;
 
       }
 
-      var_s0 += 1;
+      objIndex += 1;
     }
-    while (var_s0 < var_s1);
+    while (objIndex < objLimit);
   }
 }
-

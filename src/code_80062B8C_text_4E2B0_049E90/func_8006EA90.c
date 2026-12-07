@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,31 +14,31 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006F190();                            /* extern */
-M2C_UNK func_8006FB74();                            /* extern */
-M2C_UNK func_80070350();                            /* extern */
-M2C_UNK func_800709A0();                            /* extern */
-M2C_UNK func_80070B10();                            /* extern */
+M2C_UNK updateSpeedGauge();                            /* extern */
+M2C_UNK updateObjectPulseEffect();                            /* extern */
+M2C_UNK advanceObjectEffectCounter();                            /* extern */
+M2C_UNK updateRacerEffectTimers();                            /* extern */
+M2C_UNK updateObjectTransform();                            /* extern */
 
-void func_8006EA90(void *arg0) {
-    u16 temp_v0;
+/* Runs the update for the object's current effect mode (stored at 0x24A); unknown modes do nothing. */ void func_8006EA90(void *object) {
+    u16 mode;
 
-    temp_v0 = M2C_FIELD(arg0, u16 *, 0x24A);
-    switch (temp_v0) {
+    mode = M2C_FIELD(object, u16 *, 0x24A);
+    switch (mode) {
     case 1:
-        func_8006F190();
+        updateSpeedGauge();
         return;
     case 2:
-        func_8006FB74();
+        updateObjectPulseEffect();
         return;
     case 5:
-        func_80070350(arg0);
+        advanceObjectEffectCounter(object);
         return;
     case 6:
-        func_800709A0();
+        updateRacerEffectTimers();
         return;
     case 7:
-        func_80070B10();
+        updateObjectTransform();
         /* fallthrough */
     case 12:
     default:

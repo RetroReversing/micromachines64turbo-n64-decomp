@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8006F588(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x25A) = 0x32;
-    M2C_FIELD(arg0, s16 *, 0x264) = 0;
-    M2C_FIELD(arg0, s16 *, 0x266) = -1;
+/* Resets a car's event state: sets the timer at 0x25A to 50 and clears the fields at 0x264 and 0x266 (the latter to -1). */ void func_8006F588(void *car) {
+    M2C_FIELD(car, s16 *, 0x25A) = 0x32;
+    M2C_FIELD(car, s16 *, 0x264) = 0;
+    M2C_FIELD(car, s16 *, 0x266) = -1;
 }
 

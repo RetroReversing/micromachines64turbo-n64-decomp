@@ -1,19 +1,19 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_800494A0();                                /* extern */
-extern s16 D_800B8420;
-extern s16 D_800B8448;
-extern s16 D_800B8522;
-extern s16 D_800B8528;
-extern s16 D_800B8548;
+s32 fixedSin12();                                /* extern */
+extern s16 lateralDampSpeed;
+extern s16 dampScale;
+extern s16 moveHeading;
+extern s16 segmentHeading;
+extern s16 headingReversed;
 
-void func_80050A50(void) {
-    D_800B8420 = (s16) ((s32) (D_800B8448 * func_800494A0()) >> 0xC);
-    if ((D_800B8528 - D_800B8522) & 0x800) {
-        D_800B8548 = 1;
+/* Sets lateralDampSpeed from dampScale and the sine of the racer's heading error, and sets headingReversed when that error is past 180 degrees. */ void func_80050A50(void) {
+    lateralDampSpeed = (s16) ((s32) (dampScale * fixedSin12()) >> 0xC);
+    if ((segmentHeading - moveHeading) & 0x800) {
+        headingReversed = 1;
         return;
     }
-    D_800B8548 = 0;
+    headingReversed = 0;
 }
 

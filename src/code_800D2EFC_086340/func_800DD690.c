@@ -1,43 +1,45 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s16 func_800DB984(s32, s32);
+s16 allocPolySlot(s32, s32);
 s32 func_800DBB9C(s32, s32);
-extern u8 D_80096F2C[];
-extern u8 D_80096F30[];
-extern f32 D_800CD8B8;
+extern u8 circleCosTable[];
+extern u8 circleSinTable[];
+extern f32 circleRadius;
 extern u8 D_80117438;
-extern u8 D_8011745E[];
-extern u8 D_8011ACC0[];
-extern u8 D_8011ACC2[];
-extern u8 D_8011ACC6[];
-void func_800DD690(s32 arg0_in, s32 arg1_in, s32 arg2_in, s32 arg3_in, u8 *arg4_in, u16 arg5_in, u8 arg6_in, u8 arg7_in)
-{
-  s32 arg0;
-  s32 arg1;
-  s32 arg2;
-  s32 arg3;
-  s16 x;
-  s32 idx;
-  s16 r;
-  u8 *rec;
-  s32 off;
-  s32 y;
-  s32 z;
-  u8 *arg4;
-  u16 arg5;
-  u8 arg6;
-  u8 arg7;
-  arg4 = arg4_in;
-  arg0 = arg0_in;
-  arg1 = arg1_in;
-  arg2 = arg2_in;
-  arg3 = arg3_in;
-  arg5 = arg5_in;
-  arg6 = arg6_in;
-  do { arg7 = arg7_in; } while (0);
- do { idx = arg6 & 0xFF; if (idx == 0xFD) { return; } if ((*(D_8011ACC0 + (idx * 8))) != 3) { return; } if ((*((s16 *) (D_8011ACC6 + (idx * 8)))) == D_80117438) { func_800DBB9C(*((s16 *) (D_8011ACC2 + (idx * 8))), arg6 & 0xFF); } r = func_800DB984(arg6 & 0xFF, 4); if (r == (-1)) { return; } rec = (u8 *) (D_8011745E + (r * 0x24)); if (arg7 == 0) { x = arg0 - 0x200; } else { x = arg0 + 0x200; } if (x < 0) { do { x += 0x1000; } while (x < 0); } while (x >= 0x1000) { x -= 0x1000; } off = (((s16) (0x47 - (x / 57))) << 16) >> 13; y = (s32) ((*((f32 *) (D_80096F2C + off))) * D_800CD8B8); z = (s32) ((*((f32 *) (D_80096F30 + off))) * D_800CD8B8); ((s16 *) rec)[0] = arg1 + y; ((s16 *) rec)[1] = arg2 + z; ((s16 *) rec)[2] = arg3 - 6; rec[6] = arg4[0]; rec[7] = arg4[1]; } while (0);
-  rec[8] = arg4[2];
-  rec[9] = arg4[3];
-  ((u16 *) rec)[5] = arg5;
-}
+extern u8 polyVertRows[];
+extern u8 drawListEntries[];
+extern u8 polySlotStarts[];
+extern u8 drawListPolyCount[];
 
+/* Writes a 0x24-byte polygon row placed on a circle of circleRadius around
+ * (baseX, baseY, baseZ), at the heading offset by a quarter turn to the given side. */
+void func_800DD690(s32 headingIn, s32 baseXIn, s32 baseYIn, s32 baseZIn, u8 *colorIn, u16 extraIn, u8 listIndexIn, u8 sideIn)
+{
+  s32 heading;
+  s32 baseX;
+  s32 baseY;
+  s32 baseZ;
+  s16 x;
+  s32 index;
+  s16 slot;
+  u8 *row;
+  s32 tableOffset;
+  s32 offsetX;
+  s32 offsetY;
+  u8 *color;
+  u16 extra;
+  u8 listIndex;
+  u8 side;
+  color = colorIn;
+  heading = headingIn;
+  baseX = baseXIn;
+  baseY = baseYIn;
+  baseZ = baseZIn;
+  extra = extraIn;
+  listIndex = listIndexIn;
+  do { side = sideIn; } while (0);
+ do { index = listIndex & 0xFF; if (index == 0xFD) { return; } if ((*(drawListEntries + (index * 8))) != 3) { return; } if ((*((s16 *) (drawListPolyCount + (index * 8)))) == D_80117438) { func_800DBB9C(*((s16 *) (polySlotStarts + (index * 8))), listIndex & 0xFF); } slot = allocPolySlot(listIndex & 0xFF, 4); if (slot == (-1)) { return; } row = (u8 *) (polyVertRows + (slot * 0x24)); if (side == 0) { x = heading - 0x200; } else { x = heading + 0x200; } if (x < 0) { do { x += 0x1000; } while (x < 0); } while (x >= 0x1000) { x -= 0x1000; } tableOffset = (((s16) (0x47 - (x / 57))) << 16) >> 13; offsetX = (s32) ((*((f32 *) (circleCosTable + tableOffset))) * circleRadius); offsetY = (s32) ((*((f32 *) (circleSinTable + tableOffset))) * circleRadius); ((s16 *) row)[0] = baseX + offsetX; ((s16 *) row)[1] = baseY + offsetY; ((s16 *) row)[2] = baseZ - 6; row[6] = color[0]; row[7] = color[1]; } while (0);
+  row[8] = color[2];
+  row[9] = color[3];
+  ((u16 *) row)[5] = extra;
+}

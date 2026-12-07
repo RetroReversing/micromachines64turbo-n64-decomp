@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, tried by autopilot */
 extern s8 D_800B83D0;
@@ -13,7 +13,7 @@ extern s8 D_800B83D8;
 extern s8 D_800B83D9;
 extern s8 D_800B83DA;
 
-void func_8004C970(void) {
+/* Sets the default values for the resource slot table's trailing flag bytes; called at the end of initResourceSlotTable. */ void func_8004C970(void) {
     (*(u8 *)&D_800B83D0) = 1;
     (*(u8 *)&D_800B83D1) = 1;
     (*(u8 *)&D_800B83D2) = 0;

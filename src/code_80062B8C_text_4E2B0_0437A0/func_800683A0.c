@@ -1,22 +1,22 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-void *func_8002CC90();
+void *getPadInput();
 
-s32 func_800683A0(s8 *arg0) {
-    s32 i;
-    s32 acc;
-    u8 *q;
+/* ORs the button state of every racer input whose slot in slotOwners is still unassigned (-1). */ /* ORs the button state of every racer input whose slot in slotOwners is still unassigned (-1). */ s32 func_800683A0(s8 *slotOwners) {
+    s32 slot;
+    s32 buttons;
+    u8 *racerInput;
 
-    acc = 0;
-    q = func_8002CC90();
-    i = 0;
+    buttons = 0;
+    racerInput = getPadInput();
+    slot = 0;
     do {
-        if (arg0[i] == -1) {
-            acc |= *((u16 *) ((char *) q + 0xA));
+        if (slotOwners[slot] == -1) {
+            buttons |= *((u16 *) ((char *) racerInput + 0xA));
         }
-        q += 0x18;
-        i += 1;
-    } while (i < 4);
-    return acc;
+        racerInput += 0x18;
+        slot += 1;
+    } while (slot < 4);
+    return buttons;
 }
 

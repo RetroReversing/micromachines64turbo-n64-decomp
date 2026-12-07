@@ -1,73 +1,74 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s8 func_800319D8(s8 arg0, s32 arg1, s32 arg2) {
-    s32 temp_v0;
-    s32 var_a1;
-    s32 var_a2;
-    s32 var_v0;
-    s8 temp_a0;
+/* Maps a keypad row and key code to an index in the character table: row 0 gives the symbol keys ('+' or '*', or -1 for other codes), rows 1 to 7 select the base index of their character block and key codes 4 to 10 add the column offset. Returns -1 for codes outside the grid. */
+s8 func_800319D8(s8 row, s32 key, s32 fallbackBase)
+{
+    s32 keyByte;
+    s32 charBase;
+    s32 column;
+    s32 key2;
+    s8 rowIndex;
 
-    var_a1 = arg1;
-    var_a2 = arg2;
-    temp_a0 = arg0 - 1;
-    switch (temp_a0) {
+    key2 = key;
+    charBase = fallbackBase;
+    rowIndex = row - 1;
+    switch (rowIndex) {
     case 0:
-        var_a2 = 0x23;
+        charBase = 0x23;
         break;
     case 1:
-        var_a2 = 0x2C;
+        charBase = 0x2C;
         break;
     case 2:
-        var_a2 = 0xE;
+        charBase = 0xE;
         break;
     case 3:
-        var_a2 = 0x15;
+        charBase = 0x15;
         break;
     case 4:
-        var_a2 = 0x1C;
+        charBase = 0x1C;
         break;
     case 5:
-        var_a2 = 7;
+        charBase = 7;
         break;
     case 6:
-        var_a2 = 0;
+        charBase = 0;
         break;
     }
-    if ((arg0 << 0x18) == 0) {
-        if ((var_a1 & 0xFF) == 9) {
+    if ((row << 0x18) == 0) {
+        if ((key2 & 0xFF) == 9) {
             return 0x2A;
         }
-        return -((var_a1 & 0xFF) != 0xA) | 0x2B;
+        return -((key2 & 0xFF) != 0xA) | 0x2B;
     }
-    if ((arg0 == 4) & ((var_a1 & 0xFF) == 9)) {
-        var_a1 = 8;
+    if ((row == 4) & ((key2 & 0xFF) == 9)) {
+        key2 = 8;
     }
-    temp_v0 = var_a1 & 0xFF;
-    switch (temp_v0) {
+    keyByte = key2 & 0xFF;
+    switch (keyByte) {
     case 6:
-        var_v0 = 0;
+        column = 0;
         break;
     case 5:
-        var_v0 = 1;
+        column = 1;
         break;
     case 7:
-        var_v0 = 2;
+        column = 2;
         break;
     case 8:
-        var_v0 = 3;
+        column = 3;
         break;
     case 9:
-        var_v0 = 4;
+        column = 4;
         break;
     case 10:
-        var_v0 = 5;
+        column = 5;
         break;
     case 4:
-        var_v0 = 6;
+        column = 6;
         break;
     default:
         return -1;
     }
-    return (s8) (var_a2 + var_v0);
+    return (s8) (charBase + column);
 }
-

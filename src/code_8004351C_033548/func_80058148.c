@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,29 +14,29 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80096A0C;
+extern s32 gameState;
 struct R16 { char pad[0x2980]; struct { char p0[0xb]; u8 f; s8 g; char p1[3]; } e[1]; };
 struct R2 { char pad[0x295A]; s16 e[1]; };
 extern char D_80096A10[];
 
-void func_80058148(void) {
+/* Sets up the eight race slot entries (a parity flag and a per-pair value from a table), then clears the four 16-bit slot words that follow them. */ void func_80058148(void) {
 int __repair_literal;
 
-    s32 var_a1;
+    s32 slot;
     
 
-    for (var_a1 = 0; var_a1 < 8; var_a1++) {
-        { { ((struct R16 *)D_80096A0C)->e[var_a1].g = (s8) (var_a1 & 1); } }
+    for (slot = 0; slot < 8; slot++) {
+        { { ((struct R16 *)gameState)->e[slot].g = (s8) (slot & 1); } }
 __repair_literal = 0x10;
 
-        ((struct R16 *)D_80096A0C)->e[var_a1].f = (u8) *(D_80096A10 + (var_a1 / 2));
+        ((struct R16 *)gameState)->e[slot].f = (u8) *(D_80096A10 + (slot / 2));
     }
-    var_a1 = 0;
+    slot = 0;
     do {
-      s32 var_a1_2_x2 = var_a1 * 2;
-        M2C_FIELD(((var_a1_2_x2) + D_80096A0C), s16 *, 0x295A) = 0;
-        var_a1 += 1;
-    } while (var_a1 < 4);
+      s32 byteOffset = slot * 2;
+        M2C_FIELD(((byteOffset) + gameState), s16 *, 0x295A) = 0;
+        slot += 1;
+    } while (slot < 4);
 }
 
 

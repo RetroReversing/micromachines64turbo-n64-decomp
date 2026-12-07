@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -13,53 +13,53 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u8 D_80093268;
-extern s32 D_80093270;
-extern s32 D_80093274;
-extern void *volatile D_80096A0C;
+extern u8 altSoundMode;
+extern s32 racersFinished;
+extern s32 raceObjectCount;
+extern void *volatile gameState;
 
-void func_800F2F9C(void) {
-    u8 temp_v0;
-    u8 temp_v1;
-    s32 var_v0;
+/* Sets racersFinished and raceObjectCount from the race phase and type, or from altSoundMode when it is enabled. */ void func_800F2F9C(void) {
+    u8 raceType;
+    u8 racePhase;
+    s32 count;
 
-    if (D_80093268 != 0) {
-        var_v0 = 1;
+    if (altSoundMode != 0) {
+        count = 1;
     } else {
-        temp_v1 = *(u8 *)((s8 *)D_80096A0C + 0x71);
-        switch ((s32)temp_v1) {
+        racePhase = *(u8 *)((s8 *)gameState + 0x71);
+        switch ((s32)racePhase) {
         case 0:
-            D_80093270 = 1;
-            temp_v0 = *(u8 *)((s8 *)D_80096A0C + 0x70);
-            switch ((s32)temp_v0) {
+            racersFinished = 1;
+            raceType = *(u8 *)((s8 *)gameState + 0x70);
+            switch ((s32)raceType) {
             case 0:
-                D_80093274 = 5;
+                raceObjectCount = 5;
                 return;
             case 1:
-                D_80093274 = 2;
+                raceObjectCount = 2;
                 return;
             default:
-                D_80093274 = 1;
+                raceObjectCount = 1;
                 return;
             }
         case 1:
         case 2:
-            var_v0 = *(u8 *)((s8 *)D_80096A0C + 0x6E);
-            D_80093270 = var_v0;
-            D_80093274 = var_v0;
+            count = *(u8 *)((s8 *)gameState + 0x6E);
+            racersFinished = count;
+            raceObjectCount = count;
             return;
         case 3:
-            if (*(u8 *)((s8 *)D_80096A0C + 0x70) == 8) {
-                var_v0 = 2;
+            if (*(u8 *)((s8 *)gameState + 0x70) == 8) {
+                count = 2;
             } else {
-                var_v0 = *(u8 *)((s8 *)D_80096A0C + 0x6E);
+                count = *(u8 *)((s8 *)gameState + 0x6E);
             }
             break;
         default:
             return;
         }
     }
-    D_80093274 = var_v0;
-    D_80093270 = var_v0;
+    raceObjectCount = count;
+    racersFinished = count;
 }
 

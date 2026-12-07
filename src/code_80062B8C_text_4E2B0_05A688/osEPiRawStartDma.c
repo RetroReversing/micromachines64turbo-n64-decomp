@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* identical to func_80021AC0 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osEPiRawStartDma in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
@@ -42,29 +42,29 @@ extern u8 *D_8009A2E0[]; extern s32 D_A4600000; extern s32 osVirtualToPhysical(v
  * byte changed. Then DRAM address (PI_DRAM_ADDR), cart address (PI_CART_ADDR) and
  * length (PI_WR_LEN for s1 == 0, PI_RD_LEN for s1 == 1) are written. s3 is the
  * byte count. Returns 0, or -1 for a bad direction. */
-s32 osEPiRawStartDma(u8 *s0,s32 s1,s32 s2,void *dram,s32 s3){
-u32 domain;u8 *old;u32 value;volatile u32 *reg;
+/* Starts a PI DMA for a device record: reprograms only the timing registers that changed, then writes the DRAM address, cart address and length. Returns 0, or -1 for a bad direction. */ s32 osEPiRawStartDma(u8 *record,s32 direction,s32 cartAddrBits,void *dramAddr,s32 byteCount){
+u32 domain;u8 *cached;u32 cachedByte8;volatile u32 *timingReg;
 if(*(volatile u32*)0xa4600010&3)do{}while(*(volatile u32*)0xa4600010&3);
-domain=s0[9];old=D_8009A2E0[domain];
-if(old!=s0){
+domain=record[9];cached=D_8009A2E0[domain];
+if(cached!=record){
  if(domain==0){
- if(old[5]!=s0[5])*(volatile u32*)0xa4600014=s0[5];
- if(old[6]!=s0[6])*(volatile u32*)0xa460001c=s0[6];
- if(old[7]!=s0[7])*(volatile u32*)0xa4600020=s0[7]; value=old[8];old=(u8 *)(u32)s0[8];if(value!=(u32)old){reg=(volatile u32*)0xa4600018;goto writeTiming;}
+ if(cached[5]!=record[5])*(volatile u32*)0xa4600014=record[5];
+ if(cached[6]!=record[6])*(volatile u32*)0xa460001c=record[6];
+ if(cached[7]!=record[7])*(volatile u32*)0xa4600020=record[7]; cachedByte8=cached[8];cached=(u8 *)(u32)record[8];if(cachedByte8!=(u32)cached){timingReg=(volatile u32*)0xa4600018;goto writeTiming;}
  }else{
- if(old[5]!=s0[5])*(volatile u32*)0xa4600024=s0[5];
- if(old[6]!=s0[6])*(volatile u32*)0xa460002c=s0[6];
- if(old[7]!=s0[7])*(volatile u32*)0xa4600030=s0[7];
- value=old[8];old=(u8 *)(u32)s0[8];if(value!=(u32)old){reg=(volatile u32*)0xa4600028;goto writeTiming;}
+ if(cached[5]!=record[5])*(volatile u32*)0xa4600024=record[5];
+ if(cached[6]!=record[6])*(volatile u32*)0xa460002c=record[6];
+ if(cached[7]!=record[7])*(volatile u32*)0xa4600030=record[7];
+ cachedByte8=cached[8];cached=(u8 *)(u32)record[8];if(cachedByte8!=(u32)cached){timingReg=(volatile u32*)0xa4600028;goto writeTiming;}
  }
  goto done;
- writeTiming:*reg=(u32)old;
- done:D_8009A2E0[domain]=s0;
+ writeTiming:*timingReg=(u32)cached;
+ done:D_8009A2E0[domain]=record;
 }
-*(volatile u32*)0xa4600000=osVirtualToPhysical(dram);
-*(volatile u32*)0xa4600004=(*(u32*)(s0+12)|s2)&0x1fffffff;
-{ volatile u32 *tail;
-switch(s1){case 0:tail=(volatile u32*)0xa460000c;break;case 1:tail=(volatile u32*)0xa4600008;break;default:return -1;}
-*tail=s3-1;return 0; }
+*(volatile u32*)0xa4600000=osVirtualToPhysical(dramAddr);
+*(volatile u32*)0xa4600004=(*(u32*)(record+12)|cartAddrBits)&0x1fffffff;
+{ volatile u32 *lenReg;
+switch(direction){case 0:lenReg=(volatile u32*)0xa460000c;break;case 1:lenReg=(volatile u32*)0xa4600008;break;default:return -1;}
+*lenReg=byteCount-1;return 0; }
 }
 

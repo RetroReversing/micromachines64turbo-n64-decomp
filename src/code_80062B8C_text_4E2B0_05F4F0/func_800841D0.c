@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8009A390;
+extern void *__osRunningThread;
 
-s32 func_800841D0(void *arg0) {
-    void *var_a0;
+/* Returns the priority of the given thread, or of the running thread when thread is NULL. */ s32 func_800841D0(void *thread) {
+    void *targetThread;
 
-    var_a0 = arg0;
-    if (var_a0 == NULL) {
-        var_a0 = D_8009A390;
+    targetThread = thread;
+    if (targetThread == NULL) {
+        targetThread = __osRunningThread;
     }
-    return M2C_FIELD(var_a0, s32 *, 4);
+    return M2C_FIELD(targetThread, s32 *, 4);
 }
 

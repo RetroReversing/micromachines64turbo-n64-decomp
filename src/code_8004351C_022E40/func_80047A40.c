@@ -1,26 +1,26 @@
 #include "decompdecomp_sync_dc6189095b124fa1b61b.h"
 #line 1 "func.c"
-extern s32 D_80094460;
-extern char D_80211250[];
+extern s32 recordPoolCount;
+extern char recordPool[];
 
-void *func_80047A40(s32 arg0, s32 arg1) {
+/* Reserves cols*rows 10-byte records from recordPool, zeroes them, and returns the first one. */ /* Reserves cols*rows 10-byte records from recordPool, zeroes them, and returns the first one. */ void *func_80047A40(s32 cols, s32 rows) {
     s32 i, j;
-    u32 base = D_80094460 * 0xA + (u32)&D_80211250;
-    u32 p;
+    u32 firstRec = recordPoolCount * 0xA + (u32)&recordPool;
+    u32 rec;
 
-    D_80094460 += arg0 * arg1;
-    for (i = 0; i < arg1; i++) {
-        for (j = 0; j < arg0; j++) {
-            p = (i + j * arg1) * 0xA + base;
-            *(s16 *)((char *)p + 0) = 0;
-            *(u8 *)((char *)p + 6) = 0;
-            *(u8 *)((char *)p + 7) = 0;
-            *(u8 *)((char *)p + 8) = 0;
-            *(s16 *)((char *)p + 2) = 0;
-            *(s16 *)((char *)p + 4) = 0;
-            *(u8 *)((char *)p + 9) = 0;
+    recordPoolCount += cols * rows;
+    for (i = 0; i < rows; i++) {
+        for (j = 0; j < cols; j++) {
+            rec = (i + j * rows) * 0xA + firstRec;
+            *(s16 *)((char *)rec + 0) = 0;
+            *(u8 *)((char *)rec + 6) = 0;
+            *(u8 *)((char *)rec + 7) = 0;
+            *(u8 *)((char *)rec + 8) = 0;
+            *(s16 *)((char *)rec + 2) = 0;
+            *(s16 *)((char *)rec + 4) = 0;
+            *(u8 *)((char *)rec + 9) = 0;
         }
     }
-    return (void *)base;
+    return (void *)firstRec;
 }
 

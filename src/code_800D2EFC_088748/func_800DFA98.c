@@ -1,36 +1,37 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-void func_800E2FC8(s32 arg0, u8 arg1);
+void addSortQueueEntry(s32 obj, u8 slotIndex);
 
 typedef struct {
-    void *ptr;
+    void *data;
     u8 pad[0x60];
-    u8 flag;
+    u8 state;
     u8 pad2[3];
-    void *ptr2;
+    void *obj;
     u8 pad3[0x20];
-} Slot8011AEB4;
+} SceneSlot;
 
-extern Slot8011AEB4 D_8011AEB4[];
-extern u8 D_8011CCCA;
+extern SceneSlot sceneSlots[];
+extern u8 sceneSlotCount;
 
+/* Queues every scene slot whose state is 1 and whose object has its sort flag (+0xAE) set. */
 void func_800DFA98(void) {
     s32 i;
-    void *ptr;
-    void *ptr2;
+    void *data;
+    void *obj;
 
-    if (D_8011CCCA != 0) {
+    if (sceneSlotCount != 0) {
         i = 0;
         do {
-            ptr = D_8011AEB4[(u8)i].ptr;
-            if (*(u8 *)((s8 *)ptr + 0x64) == 1) {
-                ptr2 = *(void **)((s8 *)ptr + 0x68);
-                if (*(u8 *)((s8 *)ptr2 + 0xAE) != 0) {
-                    func_800E2FC8((s32)ptr2, (u8)i);
+            data = sceneSlots[(u8)i].data;
+            if (*(u8 *)((s8 *)data + 0x64) == 1) {
+                obj = *(void **)((s8 *)data + 0x68);
+                if (*(u8 *)((s8 *)obj + 0xAE) != 0) {
+                    addSortQueueEntry((s32)obj, (u8)i);
                 }
             }
             i++;
-        } while ((u8)i < D_8011CCCA);
+        } while ((u8)i < sceneSlotCount);
     }
 }
 

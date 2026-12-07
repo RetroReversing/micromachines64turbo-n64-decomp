@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     u32 ramarray[15];
     u32 pifstatus;
@@ -82,4 +82,3 @@ u32 func_8007D880(s32 mq, s32 channel, u16 address, s32 buffer, s32 arg4)
     func_80077530();
     return res;
 }
-

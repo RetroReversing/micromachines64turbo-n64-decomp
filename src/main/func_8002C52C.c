@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK D_8009B658;
 
-M2C_UNK *func_8002C52C(void) {
+/* Returns the address of the shared pad status table, which pad init, rumble and ready-count code index into. */ M2C_UNK *func_8002C52C(void) {
     return &D_8009B658;
 }
 

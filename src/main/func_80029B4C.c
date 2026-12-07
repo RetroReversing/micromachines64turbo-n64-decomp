@@ -18,19 +18,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80029AA0(f32, void *, void *); /* matched callee */
-f32 func_80029AEC();                                /* extern */
+void divideVec3ByScalar(f32, void *, void *); /* matched callee */
+f32 floatVec3Length();                                /* extern */
 
-void func_80029B4C(void *arg0, void *arg1) {
+/* Normalizes src into dst by dividing by its length; zeroes dst when the length is zero. */ void func_80029B4C(void *src, void *dst) {
     f32 temp_fv0;
 
-    temp_fv0 = func_80029AEC();
+    temp_fv0 = floatVec3Length();
     if ((f64) temp_fv0 == 0.0) {
-        M2C_FIELD(arg1, s32 *, 0) = 0;
-        M2C_FIELD(arg1, s32 *, 4) = 0;
-        M2C_FIELD(arg1, s32 *, 8) = 0;
+        M2C_FIELD(dst, s32 *, 0) = 0;
+        M2C_FIELD(dst, s32 *, 4) = 0;
+        M2C_FIELD(dst, s32 *, 8) = 0;
         return;
     }
-    func_80029AA0(temp_fv0, arg0, arg1);
+    divideVec3ByScalar(temp_fv0, src, dst);
 }
 

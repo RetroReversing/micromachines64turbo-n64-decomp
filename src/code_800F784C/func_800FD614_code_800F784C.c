@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,28 +18,28 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800FD000_code_800F784C(s32, s32, M2C_UNK, s16); /* extern */
-extern s32 D_80093274;
+M2C_UNK drawRacerHudRow(s32, s32, M2C_UNK, s16); /* extern */
+extern s32 raceObjectCount;
 extern u8 D_8009328E;
-extern void *D_80096A0C;
+extern void *gameState;
 
-void func_800FD614_code_800F784C(s32 arg0, M2C_UNK arg1, s16 arg2) {
-    s32 var_s0;
-    u32 var_s1;
+/* Draws the HUD row for each racer (or each race object) in the current mode, using the racer count for the active screen. */ void func_800FD614_code_800F784C(s32 panelBase, M2C_UNK rowMode, s16 rowValue) {
+    s32 racerIndex;
+    u32 racerCount;
 
     if (D_8009328E != 0) {
-        var_s1 = (u8) M2C_FIELD(D_80096A0C, u8 *, 0x6E) >> 1;
-    } else if (M2C_FIELD(D_80096A0C, u8 *, 0x70) == 0) {
-        var_s1 = (u32) D_80093274;
+        racerCount = (u8) M2C_FIELD(gameState, u8 *, 0x6E) >> 1;
+    } else if (M2C_FIELD(gameState, u8 *, 0x70) == 0) {
+        racerCount = (u32) raceObjectCount;
     } else {
-        var_s1 = (u32) M2C_FIELD(D_80096A0C, u8 *, 0x6E);
+        racerCount = (u32) M2C_FIELD(gameState, u8 *, 0x6E);
     }
-    var_s0 = 0;
-    if (var_s0 < (s32) var_s1) {
+    racerIndex = 0;
+    if (racerIndex < (s32) racerCount) {
         do {
-            func_800FD000_code_800F784C(arg0, var_s0, arg1, arg2);
-            var_s0 += 1;
-        } while (var_s0 < (s32) var_s1);
+            drawRacerHudRow(panelBase, racerIndex, rowMode, rowValue);
+            racerIndex += 1;
+        } while (racerIndex < (s32) racerCount);
     }
 }
 

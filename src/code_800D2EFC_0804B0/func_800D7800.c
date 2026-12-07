@@ -1,67 +1,67 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 static __inline__ s32 __repair_inline(s32 a) { return a; }
-u32 func_800296B0();
-s32 func_80049630();
-extern char D_800BE270[];
-extern char D_800BE272[];
+u32 lcgRandomMod();
+s32 atan2Angle();
+extern char trackMarkers[];
+extern char trackMarkerY[];
 extern u16 D_8010FB30;
-void func_800D7800(u8 *arg0)
+/* Advances the racer's track-marker index, sets its target position and steering delta toward the next marker. */ void func_800D7800(u8 *racer)
 {
-  s32 sp10[3];
-  s32 var_a1;
-  s16 var_v0;
-  s32 idxA;
-  s32 idxB;
-  s32 r;
-  s32 ptr4;
-  u16 tmp16;
-  u16 c;
-  u32 temp2;
-  s32 d272;
-  s32 tmpA;
-  c = (*((u16 *) (arg0 + 0x56))) + 1;
-  *((u16 *) (arg0 + 0x56)) = c;
-  temp2 = (u32) (c & 0xFFFF);
-  if ((*((u16 *) (arg0 + 0x58))) < temp2)
+  s32 targetPos[3];
+  s32 nextMarker;
+  s16 steerDelta;
+  s32 markerOffset;
+  s32 nextMarkerOffset;
+  s32 angleDelta;
+  s32 progress;
+  u16 steerTarget;
+  u16 markerIdx;
+  u32 markerIdxU;
+  s32 dz;
+  s32 dx;
+  markerIdx = (*((u16 *) (racer + 0x56))) + 1;
+  *((u16 *) (racer + 0x56)) = markerIdx;
+  markerIdxU = (u32) (markerIdx & 0xFFFF);
+  if ((*((u16 *) (racer + 0x58))) < markerIdxU)
   {
-    *((u16 *) (arg0 + 0x56)) = *((u16 *) (arg0 + 0x54));
+    *((u16 *) (racer + 0x56)) = *((u16 *) (racer + 0x54));
   }
-  { s16 nx = *(u16 *)(arg0 + 0x56) + 1;
-  if (nx > *(u16 *)(arg0 + 0x58)) nx = *(u16 *)(arg0 + 0x54); var_a1 = nx; }
-  idxA = (*((u16 *) (arg0 + 0x56))) * 8;
+  { s16 nx = *(u16 *)(racer + 0x56) + 1;
+  if (nx > *(u16 *)(racer + 0x58)) nx = *(u16 *)(racer + 0x54); nextMarker = nx; }
+  markerOffset = (*((u16 *) (racer + 0x56))) * 8;
   {
-    d272 = (*((s16 *) (D_800BE272 + idxA))) - (*((s16 *) (((u8 *) (*((s32 **) (arg0 + 0x4C)))) + 0xA))); tmpA = (*((s16 *) (D_800BE270 + idxA))) - (*((s16 *) (((u8 *) (*((s32 **) (arg0 + 0x4C)))) + 8))); sp10[0] = tmpA * 0x12; sp10[1] = d272 * 0x12; sp10[2] = -0x578;
-    *((u16 *) (arg0 + 0x30)) = (u16) sp10[0];
-    *((u16 *) (arg0 + 0x32)) = (u16) sp10[1];
-    *((u16 *) (arg0 + 0x34)) = (u16) sp10[2]; idxB = ((s16) var_a1) * 8; d272 = (*((s16 *) (D_800BE272 + idxB))); r = (*((s16 *) (D_800BE272 + ((*((u16 *) (arg0 + 0x56))) * 8)))) - d272; tmpA = (*((s16 *) (D_800BE270 + idxB))) - (*((s16 *) (D_800BE270 + ((*((u16 *) (arg0 + 0x56))) * 8)))); ptr4 = (*((s16 *) (((u8 *) (*((s32 **) (arg0 + 0x4C)))) + 4))) + 0xFFF; ptr4 = ptr4 % 4095;
-    *((s16 *) (((u8 *) (*((s32 **) (arg0 + 0x4C)))) + 4)) = ptr4; r = func_80049630(r, tmpA); tmp16 = (r + 0xFFF) % 4095; D_8010FB30 = tmp16; var_v0 = tmp16 - (*((u16 *) (((u8 *) (*((s32 **) (arg0 + 0x4C)))) + 4)));
-    *((s16 *) (arg0 + 0x5A)) = var_v0;
-    if (var_v0 >= 0x800)
+    dz = (*((s16 *) (trackMarkerY + markerOffset))) - (*((s16 *) (((u8 *) (*((s32 **) (racer + 0x4C)))) + 0xA))); dx = (*((s16 *) (trackMarkers + markerOffset))) - (*((s16 *) (((u8 *) (*((s32 **) (racer + 0x4C)))) + 8))); targetPos[0] = dx * 0x12; targetPos[1] = dz * 0x12; targetPos[2] = -0x578;
+    *((u16 *) (racer + 0x30)) = (u16) targetPos[0];
+    *((u16 *) (racer + 0x32)) = (u16) targetPos[1];
+    *((u16 *) (racer + 0x34)) = (u16) targetPos[2]; nextMarkerOffset = ((s16) nextMarker) * 8; dz = (*((s16 *) (trackMarkerY + nextMarkerOffset))); angleDelta = (*((s16 *) (trackMarkerY + ((*((u16 *) (racer + 0x56))) * 8)))) - dz; dx = (*((s16 *) (trackMarkers + nextMarkerOffset))) - (*((s16 *) (trackMarkers + ((*((u16 *) (racer + 0x56))) * 8)))); progress = (*((s16 *) (((u8 *) (*((s32 **) (racer + 0x4C)))) + 4))) + 0xFFF; progress = progress % 4095;
+    *((s16 *) (((u8 *) (*((s32 **) (racer + 0x4C)))) + 4)) = progress; angleDelta = atan2Angle(angleDelta, dx); steerTarget = (angleDelta + 0xFFF) % 4095; D_8010FB30 = steerTarget; steerDelta = steerTarget - (*((u16 *) (((u8 *) (*((s32 **) (racer + 0x4C)))) + 4)));
+    *((s16 *) (racer + 0x5A)) = steerDelta;
+    if (steerDelta >= 0x800)
     {
-      var_v0 = (tmp16 - 0xFFF) - (*((u16 *) (((u8 *) (*((s32 **) (arg0 + 0x4C)))) + 4)));
-      *((s16 *) (arg0 + 0x5A)) = var_v0;
+      steerDelta = (steerTarget - 0xFFF) - (*((u16 *) (((u8 *) (*((s32 **) (racer + 0x4C)))) + 4)));
+      *((s16 *) (racer + 0x5A)) = steerDelta;
     }
     else
     {
-      var_v0 = D_8010FB30 - (*((u16 *) (((u8 *) (*((s32 **) (arg0 + 0x4C)))) + 4)));
-      *((s16 *) (arg0 + 0x5A)) = var_v0;
-      if (var_v0 < (-0x7FF))
+      steerDelta = D_8010FB30 - (*((u16 *) (((u8 *) (*((s32 **) (racer + 0x4C)))) + 4)));
+      *((s16 *) (racer + 0x5A)) = steerDelta;
+      if (steerDelta < (-0x7FF))
       {
-        var_v0 = D_8010FB30 - ((*((u16 *) (((u8 *) (*((s32 **) (arg0 + 0x4C)))) + 4))) - 0xFFF);
-        *((s16 *) (arg0 + 0x5A)) = var_v0;
+        steerDelta = D_8010FB30 - ((*((u16 *) (((u8 *) (*((s32 **) (racer + 0x4C)))) + 4))) - 0xFFF);
+        *((s16 *) (racer + 0x5A)) = steerDelta;
       }
     }
-    *((s16 *) (arg0 + 0x5A)) = (*((s16 *) (arg0 + 0x5A))) / 7;
-    *((s32 *) (arg0 + 0x0)) = ((s32) (*((s16 *) (((u8 *) (*((s32 **) (arg0 + 0x4C)))) + 8)))) << 8;
-    *((s32 *) (arg0 + 0x4)) = ((s32) (*((s16 *) (((u8 *) (*((s32 **) (arg0 + 0x4C)))) + 0xA)))) << 8;
+    *((s16 *) (racer + 0x5A)) = (*((s16 *) (racer + 0x5A))) / 7;
+    *((s32 *) (racer + 0x0)) = ((s32) (*((s16 *) (((u8 *) (*((s32 **) (racer + 0x4C)))) + 8)))) << 8;
+    *((s32 *) (racer + 0x4)) = ((s32) (*((s16 *) (((u8 *) (*((s32 **) (racer + 0x4C)))) + 0xA)))) << 8;
   }
-  *((s32 *) (arg0 + 0x8)) = ((s32) (*((s16 *) (((u8 *) (*((s32 **) (arg0 + 0x4C)))) + 0xC)))) << 8;
-  *((s32 *) (arg0 + 0x10)) = (*((s32 *) (arg0 + 0x0))) >> 8;
-  *((s32 *) (arg0 + 0x14)) = (*((s32 *) (arg0 + 0x4))) >> 8;
-  *((s32 *) (arg0 + 0x18)) = (*((s32 *) (arg0 + 0x8))) >> 8;
-  *((s16 *) (arg0 + 0x3C)) = 0;
-  *((s16 *) (arg0 + 0x50)) = (s16) ((func_800296B0(0x7FFF) >> 8) + 0xF0);
+  *((s32 *) (racer + 0x8)) = ((s32) (*((s16 *) (((u8 *) (*((s32 **) (racer + 0x4C)))) + 0xC)))) << 8;
+  *((s32 *) (racer + 0x10)) = (*((s32 *) (racer + 0x0))) >> 8;
+  *((s32 *) (racer + 0x14)) = (*((s32 *) (racer + 0x4))) >> 8;
+  *((s32 *) (racer + 0x18)) = (*((s32 *) (racer + 0x8))) >> 8;
+  *((s16 *) (racer + 0x3C)) = 0;
+  *((s16 *) (racer + 0x50)) = (s16) ((lcgRandomMod(0x7FFF) >> 8) + 0xF0);
 }
 
 

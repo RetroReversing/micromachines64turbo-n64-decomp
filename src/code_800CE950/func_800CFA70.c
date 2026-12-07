@@ -1,120 +1,120 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_8003EDC4();
-extern s32 D_800AD208;
-extern s32 D_800B8560;
-extern u8 D_800B8584[];
-extern char D_802081A8[];
+s32 isOtherRacerNearerGridCell();
+extern s32 racerSlotCount;
+extern s32 sequenceState;
+extern u8 scriptSlotActive[];
+extern char raceObjects[];
 inline static int inline_fn(int arg0)
 {
   return arg0 != 0;
 }
 
-s32 func_800CFA70(s16 *arg0, s16 *arg1, s32 arg2)
+/* Finds the unfinished racer furthest ahead (*leaderIdx) and furthest behind (*lastIdx) on track progress,
+   using a 1000-unit bonus or penalty for racers in an active script slot or flagged state.
+   Returns whether the leader's progress is at or beyond -100. */
+s32 func_800CFA70(s16 *leaderIdx, s16 *lastIdx, s32 usePenalty)
 {
-  s32 i;
-  s32 s1;
-  s32 t0;
-  s32 t1;
-  s32 a1;
-  s32 a3;
-  s32 s3;
-  s32 s4;
-  s32 s5;
-  s32 s6;
-  s32 sp14;
-  u8 *p;
-  s6 = 0x2710; s5 = 0x2710; s3 = -0x2710; s4 = -0x2710;
-  t1 = 0xF4240; t0 = 0xF4240; a3 = 0xFFF0BDC0; a1 = 0xFFF0BDC0;
-  for (i = 0; i < D_800AD208; i++)
+  s32 slot;
+  s32 progress;
+  s32 minProgress;
+  s32 maxProgress;
+  s32 minTie;
+  s32 maxTie;
+  s32 minX;
+  s32 minZ;
+  s32 maxX;
+  s32 maxZ;
+  u8 *racer;
+  minProgress = 0x2710; minTie = 0x2710; maxProgress = -0x2710; maxTie = -0x2710;
+  minX = 0xF4240; minZ = 0xF4240; maxX = 0xFFF0BDC0; maxZ = 0xFFF0BDC0;
+  for (slot = 0; slot < racerSlotCount; slot++)
   {
-    p = D_802081A8 + (i * 0x270);
-    if ((*((u8 *) (p + 0x12E))) == 0)
+    racer = raceObjects + (slot * 0x270);
+    if ((*((u8 *) (racer + 0x12E))) == 0)
     {
-      if ((*((s16 *) (p + 0xE4))) < t1)
+      if ((*((s16 *) (racer + 0xE4))) < minX)
       {
-        t1 = *((s16 *) (p + 0xE4));
+        minX = *((s16 *) (racer + 0xE4));
       }
-      if ((*((s16 *) (p + 0xE6))) < t0)
+      if ((*((s16 *) (racer + 0xE6))) < minZ)
       {
-        t0 = *((s16 *) (p + 0xE6));
+        minZ = *((s16 *) (racer + 0xE6));
       }
-      if (a3 < (*((s16 *) (p + 0xE4))))
+      if (maxX < (*((s16 *) (racer + 0xE4))))
       {
-        a3 = *((s16 *) (p + 0xE4));
+        maxX = *((s16 *) (racer + 0xE4));
       }
-      if (a1 < (*((s16 *) (p + 0xE6))))
+      if (maxZ < (*((s16 *) (racer + 0xE6))))
       {
-        a1 = *((s16 *) (p + 0xE6));
+        maxZ = *((s16 *) (racer + 0xE6));
       }
     }
   }
 
-  for (i = 0; i < D_800AD208; i++)
+  for (slot = 0; slot < racerSlotCount; slot++)
   {
-    p = D_802081A8 + (i * 0x270);
-    if ((*((u8 *) (p + 0x12E))) == 0)
+    racer = raceObjects + (slot * 0x270);
+    if ((*((u8 *) (racer + 0x12E))) == 0)
     {
-      if (((((*((s16 *) (p + 0xE4))) == t1) || ((*((s16 *) (p + 0xE4))) == a3)) || ((*((s16 *) (p + 0xE6))) == t0)) || ((*((s16 *) (p + 0xE6))) == a1))
+      if (((((*((s16 *) (racer + 0xE4))) == minX) || ((*((s16 *) (racer + 0xE4))) == maxX)) || ((*((s16 *) (racer + 0xE6))) == minZ)) || ((*((s16 *) (racer + 0xE6))) == maxZ))
       {
-        *((s8 *) (p + 0xA3)) = 1;
+        *((s8 *) (racer + 0xA3)) = 1;
       }
       else
       {
-        *((s8 *) (p + 0xA3)) = 0;
+        *((s8 *) (racer + 0xA3)) = 0;
       }
     }
   }
 
   do
   {
-    *arg0 = -1;
+    *leaderIdx = -1;
   }
   while (0);
   do
   {
-    *arg1 = -1;
+    *lastIdx = -1;
   }
   while (0);
-  for (i = 0; i < D_800AD208; i++)
+  for (slot = 0; slot < racerSlotCount; slot++)
   {
-      p = D_802081A8 + (i * 0x270);
-      if (((*((u16 *) (p + 0x12E))) == 0) && ((*((u8 *) (p + 0xA3))) != 0))
+      racer = raceObjects + (slot * 0x270);
+      if (((*((u16 *) (racer + 0x12E))) == 0) && ((*((u8 *) (racer + 0xA3))) != 0))
       {
-        if (inline_fn((*((u32 *) (p + 0x9C))) & 0xFFFF0000U) & inline_fn(arg2 & 0xFF))
+        if (inline_fn((*((u32 *) (racer + 0x9C))) & 0xFFFF0000U) & inline_fn(usePenalty & 0xFF))
         {
-          s1 = (*((s16 *) (p + 0x13E))) - 0x3E8;
+          progress = (*((s16 *) (racer + 0x13E))) - 0x3E8;
         }
         else
-          if (D_800B8560 == 1)
+          if (sequenceState == 1)
         {
-          s32 k = (*((s16 *) (p + 0x216))) * 0x18;
-          if (inline_fn(*(D_800B8584 + k)))
+          s32 scriptSlot = (*((s16 *) (racer + 0x216))) * 0x18;
+          if (inline_fn(*(scriptSlotActive + scriptSlot)))
           {
-            s1 = (*((s16 *) (p + 0x13E))) + 0x3E8;
+            progress = (*((s16 *) (racer + 0x13E))) + 0x3E8;
           }
           else
           {
-            s1 = *((s16 *) (p + 0x13E));
+            progress = *((s16 *) (racer + 0x13E));
           }
         }
         else
         {
-          s1 = *((s16 *) (p + 0x13E));
+          progress = *((s16 *) (racer + 0x13E));
         }
-        if ((s1 < s6) || ((s1 == s6) && (((*((s16 *) (p + 0x142))) < s5) || (((*((s16 *) (p + 0x142))) == s5) && ((func_8003EDC4(p, D_802081A8 + ((*arg1) * 0x270)) & 0xFF) == 0)))))
+        if ((progress < minProgress) || ((progress == minProgress) && (((*((s16 *) (racer + 0x142))) < minTie) || (((*((s16 *) (racer + 0x142))) == minTie) && ((isOtherRacerNearerGridCell(racer, raceObjects + ((*lastIdx) * 0x270)) & 0xFF) == 0)))))
         {
-          s6 = s1; s5 = *((s16 *) (p + 0x142));
-          *arg1 = i;
+          minProgress = progress; minTie = *((s16 *) (racer + 0x142));
+          *lastIdx = slot;
         }
-        if ((s3 < s1) || ((s1 == s3) && ((s4 < (*((s16 *) (p + 0x142)))) || (((*((s16 *) (p + 0x142))) == s4) && (func_8003EDC4(p, D_802081A8 + ((*arg0) * 0x270)) & 0xFF)))))
+        if ((maxProgress < progress) || ((progress == maxProgress) && ((maxTie < (*((s16 *) (racer + 0x142)))) || (((*((s16 *) (racer + 0x142))) == maxTie) && (isOtherRacerNearerGridCell(racer, raceObjects + ((*leaderIdx) * 0x270)) & 0xFF)))))
         {
-          s3 = s1; s4 = *((s16 *) (p + 0x142));
-          *arg0 = i;
+          maxProgress = progress; maxTie = *((s16 *) (racer + 0x142));
+          *leaderIdx = slot;
         }
       }
   }
-  return s3 >= (-0x64);
+  return maxProgress >= (-0x64);
 }
-
-

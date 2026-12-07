@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800554E4(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) (((s32) (arg1 * M2C_FIELD(arg0, s16 *, 0x174)) / 16) + M2C_FIELD(arg0, s32 *, 0));
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (((s32) (arg1 * M2C_FIELD(arg0, s16 *, 0x176)) / 16) + M2C_FIELD(arg0, s32 *, 4));
-    M2C_FIELD(arg0, s32 *, 8) = (s32) (((s32) (arg1 * M2C_FIELD(arg0, s16 *, 0x178)) / 16) + M2C_FIELD(arg0, s32 *, 8));
-    M2C_FIELD(arg0, s32 *, 0xD4) = (s32) ((s32) M2C_FIELD(arg0, s32 *, 0) >> 8);
-    M2C_FIELD(arg0, s32 *, 0xD8) = (s32) ((s32) M2C_FIELD(arg0, s32 *, 4) >> 8);
-    M2C_FIELD(arg0, s32 *, 0xDC) = (s32) ((s32) M2C_FIELD(arg0, s32 *, 8) >> 8);
+/* Advances the racer's world position by its velocity scaled by speedScale/16, then stores the position shifted down by 8 bits as a second, coarser copy. */ void func_800554E4(void *racer, s32 speedScale) {
+    M2C_FIELD(racer, s32 *, 0) = (s32) (((s32) (speedScale * M2C_FIELD(racer, s16 *, 0x174)) / 16) + M2C_FIELD(racer, s32 *, 0));
+    M2C_FIELD(racer, s32 *, 4) = (s32) (((s32) (speedScale * M2C_FIELD(racer, s16 *, 0x176)) / 16) + M2C_FIELD(racer, s32 *, 4));
+    M2C_FIELD(racer, s32 *, 8) = (s32) (((s32) (speedScale * M2C_FIELD(racer, s16 *, 0x178)) / 16) + M2C_FIELD(racer, s32 *, 8));
+    M2C_FIELD(racer, s32 *, 0xD4) = (s32) ((s32) M2C_FIELD(racer, s32 *, 0) >> 8);
+    M2C_FIELD(racer, s32 *, 0xD8) = (s32) ((s32) M2C_FIELD(racer, s32 *, 4) >> 8);
+    M2C_FIELD(racer, s32 *, 0xDC) = (s32) ((s32) M2C_FIELD(racer, s32 *, 8) >> 8);
 }
 

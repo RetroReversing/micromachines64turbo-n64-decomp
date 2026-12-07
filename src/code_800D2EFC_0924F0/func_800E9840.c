@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800591A0(s32);                         /* extern */
-M2C_UNK func_80059528(M2C_UNK, M2C_UNK *);          /* extern */
+M2C_UNK formatRaceTime(s32);                         /* extern */
+M2C_UNK appendString(M2C_UNK, M2C_UNK *);          /* extern */
 extern M2C_UNK D_800CDEB0;
 extern M2C_UNK D_800CDEB4;
 
-void func_800E9840(s32 *arg0, M2C_UNK arg1) {
-    func_800591A0(*arg0);
-    if (*arg0 != 0x7FFFFFFF) {
-        func_80059528(arg1, &D_800CDEB0);
-        func_80059528(arg1, (M2C_UNK *)((s8 *)arg0 + 4));
-        func_80059528(arg1, &D_800CDEB4);
+/* Appends a race time entry's text to buf: unset times (0x7FFFFFFF) print nothing; otherwise the entry's label at offset 4 is appended, along with two fixed suffix strings. */ void func_800E9840(s32 *timeEntry, M2C_UNK buf) {
+    formatRaceTime(*timeEntry);
+    if (*timeEntry != 0x7FFFFFFF) {
+        appendString(buf, &D_800CDEB0);
+        appendString(buf, (M2C_UNK *)((s8 *)timeEntry + 4));
+        appendString(buf, &D_800CDEB4);
     }
 }
 

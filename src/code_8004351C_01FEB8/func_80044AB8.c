@@ -1,29 +1,30 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-extern s32 D_800B2FDC;
-extern s32 D_800B2FE0;
-extern s32 D_800B2FE8;
+extern s32 freeSlotListHead;
+extern s32 activeSlotHead;
+extern s32 usedSlotHead;
 extern s32 D_80206A2C;
 typedef struct { u32 f0; u8 pad[80]; } Slot54;
-extern Slot54 D_802028E0[], D_802028E4[], D_802028C8[], D_802028CC[];
+extern Slot54 gSlotPool[], slotLinksB[], slotLinksA[], slotCounts[];
 typedef struct { u32 f0; u8 pad[116]; } Slot78;
-extern Slot78 D_801D9234[];
+extern Slot78 slotDataPool[];
 
+/* Resets the slot pools: chains gSlotPool into a free list, clears the link and count tables, and empties the data pool. */
 void func_80044AB8(void) {
     s32 i, j;
 
     for (i = 0; i < 0xC8; i++) {
-        D_802028E0[i].f0 = i + 1;
-        D_802028E4[i].f0 = -1;
-        D_802028C8[i].f0 = -1;
-        D_802028CC[i].f0 = 0;
+        gSlotPool[i].f0 = i + 1;
+        slotLinksB[i].f0 = -1;
+        slotLinksA[i].f0 = -1;
+        slotCounts[i].f0 = 0;
     }
     D_80206A2C = -1;
-    D_800B2FDC = 0;
-    D_800B2FE0 = -1;
-    D_800B2FE8 = -1;
+    freeSlotListHead = 0;
+    activeSlotHead = -1;
+    usedSlotHead = -1;
     for (j = 0; j < 0x96; j++) {
-        D_801D9234[j].f0 = -1;
+        slotDataPool[j].f0 = -1;
     }
 }
 

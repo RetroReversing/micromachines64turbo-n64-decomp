@@ -42,7 +42,7 @@
 /* identical to func_800DCB30 in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80094E70 in HERCULES (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800FDC50 in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80075A30 in Glover (local match library) (matched), with its names changed by decompdecomp */
+/* identical to cosRadians in Glover (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000C280 in Forsaken (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001E890 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80005500 in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -50,13 +50,13 @@
 /* identical to func_800683E0 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800401D0 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005BAB0 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80075A30 in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80075A30 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80075A30 in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80075A30 in TWINE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80075A30 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80075A30 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80075A30 in V-RALLY (matched), with its names changed by decompdecomp */
+/* identical to cosRadians in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to cosRadians in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to cosRadians in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to cosRadians in TWINE (local match library) (matched), with its names changed by decompdecomp */
+/* identical to cosRadians in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to cosRadians in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* identical to cosRadians in V-RALLY (matched), with its names changed by decompdecomp */
  
 
 
@@ -3351,8 +3351,8 @@ extern int guRandom(void);
 
 extern float sinf(float angle);
 extern float cosf(float angle);
-extern signed short sins (unsigned short angle);
-extern signed short coss (unsigned short angle);
+extern signed short sinAngle16 (unsigned short angle);
+extern signed short cosAngle16 (unsigned short angle);
 extern float D_80064788(float value);
 
 
@@ -3493,14 +3493,14 @@ static const fu	zero = {0x00000000};
 
 
 
-/* Single-precision cosine: reduces the angle to [-pi/4, pi/4] by quadrant and evaluates a polynomial; NaN input returns NaN. */ float
+/* Single-precision cosine: reduces the angle to [-pi/4, pi/4] by quadrant and evaluates a polynomial; NaN input returns NaN. */ /* Single-precision cosine: reduces the angle to [-pi/4, pi/4] by quadrant and evaluates a polynomial; NaN input returns NaN. */ float
 func_80075A30 ( float angle )
 {
 float	absAngle;
 double	reduced;
-double	reducedSq;
+double	reducedSquared;
 double	poly;
-double	quadrantFloat;
+double	quadrantValue;
 int	quadrant;
 double	cosValue;
 int	bits;
@@ -3526,20 +3526,20 @@ int	expBits;
 
 		reduced = absAngle;
 
-		quadrantFloat = reduced*rpi.d + 0.5;
-		quadrant = (int)((( quadrantFloat ) >= 0.0) ? (( quadrantFloat ) + 0.5) : (( quadrantFloat ) - 0.5)) ;
-		quadrantFloat = quadrant;
+		quadrantValue = reduced*rpi.d + 0.5;
+		quadrant = (int)((( quadrantValue ) >= 0.0) ? (( quadrantValue ) + 0.5) : (( quadrantValue ) - 0.5)) ;
+		quadrantValue = quadrant;
 
-		quadrantFloat -= 0.5;
+		quadrantValue -= 0.5;
 
-		reduced = reduced - quadrantFloat*pihi.d;
-		reduced = reduced - quadrantFloat*pilo.d;	 
+		reduced = reduced - quadrantValue*pihi.d;
+		reduced = reduced - quadrantValue*pilo.d;	 
 
-		reducedSq = reduced*reduced;
+		reducedSquared = reduced*reduced;
 
-		poly = ((P[4].d*reducedSq + P[3].d)*reducedSq + P[2].d)*reducedSq + P[1].d;
+		poly = ((P[4].d*reducedSquared + P[3].d)*reducedSquared + P[2].d)*reducedSquared + P[1].d;
 
-		cosValue = reduced + (reduced*reducedSq)*poly;
+		cosValue = reduced + (reduced*reducedSquared)*poly;
 
 		 
 

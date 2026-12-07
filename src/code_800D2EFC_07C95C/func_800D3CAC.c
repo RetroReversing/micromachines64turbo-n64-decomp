@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,20 +14,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800CEA20();                            /* extern */
+s32 freeObjectNode();                            /* extern */
 
-void func_800D3CAC(void *arg0) {
-    u16 temp_v0;
+/* Counts down the effect's timer by 90, stores the non-negative remainder in the parent object, and frees the object node once the timer runs out. */ void func_800D3CAC(void *effect) {
+    u16 remaining;
   s32 __repair_narrow_temp_v0;
-  s16 temp;
+  s16 clamped;
 
-    do { temp_v0 = (*(u16 *)((s8 *)arg0 + 0xC)) - 0x5A; } while (0);
-    (*(u16 *)((s8 *)arg0 + 0xC)) = temp_v0;
-    __repair_narrow_temp_v0 = (s16) temp_v0;
-    temp = (s16) (((s32) ~__repair_narrow_temp_v0 >> 0x1F) & __repair_narrow_temp_v0);
-    (*(s16 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x10)) + 0x222)) = temp;
-    if ((s16) (*(u16 *)((s8 *)arg0 + 0xC)) <= 0) {
-        func_800CEA20();
+    do { remaining = (*(u16 *)((s8 *)effect + 0xC)) - 0x5A; } while (0);
+    (*(u16 *)((s8 *)effect + 0xC)) = remaining;
+    __repair_narrow_temp_v0 = (s16) remaining;
+    clamped = (s16) (((s32) ~__repair_narrow_temp_v0 >> 0x1F) & __repair_narrow_temp_v0);
+    (*(s16 *)((s8 *)(*(s32 **)((s8 *)effect + 0x10)) + 0x222)) = clamped;
+    if ((s16) (*(u16 *)((s8 *)effect + 0xC)) <= 0) {
+        freeObjectNode();
     }
 }
 

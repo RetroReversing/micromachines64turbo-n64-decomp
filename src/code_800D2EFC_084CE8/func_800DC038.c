@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800DC038(void *arg0, void *arg1, void *arg2) {
-    M2C_FIELD(arg2, s16 *, 0) = (s16) (M2C_FIELD(arg0, u16 *, 0) - M2C_FIELD(arg1, u16 *, 0));
-    M2C_FIELD(arg2, s16 *, 2) = (s16) (M2C_FIELD(arg0, u16 *, 2) - M2C_FIELD(arg1, u16 *, 2));
-    M2C_FIELD(arg2, s16 *, 4) = (s16) (M2C_FIELD(arg0, u16 *, 4) - M2C_FIELD(arg1, u16 *, 4));
+/* Component-wise subtract of two u16 vec3 values (lhs - rhs) into the s16 vector result. */ void func_800DC038(void *lhs, void *rhs, void *result) {
+    M2C_FIELD(result, s16 *, 0) = (s16) (M2C_FIELD(lhs, u16 *, 0) - M2C_FIELD(rhs, u16 *, 0));
+    M2C_FIELD(result, s16 *, 2) = (s16) (M2C_FIELD(lhs, u16 *, 2) - M2C_FIELD(rhs, u16 *, 2));
+    M2C_FIELD(result, s16 *, 4) = (s16) (M2C_FIELD(lhs, u16 *, 4) - M2C_FIELD(rhs, u16 *, 4));
 }
 

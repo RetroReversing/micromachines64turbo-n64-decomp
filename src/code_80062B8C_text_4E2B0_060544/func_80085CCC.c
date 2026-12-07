@@ -1,27 +1,29 @@
 #include "decompdecomp_sync_dc6189095b124fa1b61b.h"
 #line 1 "func.c"
-s32 func_80085478(void *, s32);
+s32 sndLoadEnvelope(void *, s32);
 
-typedef struct {
-    char pad_0[0x74];
-    s32 *field_74;
-} Rec0;
-
+/* Envelope table header: envBase is the address of the 7-byte envelope records. */
 typedef struct {
     char pad_0[0x18];
-    s32 field_18;
-} Rec1;
+    s32 envBase;
+} SndEnvTable;
 
-u8 *func_80085CCC(void *arg0, u8 *arg1)
+/* Sound voice state; envTable points at this voice's envelope table. */
+typedef struct {
+    char pad_0[0x74];
+    SndEnvTable *envTable;
+} SndVoice;
+
+/* Reads an envelope index (one byte, or two when the high bit is set) from data, loads that envelope into voice, and returns the position after the index. */
+u8 *func_80085CCC(void *voice, u8 *data)
 {
-    s32 sp10;
-    sp10 = (s32)*arg1++;
-    if (sp10 & 0x80) {
-        sp10 &= 0x7F;
-        sp10 = sp10 << 8;
-        sp10 = sp10 | *arg1++;
+    s32 index;
+    index = (s32)*data++;
+    if (index & 0x80) {
+        index &= 0x7F;
+        index = index << 8;
+        index = index | *data++;
     }
-    func_80085478(arg0, ((Rec1 *)((Rec0 *)arg0)->field_74)->field_18 + (sp10 * 7));
-    return arg1;
+    sndLoadEnvelope(voice, ((SndEnvTable *)((SndVoice *)voice)->envTable)->envBase + (index * 7));
+    return data;
 }
-

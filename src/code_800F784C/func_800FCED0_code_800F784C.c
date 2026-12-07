@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,45 +18,45 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80057B60();
-void *func_800EA908();
-s32 func_800F7AF8_code_800F784C();
-s32 func_800F844C_code_800F784C();
-s32 func_800F87FC_code_800F784C();
-extern void *D_80096A0C;
-extern s32 D_80108220;
+s32 drawHudText();
+void *getHudString();
+s32 beginRaceResultsScreen();
+s32 updateRaceMenuChoice();
+s32 drawRaceRankPanel();
+extern void *gameState;
+extern s32 raceHudBase;
 
-void func_800FCED0_code_800F784C(s32 arg0, s16 arg1) {
-    s32 var_v1;
-    s32 var_v1_2;
+/* Draws the race rank panel and HUD labels; when the menu choice is confirmed, resets per-racer HUD state. */ void func_800FCED0_code_800F784C(s32 slot, s16 rank) {
+    s32 i;
+    s32 j;
 
-    func_800F87FC_code_800F784C(arg0, arg1);
-    func_80057B60(func_800EA908(0x44), D_80108220 + 0x1AC, 0);
-    func_80057B60((M2C_FIELD(D_80096A0C, u8 *, 0x297A) * 0x510) + D_80096A0C + 0xA9, D_80108220 + 0x1EC, 0);
-    if (func_800F844C_code_800F784C(0) & 0xFF) {
-        func_800F7AF8_code_800F784C();
-        if ((u8) M2C_FIELD(D_80096A0C, u8 *, 0x6E) >= 5U) {
-            M2C_FIELD(D_80096A0C, s8 *, 0x297D) = 0;
-            var_v1 = 0;
+    drawRaceRankPanel(slot, rank);
+    drawHudText(getHudString(0x44), raceHudBase + 0x1AC, 0);
+    drawHudText((M2C_FIELD(gameState, u8 *, 0x297A) * 0x510) + gameState + 0xA9, raceHudBase + 0x1EC, 0);
+    if (updateRaceMenuChoice(0) & 0xFF) {
+        beginRaceResultsScreen();
+        if ((u8) M2C_FIELD(gameState, u8 *, 0x6E) >= 5U) {
+            M2C_FIELD(gameState, s8 *, 0x297D) = 0;
+            i = 0;
 for (;;)
 {
-            M2C_FIELD((D_80096A0C + var_v1), u8 *, 0x2974) = 0x80;
-            var_v1 += 1;
-            if (var_v1 < 4) {
+            M2C_FIELD((gameState + i), u8 *, 0x2974) = 0x80;
+            i += 1;
+            if (i < 4) {
                 continue;
             }
 break;
 }
         } else {
-            M2C_FIELD(D_80096A0C, s8 *, 0x297D) = 1;
+            M2C_FIELD(gameState, s8 *, 0x297D) = 1;
         }
-        M2C_FIELD(D_80096A0C, s8 *, 0x297E) = 0;
-        M2C_FIELD(D_80096A0C, u8 *, 0x297A) = 0x80U;
-        var_v1_2 = 0;
+        M2C_FIELD(gameState, s8 *, 0x297E) = 0;
+        M2C_FIELD(gameState, u8 *, 0x297A) = 0x80U;
+        j = 0;
         do {
-            M2C_FIELD((D_80096A0C + var_v1_2), u8 *, 0x2978) = 0x80;
-            var_v1_2 += 1;
-        } while (var_v1_2 < 2);
+            M2C_FIELD((gameState + j), u8 *, 0x2978) = 0x80;
+            j += 1;
+        } while (j < 2);
     }
 }
 

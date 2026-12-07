@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 typedef struct {
     u16 f00;
@@ -18,72 +18,74 @@ typedef struct {
     u8  f1F;
 } Arg1;
 
-s32 func_8004C9D8(s32, s32, s32, s32, s32, s32, s32);
-s32 func_8004CA54(u8, u8, u8, s32);
-s32 func_80057620(s32, s32);
-s16 func_8005766C(s32, s32, u8 *);
-s16 func_800576E4(s32, s32, u8 *);
-s32 func_80057A4C(s32, s32, u8, void *, s32);
+s32 setTextDrawParams(s32, s32, s32, s32, s32, s32, s32);
+s32 setPrimColor(u8, u8, u8, s32);
+s32 getHudLineHeight(s32, s32);
+s16 getHudTextHeight(s32, s32, u8 *);
+s16 measureTextWidth(s32, s32, u8 *);
+s32 drawTextCharAndAdvance(s32, s32, u8, void *, s32);
 
+/* Draws a multi-line text string at the layout's origin: the block is aligned vertically by f09, and each
+   line horizontally by f08, advancing one line per newline until the string ends. */
 void func_80057B60(u8 *arg0, void *arg1_in, s32 arg2_in)
 {
-    u8 *p;
-    Arg1 *arg1;
-    u8 c6, c7;
-    s32 s0, s1;
-    s32 arg2;
-    s16 a1, a1_2;
-    s16 v;
-    s16 a0;
-    u8 x;
+    u8 *cursor;
+    Arg1 *layout;
+    u8 originX, originY;
+    s32 originXs, originYs;
+    s32 flags;
+    s16 blockWidth, lineWidth;
+    s16 lineY;
+    s16 lineX;
+    u8 alignY;
 
-    p = arg0;
-    arg1 = arg1_in;
-    arg2 = arg2_in;
-    c6 = arg1->f1E;
-    c7 = arg1->f1F;
-    s0 = c6 & 0xFF;
-    s1 = c7 & 0xFF;
-    func_8004C9D8(s0, s1, 0, 0, 0, 1, 0);
-    func_8004CA54(arg1->f0A, arg1->f0B, arg1->f0C, 0xFF);
-    a1 = func_8005766C(s0, s1, p);
-    x = arg1->f09;
-    switch (x) {
+    cursor = arg0;
+    layout = arg1_in;
+    flags = arg2_in;
+    originX = layout->f1E;
+    originY = layout->f1F;
+    originXs = originX & 0xFF;
+    originYs = originY & 0xFF;
+    setTextDrawParams(originXs, originYs, 0, 0, 0, 1, 0);
+    setPrimColor(layout->f0A, layout->f0B, layout->f0C, 0xFF);
+    blockWidth = getHudTextHeight(originXs, originYs, cursor);
+    alignY = layout->f09;
+    switch (alignY) {
     case 0:
-        v = arg1->f02 + arg1->f14;
+        lineY = layout->f02 + layout->f14;
         break;
     case 1:
-        v = arg1->f02 + arg1->f14 + ((s32)arg1->f06 - (s32)a1) / 2;
+        lineY = layout->f02 + layout->f14 + ((s32)layout->f06 - (s32)blockWidth) / 2;
         break;
     case 2:
-        v = arg1->f02 + arg1->f14 + (u16)arg1->f06 - a1;
+        lineY = layout->f02 + layout->f14 + (u16)layout->f06 - blockWidth;
         break;
     default:
         return;
     }
-    if (*p == 0) return;
+    if (*cursor == 0) return;
     while (1) {
-        a1_2 = func_800576E4(c6 & 0xFF, c7 & 0xFF, p);
-        switch (arg1->f08) {
+        lineWidth = measureTextWidth(originX & 0xFF, originY & 0xFF, cursor);
+        switch (layout->f08) {
         case 0:
-            a0 = arg1->f00 + arg1->f12;
+            lineX = layout->f00 + layout->f12;
             break;
         case 1:
-            a0 = arg1->f00 + arg1->f12 + ((s32)arg1->f04 - (s32)a1_2) / 2;
+            lineX = layout->f00 + layout->f12 + ((s32)layout->f04 - (s32)lineWidth) / 2;
             break;
         case 2:
-            a0 = arg1->f00 + arg1->f12 + (u16)arg1->f04 - a1_2;
+            lineX = layout->f00 + layout->f12 + (u16)layout->f04 - lineWidth;
             break;
         default:
             return;
         }
-        while (*p != 0xA && *p != 0) {
-            a0 = func_80057A4C((s16)a0, v, *p, arg1, arg2 & 0xFFFF);
-            p++;
+        while (*cursor != 0xA && *cursor != 0) {
+            lineX = drawTextCharAndAdvance((s16)lineX, lineY, *cursor, layout, flags & 0xFFFF);
+            cursor++;
         }
-        v += func_80057620(c6 & 0xFF, c7 & 0xFF);
-        { s32 b = (*p != 0); p = p + b; }
-        if (*p == 0) break;
+        lineY += getHudLineHeight(originX & 0xFF, originY & 0xFF);
+        { s32 b = (*cursor != 0); cursor = cursor + b; }
+        if (*cursor == 0) break;
     }
 }
 

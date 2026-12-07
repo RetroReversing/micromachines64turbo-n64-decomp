@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,29 +14,29 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800494A0();
-s32 func_80054190();
-s32 func_800554E4();
+s32 fixedSin12();
+s32 updateRacerModeHandler();
+s32 integrateRacerPosition();
 
-void func_800555F4(void *arg0) {
-    s32 temp_v0_2;
-    u16 temp_v0;
+/* Advances a racer through its intro: first a 50-frame wobble that rises, then a descent that hands off to the mode handler once it reaches the threshold. */ void func_800555F4(void *racer) {
+    s32 height;
+    u16 frameCount;
 
-    func_800554E4(arg0, M2C_FIELD(arg0, s16 *, 0x16C));
-    if (M2C_FIELD(arg0, s16 *, 0x168) == 0) {
-        M2C_FIELD(arg0, s32 *, 0x28) = (s32) ((func_800494A0(M2C_FIELD(arg0, s16 *, 0x16A)) / 512) + M2C_FIELD(arg0, s32 *, 0x28));
-        M2C_FIELD(arg0, s16 *, 0x16A) = (s16) ((u16) M2C_FIELD(arg0, s16 *, 0x16A) + 0x320);
-        temp_v0 = M2C_FIELD(arg0, u16 *, 0x16E) + 1;
-        M2C_FIELD(arg0, u16 *, 0x16E) = temp_v0;
-        if ((s16) temp_v0 == 0x32) {
-            M2C_FIELD(arg0, s16 *, 0x168) = 1;
+    integrateRacerPosition(racer, M2C_FIELD(racer, s16 *, 0x16C));
+    if (M2C_FIELD(racer, s16 *, 0x168) == 0) {
+        M2C_FIELD(racer, s32 *, 0x28) = (s32) ((fixedSin12(M2C_FIELD(racer, s16 *, 0x16A)) / 512) + M2C_FIELD(racer, s32 *, 0x28));
+        M2C_FIELD(racer, s16 *, 0x16A) = (s16) ((u16) M2C_FIELD(racer, s16 *, 0x16A) + 0x320);
+        frameCount = M2C_FIELD(racer, u16 *, 0x16E) + 1;
+        M2C_FIELD(racer, u16 *, 0x16E) = frameCount;
+        if ((s16) frameCount == 0x32) {
+            M2C_FIELD(racer, s16 *, 0x168) = 1;
         }
     } else {
-        M2C_FIELD(arg0, s16 *, 0x16C) = (s16) ((u16) M2C_FIELD(arg0, s16 *, 0x16C) + 0x20);
-        temp_v0_2 = M2C_FIELD(arg0, s32 *, 0x28) - 0x64;
-        M2C_FIELD(arg0, s32 *, 0x28) = temp_v0_2;
-        if (temp_v0_2 < M2C_FIELD(arg0, s32 *, 0x170)) {
-            func_80054190(arg0);
+        M2C_FIELD(racer, s16 *, 0x16C) = (s16) ((u16) M2C_FIELD(racer, s16 *, 0x16C) + 0x20);
+        height = M2C_FIELD(racer, s32 *, 0x28) - 0x64;
+        M2C_FIELD(racer, s32 *, 0x28) = height;
+        if (height < M2C_FIELD(racer, s32 *, 0x170)) {
+            updateRacerModeHandler(racer);
         }
     }
 }

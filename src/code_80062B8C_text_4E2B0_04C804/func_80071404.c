@@ -1,50 +1,50 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_8002FCDC(s32, s32, s32, void *);
-s32 func_8004AAC0(u16 *, s32 *);
-s32 func_8004AD48(s32 *);
-s32 func_8004AD9C(s32 *);
-s32 func_8004ADC0(s16 *, u16 *);
-s32 func_8006EE64(void *);
-s32 func_800D5708(s32 *, u16 *, void *);
+s32 playSfxAtPosition(s32, s32, s32, void *);
+s32 buildRotationMatrix(u16 *, s32 *);
+s32 loadTransformMatrix(s32 *);
+s32 setTransformOrigin(s32 *);
+s32 transformPointByMatrix(s16 *, u16 *);
+s32 dispatchRacerEffectState(void *);
+s32 spawnObjectAtPosition(s32 *, u16 *, void *);
 
-void func_80071404(void *arg0) {
-    s32 sp10[3];
-    u16 sp20[8];
-    u16 sp30[3];
-    u16 sp38[3];
-    s16 sp40[3];
-    s32 sp48[4];
-    s32 sp5C[4];
-    s16 *field;
+/* Places the racer's spark effect: orients a matrix from its rotation, emits one spark per frame while the spark count is positive, and dispatches the effect state when the count runs out. */ void func_80071404(void *racer) {
+    s32 spawnPos[3];
+    u16 emitPoint[8];
+    u16 emitPos[3];
+    u16 rotAngles[3];
+    s16 localOffset[3];
+    s32 rotMatrix[4];
+    s32 originPos[4];
+    s16 *sparkCount;
 
-    sp38[0] = *((u16 *) (((char *) arg0) + 0xCA));
-    sp38[1] = *((u16 *) (((char *) arg0) + 0xCC));
-    sp38[2] = *((u16 *) (((char *) arg0) + 0xCE));
-    func_8004AAC0(sp38, sp48);
-    sp5C[1] = (s32) (*((s16 *) (((char *) arg0) + 0x3C)));
-    sp5C[2] = (s32) (*((s16 *) (((char *) arg0) + 0x3E)));
-    sp5C[3] = (s32) (*((s16 *) (((char *) arg0) + 0x40)));
-    func_8004AD9C(sp48);
-    func_8004AD48(sp48);
-    sp40[0] = 0;
-    sp40[1] = -0xE10;
-    sp40[2] = 0;
-    func_8004ADC0(sp40, sp20);
-    sp30[0] = sp20[1];
-    sp30[1] = sp20[3];
-    sp30[2] = sp20[5];
-    sp10[0] = *((s32 *) (((char *) arg0) + 0xD4));
-    sp10[1] = *((s32 *) (((char *) arg0) + 0xD8));
-    sp10[2] = *((s32 *) (((char *) arg0) + 0xDC));
-    field = (s16 *) (((char *) arg0) + 0x258);
-    if (*field > 0) {
-        func_800D5708(sp10, sp30, arg0);
-        *field = (s16) ((u16) *field - 1);
-        func_8002FCDC(0x2C, 0, 0x80, arg0 + 0xD4);
+    rotAngles[0] = *((u16 *) (((char *) racer) + 0xCA));
+    rotAngles[1] = *((u16 *) (((char *) racer) + 0xCC));
+    rotAngles[2] = *((u16 *) (((char *) racer) + 0xCE));
+    buildRotationMatrix(rotAngles, rotMatrix);
+    originPos[1] = (s32) (*((s16 *) (((char *) racer) + 0x3C)));
+    originPos[2] = (s32) (*((s16 *) (((char *) racer) + 0x3E)));
+    originPos[3] = (s32) (*((s16 *) (((char *) racer) + 0x40)));
+    setTransformOrigin(rotMatrix);
+    loadTransformMatrix(rotMatrix);
+    localOffset[0] = 0;
+    localOffset[1] = -0xE10;
+    localOffset[2] = 0;
+    transformPointByMatrix(localOffset, emitPoint);
+    emitPos[0] = emitPoint[1];
+    emitPos[1] = emitPoint[3];
+    emitPos[2] = emitPoint[5];
+    spawnPos[0] = *((s32 *) (((char *) racer) + 0xD4));
+    spawnPos[1] = *((s32 *) (((char *) racer) + 0xD8));
+    spawnPos[2] = *((s32 *) (((char *) racer) + 0xDC));
+    sparkCount = (s16 *) (((char *) racer) + 0x258);
+    if (*sparkCount > 0) {
+        spawnObjectAtPosition(spawnPos, emitPos, racer);
+        *sparkCount = (s16) ((u16) *sparkCount - 1);
+        playSfxAtPosition(0x2C, 0, 0x80, racer + 0xD4);
     }
-    if (*field == 0) {
-        func_8006EE64(arg0);
+    if (*sparkCount == 0) {
+        dispatchRacerEffectState(racer);
     }
 }
 

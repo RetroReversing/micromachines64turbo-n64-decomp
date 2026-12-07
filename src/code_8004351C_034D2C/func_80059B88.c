@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800685E4(void *);                      /* extern */
-extern void *D_80096A0C;
-extern s16 D_80096B10;
-extern s32 D_80096B14;
+M2C_UNK clearMenuPickSlots(void *);                      /* extern */
+extern void *gameState;
+extern s16 localPlayerSlot;
+extern s32 selectMode;
 
-void func_80059B88(void) {
-    func_800685E4(D_80096A0C + 0x79);
-    M2C_FIELD(D_80096A0C, s8 *, 0x71) = 3;
-    M2C_FIELD(D_80096A0C, s8 *, 0x70) = 7;
-    M2C_FIELD(D_80096A0C, s8 *, 0x6F) = 3;
-    D_80096B10 = 0;
-    D_80096B14 = 1;
+/* Clears the menu pick slots in gameState, switches the race state fields to pick mode, and selects the first player. */ void func_80059B88(void) {
+    clearMenuPickSlots(gameState + 0x79);
+    M2C_FIELD(gameState, s8 *, 0x71) = 3;
+    M2C_FIELD(gameState, s8 *, 0x70) = 7;
+    M2C_FIELD(gameState, s8 *, 0x6F) = 3;
+    localPlayerSlot = 0;
+    selectMode = 1;
 }
 

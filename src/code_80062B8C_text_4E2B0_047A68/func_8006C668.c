@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,37 +14,37 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800E76F4();
-s32 func_800E775C();
-extern void *D_800B2D90;
-extern void *D_800B2FF8;
-extern char D_800BE230[];
-extern char D_800BE240[];
-extern char D_800BEFD0[];
-extern s32 D_800C2E60;
+s32 initRacerSlotEntries();
+s32 setRacerSlotData();
+extern void *nodeDataTable;
+extern void *collisionNodeList;
+extern char aiRacerSlotUsed[];
+extern char aiRacerSlotNodes[];
+extern char aiRacerSlotArray[];
+extern s32 leftRacerNode;
 extern char D_E0B4530[];
 
-void func_8006C668(void) {
-    s32 var_s2;
-    void *temp_s0;
-    void *var_s3;
+/* Walks the collision node list and initialises an AI racer slot for each node of type 0x18, then clears leftRacerNode. */ void func_8006C668(void) {
+    s32 slotIndex;
+    void *slot;
+    void *node;
 
-    var_s3 = D_800B2FF8;
-    var_s2 = 0;
-    if (var_s3 != NULL) {
+    node = collisionNodeList;
+    slotIndex = 0;
+    if (node != NULL) {
         do {
-            if (M2C_FIELD(var_s3, s32 *, 0x10) == 0x18) {
-                temp_s0 = (var_s2 * 0x4D0) + D_800BEFD0;
-                func_800E76F4(temp_s0, M2C_FIELD(D_800B2D90, s32 *, 0x60), 0, 2);
-                func_800E775C(temp_s0, D_E0B4530, 0);
-                M2C_FIELD(var_s3, s8 *, 0x74) = (s8) (var_s2 - 0x1A);
-                *(D_800BE230 + var_s2) = 1;
-                *(s32 *)((var_s2 * 4) + D_800BE240) = var_s3;
-                var_s2 += 1;
+            if (M2C_FIELD(node, s32 *, 0x10) == 0x18) {
+                slot = (slotIndex * 0x4D0) + aiRacerSlotArray;
+                initRacerSlotEntries(slot, M2C_FIELD(nodeDataTable, s32 *, 0x60), 0, 2);
+                setRacerSlotData(slot, D_E0B4530, 0);
+                M2C_FIELD(node, s8 *, 0x74) = (s8) (slotIndex - 0x1A);
+                *(aiRacerSlotUsed + slotIndex) = 1;
+                *(s32 *)((slotIndex * 4) + aiRacerSlotNodes) = node;
+                slotIndex += 1;
             }
-            var_s3 = M2C_FIELD(var_s3, s32 **, 0x20);
-        } while (var_s3 != NULL);
+            node = M2C_FIELD(node, s32 **, 0x20);
+        } while (node != NULL);
     }
-    D_800C2E60 = 0;
+    leftRacerNode = 0;
 }
 

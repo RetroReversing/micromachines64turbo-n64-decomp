@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581710.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -82,4 +82,3 @@ s32 func_8004C6E0(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
     (*(s32 *)((s8 *)arg4 + 0xC0)) = __repair_phase_storage.value;
     return (*(s32 *)((s8 *)arg3 + 0xC0)) >= 3;
 }
-

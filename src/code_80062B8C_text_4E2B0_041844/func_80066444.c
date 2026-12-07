@@ -1,19 +1,19 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern char D_800BD368[];
-extern char D_800BD370[];
+extern char sfxFrameTimers[];
+extern char sfxRepeatsLeft[];
 
-void func_80066444(void) {
-    s32 temp_v0;
-    s32 var_v1;
+/* Clears the frame timer and repeat count of all 8 SFX channels. */ void func_80066444(void) {
+    s32 offset;
+    s32 channel;
 
-    var_v1 = 0;
+    channel = 0;
     do {
-        temp_v0 = var_v1 & 0xFF;
-        *(D_800BD368 + temp_v0) = 0;
-        *(D_800BD370 + temp_v0) = 0;
-        var_v1 += 1;
-    } while ((u32) (var_v1 & 0xFF) < 8U);
+        offset = channel & 0xFF;
+        *(sfxFrameTimers + offset) = 0;
+        *(sfxRepeatsLeft + offset) = 0;
+        channel += 1;
+    } while ((u32) (channel & 0xFF) < 8U);
 }
 

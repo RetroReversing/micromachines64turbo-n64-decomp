@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,26 +14,26 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80041144();
-s32 func_80046518();
-s32 func_8004AAC0();
-s32 func_8004AD28();
-s32 func_800E3E90();
+s32 setCameraToCurrentRacer();
+s32 updateRaceHudMarkers();
+s32 buildRotationMatrix();
+s32 copyVec3ToObject();
+s32 copyStateWithDeltas();
 
-void func_80047674(void *arg0) {
-    u8 sp10[0x8];
-    u8 sp18[0x10];
-    u8 sp28[0x20];
+/* Resets the camera's motion fields and rebuilds its view rotation and projected view state. */ void func_80047674(void *camera) {
+    u8 deltaState[0x8];
+    u8 viewPoint[0x10];
+    u8 rotMatrix[0x20];
 
-    func_80041144();
-    M2C_FIELD(arg0, s32 *, 0x6C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x70) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0x6E3;
-    func_800E3E90(arg0, sp10);
-    func_8004AAC0(sp10, sp28);
-    func_8004AD28(sp28, sp18);
-    func_80046518(sp28);
+    setCameraToCurrentRacer();
+    M2C_FIELD(camera, s32 *, 0x6C) = 0;
+    M2C_FIELD(camera, s32 *, 0x70) = 0;
+    M2C_FIELD(camera, s32 *, 8) = 0;
+    M2C_FIELD(camera, s32 *, 0xC) = 0;
+    M2C_FIELD(camera, s32 *, 0x10) = 0x6E3;
+    copyStateWithDeltas(camera, deltaState);
+    buildRotationMatrix(deltaState, rotMatrix);
+    copyVec3ToObject(rotMatrix, viewPoint);
+    updateRaceHudMarkers(rotMatrix);
 }
 

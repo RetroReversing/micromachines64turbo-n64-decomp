@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -27,32 +27,32 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_80049D48(void *arg0, s16 arg1) {
-    s16 temp_v0;
+/* Returns the smaller of the node's field at +6 and the s16 field at +4 of each sub-entry under child `index`. */ s16 func_80049D48(void *node, s16 index) {
+    s16 nextJ;
     s16 temp_v1;
-    s16 var_a2;
+    s16 j;
     s32 var_v0;
-    u16 var_a3;
-    void *temp_a0;
-    void *temp_a0_2;
-    u16 limit;
+    u16 minValue;
+    void *children;
+    void *child;
+    u16 subCount;
 
-    var_a3 = (*(u16 *)((s8 *)arg0 + 6));
-    temp_a0 = arg0 + 0xC;
-    var_a2 = 0;
-    if ((*(u16 *)((s8 *)((arg1 * 0x18) + temp_a0) + 0x16)) != 0) {
+    minValue = (*(u16 *)((s8 *)node + 6));
+    children = node + 0xC;
+    j = 0;
+    if ((*(u16 *)((s8 *)((index * 0x18) + children) + 0x16)) != 0) {
         
-        { void *__fence_temp_a0; s32 sum; do { __fence_temp_a0 = temp_a0; } while (0); sum = (arg1 * 0x18) + (s32)__fence_temp_a0; temp_a0_2 = (void *)sum; }
-        limit = *(u16 *)((s8 *)temp_a0_2 + 0x16);
+        { void *__fence_temp_a0; s32 sum; do { __fence_temp_a0 = children; } while (0); sum = (index * 0x18) + (s32)__fence_temp_a0; child = (void *)sum; }
+        subCount = *(u16 *)((s8 *)child + 0x16);
 do {
-            if (((*(s16 *)((s8 *)(temp_a0_2 + ((var_a2 << 0x10) >> 0xE)) + 4))) < (s16) var_a3) {
-                var_a3 = (u16) ((*(s16 *)((s8 *)(temp_a0_2 + ((var_a2 << 0x10) >> 0xE)) + 4)));
+            if (((*(s16 *)((s8 *)(child + ((j << 0x10) >> 0xE)) + 4))) < (s16) minValue) {
+                minValue = (u16) ((*(s16 *)((s8 *)(child + ((j << 0x10) >> 0xE)) + 4)));
             }
-            temp_v0 = var_a2 + 1;
-            var_a2 = temp_v0;
-        } while (temp_v0 < (s32) limit);
+            nextJ = j + 1;
+            j = nextJ;
+        } while (nextJ < (s32) subCount);
     }
-    return (s16) var_a3;
+    return (s16) minValue;
 }
 
 

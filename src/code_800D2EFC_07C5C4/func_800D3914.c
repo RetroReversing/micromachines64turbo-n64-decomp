@@ -1,37 +1,38 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_800CEA20();
-s32 func_800D759C(void *arg0, s32 arg1);
-extern s32 D_80093264;
-extern s32 D_80093274;
-extern char D_800B8584[];
-extern char D_800B8590[];
+s32 freeObjectNode();
+s32 spawnEffectAtPosition(void *arg0, s32 arg1);
+extern s32 raceMode;
+extern s32 raceObjectCount;
+extern char scriptSlotActive[];
+extern char scriptSlotEffects[];
 
-void func_800D3914(void *arg0)
+/* Per-frame update for an effect spawner node. Every 10 frames it spawns an effect for the next active script slot (race mode steps through the slots one at a time), zeroes the remaining slot entries when the slots run out, and then frees the node. */
+void func_800D3914(void *spawner)
 {
-  s16 temp_v0;
-  s32 var_s0;
-  void *var_a0;
+  s16 frameCount;
+  s32 slot;
+  void *effectPos;
 
-  if (*((s16 *) (((char *) arg0) + 0x1C)) != 0)
+  if (*((s16 *) (((char *) spawner) + 0x1C)) != 0)
     goto update_counter;
 
-  var_s0 = *((s16 *) (((char *) arg0) + 0x1E));
-  var_a0 = arg0 + 0xC;
-  if (*(D_800B8584 + (var_s0 * 0x18)) == 0)
+  slot = *((s16 *) (((char *) spawner) + 0x1E));
+  effectPos = spawner + 0xC;
+  if (*(scriptSlotActive + (slot * 0x18)) == 0)
   {
-    s32 count = D_80093274;
+    s32 objectCount = raceObjectCount;
   loop_3:
     do
     {
-      var_s0 += 1;
+      slot += 1;
     }
     while (0);
-    if (var_s0 != count)
+    if (slot != objectCount)
     {
-      if (*(D_800B8584 + (var_s0 * 0x18)) != 0)
+      if (*(scriptSlotActive + (slot * 0x18)) != 0)
       {
-        var_a0 = arg0 + 0xC;
+        effectPos = spawner + 0xC;
         goto block_6;
       }
       goto loop_3;
@@ -39,26 +40,26 @@ void func_800D3914(void *arg0)
     goto exhausted;
   }
 block_6:
-  *(s32 *) (D_800B8590 + (var_s0 * 0x18)) = func_800D759C(var_a0, var_s0);
-  var_s0 += 1;
-  if (var_s0 == D_80093274 || D_80093264 != 1)
+  *(s32 *) (scriptSlotEffects + (slot * 0x18)) = spawnEffectAtPosition(effectPos, slot);
+  slot += 1;
+  if (slot == raceObjectCount || raceMode != 1)
   {
-    for (; var_s0 < D_80093274; var_s0++) {
-      *(s32 *) ((u32)D_800B8590 + ((var_s0 * 2 + var_s0) << 3)) = 0;
+    for (; slot < raceObjectCount; slot++) {
+      *(s32 *) ((u32)scriptSlotEffects + ((slot * 2 + slot) << 3)) = 0;
     }
 exhausted:
-    func_800CEA20(arg0);
+    freeObjectNode(spawner);
     return;
   }
   else
   {
-    *((s16 *) (((char *) arg0) + 0x1C)) = 0;
+    *((s16 *) (((char *) spawner) + 0x1C)) = 0;
   }
-  *((s16 *) (((char *) arg0) + 0x1E)) = var_s0;
+  *((s16 *) (((char *) spawner) + 0x1E)) = slot;
 
 update_counter:
-  temp_v0 = (u16) *((s16 *) (((char *) arg0) + 0x1C)) + 1;
-  *((s16 *) (((char *) arg0) + 0x1C)) = temp_v0;
-  if (temp_v0 == 0xA)
-    *((s16 *) (((char *) arg0) + 0x1C)) = 0;
+  frameCount = (u16) *((s16 *) (((char *) spawner) + 0x1C)) + 1;
+  *((s16 *) (((char *) spawner) + 0x1C)) = frameCount;
+  if (frameCount == 0xA)
+    *((s16 *) (((char *) spawner) + 0x1C)) = 0;
 }

@@ -1,3 +1,3 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-unsigned int func_8007A110(unsigned int a, unsigned int b, unsigned int c, unsigned int d) { return a + (120); }
+/* Returns the DMA request message queue stored inside the scheduler struct. */ unsigned int func_8007A110(unsigned int scheduler, unsigned int unused1, unsigned int unused2, unsigned int unused3) { return scheduler + (120); }

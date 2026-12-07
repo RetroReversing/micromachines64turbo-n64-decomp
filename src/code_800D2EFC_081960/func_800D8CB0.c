@@ -1,22 +1,22 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_800296B0();
-s32 func_8002FCDC();
-s16 func_800302A4();
-s32 func_80030A40();
-s32 func_800494A0();
-s16 func_80049530();
-s32 func_8004AAC0();
-s32 func_8004AD48();
-s32 func_8004AD9C();
-s32 func_8004ADC0();
-s32 func_800D950C();
-s32 func_800E775C();
-s32 func_800E78E8();
+s32 lcgRandomMod();
+s32 playSfxAtPosition();
+s16 startPositionalSound();
+s32 releaseSlotFade();
+s32 fixedSin12();
+s16 fixedCos12();
+s32 buildRotationMatrix();
+s32 loadTransformMatrix();
+s32 setTransformOrigin();
+s32 transformPointByMatrix();
+s32 spawnExhaustSmoke();
+s32 setRacerSlotData();
+s32 updateRacerSlotTransitions();
 extern char D_20640A0[];
 extern s16 D_800936DA;
-extern char D_800958D0[];
-extern char D_800BFE40[];
+extern char viewCamera[];
+extern char racerSlots[];
 extern u8 D_800FFCD0;
 extern s16 D_80100458;
 extern u8 D_8010045A;
@@ -39,7 +39,7 @@ extern char D_E0B3AA0[];
 extern char D_E0B3B50[];
 extern char D_E0B3BF0[];
 extern char D_E0B3C90[];
-void func_800D8CB0(void *arg0)
+/* Per-frame update for the race intro flyover: timed sound cues, exhaust smoke, and the camera sweep, then the timer and the next cue. */ void func_800D8CB0(void *arg0)
 {
   s16 sp18[3];
   u16 sp20[3];
@@ -50,14 +50,14 @@ void func_800D8CB0(void *arg0)
   s16 var_v0_2;
   void *temp_s0;
   s32 temp_a0;
-  func_800E78E8(((*((u8 *) (((char *) arg0) + 0x80))) * 0x4D0) + D_800BFE40);
-  func_800E78E8(((*((u8 *) (((char *) arg0) + 0x81))) * 0x4D0) + D_800BFE40);
+  updateRacerSlotTransitions(((*((u8 *) (((char *) arg0) + 0x80))) * 0x4D0) + racerSlots);
+  updateRacerSlotTransitions(((*((u8 *) (((char *) arg0) + 0x81))) * 0x4D0) + racerSlots);
   temp_v1 = *((s16 *) (((char *) arg0) + 0x76));
   if (temp_v1 >= (-0x23))
   {
     if (temp_v1 == (-0x23))
     {
-      func_80030A40(D_8010FB9C);
+      releaseSlotFade(D_8010FB9C);
       D_8010FB98 = 0;
       D_8010FB9A = 1;
       *((s16 *) (((char *) arg0) + 0x76)) = -0x24;
@@ -74,21 +74,21 @@ void func_800D8CB0(void *arg0)
       }
       if ((*((s16 *) (((char *) arg0) + 0x76))) == 0x12C)
       {
-        func_800E775C(((*((u8 *) (((char *) arg0) + 0x80))) * 0x4D0) + D_800BFE40, D_E0B3AA0, 0);
-        func_800E775C(((*((u8 *) (((char *) arg0) + 0x81))) * 0x4D0) + D_800BFE40, D_E0B3C90, 0);
-        D_8010FB9C = func_800302A4(D_800936DA, 0x3D, -5, 0x80, 0);
+        setRacerSlotData(((*((u8 *) (((char *) arg0) + 0x80))) * 0x4D0) + racerSlots, D_E0B3AA0, 0);
+        setRacerSlotData(((*((u8 *) (((char *) arg0) + 0x81))) * 0x4D0) + racerSlots, D_E0B3C90, 0);
+        D_8010FB9C = startPositionalSound(D_800936DA, 0x3D, -5, 0x80, 0);
         D_8010FBA0 = -1;
         D_8010FBA2 = -1;
       }
       if ((*((s16 *) (((char *) arg0) + 0x76))) == 0xC3)
       {
-        func_80030A40(D_8010FB9C);
-        D_8010FB9E = func_800302A4(D_800936DA, 0x3E, 0, 0x80, 0);
+        releaseSlotFade(D_8010FB9C);
+        D_8010FB9E = startPositionalSound(D_800936DA, 0x3E, 0, 0x80, 0);
       }
       if ((*((s16 *) (((char *) arg0) + 0x76))) == 0xA0)
       {
-        func_80030A40(D_8010FB9E);
-        func_8002FCDC(0x10, -0xC, 0x80, 0);
+        releaseSlotFade(D_8010FB9E);
+        playSfxAtPosition(0x10, -0xC, 0x80, 0);
         D_8010045C = 1;
       }
       temp_v0 = *((s16 *) (((char *) arg0) + 0x76));
@@ -99,12 +99,12 @@ void func_800D8CB0(void *arg0)
       }
       else
       {
-        sp18[0] = func_800494A0(D_8010FB98);
-        sp18[1] = func_80049530(D_8010FB98);
+        sp18[0] = fixedSin12(D_8010FB98);
+        sp18[1] = fixedCos12(D_8010FB98);
         sp18[2] = 0;
-        func_8004AD48(arg0 + 0x54);
-        func_8004AD9C(D_800958D0);
-        func_8004ADC0(sp18, sp28);
+        loadTransformMatrix(arg0 + 0x54);
+        setTransformOrigin(viewCamera);
+        transformPointByMatrix(sp18, sp28);
         if (D_8010FB98 < (-0x7D00))
         {
           D_8010FB98 = -0x7D01;
@@ -118,7 +118,7 @@ void func_800D8CB0(void *arg0)
           *((s16 *) (((char *) arg0) + 0x78)) = (s16) (sp28[0] >> 0xB);
           *((s16 *) (((char *) arg0) + 0x7A)) = (s16) (sp28[0] >> 0xB);
         }
-        var_v0 = func_800494A0(D_8010FB98);
+        var_v0 = fixedSin12(D_8010FB98);
         temp_s0 = *((s32 **) (((char *) arg0) + 0x4C));
         temp_a0 = ((s32) (*((s32 *) (((char *) arg0) + 8)))) >> 8;
         temp_a0 = (temp_a0 - abs(var_v0)) >> 8;
@@ -130,56 +130,56 @@ void func_800D8CB0(void *arg0)
         sp18[0] = 0xE6;
         sp18[1] = 0xF;
         sp18[2] = -0x1CC;
-        func_8004AD48(arg0 + 0x54);
-        func_8004AD9C(D_800958D0);
-        func_8004ADC0(sp18, sp28);
+        loadTransformMatrix(arg0 + 0x54);
+        setTransformOrigin(viewCamera);
+        transformPointByMatrix(sp18, sp28);
         sp28[0] += *((s16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x4C)))) + 8));
         sp28[1] += *((s16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x4C)))) + 0xA));
         sp28[2] += *((s16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x4C)))) + 0xC));
-        func_800D950C(sp28, *((s32 **) (((char *) arg0) + 0x4C)));
-        D_8010FBA0 = func_800302A4(D_800936DA, 0x26, 0xC, 0x7F, 0);
+        spawnExhaustSmoke(sp28, *((s32 **) (((char *) arg0) + 0x4C)));
+        D_8010FBA0 = startPositionalSound(D_800936DA, 0x26, 0xC, 0x7F, 0);
         D_8010FB9A = 0;
       }
       else
         if ((D_8010FB98 < (-0x1F40)) && (D_8010FBA2 == (-1)))
       {
-        D_8010FBA2 = func_800302A4(D_800936DA, 0x26, 0xC, 0x7F, 0);
+        D_8010FBA2 = startPositionalSound(D_800936DA, 0x26, 0xC, 0x7F, 0);
       }
       if ((*((s16 *) (((char *) arg0) + 0x76))) == 0x95)
       {
         sp20[0] = *((u16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x50)))) + 0));
         sp20[1] = *((u16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x50)))) + 2));
         sp20[2] = *((u16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x50)))) + 4));
-        func_8004AAC0(sp20, arg0 + 0x54);
+        buildRotationMatrix(sp20, arg0 + 0x54);
         sp18[0] = 0xE6;
         sp18[1] = 0xF;
         sp18[2] = -0x1CC;
-        func_8004AD48(arg0 + 0x54);
-        func_8004AD9C(D_800958D0);
-        func_8004ADC0(sp18, sp28);
+        loadTransformMatrix(arg0 + 0x54);
+        setTransformOrigin(viewCamera);
+        transformPointByMatrix(sp18, sp28);
         sp28[0] += *((s16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x50)))) + 8));
         sp28[1] += *((s16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x50)))) + 0xA));
         sp28[2] += *((s16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x50)))) + 0xC));
-        func_800D950C(sp28, *((s32 **) (((char *) arg0) + 0x50)));
+        spawnExhaustSmoke(sp28, *((s32 **) (((char *) arg0) + 0x50)));
         D_8010045B = 1;
       }
       if ((*((s16 *) (((char *) arg0) + 0x76))) == 0x69)
       {
         D_8010045C = 0;
-        D_8010FB9E = func_800302A4(D_800936DA, 0x3E, 0, 0x80, 0);
-        func_80030A40(D_8010FBA0);
-        func_80030A40(D_8010FBA2);
+        D_8010FB9E = startPositionalSound(D_800936DA, 0x3E, 0, 0x80, 0);
+        releaseSlotFade(D_8010FBA0);
+        releaseSlotFade(D_8010FBA2);
       }
       if ((*((s16 *) (((char *) arg0) + 0x76))) == 0x46)
       {
-        func_80030A40(D_8010FB9E);
+        releaseSlotFade(D_8010FB9E);
         sp20[0] = *((u16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x4C)))) + 0));
         sp20[1] = *((u16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x4C)))) + 2));
         sp20[2] = *((u16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x4C)))) + 4));
-        func_8004AAC0(sp20, arg0 + 0x54);
-        D_8010FB9C = func_800302A4(D_800936DA, 0x3D, -5, 0x80, 0);
-        func_800E775C(((*((u8 *) (((char *) arg0) + 0x81))) * 0x4D0) + D_800BFE40, D_E0B3B50, 0);
-        func_800E775C(((*((u8 *) (((char *) arg0) + 0x80))) * 0x4D0) + D_800BFE40, D_E0B3BF0, 0);
+        buildRotationMatrix(sp20, arg0 + 0x54);
+        D_8010FB9C = startPositionalSound(D_800936DA, 0x3D, -5, 0x80, 0);
+        setRacerSlotData(((*((u8 *) (((char *) arg0) + 0x81))) * 0x4D0) + racerSlots, D_E0B3B50, 0);
+        setRacerSlotData(((*((u8 *) (((char *) arg0) + 0x80))) * 0x4D0) + racerSlots, D_E0B3BF0, 0);
       }
     }
     if (D_800FFCD0 == 1)
@@ -216,12 +216,12 @@ void func_800D8CB0(void *arg0)
       {
         if (D_8010045A == 1)
         {
-          D_80100458 = func_800296B0(6) + 2;
+          D_80100458 = lcgRandomMod(6) + 2;
           D_8010045A = 0;
           return;
         }
         D_8010045A = 1;
-        var_v0_2 = func_800296B0(5) + 5;
+        var_v0_2 = lcgRandomMod(5) + 5;
         goto block_46;
       }
       var_v0_2 = ((u16) D_80100458) - 1;

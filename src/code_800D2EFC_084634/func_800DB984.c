@@ -1,68 +1,68 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-extern u16 D_80117432;
-extern s16 D_80117434;
-extern char D_80117458[];
-extern char D_8011745A[];
+extern u16 firstFreePolyIndex;
+extern s16 activePolyCount;
+extern char polyRecords[];
+extern char polyRows[];
 extern char D_8011745C[];
-extern char D_8011ACC0[];
-extern char D_8011ACC2[];
-extern char D_8011ACC4[];
-extern char D_8011ACC6[];
+extern char drawListEntries[];
+extern char polySlotStarts[];
+extern char polySlotEnds[];
+extern char drawListPolyCount[];
 
-s32 func_800DB984(s32 arg0, s32 arg1) {
-    s32 temp_a0;
-    s32 temp_v1_2;
-    s32 temp_v1_3;
-    s32 temp_v1_4;
-    s32 temp_v1_5;
-    s32 lit_FC;
-    u16 temp_a2;
+/* Allocates a free poly slot for a draw key, records the key and tag in the slot tables, and returns the slot index, or -1 when the key is out of range or the table is full. */ s32 func_800DB984(s32 drawKey, s32 polyTag) {
+    s32 keyOffset;
+    s32 entryOffset;
+    s32 slotOffset;
+    s32 slotOffsetB;
+    s32 keyOffsetB;
+    s32 terminatorTag;
+    u16 slot;
     u16 temp_v0;
-    u16 var_a0;
+    u16 scanIndex;
     u32 temp_v1;
 
-    if (D_80117434 < 0x18F) {
-        temp_v1 = arg0 & 0xFF;
+    if (activePolyCount < 0x18F) {
+        temp_v1 = drawKey & 0xFF;
         if (temp_v1 < 0x32U) {
-            temp_v1_2 = temp_v1 * 8;
-            if ((u8) *(D_8011ACC0 + temp_v1_2) < 5U) {
-                temp_a2 = D_80117432;
-                if (*(s16 *)(D_8011ACC6 + temp_v1_2) != 0) goto else_arm;
-                *(s16 *)(D_8011ACC2 + temp_v1_2) = temp_a2;
-                *(u16 *)(D_8011ACC4 + temp_v1_2) = temp_a2;
-                temp_v1_3 = (s16) temp_a2 * 0x24;
-                *(s16 *)(D_8011745C + temp_v1_3) = -2;
-                *(s16 *)(D_8011745A + temp_v1_3) = -2;
+            entryOffset = temp_v1 * 8;
+            if ((u8) *(drawListEntries + entryOffset) < 5U) {
+                slot = firstFreePolyIndex;
+                if (*(s16 *)(drawListPolyCount + entryOffset) != 0) goto else_arm;
+                *(s16 *)(polySlotStarts + entryOffset) = slot;
+                *(u16 *)(polySlotEnds + entryOffset) = slot;
+                slotOffset = (s16) slot * 0x24;
+                *(s16 *)(D_8011745C + slotOffset) = -2;
+                *(s16 *)(polyRows + slotOffset) = -2;
                 goto common;
 found_return:
-                D_80117432 = var_a0;
-                return (temp_a2 << 0x10) >> 0x10;
+                firstFreePolyIndex = scanIndex;
+                return (slot << 0x10) >> 0x10;
 else_arm:
-                temp_v1_4 = (s16) temp_a2 * 0x24;
-                temp_a0 = (arg0 & 0xFF) * 8;
-                *(s16 *)(D_8011745C + temp_v1_4) = *(s16 *)(D_8011ACC4 + temp_a0);
-                *(s16 *)(D_8011745A + temp_v1_4) = -2;
-                *(s16 *)(D_8011745A + (*(s16 *)(D_8011ACC4 + temp_a0) * 0x24)) = temp_a2;
-                *(u16 *)(D_8011ACC4 + temp_a0) = temp_a2;
+                slotOffsetB = (s16) slot * 0x24;
+                keyOffset = (drawKey & 0xFF) * 8;
+                *(s16 *)(D_8011745C + slotOffsetB) = *(s16 *)(polySlotEnds + keyOffset);
+                *(s16 *)(polyRows + slotOffsetB) = -2;
+                *(s16 *)(polyRows + (*(s16 *)(polySlotEnds + keyOffset) * 0x24)) = slot;
+                *(u16 *)(polySlotEnds + keyOffset) = slot;
 common:
-                D_80117434 = (u16) D_80117434 + 1;
-                temp_v1_5 = (arg0 & 0xFF) * 8;
-                *(u16 *)(D_8011ACC6 + temp_v1_5) = *(u16 *)(D_8011ACC6 + temp_v1_5) + 1;
-                *(u8 *)(D_80117458 + ((s16) temp_a2 * 0x24)) = arg1;
-                if (D_80117434 < 0x190) {
-                    temp_v0 = D_80117432 + 1;
-                    D_80117432 = temp_v0;
-                    var_a0 = temp_v0;
+                activePolyCount = (u16) activePolyCount + 1;
+                keyOffsetB = (drawKey & 0xFF) * 8;
+                *(u16 *)(drawListPolyCount + keyOffsetB) = *(u16 *)(drawListPolyCount + keyOffsetB) + 1;
+                *(u8 *)(polyRecords + ((s16) slot * 0x24)) = polyTag;
+                if (activePolyCount < 0x190) {
+                    temp_v0 = firstFreePolyIndex + 1;
+                    firstFreePolyIndex = temp_v0;
+                    scanIndex = temp_v0;
                     if ((s16) temp_v0 < 0x190) {
-                        lit_FC = 0xFC;
+                        terminatorTag = 0xFC;
 loop_10:
-                        if (*(u8 *)(D_80117458 + ((s16) var_a0 * 0x24)) == lit_FC) goto found_return;
-                        var_a0 = var_a0 + 1;
-                        if ((s16) var_a0 < 0x190) goto loop_10;
+                        if (*(u8 *)(polyRecords + ((s16) scanIndex * 0x24)) == terminatorTag) goto found_return;
+                        scanIndex = scanIndex + 1;
+                        if ((s16) scanIndex < 0x190) goto loop_10;
                     }
                 }
-                return (temp_a2 << 0x10) >> 0x10;
+                return (slot << 0x10) >> 0x10;
             }
             return -1;
         }

@@ -1,81 +1,82 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 typedef s32 (*CmpFn)(u32, u32);
-s32 func_800E3640(u32, u32);
-extern CmpFn D_80124FF0;
-extern u32 D_80124FF4, D_80124FF8, D_80124FFC;
+s32 quickSortRange(u32, u32);
+extern CmpFn sortCompareFn;
+extern u32 sortElemSize, sortSubarrayCutoff, sortMedianThreshold;
 inline static int inline_fn() { return 0; }
-void func_800E3918(u32 arg0, u32 arg1, u32 arg2, CmpFn arg3)
+/* Sorts recordCount fixed-size records at recordBase: quicksorts the large spans, selects the minimum to the front, then insertion-sorts the rest. */
+void func_800E3918(u32 recordBase, u32 recordCount, u32 recordSize, CmpFn compareFn)
 {
-  u32 s3, s4, s2;
-  u32 s1, s0;
-  u32 v1;
-  u8 temp_a0;
-  s3 = arg0;
-  if (arg1 < 2U) return;
-  D_80124FF4 = arg2;
-  D_80124FF0 = arg3;
-  D_80124FF8 = arg2 * 4;
-  D_80124FFC = arg2 * 6;
-  s4 = s3 + (arg1 * arg2);
-  if (arg1 < 4U) s2 = s4;
+  u32 sortPtr, recordEnd, boundPtr;
+  u32 cursorPtr, scanPtr;
+  u32 dstPtr;
+  u8 tmpByte;
+  sortPtr = recordBase;
+  if (recordCount < 2U) return;
+  sortElemSize = recordSize;
+  sortCompareFn = compareFn;
+  sortSubarrayCutoff = recordSize * 4;
+  sortMedianThreshold = recordSize * 6;
+  recordEnd = sortPtr + (recordCount * recordSize);
+  if (recordCount < 4U) boundPtr = recordEnd;
   else {
-    func_800E3640(arg0, s4);
-    s2 = s3 + D_80124FF8;
+    quickSortRange(recordBase, recordEnd);
+    boundPtr = sortPtr + sortSubarrayCutoff;
   }
-  s0 = s3;
+  scanPtr = sortPtr;
   goto sel_test;
   sel_cmp:
-  if (D_80124FF0(s1, s0) <= inline_fn()) goto sel_next;
+  if (sortCompareFn(cursorPtr, scanPtr) <= inline_fn()) goto sel_next;
   sel_test:
-  s1 = s0;
+  cursorPtr = scanPtr;
   sel_next:
-  s0 += D_80124FF4;
+  scanPtr += sortElemSize;
   do {
-    if (s0 < s2) goto sel_cmp;
+    if (scanPtr < boundPtr) goto sel_cmp;
   } while (0);
-  v1 = s3;
-  if (s1 != s3) {
-    do { s2 = v1 + D_80124FF4; } while (inline_fn());
-    while (v1 < s2) {
-      temp_a0 = *((u8 *)s1);
-      *((u8 *)s1) = *((u8 *)v1);
-      *((u8 *)v1) = temp_a0;
-      v1++;
-      s1++;
+  dstPtr = sortPtr;
+  if (cursorPtr != sortPtr) {
+    do { boundPtr = dstPtr + sortElemSize; } while (inline_fn());
+    while (dstPtr < boundPtr) {
+      tmpByte = *((u8 *)cursorPtr);
+      *((u8 *)cursorPtr) = *((u8 *)dstPtr);
+      *((u8 *)dstPtr) = tmpByte;
+      dstPtr++;
+      cursorPtr++;
     }
   }
-  s3 += D_80124FF4;
+  sortPtr += sortElemSize;
   goto insert_test;
   insert_body:
   {
     for (;;) {
-      s2 -= D_80124FF4;
-      if (D_80124FF0(s2, s3) <= inline_fn()) break;
+      boundPtr -= sortElemSize;
+      if (sortCompareFn(boundPtr, sortPtr) <= inline_fn()) break;
     }
-    s2 += D_80124FF4;
-    if (s2 != s3) {
-      s0 = s3 + D_80124FF4;
+    boundPtr += sortElemSize;
+    if (boundPtr != sortPtr) {
+      scanPtr = sortPtr + sortElemSize;
       goto byte_test;
       byte_body:
-      temp_a0 = *((u8 *)s0);
-      s1 = s0 - D_80124FF4;
-      v1 = s0;
-      if (s1 >= s2) {
+      tmpByte = *((u8 *)scanPtr);
+      cursorPtr = scanPtr - sortElemSize;
+      dstPtr = scanPtr;
+      if (cursorPtr >= boundPtr) {
         byte_move:
-        *((u8 *)v1) = *((u8 *)s1);
-        v1 = s1;
-        s1 = v1 - D_80124FF4;
-        if (s1 >= s2) goto byte_move;
+        *((u8 *)dstPtr) = *((u8 *)cursorPtr);
+        dstPtr = cursorPtr;
+        cursorPtr = dstPtr - sortElemSize;
+        if (cursorPtr >= boundPtr) goto byte_move;
       }
-      *((u8 *)v1) = temp_a0;
+      *((u8 *)dstPtr) = tmpByte;
       byte_test:
-      do { do { s0--; } while (0); } while (0);
-      if (s0 >= s3) goto byte_body;
+      do { do { scanPtr--; } while (0); } while (0);
+      if (scanPtr >= sortPtr) goto byte_body;
     }
-    s3 += D_80124FF4;
+    sortPtr += sortElemSize;
   }
   insert_test:
-    s2 = s3;
-    if (s2 < s4) goto insert_body;
+    boundPtr = sortPtr;
+    if (boundPtr < recordEnd) goto insert_body;
 }

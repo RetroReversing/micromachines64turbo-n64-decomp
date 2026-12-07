@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+/* identical to wrapRacerZ (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,21 +14,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u16 D_800B842A;
-extern M2C_UNK D_800B84F0;
-extern u16 D_800B8518;
+extern u16 racerWrapCountX;
+extern u16 racerCellCountX;
+extern s32 gRacerShadowX;
 
-void func_80051B60(s32 *arg0) {
-    s32 temp_v1;
-    s32 temp_v1_2;
-    s32 temp_v1_3;
+/* Wraps the racer's Z position back into the track when it crosses zero. Each wrap adds one track length to racerZ (at offset -8 from gRacerShadowX) and to gRacerShadowX, and updates racerWrapCountX and racerCellCountX. */
+void func_80051B60(s32 *axisPtr) {
+    s32 wraps;
+    s32 cellStep;
+    s32 trackStep;
 
-    temp_v1 = ((s32) -*arg0 >> 0xD) + 1;
-    do { D_800B842A -= temp_v1; } while (0);
-    do { temp_v1_2 = temp_v1 << 5; } while (0);
-    D_800B8518 -= temp_v1_2;
-    temp_v1_3 = temp_v1_2 << 8;
-    M2C_FIELD(&D_800B84F0, s32 *, 0) = (s32) (temp_v1_3 + M2C_FIELD(&D_800B84F0, s32 *, 0));
-    M2C_FIELD(&D_800B84F0, s32 *, -8) = (s32) (temp_v1_3 + M2C_FIELD(&D_800B84F0, s32 *, -8));
+    wraps = ((s32) -*axisPtr >> 0xD) + 1;
+    do { racerWrapCountX -= wraps; } while (0);
+    do { cellStep = wraps << 5; } while (0);
+    racerCellCountX -= cellStep;
+    trackStep = cellStep << 8;
+    M2C_FIELD(&gRacerShadowX, s32 *, 0) = (s32) (trackStep + M2C_FIELD(&gRacerShadowX, s32 *, 0));
+    M2C_FIELD(&gRacerShadowX, s32 *, -8) = (s32) (trackStep + M2C_FIELD(&gRacerShadowX, s32 *, -8));
 }
-

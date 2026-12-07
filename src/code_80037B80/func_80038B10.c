@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,17 +13,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80044A68(s16, M2C_UNK);                /* extern */
-M2C_UNK func_8006EFE8();                            /* extern */
+M2C_UNK setAudioSlotWord0(s16, M2C_UNK);                /* extern */
+M2C_UNK serviceSoundObjectState();                            /* extern */
 
-void func_80038B10(void *arg0) {
-    s16 temp_a0;
+/* Services the sound object state, then clears the racer's sound slot at +0x94 and, if it is valid, the one at +0x92. */
+void func_80038B10(void *racer) {
+    s16 slot;
 
-    func_8006EFE8();
-    func_80044A68(M2C_FIELD(arg0, s16 *, 0x94), 0);
-    temp_a0 = M2C_FIELD(arg0, s16 *, 0x92);
-    if (temp_a0 >= 0) {
-        func_80044A68(temp_a0, 0);
+    serviceSoundObjectState();
+    setAudioSlotWord0(M2C_FIELD(racer, s16 *, 0x94), 0);
+    slot = M2C_FIELD(racer, s16 *, 0x92);
+    if (slot >= 0) {
+        setAudioSlotWord0(slot, 0);
     }
 }
 

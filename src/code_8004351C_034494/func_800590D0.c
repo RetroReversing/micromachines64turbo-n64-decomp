@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80058D20(s32, s32, M2C_UNK, M2C_UNK *); /* extern */
-extern u32 D_80093274;
-extern s32 D_80096A0C;
-extern M2C_UNK func_80058F10;
+M2C_UNK sortElementsByCompare(s32, s32, M2C_UNK, M2C_UNK *); /* extern */
+extern u32 raceObjectCount;
+extern s32 gameState;
+extern M2C_UNK compareRaceObjectRankEntry;
 
-void func_800590D0(void) {
-    func_80058D20(D_80096A0C + 0x2980, (s32) D_80093274 / 2, 0x20, &func_80058F10);
+/* Sorts the race object records with compareRaceObjectRanks, using half the object count. Called instead of the normal sort when D_8009328E is set. */ void func_800590D0(void) {
+    sortElementsByCompare(gameState + 0x2980, (s32) raceObjectCount / 2, 0x20, &compareRaceObjectRankEntry);
 }
 
 

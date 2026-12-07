@@ -1,128 +1,130 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 typedef struct { s32 w[4]; } Vec4;
 
 extern Vec4 D_8002674C;
-extern s32 D_800AD1A8;
-extern s32 D_800AD208;
-extern s32 D_800B8560;
-extern char D_802081A8[];
-extern char D_8020827C[];
-extern char D_80208280[];
-extern char D_80208284[];
+extern s32 currentRacerIndex;
+extern s32 racerSlotCount;
+extern s32 sequenceState;
+extern char raceObjects[];
+extern char racerPosX[];
+extern char racerPosZ[];
+extern char racerPosY[];
 extern char D_802082B8[];
 extern char D_802082D4[];
 extern char D_80208308[];
-void *func_8003C528(void);
-void func_800E4640(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_800E3FB4(void *arg0, u16 arg1);
-void func_800E4B6C(void *arg0, s32 arg1, s32 arg2);
+void *findCameraFocusRacer(void);
+void setCameraTarget(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+void updateRacerTrackProbes(void *arg0, u16 arg1);
+void stepCameraSway(void *arg0, s32 arg1, s32 arg2);
 void func_8003F7CC(void *arg0);
 
-void func_8003C234(void *arg0) {
-    Vec4 bnd;
+/* Updates the camera focus: with no focus racer selected it frames the centre
+ * of all live racers, otherwise it follows the focus racer's slot data, then
+ * refreshes the camera. */
+void func_8003C234(void *camera) {
+    Vec4 focusBounds;
     char pad[8];
-    s32 minA;
-    s32 minB;
-    s32 maxA;
-    s32 maxB;
-    s32 i;
+    s32 minX;
+    s32 minZ;
+    s32 maxX;
+    s32 maxZ;
+    s32 slot;
     s32 n;
-    s32 flag;
-    s32 idx;
-    s32 mid1;
-    s32 mid2;
-    s32 sel;
+    s32 anyRacer;
+    s32 focusOffset;
+    s32 centerX;
+    s32 centerZ;
+    s32 focusHeight;
 s32 __repair_phase_sel;
-    s32 b6;
-    u16 a1;
+    s32 viewType;
+    u16 viewParam;
 
-    bnd = D_8002674C;
-    minA = 0xF4240;
-    minB = 0xF4240;
-    maxA = -0xF4240;
-    maxB = -0xF4240;
-    if (*(u8 *)((s8 *)arg0 + 0x66) != 0) {
-        func_800E4B6C(arg0, -0xF4240, -0xF4240);
+    focusBounds = D_8002674C;
+    minX = 0xF4240;
+    minZ = 0xF4240;
+    maxX = -0xF4240;
+    maxZ = -0xF4240;
+    if (*(u8 *)((s8 *)camera + 0x66) != 0) {
+        stepCameraSway(camera, -0xF4240, -0xF4240);
         goto ret_f7cc;
     }
-    if (D_800AD1A8 == -1) {
-        flag = 0;
-        if (D_800B8560 != 2) {
-            i = 0;
-            if (D_800AD208 > 0) {
+    if (currentRacerIndex == -1) {
+        anyRacer = 0;
+        if (sequenceState != 2) {
+            slot = 0;
+            if (racerSlotCount > 0) {
                 do {
-                    __repair_phase_sel = (u32) ((s8 *)D_802081A8 + i * 0x270);
+                    __repair_phase_sel = (u32) ((s8 *)raceObjects + slot * 0x270);
                     if (*(u8 *)(((s8 *) __repair_phase_sel) + 0x12E) == 0) {
                         s32 v;
-                        flag = 1;
+                        anyRacer = 1;
                         v = *(s32 *)(((s8 *) __repair_phase_sel) + 0xD4);
-                        if (v < minA) {
-                            minA = v;
+                        if (v < minX) {
+                            minX = v;
                         }
                         v = *(s32 *)(((s8 *) __repair_phase_sel) + 0xD8);
-                        if (v < minB) {
-                            minB = v;
+                        if (v < minZ) {
+                            minZ = v;
                         }
                         v = *(s32 *)(((s8 *) __repair_phase_sel) + 0xD4);
-                        if (maxA < v) {
-                            maxA = v;
+                        if (maxX < v) {
+                            maxX = v;
                         }
                         v = *(s32 *)(((s8 *) __repair_phase_sel) + 0xD8);
-                        if (maxB < v) {
-                            maxB = v;
+                        if (maxZ < v) {
+                            maxZ = v;
                         }
                         v = *(s32 *)(((s8 *) __repair_phase_sel) + 0xDC);
-                        if (v < bnd.w[2]) {
-                            bnd.w[2] = v;
+                        if (v < focusBounds.w[2]) {
+                            focusBounds.w[2] = v;
                         }
                     }
-                    i++;
-                } while (i < D_800AD208);
+                    slot++;
+                } while (slot < racerSlotCount);
             }
-            if (flag & 0xFF) {
-                mid1 = (maxA + minA) / 2;
-                bnd.w[0] = mid1;
-                mid2 = (maxB + minB) / 2;
-                bnd.w[1] = mid2;
-                func_800E4640(arg0, mid1, mid2, bnd.w[2]);
-                __repair_phase_sel = (u32) (func_8003C528());
+            if (anyRacer & 0xFF) {
+                centerX = (maxX + minX) / 2;
+                focusBounds.w[0] = centerX;
+                centerZ = (maxZ + minZ) / 2;
+                focusBounds.w[1] = centerZ;
+                setCameraTarget(camera, centerX, centerZ, focusBounds.w[2]);
+                __repair_phase_sel = (u32) (findCameraFocusRacer());
                 if (((void *) __repair_phase_sel) == NULL) {
-                    b6 = 0;
-                    a1 = 0;
+                    viewType = 0;
+                    viewParam = 0;
                 } else {
                     u8 *q = *(u8 **)((s8 *)((void *) __repair_phase_sel) + 0x110);
-                    b6 = q[6];
-                    a1 = q[7];
+                    viewType = q[6];
+                    viewParam = q[7];
                 }
-                if (((((u32)(b6 - 9) < 3)) | (a1 >= 0x32)) != 0) {
-                    func_800E3FB4(arg0, a1);
+                if (((((u32)(viewType - 9) < 3)) | (viewParam >= 0x32)) != 0) {
+                    updateRacerTrackProbes(camera, viewParam);
                 } else {
-                    func_800E3FB4(arg0, 0x13);
+                    updateRacerTrackProbes(camera, 0x13);
                 }
                 goto ret_f7cc;
             }
         }
         return;
     }
-    idx = D_800AD1A8 * 0x270;
-    if (*(u16 *)(D_80208308 + idx) == 0 && *(u8 *)(D_802082D4 + idx) == 0) {
-        s32 c0 = *(s32 *)(D_8020827C + idx);
-        s32 c1 = *(s32 *)(D_80208280 + idx);
-        if (*(u8 *)((s8 *)arg0 + 0x67) != 0) {
-            s32 dval = *(s32 *)(D_80208284 + idx);
-            s32 base = *(s32 *)((s8 *)arg0 + 0x20);
+    focusOffset = currentRacerIndex * 0x270;
+    if (*(u16 *)(D_80208308 + focusOffset) == 0 && *(u8 *)(D_802082D4 + focusOffset) == 0) {
+        s32 c0 = *(s32 *)(racerPosX + focusOffset);
+        s32 c1 = *(s32 *)(racerPosZ + focusOffset);
+        if (*(u8 *)((s8 *)camera + 0x67) != 0) {
+            s32 dval = *(s32 *)(racerPosY + focusOffset);
+            s32 base = *(s32 *)((s8 *)camera + 0x20);
             s32 q = (dval - base) / 10;
-            sel = q + base;
+            focusHeight = q + base;
         } else {
-            sel = *(s32 *)(D_80208284 + D_800AD1A8 * 0x270);
-            *(u8 *)((s8 *)arg0 + 0x67) = 1;
+            focusHeight = *(s32 *)(racerPosY + currentRacerIndex * 0x270);
+            *(u8 *)((s8 *)camera + 0x67) = 1;
         }
-        func_800E4640(arg0, c0, c1, sel);
-        a1 = *(u8 *)(*(s8 **)(D_802082B8 + D_800AD1A8 * 0x270) + 7);
-        func_800E3FB4(arg0, a1);
+        setCameraTarget(camera, c0, c1, focusHeight);
+        viewParam = *(u8 *)(*(s8 **)(D_802082B8 + currentRacerIndex * 0x270) + 7);
+        updateRacerTrackProbes(camera, viewParam);
     }
 ret_f7cc:
-    func_8003F7CC(arg0);
+    func_8003F7CC(camera);
 }
-

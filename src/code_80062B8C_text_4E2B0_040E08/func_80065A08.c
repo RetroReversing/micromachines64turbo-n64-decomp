@@ -1,27 +1,27 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
+#include "decompdecomp_sync_c4f6524442afd6f65d9a.h"
 #line 1 "func.c"
 s32 func_800750F0(u64, u64);
-s64 func_80075130(f64);
-f64 func_80075320(s64);
+s64 doubleToFixed64(f64);
+f64 int64ToDouble(s64);
 u64 osGetTime(void);
-extern f64 D_80027170;
+extern f64 gTimerScale;
 
 typedef struct {
     s64 value;
     s32 pad[4];
 } Timer;
 
-void func_80065A08(Timer *out) {
-    u64 t = osGetTime();
-    f64 f;
-    if (func_800750F0(t, 0) > 0) {
-        f = func_80075320(t);
+/* Captures the current time as a fixed-point timer value and clears the timer's two spare words. */ void func_80065A08(Timer *timer) {
+    u64 now = osGetTime();
+    f64 seconds;
+    if (func_800750F0(now, 0) > 0) {
+        seconds = int64ToDouble(now);
     } else {
-        f = func_80075320((t & 1) | (t >> 1));
-        f = f * 2.0;
+        seconds = int64ToDouble((now & 1) | (now >> 1));
+        seconds = seconds * 2.0;
     }
-    out->value = func_80075130(f * D_80027170);
-    *(u64 *)&out->pad[0] = 0;
-    *(u64 *)&out->pad[2] = 0;
+    timer->value = doubleToFixed64(seconds * gTimerScale);
+    *(u64 *)&timer->pad[0] = 0;
+    *(u64 *)&timer->pad[2] = 0;
 }
 

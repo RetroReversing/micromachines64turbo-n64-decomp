@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_80096A0C;
+extern void *gameState;
 
-void func_800581CC(void) {
+/* Clears the slot flag at gameState+0x2951 and sets the slot mode at +0x2952 to 9 when gameState+0x6D is set, else 3. */ void func_800581CC(void) {
     s8 var_v1;
 
-    M2C_FIELD(D_80096A0C, s8 *, 0x2951) = 0;
+    M2C_FIELD(gameState, s8 *, 0x2951) = 0;
     var_v1 = 3;
-    if (M2C_FIELD(D_80096A0C, u8 *, 0x6D) != 0) {
+    if (M2C_FIELD(gameState, u8 *, 0x6D) != 0) {
         var_v1 = 9;
     }
-    M2C_FIELD(D_80096A0C, s8 *, 0x2952) = var_v1;
+    M2C_FIELD(gameState, s8 *, 0x2952) = var_v1;
 }
 

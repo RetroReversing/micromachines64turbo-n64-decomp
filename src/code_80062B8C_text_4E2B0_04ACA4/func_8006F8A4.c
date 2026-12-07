@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800494A0();
-s32 func_80049530();
-extern char D_802081A8[];
+s32 fixedSin12();
+s32 fixedCos12();
+extern char raceObjects[];
 extern char D_802081AC[];
 extern char D_802081B0[];
 extern char D_802081E4[];
@@ -24,31 +24,32 @@ typedef struct { u16 f0; u8 pad[622]; } Row_D_802081E6;
 extern Row_D_802081E6 D_802081E6[];
 extern char D_802081E8[];
 
-void func_8006F8A4(void *arg0) {
+/* Records a racer's map position (offset slightly ahead along its heading) in the per-racer
+ * tables, and applies a penalty when it sits in the start area. */
+void func_8006F8A4(void *racer) {
     s16 temp_v0;
-    s32 raw_idx;
+    s32 racerIndex;
 
-    s32 temp_s0;
-    s32 temp_v0_2;
-    void *temp_s3;
-    int temp;
-    int temp2;
+    s32 recordOffset;
+    s32 recordOffset2;
+    void *racerSub;
+    int xFixed;
+    int yFixed;
 
-    temp_v0 = (*(s16 *)((s8 *)arg0 + 0x266));
-    raw_idx = temp_v0;
-    temp_s0 = ((((raw_idx << 2) + raw_idx) << 3) - raw_idx) << 4;
-    temp = (*(s16 *)((s8 *)arg0 + 0x268)) << 8;
-    *(s32 *)(D_802081A8 + temp_s0) = temp;
-    temp2 = (*(s16 *)((s8 *)arg0 + 0x26A)) << 8;
-    *(s32 *)(D_802081AC + temp_s0) = temp2;
-    temp_s3 = arg0 + 0x258;
-    *(s16 *)(D_802081E4 + temp_s0) = (*(u16 *)((s8 *)arg0 + 0x3C)) - ((s32) (func_800494A0((*(s16 *)((s8 *)arg0 + 0xCE))) * 0x6AA) / 4096);
-    D_802081E6[temp_v0].f0 = (*(u16 *)((s8 *)arg0 + 0x3E)) + ((s32) (func_80049530((*(s16 *)((s8 *)arg0 + 0xCE))) * 0x6AA) / 4096);
-    if (((*(s16 *)((s8 *)temp_s3 + 2)) < 0x64) && ((*(s16 *)((s8 *)temp_s3 + 0xC)) < 0) && ((*(s16 *)((s8 *)arg0 + 0x40)) >= -0x63)) {
-        temp_v0_2 = temp_v0 * 0x270;
-        *(s16 *)(D_802081E8 + temp_v0_2) = -0x3E8;
-        *(s32 *)(D_802081B0 + temp_v0_2) = *(s32 *)(D_802081B0 + temp_v0_2) - 0x1388;
+    temp_v0 = (*(s16 *)((s8 *)racer + 0x266));
+    racerIndex = temp_v0;
+    recordOffset = ((((racerIndex << 2) + racerIndex) << 3) - racerIndex) << 4;
+    xFixed = (*(s16 *)((s8 *)racer + 0x268)) << 8;
+    *(s32 *)(raceObjects + recordOffset) = xFixed;
+    yFixed = (*(s16 *)((s8 *)racer + 0x26A)) << 8;
+    *(s32 *)(D_802081AC + recordOffset) = yFixed;
+    racerSub = racer + 0x258;
+    *(s16 *)(D_802081E4 + recordOffset) = (*(u16 *)((s8 *)racer + 0x3C)) - ((s32) (fixedSin12((*(s16 *)((s8 *)racer + 0xCE))) * 0x6AA) / 4096);
+    D_802081E6[temp_v0].f0 = (*(u16 *)((s8 *)racer + 0x3E)) + ((s32) (fixedCos12((*(s16 *)((s8 *)racer + 0xCE))) * 0x6AA) / 4096);
+    if (((*(s16 *)((s8 *)racerSub + 2)) < 0x64) && ((*(s16 *)((s8 *)racerSub + 0xC)) < 0) && ((*(s16 *)((s8 *)racer + 0x40)) >= -0x63)) {
+        recordOffset2 = temp_v0 * 0x270;
+        *(s16 *)(D_802081E8 + recordOffset2) = -0x3E8;
+        *(s32 *)(D_802081B0 + recordOffset2) = *(s32 *)(D_802081B0 + recordOffset2) - 0x1388;
     }
 }
-
 

@@ -1,70 +1,71 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s16 func_80049CA0(void *, s16);
-s16 func_80049D48(void *, s16);
-s16 func_80049DF0(void *, s16);
-s16 func_80049E98(void *, s16);
+s16 minChildField2(void *, s16);
+s16 minChildField4(void *, s16);
+s16 maxChildField2(void *, s16);
+s16 maxChildField4(void *, s16);
 
-void func_8004A158(void *arg0, void *arg1, s32 arg2) {
-    s16 save;
-    s32 dec;
-    s16 idx;
-    s32 i;
-    u8 *base;
-    s16 v;
+/* Marks child `childIndex` as visited, then grows the output bounds from its previous sibling's bounds, recursing when that sibling is still unfinished. */
+void func_8004A158(void *node, void *bounds, s32 childIndex) {
+    s16 direction;
+    s32 prevIndex;
+    s16 siblingIndex;
+    s32 index;
+    u8 *children;
+    s16 edge;
 
-    save = arg2;
-    base = (u8 *)arg0 + 0xC;
-    i = (s16)arg2;
-    do { base[i * 24] = 1; } while (0);
-    dec = arg2 - 1;
-    idx = dec & 3;
-    if (*(u16 *)((u8 *)base + idx * 24 + 0x16) == 0) {
-        if (*(u8 *)((u8 *)base + idx * 24 + 1) != 0) {
-            if (!(dec & 1)) {
-                *(u16 *)((u8 *)arg1 + 0) = *(u16 *)((u8 *)arg0 + 0);
-                *(u16 *)((u8 *)arg1 + 4) = *(u16 *)((u8 *)arg0 + 4);
+    direction = childIndex;
+    children = (u8 *)node + 0xC;
+    index = (s16)childIndex;
+    do { children[index * 24] = 1; } while (0);
+    prevIndex = childIndex - 1;
+    siblingIndex = prevIndex & 3;
+    if (*(u16 *)((u8 *)children + siblingIndex * 24 + 0x16) == 0) {
+        if (*(u8 *)((u8 *)children + siblingIndex * 24 + 1) != 0) {
+            if (!(prevIndex & 1)) {
+                *(u16 *)((u8 *)bounds + 0) = *(u16 *)((u8 *)node + 0);
+                *(u16 *)((u8 *)bounds + 4) = *(u16 *)((u8 *)node + 4);
             } else {
-                *(u16 *)((u8 *)arg1 + 2) = *(u16 *)((u8 *)arg0 + 2);
-                *(u16 *)((u8 *)arg1 + 6) = *(u16 *)((u8 *)arg0 + 6);
+                *(u16 *)((u8 *)bounds + 2) = *(u16 *)((u8 *)node + 2);
+                *(u16 *)((u8 *)bounds + 6) = *(u16 *)((u8 *)node + 6);
             }
-            if (*(u8 *)(base + idx * 24) == 0) {
-                func_8004A158(arg0, arg1, idx);
+            if (*(u8 *)(children + siblingIndex * 24) == 0) {
+                func_8004A158(node, bounds, siblingIndex);
             }
             return;
         }
     }
-    switch (save) {
+    switch (direction) {
     case 0:
-        *(u16 *)((u8 *)arg1 + 0) = *(u16 *)((u8 *)arg0 + 0);
-        *(u16 *)((u8 *)arg1 + 2) = *(u16 *)((u8 *)arg0 + 2);
-        v = func_80049D48(arg0, idx);
-        if (v > (s16)*(u16 *)((u8 *)arg1 + 6)) {
-            *(u16 *)((u8 *)arg1 + 6) = v;
+        *(u16 *)((u8 *)bounds + 0) = *(u16 *)((u8 *)node + 0);
+        *(u16 *)((u8 *)bounds + 2) = *(u16 *)((u8 *)node + 2);
+        edge = minChildField4(node, siblingIndex);
+        if (edge > (s16)*(u16 *)((u8 *)bounds + 6)) {
+            *(u16 *)((u8 *)bounds + 6) = edge;
         }
         break;
     case 1:
-        *(u16 *)((u8 *)arg1 + 4) = *(u16 *)((u8 *)arg0 + 4);
-        *(u16 *)((u8 *)arg1 + 2) = *(u16 *)((u8 *)arg0 + 2);
-        v = func_80049DF0(arg0, idx);
-        if (v < (s16)*(u16 *)((u8 *)arg1 + 0)) {
-            *(u16 *)((u8 *)arg1 + 0) = v;
+        *(u16 *)((u8 *)bounds + 4) = *(u16 *)((u8 *)node + 4);
+        *(u16 *)((u8 *)bounds + 2) = *(u16 *)((u8 *)node + 2);
+        edge = maxChildField2(node, siblingIndex);
+        if (edge < (s16)*(u16 *)((u8 *)bounds + 0)) {
+            *(u16 *)((u8 *)bounds + 0) = edge;
         }
         break;
     case 2:
-        *(u16 *)((u8 *)arg1 + 4) = *(u16 *)((u8 *)arg0 + 4);
-        *(u16 *)((u8 *)arg1 + 6) = *(u16 *)((u8 *)arg0 + 6);
-        v = func_80049E98(arg0, idx);
-        if (v < (s16)*(u16 *)((u8 *)arg1 + 2)) {
-            *(u16 *)((u8 *)arg1 + 2) = v;
+        *(u16 *)((u8 *)bounds + 4) = *(u16 *)((u8 *)node + 4);
+        *(u16 *)((u8 *)bounds + 6) = *(u16 *)((u8 *)node + 6);
+        edge = maxChildField4(node, siblingIndex);
+        if (edge < (s16)*(u16 *)((u8 *)bounds + 2)) {
+            *(u16 *)((u8 *)bounds + 2) = edge;
         }
         break;
     case 3:
-        *(u16 *)((u8 *)arg1 + 0) = *(u16 *)((u8 *)arg0 + 0);
-        *(u16 *)((u8 *)arg1 + 6) = *(u16 *)((u8 *)arg0 + 6);
-        v = func_80049CA0(arg0, idx);
-        if (v > (s16)*(u16 *)((u8 *)arg1 + 4)) {
-            *(u16 *)((u8 *)arg1 + 4) = v;
+        *(u16 *)((u8 *)bounds + 0) = *(u16 *)((u8 *)node + 0);
+        *(u16 *)((u8 *)bounds + 6) = *(u16 *)((u8 *)node + 6);
+        edge = minChildField2(node, siblingIndex);
+        if (edge > (s16)*(u16 *)((u8 *)bounds + 4)) {
+            *(u16 *)((u8 *)bounds + 4) = edge;
         }
         break;
     }

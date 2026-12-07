@@ -1,17 +1,17 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
-extern s32 D_800933C4;
-extern char D_800933C8[];
+extern s32 gAssetSlotCount;
+extern char gAssetSlots[];
 
-void func_80031D70(void) {
-    s32 var_v1;
+/* Resets the asset slot count to zero and clears all 30 slot entries. */ void func_80031D70(void) {
+    s32 i;
 
-    D_800933C4 = 0;
-    var_v1 = 0;
+    gAssetSlotCount = 0;
+    i = 0;
     do {
-        *(s32 *)((var_v1 * 4) + D_800933C8) = 0;
-        var_v1 += 1;
-    } while (var_v1 < 0x1E);
+        *(s32 *)((i * 4) + gAssetSlots) = 0;
+        i += 1;
+    } while (i < 0x1E);
 }
 

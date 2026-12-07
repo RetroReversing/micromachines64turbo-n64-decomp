@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,104 +19,104 @@ extern unsigned char D_800932B6;
 extern unsigned char D_800932B9;
 extern unsigned char D_800932BA;
 extern unsigned char D_800932B7;
-s32 func_8002B030();
-s32 func_8002B31C();
-s32 func_8002B33C();
-s32 func_8002B514();
-s32 func_8002B698();
-s32 func_8002CF68();
-s32 func_8002D608();
-s32 func_8002D950();
-s32 func_8002DA88();
-s32 func_8002DC54();
-s32 func_8002DD5C();
-s32 func_8002DDC4();
-s32 func_8002DF80();
-s32 func_8002E9AC();
-s32 func_8002EAB0();
-s32 func_8002F41C();
-s32 func_8002F73C();
-s32 func_8002FB70();
-s32 func_8002FBA4();
-s32 func_8002FC0C();
-s32 func_800307D8();
-s32 func_800308C0();
-s32 func_80030D68();
-s32 func_80030FD0();
-s32 func_8003130C();
-s32 func_800313F4();
-s32 func_8003155C();
-s32 func_80031594();
-s32 func_8003174C();
-s32 func_80031774();
-s32 func_8003187C();
-s32 func_80031970();
-s32 func_80031CC0();
-s32 func_80031D70();
-s32 func_80031DA8();
+s32 appendRdpInitCommands();
+s32 setClearColor();
+s32 gfxEmitClearFrame();
+s32 updateTimedFadeLevel();
+s32 drawScreenFadeOverlay();
+s32 saveKeyCheckStub();
+s32 resetGameSession();
+s32 updateRaceFrame();
+s32 drawSceneFrame();
+s32 loadRaceStateGlobals();
+s32 finishGfxDisplayList();
+s32 buildRdpSetupDisplayList();
+s32 updateCameraAssistTimer();
+s32 emitClearScreenGfx();
+s32 updateRestartMenu();
+s32 updateMenuCursorInput();
+s32 copyRacerResultsToState();
+s32 drainPendingSlots();
+s32 resetSlotSystem();
+s32 resetSlotFadeState();
+s32 updateSlotFades();
+s32 updateSlotFadeLevels();
+s32 loadAssetSegments();
+s32 initSegmentTable();
+s32 respawnEmptyGroupSlot();
+s32 rampValueTowardTarget();
+s32 setPendingSegmentGroup();
+s32 updateSegmentGroup();
+s32 initSegmentPointers();
+s32 loadSoundBank();
+s32 tickKeypadCharTimer();
+s32 resetKeypadState();
+s32 loadOverlaySegments();
+s32 resetAssetSlots();
+s32 setSoundBanksReady();
 s32 func_80032020();
-s32 func_80034938();
-s32 func_800353A0();
-s32 func_8003824C();
-s32 func_80038314();
-s32 func_80042044();
-s32 func_80044588();
-s32 func_80044618();
-s32 func_800446A8();
-s32 func_800448E0();
+s32 resetPadState();
+s32 setSaveKeys();
+s32 rumbleStopAllChannels();
+s32 updateRumbleEffects();
+s32 loadBootAssets();
+s32 loadAuxOverlay();
+s32 loadBaseOverlay();
+s32 loadMainOverlay();
+s32 initAssetHeap();
 s32 func_8004DD60();
-s32 func_8006CBF0();
-s32 func_8006D0BC();
+s32 resetInputRecordState();
+s32 resetAltSoundRecord();
 s32 osVirtualToPhysical();
 s32 func_800DF074();
-s32 func_800E0E94();
+s32 setupRaceStart();
 u8 updateControllerPakStatus();
-s32 func_800E180C();
-s32 func_800E183C();
-s32 func_800E22D8();
-s32 func_800E90D8();
+s32 showControllerPakMessage();
+s32 updateRaceStartSequence();
+s32 drawRaceStartOverlay();
+s32 initLevelAfterOverlay();
 s32 renderEnvironmentOverlay();
 s32 func_800F3998();
 s32 updateRaceTransition();
-s32 func_800FF550_code_800F784C();
+s32 updateRaceHudScreenState();
 s32 osGetTime();
 s32 osRecvMesg();
 s32 osSendMesg();
 s32 osViBlack();
-extern char D_80093210[];
+extern char frameBufferTable[];
 extern u8 D_80093218;
-extern s32 D_80093230;
-extern char D_80093240[];
-extern u8 D_80093260;
-extern u8 D_80093268;
-extern u8 D_80093285;
+extern s32 frameBufferIndex;
+extern char gfxDoneMsg[];
+extern u8 raceTransitionPending;
+extern u8 altSoundMode;
+extern u8 raceBannerDone;
 extern u8 D_80093286;
 extern u8 D_80093287;
-extern u8 D_80093288;
+extern u8 cameraAssistSuppressed;
 extern u8 D_8009328D;
-extern u8 D_80093294;
+extern u8 cheatToggle6;
 extern s32 D_800932A4;
 extern u8 D_800932B4;
 extern u8 D_800932B5;
-extern s32 D_800939A4;
+extern s32 segmentIdTable;
 extern void *D_80094254;
-extern void *D_80094260;
+extern void *dmaRamBase;
 extern void *D_80094264;
 extern void *D_8009426C;
 extern u8 D_80094280;
 extern char D_800AA5B0[];
 extern char D_800AC7BC[];
-extern char D_800ACF40[];
+extern char gfxMsgQueue[];
 extern u8 D_800AD1B0;
 extern u8 D_800AD1D2;
-extern void *D_800AD1E4;
-extern void *D_800AD200;
+extern void *gfxCursor;
+extern void *renderState;
 extern u8 D_800AD20E;
 extern u8 D_800AD20F;
 extern char D_801454E0[];
 
 typedef struct { int value; } __repair_field_0;
-void func_8002E008(void) {
+/* Main game thread loop: waits for each vsync message, runs the handler for the current game state (boot, title, race start, race, results), then builds and submits the frame's RDP display list. */ void func_8002E008(void) {
     s32 temp_v0;
     s32 temp_v0_2;
     
@@ -144,7 +144,7 @@ void func_8002E008(void) {
     var_s1 = 0x10;
     one = 1;
     five = 5;
-    d1e4=({base=(void *volatile *)((char *)&D_800AD200); &D_800AD1E4;});
+    d1e4=({base=(void *volatile *)((char *)&renderState); &gfxCursor;});
 for (;;)
 {
     osRecvMesg(D_800AA5B0, D_800AC7BC, 1);
@@ -152,14 +152,14 @@ for (;;)
     if (D_80093218 == one)
     {
         var_s1 = 0x11;
-        func_8002B31C(0, 0, 0);
-        func_800307D8();
-        func_8002FB70();
+        setClearColor(0, 0, 0);
+        updateSlotFades();
+        drainPendingSlots();
     }
     switch (var_s1) {                               /* switch 1; irregular */
     case 16:                                        /* switch 1 */
         D_800932B8 = (u8) (D_800932B8 + 1);
-        func_8002B31C(0, 0, 0);
+        setClearColor(0, 0, 0);
         if ((u8) D_800932B8 >= 0xFU)
         {
             var_s4 = 1;
@@ -174,46 +174,46 @@ for (;;)
         break;
     case 4:                                         /* switch 1 */
         var_s1 = 0;
-        func_8002FB70();
-        func_800446A8();
-        func_80044588();
-        func_800E90D8();
-        func_8003174C();
-        func_80031D70();
-        func_80031774();
-        func_80031970();
-        func_80031CC0();
-        func_80031DA8(0);
-        func_8002FC0C();
-        func_80030FD0();
-        func_8003155C(D_800939A4);
-        func_80031594();
-        func_80034938();
+        drainPendingSlots();
+        loadMainOverlay();
+        loadAuxOverlay();
+        initLevelAfterOverlay();
+        initSegmentPointers();
+        resetAssetSlots();
+        loadSoundBank();
+        resetKeypadState();
+        loadOverlaySegments();
+        setSoundBanksReady(0);
+        resetSlotFadeState();
+        initSegmentTable();
+        setPendingSegmentGroup(segmentIdTable);
+        updateSegmentGroup();
+        resetPadState();
         break;
     case 15:                                        /* switch 1 */
         if (D_800932B5 == 0)
         {
-            func_8002FB70();
-            func_800446A8();
-            func_80044618();
-            func_80042044();
-            func_80031DA8(0);
-            func_8002FC0C();
-            func_80030FD0();
-            func_80031970();
-            func_80030D68();
+            drainPendingSlots();
+            loadMainOverlay();
+            loadBaseOverlay();
+            loadBootAssets();
+            setSoundBanksReady(0);
+            resetSlotFadeState();
+            initSegmentTable();
+            resetKeypadState();
+            loadAssetSegments();
             var_s1 = (s32) D_800932B6;
             D_800932B5 = five;
-            func_80034938();
+            resetPadState();
         }
         else
         {
             D_800932B5 -= 1;
         }
-        func_8002B31C(0, 0, 0);
+        setClearColor(0, 0, 0);
         break;
     }
-    temp_v1 = (D_80093230 * 0x2A970) + D_801454E0;
+    temp_v1 = (frameBufferIndex * 0x2A970) + D_801454E0;
     ((__repair_field_0 *)((char *)base))->value = temp_v1;
     temp_a0 = (s8 *)temp_v1 + 0x11310;
     M2C_FIELD(((char *)base), s32 **, -0x1C) = temp_a0;
@@ -228,7 +228,7 @@ for (;;)
     temp_s0_2 = M2C_FIELD(((char *)base), s32 **, -0x1C);
     M2C_FIELD(((char *)base), s32 **, -0x1C) = (void *) (temp_s0_2 + 8);
     ((__repair_field_0 *)temp_s0_2)->value = 0xBC000806;
-    M2C_FIELD(temp_s0_2, s32 *, 4) = osVirtualToPhysical(D_80094260);
+    M2C_FIELD(temp_s0_2, s32 *, 4) = osVirtualToPhysical(dmaRamBase);
     temp_s0_3 = M2C_FIELD(((char *)base), s32 **, -0x1C);
     M2C_FIELD(((char *)base), s32 **, -0x1C) = (void *) (temp_s0_3 + 8);
     ((__repair_field_0 *)temp_s0_3)->value = (s32) ((D_80094280 << 0xA) | 0xBC000006);
@@ -241,21 +241,21 @@ for (;;)
     M2C_FIELD(((char *)base), s32 **, -0x1C) = (void *) (temp_s0_5 + 8);
     ((__repair_field_0 *)temp_s0_5)->value = 0xBC003806;
     { M2C_FIELD(temp_s0_5, s32 *, 4) = osVirtualToPhysical(D_8009426C);
-    func_8002B030(d1e4);
+    appendRdpInitCommands(d1e4);
     {
-        { void *out = D_800AD200; void *in; for (in = (*base); 0;) {}
+        { void *out = renderState; void *in; for (in = (*base); 0;) {}
           *(s32 **)((s8 *)out + 0x11308) = (void *) ((s8 *)in + 8); }
-        { void *out = D_800AD200; void *in; for (in = (*base); 0;) {}
+        { void *out = renderState; void *in; for (in = (*base); 0;) {}
           *(s32 **)((s8 *)out + 0x1130C) = (void *) ((s8 *)in + 0x1908); }
     }
     temp = (u8) var_s1;
-    func_8002B33C(d1e4, *(s32 *)(D_80093210 + (D_80093230 * 4)), temp); }
-    func_8002B514();
+    gfxEmitClearFrame(d1e4, *(s32 *)(frameBufferTable + (frameBufferIndex * 4)), temp); }
+    updateTimedFadeLevel();
     if ((u32) (var_s1 - 0x10) >= 2U)
     {
-        func_8003187C();
-        func_8003130C();
-        func_800313F4();
+        tickKeypadCharTimer();
+        respawnEmptyGroupSlot();
+        rampValueTowardTarget();
     }
     var_v0 = (u32) var_s1 < 0xFU;
     if (var_v0 != 0)
@@ -265,10 +265,10 @@ for (;;)
             if (var_s4 & 0xFF)
             {
                 var_s4 = 0;
-                func_800448E0();
-                func_800353A0(0x3544, 0x4E563345);
-                func_8002CF68();
-                func_800E0E94(0U);
+                initAssetHeap();
+                setSaveKeys(0x3544, 0x4E563345);
+                saveKeyCheckStub();
+                setupRaceStart(0U);
                 D_800932B9 = one;
                 D_800AD1D2 = 0;
                 D_800932BA = 0U;
@@ -278,7 +278,7 @@ for (;;)
                 D_800932BA = updateControllerPakStatus();
                 if (D_800932BA == 0)
                 {
-                    func_800E180C();
+                    showControllerPakMessage();
                 }
             }
             else if (D_800932B9 != 0)
@@ -302,7 +302,7 @@ for (;;)
             }
             else
             {
-                temp_v0 = func_800E183C();
+                temp_v0 = updateRaceStartSequence();
                 if ((temp_v0 & 0xFF) != 2)
                 {
                     var_v0_2 = (u8)temp_v0;
@@ -313,9 +313,9 @@ for (;;)
                     {
                         var_s1 = 0xF;
                         D_800932B6 = five;
-                        func_8002B31C(0, 0, 0);
-                        func_8002DC54();
-                        func_8006CBF0();
+                        setClearColor(0, 0, 0);
+                        loadRaceStateGlobals();
+                        resetInputRecordState();
                     }
                     else if (var_v0_2 == 4)
                     {
@@ -327,7 +327,7 @@ for (;;)
 block_39:
                     var_s1 = 4;
                 }
-                func_800E22D8();
+                drawRaceStartOverlay();
             }
             break;
         case 13:                                    /* switch 2 */
@@ -342,21 +342,21 @@ else
 {
                 D_800932B4 -= 1;
             }
-            func_8002B31C(0, 0, 0);
+            setClearColor(0, 0, 0);
             break;
         case 14:                                    /* switch 2 */
             var_s1 = 0xC;
-            func_8002FB70();
-            func_80030FD0();
-            func_8002FC0C();
-            func_80031970();
-            func_800448E0();
-            func_800E0E94(D_800932B7);
+            drainPendingSlots();
+            initSegmentTable();
+            resetSlotFadeState();
+            resetKeypadState();
+            initAssetHeap();
+            setupRaceStart(D_800932B7);
             break;
         case 0:                                     /* switch 2 */
             if (renderEnvironmentOverlay() & 0xFF)
             {
-                func_8002B31C(0, 0, 0);
+                setClearColor(0, 0, 0);
                 if (D_8009328D != 0)
                 {
                     D_800932B6 = 0xEU;
@@ -367,8 +367,8 @@ else
                 {
                     D_800932B6 = five;
                     var_s1 = 0xF;
-                    func_8002DC54();
-                    func_8006CBF0();
+                    loadRaceStateGlobals();
+                    resetInputRecordState();
                 }
             }
             break;
@@ -391,17 +391,17 @@ else
             if (var_v0_4 & 0xFF)
             {
                 var_s1 = 1;
-                func_8002D608();
-                func_8002DD5C();
+                resetGameSession();
+                finishGfxDisplayList();
                 osViBlack(1);
                 func_800DF074();
-                func_8002DDC4();
+                buildRdpSetupDisplayList();
                 osViBlack(0);
-                func_8002D950();
+                updateRaceFrame();
             }
             break;
         case 8:                                     /* switch 2 */
-            if (func_800FF550_code_800F784C() & 0xFF)
+            if (updateRaceHudScreenState() & 0xFF)
             {
                 if (D_800AD1B0 != 0)
                 {
@@ -419,30 +419,30 @@ else
                 else
                 {
                     var_s1 = 5;
-                    if (D_80093260 != 0)
+                    if (raceTransitionPending != 0)
                         var_s1 = 6;
                 }
             }
             break;
         case 1:                                     /* switch 2 */
-            if ((func_8002F41C() == 0) && (D_80093285 == 0))
+            if ((updateMenuCursorInput() == 0) && (raceBannerDone == 0))
             {
-                func_8002DF80();
-                if (D_80093288 == 0)
+                updateCameraAssistTimer();
+                if (cameraAssistSuppressed == 0)
                 {
-                    func_8002D950();
-                    if (D_80093294 != 0)
+                    updateRaceFrame();
+                    if (cheatToggle6 != 0)
                     {
-                        func_8002D950();
+                        updateRaceFrame();
                     }
                 }
-                func_80038314();
-                func_800308C0();
-                func_8002DA88();
-                if (D_80093288 != 0)
+                updateRumbleEffects();
+                updateSlotFadeLevels();
+                drawSceneFrame();
+                if (cameraAssistSuppressed != 0)
                 {
-                    func_8002E9AC();
-                    func_8002EAB0();
+                    emitClearScreenGfx();
+                    updateRestartMenu();
                     func_8004DD60();
                 }
             }
@@ -457,20 +457,20 @@ else
             }
             else
             {
-                func_8002FBA4();
-                if ((D_80093268 != 0) && (D_80093286 != 0))
+                resetSlotSystem();
+                if ((altSoundMode != 0) && (D_80093286 != 0))
                 {
-                    func_8006D0BC();
+                    resetAltSoundRecord();
                 }
-                func_8002F73C();
+                copyRacerResultsToState();
                 D_800932B6 = 8U;
                 var_s1 = (-(D_80093287 == 0) & 0xF) | 6;
-                func_8003824C();
+                rumbleStopAllChannels();
             }
             break;
         }
     }
-    func_8002B698(var_s1);
+    drawScreenFadeOverlay(var_s1);
     temp_v1_3 = *d1e4;
     cursor_next = temp_v1_3 + 8;
     *d1e4 = cursor_next;
@@ -481,7 +481,7 @@ else
     *d1e4 = cursor_next;
     ((__repair_field_0 *)temp_v1_3)->value = 0xB8000000;
     M2C_FIELD(temp_v1_3, s32 *, 4) = 0;
-    osSendMesg(D_800ACF40, D_80093240, 1);
+    osSendMesg(gfxMsgQueue, gfxDoneMsg, 1);
     continue;
 break;
 }

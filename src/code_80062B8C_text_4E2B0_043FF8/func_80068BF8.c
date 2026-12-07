@@ -1,28 +1,28 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-typedef struct Node {
-    struct Node *next;
-} Node;
-extern Node *D_800BDB90;
-extern Node *D_800BDB94;
+typedef struct PoolNode {
+    struct PoolNode *next;
+} PoolNode;
+extern PoolNode *freeNodeList;
+extern PoolNode *activeNodeList;
 
-void func_80068BF8(Node *arg0) {
-    Node *cur;
+/* Moves a node from the active pool list back onto the free pool list. */
+void func_80068BF8(PoolNode *node) {
+    PoolNode *cur;
 
-    if (arg0 != NULL) {
-        cur = D_800BDB94;
-        if (cur == arg0) {
-            D_800BDB94 = arg0->next;
+    if (node != NULL) {
+        cur = activeNodeList;
+        if (cur == node) {
+            activeNodeList = node->next;
         } else {
-            while ((cur->next != arg0) & (cur != NULL)) {
+            while ((cur->next != node) & (cur != NULL)) {
                 cur = cur->next;
             }
             if (cur != NULL) {
-                cur->next = arg0->next;
+                cur->next = node->next;
             }
         }
-        arg0->next = D_800BDB90;
-        D_800BDB90 = arg0;
+        node->next = freeNodeList;
+        freeNodeList = node;
     }
 }
-

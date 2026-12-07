@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_801E13E8;
+extern M2C_UNK gAltSoundRecord;
 
 void func_8006D0BC(void) {
-    M2C_FIELD(&D_801E13E8, s32 *, 0) = -1;
-    M2C_FIELD(&D_801E13E8, s32 *, 4) = 0;
-    M2C_FIELD(&D_801E13E8, s32 *, 8) = (s32) M2C_FIELD(&D_801E13E8, s32 *, 0x1F54);
+    M2C_FIELD(&gAltSoundRecord, s32 *, 0) = -1;
+    M2C_FIELD(&gAltSoundRecord, s32 *, 4) = 0;
+    M2C_FIELD(&gAltSoundRecord, s32 *, 8) = (s32) M2C_FIELD(&gAltSoundRecord, s32 *, 0x1F54);
 }
 

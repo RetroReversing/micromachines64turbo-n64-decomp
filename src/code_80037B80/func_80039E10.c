@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,34 +16,34 @@ typedef s32 M2C_UNK32;
 
 s32 func_80028B4C(s32 *, s32, s32);     /* extern */
 s32 func_80028BDC(s32);                         /* extern */
-s16 func_80039D4C(s32);                         /* extern */
+s16 readRomTextParam(s32);                         /* extern */
 extern s32 D_800266F0;
-extern s32 D_80093BA0;
-extern s32 D_800B2824;
-extern u8 D_800B2828;
+extern s32 gTurboParamTable;
+extern s32 romReadPos;
+extern u8 gTurboParamEndFlag;
 
-void func_80039E10(void) {
-    u8 held_59 = 59;
-    s32 *var_s1;
-    s16 var_v1;
+/* Opens the turbo parameter file and reads 5-halfword records into gTurboParamTable until the end flag is set, then closes it. */ void func_80039E10(void) {
+    u8 paramKind = 59;
+    s32 *dest;
+    s16 firstValue;
 
-    var_s1 = &D_80093BA0;
-    D_800B2824 = func_80028B4C(&D_800266F0, 0, 0);
-    var_v1 = func_80039D4C(0x3B);
+    dest = &gTurboParamTable;
+    romReadPos = func_80028B4C(&D_800266F0, 0, 0);
+    firstValue = readRomTextParam(0x3B);
     do {
-        M2C_FIELD(var_s1, s16 *, 0) = var_v1;
-        M2C_FIELD(var_s1, s16 *, 2) = func_80039D4C(held_59);
-        M2C_FIELD(var_s1, s16 *, 4) = func_80039D4C(held_59);
-        M2C_FIELD(var_s1, s16 *, 6) = func_80039D4C(held_59);
-        M2C_FIELD(var_s1, s16 *, 8) = func_80039D4C(held_59);
-        M2C_FIELD(var_s1, s16 *, 0xA) = func_80039D4C(held_59);
-        M2C_FIELD(var_s1, s16 *, 0xC) = func_80039D4C(held_59);
-        M2C_FIELD(var_s1, s16 *, 0xE) = func_80039D4C(held_59);
-        M2C_FIELD(var_s1, s16 *, 0x10) = func_80039D4C(held_59);
-        M2C_FIELD(var_s1, s16 *, 0x12) = func_80039D4C(held_59);
-        var_v1 = func_80039D4C(held_59);
-        var_s1 += 5;
-    } while (D_800B2828 == 0);
-    func_80028BDC(D_800B2824);
+        M2C_FIELD(dest, s16 *, 0) = firstValue;
+        M2C_FIELD(dest, s16 *, 2) = readRomTextParam(paramKind);
+        M2C_FIELD(dest, s16 *, 4) = readRomTextParam(paramKind);
+        M2C_FIELD(dest, s16 *, 6) = readRomTextParam(paramKind);
+        M2C_FIELD(dest, s16 *, 8) = readRomTextParam(paramKind);
+        M2C_FIELD(dest, s16 *, 0xA) = readRomTextParam(paramKind);
+        M2C_FIELD(dest, s16 *, 0xC) = readRomTextParam(paramKind);
+        M2C_FIELD(dest, s16 *, 0xE) = readRomTextParam(paramKind);
+        M2C_FIELD(dest, s16 *, 0x10) = readRomTextParam(paramKind);
+        M2C_FIELD(dest, s16 *, 0x12) = readRomTextParam(paramKind);
+        firstValue = readRomTextParam(paramKind);
+        dest += 5;
+    } while (gTurboParamEndFlag == 0);
+    func_80028BDC(romReadPos);
 }
 

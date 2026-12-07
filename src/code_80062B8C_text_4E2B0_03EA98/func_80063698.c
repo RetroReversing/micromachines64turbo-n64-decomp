@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -13,40 +13,40 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004C9D8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
-M2C_UNK func_8004D03C(M2C_UNK *, s16, s16, M2C_UNK, s32, s32, s32, s32, s32, M2C_UNK *); /* extern */
+M2C_UNK setTextDrawParams(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
+M2C_UNK addFormattedTextEntry(M2C_UNK *, s16, s16, M2C_UNK, s32, s32, s32, s32, s32, M2C_UNK *); /* extern */
 M2C_UNK drawTextureVariant(M2C_UNK, s16, M2C_UNK);       /* extern */
-extern M2C_UNK D_80027120;
-extern void *D_800AD1E4;
-extern M2C_UNK D_800BD320;
+extern M2C_UNK fmtPercentS;
+extern void *gfxCursor;
+extern M2C_UNK fadeMessageBuf;
 
-void func_80063698(s16 arg0, s16 arg1) {
+/* Draws a HUD banner: a fixed texture at x=100 whose y is clamped to 0x8C, plus a "%s" label at the bottom position, framed by two display-list colour commands. */
+void func_80063698(s16 x, s16 y) {
     void *temp_v1;
-    s16 var_s1;
+    s16 clampedY;
 
-    var_s1 = arg1;
+    clampedY = y;
     {
-        void **b = &D_800AD1E4;
+        void **b = &gfxCursor;
         void *g = *b;
         *b = g + 8;
         M2C_FIELD(g, s32 *, 0) = 0xFA000000;
         M2C_FIELD(g, s32 *, 4) = -1;
     }
-    if (arg1 >= 0x8D) {
-        var_s1 = 0x8C;
+    if (y >= 0x8D) {
+        clampedY = 0x8C;
     }
-    drawTextureVariant(0x64, var_s1, 2);
-    if (var_s1 == 0x8C) {
-        func_8004C9D8(2, 1, 0, 0, 0, 0, 0);
-        func_8004D03C(&D_80027120, arg0, (s16) (var_s1 + 0x2D), 0, 0, 0, 0, 0, 0, &D_800BD320);
+    drawTextureVariant(0x64, clampedY, 2);
+    if (clampedY == 0x8C) {
+        setTextDrawParams(2, 1, 0, 0, 0, 0, 0);
+        addFormattedTextEntry(&fmtPercentS, x, (s16) (clampedY + 0x2D), 0, 0, 0, 0, 0, 0, &fadeMessageBuf);
     }
     {
-        void **b = &D_800AD1E4;
+        void **b = &gfxCursor;
         void *g = *b;
         *b = g + 8;
         M2C_FIELD(g, s32 *, 0) = 0xFA000000;
         M2C_FIELD(g, s32 *, 4) = -0x7E;
     }
 }
-
 

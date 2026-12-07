@@ -1,58 +1,58 @@
 #include "decompdecomp_sync_dc6189095b124fa1b61b.h"
 #line 1 "func.c"
-f32 func_80075A30(f32);
-f32 func_80076950(f32);
+f32 cosRadians(f32);
+f32 sinRadians(f32);
 extern f64 D_80026AE0;
 extern f64 D_80026AE8;
 extern f32 D_80026AF0;
 extern f32 D_80026AF4;
-void func_80046F6C(s32 arg0, s32 arg1, void *arg2)
+/* Converts two 12-bit angles (4096 per turn) into a unit direction vector and writes it as three signed bytes scaled by 100. */ void func_80046F6C(s32 angleX, s32 angleY, void *outDir)
 {
-  f32 sp10[4];
-  f32 sp20[3];
-  f32 k_100p0;
-  f32 temp_fs0;
-  f32 temp_fs0_2;
-  f32 temp_fs1;
-  f32 temp_fs2_2;
-  f32 temp_fs4;
-  f32 temp_fv0;
-  f32 temp_fv1;
+  f32 rotVec[4];
+  f32 dirVec[3];
+  f32 dirScale;
+  f32 radX;
+  f32 radY;
+  f32 sinX;
+  f32 sinY;
+  f32 cosX;
+  f32 cosY;
+  f32 dirX;
   f64 temp_fs2;
   f64 temp_fs3;
   f64 temp;
   f64 temp2;
-  temp2 = (f64) ((f32) arg0);
+  temp2 = (f64) ((f32) angleX);
   temp_fs3 = D_80026AE0; temp = temp2 * temp_fs3;
   temp_fs2 = D_80026AE8;
-  temp_fs0 = (f32) (temp / temp_fs2);
+  radX = (f32) (temp / temp_fs2);
   do
   {
     do
     {
-      temp_fs1 = func_80076950(temp_fs0);
+      sinX = sinRadians(radX);
     }
     while (0);
   }
   while (0);
-  temp_fs4 = func_80075A30(temp_fs0);
-  temp_fs0_2 = (f32) ((((f64) ((f32) arg1)) * temp_fs3) / temp_fs2);
-  temp_fs2_2 = func_80076950(temp_fs0_2);
-  temp_fv0 = func_80075A30(temp_fs0_2);
-  sp20[0] = 0.0f;
-  sp20[1] = D_80026AF0;
-  sp20[2] = 0.0f;
-  sp10[0] = sp20[0];
-  sp10[1] = (-temp_fs4) - (temp_fs1 * sp10[0]);
-  sp10[2] = (-temp_fs1) + (temp_fs4 * sp10[0]);
-  temp_fv1 = (temp_fv0 * sp10[0]) - (temp_fs2_2 * sp10[1]);
-  sp20[0] = temp_fv1;
-  sp20[1] = (temp_fs2_2 * sp10[0]) + (temp_fv0 * sp10[1]);
-  sp20[2] = sp10[2];
-  temp_fv1 = -temp_fv1;
-  k_100p0 = D_80026AF4;
-  *((s8 *) (((s8 *) arg2) + 8)) = (s8) ((s32) (temp_fv1 * k_100p0));
-  *((s8 *) (((s8 *) arg2) + 9)) = (s8) ((s32) ((-sp20[1]) * k_100p0));
-  *((s8 *) (((s8 *) arg2) + 0xA)) = (s8) ((s32) ((-sp20[2]) * k_100p0));
+  cosX = cosRadians(radX);
+  radY = (f32) ((((f64) ((f32) angleY)) * temp_fs3) / temp_fs2);
+  sinY = sinRadians(radY);
+  cosY = cosRadians(radY);
+  dirVec[0] = 0.0f;
+  dirVec[1] = D_80026AF0;
+  dirVec[2] = 0.0f;
+  rotVec[0] = dirVec[0];
+  rotVec[1] = (-cosX) - (sinX * rotVec[0]);
+  rotVec[2] = (-sinX) + (cosX * rotVec[0]);
+  dirX = (cosY * rotVec[0]) - (sinY * rotVec[1]);
+  dirVec[0] = dirX;
+  dirVec[1] = (sinY * rotVec[0]) + (cosY * rotVec[1]);
+  dirVec[2] = rotVec[2];
+  dirX = -dirX;
+  dirScale = D_80026AF4;
+  *((s8 *) (((s8 *) outDir) + 8)) = (s8) ((s32) (dirX * dirScale));
+  *((s8 *) (((s8 *) outDir) + 9)) = (s8) ((s32) ((-dirVec[1]) * dirScale));
+  *((s8 *) (((s8 *) outDir) + 0xA)) = (s8) ((s32) ((-dirVec[2]) * dirScale));
 }
 

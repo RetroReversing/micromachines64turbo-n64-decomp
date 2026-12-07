@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80031B14(M2C_UNK);                     /* extern */
-extern s8 D_80096B19;
+M2C_UNK playSfx(M2C_UNK);                     /* extern */
+extern s8 menuConfirmFlag;
 
-void func_800598D0(void) {
-    func_80031B14(7);
-    D_80096B19 = 1;
+/* Plays the menu confirm sound (effect 7) and raises menuConfirmFlag so the menu code acts on the confirm. */ void func_800598D0(void) {
+    playSfx(7);
+    menuConfirmFlag = 1;
 }
 

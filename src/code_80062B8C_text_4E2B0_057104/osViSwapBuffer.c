@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,14 +16,14 @@ typedef s32 M2C_UNK32;
 
 s32 __osDisableInt();                               /* extern */
 M2C_UNK __osRestoreInt(s32);                        /* extern */
-extern void *D_80099124;
+extern void *__osViNext;
 
-void osViSwapBuffer(s32 arg0) {
-    s32 temp_v0;
+/* Queues a new frame buffer for the next VI retrace by writing it to the pending VI context, with interrupts disabled. */ void osViSwapBuffer(s32 frameBuffer) {
+    s32 savedInt;
 
-    temp_v0 = __osDisableInt();
-    M2C_FIELD(D_80099124, s32 *, 4) = arg0;
-    M2C_FIELD(D_80099124, u16 *, 0) = (u16) (M2C_FIELD(D_80099124, u16 *, 0) | 0x10);
-    __osRestoreInt(temp_v0);
+    savedInt = __osDisableInt();
+    M2C_FIELD(__osViNext, s32 *, 4) = frameBuffer;
+    M2C_FIELD(__osViNext, u16 *, 0) = (u16) (M2C_FIELD(__osViNext, u16 *, 0) | 0x10);
+    __osRestoreInt(savedInt);
 }
 

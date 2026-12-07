@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -13,36 +13,36 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80044A68(s16, M2C_UNK);                /* extern */
+M2C_UNK setAudioSlotWord0(s16, M2C_UNK);                /* extern */
 M2C_UNK func_80060514(u8, M2C_UNK);                 /* extern */
 M2C_UNK func_80060540(u8);                          /* extern */
 
-void func_8006F098(void *arg0) {
-    s32 value;
+/* Handles one audio object mode change: modes 1 and 7 act directly, modes 2 and 5 set the 0x250 field and call helpers, modes 6 and 9 store a constant to 0x250. */ void func_8006F098(void *audioObj) {
+    s32 modeValue;
     u16 mode;
 
-    mode = M2C_FIELD(arg0, u16 *, 0x24A);
+    mode = M2C_FIELD(audioObj, u16 *, 0x24A);
     switch (mode) {
     case 1:
-        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x25C), s8 *, 0x19) = 1;
-        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x260), s8 *, 0x19) = 1;
+        M2C_FIELD(M2C_FIELD(audioObj, M2C_UNK **, 0x25C), s8 *, 0x19) = 1;
+        M2C_FIELD(M2C_FIELD(audioObj, M2C_UNK **, 0x260), s8 *, 0x19) = 1;
         return;
     case 2:
-        M2C_FIELD(arg0, s32 *, 0x250) = 0x1E00;
-        func_80060540(M2C_FIELD(arg0, u8 *, 0x217));
+        M2C_FIELD(audioObj, s32 *, 0x250) = 0x1E00;
+        func_80060540(M2C_FIELD(audioObj, u8 *, 0x217));
         return;
     case 5:
-        M2C_FIELD(arg0, s32 *, 0x250) = 0x3F80;
-        func_80060514(M2C_FIELD(arg0, u8 *, 0x217), 1);
+        M2C_FIELD(audioObj, s32 *, 0x250) = 0x3F80;
+        func_80060514(M2C_FIELD(audioObj, u8 *, 0x217), 1);
         return;
     case 6:
-        value = 0x1068;
+        modeValue = 0x1068;
         break;
     case 7:
-        func_80044A68(M2C_FIELD(arg0, s16 *, 0x25A), 1);
+        setAudioSlotWord0(M2C_FIELD(audioObj, s16 *, 0x25A), 1);
         return;
     case 9:
-        value = 0x3F80;
+        modeValue = 0x3F80;
         break;
     case 10:
     case 11:
@@ -50,6 +50,6 @@ void func_8006F098(void *arg0) {
     default:
         return;
     }
-    M2C_FIELD(arg0, s32 *, 0x250) = value;
+    M2C_FIELD(audioObj, s32 *, 0x250) = modeValue;
 }
 

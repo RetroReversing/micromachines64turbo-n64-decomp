@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80058250();                            /* extern */
-M2C_UNK func_800685E4(void *);                      /* extern */
-extern void *D_80096A0C;
+M2C_UNK updateRaceSlotsForState();                            /* extern */
+M2C_UNK clearMenuPickSlots(void *);                      /* extern */
+extern void *gameState;
 
-void func_80059CF0(void) {
-    func_800685E4(D_80096A0C + 0x79);
-    M2C_FIELD(D_80096A0C, s8 *, 0x70) = 8;
-    M2C_FIELD(D_80096A0C, s8 *, 0x71) = 3;
-    M2C_FIELD(D_80096A0C, s8 *, 0x6F) = 3;
-    func_80058250();
+/* Clears the menu pick slots, puts the race state machine into the slot-reset state (8) and refreshes the race slot tables. */ void func_80059CF0(void) {
+    clearMenuPickSlots(gameState + 0x79);
+    M2C_FIELD(gameState, s8 *, 0x70) = 8;
+    M2C_FIELD(gameState, s8 *, 0x71) = 3;
+    M2C_FIELD(gameState, s8 *, 0x6F) = 3;
+    updateRaceSlotsForState();
 }
 

@@ -1,19 +1,19 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-void func_8005957C(u8 *arg0, u8 *arg1, s32 arg2) {
-    s32 var_a3;
+/* Copies at most maxLen bytes from src to dest, stopping at the source NUL and terminating dest when there is room. */ void func_8005957C(u8 *dest, u8 *src, s32 maxLen) {
+    s32 index;
 
-    if (arg1 != NULL) {
-        for (var_a3 = 0; *arg1 != 0 && var_a3 < arg2; var_a3++) {
-            *arg0 = *arg1;
-            arg1 += 1;
-            arg0 += 1;
+    if (src != NULL) {
+        for (index = 0; *src != 0 && index < maxLen; index++) {
+            *dest = *src;
+            src += 1;
+            dest += 1;
         }
-        if (var_a3 < arg2) {
-            *arg0 = *arg1;
+        if (index < maxLen) {
+            *dest = *src;
         }
     } else {
-        *arg0 = 0;
+        *dest = 0;
     }
 }
 

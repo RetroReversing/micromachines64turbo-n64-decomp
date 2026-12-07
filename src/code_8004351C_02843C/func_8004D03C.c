@@ -1,17 +1,17 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_8004CD20();
-s32 func_8004CE80(f32, void *, s32, s32);
-#define FORMAT_FLOAT(f, ignored, dest, len, prec) ({ unsigned int room = 0x23; unsigned int off = D_800B3C00 * 0x34; char *base = D_800B3C10 + (var_s0 & 255); off += (unsigned int)base; func_8004CE80(f, (char *)off, (room - var_s0) & 255, prec); })
-#define func_8004CE80(f, ignored, dest, len, prec) FORMAT_FLOAT(f, ignored, dest, len, prec)
-#define FORMAT_INT() ({ unsigned int room = 0x23; unsigned int off = D_800B3C00 * 0x34; char *base = D_800B3C10 + (var_s0 & 255); off += (unsigned int)base; func_8004CD20(*var_fp, (char *)off, (room - var_s0) & 255, 0xA, 0, 0); })
-extern u16 D_800B3C00;
-extern char D_800B3C10[];
-extern char D_800B3C33[];
+s32 formatIntDigits();
+s32 formatFloatDigits(f32, void *, s32, s32);
+#define FORMAT_FLOAT(f, ignored, dest, len, prec) ({ unsigned int room = 0x23; unsigned int off = gTextEntryCount * 0x34; char *base = textEntries + (pos & 255); off += (unsigned int)base; formatFloatDigits(f, (char *)off, (room - pos) & 255, prec); })
+#define formatFloatDigits(f, ignored, dest, len, prec) FORMAT_FLOAT(f, ignored, dest, len, prec)
+#define FORMAT_INT() ({ unsigned int room = 0x23; unsigned int off = gTextEntryCount * 0x34; char *base = textEntries + (pos & 255); off += (unsigned int)base; formatIntDigits(*intPtr, (char *)off, (room - pos) & 255, 0xA, 0, 0); })
+extern u16 gTextEntryCount;
+extern char textEntries[];
+extern char gTextLength[];
 extern char D_800B3C34[];
 extern char D_800B3C36[];
-extern char D_800B3C38[];
-extern char D_800B3C39[];
+extern char gTextFontIndex[];
+extern char gTextScaleMode[];
 extern char D_800B3C3A[];
 extern char D_800B3C3B[];
 extern char D_800B3C3C[];
@@ -37,124 +37,121 @@ inline static char *inline_fn(u16 arg0, char *arg1)
   return (arg0 * 0x34) + arg1;
 }
 
-s32 func_8004D03C(u8 *arg0, s16 arg1, s16 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6, s32 arg7, s32 arg8, u8 *arg9)
+/* Formats fmt (with %d, %f and %s conversions) into the next free text entry; returns 0 when the table is full. */
+s32 func_8004D03C(u8 *fmt, s16 x, s16 y, f32 floatArg0, f32 floatArg1, f32 floatArg2, s32 intArg0, s32 intArg1, s32 intArg2, u8 *strArg)
 {
-  int flag;
-  int flag_b2; /* condition scratch */
-  f32 *var_s5;
-  s32 *var_fp;
-  s32 temp_v0;
-  s32 temp_v0_2;
-  s32 temp_v0_3;
-  s32 temp_v1_2;
-  s32 var_s2;
-  u8 var_s4;
-  s32 var_s6;
-  s32 var_s0;
-  u32 temp_v0_4;
-  s32 var_a0_2;
-  char *var_s3;
-  s32 temp_v1;
-  s32 var_a0;
-  var_s3 = arg9;
+  int isDigit;
+  f32 *floatPtr;
+  s32 *intPtr;
+  s32 floatSlot;
+  s32 intSlot;
+  s32 floatCount;
+  u8 precision;
+  s32 intCount;
+  s32 pos;
+  s32 ignoredArg;
+  char *strPtr;
+  s32 entryOff;
+  u32 fmtChar;
+  s32 digitValue;
+  strPtr = strArg;
   do
   {
     do
     {
       do
       {
-        /*__repair_loop_weight*/do { do { do { var_s0 = 0; } while (0); } while (0); } while (0);
+        do { pos = 0; } while (0);
       }
       while (0);
     }
     while (0);
   }
   while (0);
-  do { var_s6 = 0; } while (0);
+  do { intCount = 0; } while (0);
   do
   {
-    do { var_s2 = 0; } while (0);
+    do { floatCount = 0; } while (0);
   }
   while (0);
-  var_s4 = 5;
-  var_fp = &arg6;
-  var_s5 = &arg3;
-  if (((u16) D_800B3C00) >= 0x15EU)
+  precision = 5;
+  intPtr = &intArg0;
+  floatPtr = &floatArg0;
+  if (((u16) gTextEntryCount) >= 0x15EU)
   {
     return 0;
   }
-  temp_v0 = D_800B3C00 * 0x34;
-  *((s16 *) (D_800B3C34 + temp_v0)) = arg1;
-  *((s16 *) (D_800B3C36 + temp_v0)) = arg2;
-  *(D_800B3C38 + temp_v0) = D_800B83D0;
-  *(D_800B3C39 + (D_800B3C00 * 0x34)) = D_800B83D1;
-  *(D_800B3C3E + (D_800B3C00 * 0x34)) = D_800B83D2;
-  *(D_800B3C3A + (D_800B3C00 * 0x34)) = D_800B83D4;
-  *(D_800B3C3B + (D_800B3C00 * 0x34)) = D_800B83D5;
-  *(D_800B3C3C + (D_800B3C00 * 0x34)) = D_800B83D6;
-  *(D_800B3C3D + (D_800B3C00 * 0x34)) = D_800B83D7;
-  *(D_800B3C3F + (D_800B3C00 * 0x34)) = D_800B83D3;
-  *(D_800B3C40 + (D_800B3C00 * 0x34)) = D_800B83D8;
-  *(D_800B3C41 + (D_800B3C00 * 0x34)) = D_800B83D9;
-  *(D_800B3C42 + (D_800B3C00 * 0x34)) = D_800B83DA;
-  while (((*((u8 *) arg0)) != 0) & (((u32) (var_s0 & 0xFF)) < 0x23U))
+  entryOff = gTextEntryCount * 0x34;
+  *((s16 *) (D_800B3C34 + entryOff)) = x;
+  *((s16 *) (D_800B3C36 + entryOff)) = y;
+  *(gTextFontIndex + entryOff) = D_800B83D0;
+  *(gTextScaleMode + (gTextEntryCount * 0x34)) = D_800B83D1;
+  *(D_800B3C3E + (gTextEntryCount * 0x34)) = D_800B83D2;
+  *(D_800B3C3A + (gTextEntryCount * 0x34)) = D_800B83D4;
+  *(D_800B3C3B + (gTextEntryCount * 0x34)) = D_800B83D5;
+  *(D_800B3C3C + (gTextEntryCount * 0x34)) = D_800B83D6;
+  *(D_800B3C3D + (gTextEntryCount * 0x34)) = D_800B83D7;
+  *(D_800B3C3F + (gTextEntryCount * 0x34)) = D_800B83D3;
+  *(D_800B3C40 + (gTextEntryCount * 0x34)) = D_800B83D8;
+  *(D_800B3C41 + (gTextEntryCount * 0x34)) = D_800B83D9;
+  *(D_800B3C42 + (gTextEntryCount * 0x34)) = D_800B83DA;
+  while (((*((u8 *) fmt)) != 0) & (((u32) (pos & 0xFF)) < 0x23U))
   {
-      if ((*((u8 *) arg0)) == 0x25)
+      if ((*((u8 *) fmt)) == 0x25)
       {
-        do { arg0 += 1; } while (0);
-        temp_v0_4 = (*((u8 *) arg0)); temp_v1_2 = temp_v0_4 - 0x30;
-        flag = ((u32) (temp_v1_2 & 0xFF)) < 0xAU;
-        if (flag)
+        do { fmt += 1; } while (0);
+        digitValue = (*((u8 *) fmt)) - 0x30;
+        isDigit = ((u32) (digitValue & 0xFF)) < 0xAU;
+        if (isDigit)
         {
-          
-          var_s4 = temp_v1_2;
-          if (((u32) ((var_s4) & 0xFF)) >= 6U)
+          precision = digitValue;
+          if (((u32) ((precision) & 0xFF)) >= 6U)
           {
-            var_s4 = 5;
+            precision = 5;
           }
-          do { arg0 += 1; } while (0);
-          if ((*((u8 *) arg0)) == 0x66)
+          do { fmt += 1; } while (0);
+          if ((*((u8 *) fmt)) == 0x66)
           {
-            if (((u32) (var_s2 & 0xFF)) < 3U)
+            if (((u32) (floatCount & 0xFF)) < 3U)
             {
-              var_s0 += func_8004CE80(*var_s5, var_a0, ((D_800B3C00 * 0x34) + (var_s0 & 0xFF)) + D_800B3C10, (0x23 - var_s0) & 0xFF, var_s4 & 0xFF);
-              do { var_s2 += 1; } while (0);
-              if ((var_s2 & 0xFF) == 1)
+              pos += formatFloatDigits(*floatPtr, ignoredArg, ((gTextEntryCount * 0x34) + (pos & 0xFF)) + textEntries, (0x23 - pos) & 0xFF, precision & 0xFF);
+              do { floatCount += 1; } while (0);
+              if ((floatCount & 0xFF) == 1)
               {
-                var_s5 = &arg4;
+                floatPtr = &floatArg1;
               }
-              else if ((var_s2 & 0xFF) == 2)
+              else if ((floatCount & 0xFF) == 2)
               {
-                var_s5 = &arg5;
+                floatPtr = &floatArg2;
               }
             }
-            do { arg0 += 1; } while (0);
+            do { fmt += 1; } while (0);
           }
-          var_s4 = 5;
+          precision = 5;
           goto block_45;
         }
         else
         {
-          if ((*((u8 *) arg0)) == 0x66)
+          if ((*((u8 *) fmt)) == 0x66)
           {
-            if (((u32) (var_s2 & 0xFF)) < 3U)
+            if (((u32) (floatCount & 0xFF)) < 3U)
             {
-              var_s0 += func_8004CE80(*var_s5, var_a0, ((D_800B3C00 * 0x34) + (var_s0 & 0xFF)) + D_800B3C10, (0x23 - var_s0) & 0xFF, var_s4 & 0xFF);
-              do { var_s2 += 1; } while (0);
-              temp_v0_2 = var_s2 & 0xFF;
-              if (temp_v0_2 == 1)
+              pos += formatFloatDigits(*floatPtr, ignoredArg, ((gTextEntryCount * 0x34) + (pos & 0xFF)) + textEntries, (0x23 - pos) & 0xFF, precision & 0xFF);
+              do { floatCount += 1; } while (0);
+              floatSlot = floatCount & 0xFF;
+              if (floatSlot == 1)
               {
-                var_s5 = &arg4;
+                floatPtr = &floatArg1;
                 goto block_44;
               }
-              else if (temp_v0_2 == 2)
+              else if (floatSlot == 2)
               {
-                var_s5 = &arg5;
+                floatPtr = &floatArg2;
                 goto block_44;
               }
               else
               {
-                do { arg0 += 1; } while (0);
+                do { fmt += 1; } while (0);
               }
             }
             else
@@ -163,26 +160,26 @@ s32 func_8004D03C(u8 *arg0, s16 arg1, s16 arg2, f32 arg3, f32 arg4, f32 arg5, s3
             }
             goto block_45;
           }
-          else if ((*((u8 *) arg0)) == 0x64)
+          else if ((*((u8 *) fmt)) == 0x64)
           {
-            if (((u32) (var_s6 & 0xFF)) < 3U)
+            if (((u32) (intCount & 0xFF)) < 3U)
             {
-              var_s0 += FORMAT_INT();
-              do { var_s6 += 1; } while (0);
-              temp_v0_3 = var_s6 & 0xFF;
-              if (temp_v0_3 == 1)
+              pos += FORMAT_INT();
+              do { intCount += 1; } while (0);
+              intSlot = intCount & 0xFF;
+              if (intSlot == 1)
               {
-                var_fp = &arg7;
+                intPtr = &intArg1;
                 goto block_44;
               }
-              else if (temp_v0_3 == 2)
+              else if (intSlot == 2)
               {
-                var_fp = &arg8;
+                intPtr = &intArg2;
                 goto block_44;
               }
               else
               {
-                do { arg0 += 1; } while (0);
+                do { fmt += 1; } while (0);
               }
             }
             else
@@ -191,22 +188,22 @@ s32 func_8004D03C(u8 *arg0, s16 arg1, s16 arg2, f32 arg3, f32 arg4, f32 arg5, s3
             }
             goto block_45;
           }
-          else if ((*((u8 *) arg0)) == 0x25)
+          else if ((*((u8 *) fmt)) == 0x25)
           {
-            { s32 off = D_800B3C00 * 0x34; u32 pos = var_s0 & 255; char *base = D_800B3C10 + off; base[pos] = 0x25; }
+            { s32 off = gTextEntryCount * 0x34; u32 pos2 = pos & 255; char *base = textEntries + off; base[pos2] = 0x25; }
             goto block_43;
           }
-          else if ((*((u8 *) arg0)) == 0x73)
+          else if ((*((u8 *) fmt)) == 0x73)
           {
-            if (var_s3 != NULL)
+            if (strPtr != NULL)
             {
-              while (((*((u8 *) var_s3)) != 0) & (((u32)(var_s0 & 0xFF)) < 0x23U))
+              while (((*((u8 *) strPtr)) != 0) & (((u32)(pos & 0xFF)) < 0x23U))
               {
-                { s32 off = D_800B3C00 * 0x34; char *base = D_800B3C10 + off; base[var_s0 & 0xFF] = *var_s3; }
-                do { var_s3 += 1; } while (0);
-                do { do { do { var_s0 += 1; } while (0); } while (0); } while (0);
+                { s32 off = gTextEntryCount * 0x34; char *base = textEntries + off; base[pos & 0xFF] = *strPtr; }
+                do { strPtr += 1; } while (0);
+                do { do { do { pos += 1; } while (0); } while (0); } while (0);
               }
-              do { arg0 += 1; } while (0);
+              do { fmt += 1; } while (0);
             }
             else
             {
@@ -219,21 +216,19 @@ s32 func_8004D03C(u8 *arg0, s16 arg1, s16 arg2, f32 arg3, f32 arg4, f32 arg5, s3
       }
       else
       {
-        { s32 off = D_800B3C00 * 0x34; u32 pos = var_s0 & 255; char *base = D_800B3C10 + off; base[pos] = *(u8 *)arg0; }
+        { s32 off = gTextEntryCount * 0x34; u32 pos2 = pos & 255; char *base = textEntries + off; base[pos2] = *(u8 *)fmt; }
         block_43:
-        var_s0 += 1;
+        pos += 1;
 
         block_44:
-        arg0 += 1;
+        fmt += 1;
 
         block_45:
         continue;
       }
 
   }
-  *(D_800B3C33 + (D_800B3C00 * 0x34)) = var_s0;
-  D_800B3C00 += 1;
+  *(gTextLength + (gTextEntryCount * 0x34)) = pos;
+  gTextEntryCount += 1;
   return 1;
 }
-
-

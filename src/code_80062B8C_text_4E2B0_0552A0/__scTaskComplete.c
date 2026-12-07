@@ -1,10 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-/* identical to func_80028348 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800AB978 in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800790D8 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __scTaskComplete in HERCULES (local match library) (matched), with its names changed by decompdecomp */
-/* adapted from similar verified C in __scTaskComplete in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef u64 OSTime;
 typedef struct OSScTask {
     /* 0x00 */ struct OSScTask* next;
@@ -30,21 +25,21 @@ extern OSTime osGetTime(void);
 extern s32 osSendMesg(void*, void*, s32);
 extern void osViBlack(u8);
 extern void osViSwapBuffer(void*);
-extern s32 D_8009A3AC;
+extern s32 viBlackPending;
 
-/* Marks a graphics task complete once its RSP and RDP parts are done: adds its run time, sends its completion message, and swaps the framebuffer for a finished full-frame task. */ s32 __scTaskComplete(OSSched* sched, OSScTask* task) {
+/* Marks a graphics task complete once its RSP and RDP parts are done: adds its run time, sends its completion message, and swaps the framebuffer for a finished full-frame task. */
+s32 __scTaskComplete(OSSched* sched, OSScTask* task) {
     if ((task->state & 3) != 0) {
         return 0;
     }
     task->totalTime += osGetTime() - task->startTime;
     osSendMesg(task->msgQ, task->msg, 1);
     if (task->listType == 1 && (task->flags & 0x60) == 0x60) {
-        if (D_8009A3AC != 0) {
+        if (viBlackPending != 0) {
             osViBlack(0);
-            D_8009A3AC = 0;
+            viBlackPending = 0;
         }
         osViSwapBuffer(task->framebuffer);
     }
     return 1;
 }
-

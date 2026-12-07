@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 typedef struct
 {
@@ -23,57 +23,57 @@ typedef struct
   u8 pad2[8];
 } Map_800B8330;
 
-extern Slot_800B3C10 D_800B3C10[];
-extern SlotByte D_800B3C33[];
-extern SlotByte D_800B3C38[];
-extern SlotByte D_800B3C39[];
-extern Map_800B8330 D_800B8330[];
+extern Slot_800B3C10 textEntries[];
+extern SlotByte gTextLength[];
+extern SlotByte gTextFontIndex[];
+extern SlotByte gTextScaleMode[];
+extern Map_800B8330 gFontMaps[];
 
-s32 func_8004D668(s32 arg0, s32 arg1)
+/* Sums the on-screen pixel width of a text entry's characters using its font map, scaled by a per-entry divisor. */ s32 func_8004D668(s32 entryIndex, s32 defaultDivisor)
 {
-  u16 index;
-  u16 i;
-  u16 divisor;
-  s32 total;
-  s32 tile;
-  Map_800B8330 *map;
+  u16 entryIdx;
+  u16 charIdx;
+  u16 widthDivisor;
+  s32 totalWidth;
+  s32 glyph;
+  Map_800B8330 *fontMap;
 
-  index = arg0;
-  map = &D_800B8330[D_800B3C38[index].f0];
-  divisor = arg1;
-  total = 0;
+  entryIdx = entryIndex;
+  fontMap = &gFontMaps[gTextFontIndex[entryIdx].f0];
+  widthDivisor = defaultDivisor;
+  totalWidth = 0;
 
-  switch (D_800B3C39[index].f0)
+  switch (gTextScaleMode[entryIdx].f0)
   {
     case 0:
-      divisor = 4;
+      widthDivisor = 4;
       break;
     case 1:
-      divisor = 2;
+      widthDivisor = 2;
       break;
     case 2:
-      divisor = 1;
+      widthDivisor = 1;
       break;
   }
 
-  for (i = 0; i < D_800B3C33[index].f0; i++)
+  for (charIdx = 0; charIdx < gTextLength[entryIdx].f0; charIdx++)
   {
-    tile = D_800B3C10[index].f0[i];
-    if ((u32)(tile - 0x20) >= 0x5F)
+    glyph = textEntries[entryIdx].f0[charIdx];
+    if ((u32)(glyph - 0x20) >= 0x5F)
     {
-      tile = 0x20;
+      glyph = 0x20;
     }
-    tile -= 0x20;
-    tile = map->f14[tile & 0xFF];
-    if ((tile & 0xFF) == 0xFF)
+    glyph -= 0x20;
+    glyph = fontMap->f14[glyph & 0xFF];
+    if ((glyph & 0xFF) == 0xFF)
     {
-      total += ((map->f2 + map->f3) * 2) / divisor;
+      totalWidth += ((fontMap->f2 + fontMap->f3) * 2) / widthDivisor;
     }
     else
     {
-      total += ((map->f2 + map->f10[tile & 0xFF]) * 2) / divisor;
+      totalWidth += ((fontMap->f2 + fontMap->f10[glyph & 0xFF]) * 2) / widthDivisor;
     }
   }
-  return total & 0xFFFF;
+  return totalWidth & 0xFFFF;
 }
 

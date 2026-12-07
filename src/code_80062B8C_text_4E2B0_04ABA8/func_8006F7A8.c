@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,41 +14,41 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800689B0();
-extern s32 D_80093274;
-extern char D_802081A8[];
-extern char D_8020827C[];
-extern char D_80208280[];
-extern char D_80208284[];
+s32 vec2LengthSquared();
+extern s32 raceObjectCount;
+extern char raceObjects[];
+extern char racerPosX[];
+extern char racerPosZ[];
+extern char racerPosY[];
 
-void func_8006F7A8(void *arg0) {
-    s32 temp_s2;
-    s32 temp_s3;
-    s32 temp_s4;
-    s32 var_s0;
-    s32 temp_v1;
+/* Finds a race object close to this one (within 30 units in height and 1500 units in plane distance) and stores its index at offset 0x266. */ void func_8006F7A8(void *arg0) {
+    s32 heightY;
+    s32 posZ;
+    s32 posX;
+    s32 objIndex;
+    s32 objOffset;
     s32 var_v0;
-    s32 var_v0_2;
+    s32 heightDelta;
 
-    temp_s4 = M2C_FIELD(arg0, s16 *, 0x268);
-    temp_s3 = M2C_FIELD(arg0, s16 *, 0x26A);
-    do { temp_s2 = M2C_FIELD(arg0, s16 *, 0x26C); } while (0);
-    do { var_s0 = 0; } while (0);
-    if (var_s0 < D_80093274) {
+    posX = M2C_FIELD(arg0, s16 *, 0x268);
+    posZ = M2C_FIELD(arg0, s16 *, 0x26A);
+    do { heightY = M2C_FIELD(arg0, s16 *, 0x26C); } while (0);
+    do { objIndex = 0; } while (0);
+    if (objIndex < raceObjectCount) {
         do {
-            temp_v1 = ((((var_s0 * 4) + var_s0) * 8) - var_s0) * 0x10;
-            if ((temp_v1 + D_802081A8) != arg0) {
-                var_v0_2 = temp_s2 - *(s32 *)(D_80208284 + temp_v1);
-                if (var_v0_2 < 0) {
-                    var_v0_2 = -var_v0_2;
+            objOffset = ((((objIndex * 4) + objIndex) * 8) - objIndex) * 0x10;
+            if ((objOffset + raceObjects) != arg0) {
+                heightDelta = heightY - *(s32 *)(racerPosY + objOffset);
+                if (heightDelta < 0) {
+                    heightDelta = -heightDelta;
                 }
-                if ((var_v0_2 < 0x1E) && (func_800689B0(temp_s4 - *(s32 *)(D_8020827C + temp_v1), temp_s3 - *(s32 *)(D_80208280 + temp_v1)) < 0x5DC)) {
-                    do { M2C_FIELD(arg0, s16 *, 0x266) = var_s0; } while (0);
+                if ((heightDelta < 0x1E) && (vec2LengthSquared(posX - *(s32 *)(racerPosX + objOffset), posZ - *(s32 *)(racerPosZ + objOffset)) < 0x5DC)) {
+                    do { M2C_FIELD(arg0, s16 *, 0x266) = objIndex; } while (0);
                 }
             }
-            do { var_s0 += 1; } while (0);
+            do { objIndex += 1; } while (0);
             
-        } while (var_s0 < D_80093274);
+        } while (objIndex < raceObjectCount);
     }
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_80029BB8(void *arg0, void *arg1) {
-    return (M2C_FIELD(arg0, f32 *, 0) * M2C_FIELD(arg1, f32 *, 0)) + (M2C_FIELD(arg0, f32 *, 4) * M2C_FIELD(arg1, f32 *, 4)) + (M2C_FIELD(arg0, f32 *, 8) * M2C_FIELD(arg1, f32 *, 8));
+/* Dot product of two f32 vec3 values. */ f32 func_80029BB8(void *vecA, void *vecB) {
+    return (M2C_FIELD(vecA, f32 *, 0) * M2C_FIELD(vecB, f32 *, 0)) + (M2C_FIELD(vecA, f32 *, 4) * M2C_FIELD(vecB, f32 *, 4)) + (M2C_FIELD(vecA, f32 *, 8) * M2C_FIELD(vecB, f32 *, 8));
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800299E8(void *arg0, void *arg1) {
-    M2C_FIELD(arg1, f32 *, 0) = (f32) -M2C_FIELD(arg0, f32 *, 0);
-    M2C_FIELD(arg1, f32 *, 4) = (f32) -M2C_FIELD(arg0, f32 *, 4);
-    M2C_FIELD(arg1, f32 *, 8) = (f32) -M2C_FIELD(arg0, f32 *, 8);
+/* Stores the negation of the three-float vector src into dst. */ void func_800299E8(void *src, void *dst) {
+    M2C_FIELD(dst, f32 *, 0) = (f32) -M2C_FIELD(src, f32 *, 0);
+    M2C_FIELD(dst, f32 *, 4) = (f32) -M2C_FIELD(src, f32 *, 4);
+    M2C_FIELD(dst, f32 *, 8) = (f32) -M2C_FIELD(src, f32 *, 8);
 }
 

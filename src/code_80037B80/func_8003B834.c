@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8003B834(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x18) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x20) = (s32) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x110), u16 *, 4);
-    M2C_FIELD(arg0, s32 *, 0x24) = (s32) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x110), u8 *, 6);
+/* Stores the class id on the car and copies two handling fields from the class record at car+0x110. */ void func_8003B834(void *car, s32 classId) {
+    M2C_FIELD(car, s32 *, 0x18) = classId;
+    M2C_FIELD(car, s32 *, 0x20) = (s32) M2C_FIELD(M2C_FIELD(car, M2C_UNK **, 0x110), u16 *, 4);
+    M2C_FIELD(car, s32 *, 0x24) = (s32) M2C_FIELD(M2C_FIELD(car, M2C_UNK **, 0x110), u8 *, 6);
 }
 

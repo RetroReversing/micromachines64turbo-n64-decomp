@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002FCDC(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
+M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
 
-void func_80070F20(void *arg0) {
-    if ((M2C_FIELD(arg0, s16 *, 0x25C) >= 0x29) && (M2C_FIELD(arg0, s16 *, 0x258) > 0)) {
-        func_8002FCDC(0x22, 0, 0x80, arg0 + 0xD4);
-        M2C_FIELD(arg0, s16 *, 0x25E) = 0x78;
-        M2C_FIELD(arg0, s16 *, 0x258) = (s16) ((u16) M2C_FIELD(arg0, s16 *, 0x258) - 1);
+/* Plays the proximity warning sound when the racer's warning timer is at least 0x29 and warnings remain, then resets the cooldown and decrements the warning count. */ void func_80070F20(void *racer) {
+    if ((M2C_FIELD(racer, s16 *, 0x25C) >= 0x29) && (M2C_FIELD(racer, s16 *, 0x258) > 0)) {
+        playSfxAtPosition(0x22, 0, 0x80, racer + 0xD4);
+        M2C_FIELD(racer, s16 *, 0x25E) = 0x78;
+        M2C_FIELD(racer, s16 *, 0x258) = (s16) ((u16) M2C_FIELD(racer, s16 *, 0x258) - 1);
     }
 }
 

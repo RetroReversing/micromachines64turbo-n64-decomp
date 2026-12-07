@@ -1,26 +1,26 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
+#include "decompdecomp_sync_c4f6524442afd6f65d9a.h"
 #line 1 "func.c"
-void func_80058338(void *);
-void func_80059360(u8 *, u8 *);
-extern void *D_80096A0C;
-extern u8 *D_80228440[];
-extern u8 D_802288C0[];
+void resetRaceState(void *);
+void copyString(u8 *, u8 *);
+extern void *gameState;
+extern u8 *racerNameTable[];
+extern u8 raceEntryOrder[];
 
-void func_802255C8_code_80222D60(s32 arg0)
+/* Appends a racer to the race entry list in the game state: initialises its record, stores its id and name, bumps the entry count, and records the new entry in the order table. */ void func_802255C8_code_80222D60(s32 racerId)
 {
-    s32 index;
-    s32 offset;
-    u8 *entry;
+    s32 entryCount;
+    s32 entryOffset;
+    u8 *newEntry;
 
-    index = *((u8 *)D_80096A0C + 0x84);
-    offset = index * 0x510;
-    offset += 0xA8;
-    entry = (u8 *)(offset + (s32)D_80096A0C);
+    entryCount = *((u8 *)gameState + 0x84);
+    entryOffset = entryCount * 0x510;
+    entryOffset += 0xA8;
+    newEntry = (u8 *)(entryOffset + (s32)gameState);
 
-    func_80058338(entry);
-    entry[0xA] = arg0;
-    func_80059360(entry + 1, D_80228440[arg0]);
-    (*((u8 *)D_80096A0C + 0x84))++;
-    D_802288C0[*((u8 *)D_80096A0C + 0x85)] = *((u8 *)D_80096A0C + 0x84);
+    resetRaceState(newEntry);
+    newEntry[0xA] = racerId;
+    copyString(newEntry + 1, racerNameTable[racerId]);
+    (*((u8 *)gameState + 0x84))++;
+    raceEntryOrder[*((u8 *)gameState + 0x85)] = *((u8 *)gameState + 0x84);
 }
 

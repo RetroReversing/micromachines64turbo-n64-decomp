@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,40 +16,40 @@ typedef s32 M2C_UNK32;
 
 s32 func_80028B4C(s32 *, s32, s32);     /* extern */
 s32 func_80028BDC(s32);                         /* extern */
-s8 func_80039D4C(s32);                              /* extern */
+s8 readRomTextParam(s32);                              /* extern */
 extern s32 D_800266FC;
 extern s8 D_80093EAC;
 extern s32 D_80093F00;
-extern s32 D_800B2824;
-extern u8 D_800B2828;
+extern s32 romReadPos;
+extern u8 gTurboParamEndFlag;
 
-void func_80039F08(void) {
-    u8 held_59 = 59;
-    s8 *var_s0_2;
-    s8 *var_s0;
-    s8 var_v1;
-    s8 var_v1_2;
+/* Loads the parameter tables from the ROM stream: a byte table at D_80093EAC, then 6-byte records at D_80093F00, each byte read through readRomTextParam. */ void func_80039F08(void) {
+    u8 readArg = 59;
+    s8 *recordPtr;
+    s8 *bytePtr;
+    s8 nextByte;
+    s8 nextRecordByte;
 
-    D_800B2824 = func_80028B4C(&D_800266FC, 0, 0);
-    var_s0 = &D_80093EAC;
-    var_v1 = func_80039D4C(0x3B);
+    romReadPos = func_80028B4C(&D_800266FC, 0, 0);
+    bytePtr = &D_80093EAC;
+    nextByte = readRomTextParam(0x3B);
     do {
-        *var_s0 = var_v1;
-        var_v1 = func_80039D4C(held_59);
-        var_s0 += 1;
-    } while (D_800B2828 == 0);
-    var_s0_2 = (s8 *) &D_80093F00;
-    var_v1_2 = func_80039D4C(held_59);
+        *bytePtr = nextByte;
+        nextByte = readRomTextParam(readArg);
+        bytePtr += 1;
+    } while (gTurboParamEndFlag == 0);
+    recordPtr = (s8 *) &D_80093F00;
+    nextRecordByte = readRomTextParam(readArg);
     do {
-        (*(s8 *)((s8 *)var_s0_2 + 0)) = var_v1_2;
-        (*(s8 *)((s8 *)var_s0_2 + 1)) = func_80039D4C(held_59);
-        (*(s8 *)((s8 *)var_s0_2 + 2)) = func_80039D4C(held_59);
-        (*(s8 *)((s8 *)var_s0_2 + 3)) = func_80039D4C(held_59);
-        (*(s8 *)((s8 *)var_s0_2 + 4)) = func_80039D4C(held_59);
-        (*(s8 *)((s8 *)var_s0_2 + 5)) = func_80039D4C(held_59);
-        var_v1_2 = func_80039D4C(held_59);
-        var_s0_2 += 6;
-    } while (D_800B2828 == 0);
-    func_80028BDC(D_800B2824);
+        (*(s8 *)((s8 *)recordPtr + 0)) = nextRecordByte;
+        (*(s8 *)((s8 *)recordPtr + 1)) = readRomTextParam(readArg);
+        (*(s8 *)((s8 *)recordPtr + 2)) = readRomTextParam(readArg);
+        (*(s8 *)((s8 *)recordPtr + 3)) = readRomTextParam(readArg);
+        (*(s8 *)((s8 *)recordPtr + 4)) = readRomTextParam(readArg);
+        (*(s8 *)((s8 *)recordPtr + 5)) = readRomTextParam(readArg);
+        nextRecordByte = readRomTextParam(readArg);
+        recordPtr += 6;
+    } while (gTurboParamEndFlag == 0);
+    func_80028BDC(romReadPos);
 }
 

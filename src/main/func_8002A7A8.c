@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,29 +16,29 @@ typedef s32 M2C_UNK32;
 
 extern f32 D_80025CCC;
 
-void func_8002A7A8(void *arg0, void *arg1, void *arg2) {
+/* Converts a float 3x3 rotation and a translation vector into the N64 fixed-point Mtx layout (guMtxF2L-style). */ void func_8002A7A8(void *rotation, void *translation, void *mtxOut) {
     loop_goto_1:
     {
- (*(s32 *)((s8 *)arg2 + 0)) = (s32) (((s32) ((*(f32 *)((s8 *)arg0 + 0)) * 65536.0f) & 0xFFFF0000) + ((u32) (s32) ((*(f32 *)((s8 *)arg0 + 4)) * 65536.0f) >> 0x10));
+ (*(s32 *)((s8 *)mtxOut + 0)) = (s32) (((s32) ((*(f32 *)((s8 *)rotation + 0)) * 65536.0f) & 0xFFFF0000) + ((u32) (s32) ((*(f32 *)((s8 *)rotation + 4)) * 65536.0f) >> 0x10));
     }
     if (0)
     {
         goto loop_goto_1;
     }
-    (*(s32 *)((s8 *)arg2 + 4)) = (s32) ((s32) ((*(f32 *)((s8 *)arg0 + 8)) * 65536.0f) & 0xFFFF0000);
-    (*(s32 *)((s8 *)arg2 + 8)) = (s32) (((s32) ((*(f32 *)((s8 *)arg0 + 0xC)) * 65536.0f) & 0xFFFF0000) + ((u32) (s32) ((*(f32 *)((s8 *)arg0 + 0x10)) * 65536.0f) >> 0x10));
-    (*(s32 *)((s8 *)arg2 + 0xC)) = (s32) ((s32) ((*(f32 *)((s8 *)arg0 + 0x14)) * 65536.0f) & 0xFFFF0000);
-    (*(s32 *)((s8 *)arg2 + 0x10)) = (s32) (((s32) ((*(f32 *)((s8 *)arg0 + 0x18)) * 65536.0f) & 0xFFFF0000) + ((u32) (s32) ((*(f32 *)((s8 *)arg0 + 0x1C)) * 65536.0f) >> 0x10));
-    (*(s32 *)((s8 *)arg2 + 0x14)) = (s32) ((s32) ((*(f32 *)((s8 *)arg0 + 0x20)) * 65536.0f) & 0xFFFF0000);
-    (*(s32 *)((s8 *)arg2 + 0x18)) = (s32) (((s32) ((*(f32 *)((s8 *)arg1 + 0)) * 65536.0f) & 0xFFFF0000) + ((u32) (s32) ((*(f32 *)((s8 *)arg1 + 4)) * 65536.0f) >> 0x10));
-    (*(s32 *)((s8 *)arg2 + 0x1C)) = (s32) (((s32) ((*(f32 *)((s8 *)arg1 + 8)) * 65536.0f) & 0xFFFF0000) + 1);
-    (*(s32 *)((s8 *)arg2 + 0x20)) = (s32) ((((s32) ((*(f32 *)((s8 *)arg0 + 0)) * 65536.0f) << 0x10) & 0xFFFF0000) + ((s32) ((*(f32 *)((s8 *)arg0 + 4)) * 65536.0f) & 0xFFFF));
-    (*(s32 *)((s8 *)arg2 + 0x24)) = (s32) (((s32) ((*(f32 *)((s8 *)arg0 + 8)) * 65536.0f) << 0x10) & 0xFFFF0000);
-    (*(s32 *)((s8 *)arg2 + 0x28)) = (s32) ((((s32) ((*(f32 *)((s8 *)arg0 + 0xC)) * 65536.0f) << 0x10) & 0xFFFF0000) + ((s32) ((*(f32 *)((s8 *)arg0 + 0x10)) * 65536.0f) & 0xFFFF));
-    (*(s32 *)((s8 *)arg2 + 0x2C)) = (s32) (((s32) ((*(f32 *)((s8 *)arg0 + 0x14)) * 65536.0f) << 0x10) & 0xFFFF0000);
-    (*(s32 *)((s8 *)arg2 + 0x30)) = (s32) ((((s32) ((*(f32 *)((s8 *)arg0 + 0x18)) * 65536.0f) << 0x10) & 0xFFFF0000) + ((s32) ((*(f32 *)((s8 *)arg0 + 0x1C)) * 65536.0f) & 0xFFFF));
-    (*(s32 *)((s8 *)arg2 + 0x34)) = (s32) (((s32) ((*(f32 *)((s8 *)arg0 + 0x20)) * 65536.0f) << 0x10) & 0xFFFF0000);
-    (*(s32 *)((s8 *)arg2 + 0x38)) = (s32) ((((s32) ((*(f32 *)((s8 *)arg1 + 0)) * 65536.0f) << 0x10) & 0xFFFF0000) + ((s32) ((*(f32 *)((s8 *)arg1 + 4)) * 65536.0f) & 0xFFFF));
-    (*(s32 *)((s8 *)arg2 + 0x3C)) = (s32) (((s32) ((*(f32 *)((s8 *)arg1 + 8)) * 65536.0f) << 0x10) & 0xFFFF0000);
+    (*(s32 *)((s8 *)mtxOut + 4)) = (s32) ((s32) ((*(f32 *)((s8 *)rotation + 8)) * 65536.0f) & 0xFFFF0000);
+    (*(s32 *)((s8 *)mtxOut + 8)) = (s32) (((s32) ((*(f32 *)((s8 *)rotation + 0xC)) * 65536.0f) & 0xFFFF0000) + ((u32) (s32) ((*(f32 *)((s8 *)rotation + 0x10)) * 65536.0f) >> 0x10));
+    (*(s32 *)((s8 *)mtxOut + 0xC)) = (s32) ((s32) ((*(f32 *)((s8 *)rotation + 0x14)) * 65536.0f) & 0xFFFF0000);
+    (*(s32 *)((s8 *)mtxOut + 0x10)) = (s32) (((s32) ((*(f32 *)((s8 *)rotation + 0x18)) * 65536.0f) & 0xFFFF0000) + ((u32) (s32) ((*(f32 *)((s8 *)rotation + 0x1C)) * 65536.0f) >> 0x10));
+    (*(s32 *)((s8 *)mtxOut + 0x14)) = (s32) ((s32) ((*(f32 *)((s8 *)rotation + 0x20)) * 65536.0f) & 0xFFFF0000);
+    (*(s32 *)((s8 *)mtxOut + 0x18)) = (s32) (((s32) ((*(f32 *)((s8 *)translation + 0)) * 65536.0f) & 0xFFFF0000) + ((u32) (s32) ((*(f32 *)((s8 *)translation + 4)) * 65536.0f) >> 0x10));
+    (*(s32 *)((s8 *)mtxOut + 0x1C)) = (s32) (((s32) ((*(f32 *)((s8 *)translation + 8)) * 65536.0f) & 0xFFFF0000) + 1);
+    (*(s32 *)((s8 *)mtxOut + 0x20)) = (s32) ((((s32) ((*(f32 *)((s8 *)rotation + 0)) * 65536.0f) << 0x10) & 0xFFFF0000) + ((s32) ((*(f32 *)((s8 *)rotation + 4)) * 65536.0f) & 0xFFFF));
+    (*(s32 *)((s8 *)mtxOut + 0x24)) = (s32) (((s32) ((*(f32 *)((s8 *)rotation + 8)) * 65536.0f) << 0x10) & 0xFFFF0000);
+    (*(s32 *)((s8 *)mtxOut + 0x28)) = (s32) ((((s32) ((*(f32 *)((s8 *)rotation + 0xC)) * 65536.0f) << 0x10) & 0xFFFF0000) + ((s32) ((*(f32 *)((s8 *)rotation + 0x10)) * 65536.0f) & 0xFFFF));
+    (*(s32 *)((s8 *)mtxOut + 0x2C)) = (s32) (((s32) ((*(f32 *)((s8 *)rotation + 0x14)) * 65536.0f) << 0x10) & 0xFFFF0000);
+    (*(s32 *)((s8 *)mtxOut + 0x30)) = (s32) ((((s32) ((*(f32 *)((s8 *)rotation + 0x18)) * 65536.0f) << 0x10) & 0xFFFF0000) + ((s32) ((*(f32 *)((s8 *)rotation + 0x1C)) * 65536.0f) & 0xFFFF));
+    (*(s32 *)((s8 *)mtxOut + 0x34)) = (s32) (((s32) ((*(f32 *)((s8 *)rotation + 0x20)) * 65536.0f) << 0x10) & 0xFFFF0000);
+    (*(s32 *)((s8 *)mtxOut + 0x38)) = (s32) ((((s32) ((*(f32 *)((s8 *)translation + 0)) * 65536.0f) << 0x10) & 0xFFFF0000) + ((s32) ((*(f32 *)((s8 *)translation + 4)) * 65536.0f) & 0xFFFF));
+    (*(s32 *)((s8 *)mtxOut + 0x3C)) = (s32) (((s32) ((*(f32 *)((s8 *)translation + 8)) * 65536.0f) << 0x10) & 0xFFFF0000);
 }
 

@@ -1,18 +1,18 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-extern s32 D_801253C0;
-extern u32 D_801253C4;
+extern s32 dmaHeapCursor;
+extern u32 dmaHeapFree;
 
-s32 func_800E61EC(u32 arg0) {
-    s32 old;
-    s32 aligned;
+/* Bump-allocates size bytes (16-byte aligned) from the DMA heap, returning 0 when the free space is too small */ s32 func_800E61EC(u32 size) {
+    s32 cursorBefore;
+    s32 alignedStart;
 
-    if (D_801253C4 >= arg0) {
-        old = D_801253C0;
-        aligned = (old + 0xF) & ~0xF;
-        D_801253C0 = arg0 + aligned;
-        D_801253C4 = D_801253C4 - (D_801253C0 - old);
-        return aligned;
+    if (dmaHeapFree >= size) {
+        cursorBefore = dmaHeapCursor;
+        alignedStart = (cursorBefore + 0xF) & ~0xF;
+        dmaHeapCursor = size + alignedStart;
+        dmaHeapFree = dmaHeapFree - (dmaHeapCursor - cursorBefore);
+        return alignedStart;
     }
     return 0;
 }

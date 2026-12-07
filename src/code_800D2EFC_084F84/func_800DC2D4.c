@@ -1,70 +1,84 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-extern char D_80096F2C[];
-extern char D_80096F30[];
+extern char circleCosTable[];
+extern char circleSinTable[];
 
-void func_800DC2D4(void *arg0, void *arg1, s16 arg2, s32 arg3, u16 arg4, u16 arg5, void *arg6)
+typedef struct {
+    s16 x;
+    s16 y;
+    u16 z;
+    s16 flag;
+    s16 s;
+    s16 t;
+    u8 rgba[4];
+} QuadVtx;
+
+/* Builds a textured quad of four 16-byte vertices centred on origin: the corners are the square rotated by the circle table entry for angleIdx and scaled by radius; each vertex takes the colour from color and the texture scale from scaleX and scaleY. */
+void func_800DC2D4(u16 *origin, u8 *color, s16 radius, s32 angleIdx, u16 scaleX, u16 scaleY, QuadVtx *verts)
 {
-    volatile u16 sp0;
-    volatile u16 sp2;
+    volatile u16 cosPart;
+    volatile u16 sinPart;
     s32 t;
-    s32 v;
-    s32 off;
-    s32 tf;
-    s32 ty;
+    s32 pad;
+    s32 tableOff;
+    s32 cosScaled;
+    s32 sinScaled;
     f32 scale;
     s32 temp;
 
-    temp = arg3 + 0x2D;
+    temp = angleIdx + 0x2D;
     t = temp;
-    do { off = t; } while (0);
-    if ((s16)t >= 0x48) off = arg3 - 0x1B;
-    off = ((s32)((s16)off << 16)) >> 13;
-    scale = (f32)arg2;
-    tf = (s32)(scale * *(f32 *)(D_80096F2C + off));
-    sp0 = (u16)tf;
-    ty = (s32)(scale * *(f32 *)(D_80096F30 + off));
-    sp2 = (u16)ty;
+    do { tableOff = t; } while (0);
+    if ((s16)t >= 0x48) tableOff = angleIdx - 0x1B;
+    tableOff = ((s32)((s16)tableOff << 16)) >> 13;
+    scale = (f32)radius;
+    cosScaled = (s32)(scale * *(f32 *)(circleCosTable + tableOff));
+    cosPart = (u16)cosScaled;
+    sinScaled = (s32)(scale * *(f32 *)(circleSinTable + tableOff));
+    sinPart = (u16)sinScaled;
 
-    *(s16 *)((s8 *)arg6 + 0x0) = (s16)(tf + *(u16 *)((s8 *)arg0 + 0));
-    *(s16 *)((s8 *)arg6 + 0x2) = (s16)(sp2 + *(u16 *)((s8 *)arg0 + 2));
-    *(u16 *)((s8 *)arg6 + 0x4) = *(u16 *)((s8 *)arg0 + 4);
-    *(s16 *)((s8 *)arg6 + 0x6) = 0;
-    *(s16 *)((s8 *)arg6 + 0x8) = 0;
-    *(s16 *)((s8 *)arg6 + 0xA) = 0;
-    *(u8 *)((s8 *)arg6 + 0xC) = *(u8 *)((s8 *)arg1 + 0);
-    *(u8 *)((s8 *)arg6 + 0xD) = *(u8 *)((s8 *)arg1 + 1);
-    *(u8 *)((s8 *)arg6 + 0xE) = *(u8 *)((s8 *)arg1 + 2);
-    *(u8 *)((s8 *)arg6 + 0xF) = *(u8 *)((s8 *)arg1 + 3);
-    *(s16 *)((s8 *)arg6 + 0x10) = (s16)(sp2 + *(u16 *)((s8 *)arg0 + 0));
-    *(s16 *)((s8 *)arg6 + 0x12) = (s16)(-sp0 + *(u16 *)((s8 *)arg0 + 2));
-    *(u16 *)((s8 *)arg6 + 0x14) = *(u16 *)((s8 *)arg0 + 4);
-    *(s16 *)((s8 *)arg6 + 0x16) = 0;
-    *(s16 *)((s8 *)arg6 + 0x18) = arg4 << 6;
-    *(s16 *)((s8 *)arg6 + 0x1A) = 0;
-    *(u8 *)((s8 *)arg6 + 0x1C) = *(u8 *)((s8 *)arg1 + 0);
-    *(u8 *)((s8 *)arg6 + 0x1D) = *(u8 *)((s8 *)arg1 + 1);
-    *(u8 *)((s8 *)arg6 + 0x1E) = *(u8 *)((s8 *)arg1 + 2);
-    *(u8 *)((s8 *)arg6 + 0x1F) = *(u8 *)((s8 *)arg1 + 3);
-    *(s16 *)((s8 *)arg6 + 0x20) = (s16)(-sp0 + *(u16 *)((s8 *)arg0 + 0));
-    *(s16 *)((s8 *)arg6 + 0x22) = (s16)(-sp2 + *(u16 *)((s8 *)arg0 + 2));
-    *(u16 *)((s8 *)arg6 + 0x24) = *(u16 *)((s8 *)arg0 + 4);
-    *(s16 *)((s8 *)arg6 + 0x26) = 0;
-    *(s16 *)((s8 *)arg6 + 0x28) = arg4 << 6;
-    *(s16 *)((s8 *)arg6 + 0x2A) = arg5 << 6;
-    *(u8 *)((s8 *)arg6 + 0x2C) = *(u8 *)((s8 *)arg1 + 0);
-    *(u8 *)((s8 *)arg6 + 0x2D) = *(u8 *)((s8 *)arg1 + 1);
-    *(u8 *)((s8 *)arg6 + 0x2E) = *(u8 *)((s8 *)arg1 + 2);
-    *(u8 *)((s8 *)arg6 + 0x2F) = *(u8 *)((s8 *)arg1 + 3);
-    *(s16 *)((s8 *)arg6 + 0x30) = (s16)(-sp2 + *(u16 *)((s8 *)arg0 + 0));
-    *(s16 *)((s8 *)arg6 + 0x32) = (s16)(sp0 + *(u16 *)((s8 *)arg0 + 2));
-    *(u16 *)((s8 *)arg6 + 0x34) = *(u16 *)((s8 *)arg0 + 4);
-    *(s16 *)((s8 *)arg6 + 0x36) = 0;
-    *(s16 *)((s8 *)arg6 + 0x38) = 0;
-    *(s16 *)((s8 *)arg6 + 0x3A) = arg5 << 6;
-    *(u8 *)((s8 *)arg6 + 0x3C) = *(u8 *)((s8 *)arg1 + 0);
-    *(u8 *)((s8 *)arg6 + 0x3D) = *(u8 *)((s8 *)arg1 + 1);
-    *(u8 *)((s8 *)arg6 + 0x3E) = *(u8 *)((s8 *)arg1 + 2);
-    *(u8 *)((s8 *)arg6 + 0x3F) = *(u8 *)((s8 *)arg1 + 3);
+    verts[0].x = (s16)(cosScaled + origin[0]);
+    verts[0].y = (s16)(sinPart + origin[1]);
+    verts[0].z = origin[2];
+    verts[0].flag = 0;
+    verts[0].s = 0;
+    verts[0].t = 0;
+    verts[0].rgba[0] = color[0];
+    verts[0].rgba[1] = color[1];
+    verts[0].rgba[2] = color[2];
+    verts[0].rgba[3] = color[3];
+
+    verts[1].x = (s16)(sinPart + origin[0]);
+    verts[1].y = (s16)(-cosPart + origin[1]);
+    verts[1].z = origin[2];
+    verts[1].flag = 0;
+    verts[1].s = scaleX << 6;
+    verts[1].t = 0;
+    verts[1].rgba[0] = color[0];
+    verts[1].rgba[1] = color[1];
+    verts[1].rgba[2] = color[2];
+    verts[1].rgba[3] = color[3];
+
+    verts[2].x = (s16)(-cosPart + origin[0]);
+    verts[2].y = (s16)(-sinPart + origin[1]);
+    verts[2].z = origin[2];
+    verts[2].flag = 0;
+    verts[2].s = scaleX << 6;
+    verts[2].t = scaleY << 6;
+    verts[2].rgba[0] = color[0];
+    verts[2].rgba[1] = color[1];
+    verts[2].rgba[2] = color[2];
+    verts[2].rgba[3] = color[3];
+
+    verts[3].x = (s16)(-sinPart + origin[0]);
+    verts[3].y = (s16)(cosPart + origin[1]);
+    verts[3].z = origin[2];
+    verts[3].flag = 0;
+    verts[3].s = 0;
+    verts[3].t = scaleY << 6;
+    verts[3].rgba[0] = color[0];
+    verts[3].rgba[1] = color[1];
+    verts[3].rgba[2] = color[2];
+    verts[3].rgba[3] = color[3];
 }
 

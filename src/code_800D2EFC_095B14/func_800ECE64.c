@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_80108220;
+extern void *raceHudBase;
 
-void func_800ECE64(void) {
-    M2C_FIELD(D_80108220, s8 *, 0x893) = 1;
+/* Sets the race HUD menu-ready flag (raceHudBase+0x893) to 1; updateRaceHudMenu calls it before starting the menu slide-in animations. */ /* Sets the race HUD menu-ready flag (raceHudBase+0x893) to 1 once the menu animations have been started. */ void func_800ECE64(void) {
+    M2C_FIELD(raceHudBase, s8 *, 0x893) = 1;
 }
 

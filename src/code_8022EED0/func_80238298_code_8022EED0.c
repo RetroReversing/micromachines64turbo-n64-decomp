@@ -1,51 +1,52 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 extern unsigned char D_800BBC4D[];
-s32 func_80031B14();
-s32 func_800570B8();
-s32 func_800572EC();
-s32 func_80068454();
-s32 func_800684A0();
-s32 func_800E6C9C();
-s32 func_80237CB0_code_8022EED0();
-extern void *D_80096A0C;
-extern u8 D_800BBC4C;
+s32 playSfx();
+s32 isMenuAnimRunning();
+s32 startMenuAnim();
+s32 getPadHeldButtons();
+s32 getPadPressedBits();
+s32 startMenuTransition();
+s32 drawStandingsRows();
+extern void *gameState;
+extern u8 standingsMenuState;
 extern u8 D_80247A20;
 extern s32 D_80247A24;
+
+/* Handles pad input for the standings menu: moves the row cursor (clamped to the list), plays the cursor sound, and on confirm starts the close animations and transition. */
 s32 func_80238298_code_8022EED0(void)
 {
-  s16 temp_v0_3;
-  s16 temp_v0_4;
-  s32 temp_a0;
-  s32 temp_s0;
-  s32 temp_s1;
-  s32 temp_s2;
-  s32 temp_v0;
+  s16 newRow;
+  s16 nextRow;
+  s32 oldRow;
+  s32 pressed;
+  s32 standingsReady;
   volatile short pad;
-  s32 temp_v0_2;
-  s32 var_v0;
+  s32 changed;
+  s32 held;
+  s32 result;
   do
   {
-    temp_s0 = func_800684A0();
-    temp_v0_2 = temp_s0 ^ D_80247A24;
-    D_80247A24 = temp_s0 & 0xFFFF;
+    pressed = getPadPressedBits();
+    changed = pressed ^ D_80247A24;
+    D_80247A24 = pressed & 0xFFFF;
     do
     {
-      temp_s0 = temp_v0_2 & D_80247A24;
+      pressed = changed & D_80247A24;
     }
     while (0);
-    temp_s2 = func_80068454();
-    temp_s1 = func_80237CB0_code_8022EED0();
+    held = getPadHeldButtons();
+    standingsReady = drawStandingsRows();
   }
   while (0);
-  switch (D_800BBC4C)
+  switch (standingsMenuState)
   {
   case 1:
     break;
   case 0:
-    if (!(func_800570B8(D_800BBC4D[0]) & 0xFF))
+    if (!(isMenuAnimRunning(D_800BBC4D[0]) & 0xFF))
     {
-      if (temp_s1 & 0xFF)
+      if (standingsReady & 0xFF)
       {
         D_800BBC4D[-1] = 1;
       }
@@ -58,64 +59,64 @@ s32 func_80238298_code_8022EED0(void)
   }
   do
   {
-    if ((temp_s0 & 0x200) || ((temp_s2 & 4) != 0))
+    if ((pressed & 0x200) || ((held & 4) != 0))
     {
-      temp_a0 = *((s16 *) (((s8 *) D_80096A0C) + 0x34C0));
-      temp_v0_3 = temp_a0 - 1;
-      *((s16 *) (((s8 *) D_80096A0C) + 0x34C0)) = temp_v0_3;
-      if (((s16) temp_v0_3) < 0)
+      oldRow = *((s16 *) (((s8 *) gameState) + 0x34C0));
+      newRow = oldRow - 1;
+      *((s16 *) (((s8 *) gameState) + 0x34C0)) = newRow;
+      if (((s16) newRow) < 0)
       {
-        *((s16 *) (((s8 *) D_80096A0C) + 0x34C0)) = 0;
+        *((s16 *) (((s8 *) gameState) + 0x34C0)) = 0;
       }
-      if ((D_80247A20 != 0) && ((*((s16 *) (((s8 *) D_80096A0C) + 0x34C0))) < 2))
+      if ((D_80247A20 != 0) && ((*((s16 *) (((s8 *) gameState) + 0x34C0))) < 2))
       {
-        *((s16 *) (((s8 *) D_80096A0C) + 0x34C0)) = 2;
+        *((s16 *) (((s8 *) gameState) + 0x34C0)) = 2;
       }
-      if (temp_a0 != (*((s16 *) (((s8 *) D_80096A0C) + 0x34C0))))
+      if (oldRow != (*((s16 *) (((s8 *) gameState) + 0x34C0))))
       {
-        func_80031B14(0);
+        playSfx(0);
       }
     }
-    if ((temp_s0 & 0x100) || ((temp_s2 & 8) != 0))
+    if ((pressed & 0x100) || ((held & 8) != 0))
     {
-      temp_v0_4 = ((u16) (*((s16 *) (((s8 *) D_80096A0C) + 0x34C0)))) + 1;
-      *((s16 *) (((s8 *) D_80096A0C) + 0x34C0)) = temp_v0_4;
-      if (temp_v0_4 >= 5)
+      nextRow = ((u16) (*((s16 *) (((s8 *) gameState) + 0x34C0)))) + 1;
+      *((s16 *) (((s8 *) gameState) + 0x34C0)) = nextRow;
+      if (nextRow >= 5)
       {
-        *((s16 *) (((s8 *) D_80096A0C) + 0x34C0)) = 4;
+        *((s16 *) (((s8 *) gameState) + 0x34C0)) = 4;
       }
       else
       {
-        func_80031B14(0);
+        playSfx(0);
       }
     }
-    var_v0 = 0;
-    if (temp_s0 & 0x9000)
+    result = 0;
+    if (pressed & 0x9000)
     {
-      func_80031B14(6);
+      playSfx(6);
       {
-        u8 *p = &D_800BBC4C;
+        u8 *p = &standingsMenuState;
         *p = 2;
-        func_800572EC(p + 1, 3, 0xF, 0xF, 0, 0x140, 1);
-        func_800572EC(p + 2, 3, 0xF, 0, 0x37, 0, 1);
-        func_800572EC(p + 3, 3, 0xF, 0xF, 0, 0x140, 1);
+        startMenuAnim(p + 1, 3, 0xF, 0xF, 0, 0x140, 1);
+        startMenuAnim(p + 2, 3, 0xF, 0, 0x37, 0, 1);
+        startMenuAnim(p + 3, 3, 0xF, 0xF, 0, 0x140, 1);
       }
-      func_800E6C9C(6, 3);
-      func_80031B14(0xA);
+      startMenuTransition(6, 3);
+      playSfx(0xA);
       return 0;
     }
   }
   while (0);
   return 0;
 Lcase2:
-  if (func_800570B8(D_800BBC4D[0]) & 0xFF)
+  if (isMenuAnimRunning(D_800BBC4D[0]) & 0xFF)
   {
     goto Lret0;
   }
-  if (temp_s1 & 0xFF)
+  if (standingsReady & 0xFF)
   {
-    var_v0 = 1;
-    return var_v0;
+    result = 1;
+    return result;
   }
 Lret0:
   return 0;

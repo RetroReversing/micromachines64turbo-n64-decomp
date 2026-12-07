@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,93 +14,93 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 func_8002C53C(void);                                /* extern */
-void *func_8002CC90();                              /* extern */
-extern void *D_80096A0C;
-extern s32 D_800AD1B4;
-extern u8 D_800BD998;
-extern s32 D_800BD9A0;
-extern s32 D_800BD9C0;
+u8 getActivePadMask(void);                                /* extern */
+void *getPadInput();                              /* extern */
+extern void *gameState;
+extern s32 gPadButtons;
+extern u8 gActivePadCount;
+extern s32 gMappedPadButtons;
+extern s32 gRawPadButtons;
 
-void func_800681C8(s32 arg0) {
-    int arg0_flag;
-    s32 temp_a3;
-    s32 temp_a3_1;
-    s32 temp_v0;
-    s32 var_a0;
-    s32 var_a2;
-    s32 var_v1;
-    u8 temp_v1;
-    void *var_a1;
-    void *var_v0;
-    void *base;
+/* Reads all four controllers into the raw and mapped button tables, sets the pad-0 button word, and counts active pads. */ void func_800681C8(s32 useMapping) {
+    int mappingEnabled;
+    s32 slotIndex;
+    s32 slotIndexNext;
+    s32 activePadMask;
+    s32 secondaryMap;
+    s32 padIndex;
+    s32 primaryMap;
+    u8 playerSlot;
+    void *padInput;
+    void *playerState;
+    void *gameStateBase;
 
-    temp_v0 = func_8002C53C();
-    D_800BD998 = 0;
-    var_a1 = func_8002CC90();
-    var_a2 = 0;
-    base = D_80096A0C;
+    activePadMask = getActivePadMask();
+    gActivePadCount = 0;
+    padInput = getPadInput();
+    padIndex = 0;
+    gameStateBase = gameState;
     do {
-        var_v0 = base + var_a2;
-        temp_v1 = (*(u8 *)((s8 *)var_v0 + 0x79));
-        if (temp_v1 < 8U) {
-             arg0_flag = arg0 & 0xFF; 
-            if (arg0_flag) {
-                do { do { do { temp_a3 = (s32) (temp_v1 << 0x18) >> 0x17; } while (0); } while (0); } while (0);
-                temp_a3_1 = temp_a3 + 1;
-                var_v1 = 0;
-                var_a0 = 0;
-                if ((*(u16 *)((s8 *)var_a1 + 2)) & 0x1000) {
-                    var_v1 = 0x1000;
-                    var_a0 = 0x1000;
+        playerState = gameStateBase + padIndex;
+        playerSlot = (*(u8 *)((s8 *)playerState + 0x79));
+        if (playerSlot < 8U) {
+             mappingEnabled = useMapping & 0xFF; 
+            if (mappingEnabled) {
+                do { do { do { slotIndex = (s32) (playerSlot << 0x18) >> 0x17; } while (0); } while (0); } while (0);
+                slotIndexNext = slotIndex + 1;
+                primaryMap = 0;
+                secondaryMap = 0;
+                if ((*(u16 *)((s8 *)padInput + 2)) & 0x1000) {
+                    primaryMap = 0x1000;
+                    secondaryMap = 0x1000;
                 }
-                if ((*(u16 *)((s8 *)var_a1 + 2)) & 0x800) {
-                    var_v1 |= 0x200;
+                if ((*(u16 *)((s8 *)padInput + 2)) & 0x800) {
+                    primaryMap |= 0x200;
                 }
-                if ((*(u16 *)((s8 *)var_a1 + 2)) & 0x400) {
-                    var_v1 |= 0x100;
+                if ((*(u16 *)((s8 *)padInput + 2)) & 0x400) {
+                    primaryMap |= 0x100;
                 }
-                if ((*(u16 *)((s8 *)var_a1 + 2)) & 0x200) {
-                    var_v1 |= 0x4000;
+                if ((*(u16 *)((s8 *)padInput + 2)) & 0x200) {
+                    primaryMap |= 0x4000;
                 } else {
-                    var_v1 |= 0x8000;
+                    primaryMap |= 0x8000;
                 }
-                if ((*(u16 *)((s8 *)var_a1 + 2)) & 0x20) {
-                    var_v1 |= 0x2026;
+                if ((*(u16 *)((s8 *)padInput + 2)) & 0x20) {
+                    primaryMap |= 0x2026;
                 }
-                if ((*(u16 *)((s8 *)var_a1 + 2)) & 0x100) {
-                    var_v1 |= 0x10;
+                if ((*(u16 *)((s8 *)padInput + 2)) & 0x100) {
+                    primaryMap |= 0x10;
                 }
-                if ((*(u16 *)((s8 *)var_a1 + 2)) & 4) {
-                    var_a0 |= 0x200;
+                if ((*(u16 *)((s8 *)padInput + 2)) & 4) {
+                    secondaryMap |= 0x200;
                 }
-                if ((*(u16 *)((s8 *)var_a1 + 2)) & 8) {
-                    var_a0 |= 0x100;
+                if ((*(u16 *)((s8 *)padInput + 2)) & 8) {
+                    secondaryMap |= 0x100;
                 }
-                if ((*(u16 *)((s8 *)var_a1 + 2)) & 1) {
-                    var_a0 |= 0x4000;
+                if ((*(u16 *)((s8 *)padInput + 2)) & 1) {
+                    secondaryMap |= 0x4000;
                 } else {
-                    var_a0 |= 0x8000;
+                    secondaryMap |= 0x8000;
                 }
-                if ((*(u16 *)((s8 *)var_a1 + 2)) & 0x10) {
-                    var_a0 |= 0x2026;
+                if ((*(u16 *)((s8 *)padInput + 2)) & 0x10) {
+                    secondaryMap |= 0x2026;
                 }
-                if ((*(u16 *)((s8 *)var_a1 + 2)) & 2) {
-                    var_a0 |= 0x10;
+                if ((*(u16 *)((s8 *)padInput + 2)) & 2) {
+                    secondaryMap |= 0x10;
                 }
-                (&D_800BD9A0)[temp_a3] = var_v1;
-                (&D_800BD9A0)[temp_a3_1] = var_a0;
+                (&gMappedPadButtons)[slotIndex] = primaryMap;
+                (&gMappedPadButtons)[slotIndexNext] = secondaryMap;
             } else {
-                (&D_800BD9A0)[(*(s8 *)((s8 *)(base + var_a2) + 0x79))] = (s32) (*(u16 *)((s8 *)var_a1 + 2));
+                (&gMappedPadButtons)[(*(s8 *)((s8 *)(gameStateBase + padIndex) + 0x79))] = (s32) (*(u16 *)((s8 *)padInput + 2));
             }
         }
-        (&D_800BD9C0)[var_a2] = (s32) (*(u16 *)((s8 *)var_a1 + 2));
-        var_a1 += 0x18;
-        if (temp_v0 & (1 << var_a2) & 0xFF) {
-            D_800BD998 += 1;
+        (&gRawPadButtons)[padIndex] = (s32) (*(u16 *)((s8 *)padInput + 2));
+        padInput += 0x18;
+        if (activePadMask & (1 << padIndex) & 0xFF) {
+            gActivePadCount += 1;
         }
-        var_a2 += 1;
-    } while (var_a2 < 4);
-    D_800AD1B4 = D_800BD9C0;
+        padIndex += 1;
+    } while (padIndex < 4);
+    gPadButtons = gRawPadButtons;
 }
 

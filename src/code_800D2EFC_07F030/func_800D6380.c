@@ -1,27 +1,27 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 s32 func_80060BE8();
-s32 func_800D4FB0();
-s32 func_800D5600();
-void func_800D6380(void *arg0)
+s32 stepProjectile();
+s32 freeObject();
+/* Steps a projectile; on a hit of type 7 it runs the impact effect with a recoil scaled from its speed, then frees the projectile. */ /* Steps a projectile; if it hit something, plays a recoil sound for hit type 7 and then frees the projectile. */ void func_800D6380(void *projectile)
 {
-  void *arg0_plus_10;
-  u16 sp10[0x14];
-  s32 var_v0;
-  func_800D4FB0(arg0, sp10, 0, 0);
-  if ((*((s16 *) (((char *) arg0) + 0x3C))) != 0)
+  void *projectilePos;
+  u16 hitInfo[0x14];
+  s32 recoil;
+  stepProjectile(projectile, hitInfo, 0, 0);
+  if ((*((s16 *) (((char *) projectile) + 0x3C))) != 0)
   {
-    if (sp10[0x13] == 7)
+    if (hitInfo[0x13] == 7)
     {
       do
       {
-        var_v0 = -(*((s16 *) (((char *) arg0) + 0x34)));
+        recoil = -(*((s16 *) (((char *) projectile) + 0x34)));
       }
       while (0);
-      arg0_plus_10 = arg0 + 0x10;
-      func_80060BE8(arg0_plus_10, var_v0 / 0x4, 0);
+      projectilePos = projectile + 0x10;
+      func_80060BE8(projectilePos, recoil / 0x4, 0);
     }
-    func_800D5600(arg0);
+    freeObject(projectile);
   }
 }
 

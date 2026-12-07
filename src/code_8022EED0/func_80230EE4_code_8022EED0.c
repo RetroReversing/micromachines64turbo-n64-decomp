@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,70 +23,70 @@ typedef struct {
 } Record_D_8022E2A0;
 extern Record_D_8022E2A0 D_8022E2A0;
 
-void func_80029B4C();
-void func_80029BE8();
+void normalizeVec3();
+void vec3Cross();
 extern f32 D_8022E2AC;
 extern f32 D_8022E2B0;
 extern f32 D_8022E2B4;
 extern f64 D_8022E2B8;
 extern char D_80244056[];
-extern char D_80248160[];
+extern char trackNormalBytes[];
 extern char D_80248161[];
 extern char D_80248162[];
 
-void func_80230EE4_code_8022EED0(s32 arg0, s32 arg1) {
+/* Builds six edge vectors around a track segment, averages their cross products into a normal, and stores it as signed bytes in trackNormalBytes. */ /* Builds six edge vectors around a track segment, averages their cross products into a normal, and stores it as signed bytes in trackNormalBytes. */ void func_80230EE4_code_8022EED0(s32 segmentIndex, s32 rowIndex) {
     struct { f32 sp10[3]; unsigned char gap_1C[4]; f32 sp20[3]; unsigned char gap_2C[4]; f32 sp30[3]; f32 sp3C[3]; f32 sp48[3]; f32 sp54[3]; f32 sp60[3]; f32 sp6C[3]; } repair_stack_record;
     struct { u8 sp78[0xC]; u8 sp84[0xC]; u8 sp90[0xC]; u8 sp9C[0xC]; u8 spA8[0xC]; u8 spB4[0xC]; } repair_stack_record_;
-    s32 temp_a0;
-    s32 temp_a0_2;
-    s32 temp_a0_2_web;
-    s32 temp_a1;
-    s32 temp_a1_web;
-    s32 var_a0;
+    s32 rowOffset;
+    s32 neighborBase;
+    s32 normalOffset;
+    s32 segmentOffset;
+    s32 sampleOffset;
+    s32 sampleIndex;
     s32 temp_v0;
-    void *temp_a1_2;
-    void *temp_a2;
-    void *temp_a3;
-    void *temp_t0;
-    void *temp_v0p;
-    s32 temp;
-    f64 scale;
+    void *neighborPtr;
+    void *rowData;
+    void *centerPtr;
+    void *segmentPtr;
+    void *sampleVec;
+    s32 rowBase;
+    f64 normalScale;
 
     __repair_rows: { *(Record_D_8022E2A0 *)repair_stack_record.sp10 = D_8022E2A0;
     repair_stack_record.sp30[0] = 0;
-    { u32 row = (u16)arg1;
-    temp_a2 = D_80244056;
-    temp_a0 = ((((row << 3) - row) << 3) + row) << 1;
-    temp = temp_a0 + temp_a2; }
-    temp_a1 = (arg0 & 0xFFFF) * 2;
-    temp_t0 = temp_a1 + temp;
+    { u32 row = (u16)rowIndex;
+    rowData = D_80244056;
+    rowOffset = ((((row << 3) - row) << 3) + row) << 1;
+    rowBase = rowOffset + rowData; }
+    segmentOffset = (segmentIndex & 0xFFFF) * 2;
+    segmentPtr = segmentOffset + rowBase;
     }
 if (0) goto __repair_rows;
     {
-    s32 first = *(s16 *)temp_t0;
-    temp_a2 += 0x72;
-    temp_a3 = (void *)(temp_a1 + (temp_a0 + (s32)temp_a2));
-    first -= *(s16 *)temp_a3;
-    repair_stack_record.sp30[1] = (f32)first;
+    s32 firstDelta = *(s16 *)segmentPtr;
+    rowData += 0x72;
+    centerPtr = (void *)(segmentOffset + (rowOffset + (s32)rowData));
+    firstDelta -= *(s16 *)centerPtr;
+    repair_stack_record.sp30[1] = (f32)firstDelta;
     }
     repair_stack_record.sp30[2] = D_8022E2AC;
     repair_stack_record.sp3C[0] = D_8022E2B0;
-    repair_stack_record.sp3C[1] = (f32) ((*(s16 *)((s8 *)temp_a3 + 2)) - (*(s16 *)((s8 *)temp_a3 + 0)));
+    repair_stack_record.sp3C[1] = (f32) ((*(s16 *)((s8 *)centerPtr + 2)) - (*(s16 *)((s8 *)centerPtr + 0)));
     repair_stack_record.sp3C[2] = 0;
     repair_stack_record.sp48[0] = D_8022E2B0;
-    temp_a2 += 0x72;
-    temp_a0_2_web = temp_a0 + (s8 *)temp_a2;
-    temp_a1_2 = temp_a1 + temp_a0_2_web;
-    repair_stack_record.sp48[1] = (f32) ((*(s16 *)((s8 *)temp_a1_2 + 2)) - (*(s16 *)((s8 *)temp_a3 + 0)));
+    rowData += 0x72;
+    normalOffset = rowOffset + (s8 *)rowData;
+    neighborPtr = segmentOffset + normalOffset;
+    repair_stack_record.sp48[1] = (f32) ((*(s16 *)((s8 *)neighborPtr + 2)) - (*(s16 *)((s8 *)centerPtr + 0)));
     repair_stack_record.sp48[2] = D_8022E2B0;
     repair_stack_record.sp54[0] = 0;
-    repair_stack_record.sp54[1] = (f32) ((*(s16 *)((s8 *)temp_a1_2 + 0)) - (*(s16 *)((s8 *)temp_a3 + 0)));
+    repair_stack_record.sp54[1] = (f32) ((*(s16 *)((s8 *)neighborPtr + 0)) - (*(s16 *)((s8 *)centerPtr + 0)));
     repair_stack_record.sp54[2] = D_8022E2B0;
     repair_stack_record.sp60[0] = D_8022E2AC;
-    repair_stack_record.sp60[1] = (f32) ((*(s16 *)((s8 *)temp_a3 + (-2))) - (*(s16 *)((s8 *)temp_a3 + 0)));
+    repair_stack_record.sp60[1] = (f32) ((*(s16 *)((s8 *)centerPtr + (-2))) - (*(s16 *)((s8 *)centerPtr + 0)));
     repair_stack_record.sp60[2] = 0;
     repair_stack_record.sp6C[0] = D_8022E2AC;
-    repair_stack_record.sp6C[1] = (f32) ((*(s16 *)((s8 *)temp_t0 + (-2))) - (*(s16 *)((s8 *)temp_a3 + 0)));
+    repair_stack_record.sp6C[1] = (f32) ((*(s16 *)((s8 *)segmentPtr + (-2))) - (*(s16 *)((s8 *)centerPtr + 0)));
     repair_stack_record.sp6C[2] = D_8022E2AC;
     {
         f32 *p30 = repair_stack_record.sp30;
@@ -95,38 +95,38 @@ if (0) goto __repair_rows;
         f32 *p54;
         f32 *p60;
         f32 *p6C;
-        func_80029BE8(p3C, p30, repair_stack_record_.sp78);
+        vec3Cross(p3C, p30, repair_stack_record_.sp78);
         p48 = repair_stack_record.sp48;
-        func_80029BE8(p48, p3C, repair_stack_record_.sp84);
+        vec3Cross(p48, p3C, repair_stack_record_.sp84);
         p54 = repair_stack_record.sp54;
-        func_80029BE8(p54, p48, repair_stack_record_.sp90);
+        vec3Cross(p54, p48, repair_stack_record_.sp90);
         p60 = repair_stack_record.sp60;
-        func_80029BE8(p60, p54, repair_stack_record_.sp9C);
+        vec3Cross(p60, p54, repair_stack_record_.sp9C);
         p6C = repair_stack_record.sp6C;
-        func_80029BE8(p6C, p60, repair_stack_record_.spA8);
-        func_80029BE8(p30, p6C, repair_stack_record_.spB4);
+        vec3Cross(p6C, p60, repair_stack_record_.spA8);
+        vec3Cross(p30, p6C, repair_stack_record_.spB4);
     }
-    var_a0 = 0;
+    sampleIndex = 0;
     do {
-        temp_a1_web = ((var_a0 & 0xFF) * 0xC);
-        temp_v0p = repair_stack_record_.sp78 + temp_a1_web;
-        repair_stack_record.sp10[0] += (*(f32 *)((s8 *)temp_v0p + 0));
-        repair_stack_record.sp10[1] += (*(f32 *)((s8 *)temp_v0p + 4));
-        repair_stack_record.sp10[2] += (*(f32 *)((s8 *)temp_v0p + 8));
-        var_a0 += 1;
-    } while ((var_a0 & 0xFF) != 6);
+        sampleOffset = ((sampleIndex & 0xFF) * 0xC);
+        sampleVec = repair_stack_record_.sp78 + sampleOffset;
+        repair_stack_record.sp10[0] += (*(f32 *)((s8 *)sampleVec + 0));
+        repair_stack_record.sp10[1] += (*(f32 *)((s8 *)sampleVec + 4));
+        repair_stack_record.sp10[2] += (*(f32 *)((s8 *)sampleVec + 8));
+        sampleIndex += 1;
+    } while ((sampleIndex & 0xFF) != 6);
     repair_stack_record.sp10[0] /= D_8022E2B4;
     repair_stack_record.sp10[1] /= D_8022E2B4;
     repair_stack_record.sp10[2] /= D_8022E2B4;
-    func_80029B4C(repair_stack_record.sp10, repair_stack_record.sp20);
+    normalizeVec3(repair_stack_record.sp10, repair_stack_record.sp20);
     do {
-        f64 x;
-        temp_a0_2_web = ((arg0 & 0xFFFF) * 3) + ((arg1 & 0xFFFF) * 0xAB);
-        x = repair_stack_record.sp20[0];
-        scale = D_8022E2B8;
-        *(D_80248160 + temp_a0_2_web) = (s8) (s32) (x * scale);
-        *(D_80248161 + temp_a0_2_web) = (s8) (s32) ((f64) repair_stack_record.sp20[1] * scale);
-        *(D_80248162 + temp_a0_2_web) = (s8) (s32) ((f64) repair_stack_record.sp20[2] * scale);
+        f64 normalX;
+        normalOffset = ((segmentIndex & 0xFFFF) * 3) + ((rowIndex & 0xFFFF) * 0xAB);
+        normalX = repair_stack_record.sp20[0];
+        normalScale = D_8022E2B8;
+        *(trackNormalBytes + normalOffset) = (s8) (s32) (normalX * normalScale);
+        *(D_80248161 + normalOffset) = (s8) (s32) ((f64) repair_stack_record.sp20[1] * normalScale);
+        *(D_80248162 + normalOffset) = (s8) (s32) ((f64) repair_stack_record.sp20[2] * normalScale);
     } while (0);
 }
 

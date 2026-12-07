@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8007ABC0();                                /* extern */
-M2C_UNK func_8007B9D0(M2C_UNK);                     /* extern */
+s32 __osSpDeviceBusy();                                /* extern */
+M2C_UNK writeSpStatus(M2C_UNK);                     /* extern */
 
-void osSpTaskStartGo(void) {
+/* Waits for the RSP to go idle, then writes SP status to clear halt and start the task. */ void osSpTaskStartGo(void) {
     do {
 
-    } while (func_8007ABC0() != 0);
-    func_8007B9D0(0x125);
+    } while (__osSpDeviceBusy() != 0);
+    writeSpStatus(0x125);
 }
 

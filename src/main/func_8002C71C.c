@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,61 +15,61 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002C4BC();
-s32 func_8002C698();
+s32 savePrevPadState();
+s32 clearPadErrorBits();
 s32 osContGetReadData();
-extern char D_8009B668[];
-extern char D_8009B6E0[];
-extern char D_8009B700[];
-extern struct { s32 value; } D_8009B740;
-extern struct { u8 value; } D_8009B750;
+extern char contPadData[];
+extern char contStickState[];
+extern char contButtonState[];
+extern struct { s32 value; } contPollCount;
+extern struct { u8 value; } contConnectedMask;
 
-void func_8002C71C(void) {
-    s32 var_v0;
-    s32 var_v0_2;
-    s32 temp_v1_2;
-    u16 temp_a0_2;
-    u16 temp_v1_3;
-    u32 var_a3;
-    void *temp_a0;
-    void *temp_a1;
-    void *temp_a2;
+/* Polls the controllers once per frame and updates each connected port's stick position (with a dead zone) and its button state. */ void func_8002C71C(void) {
+    s32 stickDelta;
+    s32 stickDeltaY;
+    s32 stickY;
+    u16 buttonsNow;
+    u16 edgeBits;
+    u32 port;
+    void *padEntry;
+    void *buttonEntry;
+    void *stickEntry;
 
-    osContGetReadData(D_8009B668);
-    func_8002C698();
-    { var_a3 = 0; }
+    osContGetReadData(contPadData);
+    clearPadErrorBits();
+    { port = 0; }
     do {
-        if (((s32) D_8009B750.value >> var_a3) & 1) {
-            { { temp_a0 = (var_a3 * 6) + D_8009B668; } }
-            { temp_a2 = (var_a3 * 8) + D_8009B6E0; }
-            temp_a1 = (var_a3 * 0x10) + D_8009B700;
-            if ((M2C_FIELD(temp_a0, s8 *, 2)) >= 0xB) {
-                var_v0 = M2C_FIELD(temp_a2, s32 *, 0) - 0xA;
-                M2C_FIELD_PTR(temp_a2, s32 *, 0) = (s32) (var_v0 + (M2C_FIELD(temp_a0, s8 *, 2)));
-            } else if ((M2C_FIELD(temp_a0, s8 *, 2)) < -0xA) {
-                var_v0 = M2C_FIELD(temp_a2, s32 *, 0) + 0xA;
-                M2C_FIELD_PTR(temp_a2, s32 *, 0) = (s32) (var_v0 + (M2C_FIELD(temp_a0, s8 *, 2)));
+        if (((s32) contConnectedMask.value >> port) & 1) {
+            { { padEntry = (port * 6) + contPadData; } }
+            { stickEntry = (port * 8) + contStickState; }
+            buttonEntry = (port * 0x10) + contButtonState;
+            if ((M2C_FIELD(padEntry, s8 *, 2)) >= 0xB) {
+                stickDelta = M2C_FIELD(stickEntry, s32 *, 0) - 0xA;
+                M2C_FIELD_PTR(stickEntry, s32 *, 0) = (s32) (stickDelta + (M2C_FIELD(padEntry, s8 *, 2)));
+            } else if ((M2C_FIELD(padEntry, s8 *, 2)) < -0xA) {
+                stickDelta = M2C_FIELD(stickEntry, s32 *, 0) + 0xA;
+                M2C_FIELD_PTR(stickEntry, s32 *, 0) = (s32) (stickDelta + (M2C_FIELD(padEntry, s8 *, 2)));
             }
-            { temp_v1_2 = M2C_FIELD(temp_a0, s8 *, 3); }
-            if (temp_v1_2 >= 0xB) {
-                var_v0_2 = M2C_FIELD(temp_a2, s32 *, 4) - 0xA;
-                M2C_FIELD_PTR(temp_a2, s32 *, 4) = (s32) (var_v0_2 + temp_v1_2);
-            } else if (temp_v1_2 < -0xA) {
-                var_v0_2 = M2C_FIELD(temp_a2, s32 *, 4) + 0xA;
-                M2C_FIELD_PTR(temp_a2, s32 *, 4) = (s32) (var_v0_2 + temp_v1_2);
+            { stickY = M2C_FIELD(padEntry, s8 *, 3); }
+            if (stickY >= 0xB) {
+                stickDeltaY = M2C_FIELD(stickEntry, s32 *, 4) - 0xA;
+                M2C_FIELD_PTR(stickEntry, s32 *, 4) = (s32) (stickDeltaY + stickY);
+            } else if (stickY < -0xA) {
+                stickDeltaY = M2C_FIELD(stickEntry, s32 *, 4) + 0xA;
+                M2C_FIELD_PTR(stickEntry, s32 *, 4) = (s32) (stickDeltaY + stickY);
             }
-            M2C_FIELD(temp_a1, u16 *, 0) = (u16) M2C_FIELD(temp_a1, u16 *, 2);
-            temp_a0_2 = M2C_FIELD(temp_a0, u16 *, 0);
-            M2C_FIELD(temp_a1, u16 *, 2) = temp_a0_2;
-            temp_v1_3 = M2C_FIELD(temp_a1, u16 *, 4) | ((M2C_FIELD(temp_a1, u16 *, 2)) ^ M2C_FIELD(temp_a1, u16 *, 0));
-            M2C_FIELD(temp_a1, u16 *, 4) = temp_v1_3;
-            M2C_FIELD(temp_a1, u16 *, 6) |= (temp_v1_3 & M2C_FIELD(temp_a1, u16 *, 2));
-            M2C_FIELD(temp_a1, u16 *, 8) |= (M2C_FIELD(temp_a1, u16 *, 4) & ~M2C_FIELD(temp_a1, u16 *, 2));
-            M2C_FIELD(temp_a1, u16 *, 0xE) &= M2C_FIELD(temp_a1, u16 *, 2);
+            M2C_FIELD(buttonEntry, u16 *, 0) = (u16) M2C_FIELD(buttonEntry, u16 *, 2);
+            buttonsNow = M2C_FIELD(padEntry, u16 *, 0);
+            M2C_FIELD(buttonEntry, u16 *, 2) = buttonsNow;
+            edgeBits = M2C_FIELD(buttonEntry, u16 *, 4) | ((M2C_FIELD(buttonEntry, u16 *, 2)) ^ M2C_FIELD(buttonEntry, u16 *, 0));
+            M2C_FIELD(buttonEntry, u16 *, 4) = edgeBits;
+            M2C_FIELD(buttonEntry, u16 *, 6) |= (edgeBits & M2C_FIELD(buttonEntry, u16 *, 2));
+            M2C_FIELD(buttonEntry, u16 *, 8) |= (M2C_FIELD(buttonEntry, u16 *, 4) & ~M2C_FIELD(buttonEntry, u16 *, 2));
+            M2C_FIELD(buttonEntry, u16 *, 0xE) &= M2C_FIELD(buttonEntry, u16 *, 2);
         }
-        { var_a3 += 1; }
-    } while (var_a3 < 4U);
-    func_8002C4BC();
-    D_8009B740.value += 1;
+        { port += 1; }
+    } while (port < 4U);
+    savePrevPadState();
+    contPollCount.value += 1;
 }
 

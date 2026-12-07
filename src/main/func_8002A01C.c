@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8002A01C(void *arg0, void *arg1, s32 arg2) {
-    f32 temp_fv1;
-    f32 temp;
+/* Converts a 3-component s32 fixed-point vector to floats, dividing each component by 2^fracBits. */ void func_8002A01C(void *src, void *dst, s32 fracBits) {
+    f32 divisor;
+    f32 srcX;
 
-    temp = (f32) (*(s32 *)((s8 *)arg0 + 0));
-    temp_fv1 = (f32) (1 << arg2);
-    (*(f32 *)((s8 *)arg1 + 0)) = (f32) (temp / temp_fv1);
-    (*(f32 *)((s8 *)arg1 + 4)) = (f32) ((f32) (*(s32 *)((s8 *)arg0 + 4)) / temp_fv1);
-    (*(f32 *)((s8 *)arg1 + 8)) = (f32) ((f32) (*(s32 *)((s8 *)arg0 + 8)) / temp_fv1);
+    srcX = (f32) (*(s32 *)((s8 *)src + 0));
+    divisor = (f32) (1 << fracBits);
+    (*(f32 *)((s8 *)dst + 0)) = (f32) (srcX / divisor);
+    (*(f32 *)((s8 *)dst + 4)) = (f32) ((f32) (*(s32 *)((s8 *)src + 4)) / divisor);
+    (*(f32 *)((s8 *)dst + 8)) = (f32) ((f32) (*(s32 *)((s8 *)src + 8)) / divisor);
 }
 

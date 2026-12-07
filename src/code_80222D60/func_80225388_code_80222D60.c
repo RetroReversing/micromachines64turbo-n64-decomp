@@ -1,20 +1,20 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-extern void *D_80096A0C;
+extern void *gameState;
 
-s32 func_80225388_code_80222D60(s32 arg0)
+/* Returns 1 when an entry in gameState's table has the given id at +0xB2. */ /* Returns 1 when one of the entries in gameState's table (count at +0x84, 0x510 bytes each) has the given id at +0xB2. */ s32 func_80225388_code_80222D60(s32 entryId)
 {
-    s32 i;
-    s8 *p;
-    s32 off;
+    s32 entryIndex;
+    s8 *tableBase;
+    s32 entryOffset;
 
-    for (i = 0; i < *((u8 *)D_80096A0C + 0x84); i++) {
-        p = D_80096A0C;
-        off = i * 0x510;
-        if (*((u8 *)(p + off) + 0xB2) == arg0) {
+    for (entryIndex = 0; entryIndex < *((u8 *)gameState + 0x84); entryIndex++) {
+        tableBase = gameState;
+        entryOffset = entryIndex * 0x510;
+        if (*((u8 *)(tableBase + entryOffset) + 0xB2) == entryId) {
             break;
         }
     }
-    return i < *((u8 *)D_80096A0C + 0x84);
+    return entryIndex < *((u8 *)gameState + 0x84);
 }
 

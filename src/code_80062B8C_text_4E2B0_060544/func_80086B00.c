@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80090954(s32);                         /* extern */
-extern s32 D_800CCF60;
+M2C_UNK loadSampleBankById(s32);                         /* extern */
+extern s32 gEventState;
 
-u8 *func_80086B00(s32 arg0, u8 *arg1) {
-    s32 sp10;
+/* Reads the next byte of a sound command stream as a bank id, loads that bank if the event state is 1, and returns the advanced stream pointer. */ u8 *func_80086B00(s32 unused, u8 *cmdPtr) {
+    s32 bankId;
 
-    sp10 = (s32) *arg1++;
-    if (D_800CCF60 == 1) {
-        func_80090954(sp10);
+    bankId = (s32) *cmdPtr++;
+    if (gEventState == 1) {
+        loadSampleBankById(bankId);
     }
-    return arg1;
+    return cmdPtr;
 }

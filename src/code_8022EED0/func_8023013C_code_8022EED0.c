@@ -1,24 +1,24 @@
 #include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
 #line 1 "func.c"
-s32 func_802300D0_code_8022EED0();
-s32 func_8023021C_code_8022EED0();
-extern u8 D_80248110[];
-extern char D_80248114[];
+s32 getPadSlotSelection();
+s32 collectPadRecordEntries();
+extern u8 slotSelectFlags[];
+extern char slotSelectAux[];
 
-s32 func_8023013C_code_8022EED0(s32 arg0, u8 arg1, s32 arg2) {
-    s32 temp_v0;
-    s32 var_v0;
+/* Resolves a slot's selection state: when it is confirmed (state 1, or state 2 with a pending flag or button press) the slot's flags are cleared and its pad records are collected if recordIndex is set. */ s32 func_8023013C_code_8022EED0(s32 slot, u8 buttonFlag, s32 recordIndex) {
+    s32 state;
+    s32 result;
 
-    temp_v0 = func_802300D0_code_8022EED0(arg0);
-    var_v0 = temp_v0;
-    if ((temp_v0 == 1) || ((temp_v0 == 2) && ((D_80248110[arg0] != 0) | ((arg1 & 0xFF) != 0)))) {
-        var_v0 = 1;
-        D_80248110[arg0] = 0;
-        D_80248114[arg0] = 0;
-        if (arg2 != 0) {
-            func_8023021C_code_8022EED0(arg0, arg2);
+    state = getPadSlotSelection(slot);
+    result = state;
+    if ((state == 1) || ((state == 2) && ((slotSelectFlags[slot] != 0) | ((buttonFlag & 0xFF) != 0)))) {
+        result = 1;
+        slotSelectFlags[slot] = 0;
+        slotSelectAux[slot] = 0;
+        if (recordIndex != 0) {
+            collectPadRecordEntries(slot, recordIndex);
         }
     }
-    return var_v0;
+    return result;
 }
 

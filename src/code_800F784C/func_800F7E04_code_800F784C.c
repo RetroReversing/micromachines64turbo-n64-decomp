@@ -1,18 +1,18 @@
 #include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
 #line 1 "func.c"
-s32 func_800E89D0();
-s32 func_800F64E0_code_800F4F08();
-extern void *D_80096A0C;
-extern u8 D_80108364[];
+s32 getCupRaceCount();
+s32 beginAwardPresentation();
+extern void *gameState;
+extern u8 cupAwardType[];
 
-s32 func_800F7E04_code_800F784C(void) {
-    u8 temp_s0;
-    void *temp_s1;
+/* Awards the cup trophy when the player finishes the last race of the current cup. Returns 1 if the award was started, 0 otherwise. */ s32 func_800F7E04_code_800F784C(void) {
+    u8 raceIndex;
+    void *playerRecord;
 
-    temp_s1 = (*(u8 *)((s8 *)D_80096A0C + 0x2953) * 0x510) + 0xA8 + D_80096A0C;
-    temp_s0 = *(u8 *)((s8 *)D_80096A0C + 0x2951);
-    if (temp_s0 == (func_800E89D0(*(u8 *)((s8 *)D_80096A0C + 0x2950)) - 1)) {
-        func_800F64E0_code_800F4F08(temp_s1, *(D_80108364 + *(u8 *)((s8 *)D_80096A0C + 0x2950)));
+    playerRecord = (*(u8 *)((s8 *)gameState + 0x2953) * 0x510) + 0xA8 + gameState;
+    raceIndex = *(u8 *)((s8 *)gameState + 0x2951);
+    if (raceIndex == (getCupRaceCount(*(u8 *)((s8 *)gameState + 0x2950)) - 1)) {
+        beginAwardPresentation(playerRecord, *(cupAwardType + *(u8 *)((s8 *)gameState + 0x2950)));
         return 1;
     }
     return 0;

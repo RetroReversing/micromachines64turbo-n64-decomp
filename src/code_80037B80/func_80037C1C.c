@@ -1,103 +1,104 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
+#include "decompdecomp_sync_c4f6524442afd6f65d9a.h"
 #line 1 "func.c"
 s32 __osMotorAccess();
-s32 func_80037BC4();
-s32 func_80037BF0();
-s32 func_80083EA0();
+s32 waitForRumbleMessage();
+s32 signalRumbleThread();
+s32 setInterruptState();
 s32 osMotorInit();
 s32 osRecvMesg();
 s32 osSendMesg();
-extern char D_800AD128[];
-extern char D_800B0240[];
-extern char D_800B0260[];
-extern char D_800B2430[];
-extern u8 D_800B25D0;
-extern u8 D_800B25D1;
-extern s8 D_800B2684;
+extern char siEventMesgQueue[];
+extern char gRumbleRequestQueue[];
+extern char gRumbleReplyQueue[];
+extern char gRumblePaks[];
+extern u8 rumbleMotorMask;
+extern u8 rumbleEffectMask;
+extern s8 gRumbleDirty;
+
+/* Rumble thread: takes one request per loop (pak index and command), updates the motor and effect masks for that pak, then republishes the masks and marks them dirty. */
 void func_80037C1C(void)
 {
-  void *sp10;
-  s32 temp_s0;
-  s32 temp_s1;
-  u8 var_s2;
-  u8 var_s3;
-  u8 temp_s4;
-  s32 var_s5_1;
-  s32 var_s5_2;
-  u8 temp_s7;
-  s32 temp_v0;
-  s32 temp_v0_2;
-  s32 __index_D_800B2430;
-  void *temp_s1_2;
+  void *msg;
+  s32 padIdx;
+  s32 cmdType;
+  u8 effectMask;
+  u8 motorMask;
+  u8 keptEffect;
+  s32 motorBit;
+  s32 motorBitStop;
+  u8 needsAck;
+  s32 clearMask;
+  s32 prevIntState;
+  s32 pakOffset;
+  void *pakPtr;
   for (;;)
   {
-    osRecvMesg(D_800B0240, &sp10, 1);
+    osRecvMesg(gRumbleRequestQueue, &msg, 1);
     do
     {
-      temp_s0 = *((s32 *) (((char *) sp10) + 4));
+      padIdx = *((s32 *) (((char *) msg) + 4));
     }
     while (0);
     do
     {
-      temp_s1 = *((s32 *) (((char *) sp10) + 0));
+      cmdType = *((s32 *) (((char *) msg) + 0));
     }
     while (0);
-    temp_s7 = *((u8 *) (((char *) sp10) + 0xC));
-    var_s3 = D_800B25D0;
-    do { var_s2 = D_800B25D1; } while (0);
-    osSendMesg(D_800B0260, 0, 1);
-    func_80037BC4();
-    switch (temp_s1)
+    needsAck = *((u8 *) (((char *) msg) + 0xC));
+    motorMask = rumbleMotorMask;
+    do { effectMask = rumbleEffectMask; } while (0);
+    osSendMesg(gRumbleReplyQueue, 0, 1);
+    waitForRumbleMessage();
+    switch (cmdType)
     {
     case 2:
-      var_s5_1 = 1 << temp_s0;
-      temp_v0 = ~var_s5_1;
-      temp_s4 = var_s2 & temp_v0;
-      var_s2 = temp_s4;
-      var_s3 &= temp_v0;
-      __index_D_800B2430 = temp_s0 * 0x68;
-      temp_s1_2 = D_800B2430 + __index_D_800B2430;
-      if (osMotorInit(D_800AD128, temp_s1_2, temp_s0) == 0)
+      motorBit = 1 << padIdx;
+      clearMask = ~motorBit;
+      keptEffect = effectMask & clearMask;
+      effectMask = keptEffect;
+      motorMask &= clearMask;
+      pakOffset = padIdx * 0x68;
+      pakPtr = gRumblePaks + pakOffset;
+      if (osMotorInit(siEventMesgQueue, pakPtr, padIdx) == 0)
       {
-        var_s2 = temp_s4 | var_s5_1;
-        __osMotorAccess(temp_s1_2, 0);
+        effectMask = keptEffect | motorBit;
+        __osMotorAccess(pakPtr, 0);
       }
       break;
     case 1:
-      if (((((s32) (var_s2 & 0xFF)) >> temp_s0) & 1) && (__osMotorAccess((temp_s0 * 0x68) + D_800B2430, 1) == 0))
+      if (((((s32) (effectMask & 0xFF)) >> padIdx) & 1) && (__osMotorAccess((padIdx * 0x68) + gRumblePaks, 1) == 0))
       {
-        var_s3 |= 1 << temp_s0;
+        motorMask |= 1 << padIdx;
       }
       break;
     case 0:
-      if ((((s32) (var_s2 & 0xFF)) >> temp_s0) & 1)
+      if ((((s32) (effectMask & 0xFF)) >> padIdx) & 1)
       {
-        var_s5_2 = 1 << temp_s0;
-        temp_v0 = ~var_s5_2;
-        temp_s4 = var_s2 & temp_v0;
-        var_s2 = temp_s4;
-        var_s3 &= temp_v0;
-        __index_D_800B2430 = temp_s0 * 0x68;
-        temp_s1_2 = D_800B2430 + __index_D_800B2430;
-        if (osMotorInit(D_800AD128, temp_s1_2, temp_s0) == 0)
+        motorBitStop = 1 << padIdx;
+        clearMask = ~motorBitStop;
+        keptEffect = effectMask & clearMask;
+        effectMask = keptEffect;
+        motorMask &= clearMask;
+        pakOffset = padIdx * 0x68;
+        pakPtr = gRumblePaks + pakOffset;
+        if (osMotorInit(siEventMesgQueue, pakPtr, padIdx) == 0)
         {
-          var_s2 = temp_s4 | var_s5_2;
-          __osMotorAccess(temp_s1_2, 0);
+          effectMask = keptEffect | motorBitStop;
+          __osMotorAccess(pakPtr, 0);
         }
       }
       break;
     }
-    func_80037BF0();
-    temp_v0_2 = func_80083EA0(1);
-    D_800B25D0 = var_s3;
-    do { D_800B25D1 = var_s2; } while (0);
-    D_800B2684 = 1;
-    func_80083EA0(temp_v0_2);
-    if (temp_s7 == 0)
+    signalRumbleThread();
+    prevIntState = setInterruptState(1);
+    rumbleMotorMask = motorMask;
+    do { rumbleEffectMask = effectMask; } while (0);
+    gRumbleDirty = 1;
+    setInterruptState(prevIntState);
+    if (needsAck == 0)
     {
       continue;
     }
-    osSendMesg(D_800B0260, 0, 1);
+    osSendMesg(gRumbleReplyQueue, 0, 1);
   }
 }
-

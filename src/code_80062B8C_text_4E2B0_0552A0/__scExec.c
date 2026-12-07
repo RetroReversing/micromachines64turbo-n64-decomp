@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* identical to func_8002846C in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800ABA9C in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
@@ -10,7 +10,7 @@ u64 osGetTime(void);
 void osSpTaskLoad(void *);
 void osSpTaskStartGo(void *);
 s32 osDpSetNextBuffer(void *, u64);
-extern s32 D_8009A3A4;
+extern s32 gDpNextBufferPending;
 extern s32 D_8009A3A8;
 
 typedef struct {
@@ -43,9 +43,10 @@ typedef struct OSScTask_s {
     u64 startTime;
 } OSScTask_;
 
-/* Starts the RSP task if there is one, then sets the DP output buffer for the next task and records both as current. */ void __scExec(void *scheduler, void *rspTaskArg, void *dpTaskArg) {
-    OSScTask_ *rspTask = rspTaskArg;
-    OSScTask_ *dpTask = dpTaskArg;
+/* Starts the next RSP task if there is one, then sets the DP output buffer for the next DP task and records both as current in the scheduler. */
+void __scExec(void *scheduler, void *rspTaskNext, void *dpTaskNext) {
+    OSScTask_ *rspTask = rspTaskNext;
+    OSScTask_ *dpTask = dpTaskNext;
 
     if (rspTask) {
         if (rspTask->list.type == 2) {
@@ -63,10 +64,8 @@ typedef struct OSScTask_s {
 
     if (dpTask && (dpTask != rspTask)) {
         osDpSetNextBuffer(dpTask->list.output_buff, *dpTask->list.output_buff_size);
-        D_8009A3A4 = 1;
+        gDpNextBufferPending = 1;
         D_8009A3A8 = 0;
         *(OSScTask_ **)((u8 *)scheduler + 0x278) = dpTask;
     }
 }
-
-

@@ -1,27 +1,27 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-void *func_8002CC90(void);
-void func_80030A40(s16);
-void func_80030B88(s16, void *, s16);
-void func_8003D780(void *);
-s32 func_80049630(s32, s32);
-void func_80066D30(void);
-s32 func_800685BC(s32);
-void func_8006CE1C(s32, s16, s16);
-s32 func_8006CFBC(u16 *, u16 *);
-void func_8006EC00(void *);
-void func_8006EE30(void *);
-void func_8006EE64(void *);
-void func_8006EFB0(void *);
-extern u8 D_80093268;
-extern s8 D_80093288;
+void *getPadInput(void);
+void releaseSlotFade(s16);
+void updateSoundChannelVolume(s16, void *, s16);
+void decrementRacerCounter(void *);
+s32 atan2Angle(s32, s32);
+void captureTimeBase(void);
+s32 getMappedPadButtons(s32);
+void recordInputSample(s32, s16, s16);
+s32 readRecordedInputFrame(u16 *, u16 *);
+void dispatchPlayerRacerState(void *);
+void releaseSecondaryFadeIfInactive(void *);
+void dispatchRacerEffectState(void *);
+void drainRacerEffectState(void *);
+extern u8 altSoundMode;
+extern s8 cameraAssistSuppressed;
 extern u8 D_8009400E;
-extern u8 D_8009418C;
-extern void *D_80096A0C;
+extern u8 racePhysicsActive;
+extern void *gameState;
 extern u8 D_800AD1A0;
-extern u8 D_800B2829;
+extern u8 inputLocked;
 extern s32 D_800B28B0;
-extern s32 D_800BD9E0;
+extern s32 engineSfxTable;
 extern s16 D_80125284;
 int abs(int);
 inline static int inline_fn(s32 arg0)
@@ -39,7 +39,7 @@ inline static s32 inline_fn23(s32 arg0)
   return (s32) (arg0 << 0xC);
 }
 
-void func_8003D068(void *arg0)
+/* Per-frame player input: reads the pad (or recorded input), updates the racer's speed and steering target from the pressed buttons and stick, and applies the racer state effects. */ /* Per-frame player input: reads the pad (or recorded input), updates the racer's speed and steering target from the pressed buttons and stick, and applies the racer state effects. */ void func_8003D068(void *arg0)
 {
   u16 sp10[2];
   s32 temp_a0_2;
@@ -49,7 +49,7 @@ void func_8003D068(void *arg0)
   s32 temp_s1_2;
   s32 temp_v0_7;
   s32 temp_v0_8;
-  unsigned int var_s1;
+  unsigned int targetSpeed;
   s32 var_s1_2;
   s32 var_v0_7;
   s32 var_v1_2;
@@ -76,8 +76,8 @@ void func_8003D068(void *arg0)
   s32 var_a0;
   s32 var_a0_2;
   s32 var_a1;
-  s32 var_s3;
-  s32 var_s5;
+  s32 buttons;
+  s32 hasStickInput;
   s32 var_v0;
   s32 var_v0_2;
   s32 var_v0_3;
@@ -87,37 +87,37 @@ void func_8003D068(void *arg0)
   s32 temp_v1_8;
   void *temp_a0_4;
   void *temp_v0;
-  var_s5 = 0;
-  if ((*((u8 *) (((char *) D_80096A0C) + 0x70))) == 9)
+  hasStickInput = 0;
+  if ((*((u8 *) (((char *) gameState) + 0x70))) == 9)
   {
     sp10[0] = 0;
     sp10[1] = 0;
   }
   else
   {
-    temp_v0 = func_8002CC90() + ((*((s32 *) (((s8 *) (&D_800BD9E0)) + ((*((s16 *) (((char *) arg0) + 0x216))) * 4)))) * 0x18);
+    temp_v0 = getPadInput() + ((*((s32 *) (((s8 *) (&engineSfxTable)) + ((*((s16 *) (((char *) arg0) + 0x216))) * 4)))) * 0x18);
     sp10[0] = *((u16 *) (((char *) temp_v0) + 0x12));
     sp10[1] = *((u16 *) (((char *) temp_v0) + 0x16));
   }
-  var_s3 = (-(D_800B2829 == 0)) & func_800685BC(*((s16 *) (((char *) arg0) + 0x216)));
-  if (D_80093268 != 0)
+  buttons = (-(inputLocked == 0)) & getMappedPadButtons(*((s16 *) (((char *) arg0) + 0x216)));
+  if (altSoundMode != 0)
   {
     if ((*((s16 *) (((char *) arg0) + 0x216))) == 0)
     {
-      func_8006CE1C(var_s3 & 0xFFFF, (s16) sp10[0], (s16) sp10[1]);
+      recordInputSample(buttons & 0xFFFF, (s16) sp10[0], (s16) sp10[1]);
     }
     else
     {
-      var_s3 = func_8006CFBC(sp10, &sp10[1]);
+      buttons = readRecordedInputFrame(sp10, &sp10[1]);
     }
   }
   temp_s2 = *((s32 *) (((char *) arg0) + 0x218));
-  temp_s4 = (var_s3 ^ temp_s2) & var_s3;
-  *((s32 *) (((char *) arg0) + 0x218)) = var_s3;
+  temp_s4 = (buttons ^ temp_s2) & buttons;
+  *((s32 *) (((char *) arg0) + 0x218)) = buttons;
   if ((temp_s4 & 0x1000) && (D_800AD1A0 == 0))
   {
-    D_80093288 = 1;
-    func_80066D30();
+    cameraAssistSuppressed = 1;
+    captureTimeBase();
     D_800B28B0 = (s32) (*((s16 *) (((char *) arg0) + 0x216)));
   }
   if ((*((u8 *) (((char *) arg0) + 0x130))) != 0)
@@ -130,14 +130,14 @@ void func_8003D068(void *arg0)
     }
   }
   else
-    if (var_s3 & 0xC000)
+    if (buttons & 0xC000)
   {
-    var_v0 = var_s3 & 0x4000;
-    if (var_s3 & 0x8000)
+    var_v0 = buttons & 0x4000;
+    if (buttons & 0x8000)
     {
       temp_a0_2 = *((s32 *) (((char *) arg0) + 0x84));
       temp_v1 = *((s32 *) (((char *) arg0) + 0x1DC));
-      var_v0 = var_s3 & 0x4000;
+      var_v0 = buttons & 0x4000;
       if (temp_a0_2 <= temp_v1)
       {
         temp_lo = inline_fn23(temp_a0_2) / temp_v1;
@@ -165,10 +165,10 @@ void func_8003D068(void *arg0)
         {
           *((s32 *) (((char *) arg0) + 0x84)) = temp_v1_2;
         }
-        var_v0 = var_s3 & 0x4000;
+        var_v0 = buttons & 0x4000;
       }
     }
-    if ((var_s3 & 0x4000) != 0)
+    if ((buttons & 0x4000) != 0)
     {
       temp_v0_4 = (*((s32 *) (((char *) arg0) + 0x84))) - (*((s32 *) (((char *) arg0) + 0x1D8)));
       *((s32 *) (((char *) arg0) + 0x84)) = temp_v0_4;
@@ -222,22 +222,22 @@ void func_8003D068(void *arg0)
       }
     }
   }
-  if (D_8009418C != 0)
+  if (racePhysicsActive != 0)
   {
     __repair_phase_temp_a0_2 = *((s16 *) (((char *) arg0) + 0x234));
-    temp_v1_7 = inline_fn(var_s3);
+    temp_v1_7 = inline_fn(buttons);
     if (__repair_phase_temp_a0_2 >= 0)
     {
-      func_80030A40(__repair_phase_temp_a0_2);
+      releaseSlotFade(__repair_phase_temp_a0_2);
       *((s16 *) (((char *) arg0) + 0x234)) = -1;
     }
-    temp_v1_7 = inline_fn(var_s3);
+    temp_v1_7 = inline_fn(buttons);
     do {
       do {
         temp_v1_7 = temp_v1_7 != 0;
       } while (0);
     } while (0);
-    var_s1 = temp_v1_7;
+    targetSpeed = temp_v1_7;
     do {
       temp_v0_5 = inline_fn(temp_s2) != 0;
     } while (0);
@@ -252,21 +252,21 @@ void func_8003D068(void *arg0)
       {
         do
         {
-          func_8006EC00(arg0);
+          dispatchPlayerRacerState(arg0);
         }
         while (0);
       }
       while (0);
     }
-    if ((var_s1 & 0xFF) == 0)
+    if ((targetSpeed & 0xFF) == 0)
     {
-      if (var_s1 != temp_s2)
+      if (targetSpeed != temp_s2)
       {
         do
         {
           do
           {
-            func_8006EE30(arg0);
+            releaseSecondaryFadeIfInactive(arg0);
           }
           while (0);
         }
@@ -284,7 +284,7 @@ void func_8003D068(void *arg0)
           {
             do
             {
-              func_8006EFB0(arg0);
+              drainRacerEffectState(arg0);
             }
             while (0);
           }
@@ -298,7 +298,7 @@ void func_8003D068(void *arg0)
         {
           do
           {
-            func_8006EE64(arg0);
+            dispatchRacerEffectState(arg0);
           }
           while (0);
         }
@@ -323,7 +323,7 @@ void func_8003D068(void *arg0)
       {
         do
         {
-          func_8003D780(arg0);
+          decrementRacerCounter(arg0);
         }
         while (0);
       }
@@ -344,30 +344,30 @@ void func_8003D068(void *arg0)
     }
     if ((*((s16 *) (((char *) arg0) + 0xB8))) == 0)
     {
-      var_s1 = 0;
-      if (var_s3 & 0x200)
+      targetSpeed = 0;
+      if (buttons & 0x200)
       {
-        var_s5 = 1;
+        hasStickInput = 1;
         var_v0_7 = *((s16 *) (((char *) arg0) + 0x1E4));
-        var_s1 = -var_v0_7;
+        targetSpeed = -var_v0_7;
         goto block_87;
       }
-      if (var_s3 & 0x100)
+      if (buttons & 0x100)
       {
         var_v0_7 = *((s16 *) (((char *) arg0) + 0x1E4));
-        var_s5 = 1;
+        hasStickInput = 1;
         goto block_86;
       }
       if (D_8009400E == 1)
       {
         if ((((s16) sp10[0]) != 0) || (((s16) sp10[1]) != 0))
         {
-          var_s5 = 1;
-          temp_a1 = (func_80049630((s16) sp10[1], (s16) sp10[0]) - D_80125284) & 0xFFF;
+          hasStickInput = 1;
+          temp_a1 = (atan2Angle((s16) sp10[1], (s16) sp10[0]) - D_80125284) & 0xFFF;
           temp_a0_3 = temp_a1 - (*((s16 *) (((char *) arg0) + 0xCE)));
           if (temp_a0_3 == 0)
           {
-            var_s5 = 0;
+            hasStickInput = 0;
             *((s16 *) (((char *) arg0) + 0xBA)) = 0;
           }
           else
@@ -444,21 +444,21 @@ void func_8003D068(void *arg0)
         {
           do
           {
-            var_s5 = 1;
+            hasStickInput = 1;
             var_v0_7 = (((s16) sp10[0]) * (*((s16 *) (((char *) arg0) + 0x1E4)))) / 50;
             block_86:
-            var_s1 += var_v0_7;
+            targetSpeed += var_v0_7;
 
           }
           while (0);
         }
         block_87:
-        *((s16 *) (((char *) arg0) + 0xBA)) = var_s1;
+        *((s16 *) (((char *) arg0) + 0xBA)) = targetSpeed;
 
-        var_s1_2 = var_s1 + (*((s16 *) (((char *) arg0) + 0xCE)));
+        var_s1_2 = targetSpeed + (*((s16 *) (((char *) arg0) + 0xCE)));
       }
       var_v0_2 = D_8009400E == 0;
-      if (var_v0_2 & (var_s5 ^ 1))
+      if (var_v0_2 & (hasStickInput ^ 1))
       {
         var_a0_2 = var_s1_2 + (*((s16 *) (((char *) arg0) + 0xB4)));
         temp_v1_10 = var_a0_2 + 0xFF;
@@ -490,10 +490,10 @@ void func_8003D068(void *arg0)
           var_s1_2 = var_a0_2 - (*((s16 *) (((char *) arg0) + 0xB4)));
         }
       }
-      if (var_s5 & 0xFF)
+      if (hasStickInput & 0xFF)
       {
         var_v0_9 = abs(*((s32 *) (((char *) arg0) + 0x84)));
-        if ((var_v0_9 < 0x190) && ((!(var_s3 & 0xC000)) || ((*((u8 *) (((char *) arg0) + 0x130))) != 0)))
+        if ((var_v0_9 < 0x190) && ((!(buttons & 0xC000)) || ((*((u8 *) (((char *) arg0) + 0x130))) != 0)))
         {
           *((s32 *) (((char *) arg0) + 0x84)) = 0x190;
         }
@@ -509,7 +509,7 @@ void func_8003D068(void *arg0)
       {
         do
         {
-          func_80030B88(*((s16 *) (((char *) arg0) + 0x238)), arg0 + 0xD4, 0x2300);
+          updateSoundChannelVolume(*((s16 *) (((char *) arg0) + 0x238)), arg0 + 0xD4, 0x2300);
         }
         while (0);
       }
@@ -522,7 +522,7 @@ void func_8003D068(void *arg0)
         {
           do
           {
-            func_80030A40(*((s16 *) (((char *) arg0) + 0x238)));
+            releaseSlotFade(*((s16 *) (((char *) arg0) + 0x238)));
           }
           while (0);
         }

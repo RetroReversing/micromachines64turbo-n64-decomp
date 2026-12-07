@@ -1,24 +1,24 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-/* identical to func_8004624C (matched), with its names changed by decompdecomp */
+/* identical to releaseCollisionNodeCopy (matched), with its names changed by decompdecomp */
 typedef struct Node {
     char pad[0x20];
     struct Node *next;
 } Node;
-extern Node *D_800B2FF8;
-extern Node *D_800B2FF4;
-void func_80046F14(Node *arg0) {
-    Node *cur;
-    cur = D_800B2FF8;
-    if (cur == arg0) {
-        D_800B2FF8 = arg0->next;
+extern Node *collisionNodeList;
+extern Node *freeSlotList;
+/* Unlinks a node from collisionNodeList and pushes it onto the slot pool free list. */ void func_80046F14(Node *node) {
+    Node *cursor;
+    cursor = collisionNodeList;
+    if (cursor == node) {
+        collisionNodeList = node->next;
     } else {
-        while (cur->next != arg0) {
-            cur = cur->next;
+        while (cursor->next != node) {
+            cursor = cursor->next;
         }
-        cur->next = arg0->next;
+        cursor->next = node->next;
     }
-    arg0->next = D_800B2FF4;
-    D_800B2FF4 = arg0;
+    node->next = freeSlotList;
+    freeSlotList = node;
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80030B88(s16, void *, s16);            /* extern */
+M2C_UNK updateSoundChannelVolume(s16, void *, s16);            /* extern */
 
-void func_80070A30(void *arg0) {
-    func_80030B88(M2C_FIELD(arg0, s16 *, 0x236), arg0 + 0xD4, M2C_FIELD(arg0, s16 *, 0x252));
+/* Updates the volume of this racer's sound channel, using the channel id and volume stored in the racer record. */ void func_80070A30(void *racer) {
+    updateSoundChannelVolume(M2C_FIELD(racer, s16 *, 0x236), racer + 0xD4, M2C_FIELD(racer, s16 *, 0x252));
 }
 

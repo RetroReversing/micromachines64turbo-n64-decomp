@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,44 +14,44 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_8002FA20();
-s32 func_80041734();
+s32 dmaRomToRam();
+s32 getOverlayDataAddress();
 extern char D_207B340[];
-extern s32 D_80094260;
+extern s32 dmaRamBase;
 extern s32 D_8009426C;
-extern s32 D_8009427C;
-extern s32 D_801253C4;
+extern s32 heapBase;
+extern s32 dmaHeapFree;
 extern char D_8025C16F[];
-extern char D_8038F800[];
-extern char D_B03E8320[];
-extern char D_B0556FE0[];
+extern char ramHeapEnd[];
+extern char romOverlayDataEnd[];
+extern char playerDataRomBase[];
 extern char D_E09DEE0[];
 
-void func_80042044(void) {
-    s32 *temp_s0;
-    s32 temp_a1;
-    s32 temp_a1_2;
-    s32 temp_s;
-        s32 temp_s3_2;
-    s32 temp_v;
-        s32 temp;
+/* Loads the player data block and a second boot asset block from ROM into aligned RAM buffers, and records the RAM ranges and the bytes left for later use. */ void func_80042044(void) {
+    s32 *romSrcB;
+    s32 ramBufferStart;
+    s32 ramBufferB;
+    s32 romOffsetA;
+        s32 blockSize;
+    s32 romEndB;
+        s32 paddedSize;
 
-    temp_a1 = (s32) &D_8025C16F & ~0xF;
-    D_8009426C = temp_a1;
-    temp_s3_2 = (s32) &D_E09DEE0 & 0xFFFFFF;
-    func_8002FA20(D_B0556FE0, temp_a1, temp_s3_2);
-    D_8009427C = temp_s3_2 + D_8009426C;
-    temp_s = (s32) &D_207B340 & 0xFFFFFF;
-    temp_s0 = temp_s + D_B03E8320;
-    temp_v = func_80041734(1);
-    temp_a1_2 = (D_8009427C + 0xF) & ~0xF;
-    D_80094260 = temp_a1_2;
-    temp_s3_2 = (s32)temp_v - (s32)temp_s0;
-    func_8002FA20(temp_s0, temp_a1_2, temp_s3_2);
-    D_80094260 -= temp_s;
-    temp = temp_s3_2 + 0x40;
-    temp_v = temp + D_8009427C;
-    D_8009427C = temp_v;
-    D_801253C4 = D_8038F800 - temp_v;
+    ramBufferStart = (s32) &D_8025C16F & ~0xF;
+    D_8009426C = ramBufferStart;
+    blockSize = (s32) &D_E09DEE0 & 0xFFFFFF;
+    dmaRomToRam(playerDataRomBase, ramBufferStart, blockSize);
+    heapBase = blockSize + D_8009426C;
+    romOffsetA = (s32) &D_207B340 & 0xFFFFFF;
+    romSrcB = romOffsetA + romOverlayDataEnd;
+    romEndB = getOverlayDataAddress(1);
+    ramBufferB = (heapBase + 0xF) & ~0xF;
+    dmaRamBase = ramBufferB;
+    blockSize = (s32)romEndB - (s32)romSrcB;
+    dmaRomToRam(romSrcB, ramBufferB, blockSize);
+    dmaRamBase -= romOffsetA;
+    paddedSize = blockSize + 0x40;
+    romEndB = paddedSize + heapBase;
+    heapBase = romEndB;
+    dmaHeapFree = ramHeapEnd - romEndB;
 }
 

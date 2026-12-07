@@ -1,31 +1,31 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_800E8A18(s32 arg0, s32 arg1);
-s32 func_800FFC30_code_800F784C(s32 arg0);
-extern u8 *D_80096A0C;
-extern u8 D_80100A50[];
-extern u8 D_80100A94[];
+s32 sumGroupSlots(s32 arg0, s32 arg1);
+s32 findHudEntry(s32 arg0);
+extern u8 *gameState;
+extern u8 gHudEntryTableNormal[];
+extern u8 gHudEntryTableAlt[];
 
-s32 func_800E8A8C(void)
+/* Returns the HUD entry to show for the current race state: the lap-counter entry in race mode 6, otherwise a table lookup keyed by the summed group slots, with the table chosen by the game mode. */ s32 func_800E8A8C(void)
 {
-  s32 temp_a0;
+  s32 groupSlotSum;
 
-  if (D_80096A0C[0x2950] == 6)
+  if (gameState[0x2950] == 6)
   {
-    return func_800FFC30_code_800F784C((D_80096A0C + D_80096A0C[0x2951])[0x2954]);
+    return findHudEntry((gameState + gameState[0x2951])[0x2954]);
   }
 
-  temp_a0 = func_800E8A18(D_80096A0C[0x2950], D_80096A0C[0x2951]);
+  groupSlotSum = sumGroupSlots(gameState[0x2950], gameState[0x2951]);
 
-  switch (D_80096A0C[0x70])
+  switch (gameState[0x70])
   {
   case 4:
   case 6:
-    return func_800FFC30_code_800F784C(D_80100A94[temp_a0 & 0xFF]);
+    return findHudEntry(gHudEntryTableAlt[groupSlotSum & 0xFF]);
   case 0:
   case 1:
   case 2:
-    return func_800FFC30_code_800F784C(D_80100A50[temp_a0 & 0xFF]);
+    return findHudEntry(gHudEntryTableNormal[groupSlotSum & 0xFF]);
   default:
     return 1;
   }

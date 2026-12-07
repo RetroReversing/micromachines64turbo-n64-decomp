@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,27 +14,27 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800D5600();                            /* extern */
+M2C_UNK freeObject();                            /* extern */
 
-void func_800D6194(void *arg0) {
-    s32 temp_v0;
-    s32 temp_v0_2;
-    void *temp_v1;
-    void *temp_v1_2;
+/* Fades an object's brightness up, then back down, and frees the object once it is dark. */ /* Fades an object's brightness up to full, holds it, then fades it down and frees the object once it is dark. */ void func_800D6194(void *obj) {
+    s32 brightness;
+    s32 fadingBrightness;
+    void *fadeData;
+    void *fadingData;
 
-    if (M2C_FIELD(arg0, u16 *, 0x50) == 0) {
-        temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0x4C);
-        temp_v0 = M2C_FIELD(temp_v1, s32 *, 0x10) + 0xA;
-        M2C_FIELD(temp_v1, s32 *, 0x10) = temp_v0;
-        if (temp_v0 >= 0x79) {
-            M2C_FIELD(arg0, u16 *, 0x50) = 1U;
+    if (M2C_FIELD(obj, u16 *, 0x50) == 0) {
+        fadeData = M2C_FIELD(obj, M2C_UNK **, 0x4C);
+        brightness = M2C_FIELD(fadeData, s32 *, 0x10) + 0xA;
+        M2C_FIELD(fadeData, s32 *, 0x10) = brightness;
+        if (brightness >= 0x79) {
+            M2C_FIELD(obj, u16 *, 0x50) = 1U;
         }
     } else {
-        temp_v1_2 = M2C_FIELD(arg0, M2C_UNK **, 0x4C);
-        temp_v0_2 = M2C_FIELD(temp_v1_2, s32 *, 0x10) - 4;
-        M2C_FIELD(temp_v1_2, s32 *, 0x10) = temp_v0_2;
-        if (temp_v0_2 < 0xA) {
-            func_800D5600();
+        fadingData = M2C_FIELD(obj, M2C_UNK **, 0x4C);
+        fadingBrightness = M2C_FIELD(fadingData, s32 *, 0x10) - 4;
+        M2C_FIELD(fadingData, s32 *, 0x10) = fadingBrightness;
+        if (fadingBrightness < 0xA) {
+            freeObject();
         }
     }
 }

@@ -1,15 +1,17 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-void func_8002A678(f32 (*arg0)[3], f32 (*arg1)[3], f32 (*arg2)[3])
+/* Multiplies two 3x3 float matrices: result = lhs * rhs. */
+void func_8002A678(f32 (*lhs)[3], f32 (*rhs)[3], f32 (*result)[3])
 {
-    u32 i, j, k;
+    u32 row, col, inner;
 
-    for (i = 0; i < 3; i++) {
-        for (j = 0; j < 3; j++) {
-            arg2[i][j] = 0.0f;
-            for (k = 0; k < 3; k++) {
-                arg2[i][j] = arg0[i][k] * arg1[k][j] + arg2[i][j];
+    for (row = 0; row < 3; row++) {
+        for (col = 0; col < 3; col++) {
+            result[row][col] = 0.0f;
+            for (inner = 0; inner < 3; inner++) {
+                result[row][col] = lhs[row][inner] * rhs[inner][col] + result[row][col];
             }
         }
     }
 }
+

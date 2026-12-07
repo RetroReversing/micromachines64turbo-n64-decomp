@@ -1,75 +1,72 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
+#include "decompdecomp_sync_2c5543d17e5b2425099b.h"
 #line 1 "func.c"
 f32 sqrtf(f32);
 int abs(int);
-typedef struct 
+
+inline static int offsetSum(s32 a, s32 b, s32 c)
 {
-  s32 f0;
-  s32 f4;
-  s32 f8;
-  s16 fC;
-  s16 fE;
-  s8 f10;
-} Func4350Obj;
-inline static int inline_fn(s32 arg0, s32 arg1, s32 arg2)
-{
-  return (arg0 - arg1) + arg2;
+  return (a - b) + c;
 }
 
-void func_800E4350(s32 arg0, Func4350Obj *arg1, s16 arg2)
+/* Solves a probe of length `range` from the track point `trackX` against the stored
+ * position in `probe`: picks the curvature with the larger magnitude, derives the
+ * apex distance from it, then marks the probe valid. */
+void func_800E4350(s32 trackX, TrackProbe *probe, s16 range)
 {
-  s32 temp_a0;
-  s32 temp_fv0;
-  s32 temp_lo;
-  s32 temp_lo_2;
-  s32 temp_lo_4;
-  s32 temp_s1;
-  s32 temp_s3;
-  s32 temp_v0;
-  s32 var_a0;
-  s32 var_v0;
-  s32 var_v0_2;
-  s32 var_v0_3;
-  s32 var_v1;
-  var_v0 = arg1->f0;
-  if (var_v0 < 0)
+  s32 posXCells;
+  s32 posZRaw;
+  s32 posZCells;
+  s32 scaledAlong;
+  s32 diffTerm;
+  s32 hyp;
+  s32 twiceLat;
+  s32 scaledAlong2;
+  s32 curveA;
+  s32 curveB;
+  s32 curveBest;
+  s32 absA;
+  s32 absB;
+  s32 lat;
+
+  posXCells = probe->posX;
+  if (posXCells < 0)
   {
-    var_v0 += 0xFF;
+    posXCells += 0xFF;
   }
-  temp_s3 = arg0 - (var_v0 >> 8);
-  var_v0_2 = arg1->f4;
-  if (var_v0_2 < 0)
+  lat = trackX - (posXCells >> 8);
+  posZRaw = probe->posZ;
+  if (posZRaw < 0)
   {
-    var_v0_2 += 0xFF;
+    posZRaw += 0xFF;
   }
-  temp_s1 = var_v0_2 >> 8;
-  temp_lo = arg2 * temp_s1;
-  temp_v0 = temp_lo - (temp_s3 * 2);
-  temp_fv0 = (s32) sqrtf((f32) ((temp_v0 * temp_v0) + (temp_lo * temp_lo)));
-  temp_a0 = temp_s3 * 2;
+  posZCells = posZRaw >> 8;
+  scaledAlong = range * posZCells;
+  diffTerm = scaledAlong - (lat * 2);
+  hyp = (s32) sqrtf((f32) ((diffTerm * diffTerm) + (scaledAlong * scaledAlong)));
+  twiceLat = lat * 2;
   {
-    s32 arg2_ext = arg2;
-    temp_lo_2 = arg2_ext * temp_s1;
+    s32 arg2_ext = range;
+    scaledAlong2 = arg2_ext * posZCells;
   }
-  temp_lo_4 = ((s32) (((temp_a0 - temp_lo_2) - temp_fv0) << 8)) / (arg2 * arg2);
-  var_a0 = ((s32) (inline_fn(temp_a0, temp_lo_2, temp_fv0) << 8)) / (arg2 * arg2);
-  var_v1 = abs(temp_lo_4);
-  var_v0_3 = abs(var_a0);
-  if (var_v0_3 < var_v1)
+  curveA = ((s32) (((twiceLat - scaledAlong2) - hyp) << 8)) / (range * range);
+  curveB = ((s32) (offsetSum(twiceLat, scaledAlong2, hyp) << 8)) / (range * range);
+  absA = abs(curveA);
+  absB = abs(curveB);
+  curveBest = curveB;
+  if (absB < absA)
   {
-    var_a0 = temp_lo_4;
+    curveBest = curveA;
   }
-  arg1->f8 = var_a0;
-  if (var_a0 != 0)
+  probe->curvature = curveBest;
+  if (curveBest != 0)
   {
-    arg1->fC = (s16) ((arg2 / 2) - ((temp_s1 << 8) / (var_a0 * 2)));
+    probe->apexDist = (s16) ((range / 2) - ((posZCells << 8) / (curveBest * 2)));
   }
   else
   {
-    arg1->fC = 0x3E8;
+    probe->apexDist = 0x3E8;
   }
-  arg1->fE = arg2;
-  arg1->f10 = 1;
+  probe->range = range;
+  probe->valid = 1;
 }
-
 

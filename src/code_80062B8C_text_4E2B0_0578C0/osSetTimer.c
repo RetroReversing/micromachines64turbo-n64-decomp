@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* identical to func_8001D040 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005C0F0 in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
@@ -72,7 +72,7 @@ extern void __osSetTimerIntr(OSTime);
 
 /* Arms timer t. A zero countdown means "first fire after one interval". The timer is linked into the
  * timer list; if it is now the head, the hardware timer interrupt is reprogrammed to its time. */
-int osSetTimer(OSTimer *timer, OSTime countdown, OSTime interval, OSMesgQueue *mq, OSMesg msg) {
+/* Arms a libultra timer: a zero countdown means first fire after one interval; if the timer becomes the list head, the hardware timer interrupt is reprogrammed. */ int osSetTimer(OSTimer *timer, OSTime countdown, OSTime interval, OSMesgQueue *mq, OSMesg msg) {
     OSTime time;
 
     timer->next = 0;

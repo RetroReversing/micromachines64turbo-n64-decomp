@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80030A40(s16);                         /* extern */
+M2C_UNK releaseSlotFade(s16);                         /* extern */
 
-void func_80071AD8(void *arg0) {
-    s16 temp_a0;
+/* If the object at offset 0x232 holds a fade slot, releases that slot and resets the field to -1. */ void func_80071AD8(void *object) {
+    s16 fadeSlot;
 
-    temp_a0 = M2C_FIELD(arg0, s16 *, 0x232);
-    if (temp_a0 != -1) {
-        func_80030A40(temp_a0);
-        M2C_FIELD(arg0, s16 *, 0x232) = -1;
+    fadeSlot = M2C_FIELD(object, s16 *, 0x232);
+    if (fadeSlot != -1) {
+        releaseSlotFade(fadeSlot);
+        M2C_FIELD(object, s16 *, 0x232) = -1;
     }
 }
 

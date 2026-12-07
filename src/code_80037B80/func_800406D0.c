@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,30 +14,30 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80044A68(s16, M2C_UNK);                /* extern */
-M2C_UNK func_80044B70(s16);                         /* extern */
-s16 func_80044D48(M2C_UNK, M2C_UNK *, M2C_UNK *, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_8006D748(s32);                         /* extern */
+M2C_UNK setAudioSlotWord0(s16, M2C_UNK);                /* extern */
+M2C_UNK releaseSlot(s16);                         /* extern */
+s16 spawnSceneObject(M2C_UNK, M2C_UNK *, M2C_UNK *, M2C_UNK, s32, s32); /* extern */
+M2C_UNK freeEffectSlot(s32);                         /* extern */
 extern M2C_UNK D_80094240;
 
-void func_800406D0(void *arg0, M2C_UNK arg1) {
-    s16 temp_a0;
-    s16 temp_a0_2;
-    s16 temp_v0;
+/* Releases the object's two scene slots and its effect, then spawns a fresh scene object into the second slot. */ void func_800406D0(void *obj, M2C_UNK sceneId) {
+    s16 slotA;
+    s16 slotB;
+    s16 newSlot;
 
-    temp_a0 = M2C_FIELD(arg0, s16 *, 0x92);
-    if (temp_a0 != -1) {
-        func_80044B70(temp_a0);
-        M2C_FIELD(arg0, s16 *, 0x92) = -1;
+    slotA = M2C_FIELD(obj, s16 *, 0x92);
+    if (slotA != -1) {
+        releaseSlot(slotA);
+        M2C_FIELD(obj, s16 *, 0x92) = -1;
     }
-    temp_a0_2 = M2C_FIELD(arg0, s16 *, 0x94);
-    if (temp_a0_2 != -1) {
-        func_80044B70(temp_a0_2);
+    slotB = M2C_FIELD(obj, s16 *, 0x94);
+    if (slotB != -1) {
+        releaseSlot(slotB);
     }
-    func_8006D748(M2C_FIELD(arg0, s32 *, 0xEC));
-    M2C_FIELD(arg0, s32 *, 0xEC) = 0;
-    temp_v0 = func_80044D48(arg1, &D_80094240, &D_80094240, 0, 0, 1);
-    M2C_FIELD(arg0, s16 *, 0x94) = temp_v0;
-    func_80044A68(temp_v0, 0);
+    freeEffectSlot(M2C_FIELD(obj, s32 *, 0xEC));
+    M2C_FIELD(obj, s32 *, 0xEC) = 0;
+    newSlot = spawnSceneObject(sceneId, &D_80094240, &D_80094240, 0, 0, 1);
+    M2C_FIELD(obj, s16 *, 0x94) = newSlot;
+    setAudioSlotWord0(newSlot, 0);
 }
 

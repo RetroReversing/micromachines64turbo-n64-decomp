@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,51 +14,51 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80057FAC();                            /* extern */
-M2C_UNK func_800580D8();                            /* extern */
-M2C_UNK func_80058100();                            /* extern */
-M2C_UNK func_80058140();                            /* extern */
-M2C_UNK func_80058148(void *);                      /* extern */
-M2C_UNK func_800581CC();                            /* extern */
-M2C_UNK func_800581F8();                            /* extern */
-extern void *D_80096A0C;
+M2C_UNK resetRaceSlotTables();                            /* extern */
+M2C_UNK resetRaceBestTime();                            /* extern */
+M2C_UNK clearRacerTimingFlags();                            /* extern */
+M2C_UNK idleRaceSlotUpdate();                            /* extern */
+M2C_UNK initRaceSlotLayout(void *);                      /* extern */
+M2C_UNK setRaceSlotModeFlags();                            /* extern */
+M2C_UNK clearRacerPlacements();                            /* extern */
+extern void *gameState;
 
-void func_80058250(void) {
-    u8 temp_v1;
+/* Sets up race slot tables for the current race state, then re-initialises the slot layout when the state is 9 or the secondary flag is 2. */ void func_80058250(void) {
+    u8 raceState;
 
-    temp_v1 = M2C_FIELD(D_80096A0C, u8 *, 0x70);
-    switch (temp_v1) {
+    raceState = M2C_FIELD(gameState, u8 *, 0x70);
+    switch (raceState) {
     case 8:
-        func_80057FAC();
+        resetRaceSlotTables();
         break;
     case 4:
-        func_800581F8();
+        clearRacerPlacements();
         /* fallthrough */
     case 3:
     case 11:
 block_4:
-        func_800580D8();
+        resetRaceBestTime();
         break;
     case 2:
-        func_800581CC();
+        setRaceSlotModeFlags();
         goto block_4;
     case 5:
-        func_80058100();
+        clearRacerTimingFlags();
         break;
     case 9:
-        func_80058100();
-        func_80058140();
+        clearRacerTimingFlags();
+        idleRaceSlotUpdate();
         break;
     case 0:
     case 1:
-        func_800581CC();
+        setRaceSlotModeFlags();
         break;
     case 6:
-        func_800581F8();
+        clearRacerPlacements();
         break;
     }
-    if ((M2C_FIELD(D_80096A0C, u8 *, 0x70) == 9) || (M2C_FIELD(D_80096A0C, u8 *, 0x71) == 2)) {
-        func_80058148(D_80096A0C);
+    if ((M2C_FIELD(gameState, u8 *, 0x70) == 9) || (M2C_FIELD(gameState, u8 *, 0x71) == 2)) {
+        initRaceSlotLayout(gameState);
     }
 }
 

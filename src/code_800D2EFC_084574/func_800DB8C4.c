@@ -1,52 +1,53 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-extern u8 D_80117430;
-extern u8 D_80117439;
-typedef struct 
+extern u8 drawListFreeHint;
+extern u8 drawListCount;
+typedef struct
 {
-  u8 f0;
+  u8 state;
   u8 pad[7];
-} Slot_8011ACC0;
-extern Slot_8011ACC0 D_8011ACC0[];
-extern char D_8011ACC1[];
-extern char D_8011ACC2[];
-extern char D_8011ACC4[];
-extern char D_8011ACC6[];
+} DrawListEntry;
+extern DrawListEntry drawListEntries[];
+extern char drawListSlotFlags[];
+extern char polySlotStarts[];
+extern char polySlotEnds[];
+extern char drawListPolyCount[];
 inline static int inline_fn(int arg0)
 {
   return -arg0;
 }
 
-void func_800DB8C4(u8 arg0)
+/* Frees draw list slot slotIndex if it is in use (state below 5) and has no polygons left:
+ * marks it free (0xFE), resets its poly range and flags, decrements drawListCount, and moves
+ * drawListFreeHint back to this slot if it is lower. */
+void func_800DB8C4(u8 slotIndex)
 {
-  s32 temp_v1_2;
-  s32 var_a1;
-  u32 temp_a1;
-  u32 temp_v1;
-  temp_v1 = arg0 & 0xFF;
-  var_a1 = 0;
-  if (temp_v1 < 0x32U)
+  s32 slotOffset;
+  s32 slotInUse;
+  u32 slotNum;
+  u32 slot;
+  slot = slotIndex & 0xFF;
+  slotInUse = 0;
+  if (slot < 0x32U)
   {
-    var_a1 = ((u8) D_8011ACC0[temp_v1].f0) < 5U;
+    slotInUse = ((u8) drawListEntries[slot].state) < 5U;
   }
-  if (var_a1 == 1)
+  if (slotInUse == 1)
   {
-    temp_a1 = arg0 & 0xFF;
-    temp_v1_2 = temp_a1 * 8;
-    if ((*((s16 *) (D_8011ACC6 + temp_v1_2))) == 0)
+    slotNum = slotIndex & 0xFF;
+    slotOffset = slotNum * 8;
+    if ((*((s16 *) (drawListPolyCount + slotOffset))) == 0)
     {
-      D_8011ACC0[temp_a1].f0 = 0xFE;
-      *((s16 *) (D_8011ACC2 + temp_v1_2)) = inline_fn(4);
-      *((s16 *) (D_8011ACC4 + temp_v1_2)) = inline_fn(4);
-      *((s16 *) (D_8011ACC6 + temp_v1_2)) = 0;
-      *((u8 *) (D_8011ACC1 + temp_v1_2)) = 0;
-      D_80117439 -= 1;
-      if (temp_a1 < ((u8) D_80117430))
+      drawListEntries[slotNum].state = 0xFE;
+      *((s16 *) (polySlotStarts + slotOffset)) = inline_fn(4);
+      *((s16 *) (polySlotEnds + slotOffset)) = inline_fn(4);
+      *((s16 *) (drawListPolyCount + slotOffset)) = 0;
+      *((u8 *) (drawListSlotFlags + slotOffset)) = 0;
+      drawListCount -= 1;
+      if (slotNum < ((u8) drawListFreeHint))
       {
-        D_80117430 = arg0;
+        drawListFreeHint = slotIndex;
       }
     }
   }
 }
-
-

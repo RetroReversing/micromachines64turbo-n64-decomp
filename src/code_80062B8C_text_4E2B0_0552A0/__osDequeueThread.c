@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* identical to func_800140C0 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osDequeueThread in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
@@ -41,5 +41,5 @@
 /* identical to __osDequeueThread in WIN BACK (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in __osDequeueThread in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 /* Remove thread from its queue. */
-void __osDequeueThread(void **queue, void *thread) { void *cur = *queue; while (cur) { if (cur == thread) { *queue = *(void **)cur; return; } queue = cur; cur = *(void **)cur; } }
+/* Removes a thread from the linked queue it sits in, leaving the queue head and links intact for the rest. */ void __osDequeueThread(void **queue, void *thread) { void *current = *queue; while (current) { if (current == thread) { *queue = *(void **)current; return; } queue = current; current = *(void **)current; } }
 

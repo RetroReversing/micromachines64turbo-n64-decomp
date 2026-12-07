@@ -1,29 +1,29 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 extern u8 D_8009A668[];
-extern char D_8009B668[];
-extern u8 D_8009B750;
+extern char contPadData[];
+extern u8 contConnectedMask;
 
-void func_8002C698(void) {
+/* For each connected pad, clears the 0x0800 bit when 0xC00 is set and the 0x0200 bit when 0x300 is set in its status word. */ void func_8002C698(void) {
     s32 var_v0;
-    volatile u16 *temp_a0;
-    u16 temp_v1;
-    u32 var_a1;
+    volatile u16 *padStatus;
+    u16 statusWord;
+    u32 padIndex;
 
-    var_a1 = 0;
+    padIndex = 0;
     do {
-        if (((s32) (*(u8 *)((s8 *)D_8009B668 + 0xE8)) >> var_a1) & 1) {
-            temp_a0 = (u16 *)(D_8009A668 + 0x1000) + var_a1 * 3;
-            temp_v1 = *temp_a0;
-            if ((temp_v1 & 0xC00) == 0xC00) {
-                *temp_a0 = temp_v1 & 0xF7FF;
-                temp_v1 = *temp_a0;
+        if (((s32) (*(u8 *)((s8 *)contPadData + 0xE8)) >> padIndex) & 1) {
+            padStatus = (u16 *)(D_8009A668 + 0x1000) + padIndex * 3;
+            statusWord = *padStatus;
+            if ((statusWord & 0xC00) == 0xC00) {
+                *padStatus = statusWord & 0xF7FF;
+                statusWord = *padStatus;
             }
-            if ((temp_v1 & 0x300) == 0x300) {
-                *temp_a0 = temp_v1 & 0xFDFF;
+            if ((statusWord & 0x300) == 0x300) {
+                *padStatus = statusWord & 0xFDFF;
             }
         }
-        var_a1 += 1;
-    } while (var_a1 < 4U);
+        padIndex += 1;
+    } while (padIndex < 4U);
 }
 

@@ -1,12 +1,12 @@
 #include "decompdecomp_sync_dc6189095b124fa1b61b.h"
 #line 1 "func.c"
-extern void *D_800AD1E4;
+extern void *gfxCursor;
 
 void func_8006D9B4(void) {
     void **base;
     void *p1, *p2, *p3, *p4, *p5, *p6, *p7, *p8, *p9, *p10, *p11, *p12;
 
-    base = &D_800AD1E4;
+    base = &gfxCursor;
     p1 = *base;
     *base = p1 + 8;
     *(s32 *)p1 = 0xE7000000;

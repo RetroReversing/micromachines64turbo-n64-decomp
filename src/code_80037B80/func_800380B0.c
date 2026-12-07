@@ -1,37 +1,37 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 typedef struct { u16 a; u8 b; u8 c; } Ent;
-extern void *func_8002C52C(void);
-extern s32 func_8002C53C(void);
-extern void func_80037DF8(s32, s32);
-extern u8 D_800B25D1;
-extern s8 D_800B2680;
+extern void *getPadStatusTable(void);
+extern s32 getActivePadMask(void);
+extern void rumbleResetChannel(s32, s32);
+extern u8 rumbleEffectMask;
+extern s8 rumbleUpdated;
 
-void func_800380B0(void) {
-    s32 i;
-    s32 bits;
-    s32 t;
-    Ent *base;
-    Ent *e;
+/* For each active pad channel, starts a rumble when its pad reports rumble support and no effect is running, or clears its effect bit when the pad is no longer usable. */ void func_800380B0(void) {
+    s32 channel;
+    s32 activeMask;
+    s32 channelBit;
+    Ent *padStatus;
+    Ent *padEntry;
 
-    bits = func_8002C53C() & 0xFF;
-    base = (Ent *) func_8002C52C();
-    D_800B2680 = 0;
-    i = 0;
+    activeMask = getActivePadMask() & 0xFF;
+    padStatus = (Ent *) getPadStatusTable();
+    rumbleUpdated = 0;
+    channel = 0;
     do {
-        t = bits & (1 << i);
-        if (t) {
-            e = (Ent *) ((i * 4) + (s32) base);
-            if ((e->a & 4) && (e->b & 1)) {
-                if (!((D_800B25D1 >> i) & 1)) {
-                    func_80037DF8(i, 1);
-                    D_800B2680 = 1;
+        channelBit = activeMask & (1 << channel);
+        if (channelBit) {
+            padEntry = (Ent *) ((channel * 4) + (s32) padStatus);
+            if ((padEntry->a & 4) && (padEntry->b & 1)) {
+                if (!((rumbleEffectMask >> channel) & 1)) {
+                    rumbleResetChannel(channel, 1);
+                    rumbleUpdated = 1;
                 }
             } else {
-                D_800B25D1 &= ~(1 << i);
+                rumbleEffectMask &= ~(1 << channel);
             }
         }
-        i++;
-    } while (i < 4);
+        channel++;
+    } while (channel < 4);
 }
 

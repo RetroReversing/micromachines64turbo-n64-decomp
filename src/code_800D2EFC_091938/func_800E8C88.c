@@ -1,24 +1,25 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_800E8A18(s32 arg0, s32 arg1);
-extern void *D_80096A0C;
+s32 sumGroupSlots(s32 arg0, s32 arg1);
+extern void *gameState;
 
-void func_800E8C88(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 temp = func_800E8A18(arg1, arg2);
-    s32 mode = *(u8 *)((s8 *)D_80096A0C + 0x70);
+/* Writes a 2-bit value into a group slot's flag byte; the bit pair depends on the game mode (0, 1 or 2), other modes do nothing. */
+void func_800E8C88(s32 slotFlags, s32 groupA, s32 groupB, s32 value) {
+    s32 slotIndex = sumGroupSlots(groupA, groupB);
+    s32 gameMode = *(u8 *)((s8 *)gameState + 0x70);
 
-    switch (mode) {
+    switch (gameMode) {
     case 0:
-        *(u8 *)((s8 *)arg0 + (temp & 0xFF) + 0x375) =
-            (*(u8 *)((s8 *)arg0 + (temp & 0xFF) + 0x375) & 0xFC) | arg3;
+        *(u8 *)((s8 *)slotFlags + (slotIndex & 0xFF) + 0x375) =
+            (*(u8 *)((s8 *)slotFlags + (slotIndex & 0xFF) + 0x375) & 0xFC) | value;
         break;
     case 2:
-        *(u8 *)((s8 *)arg0 + (temp & 0xFF) + 0x375) =
-            (*(u8 *)((s8 *)arg0 + (temp & 0xFF) + 0x375) & 0xF3) | (arg3 << 2);
+        *(u8 *)((s8 *)slotFlags + (slotIndex & 0xFF) + 0x375) =
+            (*(u8 *)((s8 *)slotFlags + (slotIndex & 0xFF) + 0x375) & 0xF3) | (value << 2);
         break;
     case 1:
-        *(u8 *)((s8 *)arg0 + (temp & 0xFF) + 0x375) =
-            (*(u8 *)((s8 *)arg0 + (temp & 0xFF) + 0x375) & 0xCF) | (arg3 << 4);
+        *(u8 *)((s8 *)slotFlags + (slotIndex & 0xFF) + 0x375) =
+            (*(u8 *)((s8 *)slotFlags + (slotIndex & 0xFF) + 0x375) & 0xCF) | (value << 4);
         break;
     default:
         break;

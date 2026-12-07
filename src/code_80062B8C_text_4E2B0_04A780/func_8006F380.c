@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006D748(s32);                         /* extern */
+M2C_UNK freeEffectSlot(s32);                         /* extern */
 
-void func_8006F380(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x24A) = 0;
-    func_8006D748(M2C_FIELD(arg0, s32 *, 0x25C));
-    func_8006D748(M2C_FIELD(arg0, s32 *, 0x260));
+/* Resets the racer's effect state to idle and frees the two effect slots it holds (at 0x25C and 0x260). */ void func_8006F380(void *racer) {
+    M2C_FIELD(racer, s16 *, 0x24A) = 0;
+    freeEffectSlot(M2C_FIELD(racer, s32 *, 0x25C));
+    freeEffectSlot(M2C_FIELD(racer, s32 *, 0x260));
 }
 

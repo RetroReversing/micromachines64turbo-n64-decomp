@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,22 +14,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_80029910(f32, f32);                        /* extern */
-s16 func_800302A4();
+s16 atan2Angle12(f32, f32);                        /* extern */
+s16 startPositionalSound();
 s32 func_8005FE90();
 s32 func_80060B9C();
-s32 func_800D4FB0();
-s32 func_800D5600();
-s32 func_800D610C();
-s32 func_800D9C6C();
-extern s32 D_80093274;
+s32 stepProjectile();
+s32 freeObject();
+s32 spawnProjectileSpark();
+s32 updateRacerScreenMarker();
+extern s32 raceObjectCount;
 extern s16 D_800936DA;
-extern char D_802081A8[];
+extern char raceObjects[];
 extern char D_80208260[];
 extern char D_802083E0[];
 
 int abs(int);
-void func_800D5878(void *arg0) {
+/* Scans all active racers for one inside a proximity box around this object; when one is found (or the timer lapses), it spawns the trigger effect and sound on that racer and refreshes the object's state. */ void func_800D5878(void *arg0) {
     char sp18[0x30];
     s32 temp_s1;
     s32 var_a1;
@@ -44,17 +44,17 @@ void func_800D5878(void *arg0) {
     void *temp_s3;
     int temp;
 
-    func_800D4FB0(arg0, sp18, 1, 0);
+    stepProjectile(arg0, sp18, 1, 0);
     var_s1 = 0;
-    M2C_FIELD(arg0, s16 *, 0x50) = func_80029910((f32) M2C_FIELD(arg0, s16 *, 0x30), (f32) M2C_FIELD(arg0, s16 *, 0x32));
+    M2C_FIELD(arg0, s16 *, 0x50) = atan2Angle12((f32) M2C_FIELD(arg0, s16 *, 0x30), (f32) M2C_FIELD(arg0, s16 *, 0x32));
     M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x4C), u16 *, 4) = (u16) M2C_FIELD(arg0, u16 *, 0x12);
     M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x4C), u16 *, 6) = (u16) M2C_FIELD(arg0, u16 *, 0x16);
     M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x4C), u16 *, 8) = (u16) M2C_FIELD(arg0, u16 *, 0x1A);
-    func_800D9C6C(arg0, sp18);
+    updateRacerScreenMarker(arg0, sp18);
     var_a1 = 0;
-    if (D_80093274 > 0) {
+    if (raceObjectCount > 0) {
         do {
-            temp_a0 = (((((var_a1 * 4) + var_a1) * 8) - var_a1) * 0x10) + D_802081A8;
+            temp_a0 = (((((var_a1 * 4) + var_a1) * 8) - var_a1) * 0x10) + raceObjects;
             if (M2C_FIELD(temp_a0, u16 *, 0x12E) == 0) {
                 var_v0_2 = abs(M2C_FIELD(temp_a0, s32 *, 0) - M2C_FIELD(arg0, s32 *, 0));
                 var_s1 = 0;
@@ -79,22 +79,22 @@ void func_800D5878(void *arg0) {
             }
             var_a1 += 1;
             
-        } while ((var_a1 < D_80093274) & !(var_s1 & 0xFF));
+        } while ((var_a1 < raceObjectCount) & !(var_s1 & 0xFF));
     }
     temp_v0 = M2C_FIELD(arg0, u16 *, 0x52) - 1;
     M2C_FIELD(arg0, u16 *, 0x52) = temp_v0;
     if (!(temp_v0 & 0xFFFF) || (var_s1 & 0xFF)) {
         temp_s3 = arg0 + 0x10;
-        func_800D610C(temp_s3, var_a1);
+        spawnProjectileSpark(temp_s3, var_a1);
         if (var_s1 & 0xFF) {
             func_8005FE90(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, s32 *, 0x18), 0xC8, 0);
             temp_s1 = var_s2 * 0x270;
             if (*(s16 *)(D_80208260 + temp_s1) == 0) {
-                *(s16 *)(D_802083E0 + temp_s1) = func_800302A4(D_800936DA, 0x2E, 0, 0x7F, temp_s3);
+                *(s16 *)(D_802083E0 + temp_s1) = startPositionalSound(D_800936DA, 0x2E, 0, 0x7F, temp_s3);
             }
             *(s16 *)(D_80208260 + (((((var_s2 * 4) + var_s2) * 8) - var_s2) * 0x10)) = 0x40;
         }
-        func_800D5600(arg0);
+        freeObject(arg0);
         return;
     }
     func_80060B9C((s16) M2C_FIELD(arg0, u16 *, 0x12), (s16) M2C_FIELD(arg0, u16 *, 0x16), (s16) M2C_FIELD(arg0, u16 *, 0x1A));

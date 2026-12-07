@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,20 +14,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800CEA20();
+s32 freeObjectNode();
 extern s32 D_80094190;
 
-void func_800D36D8(void *arg0) {
-    s32 temp_v0;
-    void *temp_v1;
+/* Per-tick callback for a timeout node: sets the state's flag at +0x98, adds 100 to its counter at +0x1F4, and frees the node once the counter passes the limit D_80094190. */ void func_800D36D8(void *node) {
+    s32 accumulated;
+    void *state;
 
-    temp_v1 = M2C_FIELD(arg0, s32 **, 0xC);
-    M2C_FIELD(temp_v1, s8 *, 0x98) = 1;
-    temp_v0 = M2C_FIELD(temp_v1, s32 *, 0x1F4) + 0x64;
-    M2C_FIELD(temp_v1, s32 *, 0x1F4) = temp_v0;
-    if (D_80094190 < temp_v0) {
-        M2C_FIELD(temp_v1, s32 *, 0x1F4) = (s32) D_80094190;
-        func_800CEA20(arg0, D_80094190);
+    state = M2C_FIELD(node, s32 **, 0xC);
+    M2C_FIELD(state, s8 *, 0x98) = 1;
+    accumulated = M2C_FIELD(state, s32 *, 0x1F4) + 0x64;
+    M2C_FIELD(state, s32 *, 0x1F4) = accumulated;
+    if (D_80094190 < accumulated) {
+        M2C_FIELD(state, s32 *, 0x1F4) = (s32) D_80094190;
+        freeObjectNode(node, D_80094190);
     }
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,24 +14,24 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800D4978(M2C_UNK, s32);                /* extern */
-extern s32 D_800FFCAC;
-extern s32 D_800FFCB0;
-extern s32 D_800FFCB4;
-extern s32 D_800FFCB8;
-extern s32 D_800FFCBC;
-extern s32 D_800FFCC0;
-extern s32 D_8010FAD0;
+M2C_UNK lzDecompress(M2C_UNK, s32);                /* extern */
+extern s32 gBitsRemaining;
+extern s32 gBitShiftReg;
+extern s32 gBytesFetched;
+extern s32 lzBytesWritten;
+extern s32 gInputPos;
+extern s32 lzWritePos;
+extern s32 gInputSize;
 
-s32 func_800D43A0(s32 arg0, M2C_UNK arg1, s32 arg2) {
-    D_800FFCAC = 0;
-    D_800FFCB0 = 0;
-    D_800FFCB4 = 0;
-    D_800FFCB8 = 0;
-    D_800FFCBC = 0;
-    D_800FFCC0 = 0;
-    D_8010FAD0 = arg2;
-    func_800D4978(arg1, arg0);
-    return D_800FFCB8;
+/* Resets the LZ decoder state, decompresses src (srcSize bytes) into dst, and returns the number of bytes written. */ s32 func_800D43A0(s32 src, M2C_UNK dst, s32 srcSize) {
+    gBitsRemaining = 0;
+    gBitShiftReg = 0;
+    gBytesFetched = 0;
+    lzBytesWritten = 0;
+    gInputPos = 0;
+    lzWritePos = 0;
+    gInputSize = srcSize;
+    lzDecompress(dst, src);
+    return lzBytesWritten;
 }
 

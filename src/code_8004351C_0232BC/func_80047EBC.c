@@ -1,19 +1,19 @@
 #include "decompdecomp_sync_dc6189095b124fa1b61b.h"
 #line 1 "func.c"
-extern u8 D_80094464[][16];
-extern u8 D_801D6020[][64];
+extern u8 surfaceTypeTable[][16];
+extern u8 surfaceCellMap[][64];
 
-void func_80047EBC(void *arg0) {
-    s32 *p = *(s32 **)((char *)arg0 + 0x110);
-    s32 x = *(u16 *)p;
-    s32 y = *(u8 *)((char *)p + 8);
-    s32 num1 = *(s16 *)((char *)arg0 + 0x100) * 8;
-    s32 *q = *(s32 **)((char *)arg0 + 0x108);
-    s32 q1 = num1 / *(s32 *)((char *)q + 0x80);
-    s32 num2 = *(s16 *)((char *)arg0 + 0x102) * 8;
-    s32 q2 = num2 / *(s32 *)((char *)q + 0x84);
-    u32 b = D_801D6020[x][(q1 << 3) + q2];
-    b = D_80094464[y][b];
-    *(s16 *)((char *)arg0 + 0x166) = b;
+/* Looks up the surface type under the racer's position in the track cell map and stores it in the racer's surface field. */ void func_80047EBC(void *racer) {
+    s32 *mapRecord = *(s32 **)((char *)racer + 0x110);
+    s32 mapId = *(u16 *)mapRecord;
+    s32 tableId = *(u8 *)((char *)mapRecord + 8);
+    s32 scaledX = *(s16 *)((char *)racer + 0x100) * 8;
+    s32 *trackData = *(s32 **)((char *)racer + 0x108);
+    s32 cellX = scaledX / *(s32 *)((char *)trackData + 0x80);
+    s32 scaledZ = *(s16 *)((char *)racer + 0x102) * 8;
+    s32 cellZ = scaledZ / *(s32 *)((char *)trackData + 0x84);
+    u32 surfaceType = surfaceCellMap[mapId][(cellX << 3) + cellZ];
+    surfaceType = surfaceTypeTable[tableId][surfaceType];
+    *(s16 *)((char *)racer + 0x166) = surfaceType;
 }
 

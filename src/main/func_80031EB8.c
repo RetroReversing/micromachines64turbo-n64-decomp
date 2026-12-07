@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80087C70(s32, s32);                    /* extern */
+M2C_UNK setSlotLevelByObjectId(s32, s32);                    /* extern */
 extern f64 D_80025F68;
-extern s32 D_80093994;
+extern s32 currentGroupSlot;
 
-void func_80031EB8(s32 arg0) {
-    if (D_80093994 != 0) {
-        func_80087C70(D_80093994, (s32) ((f64) (f32) arg0 / D_80025F68));
+/* Sets the level of the current group slot from a distance, scaled down by 25.6, when a slot is active. */ void func_80031EB8(s32 distance) {
+    if (currentGroupSlot != 0) {
+        setSlotLevelByObjectId(currentGroupSlot, (s32) ((f64) (f32) distance / D_80025F68));
     }
 }
 

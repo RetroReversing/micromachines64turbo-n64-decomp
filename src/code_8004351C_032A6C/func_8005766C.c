@@ -1,28 +1,28 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_80057620(s32, s32);                        /* extern */
+s32 getHudLineHeight(s32, s32);                        /* extern */
 
-s32 func_8005766C(s32 arg0, s32 arg1, u8 *arg2) {
-    s32 temp_a1;
-    s32 temp_sum;
-    s32 var_a0;
-    u8 *var_s0;
-    u8 temp_v1;
+/* Returns the pixel height of a HUD string: one line height for each line, counting a line break as a new line. */ s32 func_8005766C(s32 style, s32 large, u8 *text) {
+    s32 lineHeight;
+    s32 nextHeight;
+    s32 totalHeight;
+    u8 *cursor;
+    u8 ch;
 
-    var_s0 = arg2;
-    var_a0 = func_80057620(arg0 & 0xFF, arg1 & 0xFF);
-    temp_a1 = var_a0;
-    if (var_s0 != NULL) {
+    cursor = text;
+    totalHeight = getHudLineHeight(style & 0xFF, large & 0xFF);
+    lineHeight = totalHeight;
+    if (cursor != NULL) {
 loop_1:
-        if (*var_s0 != 0) {
-            temp_v1 = *var_s0;
-            if (((temp_v1 == 0xA) | (temp_v1 == 0)) != 0) {
-                temp_sum = temp_a1 + var_a0;
-                var_a0 = temp_sum;
+        if (*cursor != 0) {
+            ch = *cursor;
+            if (((ch == 0xA) | (ch == 0)) != 0) {
+                nextHeight = lineHeight + totalHeight;
+                totalHeight = nextHeight;
             }
-            var_s0 += 1;
-            if (var_s0 == NULL) {
+            cursor += 1;
+            if (cursor == NULL) {
                 goto block_5;
             }
             goto loop_1;
@@ -30,7 +30,7 @@ loop_1:
     } else {
 block_5:
     }
-    return (s16) var_a0;
+    return (s16) totalHeight;
 }
 
 

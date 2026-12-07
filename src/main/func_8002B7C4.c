@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 typedef union
 {
@@ -10,23 +10,24 @@ typedef union
   long long force_structure_alignment;
 } Gfx;
 
-extern Gfx *D_800AD1E4;
+extern Gfx *gfxCursor;
 
 #define EMIT(g, a, b) do { Gfx *_g = *g; *g = _g + 1; _g->words.w0 = (a); _g->words.w1 = (b); } while (0)
 
-void func_8002B7C4(u32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5)
+/* Appends an RDP display list that covers a width x height area with 16x16 texture-rectangle tiles, bracketed by setup and teardown command blocks. Coordinates are 10.2 fixed point (value * 4). useAltColor selects the alternate primitive colour. */
+void func_8002B7C4(u32 width, u32 height, s32 originX, s32 originY, s32 texAddr, u8 useAltColor)
 {
   Gfx **__repair_entry_base;
     Gfx **base;
-    u32 s;
-    u32 t;
-    u32 a2;
-    u32 a1;
+    u32 x;
+    u32 y;
+    u32 nextY;
+    u32 nextYCoord;
     volatile int pad[2];
-    u32 temp;
+    u32 yCoordLo;
 
     {
-        base = &D_800AD1E4;
+        base = &gfxCursor;
         EMIT(base, 0xE7000000, 0);
         EMIT(base, 0xBA001402, 0);
         EMIT(base, 0xBA000602, 0);
@@ -36,54 +37,53 @@ void func_8002B7C4(u32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5)
         EMIT(base, 0xB6000000, -1);
         EMIT(base, 0xB7000000, 4);
 
-        if (arg5 != 0)
+        if (useAltColor != 0)
         {
             EMIT(base, 0xB900031D, 0x504240);
         }
         else
         {
-            Gfx **g2 = &D_800AD1E4;
+            Gfx **g2 = &gfxCursor;
             EMIT(g2, 0xB900031D, 0x552048);
         }
         {
-            Gfx **g2 = &D_800AD1E4;
+            Gfx **g2 = &gfxCursor;
             EMIT(g2, 0xFCFFFFFF, 0xFFFCF279);
             EMIT(g2, 0xBB000001, 0);
         }
     }
 
-    for (s = 0; s < arg0; s += 0x10)
+    for (x = 0; x < width; x += 0x10)
     {
-        t = 0;
-        __repair_entry_base = &D_800AD1E4;
-        if (arg1 != 0)
+        y = 0;
+        __repair_entry_base = &gfxCursor;
+        if (height != 0)
         {
             do
             {
-                do { do { EMIT(__repair_entry_base, ((arg0 - 1) & 0xFFF) | 0xFD100000, arg4); } while (0); } while (0);
+                do { do { EMIT(__repair_entry_base, ((width - 1) & 0xFFF) | 0xFD100000, texAddr); } while (0); } while (0);
                 EMIT(__repair_entry_base, 0xF5100A00, 0x07010040);
                 EMIT(__repair_entry_base, 0xE6000000, 0);
-                EMIT(__repair_entry_base, ((((s * 4) & 0xFFF) << 12) | 0xF4000000) | (temp = (t * 4) & 0xFFF),
-                     (a2 = t + 0x10, a1 = (a2 * 4) & 0xFFF, ((((((s + 0x10) * 4) & 0xFFF) << 12)) | 0x07000000) | a1));
+                EMIT(__repair_entry_base, ((((x * 4) & 0xFFF) << 12) | 0xF4000000) | (yCoordLo = (y * 4) & 0xFFF),
+                     (nextY = y + 0x10, nextYCoord = (nextY * 4) & 0xFFF, ((((((x + 0x10) * 4) & 0xFFF) << 12)) | 0x07000000) | nextYCoord));
                 EMIT(__repair_entry_base, 0xE7000000, 0);
                 EMIT(__repair_entry_base, 0xF5100A00, 0x10040);
-                EMIT(__repair_entry_base, ((((s * 4) & 0xFFF) << 12) | 0xF2000000) | temp,
-                     (((((s + 0x10) * 4) & 0xFFF) << 12)) | a1);
-                EMIT(__repair_entry_base, 0xE4000000 | ((((arg2 + s + 0x10) * 4) & 0xFFF) << 12) | (((arg3 + t + 0x10) * 4) & 0xFFF),
-                     ((((arg2 + s) * 4) & 0xFFF) << 12) | (((arg3 + t) * 4) & 0xFFF));
+                EMIT(__repair_entry_base, ((((x * 4) & 0xFFF) << 12) | 0xF2000000) | yCoordLo,
+                     (((((x + 0x10) * 4) & 0xFFF) << 12)) | nextYCoord);
+                EMIT(__repair_entry_base, 0xE4000000 | ((((originX + x + 0x10) * 4) & 0xFFF) << 12) | (((originY + y + 0x10) * 4) & 0xFFF),
+                     ((((originX + x) * 4) & 0xFFF) << 12) | (((originY + y) * 4) & 0xFFF));
                 EMIT(__repair_entry_base, 0xB4000000, 0);
                 EMIT(__repair_entry_base, 0xB3000000, 0x04000400);
                 EMIT(__repair_entry_base, 0xC0000000, 0);
-                t = a2;
-            } while (t < arg1);
+                y = nextY;
+            } while (y < height);
         }
     }
 
     {
-        Gfx **base = &D_800AD1E4;
+        Gfx **base = &gfxCursor;
         EMIT(base, 0xE7000000, 0);
         EMIT(base, 0xB900031D, 0x552078);
         EMIT(base, 0xBA001301, 0x80000);
     }
 }
-

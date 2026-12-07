@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80083EA0(s32);                             /* extern */
+s32 setInterruptState(s32);                             /* extern */
 
-void osScAddClient(void *arg0, void *arg1, s32 arg2) {
-    s32 temp_v0;
+/* Pushes a client onto the front of the scheduler's client list (at offset 0x260) with interrupts masked, storing its message queue pointer in the node. */ void osScAddClient(void *scheduler, void *client, s32 msgQueue) {
+    s32 savedIntMask;
 
-    temp_v0 = func_80083EA0(1);
-    M2C_FIELD(arg1, s32 *, 4) = arg2;
-    M2C_FIELD(arg1, M2C_UNK **, 0) = (void *) M2C_FIELD(arg0, M2C_UNK **, 0x260);
-    M2C_FIELD(arg0, M2C_UNK **, 0x260) = arg1;
-    func_80083EA0(temp_v0);
+    savedIntMask = setInterruptState(1);
+    M2C_FIELD(client, s32 *, 4) = msgQueue;
+    M2C_FIELD(client, M2C_UNK **, 0) = (void *) M2C_FIELD(scheduler, M2C_UNK **, 0x260);
+    M2C_FIELD(scheduler, M2C_UNK **, 0x260) = client;
+    setInterruptState(savedIntMask);
 }
 

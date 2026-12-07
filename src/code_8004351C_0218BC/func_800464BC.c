@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,20 +14,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80046020(s32);                         /* extern */
+M2C_UNK setTransformSlotPose(s32);                         /* extern */
 
-void func_800464BC(void *arg0, void *arg1, void *arg2) {
-    s32 temp_a0;
+/* Copies the position from pos into the slot's 0x8 fields and the offset from offsetVec into its 0x0 fields, then applies the slot pose when its index at 0x14 is valid. */
+void func_800464BC(void *poseSlot, void *pos, void *offsetVec) {
+    s32 slotIndex;
 
-    M2C_FIELD(arg0, u16 *, 8) = (u16) M2C_FIELD(arg1, u16 *, 0);
-    M2C_FIELD(arg0, u16 *, 0xA) = (u16) M2C_FIELD(arg1, u16 *, 2);
-    M2C_FIELD(arg0, u16 *, 0xC) = (u16) M2C_FIELD(arg1, u16 *, 4);
-    M2C_FIELD(arg0, u16 *, 0) = (u16) M2C_FIELD(arg2, u16 *, 0);
-    M2C_FIELD(arg0, u16 *, 2) = (u16) M2C_FIELD(arg2, u16 *, 2);
-    M2C_FIELD(arg0, u16 *, 4) = (u16) M2C_FIELD(arg2, u16 *, 4);
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0x14);
-    if (temp_a0 >= 0) {
-        func_80046020(temp_a0);
+    M2C_FIELD(poseSlot, u16 *, 8) = (u16) M2C_FIELD(pos, u16 *, 0);
+    M2C_FIELD(poseSlot, u16 *, 0xA) = (u16) M2C_FIELD(pos, u16 *, 2);
+    M2C_FIELD(poseSlot, u16 *, 0xC) = (u16) M2C_FIELD(pos, u16 *, 4);
+    M2C_FIELD(poseSlot, u16 *, 0) = (u16) M2C_FIELD(offsetVec, u16 *, 0);
+    M2C_FIELD(poseSlot, u16 *, 2) = (u16) M2C_FIELD(offsetVec, u16 *, 2);
+    M2C_FIELD(poseSlot, u16 *, 4) = (u16) M2C_FIELD(offsetVec, u16 *, 4);
+    slotIndex = M2C_FIELD(poseSlot, s32 *, 0x14);
+    if (slotIndex >= 0) {
+        setTransformSlotPose(slotIndex);
     }
 }
 

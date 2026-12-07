@@ -1,158 +1,158 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-extern void *D_800B8514;
-extern s32 D_800B844C;
-extern s32 D_800B8440[];
-extern u16 D_800B852A;
-extern u16 D_800B852C;
+extern void *segmentGrid;
+extern s32 cellIndex;
+extern s32 currentSegment[];
+extern u16 cellOffsetX;
+extern u16 cellOffsetZ;
 extern s16 D_800B853E;
 extern s16 D_800B8530;
 extern s16 D_800B8532;
 extern s16 D_800B8540;
-extern u16 D_800B851C;
-extern s16 D_800B851E;
+extern u16 racerGridX;
+extern s16 racerGridZ;
 extern s16 D_800B8534;
 extern s16 D_800B8542;
 extern s16 D_800B8538;
 extern s16 D_800B8544;
-extern s16 D_800B84AC;
-extern void *D_800B84D8;
-extern s16 D_800B84D0;
+extern s16 bestDistance;
+extern void *bestSegment;
+extern s16 bestSegmentDir;
 
 int abs(int);
+
+/* Checks every candidate segment in the current grid cell and keeps the one nearest the racer. */
 void func_800513E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
-    s32 a2;
-    s32 a3;
-    s16 s0;
-    s16 s1;
-    s32 s2;
-    s32 s3;
-    short t1;
-    s16 t7_copy;
-    s32 t6;
-    s32 t0;
-    s32 a1v;
-    s32 t2;
-    s32 t3;
-    s32 t4;
-    s32 t7;
-    s32 t8;
-    s32 t9;
-    s16 cnt;
+    s32 seg;
+    s32 dir;
+    s16 dzToMax;
+    s16 dzToMin;
+    s32 dxToMax;
+    s32 dxToMin;
+    short dist;
+    s16 cellZ16;
+    s32 cellX16;
+    s32 subX;
+    s32 subZ;
+    s32 minX;
+    s32 maxX;
+    s32 minZ;
+    s32 maxZ;
+    s32 cellX;
+    s32 cellZ;
+    s16 segCount;
     s32 pad[10];
 
-    a2 = ((s32 *) (*((s32 *) ((u8 *) D_800B8514 + 8))))[D_800B844C];
-    cnt = *((u8 *) (*((s32 *) ((u8 *) D_800B8514 + 0x14))) + D_800B844C);
-    do { do { if (cnt == 0) { return; } } while (0); } while (0);
-    t0 = D_800B852A;
-    a1v = D_800B852C;
-    t4 = D_800B853E;
-    t9 = D_800B8530;
-    t8 = D_800B8532;
-    t3 = D_800B8540;
-    t2 = D_800B851C;
-    a3 = arg3;
-    s3 = t2 - t4;
-    s2 = t9 - t2;
-    t7 = D_800B851E;
-    do { t7_copy = (s16)t7; } while (0);
-    do { s1 = t7_copy - t3; s0 = t8 - t7_copy;
-    t6 = (s16) t2;
+    seg = ((s32 *) (*((s32 *) ((u8 *) segmentGrid + 8))))[cellIndex];
+    segCount = *((u8 *) (*((s32 *) ((u8 *) segmentGrid + 0x14))) + cellIndex);
+    do { do { if (segCount == 0) { return; } } while (0); } while (0);
+    subX = cellOffsetX;
+    subZ = cellOffsetZ;
+    minX = D_800B853E;
+    maxX = D_800B8530;
+    maxZ = D_800B8532;
+    minZ = D_800B8540;
+    cellX = racerGridX;
+    dir = arg3;
+    dxToMin = cellX - minX;
+    dxToMax = maxX - cellX;
+    cellZ = racerGridZ;
+    do { cellZ16 = (s16)cellZ; } while (0);
+    do { dzToMin = cellZ16 - minZ; dzToMax = maxZ - cellZ16;
+    cellX16 = (s16) cellX;
 
 loop_top:
-        if (D_800B8440[0] != a2 && (((u8 *) a2)[4] & 0xC0))
+        if (currentSegment[0] != seg && (((u8 *) seg)[4] & 0xC0))
         {
-            do { t1 = 0xFFF;
-            if (((u8 *) a2)[0] > ((u8 *) a2)[2])
+            do { dist = 0xFFF;
+            if (((u8 *) seg)[0] > ((u8 *) seg)[2])
             {
 do {
-                D_800B8534 = ((u8 *) a2)[0] + t0;
-                D_800B8542 = ((u8 *) a2)[2] + t0;
+                D_800B8534 = ((u8 *) seg)[0] + subX;
+                D_800B8542 = ((u8 *) seg)[2] + subX;
 } while (0);
 }
             else
             {
-                D_800B8542 = ((u8 *) a2)[0] + t0;
-                D_800B8534 = ((u8 *) a2)[2] + t0;
+                D_800B8542 = ((u8 *) seg)[0] + subX;
+                D_800B8534 = ((u8 *) seg)[2] + subX;
             }
-            if (((u8 *) a2)[1] > ((u8 *) a2)[3])
+            if (((u8 *) seg)[1] > ((u8 *) seg)[3])
             {
 do {
-                D_800B8538 = ((u8 *) a2)[1] + a1v;
-                D_800B8544 = ((u8 *) a2)[3] + a1v;
+                D_800B8538 = ((u8 *) seg)[1] + subZ;
+                D_800B8544 = ((u8 *) seg)[3] + subZ;
 } while (0);
 }
             else
             {
-                D_800B8544 = ((u8 *) a2)[1] + a1v;
-                D_800B8538 = ((u8 *) a2)[3] + a1v;
+                D_800B8544 = ((u8 *) seg)[1] + subZ;
+                D_800B8538 = ((u8 *) seg)[3] + subZ;
             } } while (0);
-            if ((D_800B8534 == t4 || D_800B8542 == t9) && D_800B8544 != D_800B8538
-                && D_800B8544 < t8 && t3 < D_800B8538)
+            if ((D_800B8534 == minX || D_800B8542 == maxX) && D_800B8544 != D_800B8538
+                && D_800B8544 < maxZ && minZ < D_800B8538)
             {
-                a3 = 1;
-                if (D_800B8534 == t4)
+                dir = 1;
+                if (D_800B8534 == minX)
                 {
-                    a3 = 3;
-                    t1 = s3;
+                    dir = 3;
+                    dist = dxToMin;
                 }
                 else
                 {
-                    t1 = s2;
+                    dist = dxToMax;
                 }
-                if (D_800B8544 < t7)
+                if (D_800B8544 < cellZ)
                 {
-                    if (D_800B8538 < t7)
+                    if (D_800B8538 < cellZ)
                     {
-                        t1 += t7_copy - D_800B8538;
+                        dist += cellZ16 - D_800B8538;
                     }
                 }
                 else
                 {
-                    t1 += (u16) D_800B8544 - t7_copy;
+                    dist += (u16) D_800B8544 - cellZ16;
                 }
             }
-            else if (D_800B8538 == t3 || D_800B8544 == t8)
+            else if (D_800B8538 == minZ || D_800B8544 == maxZ)
             {
-                if (D_800B8542 != D_800B8534 && D_800B8542 < t9 && t4 < D_800B8534)
+                if (D_800B8542 != D_800B8534 && D_800B8542 < maxX && minX < D_800B8534)
                 {
-                    if (D_800B8538 == t3)
+                    if (D_800B8538 == minZ)
                     {
-                        a3 = 0;
-                        t1 = s1;
+                        dir = 0;
+                        dist = dzToMin;
                     }
                     else
                     {
-                        a3 = 2;
-                        t1 = s0;
+                        dir = 2;
+                        dist = dzToMax;
                     }
-                    if (D_800B8542 < t6)
+                    if (D_800B8542 < cellX16)
                     {
-                        do { if (D_800B8534 < t6)
+                        do { if (D_800B8534 < cellX16)
                         {
-                            t1 += t2 - D_800B8534;
+                            dist += cellX - D_800B8534;
                         } } while (0);
                     }
                     else
                     {
-                        t1 += (u16) D_800B8542 - t2;
+                        dist += (u16) D_800B8542 - cellX;
                     }
                 }
             }
-            t1 = abs((s16) t1);
-            if ((s16) t1 < D_800B84AC)
+            dist = abs((s16) dist);
+            if ((s16) dist < bestDistance)
             {
-                D_800B84AC = t1;
-                D_800B84D8 = (void *) a2;
-                D_800B84D0 = a3;
+                bestDistance = dist;
+                bestSegment = (void *) seg;
+                bestSegmentDir = dir;
             }
         }
-        cnt--;
-        a2 += 10;
-        if (cnt != 0) goto loop_top;
+        segCount--;
+        seg += 10;
+        if (segCount != 0) goto loop_top;
     } while (0);
 }
-
-
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,18 +14,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_800CE9D0();                              /* extern */
-extern M2C_UNK func_800D42D4;
+void *popFreeObjectNode();                              /* extern */
+extern M2C_UNK updateSoundNodeLevel;
 
-void func_800D430C(s16 arg0, void *arg1) {
-    void *temp_v0;
+/* Takes a free object node and queues a sound level update for the channel, copying the position vector into the node. */ void func_800D430C(s16 channel, void *pos) {
+    void *node;
 
-    temp_v0 = func_800CE9D0();
-    M2C_FIELD(temp_v0, s16 *, 0) = 0x16;
-    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &func_800D42D4;
-    M2C_FIELD(temp_v0, s16 *, 0xC) = arg0;
-    M2C_FIELD(temp_v0, s32 *, 0x10) = (s32) M2C_FIELD(arg1, s32 *, 0);
-    M2C_FIELD(temp_v0, s32 *, 0x14) = (s32) M2C_FIELD(arg1, s32 *, 4);
-    M2C_FIELD(temp_v0, s32 *, 0x18) = (s32) M2C_FIELD(arg1, s32 *, 8);
+    node = popFreeObjectNode();
+    M2C_FIELD(node, s16 *, 0) = 0x16;
+    M2C_FIELD(node, M2C_UNK **, 4) = &updateSoundNodeLevel;
+    M2C_FIELD(node, s16 *, 0xC) = channel;
+    M2C_FIELD(node, s32 *, 0x10) = (s32) M2C_FIELD(pos, s32 *, 0);
+    M2C_FIELD(node, s32 *, 0x14) = (s32) M2C_FIELD(pos, s32 *, 4);
+    M2C_FIELD(node, s32 *, 0x18) = (s32) M2C_FIELD(pos, s32 *, 8);
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK *func_800E5170(void *arg0) {
-    M2C_UNK *temp_v1;
+/* Pops the head node off a free list (head at offset 0) and pushes it onto the list's used list (head at offset 4); returns the node, or NULL if the free list is empty. */ M2C_UNK *func_800E5170(void *list) {
+    M2C_UNK *node;
 
-    temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0);
-    if (temp_v1 != NULL) {
-        M2C_FIELD(arg0, M2C_UNK **, 0) = (M2C_UNK *) *temp_v1;
-        *temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 4);
-        M2C_FIELD(arg0, M2C_UNK **, 4) = temp_v1;
+    node = M2C_FIELD(list, M2C_UNK **, 0);
+    if (node != NULL) {
+        M2C_FIELD(list, M2C_UNK **, 0) = (M2C_UNK *) *node;
+        *node = M2C_FIELD(list, M2C_UNK **, 4);
+        M2C_FIELD(list, M2C_UNK **, 4) = node;
     }
-    return temp_v1;
+    return node;
 }
 

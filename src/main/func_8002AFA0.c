@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,32 +16,32 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK D_400;
 
-void func_8002AFA0(void **arg0) {
-    void *temp_v0;
-    void *temp_v1;
-    void *temp_v1_2;
-    void *temp_v1_3;
-    void *temp_v1_4;
+/* Appends a fixed set of RDP setup commands (pipe syncs, other-mode and image setup, and a clear) to the display list at *dlPtr, advancing the pointer past each 8-byte command. */ void func_8002AFA0(void **dlPtr) {
+    void *cmd5;
+    void *cmd1;
+    void *cmd2;
+    void *cmd3;
+    void *cmd4;
 
-    temp_v1 = *arg0;
-    *arg0 = temp_v1 + 8;
-    M2C_FIELD(temp_v1, s32 *, 0) = 0xE7000000;
-    M2C_FIELD(temp_v1, M2C_UNK **, 4) = NULL;
-    temp_v1_2 = *arg0;
-    *arg0 = temp_v1_2 + 8;
-    M2C_FIELD(temp_v1_2, s32 *, 0) = 0xB7000000;
-    M2C_FIELD(temp_v1_2, M2C_UNK **, 4) = (M2C_UNK *)1;
-    temp_v1_3 = *arg0;
-    *arg0 = temp_v1_3 + 8;
-    M2C_FIELD(temp_v1_3, s32 *, 0) = 0xB900031D;
-    M2C_FIELD(temp_v1_3, M2C_UNK **, 4) = (M2C_UNK *)0x552078;
-    temp_v1_4 = *arg0;
-    *arg0 = temp_v1_4 + 8;
-    M2C_FIELD(temp_v1_4, s32 *, 0) = 0xFE000000;
-    M2C_FIELD(temp_v1_4, M2C_UNK **, 4) = &D_400;
-    temp_v0 = *arg0;
-    *arg0 = temp_v0 + 8;
-    M2C_FIELD(temp_v0, s32 *, 0) = 0xE7000000;
-    M2C_FIELD(temp_v0, M2C_UNK **, 4) = NULL;
+    cmd1 = *dlPtr;
+    *dlPtr = cmd1 + 8;
+    M2C_FIELD(cmd1, s32 *, 0) = 0xE7000000;
+    M2C_FIELD(cmd1, M2C_UNK **, 4) = NULL;
+    cmd2 = *dlPtr;
+    *dlPtr = cmd2 + 8;
+    M2C_FIELD(cmd2, s32 *, 0) = 0xB7000000;
+    M2C_FIELD(cmd2, M2C_UNK **, 4) = (M2C_UNK *)1;
+    cmd3 = *dlPtr;
+    *dlPtr = cmd3 + 8;
+    M2C_FIELD(cmd3, s32 *, 0) = 0xB900031D;
+    M2C_FIELD(cmd3, M2C_UNK **, 4) = (M2C_UNK *)0x552078;
+    cmd4 = *dlPtr;
+    *dlPtr = cmd4 + 8;
+    M2C_FIELD(cmd4, s32 *, 0) = 0xFE000000;
+    M2C_FIELD(cmd4, M2C_UNK **, 4) = &D_400;
+    cmd5 = *dlPtr;
+    *dlPtr = cmd5 + 8;
+    M2C_FIELD(cmd5, s32 *, 0) = 0xE7000000;
+    M2C_FIELD(cmd5, M2C_UNK **, 4) = NULL;
 }
 

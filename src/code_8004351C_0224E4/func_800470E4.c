@@ -1,44 +1,44 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
+#include "decompdecomp_sync_c4f6524442afd6f65d9a.h"
 #line 1 "func.c"
-extern f64 D_80026AF8;
-extern f64 D_80026B00;
-extern f32 D_80026B08;
-f32 func_80075A30(f32);
-f32 func_80076950(f32);
+extern f64 twoPiDouble;
+extern f64 angleUnitsPerTurn;
+extern f32 minusOneF;
+f32 cosRadians(f32);
+f32 sinRadians(f32);
 
-void func_800470E4(s32 arg0, s32 arg1, f32 *arg2) {
-    f64 k;
-    f64 d;
-    f32 sp[3];
-    f32 t0;
-    f32 t1;
-    f32 s3;
-    f32 s4;
-    f32 s1;
-    f32 fv0;
-    s32 n0;
-    s32 n1;
+/* Writes an up vector tilted by yaw then pitch (2048 units per turn) into outVec; the angles are negated first, so it is the inverse tilt. */ /* Writes the down vector (0, -1, 0) rotated by yaw then pitch, then negated, into outVec; angles are in 2048 units per turn. */ void func_800470E4(s32 yawAngle, s32 pitchAngle, f32 *outVec) {
+    f64 twoPi;
+    f64 angleRange;
+    f32 tmpVec[3];
+    f32 yawRad;
+    f32 pitchRad;
+    f32 sinYaw;
+    f32 cosYaw;
+    f32 sinPitch;
+    f32 cosPitch;
+    s32 yawNeg;
+    s32 pitchNeg;
 
-    n0 = -arg0;
-    n1 = -arg1;
-    t0 = (f32)((f64)(f32)n0 * (k = D_80026AF8) / (d = D_80026B00));
-    s3 = func_80076950(t0);
-    s4 = func_80075A30(t0);
-    t1 = (f32)((f64)(f32)n1 * k / d);
-    s1 = func_80076950(t1);
-    fv0 = func_80075A30(t1);
+    yawNeg = -yawAngle;
+    pitchNeg = -pitchAngle;
+    yawRad = (f32)((f64)(f32)yawNeg * (twoPi = twoPiDouble) / (angleRange = angleUnitsPerTurn));
+    sinYaw = sinRadians(yawRad);
+    cosYaw = cosRadians(yawRad);
+    pitchRad = (f32)((f64)(f32)pitchNeg * twoPi / angleRange);
+    sinPitch = sinRadians(pitchRad);
+    cosPitch = cosRadians(pitchRad);
 
-    arg2[0] = 0.0f;
-    arg2[1] = D_80026B08;
-    arg2[2] = 0.0f;
-    sp[0] = arg2[0];
-    sp[1] = s4 * arg2[1] - s3 * arg2[2];
-    sp[2] = s3 * arg2[1] + s4 * arg2[2];
-    arg2[0] = fv0 * sp[0] - s1 * sp[1];
-    arg2[1] = s1 * sp[0] + fv0 * sp[1];
-    arg2[2] = sp[2];
-    arg2[0] = -arg2[0];
-    arg2[1] = -arg2[1];
-    arg2[2] = -arg2[2];
+    outVec[0] = 0.0f;
+    outVec[1] = minusOneF;
+    outVec[2] = 0.0f;
+    tmpVec[0] = outVec[0];
+    tmpVec[1] = cosYaw * outVec[1] - sinYaw * outVec[2];
+    tmpVec[2] = sinYaw * outVec[1] + cosYaw * outVec[2];
+    outVec[0] = cosPitch * tmpVec[0] - sinPitch * tmpVec[1];
+    outVec[1] = sinPitch * tmpVec[0] + cosPitch * tmpVec[1];
+    outVec[2] = tmpVec[2];
+    outVec[0] = -outVec[0];
+    outVec[1] = -outVec[1];
+    outVec[2] = -outVec[2];
 }
 

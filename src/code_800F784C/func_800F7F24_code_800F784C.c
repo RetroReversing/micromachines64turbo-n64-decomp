@@ -1,19 +1,19 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-/* adapted from similar verified C in func_800F7E04_code_800F784C (matched), with its names changed by decompdecomp */
-s32 func_800E89D0();
-s32 func_800F64E0_code_800F4F08();
-extern void *D_80096A0C;
-extern u8 D_80108374[];
+/* adapted from similar verified C in tryFinalStageAward (matched), with its names changed by decompdecomp */
+s32 getCupRaceCount();
+s32 beginAwardPresentation();
+extern void *gameState;
+extern u8 cupAwardTypeMode1[];
 
-s32 func_800F7F24_code_800F784C(void) {
-    u8 temp_s0;
-    void *temp_s1;
+/* Same check as tryFinalStageAward, but awards from cupAwardTypeMode1. Used by the game mode 1 award path. */ s32 func_800F7F24_code_800F784C(void) {
+    u8 raceIndex;
+    void *playerRecord;
 
-    temp_s1 = (*(u8 *)((s8 *)D_80096A0C + 0x2953) * 0x510) + 0xA8 + D_80096A0C;
-    temp_s0 = *(u8 *)((s8 *)D_80096A0C + 0x2951);
-    if (temp_s0 == (func_800E89D0(*(u8 *)((s8 *)D_80096A0C + 0x2950)) - 1)) {
-        func_800F64E0_code_800F4F08(temp_s1, *(D_80108374 + *(u8 *)((s8 *)D_80096A0C + 0x2950)));
+    playerRecord = (*(u8 *)((s8 *)gameState + 0x2953) * 0x510) + 0xA8 + gameState;
+    raceIndex = *(u8 *)((s8 *)gameState + 0x2951);
+    if (raceIndex == (getCupRaceCount(*(u8 *)((s8 *)gameState + 0x2950)) - 1)) {
+        beginAwardPresentation(playerRecord, *(cupAwardTypeMode1 + *(u8 *)((s8 *)gameState + 0x2950)));
         return 1;
     }
     return 0;

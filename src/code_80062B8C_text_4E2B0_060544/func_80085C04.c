@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_dc6189095b124fa1b61b.h"
 #line 1 "func.c"
-extern f64 D_800276D8;
+extern f64 inputScale;
 
 typedef struct {
     char pad_0[0x30];
@@ -9,18 +9,18 @@ typedef struct {
     f32 field_90;
 } Rec;
 
-u8 *func_80085C04(void *arg0, u8 *arg1)
+/* Reads one signed byte from src, scales it and updates the racer's smoothed input field; returns the position after the byte. */ /* Reads one signed input byte from src, scales it and smooths it into the racer's steering field; returns the position after the byte. */ u8 *func_80085C04(void *racer, u8 *src)
 {
-    s32 sp0;
-    f32 temp;
-    sp0 = (s32)*arg1++;
-    if (sp0 & 0x80) {
-        sp0 |= ~0xFF;
+    s32 rawValue;
+    f32 normalizedValue;
+    rawValue = (s32)*src++;
+    if (rawValue & 0x80) {
+        rawValue |= ~0xFF;
     }
-    temp = (f32)((f64)(f32)sp0 / D_800276D8);
-    ((Rec *)arg0)->field_30 = ((Rec *)arg0)->field_30 - ((Rec *)arg0)->field_90;
-    ((Rec *)arg0)->field_30 = ((Rec *)arg0)->field_30 + temp;
-    ((Rec *)arg0)->field_90 = temp;
-    return arg1;
+    normalizedValue = (f32)((f64)(f32)rawValue / inputScale);
+    ((Rec *)racer)->field_30 = ((Rec *)racer)->field_30 - ((Rec *)racer)->field_90;
+    ((Rec *)racer)->field_30 = ((Rec *)racer)->field_30 + normalizedValue;
+    ((Rec *)racer)->field_90 = normalizedValue;
+    return src;
 }
 

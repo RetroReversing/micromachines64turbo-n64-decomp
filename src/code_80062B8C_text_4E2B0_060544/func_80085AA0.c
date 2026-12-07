@@ -3,14 +3,14 @@
 typedef union { s32 word; struct { u8 pad[2]; u16 half; } halves; } Value;
 typedef struct { u8 pad[0xAC]; u16 fieldAC; } Rec;
 
-u8 *func_80085AA0(void *arg0, u8 *arg1) {
-    Value value;
-    value.word = *arg1++;
-    if (value.word >= 0x80) {
-        value.word &= 0x7F;
-        value.word <<= 8;
-        value.word |= *arg1++;
+/* Reads a 1- or 2-byte packed value from src into rec->fieldAC and returns the pointer past it. */ u8 *func_80085AA0(void *rec, u8 *src) {
+    Value packed;
+    packed.word = *src++;
+    if (packed.word >= 0x80) {
+        packed.word &= 0x7F;
+        packed.word <<= 8;
+        packed.word |= *src++;
     }
-    ((Rec *)arg0)->fieldAC = value.halves.half;
-    return arg1;
+    ((Rec *)rec)->fieldAC = packed.halves.half;
+    return src;
 }

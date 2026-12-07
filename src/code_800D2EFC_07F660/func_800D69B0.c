@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -13,36 +13,36 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80044B70();
-extern char D_800BDBA0[];
+s32 releaseSlot();
+extern char gMissileTrackTable[];
 
-void func_800D69B0(void *arg0) {
-    u16 val0;
-    u16 val1;
-    u16 val2;
-    u16 first;
-    void *p;
-    s32 temp_a0_2;
+/* Snaps a missile onto its track point: copies the 16-byte track entry's position into the missile as fixed-point values, derives integer positions, stores the entry's value in the owner, and releases the owner's active slot. */ void func_800D69B0(void *missile) {
+    u16 xRaw;
+    u16 yRaw;
+    u16 zRaw;
+    u16 xFirst;
+    void *track;
+    s32 slot;
 
-    (void)&first;
-    (void)&val1;
-    (void)&val2;
-    p = ((*(s16 *)((s8 *)arg0 + 0x6A)) * 0x10) + D_800BDBA0;
-    val0 = (*(u16 *)((s8 *)p + 4));
-    first = val0;
-    val1 = (*(u16 *)((s8 *)p + 6));
-    val2 = (*(u16 *)((s8 *)p + 8));
-    (*(s32 *)((s8 *)arg0 + 0)) = (val0 << 16) >> 8;
-    (*(s32 *)((s8 *)arg0 + 4)) = (s16) val1 << 8;
-    (*(s32 *)((s8 *)arg0 + 8)) = (s16) val2 << 8;
-    (*(s32 *)((s8 *)arg0 + 0x10)) = (*(s32 *)((s8 *)arg0 + 0)) / 256;
-    (*(s32 *)((s8 *)arg0 + 0x14)) = (*(s32 *)((s8 *)arg0 + 4)) / 256;
-    (*(s32 *)((s8 *)arg0 + 0x18)) = (*(s32 *)((s8 *)arg0 + 8)) / 256;
-    (*(s32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x58)) + 0x68)) = (*(s32 *)((s8 *)p + 0xC));
-    temp_a0_2 = (*(s32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x58)) + 0x14));
-    if (temp_a0_2 >= 0) {
-        func_80044B70(temp_a0_2);
-        (*(s32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x58)) + 0x14)) = -1;
+    (void)&xFirst;
+    (void)&yRaw;
+    (void)&zRaw;
+    track = ((*(s16 *)((s8 *)missile + 0x6A)) * 0x10) + gMissileTrackTable;
+    xRaw = (*(u16 *)((s8 *)track + 4));
+    xFirst = xRaw;
+    yRaw = (*(u16 *)((s8 *)track + 6));
+    zRaw = (*(u16 *)((s8 *)track + 8));
+    (*(s32 *)((s8 *)missile + 0)) = (xRaw << 16) >> 8;
+    (*(s32 *)((s8 *)missile + 4)) = (s16) yRaw << 8;
+    (*(s32 *)((s8 *)missile + 8)) = (s16) zRaw << 8;
+    (*(s32 *)((s8 *)missile + 0x10)) = (*(s32 *)((s8 *)missile + 0)) / 256;
+    (*(s32 *)((s8 *)missile + 0x14)) = (*(s32 *)((s8 *)missile + 4)) / 256;
+    (*(s32 *)((s8 *)missile + 0x18)) = (*(s32 *)((s8 *)missile + 8)) / 256;
+    (*(s32 *)((s8 *)(*(s32 **)((s8 *)missile + 0x58)) + 0x68)) = (*(s32 *)((s8 *)track + 0xC));
+    slot = (*(s32 *)((s8 *)(*(s32 **)((s8 *)missile + 0x58)) + 0x14));
+    if (slot >= 0) {
+        releaseSlot(slot);
+        (*(s32 *)((s8 *)(*(s32 **)((s8 *)missile + 0x58)) + 0x14)) = -1;
     }
 }
 

@@ -1,61 +1,61 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
+#include "decompdecomp_sync_c4f6524442afd6f65d9a.h"
 #line 1 "func.c"
-s32 func_8004EB70(s32, s32 *, s32 *);
-extern s16 D_800B8420;
-extern s32 D_800B8424;
-extern s32 D_800B8458;
-extern s32 D_800B8478;
-extern s32 D_800B8498;
-extern s32 D_800B849C;
-extern s16 D_800B84A0;
+s32 updateVehicleTrackPosition(s32, s32 *, s32 *);
+extern s16 lateralDampSpeed;
+extern s32 trackScale;
+extern s32 identityMatrix;
+extern s32 inverseScaleMatrix;
+extern s32 scratchPosX;
+extern s32 scratchPosZ;
+extern s16 trackInRangeFlag;
 extern s16 D_800B8550;
-extern void *D_800BD414;
+extern void *trackObjectList;
 
+/* Walks the track object list and, for each object whose footprint contains the scratch position (in 8.8 fixed point), runs the vehicle track-position update. The scratch position is moved relative to each object and restored after it. */
 void func_8004EDF8(void)
 {
-  s32 temp_a0;
-  s32 temp_s1;
-  s32 temp_s2;
-  s32 temp_v1;
-  s32 max;
-  s32 min;
-  void *var_s0;
-  var_s0 = D_800BD414;
-  if (var_s0 != NULL)
+  s32 objX;
+  s32 objZ;
+  s32 relX;
+  s32 relZ;
+  s32 rangeMax;
+  s32 rangeMin;
+  void *node;
+  node = trackObjectList;
+  if (node != NULL)
   {
-    max = 0x9600;
-    min = -0x9600;
+    rangeMax = 0x9600;
+    rangeMin = -0x9600;
     do
     {
-      D_800B84A0 = 0;
-      temp_s2 = (*((s16 *) (((char *) var_s0) + 0))) << 8;
-      temp_a0 = D_800B8498 - temp_s2;
-      D_800B8498 = temp_a0;
-      temp_s1 = (*((s16 *) (((char *) var_s0) + 2))) << 8;
-      temp_v1 = D_800B849C - temp_s1;
-      D_800B849C = temp_v1;
-      if (temp_a0 > min)
+      trackInRangeFlag = 0;
+      objX = (*((s16 *) (((char *) node) + 0))) << 8;
+      relX = scratchPosX - objX;
+      scratchPosX = relX;
+      objZ = (*((s16 *) (((char *) node) + 2))) << 8;
+      relZ = scratchPosZ - objZ;
+      scratchPosZ = relZ;
+      if (relX > rangeMin)
       {
-        if (temp_a0 < max)
+        if (relX < rangeMax)
         {
-          if (temp_v1 > min)
+          if (relZ > rangeMin)
           {
-            if (temp_v1 < max)
+            if (relZ < rangeMax)
             {
-              func_8004EB70(0, &D_800B8478, &D_800B8458);
-              if (D_800B84A0 != 0)
+              updateVehicleTrackPosition(0, &inverseScaleMatrix, &identityMatrix);
+              if (trackInRangeFlag != 0)
               {
-                D_800B8550 = (s16) ((D_800B8420 * D_800B8424) >> 0xC);
+                D_800B8550 = (s16) ((lateralDampSpeed * trackScale) >> 0xC);
               }
             }
           }
         }
       }
-      D_800B8498 += temp_s2;
-      D_800B849C += temp_s1;
-      var_s0 = *((s32 **) (((char *) var_s0) + 8));
+      scratchPosX += objX;
+      scratchPosZ += objZ;
+      node = *((s32 **) (((char *) node) + 8));
     }
-    while (var_s0 != NULL);
+    while (node != NULL);
   }
 }
-

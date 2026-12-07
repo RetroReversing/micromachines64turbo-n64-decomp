@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,28 +14,28 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800494A0(s32);                             /* extern */
-s32 func_80049530(s32);                             /* extern */
+s32 fixedSin12(s32);                             /* extern */
+s32 fixedCos12(s32);                             /* extern */
 
-void func_8003F6D0(void *arg0, void *arg1, s32 arg2, s32 arg3) {
-    s32 temp_s0;
-    s32 temp_v1;
-    s32 var_s2;
+/* When targetSpeed is below the object's max speed, sets speed to max minus decel (never below targetSpeed) and writes the x/z velocity from the heading; always keeps the lowest speed seen in the object. */ /* Moves the object's speed toward targetSpeed by decel (capped at its max speed), writes the resulting x/z velocity from the heading, and records the lowest speed seen. */ void func_8003F6D0(void *obj, void *velocity, s32 targetSpeed, s32 decel) {
+    s32 angle;
+    s32 maxSpeed;
+    s32 speed;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x88);
-    if (arg2 < temp_v1) {
-        var_s2 = temp_v1 - arg3;
-        if (var_s2 < arg2) {
-            var_s2 = arg2;
+    maxSpeed = M2C_FIELD(obj, s32 *, 0x88);
+    if (targetSpeed < maxSpeed) {
+        speed = maxSpeed - decel;
+        if (speed < targetSpeed) {
+            speed = targetSpeed;
         }
-        temp_s0 = 0x400 - M2C_FIELD(arg0, s16 *, 0x90);
-        M2C_FIELD(arg1, s16 *, 0) = (s16) ((func_800494A0(temp_s0) * var_s2) / 4296);
-        M2C_FIELD(arg1, s16 *, 2) = (s16) ((func_80049530(temp_s0) * var_s2) / 4296);
+        angle = 0x400 - M2C_FIELD(obj, s16 *, 0x90);
+        M2C_FIELD(velocity, s16 *, 0) = (s16) ((fixedSin12(angle) * speed) / 4296);
+        M2C_FIELD(velocity, s16 *, 2) = (s16) ((fixedCos12(angle) * speed) / 4296);
     } else {
-        var_s2 = arg2;
+        speed = targetSpeed;
     }
-    if (var_s2 < M2C_FIELD(arg0, s32 *, 0x84)) {
-        M2C_FIELD(arg0, s32 *, 0x84) = var_s2;
+    if (speed < M2C_FIELD(obj, s32 *, 0x84)) {
+        M2C_FIELD(obj, s32 *, 0x84) = speed;
     }
 }
 

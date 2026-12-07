@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u8 D_8009418C;
+extern u8 racePhysicsActive;
 
-void func_80040AA8(s32 arg0, void *arg1) {
-    if (D_8009418C != 0) {
-        M2C_FIELD(arg1, u16 *, 0xBC) = (u16) ((M2C_FIELD(arg1, u16 *, 0xBC) + (arg0 >> 3)) & 0x3FF);
+/* While race physics runs, adds delta/8 to the 10-bit angle stored at obj+0xBC. */ void func_80040AA8(s32 delta, void *obj) {
+    if (racePhysicsActive != 0) {
+        M2C_FIELD(obj, u16 *, 0xBC) = (u16) ((M2C_FIELD(obj, u16 *, 0xBC) + (delta >> 3)) & 0x3FF);
     }
 }
 

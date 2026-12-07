@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_80096574[];
+extern char gHudSlots[];
 
-s32 func_800570B8(s32 arg0) {
-    void *temp_a0;
+/* Returns TRUE while a HUD slot's counter (offset 0x22) is still below its target (offset 0x02); a flagged slot (offset 0x10) gets a 3-step grace window. */ s32 func_800570B8(s32 slotIndex) {
+    void *slot;
 
-    temp_a0 = ((arg0 & 0xFF) * 0x24) + D_80096574;
-    if (M2C_FIELD(temp_a0, u8 *, 0x10) != 0) {
-        return (s32) M2C_FIELD(temp_a0, u16 *, 0x22) < (M2C_FIELD(temp_a0, u16 *, 2) + 3);
+    slot = ((slotIndex & 0xFF) * 0x24) + gHudSlots;
+    if (M2C_FIELD(slot, u8 *, 0x10) != 0) {
+        return (s32) M2C_FIELD(slot, u16 *, 0x22) < (M2C_FIELD(slot, u16 *, 2) + 3);
     }
-    return (u16) M2C_FIELD(temp_a0, u16 *, 0x22) < (u16) M2C_FIELD(temp_a0, u16 *, 2);
+    return (u16) M2C_FIELD(slot, u16 *, 0x22) < (u16) M2C_FIELD(slot, u16 *, 2);
 }
 

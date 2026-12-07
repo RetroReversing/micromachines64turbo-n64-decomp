@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800BD358;
-extern M2C_UNK D_800BD360;
+extern M2C_UNK bannerSlotPosA;
+extern M2C_UNK bannerSlotPosB;
 
-void func_80066CB0(s32 arg0, void *arg1) {
+/* Stores the two 16-bit position values from pos into the banner slot's entries in bannerSlotPosA and bannerSlotPosB. */ void func_80066CB0(s32 slot, void *pos) {
 
-    ((s16 *) &D_800BD358)[(arg0 & 0xFF)] = M2C_FIELD(arg1, u16 *, 0);
-    ((s16 *) &D_800BD360)[(arg0 & 0xFF)] = M2C_FIELD(arg1, u16 *, 2);
+    ((s16 *) &bannerSlotPosA)[(slot & 0xFF)] = M2C_FIELD(pos, u16 *, 0);
+    ((s16 *) &bannerSlotPosB)[(slot & 0xFF)] = M2C_FIELD(pos, u16 *, 2);
 }
 

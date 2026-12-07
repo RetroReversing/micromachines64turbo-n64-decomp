@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -9,29 +9,29 @@ typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #define M2C_BITWISE(type, expr) ((type)(expr))
 #define M2C_ERROR(desc) (0)
-#define RECORD_INDEX(base) ({ s32 idxoff = D_80096B10*16; s32 idxaddr = (base) + idxoff; *(u8 *)(idxaddr + 0x298A); })
+#define RECORD_INDEX(base) ({ s32 idxoff = localPlayerSlot*16; s32 idxaddr = (base) + idxoff; *(u8 *)(idxaddr + 0x298A); })
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_80057108();
-s32 func_800578C4();
-s32 func_80057B60();
-s32 func_800E6A94();
-s32 func_800E9750();
-s32 func_800E9840();
-s32 *func_800EA908();
-s32 func_8022489C_code_80222D60();
-s32 func_80224D84_code_80222D60();
-s32 func_80225034_code_80222D60();
-extern s32 D_80096A0C;
-extern s16 D_80096B10;
-extern u8 D_800BBB90;
+s16 getHudSlotValue();
+s32 setHudElementPos();
+s32 drawHudText();
+s32 updateMenuTransition();
+s32 encodeRaceTimeCode();
+s32 appendRaceTimeText();
+s32 *getHudString();
+s32 setMenuHudPos();
+s32 drawMenuCursor();
+s32 drawPulsingHighlight();
+extern s32 gameState;
+extern s16 localPlayerSlot;
+extern u8 menuItems;
 extern char D_800BBBB0[];
 extern char D_800BBBD0[];
 extern char D_800BBBF0[];
 extern char D_800BBDD8[];
-extern u8 D_800BBF68;
+extern u8 menuState;
 extern s8 D_800BBF69;
 extern u8 D_800BBF6A;
 extern char D_800BBF6B[];
@@ -39,119 +39,119 @@ extern char D_800CDEB8[];
 extern char D_800CDEBC[];
 extern struct { s32 text; s32 rest[4]; } D_801083DC[];
 extern char D_800BBEA0[];
-extern u8 D_80125591;
+extern u8 menuEntryMode;
 
-s32 func_800E98B8(void) {
-    u8 *base_a;
-    u8 *base_b;
+/* Draws the menu panels and entry labels for the current menu state and returns its result. */ s32 func_800E98B8(void) {
+    u8 *widgetBase;
+    u8 *menuStatePtr;
     s32 var_a3;
-    s16 temp_s1;
-    s16 temp_v0;
-    s16 temp_v0_2;
-    s32 temp_a0;
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 temp_s0_3;
-    s32 temp_s0_4;
-    s32 temp_s0_5;
-    s32 temp_s0_6;
-    s32 temp_s1_2;
-    s32 temp_s1_3;
-    s32 temp_s2;
-    s32 temp_s7;
+    s16 yOffset;
+    s16 animOffset;
+    s16 slotAnimOffset;
+    s32 recordAddr;
+    s32 slotOffset;
+    s32 fieldOffset2;
+    s32 fieldOffset3;
+    s32 bannerOffsetA;
+    s32 bannerOffsetB;
+    s32 rowOffset;
+    s32 entryNumberB;
+    s32 entryNumberA;
+    s32 entryId;
+    s32 menuResult;
     s32 var_a0;
     s32 var_a0_2;
     s32 var_a1;
-    s32 var_s0;
-    s32 var_s3;
-    s32 var_s3_2;
-    void *temp_a0_2;
-    s32 temp;
+    s32 rowStep;
+    s32 slotIndex;
+    s32 entryIndex;
+    void *entryBase;
+    s32 gameStateCopy;
 
-    base_a = &D_800BBF6A;
-    var_s3 = 0;
-    temp_v0 = func_80057108(*base_a);
-    func_8022489C_code_80222D60(base_a - 0x23A, 0, temp_v0);
-    func_8022489C_code_80222D60(base_a - 0x202, 0, temp_v0);
-    func_8022489C_code_80222D60(base_a - 0x1CA, 0, temp_v0);
-    temp_s1 = temp_v0 - 8;
-    func_800578C4(base_a - 0x41A, temp_s1, 4);
-    func_800578C4(base_a - 0x3FA, temp_s1, 4);
-    func_800578C4(base_a - 0x3DA, temp_v0, 0);
+    widgetBase = &D_800BBF6A;
+    slotIndex = 0;
+    animOffset = getHudSlotValue(*widgetBase);
+    setMenuHudPos(widgetBase - 0x23A, 0, animOffset);
+    setMenuHudPos(widgetBase - 0x202, 0, animOffset);
+    setMenuHudPos(widgetBase - 0x1CA, 0, animOffset);
+    yOffset = animOffset - 8;
+    setHudElementPos(widgetBase - 0x41A, yOffset, 4);
+    setHudElementPos(widgetBase - 0x3FA, yOffset, 4);
+    setHudElementPos(widgetBase - 0x3DA, animOffset, 0);
     do {
-        temp_v0_2 = func_80057108(*(D_800BBF6B + var_s3));
-        temp_s0 = var_s3 * 0x60;
-        func_800578C4(temp_s0 + D_800BBBB0, temp_v0_2, 0xA);
-        func_800578C4(temp_s0 + D_800BBBD0, (s16) (temp_v0_2 - 3), 4);
-        func_800578C4(temp_s0 + D_800BBBF0, (s16) (temp_v0_2 - 8), 4);
-        var_s3 += 1;
-    } while (var_s3 < 4);
-    base_b = &D_800BBF68;
-    func_80225034_code_80222D60(&D_800BBF68 - 0x238, *base_b == 2, 0x1800);
-    func_80225034_code_80222D60(&D_800BBF68 - 0x200, *base_b == 3, 0x1800);
-    func_80225034_code_80222D60(&D_800BBF68 - 0x1C8, *base_b == 4, 0x1800);
-    func_80224D84_code_80222D60(D_800CDEB8, base_b - 0x238, 1);
-    func_80224D84_code_80222D60(func_800EA908(0), base_b - 0x200, 1);
-    func_80224D84_code_80222D60(D_800CDEBC, base_b - 0x1C8, 1);
-    var_s3_2 = 0;
-    temp_s7 = func_800E6A94();
-    func_80057B60(func_800EA908(0xC7), base_b - 0x418, 1);
-    func_80057B60(func_800EA908(0xC8), base_b - 0x3F8, 1);
-    temp_a0_2 = D_800BBBB0;
+        slotAnimOffset = getHudSlotValue(*(D_800BBF6B + slotIndex));
+        slotOffset = slotIndex * 0x60;
+        setHudElementPos(slotOffset + D_800BBBB0, slotAnimOffset, 0xA);
+        setHudElementPos(slotOffset + D_800BBBD0, (s16) (slotAnimOffset - 3), 4);
+        setHudElementPos(slotOffset + D_800BBBF0, (s16) (slotAnimOffset - 8), 4);
+        slotIndex += 1;
+    } while (slotIndex < 4);
+    menuStatePtr = &menuState;
+    drawPulsingHighlight(&menuState - 0x238, *menuStatePtr == 2, 0x1800);
+    drawPulsingHighlight(&menuState - 0x200, *menuStatePtr == 3, 0x1800);
+    drawPulsingHighlight(&menuState - 0x1C8, *menuStatePtr == 4, 0x1800);
+    drawMenuCursor(D_800CDEB8, menuStatePtr - 0x238, 1);
+    drawMenuCursor(getHudString(0), menuStatePtr - 0x200, 1);
+    drawMenuCursor(D_800CDEBC, menuStatePtr - 0x1C8, 1);
+    entryIndex = 0;
+    menuResult = updateMenuTransition();
+    drawHudText(getHudString(0xC7), menuStatePtr - 0x418, 1);
+    drawHudText(getHudString(0xC8), menuStatePtr - 0x3F8, 1);
+    entryBase = D_800BBBB0;
     do {
-        temp_s2 = D_800BBF69 + var_s3_2;
-        if (temp_s2 < 0x2B) {
-            func_80057B60(D_801083DC[temp_s2].text, var_s3_2 * 0x60 + (s32)temp_a0_2, 1);
-            switch (D_80125591) {
+        entryId = D_800BBF69 + entryIndex;
+        if (entryId < 0x2B) {
+            drawHudText(D_801083DC[entryId].text, entryIndex * 0x60 + (s32)entryBase, 1);
+            switch (menuEntryMode) {
             case 0:
-                temp_s0_4 = (temp_s2 << 6) + 0x2A00;
-                func_800E9840(temp_s0_4 + D_80096A0C, D_800BBDD8);
-                func_800E9840(temp_s0_4 + D_80096A0C + 0x10, D_800BBDD8 + 0xC8);
+                bannerOffsetA = (entryId << 6) + 0x2A00;
+                appendRaceTimeText(bannerOffsetA + gameState, D_800BBDD8);
+                appendRaceTimeText(bannerOffsetA + gameState + 0x10, D_800BBDD8 + 0xC8);
                 break;
             case 1:
-                temp_s0_5 = (temp_s2 << 6) + 0x2A00;
-                func_800E9840(temp_s0_5 + D_80096A0C + 0x20, D_800BBDD8);
-                func_800E9840(temp_s0_5 + D_80096A0C + 0x30, D_800BBDD8 + 0xC8);
+                bannerOffsetB = (entryId << 6) + 0x2A00;
+                appendRaceTimeText(bannerOffsetB + gameState + 0x20, D_800BBDD8);
+                appendRaceTimeText(bannerOffsetB + gameState + 0x30, D_800BBDD8 + 0xC8);
                 break;
             case 2:
-                temp = D_80096A0C;
-                func_80057B60(RECORD_INDEX(temp)*0x510 + temp + 0xA9, &D_800BBB90, 1);
-                temp_a0 = D_80096A0C;
-                temp_a0 += RECORD_INDEX(temp_a0)*0x510;
-                temp_s0_3 = temp_s2 * 4;
-                temp_a0 = ({ s32 addr = temp_s0_3; addr += temp_a0; addr; });
-                temp_s1_3 = temp_s2 & 0xFF;
-                func_800E9750(M2C_FIELD(temp_a0, s32 *, 0xB4), temp_s1_3, 1, 0, M2C_FIELD(temp_a0, u8 *, 0xB7), D_800BBDD8);
-                temp_a0 = D_80096A0C;
-                temp_a0 += RECORD_INDEX(temp_a0)*0x510;
-                temp_s0_3 += temp_a0;
-                func_800E9750(M2C_FIELD(temp_s0_3, s32 *, 0x160), temp_s1_3, 3, 0, M2C_FIELD(temp_s0_3, u8 *, 0x163), D_800BBDD8 + 0xC8);
+                gameStateCopy = gameState;
+                drawHudText(RECORD_INDEX(gameStateCopy)*0x510 + gameStateCopy + 0xA9, &menuItems, 1);
+                recordAddr = gameState;
+                recordAddr += RECORD_INDEX(recordAddr)*0x510;
+                fieldOffset3 = entryId * 4;
+                recordAddr = ({ s32 addr = fieldOffset3; addr += recordAddr; addr; });
+                entryNumberA = entryId & 0xFF;
+                encodeRaceTimeCode(M2C_FIELD(recordAddr, s32 *, 0xB4), entryNumberA, 1, 0, M2C_FIELD(recordAddr, u8 *, 0xB7), D_800BBDD8);
+                recordAddr = gameState;
+                recordAddr += RECORD_INDEX(recordAddr)*0x510;
+                fieldOffset3 += recordAddr;
+                encodeRaceTimeCode(M2C_FIELD(fieldOffset3, s32 *, 0x160), entryNumberA, 3, 0, M2C_FIELD(fieldOffset3, u8 *, 0x163), D_800BBDD8 + 0xC8);
                 break;
             case 3:
-                temp = D_80096A0C;
-                func_80057B60(RECORD_INDEX(temp)*0x510 + temp + 0xA9, &D_800BBB90, 1);
-                temp_a0 = D_80096A0C;
-                temp_a0 += RECORD_INDEX(temp_a0)*0x510;
-                temp_s0_2 = temp_s2 * 4;
-                { s32 record = temp_s0_2 + temp_a0;
-                  temp_s1_2 = temp_s2 & 0xFF;
-                  temp_a0 += temp_s2;
-                  func_800E9750(M2C_FIELD(record, s32 *, 0x20C), temp_s1_2, 1, 1, M2C_FIELD(temp_a0, u8 *, 0x3BA), D_800BBDD8);
+                gameStateCopy = gameState;
+                drawHudText(RECORD_INDEX(gameStateCopy)*0x510 + gameStateCopy + 0xA9, &menuItems, 1);
+                recordAddr = gameState;
+                recordAddr += RECORD_INDEX(recordAddr)*0x510;
+                fieldOffset2 = entryId * 4;
+                { s32 record = fieldOffset2 + recordAddr;
+                  entryNumberB = entryId & 0xFF;
+                  recordAddr += entryId;
+                  encodeRaceTimeCode(M2C_FIELD(record, s32 *, 0x20C), entryNumberB, 1, 1, M2C_FIELD(recordAddr, u8 *, 0x3BA), D_800BBDD8);
                 }
-                temp_a0 = D_80096A0C;
-                temp_a0 += RECORD_INDEX(temp_a0)*0x510;
-                temp_s0_2 += temp_a0;
-                temp_a0 += temp_s2;
-                func_800E9750(M2C_FIELD(temp_s0_2, s32 *, 0x2B8), temp_s1_2, 3, 1, M2C_FIELD(temp_a0, u8 *, 0x3E5), D_800BBDD8 + 0xC8);
+                recordAddr = gameState;
+                recordAddr += RECORD_INDEX(recordAddr)*0x510;
+                fieldOffset2 += recordAddr;
+                recordAddr += entryId;
+                encodeRaceTimeCode(M2C_FIELD(fieldOffset2, s32 *, 0x2B8), entryNumberB, 3, 1, M2C_FIELD(recordAddr, u8 *, 0x3E5), D_800BBDD8 + 0xC8);
                 break;
             }
-            var_s0 = var_s3_2 * 2;
-            temp_s0_6 = (var_s0 + var_s3_2) << 5;
-            func_80057B60(D_800BBBD0 + 0x208, temp_s0_6 + D_800BBBD0, 1);
-            func_80057B60(D_800BBBD0 + 0x2D0, temp_s0_6 + (D_800BBBD0 + 0x20), 1);
+            rowStep = entryIndex * 2;
+            rowOffset = (rowStep + entryIndex) << 5;
+            drawHudText(D_800BBBD0 + 0x208, rowOffset + D_800BBBD0, 1);
+            drawHudText(D_800BBBD0 + 0x2D0, rowOffset + (D_800BBBD0 + 0x20), 1);
         }
-        var_s3_2 += 1;
-    } while (var_s3_2 < 4);
-    return temp_s7 & 0xFF;
+        entryIndex += 1;
+    } while (entryIndex < 4);
+    return menuResult & 0xFF;
 }
 

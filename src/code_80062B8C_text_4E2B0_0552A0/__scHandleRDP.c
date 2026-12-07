@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* identical to func_80028264 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008CEBC in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
@@ -34,24 +34,24 @@ s32 __scTaskComplete();
 s32 __scExec();
 s32 __scSchedule();
 
-void __scHandleRDP(void *arg0) {
-    s32 sp10;
-    s32 sp14;
-    s32 var_s0;
-    void *temp_a1;
+/* Handles the RDP-done interrupt: completes the finished task, clears the current task, and schedules the next task (or executes it when the schedule result differs). */ void __scHandleRDP(void *scheduler) {
+    s32 nextTask;
+    s32 nextTaskState;
+    s32 scheduleFlags;
+    void *doneTask;
 
-    temp_a1 = M2C_FIELD(arg0, s32 **, 0x278);
-    sp10 = 0;
-    sp14 = 0;
-    M2C_FIELD(arg0, s32 **, 0x278) = NULL;
-    M2C_FIELD(temp_a1, s32 *, 4) &= ~1;
-    __scTaskComplete(arg0, temp_a1);
-    var_s0 = (M2C_FIELD(arg0, s32 *, 0x274) == 0) * 2;
-    if (M2C_FIELD(arg0, s32 **, 0x278) == NULL) {
-        var_s0 |= 1;
+    doneTask = M2C_FIELD(scheduler, s32 **, 0x278);
+    nextTask = 0;
+    nextTaskState = 0;
+    M2C_FIELD(scheduler, s32 **, 0x278) = NULL;
+    M2C_FIELD(doneTask, s32 *, 4) &= ~1;
+    __scTaskComplete(scheduler, doneTask);
+    scheduleFlags = (M2C_FIELD(scheduler, s32 *, 0x274) == 0) * 2;
+    if (M2C_FIELD(scheduler, s32 **, 0x278) == NULL) {
+        scheduleFlags |= 1;
     }
-    if (__scSchedule(arg0, &sp10, &sp14, var_s0) != var_s0) {
-        __scExec(arg0, sp10, sp14);
+    if (__scSchedule(scheduler, &nextTask, &nextTaskState, scheduleFlags) != scheduleFlags) {
+        __scExec(scheduler, nextTask, nextTaskState);
     }
 }
 

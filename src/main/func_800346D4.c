@@ -1,47 +1,47 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
+#include "decompdecomp_sync_c4f6524442afd6f65d9a.h"
 #line 1 "func.c"
-extern s32 D_800B00B0[];
-extern s32 D_800B0228[];
-extern s32 D_800B01C8[];
-extern u8 D_800B01D8[][0x10];
-extern s32 D_800B0218[];
-extern s32 D_800AD128;
+extern s32 padPrimaryIndex[];
+extern s32 padSecondaryIndex[];
+extern s32 menuSlotLookup[];
+extern u8 padBuffers[][0x10];
+extern s32 padPakStatus[];
+extern s32 siEventMesgQueue;
 
-void func_800337E0(void);
-void *func_8002C52C(void);
-u8 func_8002C53C(void);
-s32 func_80034A4C(s32);
+void startControllerPakThread(void);
+void *getPadStatusTable(void);
+u8 getActivePadMask(void);
+s32 initPakForChannel(s32);
 s32 osPfsIsPlug(void *, u8 *);
 
-void func_800346D4(void) {
-    s32 pad;
+/* Resets the per-controller slot state, then marks each pad slot's pak status from the pfs plug mask and pad status. */ void func_800346D4(void) {
+    s32 unusedPad;
     s32 i;
-    s32 j;
-    s32 k;
-    u16 *p;
-    u8 plug;
+    s32 byteIndex;
+    s32 activePadMask;
+    u16 *padStatus;
+    u8 plugMask;
 
-    func_800337E0();
+    startControllerPakThread();
     for (i = 0; i < 4; i++) {
-        D_800B00B0[i] = -1;
-        D_800B0228[i] = -1;
-        D_800B01C8[i] = -1;
-        for (j = 0; j < 0x10; j++) {
-            D_800B01D8[i][j] = 0;
+        padPrimaryIndex[i] = -1;
+        padSecondaryIndex[i] = -1;
+        menuSlotLookup[i] = -1;
+        for (byteIndex = 0; byteIndex < 0x10; byteIndex++) {
+            padBuffers[i][byteIndex] = 0;
         }
     }
-    k = func_8002C53C() & 0xFF;
-    p = func_8002C52C();
-    osPfsIsPlug(&D_800AD128, &plug);
+    activePadMask = getActivePadMask() & 0xFF;
+    padStatus = getPadStatusTable();
+    osPfsIsPlug(&siEventMesgQueue, &plugMask);
     for (i = 0; i < 4; i++) {
-        if (((s32) plug >> i) & 1) {
-            if ((p[i * 2] & 1) && (p[i * 2] & 4)) {
-                D_800B0218[i] = func_80034A4C(i);
+        if (((s32) plugMask >> i) & 1) {
+            if ((padStatus[i * 2] & 1) && (padStatus[i * 2] & 4)) {
+                padPakStatus[i] = initPakForChannel(i);
             } else {
-                D_800B0218[i] = 1;
+                padPakStatus[i] = 1;
             }
         } else {
-            D_800B0218[i] = 1;
+            padPakStatus[i] = 1;
         }
     }
 }

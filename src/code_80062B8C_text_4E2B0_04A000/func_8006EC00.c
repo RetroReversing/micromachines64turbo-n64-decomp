@@ -1,32 +1,32 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-extern u8 D_80093268;
-extern s16 D_800936E0[];
-s16 func_800302A4();
-void func_80030D1C();
-void func_80030D2C();
-void func_8006F740();
-void func_8006FEBC();
-void func_80070280();
-void func_800705B4();
-void func_80070718();
-void func_80070F20();
-void func_80071404();
-void func_800716F8();
+extern u8 altSoundMode;
+extern s16 slotAltIds[];
+s16 startPositionalSound();
+void setActiveSoundBank();
+void setActiveSoundSlot();
+void playRacerNearMissCue();
+void updateRaceObjectSpacing();
+void updateRacerSkidMarks();
+void updateRacerSkidEffect();
+void spawnExhaustEffect();
+void playRacerProximityWarning();
+void updateRacerSparkEffect();
+void dropRacerSideMarker();
 
-void func_8006EC00(void *arg0) {
-    u8 *p = arg0;
+/* Runs the handler for the racer's current state when it is active and not in a pending state; the default case plays a sound and starts a voice. */ void func_8006EC00(void *arg0) {
+    u8 *racer = arg0;
 
-    if (p[0x98] != 0 && p[0x12E] == 0 && p[0x9D] == 0 && p[0x130] == 0) {
-        switch (*(u16 *)(p + 0x24A)) {
+    if (racer[0x98] != 0 && racer[0x12E] == 0 && racer[0x9D] == 0 && racer[0x130] == 0) {
+        switch (*(u16 *)(racer + 0x24A)) {
         case 1:
-            func_8006F740(p);
+            playRacerNearMissCue(racer);
             return;
         case 2:
-            func_8006FEBC(p);
+            updateRaceObjectSpacing(racer);
             return;
         case 3:
-            func_80070280(p);
+            updateRacerSkidMarks(racer);
             return;
         case 4:
         case 5:
@@ -35,25 +35,25 @@ void func_8006EC00(void *arg0) {
         case 12:
             break;
         case 7:
-            func_80070F20(p);
+            playRacerProximityWarning(racer);
             return;
         case 8:
-            func_800705B4(p);
+            updateRacerSkidEffect(racer);
             return;
         case 10:
-            func_80071404(p);
+            updateRacerSparkEffect(racer);
             return;
         case 11:
-            func_800716F8(p);
+            dropRacerSideMarker(racer);
             return;
         default:
-            if (*(s16 *)(p + 0x11C) == 0xE && D_80093268 == 0) {
-                func_80070718(p);
+            if (*(s16 *)(racer + 0x11C) == 0xE && altSoundMode == 0) {
+                spawnExhaustEffect(racer);
                 return;
             }
-            func_80030D2C(p[0x11F]);
-            func_80030D1C(0);
-            *(s16 *)(p + 0x232) = func_800302A4(D_800936E0[*(s16 *)(p + 0x11E)], (*(u16 *)(p + 0x216) & 3) + 1, 0, 0x80, p + 0xD4);
+            setActiveSoundSlot(racer[0x11F]);
+            setActiveSoundBank(0);
+            *(s16 *)(racer + 0x232) = startPositionalSound(slotAltIds[*(s16 *)(racer + 0x11E)], (*(u16 *)(racer + 0x216) & 3) + 1, 0, 0x80, racer + 0xD4);
             break;
         }
     }

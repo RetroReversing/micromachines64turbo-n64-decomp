@@ -14,26 +14,26 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002FB70(s32);                         /* extern */
-M2C_UNK func_80030A40(s32);                         /* extern */
+M2C_UNK drainPendingSlots(s32);                         /* extern */
+M2C_UNK releaseSlotFade(s32);                         /* extern */
 extern s16 D_800936DA;
-extern s16 D_800936DC;
-extern s16 D_800936DE;
+extern s16 segmentBTableIndex;
+extern s16 segmentDTableIndex;
 
-void func_8002FBA4(void) {
-    s32 var_a0;
-    s32 var_s0;
+/* Resets the slot system: releases the fade on each of the 24 slots, drains pending slots, and clears the segment table indices. */ void func_8002FBA4(void) {
+    s32 slotArg;
+    s32 slot;
 
-    do { var_s0 = 0; } while (0);
-    var_a0 = var_s0 << 0x10;
+    do { slot = 0; } while (0);
+    slotArg = slot << 0x10;
     do {
-        func_80030A40(var_a0 >> 0x10);
-        var_s0 += 1;
-        var_a0 = var_s0 << 0x10;
-    } while (var_s0 < 0x18);
-    func_8002FB70(var_a0);
+        releaseSlotFade(slotArg >> 0x10);
+        slot += 1;
+        slotArg = slot << 0x10;
+    } while (slot < 0x18);
+    drainPendingSlots(slotArg);
     D_800936DA = -0x63;
-    D_800936DC = -1;
-    D_800936DE = -1;
+    segmentBTableIndex = -1;
+    segmentDTableIndex = -1;
 }
 

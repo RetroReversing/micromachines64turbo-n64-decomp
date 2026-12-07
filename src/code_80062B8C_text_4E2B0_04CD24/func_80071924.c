@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006EE64();                            /* extern */
+M2C_UNK dispatchRacerEffectState();                            /* extern */
 
-void func_80071924(void *arg0) {
-    u16 temp_v0;
+/* Counts down the racer's effect timer at 0x258 and dispatches the effect state when it expires. */ void func_80071924(void *racer) {
+    u16 timer;
 
-    temp_v0 = M2C_FIELD(arg0, u16 *, 0x258) - 1;
-    M2C_FIELD(arg0, u16 *, 0x258) = temp_v0;
-    if ((temp_v0 << 0x10) == 0) {
-        func_8006EE64();
+    timer = M2C_FIELD(racer, u16 *, 0x258) - 1;
+    M2C_FIELD(racer, u16 *, 0x258) = timer;
+    if ((timer << 0x10) == 0) {
+        dispatchRacerEffectState();
     }
 }
 

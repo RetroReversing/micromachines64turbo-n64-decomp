@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void * func_8004AD28(void *arg0, void *arg1) {
-    do { M2C_FIELD(arg0, s32 *, 0x14) = (s32) M2C_FIELD(arg1, s32 *, 0); } while (0);
-    M2C_FIELD(arg0, s32 *, 0x18) = (s32) M2C_FIELD(arg1, s32 *, 4);
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) M2C_FIELD(arg1, s32 *, 8);
-    return arg0;
+/* Copies three words from src into obj at offset 0x14 and returns obj. */ void * func_8004AD28(void *obj, void *src) {
+    do { M2C_FIELD(obj, s32 *, 0x14) = (s32) M2C_FIELD(src, s32 *, 0); } while (0);
+    M2C_FIELD(obj, s32 *, 0x18) = (s32) M2C_FIELD(src, s32 *, 4);
+    M2C_FIELD(obj, s32 *, 0x1C) = (s32) M2C_FIELD(src, s32 *, 8);
+    return obj;
 }
 

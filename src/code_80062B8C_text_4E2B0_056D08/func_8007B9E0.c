@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8007B9D0(M2C_UNK);                     /* extern */
+M2C_UNK writeSpStatus(M2C_UNK);                     /* extern */
 
-void func_8007B9E0(void) {
-    func_8007B9D0(0x400);
+/* Asks the RSP to yield its current task by writing the SP_SET_YIELD bit to SP status. */ void func_8007B9E0(void) {
+    writeSpStatus(0x400);
 }
 

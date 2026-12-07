@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,68 +14,68 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800D8AC0();
-s32 func_800E76F4();
-s32 func_800E775C();
-extern void *D_800B2D90;
-extern void *D_800B2FF8;
-extern char D_800BE230[];
-extern char D_800BE240[];
-extern s32 D_800BE264;
-extern u8 D_800BE268;
-extern char D_800BEFD0[];
-extern char D_800BFE40[];
-extern char D_800C2E60[];
-extern void *D_800C2E64;
+s32 allocRacerSlot();
+s32 initRacerSlotEntries();
+s32 setRacerSlotData();
+extern void *nodeDataTable;
+extern void *collisionNodeList;
+extern char aiRacerSlotUsed[];
+extern char aiRacerSlotNodes[];
+extern s32 sequenceObject;
+extern u8 racerSlotNext;
+extern char aiRacerSlotArray[];
+extern char racerSlots[];
+extern char leftRacerNode[];
+extern void *rightRacerNode;
 extern s32 D_800C2E68;
 extern char D_E0B3BF0[];
 extern char D_E0B3C90[];
 extern char D_E0B4530[];
 
 typedef struct { void * value; } __repair_field_0;
-void func_8006BB28(void) {
-    s32 var_s2;
+/* Clears the racer slot table and assigns each collision node of type 0x18 to the next slot, then sets up the racers' start nodes. */ void func_8006BB28(void) {
+    s32 slotIndex;
     
-    void *temp_s0;
-    void *var_s3;
+    void *slot;
+    void *node;
 
-    D_800BE268 = 0;
-    var_s3 = D_800B2FF8;
-    var_s2 = 0;
-    if (var_s3 != NULL) {
+    racerSlotNext = 0;
+    node = collisionNodeList;
+    slotIndex = 0;
+    if (node != NULL) {
         do {
-            if (M2C_FIELD(var_s3, s32 *, 0x10) == 0x21) {
-                if (((__repair_field_0 *)D_800C2E60)->value == NULL) {
-                    ((__repair_field_0 *)D_800C2E60)->value = var_s3;
+            if (M2C_FIELD(node, s32 *, 0x10) == 0x21) {
+                if (((__repair_field_0 *)leftRacerNode)->value == NULL) {
+                    ((__repair_field_0 *)leftRacerNode)->value = node;
                 } else {
-                    D_800C2E64 = var_s3;
+                    rightRacerNode = node;
                 }
             }
-            if (M2C_FIELD(var_s3, s32 *, 0x10) == 0x18) {
-                temp_s0 = (var_s2 * 0x4D0) + D_800BEFD0;
-                func_800E76F4(temp_s0, M2C_FIELD(D_800B2D90, s32 *, 0x60), 0, 2);
-                func_800E775C(temp_s0, D_E0B4530, 0);
-                M2C_FIELD(var_s3, s8 *, 0x74) = (s8) (var_s2 - 0x1A);
-                *(D_800BE230 + var_s2) = 1;
-                *(s32 *)((var_s2 * 4) + D_800BE240) = var_s3;/*__repair_loop_weight*/__repair_rows: {do {do {
-                var_s2 += 1;} while (0);} while (0);}
+            if (M2C_FIELD(node, s32 *, 0x10) == 0x18) {
+                slot = (slotIndex * 0x4D0) + aiRacerSlotArray;
+                initRacerSlotEntries(slot, M2C_FIELD(nodeDataTable, s32 *, 0x60), 0, 2);
+                setRacerSlotData(slot, D_E0B4530, 0);
+                M2C_FIELD(node, s8 *, 0x74) = (s8) (slotIndex - 0x1A);
+                *(aiRacerSlotUsed + slotIndex) = 1;
+                *(s32 *)((slotIndex * 4) + aiRacerSlotNodes) = node;/*__repair_loop_weight*/__repair_rows: {do {do {
+                slotIndex += 1;} while (0);} while (0);}
 if (0) goto __repair_rows;
             }
-            var_s3 = M2C_FIELD(var_s3, s32 **, 0x20);
-        } while (var_s3 != NULL);
+            node = M2C_FIELD(node, s32 **, 0x20);
+        } while (node != NULL);
     }
-    if ((((__repair_field_0 *)D_800C2E60)->value != NULL) && (M2C_FIELD(D_800C2E60, s32 **, 4) != NULL)) {
-        D_800BE264 = func_800D8AC0(M2C_FIELD(D_800C2E60, s32 **, 4), ((__repair_field_0 *)D_800C2E60)->value, 0x12C, 0, (s32) D_800BE268, (unsigned char)(D_800BE268 + 1));
-        var_s3 = M2C_FIELD(D_800C2E60, s32 **, 4);
-        func_800E76F4((D_800BE268 * 0x4D0) + D_800BFE40, *(s32 *)((M2C_FIELD(var_s3, s32 *, 0x10) * 4) + D_800B2D90), 0, 2);
-        func_800E775C((D_800BE268 * 0x4D0) + D_800BFE40, D_E0B3BF0, 0);
-        M2C_FIELD(var_s3, u8 *, 0x74) = (u8) D_800BE268;
-        D_800BE268 += 1;
-        var_s3 = ((__repair_field_0 *)D_800C2E60)->value;
-        func_800E76F4((D_800BE268 * 0x4D0) + D_800BFE40, *(s32 *)((M2C_FIELD(var_s3, s32 *, 0x10) * 4) + D_800B2D90), 0, 2);
-        func_800E775C((D_800BE268 * 0x4D0) + D_800BFE40, D_E0B3C90, 0);
-        M2C_FIELD(var_s3, u8 *, 0x74) = (u8) D_800BE268;
-        D_800BE268 += 1;
+    if ((((__repair_field_0 *)leftRacerNode)->value != NULL) && (M2C_FIELD(leftRacerNode, s32 **, 4) != NULL)) {
+        sequenceObject = allocRacerSlot(M2C_FIELD(leftRacerNode, s32 **, 4), ((__repair_field_0 *)leftRacerNode)->value, 0x12C, 0, (s32) racerSlotNext, (unsigned char)(racerSlotNext + 1));
+        node = M2C_FIELD(leftRacerNode, s32 **, 4);
+        initRacerSlotEntries((racerSlotNext * 0x4D0) + racerSlots, *(s32 *)((M2C_FIELD(node, s32 *, 0x10) * 4) + nodeDataTable), 0, 2);
+        setRacerSlotData((racerSlotNext * 0x4D0) + racerSlots, D_E0B3BF0, 0);
+        M2C_FIELD(node, u8 *, 0x74) = (u8) racerSlotNext;
+        racerSlotNext += 1;
+        node = ((__repair_field_0 *)leftRacerNode)->value;
+        initRacerSlotEntries((racerSlotNext * 0x4D0) + racerSlots, *(s32 *)((M2C_FIELD(node, s32 *, 0x10) * 4) + nodeDataTable), 0, 2);
+        setRacerSlotData((racerSlotNext * 0x4D0) + racerSlots, D_E0B3C90, 0);
+        M2C_FIELD(node, u8 *, 0x74) = (u8) racerSlotNext;
+        racerSlotNext += 1;
     }
     D_800C2E68 = 0;
 }

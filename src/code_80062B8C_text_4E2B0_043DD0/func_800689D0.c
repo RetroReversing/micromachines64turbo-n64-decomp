@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -13,64 +13,64 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800689B0();
-extern void *D_800BDB94;
+s32 vec2LengthSquared();
+extern void *activeNodeList;
 
-void func_800689D0(void *arg0, void *arg1, void *arg2) {
-    s16 temp_v0_2;
-    s16 temp_v0_3;
-    s16 temp_v0_4;
-    s32 temp_a1;
+/* Sums a distance-weighted tint from the object list around the origin, then adds it to the object's three base colour bytes, clamped to 0xFF. */ void func_800689D0(void *arg0, void *arg1, void *arg2) {
+    s16 colorR;
+    s16 colorG;
+    s16 colorB;
+    s32 weight;
     s32 temp_s1;
-    s32 temp_s3;
-    s32 temp_s4;
-    s32 temp_v0;
+    s32 originY;
+    s32 originX;
+    s32 term;
     s32 var_a0;
-    s32 var_s1;
-    s32 scale;
-    void *var_s0;
+    s32 tintSum;
+    s32 baseScale;
+    void *obj;
 
-    scale = 0x1000;
-    var_s1 = 0;
-    var_s0 = D_800BDB94;
-    temp_s4 = M2C_FIELD(arg0, s16 *, 0) + M2C_FIELD(arg2, s16 *, 0);
-    temp_s3 = M2C_FIELD(arg0, s16 *, 2) + M2C_FIELD(arg2, s16 *, 2);
-    while (var_s0 != NULL) {
-        temp_v0 = func_800689B0(M2C_FIELD(var_s0, s16 *, 4) - temp_s4, M2C_FIELD(var_s0, s16 *, 6) - temp_s3);
-        temp_a1 = M2C_FIELD(var_s0, s32 *, 0x10);
-        if (temp_v0 == 0) {
-            temp_v0 = 0x64;
+    baseScale = 0x1000;
+    tintSum = 0;
+    obj = activeNodeList;
+    originX = M2C_FIELD(arg0, s16 *, 0) + M2C_FIELD(arg2, s16 *, 0);
+    originY = M2C_FIELD(arg0, s16 *, 2) + M2C_FIELD(arg2, s16 *, 2);
+    while (obj != NULL) {
+        term = vec2LengthSquared(M2C_FIELD(obj, s16 *, 4) - originX, M2C_FIELD(obj, s16 *, 6) - originY);
+        weight = M2C_FIELD(obj, s32 *, 0x10);
+        if (term == 0) {
+            term = 0x64;
         } else {
-            temp_v0 = (s32) (temp_a1 * 0x4650) / temp_v0;
+            term = (s32) (weight * 0x4650) / term;
         }
-        if (temp_a1 < temp_v0) {
-            temp_v0 = temp_a1;
+        if (weight < term) {
+            term = weight;
         }
-        var_s0 = M2C_FIELD(var_s0, s32 **, 0);
-        var_s1 += temp_v0;
+        obj = M2C_FIELD(obj, s32 **, 0);
+        tintSum += term;
     }
-    if (var_s1 >= 0x79) {
-        var_s1 = 0x78;
+    if (tintSum >= 0x79) {
+        tintSum = 0x78;
     }
-    var_s1 = var_s1 - 0x80;
-    var_s1 = var_s1 + (scale >> 5);
-    temp_v0_2 = var_s1 + M2C_FIELD(arg1, u8 *, 4);
-    if (temp_v0_2 >= 0x100) {
+    tintSum = tintSum - 0x80;
+    tintSum = tintSum + (baseScale >> 5);
+    colorR = tintSum + M2C_FIELD(arg1, u8 *, 4);
+    if (colorR >= 0x100) {
         M2C_FIELD(arg1, u8 *, 8) = 0xFF;
     } else {
-        M2C_FIELD(arg1, s8 *, 8) = (s8) temp_v0_2;
+        M2C_FIELD(arg1, s8 *, 8) = (s8) colorR;
     }
-    temp_v0_3 = var_s1 + M2C_FIELD(arg1, u8 *, 5);
-    if (temp_v0_3 >= 0x100) {
+    colorG = tintSum + M2C_FIELD(arg1, u8 *, 5);
+    if (colorG >= 0x100) {
         M2C_FIELD(arg1, u8 *, 9) = 0xFF;
     } else {
-        M2C_FIELD(arg1, s8 *, 9) = (s8) temp_v0_3;
+        M2C_FIELD(arg1, s8 *, 9) = (s8) colorG;
     }
-    temp_v0_4 = var_s1 + M2C_FIELD(arg1, u8 *, 6);
-    if (temp_v0_4 >= 0x100) {
+    colorB = tintSum + M2C_FIELD(arg1, u8 *, 6);
+    if (colorB >= 0x100) {
         M2C_FIELD(arg1, u8 *, 0xA) = 0xFF;
     } else {
-        M2C_FIELD(arg1, s8 *, 0xA) = (s8) temp_v0_4;
+        M2C_FIELD(arg1, s8 *, 0xA) = (s8) colorB;
     }
 }
 

@@ -1,47 +1,47 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_8002FA20();
-s32 func_800312AC();
-s32 func_8003167C();
-s32 func_800870A4();
-s32 func_80087A4C();
-s32 func_80087BA4();
-s32 func_80087C70();
-s32 func_80087E34(s32, f32);
-s32 func_800881C0();
+s32 dmaRomToRam();
+s32 releaseCurrentGroupSlot();
+s32 getSegmentSize();
+s32 spawnGroupAndQueueEvent();
+s32 setGroupSlotState();
+s32 countGroupSlots();
+s32 setSlotLevelByObjectId();
+s32 setOwnedSlotOffset(s32, f32);
+s32 setPrimaryRecord();
 extern f32 D_80025E44;
-extern s32 D_80093994;
-extern s8 D_8009399C;
+extern s32 currentGroupSlot;
+extern s8 groupRespawnEnabled;
 extern s8 D_8009399D;
-extern f32 D_800AD3F4;
-extern s32 D_800AD438;
-extern s32 D_800AD43C;
+extern f32 groupLevelScale;
+extern s32 groupOwnerId;
+extern s32 segmentLoadBase;
 
-void func_8003119C(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_v0;
+/* Releases the previous group slot, DMAs the segment's data into RAM, and spawns a new object group for it. */ void func_8003119C(s32 segmentId, s32 unusedArg, s32 flags) {
+    s32 newGroupSlot;
 
-    func_800312AC();
+    releaseCurrentGroupSlot();
     D_8009399D = 0;
-    if (arg2 & 0xFF) {
-        D_8009399C = 1;
+    if (flags & 0xFF) {
+        groupRespawnEnabled = 1;
     } else {
-        D_8009399C = 0;
+        groupRespawnEnabled = 0;
     }
-    if (arg0 != 0) {
-        func_8002FA20(arg0, D_800AD438, func_8003167C(arg0));
-        func_800881C0(D_800AD43C);
-        if (D_80093994 != 0) {
-            func_80087A4C(D_80093994, 0);
+    if (segmentId != 0) {
+        dmaRomToRam(segmentId, groupOwnerId, getSegmentSize(segmentId));
+        setPrimaryRecord(segmentLoadBase);
+        if (currentGroupSlot != 0) {
+            setGroupSlotState(currentGroupSlot, 0);
             do {
 
-            } while (func_80087BA4(D_80093994) != 0);
+            } while (countGroupSlots(currentGroupSlot) != 0);
         }
-        temp_v0 = func_800870A4(D_800AD438);
-        D_80093994 = temp_v0;
-        D_800AD3F4 = D_80025E44;
-        func_80087C70(temp_v0, 0x66);
-        func_80087E34(D_80093994, -6.45f);
+        newGroupSlot = spawnGroupAndQueueEvent(groupOwnerId);
+        currentGroupSlot = newGroupSlot;
+        groupLevelScale = D_80025E44;
+        setSlotLevelByObjectId(newGroupSlot, 0x66);
+        setOwnedSlotOffset(currentGroupSlot, -6.45f);
     }
 }
 

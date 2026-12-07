@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,29 +14,29 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8003E8D0();       /* extern */
+s32 placeTrackObject();       /* extern */
 
-void func_8003EE04(void *arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
-    s32 var_v0;
-    s32 var_v0_2;
-    s32 var_v0_3;
+/* Tries mirrored placements until the object is within 0x65 units of its stored track point, then clears its motion fields. */ void func_8003EE04(void *arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
+    s32 dist;
+    s32 dist2;
+    s32 dist3;
 
-    var_v0 = func_8003E8D0() - M2C_FIELD(arg0, s32 *, 0xDC);
-    if (var_v0 < 0) {
-        var_v0 = -var_v0;
+    dist = placeTrackObject() - M2C_FIELD(arg0, s32 *, 0xDC);
+    if (dist < 0) {
+        dist = -dist;
     }
-    if (var_v0 >= 0x65) {
-        do { var_v0_2 = func_8003E8D0(arg0, arg1, arg2, -arg3) - M2C_FIELD(arg0, s32 *, 0xDC); } while (0);
-        if (var_v0_2 < 0) {
-            var_v0_2 = -var_v0_2;
+    if (dist >= 0x65) {
+        do { dist2 = placeTrackObject(arg0, arg1, arg2, -arg3) - M2C_FIELD(arg0, s32 *, 0xDC); } while (0);
+        if (dist2 < 0) {
+            dist2 = -dist2;
         }
-        if (var_v0_2 >= 0x65) {
-            var_v0_3 = func_8003E8D0(arg0, arg1, -arg2, arg3) - M2C_FIELD(arg0, s32 *, 0xDC);
-            if (var_v0_3 < 0) {
-                var_v0_3 = -var_v0_3;
+        if (dist2 >= 0x65) {
+            dist3 = placeTrackObject(arg0, arg1, -arg2, arg3) - M2C_FIELD(arg0, s32 *, 0xDC);
+            if (dist3 < 0) {
+                dist3 = -dist3;
             }
-            if (var_v0_3 >= 0x65) {
-                func_8003E8D0(arg0, arg1, 0, 0);
+            if (dist3 >= 0x65) {
+                placeTrackObject(arg0, arg1, 0, 0);
             }
         }
     }

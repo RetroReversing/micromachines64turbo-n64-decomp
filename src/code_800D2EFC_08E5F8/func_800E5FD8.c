@@ -1,28 +1,28 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_80058C94(void);
-extern s32 D_800CDBE0[];
-extern s32 D_800CDC0C[];
-s32 func_800E5948(s32, u8);
+s32 randomRoll32000(void);
+extern s32 gSlotWeightTable[];
+extern s32 gSlotWeightScale[];
+s32 recordSlotHit(s32, u8);
 
 typedef struct { u8 b[0x2C]; } Tbl;
 typedef struct { u8 b[11]; } Tbl11;
 
-u8 func_800E5FD8(s32 arg0, s32 arg1) {
-    Tbl sp10;
-    Tbl11 sp40;
-    u8 temp_s0;
-    s32 q;
+/* Draws a weighted random slot from the table row for kind, records a hit on that slot in state, and returns the slot. */
+u8 func_800E5FD8(s32 state, s32 kind) {
+    Tbl weightTable;
+    Tbl11 rowScale;
+    u8 slot;
+    s32 roll;
     s32 idx;
-    u8 *p;
+    u8 *rowPtr;
 
-    sp10 = *(Tbl *)D_800CDBE0;
-    sp40 = *(Tbl11 *)D_800CDC0C;
-    q = func_80058C94();
-    idx = q / (s32)(0x8000 / (s32)sp40.b[arg1]);
-    p = (u8 *)((arg1 << 2) + (s32)&sp10);
-    temp_s0 = *(p + idx);
-    func_800E5948(arg0, temp_s0);
-    return temp_s0;
+    weightTable = *(Tbl *)gSlotWeightTable;
+    rowScale = *(Tbl11 *)gSlotWeightScale;
+    roll = randomRoll32000();
+    idx = roll / (s32)(0x8000 / (s32)rowScale.b[kind]);
+    rowPtr = (u8 *)((kind << 2) + (s32)&weightTable);
+    slot = *(rowPtr + idx);
+    recordSlotHit(state, slot);
+    return slot;
 }
-

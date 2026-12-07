@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800E4640(s32, s32, s32, s32);               /* extern */
-extern s32 D_800AD1A8;
-extern M2C_UNK D_8020827C;
-extern M2C_UNK D_80208280;
-extern M2C_UNK D_80208284;
+M2C_UNK setCameraTarget(s32, s32, s32, s32);               /* extern */
+extern s32 currentRacerIndex;
+extern M2C_UNK racerPosX;
+extern M2C_UNK racerPosZ;
+extern M2C_UNK racerPosY;
 
-void func_80041144(s32 arg0) {
-    s32 temp_v0;
+/* Points the camera target at the current racer's position (racerPosX/Y/Z, indexed by currentRacerIndex with a 0x9C stride). */ void func_80041144(s32 cam) {
+    s32 racerOffset;
 
-    temp_v0 = D_800AD1A8 * 0x9c;
-    func_800E4640(arg0, *(&D_8020827C + temp_v0), *(&D_80208280 + temp_v0), *(&D_80208284 + temp_v0));
+    racerOffset = currentRacerIndex * 0x9c;
+    setCameraTarget(cam, *(&racerPosX + racerOffset), *(&racerPosZ + racerOffset), *(&racerPosY + racerOffset));
 }
 

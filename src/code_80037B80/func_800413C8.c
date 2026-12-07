@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,28 +14,28 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80041770();
-s32 func_800418C4();
-s32 func_80041A94();
-s32 func_8004362C();
+s32 loadAssetBank();
+s32 loadTrackDataTables();
+s32 loadGameDataBlocks();
+s32 applyRecordTemplate();
 s32 func_8012FE58();
 extern char D_5076EE0[];
 extern char D_6043100[];
 extern char D_709B380[];
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern u8 D_80094280;
 extern s32 D_80094284;
-extern s32 D_80094288;
+extern s32 fillStartRow;
 extern s32 D_8009428C;
 extern char D_80094290[];
 extern char D_80094294[];
 extern char D_80094298[];
 extern char D_800942E4[];
-extern s32 D_800B2D6C;
+extern s32 gRecordCount;
 extern s32 D_800B2D7C;
-extern s8 D_800B2D94;
+extern s8 gSoundTableMode;
 extern s32 D_800B2DA0;
-extern s32 D_800B2E08;
+extern s32 gTrackDataBase;
 extern struct { u16 value; } D_801DD940;
 extern s16 D_801DD9E8;
 extern s16 D_801DDF7C;
@@ -52,10 +52,11 @@ extern char D_B09431D0[];
 extern char D_B09DA0A0[];
 extern char D_D078780[];
 
-void func_800413C8(s32 arg0, s32 arg1) {
-    __typeof__(D_80093278) mode;
-    s32 temp_s0;
-    s32 temp_v0;
+/* Switches to a new game mode and sub-mode: loads its asset table, resets mode counters, and clears per-mode state. */
+void func_800413C8(s32 modeId, s32 subModeId) {
+    __typeof__(raceHudPage) screenMode;
+    s32 modeIdx;
+    s32 modeOffset;
     u8 temp_v0_2;
     s32 temp_v1;
     s32 var_v0;
@@ -72,21 +73,21 @@ void func_800413C8(s32 arg0, s32 arg1) {
     (*(s32 **)((s8 *)D_80094298 + 0x30)) = (void *) (((s32) &D_906FD60 & 0xFFFFFF) + D_B08CE670);
     (*(s32 **)((s8 *)D_80094298 + 0x3C)) = (void *) (((s32) &D_A08C010 & 0xFFFFFF) + D_B09431D0);
     (*(s32 **)((s8 *)D_80094298 + 0x48)) = (void *) (((s32) &D_D078780 & 0xFFFFFF) + D_B09DA0A0);
-    temp_s0 = arg0 & 0xFF;
-    temp_v0 = temp_s0 * 0xC;
-    *(s32 *)(D_80094294 + temp_v0) = *(s32 *)(D_80094298 + temp_v0);
-    D_800B2E08 = *(s32 *)(D_80094290 + temp_v0);
-    D_800B2D7C = *(s32 *)(D_80094294 + temp_v0);
-    D_800B2DA0 = *(s32 *)(D_80094298 + temp_v0);
-    D_80094280 = *(D_800942E4 + temp_s0);
-    D_800B2D94 = arg0;
-    func_800418C4(0xFFFFFF, D_80094298);
-    func_80041770(arg1 & 0xFF);
-    func_80041A94();
-    if (temp_s0 == 6)
+    modeIdx = modeId & 0xFF;
+    modeOffset = modeIdx * 0xC;
+    *(s32 *)(D_80094294 + modeOffset) = *(s32 *)(D_80094298 + modeOffset);
+    gTrackDataBase = *(s32 *)(D_80094290 + modeOffset);
+    D_800B2D7C = *(s32 *)(D_80094294 + modeOffset);
+    D_800B2DA0 = *(s32 *)(D_80094298 + modeOffset);
+    D_80094280 = *(D_800942E4 + modeIdx);
+    gSoundTableMode = modeId;
+    loadTrackDataTables(0xFFFFFF, D_80094298);
+    loadAssetBank(subModeId & 0xFF);
+    loadGameDataBlocks();
+    if (modeIdx == 6)
     {
         D_80094284 = 1;
-        D_8009428C = D_800B2D6C - 1;
+        D_8009428C = gRecordCount - 1;
     }
     else
     {
@@ -94,45 +95,44 @@ void func_800413C8(s32 arg0, s32 arg1) {
         D_8009428C = 0;
     }
     func_8012FE58();
-    if ((arg0 & 0xFF) == 1)
+    if ((modeId & 0xFF) == 1)
     {
-        temp_v0_2 = arg1 & 0xFF;
+        temp_v0_2 = subModeId & 0xFF;
         if (((temp_v0_2 == 2) | (temp_v0_2 == 4)) != 0)
         {
-            func_8004362C();
+            applyRecordTemplate();
         }
     }
-    if (((arg0 & 0xFF) == 1) & ((arg1 & 0xFF) == 4))
+    if (((modeId & 0xFF) == 1) & ((subModeId & 0xFF) == 4))
     {
         D_801DD9E8 = 0;
     }
-    if (((arg0 & 0xFF) == 6) & ((arg1 & 0xFF) == 5))
+    if (((modeId & 0xFF) == 6) & ((subModeId & 0xFF) == 5))
     {
         D_801DD940.value -= 1;
     }
-    if (((arg0 & 0xFF) == 6) & ((arg1 & 0xFF) == 6))
+    if (((modeId & 0xFF) == 6) & ((subModeId & 0xFF) == 6))
     {
         D_801DD940.value -= 1;
     }
-    var_v1_4 = arg0 & 0xFF;
-    if ((var_v1_4 == 6) & ((arg1 & 0xFF) == 1))
+    var_v1_4 = modeId & 0xFF;
+    if ((var_v1_4 == 6) & ((subModeId & 0xFF) == 1))
     {
         D_801DE136.value -= 1;
     }
     else
     {
     }
-    var_v1_5 = arg0 & 0xFF;
-    if ((var_v1_5 == 6) & ((arg1 & 0xFF) == 4))
+    var_v1_5 = modeId & 0xFF;
+    if ((var_v1_5 == 6) & ((subModeId & 0xFF) == 4))
     {
         D_801DD940.value -= 1;
     }
-    mode = D_80093278;
-    D_80094288 = (mode == 0x21) ? 0xAC : -1;
+    screenMode = raceHudPage;
+    fillStartRow = (screenMode == 0x21) ? 0xAC : -1;
     
-    if (D_80093278 == 0x37)
+    if (raceHudPage == 0x37)
     {
         D_801DDF7C = 0;
     }
 }
-

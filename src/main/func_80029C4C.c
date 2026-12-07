@@ -14,19 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80029A78(f32, M2C_UNK, void *);        /* extern */
-f32 func_80029AEC(M2C_UNK);                         /* extern */
+M2C_UNK scaleVec3(f32, M2C_UNK, void *);        /* extern */
+f32 floatVec3Length(M2C_UNK);                         /* extern */
 
-void func_80029C4C(f32 arg0, M2C_UNK arg1, void *arg2) {
-    f32 temp_fv0;
+/* Scales src to targetLength into dst; writes a zero vector when src has no length */ void func_80029C4C(f32 targetLength, M2C_UNK src, void *dst) {
+    f32 srcLength;
 
-    temp_fv0 = func_80029AEC(arg1);
-    if (temp_fv0 > 0.0f) {
-        func_80029A78(arg0 / temp_fv0, arg1, arg2);
+    srcLength = floatVec3Length(src);
+    if (srcLength > 0.0f) {
+        scaleVec3(targetLength / srcLength, src, dst);
         return;
     }
-    M2C_FIELD(arg2, s32 *, 0) = 0;
-    M2C_FIELD(arg2, s32 *, 4) = 0;
-    M2C_FIELD(arg2, s32 *, 8) = 0;
+    M2C_FIELD(dst, s32 *, 0) = 0;
+    M2C_FIELD(dst, s32 *, 4) = 0;
+    M2C_FIELD(dst, s32 *, 8) = 0;
 }
 

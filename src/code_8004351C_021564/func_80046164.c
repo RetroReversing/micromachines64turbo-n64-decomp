@@ -1,16 +1,17 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 extern s32 D_80094430;
-extern s32 *D_800B2FF4;
-extern s32 D_800B2FF8;
-extern char D_801D9220[];
-extern char D_801D9234[];
+extern s32 *freeSlotList;
+extern s32 collisionNodeList;
+extern char slotPoolHeader[];
+extern char slotDataPool[];
 extern char D_801D9238[];
 extern char D_801D9240[];
 extern char D_801D9292[];
 extern char D_801D9294[];
 extern char D_801D9298[];
 
+/* Initializes the 150 slot data entries as a free list, resets the slot pool header pointer, and clears the collision node list. */
 void func_80046164(void) {
     s32 i;
     s32 off;
@@ -19,7 +20,7 @@ void func_80046164(void) {
     do {
         off = (i * 0x10 - i) * 8;
         *(s32 *)(D_801D9240 + off) = (s32)D_801D9298 + off;
-        *(s32 *)(D_801D9234 + off) = -1;
+        *(s32 *)(slotDataPool + off) = -1;
         *(u8 *)(D_801D9294 + off) = 0xFF;
         *(u8 *)(D_801D9292 + off) = 0;
         *(s32 *)(D_801D9238 + off) = 0x190;
@@ -30,8 +31,8 @@ void func_80046164(void) {
         j = (i - 1) * 0x78;
         *(s32 *)(D_801D9240 + j) = 0;
     }
-    D_800B2FF4 = (s32 *)D_801D9220;
-    D_800B2FF8 = 0;
+    freeSlotList = (s32 *)slotPoolHeader;
+    collisionNodeList = 0;
     D_80094430 = 0;
 }
 

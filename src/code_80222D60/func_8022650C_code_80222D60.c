@@ -1,34 +1,34 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_80031B14(s32);
-s32 func_800572EC(void *, s32, s32, s32, s32, s32, s32);
-s32 func_8005992C();
-s32 func_800E6C9C(s32, s32);
-extern volatile unsigned int D_80096B14;
-extern volatile s32 D_80096A0C;
-extern u8 D_800BBE08[];
+s32 playSfx(s32);
+s32 startMenuAnim(void *, s32, s32, s32, s32, s32, s32);
+s32 getMenuConfirmFlag();
+s32 startMenuTransition(s32, s32);
+extern volatile unsigned int selectMode;
+extern volatile s32 gameState;
+extern u8 gMenuHistory[];
 
-void func_8022650C_code_80222D60(s32 arg0)
+/* Pushes the chosen menu entry onto gMenuHistory, starts the menu animations, and on confirm or choice 3 starts the menu transition and plays its sound. */ void func_8022650C_code_80222D60(s32 selection)
 {
-    u32 payload;
-    s32 mode;
+    u32 transitionArg;
+    s32 transitionMode;
 
-    D_800BBE08[0] = D_800BBE08[1];
-    D_800BBE08[1] = 1;
-    D_800BBE08[2] = arg0;
-    func_800572EC(D_800BBE08 - 4, 3, 0xF, 0, 0, -0x15E, 1);
-    func_800572EC(D_800BBE08 - 3, 0, 1, 0, 0, 0, 0);
-    if (func_8005992C() & 0xFF)
+    gMenuHistory[0] = gMenuHistory[1];
+    gMenuHistory[1] = 1;
+    gMenuHistory[2] = selection;
+    startMenuAnim(gMenuHistory - 4, 3, 0xF, 0, 0, -0x15E, 1);
+    startMenuAnim(gMenuHistory - 3, 0, 1, 0, 0, 0, 0);
+    if (getMenuConfirmFlag() & 0xFF)
     {
-        func_800E6C9C(6, 3);
+        startMenuTransition(6, 3);
         return;
     }
-    if (arg0 == 3)
+    if (selection == 3)
     {
-        mode = D_80096B14; if (mode) { payload = D_80096A0C; payload = 6; mode = 3; } else { payload = 6; mode = 3; }
-        func_800E6C9C(payload,mode);
-        payload = 10;
-        func_80031B14(payload);
+        transitionMode = selectMode; if (transitionMode) { transitionArg = gameState; transitionArg = 6; transitionMode = 3; } else { transitionArg = 6; transitionMode = 3; }
+        startMenuTransition(transitionArg,transitionMode);
+        transitionArg = 10;
+        playSfx(transitionArg);
     }
 }
 

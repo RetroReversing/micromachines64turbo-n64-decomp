@@ -1,26 +1,26 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_800D0308();
-extern s32 D_80093274;
+s32 retireRacer();
+extern s32 raceObjectCount;
 typedef struct { u8 f0; u8 pad[23]; } Slot_800B8584;
-extern Slot_800B8584 D_800B8584[];
-extern char D_802081A8[];
+extern Slot_800B8584 scriptSlotActive[];
+extern char raceObjects[];
 
-void func_8005401C(void) {
+/* For each race object whose script slot is inactive and whose flag at +0x12E is clear, retires that racer. */ void func_8005401C(void) {
 char __repair_stack_padding[8];
-    s32 i;
-    char *base;
-    char *p;
-    if (D_80093274 > 0) {
-        base = D_802081A8;
-        i = 0;
+    s32 racerIndex;
+    char *racers;
+    char *racer;
+    if (raceObjectCount > 0) {
+        racers = raceObjects;
+        racerIndex = 0;
         do {
-            p = (char *)(i * 0x270) + (s32)base;
-            if (D_800B8584[i].f0 == 0 && *(u16 *)(p + 0x12E) == 0) {
-                func_800D0308(i);
+            racer = (char *)(racerIndex * 0x270) + (s32)racers;
+            if (scriptSlotActive[racerIndex].f0 == 0 && *(u16 *)(racer + 0x12E) == 0) {
+                retireRacer(racerIndex);
             }
-            i += 1;
-        } while (i < D_80093274);
+            racerIndex += 1;
+        } while (racerIndex < raceObjectCount);
     }
 }
 

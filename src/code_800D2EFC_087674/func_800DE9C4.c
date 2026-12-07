@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-/* identical to func_8002DD5C (matched), with its names changed by decompdecomp */
+/* identical to finishGfxDisplayList (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,9 +16,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
-extern M2C_UNK D_80093240;
-extern M2C_UNK D_800ACF40;
-extern void *D_800AD1E4;
+extern M2C_UNK gfxDoneMsg;
+extern M2C_UNK gfxMsgQueue;
+extern void *gfxCursor;
 
 typedef struct { s32 f0; s32 f4; } PtrRec_temp_v1;
 void func_800DE9C4(void) {
@@ -26,7 +26,7 @@ void func_800DE9C4(void) {
     void *temp_v1;
 
     do {
-    __base_D_800AD1E4 = &D_800AD1E4;
+    __base_D_800AD1E4 = &gfxCursor;
     temp_v1 = (*__base_D_800AD1E4);
     (*__base_D_800AD1E4) = temp_v1 + 8;
     } while (0);
@@ -38,15 +38,15 @@ void func_800DE9C4(void) {
     M2C_FIELD(temp_v1, s32 *, 4) = 0;
     /*__repair_pointer_balance*/if ((unsigned long)__base_D_800AD1E4 & 0x10000) {
 if ((unsigned long)__base_D_800AD1E4 & 0x100) {
-osSendMesg(&D_800ACF40, &D_80093240, 1);
+osSendMesg(&gfxMsgQueue, &gfxDoneMsg, 1);
 } else {
-osSendMesg(&D_800ACF40, &D_80093240, 1);
+osSendMesg(&gfxMsgQueue, &gfxDoneMsg, 1);
 }
 } else {
 if ((unsigned long)__base_D_800AD1E4 & 0x100) {
-osSendMesg(&D_800ACF40, &D_80093240, 1);
+osSendMesg(&gfxMsgQueue, &gfxDoneMsg, 1);
 } else {
-osSendMesg(&D_800ACF40, &D_80093240, 1);
+osSendMesg(&gfxMsgQueue, &gfxDoneMsg, 1);
 }
 }
 }

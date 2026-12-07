@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_dc6189095b124fa1b61b.h"
 #line 1 "func.c"
-extern f64 D_800276C8;
-extern f64 D_800276D0;
+extern f64 tuningDivisor;
+extern f64 tuningRatioNumerator;
 
 typedef struct {
     unsigned char pad_0[0x20];
@@ -14,12 +14,12 @@ typedef struct {
     f32 field_DC;
 } Rec;
 
-u8 *func_80085994(void *arg0, u8 *arg1)
+/* Reads three config bytes from src into a racer's tuning fields and returns the position after them. */ /* Reads four config bytes from src into a racer's tuning fields and returns the position after them. */ u8 *func_80085994(void *racer, u8 *src)
 {
-    ((Rec *)arg0)->field_B6 = *arg1++;
-    ((Rec *)arg0)->field_D5 = *arg1++;
-    ((Rec *)arg0)->field_20 = (f32)((f64)(-(f32)(*arg1++)) / D_800276C8);
-    ((Rec *)arg0)->field_DC = (f32)(D_800276D0 / (f64)(f32)((Rec *)arg0)->field_D5);
-    return arg1;
+    ((Rec *)racer)->field_B6 = *src++;
+    ((Rec *)racer)->field_D5 = *src++;
+    ((Rec *)racer)->field_20 = (f32)((f64)(-(f32)(*src++)) / tuningDivisor);
+    ((Rec *)racer)->field_DC = (f32)(tuningRatioNumerator / (f64)(f32)((Rec *)racer)->field_D5);
+    return src;
 }
 

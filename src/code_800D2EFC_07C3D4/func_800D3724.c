@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_800CE9D0();                              /* extern */
-extern M2C_UNK func_800D36D8;
+void *popFreeObjectNode();                              /* extern */
+extern M2C_UNK tickTimeoutNode;
 
-void func_800D3724(s32 arg0) {
-    void *temp_v0;
+/* Takes a free object node, tags it as a timeout (type 0x12), installs tickTimeoutNode as its tick callback and stores the owning state at +0xC. */ void func_800D3724(s32 state) {
+    void *node;
 
-    temp_v0 = func_800CE9D0();
-    M2C_FIELD(temp_v0, s16 *, 0) = 0x12;
-    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &func_800D36D8;
-    M2C_FIELD(temp_v0, s32 *, 0xC) = arg0;
+    node = popFreeObjectNode();
+    M2C_FIELD(node, s16 *, 0) = 0x12;
+    M2C_FIELD(node, M2C_UNK **, 4) = &tickTimeoutNode;
+    M2C_FIELD(node, s32 *, 0xC) = state;
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,70 +14,70 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80066C7C(s32);                     /* extern */
-s32 func_80066C94(s32);                     /* extern */
-s32 func_80066CB0(s32, s32);                /* extern */
-s32 func_800CEA20(void *);                      /* extern */
+s32 clearSlideBannerFlag(s32);                     /* extern */
+s32 setSlideBannerFlag(s32);                     /* extern */
+s32 setBannerSlotPos(s32, s32);                /* extern */
+s32 freeObjectNode(void *);                      /* extern */
 extern u8 D_8009418D;
-extern s32 D_800FFC70;
+extern s32 gBannerPhase;
 
-void func_800D1310(void *arg0) {
-    s32 var_s1;
-    s32 var_v0_2;
-    u16 temp_v0;
-    u16 temp_v1;
-    s32 var_v0_3;
+/* Advances one sliding banner each frame: eases it in, holds it at the centre frame, slides it off, then frees it once it leaves the top of the screen. */ void func_800D1310(void *banner) {
+    s32 frame;
+    s32 posDelta;
+    u16 frameCount;
+    u16 newVelocity;
+    s32 nextVelocity;
   s32 __repair_narrow_temp_v1;
 
-    func_80066CB0(3, arg0 + 0xC);
+    setBannerSlotPos(3, banner + 0xC);
     do {
-    (*(u16 *)((s8 *)arg0 + 0x14)) = (*(u16 *)((s8 *)arg0 + 0x14)) + 1;
-    temp_v0 = (*(u16 *)((s8 *)arg0 + 0x14));
-    var_s1 = (s16) temp_v0;
+    (*(u16 *)((s8 *)banner + 0x14)) = (*(u16 *)((s8 *)banner + 0x14)) + 1;
+    frameCount = (*(u16 *)((s8 *)banner + 0x14));
+    frame = (s16) frameCount;
     } while (0);
-    if ((D_8009418D == 0) || (D_800FFC70 != 3)) {
-        if (var_s1 < 0xA0) {
-            (*(u16 *)((s8 *)arg0 + 0x14)) = 0xA0U;
-            var_s1 = 0xA0;
+    if ((D_8009418D == 0) || (gBannerPhase != 3)) {
+        if (frame < 0xA0) {
+            (*(u16 *)((s8 *)banner + 0x14)) = 0xA0U;
+            frame = 0xA0;
         }
     }
-    if (var_s1 < 0x1B) {
-        (*(s16 *)((s8 *)arg0 + 0xE)) = (s16) ((u16) (*(s16 *)((s8 *)arg0 + 0xE)) + ((s16) (*(u16 *)((s8 *)arg0 + 0x12)) / 256));
+    if (frame < 0x1B) {
+        (*(s16 *)((s8 *)banner + 0xE)) = (s16) ((u16) (*(s16 *)((s8 *)banner + 0xE)) + ((s16) (*(u16 *)((s8 *)banner + 0x12)) / 256));
     } else {
-        if (var_s1 < 0xA0) {
-            temp_v1 = ((s16) ((*(u16 *)((s8 *)arg0 + 0x12)) + ((0x8E - (*(s16 *)((s8 *)arg0 + 0xE))) * ((var_s1 * 8) - 0x48))) * 5) / 6;
-            (*(u16 *)((s8 *)arg0 + 0x12)) = temp_v1;
-            __repair_narrow_temp_v1 = (s16) temp_v1;
-            var_v0_2 = __repair_narrow_temp_v1 + 0x80;
-            if (var_v0_2 < 0) {
-                var_v0_2 = __repair_narrow_temp_v1 + 0x17F;
+        if (frame < 0xA0) {
+            newVelocity = ((s16) ((*(u16 *)((s8 *)banner + 0x12)) + ((0x8E - (*(s16 *)((s8 *)banner + 0xE))) * ((frame * 8) - 0x48))) * 5) / 6;
+            (*(u16 *)((s8 *)banner + 0x12)) = newVelocity;
+            __repair_narrow_temp_v1 = (s16) newVelocity;
+            posDelta = __repair_narrow_temp_v1 + 0x80;
+            if (posDelta < 0) {
+                posDelta = __repair_narrow_temp_v1 + 0x17F;
             }
-            (*(s16 *)((s8 *)arg0 + 0xE)) = (s16) ((u16) (*(s16 *)((s8 *)arg0 + 0xE)) + (var_v0_2 >> 8));
-            if (var_s1 & 8) {
-                func_80066C94(3);
+            (*(s16 *)((s8 *)banner + 0xE)) = (s16) ((u16) (*(s16 *)((s8 *)banner + 0xE)) + (posDelta >> 8));
+            if (frame & 8) {
+                setSlideBannerFlag(3);
             } else {
-                func_80066C7C(3);
+                clearSlideBannerFlag(3);
             }
         } else {
-            if (var_s1 == 0xA0) {
-                func_80066C94(3);
-                var_v0_3 = -2U;
+            if (frame == 0xA0) {
+                setSlideBannerFlag(3);
+                nextVelocity = -2U;
                 goto block_19;
             }
-            if (var_s1 >= 0xA1) {
-                (*(s16 *)((s8 *)arg0 + 0xE)) = (s16) ((u16) (*(s16 *)((s8 *)arg0 + 0xE)) + (*(u16 *)((s8 *)arg0 + 0x12)));
-                var_v0_3 = (*(u16 *)((s8 *)arg0 + 0x12)) - 2;
+            if (frame >= 0xA1) {
+                (*(s16 *)((s8 *)banner + 0xE)) = (s16) ((u16) (*(s16 *)((s8 *)banner + 0xE)) + (*(u16 *)((s8 *)banner + 0x12)));
+                nextVelocity = (*(u16 *)((s8 *)banner + 0x12)) - 2;
 block_19:
-                (*(u16 *)((s8 *)arg0 + 0x12)) = var_v0_3;
+                (*(u16 *)((s8 *)banner + 0x12)) = nextVelocity;
             }
         }
     }
-    if ((*(s16 *)((s8 *)arg0 + 0xE)) < -0xC8) {
-        (*(s16 *)((s8 *)arg0 + 0xE)) = -0xC8;
+    if ((*(s16 *)((s8 *)banner + 0xE)) < -0xC8) {
+        (*(s16 *)((s8 *)banner + 0xE)) = -0xC8;
     }
-    if (var_s1 == 0xC8) {
-        func_80066C7C(3);
-        func_800CEA20(arg0);
+    if (frame == 0xC8) {
+        clearSlideBannerFlag(3);
+        freeObjectNode(banner);
     }
 }
 

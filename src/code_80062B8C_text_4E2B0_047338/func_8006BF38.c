@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,65 +14,65 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006A83C();
-s32 func_800D88E8();
-s32 func_800D9840();
-s32 func_800E76F4();
-s32 func_800E775C();
-extern void *D_800B2D90;
-extern void *D_800B2FF8;
-extern char D_800BE230[];
-extern char D_800BE240[];
-extern s8 D_800BE256;
-extern u8 D_800BE257;
-extern u8 D_800BE268;
-extern char D_800BEFD0[];
-extern char D_800BFE40[];
-extern void *D_800C2E60;
-extern s32 D_800C2E64;
+s32 initTrackMarkerTableAlt();
+s32 spawnRacerNode();
+s32 spawnTrackMarkerNode();
+s32 initRacerSlotEntries();
+s32 setRacerSlotData();
+extern void *nodeDataTable;
+extern void *collisionNodeList;
+extern char aiRacerSlotUsed[];
+extern char aiRacerSlotNodes[];
+extern s8 playerRacerFound;
+extern u8 playerSlotIndex;
+extern u8 racerSlotNext;
+extern char aiRacerSlotArray[];
+extern char racerSlots[];
+extern void *leftRacerNode;
+extern s32 rightRacerNode;
 extern char D_E0B4530[];
 extern char D_E0B4880[];
 
-void func_8006BF38(void) {
-    s32 var_s3;
-    void *temp_s0;
-    void *var_s2;
+/* Walks the collision node list and sets up each racer slot (the human and AI racers, by node type), then places the left and right racer nodes. */ void func_8006BF38(void) {
+    s32 aiCount;
+    void *slot;
+    void *node;
 
-    D_800BE268 = 0;
-    var_s3 = 0;
-    func_8006A83C();
-    var_s2 = D_800B2FF8;
-    if (var_s2 != NULL) {
+    racerSlotNext = 0;
+    aiCount = 0;
+    initTrackMarkerTableAlt();
+    node = collisionNodeList;
+    if (node != NULL) {
         do {
-            if (M2C_FIELD(var_s2, s32 *, 0x10) == 3) {
-                D_800C2E60 = var_s2;
+            if (M2C_FIELD(node, s32 *, 0x10) == 3) {
+                leftRacerNode = node;
             }
-            if (M2C_FIELD(var_s2, s32 *, 0x10) == 0x2C) {
-                func_800E76F4((D_800BE268 * 0x4D0) + D_800BFE40, M2C_FIELD(D_800B2D90, s32 *, 0xB0), 0, 2);
-                func_800E775C((D_800BE268 * 0x4D0) + D_800BFE40, D_E0B4880, 1);
-                D_800BE257 = D_800BE268;
-                D_800BE256 = 1;
-                M2C_FIELD(var_s2, u8 *, 0x74) = (u8) D_800BE268;
-                D_800BE268 += 1;
+            if (M2C_FIELD(node, s32 *, 0x10) == 0x2C) {
+                initRacerSlotEntries((racerSlotNext * 0x4D0) + racerSlots, M2C_FIELD(nodeDataTable, s32 *, 0xB0), 0, 2);
+                setRacerSlotData((racerSlotNext * 0x4D0) + racerSlots, D_E0B4880, 1);
+                playerSlotIndex = racerSlotNext;
+                playerRacerFound = 1;
+                M2C_FIELD(node, u8 *, 0x74) = (u8) racerSlotNext;
+                racerSlotNext += 1;
             }
-            if (M2C_FIELD(var_s2, s32 *, 0x10) == 0x18) {
-                temp_s0 = (var_s3 * 0x4D0) + D_800BEFD0;
-                func_800E76F4(temp_s0, M2C_FIELD(D_800B2D90, s32 *, 0x60), 0, 2);
-                func_800E775C(temp_s0, D_E0B4530, 0);
-                M2C_FIELD(var_s2, u8 *, 0x74) = (u8) (var_s3 - 0x1A);
-                *(D_800BE230 + var_s3) = 1;
-                *(s32 *)(D_800BE240 + (var_s3 * 4)) = var_s2;
-                var_s3 += 1;
+            if (M2C_FIELD(node, s32 *, 0x10) == 0x18) {
+                slot = (aiCount * 0x4D0) + aiRacerSlotArray;
+                initRacerSlotEntries(slot, M2C_FIELD(nodeDataTable, s32 *, 0x60), 0, 2);
+                setRacerSlotData(slot, D_E0B4530, 0);
+                M2C_FIELD(node, u8 *, 0x74) = (u8) (aiCount - 0x1A);
+                *(aiRacerSlotUsed + aiCount) = 1;
+                *(s32 *)(aiRacerSlotNodes + (aiCount * 4)) = node;
+                aiCount += 1;
             }
-            var_s2 = M2C_FIELD(var_s2, s32 **, 0x20);
-        } while (var_s2 != NULL);
+            node = M2C_FIELD(node, s32 **, 0x20);
+        } while (node != NULL);
     }
-    if (D_800C2E60 != NULL) {
-        func_800D88E8(D_800C2E60, 0xA, -0x64);
+    if (leftRacerNode != NULL) {
+        spawnRacerNode(leftRacerNode, 0xA, -0x64);
     }
-    D_800C2E64 = 0;
-    func_800D9840(0, 0xB, 0xFFD8);
-    func_800D9840(5, 0xB, 0);
-    func_800D9840(3, 9, 0xFFEC);
+    rightRacerNode = 0;
+    spawnTrackMarkerNode(0, 0xB, 0xFFD8);
+    spawnTrackMarkerNode(5, 0xB, 0);
+    spawnTrackMarkerNode(3, 9, 0xFFEC);
 }
 

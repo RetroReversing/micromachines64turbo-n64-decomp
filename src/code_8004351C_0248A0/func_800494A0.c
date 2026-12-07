@@ -1,23 +1,23 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern char D_800934C0[];
-extern char D_800944C0[];
+extern char gSineQuarterTable[];
 
-s32 func_800494A0(s32 arg0) {
-    s32 temp_a0;
+/* Returns the sine of a 12-bit angle (0x1000 = one full turn) as a fixed-point value, using quarter-wave table lookups. */ s32 func_800494A0(s32 angle) {
+    s32 index;
 
-    temp_a0 = arg0 & 0xFFF;
-    if (temp_a0 < 0x400) {
-        return *(u16 *)(D_800944C0 + (temp_a0 * 2));
+    index = angle & 0xFFF;
+    if (index < 0x400) {
+        return *(u16 *)(gSineQuarterTable + (index * 2));
     }
-    if (temp_a0 < 0x800) {
-        return *(u16 *)(D_800944C0 + ((0x800 - temp_a0) * 2));
+    if (index < 0x800) {
+        return *(u16 *)(gSineQuarterTable + ((0x800 - index) * 2));
     }
-    if (temp_a0 < 0xC00) {
-        return -(s32) *(u16 *)(D_800934C0 + (temp_a0 * 2));
+    if (index < 0xC00) {
+        return -(s32) *(u16 *)(D_800934C0 + (index * 2));
     }
-    return -(s32) *(u16 *)(D_800944C0 + ((0x1000 - temp_a0) * 2));
+    return -(s32) *(u16 *)(gSineQuarterTable + ((0x1000 - index) * 2));
 }
 
 

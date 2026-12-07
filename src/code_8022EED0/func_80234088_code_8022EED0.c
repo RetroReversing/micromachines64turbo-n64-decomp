@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,67 +18,67 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002AFA0(void);                     /* extern */
-M2C_UNK func_8002B31C(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-M2C_UNK func_8002B7C4(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
+M2C_UNK emitRdpInitCommands(void);                     /* extern */
+M2C_UNK setClearColor(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK emitTiledRectGrid(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
 M2C_UNK func_8004DD60();                            /* extern */
-M2C_UNK func_8022F48C_code_8022EED0();              /* extern */
-M2C_UNK func_8022FE80_code_8022EED0();              /* extern */
+M2C_UNK updateCameraFrame();              /* extern */
+M2C_UNK computeViewProjMatrix();              /* extern */
 M2C_UNK func_80231A00_code_8022EED0();              /* extern */
 M2C_UNK func_802321FC_code_8022EED0();              /* extern */
-M2C_UNK func_80232FB0_code_8022EED0();              /* extern */
-M2C_UNK func_802334BC_code_8022EED0();              /* extern */
-M2C_UNK func_80233F64_code_8022EED0();              /* extern */
-M2C_UNK func_80236590_code_8022EED0();              /* extern */
-M2C_UNK func_80236DD4_code_8022EED0();              /* extern */
+M2C_UNK emitHudPanelDisplayList();              /* extern */
+M2C_UNK drawTransformedObjectList();              /* extern */
+M2C_UNK drawRaceEndTitle();              /* extern */
+M2C_UNK drawAiRacerModels();              /* extern */
+M2C_UNK getAiRacerSlotsPtr();              /* extern */
 extern M2C_UNK D_30750D0;
-extern void *D_80096A0C;
-extern void *D_800AD1E4;
+extern void *gameState;
+extern void *gfxCursor;
 extern s32 D_80100AC4;
-extern u8 D_80246150;
+extern u8 cameraOffsetIndex;
 extern s16 D_8024C2DC;
 
-void func_80234088_code_8022EED0(void) {
+/* Draws the race-end screen frame: optionally plays the end cue, emits the frame's display-list commands into gfxCursor, and draws the scene and HUD layers. */ void func_80234088_code_8022EED0(void) {
     void **__base_D_800AD1E4;
-    void *temp_v1;
-    void *temp_v1_2;
-    void *temp_v1_3;
+    void *syncCmd;
+    void *clearCmd;
+    void *setCmd;
 
     if (D_80100AC4 == 5) {
         if (D_8024C2DC == 0) {
-            func_8002B31C(0, 0, 0);
+            setClearColor(0, 0, 0);
             func_8004DD60();
             return;
         }
         goto block_4;
     }
 block_4:
-    func_8002B31C(0, 0, 0x71);
-    func_8022F48C_code_8022EED0();
-    func_8022FE80_code_8022EED0();
-    __base_D_800AD1E4 = &D_800AD1E4;
-    temp_v1 = (*__base_D_800AD1E4);
-    (*__base_D_800AD1E4) = temp_v1 + 8;
-    M2C_FIELD(temp_v1, s32 *, 0) = 0xE7000000;
-    M2C_FIELD(temp_v1, s32 *, 4) = 0;
-    temp_v1_2 = (*__base_D_800AD1E4);
-    (*__base_D_800AD1E4) = temp_v1_2 + 8;
-    M2C_FIELD(temp_v1_2, s32 *, 0) = 0xB6000000;
-    M2C_FIELD(temp_v1_2, s32 *, 4) = -1;
-    temp_v1_3 = (*__base_D_800AD1E4);
-    (*__base_D_800AD1E4) = temp_v1_3 + 8;
-    M2C_FIELD(temp_v1_3, s32 *, 0) = 0xB7000000;
-    M2C_FIELD(temp_v1_3, s32 *, 4) = 0x2204;
-    func_8002AFA0();
-    func_80236DD4_code_8022EED0();
+    setClearColor(0, 0, 0x71);
+    updateCameraFrame();
+    computeViewProjMatrix();
+    __base_D_800AD1E4 = &gfxCursor;
+    syncCmd = (*__base_D_800AD1E4);
+    (*__base_D_800AD1E4) = syncCmd + 8;
+    M2C_FIELD(syncCmd, s32 *, 0) = 0xE7000000;
+    M2C_FIELD(syncCmd, s32 *, 4) = 0;
+    clearCmd = (*__base_D_800AD1E4);
+    (*__base_D_800AD1E4) = clearCmd + 8;
+    M2C_FIELD(clearCmd, s32 *, 0) = 0xB6000000;
+    M2C_FIELD(clearCmd, s32 *, 4) = -1;
+    setCmd = (*__base_D_800AD1E4);
+    (*__base_D_800AD1E4) = setCmd + 8;
+    M2C_FIELD(setCmd, s32 *, 0) = 0xB7000000;
+    M2C_FIELD(setCmd, s32 *, 4) = 0x2204;
+    emitRdpInitCommands();
+    getAiRacerSlotsPtr();
     func_80231A00_code_8022EED0();
-    func_80236590_code_8022EED0();
-    func_802334BC_code_8022EED0();
+    drawAiRacerModels();
+    drawTransformedObjectList();
     func_802321FC_code_8022EED0();
-    func_80232FB0_code_8022EED0();
-    if ((M2C_FIELD(D_80096A0C, u8 *, 0x73) == 0) || (D_80246150 != 0)) {
-        func_80233F64_code_8022EED0();
+    emitHudPanelDisplayList();
+    if ((M2C_FIELD(gameState, u8 *, 0x73) == 0) || (cameraOffsetIndex != 0)) {
+        drawRaceEndTitle();
     }
-    func_8002B7C4(0x60, 0x20, 0xD0, 0xF, &D_30750D0, 1);
+    emitTiledRectGrid(0x60, 0x20, 0xD0, 0xF, &D_30750D0, 1);
 }
 

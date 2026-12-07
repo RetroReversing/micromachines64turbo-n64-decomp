@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002F944(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_80087044(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_800877E4(M2C_UNK, M2C_UNK);            /* extern */
-extern M2C_UNK D_8019B7C0;
+M2C_UNK initAudioHeap(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK setMasterVolumes(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK completePendingSlots(M2C_UNK, M2C_UNK);            /* extern */
+extern M2C_UNK audioHeap;
 
-void func_8002F900(void) {
-    func_8002F944(&D_8019B7C0, 0x2CD40);
-    func_800877E4(3, 0);
-    func_80087044(3, 0);
+/* Sets up the audio heap (0x2CD40 bytes), then completes pending slots and sets master volumes to 3. */ void func_8002F900(void) {
+    initAudioHeap(&audioHeap, 0x2CD40);
+    completePendingSlots(3, 0);
+    setMasterVolumes(3, 0);
 }
 

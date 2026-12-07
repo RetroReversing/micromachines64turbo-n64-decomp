@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -20,28 +19,28 @@ extern f32 m2c_fbits;
 
 s32 func_80034F2C(M2C_UNK, s32, M2C_UNK, void *, s32, s32); /* extern */
 s32 func_80035234(M2C_UNK, s32, M2C_UNK, s32);      /* extern */
-M2C_UNK func_8005957C(void *, M2C_UNK *, M2C_UNK);  /* extern */
-M2C_UNK func_802305E4_code_8022EED0(s32, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_802389F8_code_8022EED0(s32, M2C_UNK *); /* extern */
+M2C_UNK copyStringBounded(void *, M2C_UNK *, M2C_UNK);  /* extern */
+M2C_UNK checkPakAndReportResult(s32, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK encodeTextGlyphs(s32, M2C_UNK *); /* extern */
 extern M2C_UNK D_80247ED0;
 
-s32 func_8023037C_code_8022EED0(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, void *arg3, s32 arg4, s32 arg5, void *arg6) {
-    if (arg0 == 0 || arg3 == NULL) {
+/* Writes one save slot record: checks the inputs, stores the record's block count (size in 256-byte units) in its header, copies the 64-byte header buffer, then writes the data in 0x200-byte blocks. Returns 0 on success. */
+s32 func_8023037C_code_8022EED0(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, void *dataBuffer, s32 dataSize, s32 headerId, void *slotRecord) {
+    if (arg0 == 0 || dataBuffer == NULL) {
         return 0;
     }
-    if (arg5 == 0 || arg6 == NULL) {
+    if (headerId == 0 || slotRecord == NULL) {
         return 0;
     }
-    M2C_FIELD(arg6, u8 *, 3) = (u8) ((u32) (arg4 + 0x2FF) >> 8);
-    func_802389F8_code_8022EED0(arg5, &D_80247ED0);
-    func_8005957C(arg6 + 4, &D_80247ED0, 0x40);
-    func_802305E4_code_8022EED0(arg0, arg1, arg2);
-    if (func_80035234(arg2, arg0, arg1, M2C_FIELD(arg6, u8 *, 3) << 8) != 0) {
+    M2C_FIELD(slotRecord, u8 *, 3) = (u8) ((u32) (dataSize + 0x2FF) >> 8);
+    encodeTextGlyphs(headerId, &D_80247ED0);
+    copyStringBounded(slotRecord + 4, &D_80247ED0, 0x40);
+    checkPakAndReportResult(arg0, arg1, arg2);
+    if (func_80035234(arg2, arg0, arg1, M2C_FIELD(slotRecord, u8 *, 3) << 8) != 0) {
         return 0;
     }
-    if (func_80034F2C(arg2, arg0, arg1, arg6, 0, 0x200) == 0) {
-        return func_80034F2C(arg2, arg0, arg1, arg3, 0x200, arg4) == 0;
+    if (func_80034F2C(arg2, arg0, arg1, slotRecord, 0, 0x200) == 0) {
+        return func_80034F2C(arg2, arg0, arg1, dataBuffer, 0x200, dataSize) == 0;
     }
     return 0;
 }
-

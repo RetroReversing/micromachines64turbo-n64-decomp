@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,57 +14,57 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_80049630(s16, s16);                        /* extern */
-M2C_UNK func_80050714();                            /* extern */
-M2C_UNK func_80050A50(s32);                         /* extern */
-M2C_UNK func_80050AC4(s32);                         /* extern */
-s16 func_80050B44(s16, s16);                        /* extern */
+s16 atan2Angle(s16, s16);                        /* extern */
+M2C_UNK updateVehicleMotion();                            /* extern */
+M2C_UNK updateLateralDamping(s32);                         /* extern */
+M2C_UNK updateSegmentDamping(s32);                         /* extern */
+s16 approxPlanarDistance(s16, s16);                        /* extern */
 extern u16 D_80095CC8[];
-extern s16 D_800B8448;
-extern u16 D_800B844A;
-extern s16 D_800B84C0;
-extern M2C_UNK D_800B84C8;
-extern void *D_800B84D8;
-extern u16 D_800B84E2;
-extern u16 D_800B8520;
-extern s16 D_800B8522;
-extern u16 D_800B8526;
-extern s16 D_800B8528;
-extern s16 D_800B852E;
-extern s16 D_800B8546;
-extern u16 D_800B8548;
-extern s16 D_800B854A;
+extern s16 dampScale;
+extern u16 racerHeading;
+extern s16 lastSegmentIndex;
+extern M2C_UNK vehicleMoveDelta;
+extern void *bestSegment;
+extern u16 gDampLevel;
+extern u16 movingAgainstSegment;
+extern s16 moveHeading;
+extern u16 gDampVelocity;
+extern s16 segmentHeading;
+extern s16 gDampTarget;
+extern s16 segmentIndex;
+extern u16 headingReversed;
+extern s16 gDampDirection;
 
-void func_8005059C(void) {
-    s16 temp_v0;
-    s16 temp_v0_2;
-    u16 temp_v1;
-    u16 var_v0;
+/* Updates the racer's current track segment, heading and motion state from the best segment and the movement vector. */ void func_8005059C(void) {
+    s16 segIndex;
+    s16 flagXor;
+    u16 headingDelta;
+    u16 signedSpeed;
 
-    temp_v0 = M2C_FIELD(D_800B84D8, u8 *, 4) & 0x1F & 0xFF;
-    D_800B8546 = temp_v0;
-    D_800B84E2 = D_80095CC8[temp_v0];
-    D_800B8528 = M2C_FIELD(D_800B84D8, u16 *, 8) & 0x7FF;
-    D_800B8522 = func_80049630(M2C_FIELD(&D_800B84C8, s16 *, 0), M2C_FIELD(&D_800B84C8, s16 *, 2));
-    if (D_800B8546 != 0) {
-        D_800B84C0 = D_800B8546;
+    segIndex = M2C_FIELD(bestSegment, u8 *, 4) & 0x1F & 0xFF;
+    segmentIndex = segIndex;
+    gDampLevel = D_80095CC8[segIndex];
+    segmentHeading = M2C_FIELD(bestSegment, u16 *, 8) & 0x7FF;
+    moveHeading = atan2Angle(M2C_FIELD(&vehicleMoveDelta, s16 *, 0), M2C_FIELD(&vehicleMoveDelta, s16 *, 2));
+    if (segmentIndex != 0) {
+        lastSegmentIndex = segmentIndex;
     }
-    temp_v1 = ((D_800B8528 - D_800B8522) * 2) & 0xFFF;
-    D_800B844A = temp_v1;
-    if (temp_v1 >= 0x800U) {
-        D_800B844A = temp_v1 - 0x1000;
+    headingDelta = ((segmentHeading - moveHeading) * 2) & 0xFFF;
+    racerHeading = headingDelta;
+    if (headingDelta >= 0x800U) {
+        racerHeading = headingDelta - 0x1000;
     }
-    D_800B8448 = func_80050B44(M2C_FIELD(&D_800B84C8, s16 *, 0), M2C_FIELD(&D_800B84C8, s16 *, 2));
-    func_80050A50((D_800B8528 - D_800B8522) & 0x7FF);
-    func_80050AC4((D_800B8528 - D_800B8522) & 0x7FF);
-    temp_v0_2 = D_800B8520 ^ D_800B8548;
-    D_800B854A = temp_v0_2;
-    if (temp_v0_2 != 0) {
-        var_v0 = D_800B8526;
+    dampScale = approxPlanarDistance(M2C_FIELD(&vehicleMoveDelta, s16 *, 0), M2C_FIELD(&vehicleMoveDelta, s16 *, 2));
+    updateLateralDamping((segmentHeading - moveHeading) & 0x7FF);
+    updateSegmentDamping((segmentHeading - moveHeading) & 0x7FF);
+    flagXor = movingAgainstSegment ^ headingReversed;
+    gDampDirection = flagXor;
+    if (flagXor != 0) {
+        signedSpeed = gDampVelocity;
     } else {
-        var_v0 = (u16) -(s32) D_800B8526;
+        signedSpeed = (u16) -(s32) gDampVelocity;
     }
-    D_800B852E = (s16) var_v0;
-    func_80050714();
+    gDampTarget = (s16) signedSpeed;
+    updateVehicleMotion();
 }
 

@@ -1,19 +1,19 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-extern s32 D_80093278;
+extern s32 raceHudPage;
 
-s32 func_800473BC(s32 raw_arg) {
-    s32 ret;
-    s32 var_v0;
-    __typeof__(D_80093278) mode;
-    s16 arg0 = (s16) raw_arg;
-    var_v0 = D_80093278;
-    if ((var_v0 == 0x47) && ((u32)((unsigned short)(arg0 - 0x26)) < 2U)) { ret = 0; goto done; }
-    do { do { raw_arg = D_80093278; } while (0); } while (0);
-    ret = 1;
-    var_v0 = 0x3F;
-    if (raw_arg == var_v0) ret = arg0 != 0x1F;
+/* Returns whether a race HUD entry is shown on the current page: entries 38 and 39 are hidden on page 0x47, and entry 31 is hidden on page 0x3F. */
+s32 func_800473BC(s32 entryId) {
+    s32 visible;
+    s32 pageId;
+    s16 entry = (s16) entryId;
+    pageId = raceHudPage;
+    if ((pageId == 0x47) && ((u32)((unsigned short)(entry - 0x26)) < 2U)) { visible = 0; goto done; }
+    do { do { entryId = raceHudPage; } while (0); } while (0);
+    visible = 1;
+    pageId = 0x3F;
+    if (entryId == pageId) visible = entry != 0x1F;
 done:
-    return ret;
+    return visible;
 }
 

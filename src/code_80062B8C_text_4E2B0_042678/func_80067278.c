@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,71 +14,72 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern int D_800AD200;
+extern int renderState;
 s32 func_800608D0();
 s32 osVirtualToPhysical();
 extern char D_20713E0[];
 extern char D_80097450[];
 extern char D_80097451[];
 extern char D_80097452[];
-extern char D_800AD1E4[];
+extern char gfxCursor[];
 
-void func_80067278(void *arg0, s32 arg1) {
-    s32 temp_s1;
-    s32 temp_s1_2;
-    s32 temp_s2;
-    void *temp_a1;
-    void *temp_a2;
-    void *temp_v1;
-    void *temp_v1_2;
-    void *temp_v1_3;
-    void *temp_v1_4;
-    void *temp_v1_5;
-    void *temp_v1_6;
-    void *temp_v1_7;
-    void *temp_v1_8;
+/* Writes the RDP commands that draw an object's icon: sets the primitive colour from the object's colour index, selects the icon texture, and draws a 64x64 quad. */
+void func_80067278(void *object, s32 iconIndex) {
+    s32 dlStart;
+    s32 physStart;
+    s32 physEnd;
+    void *texAddr;
+    void *cmd0;
+    void *cmd1;
+    void *cmd2;
+    void *cmd3;
+    void *cmd4;
+    void *cmd5;
+    void *cmd6;
+    void *cmd7;
+    void *cmd8;
 
-    temp_a2 = (*(s32 **)((s8 *)D_800AD1E4 + 0));
-    (*(s32 **)((s8 *)D_800AD1E4 + 0)) = (void *) (temp_a2 + 8);
-    (*(s32 *)((s8 *)temp_a2 + 0)) = 0xFA000000;
-    (*(s32 *)((s8 *)temp_a2 + 4)) = (s32) ((*(D_80097450 + ((*(u8 *)((s8 *)arg0 + 0x19)) * 3)) << 0x18) | (*(D_80097451 + ((*(u8 *)((s8 *)arg0 + 0x19)) * 3)) << 0x10) | (*(D_80097452 + ((*(u8 *)((s8 *)arg0 + 0x19)) * 3)) << 8) | 0xFF);
-    temp_v1 = (*(s32 **)((s8 *)D_800AD1E4 + 0));
-    (*(s32 **)((s8 *)D_800AD1E4 + 0)) = (void *) (temp_v1 + 8);
-    (*(s32 *)((s8 *)temp_v1 + 0)) = 0xFD100000;
-    temp_a1 = ((s32) (arg1 << 0x18) >> 0x13) + D_20713E0;
-    (*(s32 **)((s8 *)temp_v1 + 4)) = temp_a1;
-    temp_v1_2 = (*(s32 **)((s8 *)D_800AD1E4 + 0));
-    (*(s32 **)((s8 *)D_800AD1E4 + 0)) = (void *) (temp_v1_2 + 8);
-    (*(s32 *)((s8 *)temp_v1_2 + 0)) = 0xE8000000;
-    (*(s32 *)((s8 *)temp_v1_2 + 4)) = 0;
-    temp_v1_3 = (*(s32 **)((s8 *)D_800AD1E4 + 0));
-    (*(s32 **)((s8 *)D_800AD1E4 + 0)) = (void *) (temp_v1_3 + 8);
-    (*(s32 *)((s8 *)temp_v1_3 + 0)) = 0xF5000100;
-    (*(s32 *)((s8 *)temp_v1_3 + 4)) = 0x07000000;
-    temp_v1_4 = (*(s32 **)((s8 *)D_800AD1E4 + 0));
-    (*(s32 **)((s8 *)D_800AD1E4 + 0)) = (void *) (temp_v1_4 + 8);
-    (*(s32 *)((s8 *)temp_v1_4 + 0)) = 0xE6000000;
-    (*(s32 *)((s8 *)temp_v1_4 + 4)) = 0;
-    temp_v1_5 = (*(s32 **)((s8 *)D_800AD1E4 + 0));
-    (*(s32 **)((s8 *)D_800AD1E4 + 0)) = (void *) (temp_v1_5 + 8);
-    (*(s32 *)((s8 *)temp_v1_5 + 0)) = 0xF0000000;
-    (*(s32 *)((s8 *)temp_v1_5 + 4)) = 0x0703C000;
-    temp_v1_6 = (*(s32 **)((s8 *)D_800AD1E4 + 0));
-    (*(s32 **)((s8 *)D_800AD1E4 + 0)) = (void *) (temp_v1_6 + 8);
-    (*(s32 *)((s8 *)temp_v1_6 + 0)) = 0xE7000000;
-    (*(s32 *)((s8 *)temp_v1_6 + 4)) = 0;
-    temp_s2 = (*(s32 *)((s8 *)D_800AD200 + 0x1130C));
-    (*(s32 *)((s8 *)D_800AD200 + 0x1130C)) = (s32) (temp_s2 + 0x40);
-    temp_s1 = osVirtualToPhysical(temp_s2, temp_a1, temp_a2);
-    temp_s1_2 = (temp_s1 - osVirtualToPhysical(*(s32 *)((s8 *)D_800AD1E4 + 0x1C))) + 0x01000000;
-    func_800608D0(temp_s2, arg0, 0x64, 0x8000, 0x40, 0x40);
-    temp_v1_7 = (*(s32 **)((s8 *)D_800AD1E4 + 0));
-    (*(s32 **)((s8 *)D_800AD1E4 + 0)) = (void *) (temp_v1_7 + 8);
-    (*(s32 *)((s8 *)temp_v1_7 + 0)) = 0x0400103F;
-    (*(s32 *)((s8 *)temp_v1_7 + 4)) = temp_s1_2;
-    temp_v1_8 = (*(s32 **)((s8 *)D_800AD1E4 + 0));
-    (*(s32 **)((s8 *)D_800AD1E4 + 0)) = (void *) (temp_v1_8 + 8);
-    (*(s32 *)((s8 *)temp_v1_8 + 0)) = 0xB1000206;
-    (*(s32 *)((s8 *)temp_v1_8 + 4)) = 0x60204;
+    cmd0 = (*(s32 **)((s8 *)gfxCursor + 0));
+    (*(s32 **)((s8 *)gfxCursor + 0)) = (void *) (cmd0 + 8);
+    (*(s32 *)((s8 *)cmd0 + 0)) = 0xFA000000;
+    (*(s32 *)((s8 *)cmd0 + 4)) = (s32) ((*(D_80097450 + ((*(u8 *)((s8 *)object + 0x19)) * 3)) << 0x18) | (*(D_80097451 + ((*(u8 *)((s8 *)object + 0x19)) * 3)) << 0x10) | (*(D_80097452 + ((*(u8 *)((s8 *)object + 0x19)) * 3)) << 8) | 0xFF);
+    cmd1 = (*(s32 **)((s8 *)gfxCursor + 0));
+    (*(s32 **)((s8 *)gfxCursor + 0)) = (void *) (cmd1 + 8);
+    (*(s32 *)((s8 *)cmd1 + 0)) = 0xFD100000;
+    texAddr = ((s32) (iconIndex << 0x18) >> 0x13) + D_20713E0;
+    (*(s32 **)((s8 *)cmd1 + 4)) = texAddr;
+    cmd2 = (*(s32 **)((s8 *)gfxCursor + 0));
+    (*(s32 **)((s8 *)gfxCursor + 0)) = (void *) (cmd2 + 8);
+    (*(s32 *)((s8 *)cmd2 + 0)) = 0xE8000000;
+    (*(s32 *)((s8 *)cmd2 + 4)) = 0;
+    cmd3 = (*(s32 **)((s8 *)gfxCursor + 0));
+    (*(s32 **)((s8 *)gfxCursor + 0)) = (void *) (cmd3 + 8);
+    (*(s32 *)((s8 *)cmd3 + 0)) = 0xF5000100;
+    (*(s32 *)((s8 *)cmd3 + 4)) = 0x07000000;
+    cmd4 = (*(s32 **)((s8 *)gfxCursor + 0));
+    (*(s32 **)((s8 *)gfxCursor + 0)) = (void *) (cmd4 + 8);
+    (*(s32 *)((s8 *)cmd4 + 0)) = 0xE6000000;
+    (*(s32 *)((s8 *)cmd4 + 4)) = 0;
+    cmd5 = (*(s32 **)((s8 *)gfxCursor + 0));
+    (*(s32 **)((s8 *)gfxCursor + 0)) = (void *) (cmd5 + 8);
+    (*(s32 *)((s8 *)cmd5 + 0)) = 0xF0000000;
+    (*(s32 *)((s8 *)cmd5 + 4)) = 0x0703C000;
+    cmd6 = (*(s32 **)((s8 *)gfxCursor + 0));
+    (*(s32 **)((s8 *)gfxCursor + 0)) = (void *) (cmd6 + 8);
+    (*(s32 *)((s8 *)cmd6 + 0)) = 0xE7000000;
+    (*(s32 *)((s8 *)cmd6 + 4)) = 0;
+    dlStart = (*(s32 *)((s8 *)renderState + 0x1130C));
+    (*(s32 *)((s8 *)renderState + 0x1130C)) = (s32) (dlStart + 0x40);
+    physStart = osVirtualToPhysical(dlStart, texAddr, cmd0);
+    physEnd = (physStart - osVirtualToPhysical(*(s32 *)((s8 *)gfxCursor + 0x1C))) + 0x01000000;
+    func_800608D0(dlStart, object, 0x64, 0x8000, 0x40, 0x40);
+    cmd7 = (*(s32 **)((s8 *)gfxCursor + 0));
+    (*(s32 **)((s8 *)gfxCursor + 0)) = (void *) (cmd7 + 8);
+    (*(s32 *)((s8 *)cmd7 + 0)) = 0x0400103F;
+    (*(s32 *)((s8 *)cmd7 + 4)) = physEnd;
+    cmd8 = (*(s32 **)((s8 *)gfxCursor + 0));
+    (*(s32 **)((s8 *)gfxCursor + 0)) = (void *) (cmd8 + 8);
+    (*(s32 *)((s8 *)cmd8 + 0)) = 0xB1000206;
+    (*(s32 *)((s8 *)cmd8 + 4)) = 0x60204;
 }
 

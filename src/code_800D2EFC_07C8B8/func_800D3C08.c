@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,18 +14,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800FFC90;
-extern u16 D_800FFC94;
+extern s32 effectCycleSlot;
+extern u16 effectCycleIndex;
 
-void func_800D3C08(void *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0xC) & 1) {
-        if ((u16) D_800FFC94 >= 0xFU) {
-            D_800FFC94 = 0;
+/* Per-frame update for an effect object: on frames where its flag bit is set, advances the shared effect cycle index (wrapping at 15) and copies it to effectCycleSlot, then bumps the object's frame counter. */ void func_800D3C08(void *effect) {
+    if (M2C_FIELD(effect, u8 *, 0xC) & 1) {
+        if ((u16) effectCycleIndex >= 0xFU) {
+            effectCycleIndex = 0;
         } else {
-            D_800FFC94 += 1;
+            effectCycleIndex += 1;
         }
-        D_800FFC90 = (s32) D_800FFC94;
+        effectCycleSlot = (s32) effectCycleIndex;
     }
-    M2C_FIELD(arg0, u8 *, 0xC) = (u8) (M2C_FIELD(arg0, u8 *, 0xC) + 1);
+    M2C_FIELD(effect, u8 *, 0xC) = (u8) (M2C_FIELD(effect, u8 *, 0xC) + 1);
 }
 

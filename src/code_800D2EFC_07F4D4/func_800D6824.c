@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -12,52 +12,52 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-void *func_800462A4();
-void *func_800D55A4();
-extern s32 D_80093278;
-extern s32 D_8010FB08;
-extern s32 D_8010FB60;
-void *func_800D6824(void *arg0, s32 arg1, s32 arg2, s16 arg3)
+void *createTrackMarkerObject();
+void *allocObjectNode();
+extern s32 raceHudPage;
+extern s32 trackMarkerOrigin;
+extern s32 trackMarkerTypes;
+/* Takes an object node from the free list and sets it up as a track marker at racerPos, using the marker type picked by markerIndex and the race-HUD page. */ void *func_800D6824(void *racerPos, s32 markerIndex, s32 markerArg, s16 markerParam)
 {
-  u16 sp10[3];
+  u16 markerPos[3];
   s32 var_a0;
-  void *temp_v0;
+  void *node;
   void *temp_v0_copy;
-  *((s16 *) (((char *) (&D_8010FB08)) + 0)) = 0;
-  *((s16 *) (((char *) (&D_8010FB08)) + 2)) = 0;
-  *((s16 *) (((char *) (&D_8010FB08)) + 4)) = 0;
-  temp_v0 = func_800D55A4();
-  if (temp_v0 != NULL)
+  *((s16 *) (((char *) (&trackMarkerOrigin)) + 0)) = 0;
+  *((s16 *) (((char *) (&trackMarkerOrigin)) + 2)) = 0;
+  *((s16 *) (((char *) (&trackMarkerOrigin)) + 4)) = 0;
+  node = allocObjectNode();
+  if (node != NULL)
   {
-    sp10[0] = *((u16 *) (((char *) arg0) + 2));
-    sp10[1] = *((u16 *) (((char *) arg0) + 6));
-    sp10[2] = *((u16 *) (((char *) arg0) + 0xA));
-    if (arg1 >= 12) {
-    *((s32 **) (((char *) temp_v0) + 0x58)) = func_800462A4(*((u8 *) (((s8 *) (&D_8010FB60)) + (D_80093278 / 10))), &D_8010FB08, sp10, arg2);
+    markerPos[0] = *((u16 *) (((char *) racerPos) + 2));
+    markerPos[1] = *((u16 *) (((char *) racerPos) + 6));
+    markerPos[2] = *((u16 *) (((char *) racerPos) + 0xA));
+    if (markerIndex >= 12) {
+    *((s32 **) (((char *) node) + 0x58)) = createTrackMarkerObject(*((u8 *) (((s8 *) (&trackMarkerTypes)) + (raceHudPage / 10))), &trackMarkerOrigin, markerPos, markerArg);
     } else {
-    *((s32 **) (((char *) temp_v0) + 0x58)) = func_800462A4(1, &D_8010FB08, sp10, arg2);
+    *((s32 **) (((char *) node) + 0x58)) = createTrackMarkerObject(1, &trackMarkerOrigin, markerPos, markerArg);
     }
-    *((s32 *) (((char *) (*((s32 **) (((char *) temp_v0) + 0x58)))) + 0x18)) = 0;
-    *((s16 *) (((char *) temp_v0) + 0x6A)) = arg3;
-    *((s32 *) (((char *) temp_v0) + 0)) = (s32) ((*((s32 *) (((char *) arg0) + 0))) << 8);
-    *((s32 *) (((char *) temp_v0) + 4)) = (s32) ((*((s32 *) (((char *) arg0) + 4))) << 8);
-    *((s32 *) (((char *) temp_v0) + 8)) = (s32) ((*((s32 *) (((char *) arg0) + 8))) << 8);
-    *((s32 *) (((char *) temp_v0) + 0x10)) = (s32) (((s32) (*((s32 *) (((char *) temp_v0) + 0)))) / 256);
-    *((s32 *) (((char *) temp_v0) + 0x14)) = (s32) (((s32) (*((s32 *) (((char *) temp_v0) + 4)))) / 256);
-    *((s32 *) (((char *) temp_v0) + 0x18)) = (s32) (((s32) (*((s32 *) (((char *) temp_v0) + 8)))) / 256);
-    *((s16 *) (((char *) temp_v0) + 0x30)) = 0;
-    *((s16 *) (((char *) temp_v0) + 0x32)) = 0;
-    *((s16 *) (((char *) temp_v0) + 0x34)) = 0;
-    *((s16 *) (((char *) temp_v0) + 0x3C)) = 0;
-    *((s16 *) (((char *) temp_v0) + 0x5E)) = 0;
-    *((s16 *) (((char *) temp_v0) + 0x60)) = arg1;
-    *((s32 *) (((char *) temp_v0) + 0x64)) = 0;
-    *((s16 *) (((char *) temp_v0) + 0x68)) = -0x7D0;
-    *((s8 *) (((char *) temp_v0) + 0x6C)) = 0;
-    *((s16 *) (((char *) temp_v0) + 0x46)) = 9;
-    *((s8 *) (((char *) temp_v0) + 0x44)) = 0;
+    *((s32 *) (((char *) (*((s32 **) (((char *) node) + 0x58)))) + 0x18)) = 0;
+    *((s16 *) (((char *) node) + 0x6A)) = markerParam;
+    *((s32 *) (((char *) node) + 0)) = (s32) ((*((s32 *) (((char *) racerPos) + 0))) << 8);
+    *((s32 *) (((char *) node) + 4)) = (s32) ((*((s32 *) (((char *) racerPos) + 4))) << 8);
+    *((s32 *) (((char *) node) + 8)) = (s32) ((*((s32 *) (((char *) racerPos) + 8))) << 8);
+    *((s32 *) (((char *) node) + 0x10)) = (s32) (((s32) (*((s32 *) (((char *) node) + 0)))) / 256);
+    *((s32 *) (((char *) node) + 0x14)) = (s32) (((s32) (*((s32 *) (((char *) node) + 4)))) / 256);
+    *((s32 *) (((char *) node) + 0x18)) = (s32) (((s32) (*((s32 *) (((char *) node) + 8)))) / 256);
+    *((s16 *) (((char *) node) + 0x30)) = 0;
+    *((s16 *) (((char *) node) + 0x32)) = 0;
+    *((s16 *) (((char *) node) + 0x34)) = 0;
+    *((s16 *) (((char *) node) + 0x3C)) = 0;
+    *((s16 *) (((char *) node) + 0x5E)) = 0;
+    *((s16 *) (((char *) node) + 0x60)) = markerIndex;
+    *((s32 *) (((char *) node) + 0x64)) = 0;
+    *((s16 *) (((char *) node) + 0x68)) = -0x7D0;
+    *((s8 *) (((char *) node) + 0x6C)) = 0;
+    *((s16 *) (((char *) node) + 0x46)) = 9;
+    *((s8 *) (((char *) node) + 0x44)) = 0;
   }
-  return temp_v0;
+  return node;
 }
 
 

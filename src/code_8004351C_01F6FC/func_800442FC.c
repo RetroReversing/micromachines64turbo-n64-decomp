@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern char D_800B2DB2[];
+extern char racerBufferDirty[];
 
-void func_800442FC(s32 arg0) {
-    s32 temp_v0;
+/* Flips the dirty flag of one race object's buffer record (12 bytes per record). */ void func_800442FC(s32 raceIndex) {
+    s32 offset;
 
-    temp_v0 = arg0 * 0xC;
-    *(D_800B2DB2 + temp_v0) = 1 - *(D_800B2DB2 + temp_v0);
+    offset = raceIndex * 0xC;
+    *(racerBufferDirty + offset) = 1 - *(racerBufferDirty + offset);
 }
 

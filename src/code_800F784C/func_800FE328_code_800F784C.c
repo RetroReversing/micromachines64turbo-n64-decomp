@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
+#include "decompdecomp_sync_c4f6524442afd6f65d9a.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,30 +17,30 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800579AC(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
-extern s32 D_80108220;
+M2C_UNK initHudPanel(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
+extern s32 raceHudBase;
 
+/* Initialises the race HUD panel rows: eight rows, each 0x20 bytes apart, with three panels per row at offsets 0x20C, 0x30C and 0x40C. The first panel's y steps down 0xE per row, and the row's flag byte at 0x22B is cleared. */
 void func_800FE328_code_800F784C(void) {
-    s16 temp_s0;
-    s32 var_s1;
-    s32 var_s2;
-    s32 temp;
-    s32 temp2;
-    s32 temp4;
+    s16 panelY;
+    s32 rowIndex;
+    s32 rowOffset;
+    s32 panelOffset;
+    s32 panelOffsetB;
+    s32 panelOffsetC;
 
-    var_s2 = 0;
+    rowIndex = 0;
     do {
         s32 temp3;
-        var_s1 = var_s2 << 5;
-        temp = var_s1 + 0x20C;
-        temp3 = D_80108220;
-        func_800579AC(temp + temp3, 3, 0, 2, 0, (s32) (temp_s0 = (var_s2 * 0xE) - 0x26), 0x20, 0xC);
-        temp2 = var_s1 + 0x30C;
-        func_800579AC(temp2 + D_80108220, 3, 0, 1, 0x14, (s32) temp_s0, 0x40, 0xC);
-        temp4 = var_s1 + 0x40C;
-        func_800579AC(temp4 + D_80108220, 3, 0, 1, 0x5A, (s32) temp_s0, 0x40, 0xC);
-        M2C_FIELD((D_80108220 + var_s1), s8 *, 0x22B) = 0;
-        var_s2 += 1;
-    } while (var_s2 < 8);
+        rowOffset = rowIndex << 5;
+        panelOffset = rowOffset + 0x20C;
+        temp3 = raceHudBase;
+        initHudPanel(panelOffset + temp3, 3, 0, 2, 0, (s32) (panelY = (rowIndex * 0xE) - 0x26), 0x20, 0xC);
+        panelOffsetB = rowOffset + 0x30C;
+        initHudPanel(panelOffsetB + raceHudBase, 3, 0, 1, 0x14, (s32) panelY, 0x40, 0xC);
+        panelOffsetC = rowOffset + 0x40C;
+        initHudPanel(panelOffsetC + raceHudBase, 3, 0, 1, 0x5A, (s32) panelY, 0x40, 0xC);
+        M2C_FIELD((raceHudBase + rowOffset), s8 *, 0x22B) = 0;
+        rowIndex += 1;
+    } while (rowIndex < 8);
 }
-

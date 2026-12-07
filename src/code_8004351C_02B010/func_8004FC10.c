@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,25 +14,25 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s16 D_800B84B4;
-extern M2C_UNK D_800B84E8;
-extern M2C_UNK D_800B84F4;
-extern s16 D_800B854C;
+extern s16 racerLineSlope;
+extern M2C_UNK racerX;
+extern M2C_UNK gRacerShadowZ;
+extern s16 racerLineSlopeAbs;
 
 int abs(int);
-void func_8004FC10(void) {
-    s16 var_v0_2;
+/* Sets racerLineSlope to the racer-to-shadow line slope (dz*256/dx, or 0x7FFF when dx is 0) and stores its absolute value in racerLineSlopeAbs. */ void func_8004FC10(void) {
+    s16 absSlope;
     s16 var_v0;
 
-    if (M2C_FIELD(&D_800B84E8, s32 *, 0) == M2C_FIELD(&D_800B84E8, s32 *, 8)) {
-      s16 var_v0_1; var_v0_1 = 0x7FFF;
-      D_800B84B4 = (s16) var_v0_1;
+    if (M2C_FIELD(&racerX, s32 *, 0) == M2C_FIELD(&racerX, s32 *, 8)) {
+      s16 verticalSlope; verticalSlope = 0x7FFF;
+      racerLineSlope = (s16) verticalSlope;
     } else {
-      s16 var_v0_2_; var_v0_2_ = (s32) ((M2C_FIELD(&D_800B84F4, s32 *, 0) - M2C_FIELD(&D_800B84F4, s32 *, -8)) << 8) / (s32) (M2C_FIELD(&D_800B84F4, s32 *, -4) - M2C_FIELD(&D_800B84F4, s32 *, -0xC));
-      D_800B84B4 = (s16) var_v0_2_;
+      s16 slope; slope = (s32) ((M2C_FIELD(&gRacerShadowZ, s32 *, 0) - M2C_FIELD(&gRacerShadowZ, s32 *, -8)) << 8) / (s32) (M2C_FIELD(&gRacerShadowZ, s32 *, -4) - M2C_FIELD(&gRacerShadowZ, s32 *, -0xC));
+      racerLineSlope = (s16) slope;
     }
     
-    var_v0_2 = abs(D_800B84B4);
-    D_800B854C = var_v0_2;
+    absSlope = abs(racerLineSlope);
+    racerLineSlopeAbs = absSlope;
 }
 

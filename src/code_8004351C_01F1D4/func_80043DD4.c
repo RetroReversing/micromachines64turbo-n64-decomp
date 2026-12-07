@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002FA20(M2C_UNK *, M2C_UNK *, s32);   /* extern */
-s32 func_80041734(M2C_UNK);                         /* extern */
-extern M2C_UNK *D_80094260;
-extern M2C_UNK D_80222C30;
-extern M2C_UNK D_B03E8320;
+M2C_UNK dmaRomToRam(M2C_UNK *, M2C_UNK *, s32);   /* extern */
+s32 getOverlayDataAddress(M2C_UNK);                         /* extern */
+extern M2C_UNK *dmaRamBase;
+extern M2C_UNK overlayHeapBase;
+extern M2C_UNK romOverlayDataEnd;
 
-void func_80043DD4(void) {
-    s32 temp_v0;
+/* Points the DMA RAM base at the overlay heap and copies the ROM data after romOverlayDataEnd into it, up to the ROM end. */ void func_80043DD4(void) {
+    s32 romEnd;
 
-    temp_v0 = func_80041734(0);
-    D_80094260 = &D_80222C30;
-    func_8002FA20(&D_B03E8320, &D_80222C30, temp_v0 - (s32) &D_B03E8320);
+    romEnd = getOverlayDataAddress(0);
+    dmaRamBase = &overlayHeapBase;
+    dmaRomToRam(&romOverlayDataEnd, &overlayHeapBase, romEnd - (s32) &romOverlayDataEnd);
 }
 

@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-extern void *D_80096A0C;
+extern void *gameState;
 struct __rows_D_80096A0C_10
 {
   char pad[0x2980];
@@ -11,36 +11,36 @@ struct __rows_D_80096A0C_10
     char p9[0x7];
   } e[1];
 };
-s32 func_800F5B88_code_800F4F08(s32 arg0)
+/* Returns the points for a racer's finishing place; the table depends on how many racers are in the race. */ s32 func_800F5B88_code_800F4F08(s32 racerIndex)
 {
-  s32 var_a0;
-  unsigned short temp_a1;
-  s32 temp_v1;
-  temp_v1 = ((struct __rows_D_80096A0C_10 *) D_80096A0C)->e[arg0].m8;
+  s32 points;
+  unsigned short racerCount;
+  s32 place;
+  place = ((struct __rows_D_80096A0C_10 *) gameState)->e[racerIndex].m8;
   do
   {
-    temp_a1 = *((u8 *) (((s8 *) D_80096A0C) + 0x6E));
-    var_a0 = 0;
+    racerCount = *((u8 *) (((s8 *) gameState) + 0x6E));
+    points = 0;
   }
   while (0);
-  switch (temp_a1)
+  switch (racerCount)
   {
     case 2:
-      if (temp_v1 == 1)
+      if (place == 1)
     {
-      var_a0 = 0x1E;
+      points = 0x1E;
     }
       break;
 
     case 3:
-      switch (temp_v1)
+      switch (place)
     {
       case 1:
-        var_a0 = 0x1E;
+        points = 0x1E;
         break;
 
       case 2:
-        var_a0 = 0xF;
+        points = 0xF;
         break;
 
     }
@@ -48,16 +48,16 @@ s32 func_800F5B88_code_800F4F08(s32 arg0)
       break;
 
     default:
-      switch (temp_v1)
+      switch (place)
     {
       case 1:
-        var_a0 = 0x1E;
+        points = 0x1E;
         break;
       case 2:
-        var_a0 = 0x14;
+        points = 0x14;
         break;
       case 3:
-        var_a0 = 0xA;
+        points = 0xA;
         break;
     }
 
@@ -65,6 +65,6 @@ s32 func_800F5B88_code_800F4F08(s32 arg0)
 
   }
 
-  return var_a0;
+  return points;
 }
 

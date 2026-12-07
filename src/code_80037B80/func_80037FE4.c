@@ -1,32 +1,31 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-extern char D_800B2620[];
+extern char rumbleChannels[];
 extern char D_800B2624[];
 extern char D_800B2628[];
 extern char D_800B262C[];
 extern char D_800B2630[];
-extern char D_800B2634[];
-extern u8 D_800B2681;
+extern char rumbleChannelActive[];
+extern u8 rumbleActiveFlag;
 inline static int inline_fn(s32 arg0)
 {
   return arg0 == 0;
 }
 
-void func_80037FE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4)
+// Queues a rumble effect on a channel when rumble is enabled, the effect ids are not both zero, the duration is nonzero, and the channel is idle or the new priority beats the active one.
+void func_80037FE4(s32 effectA, s32 effectB, s32 duration, s32 channel, u8 priority)
 {
-  s32 temp_t0;
-  s32 temp_v0;
-  if ((((D_800B2681 != 0) && (!(inline_fn(arg0) & inline_fn(arg1)))) && (arg2 != 0)) && (((temp_t0 = arg3 * 0x18, (*(D_800B2634 + temp_t0)) == 0)) || (((u32) (arg4 & 0xFF)) > ((u8) (*((D_800B2634 + 1) + temp_t0))))))
+  s32 channelOffset;
+  s32 channelOffsetReload;
+  if ((((rumbleActiveFlag != 0) && (!(inline_fn(effectA) & inline_fn(effectB)))) && (duration != 0)) && (((channelOffset = channel * 0x18, (*(rumbleChannelActive + channelOffset)) == 0)) || (((u32) (priority & 0xFF)) > ((u8) (*((rumbleChannelActive + 1) + channelOffset))))))
   {
-    temp_v0 = arg3 * 0x18;
-    *((s32 *) (D_800B2620 + temp_v0)) = arg2;
-    *((s32 *) (D_800B2624 + temp_v0)) = arg0;
-    *((s32 *) (D_800B2628 + temp_v0)) = arg1;
-    *((s32 *) (D_800B262C + temp_v0)) = arg0;
-    *((s32 *) (D_800B2630 + temp_v0)) = arg1;
-    *(D_800B2634 + temp_v0) = 1;
-    *((D_800B2634 + 1) + temp_v0) = arg4;
+    channelOffsetReload = channel * 0x18;
+    *((s32 *) (rumbleChannels + channelOffsetReload)) = duration;
+    *((s32 *) (D_800B2624 + channelOffsetReload)) = effectA;
+    *((s32 *) (D_800B2628 + channelOffsetReload)) = effectB;
+    *((s32 *) (D_800B262C + channelOffsetReload)) = effectA;
+    *((s32 *) (D_800B2630 + channelOffsetReload)) = effectB;
+    *(rumbleChannelActive + channelOffsetReload) = 1;
+    *((rumbleChannelActive + 1) + channelOffsetReload) = priority;
   }
 }
-
-

@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 typedef struct { s32 f[8]; } CopyStruct;
-extern CopyStruct D_800958FC;
-void func_8004BBF0(CopyStruct *arg0) {
-    D_800958FC = *arg0;
+extern CopyStruct normalMatrix;
+/* Copies a 32-byte matrix block into normalMatrix */ void func_8004BBF0(CopyStruct *matrix) {
+    normalMatrix = *matrix;
 }
 

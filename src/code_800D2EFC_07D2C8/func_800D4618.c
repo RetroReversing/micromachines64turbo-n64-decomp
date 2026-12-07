@@ -1,33 +1,33 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
+#include "decompdecomp_sync_c4f6524442afd6f65d9a.h"
 #line 1 "func.c"
-extern s16 D_80109140[];
-extern u16 D_80109B20[];
-extern s16 D_80108760[];
-extern s16 D_80108C50[];
-extern s16 D_80109B22;
+extern s16 gHuffParent[];
+extern u16 gHuffWeight[];
+extern s16 gHuffChild0[];
+extern s16 gHuffChild1[];
+extern s16 gHuffUpdateCount;
 
-void func_800D4618(s32 arg0, s32 arg1) {
+/* Adds a symbol's weight into each ancestor up to the root, then halves all weights when the update count hits 2000. */ void func_800D4618(s32 node, s32 otherNode) {
     s32 grandparent;
-    s16 *p;
-    s32 other = arg1;
-    s32 i;
+    s16 *childLink;
+    s32 sibling = otherNode;
+    s32 symbol;
 
     do {
-        D_80109B20[D_80109140[arg0]] = D_80109B20[arg0] + D_80109B20[other];
-        do { arg0 = D_80109140[arg0]; } while (0);
-        if (arg0 != 1) {
-            grandparent = D_80109140[arg0];
-            if (D_80108760[grandparent] == arg0) {
-                p = &D_80108C50[grandparent];
+        gHuffWeight[gHuffParent[node]] = gHuffWeight[node] + gHuffWeight[sibling];
+        do { node = gHuffParent[node]; } while (0);
+        if (node != 1) {
+            grandparent = gHuffParent[node];
+            if (gHuffChild0[grandparent] == node) {
+                childLink = &gHuffChild1[grandparent];
             } else {
-                p = &D_80108760[D_80109140[arg0]];
+                childLink = &gHuffChild0[gHuffParent[node]];
             }
-            other = *p;
+            sibling = *childLink;
         }
-    } while (arg0 != 1);
-    if (D_80109B22 == 0x7D0) {
-        for (i = 1; i < 0x4EA; i++) {
-            D_80109B20[i] = (s16)D_80109B20[i] >> 1;
+    } while (node != 1);
+    if (gHuffUpdateCount == 0x7D0) {
+        for (symbol = 1; symbol < 0x4EA; symbol++) {
+            gHuffWeight[symbol] = (s16)gHuffWeight[symbol] >> 1;
         }
     }
 }

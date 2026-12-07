@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,127 +14,127 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8003DA10(void *, void *);                  /* extern */
-s32 func_8004AAC0(s16 *, s32 *);       /* extern */
-s32 func_8004AD48(s32 *);                   /* extern */
-s32 func_8004AD9C(s32 *);                   /* extern */
-s32 func_8004ADC0(s16 *, s32 *);            /* extern */
-s32 func_8006EA90(void *);                      /* extern */
+s32 findNearestObjectHit(void *, void *);                  /* extern */
+s32 buildRotationMatrix(s16 *, s32 *);       /* extern */
+s32 loadTransformMatrix(s32 *);                   /* extern */
+s32 setTransformOrigin(s32 *);                   /* extern */
+s32 transformPointByMatrix(s16 *, s32 *);            /* extern */
+s32 updateObjectEffectMode(void *);                      /* extern */
 extern s32 D_80094190;
 extern s32 D_800941E8;
-extern s32 D_800958D0;
+extern s32 viewCamera;
 extern s32 D_800B2750;
 extern s32 D_800B2770;
 extern u16 D_800B2772;
 extern u16 D_800B2776;
 extern s16 D_800B2780;
 extern s32 D_800B2790;
-extern s32 D_801D6020;
+extern s32 surfaceCellMap;
 
-s32 func_8003E8D0(void *arg0, void *arg1, s32 arg2, s16 arg3) {
+/* Places a track object in its cell from placement data, sets its position, scale and transform, then returns the nearest hit height (or 10000 when out of range). */ s32 func_8003E8D0(void *obj, void *placement, s32 baseX, s16 baseZ) {
     s16 sp10[6];
-    s32 *temp_s0;
-    s16 temp_a2;
-    s32 temp_lo;
-    s32 temp_t1;
-    s32 var_s3;
-    s32 var_v0;
-    s32 var_v0_2;
-    s32 var_v0_3;
-    u32 temp_a0_2;
-    u16 temp_a0_0;
-    u32 temp_a1;
-    u32 temp_v0;
-    u32 temp_t0;
+    s32 *matrix;
+    s16 posX;
+    s32 halfWidthZ;
+    s32 cellZSub;
+    s32 halfWidthX;
+    s32 hitResult;
+    s32 roundedX;
+    s32 roundedZ;
+    u32 objType;
+    u16 cellIndex;
+    u32 cellXSub;
+    u32 scaleTmp;
+    u32 heightIndex;
     u32 __repair_branch_temp_v0_0;
-    u8 temp_a0_8;
+    u8 surfaceType;
     u8 *__base_D_801D6020;
     u8 *__base_D_800941E8;
-    void *temp_a0;
-    void *temp_s4;
+    void *trackCell;
+    void *modelData;
 
-    temp_s4 = (*(s32 **)((s8 *)arg1 + 0));
-    temp_a0 = (*(s32 **)((s8 *)arg1 + 8));
-    temp_a1 = (u8) (*(u8 *)((s8 *)temp_a0 + 9)) >> 4;
-    temp_t1 = (*(u8 *)((s8 *)temp_a0 + 9)) & 0xF;
-    temp_a0_0 = (*(volatile u16 *)((s8 *)temp_a0 + 0));
-    temp_a0_8 = (*(volatile u8 *)((s8 *)temp_a0 + 8));
-    __base_D_801D6020 = (u8 *)&D_801D6020;
-    temp_t0 = *(__base_D_801D6020 + (temp_a0_0 << 6) + ((temp_a1 * 8) + temp_t1));
+    modelData = (*(s32 **)((s8 *)placement + 0));
+    trackCell = (*(s32 **)((s8 *)placement + 8));
+    cellXSub = (u8) (*(u8 *)((s8 *)trackCell + 9)) >> 4;
+    cellZSub = (*(u8 *)((s8 *)trackCell + 9)) & 0xF;
+    cellIndex = (*(volatile u16 *)((s8 *)trackCell + 0));
+    surfaceType = (*(volatile u8 *)((s8 *)trackCell + 8));
+    __base_D_801D6020 = (u8 *)&surfaceCellMap;
+    heightIndex = *(__base_D_801D6020 + (cellIndex << 6) + ((cellXSub * 8) + cellZSub));
     __base_D_800941E8 = (u8 *)&D_800941E8;
-    temp_t0 = *(__base_D_800941E8 + (temp_a0_8 * 0x10) + temp_t0);
-    (*(s16 *)((s8 *)arg0 + 0x166)) = (s16) temp_t0;
-    { s32 sub = (temp_t0 << 8) - (*(s16 *)((s8 *)temp_s4 + 0xC)); (*(s16 *)((s8 *)arg0 + 0xCE)) = (s16) sub; }
-    (*(s16 *)((s8 *)arg0 + 0xCA)) = 0;
-    (*(s16 *)((s8 *)arg0 + 0xCC)) = 0;
-    (*(s8 *)((s8 *)arg0 + 0x9C)) = 0;
-    (*(s8 *)((s8 *)arg0 + 0x99)) = 1;
-    temp_a2 = arg2 + 0xC;
-    if (((temp_a1 - 1) & 0xFFFE) == 4) {
-        temp_v0 = (*(u32 *)((s8 *)temp_s4 + 0x80));
-        temp_v0 = temp_v0 + (temp_v0 >> 0x1F);
-        var_s3 = (s32) temp_v0 >> 1;
+    heightIndex = *(__base_D_800941E8 + (surfaceType * 0x10) + heightIndex);
+    (*(s16 *)((s8 *)obj + 0x166)) = (s16) heightIndex;
+    { s32 sub = (heightIndex << 8) - (*(s16 *)((s8 *)modelData + 0xC)); (*(s16 *)((s8 *)obj + 0xCE)) = (s16) sub; }
+    (*(s16 *)((s8 *)obj + 0xCA)) = 0;
+    (*(s16 *)((s8 *)obj + 0xCC)) = 0;
+    (*(s8 *)((s8 *)obj + 0x9C)) = 0;
+    (*(s8 *)((s8 *)obj + 0x99)) = 1;
+    posX = baseX + 0xC;
+    if (((cellXSub - 1) & 0xFFFE) == 4) {
+        scaleTmp = (*(u32 *)((s8 *)modelData + 0x80));
+        scaleTmp = scaleTmp + (scaleTmp >> 0x1F);
+        halfWidthX = (s32) scaleTmp >> 1;
     } else {
-        var_s3 = (temp_a1 * 2) + 1;
-        var_s3 = var_s3 * (*(u32 *)((s8 *)temp_s4 + 0x80));
-        var_v0_2 = var_s3;
-        if (var_s3 < 0) {
-            var_v0_2 = var_s3 + 0xF;
+        halfWidthX = (cellXSub * 2) + 1;
+        halfWidthX = halfWidthX * (*(u32 *)((s8 *)modelData + 0x80));
+        roundedX = halfWidthX;
+        if (halfWidthX < 0) {
+            roundedX = halfWidthX + 0xF;
         }
-        var_s3 = var_v0_2 >> 4;
+        halfWidthX = roundedX >> 4;
     }
-    if (((temp_t1 - 1) & 0xFFFE) == 4) {
-        __repair_branch_temp_v0_0 = (*(u32 *)((s8 *)temp_s4 + 0x84));
+    if (((cellZSub - 1) & 0xFFFE) == 4) {
+        __repair_branch_temp_v0_0 = (*(u32 *)((s8 *)modelData + 0x84));
         __repair_branch_temp_v0_0 = __repair_branch_temp_v0_0 + (__repair_branch_temp_v0_0 >> 0x1F);
-        temp_lo = (s32) __repair_branch_temp_v0_0 >> 1;
+        halfWidthZ = (s32) __repair_branch_temp_v0_0 >> 1;
     } else {
-        temp_lo = (temp_t1 * 2) + 1;
-        temp_lo = temp_lo * (*(u32 *)((s8 *)temp_s4 + 0x84));
-        var_v0_3 = temp_lo;
-        if (temp_lo < 0) {
-            var_v0_3 = temp_lo + 0xF;
+        halfWidthZ = (cellZSub * 2) + 1;
+        halfWidthZ = halfWidthZ * (*(u32 *)((s8 *)modelData + 0x84));
+        roundedZ = halfWidthZ;
+        if (halfWidthZ < 0) {
+            roundedZ = halfWidthZ + 0xF;
         }
-        temp_lo = var_v0_3 >> 4;
+        halfWidthZ = roundedZ >> 4;
     }
-    sp10[4] = temp_a2;
-    sp10[5] = arg3;
+    sp10[4] = posX;
+    sp10[5] = baseZ;
     sp10[0] = 0;
     sp10[1] = 0;
-    sp10[2] = temp_t0 << 8;
-    func_8004AAC0(sp10, &D_800B2750);
-    func_8004AD9C(&D_800958D0);
-    func_8004AD48(&D_800B2750);
-    func_8004ADC0(&sp10[4], &D_800B2770);
-    (*(s16 *)((s8 *)&D_800B2780 + 0)) = ((*(s16 *)((s8 *)arg1 + 4)) * (*(u32 *)((s8 *)temp_s4 + 0x80))) + var_s3 + D_800B2772;
-    (*(s16 *)((s8 *)&D_800B2780 + 2)) = (s16) (((*(s16 *)((s8 *)arg1 + 6)) * (*(u32 *)((s8 *)temp_s4 + 0x84))) + temp_lo + D_800B2776);
+    sp10[2] = heightIndex << 8;
+    buildRotationMatrix(sp10, &D_800B2750);
+    setTransformOrigin(&viewCamera);
+    loadTransformMatrix(&D_800B2750);
+    transformPointByMatrix(&sp10[4], &D_800B2770);
+    (*(s16 *)((s8 *)&D_800B2780 + 0)) = ((*(s16 *)((s8 *)placement + 4)) * (*(u32 *)((s8 *)modelData + 0x80))) + halfWidthX + D_800B2772;
+    (*(s16 *)((s8 *)&D_800B2780 + 2)) = (s16) (((*(s16 *)((s8 *)placement + 6)) * (*(u32 *)((s8 *)modelData + 0x84))) + halfWidthZ + D_800B2776);
     (*(s16 *)((s8 *)&D_800B2780 + 4)) = 0;
-    temp_s0 = temp_s4 + 0x58;
-    func_8004AD9C(temp_s0);
-    func_8004AD48(temp_s0);
-    func_8004ADC0(&D_800B2780, &D_800B2790);
-    (*(s32 *)((s8 *)arg0 + 0xD4)) = (s32) (*(s32 *)((s8 *)&D_800B2790 + 0));
-    (*(s32 *)((s8 *)arg0 + 0xD8)) = (s32) (*(s32 *)((s8 *)&D_800B2790 + 4));
-    (*(s32 *)((s8 *)arg0 + 0xDC)) = (s32) (*(s32 *)((s8 *)&D_800B2790 + 8));
-    (*(s32 *)((s8 *)arg0 + 0)) = (s32) ((*(volatile s32 *)((s8 *)&D_800B2790 + 0)) << 8);
-    (*(s32 *)((s8 *)arg0 + 4)) = (s32) ((*(s32 *)((s8 *)&D_800B2790 + 4)) << 8);
-    do { do { (*(s32 *)((s8 *)arg0 + 8)) = (s32) ((*(s32 *)((s8 *)&D_800B2790 + 8)) << 8); } while (0); } while (0);
-    (*(s16 *)((s8 *)arg0 + 0x3C)) = 0;
-    (*(s16 *)((s8 *)arg0 + 0x3E)) = 0;
-    (*(s16 *)((s8 *)arg0 + 0x40)) = 0;
-    (*(s32 *)((s8 *)arg0 + 0x84)) = 0;
-    (*(s8 *)((s8 *)arg0 + 0x12C)) = 0;
-    (*(s32 *)((s8 *)arg0 + 0x1F4)) = (s32) D_80094190;
-    do { do { (*(s32 *)((s8 *)arg0 + 0x18)) = (s32) (*(s32 *)((s8 *)arg0 + 8)); } while (0); } while (0);
-    do { do { func_8006EA90(arg0); } while (0); } while (0);
-    var_v0 = func_8003DA10(arg0 + 0xD4, arg0 + 0xF4);
-    if ((*(u16 *)((s8 *)arg0 + 0x11A)) == 7) {
-        temp_a0_2 = (*(u16 *)((s8 *)arg0 + 0x11C));
-        if ((u32) (temp_a0_2 - 5) >= 2U) {
-            if (((s16) temp_a0_2 != 0x11) & ((s16) temp_a0_2 != 0xA)) {
-                var_v0 = 0x2710;
+    matrix = modelData + 0x58;
+    setTransformOrigin(matrix);
+    loadTransformMatrix(matrix);
+    transformPointByMatrix(&D_800B2780, &D_800B2790);
+    (*(s32 *)((s8 *)obj + 0xD4)) = (s32) (*(s32 *)((s8 *)&D_800B2790 + 0));
+    (*(s32 *)((s8 *)obj + 0xD8)) = (s32) (*(s32 *)((s8 *)&D_800B2790 + 4));
+    (*(s32 *)((s8 *)obj + 0xDC)) = (s32) (*(s32 *)((s8 *)&D_800B2790 + 8));
+    (*(s32 *)((s8 *)obj + 0)) = (s32) ((*(volatile s32 *)((s8 *)&D_800B2790 + 0)) << 8);
+    (*(s32 *)((s8 *)obj + 4)) = (s32) ((*(s32 *)((s8 *)&D_800B2790 + 4)) << 8);
+    do { do { (*(s32 *)((s8 *)obj + 8)) = (s32) ((*(s32 *)((s8 *)&D_800B2790 + 8)) << 8); } while (0); } while (0);
+    (*(s16 *)((s8 *)obj + 0x3C)) = 0;
+    (*(s16 *)((s8 *)obj + 0x3E)) = 0;
+    (*(s16 *)((s8 *)obj + 0x40)) = 0;
+    (*(s32 *)((s8 *)obj + 0x84)) = 0;
+    (*(s8 *)((s8 *)obj + 0x12C)) = 0;
+    (*(s32 *)((s8 *)obj + 0x1F4)) = (s32) D_80094190;
+    do { do { (*(s32 *)((s8 *)obj + 0x18)) = (s32) (*(s32 *)((s8 *)obj + 8)); } while (0); } while (0);
+    do { do { updateObjectEffectMode(obj); } while (0); } while (0);
+    hitResult = findNearestObjectHit(obj + 0xD4, obj + 0xF4);
+    if ((*(u16 *)((s8 *)obj + 0x11A)) == 7) {
+        objType = (*(u16 *)((s8 *)obj + 0x11C));
+        if ((u32) (objType - 5) >= 2U) {
+            if (((s16) objType != 0x11) & ((s16) objType != 0xA)) {
+                hitResult = 0x2710;
             }
         }
     }
-    return var_v0;
+    return hitResult;
 }
 

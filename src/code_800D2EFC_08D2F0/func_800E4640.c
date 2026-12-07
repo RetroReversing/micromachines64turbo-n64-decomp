@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,35 +13,47 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800E46DC();                            /* extern */
-M2C_UNK func_800E4974(s32, s32, s32, s32, s32);     /* extern */
-extern u8 D_80100668;
-extern u8 D_80100669;
-extern u8 D_8010066B;
-extern s32 D_80125350;
-extern s32 D_80125358;
+M2C_UNK followLeashTarget();                            /* extern */
+M2C_UNK startSequenceTween(s32, s32, s32, s32, s32);     /* extern */
+extern u8 sequenceTweenBusy;
+extern u8 cameraLeashEnabled;
+extern u8 cameraHoldFlag;
+extern s32 tweenDefaultFrames;
+extern s32 tweenDefaultEase;
 
-void func_800E4640(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (D_80100668 != 0) {
-        func_800E4974(arg1, arg2, arg3, D_80125358, D_80125350);
+typedef struct {
+    u8 pad00[0x18];
+    s32 posX;
+    s32 posY;
+    s32 posZ;
+    u8 pad24[0x14];
+    s32 targetX;
+    s32 targetY;
+    s32 targetZ;
+} CameraTween;
+
+/* Sets the camera's target point to (x, y, z). Starts a tween while one is busy; otherwise follows the leash target when it is enabled, and snaps the position to the target when it is not. */
+void func_800E4640(CameraTween *cam, s32 x, s32 y, s32 z) {
+    if (sequenceTweenBusy != 0) {
+        startSequenceTween(x, y, z, tweenDefaultEase, tweenDefaultFrames);
         return;
     }
-    do { if (D_80100669 == 0) {
-        goto repair_exit;
+    do { if (cameraLeashEnabled == 0) {
+        goto snapToTarget;
     } } while (0);
-    func_800E46DC();
+    followLeashTarget();
     return;
-repair_exit:
-    M2C_FIELD(arg0, s32 *, 0x38) = arg1;
-        M2C_FIELD(arg0, s32 *, 0x3C) = arg2;
-        M2C_FIELD(arg0, s32 *, 0x40) = arg3;
-        M2C_FIELD(arg0, s32 *, 0x18) = arg1;
-        M2C_FIELD(arg0, s32 *, 0x1C) = arg2;
-        if (D_8010066B != 0) {
-            M2C_FIELD(arg0, s32 *, 0x20) = 0;
-            return;
+snapToTarget:
+    cam->targetX = x;
+    cam->targetY = y;
+    cam->targetZ = z;
+    cam->posX = x;
+    cam->posY = y;
+    if (cameraHoldFlag != 0) {
+        cam->posZ = 0;
+        return;
     } else {
-            M2C_FIELD(arg0, s32 *, 0x20) = arg3;
+        cam->posZ = z;
     }
 }
 

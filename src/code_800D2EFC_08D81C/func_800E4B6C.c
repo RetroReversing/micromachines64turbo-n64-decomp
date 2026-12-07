@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,29 +14,29 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800E4B6C(void *arg0) {
-    u16 temp_v0;
+/* Advances a camera sway state one frame: moves the offset by its velocity, accelerates it in mode 1 (reversing at the halfway point), and publishes the offset in whole units. */ void func_800E4B6C(void *sway) {
+    u16 framesLeft;
 
-    temp_v0 = M2C_FIELD(arg0, u16 *, 0x62) - 1;
-    M2C_FIELD(arg0, u16 *, 0x62) = temp_v0;
-    if (!(temp_v0 & 0xFFFF)) {
-        M2C_FIELD(arg0, s8 *, 0x66) = 0;
+    framesLeft = M2C_FIELD(sway, u16 *, 0x62) - 1;
+    M2C_FIELD(sway, u16 *, 0x62) = framesLeft;
+    if (!(framesLeft & 0xFFFF)) {
+        M2C_FIELD(sway, s8 *, 0x66) = 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x28) = (s32) (M2C_FIELD(arg0, s32 *, 0x28) + M2C_FIELD(arg0, s32 *, 0x48));
-    M2C_FIELD(arg0, s32 *, 0x2C) = (s32) (M2C_FIELD(arg0, s32 *, 0x2C) + M2C_FIELD(arg0, s32 *, 0x4C));
-    M2C_FIELD(arg0, s32 *, 0x30) = (s32) (M2C_FIELD(arg0, s32 *, 0x30) + M2C_FIELD(arg0, s32 *, 0x50));
-    if (M2C_FIELD(arg0, u16 *, 0x60) == 1) {
-        M2C_FIELD(arg0, s32 *, 0x48) = (s32) (M2C_FIELD(arg0, s16 *, 0x58) + M2C_FIELD(arg0, s32 *, 0x48));
-        M2C_FIELD(arg0, s32 *, 0x4C) = (s32) (M2C_FIELD(arg0, s16 *, 0x5A) + M2C_FIELD(arg0, s32 *, 0x4C));
-        M2C_FIELD(arg0, s32 *, 0x50) = (s32) (M2C_FIELD(arg0, s16 *, 0x5C) + M2C_FIELD(arg0, s32 *, 0x50));
-        if (M2C_FIELD(arg0, u16 *, 0x62) == M2C_FIELD(arg0, u16 *, 0x64)) {
-            M2C_FIELD(arg0, s16 *, 0x58) = (s16) -(s16) (u16) M2C_FIELD(arg0, s16 *, 0x58);
-            M2C_FIELD(arg0, s16 *, 0x5A) = (s16) -(s16) (u16) M2C_FIELD(arg0, s16 *, 0x5A);
-            M2C_FIELD(arg0, s16 *, 0x5C) = (s16) -(s16) (u16) M2C_FIELD(arg0, s16 *, 0x5C);
+    M2C_FIELD(sway, s32 *, 0x28) = (s32) (M2C_FIELD(sway, s32 *, 0x28) + M2C_FIELD(sway, s32 *, 0x48));
+    M2C_FIELD(sway, s32 *, 0x2C) = (s32) (M2C_FIELD(sway, s32 *, 0x2C) + M2C_FIELD(sway, s32 *, 0x4C));
+    M2C_FIELD(sway, s32 *, 0x30) = (s32) (M2C_FIELD(sway, s32 *, 0x30) + M2C_FIELD(sway, s32 *, 0x50));
+    if (M2C_FIELD(sway, u16 *, 0x60) == 1) {
+        M2C_FIELD(sway, s32 *, 0x48) = (s32) (M2C_FIELD(sway, s16 *, 0x58) + M2C_FIELD(sway, s32 *, 0x48));
+        M2C_FIELD(sway, s32 *, 0x4C) = (s32) (M2C_FIELD(sway, s16 *, 0x5A) + M2C_FIELD(sway, s32 *, 0x4C));
+        M2C_FIELD(sway, s32 *, 0x50) = (s32) (M2C_FIELD(sway, s16 *, 0x5C) + M2C_FIELD(sway, s32 *, 0x50));
+        if (M2C_FIELD(sway, u16 *, 0x62) == M2C_FIELD(sway, u16 *, 0x64)) {
+            M2C_FIELD(sway, s16 *, 0x58) = (s16) -(s16) (u16) M2C_FIELD(sway, s16 *, 0x58);
+            M2C_FIELD(sway, s16 *, 0x5A) = (s16) -(s16) (u16) M2C_FIELD(sway, s16 *, 0x5A);
+            M2C_FIELD(sway, s16 *, 0x5C) = (s16) -(s16) (u16) M2C_FIELD(sway, s16 *, 0x5C);
         }
     }
-    M2C_FIELD(arg0, s32 *, 0x18) = (s32) ((s32) M2C_FIELD(arg0, s32 *, 0x28) / 256);
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) ((s32) M2C_FIELD(arg0, s32 *, 0x2C) / 256);
-    M2C_FIELD(arg0, s32 *, 0x20) = (s32) ((s32) M2C_FIELD(arg0, s32 *, 0x30) / 256);
+    M2C_FIELD(sway, s32 *, 0x18) = (s32) ((s32) M2C_FIELD(sway, s32 *, 0x28) / 256);
+    M2C_FIELD(sway, s32 *, 0x1C) = (s32) ((s32) M2C_FIELD(sway, s32 *, 0x2C) / 256);
+    M2C_FIELD(sway, s32 *, 0x20) = (s32) ((s32) M2C_FIELD(sway, s32 *, 0x30) / 256);
 }
 

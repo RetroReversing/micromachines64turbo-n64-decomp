@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,7 +18,7 @@ M2C_UNK __rmonMaskIdleThreadInts();                 /* extern */
 M2C_UNK __rmonStopUserThreads(M2C_UNK);             /* extern */
 M2C_UNK rmonFindFaultedThreads();                   /* extern */
 
-void __rmonHitCpuFault(void) {
+/* Handles a CPU fault for the remote monitor: masks idle-thread interrupts, stops user threads, and locates the faulted threads. */ void __rmonHitCpuFault(void) {
     __rmonMaskIdleThreadInts();
     __rmonStopUserThreads(0);
     rmonFindFaultedThreads();

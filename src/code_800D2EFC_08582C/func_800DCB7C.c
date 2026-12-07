@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,32 +17,32 @@ s32 func_8005C894();
 s32 func_8005D6A0();
 s32 func_8005DE68();
 s32 func_8005F73C();
-s32 func_8006DB14();
-s32 func_800DABD4();
-s32 func_800DD230();
+s32 drawSpriteBand();
+s32 drawObjectsInDepthRange();
+s32 drawPositionMarkers();
 s32 drawRaceTrackTilemap();
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
-extern Gfx *volatile D_800AD1E4;
-extern u8 D_80117436;
-extern u8 D_80117439;
-extern char D_8011ACC0[];
+extern Gfx *volatile gfxCursor;
+extern u8 showTrackMapFlag;
+extern u8 drawListCount;
+extern char drawListEntries[];
 
 #define DL(a, b) { Gfx *_t = *__base; *__base = _t + 1; _t->words.w0 = (a); _t->words.w1 = (b); }
 
-void func_800DCB7C(s16 arg0, s16 arg1, u8 arg2) {
+/* Draws the race scene: resets the render state, draws the track and markers from drawListEntries (skipping the map when arg2 is set), then the HUD overlays. */ void func_800DCB7C(s16 arg0, s16 arg1, u8 arg2) {
   s32 __repair___repair_temp_v0_6_wide_arm;
   u8 __repair_temp_v0_6_wide;
-    s32 var_fp;
-    s32 var_s7;
+    s32 entryIndex;
+    s32 drawnCount;
     u32 var_v0;
     u8 temp_v0_6;
     Gfx *volatile *__base;
     s32 temp;
 
 
-    var_fp = 0;
-    var_s7 = 0;
-    __base = &D_800AD1E4;
+    entryIndex = 0;
+    drawnCount = 0;
+    __base = &gfxCursor;
     DL(0xE7000000, 0);
     DL(0xB900031D, 0x552038);
     DL(0xBA001301, 0x80000);
@@ -62,33 +62,33 @@ void func_800DCB7C(s16 arg0, s16 arg1, u8 arg2) {
     {
         func_8005F73C(arg0, arg1);
     }
-    if ((D_80117436 == 1) & !(arg2))
+    if ((showTrackMapFlag == 1) & !(arg2))
     {
         drawRaceTrackTilemap((s16) (u16) arg0, (s16) (u16) arg1);
     }
-    var_v0 = var_s7 & 0xFF;
-    if (var_v0 < (u8) D_80117439)
+    var_v0 = drawnCount & 0xFF;
+    if (var_v0 < (u8) drawListCount)
     {
         do
         {
-            __repair_temp_v0_6_wide = *(u8 *)(((var_fp & 0xFF) * 8) + D_8011ACC0);
+            __repair_temp_v0_6_wide = *(u8 *)(((entryIndex & 0xFF) * 8) + drawListEntries);
             if (__repair_temp_v0_6_wide != 0xFE)
             {
 switch (__repair_temp_v0_6_wide) {
                 case 0: func_8005C894((s16)(u16)arg0, (s16)(u16)arg1); break;
-                case 1: if (arg2 == 0) func_8005D6A0(var_fp & 0xFF, (s16)(u16)arg0, (s16)(u16)arg1); break;
-                case 2: if (arg2 == 0) func_800DD230((s16)(u16)arg0, (s16)(u16)arg1); break;
+                case 1: if (arg2 == 0) func_8005D6A0(entryIndex & 0xFF, (s16)(u16)arg0, (s16)(u16)arg1); break;
+                case 2: if (arg2 == 0) drawPositionMarkers((s16)(u16)arg0, (s16)(u16)arg1); break;
                 }
-                var_s7++;
+                drawnCount++;
              }
 advance:
-             var_fp++;
-        } while ((u32) (var_s7 & 0xFF) < (u8) D_80117439);
+             entryIndex++;
+        } while ((u32) (drawnCount & 0xFF) < (u8) drawListCount);
     }
-    func_8006DB14((s16) (u16) arg0, (s16) (u16) arg1);
+    drawSpriteBand((s16) (u16) arg0, (s16) (u16) arg1);
     if (!(arg2))
     {
-        func_800DABD4((s16) (u16) arg0, (s16) (u16) arg1);
+        drawObjectsInDepthRange((s16) (u16) arg0, (s16) (u16) arg1);
     }
 }
 

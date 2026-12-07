@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80234088_code_8022EED0();              /* extern */
-extern u8 D_80100ACA;
+M2C_UNK drawRaceEndFrame();              /* extern */
+extern u8 raceStatus;
 
-void func_800E9378(void) {
-    if (D_80100ACA == 2) {
-        func_80234088_code_8022EED0();
+/* Draws the race-end screen when the race status byte is 2 (finished). */ void func_800E9378(void) {
+    if (raceStatus == 2) {
+        drawRaceEndFrame();
     }
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,21 +14,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800572EC(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
-s8 func_800E5FD8();                                 /* extern */
-M2C_UNK func_800F5A04_code_800F4F08(M2C_UNK);       /* extern */
-extern void *D_80108220;
+M2C_UNK startMenuAnim(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
+s8 pickWeightedSlot();                                 /* extern */
+M2C_UNK setRaceHudPage(M2C_UNK);       /* extern */
+extern void *raceHudBase;
 
-void func_800F64E0_code_800F4F08(void *arg0) {
+/* Picks a weighted award slot, copies its entry from awardTable into the race HUD award fields, and starts the award menu animation. */ void func_800F64E0_code_800F4F08(void *awardTable) {
 char *__repair_addr;
 
-    M2C_FIELD(D_80108220, s8 *, 0x974) = func_800E5FD8();
-__repair_addr = (char *)((arg0 + (M2C_FIELD(D_80108220, s8 *, 0x974) * 0xC)));
+    M2C_FIELD(raceHudBase, s8 *, 0x974) = pickWeightedSlot();
+__repair_addr = (char *)((awardTable + (M2C_FIELD(raceHudBase, s8 *, 0x974) * 0xC)));
 
-    M2C_FIELD(D_80108220, u8 *, 0x975) = (u8) M2C_FIELD(__repair_addr, u8 *, 0x39A);
-    M2C_FIELD(D_80108220, s8 *, 0x977) = 1;
-    M2C_FIELD(D_80108220, u8 *, 0x976) = (u8) M2C_FIELD(arg0, u8 *, 0xA);
-    func_800572EC(D_80108220 + 0x97A, 0, 0xF, 0, 0x4E20, 0x3E8, 1);
-    func_800F5A04_code_800F4F08(0);
+    M2C_FIELD(raceHudBase, u8 *, 0x975) = (u8) M2C_FIELD(__repair_addr, u8 *, 0x39A);
+    M2C_FIELD(raceHudBase, s8 *, 0x977) = 1;
+    M2C_FIELD(raceHudBase, u8 *, 0x976) = (u8) M2C_FIELD(awardTable, u8 *, 0xA);
+    startMenuAnim(raceHudBase + 0x97A, 0, 0xF, 0, 0x4E20, 0x3E8, 1);
+    setRaceHudPage(0);
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,37 +14,37 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006D748(void *);                      /* extern */
-M2C_UNK func_8006EA0C(void *, s32);                 /* extern */
-M2C_UNK func_8006EA2C(void *, s32, s32, M2C_UNK);   /* extern */
-M2C_UNK func_800CEA20(void *);                      /* extern */
-M2C_UNK func_800D71B0(void *, void *);              /* extern */
+M2C_UNK freeEffectSlot(void *);                      /* extern */
+M2C_UNK setSpriteAlpha(void *, s32);                 /* extern */
+M2C_UNK setObjectColor(void *, s32, s32, M2C_UNK);   /* extern */
+M2C_UNK freeObjectNode(void *);                      /* extern */
+M2C_UNK spawnJitteredEffect(void *, void *);              /* extern */
 
-void func_800D0A08(void *arg0) {
-    s32 temp_v0_s16;
-    u16 temp_v0;
-    void *temp_s0;
-    void *temp_s1;
-    int temp;
+/* Advances a racer's jitter effect each frame: spawns a jittered effect while the racer's flag is set, copies its position into the effect block, updates its colour and fade, and frees the effect at tick 30. */ void func_800D0A08(void *effect) {
+    s32 tick;
+    u16 frameCount;
+    void *racer;
+    void *trailBlock;
+    int fade;
 
-    temp_v0 = M2C_FIELD(arg0, u16 *, 0xC);
-    M2C_FIELD(arg0, u16 *, 0xC) = (u16) (temp_v0 + 1);
-    temp_v0_s16 = (s16) temp_v0;
-    temp_s0 = M2C_FIELD(arg0, M2C_UNK **, 0x10);
-    if (M2C_FIELD(temp_s0, u8 *, 0x9B) != 0) {
-        func_800D71B0(temp_s0 + 0xD4, temp_s0);
+    frameCount = M2C_FIELD(effect, u16 *, 0xC);
+    M2C_FIELD(effect, u16 *, 0xC) = (u16) (frameCount + 1);
+    tick = (s16) frameCount;
+    racer = M2C_FIELD(effect, M2C_UNK **, 0x10);
+    if (M2C_FIELD(racer, u8 *, 0x9B) != 0) {
+        spawnJitteredEffect(racer + 0xD4, racer);
     }
-    temp_s1 = M2C_FIELD(arg0, M2C_UNK **, 0x14);
-    M2C_FIELD(temp_s1, u16 *, 0) = (u16) M2C_FIELD(temp_s0, u16 *, 0xD6);
-    M2C_FIELD(temp_s1, u16 *, 2) = (u16) M2C_FIELD(temp_s0, u16 *, 0xDA);
-    M2C_FIELD(temp_s1, u16 *, 4) = (u16) M2C_FIELD(temp_s0, u16 *, 0xDE);
-    temp = 0xFF - (temp_v0_s16 * 5);
-    func_8006EA2C(temp_s1, ~temp_v0_s16 & 0xFF, (-0x24 - temp_v0_s16) & 0xFF, 0x64);
-    func_8006EA0C(temp_s1, temp & 0xFF);
-    M2C_FIELD(temp_s1, u16 *, 0xC) = (u16) (M2C_FIELD(temp_s1, u16 *, 0xC) + 0x46);
-    if (temp_v0_s16 == 0x1E) {
-        func_800CEA20(arg0);
-        func_8006D748(temp_s1);
+    trailBlock = M2C_FIELD(effect, M2C_UNK **, 0x14);
+    M2C_FIELD(trailBlock, u16 *, 0) = (u16) M2C_FIELD(racer, u16 *, 0xD6);
+    M2C_FIELD(trailBlock, u16 *, 2) = (u16) M2C_FIELD(racer, u16 *, 0xDA);
+    M2C_FIELD(trailBlock, u16 *, 4) = (u16) M2C_FIELD(racer, u16 *, 0xDE);
+    fade = 0xFF - (tick * 5);
+    setObjectColor(trailBlock, ~tick & 0xFF, (-0x24 - tick) & 0xFF, 0x64);
+    setSpriteAlpha(trailBlock, fade & 0xFF);
+    M2C_FIELD(trailBlock, u16 *, 0xC) = (u16) (M2C_FIELD(trailBlock, u16 *, 0xC) + 0x46);
+    if (tick == 0x1E) {
+        freeObjectNode(effect);
+        freeEffectSlot(trailBlock);
     }
 }
 

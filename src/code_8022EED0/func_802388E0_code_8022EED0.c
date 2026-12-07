@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 extern char D_80247A40[], D_80247A42[];
 extern u16 D_80247A4C[];
@@ -28,3 +28,4 @@ found:
     }
     return result;
 }
+

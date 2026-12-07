@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800B37E0;
+extern M2C_UNK viewTransform;
 
-void func_8004ADC0(void *arg0, void *arg1) {
-    M2C_FIELD(arg1, s32 *, 0) = (s32) (((s32) ((M2C_FIELD(&D_800B37E0, s16 *, 0) * M2C_FIELD(arg0, s16 *, 0)) + (M2C_FIELD(&D_800B37E0, s16 *, 2) * M2C_FIELD(arg0, s16 *, 2)) + (M2C_FIELD(&D_800B37E0, s16 *, 4) * M2C_FIELD(arg0, s16 *, 4))) >> 0xC) + M2C_FIELD(&D_800B37E0, s32 *, 0x14));
-    M2C_FIELD(arg1, s32 *, 4) = (s32) (((s32) ((M2C_FIELD(&D_800B37E0, s16 *, 6) * M2C_FIELD(arg0, s16 *, 0)) + (M2C_FIELD(&D_800B37E0, s16 *, 8) * M2C_FIELD(arg0, s16 *, 2)) + (M2C_FIELD(&D_800B37E0, s16 *, 0xA) * M2C_FIELD(arg0, s16 *, 4))) >> 0xC) + M2C_FIELD(&D_800B37E0, s32 *, 0x18));
-    M2C_FIELD(arg1, s32 *, 8) = (s32) (((s32) ((M2C_FIELD(&D_800B37E0, s16 *, 0xC) * M2C_FIELD(arg0, s16 *, 0)) + (M2C_FIELD(&D_800B37E0, s16 *, 0xE) * M2C_FIELD(arg0, s16 *, 2)) + (M2C_FIELD(&D_800B37E0, s16 *, 0x10) * M2C_FIELD(arg0, s16 *, 4))) >> 0xC) + M2C_FIELD(&D_800B37E0, s32 *, 0x1C));
+/* Transforms a 16-bit point by the 3x3 view matrix (12-bit fixed point) and adds the view translation into out. */ void func_8004ADC0(void *point, void *out) {
+    M2C_FIELD(out, s32 *, 0) = (s32) (((s32) ((M2C_FIELD(&viewTransform, s16 *, 0) * M2C_FIELD(point, s16 *, 0)) + (M2C_FIELD(&viewTransform, s16 *, 2) * M2C_FIELD(point, s16 *, 2)) + (M2C_FIELD(&viewTransform, s16 *, 4) * M2C_FIELD(point, s16 *, 4))) >> 0xC) + M2C_FIELD(&viewTransform, s32 *, 0x14));
+    M2C_FIELD(out, s32 *, 4) = (s32) (((s32) ((M2C_FIELD(&viewTransform, s16 *, 6) * M2C_FIELD(point, s16 *, 0)) + (M2C_FIELD(&viewTransform, s16 *, 8) * M2C_FIELD(point, s16 *, 2)) + (M2C_FIELD(&viewTransform, s16 *, 0xA) * M2C_FIELD(point, s16 *, 4))) >> 0xC) + M2C_FIELD(&viewTransform, s32 *, 0x18));
+    M2C_FIELD(out, s32 *, 8) = (s32) (((s32) ((M2C_FIELD(&viewTransform, s16 *, 0xC) * M2C_FIELD(point, s16 *, 0)) + (M2C_FIELD(&viewTransform, s16 *, 0xE) * M2C_FIELD(point, s16 *, 2)) + (M2C_FIELD(&viewTransform, s16 *, 0x10) * M2C_FIELD(point, s16 *, 4))) >> 0xC) + M2C_FIELD(&viewTransform, s32 *, 0x1C));
 }
 

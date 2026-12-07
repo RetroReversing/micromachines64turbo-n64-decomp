@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,37 +15,37 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
-extern M2C_UNK D_80093240;
-extern M2C_UNK D_800ACF40;
-extern void *D_800AD1E4;
+extern M2C_UNK gfxDoneMsg;
+extern M2C_UNK gfxMsgQueue;
+extern void *gfxCursor;
 
 typedef struct { s32 f0; s32 f4; } PtrRec_temp_v1;
-void func_8002DD5C(void) {
-    void **__base_D_800AD1E4;
-    void *temp_v1;
+/* Appends an RDP full-sync and an end-of-display-list command to the gfx buffer, then sends a message on the queue. */ void func_8002DD5C(void) {
+    void **cursorPtr;
+    void *cmd;
 
     do {
-    __base_D_800AD1E4 = &D_800AD1E4;
-    temp_v1 = (*__base_D_800AD1E4);
-    (*__base_D_800AD1E4) = temp_v1 + 8;
+    cursorPtr = &gfxCursor;
+    cmd = (*cursorPtr);
+    (*cursorPtr) = cmd + 8;
     } while (0);
-    ((PtrRec_temp_v1 *) temp_v1)->f0 = 0xE9000000;
-    ((PtrRec_temp_v1 *) temp_v1)->f4 = 0;
-    temp_v1 = (*__base_D_800AD1E4);
-    (*__base_D_800AD1E4) = temp_v1 + 8;
-    M2C_FIELD(temp_v1, s32 *, 0) = 0xB8000000;
-    M2C_FIELD(temp_v1, s32 *, 4) = 0;
-    /*__repair_pointer_balance*/if ((unsigned long)__base_D_800AD1E4 & 0x10000) {
-if ((unsigned long)__base_D_800AD1E4 & 0x100) {
-osSendMesg(&D_800ACF40, &D_80093240, 1);
+    ((PtrRec_temp_v1 *) cmd)->f0 = 0xE9000000;
+    ((PtrRec_temp_v1 *) cmd)->f4 = 0;
+    cmd = (*cursorPtr);
+    (*cursorPtr) = cmd + 8;
+    M2C_FIELD(cmd, s32 *, 0) = 0xB8000000;
+    M2C_FIELD(cmd, s32 *, 4) = 0;
+    /*__repair_pointer_balance*/if ((unsigned long)cursorPtr & 0x10000) {
+if ((unsigned long)cursorPtr & 0x100) {
+osSendMesg(&gfxMsgQueue, &gfxDoneMsg, 1);
 } else {
-osSendMesg(&D_800ACF40, &D_80093240, 1);
+osSendMesg(&gfxMsgQueue, &gfxDoneMsg, 1);
 }
 } else {
-if ((unsigned long)__base_D_800AD1E4 & 0x100) {
-osSendMesg(&D_800ACF40, &D_80093240, 1);
+if ((unsigned long)cursorPtr & 0x100) {
+osSendMesg(&gfxMsgQueue, &gfxDoneMsg, 1);
 } else {
-osSendMesg(&D_800ACF40, &D_80093240, 1);
+osSendMesg(&gfxMsgQueue, &gfxDoneMsg, 1);
 }
 }
 }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,24 +14,24 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80049630(s16, s16);                        /* extern */
-M2C_UNK func_800D648C(void *, s32, s32, M2C_UNK);   /* extern */
+s32 atan2Angle(s16, s16);                        /* extern */
+M2C_UNK spawnRacerDustEffect(void *, s32, s32, M2C_UNK);   /* extern */
 
 int abs(int);
-void func_800D63F4(void *arg0) {
-    s32 temp_s0;
-    s32 temp_v0;
-    s32 var_s2;
-    void *temp_s1;
+/* Spawns two dust effects behind a racer when it is moving fast enough and its flag at 0x9B is set. */ void func_800D63F4(void *racer) {
+    s32 dustAngle;
+    s32 signedSpeed;
+    s32 speed;
+    void *dustPos;
 
-    if (M2C_FIELD(arg0, u8 *, 0x9B) != 0) {
-        temp_v0 = M2C_FIELD(arg0, s32 *, 0x88);
-        var_s2 = abs(temp_v0);
-        if (var_s2 >= 0x1F5) {
-            temp_s1 = arg0 + 0xD4;
-            temp_s0 = func_80049630(M2C_FIELD(arg0, s16 *, 0x3C), M2C_FIELD(arg0, s16 *, 0x3E)) + 0x400;
-            func_800D648C(temp_s1, temp_s0, var_s2, 0);
-            func_800D648C(temp_s1, temp_s0, var_s2, 1);
+    if (M2C_FIELD(racer, u8 *, 0x9B) != 0) {
+        signedSpeed = M2C_FIELD(racer, s32 *, 0x88);
+        speed = abs(signedSpeed);
+        if (speed >= 0x1F5) {
+            dustPos = racer + 0xD4;
+            dustAngle = atan2Angle(M2C_FIELD(racer, s16 *, 0x3C), M2C_FIELD(racer, s16 *, 0x3E)) + 0x400;
+            spawnRacerDustEffect(dustPos, dustAngle, speed, 0);
+            spawnRacerDustEffect(dustPos, dustAngle, speed, 1);
         }
     }
 }

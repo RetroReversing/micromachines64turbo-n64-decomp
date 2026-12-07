@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_80057E1C();
-extern void *D_80096A0C;
+s32 initRaceSlotOrder();
+extern void *gameState;
 inline static u8 *inline_fn(s8 *arg0)
 {
   return (u8 *) (arg0 + 0x2978);
@@ -9,26 +9,27 @@ inline static u8 *inline_fn(s8 *arg0)
 
 inline static u8 *inline_fn2(s32 arg0)
 {
-  return (u8 *) (((s8 *) (D_80096A0C + arg0)) + 0x2978);
+  return (u8 *) (((s8 *) (gameState + arg0)) + 0x2978);
 }
 
 inline static void *inline_fn23()
 {
-  return D_80096A0C;
+  return gameState;
 }
 
+/* Resets the race slot tables in gameState: sets the mode flags, fills the slot tables with 0xFF, copies the table when mode is 4, and otherwise calls initRaceSlotOrder. */
 void func_80057FAC(void)
 {
-  s32 temp_v1;
-  s32 var_a1;
+  s32 halfIndex;
+  s32 i;
   s32 var_v0;
   s32 var_v0_2;
-  *((s8 *) (((s8 *) inline_fn23()) + 0x297D)) = (s8) (((u8) (*((u8 *) (((s8 *) D_80096A0C) + 0x6E)))) < 5U);
+  *((s8 *) (((s8 *) inline_fn23()) + 0x297D)) = (s8) (((u8) (*((u8 *) (((s8 *) gameState) + 0x6E)))) < 5U);
   *((s8 *) (((s8 *) inline_fn23()) + 0x297E)) = 0;
   *((u8 *) (((s8 *) inline_fn23()) + 0x297A)) = 0xFF;
   do
   {
-    var_a1 = 0;
+    i = 0;
   }
   while (0);
   if ((*((u8 *) (((s8 *) inline_fn23()) + 0x6E))) == 4)
@@ -37,20 +38,20 @@ void func_80057FAC(void)
     {
       do
       {
-        *((u8 *) (((s8 *) (inline_fn23() + var_a1)) + 0x296C)) = (u8) (*((u8 *) (((s8 *) (D_80096A0C + (temp_v1 = var_a1 / 2))) + 0x2964)));
+        *((u8 *) (((s8 *) (inline_fn23() + i)) + 0x296C)) = (u8) (*((u8 *) (((s8 *) (gameState + (halfIndex = i / 2))) + 0x2964)));
       }
       while (0);
-      *((u8 *) (((s8 *) (D_80096A0C + temp_v1)) + 0x2974)) = (u8) (*((u8 *) (((s8 *) (inline_fn23() + temp_v1)) + 0x2964)));
+      *((u8 *) (((s8 *) (gameState + halfIndex)) + 0x2974)) = (u8) (*((u8 *) (((s8 *) (inline_fn23() + halfIndex)) + 0x2964)));
       {
-        s32 sum = (s32) inline_fn23() + (var_a1 / 4);
-        *((u8 *) sum + 0x2978) = 0xFF;
+        s32 slotAddr = (s32) inline_fn23() + (i / 4);
+        *((u8 *) slotAddr + 0x2978) = 0xFF;
       }
       do
       {
-        var_a1 += 1;
+        i += 1;
       }
       while (0);
-      if (var_a1 < 8)
+      if (i < 8)
       {
         continue;
       }
@@ -64,25 +65,24 @@ void func_80057FAC(void)
     {
       do
       {
-        *((u8 *) (((s8 *) (inline_fn23() + (var_a1 / 2))) + 0x2974)) = 0xFF;
+        *((u8 *) (((s8 *) (inline_fn23() + (i / 2))) + 0x2974)) = 0xFF;
       }
       while (0);
       {
-        s32 sum = (s32) inline_fn23() + (var_a1 / 4);
-        *((u8 *) sum + 0x2978) = 0xFF;
+        s32 slotAddr = (s32) inline_fn23() + (i / 4);
+        *((u8 *) slotAddr + 0x2978) = 0xFF;
       }
       do
       {
-        var_a1 += 1;
+        i += 1;
       }
       while (0);
     }
-    while (var_a1 < 8);
+    while (i < 8);
     do
     {
-      func_80057E1C();
+      initRaceSlotOrder();
     }
     while (0);
   }
 }
-

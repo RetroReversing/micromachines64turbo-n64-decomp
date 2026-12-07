@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,27 +14,27 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80037B80();                            /* extern */
+M2C_UNK initRumbleMesgQueue();                            /* extern */
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK *, s32); /* extern */
 M2C_UNK osStartThread(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_800B0240;
+extern M2C_UNK gRumbleRequestQueue;
 extern M2C_UNK D_800B0258;
-extern M2C_UNK D_800B0260;
+extern M2C_UNK gRumbleReplyQueue;
 extern M2C_UNK D_800B0278;
 extern M2C_UNK D_800B0280;
-extern M2C_UNK D_800B2430;
-extern s8 D_800B2682;
-extern s8 D_800B2683;
-extern M2C_UNK func_80037C1C;
+extern M2C_UNK gRumblePaks;
+extern s8 rumbleDisabled;
+extern s8 rumbleStopped;
+extern M2C_UNK rumbleThreadMain;
 
-void func_80037F24(void) {
-    func_80037B80();
-    osCreateMesgQueue(&D_800B0240, &D_800B0258, 1);
-    osCreateMesgQueue(&D_800B0260, &D_800B0278, 1);
-    osCreateThread(&D_800B0280, 8, &func_80037C1C, 0, &D_800B2430, 0xB);
+/* Sets up the rumble message queues and starts the rumble thread, then clears the disabled and stopped flags. */ void func_80037F24(void) {
+    initRumbleMesgQueue();
+    osCreateMesgQueue(&gRumbleRequestQueue, &D_800B0258, 1);
+    osCreateMesgQueue(&gRumbleReplyQueue, &D_800B0278, 1);
+    osCreateThread(&D_800B0280, 8, &rumbleThreadMain, 0, &gRumblePaks, 0xB);
     osStartThread(&D_800B0280);
-    D_800B2682 = 0;
-    D_800B2683 = 0;
+    rumbleDisabled = 0;
+    rumbleStopped = 0;
 }
 

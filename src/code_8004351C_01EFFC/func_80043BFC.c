@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800444C0(s16, s16, s32);                   /* extern */
-extern s32 D_80093278;
-extern void *D_800B2D9C;
+s32 copyHudSlotHeader(s16, s16, s32);                   /* extern */
+extern s32 raceHudPage;
+extern void *hudSlotTable;
 
 s32 func_80043BFC(void) {
     s16 var_a0;
@@ -28,36 +28,36 @@ s32 func_80043BFC(void) {
     s32 var_s0_2;
     s32 var_s0_3;
 
-    if (D_80093278 == 0x21) {
-        func_800444C0(0x120, 0xA, 0);
-        func_800444C0(0x121, 0xB, 0);
-        func_800444C0(0x122, 0x82, 0);
-        var_a2_2 = M2C_FIELD(D_800B2D9C, s32 *, 0x724);
+    if (raceHudPage == 0x21) {
+        copyHudSlotHeader(0x120, 0xA, 0);
+        copyHudSlotHeader(0x121, 0xB, 0);
+        copyHudSlotHeader(0x122, 0x82, 0);
+        var_a2_2 = M2C_FIELD(hudSlotTable, s32 *, 0x724);
         var_s0 = 0;
         do {
-            var_a2_2 = func_800444C0((var_s0 + 0xF3), (s16) (var_s0 + 0x98), var_a2_2);
+            var_a2_2 = copyHudSlotHeader((var_s0 + 0xF3), (s16) (var_s0 + 0x98), var_a2_2);
             var_s0 += 1;
             
         } while (var_s0 < 0x2D);
         var_s0_2 = 0;
         do {
-            var_a2_2 = func_800444C0((var_s0_2 + 0x184), (s16) (var_s0_2 + 0xC5), var_a2_2);
+            var_a2_2 = copyHudSlotHeader((var_s0_2 + 0x184), (s16) (var_s0_2 + 0xC5), var_a2_2);
             var_s0_2 += 1;
             
         } while (var_s0_2 < 3);
         return var_a2_2;
     }
-    if (D_80093278 == 0x24) {
-        func_800444C0(0x183, 0x99, 0);
-        var_a2 = M2C_FIELD(D_800B2D9C, s32 *, 0x760);
+    if (raceHudPage == 0x24) {
+        copyHudSlotHeader(0x183, 0x99, 0);
+        var_a2 = M2C_FIELD(hudSlotTable, s32 *, 0x760);
         var_s0_3 = 0;
         do {
-            var_a2 = func_800444C0((var_s0_3 + 0x123), (s16) (var_s0_3 + 0x9D), var_a2);
+            var_a2 = copyHudSlotHeader((var_s0_3 + 0x123), (s16) (var_s0_3 + 0x9D), var_a2);
             var_s0_3 += 1;
             
         } while (var_s0_3 < 0x60);
         return var_a2;
     }
-    return M2C_FIELD(D_800B2D9C, s32 *, 0xB2C);
+    return M2C_FIELD(hudSlotTable, s32 *, 0xB2C);
 }
 

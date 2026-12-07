@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8003C9B4(void *);                      /* extern */
-s32 func_8003CA1C(void *);                      /* extern */
-s32 func_8003CD38(void *, s32);                 /* extern */
-s32 func_800494A0();                  /* extern */
-s32 func_80049530(int);                             /* extern */
-s32 func_80049630(s16, s16);                        /* extern */
-s32 func_8004AD48(void *);                      /* extern */
-s32 func_8004AD9C(s32 *);                   /* extern */
-s32 func_8004ADC0(s32 *, s32 *);        /* extern */
-extern u8 D_8009418C;
-extern s32 D_800958D0;
+s32 releaseObjectFade(void *);                      /* extern */
+s32 updateRacerEngineSound(void *);                      /* extern */
+s32 updateRacerSound(void *, s32);                 /* extern */
+s32 fixedSin12();                  /* extern */
+s32 fixedCos12(int);                             /* extern */
+s32 atan2Angle(s16, s16);                        /* extern */
+s32 loadTransformMatrix(void *);                      /* extern */
+s32 setTransformOrigin(s32 *);                   /* extern */
+s32 transformPointByMatrix(s32 *, s32 *);        /* extern */
+extern u8 racePhysicsActive;
+extern s32 viewCamera;
 extern s32 D_800B2710;
 extern u16 D_800B2712;
 extern s32 D_800B2714[];
@@ -34,87 +34,83 @@ extern u16 D_800B271A;
 extern s32 D_800B2720;
 
 int abs(int);
-void func_8003C658(void *arg0) {
-    s16 temp_s3;
-    s16 temp_s4;
-    s16 temp_v0_2;
-    s16 temp_v0_3;
-    s16 var_s0;
-    s16 var_s2;
-    s32 temp_a0;
-    s32 temp_s0;
-    s32 temp_v1;
-    s32 temp_v1_2;
-    s32 var_v0;
-s32 __repair_result_var_v0;
-    s32 var_v0_2;
-s32 __repair_phase_var_v0_2;
-    
-    s32 var_v0_4;
-    
-    
-    void *temp_v0;
-    s32 temp;
 
-    temp_s0 = (0x800 - (*(s16 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x138)) + 0xC))); temp_s0 = temp_s0 - (*(s16 *)((s8 *)arg0 + 0xCE));
-    var_v0 = temp_s0;
-    if (temp_s0 < 0) {
-        temp = temp_s0 + 0xFFF;
-        var_v0 = temp;
+/* Moves the racer's camera target toward the track point ahead of the racer and updates its screen position. */
+void func_8003C658(void *racer) {
+    s16 dz;
+    s16 dx;
+    s16 targetX;
+    s16 targetZ;
+    s32 speedLimit;
+    s32 heading;
+    s32 speedNow;
+    s16 angle;
+    s32 sinOffset;
+    s32 distSq;
+    s32 scaled;
+    void *track;
+    s32 wrapped;
+    s32 __repair_phase_var_v0_2;
+    s32 __repair_result_var_v0;
+
+    heading = (0x800 - (*(s16 *)((s8 *)(*(s32 **)((s8 *)racer + 0x138)) + 0xC))); heading = heading - (*(s16 *)((s8 *)racer + 0xCE));
+    wrapped = heading;
+    if (heading < 0) {
+        wrapped = heading + 0xFFF;
     }
-    temp_s0 = temp_s0 - ((var_v0 >> 0xC) << 0xC);
-    if ((D_8009418C != 0) && ((*(s16 *)((s8 *)arg0 + 0xA6)) == 0)) {
-        var_v0_2 = func_800494A0(temp_s0) * (*(s32 *)((s8 *)arg0 + 0x84));
-        var_s2 = (var_v0_2 / 0x1000) + ((*(u16 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x138)) + 0x10)) << 8);
-        __repair_phase_var_v0_2 = func_80049530(temp_s0) * (*(s32 *)((s8 *)arg0 + 0x84));
-        var_s0 = (__repair_phase_var_v0_2 / 0x1000) + ((*(u16 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x138)) + 0x12)) << 8);
+    heading = heading - ((wrapped >> 0xC) << 0xC);
+    if ((racePhysicsActive != 0) && ((*(s16 *)((s8 *)racer + 0xA6)) == 0)) {
+        sinOffset = fixedSin12(heading) * (*(s32 *)((s8 *)racer + 0x84));
+        targetX = (sinOffset / 0x1000) + ((*(u16 *)((s8 *)(*(s32 **)((s8 *)racer + 0x138)) + 0x10)) << 8);
+        __repair_phase_var_v0_2 = fixedCos12(heading) * (*(s32 *)((s8 *)racer + 0x84));
+        targetZ = (__repair_phase_var_v0_2 / 0x1000) + ((*(u16 *)((s8 *)(*(s32 **)((s8 *)racer + 0x138)) + 0x12)) << 8);
     } else {
-        temp_v0 = (*(s32 **)((s8 *)arg0 + 0x138));
-        var_s2 = (*(u16 *)((s8 *)temp_v0 + 0x10)) << 8;
-        var_s0 = (*(u16 *)((s8 *)temp_v0 + 0x12)) << 8;
+        track = (*(s32 **)((s8 *)racer + 0x138));
+        targetX = (*(u16 *)((s8 *)track + 0x10)) << 8;
+        targetZ = (*(u16 *)((s8 *)track + 0x12)) << 8;
     }
-    func_8004AD9C(&D_800958D0);
-    func_8004AD48((s8 *)(*(s32 **)((s8 *)arg0 + 0x138)) + 0x38);
-    func_8004ADC0(arg0 + 0x3C, &D_800B2710);
-    temp_s4 = var_s2 - D_800B2712;
-    temp_s3 = var_s0 - D_800B2716;
-    func_8003CA1C(arg0);
-    
-    if ((*(s16 *)((s8 *)arg0 + 0xBE)) < 0x1E) {
-        (*(s16 *)((s8 *)arg0 + 0xBE)) = (s16) ((*(s16 *)((s8 *)arg0 + 0xBE)) + 1);
+    setTransformOrigin(&viewCamera);
+    loadTransformMatrix((s8 *)(*(s32 **)((s8 *)racer + 0x138)) + 0x38);
+    transformPointByMatrix(racer + 0x3C, &D_800B2710);
+    dx = targetX - D_800B2712;
+    dz = targetZ - D_800B2716;
+    updateRacerEngineSound(racer);
+
+    if ((*(s16 *)((s8 *)racer + 0xBE)) < 0x1E) {
+        (*(s16 *)((s8 *)racer + 0xBE)) = (s16) ((*(s16 *)((s8 *)racer + 0xBE)) + 1);
     }
-    temp_v1 = (temp_s4 * temp_s4) + (temp_s3 * temp_s3);
-    if (temp_v1 < (*(s32 *)((s8 *)arg0 + 0x200))) {
-        func_8003C9B4(arg0);
-        (*(s32 *)((s8 *)&D_800B2710 + 0)) = (s32) var_s2;
-        (*(s32 *)((s8 *)&D_800B2710 + 4)) = (s32) var_s0;
+    distSq = (dx * dx) + (dz * dz);
+    if (distSq < (*(s32 *)((s8 *)racer + 0x200))) {
+        releaseObjectFade(racer);
+        (*(s32 *)((s8 *)&D_800B2710 + 0)) = (s32) targetX;
+        (*(s32 *)((s8 *)&D_800B2710 + 4)) = (s32) targetZ;
     } else {
-        { func_8003CD38(arg0, temp_v1 - (*(s32 *)((s8 *)arg0 + 0x200))); }
-        temp_v0_3 = func_80049630(temp_s4, temp_s3);
-        do { { s32 val = func_80049530(temp_v0_3); s32 *p2710 = &D_800B2710; s32 *load = p2710; var_v0_4 = val * (*(s32 *)((s8 *)arg0 + 0x204)); if (var_v0_4 < 0) var_v0_4 += 0xFFF; *p2710 = (var_v0_4 >> 12) + *load; }
-        { s32 val = func_800494A0(temp_v0_3); s32 *p = D_800B2714; s32 *q = p; var_v0_4 = val * (*(s32 *)((s8 *)arg0 + 0x204)); *p = *q + var_v0_4 / 0x1000; }
-        if (((*(s32 *)((s8 *)arg0 + 0x1CC)) != 5) && ((*(s16 *)((s8 *)arg0 + 0xBE)) >= 0x1E)) {
-            temp_v1_2 = (*(s32 *)((s8 *)arg0 + 0x84));
-            __repair_result_var_v0 = abs((*(s32 *)((s8 *)arg0 + 0x84)));
-            temp_a0 = (*(s32 *)((s8 *)arg0 + 0x1E8));
-            if (__repair_result_var_v0 >= (*(s32 *)((s8 *)arg0 + 0x1E8))) {
-                if (temp_v1_2 > 0) {
-                    (*(s32 *)((s8 *)arg0 + 0x84)) = (s32) (temp_v1_2 - temp_a0);
+        { updateRacerSound(racer, distSq - (*(s32 *)((s8 *)racer + 0x200))); }
+        angle = atan2Angle(dx, dz);
+        do { { s32 val = fixedCos12(angle); s32 *p2710 = &D_800B2710; s32 *load = p2710; scaled = val * (*(s32 *)((s8 *)racer + 0x204)); if (scaled < 0) scaled += 0xFFF; *p2710 = (scaled >> 12) + *load; }
+        { s32 val = fixedSin12(angle); s32 *p = D_800B2714; s32 *q = p; scaled = val * (*(s32 *)((s8 *)racer + 0x204)); *p = *q + scaled / 0x1000; }
+        if (((*(s32 *)((s8 *)racer + 0x1CC)) != 5) && ((*(s16 *)((s8 *)racer + 0xBE)) >= 0x1E)) {
+            speedNow = (*(s32 *)((s8 *)racer + 0x84));
+            __repair_result_var_v0 = abs((*(s32 *)((s8 *)racer + 0x84)));
+            speedLimit = (*(s32 *)((s8 *)racer + 0x1E8));
+            if (__repair_result_var_v0 >= (*(s32 *)((s8 *)racer + 0x1E8))) {
+                if (speedNow > 0) {
+                    (*(s32 *)((s8 *)racer + 0x84)) = (s32) (speedNow - speedLimit);
                 }
-                if ((*(s32 *)((s8 *)arg0 + 0x84)) < 0) {
-                    (*(s32 *)((s8 *)arg0 + 0x84)) = (s32) ((*(s32 *)((s8 *)arg0 + 0x84)) + (*(s32 *)((s8 *)arg0 + 0x1E8)));
+                if ((*(s32 *)((s8 *)racer + 0x84)) < 0) {
+                    (*(s32 *)((s8 *)racer + 0x84)) = (s32) ((*(s32 *)((s8 *)racer + 0x84)) + (*(s32 *)((s8 *)racer + 0x1E8)));
                 }
             } else {
-                (*(s32 *)((s8 *)arg0 + 0x84)) = 0;
+                (*(s32 *)((s8 *)racer + 0x84)) = 0;
             }
         } } while (0);
     }
     (*(s32 *)((s8 *)D_800B2718 + 0)) = (s32) ((*(s32 *)((s8 *)D_800B2718 + 0)) + 0xC8);
-    func_8004AD48((s8 *)(*(s32 **)((s8 *)arg0 + 0x138)) + 0x58);
+    loadTransformMatrix((s8 *)(*(s32 **)((s8 *)racer + 0x138)) + 0x58);
     (*(u16 *)((s8 *)&D_800B2720 + 0)) = (u16) (*(u16 *)((s8 *)D_800B2718 + (-6)));
     (*(u16 *)((s8 *)&D_800B2720 + 2)) = (u16) (*(u16 *)((s8 *)D_800B2718 + (-2)));
     (*(u16 *)((s8 *)&D_800B2720 + 4)) = (u16) D_800B271A;
-    func_8004ADC0(&D_800B2720, D_800B2718 - 8);
+    transformPointByMatrix(&D_800B2720, D_800B2718 - 8);
     { u16 x, y;
     x = *(u16 *)((s8 *)&D_800B2720 + 0);
     y = *(u16 *)((s8 *)&D_800B2720 + 2);
@@ -123,8 +119,8 @@ s32 __repair_phase_var_v0_2;
         (*(s32 *)((s8 *)D_800B2718 + (-4))) = 0;
     } }
     { u16 *p = (u16 *)&D_800B2710; u16 *q; do { q = p; } while (0);
-    (*(u16 *)((s8 *)arg0 + 0x3C)) = D_800B2712;
-    (*(u16 *)((s8 *)arg0 + 0x3E)) = q[3];
-    (*(u16 *)((s8 *)arg0 + 0x40)) = q[5]; }
+    (*(u16 *)((s8 *)racer + 0x3C)) = D_800B2712;
+    (*(u16 *)((s8 *)racer + 0x3E)) = q[3];
+    (*(u16 *)((s8 *)racer + 0x40)) = q[5]; }
 }
 

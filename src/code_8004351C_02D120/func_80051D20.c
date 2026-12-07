@@ -1,50 +1,50 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_80050B80(s32 *);
-extern s32 D_800B843C;
-extern s32 D_800B8440;
-extern s32 D_800B8444;
-extern s32 D_800B844C;
-extern s32 D_800B8450;
-extern s32 D_800B8454;
-extern s8 D_800B84E0;
+s32 projectSegmentZAtTargetX(s32 *);
+extern s32 selectedCellEntry;
+extern s32 currentSegment;
+extern s32 gridPos;
+extern s32 cellIndex;
+extern s32 racerTargetX;
+extern s32 racerTargetZ;
+extern s8 stopOnFirstSelect;
 extern s16 D_800B84E4;
-extern s32 D_800B84EC;
-extern s32 D_800B84F8;
+extern s32 racerZ;
+extern s32 racerBoundaryX;
 extern s16 D_800B8532;
 extern s16 D_800B853E;
 extern s16 D_800B8540;
-s32 func_80051D20(void)
+/* Sets the racer's exit target to the grid edge; if the racer is past it, stops at the first cell and returns 0, otherwise returns 1 when the target lies in the in-bounds band. */ s32 func_80051D20(void)
 {
-  s32 var_v0;
-  short var_v0_2;
-  *((s32 *) (((char *) (&D_800B8450)) + 0)) = (s32) D_800B853E;
-  func_80050B80(&D_800B84F8);
+  s32 result;
+  short isPastEdge;
+  *((s32 *) (((char *) (&racerTargetX)) + 0)) = (s32) D_800B853E;
+  projectSegmentZAtTargetX(&racerBoundaryX);
   if (D_800B84E4 == 0x40)
   {
-    var_v0_2 = D_800B84EC < (*((s32 *) (((char *) (&D_800B8450)) + 4)));
+    isPastEdge = racerZ < (*((s32 *) (((char *) (&racerTargetX)) + 4)));
   }
   else
   {
-    var_v0_2 = D_800B84EC > D_800B8454;
+    isPastEdge = racerZ > racerTargetZ;
   }
-  if (((short) var_v0_2) != 0)
+  if (((short) isPastEdge) != 0)
   {
-    D_800B84E0 = 1;
-    D_800B8440 = D_800B843C;
-    D_800B8444 = D_800B844C;
+    stopOnFirstSelect = 1;
+    currentSegment = selectedCellEntry;
+    gridPos = cellIndex;
     return 0;
   }
-  var_v0 = 0;
-  if (D_800B8454 >= D_800B8540) {
-        var_v0 = 0;
-        if (D_800B8532 < D_800B8454) {
-            return var_v0;
+  result = 0;
+  if (racerTargetZ >= D_800B8540) {
+        result = 0;
+        if (D_800B8532 < racerTargetZ) {
+            return result;
         }
-      var_v0 = 1;
-        return var_v0;
+      result = 1;
+        return result;
   }
-  return var_v0;
+  return result;
 }
 
 

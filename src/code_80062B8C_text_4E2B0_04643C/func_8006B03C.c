@@ -1,113 +1,113 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_8006A1B0();
-s32 func_800D7F24();
-s32 func_800E76F4();
-s32 func_800E775C();
-s32 func_800E7FD4();
-s32 func_800E80A8();
-extern void *D_800B2D90;
-extern void *D_800B2FF8;
-extern s8 D_800BE200;
-extern s16 D_800BE202;
-extern void *D_800BE204;
-extern char D_800BE208[];
-extern char D_800BE20C[];
-extern char D_800BE210[];
-extern char D_800BE220[];
-extern u8 D_800BE268;
-extern char D_800BE450[];
-extern char D_800BFE40[];
-extern char D_800C1B20[];
-extern void *D_800C2E60[];
-extern s32 D_800C2E64;
+s32 initTrackMarkerData();
+s32 createRacerObject();
+s32 initRacerSlotEntries();
+s32 setRacerSlotData();
+s32 initPlayerSlotEntries();
+s32 setPlayerSlotData();
+extern void *nodeDataTable;
+extern void *collisionNodeList;
+extern s8 playerNodeFound;
+extern s16 playerNodeType;
+extern void *playerNode;
+extern char markerActive[];
+extern char markerState[];
+extern char markerTimer[];
+extern char markerNodes[];
+extern u8 racerSlotNext;
+extern char playerRacerSlot[];
+extern char racerSlots[];
+extern char markerSlots[];
+extern void *leftRacerNode[];
+extern s32 rightRacerNode;
 extern char D_E0B4118[];
 extern char D_E0B4208[];
 extern char D_E0B4460[];
+
+/* Walks the collision node list and assigns each player, racer and track-marker node to its slot. */
 void func_8006B03C(void)
 {
-  s32 wide_sum;
-  s32 temp_s1;
-  s32 var_s3;
-  void *temp_s0;
-  void *var_s2;
-  var_s3 = 0;
-  func_8006A1B0();
-  D_800BE268 = 0;
-  var_s2 = D_800B2FF8;
-  while (var_s2 != NULL)
+  s32 markerObjectId;
+  s32 markerIndex;
+  s32 markerCount;
+  void *markerSlot;
+  void *node;
+  markerCount = 0;
+  initTrackMarkerData();
+  racerSlotNext = 0;
+  node = collisionNodeList;
+  while (node != NULL)
   {
-    if ((*((s32 *) (((s8 *) var_s2) + 0x10))) == 0x32)
+    if ((*((s32 *) (((s8 *) node) + 0x10))) == 0x32)
     {
-      void *__fence_var_s2;
-      D_800BE200 = 1;
+      void *__fence_node;
+      playerNodeFound = 1;
       {
-        void *__fence_var_s2;
+        void *__fence_node;
         {
           {
             do
             {
-              __fence_var_s2 = var_s2;
+              __fence_node = node;
             }
             while (0);
-            __fence_var_s2 = __fence_var_s2;
+            __fence_node = __fence_node;
           }
         }
-        func_800E7FD4(D_800BE450, *((s32 *) (((*((s32 *) (((s8 *) __fence_var_s2) + 0x10))) * 4) + D_800B2D90)), 0, 0xB);
+        initPlayerSlotEntries(playerRacerSlot, *((s32 *) (((*((s32 *) (((s8 *) __fence_node) + 0x10))) * 4) + nodeDataTable)), 0, 0xB);
       }
-      func_800E80A8(D_800BE450, D_E0B4118, 0);
-      *((u8 *) (((s8 *) var_s2) + 0x74)) = 0xFAU;
-      D_800BE202 = 0x32;
+      setPlayerSlotData(playerRacerSlot, D_E0B4118, 0);
+      *((u8 *) (((s8 *) node) + 0x74)) = 0xFAU;
+      playerNodeType = 0x32;
       {
-        void *__fence_var_s2;
+        void *__fence_node;
         {
-          __fence_var_s2 = var_s2;
+          __fence_node = node;
         }
-        D_800BE204 = __fence_var_s2;
+        playerNode = __fence_node;
       }
     }
-    if ((*((s32 *) (((s8 *) var_s2) + 0x10))) == 0x2C)
+    if ((*((s32 *) (((s8 *) node) + 0x10))) == 0x2C)
     {
       {
-        void *__fence_var_s2;
+        void *__fence_node;
         {
-          __fence_var_s2 = var_s2;
+          __fence_node = node;
         }
-        D_800C2E60[0] = __fence_var_s2;
+        leftRacerNode[0] = __fence_node;
       }
-      *((s16 *) (((s8 *) var_s2) + 0)) = -1;
-      *((s16 *) (((s8 *) var_s2) + 2)) = 0;
-      *((s16 *) (((s8 *) var_s2) + 4)) = 0x767;
+      *((s16 *) (((s8 *) node) + 0)) = -1;
+      *((s16 *) (((s8 *) node) + 2)) = 0;
+      *((s16 *) (((s8 *) node) + 4)) = 0x767;
       {
-        void *__fence_var_s2;
+        void *__fence_node;
         {
-          __fence_var_s2 = var_s2;
+          __fence_node = node;
         }
-        func_800E76F4((D_800BE268 * 0x4D0) + D_800BFE40, *((s32 *) (((*((s32 *) (((s8 *) __fence_var_s2) + 0x10))) * 4) + D_800B2D90)), 0, 3);
+        initRacerSlotEntries((racerSlotNext * 0x4D0) + racerSlots, *((s32 *) (((*((s32 *) (((s8 *) __fence_node) + 0x10))) * 4) + nodeDataTable)), 0, 3);
       }
-      func_800E775C((D_800BE268 * 0x4D0) + D_800BFE40, D_E0B4208, 1);
-      *((u8 *) (((s8 *) var_s2) + 0x74)) = (u8) D_800BE268;
-      func_800D7F24(D_800C2E60[0], 0, 6, 0x32, (s32) D_800BE268);
-      D_800BE268 += 1;
+      setRacerSlotData((racerSlotNext * 0x4D0) + racerSlots, D_E0B4208, 1);
+      *((u8 *) (((s8 *) node) + 0x74)) = (u8) racerSlotNext;
+      createRacerObject(leftRacerNode[0], 0, 6, 0x32, (s32) racerSlotNext);
+      racerSlotNext += 1;
     }
-    if ((*((s32 *) (((s8 *) var_s2) + 0x10))) == 0x22)
+    if ((*((s32 *) (((s8 *) node) + 0x10))) == 0x22)
     {
-      temp_s1 = var_s3 & 0xFF;
-      temp_s0 = (temp_s1 * 0x4D0) + D_800C1B20;
-      func_800E76F4(temp_s0, *((s32 *) (((s8 *) D_800B2D90) + 0x88)), 0, 2);
-      func_800E775C(temp_s0, D_E0B4460, 0);
-      wide_sum = var_s3 + 0xF0;
-      *((u8 *) (((s8 *) var_s2) + 0x74)) = (u8) wide_sum;
-      *(D_800BE20C + temp_s1) = 0;
-      *((s16 *) (D_800BE210 + (temp_s1 * 2))) = 0x19;
-      *(D_800BE208 + temp_s1) = 1;
-      *((s32 *) (D_800BE220 + (temp_s1 * 4))) = var_s2;
-      var_s3 += 1;
+      markerIndex = markerCount & 0xFF;
+      markerSlot = (markerIndex * 0x4D0) + markerSlots;
+      initRacerSlotEntries(markerSlot, *((s32 *) (((s8 *) nodeDataTable) + 0x88)), 0, 2);
+      setRacerSlotData(markerSlot, D_E0B4460, 0);
+      markerObjectId = markerCount + 0xF0;
+      *((u8 *) (((s8 *) node) + 0x74)) = (u8) markerObjectId;
+      *(markerState + markerIndex) = 0;
+      *((s16 *) (markerTimer + (markerIndex * 2))) = 0x19;
+      *(markerActive + markerIndex) = 1;
+      *((s32 *) (markerNodes + (markerIndex * 4))) = node;
+      markerCount += 1;
     }
-    var_s2 = *((s32 **) (((s8 *) var_s2) + 0x20));
+    node = *((s32 **) (((s8 *) node) + 0x20));
   }
 
-  D_800C2E64 = 0;
+  rightRacerNode = 0;
 }
-
-

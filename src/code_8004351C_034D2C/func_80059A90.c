@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80058250();                            /* extern */
-extern void *D_80096A0C;
-extern s16 D_80096B10;
-extern s8 D_80125592;
+M2C_UNK updateRaceSlotsForState();                            /* extern */
+extern void *gameState;
+extern s16 localPlayerSlot;
+extern s8 menuPlayMode;
 
-void func_80059A90(void) {
-    D_80096B10 = 0;
-    D_80125592 = 1;
-    M2C_FIELD(D_80096A0C, u8 *, 0x2953) = (u8) M2C_FIELD(D_80096A0C, u8 *, 0x298A);
-    M2C_FIELD(D_80096A0C, s8 *, 0x70) = 0;
-    M2C_FIELD(D_80096A0C, s8 *, 0x6F) = 3;
-    func_80058250();
+/* Same reset as resetLocalPlayerState, but leaves the game state's mode at 0 (idle) instead of 1. */ void func_80059A90(void) {
+    localPlayerSlot = 0;
+    menuPlayMode = 1;
+    M2C_FIELD(gameState, u8 *, 0x2953) = (u8) M2C_FIELD(gameState, u8 *, 0x298A);
+    M2C_FIELD(gameState, s8 *, 0x70) = 0;
+    M2C_FIELD(gameState, s8 *, 0x6F) = 3;
+    updateRaceSlotsForState();
 }
 

@@ -1,21 +1,21 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-void func_800477C8(u8 *arg0, u8 *arg1, s32 arg2) {
-    s32 var_a2;
-    u8 *var_a0;
-    u8 *var_a1;
+/* Copies count bytes from src to dst, one byte at a time; the loop tests only the low 16 bits of the remaining count. */ void func_800477C8(u8 *dst, u8 *src, s32 count) {
+    s32 remaining;
+    u8 *out;
+    u8 *in;
 
-    var_a0 = arg0;
-    var_a1 = arg1;
-    var_a2 = arg2;
-    if (var_a2 & 0xFFFF) {
+    out = dst;
+    in = src;
+    remaining = count;
+    if (remaining & 0xFFFF) {
         do {
-            *var_a0 = *var_a1;
-            var_a1 += 1;
-            var_a2 -= 1;
-            var_a0 += 1;
-        } while (var_a2 & 0xFFFF);
+            *out = *in;
+            in += 1;
+            remaining -= 1;
+            out += 1;
+        } while (remaining & 0xFFFF);
     }
 }
 

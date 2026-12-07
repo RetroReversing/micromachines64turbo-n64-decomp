@@ -1,26 +1,26 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-extern char D_80096574[];
-s32 func_80057010(s32 arg0)
+extern char gHudSlots[];
+/* Returns the byte slotIndex ORed with the 20 bytes of HUD slot slotIndex. */ /* ORs the flag bytes of the 20 entries of HUD slot slotIndex into the low byte, returning the combined byte. */ s32 func_80057010(s32 slotIndex)
 {
-  unsigned char var_a0;
-  s32 var_v1;
-  char *var_a1;
-  var_a0 = arg0;
+  unsigned char combined;
+  s32 remaining;
+  char *slotByte;
+  combined = slotIndex;
   if (1)
   {
   }
-  var_v1 = var_a0 & 0xFF;
-  var_a1 = (var_v1 * 0x24) + D_80096574;
-  var_v1 = 0x14;
+  remaining = combined & 0xFF;
+  slotByte = (remaining * 0x24) + gHudSlots;
+  remaining = 0x14;
   do
   {
-    var_a0 |= *((u8 *) var_a1);
-    var_v1 -= 1;
-    var_a1 += 1;
+    combined |= *((u8 *) slotByte);
+    remaining -= 1;
+    slotByte += 1;
   }
-  while (var_v1 != 0);
-  return var_a0 & 0xFF;
+  while (remaining != 0);
+  return combined & 0xFF;
 }
 
 

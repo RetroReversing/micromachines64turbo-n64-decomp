@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80060570(u8);                          /* extern */
-M2C_UNK func_8006F14C(void *);                      /* extern */
+M2C_UNK clearObjectFadeSlot(void *);                      /* extern */
 
-void func_8006FE80(void *arg0) {
-    func_80060570(M2C_FIELD(arg0, u8 *, 0x217));
-    M2C_FIELD(arg0, s16 *, 0x24A) = 0;
-    func_8006F14C(arg0);
+/* Resets an object's effect state: clears the byte-indexed effect via func_80060570, zeroes the 0x24A timer, and releases its fade slot. */ void func_8006FE80(void *object) {
+    func_80060570(M2C_FIELD(object, u8 *, 0x217));
+    M2C_FIELD(object, s16 *, 0x24A) = 0;
+    clearObjectFadeSlot(object);
 }
 

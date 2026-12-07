@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,20 +14,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80066FF0();                            /* extern */
-M2C_UNK func_80067150(void *);                      /* extern */
-extern void *D_800BD414;
+M2C_UNK updateHeadingVector();                            /* extern */
+M2C_UNK advanceTrackObjectPhase(void *);                      /* extern */
+extern void *trackObjectList;
 
-void func_80067230(void) {
-    void *var_s0;
+/* Updates the heading vector, then advances the phase of every record in the trackObjectList linked list (next pointer at +8). */ void func_80067230(void) {
+    void *record;
 
-    func_80066FF0();
-    var_s0 = D_800BD414;
-    if (var_s0 != NULL) {
+    updateHeadingVector();
+    record = trackObjectList;
+    if (record != NULL) {
         do {
-            func_80067150(var_s0);
-            var_s0 = M2C_FIELD(var_s0, M2C_UNK **, 8);
-        } while (var_s0 != NULL);
+            advanceTrackObjectPhase(record);
+            record = M2C_FIELD(record, M2C_UNK **, 8);
+        } while (record != NULL);
     }
 }
 

@@ -1,70 +1,70 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_800E6300();
-s32 func_800E6438();
-extern u8 D_8012542D;
+s32 measureTextBlock();
+s32 drawTextLine();
+extern u8 textLineIndex;
 
-void func_800E6688(u8 *arg0)
+/* Draws a multi-line text block line by line, centring each line within the block's measured width. */ void func_800E6688(u8 *text)
 {
-  s16 var_a1;
-  s16 var_a3;
-  s16 var_s2;
-  s32 temp_s4;
-  s32 temp_s0;
-  s32 temp_s1;
-  u8 *temp_s3;
-  u8 *var_a0;
-  u8 *var_s0;
+  s16 lineLen;
+  s16 prevLineLen;
+  s16 lastLineLen;
+  s32 lastLineLenSaved;
+  s32 isLastLine;
+  s32 maxWidth;
+  u8 *blockStart;
+  u8 *lineStart;
+  u8 *cursor;
 
-  var_s0 = arg0;
-  temp_s1 = func_800E6300();
-  temp_s3 = var_s0;
-  var_a0 = temp_s3;
-  var_s2 = 0;
-  var_a1 = 0;
-  var_a3 = 0;
-  if (*temp_s3 != 0)
+  cursor = text;
+  maxWidth = measureTextBlock();
+  blockStart = cursor;
+  lineStart = blockStart;
+  lastLineLen = 0;
+  lineLen = 0;
+  prevLineLen = 0;
+  if (*blockStart != 0)
   {
     do
     {
-      if (*var_s0 == 0xA)
+      if (*cursor == 0xA)
       {
-        var_s2 = var_a1;
-        func_800E6438(var_a0, var_a1, temp_s1 & 0xFFFF, var_a3, 0);
-        var_a0 = var_s0 + 1;
-        var_a3 = var_s2;
-        D_8012542D += 1;
-        var_a1 = 0;
+        lastLineLen = lineLen;
+        drawTextLine(lineStart, lineLen, maxWidth & 0xFFFF, prevLineLen, 0);
+        lineStart = cursor + 1;
+        prevLineLen = lastLineLen;
+        textLineIndex += 1;
+        lineLen = 0;
       }
       else
       {
-        var_a1 += 1;
+        lineLen += 1;
       }
-      var_s0 += 1;
+      cursor += 1;
     }
-    while (*var_s0 != 0);
+    while (*cursor != 0);
   }
-  temp_s4 = var_s2;
-  temp_s0 = 1;
-  if (temp_s4 > (var_a1 + 1))
+  lastLineLenSaved = lastLineLen;
+  isLastLine = 1;
+  if (lastLineLenSaved > (lineLen + 1))
   {
     do
     {
       do
       {
-        func_800E6438(var_a0, (s16) (var_a1 + 1), temp_s1 & 0xFFFF, var_a3, temp_s0);
+        drawTextLine(lineStart, (s16) (lineLen + 1), maxWidth & 0xFFFF, prevLineLen, isLastLine);
       }
       while (0);
     }
     while (0);
-    temp_s1 = func_800E6300(temp_s3);
-    func_800E6438(temp_s3, temp_s4, temp_s1 & 0xFFFF, 0, temp_s0);
+    maxWidth = measureTextBlock(blockStart);
+    drawTextLine(blockStart, lastLineLenSaved, maxWidth & 0xFFFF, 0, isLastLine);
   }
   else
   {
-    func_800E6438(var_a0, (s16) (var_a1 + 1), temp_s1 & 0xFFFF, var_a3, temp_s0);
-    temp_s1 = func_800E6300(temp_s3);
-    func_800E6438(temp_s3, var_s2, temp_s1 & 0xFFFF, 0, temp_s0);
+    drawTextLine(lineStart, (s16) (lineLen + 1), maxWidth & 0xFFFF, prevLineLen, isLastLine);
+    maxWidth = measureTextBlock(blockStart);
+    drawTextLine(blockStart, lastLineLen, maxWidth & 0xFFFF, 0, isLastLine);
   }
 }
 

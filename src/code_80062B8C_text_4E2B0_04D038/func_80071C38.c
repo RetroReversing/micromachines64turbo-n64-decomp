@@ -1,61 +1,66 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
+#include "decompdecomp_sync_984fafd21058bd18a3cc.h"
 #line 1 "func.c"
+s32 releaseActiveTrigger(void *);
+extern void *freeEventList;
+extern void *pendingEventList;
 s32 func_80069468(void *);
-s32 func_8006F3C0(void *);
-s32 func_8006FCE0(void *);
-s32 func_80070238(void *);
-s32 func_8007046C(void *);
-s32 func_80070548(void *);
-s32 func_80070A5C(void *);
-s32 func_80070C94(void *);
-s32 func_800711FC(void *);
-s32 func_800713BC(void *);
-s32 func_800716B0(void *);
+s32 initEventObject(void *);
+s32 advanceEventTimer(void *);
+s32 restartRacerEffectState(void *);
+s32 startActorEventSequence(void *);
+s32 resetRacerEffectToState8(void *);
+s32 startRacerEffect(void *);
+s32 startRacerSceneEvent(void *);
+s32 startTimedObjectSound(void *);
+s32 resetRacerEffectToState10(void *);
+s32 resetRacerEffectToState11(void *);
 extern void *D_800C41E0;
 extern void *D_800C41E4;
 
-void func_80071C38(void *arg0) {
-    u16 temp_v0_2;
-    void *var_s0;
-    void *var_v1;
+/* Finds the pending event whose id matches actor->0x216, runs its handler by type,
+ * unlinks it from pendingEventList, returns it to freeEventList, and clears its trigger. */
+void func_80071C38(void *actor) {
+    u16 eventType;
+    void *event;
+    void *prev;
 
-    var_s0 = D_800C41E4;
-    if (var_s0 == NULL) {
+    event = pendingEventList;
+    if (event == NULL) {
         return;
     }
-    while (*(u16 *)((s8 *)var_s0 + 4) != (s16) (*(u16 *)((s8 *)arg0 + 0x216))) {
-        var_s0 = (*(s32 **)((s8 *)var_s0 + 8));
-        if (var_s0 == NULL) {
+    while (*(u16 *)((s8 *)event + 4) != (s16) (*(u16 *)((s8 *)actor + 0x216))) {
+        event = (*(s32 **)((s8 *)event + 8));
+        if (event == NULL) {
             return;
         }
     }
-    temp_v0_2 = (*(u16 *)((s8 *)var_s0 + 0));
-    switch (temp_v0_2) {
-    case 1: func_8006F3C0(arg0); break;
-    case 2: func_8006FCE0(arg0); break;
-    case 3: func_80070238(arg0); break;
-    case 5: func_8007046C(arg0); break;
-    case 6: func_80070A5C(arg0); break;
-    case 7: func_80070C94(arg0); break;
-    case 8: func_80070548(arg0); break;
-    case 9: func_800711FC(arg0); break;
-    case 10: func_800713BC(arg0); break;
-    case 11: func_800716B0(arg0); break;
+    eventType = (*(u16 *)((s8 *)event + 0));
+    switch (eventType) {
+    case 1: initEventObject(actor); break;
+    case 2: advanceEventTimer(actor); break;
+    case 3: restartRacerEffectState(actor); break;
+    case 5: startActorEventSequence(actor); break;
+    case 6: startRacerEffect(actor); break;
+    case 7: startRacerSceneEvent(actor); break;
+    case 8: resetRacerEffectToState8(actor); break;
+    case 9: startTimedObjectSound(actor); break;
+    case 10: resetRacerEffectToState10(actor); break;
+    case 11: resetRacerEffectToState11(actor); break;
     }
-    (*(u16 *)((s8 *)arg0 + 0x258)) = (u16) (*(u16 *)((s8 *)var_s0 + 2));
-    if (var_s0 == D_800C41E4) {
-        D_800C41E4 = (*(s32 **)((s8 *)var_s0 + 8));
+    (*(u16 *)((s8 *)actor + 0x258)) = (u16) (*(u16 *)((s8 *)event + 2));
+    if (event == pendingEventList) {
+        pendingEventList = (*(s32 **)((s8 *)event + 8));
     } else {
-        var_v1 = D_800C41E4;
-        if ((*(s32 *)((s8 *)var_v1 + 8)) != var_s0) {
+        prev = pendingEventList;
+        if ((*(s32 *)((s8 *)prev + 8)) != event) {
             do {
-                var_v1 = (*(s32 **)((s8 *)var_v1 + 8));
-            } while ((*(s32 *)((s8 *)var_v1 + 8)) != var_s0);
+                prev = (*(s32 **)((s8 *)prev + 8));
+            } while ((*(s32 *)((s8 *)prev + 8)) != event);
         }
-        (*(s32 **)((s8 *)var_v1 + 8)) = (void *) (*(s32 **)((s8 *)var_s0 + 8));
+        (*(s32 **)((s8 *)prev + 8)) = (void *) (*(s32 **)((s8 *)event + 8));
     }
-    (*(s32 **)((s8 *)var_s0 + 8)) = (void *) D_800C41E0;
-    D_800C41E0 = var_s0;
-    func_80069468(arg0);
+    (*(s32 **)((s8 *)event + 8)) = (void *) freeEventList;
+    freeEventList = event;
+    releaseActiveTrigger(actor);
 }
 

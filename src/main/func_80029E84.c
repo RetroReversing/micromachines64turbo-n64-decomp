@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80029E84(void *arg0, void *arg1, s32 arg2) {
-    M2C_FIELD(arg1, s32 *, 0) = (s32) ((s32) M2C_FIELD(arg0, s32 *, 0) >> arg2);
-    M2C_FIELD(arg1, s32 *, 4) = (s32) ((s32) M2C_FIELD(arg0, s32 *, 4) >> arg2);
-    M2C_FIELD(arg1, s32 *, 8) = (s32) ((s32) M2C_FIELD(arg0, s32 *, 8) >> arg2);
+/* Arithmetic-shifts each of the three s32 components of src right by shift into dst. */ void func_80029E84(void *src, void *dst, s32 shift) {
+    M2C_FIELD(dst, s32 *, 0) = (s32) ((s32) M2C_FIELD(src, s32 *, 0) >> shift);
+    M2C_FIELD(dst, s32 *, 4) = (s32) ((s32) M2C_FIELD(src, s32 *, 4) >> shift);
+    M2C_FIELD(dst, s32 *, 8) = (s32) ((s32) M2C_FIELD(src, s32 *, 8) >> shift);
 }
 

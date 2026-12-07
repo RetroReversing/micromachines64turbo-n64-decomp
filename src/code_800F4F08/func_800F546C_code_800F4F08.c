@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_80096A0C;
+extern void *gameState;
 
-void func_800F546C_code_800F4F08(void) {
-    M2C_FIELD(D_80096A0C, s8 *, 0x73) = 1;
+/* Sets the byte at gameState+0x73 to 1. Only reached through a function table, so its meaning is not yet known. */ void func_800F546C_code_800F4F08(void) {
+    M2C_FIELD(gameState, s8 *, 0x73) = 1;
 }
 

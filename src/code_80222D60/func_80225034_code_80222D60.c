@@ -1,36 +1,36 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-void func_802247E8_code_80222D60(void *, u8, u8, u8, s32, s32, s32, s32);
-extern u8 D_80228430;
-extern u16 D_80228432;
-extern u8 D_80228433;
+void drawHighlightPanelTint(void *, u8, u8, u8, s32, s32, s32, s32);
+extern u8 pulseRising;
+extern u16 pulseLevel;
+extern u8 pulseColour;
 
-void func_80225034_code_80222D60(void *arg0, s32 arg1) {
-    u16 temp;
-    u8 v;
+/* Sets the object's highlight flag and draws it with a pulse colour whose level ramps between 100 and 255 while active, or in grey when inactive. */ /* Sets the object's highlight flag and draws it with a colour that pulses between 10 and 255 while active, or in grey when inactive. */ void func_80225034_code_80222D60(void *object, s32 active) {
+    u16 newLevel;
+    u8 colour;
 
-    if ((u8)arg1 != 0) {
-        *((u8 *)arg0 + 0x36) = 1;
-        if (D_80228430 != 0) {
-            temp = D_80228432 + 0xF;
-            D_80228432 = temp;
-            if ((s16)temp >= 0x100) {
-                D_80228432 = 0xFF;
-                D_80228430 = 0;
+    if ((u8)active != 0) {
+        *((u8 *)object + 0x36) = 1;
+        if (pulseRising != 0) {
+            newLevel = pulseLevel + 0xF;
+            pulseLevel = newLevel;
+            if ((s16)newLevel >= 0x100) {
+                pulseLevel = 0xFF;
+                pulseRising = 0;
             }
         } else {
-            temp = D_80228432 - 0xF;
-            D_80228432 = temp;
-            if ((s16)temp < 0xA) {
-                D_80228432 = 0x64;
-                D_80228430 = 1;
+            newLevel = pulseLevel - 0xF;
+            pulseLevel = newLevel;
+            if ((s16)newLevel < 0xA) {
+                pulseLevel = 0x64;
+                pulseRising = 1;
             }
         }
-        v = D_80228433;
-        func_802247E8_code_80222D60(arg0, v, v, v, 0xFF, 0, 0, 0x1000);
+        colour = pulseColour;
+        drawHighlightPanelTint(object, colour, colour, colour, 0xFF, 0, 0, 0x1000);
     } else {
-        *((u8 *)arg0 + 0x36) = 0;
-        func_802247E8_code_80222D60(arg0, 0xC8, 0xC8, 0xC8, 0xFF, 0, 0, 0x1000);
+        *((u8 *)object + 0x36) = 0;
+        drawHighlightPanelTint(object, 0xC8, 0xC8, 0xC8, 0xFF, 0, 0, 0x1000);
     }
 }
 

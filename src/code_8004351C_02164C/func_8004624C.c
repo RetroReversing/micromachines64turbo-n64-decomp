@@ -1,23 +1,23 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 typedef struct Node {
     char pad[0x20];
     struct Node *next;
 } Node;
-extern Node *D_800B2FF8;
-extern Node *D_800B2FF4;
-void func_8004624C(Node *arg0) {
-    Node *cur;
-    cur = D_800B2FF8;
-    if (cur == arg0) {
-        D_800B2FF8 = arg0->next;
+extern Node *collisionNodeList;
+extern Node *freeSlotList;
+/* Unlinks node from collisionNodeList and pushes it onto freeSlotList. Same code as releaseCollisionNode. */ void func_8004624C(Node *node) {
+    Node *prev;
+    prev = collisionNodeList;
+    if (prev == node) {
+        collisionNodeList = node->next;
     } else {
-        while (cur->next != arg0) {
-            cur = cur->next;
+        while (prev->next != node) {
+            prev = prev->next;
         }
-        cur->next = arg0->next;
+        prev->next = node->next;
     }
-    arg0->next = D_800B2FF4;
-    D_800B2FF4 = arg0;
+    node->next = freeSlotList;
+    freeSlotList = node;
 }
 

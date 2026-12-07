@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800845A0();                                /* extern */
+s32 __osSiDeviceBusy();                                /* extern */
 extern M2C_UNK D_A0000000;
 
-s32 func_800845C0(s32 arg0, s32 arg1) {
-    if (func_800845A0() != 0) {
+/* Writes value to the uncached address if the SI device is idle; returns -1 without writing when it is busy, otherwise 0. */ s32 func_800845C0(s32 address, s32 value) {
+    if (__osSiDeviceBusy() != 0) {
         return -1;
     }
-    *(volatile u32 *)(arg0 | 0xA0000000U) = arg1;
+    *(volatile u32 *)(address | 0xA0000000U) = value;
     return 0;
 }
 

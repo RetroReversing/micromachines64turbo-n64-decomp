@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800577EC(void *, s16, s16);            /* extern */
+M2C_UNK setHudPanelPosition(void *, s16, s16);            /* extern */
 
-void func_8022482C_code_80222D60(void *arg0, s16 arg1, s16 arg2) {
-    M2C_FIELD(arg0, s16 *, 0) = arg1;
-    M2C_FIELD(arg0, s16 *, 2) = arg2;
-    func_800577EC(arg0 + 0x14, (s16) (arg1 - ((s16) M2C_FIELD(arg0, u16 *, 0x18) / 2)), (s16) (arg2 - ((s16) M2C_FIELD(arg0, u16 *, 0x1A) / 2)));
+/* Stores the panel's x and y, then positions its child element so it is centered on that point using the panel's width and height. */ void func_8022482C_code_80222D60(void *panel, s16 x, s16 y) {
+    M2C_FIELD(panel, s16 *, 0) = x;
+    M2C_FIELD(panel, s16 *, 2) = y;
+    setHudPanelPosition(panel + 0x14, (s16) (x - ((s16) M2C_FIELD(panel, u16 *, 0x18) / 2)), (s16) (y - ((s16) M2C_FIELD(panel, u16 *, 0x1A) / 2)));
 }
 

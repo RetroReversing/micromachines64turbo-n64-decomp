@@ -1,86 +1,90 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-extern s32 (*D_80124FF0)(u32, u32);
-extern s32 D_80124FF4, D_80124FF8, D_80124FFC;
-void func_800E3640(u32 lo, u32 hi)
+extern s32 (*sortCompareFn)(u32, u32);
+extern s32 sortElemSize;
+extern s32 sortSubarrayCutoff;
+extern s32 sortMedianThreshold;
+
+/* Recursive quicksort over the records between lowPtr and highPtr; sortCompareFn orders them and sortElemSize is the record size. */
+void func_800E3640(u32 lowPtr, u32 highPtr)
 {
-    u32 j, i, p, next;
-    s32 n = hi - lo;
-    s32 count;
-    u8 c;
+    u32 rightPtr, leftPtr, pivotPtr, nextPtr;
+    s32 span = highPtr - lowPtr;
+    s32 swapBytes;
+    u8 swapTmp;
     do {
-        i = lo + ((n / D_80124FF4) >> 1) * D_80124FF4;
-        p = i;
-        if (n >= D_80124FFC) {
-            do { n = lo; } while (0);
-            if (D_80124FF0(lo, i) > 0) j = lo;
-            else j = i;
-            next = hi - D_80124FF4;
-            if (D_80124FF0(j, next) > 0) {
-                j = j != (u32)n ? (u32)n : i;
-                if (D_80124FF0(j, next) < 0) j = next;
+        leftPtr = lowPtr + ((span / sortElemSize) >> 1) * sortElemSize;
+        pivotPtr = leftPtr;
+        if (span >= sortMedianThreshold) {
+            do { span = lowPtr; } while (0);
+            if ((*sortCompareFn)(lowPtr, leftPtr) > 0) rightPtr = lowPtr;
+            else rightPtr = leftPtr;
+            nextPtr = highPtr - sortElemSize;
+            if ((*sortCompareFn)(rightPtr, nextPtr) > 0) {
+                rightPtr = rightPtr != (u32)span ? (u32)span : leftPtr;
+                if ((*sortCompareFn)(rightPtr, nextPtr) < 0) rightPtr = nextPtr;
             }
-            if (j != i) {
-                count = D_80124FF4;
+            if (rightPtr != leftPtr) {
+                swapBytes = sortElemSize;
                 do {
-                    c = *(u8 *)i;
-                    *(u8 *)i = *(u8 *)j;
-                    i++;
-                    *(u8 *)j = c;
-                    count--;
-                    j++;
-                } while (count);
+                    swapTmp = *(u8 *)leftPtr;
+                    *(u8 *)leftPtr = *(u8 *)rightPtr;
+                    leftPtr++;
+                    *(u8 *)rightPtr = swapTmp;
+                    swapBytes--;
+                    rightPtr++;
+                } while (swapBytes);
             }
         }
-        i = lo;
-        j = hi - D_80124FF4;
+        leftPtr = lowPtr;
+        rightPtr = highPtr - sortElemSize;
         for (;;) {
-            while (i < p && D_80124FF0(i, p) <= 0) i += D_80124FF4;
-            while (p < j) {
-                if (D_80124FF0(p, j) <= 0) {
-                    do { do { do { do { do { j -= D_80124FF4; } while (0); } while (0); } while (0); } while (0); } while (0);
+            while (leftPtr < pivotPtr && (*sortCompareFn)(leftPtr, pivotPtr) <= 0) leftPtr += sortElemSize;
+            while (pivotPtr < rightPtr) {
+                if ((*sortCompareFn)(pivotPtr, rightPtr) <= 0) {
+                    do { do { do { do { do { rightPtr -= sortElemSize; } while (0); } while (0); } while (0); } while (0); } while (0);
                 } else {
-                    next = i + D_80124FF4;
-                    if (i == p) {
-                        n = j;
-                        p = j;
+                    nextPtr = leftPtr + sortElemSize;
+                    if (leftPtr == pivotPtr) {
+                        span = rightPtr;
+                        pivotPtr = rightPtr;
                         goto exchange;
                     }
-                    n = j;
+                    span = rightPtr;
                     goto retreat;
                 }
             }
-            if (i == p) break;
-            n = p;
-            p = i;
-            next = i;
+            if (leftPtr == pivotPtr) break;
+            span = pivotPtr;
+            pivotPtr = leftPtr;
+            nextPtr = leftPtr;
 retreat:
-            j -= D_80124FF4;
+            rightPtr -= sortElemSize;
 exchange:
-            count = D_80124FF4;
+            swapBytes = sortElemSize;
             do {
-                c = *(u8 *)i;
-                *(u8 *)i = *(u8 *)n;
-                i++;
-                *(u8 *)n = c;
-                count--;
-                n++;
-            } while (count);
-            i = next;
+                swapTmp = *(u8 *)leftPtr;
+                *(u8 *)leftPtr = *(u8 *)span;
+                leftPtr++;
+                *(u8 *)span = swapTmp;
+                swapBytes--;
+                span++;
+            } while (swapBytes);
+            leftPtr = nextPtr;
         }
-        j = p;
-        i = j + D_80124FF4;
-        n = j - lo;
-        p = hi - i;
-        if ((s32)p >= n) {
-            if (n >= D_80124FF8) func_800E3640(lo, j);
-            lo = i;
-            n = p;
+        rightPtr = pivotPtr;
+        leftPtr = rightPtr + sortElemSize;
+        span = rightPtr - lowPtr;
+        pivotPtr = highPtr - leftPtr;
+        if ((s32)pivotPtr >= span) {
+            if (span >= sortSubarrayCutoff) func_800E3640(lowPtr, rightPtr);
+            lowPtr = leftPtr;
+            span = pivotPtr;
         } else {
-            if ((s32)p >= D_80124FF8) func_800E3640(i, hi);
-            hi = j;
+            if ((s32)pivotPtr >= sortSubarrayCutoff) func_800E3640(leftPtr, highPtr);
+            highPtr = rightPtr;
         }
-    } while (n >= D_80124FF8);
-    lo = j;
+    } while (span >= sortSubarrayCutoff);
+    lowPtr = rightPtr;
 }
 

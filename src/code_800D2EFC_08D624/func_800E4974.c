@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,43 +13,44 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s8 D_80100668;
-extern u8 D_801252B8[];
-extern M2C_UNK D_801252C8;
+extern s8 sequenceTweenBusy;
+extern u8 sequenceTweenLinear[];
+extern M2C_UNK sequenceTweenEased;
 
-void func_800E4974(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 temp_lo;
+/* Starts a timed move from the current tween position to (targetX, targetY, targetZ) over `frames` frames; easeMode selects the eased curve. */
+void func_800E4974(s32 targetX, s32 targetY, s32 targetZ, s32 easeMode, s32 frames) {
+    s32 framesSq;
 
-    M2C_FIELD(D_801252B8, s32 *, 0) = arg0;
-    M2C_FIELD(D_801252B8, s32 *, 4) = arg1;
-    M2C_FIELD(D_801252B8, s32 *, 8) = arg2;
-    M2C_FIELD(D_801252B8, s8 *, 0x2E) = 1;
-    M2C_FIELD(D_801252B8, s16 *, 0x2A) = (s16) arg4;
-    M2C_FIELD(D_801252B8, s32 *, -0x10) = (s32) (M2C_FIELD(D_801252B8, s32 *, -0x20) << 8);
-    M2C_FIELD(D_801252B8, s32 *, -0xC) = (s32) (M2C_FIELD(D_801252B8, s32 *, -0x1C) << 8);
-    M2C_FIELD(D_801252B8, s32 *, -8) = (s32) (M2C_FIELD(D_801252B8, s32 *, -0x18) << 8);
-    M2C_FIELD(D_801252B8, s16 *, 0x28) = arg3;
-    if (arg3 == 0) {
-        M2C_FIELD(D_801252B8, s32 *, 0x10) = (s32) ((s32) ((arg0 - M2C_FIELD(D_801252B8, s32 *, -0x20)) << 8) / arg4);
-        M2C_FIELD(D_801252B8, s32 *, 0x14) = (s32) ((s32) ((arg1 - M2C_FIELD(D_801252B8, s32 *, -0x1C)) << 8) / arg4);
+    M2C_FIELD(sequenceTweenLinear, s32 *, 0) = targetX;
+    M2C_FIELD(sequenceTweenLinear, s32 *, 4) = targetY;
+    M2C_FIELD(sequenceTweenLinear, s32 *, 8) = targetZ;
+    M2C_FIELD(sequenceTweenLinear, s8 *, 0x2E) = 1;
+    M2C_FIELD(sequenceTweenLinear, s16 *, 0x2A) = (s16) frames;
+    M2C_FIELD(sequenceTweenLinear, s32 *, -0x10) = (s32) (M2C_FIELD(sequenceTweenLinear, s32 *, -0x20) << 8);
+    M2C_FIELD(sequenceTweenLinear, s32 *, -0xC) = (s32) (M2C_FIELD(sequenceTweenLinear, s32 *, -0x1C) << 8);
+    M2C_FIELD(sequenceTweenLinear, s32 *, -8) = (s32) (M2C_FIELD(sequenceTweenLinear, s32 *, -0x18) << 8);
+    M2C_FIELD(sequenceTweenLinear, s16 *, 0x28) = easeMode;
+    if (easeMode == 0) {
+        M2C_FIELD(sequenceTweenLinear, s32 *, 0x10) = (s32) ((s32) ((targetX - M2C_FIELD(sequenceTweenLinear, s32 *, -0x20)) << 8) / frames);
+        M2C_FIELD(sequenceTweenLinear, s32 *, 0x14) = (s32) ((s32) ((targetY - M2C_FIELD(sequenceTweenLinear, s32 *, -0x1C)) << 8) / frames);
         loop_goto_1:
         {
- M2C_FIELD(D_801252B8, s32 *, 0x18) = (s32) ((s32) ((arg2 - M2C_FIELD(D_801252B8, s32 *, -0x18)) << 8) / arg4);
+ M2C_FIELD(sequenceTweenLinear, s32 *, 0x18) = (s32) ((s32) ((targetZ - M2C_FIELD(sequenceTweenLinear, s32 *, -0x18)) << 8) / frames);
         }
         if (0)
         {
             goto loop_goto_1;
         }
     } else {
-        M2C_FIELD(&D_801252C8, s32 *, 0) = 0;
-        M2C_FIELD(&D_801252C8, s32 *, 4) = 0;
-        M2C_FIELD(&D_801252C8, s32 *, 8) = 0;
-        temp_lo = arg4 * arg4;
-        M2C_FIELD(&D_801252C8, s16 *, 0x10) = (s16) ((s32) ((arg0 - M2C_FIELD(&D_801252C8, s32 *, -0x30)) << 0xA) / (arg4 * arg4));
-        M2C_FIELD(&D_801252C8, s16 *, 0x12) = (s16) ((s32) ((arg1 - M2C_FIELD(&D_801252C8, s32 *, -0x2C)) << 0xA) / (arg4 * arg4));
-        M2C_FIELD(&D_801252C8, s16 *, 0x14) = (s16) ((s32) ((arg2 - M2C_FIELD(&D_801252C8, s32 *, -0x28)) << 0xA) / (arg4 * arg4));
-        M2C_FIELD(&D_801252C8, s16 *, 0x1C) = (s16) (arg4 / 2);
+        M2C_FIELD(&sequenceTweenEased, s32 *, 0) = 0;
+        M2C_FIELD(&sequenceTweenEased, s32 *, 4) = 0;
+        M2C_FIELD(&sequenceTweenEased, s32 *, 8) = 0;
+        framesSq = frames * frames;
+        M2C_FIELD(&sequenceTweenEased, s16 *, 0x10) = (s16) ((s32) ((targetX - M2C_FIELD(&sequenceTweenEased, s32 *, -0x30)) << 0xA) / (frames * frames));
+        M2C_FIELD(&sequenceTweenEased, s16 *, 0x12) = (s16) ((s32) ((targetY - M2C_FIELD(&sequenceTweenEased, s32 *, -0x2C)) << 0xA) / (frames * frames));
+        M2C_FIELD(&sequenceTweenEased, s16 *, 0x14) = (s16) ((s32) ((targetZ - M2C_FIELD(&sequenceTweenEased, s32 *, -0x28)) << 0xA) / (frames * frames));
+        M2C_FIELD(&sequenceTweenEased, s16 *, 0x1C) = (s16) (frames / 2);
     }
-    D_80100668 = 0;
+    sequenceTweenBusy = 0;
 }
 

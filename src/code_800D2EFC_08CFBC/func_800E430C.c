@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_800E4350();
+s32 updateTrackProbe();
 
-void func_800E430C(s32 arg0, s32 *arg1, s16 arg2) {
-    s32 temp_v1;
-    s32 var_a0;
+/* Steps the track probe toward the target position by the shortest wrapped distance on the 0xFFF track ring, then updates the probe. */ void func_800E430C(s32 targetPos, s32 *probe, s16 probeParam) {
+    s32 probeBase;
+    s32 delta;
 
-    temp_v1 = (s32) *arg1 >> 8;
-    var_a0 = (arg0 - temp_v1) & 0xFFF;
-    if (var_a0 >= 0x800) {
-        var_a0 -= 0xFFF;
+    probeBase = (s32) *probe >> 8;
+    delta = (targetPos - probeBase) & 0xFFF;
+    if (delta >= 0x800) {
+        delta -= 0xFFF;
     }
-    func_800E4350(temp_v1 + var_a0, arg1, arg2);
+    updateTrackProbe(probeBase + delta, probe, probeParam);
 }
 

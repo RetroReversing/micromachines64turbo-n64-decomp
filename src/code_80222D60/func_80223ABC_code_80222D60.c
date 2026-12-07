@@ -1,66 +1,68 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-extern u8 D_800BBD50, D_800BBD51, D_800BBD53;
-extern void *D_80096A0C;
-extern s32 D_80228360;
-s32 func_800684A0(void);
-s32 func_80068454(void);
-s32 func_80223730_code_80222D60(void);
-s32 func_800570B8(u8);
-void func_80031B14(s32);
-void func_800572EC(u8 *, s32, s32, s32, s32, s32, s32);
-void func_800598D0(void);
-void func_800E6C9C(s32, s32);
+extern u8 menuAnimMode, menuSelectedIndex, menuAnimHandle;
+extern void *gameState;
+extern s32 menuPrevPadButtons;
+s32 getPadPressedBits(void);
+s32 getPadHeldButtons(void);
+s32 drawRaceEndRows(void);
+s32 isMenuAnimRunning(u8);
+void playSfx(s32);
+void startMenuAnim(u8 *, s32, s32, s32, s32, s32, s32);
+void raiseMenuConfirmFlag(void);
+void startMenuTransition(s32, s32);
+
+/* Runs the menu animation state machine: moves the selection on d-pad input, and on confirm starts the transition and advances the mode. */
 s32 func_80223ABC_code_80222D60(void) {
-    s32 s1, s2, s3, b;
-    u8 *p;
-    s1 = func_800684A0();
-    b = s1 ^ D_80228360;
-    D_80228360 = s1 & 0xFFFF;
-    s1 = b & D_80228360;
-    s2 = func_80068454();
-    s3 = func_80223730_code_80222D60();
-    switch (D_800BBD50) {
+    s32 pressedBits, heldButtons, confirmPressed, changedBits;
+    u8 *ptr;
+    pressedBits = getPadPressedBits();
+    changedBits = pressedBits ^ menuPrevPadButtons;
+    menuPrevPadButtons = pressedBits & 0xFFFF;
+    pressedBits = changedBits & menuPrevPadButtons;
+    heldButtons = getPadHeldButtons();
+    confirmPressed = drawRaceEndRows();
+    switch (menuAnimMode) {
     case 0:
-        p = &D_800BBD53;
-        if (func_800570B8(*p) & 0xFF) return 0;
-        if (s3 & 0xFF) p[-3] = 1;
+        ptr = &menuAnimHandle;
+        if (isMenuAnimRunning(*ptr) & 0xFF) return 0;
+        if (confirmPressed & 0xFF) ptr[-3] = 1;
         return 0;
     case 1:
-        if ((s1 & 0x800) || (s2 & 1)) {
-            p = &D_800BBD51;
-            if (*p != 0) {
-                func_80031B14(0);
-                *p = *p - 1;
+        if ((pressedBits & 0x800) || (heldButtons & 1)) {
+            ptr = &menuSelectedIndex;
+            if (*ptr != 0) {
+                playSfx(0);
+                *ptr = *ptr - 1;
             }
         }
-        if ((s1 & 0x400) || (s2 & 2)) {
-            p = &D_800BBD51;
-            if (*p < 5) {
-                func_80031B14(0);
-                *p = *p + 1;
+        if ((pressedBits & 0x400) || (heldButtons & 2)) {
+            ptr = &menuSelectedIndex;
+            if (*ptr < 5) {
+                playSfx(0);
+                *ptr = *ptr + 1;
             }
         }
-        if (s1 & 0x9000) {
-            u8 *q = (u8 *)D_80096A0C + 0x2950;
-            p = &D_800BBD51;
-            *q = *p;
-            *(&D_800BBD51 - 1) = 2;
-            func_80031B14(6);
-            func_800572EC(p + 2, 3, 0x1E, 0, 0, 0x140, 1);
-            func_800E6C9C(6, 3);
-            func_80031B14(0xA);
+        if (pressedBits & 0x9000) {
+            u8 *savedSelection = (u8 *)gameState + 0x2950;
+            ptr = &menuSelectedIndex;
+            *savedSelection = *ptr;
+            *(&menuSelectedIndex - 1) = 2;
+            playSfx(6);
+            startMenuAnim(ptr + 2, 3, 0x1E, 0, 0, 0x140, 1);
+            startMenuTransition(6, 3);
+            playSfx(0xA);
         }
-        if (s1 & 0x4000) {
-            p = &D_800BBD50;
-            *p = 2;
-            func_800598D0();
-            func_800572EC(p + 3, 3, 0x1E, 0, 0, 0x140, 1);
-            func_800E6C9C(6, 3);
-            func_80031B14(0xA);
+        if (pressedBits & 0x4000) {
+            ptr = &menuAnimMode;
+            *ptr = 2;
+            raiseMenuConfirmFlag();
+            startMenuAnim(ptr + 3, 3, 0x1E, 0, 0, 0x140, 1);
+            startMenuTransition(6, 3);
+            playSfx(0xA);
         }
     case 2:
-        if (!(func_800570B8(D_800BBD53) & 0xFF) && (s3 & 0xFF)) return 1;
+        if (!(isMenuAnimRunning(menuAnimHandle) & 0xFF) && (confirmPressed & 0xFF)) return 1;
         break;
     }
     return 0;

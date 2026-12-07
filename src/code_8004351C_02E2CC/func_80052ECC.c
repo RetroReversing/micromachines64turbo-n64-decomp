@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80093264;
-extern s32 D_800B8560;
-extern char D_800B8585[];
-extern s32 D_800B8648;
+extern s32 raceMode;
+extern s32 sequenceState;
+extern char scriptSlotFlags[];
+extern s32 settleCount;
 
-void func_80052ECC(void *arg0) {
-    if ((D_800B8560 == 1) || (D_80093264 != 1)) {
-        *(D_800B8585 + (M2C_FIELD(arg0, s16 *, 0x216) * 0x18)) = 1;
-        D_800B8648 += 1;
+/* When the sequence is running or no race is active, marks obj's script slot as settled and increments settleCount. */ void func_80052ECC(void *obj) {
+    if ((sequenceState == 1) || (raceMode != 1)) {
+        *(scriptSlotFlags + (M2C_FIELD(obj, s16 *, 0x216) * 0x18)) = 1;
+        settleCount += 1;
     }
 }
 

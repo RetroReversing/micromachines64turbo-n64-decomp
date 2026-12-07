@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80071AD8();                            /* extern */
+M2C_UNK clearSecondaryFadeSlot();                            /* extern */
 
-void func_8006EE30(void *arg0) {
-    if ((u32) (M2C_FIELD(arg0, u16 *, 0x24A) - 1) >= 0xCU) {
-        func_80071AD8();
+/* Releases the secondary fade slot when the object's mode at 0x24A is outside 1..12. */ void func_8006EE30(void *object) {
+    if ((u32) (M2C_FIELD(object, u16 *, 0x24A) - 1) >= 0xCU) {
+        clearSecondaryFadeSlot();
     }
 }
 

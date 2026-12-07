@@ -1,49 +1,49 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-extern s32 func_800589B0(s32);
-extern s32 D_80093264;
-extern s32 D_80093270;
-extern s32 D_80093274;
+extern s32 getRacerPlace(s32);
+extern s32 raceMode;
+extern s32 racersFinished;
+extern s32 raceObjectCount;
 extern u8 D_8009328D;
 extern s16 D_800941B0[];
-extern s16 D_80094120[];
-extern s16 D_80094030[];
+extern s16 gRaceStandardsB[];
+extern s16 gRaceStandardsA[];
 extern s16 D_80094250;
-extern void *D_80096A0C;
+extern void *gameState;
 
-s32 func_80038BAC(void *arg0) {
-    s32 s1;
-    s32 i;
-    s32 s2;
-    s32 v;
-    s32 a0;
-    s32 a1;
+/* Returns the value for a racer's current rank, from the rank tables for the race mode; falls back to a time-based value in the alternate mode. */ s32 func_80038BAC(void *racer) {
+    s32 rank;
+    s32 otherIdx;
+    s32 racerKey;
+    s32 value;
+    s32 cupIndex;
+    s32 courseIndex;
 
-    s1 = 0;
-    s2 = func_800589B0(*(s16 *)((u8 *)arg0 + 0x216)) & 0xFF;
-    s2 = D_800941B0[s2];
-    i = D_80093270;
-    if (i < D_80093274) {
+    rank = 0;
+    racerKey = getRacerPlace(*(s16 *)((u8 *)racer + 0x216)) & 0xFF;
+    racerKey = D_800941B0[racerKey];
+    otherIdx = racersFinished;
+    if (otherIdx < raceObjectCount) {
         do {
-            s1 += (s2 >= D_800941B0[func_800589B0(i) & 0xFF]);
-            i++;
-        } while (i < D_80093274);
+            rank += (racerKey >= D_800941B0[getRacerPlace(otherIdx) & 0xFF]);
+            otherIdx++;
+        } while (otherIdx < raceObjectCount);
     }
-    s1 = s1 - 1;
+    rank = rank - 1;
     if (D_80094250 != 0) {
-        s1 = D_80094250 - 1;
+        rank = D_80094250 - 1;
     }
     if (D_8009328D == 0) {
-        a0 = ((u8 *)D_80096A0C)[0x2950];
-        a1 = ((u8 *)D_80096A0C)[0x2951];
-        if (D_80093264 == 1) {
-            v = D_80094120[a0 * 5 + a1];
+        cupIndex = ((u8 *)gameState)[0x2950];
+        courseIndex = ((u8 *)gameState)[0x2951];
+        if (raceMode == 1) {
+            value = gRaceStandardsB[cupIndex * 5 + courseIndex];
         } else {
-            v = D_80094030[((s1 * 16 - s1) * 2) + (a0 * 5 + a1)];
+            value = gRaceStandardsA[((rank * 16 - rank) * 2) + (cupIndex * 5 + courseIndex)];
         }
     } else {
-        v = s1 * 0x64 + 0xE10;
+        value = rank * 0x64 + 0xE10;
     }
-    return (s16)v;
+    return (s16)value;
 }
 

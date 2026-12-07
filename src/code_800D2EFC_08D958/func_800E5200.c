@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,17 +13,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800E5200(void *arg0, M2C_UNK (*arg1)(M2C_UNK *)) {
-    M2C_UNK *temp_s0;
-    M2C_UNK *var_a0;
+/* Calls callback on each node of the list headed at offset 4. The next pointer is read before each call, so the callback may unlink or move the node. */
+void func_800E5200(void *list, M2C_UNK (*callback)(M2C_UNK *)) {
+    M2C_UNK *nextNode;
+    M2C_UNK *node;
 
-    var_a0 = M2C_FIELD(arg0, M2C_UNK **, 4);
-    if (var_a0 != NULL) {
+    node = M2C_FIELD(list, M2C_UNK **, 4);
+    if (node != NULL) {
         do {
-            temp_s0 = *var_a0;
-            arg1(var_a0);
-            var_a0 = temp_s0;
-        } while (var_a0 != NULL);
+            nextNode = *node;
+            callback(node);
+            node = nextNode;
+        } while (node != NULL);
     }
 }
 

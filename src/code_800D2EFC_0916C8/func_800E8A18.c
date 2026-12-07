@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,32 +14,32 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_80096A0C;
-extern u8 D_80100A48[];
-extern u8 D_80100A8C[];
+extern void *gameState;
+extern u8 groupSlotCounts[];
+extern u8 groupSlotCountsAlt[];
 
-s32 func_800E8A18(s32 arg0, s32 arg1) {
-    s32 temp_v0;
-    u8 var_a3;
-    s32 var_v1;
-    u8 temp_a2;
-    s32 value;
+/* Totals the slot counts of the first groupCount groups, using the alternate count table for two game states, and adds extraSlots. */ s32 func_800E8A18(s32 groupCount, s32 extraSlots) {
+    s32 index;
+    u8 total;
+    s32 i;
+    u8 stateByte;
+    s32 slotCount;
 
-    var_a3 = 0;
-    var_v1 = 0;
-    if (arg0 > 0) {
-        temp_a2 = M2C_FIELD(D_80096A0C, u8 *, 0x70);
+    total = 0;
+    i = 0;
+    if (groupCount > 0) {
+        stateByte = M2C_FIELD(gameState, u8 *, 0x70);
         do {
-            temp_v0 = var_v1 & 0xFF;
-            if ((temp_a2 == 4) || (temp_a2 == 6)) {
-                value = *(D_80100A8C + temp_v0);
+            index = i & 0xFF;
+            if ((stateByte == 4) || (stateByte == 6)) {
+                slotCount = *(groupSlotCountsAlt + index);
             } else {
-                value = *(D_80100A48 + temp_v0);
+                slotCount = *(groupSlotCounts + index);
             }
-            var_a3 += value;
-            var_v1 += 1;
-        } while ((var_v1 & 0xFF) < arg0);
+            total += slotCount;
+            i += 1;
+        } while ((i & 0xFF) < groupCount);
     }
-    return (var_a3 & 0xFF) + arg1;
+    return (total & 0xFF) + extraSlots;
 }
 

@@ -2,11 +2,12 @@
 #line 1 "func.c"
 typedef struct {
     char pad0[0xAC];
-    s16 mAC;
-} Rec_func_80086C6C_arg0;
+    s16 halfAC;
+} RecordHalfAC;
 
-s32 func_80086C6C(void *arg0, s32 arg1) {
-    (((Rec_func_80086C6C_arg0 *) arg0)->mAC) = 0;
-    return arg1;
+/* Clears the record's 16-bit field at 0xAC and returns value unchanged. */
+s32 func_80086C6C(void *record, s32 value) {
+    (((RecordHalfAC *) record)->halfAC) = 0;
+    return value;
 }
 

@@ -1,122 +1,122 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_8002FCDC(s32, s32, s32, s32);
-s32 func_80065D74(s32 *);
-s32 func_80065FCC();
-s32 func_80066480();
-extern s32 D_80093264;
-extern u8 D_80093268;
-extern s32 D_800BD2B0;
-extern s32 D_800BD2B8;
-extern u32 D_800BD2BC;
-extern s32 D_800BD2F8;
-extern s32 D_800BD2FC;
-extern u8 D_800BD318;
-extern u8 D_800BD31A;
-extern u8 D_800BD31B;
-extern u16 D_800BD31C;
-extern u8 D_800BD340;
-extern u8 D_800BD341;
-extern u8 D_800BD38A;
-extern u8 D_800BD39A;
-extern u8 D_800BD39E;
-extern u32 D_800BD3B0;
+s32 playSfxAtPosition(s32, s32, s32, s32);
+s32 updateRaceStopwatch(s32 *);
+s32 sortRacerPositions();
+s32 tickSfxCooldowns();
+extern s32 raceMode;
+extern u8 altSoundMode;
+extern s32 raceStopwatch;
+extern s32 raceStopwatchHi;
+extern u32 raceStopwatchLo;
+extern s32 countdownSfxArmed;
+extern s32 countdownTargetTime;
+extern u8 countdownSfxDone;
+extern u8 fadeActive;
+extern u8 fadeRising;
+extern u16 fadeLevel;
+extern u8 blinkLevel;
+extern u8 blinkRising;
+extern u8 raceStopwatchRunning;
+extern u8 countdownBeepEnabled;
+extern u8 countdownBeepReady;
+extern u32 raceStopwatchSnapshot;
 inline static int inline_fn(int arg0)
 {
-  return D_800BD2B8 != arg0;
+  return raceStopwatchHi != arg0;
 }
 
-void func_800669B4(void)
+/* Advances the blink and fade pulses, runs SFX timers, and plays the race countdown beeps while the stopwatch is running. */ void func_800669B4(void)
 {
-  s32 var_a0;
-  s16 temp_v1;
-  s16 var_a1;
-  s32 var_a1_2;
-  u16 temp_v0;
-  u16 temp_v0_2;
-  u32 temp_a2;
-  if (D_800BD341 == 1)
+  s32 sfxBank;
+  s16 countdownDigit;
+  s16 beepSoundIndex;
+  s32 sfxId;
+  u16 fadeUpLevel;
+  u16 fadeDownLevel;
+  u32 remainingTime;
+  if (blinkRising == 1)
   {
-    D_800BD340 += 0x28;
-    if (((u8) D_800BD340) >= 0xFAU)
+    blinkLevel += 0x28;
+    if (((u8) blinkLevel) >= 0xFAU)
     {
-      D_800BD341 = 0;
+      blinkRising = 0;
     }
   }
   else
   {
-    D_800BD340 -= 0x28;
-    if (((u8) D_800BD340) < 0x33U)
+    blinkLevel -= 0x28;
+    if (((u8) blinkLevel) < 0x33U)
     {
-      D_800BD341 = 1;
+      blinkRising = 1;
     }
   }
-  if (D_800BD31A == 1)
+  if (fadeActive == 1)
   {
-    if (D_800BD31B == D_800BD31A)
+    if (fadeRising == fadeActive)
     {
-      temp_v0 = D_800BD31C + 1;
-      D_800BD31C = temp_v0;
-      if (((s16) temp_v0) >= 0x65)
+      fadeUpLevel = fadeLevel + 1;
+      fadeLevel = fadeUpLevel;
+      if (((s16) fadeUpLevel) >= 0x65)
       {
-        D_800BD31B = 0;
+        fadeRising = 0;
       }
     }
     else
     {
-      temp_v0_2 = D_800BD31C - 1;
-      D_800BD31C = temp_v0_2;
-      if (((s16) temp_v0_2) < 0)
+      fadeDownLevel = fadeLevel - 1;
+      fadeLevel = fadeDownLevel;
+      if (((s16) fadeDownLevel) < 0)
       {
-        D_800BD31A = 0;
+        fadeActive = 0;
       }
     }
   }
-  func_80066480();
-  if (D_80093264 != 1)
+  tickSfxCooldowns();
+  if (raceMode != 1)
   {
-    if (inline_fn(0) || ((D_800BD2B8 == 0) && (((u32) D_800BD2BC) > 0x0225509BU)))
+    if (inline_fn(0) || ((raceStopwatchHi == 0) && (((u32) raceStopwatchLo) > 0x0225509BU)))
     {
-      D_800BD318 = 1;
+      countdownSfxDone = 1;
     }
-    if (D_800BD318 == 0)
+    if (countdownSfxDone == 0)
     {
-      if (D_800BD38A == 1)
+      if (raceStopwatchRunning == 1)
       {
-        func_80065D74(&D_800BD2B0);
-        D_800BD3B0 = D_800BD2BC;
+        updateRaceStopwatch(&raceStopwatch);
+        raceStopwatchSnapshot = raceStopwatchLo;
       }
-      if ((((D_800BD39A != 0) && (D_800BD39E != 0)) && (D_80093268 != 0)) && ((D_800BD2F8 != 0) || (D_800BD2FC != 0x7FFFFFFF)))
+      if ((((countdownBeepEnabled != 0) && (countdownBeepReady != 0)) && (altSoundMode != 0)) && ((countdownSfxArmed != 0) || (countdownTargetTime != 0x7FFFFFFF)))
       {
-        temp_a2 = D_800BD2FC;
-        temp_a2 -= D_800BD2BC;
-        if (temp_a2 < 0x3E9U)
+        remainingTime = countdownTargetTime;
+        remainingTime -= raceStopwatchLo;
+        if (remainingTime < 0x3E9U)
         {
-          if ((temp_a2 & (~3)) == (((temp_a2 & (~3)) / 100) * 0x64))
+          if ((remainingTime & (~3)) == (((remainingTime & (~3)) / 100) * 0x64))
           {
-            temp_v1 = 9 - ((temp_a2 & (~3)) / 100);
-            var_a1 = 0;
-            if (temp_v1 >= 6)
+            countdownDigit = 9 - ((remainingTime & (~3)) / 100);
+            beepSoundIndex = 0;
+            if (countdownDigit >= 6)
             {
-              var_a1 = temp_v1 - 5;
+              beepSoundIndex = countdownDigit - 5;
             }
-            if (!(temp_a2 & (~3)))
+            if (!(remainingTime & (~3)))
             {
-              var_a0 = 1;
-              var_a1_2 = 0xF;
-              func_8002FCDC(var_a0, var_a1_2, 0x80, 0);
+              sfxBank = 1;
+              sfxId = 0xF;
+              playSfxAtPosition(sfxBank, sfxId, 0x80, 0);
             }
             else
             {
-              var_a1_2 = var_a1 + 0xC;
-              var_a0 = 0;
-              func_8002FCDC(var_a0, var_a1_2, 0x80, 0);
+              sfxId = beepSoundIndex + 0xC;
+              sfxBank = 0;
+              playSfxAtPosition(sfxBank, sfxId, 0x80, 0);
             }
           }
         }
       }
     }
-    func_80065FCC();
+    sortRacerPositions();
   }
 }
 

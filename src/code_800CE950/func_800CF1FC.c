@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 typedef struct 
 {
@@ -31,45 +31,45 @@ typedef struct Obj
   s32 pad2c;
   s32 val30;
 } Obj;
-s32 func_80044D48(s32, void *, void *, s16, u16, u8);
-Obj *func_800CE9D0(void);
-void func_800CF12C(void *);
-extern Quad D_800CD350;
+s32 spawnSceneObject(s32, void *, void *, s16, u16, u8);
+Obj *popFreeObjectNode(void);
+void resetRaceStartGate(void *);
+extern Quad gRaceOverlayRam;
 extern Quad D_800CD358;
-extern s32 D_80108758;
-extern void func_800CEF58(void);
-void func_800CF1FC(Quad *arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4, s32 arg5, s32 arg6, long arg7)
+extern s32 raceStartGateSlot;
+extern void updateRaceStartGate(void);
+/* Spawns a race start gate object (kind 0xA) at the given position, links it to the owner position, and registers its draw slot in raceStartGateSlot. */ void func_800CF1FC(Quad *ownerPos, s16 gateParam1, s16 gateParam2, s16 gateParam3, s32 gateValue, s32 posX, s32 posY, long posZ)
 {
-  Trio sp18;
-  Quad sp20;
-  Quad sp28;
-  Obj *t;
-  s32 r;
-  sp20 = D_800CD350;
-  sp28 = D_800CD358;
-  t = func_800CE9D0();
-  t->kind = 0xA;
-  t->fn = func_800CEF58;
-  t->owner = arg0;
-  t->a10 = arg1;
-  t->a12 = arg2;
-  t->a14 = arg3;
-  t->val28 = (s16) arg4;
-  arg0->x = sp28.x;
-  arg0->y = sp28.y;
-  arg0->z = sp28.z;
-  t->q18.x = sp28.x;
-  t->q18.y = sp28.y;
-  t->q18.z = sp28.z;
-  sp18.x = (s16) arg5;
-  sp18.y = arg6;
-  sp18.z = arg7;
-  t->t20.x = (s16) arg5;
-  t->t20.y = sp18.y;
-  t->t20.z = sp18.z;
-  r = func_80044D48(0x24, &sp18, &sp20, 0, 0, 0);
-  t->val30 = r;
-  D_80108758 = r;
-  func_800CF12C(t);
+  Trio gatePos;
+  Quad gateAngles;
+  Quad gateOrigin;
+  Obj *gate;
+  s32 slotId;
+  gateAngles = gRaceOverlayRam;
+  gateOrigin = D_800CD358;
+  gate = popFreeObjectNode();
+  gate->kind = 0xA;
+  gate->fn = updateRaceStartGate;
+  gate->owner = ownerPos;
+  gate->a10 = gateParam1;
+  gate->a12 = gateParam2;
+  gate->a14 = gateParam3;
+  gate->val28 = (s16) gateValue;
+  ownerPos->x = gateOrigin.x;
+  ownerPos->y = gateOrigin.y;
+  ownerPos->z = gateOrigin.z;
+  gate->q18.x = gateOrigin.x;
+  gate->q18.y = gateOrigin.y;
+  gate->q18.z = gateOrigin.z;
+  gatePos.x = (s16) posX;
+  gatePos.y = posY;
+  gatePos.z = posZ;
+  gate->t20.x = (s16) posX;
+  gate->t20.y = gatePos.y;
+  gate->t20.z = gatePos.z;
+  slotId = spawnSceneObject(0x24, &gatePos, &gateAngles, 0, 0, 0);
+  gate->val30 = slotId;
+  raceStartGateSlot = slotId;
+  resetRaceStartGate(gate);
 }
 

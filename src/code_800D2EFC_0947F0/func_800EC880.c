@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,33 +14,33 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800588E4(s32);                             /* extern */
+s32 getRacerName(s32);                             /* extern */
 s32 sprintf(s8 *, M2C_UNK *, s32);                  /* extern */
 extern u8 D_8009328E;
-extern void *D_80096A0C;
+extern void *gameState;
 extern M2C_UNK D_800CDF4C;
 
-void func_800EC880(s8 *arg0, s32 arg1) {
-    s32 var_s0;
-    s8 *var_s1;
+/* Writes the names of racers startRacer, startRacer+2, ... into buf, each appended with sprintf; the loop limit is gameState's racer count, halved in the D_8009328E branch. */ void func_800EC880(s8 *buf, s32 startRacer) {
+    s32 racerIndex;
+    s8 *writePos;
 
-    var_s1 = arg0;
-    var_s0 = arg1;
+    writePos = buf;
+    racerIndex = startRacer;
     if (D_8009328E != 0) {
-        *var_s1 = 0;
-        if (var_s0 < (s32) ((u8) M2C_FIELD(D_80096A0C, u8 *, 0x6E) >> 1)) {
+        *writePos = 0;
+        if (racerIndex < (s32) ((u8) M2C_FIELD(gameState, u8 *, 0x6E) >> 1)) {
 loop_2:
-            var_s1 = &var_s1[sprintf(var_s1, &D_800CDF4C, func_800588E4(var_s0 * 2))];
-            var_s0 += 2;
-            if (var_s0 < (s32) ((u8) M2C_FIELD(D_80096A0C, u8 *, 0x6E) >> 1)) {
+            writePos = &writePos[sprintf(writePos, &D_800CDF4C, getRacerName(racerIndex * 2))];
+            racerIndex += 2;
+            if (racerIndex < (s32) ((u8) M2C_FIELD(gameState, u8 *, 0x6E) >> 1)) {
                 goto loop_2;
             }
         }
     } else {
-        *var_s1 = 0;
-        while (var_s0 < (s32) M2C_FIELD(D_80096A0C, u8 *, 0x6E)) {
-            var_s1 = &var_s1[sprintf(var_s1, &D_800CDF4C, func_800588E4(var_s0))];
-            var_s0 += 2;
+        *writePos = 0;
+        while (racerIndex < (s32) M2C_FIELD(gameState, u8 *, 0x6E)) {
+            writePos = &writePos[sprintf(writePos, &D_800CDF4C, getRacerName(racerIndex))];
+            racerIndex += 2;
         }
     }
 }

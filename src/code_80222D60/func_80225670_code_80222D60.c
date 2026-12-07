@@ -1,13 +1,13 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_8002CC90();
-s32 func_80031B14(s32);
-s32 func_800598D0();
-u16 func_80068454();
-extern u8 D_800BBE0B;
-extern u8 D_800BBE0D;
-extern u8 D_800BBE0F;
-extern u8 D_802288B4_code_80222D60;
+s32 getPadInput();
+s32 playSfx(s32);
+s32 raiseMenuConfirmFlag();
+u16 getPadHeldButtons();
+extern u8 menuInputLatched;
+extern u8 menuPadIndex;
+extern u8 menuReadAllPads;
+extern u8 menuToggleFlag;
 
 typedef struct {
     u8 pad[6];
@@ -15,67 +15,67 @@ typedef struct {
     u8 rest[16];
 } Row24;
 
+/* Reads the menu's pad input (all pads or one), plays a sound on the toggle buttons and returns 1 when a menu action (start or confirm) was taken. */
 s32 func_80225670_code_80222D60(void)
 {
-    s32 s0;
-    s32 s1;
-    u16 s2;
-    s32 v0;
-    char *p;
-    u8 *pf;
+    s32 padIndex;
+    s32 pressedBits;
+    u16 heldButtons;
+    s32 masked;
+    char *padEntry;
+    u8 *toggleFlagPtr;
 
-    s1 = 0;
-    if (D_800BBE0D != 0) {
-        s0 = 0;
-        s2 = func_80068454();
+    pressedBits = 0;
+    if (menuReadAllPads != 0) {
+        padIndex = 0;
+        heldButtons = getPadHeldButtons();
         do {
-            p = (char *)func_8002CC90() + s0 * 24;
-            s1 |= *(u16 *)(p + 6);
-            s0++;
-        } while (s0 < 4);
-        v0 = s1 & 0x800;
+            padEntry = (char *)getPadInput() + padIndex * 24;
+            pressedBits |= *(u16 *)(padEntry + 6);
+            padIndex++;
+        } while (padIndex < 4);
+        masked = pressedBits & 0x800;
     } else {
-        p = (char *)func_8002CC90();
-        p = p + D_800BBE0B * 24;
-        s1 |= *(u16 *)(p + 6);
-        s2 = *(u16 *)(p + 0xA);
-        v0 = s1 & 0x800;
+        padEntry = (char *)getPadInput();
+        padEntry = padEntry + menuPadIndex * 24;
+        pressedBits |= *(u16 *)(padEntry + 6);
+        heldButtons = *(u16 *)(padEntry + 0xA);
+        masked = pressedBits & 0x800;
     }
-    if (v0 != 0 || (s2 & 1)) {
-        pf = &D_800BBE0F;
-        if (*pf != 0) {
-            func_80031B14(0);
-            *pf = 0;
+    if (masked != 0 || (heldButtons & 1)) {
+        toggleFlagPtr = &menuToggleFlag;
+        if (*toggleFlagPtr != 0) {
+            playSfx(0);
+            *toggleFlagPtr = 0;
             goto block_20;
         }
     }
-    v0 = s1 & 0x400;
-    if (v0 != 0 || (s2 & 2)) {
-        pf = &D_800BBE0F;
-        if (*pf == 0) {
-            func_80031B14(0);
-            *pf = 1;
+    masked = pressedBits & 0x400;
+    if (masked != 0 || (heldButtons & 2)) {
+        toggleFlagPtr = &menuToggleFlag;
+        if (*toggleFlagPtr == 0) {
+            playSfx(0);
+            *toggleFlagPtr = 1;
             goto block_20;
         }
     }
-    v0 = s1 & 0x9000;
-    if (v0 != 0) {
-        func_80031B14(6);
-        D_802288B4_code_80222D60 = 1;
+    masked = pressedBits & 0x9000;
+    if (masked != 0) {
+        playSfx(6);
+        menuInputLatched = 1;
         return 1;
     }
-    v0 = s1 & 0x4000;
-    if (v0 != 0) {
-        func_800598D0();
-        D_802288B4_code_80222D60 = 1;
+    masked = pressedBits & 0x4000;
+    if (masked != 0) {
+        raiseMenuConfirmFlag();
+        menuInputLatched = 1;
         return 1;
     }
 block_20:
-    if (D_802288B4_code_80222D60 != 0) {
-        D_802288B4_code_80222D60 = 0;
+    if (menuInputLatched != 0) {
+        menuInputLatched = 0;
     }
     return 0;
-    D_802288B4_code_80222D60 = 1;
+    menuInputLatched = 1;
     return 1;
 }
-

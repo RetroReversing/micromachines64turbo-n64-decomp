@@ -1,93 +1,93 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 s32 func_8005B7DC();
 s32 func_8005CED0();
-s32 func_800DD0DC();
-s32 func_800DD890();
-extern u8 D_80117439;
-extern char D_80117458[];
-extern char D_8011ACC0[];
+s32 tickPolyRow();
+s32 processPolySlot();
+extern u8 drawListCount;
+extern char polyRecords[];
+extern char drawListEntries[];
 inline static char *inline_fn(char *arg0)
 {
   return ((char *) arg0) + 2;
 }
 
-void func_800DC9C8(void)
+/* Walks the draw list entries and dispatches each command type (object chains, plain draw calls) to its draw routine, skipping disabled entries. */ void func_800DC9C8(void)
 {
-  s32 var_s3;
-  s32 var_s1;
-  s32 neg4;
-  s32 neg2;
+  s32 processedCount;
+  s32 entryIndex;
+  s32 sentinelA;
+  s32 sentinelB;
   s32 base;
-  s32 inner;
-  s32 inner_b1;
-  s32 temp_a0_2;
-  s32 temp_a0_3;
-  s32 var_a0;
-  s32 var_a0_2;
-  int temp_s0;
-  int temp_s0_2;
-  int temp_v0;
-  int temp_v0_2;
-  s32 temp_v1;
-  void *temp_a0;
+  s32 listEnd;
+  s32 listEndB;
+  s32 objIndexB;
+  s32 objIndex;
+  s32 listLinkB;
+  s32 listLink;
+  int nextLinkB;
+  int nextLink;
+  int entryLinkB;
+  int entryLink;
+  s32 entryType;
+  void *entry;
 
-  var_s1 = 0;
-  var_s3 = 0;
+  entryIndex = 0;
+  processedCount = 0;
   do {
-if (D_80117439 != 0)
+if (drawListCount != 0)
   {
-    neg4 = -4;
-    neg2 = -2;
-    base = (s32)D_80117458;
+    sentinelA = -4;
+    sentinelB = -2;
+    base = (s32)polyRecords;
     do
     {
-      temp_a0 = ((var_s1 & 0xFF) * 8) + D_8011ACC0;
-      temp_v1 = *((u8 *) (((char *) temp_a0) + 0));
-      if (temp_v1 == 0xFE) continue;
-      switch (temp_v1) {
+      entry = ((entryIndex & 0xFF) * 8) + drawListEntries;
+      entryType = *((u8 *) (((char *) entry) + 0));
+      if (entryType == 0xFE) continue;
+      switch (entryType) {
        case 0:
         { s16 case0_test;
-        temp_v0_2 = (s32)((u32)*((u16 *) (((char *) temp_a0) + 2)) << 16);
-        case0_test = temp_v0_2 >> 16;
-        var_a0_2 = temp_v0_2;
-        if (case0_test != neg4 && case0_test != neg2) {
-          inner=-2;
+        entryLink = (s32)((u32)*((u16 *) (((char *) entry) + 2)) << 16);
+        case0_test = entryLink >> 16;
+        listLink = entryLink;
+        if (case0_test != sentinelA && case0_test != sentinelB) {
+          listEnd=-2;
           do {
-            temp_a0_3 = var_a0_2 >> 0x10;
-            temp_s0_2 = *((u16 *) inline_fn((temp_a0_3 * 0x24) + base));
-            func_8005B7DC(temp_a0_3);
-            var_a0_2 = temp_s0_2 << 0x10;
-          } while (((s16) temp_s0_2) != inner);
+            objIndex = listLink >> 0x10;
+            nextLink = *((u16 *) inline_fn((objIndex * 0x24) + base));
+            func_8005B7DC(objIndex);
+            listLink = nextLink << 0x10;
+          } while (((s16) nextLink) != listEnd);
         }
         }
         break;
        case 1:
-        func_8005CED0(var_s1 & 0xFF);
+        func_8005CED0(entryIndex & 0xFF);
         break;
        case 2:
         { s16 case2_test;
-        temp_v0 = (s32)((u32)*((u16 *) (((char *) temp_a0) + 2)) << 16);
-        case2_test = temp_v0 >> 16;
-        var_a0 = temp_v0;
-        if (case2_test != neg4 && case2_test != neg2) {
-          inner_b1=-2;
+        entryLinkB = (s32)((u32)*((u16 *) (((char *) entry) + 2)) << 16);
+        case2_test = entryLinkB >> 16;
+        listLinkB = entryLinkB;
+        if (case2_test != sentinelA && case2_test != sentinelB) {
+          listEndB=-2;
           do {
-            temp_a0_2 = var_a0 >> 0x10;
-            temp_s0 = *((u16 *) (((char *) (base + temp_a0_2 * 0x24)) + 2));
-            func_800DD0DC(temp_a0_2);
-            var_a0 = temp_s0 << 0x10;
-          } while (((s16) temp_s0) != inner_b1);
+            objIndexB = listLinkB >> 0x10;
+            nextLinkB = *((u16 *) (((char *) (base + objIndexB * 0x24)) + 2));
+            tickPolyRow(objIndexB);
+            listLinkB = nextLinkB << 0x10;
+          } while (((s16) nextLinkB) != listEndB);
         }
         }
         break;
        case 3:
-        func_800DD890(var_s1 & 0xFF);
+        processPolySlot(entryIndex & 0xFF);
         break;
       }
-      var_s3 += 1;
+      processedCount += 1;
     }
-    while (var_s1++, ((u32) (var_s3 & 0xFF)) < ((u8) D_80117439));
+    while (entryIndex++, ((u32) (processedCount & 0xFF)) < ((u8) drawListCount));
   }
   } while (0);
 }

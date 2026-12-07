@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,13 +16,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern s32 D_8009A2F0;
-extern M2C_UNK D_800C6800;
-extern M2C_UNK D_800C6810;
+extern s32 piAccessQueueEnabled;
+extern M2C_UNK piMesgBuf;
+extern M2C_UNK __osPiAccessQueue;
 
-void func_80077D40(void) {
-    D_8009A2F0 = 1;
-    osCreateMesgQueue(&D_800C6810, &D_800C6800, 1);
-    osSendMesg(&D_800C6810, 0, 0);
+/* Enables parallel-interface access queueing and posts the initial access token to the queue. */ void func_80077D40(void) {
+    piAccessQueueEnabled = 1;
+    osCreateMesgQueue(&__osPiAccessQueue, &piMesgBuf, 1);
+    osSendMesg(&__osPiAccessQueue, 0, 0);
 }
 

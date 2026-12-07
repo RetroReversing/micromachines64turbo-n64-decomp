@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800BD3B0;
+extern s32 raceStopwatchSnapshot;
 
-void func_80040628(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x244) = (s32) D_800BD3B0;
+/* Copies the race stopwatch snapshot into the racer record at offset 0x244. */ void func_80040628(void *racer) {
+    M2C_FIELD(racer, s32 *, 0x244) = (s32) raceStopwatchSnapshot;
 }
 

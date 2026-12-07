@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,25 +18,25 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80038B7C(void *); /* matched callee */
-extern s32 D_80093278;
-extern void *D_80096A0C;
-extern s32 D_800974D0;
-extern s32 D_800974D4;
-extern s32 D_800974D8;
+void clearRacerSoundState(void *); /* matched callee */
+extern s32 raceHudPage;
+extern void *gameState;
+extern s32 gLastInputButtons;
+extern s32 gLastInputStickX;
+extern s32 gLastInputStickY;
 extern s32 D_800974DC;
 extern s32 D_800974E0;
 extern s32 D_800974E4;
 extern s8 D_800974E8;
-extern s8 D_800974E9;
+extern s8 gInputRunLength;
 extern s8 D_800974EA;
-extern s32 D_801E13E8;
-extern s32 D_801E13EC[];
+extern s32 gAltSoundRecord;
+extern s32 inputRecordCount[];
 extern s32 D_801E13F0;
-extern s32 D_801E13F4;
-extern s32 D_801E13F6;
-extern s32 D_801E13F8;
-extern s32 D_801E13FA;
+extern s32 inputRecordStickX;
+extern s32 inputRecordStickY;
+extern s32 inputRecordButtons;
+extern s32 inputRecordRunLength;
 extern s32 D_801E3334;
 extern s32 D_801E3340;
 extern s32 D_801E3342;
@@ -44,23 +44,23 @@ extern s32 D_801E3344;
 extern s32 D_801E3346;
 extern s32 D_80208418;
 
-void func_8006CC2C(void) {
-    s32 var_a0;
-    s32 var_v0;
-    s32 n;
+/* Copies live race HUD entries into the snapshot table and flags the end. */ void func_8006CC2C(void) {
+    s32 entryIndex;
+    s32 entryOffset;
+    s32 entryCount;
 
-    if (((*(s32 *)((s8 *)&D_801E13F0 + 0)) == D_80093278) && (((*(u8 *)((s8 *)D_80096A0C + 0x296C)) != 0) || ((*(u8 *)((s8 *)D_80096A0C + 0x71)) != 1))) {
-        if (((*(s32 *)((s8 *)&D_801E13E8 + 0)) != -1) && (((*(s32 *)((s8 *)&D_801E13E8 + 0x1F4C)) == -1) || ((*(s32 *)((s8 *)&D_801E13E8 + 0)) < (*(s32 *)((s8 *)&D_801E13E8 + 0x1F4C))))) {
-            for (var_a0 = 0; var_a0 < D_801E13EC[0]; var_a0++) {
-                var_v0 = var_a0 * 8;
-                *((s16 *)((s8 *)&D_801E3340 + var_v0)) = *((u16 *)((s8 *)&D_801E13F4 + var_v0));
-                *((s16 *)((s8 *)&D_801E3342 + var_v0)) = *((u16 *)((s8 *)&D_801E13F6 + var_v0));
-                *((s16 *)((s8 *)&D_801E3344 + var_v0)) = *((u16 *)((s8 *)&D_801E13F8 + var_v0));
-                *((s8 *)((s8 *)&D_801E3346 + var_v0)) = *((u8 *)((s8 *)&D_801E13FA + var_v0));
+    if (((*(s32 *)((s8 *)&D_801E13F0 + 0)) == raceHudPage) && (((*(u8 *)((s8 *)gameState + 0x296C)) != 0) || ((*(u8 *)((s8 *)gameState + 0x71)) != 1))) {
+        if (((*(s32 *)((s8 *)&gAltSoundRecord + 0)) != -1) && (((*(s32 *)((s8 *)&gAltSoundRecord + 0x1F4C)) == -1) || ((*(s32 *)((s8 *)&gAltSoundRecord + 0)) < (*(s32 *)((s8 *)&gAltSoundRecord + 0x1F4C))))) {
+            for (entryIndex = 0; entryIndex < inputRecordCount[0]; entryIndex++) {
+                entryOffset = entryIndex * 8;
+                *((s16 *)((s8 *)&D_801E3340 + entryOffset)) = *((u16 *)((s8 *)&inputRecordStickX + entryOffset));
+                *((s16 *)((s8 *)&D_801E3342 + entryOffset)) = *((u16 *)((s8 *)&inputRecordStickY + entryOffset));
+                *((s16 *)((s8 *)&D_801E3344 + entryOffset)) = *((u16 *)((s8 *)&inputRecordButtons + entryOffset));
+                *((s8 *)((s8 *)&D_801E3346 + entryOffset)) = *((u8 *)((s8 *)&inputRecordRunLength + entryOffset));
             }
-            n = D_801E13EC[0];
-            if (n < 0x3E7) {
-                *((u8 *)((s8 *)&D_801E3346 + (n * 8))) = 0xFF;
+            entryCount = inputRecordCount[0];
+            if (entryCount < 0x3E7) {
+                *((u8 *)((s8 *)&D_801E3346 + (entryCount * 8))) = 0xFF;
             }
             (*(s32 *)((s8 *)&D_801E3334 + 0)) = (s32) (*(s32 *)((s8 *)&D_801E3334 + (-0x1F4C)));
             (*(s32 *)((s8 *)&D_801E3334 + 8)) = (s32) (*(s32 *)((s8 *)&D_801E3334 + (-0x1F44)));
@@ -70,18 +70,18 @@ void func_8006CC2C(void) {
         (*(s32 *)((s8 *)&D_801E3334 + 0)) = -1;
     }
     if ((*(s32 *)((s8 *)&D_801E3334 + 0)) == -1) {
-        func_80038B7C(&D_80208418);
+        clearRacerSoundState(&D_80208418);
         D_800974EA = 0;
     }
-    (*(s32 *)((s8 *)&D_801E13F0 + 0)) = (s32) D_80093278;
+    (*(s32 *)((s8 *)&D_801E13F0 + 0)) = (s32) raceHudPage;
     (*(s32 *)((s8 *)&D_801E13F0 + (-4))) = 0;
     (*(s32 *)((s8 *)&D_801E13F0 + (-8))) = 0;
     (*(s32 *)((s8 *)&D_801E13F0 + 0x1F48)) = 0;
     D_800974E8 = 0;
-    D_800974E9 = 0;
-    D_800974D0 = 0;
-    D_800974D4 = 0;
-    D_800974D8 = 0;
+    gInputRunLength = 0;
+    gLastInputButtons = 0;
+    gLastInputStickX = 0;
+    gLastInputStickY = 0;
     D_800974DC = 0;
     D_800974E0 = 0;
     D_800974E4 = 0;

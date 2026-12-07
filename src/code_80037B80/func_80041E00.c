@@ -1,18 +1,18 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_80042154();
-s32 func_800449BC();
-extern s32 D_80094270;
-extern s32 D_8009427C;
-extern s32 D_801253C4;
-extern char D_8038F800[];
+s32 loadAssetPairToSlot();
+s32 loadAssetTableFromRom();
+extern s32 dmaHeapTop;
+extern s32 heapBase;
+extern s32 dmaHeapFree;
+extern char ramHeapEnd[];
 
-void func_80041E00(s32 arg0, s32 arg1) {
+/* Moves the DMA heap top to just past heapBase (16-byte aligned), loads the asset pair into the given slot, then records the DMA space left before the RAM heap end. */
+void func_80041E00(s32 slot, s32 assetId) {
     s32 x;
-    x = (D_8009427C + 0xF) & ~0xF;
-    x = (func_800449BC(x) + 0xF) & ~0xF;
-    D_80094270 = x;
-    func_80042154(arg0, arg1);
-    D_801253C4 = D_8038F800 - D_80094270;
+    x = (heapBase + 0xF) & ~0xF;
+    x = (loadAssetTableFromRom(x) + 0xF) & ~0xF;
+    dmaHeapTop = x;
+    loadAssetPairToSlot(slot, assetId);
+    dmaHeapFree = ramHeapEnd - dmaHeapTop;
 }
-

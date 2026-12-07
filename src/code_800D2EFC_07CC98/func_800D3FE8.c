@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,19 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_800CE9D0();                              /* extern */
-extern M2C_UNK func_800D3FBC;
+void *popFreeObjectNode();                              /* extern */
+extern M2C_UNK runSoundChannelVolume;
 
-void func_800D3FE8(s16 arg0, s16 arg1, void *arg2) {
-    void *temp_v0;
+/* Takes a free object node, stores the channel, volume and three parameter words in it, and queues it for runSoundChannelVolume. */ void func_800D3FE8(s16 channel, s16 volume, void *params) {
+    void *node;
 
-    temp_v0 = func_800CE9D0();
-    M2C_FIELD(temp_v0, s16 *, 0) = 0x16;
-    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &func_800D3FBC;
-    M2C_FIELD(temp_v0, s16 *, 0xC) = arg1;
-    M2C_FIELD(temp_v0, s16 *, 0xE) = arg0;
-    M2C_FIELD(temp_v0, s32 *, 0x10) = (s32) M2C_FIELD(arg2, s32 *, 0);
-    M2C_FIELD(temp_v0, s32 *, 0x14) = (s32) M2C_FIELD(arg2, s32 *, 4);
-    M2C_FIELD(temp_v0, s32 *, 0x18) = (s32) M2C_FIELD(arg2, s32 *, 8);
+    node = popFreeObjectNode();
+    M2C_FIELD(node, s16 *, 0) = 0x16;
+    M2C_FIELD(node, M2C_UNK **, 4) = &runSoundChannelVolume;
+    M2C_FIELD(node, s16 *, 0xC) = volume;
+    M2C_FIELD(node, s16 *, 0xE) = channel;
+    M2C_FIELD(node, s32 *, 0x10) = (s32) M2C_FIELD(params, s32 *, 0);
+    M2C_FIELD(node, s32 *, 0x14) = (s32) M2C_FIELD(params, s32 *, 4);
+    M2C_FIELD(node, s32 *, 0x18) = (s32) M2C_FIELD(params, s32 *, 8);
 }
 

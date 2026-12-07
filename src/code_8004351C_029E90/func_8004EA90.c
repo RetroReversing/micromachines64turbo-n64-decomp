@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,40 +14,40 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004AAC0(s16 *, M2C_UNK *);            /* extern */
-M2C_UNK func_8004B210(M2C_UNK *, s32 *);            /* extern */
-extern s32 D_800B8424;
-extern M2C_UNK D_800B8458;
-extern M2C_UNK D_800B8478;
-extern s32 D_800B84B0;
-extern M2C_UNK *D_800B8514;
+M2C_UNK buildRotationMatrix(s16 *, M2C_UNK *);            /* extern */
+M2C_UNK scaleThreeVec3ByAxis(M2C_UNK *, s32 *);            /* extern */
+extern s32 trackScale;
+extern M2C_UNK identityMatrix;
+extern M2C_UNK inverseScaleMatrix;
+extern s32 gRacerSegmentIndex;
+extern M2C_UNK *segmentGrid;
 extern M2C_UNK D_80209528;
-extern s32 D_80209534;
-extern s32 D_80209538;
+extern s32 trackScaleSetting;
+extern s32 lastTrackScale;
 
-void func_8004EA90(void) {
-    s32 sp10[3];
-    s16 sp20[3];
-    s32 temp_lo;
-    s32 temp_s0;
+/* Resets the segment index and builds the track's scale matrices from the track scale setting. */ void func_8004EA90(void) {
+    s32 inverseScaleVec[3];
+    s16 zeroAngles[3];
+    s32 inverseScale;
+    s32 scale;
 
-    D_800B84B0 = 0;
-    D_800B8514 = &D_80209528;
-    temp_s0 = D_80209534;
-    D_800B8424 = temp_s0;
-    sp20[0] = 0;
-    sp20[1] = 0;
-    sp20[2] = 0;
-    func_8004AAC0(sp20, &D_800B8478);
-    temp_lo = 0x01000000 / temp_s0;
-    sp10[0] = temp_lo;
-    sp10[1] = temp_lo;
-    sp10[2] = temp_lo;
-    func_8004B210(&D_800B8478, sp10);
-    sp20[0] = 0;
-    sp20[1] = 0;
-    sp20[2] = 0;
-    func_8004AAC0(sp20, &D_800B8458);
-    D_80209538 = temp_s0;
+    gRacerSegmentIndex = 0;
+    segmentGrid = &D_80209528;
+    scale = trackScaleSetting;
+    trackScale = scale;
+    zeroAngles[0] = 0;
+    zeroAngles[1] = 0;
+    zeroAngles[2] = 0;
+    buildRotationMatrix(zeroAngles, &inverseScaleMatrix);
+    inverseScale = 0x01000000 / scale;
+    inverseScaleVec[0] = inverseScale;
+    inverseScaleVec[1] = inverseScale;
+    inverseScaleVec[2] = inverseScale;
+    scaleThreeVec3ByAxis(&inverseScaleMatrix, inverseScaleVec);
+    zeroAngles[0] = 0;
+    zeroAngles[1] = 0;
+    zeroAngles[2] = 0;
+    buildRotationMatrix(zeroAngles, &identityMatrix);
+    lastTrackScale = scale;
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,27 +14,27 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80050B80(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_800B8450;
-extern M2C_UNK D_800B84F8;
+M2C_UNK projectSegmentZAtTargetX(M2C_UNK *);                   /* extern */
+extern M2C_UNK racerTargetX;
+extern M2C_UNK racerBoundaryX;
 extern s16 D_800B8532;
 extern s16 D_800B853E;
 extern s16 D_800B8540;
 
-s32 func_8004F8C0(void) {
-    s32 var_v0;
+/* Projects the boundary segment onto the target X and returns 1 when the resulting Z lies between the two limits (D_800B8540 and D_800B8532), else 0. */ s32 func_8004F8C0(void) {
+    s32 inRange;
 
-    M2C_FIELD(&D_800B8450, s32 *, 0) = (s32) D_800B853E;
-    func_80050B80(&D_800B84F8);
-    var_v0 = 0;
-    if (M2C_FIELD(&D_800B8450, s32 *, 4) >= D_800B8540) {
-        var_v0 = 0;
-        if (D_800B8532 < M2C_FIELD(&D_800B8450, s32 *, 4)) {
-            return var_v0;
+    M2C_FIELD(&racerTargetX, s32 *, 0) = (s32) D_800B853E;
+    projectSegmentZAtTargetX(&racerBoundaryX);
+    inRange = 0;
+    if (M2C_FIELD(&racerTargetX, s32 *, 4) >= D_800B8540) {
+        inRange = 0;
+        if (D_800B8532 < M2C_FIELD(&racerTargetX, s32 *, 4)) {
+            return inRange;
         }
-        var_v0 = 1;
-        return var_v0;
+        inRange = 1;
+        return inRange;
     }
-    return var_v0;
+    return inRange;
 }
 

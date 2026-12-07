@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,27 +14,27 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80062B8C();
+s32 drawRaceTimeHud();
 
-void func_80063270(void *arg0, s32 arg1, s16 arg2) {
-    s32 var_a3;
-    s32 var_v1;
+/* Drops leading zero digits from the race time, shifts the start x to match, and draws it. */ void func_80063270(void *timeDigits, s32 x, s16 y) {
+    s32 leadingZeros;
+    s32 xShift;
 
-    var_a3 = 1;
-    var_v1 = -0xD;
-    if ((*(u8 *)((s8 *)arg0 + 0x18)) == 0) {
-        var_v1 = 1;
+    leadingZeros = 1;
+    xShift = -0xD;
+    if ((*(u8 *)((s8 *)timeDigits + 0x18)) == 0) {
+        xShift = 1;
     } else {
-        var_a3 = 0;
+        leadingZeros = 0;
     }
-    if (var_a3 > 0 & ((*(u8 *)((s8 *)arg0 + 0x19)) == 0)) {
-        var_v1 += 0x15;
+    if (leadingZeros > 0 & ((*(u8 *)((s8 *)timeDigits + 0x19)) == 0)) {
+        xShift += 0x15;
     } else {
-        var_a3 = 0;
+        leadingZeros = 0;
     }
-    do { if (var_a3 > 0 & ((*(u8 *)((s8 *)arg0 + 0x1A)) == 0)) {
-        var_v1 += 0xE;
+    do { if (leadingZeros > 0 & ((*(u8 *)((s8 *)timeDigits + 0x1A)) == 0)) {
+        xShift += 0xE;
     } } while (0);
-    func_80062B8C(arg0, (s16) (arg1 - var_v1), arg2, var_a3);
+    drawRaceTimeHud(timeDigits, (s16) (x - xShift), y, leadingZeros);
 }
 

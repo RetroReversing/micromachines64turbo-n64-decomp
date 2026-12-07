@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* identical to osRestoreInt in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __scMain in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -44,7 +44,7 @@ extern void __scHandleRetrace(OSSched*);
 extern void __scHandleRSP(OSSched*);
 extern void __scHandleRDP(OSSched*);
 
-/* Scheduler thread loop: waits for scheduler messages, dispatches retrace, RSP and RDP events to their handlers, and forwards the 0x29D message to every registered client. */ /* Scheduler thread loop: waits for retrace, RSP and RDP messages and dispatches each to its handler; on a frame-done message it notifies every registered client. */ void __scMain(void* schedArg) {
+/* Scheduler thread loop: dispatches retrace, RSP and RDP messages to their handlers, and notifies every registered client on a frame-done message. */ /* Scheduler thread loop: waits for scheduler messages, dispatches retrace, RSP and RDP events to their handlers, and forwards the 0x29D message to every registered client. */ /* Scheduler thread loop: waits for retrace, RSP and RDP messages and dispatches each to its handler; on a frame-done message it notifies every registered client. */ void __scMain(void* schedArg) {
     s32 msg;
     OSSched* sched = (OSSched*)schedArg;
     OSClient* client;

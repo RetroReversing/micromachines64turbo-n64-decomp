@@ -1,25 +1,25 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-s16 func_80057108(u8);
-void func_800578C4(void *, s16, s16);
-void func_80057B60(u8 *, void *, s32);
-s32 func_800E6A94();
-s32 func_800E8B6C(s32);
-void *func_800EA908(s16);
-M2C_UNK func_800EFB58(void *, M2C_UNK, M2C_UNK);
-void func_8022489C_code_80222D60(void *, s16, s16);
-void func_80224D84_code_80222D60(s32, void *, M2C_UNK);
-void func_80225034_code_80222D60(void *, s32, s32);
-extern M2C_UNK D_800BBB50;
-extern M2C_UNK D_800BBC00;
+s16 getHudSlotValue(u8);
+void setHudElementPos(void *, s16, s16);
+void drawHudText(u8 *, void *, s32);
+s32 updateMenuTransition();
+s32 getHudTableValue(s32);
+void *getHudString(s16);
+M2C_UNK emitRacerDisplayList(void *, M2C_UNK, M2C_UNK);
+void setMenuHudPos(void *, s16, s16);
+void drawMenuCursor(s32, void *, M2C_UNK);
+void drawPulsingHighlight(void *, s32, s32);
+extern M2C_UNK slotTable;
+extern M2C_UNK raceEndRows;
 extern M2C_UNK D_800BBD88;
 extern M2C_UNK D_800BBD8C;
 extern M2C_UNK D_800BBD9C;
 extern M2C_UNK D_800BBD9E;
 extern u8 D_800BBE0C;
-extern M2C_UNK D_800BBE10;
+extern M2C_UNK selectGridPanels;
 extern f64 D_80222C60;
 extern f64 D_80222C68;
 extern f64 D_80222C70;
@@ -30,79 +30,79 @@ extern s32 D_8022841C;
 extern s32 D_80228420;
 
 static inline int repair_nonzero(int value) { return value != 0; }
-s32 func_80223D2C_code_80222D60(void) {
+/* Per-frame update of the race HUD slots: feeds the racer entries from the HUD source values, advances the sample counters and redraws each racer row. */ s32 func_80223D2C_code_80222D60(void) {
     s16 temp_a0;
-    s16 temp_s3;
-    s32 a0_val;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-    s32 temp_v1;
-    s32 var_a0;
-    s32 var_a1;
-    s32 var_a1_2;
-    s32 var_s1;
+    s16 slotId;
+    s32 slotValue;
+    s32 frameCounter;
+    s32 nextCounter;
+    s32 entryOffset;
+    s32 dispOffset;
+    s32 posX;
+    s32 highlight;
+    s32 entryIndex;
     
-    void *temp_s0;
-    void *temp_v0;
-    s32 byte;
+    void *racerRec;
+    void *entryPtr;
+    s32 hudMode;
     f64 c0, c1, c2, c3;
 
-    func_80057108(M2C_FIELD(&D_800BBE10, u8 *, 0));
-    temp_s3 = func_80057108(M2C_FIELD(&D_800BBE10, u8 *, 1));
-    temp_a0 = func_80057108(M2C_FIELD(&D_800BBE10, u8 *, 2));
-    a0_val = temp_a0;
-    var_a1 = temp_s3 << 0x10;
-    byte = M2C_FIELD(&D_800BBE10, u8 *, -2);
-    if (byte < 3) {
-        if (repair_nonzero(byte)) {
-            var_s1 = 2;
-            if (M2C_FIELD(&D_800BBE10, u8 *, -4) != 7) {
-                var_s1 = D_800BBE0C == 5;
+    getHudSlotValue(M2C_FIELD(&selectGridPanels, u8 *, 0));
+    slotId = getHudSlotValue(M2C_FIELD(&selectGridPanels, u8 *, 1));
+    temp_a0 = getHudSlotValue(M2C_FIELD(&selectGridPanels, u8 *, 2));
+    slotValue = temp_a0;
+    posX = slotId << 0x10;
+    hudMode = M2C_FIELD(&selectGridPanels, u8 *, -2);
+    if (hudMode < 3) {
+        if (repair_nonzero(hudMode)) {
+            entryIndex = 2;
+            if (M2C_FIELD(&selectGridPanels, u8 *, -4) != 7) {
+                entryIndex = D_800BBE0C == 5;
             }
-            temp_v1 = var_s1 * 0x2C;
-            temp_v0 = (void *)((s8 *)&D_800BBB50 + temp_v1);
-            *(s32 *)((s8 *)temp_v0 + 0x244) = a0_val;
-            *(s32 *)((s8 *)temp_v0 + 0x240) = a0_val;
-            *(s32 *)((s8 *)&D_800BBD8C + temp_v1) = a0_val;
-            *(s16 *)((s8 *)&D_800BBD9C + temp_v1) = (s16)(s32)((((((f64)(f32)*(s32 *)&D_80228378[D_8022841C]) * D_80222C60) / D_80222C68) * D_80222C70) / D_80222C78);
-            *(s16 *)((s8 *)&D_800BBD9E + temp_v1) = (s16)(s32)((((((f64)(f32)*(s32 *)&D_80228378[D_80228420]) * D_80222C60) / D_80222C68) * D_80222C70) / D_80222C78);
-            temp_v0_2 = D_80228418 + 1;
-            D_80228418 = temp_v0_2;
-            if (temp_v0_2 == 2) {
+            entryOffset = entryIndex * 0x2C;
+            entryPtr = (void *)((s8 *)&slotTable + entryOffset);
+            *(s32 *)((s8 *)entryPtr + 0x244) = slotValue;
+            *(s32 *)((s8 *)entryPtr + 0x240) = slotValue;
+            *(s32 *)((s8 *)&D_800BBD8C + entryOffset) = slotValue;
+            *(s16 *)((s8 *)&D_800BBD9C + entryOffset) = (s16)(s32)((((((f64)(f32)*(s32 *)&D_80228378[D_8022841C]) * D_80222C60) / D_80222C68) * D_80222C70) / D_80222C78);
+            *(s16 *)((s8 *)&D_800BBD9E + entryOffset) = (s16)(s32)((((((f64)(f32)*(s32 *)&D_80228378[D_80228420]) * D_80222C60) / D_80222C68) * D_80222C70) / D_80222C78);
+            frameCounter = D_80228418 + 1;
+            D_80228418 = frameCounter;
+            if (frameCounter == 2) {
                 D_80228418 = 0;
-                temp_v0_3 = D_8022841C + 1;
-                D_8022841C = temp_v0_3;
+                nextCounter = D_8022841C + 1;
+                D_8022841C = nextCounter;
                 D_80228420 += 1;
-                if (temp_v0_3 >= 0x28) {
+                if (nextCounter >= 0x28) {
                     D_8022841C = 0;
                 }
                 if (D_80228420 >= 0x28) {
                     D_80228420 = 0;
                 }
             }
-            var_a0 = var_s1 * 2;
-            func_800EFB58(((((var_a0 + var_s1) * 4) - var_s1) * 4) + (void *)&D_800BBD88, 3, 0);
-            var_a1 = temp_s3 << 0x10;
+            dispOffset = entryIndex * 2;
+            emitRacerDisplayList(((((dispOffset + entryIndex) * 4) - entryIndex) * 4) + (void *)&D_800BBD88, 3, 0);
+            posX = slotId << 0x10;
         }
     }
-    func_800578C4(&D_800BBB50, var_a1 >> 0x10, 0);
-    func_80057B60(func_800EA908(0xC5), &D_800BBB50, 0x7FD);
-    var_s1 = 0;
-    for (; var_s1 < 7; var_s1++) {
-        temp_s0 = (void *)((s8 *)&D_800BBC00 + (((var_s1 * 8) - var_s1) * 8));
-        func_8022489C_code_80222D60(temp_s0, temp_s3, 0);
+    setHudElementPos(&slotTable, posX >> 0x10, 0);
+    drawHudText(getHudString(0xC5), &slotTable, 0x7FD);
+    entryIndex = 0;
+    for (; entryIndex < 7; entryIndex++) {
+        racerRec = (void *)((s8 *)&raceEndRows + (((entryIndex * 8) - entryIndex) * 8));
+        setMenuHudPos(racerRec, slotId, 0);
         { void *dst;
           s32 current;
-          dst = temp_s0;
-          var_a1_2 = 0;
-          if (M2C_FIELD(&D_800BBC00, u8 *, 0x20E) == 1) {
-            current = M2C_FIELD(&D_800BBC00, u8 *, 0x20F);
-            do { var_a1_2 = current == var_s1; } while (0);
+          dst = racerRec;
+          highlight = 0;
+          if (M2C_FIELD(&raceEndRows, u8 *, 0x20E) == 1) {
+            current = M2C_FIELD(&raceEndRows, u8 *, 0x20F);
+            do { highlight = current == entryIndex; } while (0);
           }
-          func_80225034_code_80222D60(dst, var_a1_2, 0x1000);
+          drawPulsingHighlight(dst, highlight, 0x1000);
         }
-        func_80224D84_code_80222D60(func_800E8B6C(var_s1), (void *)((s8 *)&D_800BBC00 + (var_s1 * 0x38)), 0x7FF);
+        drawMenuCursor(getHudTableValue(entryIndex), (void *)((s8 *)&raceEndRows + (entryIndex * 0x38)), 0x7FF);
     }
-    return func_800E6A94() & 0xFF;
+    return updateMenuTransition() & 0xFF;
 }
 

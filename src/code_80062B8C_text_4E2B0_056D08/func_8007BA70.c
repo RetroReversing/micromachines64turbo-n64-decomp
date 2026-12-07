@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,15 +16,15 @@ typedef s32 M2C_UNK32;
 
 s32 __osDisableInt();
 M2C_UNK __osRestoreInt(s32);
-extern void *D_80099120;
+extern void *__osViCurr;
 
-s32 func_8007BA70(void) {
-    s32 saved;
-    s32 temp_s0;
+/* Reads the VI frame counter from the current VI context with interrupts masked. */ s32 func_8007BA70(void) {
+    s32 oldStatus;
+    s32 frameCount;
 
-    saved = __osDisableInt();
-    temp_s0 = M2C_FIELD(D_80099120, s32 *, 4);
-    __osRestoreInt(saved);
-    return temp_s0;
+    oldStatus = __osDisableInt();
+    frameCount = M2C_FIELD(__osViCurr, s32 *, 4);
+    __osRestoreInt(oldStatus);
+    return frameCount;
 }
 

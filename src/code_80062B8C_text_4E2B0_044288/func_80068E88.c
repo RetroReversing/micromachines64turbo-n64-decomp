@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,19 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800BE1E8;
-extern void *D_800BE1EC;
+extern void *freeTriggerList;
+extern void *activeTriggerList;
 
-void *func_80068E88(void) {
-    void *temp_v1;
+/* Takes the first node off the free trigger list, pushes it onto the active list, and returns it (NULL if none are free). */ void *func_80068E88(void) {
+    void *node;
 
-    temp_v1 = D_800BE1E8;
-    if (temp_v1 != NULL) {
-        D_800BE1E8 = M2C_FIELD(temp_v1, M2C_UNK **, 0xC);
-        M2C_FIELD(temp_v1, M2C_UNK **, 0xC) = (void *) D_800BE1EC;
-        D_800BE1EC = temp_v1;
-        M2C_FIELD(temp_v1, s32 *, 4) = 0;
+    node = freeTriggerList;
+    if (node != NULL) {
+        freeTriggerList = M2C_FIELD(node, M2C_UNK **, 0xC);
+        M2C_FIELD(node, M2C_UNK **, 0xC) = (void *) activeTriggerList;
+        activeTriggerList = node;
+        M2C_FIELD(node, s32 *, 4) = 0;
     }
-    return temp_v1;
+    return node;
 }
 

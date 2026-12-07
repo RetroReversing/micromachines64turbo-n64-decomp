@@ -1,39 +1,39 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_80065AD8(void *, s32, s32, u32);
-extern s8 D_800BD2A2;
-extern s32 D_800BD2B8;
-extern s32 D_800BD2D8;
-extern s32 D_800BD310;
-extern u32 D_800BD314;
+s32 splitTimeDigits(void *, s32, s32, u32);
+extern s8 raceSplitRecorded;
+extern s32 raceStopwatchHi;
+extern s32 raceSplitTimeHi;
+extern s32 raceSplitStartHi;
+extern u32 raceSplitStartLo;
 
-void func_80065F30(void)
+/* Computes the 64-bit time since the last split into raceSplitTime, passes it to the callee, then stores the current stopwatch as the new split start. */ void func_80065F30(void)
 {
-    s32 *base_dst = &D_800BD2D8;
-    s32 *base_src = &D_800BD2B8;
-    s32 *dst_hi = (s32 *)((char *)base_dst + 4);
-    char *src_hi = (char *)base_src + 4;
-    s32 temp_v0;
-    s32 temp_v1;
-    s32 temp_a1;
-    s32 temp_a2;
-    s32 temp_a3;
+    s32 *splitTime = &raceSplitTimeHi;
+    s32 *stopwatch = &raceStopwatchHi;
+    s32 *splitTimeLo = (s32 *)((char *)splitTime + 4);
+    char *stopwatchLo = (char *)stopwatch + 4;
+    s32 hiWord;
+    s32 loWord;
+    s32 borrow;
+    s32 startHi;
+    s32 startLo;
 
-    temp_v0 = *(s32 *)base_src;
-    temp_v1 = *(s32 *)src_hi;
-    temp_a2 = D_800BD310;
-    temp_a3 = D_800BD314;
-    temp_a1 = (u32)temp_v1 < (u32)temp_a3;
-    temp_v1 -= temp_a3;
-    temp_v0 -= temp_a2;
-    temp_v0 -= temp_a1;
-    *base_dst = temp_v0;
-    *dst_hi = temp_v1;
-    func_80065AD8(base_dst - 2, temp_a1, temp_a2, temp_a3);
-    temp_v0 = *(s32 *)base_src;
-    temp_v1 = *(s32 *)src_hi;
-    D_800BD310 = temp_v0;
-    D_800BD314 = temp_v1;
-    D_800BD2A2 = 1;
+    hiWord = *(s32 *)stopwatch;
+    loWord = *(s32 *)stopwatchLo;
+    startHi = raceSplitStartHi;
+    startLo = raceSplitStartLo;
+    borrow = (u32)loWord < (u32)startLo;
+    loWord -= startLo;
+    hiWord -= startHi;
+    hiWord -= borrow;
+    *splitTime = hiWord;
+    *splitTimeLo = loWord;
+    splitTimeDigits(splitTime - 2, borrow, startHi, startLo);
+    hiWord = *(s32 *)stopwatch;
+    loWord = *(s32 *)stopwatchLo;
+    raceSplitStartHi = hiWord;
+    raceSplitStartLo = loWord;
+    raceSplitRecorded = 1;
 }
 

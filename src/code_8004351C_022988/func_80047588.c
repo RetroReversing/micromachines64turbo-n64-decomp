@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,21 +14,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80094434;
-extern M2C_UNK D_80094444;
-extern s8 D_8009444C;
-extern s32 D_800B2FD8;
-extern s32 D_800B2FE4;
+extern M2C_UNK cameraOffsetVec;
+extern M2C_UNK cameraSwayOffset;
+extern s8 cameraAssistEnabled;
+extern s32 cameraSwayVelocity;
+extern s32 cameraAssistLevel;
 
 void func_80047588(s32 arg0) {
-    M2C_FIELD(&D_80094434, s16 *, 0) = 0;
-    M2C_FIELD(&D_80094434, s16 *, 2) = 0;
-    M2C_FIELD(&D_80094434, s16 *, 4) = 0;
-    D_8009444C = 1;
-    M2C_FIELD(&D_80094444, s32 *, 0) = 0;
-    M2C_FIELD(&D_80094444, s32 *, -8) = 0;
-    M2C_FIELD(&D_80094444, s32 *, -4) = 0;
-    D_800B2FD8 = -arg0;
-    D_800B2FE4 = 0;
+    M2C_FIELD(&cameraOffsetVec, s16 *, 0) = 0;
+    M2C_FIELD(&cameraOffsetVec, s16 *, 2) = 0;
+    M2C_FIELD(&cameraOffsetVec, s16 *, 4) = 0;
+    cameraAssistEnabled = 1;
+    M2C_FIELD(&cameraSwayOffset, s32 *, 0) = 0;
+    M2C_FIELD(&cameraSwayOffset, s32 *, -8) = 0;
+    M2C_FIELD(&cameraSwayOffset, s32 *, -4) = 0;
+    cameraSwayVelocity = -arg0;
+    cameraAssistLevel = 0;
 }
 

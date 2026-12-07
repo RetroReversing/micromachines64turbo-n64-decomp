@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_800CE9D0();                              /* extern */
-extern M2C_UNK func_800D3AC0;
+void *popFreeObjectNode();                              /* extern */
+extern M2C_UNK advanceScriptNode;
 
-void func_800D3BD0(void) {
-    void *temp_v0;
+/* Pops a free object node and sets it up to call advanceScriptNode on each update, starting with cleared counters. */ void func_800D3BD0(void) {
+    void *node;
 
-    temp_v0 = func_800CE9D0();
-    M2C_FIELD(temp_v0, s16 *, 0) = 0xF;
-    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &func_800D3AC0;
-    M2C_FIELD(temp_v0, s16 *, 0x1C) = 0;
-    M2C_FIELD(temp_v0, s16 *, 0x1E) = 0;
+    node = popFreeObjectNode();
+    M2C_FIELD(node, s16 *, 0) = 0xF;
+    M2C_FIELD(node, M2C_UNK **, 4) = &advanceScriptNode;
+    M2C_FIELD(node, s16 *, 0x1C) = 0;
+    M2C_FIELD(node, s16 *, 0x1E) = 0;
 }
 

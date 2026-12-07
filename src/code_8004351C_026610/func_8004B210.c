@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8004B210(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s16 *, 0) = (s16) ((s32) (M2C_FIELD(arg0, s16 *, 0) * M2C_FIELD(arg1, s32 *, 0)) >> 0xC);
-    M2C_FIELD(arg0, s16 *, 2) = (s16) ((s32) (M2C_FIELD(arg0, s16 *, 2) * M2C_FIELD(arg1, s32 *, 4)) >> 0xC);
-    M2C_FIELD(arg0, s16 *, 4) = (s16) ((s32) (M2C_FIELD(arg0, s16 *, 4) * M2C_FIELD(arg1, s32 *, 8)) >> 0xC);
-    M2C_FIELD(arg0, s16 *, 6) = (s16) ((s32) (M2C_FIELD(arg0, s16 *, 6) * M2C_FIELD(arg1, s32 *, 0)) >> 0xC);
-    M2C_FIELD(arg0, s16 *, 8) = (s16) ((s32) (M2C_FIELD(arg0, s16 *, 8) * M2C_FIELD(arg1, s32 *, 4)) >> 0xC);
-    M2C_FIELD(arg0, s16 *, 0xA) = (s16) ((s32) (M2C_FIELD(arg0, s16 *, 0xA) * M2C_FIELD(arg1, s32 *, 8)) >> 0xC);
-    M2C_FIELD(arg0, s16 *, 0xC) = (s16) ((s32) (M2C_FIELD(arg0, s16 *, 0xC) * M2C_FIELD(arg1, s32 *, 0)) >> 0xC);
-    M2C_FIELD(arg0, s16 *, 0xE) = (s16) ((s32) (M2C_FIELD(arg0, s16 *, 0xE) * M2C_FIELD(arg1, s32 *, 4)) >> 0xC);
-    M2C_FIELD(arg0, s16 *, 0x10) = (s16) ((s32) (M2C_FIELD(arg0, s16 *, 0x10) * M2C_FIELD(arg1, s32 *, 8)) >> 0xC);
+/* Scales three packed s16 xyz vectors per axis by the 4.12 fixed-point factors in axisScale[0..2]. */ void func_8004B210(void *vecs, void *axisScale) {
+    M2C_FIELD(vecs, s16 *, 0) = (s16) ((s32) (M2C_FIELD(vecs, s16 *, 0) * M2C_FIELD(axisScale, s32 *, 0)) >> 0xC);
+    M2C_FIELD(vecs, s16 *, 2) = (s16) ((s32) (M2C_FIELD(vecs, s16 *, 2) * M2C_FIELD(axisScale, s32 *, 4)) >> 0xC);
+    M2C_FIELD(vecs, s16 *, 4) = (s16) ((s32) (M2C_FIELD(vecs, s16 *, 4) * M2C_FIELD(axisScale, s32 *, 8)) >> 0xC);
+    M2C_FIELD(vecs, s16 *, 6) = (s16) ((s32) (M2C_FIELD(vecs, s16 *, 6) * M2C_FIELD(axisScale, s32 *, 0)) >> 0xC);
+    M2C_FIELD(vecs, s16 *, 8) = (s16) ((s32) (M2C_FIELD(vecs, s16 *, 8) * M2C_FIELD(axisScale, s32 *, 4)) >> 0xC);
+    M2C_FIELD(vecs, s16 *, 0xA) = (s16) ((s32) (M2C_FIELD(vecs, s16 *, 0xA) * M2C_FIELD(axisScale, s32 *, 8)) >> 0xC);
+    M2C_FIELD(vecs, s16 *, 0xC) = (s16) ((s32) (M2C_FIELD(vecs, s16 *, 0xC) * M2C_FIELD(axisScale, s32 *, 0)) >> 0xC);
+    M2C_FIELD(vecs, s16 *, 0xE) = (s16) ((s32) (M2C_FIELD(vecs, s16 *, 0xE) * M2C_FIELD(axisScale, s32 *, 4)) >> 0xC);
+    M2C_FIELD(vecs, s16 *, 0x10) = (s16) ((s32) (M2C_FIELD(vecs, s16 *, 0x10) * M2C_FIELD(axisScale, s32 *, 8)) >> 0xC);
 }
 

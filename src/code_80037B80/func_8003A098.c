@@ -1,39 +1,39 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 func_80028B4C();
 s32 func_80028BDC();
-s16 func_80039D4C();
+s16 readRomTextParam();
 extern char D_80026718[];
-extern s16 D_80094030;
-extern s16 D_80094120;
-extern s32 D_800B2824;
-extern u8 D_800B2828;
+extern s16 gRaceStandardsA;
+extern s16 gRaceStandardsB;
+extern s32 romReadPos;
+extern u8 gTurboParamEndFlag;
 
-void func_8003A098(void) {
-u8 held_59 = 59;
+/* Reads race standards from RaceStandards.c in ROM: fills gRaceStandardsA with 16-bit values up to the end flag, then fills gRaceStandardsB the same way. */ /* Reads the race standards table from RaceStandards.c in ROM: a header value, then a list of 16-bit values into gRaceStandardsA, then a second list into gRaceStandardsB, each list ended by a terminator flag. */ void func_8003A098(void) {
+u8 terminator = 59;
 
-    char *var_s1;
+    char *dst;
     
-    u16 var_v1;
-    s16 var_v1_2;
+    u16 valueA;
+    s16 valueB;
 
-    do { D_800B2824 = func_80028B4C(D_80026718, 0, 0);
-    var_s1 = &D_80094030;
-    var_v1 = func_80039D4C(0x3B);
+    do { romReadPos = func_80028B4C(D_80026718, 0, 0);
+    dst = &gRaceStandardsA;
+    valueA = readRomTextParam(0x3B);
     do {
-        *(s16 *)var_s1 = var_v1;
-        var_v1 = func_80039D4C(held_59);
-        var_s1 += 2;
-    } while (D_800B2828 == 0); } while (0);
-    func_80039D4C(held_59);
-    var_s1 = &D_80094120;
-    var_v1_2 = func_80039D4C(held_59);
+        *(s16 *)dst = valueA;
+        valueA = readRomTextParam(terminator);
+        dst += 2;
+    } while (gTurboParamEndFlag == 0); } while (0);
+    readRomTextParam(terminator);
+    dst = &gRaceStandardsB;
+    valueB = readRomTextParam(terminator);
     do {
-        *(s16 *)var_s1 = var_v1_2;
-        var_v1_2 = func_80039D4C(held_59);
-        var_s1 += 2;
-    } while (D_800B2828 == 0);
-    func_80028BDC(D_800B2824);
+        *(s16 *)dst = valueB;
+        valueB = readRomTextParam(terminator);
+        dst += 2;
+    } while (gTurboParamEndFlag == 0);
+    func_80028BDC(romReadPos);
 }
 

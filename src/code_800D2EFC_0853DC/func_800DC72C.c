@@ -1,33 +1,33 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_8002A714();
+s32 transformVec3ByMat3();
 s32 guMtxL2F();
 extern f32 D_800CD8B0;
 extern f32 D_800CD8B4;
-extern char D_80117440[];
-extern char D_8011744C[];
-extern f32 D_8011AC98[3][3];
-extern s32 D_80125354;
+extern char gEnvVecA[];
+extern char gEnvVecB[];
+extern f32 gViewRotation[3][3];
+extern s32 viewMatrix;
 
-void func_800DC72C(void) {
-    f32 mtx[4][4];
-    f32 sp50[3];
-    f32 temp_fs0;
-    u8 i;
-    u8 j;
+/* Copies the view matrix rotation into gViewRotation, then rotates the two environment-map directions into view space. */ void func_800DC72C(void) {
+    f32 viewMtx[4][4];
+    f32 dirVec[3];
+    f32 dirScale;
+    u8 row;
+    u8 col;
 
-    guMtxL2F(mtx, D_80125354);
-    for (i = 0; i < 3; i++) {
-        for (j = 0; j < 3; j++) {
-            D_8011AC98[i][j] = mtx[j][i];
+    guMtxL2F(viewMtx, viewMatrix);
+    for (row = 0; row < 3; row++) {
+        for (col = 0; col < 3; col++) {
+            gViewRotation[row][col] = viewMtx[col][row];
         }
     }
-    sp50[0] = D_800CD8B0;
-    temp_fs0 = D_800CD8B4;
-    sp50[1] = temp_fs0;
-    sp50[2] = 0.0f;
-    func_8002A714(D_8011AC98, sp50, D_80117440);
-    sp50[0] = temp_fs0;
-    func_8002A714(D_8011AC98, sp50, D_8011744C);
+    dirVec[0] = D_800CD8B0;
+    dirScale = D_800CD8B4;
+    dirVec[1] = dirScale;
+    dirVec[2] = 0.0f;
+    transformVec3ByMat3(gViewRotation, dirVec, gEnvVecA);
+    dirVec[0] = dirScale;
+    transformVec3ByMat3(gViewRotation, dirVec, gEnvVecB);
 }
 

@@ -1,97 +1,98 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_8004BAEC(s32 *, s16 *, s16 *);
-extern s32 D_800958FC;
-extern s32 D_8009591C;
-extern s32 D_800B3800;
-extern s32 D_800B3804;
-extern s32 D_800B3808;
+s32 transformShortVec3ByMatrix(s32 *, s16 *, s16 *);
+extern s32 normalMatrix;
+extern s32 lightSpaceMatrix;
+extern s32 lightBiasX;
+extern s32 lightBiasY;
+extern s32 lightBiasZ;
 inline static int inline_fn(s32 arg0)
 {
-  return arg0 + D_800B3804;
+  return arg0 + lightBiasY;
 }
 
-void func_8004BD84(s16 *arg0, void *arg1, void *arg2)
+/* Lights a vertex colour from its normal (through two matrices and a per-channel bias), then modulates the base colour by that light and clamps each channel to 0..255. */
+void func_8004BD84(s16 *normal, void *baseColor, void *outColor)
 {
-  char sp10[0x8];
-  s16 sp18[3];
-  s32 temp_v1;
-  s32 temp_v1_2;
-  s32 temp_v1_3;
-  s32 temp_v1_4;
-  s32 temp_v1_5;
-  s32 var_v0;
-  s32 var_v0_2;
-  s32 var_v0_3;
-  s32 var_v0_4;
-  s32 var_v0_5;
-  s32 var_v0_6;
-  s32 temp;
-  s32 temp2;
-  func_8004BAEC(&D_800958FC, arg0, sp10);
-  func_8004BAEC(&D_8009591C, sp10, sp18);
-  temp_v1 = ((s32) (sp18[0] + D_800B3800)) >> 4;
-  temp_v1_2 = temp_v1;
-  if (temp_v1_2 >= 0x100)
+  char transformed[0x8];
+  s16 lightDir[3];
+  s32 lightR;
+  s32 clampTmp;
+  s32 lightBValue;
+  s32 clampedR;
+  s32 clampedG;
+  s32 clampedB;
+  s32 shadedR;
+  s32 shadedValue;
+  s32 finalR;
+  s32 finalG;
+  s32 finalB;
+  s32 lightG;
+  s32 lightB;
+  transformShortVec3ByMatrix(&normalMatrix, normal, transformed);
+  transformShortVec3ByMatrix(&lightSpaceMatrix, transformed, lightDir);
+  lightR = ((s32) (lightDir[0] + lightBiasX)) >> 4;
+  clampTmp = lightR;
+  if (clampTmp >= 0x100)
   {
-    temp_v1_2 = (var_v0 = 0xFF);
+    clampTmp = (clampedR = 0xFF);
   }
   else
   {
-    var_v0 = temp_v1_2;
+    clampedR = clampTmp;
   }
-  *((u8 *) (((char *) arg2) + 0)) = (u8) var_v0;
-  temp = ((s32) (sp18[1] + D_800B3804)) >> 4;
-  temp_v1_2 = temp;
-  if (temp_v1_2 >= 0x100)
+  *((u8 *) (((char *) outColor) + 0)) = (u8) clampedR;
+  lightG = ((s32) (lightDir[1] + lightBiasY)) >> 4;
+  clampTmp = lightG;
+  if (clampTmp >= 0x100)
   {
-    temp_v1_2 = (var_v0_2 = 0xFF);
+    clampTmp = (clampedG = 0xFF);
   }
   else
   {
-    var_v0_2 = temp_v1_2;
+    clampedG = clampTmp;
   }
-  *((u8 *) (((char *) arg2) + 1)) = (u8) var_v0_2;
-  temp2 = ((s32) (sp18[2] + D_800B3808)) >> 4;
-  temp_v1_3 = temp2;
-  do { if (temp_v1_3 >= 0x100)
+  *((u8 *) (((char *) outColor) + 1)) = (u8) clampedG;
+  lightB = ((s32) (lightDir[2] + lightBiasZ)) >> 4;
+  lightBValue = lightB;
+  do { if (lightBValue >= 0x100)
   {
-    var_v0_3 = (temp_v1_3 = 0xFF);
+    clampedB = (lightBValue = 0xFF);
   }
   else
   {
-    var_v0_3 = temp_v1_3;
+    clampedB = lightBValue;
   }
-  *((u8 *) (((char *) arg2) + 2)) = (u8) var_v0_3;
-  temp_v1_4 = ((s32) ((*((u8 *) (((char *) arg1) + 0))) * (*((u8 *) (((char *) arg2) + 0))))) >> 8;
-  if (temp_v1_4 >= 0x100)
+  *((u8 *) (((char *) outColor) + 2)) = (u8) clampedB;
+  shadedR = ((s32) ((*((u8 *) (((char *) baseColor) + 0))) * (*((u8 *) (((char *) outColor) + 0))))) >> 8;
+  if (shadedR >= 0x100)
   {
-    var_v0_4 = (temp_v1_4 = 0xFF);
+    finalR = (shadedR = 0xFF);
   }
   else
   {
-    var_v0_4 = temp_v1_4;
+    finalR = shadedR;
   }
-  *((u8 *) (((char *) arg2) + 0)) = (u8) var_v0_4;
-  temp_v1_5 = ((s32) ((*((u8 *) (((char *) arg1) + 1))) * (*((u8 *) (((char *) arg2) + 1))))) >> 8;
-  if (temp_v1_5 >= 0x100)
+  *((u8 *) (((char *) outColor) + 0)) = (u8) finalR;
+  shadedValue = ((s32) ((*((u8 *) (((char *) baseColor) + 1))) * (*((u8 *) (((char *) outColor) + 1))))) >> 8;
+  if (shadedValue >= 0x100)
   {
-    var_v0_5 = (temp_v1_5 = 0xFF);
+    finalG = (shadedValue = 0xFF);
   }
   else
   {
-    var_v0_5 = temp_v1_5;
+    finalG = shadedValue;
   }
-  *((u8 *) (((char *) arg2) + 1)) = (u8) var_v0_5;
-  temp_v1_5 = ((s32) ((*((u8 *) (((char *) arg1) + 2))) * (*((u8 *) (((char *) arg2) + 2))))) >> 8; } while (0);
-  if (temp_v1_5 >= 0x100)
+  *((u8 *) (((char *) outColor) + 1)) = (u8) finalG;
+  shadedValue = ((s32) ((*((u8 *) (((char *) baseColor) + 2))) * (*((u8 *) (((char *) outColor) + 2))))) >> 8; } while (0);
+  if (shadedValue >= 0x100)
   {
-    var_v0_6 = (temp_v1_5 = 0xFF);
+    finalB = (shadedValue = 0xFF);
   }
   else
   {
-    var_v0_6 = temp_v1_5;
+    finalB = shadedValue;
   }
-  *((u8 *) (((char *) arg2) + 2)) = (u8) var_v0_6;
+  *((u8 *) (((char *) outColor) + 2)) = (u8) finalB;
 }
 

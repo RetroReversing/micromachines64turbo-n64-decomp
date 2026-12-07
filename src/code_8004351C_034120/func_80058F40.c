@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,21 +14,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80058D20(void *, s32, M2C_UNK, M2C_UNK *); /* extern */
-extern s32 D_80093274;
-extern void *D_80096A0C;
-extern M2C_UNK func_80058E20;
-extern M2C_UNK func_80058E30;
+M2C_UNK sortElementsByCompare(void *, s32, M2C_UNK, M2C_UNK *); /* extern */
+extern s32 raceObjectCount;
+extern void *gameState;
+extern M2C_UNK compareRaceEntryWord0;
+extern M2C_UNK compareRaceEntryWord4;
 
-void func_80058F40(void) {
-    M2C_UNK *var_a3;
+/* Sorts the race standings entries by the comparator chosen from the race mode flag at gameState+0x6F. */ void func_80058F40(void) {
+    M2C_UNK *compare;
 
-    if (M2C_FIELD(D_80096A0C, u8 *, 0x6F) == 1) {
-        var_a3 = &func_80058E20;
-      func_80058D20(D_80096A0C + 0x2980, D_80093274, 0x10, var_a3);
+    if (M2C_FIELD(gameState, u8 *, 0x6F) == 1) {
+        compare = &compareRaceEntryWord0;
+      sortElementsByCompare(gameState + 0x2980, raceObjectCount, 0x10, compare);
     } else {
-        var_a3 = &func_80058E30;
-      func_80058D20(D_80096A0C + 0x2980, D_80093274, 0x10, var_a3);
+        compare = &compareRaceEntryWord4;
+      sortElementsByCompare(gameState + 0x2980, raceObjectCount, 0x10, compare);
     }
 }
 

@@ -1,43 +1,43 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-void func_8004360C(s32, s32 *, s32);
-void func_800E6240(s32);
-s32 func_800E6270(s32);
+void dmaRomToRamShim(s32, s32 *, s32);
+void popDmaHeapBlock(s32);
+s32 getDmaHeapCursor(s32);
 void func_80042568(s32 *);
-void func_8004383C(s32 *, s32 **);
-s32 *func_800E61EC(s32, s32);
+void loadRomBlockToHeap(s32 *, s32 **);
+s32 *heapAlloc(s32, s32);
 extern s32 *D_8009425C;
 extern s32 D_800B2DA0;
 
-void func_80041770(s32 arg0)
+/* Loads a bank's size table over DMA, allocates heap space for its entries, and stores the bank's base pointer in D_8009425C. */ void func_80041770(s32 entryCount)
 {
     char sp10[0x10];
-    s32 *temp_v0;
-    s32 *temp_v0_2;
-    s32 temp_s3;
-    s32 temp_s0;
-    s32 var_v1;
-    s32 sum;
+    s32 *headerBuf;
+    s32 *sizeTable;
+    s32 bankCount;
+    s32 tableBytes;
+    s32 i;
+    s32 paddedBytes;
 
-    temp_v0 = func_800E61EC(4, 0);
-    func_8004360C(D_800B2DA0, temp_v0, 4);
-    temp_s3 = *temp_v0;
-    func_800E6240(4);
-    temp_s0 = temp_s3 * 4;
-    temp_v0_2 = func_800E61EC(temp_s0, 0);
-    func_8004360C(D_800B2DA0 + 4, temp_v0_2, temp_s0);
-    var_v1 = 0;
-    sum = 0;
-    if (arg0 > 0) {
+    headerBuf = heapAlloc(4, 0);
+    dmaRomToRamShim(D_800B2DA0, headerBuf, 4);
+    bankCount = *headerBuf;
+    popDmaHeapBlock(4);
+    tableBytes = bankCount * 4;
+    sizeTable = heapAlloc(tableBytes, 0);
+    dmaRomToRamShim(D_800B2DA0 + 4, sizeTable, tableBytes);
+    i = 0;
+    paddedBytes = 0;
+    if (entryCount > 0) {
         do {
-            sum += (temp_v0_2[var_v1] + 0xF) & ~0xF;
-            var_v1 += 1;
-        } while (var_v1 < arg0);
+            paddedBytes += (sizeTable[i] + 0xF) & ~0xF;
+            i += 1;
+        } while (i < entryCount);
     }
-    *((s32 *) sp10) = (((temp_s3 * 4) + 0x13) & ~0xF) + D_800B2DA0 + sum;
-    D_8009425C = func_800E61EC((temp_v0_2[arg0] + 1) & ~1, 0);
-    func_8004383C((s32 *) sp10, &D_8009425C);
+    *((s32 *) sp10) = (((bankCount * 4) + 0x13) & ~0xF) + D_800B2DA0 + paddedBytes;
+    D_8009425C = heapAlloc((sizeTable[entryCount] + 1) & ~1, 0);
+    loadRomBlockToHeap((s32 *) sp10, &D_8009425C);
     func_80042568(D_8009425C);
-    func_800E6240((s32) func_800E6270(0) - (s32) D_8009425C);
+    popDmaHeapBlock((s32) getDmaHeapCursor(0) - (s32) D_8009425C);
 }
 

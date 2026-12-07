@@ -1,16 +1,16 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s8 func_800DEA2C();
-s32 func_800DEC28();
-extern char D_8011AEB0[], D_8011AEC0[];
-extern s32 D_8011CCC4;
-extern s16 D_8011CCC8;
-void func_800DED54(u8 *arg0, u8 arg1) {
+s8 classifyTrackCell();
+s32 packTrackTileBlock();
+extern char gTrackSlotRecords[], gTrackCellTables[];
+extern s32 gTrackDataCursor;
+extern s16 gTrackTileCount;
+/* Records the data cursor for a track slot, checks the track border, then classifies each 11x11 cell into the slot's table and packs the buildable tiles. */ void func_800DED54(u8 *trackBuffer, u8 slotIndex) {
     u32 i, row;
     u8 *a, *b;
-    a = arg0;
-    b = arg0 + 0x1e2a0;
-    *(s32 *)(D_8011AEB0 + arg1 * 0x8c) = D_8011CCC4;
+    a = trackBuffer;
+    b = trackBuffer + 0x1e2a0;
+    *(s32 *)(gTrackSlotRecords + slotIndex * 0x8c) = gTrackDataCursor;
     i = 0;
     do {
         if (*a || *b) i = 352;
@@ -18,8 +18,8 @@ void func_800DED54(u8 *arg0, u8 arg1) {
         i++;
         b++;
     } while (i < 352);
-    a = arg0;
-    b = arg0 + 351;
+    a = trackBuffer;
+    b = trackBuffer + 351;
     i = 0;
     do {
         if (*a || *b) i = 352;
@@ -33,20 +33,20 @@ void func_800DED54(u8 *arg0, u8 arg1) {
         u8 value;
         u32 index;
         row = 0;
-        { u32 n = arg1; index = n * 35; }
+        { u32 n = slotIndex; index = n * 35; }
         i = 0;
 outer:
-        table = (char *)((s32 *)D_8011AEC0 + index);
+        table = (char *)((s32 *)gTrackCellTables + index);
         offset = row * 11;
 inner:
-        value = func_800DEA2C(arg0, i, row);
+        value = classifyTrackCell(trackBuffer, i, row);
         table[offset + i] = value;
         if (value == 2) goto increment;
         if (value == 1) {
-            if (D_8011CCC8 == 300) return;
-            func_800DEC28(arg0, D_8011CCC4, i, row);
-            D_8011CCC4 += 512;
-            D_8011CCC8++;
+            if (gTrackTileCount == 300) return;
+            packTrackTileBlock(trackBuffer, gTrackDataCursor, i, row);
+            gTrackDataCursor += 512;
+            gTrackTileCount++;
         }
 increment:
         i++;

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800313BC();                            /* extern */
-extern s32 D_800939F8;
-extern s32 D_800939FC;
+M2C_UNK requestSegmentGroupSwitch();                            /* extern */
+extern s32 activeSegmentGroup;
+extern s32 pendingSegmentGroup;
 
-void func_8003155C(s32 arg0) {
-    D_800939FC = arg0;
-    if (arg0 != D_800939F8) {
-        func_800313BC();
+/* Stores groupId as the pending segment group and requests a switch if it differs from the active group. */ void func_8003155C(s32 groupId) {
+    pendingSegmentGroup = groupId;
+    if (groupId != activeSegmentGroup) {
+        requestSegmentGroupSwitch();
     }
 }
 

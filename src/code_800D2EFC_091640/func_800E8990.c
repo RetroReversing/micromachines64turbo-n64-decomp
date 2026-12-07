@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800E8990(s32 arg0, s32 arg1, void *arg2) {
-    void *temp_a0;
-    s32 temp;
-    s32 temp2;
+/* Copies the three f32 translation values of table entry `index` (48-byte entries at base+0x880) into out. */ void func_800E8990(s32 base, s32 index, void *out) {
+    void *entry;
+    s32 entryAddr;
+    s32 entryOffset;
 
-    temp2 = (arg1 & 0xFF) * 0x30;
-    temp = temp2 + 0x880;
-    temp_a0 = arg0 + temp;
-    M2C_FIELD(arg2, f32 *, 0) = (f32) M2C_FIELD(temp_a0, f32 *, 0x1C);
-    M2C_FIELD(arg2, f32 *, 4) = (f32) M2C_FIELD(temp_a0, f32 *, 0x20);
-    M2C_FIELD(arg2, f32 *, 8) = (f32) M2C_FIELD(temp_a0, f32 *, 0x24);
+    entryOffset = (index & 0xFF) * 0x30;
+    entryAddr = entryOffset + 0x880;
+    entry = base + entryAddr;
+    M2C_FIELD(out, f32 *, 0) = (f32) M2C_FIELD(entry, f32 *, 0x1C);
+    M2C_FIELD(out, f32 *, 4) = (f32) M2C_FIELD(entry, f32 *, 0x20);
+    M2C_FIELD(out, f32 *, 8) = (f32) M2C_FIELD(entry, f32 *, 0x24);
 }
 

@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-extern s32 D_80093274;
-extern s32 D_801E5280[][8];
+extern s32 raceObjectCount;
+extern s32 racerPairDistance[][8];
 typedef struct {
     char pad0[0x2];
     s16 m2;
@@ -10,36 +10,36 @@ typedef struct {
     s32 mC;
     char pad10[0x260];
 } IndexedRow;
-extern IndexedRow D_80208274[];
-s32 func_80049630(s32, s32);
-void func_800716F8(void *);
+extern IndexedRow racerTrackPoints[];
+s32 atan2Angle(s32, s32);
+void dropRacerSideMarker(void *);
 
-void func_800717C4(void *arg0) {
-    s32 i;
-    s32 s2;
-    s32 dist;
-    s32 v;
-    s16 timer;
+/* Counts down the racer's penalty timer and, when another racer is close and the angle is wrong, starts a new penalty and calls the handler. */ void func_800717C4(void *racer) {
+    s32 otherIdx;
+    s32 rankIdx;
+    s32 angleDiff;
+    s32 pairDist;
+    s16 penaltyTimer;
 
-    s2 = *(s16 *)((u8 *)arg0 + 0x216);
-    timer = *(s16 *)((u8 *)arg0 + 0x25C);
-    if (timer != 0) {
-        *(s16 *)((u8 *)arg0 + 0x25C) = timer - 1;
+    rankIdx = *(s16 *)((u8 *)racer + 0x216);
+    penaltyTimer = *(s16 *)((u8 *)racer + 0x25C);
+    if (penaltyTimer != 0) {
+        *(s16 *)((u8 *)racer + 0x25C) = penaltyTimer - 1;
     }
-    for (i = 0; i < D_80093274; i++) {
-        if (i != s2) {
-            if (i < s2) {
-                v = D_801E5280[i][s2];
+    for (otherIdx = 0; otherIdx < raceObjectCount; otherIdx++) {
+        if (otherIdx != rankIdx) {
+            if (otherIdx < rankIdx) {
+                pairDist = racerPairDistance[otherIdx][rankIdx];
             } else {
-                v = D_801E5280[s2][i];
+                pairDist = racerPairDistance[rankIdx][otherIdx];
             }
-            if (v < 0x2BC && *(s16 *)((u8 *)arg0 + 0x25C) == 0) {
-                dist = func_80049630(*(s32 *)((u8 *)arg0 + 0xD4) - D_80208274[i].m8,
-                                     *(s32 *)((u8 *)arg0 + 0xD8) - D_80208274[i].mC);
-                dist = ((D_80208274[i].m2 - dist - 0x400) & 0xFFF) - 0xE3;
-                if ((u32)dist >= 0xE3B) {
-                    *(s16 *)((u8 *)arg0 + 0x25C) = 0x1E;
-                    func_800716F8(arg0);
+            if (pairDist < 0x2BC && *(s16 *)((u8 *)racer + 0x25C) == 0) {
+                angleDiff = atan2Angle(*(s32 *)((u8 *)racer + 0xD4) - racerTrackPoints[otherIdx].m8,
+                                     *(s32 *)((u8 *)racer + 0xD8) - racerTrackPoints[otherIdx].mC);
+                angleDiff = ((racerTrackPoints[otherIdx].m2 - angleDiff - 0x400) & 0xFFF) - 0xE3;
+                if ((u32)angleDiff >= 0xE3B) {
+                    *(s16 *)((u8 *)racer + 0x25C) = 0x1E;
+                    dropRacerSideMarker(racer);
                 }
             }
         }

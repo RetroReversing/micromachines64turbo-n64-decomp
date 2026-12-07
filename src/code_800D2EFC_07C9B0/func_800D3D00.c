@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_800CE9D0();                              /* extern */
-extern M2C_UNK func_800D3CAC;
+void *popFreeObjectNode();                              /* extern */
+extern M2C_UNK tickRacerEffectTimer;
 
-void func_800D3D00(void *arg0) {
-    void *temp_v0;
+/* Takes a free object node for a racer effect (type 0x15), sets its timer from the racer's +0x222 value, and links it back to the racer. */ void func_800D3D00(void *racer) {
+    void *effect;
 
-    temp_v0 = func_800CE9D0();
-    M2C_FIELD(temp_v0, s16 *, 0) = 0x15;
-    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &func_800D3CAC;
-    M2C_FIELD(temp_v0, u16 *, 0xC) = (u16) M2C_FIELD(arg0, u16 *, 0x222);
-    M2C_FIELD(temp_v0, M2C_UNK **, 0x10) = arg0;
+    effect = popFreeObjectNode();
+    M2C_FIELD(effect, s16 *, 0) = 0x15;
+    M2C_FIELD(effect, M2C_UNK **, 4) = &tickRacerEffectTimer;
+    M2C_FIELD(effect, u16 *, 0xC) = (u16) M2C_FIELD(racer, u16 *, 0x222);
+    M2C_FIELD(effect, M2C_UNK **, 0x10) = racer;
 }
 

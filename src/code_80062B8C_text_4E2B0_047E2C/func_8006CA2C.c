@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800BE264;
+extern void *sequenceObject;
 
-void func_8006CA2C(void) {
-    M2C_FIELD(D_800BE264, s16 *, 0x76) = 0x12D;
+/* Sets the +0x76 field of sequenceObject to 301, the delay used by the race sequence step. */ void func_8006CA2C(void) {
+    M2C_FIELD(sequenceObject, s16 *, 0x76) = 0x12D;
 }
 

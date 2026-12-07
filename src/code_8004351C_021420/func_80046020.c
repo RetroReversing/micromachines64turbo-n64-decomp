@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,19 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8004AAC0();
-extern char D_80202898[];
+s32 buildRotationMatrix();
+extern char transformSlots[];
 
-void func_80046020(s32 arg0, void *arg1, void *arg2) {
-    void *temp_s0;
+/* Stores the angles and position for a transform slot and rebuilds its rotation matrix from the angles. */ void func_80046020(s32 slotIndex, void *position, void *angles) {
+    void *slot;
 
-    temp_s0 = (arg0 * 0x54) + D_80202898;
-    M2C_FIELD(temp_s0, u16 *, 0x20) = (u16) M2C_FIELD(arg2, u16 *, 0);
-    M2C_FIELD(temp_s0, u16 *, 0x22) = (u16) M2C_FIELD(arg2, u16 *, 2);
-    M2C_FIELD(temp_s0, u16 *, 0x24) = (u16) M2C_FIELD(arg2, u16 *, 4);
-    func_8004AAC0(temp_s0 + 0x20, temp_s0);
-    M2C_FIELD(temp_s0, u16 *, 0x28) = (u16) M2C_FIELD(arg1, u16 *, 0);
-    M2C_FIELD(temp_s0, u16 *, 0x2A) = (u16) M2C_FIELD(arg1, u16 *, 2);
-    M2C_FIELD(temp_s0, u16 *, 0x2C) = (u16) M2C_FIELD(arg1, u16 *, 4);
+    slot = (slotIndex * 0x54) + transformSlots;
+    M2C_FIELD(slot, u16 *, 0x20) = (u16) M2C_FIELD(angles, u16 *, 0);
+    M2C_FIELD(slot, u16 *, 0x22) = (u16) M2C_FIELD(angles, u16 *, 2);
+    M2C_FIELD(slot, u16 *, 0x24) = (u16) M2C_FIELD(angles, u16 *, 4);
+    buildRotationMatrix(slot + 0x20, slot);
+    M2C_FIELD(slot, u16 *, 0x28) = (u16) M2C_FIELD(position, u16 *, 0);
+    M2C_FIELD(slot, u16 *, 0x2A) = (u16) M2C_FIELD(position, u16 *, 2);
+    M2C_FIELD(slot, u16 *, 0x2C) = (u16) M2C_FIELD(position, u16 *, 4);
 }
 

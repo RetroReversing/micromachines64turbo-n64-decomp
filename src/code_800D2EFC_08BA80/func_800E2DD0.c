@@ -1,48 +1,49 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
+#include "decompdecomp_sync_c4f6524442afd6f65d9a.h"
 #line 1 "func.c"
-s32 func_800E3130(void *, s32);
-s32 func_800E346C(void *, s32);
-s32 func_800E325C(void *, s16);
-f32 func_800E3368(void *);
-f32 func_800E3518(void *, f32);
-extern u32 D_800B2D78;
-extern u8 D_800B2D94;
+s32 findSortDepthMidpoint(void *, s32);
+s32 adjustSortDepthForRaceHud(void *, s32);
+s32 getSortDepthBias(void *, s16);
+f32 getSortDepthBiasByType(void *);
+f32 limitRaceHudValue(void *, f32);
+extern u32 gNodeTableCount;
+extern u8 gSoundTableMode;
 extern f64 D_800CDA00;
-extern s32 D_801005D0;
+extern s32 sortQueueCount;
 extern u8 D_801005D3;
-extern s32 D_801225C0;
-extern s32 D_801225EC;
-extern s32 D_80124B40;
-extern s32 D_80124B44;
+extern s32 sortQueueObjects;
+extern s32 sortQueueFlags;
+extern s32 sortQueueDepths;
+extern s32 sortQueueKinds;
 inline static u32 inline_fn(u32 *arg0)
 {
   return (u32) (*arg0);
 }
 
-void func_800E2DD0(void *arg0)
+/* Adds an object to the sort queue, computing its depth key from its track position or fallback value. */
+void func_800E2DD0(void *object)
 {
-  s32 temp_s0_2;
-  s32 temp_v0;
-  s32 var_s0;
-  var_s0 = (s32) *((void **) ((char *) arg0 + 0x44));
-  temp_v0 = D_801005D0 * 0x30;
-  *((s16 *) (((s8 *) (&D_801225EC)) + temp_v0)) = 1;
-  *((s32 *) (((s8 *) (&D_801225C0)) + temp_v0)) = arg0;
-  if (((u32) D_800B2D78) < inline_fn((u32 *) (((char *) arg0) + 0x30)))
+  s32 depth;
+  s32 entryOffset;
+  s32 sortKey;
+  sortKey = (s32) *((void **) ((char *) object + 0x44));
+  entryOffset = sortQueueCount * 0x30;
+  *((s16 *) (((s8 *) (&sortQueueFlags)) + entryOffset)) = 1;
+  *((s32 *) (((s8 *) (&sortQueueObjects)) + entryOffset)) = object;
+  if (((u32) gNodeTableCount) < inline_fn((u32 *) (((char *) object) + 0x30)))
   {
-    var_s0 = func_800E3130((void *) var_s0, func_800E346C(arg0, (s32) (*((s16 *) (((char *) arg0) + 0x2C)))));
-    if (D_800B2D94 == 6)
+    sortKey = findSortDepthMidpoint((void *) sortKey, adjustSortDepthForRaceHud(object, (s32) (*((s16 *) (((char *) object) + 0x2C)))));
+    if (gSoundTableMode == 6)
     {
-      var_s0 = (s32) func_800E3518(arg0, (f32) var_s0);
+      sortKey = (s32) limitRaceHudValue(object, (f32) sortKey);
     }
-    *((f32 *) (((s8 *) (&D_80124B40)) + (D_801005D0 * 8))) = (f32) ((f64) ((f32) var_s0) + D_800CDA00);
+    *((f32 *) (((s8 *) (&sortQueueDepths)) + (sortQueueCount * 8))) = (f32) ((f64) ((f32) sortKey) + D_800CDA00);
   }
   else
   {
-    temp_s0_2 = func_800E3130((void *) var_s0, func_800E325C(arg0, *((s16 *) (((char *) arg0) + 0x2C))));
-    *((f32 *) (((s8 *) (&D_80124B40)) + (D_801005D0 * 8))) = ((f32) temp_s0_2) + func_800E3368(arg0);
+    depth = findSortDepthMidpoint((void *) sortKey, getSortDepthBias(object, *((s16 *) (((char *) object) + 0x2C))));
+    *((f32 *) (((s8 *) (&sortQueueDepths)) + (sortQueueCount * 8))) = ((f32) depth) + getSortDepthBiasByType(object);
   }
-  *((s8 *) (((s8 *) (&D_80124B44)) + (D_801005D0 * 8))) = D_801005D3;
-  D_801005D0 += 1;
+  *((s8 *) (((s8 *) (&sortQueueKinds)) + (sortQueueCount * 8))) = D_801005D3;
+  sortQueueCount += 1;
 }
 

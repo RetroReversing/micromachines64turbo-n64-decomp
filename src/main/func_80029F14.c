@@ -14,26 +14,26 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80029A78(f32, f32 *, f32 *);           /* extern */
-f32 func_80029AEC(f32 *);                           /* extern */
+M2C_UNK scaleVec3(f32, f32 *, f32 *);           /* extern */
+f32 floatVec3Length(f32 *);                           /* extern */
 
-void func_80029F14(void *arg0, void *arg1, s32 arg2) {
-    f32 sp10[3];
-    f32 temp_fv0;
+/* Scales the integer vector in to the given length and stores it in out; a zero-length input gives a zero vector. */ void func_80029F14(void *out, void *in, s32 length) {
+    f32 vec[3];
+    f32 vecLen;
 
-    sp10[0] = (f32) M2C_FIELD(arg1, s32 *, 0);
-    sp10[1] = (f32) M2C_FIELD(arg1, s32 *, 4);
-    sp10[2] = (f32) M2C_FIELD(arg1, s32 *, 8);
-    temp_fv0 = func_80029AEC(sp10);
-    if (temp_fv0 > 0.0f) {
-        func_80029A78((f32) arg2 / temp_fv0, sp10, sp10);
-        M2C_FIELD(arg0, s32 *, 0) = (s32) sp10[0];
-        M2C_FIELD(arg0, s32 *, 4) = (s32) sp10[1];
-        M2C_FIELD(arg0, s32 *, 8) = (s32) sp10[2];
+    vec[0] = (f32) M2C_FIELD(in, s32 *, 0);
+    vec[1] = (f32) M2C_FIELD(in, s32 *, 4);
+    vec[2] = (f32) M2C_FIELD(in, s32 *, 8);
+    vecLen = floatVec3Length(vec);
+    if (vecLen > 0.0f) {
+        scaleVec3((f32) length / vecLen, vec, vec);
+        M2C_FIELD(out, s32 *, 0) = (s32) vec[0];
+        M2C_FIELD(out, s32 *, 4) = (s32) vec[1];
+        M2C_FIELD(out, s32 *, 8) = (s32) vec[2];
         return;
     }
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(out, s32 *, 0) = 0;
+    M2C_FIELD(out, s32 *, 4) = 0;
+    M2C_FIELD(out, s32 *, 8) = 0;
 }
 

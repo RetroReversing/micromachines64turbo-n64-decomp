@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,11 +16,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern M2C_UNK D_800AF630;
-extern M2C_UNK D_800AF640;
+extern M2C_UNK controllerPakThreadStack;
+extern M2C_UNK controllerPakMsgQueue;
 
+/* Creates the controller pak message queue for the pak thread and posts one initial message to it. */
 void func_8003388C(void) {
-    osCreateMesgQueue(&D_800AF640, &D_800AF630, 1);
-    osSendMesg(&D_800AF640, 0, 0);
+    osCreateMesgQueue(&controllerPakMsgQueue, &controllerPakThreadStack, 1);
+    osSendMesg(&controllerPakMsgQueue, 0, 0);
 }
 

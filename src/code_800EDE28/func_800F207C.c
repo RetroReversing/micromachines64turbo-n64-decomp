@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,21 +14,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800EB9EC(M2C_UNK);                     /* extern */
-M2C_UNK func_800ECD54(void *);                      /* extern */
-M2C_UNK func_800ECDAC();                            /* extern */
-M2C_UNK func_800ECE14();                            /* extern */
-M2C_UNK func_800ECE64();                            /* extern */
+M2C_UNK noopRaceDisplayHook(M2C_UNK);                     /* extern */
+M2C_UNK computeHudGroupIndex(void *);                      /* extern */
+M2C_UNK updateRaceHudGroup();                            /* extern */
+M2C_UNK updateRaceHudPage();                            /* extern */
+M2C_UNK setRaceHudMenuReady();                            /* extern */
 extern u8 D_8009328D;
-extern void *D_80096A0C;
+extern void *gameState;
 
-void func_800F207C(void) {
-    func_800EB9EC(1);
-    if (((D_8009328D != 0) || (M2C_FIELD(D_80096A0C, u8 *, 0x70) != 0xA)) && ((M2C_FIELD(D_80096A0C, u8 *, 0x71) != 1) || ((u32) (M2C_FIELD(D_80096A0C, u8 *, 0x70) - 3) >= 2U) || (M2C_FIELD(D_80096A0C, u8 *, 0x296D) == 0))) {
-        func_800ECD54(D_80096A0C);
-        func_800ECDAC();
-        func_800ECE14();
-        func_800ECE64();
+/* Refreshes the race display state (four update steps) unless the game is in an excluded mode or the race-transition flag gates it off. */ void func_800F207C(void) {
+    noopRaceDisplayHook(1);
+    if (((D_8009328D != 0) || (M2C_FIELD(gameState, u8 *, 0x70) != 0xA)) && ((M2C_FIELD(gameState, u8 *, 0x71) != 1) || ((u32) (M2C_FIELD(gameState, u8 *, 0x70) - 3) >= 2U) || (M2C_FIELD(gameState, u8 *, 0x296D) == 0))) {
+        computeHudGroupIndex(gameState);
+        updateRaceHudGroup();
+        updateRaceHudPage();
+        setRaceHudMenuReady();
     }
 }
 

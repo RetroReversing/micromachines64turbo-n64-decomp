@@ -18,16 +18,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 func_8008ADA8(u8);                               /* extern */
+u8 randomIntBelow(u8);                               /* extern */
 
 typedef struct {
     char pad0[0xB9];
     u8 mB9;
 } Rec_func_800866CC_arg0;
 
-u8 *func_800866CC(void *arg0, u8 *arg1) {
+/* Stores a random value below the first command byte plus the second command byte into obj+0xB9, and returns the advanced command pointer. */
+u8 *func_800866CC(void *obj, u8 *cmd) {
 
-    (((Rec_func_800866CC_arg0 *) arg0)->mB9) = func_8008ADA8(*arg1++);
-    (((Rec_func_800866CC_arg0 *) arg0)->mB9) = (u8) ((((Rec_func_800866CC_arg0 *) arg0)->mB9) + *arg1++);
-    return arg1;
+    (((Rec_func_800866CC_arg0 *) obj)->mB9) = randomIntBelow(*cmd++);
+    (((Rec_func_800866CC_arg0 *) obj)->mB9) = (u8) ((((Rec_func_800866CC_arg0 *) obj)->mB9) + *cmd++);
+    return cmd;
 }

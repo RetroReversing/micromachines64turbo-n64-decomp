@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8006EA0C(void *arg0, s8 arg1) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s8 *, 0x17) = arg1;
+/* Sets the alpha byte at offset 0x17 of a sprite record, skipping a NULL sprite. */ void func_8006EA0C(void *sprite, s8 alpha) {
+    if (sprite != NULL) {
+        M2C_FIELD(sprite, s8 *, 0x17) = alpha;
     }
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,50 +14,50 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800B8430;
-extern s32 D_800B8434;
-extern s32 D_800B843C;
-extern s32 D_800B844C;
-extern M2C_UNK D_800B8450;
-extern s32 D_800B8454;
-extern s32 D_800B84D8;
-extern s32 D_800B84DC;
-extern s32 D_800B84E8;
-extern s32 D_800B84EC;
-extern s32 D_800B8508;
-extern s32 D_800B850C;
-extern u8 D_800B8524;
-extern s16 D_800B854C;
+extern M2C_UNK bestTargetX;
+extern s32 bestTargetZ;
+extern s32 selectedCellEntry;
+extern s32 cellIndex;
+extern M2C_UNK racerTargetX;
+extern s32 racerTargetZ;
+extern s32 bestSegment;
+extern s32 bestCellIndex;
+extern s32 racerX;
+extern s32 racerZ;
+extern s32 tieCellEntry;
+extern s32 tieCellIndex;
+extern u8 bestTargetInitDone;
+extern s16 racerLineSlopeAbs;
 
 int abs(int);
-void func_80050484(void) {
-    s32 var_a0;
-    s32 var_v0;
+/* Keeps the best target point: adopts the racer's current target when it is strictly closer than the stored one, and records equal distances as a tie. */ /* Keeps the best target point: adopts the racer's current target when it is at least as close as the stored one, and records ties separately. */ void func_80050484(void) {
+    s32 targetDist;
+    s32 bestDist;
 
-    if (D_800B8524 == 0) {
-        D_800B8524 = 1;
+    if (bestTargetInitDone == 0) {
+        bestTargetInitDone = 1;
         goto block_14;
     }
-    if (D_800B854C < 0x100) {
-        var_a0 = abs(M2C_FIELD(&D_800B8450, s32 *, 0) - D_800B84E8);
-        var_v0 = M2C_FIELD(&D_800B8430, s32 *, 0) - D_800B84E8;
+    if (racerLineSlopeAbs < 0x100) {
+        targetDist = abs(M2C_FIELD(&racerTargetX, s32 *, 0) - racerX);
+        bestDist = M2C_FIELD(&bestTargetX, s32 *, 0) - racerX;
     } else {
-        var_a0 = abs(D_800B8454 - D_800B84EC);
-        var_v0 = D_800B8434 - D_800B84EC;
+        targetDist = abs(racerTargetZ - racerZ);
+        bestDist = bestTargetZ - racerZ;
     }
-    var_v0 = abs(var_v0);
-    if (var_a0 == var_v0) {
-        D_800B8508 = D_800B843C;
-        D_800B850C = D_800B844C;
+    bestDist = abs(bestDist);
+    if (targetDist == bestDist) {
+        tieCellEntry = selectedCellEntry;
+        tieCellIndex = cellIndex;
         return;
     }
-    if (var_v0 >= var_a0) {
+    if (bestDist >= targetDist) {
 block_14:
-        M2C_FIELD(&D_800B8430, s32 *, 0) = (s32) M2C_FIELD(&D_800B8450, s32 *, 0);
-        M2C_FIELD(&D_800B8430, s32 *, 4) = (s32) M2C_FIELD(&D_800B8450, s32 *, 4);
-        D_800B84D8 = D_800B843C;
-        D_800B84DC = D_800B844C;
-        D_800B8508 = 0;
+        M2C_FIELD(&bestTargetX, s32 *, 0) = (s32) M2C_FIELD(&racerTargetX, s32 *, 0);
+        M2C_FIELD(&bestTargetX, s32 *, 4) = (s32) M2C_FIELD(&racerTargetX, s32 *, 4);
+        bestSegment = selectedCellEntry;
+        bestCellIndex = cellIndex;
+        tieCellEntry = 0;
     }
 }
 

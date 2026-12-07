@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800845A0();                                /* extern */
+s32 __osSiDeviceBusy();                                /* extern */
 extern M2C_UNK D_A0000000;
 
-s32 func_80084550(s32 arg0, s32 *arg1) {
+/* Reads one 32-bit word from the SI-side address devAddr into outWord; returns -1 without reading if the SI bus is busy. */ s32 func_80084550(s32 devAddr, s32 *outWord) {
     
 
-    if (func_800845A0() != 0) {
+    if (__osSiDeviceBusy() != 0) {
         return -1;
     }
-    *arg1 = *(s32 *)(arg0 | 0xA0000000);
+    *outWord = *(s32 *)(devAddr | 0xA0000000);
     return 0;
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,33 +14,33 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_80057108(u8);                              /* extern */
-M2C_UNK func_800578C4(void *, s16, M2C_UNK);        /* extern */
-M2C_UNK func_80057B60(s32, void *, M2C_UNK);        /* extern */
-s32 func_800E6A94();                                /* extern */
-s32 func_800EA908(M2C_UNK);                         /* extern */
+s16 getHudSlotValue(u8);                              /* extern */
+M2C_UNK setHudElementPos(void *, s16, M2C_UNK);        /* extern */
+M2C_UNK drawHudText(s32, void *, M2C_UNK);        /* extern */
+s32 updateMenuTransition();                                /* extern */
+s32 getHudString(M2C_UNK);                         /* extern */
 M2C_UNK func_800EA940(M2C_UNK);                     /* extern */
-M2C_UNK func_8022489C_code_80222D60(void *, M2C_UNK, s16); /* extern */
-M2C_UNK func_80224D84_code_80222D60(M2C_UNK *, void *, M2C_UNK); /* extern */
-M2C_UNK func_80225034_code_80222D60(void *, M2C_UNK, M2C_UNK); /* extern */
-extern u8 D_800BBBA9[];
-extern M2C_UNK D_8022E5B0;
+M2C_UNK setMenuHudPos(void *, M2C_UNK, s16); /* extern */
+M2C_UNK drawMenuCursor(M2C_UNK *, void *, M2C_UNK); /* extern */
+M2C_UNK drawPulsingHighlight(void *, M2C_UNK, M2C_UNK); /* extern */
+extern u8 raceEndMenuState[];
+extern M2C_UNK raceEndMenuCursor;
 
+/* Runs one frame of the race end menu: draws the cursor and highlight, redraws the menu
+ * text, and returns the menu transition result. */
 s32 func_80238510_code_8022EED0(void) {
-    s16 temp_s0;
-    u8 *base;
+    s16 slotValue;
+    u8 *menu;
 
-    temp_s0 = func_80057108(M2C_FIELD(D_800BBBA9, u8 *, 0));
+    slotValue = getHudSlotValue(M2C_FIELD(raceEndMenuState, u8 *, 0));
     func_800EA940(1);
-    func_8022489C_code_80222D60(D_800BBBA9 - 0x39, 0, temp_s0);
-    func_800578C4(D_800BBBA9 - 0x59, temp_s0, 0);
-    func_80225034_code_80222D60(D_800BBBA9 - 0x39, 1, 0x1800);
-    func_80224D84_code_80222D60(&D_8022E5B0, D_800BBBA9 - 0x39, 1);
-    do { base = D_800BBBA9; } while (0);
-    *(volatile s8 *)(base - 0x3A) = 0;
-    func_80057B60(func_800EA908(0xF4), base - 0x59, 1);
-    M2C_FIELD(base, s8 *, -0x3A) = 1;
-    return func_800E6A94() & 0xFF;
+    setMenuHudPos(raceEndMenuState - 0x39, 0, slotValue);
+    setHudElementPos(raceEndMenuState - 0x59, slotValue, 0);
+    drawPulsingHighlight(raceEndMenuState - 0x39, 1, 0x1800);
+    drawMenuCursor(&raceEndMenuCursor, raceEndMenuState - 0x39, 1);
+    do { menu = raceEndMenuState; } while (0);
+    *(volatile s8 *)(menu - 0x3A) = 0;
+    drawHudText(getHudString(0xF4), menu - 0x59, 1);
+    M2C_FIELD(menu, s8 *, -0x3A) = 1;
+    return updateMenuTransition() & 0xFF;
 }
-
-

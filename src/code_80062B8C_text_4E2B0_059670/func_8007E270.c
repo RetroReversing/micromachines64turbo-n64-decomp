@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582239.h"
+
 /* identical to func_8008DC90 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800748C0 in RAMPAGE2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80023530 in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */

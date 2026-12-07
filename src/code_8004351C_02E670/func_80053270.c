@@ -1,41 +1,41 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_8002FCDC(s16, s32, s32, s32);
-s32 func_800494A0(s16);
-s32 func_80049530(s32);
-s32 func_800540C0();
-s32 func_80054128();
-s32 func_80055CB4(void *, s32, u16 *, s32 *);
-s32 func_8006CA2C();
-s32 func_800D3A58(s16, s16, s16);
-s32 func_800D3BD0();
-s32 func_800D3EE8();
-s32 func_800D3F68();
-s32 func_800E4120(s32 *, s16, s16, s16, s32);
-s32 func_800E428C(s32 *, s16, s16, s16);
-s32 func_800E4974();
-extern s32 D_80093264[];
-extern u8 D_80093268;
-extern s32 D_80093278;
+s32 playSfxAtPosition(s16, s32, s32, s32);
+s32 fixedSin12(s16);
+s32 fixedCos12(s32);
+s32 setRaceHudPageCodesAlt();
+s32 setRaceHudPageCodes();
+s32 transformPointByPose(void *, s32, u16 *, s32 *);
+s32 setSequenceDelay();
+s32 createEffectSpawner(s16, s16, s16);
+s32 spawnScriptAdvanceNode();
+s32 spawnSoundVariation();
+s32 releaseKey17Object();
+s32 setRacerTrackProbes(s32 *, s16, s16, s16, s32);
+s32 initCameraChannels(s32 *, s16, s16, s16);
+s32 startSequenceTween();
+extern s32 raceMode[];
+extern u8 altSoundMode;
+extern s32 raceHudPage;
 extern s32 D_80095ED0;
-extern s32 D_800B8560;
-extern s32 D_800B8564;
+extern s32 sequenceState;
+extern s32 sequenceCursor;
 extern s32 D_800B856C;
-extern s32 D_800B8578;
+extern s32 activeScriptCount;
 typedef struct 
 {
   u8 f0;
   u8 pad[7];
 } Slot_800B8584;
-extern Slot_800B8584 D_800B8584[];
+extern Slot_800B8584 scriptSlotActive[];
 extern s32 D_800B8594;
 extern u8 D_800B8640;
-extern s8 D_80100669;
-extern s32 D_80125280;
+extern s8 cameraLeashEnabled;
+extern s32 cameraState;
 extern s32 D_80125298;
 extern u8 D_801252E6;
-extern s32 D_802081A8;
-void func_80053270(void)
+extern s32 raceObjects;
+/* Runs the next step of the race intro/outro camera script: camera moves, racer placement and tweens, sound and HUD cues, then waits for the step's delay. */ void func_80053270(void)
 {
   u16 sp18[3];
   s32 sp20[3];
@@ -64,9 +64,9 @@ void func_80053270(void)
   }
   if (D_801252E6 == 0)
   {
-    temp_v1 = D_800B8564;
+    temp_v1 = sequenceCursor;
     temp_v1_old = temp_v1;
-    D_800B8564 = temp_v1 + 1;
+    sequenceCursor = temp_v1 + 1;
     temp_s3 = (temp_v1_old * 0xA) + ((u8 *) (&D_80095ED0));
     temp_v1_2 = *((s16 *) (((char *) temp_s3) + 0));
     switch (temp_v1_2)
@@ -81,12 +81,12 @@ void func_80053270(void)
         *((s16 *) (((char *) (&D_80125298)) + 0x5C)) = 0x2710;
         return;
       }
-        func_800E4974(*((s16 *) (((char *) temp_s3) + 2)), *((s16 *) (((char *) temp_s3) + 4)), *((s16 *) (((char *) temp_s3) + 6)), 0, (s32) (*((s16 *) (((char *) temp_s3) + 8))));
-        D_80100669 = 0;
+        startSequenceTween(*((s16 *) (((char *) temp_s3) + 2)), *((s16 *) (((char *) temp_s3) + 4)), *((s16 *) (((char *) temp_s3) + 6)), 0, (s32) (*((s16 *) (((char *) temp_s3) + 8))));
+        cameraLeashEnabled = 0;
         return;
 
       case 1:
-        func_800E4974((*((s16 *) (((char *) temp_s3) + 2))) + (*((s32 *) (((char *) (&D_80125298)) + 0))), (*((s16 *) (((char *) temp_s3) + 4))) + (*((s32 *) (((char *) (&D_80125298)) + 8))), (*((s16 *) (((char *) temp_s3) + 6))) + (*((s32 *) (((char *) (&D_80125298)) + 8))), 0, (s32) (*((s16 *) (((char *) temp_s3) + 8))));
+        startSequenceTween((*((s16 *) (((char *) temp_s3) + 2))) + (*((s32 *) (((char *) (&D_80125298)) + 0))), (*((s16 *) (((char *) temp_s3) + 4))) + (*((s32 *) (((char *) (&D_80125298)) + 8))), (*((s16 *) (((char *) temp_s3) + 6))) + (*((s32 *) (((char *) (&D_80125298)) + 8))), 0, (s32) (*((s16 *) (((char *) temp_s3) + 8))));
         return;
 
       case 2:
@@ -94,29 +94,29 @@ void func_80053270(void)
         var_s2 = 0;
         for (; var_s2 < 8; var_s2++)
       {
-        if ((D_800B8584[(var_s2 * 2) + var_s2].f0 != 0) && (D_80093264[0] == 1))
+        if ((scriptSlotActive[(var_s2 * 2) + var_s2].f0 != 0) && (raceMode[0] == 1))
         {
-          var_s4_2 = (u32) ((var_s2 * 0x270) + ((u8 *) (&D_802081A8)));
+          var_s4_2 = (u32) ((var_s2 * 0x270) + ((u8 *) (&raceObjects)));
           *((u16 *) (((char *) ((void *) var_s4_2)) + 0xCE)) = (u16) (*((s16 *) (((char *) temp_s3) + 8)));
           *((s32 *) (((char *) ((void *) var_s4_2)) + 0)) = (s32) ((*((s16 *) (((char *) temp_s3) + 2))) << 8);
           *((s32 *) (((char *) ((void *) var_s4_2)) + 4)) = (s32) ((*((s16 *) (((char *) temp_s3) + 4))) << 8);
           *((s32 *) (((char *) ((void *) var_s4_2)) + 8)) = (s32) ((*((s16 *) (((char *) temp_s3) + 6))) << 8);
-          if (D_800B8578 >= 5)
+          if (activeScriptCount >= 5)
           {
             var_s1 = 0xC00;
-            if (D_80093278 != 0x22)
+            if (raceHudPage != 0x22)
             {
               var_s1 = (s16) (*((u16 *) (((char *) ((void *) var_s4_2)) + 0xCE)));
             }
             if (var_s4 & 1)
             {
-              *((s32 *) (((char *) ((void *) var_s4_2)) + 0)) = (s32) (func_80049530(var_s1) + (*((s32 *) (((char *) ((void *) var_s4_2)) + 0))));
-              *((s32 *) (((char *) ((void *) var_s4_2)) + 4)) = (s32) (func_800494A0(var_s1) + (*((s32 *) (((char *) ((void *) var_s4_2)) + 4))));
+              *((s32 *) (((char *) ((void *) var_s4_2)) + 0)) = (s32) (fixedCos12(var_s1) + (*((s32 *) (((char *) ((void *) var_s4_2)) + 0))));
+              *((s32 *) (((char *) ((void *) var_s4_2)) + 4)) = (s32) (fixedSin12(var_s1) + (*((s32 *) (((char *) ((void *) var_s4_2)) + 4))));
             }
             else
             {
-              *((s32 *) (((char *) ((void *) var_s4_2)) + 0)) = (s32) ((*((s32 *) (((char *) ((void *) var_s4_2)) + 0))) - func_80049530(var_s1));
-              *((s32 *) (((char *) ((void *) var_s4_2)) + 4)) = (s32) ((*((s32 *) (((char *) ((void *) var_s4_2)) + 4))) - func_800494A0(var_s1));
+              *((s32 *) (((char *) ((void *) var_s4_2)) + 0)) = (s32) ((*((s32 *) (((char *) ((void *) var_s4_2)) + 0))) - fixedCos12(var_s1));
+              *((s32 *) (((char *) ((void *) var_s4_2)) + 4)) = (s32) ((*((s32 *) (((char *) ((void *) var_s4_2)) + 4))) - fixedSin12(var_s1));
             }
           }
           *((s32 *) (((char *) ((void *) var_s4_2)) + 0xC)) = (s32) (*((s32 *) (((char *) ((void *) var_s4_2)) + 0)));
@@ -135,24 +135,24 @@ void func_80053270(void)
       {
         s32 guard3;
         var_s2 = 0;
-        guard3 = D_80093264[0];
+        guard3 = raceMode[0];
         for (; var_s2 < 8; var_s2++)
       {
-        if (!D_800B8584[(var_s2 * 2) + var_s2].f0)
+        if (!scriptSlotActive[(var_s2 * 2) + var_s2].f0)
         {
           continue;
         }
         if (guard3 == 1)
         {
-          temp_s0_4 = (var_s2 * 0x270) + ((u8 *) (&D_802081A8));
+          temp_s0_4 = (var_s2 * 0x270) + ((u8 *) (&raceObjects));
           ((u16 *) temp_s0_4)[0x1E] = ((u16 *) temp_s3)[1];
           ((u16 *) temp_s0_4)[0x1F] = ((u16 *) temp_s3)[2];
           ((u16 *) temp_s0_4)[0x20] = ((u16 *) temp_s3)[3];
         }
       }
 
-        D_800B8560 = 3;
-        D_800B8564 = -1;
+        sequenceState = 3;
+        sequenceCursor = -1;
         return;
       }
 
@@ -167,31 +167,31 @@ void func_80053270(void)
         for (; var_s2_3 < 8; var_s2_3++)
         {
           temp_a1 = ((var_s2_3 * 2) + var_s2_3) * 8;
-          if (D_800B8584[(var_s2_3 * 2) + var_s2_3].f0 != 0)
+          if (scriptSlotActive[(var_s2_3 * 2) + var_s2_3].f0 != 0)
           {
-            temp_s0_4 = (var_s2_3 * 0x270) + ((u8 *) (&D_802081A8));
+            temp_s0_4 = (var_s2_3 * 0x270) + ((u8 *) (&raceObjects));
             sp18[0] = (u16) (*((s16 *) (((char *) temp_s3) + 2)));
             sp18[1] = (u16) (*((s16 *) (((char *) temp_s3) + 4)));
             sp18[2] = (u16) (*((s16 *) (((char *) temp_s3) + 6)));
-            func_80055CB4(temp_s0_4, *((s32 *) (((s8 *) (&D_800B8594)) + temp_a1)), sp18, sp20);
-            if (D_80093264[0] == 1)
+            transformPointByPose(temp_s0_4, *((s32 *) (((s8 *) (&D_800B8594)) + temp_a1)), sp18, sp20);
+            if (raceMode[0] == 1)
             {
               *((s32 *) (((char *) temp_s0_4) + 0)) = (s32) (sp20[0] << 8);
               *((s32 *) (((char *) temp_s0_4) + 4)) = (s32) (sp20[1] << 8);
               *((s32 *) (((char *) temp_s0_4) + 8)) = (s32) (sp20[2] << 8);
               *((s16 *) (((char *) temp_s0_4) + 0xCE)) = 0xC00;
-              if (D_800B8578 >= 5)
+              if (activeScriptCount >= 5)
               {
                 var_s1 = 0xC00;
                 if (var_s4_2 & 1)
                 {
-                  *((s32 *) (((char *) temp_s0_4) + 0)) = (s32) (func_80049530(0xC00) + (*((s32 *) (((char *) temp_s0_4) + 0))));
-                  *((s32 *) (((char *) temp_s0_4) + 4)) = (s32) (func_800494A0(0xC00) + (*((s32 *) (((char *) temp_s0_4) + 4))));
+                  *((s32 *) (((char *) temp_s0_4) + 0)) = (s32) (fixedCos12(0xC00) + (*((s32 *) (((char *) temp_s0_4) + 0))));
+                  *((s32 *) (((char *) temp_s0_4) + 4)) = (s32) (fixedSin12(0xC00) + (*((s32 *) (((char *) temp_s0_4) + 4))));
                 }
                 else
                 {
-                  *((s32 *) (((char *) temp_s0_4) + 0)) = (s32) ((*((s32 *) (((char *) temp_s0_4) + 0))) - func_80049530(var_s1));
-                  *((s32 *) (((char *) temp_s0_4) + 4)) = (s32) ((*((s32 *) (((char *) temp_s0_4) + 4))) - func_800494A0(var_s1));
+                  *((s32 *) (((char *) temp_s0_4) + 0)) = (s32) ((*((s32 *) (((char *) temp_s0_4) + 0))) - fixedCos12(var_s1));
+                  *((s32 *) (((char *) temp_s0_4) + 4)) = (s32) ((*((s32 *) (((char *) temp_s0_4) + 4))) - fixedSin12(var_s1));
                 }
               }
               *((s32 *) (((char *) temp_s0_4) + 0xC)) = (s32) (*((s32 *) (((char *) temp_s0_4) + 0)));
@@ -205,26 +205,26 @@ void func_80053270(void)
           }
         }
 
-        D_80100669 = 0;
+        cameraLeashEnabled = 0;
         {
           s32 param = *((s16 *) (((char *) temp_s3) + 8));
-          func_800E4974(sp20[0], sp20[1], sp20[2], 1, param);
+          startSequenceTween(sp20[0], sp20[1], sp20[2], 1, param);
         }
         return;
       }
 
       case 6:
         var_s2 = 0;
-        temp = D_80093264[0];
+        temp = raceMode[0];
         for (; var_s2 < 8; var_s2++)
       {
-        if (!D_800B8584[(var_s2 * 2) + var_s2].f0)
+        if (!scriptSlotActive[(var_s2 * 2) + var_s2].f0)
         {
           continue;
         }
         if (temp == 1)
         {
-          temp_s0_4 = (var_s2 * 0x270) + ((u8 *) (&D_802081A8));
+          temp_s0_4 = (var_s2 * 0x270) + ((u8 *) (&raceObjects));
           *((s16 *) (((char *) temp_s0_4) + 0x3C)) = (s16) (((s32) (((*((s16 *) (((char *) temp_s3) + 2))) - (*((s32 *) (((char *) temp_s0_4) + 0xD4)))) << 8)) / ((s16) (*((s16 *) (((char *) temp_s3) + 8)))));
           *((s16 *) (((char *) temp_s0_4) + 0x3E)) = (s16) (((s32) (((*((s16 *) (((char *) temp_s3) + 4))) - (*((s32 *) (((char *) temp_s0_4) + 0xD8)))) << 8)) / ((s16) (*((s16 *) (((char *) temp_s3) + 8)))));
           temp_a0 = *((s16 *) (((char *) temp_s3) + 8));
@@ -233,54 +233,54 @@ void func_80053270(void)
       }
 
       {
-        D_800B8560 = 3;
-        D_800B8564 = -1;
+        sequenceState = 3;
+        sequenceCursor = -1;
         return;
       }
 
       case 7:
-        D_80100669 = 0;
+        cameraLeashEnabled = 0;
         var_a0 = (s32) (*((s16 *) (((char *) temp_s3) + 2)));
         var_a1 = (s32) (*((s16 *) (((char *) temp_s3) + 4)));
         var_a2 = (s32) (*((s16 *) (((char *) temp_s3) + 6)));
       {
-        func_800E4974(var_a0, var_a1, var_a2, 1, *((s16 *) (((char *) temp_s3) + 8)));
+        startSequenceTween(var_a0, var_a1, var_a2, 1, *((s16 *) (((char *) temp_s3) + 8)));
         return;
       }
 
       case 8:
-        func_800E4120(&D_80125280, *((s16 *) (((char *) temp_s3) + 2)), *((s16 *) (((char *) temp_s3) + 4)), *((s16 *) (((char *) temp_s3) + 6)), (s32) (*((s16 *) (((char *) temp_s3) + 8))));
+        setRacerTrackProbes(&cameraState, *((s16 *) (((char *) temp_s3) + 2)), *((s16 *) (((char *) temp_s3) + 4)), *((s16 *) (((char *) temp_s3) + 6)), (s32) (*((s16 *) (((char *) temp_s3) + 8))));
         return;
 
       case 9:
-        func_800D3A58(*((s16 *) (((char *) temp_s3) + 2)), *((s16 *) (((char *) temp_s3) + 4)), *((s16 *) (((char *) temp_s3) + 6)));
+        createEffectSpawner(*((s16 *) (((char *) temp_s3) + 2)), *((s16 *) (((char *) temp_s3) + 4)), *((s16 *) (((char *) temp_s3) + 6)));
         return;
 
       case 10:
-        func_800D3BD0();
+        spawnScriptAdvanceNode();
         return;
 
       case 11:
-        func_800E428C(&D_80125280, *((s16 *) (((char *) temp_s3) + 2)), *((s16 *) (((char *) temp_s3) + 4)), *((s16 *) (((char *) temp_s3) + 6)));
+        initCameraChannels(&cameraState, *((s16 *) (((char *) temp_s3) + 2)), *((s16 *) (((char *) temp_s3) + 4)), *((s16 *) (((char *) temp_s3) + 6)));
         return;
 
       case 13:
-        func_8006CA2C();
+        setSequenceDelay();
         return;
 
       case 14:
-        func_8002FCDC(*((s16 *) (((char *) temp_s3) + 8)), 0, 0x80, 0);
+        playSfxAtPosition(*((s16 *) (((char *) temp_s3) + 8)), 0, 0x80, 0);
         return;
 
       case 15:
-        if (D_80093268 == 0)
+        if (altSoundMode == 0)
       {
         if ((*((s16 *) (((char *) temp_s3) + 8))) != 0)
         {
-          func_80054128();
+          setRaceHudPageCodes();
           return;
         }
-        func_800540C0();
+        setRaceHudPageCodesAlt();
         return;
       }
         break;
@@ -291,7 +291,7 @@ void func_80053270(void)
         if (D_800B8640 != 0)
         {
           D_800B8640 = 0;
-          func_800D3F68();
+          releaseKey17Object();
           return;
         }
       }
@@ -299,7 +299,7 @@ void func_80053270(void)
         if (D_800B8640 == 0)
       {
         D_800B8640 = 1;
-        func_800D3EE8();
+        spawnSoundVariation();
       }
         break;
 

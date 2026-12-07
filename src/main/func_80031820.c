@@ -1,18 +1,17 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s8 func_800319D8();
-extern s8 D_80093441;
-extern u8 D_80093442;
-extern char D_80093A04[];
+s8 keypadToCharIndex();
+extern s8 keypadCharIndex;
+extern u8 keypadChar;
+extern char keypadCharTable[];
+/* Looks up the keypad row and key code in the character table; when the key maps to a character, stores its index and character. */
+void func_80031820(s8 row, s32 keyCode) {
+    s8 charIndex;
 
-void func_80031820(s8 arg0, s32 arg1) {
-    s8 temp_v0;
-
-    temp_v0 = func_800319D8(arg0, arg1 & 0xFF);
-    if (temp_v0 != -1) {
-        D_80093441 = temp_v0;
-        D_80093442 = *(D_80093A04 + temp_v0);
+    charIndex = keypadToCharIndex(row, keyCode & 0xFF);
+    if (charIndex != -1) {
+        keypadCharIndex = charIndex;
+        keypadChar = *(keypadCharTable + charIndex);
     }
 }
 

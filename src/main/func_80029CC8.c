@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80029CC8(f32 arg0, void *arg1, void *arg2, void *arg3) {
-    f32 temp_fv1;
+/* Linearly interpolates between two float 3-vectors by factor t and writes the result to outVec. */ void func_80029CC8(f32 t, void *fromVec, void *toVec, void *outVec) {
+    f32 fromX;
 
-    temp_fv1 = (*(f32 *)((s8 *)arg1 + 0));
-    (*(f32 *)((s8 *)arg3 + 0)) = (f32) ((arg0 * ((*(f32 *)((s8 *)arg2 + 0)) - ((*(f32 *)((s8 *)arg1 + 0))))) + ((*(f32 *)((s8 *)arg1 + 0))));
-    (*(f32 *)((s8 *)arg3 + 4)) = (f32) ((arg0 * ((*(f32 *)((s8 *)arg2 + 4)) - ((f32)((*(f32 *)((s8 *)arg1 + 4)))))) + ((f32)((*(f32 *)((s8 *)arg1 + 4)))));
-    (*(f32 *)((s8 *)arg3 + 8)) = (f32) ((arg0 * ((*(f32 *)((s8 *)arg2 + 8)) - ((*(f32 *)((s8 *)arg1 + 8))))) + ((*(f32 *)((s8 *)arg1 + 8))));
+    fromX = (*(f32 *)((s8 *)fromVec + 0));
+    (*(f32 *)((s8 *)outVec + 0)) = (f32) ((t * ((*(f32 *)((s8 *)toVec + 0)) - ((*(f32 *)((s8 *)fromVec + 0))))) + ((*(f32 *)((s8 *)fromVec + 0))));
+    (*(f32 *)((s8 *)outVec + 4)) = (f32) ((t * ((*(f32 *)((s8 *)toVec + 4)) - ((f32)((*(f32 *)((s8 *)fromVec + 4)))))) + ((f32)((*(f32 *)((s8 *)fromVec + 4)))));
+    (*(f32 *)((s8 *)outVec + 8)) = (f32) ((t * ((*(f32 *)((s8 *)toVec + 8)) - ((*(f32 *)((s8 *)fromVec + 8))))) + ((*(f32 *)((s8 *)fromVec + 8))));
 }
 

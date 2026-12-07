@@ -1,50 +1,50 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
+#include "decompdecomp_sync_c4f6524442afd6f65d9a.h"
 #line 1 "func.c"
-extern s32 D_800AD208;
-extern s32 D_800B8560;
+extern s32 racerSlotCount;
+extern s32 sequenceState;
 typedef struct { u8 f0; u8 pad[23]; } Slot_800B8584;
-extern Slot_800B8584 D_800B8584[];
-extern char D_802081A8[];
+extern Slot_800B8584 scriptSlotActive[];
+extern char raceObjects[];
 
+/* Finds the racer the camera should follow: the highest score wins, with ties going to the larger value at 0x142. Racers flagged at 0x12E are skipped. Returns NULL when even the best score is below -100. */
 void *func_8003C528(void)
 {
     s32 i;
-    s32 best_i;
-    s32 best_v;
-    s32 best_t;
-    s32 v;
-    s32 t;
-    char *p;
+    s32 bestIndex;
+    s32 bestScore;
+    s32 bestTie;
+    s32 score;
+    s32 tie;
+    char *racer;
 
-    best_v = -0x2710;
-    best_t = -0x2710;
-    do { best_i = -1; } while (0);
-    for (i = 0; i < D_800AD208; i++) {
-        p = D_802081A8 + i * 0x270;
-        if (*(u16 *)(p + 0x12E) != 0) {
+    bestScore = -0x2710;
+    bestTie = -0x2710;
+    do { bestIndex = -1; } while (0);
+    for (i = 0; i < racerSlotCount; i++) {
+        racer = raceObjects + i * 0x270;
+        if (*(u16 *)(racer + 0x12E) != 0) {
             continue;
         }
-        if ((*(s32 *)(p + 0x9C) & 0xFFFF0000) ||
-            (D_800B8560 == 1 && D_800B8584[*(s16 *)(p + 0x216)].f0 != 0)) {
-            v = *(s16 *)(p + 0x13E) - 0x3E8;
+        if ((*(s32 *)(racer + 0x9C) & 0xFFFF0000) ||
+            (sequenceState == 1 && scriptSlotActive[*(s16 *)(racer + 0x216)].f0 != 0)) {
+            score = *(s16 *)(racer + 0x13E) - 0x3E8;
         } else {
-            v = *(s16 *)(p + 0x13E);
+            score = *(s16 *)(racer + 0x13E);
         }
-        if (best_v < v) {
-            best_t = *(s16 *)(p + 0x142);
-            best_v = v;
-            best_i = i;
-        } else if (v == best_v) {
-            t = *(s16 *)(p + 0x142);
-            if (best_t < t) {
-                best_t = t;
-                best_i = i;
+        if (bestScore < score) {
+            bestTie = *(s16 *)(racer + 0x142);
+            bestScore = score;
+            bestIndex = i;
+        } else if (score == bestScore) {
+            tie = *(s16 *)(racer + 0x142);
+            if (bestTie < tie) {
+                bestTie = tie;
+                bestIndex = i;
             }
         }
     }
-    if (best_v < -0x64) {
+    if (bestScore < -0x64) {
         return NULL;
     }
-    return D_802081A8 + best_i * 0x270;
+    return raceObjects + bestIndex * 0x270;
 }
-

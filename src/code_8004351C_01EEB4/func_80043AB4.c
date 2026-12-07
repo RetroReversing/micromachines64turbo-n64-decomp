@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,50 +14,45 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80044394(s16, s16, s32);                   /* extern */
-extern s32 D_80093278;
-extern void *D_800B2D9C;
+s32 loadHudSlot(s16, s16, s32);                   /* extern */
+extern s32 raceHudPage;
+extern void *hudSlotTable;
 
+/* Loads the HUD slots for the current race HUD page and returns the next free data offset. */
 s32 func_80043AB4(void) {
-    s16 var_a0;
-    s16 var_a0_2;
-    s16 var_a0_3;
-    s32 var_a2;
-    s32 var_a2_2;
-    s32 var_s0;
-    s32 var_s0_2;
-    s32 var_s0_3;
+    s32 dataOffset;
+    s32 dataOffset2;
+    s32 i;
+    s32 j;
+    s32 k;
 
-    if (D_80093278 == 0x21) {
-        func_80044394(0x120, 0xA, 0);
-        func_80044394(0x121, 0xB, 0);
-        func_80044394(0x122, 0x82, 0);
-        var_a2_2 = M2C_FIELD(D_800B2D9C, s32 *, 0x720);
-        var_s0 = 0;
+    if (raceHudPage == 0x21) {
+        loadHudSlot(0x120, 0xA, 0);
+        loadHudSlot(0x121, 0xB, 0);
+        loadHudSlot(0x122, 0x82, 0);
+        dataOffset = M2C_FIELD(hudSlotTable, s32 *, 0x720);
+        i = 0;
         do {
-            var_a2_2 = func_80044394((var_s0 + 0xF3), (s16) (var_s0 + 0x98), var_a2_2);
-            var_s0 += 1;
-            
-        } while (var_s0 < 0x2D);
-        var_s0_2 = 0;
+            dataOffset = loadHudSlot((i + 0xF3), (s16) (i + 0x98), dataOffset);
+            i += 1;
+        } while (i < 0x2D);
+        j = 0;
         do {
-            var_a2_2 = func_80044394((var_s0_2 + 0x184), (s16) (var_s0_2 + 0xC5), var_a2_2);
-            var_s0_2 += 1;
-            
-        } while (var_s0_2 < 3);
-        return var_a2_2;
+            dataOffset = loadHudSlot((j + 0x184), (s16) (j + 0xC5), dataOffset);
+            j += 1;
+        } while (j < 3);
+        return dataOffset;
     }
-    if (D_80093278 == 0x24) {
-        func_80044394(0x183, 0x99, 0);
-        var_a2 = M2C_FIELD(D_800B2D9C, s32 *, 0x75C);
-        var_s0_3 = 0;
+    if (raceHudPage == 0x24) {
+        loadHudSlot(0x183, 0x99, 0);
+        dataOffset2 = M2C_FIELD(hudSlotTable, s32 *, 0x75C);
+        k = 0;
         do {
-            var_a2 = func_80044394((var_s0_3 + 0x123), (s16) (var_s0_3 + 0x9D), var_a2);
-            var_s0_3 += 1;
-            
-        } while (var_s0_3 < 0x60);
-        return var_a2;
+            dataOffset2 = loadHudSlot((k + 0x123), (s16) (k + 0x9D), dataOffset2);
+            k += 1;
+        } while (k < 0x60);
+        return dataOffset2;
     }
-    return M2C_FIELD(D_800B2D9C, s32 *, 0xB28);
+    return M2C_FIELD(hudSlotTable, s32 *, 0xB28);
 }
 

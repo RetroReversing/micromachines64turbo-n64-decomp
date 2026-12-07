@@ -1,30 +1,30 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 typedef struct { u16 x; u16 y; } Pt;
-s32 func_8004B5FC();
+s32 projectWorldToScreen();
 
-s32 func_8004B4D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, void *arg5, void *arg6, void *arg7)
+/* Projects four world points to screen space and returns twice the signed area of the resulting quad; its sign gives the winding. */ s32 func_8004B4D0(s32 world0, s32 world1, s32 world2, s32 world3, void *screen0, void *screen1, void *screen2, void *screen3)
 {
-    Pt p0;
-    Pt p1;
-    Pt p2;
-    Pt p3;
+    Pt pt0;
+    Pt pt1;
+    Pt pt2;
+    Pt pt3;
 
-    func_8004B5FC(arg0, arg4);
-    func_8004B5FC(arg1, arg5);
-    func_8004B5FC(arg2, arg6);
-    func_8004B5FC(arg3, arg7);
+    projectWorldToScreen(world0, screen0);
+    projectWorldToScreen(world1, screen1);
+    projectWorldToScreen(world2, screen2);
+    projectWorldToScreen(world3, screen3);
 
-    p0.x = ((u16 *) arg4)[0];
-    p0.y = ((u16 *) arg4)[1];
-    p1.x = ((u16 *) arg5)[0];
-    p1.y = ((u16 *) arg5)[1];
-    p2.x = ((u16 *) arg6)[0];
-    p2.y = ((u16 *) arg6)[1];
-    p3.x = ((u16 *) arg7)[0];
-    p3.y = ((u16 *) arg7)[1];
+    pt0.x = ((u16 *) screen0)[0];
+    pt0.y = ((u16 *) screen0)[1];
+    pt1.x = ((u16 *) screen1)[0];
+    pt1.y = ((u16 *) screen1)[1];
+    pt2.x = ((u16 *) screen2)[0];
+    pt2.y = ((u16 *) screen2)[1];
+    pt3.x = ((u16 *) screen3)[0];
+    pt3.y = ((u16 *) screen3)[1];
 
-    return ((s16) p1.x - (s16) p0.x) * ((s16) p2.y - (s16) p0.y)
-           - ((s16) p2.x - (s16) p0.x) * ((s16) p1.y - (s16) p0.y);
+    return ((s16) pt1.x - (s16) pt0.x) * ((s16) pt2.y - (s16) pt0.y)
+           - ((s16) pt2.x - (s16) pt0.x) * ((s16) pt1.y - (s16) pt0.y);
 }
 

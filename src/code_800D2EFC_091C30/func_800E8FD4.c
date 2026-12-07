@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
+#include "decompdecomp_sync_c4f6524442afd6f65d9a.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -13,38 +13,38 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800E8C88();
-extern void *D_80096A0C;
-extern char D_80100A48[];
-extern char D_80100A8C[];
+s32 setGroupSlotBits();
+extern void *gameState;
+extern char groupSlotCounts[];
+extern char groupSlotCountsAlt[];
 
-void func_800E8FD4(void) {
+/* Sets the 2-bit flag for every slot in a group to 3, where the slot count comes from a per-mode table. */ void func_800E8FD4(void) {
     char *__base_D_80100A48;
     volatile u64 scratch;
-    s32 var_s0;
+    s32 groupIndex;
     u8 key;
-    u8 temp_v1;
-    s32 var_s1;
-    void *temp_s2;
+    u8 gameMode;
+    s32 slotCount;
+    void *slotFlags;
 
-    temp_s2 = (M2C_FIELD(D_80096A0C, u8 *, 0x2953) * 0x510) + 0xA8 + D_80096A0C;
-    var_s0 = (u8)(M2C_FIELD(D_80096A0C, u8 *, 0x2950));
-    temp_v1 = M2C_FIELD(D_80096A0C, u8 *, 0x70);
-    switch (temp_v1) {
+    slotFlags = (M2C_FIELD(gameState, u8 *, 0x2953) * 0x510) + 0xA8 + gameState;
+    groupIndex = (u8)(M2C_FIELD(gameState, u8 *, 0x2950));
+    gameMode = M2C_FIELD(gameState, u8 *, 0x70);
+    switch (gameMode) {
         case 4:
         case 6:
-            var_s1 = *(u8 *)(D_80100A8C + var_s0);
+            slotCount = *(u8 *)(groupSlotCountsAlt + groupIndex);
             break;
         default:
-            var_s1 = *(u8 *)(D_80100A48 + var_s0);
+            slotCount = *(u8 *)(groupSlotCounts + groupIndex);
             break;
     }
-    if (var_s1 != 0) {
-        s32 var_s0_a1 = 0;
+    if (slotCount != 0) {
+        s32 slotIndex = 0;
         do {
-            func_800E8C88(temp_s2, M2C_FIELD(D_80096A0C, u8 *, 0x2950), var_s0_a1, 3);
-            var_s0_a1 += 1;
-        } while (var_s0_a1 < (s32) var_s1);
+            setGroupSlotBits(slotFlags, M2C_FIELD(gameState, u8 *, 0x2950), slotIndex, 3);
+            slotIndex += 1;
+        } while (slotIndex < (s32) slotCount);
     }
 }
 

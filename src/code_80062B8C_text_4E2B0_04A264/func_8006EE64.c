@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,71 +14,71 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80069294(void *);                      /* extern */
-M2C_UNK func_8006F380(void *);                      /* extern */
-M2C_UNK func_8006FE80(void *);                      /* extern */
-M2C_UNK func_80070278(void *);                      /* extern */
-M2C_UNK func_80070508(void *);                      /* extern */
-M2C_UNK func_80070588(void *);                      /* extern */
-M2C_UNK func_80070AD4(void *);                      /* extern */
-M2C_UNK func_80070C6C(void *);                      /* extern */
-M2C_UNK func_80071278(void *);                      /* extern */
-M2C_UNK func_800713FC(void *);                      /* extern */
-M2C_UNK func_800716F0(void *);                      /* extern */
-M2C_UNK func_800719CC(void *);                      /* extern */
-M2C_UNK func_80071AD8(void *);                      /* extern */
-M2C_UNK func_80071C38(void *);                      /* extern */
+M2C_UNK startMatchingTriggerEffects(void *);                      /* extern */
+M2C_UNK releaseRacerEffectSlots(void *);                      /* extern */
+M2C_UNK resetObjectEffectState(void *);                      /* extern */
+M2C_UNK clearRacerEffectState(void *);                      /* extern */
+M2C_UNK stopRacerEffect(void *);                      /* extern */
+M2C_UNK clearRacerEffectStateAlt(void *);                      /* extern */
+M2C_UNK resetRacerState(void *);                      /* extern */
+M2C_UNK releaseObjectSlot(void *);                      /* extern */
+M2C_UNK resetSignedObjectEffectState(void *);                      /* extern */
+M2C_UNK clearRacerEffectStateAlt2(void *);                      /* extern */
+M2C_UNK clearRacerEffectStateAlt3(void *);                      /* extern */
+M2C_UNK initRacerSpeedState(void *);                      /* extern */
+M2C_UNK clearSecondaryFadeSlot(void *);                      /* extern */
+M2C_UNK resolvePendingEvent(void *);                      /* extern */
 
-void func_8006EE64(void *arg0) {
-    s32 temp_s1;
+/* Runs the racer's current effect-state handler, clears the pending flag on state change, and resolves matching triggers and events. */ void func_8006EE64(void *racer) {
+    s32 effectState;
 
-    temp_s1 = M2C_FIELD(arg0, u16 *, 0x24A);
-    switch (temp_s1) {
+    effectState = M2C_FIELD(racer, u16 *, 0x24A);
+    switch (effectState) {
     case 1:
-        func_8006F380(arg0);
+        releaseRacerEffectSlots(racer);
         break;
     case 2:
-        func_8006FE80(arg0);
+        resetObjectEffectState(racer);
         break;
     case 3:
-        func_80070278(arg0);
+        clearRacerEffectState(racer);
         break;
     case 5:
-        func_80070508(arg0);
+        stopRacerEffect(racer);
         break;
     case 6:
-        func_80070AD4(arg0);
+        resetRacerState(racer);
         break;
     case 7:
-        func_80070C6C(arg0);
+        releaseObjectSlot(racer);
         break;
     case 8:
-        func_80070588(arg0);
+        clearRacerEffectStateAlt(racer);
         break;
     case 9:
-        func_80071278(arg0);
+        resetSignedObjectEffectState(racer);
         break;
     case 10:
-        func_800713FC(arg0);
+        clearRacerEffectStateAlt2(racer);
         break;
     case 11:
-        func_800716F0(arg0);
+        clearRacerEffectStateAlt3(racer);
         break;
     case 12:
-        func_800719CC(arg0);
+        initRacerSpeedState(racer);
         break;
     case 4: break;
     default:
-        func_80071AD8(arg0);
+        clearSecondaryFadeSlot(racer);
         break;
     }
-    if ((M2C_FIELD(arg0, s16 *, 0x11C) == 0xE) & (temp_s1 != 0)) {
-        M2C_FIELD(arg0, s16 *, 0x25A) = 0;
+    if ((M2C_FIELD(racer, s16 *, 0x11C) == 0xE) & (effectState != 0)) {
+        M2C_FIELD(racer, s16 *, 0x25A) = 0;
     }
-    func_80069294(arg0);
-    if (((s32) temp_s1 < 7)) {
-        if (((s32) temp_s1 >= 5)) {
-            func_80071C38(arg0);
+    startMatchingTriggerEffects(racer);
+    if (((s32) effectState < 7)) {
+        if (((s32) effectState >= 5)) {
+            resolvePendingEvent(racer);
         }
     }
 }

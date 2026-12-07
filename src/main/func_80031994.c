@@ -1,15 +1,15 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_80087BA4(s32);                             /* extern */
-extern s8 D_80093442;
-extern s32 D_80093998;
+s32 countGroupSlots(s32);                             /* extern */
+extern s8 keypadChar;
+extern s32 trackedSlotObject;
 
-s32 func_80031994(void) {
-    if (D_80093442 == 0) {
-    if (D_80093998 != 0)
+/* Returns 1 when no keypad character is pending and the tracked slot group has no slots; otherwise returns 0. */ s32 func_80031994(void) {
+    if (keypadChar == 0) {
+    if (trackedSlotObject != 0)
     {
-    return func_80087BA4(D_80093998) == 0;
+    return countGroupSlots(trackedSlotObject) == 0;
     }
     return 1;
     }

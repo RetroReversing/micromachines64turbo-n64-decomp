@@ -1,49 +1,49 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-extern void func_800D5600(void *);
-extern void func_80068BF8(void *);
-extern void func_80038B7C(void *);
-extern void func_80038B58(void *);
+extern void freeObject(void *);
+extern void recycleListNode(void *);
+extern void clearRacerSoundState(void *);
+extern void enableAudioObjectMode(void *);
 extern void func_800603A8(s16, s16, s16, s32);
-extern s32 func_800D73D4(void *, void *, s16, u8);
+extern s32 spawnEffectParticle(void *, void *, s16, u8);
 
-void func_80054B5C(void *arg0)
+/* Runs one tick of an effect emitter: spawns child effects every other tick up to a cap, steps its timer, and frees all children when its lifetime ends. */ void func_80054B5C(void *arg0)
 {
-    s32 i;
-    s32 v_1;
-    s32 v_2;
-    s32 r;
-    s16 t;
-    u16 c;
-    void *p;
-    void * p_c;
-    void *row;
+    s32 slotIndex;
+    s32 emitterTimer;
+    s32 clampedTimer;
+    s32 spawnedChild;
+    s16 timerStep;
+    u16 tickCount;
+    void *slotChild;
+    void * loopChild;
+    void *slotPtr;
     s32 pad[2];
 
     if (*(u8 *)((char *)arg0 + 0x12E) != 0) {
-        i = 0;
+        slotIndex = 0;
         if (*(s16 *)((char *)arg0 + 0x1C0) > 0) {
             do {
-                row = (char *)((i * 4) + (s32)arg0);
-                p = *(void **)((char *)row + 0x168);
-                i++;
-                if (p != 0) {
-                    func_800D5600(p);
-                    *(void **)((char *)row + 0x168) = 0;
+                slotPtr = (char *)((slotIndex * 4) + (s32)arg0);
+                slotChild = *(void **)((char *)slotPtr + 0x168);
+                slotIndex++;
+                if (slotChild != 0) {
+                    freeObject(slotChild);
+                    *(void **)((char *)slotPtr + 0x168) = 0;
                 }
-            } while (i < *(s16 *)((char *)arg0 + 0x1C0));
+            } while (slotIndex < *(s16 *)((char *)arg0 + 0x1C0));
         }
-        func_80068BF8(*(void **)((char *)arg0 + 0x1B8));
+        recycleListNode(*(void **)((char *)arg0 + 0x1B8));
         *(s16 *)((char *)arg0 + 0x160) = 0;
         *(u8 *)((char *)arg0 + 0x9D) = 0;
         *(s32 *)((char *)arg0 + 0x84) = 0;
-        func_80038B7C(arg0);
+        clearRacerSoundState(arg0);
         return;
     }
 
-    v_1 = *(s32 *)(*(char **)((char *)arg0 + 0x1B8) + 0x10) + *(s16 *)((char *)arg0 + 0x1C4);
-    *(s32 *)(*(char **)((char *)arg0 + 0x1B8) + 0x10) = v_1;
-    if (*(s16 *)((char *)arg0 + 0x1C6) < v_1) {
+    emitterTimer = *(s32 *)(*(char **)((char *)arg0 + 0x1B8) + 0x10) + *(s16 *)((char *)arg0 + 0x1C4);
+    *(s32 *)(*(char **)((char *)arg0 + 0x1B8) + 0x10) = emitterTimer;
+    if (*(s16 *)((char *)arg0 + 0x1C6) < emitterTimer) {
         *(s32 *)(*(char **)((char *)arg0 + 0x1B8) + 0x10) = *(s16 *)((char *)arg0 + 0x1C6);
         if (*(s16 *)((char *)arg0 + 0x1C4) == 2) {
             *(s16 *)((char *)arg0 + 0x1C4) = -3;
@@ -57,22 +57,22 @@ void func_80054B5C(void *arg0)
     }
 
     if (*(s16 *)((char *)arg0 + 0x1C0) < 0x14 && *(u8 *)((char *)arg0 + 0x98) == 0) {
-        c = *(u16 *)((char *)arg0 + 0x1BC) + 1;
-        *(u16 *)((char *)arg0 + 0x1BC) = c;
-        if ((s16)c == 1) {
-            r = func_800D73D4((char *)arg0 + 0xD4, arg0, *(s16 *)((char *)arg0 + 0x1C8), *(u8 *)((char *)arg0 + 0x137));
-            t = *(s16 *)((char *)arg0 + 0x1C0);
-            c = t + 1;
-            *(s16 *)((char *)arg0 + 0x1C0) = c;
-            *(s32 *)((char *)arg0 + t * 4 + 0x168) = r;
+        tickCount = *(u16 *)((char *)arg0 + 0x1BC) + 1;
+        *(u16 *)((char *)arg0 + 0x1BC) = tickCount;
+        if ((s16)tickCount == 1) {
+            spawnedChild = spawnEffectParticle((char *)arg0 + 0xD4, arg0, *(s16 *)((char *)arg0 + 0x1C8), *(u8 *)((char *)arg0 + 0x137));
+            timerStep = *(s16 *)((char *)arg0 + 0x1C0);
+            tickCount = timerStep + 1;
+            *(s16 *)((char *)arg0 + 0x1C0) = tickCount;
+            *(s32 *)((char *)arg0 + timerStep * 4 + 0x168) = spawnedChild;
             *(u16 *)((char *)arg0 + 0x1BC) = 0;
         }
     }
 
-    c = *(u16 *)((char *)arg0 + 0x1BE) + 1;
-    *(u16 *)((char *)arg0 + 0x1BE) = c;
-    if ((s16)c == 0x35) {
-        func_80068BF8(*(void **)((char *)arg0 + 0x1B8));
+    tickCount = *(u16 *)((char *)arg0 + 0x1BE) + 1;
+    *(u16 *)((char *)arg0 + 0x1BE) = tickCount;
+    if ((s16)tickCount == 0x35) {
+        recycleListNode(*(void **)((char *)arg0 + 0x1B8));
         *(s16 *)((char *)arg0 + 0x222) = 0x9C4;
         *(s16 *)((char *)arg0 + 0x160) = 0;
         *(u8 *)((char *)arg0 + 0x9D) = 0;
@@ -89,28 +89,28 @@ void func_80054B5C(void *arg0)
     }
     if ((s16)*(u16 *)((char *)arg0 + 0x1BE) == 0x30) {
         func_800603A8(*(s16 *)((char *)arg0 + 0xD6), *(s16 *)((char *)arg0 + 0xDA), *(s16 *)((char *)arg0 + 0xDE), 3);
-        func_80038B58(arg0);
-        for (i = 0; i < *(s16 *)((char *)arg0 + 0x1C0); i++) {
-            p_c = *(void **)((char *)arg0 + i * 4 + 0x168);
-            if (p_c != 0) {
-                func_800D5600(p_c);
-                *(void **)((char *)arg0 + i * 4 + 0x168) = 0;
+        enableAudioObjectMode(arg0);
+        for (slotIndex = 0; slotIndex < *(s16 *)((char *)arg0 + 0x1C0); slotIndex++) {
+            loopChild = *(void **)((char *)arg0 + slotIndex * 4 + 0x168);
+            if (loopChild != 0) {
+                freeObject(loopChild);
+                *(void **)((char *)arg0 + slotIndex * 4 + 0x168) = 0;
             }
         }
         *(s16 *)((char *)arg0 + 0x1C0) = 0;
         return;
     }
     if ((s16)*(u16 *)((char *)arg0 + 0x1BE) >= 0xB) {
-        t = *(s16 *)((char *)arg0 + 0x1C8) - 6;
-        *(s16 *)((char *)arg0 + 0x1C8) = t;
-        v_2 = t;
-        if (v_2 < 0x1E) {
-            v_2 = 0x1E;
+        timerStep = *(s16 *)((char *)arg0 + 0x1C8) - 6;
+        *(s16 *)((char *)arg0 + 0x1C8) = timerStep;
+        clampedTimer = timerStep;
+        if (clampedTimer < 0x1E) {
+            clampedTimer = 0x1E;
         }
-        for (i = 0; i < *(s16 *)((char *)arg0 + 0x1C0); i++) {
-            void *q = *(void **)((char *)arg0 + i * 4 + 0x168);
-            if (q != 0) {
-                *(s16 *)((char *)q + 0x54) = v_2;
+        for (slotIndex = 0; slotIndex < *(s16 *)((char *)arg0 + 0x1C0); slotIndex++) {
+            void *childEntry = *(void **)((char *)arg0 + slotIndex * 4 + 0x168);
+            if (childEntry != 0) {
+                *(s16 *)((char *)childEntry + 0x54) = clampedTimer;
             }
         }
     }

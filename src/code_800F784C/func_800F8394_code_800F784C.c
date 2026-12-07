@@ -1,46 +1,46 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_80068454();
-s32 func_800684A0();
-s32 func_800FEE28_code_800F784C();
-s32 func_800FEE54_code_800F784C();
-extern void *D_80108220;
+s32 getPadHeldButtons();
+s32 getPadPressedBits();
+s32 playMenuSfx();
+s32 playMenuAltSfx();
+extern void *raceHudBase;
 inline static s32 inline_fn()
 {
-  return func_800684A0();
+  return getPadPressedBits();
 }
 
-s32 func_800F8394_code_800F784C(void)
+/* Handles pad input on the race menu: Start/0x9000 confirms and returns 1, while the pad's up/down bits toggle the HUD selection flag at +0xFF2 and redraw the choice. */ s32 func_800F8394_code_800F784C(void)
 {
-  s32 temp_s0;
-  s32 temp_s1;
-  s32 temp_v1;
-  temp_s0 = inline_fn();
-  temp_s1 = temp_s0;
+  s32 pressed;
+  s32 pressedCopy;
+  s32 held;
+  pressed = inline_fn();
+  pressedCopy = pressed;
   do
   {
-    temp_v1 = func_80068454();
+    held = getPadHeldButtons();
   }
   while (0);
-  if (temp_s0 & 0x9000)
+  if (pressed & 0x9000)
   {
-    func_800FEE54_code_800F784C();
+    playMenuAltSfx();
     return 1;
   }
-  if ((*((u8 *) (((char *) D_80108220) + 0xFF2))) != 0)
+  if ((*((u8 *) (((char *) raceHudBase) + 0xFF2))) != 0)
   {
-    if ((temp_s1 & 0x100) || (temp_v1 & 8))
+    if ((pressedCopy & 0x100) || (held & 8))
     {
-      *((u8 *) (((char *) D_80108220) + 0xFF2)) = 0U;
+      *((u8 *) (((char *) raceHudBase) + 0xFF2)) = 0U;
       goto block_9;
     }
   }
   else
-    if ((temp_s1 & 0x200) || (temp_v1 & 4))
+    if ((pressedCopy & 0x200) || (held & 4))
   {
-    *((u8 *) (((char *) D_80108220) + 0xFF2)) = 1U;
+    *((u8 *) (((char *) raceHudBase) + 0xFF2)) = 1U;
     block_9:
-    func_800FEE28_code_800F784C();
+    playMenuSfx();
 
   }
   return 0;

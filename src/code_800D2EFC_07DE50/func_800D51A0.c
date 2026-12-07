@@ -1,61 +1,62 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
-s32 func_800494A0(s32);
-s32 func_80049530(s32);
-s32 func_800D5364(void *, s32, s32);
+s32 fixedSin12(s32);
+s32 fixedCos12(s32);
+s32 isNeighbourTrackCellOpenAt(void *, s32, s32);
 
-void func_800D51A0(void *arg0, void *arg1) {
-    s32 s0, s1, a0, v, s5;
-    u8 s3;
-    u32 t;
+/* Reflects a mover off a surface hit: where the step along one axis is blocked by the track cell, reverses that axis' velocity and restores its previous position. */
+void func_800D51A0(void *mover, void *hit) {
+    s32 quadrant, dx, dy, zStepOpen, baseQuadrant;
+    u8 xStepOpen;
+    u32 cellAngle;
 
-    if (M2C_FIELD(arg1, void **, 0x14) == NULL) {
-        s3 = 1;
-        a0 = 1;
+    if (M2C_FIELD(hit, void **, 0x14) == NULL) {
+        xStepOpen = 1;
+        zStepOpen = 1;
     } else {
-        do { do { t = M2C_FIELD(M2C_FIELD(arg1, void **, 0x14), u16 *, 0xC); } while (0); } while (0);
-        t += 0x200;
-        s0 = t & 0xC00;
-        s5 = s0;
-        if (M2C_FIELD(arg0, s16 *, 0x30) > 0) {
-            s1 = func_80049530(s0 + 0x800) >> 12;
-            v = -func_800494A0(s0);
+        do { do { cellAngle = M2C_FIELD(M2C_FIELD(hit, void **, 0x14), u16 *, 0xC); } while (0); } while (0);
+        cellAngle += 0x200;
+        quadrant = cellAngle & 0xC00;
+        baseQuadrant = quadrant;
+        if (M2C_FIELD(mover, s16 *, 0x30) > 0) {
+            dx = fixedCos12(quadrant + 0x800) >> 12;
+            dy = -fixedSin12(quadrant);
         
-        s3 = func_800D5364(arg1, s1, v >> 12);} else {
-            s0 = s5;
-            s1 = func_80049530(s0) >> 12;
-            v = func_800494A0(s0);
+        xStepOpen = isNeighbourTrackCellOpenAt(hit, dx, dy >> 12);} else {
+            quadrant = baseQuadrant;
+            dx = fixedCos12(quadrant) >> 12;
+            dy = fixedSin12(quadrant);
         
-        s3 = func_800D5364(arg1, s1, v >> 12);}
-        s0 = s5;
-        if (M2C_FIELD(arg0, s16 *, 0x32) > 0) {
-            s1 = func_800494A0(s0) >> 12;
-            v = func_80049530(s0 + 0x800);
-            a0 = func_800D5364(arg1, s1, v >> 12);
+        xStepOpen = isNeighbourTrackCellOpenAt(hit, dx, dy >> 12);}
+        quadrant = baseQuadrant;
+        if (M2C_FIELD(mover, s16 *, 0x32) > 0) {
+            dx = fixedSin12(quadrant) >> 12;
+            dy = fixedCos12(quadrant + 0x800);
+            zStepOpen = isNeighbourTrackCellOpenAt(hit, dx, dy >> 12);
         } else {
-            s1 = s5;
-            v = func_800494A0(s1);
-            s0 = (-v) >> 12;
-            v = func_80049530(s1);
-            a0 = func_800D5364(arg1, s0, v >> 12);
+            dx = baseQuadrant;
+            dy = fixedSin12(dx);
+            quadrant = (-dy) >> 12;
+            dy = fixedCos12(dx);
+            zStepOpen = isNeighbourTrackCellOpenAt(hit, quadrant, dy >> 12);
         }
     }
-    if (((s3 & 0xFF) != 0) & ((a0 & 0xFF) == 0)) {
-        M2C_FIELD(arg0, u16 *, 0x32) = -M2C_FIELD(arg0, u16 *, 0x32);
-        M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 0x24);
-    } else if (((a0 & 0xFF) != 0) & ((s3 & 0xFF) == 0)) {
-        M2C_FIELD(arg0, u16 *, 0x30) = -M2C_FIELD(arg0, u16 *, 0x30);
-        M2C_FIELD(arg0, s32 *, 0) = M2C_FIELD(arg0, s32 *, 0x20);
+    if (((xStepOpen & 0xFF) != 0) & ((zStepOpen & 0xFF) == 0)) {
+        M2C_FIELD(mover, u16 *, 0x32) = -M2C_FIELD(mover, u16 *, 0x32);
+        M2C_FIELD(mover, s32 *, 4) = M2C_FIELD(mover, s32 *, 0x24);
+    } else if (((zStepOpen & 0xFF) != 0) & ((xStepOpen & 0xFF) == 0)) {
+        M2C_FIELD(mover, u16 *, 0x30) = -M2C_FIELD(mover, u16 *, 0x30);
+        M2C_FIELD(mover, s32 *, 0) = M2C_FIELD(mover, s32 *, 0x20);
     } else {
-        M2C_FIELD(arg0, u16 *, 0x30) = -M2C_FIELD(arg0, u16 *, 0x30);
-        M2C_FIELD(arg0, u16 *, 0x32) = -M2C_FIELD(arg0, u16 *, 0x32);
-        M2C_FIELD(arg0, s32 *, 0) = M2C_FIELD(arg0, s32 *, 0x20);
-        M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 0x24);
+        M2C_FIELD(mover, u16 *, 0x30) = -M2C_FIELD(mover, u16 *, 0x30);
+        M2C_FIELD(mover, u16 *, 0x32) = -M2C_FIELD(mover, u16 *, 0x32);
+        M2C_FIELD(mover, s32 *, 0) = M2C_FIELD(mover, s32 *, 0x20);
+        M2C_FIELD(mover, s32 *, 4) = M2C_FIELD(mover, s32 *, 0x24);
     }
-    M2C_FIELD(arg0, s32 *, 8) = M2C_FIELD(arg0, s32 *, 0x28);
-    M2C_FIELD(arg0, s32 *, 0x10) = M2C_FIELD(arg0, s32 *, 0) >> 8;
-    M2C_FIELD(arg0, s32 *, 0x14) = M2C_FIELD(arg0, s32 *, 4) >> 8;
+    M2C_FIELD(mover, s32 *, 8) = M2C_FIELD(mover, s32 *, 0x28);
+    M2C_FIELD(mover, s32 *, 0x10) = M2C_FIELD(mover, s32 *, 0) >> 8;
+    M2C_FIELD(mover, s32 *, 0x14) = M2C_FIELD(mover, s32 *, 4) >> 8;
 }
 

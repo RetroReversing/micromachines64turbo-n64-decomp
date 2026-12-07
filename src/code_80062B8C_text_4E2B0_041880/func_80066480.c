@@ -1,20 +1,20 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-extern char D_800BD368[];
-extern char D_800BD370[];
+extern char sfxFrameTimers[];
+extern char sfxRepeatsLeft[];
 
-void func_80066480(void) {
-    u8 i = 0;
-    while (i < 8U) {
-        if (D_800BD370[i] != 0) {
-            if (D_800BD368[i] != 0) {
-                D_800BD368[i]--;
+/* Counts down each of the 8 SFX channels: when a channel's frame timer runs out with repeats left, it uses one repeat and reloads the timer to 10 frames. */ void func_80066480(void) {
+    u8 channel = 0;
+    while (channel < 8U) {
+        if (sfxRepeatsLeft[channel] != 0) {
+            if (sfxFrameTimers[channel] != 0) {
+                sfxFrameTimers[channel]--;
             } else {
-                D_800BD370[i]--;
-                D_800BD368[i] = 10;
+                sfxRepeatsLeft[channel]--;
+                sfxFrameTimers[channel] = 10;
             }
         }
-        i++;
+        channel++;
     }
 }
 

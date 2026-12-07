@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s16 D_801252F4;
+extern s16 racerModeTimer;
 
-void func_800560E0(void *arg0) {
-    D_801252F4 = 0x3E8;
-    M2C_FIELD(arg0, s16 *, 0x160) = 0;
+/* Clears the racer's mode state and loads racerModeTimer with 1000. */ void func_800560E0(void *racer) {
+    racerModeTimer = 0x3E8;
+    M2C_FIELD(racer, s16 *, 0x160) = 0;
 }
 

@@ -1,30 +1,26 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct TimedCallback {
+    u16 key;
+    u16 unk02;
+    void (*tick)(struct TimedCallback *);
+    struct TimedCallback *next;
+    void (*callback)(s32);
+    s32 framesLeft;
+    s32 arg;
+} TimedCallback;
 
-void *func_800CE9D0();                              /* extern */
-extern M2C_UNK func_800D07AC;
+void *popFreeObjectNode();
+void runScheduledCallback(TimedCallback *node);
 
-void func_800D07F8(s32 arg0, s32 arg1, s32 arg2) {
-    void *temp_v0;
+/* Schedules callback(arg) to run after the given number of frames, using a pooled object node. */
+void func_800D07F8(s32 frames, void (*callback)(s32), s32 arg) {
+    TimedCallback *node;
 
-    temp_v0 = func_800CE9D0();
-    M2C_FIELD(temp_v0, s16 *, 0) = 8;
-    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &func_800D07AC;
-    M2C_FIELD(temp_v0, s32 *, 0x10) = arg0;
-    M2C_FIELD(temp_v0, s32 *, 0xC) = arg1;
-    M2C_FIELD(temp_v0, s32 *, 0x14) = arg2;
+    node = popFreeObjectNode();
+    node->key = 8;
+    node->tick = runScheduledCallback;
+    node->framesLeft = frames;
+    node->callback = callback;
+    node->arg = arg;
 }
-

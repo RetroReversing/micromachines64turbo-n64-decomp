@@ -1,42 +1,41 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+s32 randomRoll32000(void);
+extern s32 gameState;
+extern char hudGroupEntryIds[];
 
-s32 func_80058C94(void);
-extern s32 D_80096A0C;
-extern char D_80125FA8[];
+/* Fills the five HUD group slots in gameState (at 0x2954) with random entries from
+ * hudGroupEntryIds, rerolling each slot until it differs from the slots before it. */
+void func_800EB23C(s32 entryCount) {
+    u8 isDuplicate;
+    s32 slot;
+    s32 index;
+    s32 k;
+    s32 prevIdx;
+    s32 roll;
+    s32 state;
+    s32 hasPrev;
 
-void func_800EB23C(s32 arg0) {
-    u8 var_s0;
-    s32 var_s1;
-    s32 var_s2;
-    s32 var_a0;
-    s32 var_a1;
-    s32 temp_v0;
-    s32 cond;
-    s32 base;
-
-    var_s1 = 0;
+    slot = 0;
     do {
-        var_s2 = var_s1 & 0xFF;
-        cond = (var_s2 != 0);
+        index = slot & 0xFF;
+        hasPrev = (index != 0);
         do {
-            var_s0 = 0;
-            temp_v0 = func_80058C94();
-            base = D_80096A0C;
-            for (var_a1 = var_s2; 0; ) {}
-            M2C_FIELD((base + var_s2), u8 *, 0x2954) = (u8) *(D_80125FA8 + (temp_v0 % arg0));
-            var_a0 = 0;
-            if (cond) {
+            isDuplicate = 0;
+            roll = randomRoll32000();
+            state = gameState;
+            for (prevIdx = index; 0; ) {}
+            *(u8 *)((s8 *)(state + index) + 0x2954) = (u8) hudGroupEntryIds[roll % entryCount];
+            k = 0;
+            if (hasPrev) {
                 do {
-                    if (M2C_FIELD((D_80096A0C + var_a1), u8 *, 0x2954) == M2C_FIELD((D_80096A0C + (var_a0 & 0xFF)), u8 *, 0x2954)) {
-                        var_s0 = 1;
+                    if (*(u8 *)((s8 *)(gameState + prevIdx) + 0x2954) == *(u8 *)((s8 *)(gameState + (k & 0xFF)) + 0x2954)) {
+                        isDuplicate = 1;
                     }
-                    var_a0 += 1;
-                } while ((u32)(var_a0 & 0xFF) < (u32)(var_a1 = var_s1 & 0xFF));
+                    k += 1;
+                } while ((u32)(k & 0xFF) < (u32)(prevIdx = slot & 0xFF));
             }
-        } while (var_s0 & 0xFF);
-        var_s1 += 1;
-    } while ((u32)(var_s1 & 0xFF) < 5U);
+        } while (isDuplicate & 0xFF);
+        slot += 1;
+    } while ((u32)(slot & 0xFF) < 5U);
 }
-

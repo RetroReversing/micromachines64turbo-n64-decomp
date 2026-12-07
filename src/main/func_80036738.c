@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004C9D8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
-M2C_UNK func_8004CA54(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8004D03C(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
-extern M2C_UNK D_800264B4;
-extern M2C_UNK D_800264C4;
+M2C_UNK setTextDrawParams(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
+M2C_UNK setPrimColor(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK addFormattedTextEntry(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
+extern M2C_UNK gControllerPakWarningLine1;
+extern M2C_UNK gControllerPakWarningLine2;
 
-void func_80036738(void) {
+/* Draws the two-line "game data will not be saved" controller pak warning text. */ void func_80036738(void) {
     volatile u64 scratch;
-    func_8004C9D8(1, 0, 0, 0, 0, 1, 0);
-    func_8004CA54(0x40, 0xAA, 0x19, 0xFF);
-    func_8004D03C(&D_800264B4, 0x62, 0x46, 0, 0, 0, 0, 0, 0, 0);
-    func_8004D03C(&D_800264C4, 0x69, 0x55, 0, 0, 0, 0, 0, 0, 0);
+    setTextDrawParams(1, 0, 0, 0, 0, 1, 0);
+    setPrimColor(0x40, 0xAA, 0x19, 0xFF);
+    addFormattedTextEntry(&gControllerPakWarningLine1, 0x62, 0x46, 0, 0, 0, 0, 0, 0, 0);
+    addFormattedTextEntry(&gControllerPakWarningLine2, 0x69, 0x55, 0, 0, 0, 0, 0, 0, 0);
 }
 

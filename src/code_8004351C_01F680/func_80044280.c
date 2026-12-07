@@ -1,20 +1,20 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-extern u8 D_800B2DB2[];
-extern char D_800B2DA8[];
+extern u8 racerBufferDirty[];
+extern char racerBufferPtrs[];
 
-void func_80044280(s32 arg0, u16 *arg1) {
-    s32 off;
-    s32 idx;
-    char *base;
+/* Writes a racer's three s16 vector components into its active racer buffer slot. */ /* Writes a racer's three s16 vector components into the back buffer of its double buffer. */ void func_80044280(s32 racerIndex, u16 *vec) {
+    s32 entryOffset;
+    s32 bufferSlot;
+    char *entryBase;
 
-    off = arg0 * 12;
-    idx = D_800B2DB2[off];
-    base = D_800B2DA8;
-    idx = idx * 4;
-    base = base + off;
-    *(u16 *)(*(s32 *)(idx + (s32) base) + 0x10) = arg1[0];
-    *(u16 *)(*(s32 *)(D_800B2DB2[off] * 4 + (s32) base) + 0x12) = arg1[1];
-    *(u16 *)(*(s32 *)(D_800B2DB2[off] * 4 + (s32) base) + 0x14) = arg1[2];
+    entryOffset = racerIndex * 12;
+    bufferSlot = racerBufferDirty[entryOffset];
+    entryBase = racerBufferPtrs;
+    bufferSlot = bufferSlot * 4;
+    entryBase = entryBase + entryOffset;
+    *(u16 *)(*(s32 *)(bufferSlot + (s32) entryBase) + 0x10) = vec[0];
+    *(u16 *)(*(s32 *)(racerBufferDirty[entryOffset] * 4 + (s32) entryBase) + 0x12) = vec[1];
+    *(u16 *)(*(s32 *)(racerBufferDirty[entryOffset] * 4 + (s32) entryBase) + 0x14) = vec[2];
 }
 

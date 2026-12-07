@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,13 +16,13 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK D_A0000000;
 
-s32 osEPiRawWriteIo(void *arg0, s32 arg1, s32 arg2) {
+/* Waits until the PI is idle, then writes value to the cartridge address built from the handle's base at +0xC and devOffset. */ s32 osEPiRawWriteIo(void *piHandle, s32 devOffset, s32 value) {
     if (*(volatile s32 *)0xA4600010 & 3) {
         do {
 
         } while (*(volatile s32 *)0xA4600010 & 3);
     }
-    *(s32 *)(M2C_FIELD(arg0, s32 *, 0xC) | arg1 | 0xA0000000) = arg2;
+    *(s32 *)(M2C_FIELD(piHandle, s32 *, 0xC) | devOffset | 0xA0000000) = value;
     return 0;
 }
 

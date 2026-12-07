@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8023013C_code_8022EED0(s32, M2C_UNK, M2C_UNK); /* extern */
+s32 resolveSlotSelection(s32, M2C_UNK, M2C_UNK); /* extern */
 
-s32 func_802301F0_code_8022EED0(s32 arg0) {
-    return (u32) (func_8023013C_code_8022EED0(arg0 & 0xFFFF, 0, 0) - 1) < 2U;
+/* Returns 1 when the pak slot's selection resolves to a confirmed or pending state (1 or 2), 0 otherwise. */ s32 func_802301F0_code_8022EED0(s32 slot) {
+    return (u32) (resolveSlotSelection(slot & 0xFFFF, 0, 0) - 1) < 2U;
 }
 

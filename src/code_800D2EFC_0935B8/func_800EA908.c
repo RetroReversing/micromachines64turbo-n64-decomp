@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800EA8B8(s16, s16);                    /* extern */
-extern s16 D_80107EA8;
+M2C_UNK lookupHudValue(s16, s16);                    /* extern */
+extern s16 racerNameBank;
 
-void func_800EA908(s16 arg0) {
-    func_800EA8B8(D_80107EA8, arg0);
+/* Calls lookupHudValue with the racer name bank and an index, passing the lookup through to the HUD text table; the result is discarded. */ void func_800EA908(s16 valueIndex) {
+    lookupHudValue(racerNameBank, valueIndex);
 }
 

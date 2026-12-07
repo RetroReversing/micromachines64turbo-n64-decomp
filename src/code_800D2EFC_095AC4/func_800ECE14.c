@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s8 func_800411B0();
-extern s32 D_80093278;
-extern void *D_80096A0C;
-extern s8 D_80107ED0;
-extern void *D_80108220;
-extern char D_801083B0[];
+s8 getRacerAssetIndex();
+extern s32 raceHudPage;
+extern void *gameState;
+extern s8 playerHudAssetIndex;
+extern void *raceHudBase;
+extern char hudEntryKeys[];
 
-void func_800ECE14(void) {
-    D_80093278 = (s32) *(D_801083B0 + M2C_FIELD(D_80096A0C, u8 *, 0x72));
-    D_80107ED0 = func_800411B0(0);
-    M2C_FIELD(D_80108220, s8 *, 0x893) = 0;
+/* Sets the race HUD page from the game state's page code, refreshes the player's HUD asset index, and clears the flag at offset 0x893 of the HUD base. */ void func_800ECE14(void) {
+    raceHudPage = (s32) *(hudEntryKeys + M2C_FIELD(gameState, u8 *, 0x72));
+    playerHudAssetIndex = getRacerAssetIndex(0);
+    M2C_FIELD(raceHudBase, s8 *, 0x893) = 0;
 }
 

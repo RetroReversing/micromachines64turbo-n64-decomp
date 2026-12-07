@@ -1,28 +1,28 @@
 #include "decompdecomp_sync_29a93b9ad9e4453d4a28.h"
 #line 1 "func.c"
-extern s32 D_800C40E4;
-extern u16 D_800C2F48;
-extern char D_800C2F50[];
+extern s32 effectFreeCount;
+extern u16 effectFirstFreeIndex;
+extern char effectPool[];
 typedef struct { s16 status; u8 pad[28]; } Slot30;
-extern Slot30 D_800C2F6A[];
+extern Slot30 effectSlotStatus[];
 
-void *func_8006D688(void) {
-    s16 current;
-    s16 index;
+/* Claims the next free effect slot from effectPool, searching from effectFirstFreeIndex, and returns its address, or NULL when effectFreeCount is used up. */ void *func_8006D688(void) {
+    s16 slot;
+    s16 nextSlot;
 
-    if (D_800C40E4 <= 0) {
+    if (effectFreeCount <= 0) {
         return NULL;
     }
-    D_800C40E4 -= 1;
-    current = D_800C2F48;
-    index = current + 1;
-    while (index < 0x96) {
-        if (D_800C2F6A[index].status == -1) {
-            D_800C2F48 = index;
-            index = 0x96;
+    effectFreeCount -= 1;
+    slot = effectFirstFreeIndex;
+    nextSlot = slot + 1;
+    while (nextSlot < 0x96) {
+        if (effectSlotStatus[nextSlot].status == -1) {
+            effectFirstFreeIndex = nextSlot;
+            nextSlot = 0x96;
         }
-        index += 1;
+        nextSlot += 1;
     }
-    return D_800C2F50 + current * 0x1E;
+    return effectPool + slot * 0x1E;
 }
 

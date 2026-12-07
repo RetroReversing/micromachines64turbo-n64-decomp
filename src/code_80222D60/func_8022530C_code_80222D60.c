@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,21 +18,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8022517C_code_80222D60(s32);               /* extern */
-extern void *D_80096A0C;
+s32 getRacerSetupIndex(s32);               /* extern */
+extern void *gameState;
 
-s32 func_8022530C_code_80222D60(s32 arg0) {
-    s32 var_s0;
+/* Returns nonzero if any racer in the game state has the given setup index. */ s32 func_8022530C_code_80222D60(s32 setupIndex) {
+    s32 racerIndex;
 
-    var_s0 = 0;
-    if (var_s0 < (s32) M2C_FIELD(D_80096A0C, u8 *, 0x85)) {
+    racerIndex = 0;
+    if (racerIndex < (s32) M2C_FIELD(gameState, u8 *, 0x85)) {
 do {
-        if (!(func_8022517C_code_80222D60(var_s0) != arg0))
+        if (!(getRacerSetupIndex(racerIndex) != setupIndex))
       break;
 
-            var_s0 += 1;
-            } while (var_s0 < (s32) M2C_FIELD(D_80096A0C, u8 *, 0x85));
+            racerIndex += 1;
+            } while (racerIndex < (s32) M2C_FIELD(gameState, u8 *, 0x85));
     }
-    return var_s0 < (s32) M2C_FIELD(D_80096A0C, u8 *, 0x85);
+    return racerIndex < (s32) M2C_FIELD(gameState, u8 *, 0x85);
 }
 

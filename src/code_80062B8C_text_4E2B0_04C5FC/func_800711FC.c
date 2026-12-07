@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,19 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_800302A4(s16, M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
+s16 startPositionalSound(s16, M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
 M2C_UNK func_80060718(s8);                          /* extern */
-M2C_UNK func_8006EFB0();                            /* extern */
+M2C_UNK drainRacerEffectState();                            /* extern */
 extern s16 D_800936DA;
 
-void func_800711FC(void *arg0) {
-    func_8006EFB0();
-    M2C_FIELD(arg0, s16 *, 0x24A) = 9;
-    M2C_FIELD(arg0, s8 *, 0x254) = 1;
-    M2C_FIELD(arg0, s16 *, 0x258) = 0xB4;
-    M2C_FIELD(arg0, s16 *, 0x25A) = 0;
-    M2C_FIELD(arg0, s16 *, 0x236) = func_800302A4(D_800936DA, 0x21, 0, 0x80, arg0 + 0xD4);
-    M2C_FIELD(arg0, s32 *, 0x250) = 0x3F80;
-    func_80060718(M2C_FIELD(arg0, s8 *, 0x217));
+/* Puts the object into effect mode 9 with a 180-frame timer, starts the sound effect and stores its slot id in the object. */ void func_800711FC(void *object) {
+    drainRacerEffectState();
+    M2C_FIELD(object, s16 *, 0x24A) = 9;
+    M2C_FIELD(object, s8 *, 0x254) = 1;
+    M2C_FIELD(object, s16 *, 0x258) = 0xB4;
+    M2C_FIELD(object, s16 *, 0x25A) = 0;
+    M2C_FIELD(object, s16 *, 0x236) = startPositionalSound(D_800936DA, 0x21, 0, 0x80, object + 0xD4);
+    M2C_FIELD(object, s32 *, 0x250) = 0x3F80;
+    func_80060718(M2C_FIELD(object, s8 *, 0x217));
 }
 

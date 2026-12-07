@@ -1,77 +1,77 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_80069F94();
-s32 func_800D7AB8();
-s32 func_800D7F24();
-s32 func_800E76F4();
-s32 func_800E775C();
-s32 func_800E7FD4();
-s32 func_800E80A8();
-extern void *D_800B2D90;
-extern void *D_800B2FF8;
-extern char D_800BE208[];
-extern char D_800BE20C[];
-extern char D_800BE210[];
-extern char D_800BE220[];
-extern u8 D_800BE268;
-extern char D_800BE450[];
-extern char D_800BFE40[];
-extern char D_800C1B20[];
-extern void *D_800C2E60[];
-extern void *D_800C2E64[];
+s32 loadTrackMarkers();
+s32 spawnRacerTrackFollower();
+s32 createRacerObject();
+s32 initRacerSlotEntries();
+s32 setRacerSlotData();
+s32 initPlayerSlotEntries();
+s32 setPlayerSlotData();
+extern void *nodeDataTable;
+extern void *collisionNodeList;
+extern char markerActive[];
+extern char markerState[];
+extern char markerTimer[];
+extern char markerNodes[];
+extern u8 racerSlotNext;
+extern char playerRacerSlot[];
+extern char racerSlots[];
+extern char markerSlots[];
+extern void *leftRacerNode[];
+extern void *rightRacerNode[];
 extern s32 D_800C2E68[];
 extern char D_E0B3EC8[];
 extern char D_E0B42F8[];
 extern char D_E0B4460[];
 
-void func_8006AD84(void)
+/* Walks the collision node list and sets up the racer and marker slots for object types 0x13, 0x2D and 0x22. */ void func_8006AD84(void)
 {
-    s32 wide_sum;
-    s32 temp_s1;
-    s32 var_s3;
-    void *temp_s0;
-    void *var_s2;
+    s32 markerTag;
+    s32 markerIndex;
+    s32 markerCount;
+    void *slotBase;
+    void *node;
 
-    D_800BE268 = 0;
-    var_s3 = 0;
-    func_80069F94();
-    var_s2 = D_800B2FF8;
-    while (var_s2 != NULL) {
-        if (*(s32 *)((s8 *)var_s2 + 0x10) == 0x13) {
-            D_800C2E60[0] = var_s2;
-            *(s16 *)((s8 *)var_s2 + 0) = 0;
-            *(s16 *)((s8 *)var_s2 + 2) = 0;
-            *(s16 *)((s8 *)var_s2 + 4) = 0x1D7;
-            func_800E7FD4(D_800BE450, *(s32 *)((*(s32 *)((s8 *)var_s2 + 0x10)) * 4 + D_800B2D90), 0, 0xB);
-            func_800E80A8(D_800BE450, D_E0B3EC8, 0);
-            *(u8 *)((s8 *)var_s2 + 0x74) = 0xFA;
-            func_800D7AB8(D_800C2E60[0], 0, 0x11);
+    racerSlotNext = 0;
+    markerCount = 0;
+    loadTrackMarkers();
+    node = collisionNodeList;
+    while (node != NULL) {
+        if (*(s32 *)((s8 *)node + 0x10) == 0x13) {
+            leftRacerNode[0] = node;
+            *(s16 *)((s8 *)node + 0) = 0;
+            *(s16 *)((s8 *)node + 2) = 0;
+            *(s16 *)((s8 *)node + 4) = 0x1D7;
+            initPlayerSlotEntries(playerRacerSlot, *(s32 *)((*(s32 *)((s8 *)node + 0x10)) * 4 + nodeDataTable), 0, 0xB);
+            setPlayerSlotData(playerRacerSlot, D_E0B3EC8, 0);
+            *(u8 *)((s8 *)node + 0x74) = 0xFA;
+            spawnRacerTrackFollower(leftRacerNode[0], 0, 0x11);
         }
-        if (*(s32 *)((s8 *)var_s2 + 0x10) == 0x2D) {
-            D_800C2E64[0] = var_s2;
-            *(s16 *)((s8 *)var_s2 + 0) = 0;
-            *(s16 *)((s8 *)var_s2 + 2) = 0;
-            *(s16 *)((s8 *)var_s2 + 4) = 0;
-            func_800E76F4(D_800BE268 * 0x4D0 + D_800BFE40, *(s32 *)((*(s32 *)((s8 *)var_s2 + 0x10)) * 4 + D_800B2D90), 0, 3);
-            func_800E775C(D_800BE268 * 0x4D0 + D_800BFE40, D_E0B42F8, 1);
-            *(u8 *)((s8 *)var_s2 + 0x74) = D_800BE268;
-            func_800D7F24(D_800C2E64[0], 0x12, 0x18, 0x32, (s32) D_800BE268);
-            D_800BE268 += 1;
+        if (*(s32 *)((s8 *)node + 0x10) == 0x2D) {
+            rightRacerNode[0] = node;
+            *(s16 *)((s8 *)node + 0) = 0;
+            *(s16 *)((s8 *)node + 2) = 0;
+            *(s16 *)((s8 *)node + 4) = 0;
+            initRacerSlotEntries(racerSlotNext * 0x4D0 + racerSlots, *(s32 *)((*(s32 *)((s8 *)node + 0x10)) * 4 + nodeDataTable), 0, 3);
+            setRacerSlotData(racerSlotNext * 0x4D0 + racerSlots, D_E0B42F8, 1);
+            *(u8 *)((s8 *)node + 0x74) = racerSlotNext;
+            createRacerObject(rightRacerNode[0], 0x12, 0x18, 0x32, (s32) racerSlotNext);
+            racerSlotNext += 1;
         }
-        if (*(s32 *)((s8 *)var_s2 + 0x10) == 0x22) {
-            temp_s1 = var_s3 & 0xFF;
-            temp_s0 = D_800C1B20 + temp_s1 * 0x4D0;
-            func_800E76F4(temp_s0, *(s32 *)((s8 *)D_800B2D90 + 0x88), 0, 2);
-            func_800E775C(temp_s0, D_E0B4460, 0);
-            wide_sum = var_s3 + 0xF0;
-            *(u8 *)((s8 *)var_s2 + 0x74) = (u8) wide_sum;
-            *(D_800BE20C + temp_s1) = 0;
-            *(s16 *)(D_800BE210 + temp_s1 * 2) = 0x19;
-            *(D_800BE208 + temp_s1) = 1;
-            *(s32 *)(D_800BE220 + temp_s1 * 4) = (s32) var_s2;
-            var_s3 += 1;
+        if (*(s32 *)((s8 *)node + 0x10) == 0x22) {
+            markerIndex = markerCount & 0xFF;
+            slotBase = markerSlots + markerIndex * 0x4D0;
+            initRacerSlotEntries(slotBase, *(s32 *)((s8 *)nodeDataTable + 0x88), 0, 2);
+            setRacerSlotData(slotBase, D_E0B4460, 0);
+            markerTag = markerCount + 0xF0;
+            *(u8 *)((s8 *)node + 0x74) = (u8) markerTag;
+            *(markerState + markerIndex) = 0;
+            *(s16 *)(markerTimer + markerIndex * 2) = 0x19;
+            *(markerActive + markerIndex) = 1;
+            *(s32 *)(markerNodes + markerIndex * 4) = (s32) node;
+            markerCount += 1;
         }
-        var_s2 = *(void **)((s8 *)var_s2 + 0x20);
+        node = *(void **)((s8 *)node + 0x20);
     }
     D_800C2E68[0] = 0;
 }

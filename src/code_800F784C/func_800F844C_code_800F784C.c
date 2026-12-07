@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,64 +18,64 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800570B8(u8);                              /* extern */
-s16 func_80057108(u8);                              /* extern */
-s32 func_800684A0();                                /* extern */
-s32 *func_800EA908(s32);                    /* extern */
-s32 func_800F8178_code_800F784C();                  /* extern */
-s32 func_800F8394_code_800F784C();                  /* extern */
-s32 func_800FEE54_code_800F784C(void);        /* extern */
-s32 func_8022489C_code_80222D60(void *, s32, s16); /* extern */
-s32 func_80224D84_code_80222D60(s32 *, void *, s32); /* extern */
-s32 func_80225034_code_80222D60(void *, u8, s32); /* extern */
+s32 isMenuAnimRunning(u8);                              /* extern */
+s16 getHudSlotValue(u8);                              /* extern */
+s32 getPadPressedBits();                                /* extern */
+s32 *getHudString(s32);                    /* extern */
+s32 updateRaceAwardState();                  /* extern */
+s32 updateRaceMenuInput();                  /* extern */
+s32 playMenuAltSfx(void);        /* extern */
+s32 setMenuHudPos(void *, s32, s16); /* extern */
+s32 drawMenuCursor(s32 *, void *, s32); /* extern */
+s32 drawPulsingHighlight(void *, u8, s32); /* extern */
 extern s32 D_800CE3A0;
-extern void *D_80108220;
+extern void *raceHudBase;
 
-s32 func_800F844C_code_800F784C(s32 arg0) {
+/* Draws the race menu cursor and option rows for this frame, then returns 1 when a pad press selected a menu choice (routing it through the award or menu-action handlers). */ s32 func_800F844C_code_800F784C(s32 arg0) {
     s32 temp_s1;
     s16 temp_s0;
     u8 temp_v0;
 
-    temp_s0 = func_80057108((*(u8 *)((s8 *)D_80108220 + 0xFCC)));
-    temp_s1 = func_800684A0();
-    func_8022489C_code_80222D60(D_80108220 + 0x114, -9, temp_s0);
-    func_80225034_code_80222D60(D_80108220 + 0x114, (*(u8 *)((s8 *)D_80108220 + 0xFF2)) == 0, 0x1800);
-    func_80224D84_code_80222D60(&D_800CE3A0, D_80108220 + 0x114, 0);
+    temp_s0 = getHudSlotValue((*(u8 *)((s8 *)raceHudBase + 0xFCC)));
+    temp_s1 = getPadPressedBits();
+    setMenuHudPos(raceHudBase + 0x114, -9, temp_s0);
+    drawPulsingHighlight(raceHudBase + 0x114, (*(u8 *)((s8 *)raceHudBase + 0xFF2)) == 0, 0x1800);
+    drawMenuCursor(&D_800CE3A0, raceHudBase + 0x114, 0);
     if (arg0 & 0xFF) {
-        func_8022489C_code_80222D60(D_80108220 + 0xDC, -5, temp_s0);
-        func_80225034_code_80222D60(D_80108220 + 0xDC, (*(u8 *)((s8 *)D_80108220 + 0xFF2)), 0x1800);
-        func_80224D84_code_80222D60(func_800EA908(5), D_80108220 + 0xDC, 0);
+        setMenuHudPos(raceHudBase + 0xDC, -5, temp_s0);
+        drawPulsingHighlight(raceHudBase + 0xDC, (*(u8 *)((s8 *)raceHudBase + 0xFF2)), 0x1800);
+        drawMenuCursor(getHudString(5), raceHudBase + 0xDC, 0);
     }
-    if (func_800570B8((*(u8 *)((s8 *)D_80108220 + 0xFCC))) & 0xFF) {
+    if (isMenuAnimRunning((*(u8 *)((s8 *)raceHudBase + 0xFCC))) & 0xFF) {
         return 0;
     }
     if (arg0 & 0xFF) {
-        void *g = D_80108220;
+        void *g = raceHudBase;
         if (*(u8 *)((s8 *)g + 0xFF5) < 2) {
             return 0;
         }
         if (*(u8 *)((s8 *)g + 0xFF5) == 2) {
             return 0;
         }
-        return func_800F8394_code_800F784C() & 0xFF;
+        return updateRaceMenuInput() & 0xFF;
     }
     {
-        void *g = D_80108220;
+        void *g = raceHudBase;
         if (*(u8 *)((s8 *)g + 0xFF5) < 2) {
             return 0;
         }
         if (*(u8 *)((s8 *)g + 0xFF5) == 2) {
             return 0;
         }
-        if ((((*(u8 *)((s8 *)g + 0x977)) == 0) && (temp_s1 & 0x9000)) || (temp_v0 = (*(u8 *)((s8 *)D_80108220 + 0x977)), (((temp_v0 != 0) & (temp_v0 != 6)) != 0))) {
-            if (((*(u8 *)((s8 *)D_80108220 + 0x977)) == 0) && (temp_s1 & 0x9000)) {
-                func_800FEE54_code_800F784C();
+        if ((((*(u8 *)((s8 *)g + 0x977)) == 0) && (temp_s1 & 0x9000)) || (temp_v0 = (*(u8 *)((s8 *)raceHudBase + 0x977)), (((temp_v0 != 0) & (temp_v0 != 6)) != 0))) {
+            if (((*(u8 *)((s8 *)raceHudBase + 0x977)) == 0) && (temp_s1 & 0x9000)) {
+                playMenuAltSfx();
             }
-            return (func_800F8178_code_800F784C() & 0xFF) == 0;
+            return (updateRaceAwardState() & 0xFF) == 0;
         }
     }
     if (temp_s1 & 0x9000) {
-        func_800FEE54_code_800F784C();
+        playMenuAltSfx();
         return 1;
     }
     return 0;

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,55 +14,55 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8004351C();                            /* extern */
-s32 func_8004360C(s32, s32 *, s32);         /* extern */
-s32 func_8004383C(s32 *, s32 *);                /* extern */
+s32 loadTrackGrids();                            /* extern */
+s32 dmaRomToRamShim(s32, s32 *, s32);         /* extern */
+s32 loadRomBlockToHeap(s32 *, s32 *);                /* extern */
 s32 func_80043928(s32 *, s32, s32);             /* extern */
-s32 *func_800E61EC(s32, s32);                   /* extern */
-s32 func_800E6240(s32);                         /* extern */
-s32 func_800E6270(s32);                         /* extern */
-extern s32 D_800B2D54;
-extern s32 *D_800B2D58;
-extern s32 D_800B2D5C;
-extern s32 D_800B2D74;
-extern s32 D_800B2D78;
-extern s32 D_800B2D88;
-extern s32 *D_800B2D90;
-extern s32 D_800B2E08;
+s32 *heapAlloc(s32, s32);                   /* extern */
+s32 popDmaHeapBlock(s32);                         /* extern */
+s32 getDmaHeapCursor(s32);                         /* extern */
+extern s32 gTrackGridStream;
+extern s32 *gTrackGridSelect;
+extern s32 gTrackGridCursor;
+extern s32 gTrackGridCount;
+extern s32 gNodeTableCount;
+extern s32 gTrackDataEnd;
+extern s32 *nodeDataTable;
+extern s32 gTrackDataBase;
 extern s32 *D_800B2F50;
 
-void func_800418C4(void) {
-    s32 sp10;
-    s32 *p;
-    s32 n;
+/* Loads the track's data tables from ROM into heap blocks, 16-byte aligned, and records where the loaded data ends. */ void func_800418C4(void) {
+    s32 dataCursor;
+    s32 *headerPtr;
+    s32 byteCount;
 
-    sp10 = (D_800B2E08 + 0xF) & ~0xF;
-    p = func_800E61EC(4, 0);
-    func_8004360C(sp10, p, 4);
-    D_800B2D78 = *p;
-    func_800E6240(4);
-    sp10 += 4;
-    n = D_800B2D78 * 4;
-    D_800B2D90 = func_800E61EC(n, 0);
-    func_80043928(D_800B2D90, sp10, n);
-    sp10 += n;
-    n = D_800B2D78 * 8;
-    D_800B2F50 = func_800E61EC(n, 0);
-    func_80043928(D_800B2F50, sp10, n);
-    sp10 = (sp10 + n + 0xF) & ~0xF;
-    p = func_800E61EC(4, 0);
-    func_8004360C(sp10, p, 4);
-    D_800B2D74 = *p;
-    func_800E6240(4);
-    sp10 += 4;
-    n = D_800B2D74;
-    D_800B2D58 = func_800E61EC(n, 0);
-    func_80043928(D_800B2D58, sp10, n);
-    sp10 = (sp10 + n + 0xF) & ~0xF;
-    func_8004383C(&sp10, &D_800B2D54);
-    D_800B2D5C = D_800B2D54 + 0xB;
-    func_8004351C();
-    func_800E6240((s32)func_800E6270(0) - (s32)D_800B2D58);
-    D_800B2D88 = sp10;
+    dataCursor = (gTrackDataBase + 0xF) & ~0xF;
+    headerPtr = heapAlloc(4, 0);
+    dmaRomToRamShim(dataCursor, headerPtr, 4);
+    gNodeTableCount = *headerPtr;
+    popDmaHeapBlock(4);
+    dataCursor += 4;
+    byteCount = gNodeTableCount * 4;
+    nodeDataTable = heapAlloc(byteCount, 0);
+    func_80043928(nodeDataTable, dataCursor, byteCount);
+    dataCursor += byteCount;
+    byteCount = gNodeTableCount * 8;
+    D_800B2F50 = heapAlloc(byteCount, 0);
+    func_80043928(D_800B2F50, dataCursor, byteCount);
+    dataCursor = (dataCursor + byteCount + 0xF) & ~0xF;
+    headerPtr = heapAlloc(4, 0);
+    dmaRomToRamShim(dataCursor, headerPtr, 4);
+    gTrackGridCount = *headerPtr;
+    popDmaHeapBlock(4);
+    dataCursor += 4;
+    byteCount = gTrackGridCount;
+    gTrackGridSelect = heapAlloc(byteCount, 0);
+    func_80043928(gTrackGridSelect, dataCursor, byteCount);
+    dataCursor = (dataCursor + byteCount + 0xF) & ~0xF;
+    loadRomBlockToHeap(&dataCursor, &gTrackGridStream);
+    gTrackGridCursor = gTrackGridStream + 0xB;
+    loadTrackGrids();
+    popDmaHeapBlock((s32)getDmaHeapCursor(0) - (s32)gTrackGridSelect);
+    gTrackDataEnd = dataCursor;
 }
 

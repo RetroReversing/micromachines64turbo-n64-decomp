@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800877E4(M2C_UNK, M2C_UNK);            /* extern */
-s32 func_80087950(M2C_UNK);                         /* extern */
+M2C_UNK completePendingSlots(M2C_UNK, M2C_UNK);            /* extern */
+s32 countSlotsByFilter(M2C_UNK);                         /* extern */
 
-void func_8002FB70(void) {
-    func_800877E4(3, 0);
+/* Completes pending requests on all slots, then busy-waits until no active slot is left. */ /* Completes pending requests on category-0 slots, then spins until no slot with a linked entry remains. */ void func_8002FB70(void) {
+    completePendingSlots(3, 0);
     do {
 
-    } while (func_80087950(3) != 0);
+    } while (countSlotsByFilter(3) != 0);
 }
 

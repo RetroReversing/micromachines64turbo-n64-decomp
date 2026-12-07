@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,21 +14,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002FCDC(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
-M2C_UNK func_8006EE64(void *);              /* extern */
+M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
+M2C_UNK dispatchRacerEffectState(void *);              /* extern */
 
-void func_8006F740(void *arg0) {
-    s16 temp_v0;
+/* Plays the near-miss sound while the racer's cue counter runs down, then hands off to the effect state dispatcher. */ void func_8006F740(void *arg0) {
+    s16 cueFrames;
 
     if (M2C_FIELD(arg0, s16 *, 0x25A) < 0xFA) {
         M2C_FIELD(arg0, s16 *, 0x264) = 0x14;
-        temp_v0 = M2C_FIELD(arg0, s16 *, 0x258);
-        if (temp_v0 > 0) {
-            M2C_FIELD(arg0, s16 *, 0x258) = (s16) (temp_v0 - 1);
-            func_8002FCDC(0x24, 0, 0x80, arg0 + 0xD4);
+        cueFrames = M2C_FIELD(arg0, s16 *, 0x258);
+        if (cueFrames > 0) {
+            M2C_FIELD(arg0, s16 *, 0x258) = (s16) (cueFrames - 1);
+            playSfxAtPosition(0x24, 0, 0x80, arg0 + 0xD4);
             return;
         }
-        func_8006EE64(arg0);
+        dispatchRacerEffectState(arg0);
     }
 }
 

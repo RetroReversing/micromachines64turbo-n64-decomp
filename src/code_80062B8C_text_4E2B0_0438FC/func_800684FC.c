@@ -1,24 +1,24 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_800681C8();
-extern char D_800BD9C0[];
+s32 updatePadInput();
+extern char gRawPadButtons[];
 
-s32 func_800684FC(s8 *arg0)
+/* Refreshes pad input, then ORs the raw button word of every pad whose car index is -1 (unassigned) and returns the combined mask. */ s32 func_800684FC(s8 *carIndexByPad)
 {
-    s32 i;
-    u16 acc;
-    u16 *q;
+    s32 padIndex;
+    u16 buttons;
+    u16 *rawPad;
 
-    acc = 0;
-    func_800681C8(0);
-    i = 0;
+    buttons = 0;
+    updatePadInput(0);
+    padIndex = 0;
     do {
-        if (arg0[i] == -1) {
-            q = (u16 *)((char *)D_800BD9C0 + i * 4);
-            acc = q[1] | acc;
+        if (carIndexByPad[padIndex] == -1) {
+            rawPad = (u16 *)((char *)gRawPadButtons + padIndex * 4);
+            buttons = rawPad[1] | buttons;
         }
-        i += 1;
-    } while (i < 8);
-    return acc & 0xFFFF;
+        padIndex += 1;
+    } while (padIndex < 8);
+    return buttons & 0xFFFF;
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800588E4(M2C_UNK);                         /* extern */
-s32 func_800589B0(M2C_UNK);                         /* extern */
-extern s32 D_801081E4;
-extern void *D_80108220;
-extern s32 D_80125FF0;
+s32 getRacerName(M2C_UNK);                         /* extern */
+s32 getRacerPlace(M2C_UNK);                         /* extern */
+extern s32 gLocalRacerPlace;
+extern void *raceHudBase;
+extern s32 gLocalRacerName;
 
-void func_800F676C_code_800F4F08(void) {
-    D_801081E4 = func_800589B0(0) & 0xFF;
-    D_80125FF0 = func_800588E4(0);
-    M2C_FIELD(D_80108220, s8 *, 0x50C) = 0;
+/* Caches racer 0's place and name in globals and clears a HUD flag at offset 0x50C of the race HUD. */ void func_800F676C_code_800F4F08(void) {
+    gLocalRacerPlace = getRacerPlace(0) & 0xFF;
+    gLocalRacerName = getRacerName(0);
+    M2C_FIELD(raceHudBase, s8 *, 0x50C) = 0;
 }
 

@@ -1,54 +1,42 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+extern unsigned short gOrbitAngle;
+s32 fixedSin12();
+s32 fixedCos12();
+s32 loadTransformMatrix();
+s32 setTransformOrigin();
+s32 transformPointByMatrix();
+extern char viewCamera[];
 
-extern unsigned short D_80100456;
-s32 func_800494A0();
-s32 func_80049530();
-s32 func_8004AD48();
-s32 func_8004AD9C();
-s32 func_8004ADC0();
-extern char D_800958D0[];
-extern char D_80100454[];
+/* Advances the shared orbit angle by the object's angular speed (0x74), then places the
+ * object's screen position (0x78, 0x7A) and depth (0x18 and the linked record's 0xC)
+ * from the orbit offset transformed by the view matrix. Runs only while the linked
+ * record at 0x4C has a non-negative value at 0x14. */
+void func_800D89B8(void *obj) {
+    s16 orbitOffset[3];
+    s32 viewPos[3];
+    s32 viewDepth;
+    s32 depth;
+    u16 angle;
+    void *linked;
 
-void func_800D89B8(void *arg0) {
-    s16 sp10[3];
-    s32 sp18[3];
-    s32 sp28;
-    s32 temp_v0;
-    u16 temp_v1;
-    void *rec;
-
-    if (M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x4C), s32 *, 0x14) >= 0) {
-        temp_v1 = D_80100456 + M2C_FIELD(arg0, u16 *, 0x74);
-        D_80100456 = temp_v1;
-        if ((s16) temp_v1 >= 0x1001) {
-            D_80100456 = (u16) (temp_v1 - 0x1000);
+    if (*(s32 *)((s8 *)*(void **)((s8 *)obj + 0x4C) + 0x14) >= 0) {
+        angle = gOrbitAngle + *(u16 *)((s8 *)obj + 0x74);
+        gOrbitAngle = angle;
+        if ((s16) angle >= 0x1001) {
+            gOrbitAngle = (u16) (angle - 0x1000);
         }
-        sp10[0] = func_800494A0((s16) D_80100456) * 3;
-        sp10[1] = func_80049530((s16) D_80100456) * 2;
-        sp10[2] = 0;
-        func_8004AD48(arg0 + 0x54);
-        func_8004AD9C(D_800958D0);
-        func_8004ADC0(sp10, sp18, &sp28);
-        M2C_FIELD(arg0, s16 *, 0x78) = (s16) ((s32) (sp18[0] + 0x96) >> 7);
-        M2C_FIELD(arg0, s16 *, 0x7A) = (s16) (sp18[1] >> 6);
-        rec = M2C_FIELD(arg0, void **, 0x4C);
-        temp_v0 = (s32) (sp18[1] + sp18[0] + M2C_FIELD(arg0, s32 *, 8)) >> 9;
-        M2C_FIELD(arg0, s32 *, 0x18) = temp_v0;
-        M2C_FIELD(rec, s16 *, 0xC) = (s16) temp_v0;
+        orbitOffset[0] = fixedSin12((s16) gOrbitAngle) * 3;
+        orbitOffset[1] = fixedCos12((s16) gOrbitAngle) * 2;
+        orbitOffset[2] = 0;
+        loadTransformMatrix((s8 *)obj + 0x54);
+        setTransformOrigin(viewCamera);
+        transformPointByMatrix(orbitOffset, viewPos, &viewDepth);
+        *(s16 *)((s8 *)obj + 0x78) = (s16) ((s32) (viewPos[0] + 0x96) >> 7);
+        *(s16 *)((s8 *)obj + 0x7A) = (s16) (viewPos[1] >> 6);
+        linked = *(void **)((s8 *)obj + 0x4C);
+        depth = (s32) (viewPos[1] + viewPos[0] + *(s32 *)((s8 *)obj + 8)) >> 9;
+        *(s32 *)((s8 *)obj + 0x18) = depth;
+        *(s16 *)((s8 *)linked + 0xC) = (s16) depth;
     }
 }
-

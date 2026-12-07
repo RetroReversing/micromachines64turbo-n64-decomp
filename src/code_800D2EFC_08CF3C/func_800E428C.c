@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800E4540(void *);                      /* extern */
-s32 func_800E4624(void *, s16);                     /* extern */
+M2C_UNK updateCameraChannels(void *);                      /* extern */
+s32 initCameraChannel(void *, s16);                     /* extern */
 
-void func_800E428C(void *arg0, s16 arg1, s16 arg2, s16 arg3) {
-    M2C_FIELD(arg0, s32 *, 0x70) = func_800E4624(arg0 + 0x80, arg1);
-    M2C_FIELD(arg0, s32 *, 0x10) = func_800E4624(arg0 + 0x94, arg2);
-    M2C_FIELD(arg0, s32 *, 0x6C) = func_800E4624(arg0 + 0xA8, arg3);
-    func_800E4540(arg0);
+/* Initialises the three camera channels stored in a camera object, then updates them */ void func_800E428C(void *camera, s16 channelA, s16 channelB, s16 channelC) {
+    M2C_FIELD(camera, s32 *, 0x70) = initCameraChannel(camera + 0x80, channelA);
+    M2C_FIELD(camera, s32 *, 0x10) = initCameraChannel(camera + 0x94, channelB);
+    M2C_FIELD(camera, s32 *, 0x6C) = initCameraChannel(camera + 0xA8, channelC);
+    updateCameraChannels(camera);
 }
 

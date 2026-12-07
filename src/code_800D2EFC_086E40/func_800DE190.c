@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800AD1E4;
+extern void *gfxCursor;
 
-void func_800DE190(s32 arg0, s32 arg1) {
+/* Appends RDP state setup commands (sync, other modes, color image at framebufferAddr, combiner, texture) to the display list at gfxCursor, then branches to childDisplayList. */ void func_800DE190(s32 childDisplayList, s32 framebufferAddr) {
     void **__base_D_800AD1E4;
     void *temp_v0;
     void *temp_v0_2;
@@ -33,7 +33,7 @@ void func_800DE190(s32 arg0, s32 arg1) {
     void *temp_v1_8;
     void *temp_v1_9;
 
-    __base_D_800AD1E4 = &D_800AD1E4;
+    __base_D_800AD1E4 = &gfxCursor;
     temp_v1 = (*__base_D_800AD1E4);
     (*__base_D_800AD1E4) = temp_v1 + 8;
     M2C_FIELD(temp_v1, s32 *, 0) = 0xE7000000;
@@ -49,7 +49,7 @@ void func_800DE190(s32 arg0, s32 arg1) {
     temp_v1_4 = (*__base_D_800AD1E4);
     (*__base_D_800AD1E4) = temp_v1_4 + 8;
     M2C_FIELD(temp_v1_4, s32 *, 0) = 0xFF88015F;
-    M2C_FIELD(temp_v1_4, s32 *, 4) = (s32) (arg1 & 0x1FFFFFFF);
+    M2C_FIELD(temp_v1_4, s32 *, 4) = (s32) (framebufferAddr & 0x1FFFFFFF);
     temp_v1_5 = (*__base_D_800AD1E4);
     (*__base_D_800AD1E4) = temp_v1_5 + 8;
     M2C_FIELD(temp_v1_5, s32 *, 0) = 0xF7000000;
@@ -89,6 +89,6 @@ void func_800DE190(s32 arg0, s32 arg1) {
     temp_v1_10 = (*__base_D_800AD1E4);
     (*__base_D_800AD1E4) = temp_v1_10 + 8;
     M2C_FIELD(temp_v1_10, s32 *, 0) = 0x06000000;
-    M2C_FIELD(temp_v1_10, s32 *, 4) = arg0;
+    M2C_FIELD(temp_v1_10, s32 *, 4) = childDisplayList;
 }
 

@@ -1,36 +1,36 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_8005AE60(s16, s32, s32, s32);
+s32 emitTextureRectDl(s16, s32, s32, s32);
 extern s32 D_80100870;
 extern s32 D_80100874;
 extern s32 D_80100878;
 extern u16 D_80125420;
 
-void func_800E67EC(s32 arg0) {
-    s32 y;
-    u32 i;
-    s32 mask;
-    s32 z;
-    s32 *p;
-    s32 t;
-    s32 k;
+/* For each set bit in bitMask, emits a texture rectangle at the next row position, plus a second rectangle using the per-bit table entry. */ void func_800E67EC(s32 bitMask) {
+    s32 rowY;
+    u32 bit;
+    s32 one;
+    s32 rectY;
+    s32 *pair;
+    s32 tableOffset;
+    s32 rectOp;
 
-    y = 0x70;
-    i = 0;
-    mask = 1;
-    p = &D_80100878;
-    k = 0x120000;
+    rowY = 0x70;
+    bit = 0;
+    one = 1;
+    pair = &D_80100878;
+    rectOp = 0x120000;
     do {
-        if (arg0 & (mask << i)) {
-            z = y - 0x20;
-            y = z;
-            z += 0xA0;
-            func_8005AE60((s16)(D_80125420 + z), 0x12, p[0], p[1]);
-            do { func_8005AE60((s16)(D_80125420 + z), k >> 16,
-                          (t = (i + 3) * 8, *(s32 *)((s8 *)&D_80100870 + t)),
-                          *(s32 *)((s8 *)&D_80100874 + t)); } while (0);
+        if (bitMask & (one << bit)) {
+            rectY = rowY - 0x20;
+            rowY = rectY;
+            rectY += 0xA0;
+            emitTextureRectDl((s16)(D_80125420 + rectY), 0x12, pair[0], pair[1]);
+            do { emitTextureRectDl((s16)(D_80125420 + rectY), rectOp >> 16,
+                          (tableOffset = (bit + 3) * 8, *(s32 *)((s8 *)&D_80100870 + tableOffset)),
+                          *(s32 *)((s8 *)&D_80100874 + tableOffset)); } while (0);
         }
-        i++;
-    } while (i < 0x20U);
+        bit++;
+    } while (bit < 0x20U);
 }
 

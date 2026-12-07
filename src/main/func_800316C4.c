@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,22 +13,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800E61EC(M2C_UNK, M2C_UNK);                /* extern */
-extern M2C_UNK *D_800AD438;
-extern M2C_UNK *D_800AD43C;
-extern s32 D_800AD440;
-extern s32 D_800AD444;
-extern s32 D_800AD44C;
-extern s32 D_800AD450;
+s32 heapAlloc(M2C_UNK, M2C_UNK);                /* extern */
+extern M2C_UNK *groupOwnerId;
+extern M2C_UNK *segmentLoadBase;
+extern s32 segmentDRamBase;
+extern s32 segmentCRamBase;
+extern s32 groupSlotTable;
+extern s32 groupTable;
 extern M2C_UNK D_801C8500;
 extern M2C_UNK D_801CB240;
 
+/* Allocates the group tables and the two segment RAM blocks from the heap, then points the segment and group owner pointers at their fixed buffers. */
 void func_800316C4(void) {
-    D_800AD450 = func_800E61EC(0x1D58, 0);
-    D_800AD44C = func_800E61EC(0x1058, 0);
-    D_800AD444 = func_800E61EC(0x47B8, 0);
-    D_800AD440 = func_800E61EC(0xFB8, 0);
-    D_800AD43C = &D_801C8500;
-    D_800AD438 = &D_801CB240;
+    groupTable = heapAlloc(0x1D58, 0);
+    groupSlotTable = heapAlloc(0x1058, 0);
+    segmentCRamBase = heapAlloc(0x47B8, 0);
+    segmentDRamBase = heapAlloc(0xFB8, 0);
+    segmentLoadBase = &D_801C8500;
+    groupOwnerId = &D_801CB240;
 }
-

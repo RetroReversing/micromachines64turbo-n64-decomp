@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,32 +14,32 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002FCDC();
-s32 func_800494A0();
-s32 func_80054190();
-s32 func_800554E4();
-s32 func_800D3D00();
+s32 playSfxAtPosition();
+s32 fixedSin12();
+s32 updateRacerModeHandler();
+s32 integrateRacerPosition();
+s32 spawnRacerEffectObject();
 
-void func_800553BC(void *arg0) {
-    u16 temp_v0;
+/* Advances a racer's bob effect: while active it bobs the height along a sine wave for 50 ticks, plays a sound at tick 40, then spawns an effect object; otherwise it runs the racer mode handler while the racer is below its target height. */ /* Advances a racer's bob effect: once the position is integrated, it bobs the height along a sine wave for 50 ticks, plays a splash cue at tick 40, then spawns an effect object; afterwards it hands off to the racer mode handler while the racer is below its target height. */ void func_800553BC(void *racer) {
+    u16 bobCount;
 
-    func_800554E4(arg0, M2C_FIELD(arg0, s16 *, 0x16C));
-    if (M2C_FIELD(arg0, s16 *, 0x168) == 0) {
-        M2C_FIELD(arg0, s32 *, 0xDC) = (s32) ((func_800494A0(M2C_FIELD(arg0, s16 *, 0x16A)) / 512) + M2C_FIELD(arg0, s32 *, 0xDC));
-        M2C_FIELD(arg0, s16 *, 0x16A) = (s16) ((u16) M2C_FIELD(arg0, s16 *, 0x16A) + 0x320);
-        temp_v0 = M2C_FIELD(arg0, u16 *, 0x16E) + 1;
-        M2C_FIELD(arg0, u16 *, 0x16E) = temp_v0;
-        if ((s16) temp_v0 == 0x32) {
-            M2C_FIELD(arg0, s16 *, 0x168) = 1;
-            func_800D3D00(arg0);
+    integrateRacerPosition(racer, M2C_FIELD(racer, s16 *, 0x16C));
+    if (M2C_FIELD(racer, s16 *, 0x168) == 0) {
+        M2C_FIELD(racer, s32 *, 0xDC) = (s32) ((fixedSin12(M2C_FIELD(racer, s16 *, 0x16A)) / 512) + M2C_FIELD(racer, s32 *, 0xDC));
+        M2C_FIELD(racer, s16 *, 0x16A) = (s16) ((u16) M2C_FIELD(racer, s16 *, 0x16A) + 0x320);
+        bobCount = M2C_FIELD(racer, u16 *, 0x16E) + 1;
+        M2C_FIELD(racer, u16 *, 0x16E) = bobCount;
+        if ((s16) bobCount == 0x32) {
+            M2C_FIELD(racer, s16 *, 0x168) = 1;
+            spawnRacerEffectObject(racer);
         }
-        if ((s16) M2C_FIELD(arg0, u16 *, 0x16E) == 0x28) {
-            func_8002FCDC(0x35, 0, 0x80, arg0 + 0xD4);
+        if ((s16) M2C_FIELD(racer, u16 *, 0x16E) == 0x28) {
+            playSfxAtPosition(0x35, 0, 0x80, racer + 0xD4);
         }
     } else {
-        M2C_FIELD(arg0, s16 *, 0x16C) = (s16) ((u16) M2C_FIELD(arg0, s16 *, 0x16C) + 0x20);
-        if (M2C_FIELD(arg0, s32 *, 0xDC) < M2C_FIELD(arg0, s32 *, 0x170)) {
-            func_80054190(arg0);
+        M2C_FIELD(racer, s16 *, 0x16C) = (s16) ((u16) M2C_FIELD(racer, s16 *, 0x16C) + 0x20);
+        if (M2C_FIELD(racer, s32 *, 0xDC) < M2C_FIELD(racer, s32 *, 0x170)) {
+            updateRacerModeHandler(racer);
         }
     }
 }

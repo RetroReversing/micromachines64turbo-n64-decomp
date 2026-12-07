@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,21 +14,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80044B70(s32);                         /* extern */
-M2C_UNK func_80046F14(void *);                      /* extern */
-M2C_UNK func_800D5600(void *);                      /* extern */
+M2C_UNK releaseSlot(s32);                         /* extern */
+M2C_UNK releaseCollisionNode(void *);                      /* extern */
+M2C_UNK freeObject(void *);                      /* extern */
 
-void func_800D6C0C(void *arg0) {
-    s32 temp_a0;
-    void *temp_s0;
+/* Releases a trigger's object: frees its slot if one is held, releases the collision node, and frees the object. */ void func_800D6C0C(void *object) {
+    s32 slotIndex;
+    void *node;
 
-    temp_s0 = M2C_FIELD(arg0, M2C_UNK **, 0x58);
-    temp_a0 = M2C_FIELD(temp_s0, s32 *, 0x14);
-    if (temp_a0 >= 0) {
-        func_80044B70(temp_a0);
-        M2C_FIELD(temp_s0, s32 *, 0x14) = -1;
+    node = M2C_FIELD(object, M2C_UNK **, 0x58);
+    slotIndex = M2C_FIELD(node, s32 *, 0x14);
+    if (slotIndex >= 0) {
+        releaseSlot(slotIndex);
+        M2C_FIELD(node, s32 *, 0x14) = -1;
     }
-    func_80046F14(temp_s0);
-    func_800D5600(arg0);
+    releaseCollisionNode(node);
+    freeObject(object);
 }
 

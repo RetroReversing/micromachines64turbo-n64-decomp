@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,31 +14,31 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80030A40(s16);                         /* extern */
-M2C_UNK func_8006D748(s32);                         /* extern */
-M2C_UNK func_8006EA1C(s32, s32);                    /* extern */
-M2C_UNK func_800CEA20(void *);                      /* extern */
-extern f32 D_800C2EE0[];
+M2C_UNK releaseSlotFade(s16);                         /* extern */
+M2C_UNK freeEffectSlot(s32);                         /* extern */
+M2C_UNK setSpriteAngle(s32, s32);                    /* extern */
+M2C_UNK freeObjectNode(void *);                      /* extern */
+extern f32 sideMarkerTable[];
 
-void func_800D2F40(void *arg0) {
-    u16 temp_v0;
-    u16 temp_v0_2;
+/* Advances a side marker's animation frame and lifetime, and frees its slots and node when the lifetime runs out. */ void func_800D2F40(void *marker) {
+    u16 frame;
+    u16 lifetime;
 
-    func_8006EA1C(M2C_FIELD(arg0, s32 *, 0x14), (((s32) (M2C_FIELD(arg0, u16 *, 0xE) << 0x10) >> 0x12) + 0x40) & 0xFFFF);
-    func_8006EA1C(M2C_FIELD(arg0, s32 *, 0x18), (((s32) (M2C_FIELD(arg0, u16 *, 0xE) << 0x10) >> 0x12) + 0x40) & 0xFFFF);
-    temp_v0 = M2C_FIELD(arg0, u16 *, 0xE) + 1;
-    M2C_FIELD(arg0, u16 *, 0xE) = temp_v0;
-    if ((s16) temp_v0 >= 0x10) {
-        M2C_FIELD(arg0, u16 *, 0xE) = 0U;
+    setSpriteAngle(M2C_FIELD(marker, s32 *, 0x14), (((s32) (M2C_FIELD(marker, u16 *, 0xE) << 0x10) >> 0x12) + 0x40) & 0xFFFF);
+    setSpriteAngle(M2C_FIELD(marker, s32 *, 0x18), (((s32) (M2C_FIELD(marker, u16 *, 0xE) << 0x10) >> 0x12) + 0x40) & 0xFFFF);
+    frame = M2C_FIELD(marker, u16 *, 0xE) + 1;
+    M2C_FIELD(marker, u16 *, 0xE) = frame;
+    if ((s16) frame >= 0x10) {
+        M2C_FIELD(marker, u16 *, 0xE) = 0U;
     }
-    temp_v0_2 = M2C_FIELD(arg0, u16 *, 0xC) - 1;
-    M2C_FIELD(arg0, u16 *, 0xC) = temp_v0_2;
-    if ((temp_v0_2 << 0x10) == 0) {
-        func_8006D748(M2C_FIELD(arg0, s32 *, 0x14));
-        func_8006D748(M2C_FIELD(arg0, s32 *, 0x18));
-        func_80030A40(M2C_FIELD(arg0, s16 *, 0x1C));
-        func_800CEA20(arg0);
-        D_800C2EE0[M2C_FIELD(arg0, s16 *, 0x10)] = 0;
+    lifetime = M2C_FIELD(marker, u16 *, 0xC) - 1;
+    M2C_FIELD(marker, u16 *, 0xC) = lifetime;
+    if ((lifetime << 0x10) == 0) {
+        freeEffectSlot(M2C_FIELD(marker, s32 *, 0x14));
+        freeEffectSlot(M2C_FIELD(marker, s32 *, 0x18));
+        releaseSlotFade(M2C_FIELD(marker, s16 *, 0x1C));
+        freeObjectNode(marker);
+        sideMarkerTable[M2C_FIELD(marker, s16 *, 0x10)] = 0;
     }
 }
 

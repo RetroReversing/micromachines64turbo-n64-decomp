@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,18 +14,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800D6C0C(s32);                         /* extern */
-extern void *D_800BE1EC;
+M2C_UNK releaseTriggerObject(s32);                         /* extern */
+extern void *activeTriggerList;
 
-void func_80069084(void) {
-    void *var_s0;
+/* Releases the trigger object in each node of the activeTriggerList linked list (next pointer at +0xC, object at +4). */ void func_80069084(void) {
+    void *node;
 
-    var_s0 = D_800BE1EC;
-    if (var_s0 != NULL) {
+    node = activeTriggerList;
+    if (node != NULL) {
         do {
-            func_800D6C0C(M2C_FIELD(var_s0, s32 *, 4));
-            var_s0 = M2C_FIELD(var_s0, M2C_UNK **, 0xC);
-        } while (var_s0 != NULL);
+            releaseTriggerObject(M2C_FIELD(node, s32 *, 4));
+            node = M2C_FIELD(node, M2C_UNK **, 0xC);
+        } while (node != NULL);
     }
 }
 

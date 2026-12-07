@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_80096A0C;
+extern void *gameState;
 
-void func_80059948(void) {
-    M2C_FIELD(D_80096A0C, s16 *, 0x34C0) = 2;
+/* Sets the game state word at offset 0x34C0 of gameState to 2. */ void func_80059948(void) {
+    M2C_FIELD(gameState, s16 *, 0x34C0) = 2;
 }
 

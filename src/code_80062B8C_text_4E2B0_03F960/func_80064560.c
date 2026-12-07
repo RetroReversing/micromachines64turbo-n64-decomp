@@ -1,31 +1,31 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
+#include "decompdecomp_sync_c4f6524442afd6f65d9a.h"
 #line 1 "func.c"
 typedef struct { u16 f0; u8 pad[622]; } Slot_802083F2;
 extern Slot_802083F2 D_802083F2[];
 extern char D_80208400[];
 
-s32 func_80064560(s32 arg0) {
-    s32 var_a1;
-    u16 temp_v0;
-    u32 var_v1;
+/* Returns the slot's value packed with a validity flag in bit 8; the value is derived from the slot kind. */ s32 func_80064560(s32 slotIndex) {
+    s32 hasValue;
+    u16 slotKind;
+    u32 value;
 
-    temp_v0 = D_802083F2[arg0 & 0xFF].f0;
-    var_a1 = 1;
-    var_v1 = 0;
-    switch (temp_v0) {
+    slotKind = D_802083F2[slotIndex & 0xFF].f0;
+    hasValue = 1;
+    value = 0;
+    switch (slotKind) {
     case 2:
-        var_v1 = (*(s16 *)(D_80208400 + ((arg0 & 0xFF) * 0x270)) - 0x46) / 10;
+        value = (*(s16 *)(D_80208400 + ((slotIndex & 0xFF) * 0x270)) - 0x46) / 10;
         goto block_7;
     case 4:
     case 5:
     case 6:
     case 9: {
-        s32 v = *(s16 *)(D_80208400 + ((arg0 & 0xFF) * 0x270));
-        if (v < 0) {
-            v += 3;
+        s32 rawValue = *(s16 *)(D_80208400 + ((slotIndex & 0xFF) * 0x270));
+        if (rawValue < 0) {
+            rawValue += 3;
         }
-        var_v1 = (u32)v >> 2;
-        var_a1 = 0;
+        value = (u32)rawValue >> 2;
+        hasValue = 0;
         break;
     }
     case 1:
@@ -34,11 +34,11 @@ s32 func_80064560(s32 arg0) {
     case 8:
     case 10:
     case 11:
-        var_v1 = (u32) *(u16 *)(D_80208400 + ((arg0 & 0xFF) * 0x270));
+        value = (u32) *(u16 *)(D_80208400 + ((slotIndex & 0xFF) * 0x270));
     block_7:
-        var_a1 = 1;
+        hasValue = 1;
         break;
     }
-    return (var_v1 | (var_a1 << 8)) & 0xFFFF;
+    return (value | (hasValue << 8)) & 0xFFFF;
 }
 

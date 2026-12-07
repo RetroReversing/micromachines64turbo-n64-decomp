@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 typedef struct {
     u8 unk00;
@@ -34,7 +34,7 @@ extern s8 D_80095ABC;
 extern s8 D_80095B1C;
 extern s8 D_80095B7C;
 extern s8 D_80095BDC;
-extern InitEntry D_800B8330;
+extern InitEntry gFontMaps;
 extern s8 D_800B8331;
 extern s8 D_800B8332;
 extern s8 D_800B8333;
@@ -42,7 +42,7 @@ extern s8 D_800B8334;
 extern s32 D_800B8338;
 extern s32 *D_800B833C;
 extern s32 *D_800B8340;
-extern s32 *D_800B8344;
+extern s32 *fontTable;
 extern s32 *D_800B8348;
 extern s8 D_800B834C;
 extern s8 D_800B8351;
@@ -85,26 +85,26 @@ extern s32 *D_800B83C0;
 extern s32 *D_800B83C4;
 extern s32 *D_800B83C8;
 extern s8 D_800B83CC;
-s32 func_8004C970(void);
+s32 resetResourceSlotDefaults(void);
 
-void func_8004CA7C(void) {
+/* Fills the five-entry resource slot table with fixed sizes, flags and resource pointers, then calls resetResourceSlotDefaults to finish setup. */ void func_8004CA7C(void) {
     int __repair_constant;
-    InitEntry *temp_v1 = &D_800B8330;
+    InitEntry *slotEntry = &gFontMaps;
 
-    temp_v1->unk00 = 0x20;
+    slotEntry->unk00 = 0x20;
     D_800B8331 = 0x20;
     D_800B8332 = 0;
     D_800B8334 = 1;
     D_800B8338 = 0;
     D_800B833C = &D_207B348;
     D_800B8340 = &D_80095940;
-    D_800B8344 = &D_80095A5C;
+    fontTable = &D_80095A5C;
     __repair_constant = 0xC;
     D_800B8333 = __repair_constant;
     D_800B8348 = &D_2083348;
     D_800B834C = 0x14;
-    temp_v1++;
-    temp_v1->unk00 = 0x10;
+    slotEntry++;
+    slotEntry->unk00 = 0x10;
     D_800B8351 = 0x18;
     D_800B8352 = 2;
     D_800B8354 = 2;
@@ -115,8 +115,8 @@ void func_8004CA7C(void) {
     D_800B8353 = 8;
     D_800B8368 = 0;
     D_800B836C = 0xF;
-    temp_v1++;
-    temp_v1->unk00 = 0x10;
+    slotEntry++;
+    slotEntry->unk00 = 0x10;
     D_800B8371 = 0x10;
     D_800B8372 = 0;
     D_800B8374 = 1;
@@ -127,8 +127,8 @@ void func_8004CA7C(void) {
     D_800B8373 = 9;
     D_800B8388 = &D_2058F90;
     D_800B838C = 0xE;
-    temp_v1++;
-    temp_v1->unk00 = 0x10;
+    slotEntry++;
+    slotEntry->unk00 = 0x10;
     D_800B8391 = 0x10;
     D_800B8392 = 1;
     D_800B8394 = 2;
@@ -139,8 +139,8 @@ void func_8004CA7C(void) {
     D_800B8393 = 4;
     D_800B83A8 = 0;
     D_800B83AC = 6;
-    temp_v1++;
-    temp_v1->unk00 = 0x10;
+    slotEntry++;
+    slotEntry->unk00 = 0x10;
     D_800B83B1 = 0x10;
     D_800B83B2 = 0;
     D_800B83B4 = 1;
@@ -152,6 +152,6 @@ void func_8004CA7C(void) {
     D_800B83C8 = NULL;
     D_800B83CC = __repair_constant;
     D_800B83C8 = &D_2057B70;
-    func_8004C970();
+    resetResourceSlotDefaults();
 }
 

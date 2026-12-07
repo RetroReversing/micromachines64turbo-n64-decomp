@@ -1,56 +1,55 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_80031B14(s32);
-s32 func_800570B8(u8);
-s32 func_800572EC(u8 *, s32, s32, s32, s32, s32, s32);
-s32 func_80068454(void);
-s32 func_800684A0(void);
-s32 func_800E6C9C(s32, s32);
-s32 func_80238510_code_8022EED0(void);
-extern u8 D_800BBBA8;
-extern u8 D_800BBBA9;
-extern s32 D_80247A30;
+s32 playSfx(s32);
+s32 isMenuAnimRunning(u8);
+s32 startMenuAnim(u8 *, s32, s32, s32, s32, s32, s32);
+s32 getPadHeldButtons(void);
+s32 getPadPressedBits(void);
+s32 startMenuTransition(s32, s32);
+s32 updateRaceEndMenuFrame(void);
+extern u8 raceEndPanelRight;
+extern u8 raceEndMenuState;
+extern s32 raceEndChoice;
+/* Race end menu state machine: waits for the panel to slide in, lets A/Start pick an option, slides out, and returns 1 when the menu is finished. */ s32 func_80238778_code_8022EED0(void) {
+    s32 changedBits;
+    s32 heldBits;
+    s32 pressedBits;
+    s32 menuDone;
+    u8 *animSlot;
+    u8 *statePtr;
 
-s32 func_80238778_code_8022EED0(void) {
-    s32 y;
-    s32 m;
-    s32 s0;
-    s32 s1;
-
-    s0 = func_800684A0();
-    y = s0 ^ D_80247A30;
-    m = s0 & 0xFFFF;
-    D_80247A30 = m;
-    s0 = y & m;
-    func_80068454();
-    s1 = func_80238510_code_8022EED0();
-    switch (D_800BBBA8) {
+    pressedBits = getPadPressedBits();
+    changedBits = pressedBits ^ raceEndChoice;
+    heldBits = pressedBits & 0xFFFF;
+    raceEndChoice = heldBits;
+    pressedBits = changedBits & heldBits;
+    getPadHeldButtons();
+    menuDone = updateRaceEndMenuFrame();
+    switch (raceEndPanelRight) {
     case 0:
-        s0 = (s32)&D_800BBBA9;
-        if (func_800570B8(*(u8 *)s0) & 0xFF) {
+        animSlot = &raceEndMenuState;
+        if (isMenuAnimRunning(*animSlot) & 0xFF) {
             return 0;
         }
-        if (s1 & 0xFF) {
-            *(u8 *)(s0 - 1) = 1;
+        if (menuDone & 0xFF) {
+            *(animSlot - 1) = 1;
         }
         return 0;
-    case 1: {
-        u8 *q;
-        if (s0 & 0x9000) {
-            func_80031B14(6);
-            q = &D_800BBBA8;
-            *q = 2;
-            func_800572EC(q + 1, 3, 0xF, 0xF, 0, 0x140, 1);
-            func_800E6C9C(6, 3);
-            func_80031B14(0xA);
+    case 1:
+        if (pressedBits & 0x9000) {
+            playSfx(6);
+            statePtr = &raceEndPanelRight;
+            *statePtr = 2;
+            startMenuAnim(statePtr + 1, 3, 0xF, 0xF, 0, 0x140, 1);
+            startMenuTransition(6, 3);
+            playSfx(0xA);
         }
         return 0;
-    }
     case 2:
-        if (func_800570B8(D_800BBBA9) & 0xFF) {
+        if (isMenuAnimRunning(raceEndMenuState) & 0xFF) {
             return 0;
         }
-        if ((u8)s1) {
+        if ((u8)menuDone) {
             return 1;
         }
         break;
@@ -59,4 +58,3 @@ s32 func_80238778_code_8022EED0(void) {
     }
     return 0;
 }
-

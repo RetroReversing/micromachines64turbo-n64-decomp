@@ -1,23 +1,24 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-extern s32 D_800B2FE0;
-extern s32 D_800B2FE8;
+extern s32 activeSlotHead;
+extern s32 usedSlotHead;
 typedef struct { u32 f0; u8 pad[80]; } Slot54;
-extern Slot54 D_802028E0[];
+extern Slot54 gSlotPool[];
 
-void func_80044B70(s32 arg0) {
-    s32 var_v1;
+/* Returns a slot to the free pool: unlinks it from the active list and pushes it onto
+ * the free list. The first word of each pool entry is the link to the next slot. */
+void func_80044B70(s32 slot) {
+    s32 prev;
 
-    var_v1 = D_800B2FE0;
-    if (var_v1 == arg0) {
-        D_800B2FE0 = D_802028E0[arg0].f0;
+    prev = activeSlotHead;
+    if (prev == slot) {
+        activeSlotHead = gSlotPool[slot].f0;
     } else {
-        while (D_802028E0[var_v1].f0 != arg0) {
-            var_v1 = D_802028E0[var_v1].f0;
+        while (gSlotPool[prev].f0 != slot) {
+            prev = gSlotPool[prev].f0;
         }
-        D_802028E0[var_v1].f0 = D_802028E0[arg0].f0;
+        gSlotPool[prev].f0 = gSlotPool[slot].f0;
     }
-    D_802028E0[arg0].f0 = D_800B2FE8;
-    D_800B2FE8 = arg0;
+    gSlotPool[slot].f0 = usedSlotHead;
+    usedSlotHead = slot;
 }
-

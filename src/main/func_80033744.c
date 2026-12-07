@@ -1,12 +1,14 @@
 #include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
 #line 1 "func.c"
-extern u8 *D_800AF6B0;
-void func_80033744(u8 * volatile arg0)
+extern u8 *textBufferCursor;
+
+/* Appends a NUL-terminated string to the text buffer at textBufferCursor, overwriting the previous terminator, and leaves a new terminator. */
+void func_80033744(u8 * volatile src)
 {
-    D_800AF6B0--;
-    while (*arg0) {
-        *D_800AF6B0++ = *arg0++;
+    textBufferCursor--;
+    while (*src) {
+        *textBufferCursor++ = *src++;
     }
-    *D_800AF6B0++ = 0;
+    *textBufferCursor++ = 0;
 }
 

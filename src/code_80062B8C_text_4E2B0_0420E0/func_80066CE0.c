@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80065A08(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_800BD2B0;
-extern s8 D_800BD388;
-extern s8 D_800BD38A;
+M2C_UNK captureTimerValue(M2C_UNK *);                   /* extern */
+extern M2C_UNK raceStopwatch;
+extern s8 gTimeBaseCaptured;
+extern s8 raceStopwatchRunning;
 
-void func_80066CE0(void) {
-    func_80065A08(&D_800BD2B0);
-    D_800BD38A = 1;
-    D_800BD388 = 0;
+/* Captures the current timer into the race stopwatch, marks it running, and clears the time-base flag. */ void func_80066CE0(void) {
+    captureTimerValue(&raceStopwatch);
+    raceStopwatchRunning = 1;
+    gTimeBaseCaptured = 0;
 }
 

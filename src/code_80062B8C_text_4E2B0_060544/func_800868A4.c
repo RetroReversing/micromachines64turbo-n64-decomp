@@ -14,41 +14,41 @@ typedef struct {
     char padB2[0x7E];
 } Rec_800868A4;
 
-extern s32 D_800CCF34;
-extern void *D_800CCF3C;
-extern s32 func_8008B610(s32, s32, s16, s16, s32);
+extern s32 gObjectSlotCount;
+extern void *gObjectSlotPool;
+extern s32 allocateDynamicSlot(s32, s32, s16, s16, s32);
 
-u8 *func_800868A4(void *arg0, u8 *arg1)
+/* Reads one spawn record from a byte stream (a 1- or 2-byte index), allocates a dynamic slot for it and copies the spawner's fields into any pool slot that got the new id; returns the advanced stream pointer. */ u8 *func_800868A4(void *spawner, u8 *stream)
 {
-    s32 sp18;
-    s32 sp1C;
-    Rec_800868A4 *sp20;
-    s32 sp24;
+    s32 slotIndex;
+    s32 recordIndex;
+    Rec_800868A4 *slot;
+    s32 slotId;
 
-    sp1C = *arg1++;
-    if (sp1C >= 0x80) {
-        sp1C = ((sp1C & 0x7F) << 8) + *arg1++;
+    recordIndex = *stream++;
+    if (recordIndex >= 0x80) {
+        recordIndex = ((recordIndex & 0x7F) << 8) + *stream++;
     }
-    ++((Rec_800868A4 *)arg0)->field48;
-    sp24 = func_8008B610(
-        ((Rec_800868A4 *)arg0)->field78,
-        sp1C,
-        ((Rec_800868A4 *)arg0)->field9E,
-        ((Rec_800868A4 *)arg0)->fieldB0,
-        ((Rec_800868A4 *)arg0)->field48);
-    --((Rec_800868A4 *)arg0)->field48;
-    if (sp24 != 0) {
-        sp18 = 0;
-        sp20 = (Rec_800868A4 *)D_800CCF3C;
-        while (sp18 < D_800CCF34) {
-            if (sp20->field44 == sp24) {
-                sp20->field44 = ((Rec_800868A4 *)arg0)->field44;
-                sp20->field7C = ((Rec_800868A4 *)arg0)->field7C;
+    ++((Rec_800868A4 *)spawner)->field48;
+    slotId = allocateDynamicSlot(
+        ((Rec_800868A4 *)spawner)->field78,
+        recordIndex,
+        ((Rec_800868A4 *)spawner)->field9E,
+        ((Rec_800868A4 *)spawner)->fieldB0,
+        ((Rec_800868A4 *)spawner)->field48);
+    --((Rec_800868A4 *)spawner)->field48;
+    if (slotId != 0) {
+        slotIndex = 0;
+        slot = (Rec_800868A4 *)gObjectSlotPool;
+        while (slotIndex < gObjectSlotCount) {
+            if (slot->field44 == slotId) {
+                slot->field44 = ((Rec_800868A4 *)spawner)->field44;
+                slot->field7C = ((Rec_800868A4 *)spawner)->field7C;
             }
-            sp18++;
-            sp20++;
+            slotIndex++;
+            slot++;
         }
     }
-    return arg1;
+    return stream;
 }
 

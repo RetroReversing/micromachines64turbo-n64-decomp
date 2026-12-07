@@ -1,51 +1,51 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_8002FAD4(s32, s32);
-s16 func_8002FC9C(s32);
-s16 func_800411B0(s32);
-s32 func_80042154(s16, s32);
-extern s32 D_800936E0;
-extern s32 D_800936E8;
-extern void *D_80096A0C;
-extern s32 D_800AD44C;
-extern s32 D_800AD450;
-extern s32 D_800B2CD8;
+s32 loadAssetSegmentPair(s32, s32);
+s16 registerAssetSlot(s32);
+s16 getRacerAssetIndex(s32);
+s32 loadAssetPairToSlot(s16, s32);
+extern s32 slotAltIds;
+extern s32 slotAssetIdCopies;
+extern void *gameState;
+extern s32 groupSlotTable;
+extern s32 groupTable;
+extern s32 slotAssetIds;
 
-void func_80044120(u8 arg0) {
-    s16 *temp_s2;
-    s16 temp_v0;
-    s32 temp_s1;
-    s32 var_s0;
-    s32 var_s3;
-    s32 flag;
-    u8 *p0;
-    u8 *p1;
-    u8 *p2;
+/* Loads the asset pair for each active slot (2 slots, or gameState's count when state is 7) and records its id; if reload is set, the first four slots also fill the alt-id tables. */ void func_80044120(u8 reload) {
+    s16 *idEntry;
+    s16 assetId;
+    s32 byteOffset;
+    s32 slot;
+    s32 slotCount;
+    s32 wantAlt;
+    u8 *altIds;
+    u8 *idCopies;
+    u8 *idBase;
 
-    if (arg0 & 0xFF) {
-        func_8002FAD4(D_800AD450, D_800AD44C);
+    if (reload & 0xFF) {
+        loadAssetSegmentPair(groupTable, groupSlotTable);
     }
-    var_s3 = 2;
-    if ((*(u8 *)((s8 *)D_80096A0C + 0x70)) == 7) {
-        var_s3 = (*(u8 *)((s8 *)D_80096A0C + 0x6E));
+    slotCount = 2;
+    if ((*(u8 *)((s8 *)gameState + 0x70)) == 7) {
+        slotCount = (*(u8 *)((s8 *)gameState + 0x6E));
     }
-    { var_s0 = 0; if (var_s3 > var_s0) {
+    { slot = 0; if (slotCount > slot) {
         do {
-            p2 = (u8 *)&D_800B2CD8;
-            flag = (arg0 & 0xFF) != 0;
-            temp_v0 = func_800411B0(var_s0);
-            temp_s1 = var_s0 * 2;
-            temp_s2 = (s16 *)((u8 *)(temp_s1 + (int) p2));
-            *temp_s2 = temp_v0;
-            func_80042154(temp_v0, var_s0);
-            if (flag && (var_s0 < 4)) {
-                p0 = (u8 *)&D_800936E0;
-                p1 = (u8 *)&D_800936E8;
-                *(s16 *)((u8 *)(temp_s1 + (int) p0)) = func_8002FC9C(D_800AD44C);
-                *(s16 *)((u8 *)(temp_s1 + (int) p1)) = *temp_s2;
+            idBase = (u8 *)&slotAssetIds;
+            wantAlt = (reload & 0xFF) != 0;
+            assetId = getRacerAssetIndex(slot);
+            byteOffset = slot * 2;
+            idEntry = (s16 *)((u8 *)(byteOffset + (int) idBase));
+            *idEntry = assetId;
+            loadAssetPairToSlot(assetId, slot);
+            if (wantAlt && (slot < 4)) {
+                altIds = (u8 *)&slotAltIds;
+                idCopies = (u8 *)&slotAssetIdCopies;
+                *(s16 *)((u8 *)(byteOffset + (int) altIds)) = registerAssetSlot(groupSlotTable);
+                *(s16 *)((u8 *)(byteOffset + (int) idCopies)) = *idEntry;
             }
-            var_s0 += 1;
-        } while (var_s0 < var_s3);
+            slot += 1;
+        } while (slot < slotCount);
     } }
 }
 

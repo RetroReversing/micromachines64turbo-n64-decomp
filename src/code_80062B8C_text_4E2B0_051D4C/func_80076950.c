@@ -62,9 +62,9 @@
 /* identical to func_80030E50 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80031DD0 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sinApprox in TWINE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80076950 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80076950 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80076950 in V-RALLY (matched), with its names changed by decompdecomp */
+/* identical to sinRadians in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to sinRadians in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* identical to sinRadians in V-RALLY (matched), with its names changed by decompdecomp */
  
 
 
@@ -3359,8 +3359,8 @@ extern int guRandom(void);
 
 extern float sinf(float angle);
 extern float cosf(float angle);
-extern signed short sins (unsigned short angle);
-extern signed short coss (unsigned short angle);
+extern signed short sinAngle16 (unsigned short angle);
+extern signed short cosAngle16 (unsigned short angle);
 extern float D_80064718(float value);
 
 
@@ -3505,10 +3505,10 @@ static const fu	zero = {0x00000000};
 /* Computes sin(angle) in single precision: small angles use a polynomial directly, larger ones are reduced by multiples of pi first */ float
 func_80076950 ( float angle )
 {
-double	r, rSq, poly;
-double	quotient;
+double	reduced, reducedSq, polyValue;
+double	quotientValue;
 int	quadrant;
-double	sinValue;
+double	sinResult;
 int	bits, exponent;
 
 
@@ -3522,7 +3522,7 @@ int	bits, exponent;
 	{
 		 
 
-		r = angle;
+		reduced = angle;
 
 		if ( exponent >= 0xe6 )
 		{
@@ -3530,13 +3530,13 @@ int	bits, exponent;
 
 			 
 
-			rSq = r*r;
+			reducedSq = reduced*reduced;
 
-			poly = ((P[4].d*rSq + P[3].d)*rSq + P[2].d)*rSq + P[1].d;
+			polyValue = ((P[4].d*reducedSq + P[3].d)*reducedSq + P[2].d)*reducedSq + P[1].d;
 
-			sinValue = r + (r*rSq)*poly;
+			sinResult = reduced + (reduced*reducedSq)*polyValue;
 
-			return ( (float)sinValue );
+			return ( (float)sinResult );
 		}
 
 		return ( angle );
@@ -3546,32 +3546,32 @@ int	bits, exponent;
 	{
 		 
 
-		r = angle;
+		reduced = angle;
 
 		 
 
-		quotient = r*rpi.d;
+		quotientValue = reduced*rpi.d;
 
-		quadrant = (int)((( quotient ) >= 0.0) ? (( quotient ) + 0.5) : (( quotient ) - 0.5)) ;
-		quotient = quadrant;
+		quadrant = (int)((( quotientValue ) >= 0.0) ? (( quotientValue ) + 0.5) : (( quotientValue ) - 0.5)) ;
+		quotientValue = quadrant;
 
-		r = r - quotient*pihi.d;
-		r = r - quotient*pilo.d;	 
+		reduced = reduced - quotientValue*pihi.d;
+		reduced = reduced - quotientValue*pilo.d;	 
 
 		 
 
 
-		rSq = r*r;
+		reducedSq = reduced*reduced;
 
-		poly = ((P[4].d*rSq + P[3].d)*rSq + P[2].d)*rSq + P[1].d;
+		polyValue = ((P[4].d*reducedSq + P[3].d)*reducedSq + P[2].d)*reducedSq + P[1].d;
 
-		sinValue = r + (r*rSq)*poly;
+		sinResult = reduced + (reduced*reducedSq)*polyValue;
 
 
 		if ( (quadrant & 1) == 0 )
-			return ( (float)sinValue );
+			return ( (float)sinResult );
 
-		return ( -(float)sinValue );
+		return ( -(float)sinResult );
 	}
 
 	if ( angle != angle )

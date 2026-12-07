@@ -1,36 +1,36 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_8004D668();
+s32 measureTextEntryWidth();
 extern char D_800B3C34[];
 extern char D_800B3C3F[];
 extern char D_800B3C41[];
 
-s32 func_8004D84C(s32 arg0, s32 arg1, s32 arg2) {
-    s16 var = arg2;
-    s32 temp = arg0 & 0xFFFF;
-    s32 off = temp * 0x34;
-    if (D_800B3C3F[off] == 1) {
-        if (D_800B3C41[off] == 0) {
-            var = *(u16 *)(D_800B3C34 + off) + func_8004D668(temp, arg0);
+/* Returns a text entry's x position: its stored x, shifted by the measured text width for the entry's alignment (fallbackX if neither applies). */ s32 func_8004D84C(s32 entryIndex, s32 unusedArg, s32 fallbackX) {
+    s16 x = fallbackX;
+    s32 index = entryIndex & 0xFFFF;
+    s32 entryOff = index * 0x34;
+    if (D_800B3C3F[entryOff] == 1) {
+        if (D_800B3C41[entryOff] == 0) {
+            x = *(u16 *)(D_800B3C34 + entryOff) + measureTextEntryWidth(index, entryIndex);
         } else {
-            s32 off2 = (arg0 & 0xFFFF) * 0x34;
-            if (D_800B3C41[off2] == 1) {
-                var = *(u16 *)(D_800B3C34 + off2);
+            s32 otherEntryOff = (entryIndex & 0xFFFF) * 0x34;
+            if (D_800B3C41[otherEntryOff] == 1) {
+                x = *(u16 *)(D_800B3C34 + otherEntryOff);
             }
         }
     } else {
-        s32 off3 = temp * 0x34;
-        if (D_800B3C3F[off3] == 0) {
-            if (D_800B3C41[off3] == 1) {
-                var = *(u16 *)(D_800B3C34 + off3) - func_8004D668(temp, arg0);
+        s32 mirrorEntryOff = index * 0x34;
+        if (D_800B3C3F[mirrorEntryOff] == 0) {
+            if (D_800B3C41[mirrorEntryOff] == 1) {
+                x = *(u16 *)(D_800B3C34 + mirrorEntryOff) - measureTextEntryWidth(index, entryIndex);
             } else {
-                s32 off4 = (arg0 & 0xFFFF) * 0x34;
-                if (D_800B3C41[off4] == 0) {
-                    var = *(u16 *)(D_800B3C34 + off4);
+                s32 altEntryOff = (entryIndex & 0xFFFF) * 0x34;
+                if (D_800B3C41[altEntryOff] == 0) {
+                    x = *(u16 *)(D_800B3C34 + altEntryOff);
                 }
             }
         }
     }
-    return var;
+    return x;
 }
 

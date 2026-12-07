@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,18 +14,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s16 D_800C2F48;
-extern s32 D_800C40E4;
+extern s16 effectFirstFreeIndex;
+extern s32 effectFreeCount;
 
-void func_8006D748(void *arg0) {
-    s16 temp_v0;
+/* Marks an effect slot as free (index -1), returns it to the free count, and lowers effectFirstFreeIndex if this slot comes before it. */ void func_8006D748(void *slot) {
+    s16 slotIndex;
 
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s16 *, 0x1A) = -1;
-        D_800C40E4 += 1;
-        temp_v0 = M2C_FIELD(arg0, s16 *, 0x1C);
-        if (temp_v0 < D_800C2F48) {
-            D_800C2F48 = temp_v0;
+    if (slot != NULL) {
+        M2C_FIELD(slot, s16 *, 0x1A) = -1;
+        effectFreeCount += 1;
+        slotIndex = M2C_FIELD(slot, s16 *, 0x1C);
+        if (slotIndex < effectFirstFreeIndex) {
+            effectFirstFreeIndex = slotIndex;
         }
     }
 }

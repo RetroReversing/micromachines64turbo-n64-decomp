@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,24 +14,24 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern M2C_UNK D_801DE134;
 
-s32 func_800E346C(void *arg0, s32 arg1) {
-    s32 var_v0_1;
-    s32 var_v0_2;
-    void *temp_a0;
+/* On race HUD page 12, objects owned by the HUD sentinel have 100 subtracted from their sort depth; all others keep their depth. */ /* During race HUD page 12, pulls an object that belongs to the HUD sentinel forward by 100 in sort depth; otherwise returns the depth unchanged. */ s32 func_800E346C(void *object, s32 sortDepth) {
+    s32 result;
+    s32 adjustedDepth;
+    void *owner;
 
-    var_v0_1 = arg1;
-    if (D_80093278 == 0xC) {
-        temp_a0 = M2C_FIELD(arg0, M2C_UNK **, 0x44);
-        if (temp_a0 != &D_801DE134) {
-            return arg1;
+    result = sortDepth;
+    if (raceHudPage == 0xC) {
+        owner = M2C_FIELD(object, M2C_UNK **, 0x44);
+        if (owner != &D_801DE134) {
+            return sortDepth;
         }
-        var_v0_2 = M2C_FIELD(temp_a0, s16 *, 4) - 0x64;
+        adjustedDepth = M2C_FIELD(owner, s16 *, 4) - 0x64;
         /* Duplicate return node #5. Try simplifying control flow for better match */
-        return var_v0_2;
+        return adjustedDepth;
     }
-    return var_v0_1;
+    return result;
 }
 

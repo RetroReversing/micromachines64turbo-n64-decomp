@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,18 +14,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK *D_800BDB90;
-extern M2C_UNK *D_800BDB94;
+extern M2C_UNK *freeNodeList;
+extern M2C_UNK *activeNodeList;
 
-M2C_UNK *func_80068BC0(void) {
-    M2C_UNK *temp_v1;
+/* Moves the first node off the free list onto the active list and returns it, or NULL if none are free. */ M2C_UNK *func_80068BC0(void) {
+    M2C_UNK *node;
 
-    temp_v1 = D_800BDB90;
-    if (temp_v1 != NULL) {
-        D_800BDB90 = *temp_v1;
-        *temp_v1 = D_800BDB94;
-        D_800BDB94 = temp_v1;
+    node = freeNodeList;
+    if (node != NULL) {
+        freeNodeList = *node;
+        *node = activeNodeList;
+        activeNodeList = node;
     }
-    return temp_v1;
+    return node;
 }
 

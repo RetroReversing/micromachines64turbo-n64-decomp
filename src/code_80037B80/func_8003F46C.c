@@ -1,56 +1,56 @@
-#include "decompdecomp_sync_3e21fd0916485f23e2ff.h"
+#include "decompdecomp_sync_0d70065572118eecd75d.h"
 #line 1 "func.c"
 extern s32 func_8006077C(s32);
-extern u8 D_80093268;
-extern s32 D_80093274;
-extern s32 D_800B2CE8;
-extern u8 D_800BD390;
+extern u8 altSoundMode;
+extern s32 raceObjectCount;
+extern s32 rankedRacerCount;
+extern u8 racerRankOrder;
 
-s32 func_8003F46C(void *arg0) {
-    s32 temp_v0_2;
-    s32 temp_v1;
-    s32 var_a1;
-    u16 raw;
-    s16 temp;
-    u16 rawcopy;
-    s32 temp2;
-    s32 temp3;
-    s32 first;
+/* Inserts a racer into the rank-order array at its new position, shifting the others along, then records its rank. */ s32 func_8003F46C(void *racer) {
+    s32 newCount;
+    s32 shiftCount;
+    s32 rankIdx;
+    u16 rawPos;
+    s16 rawPos16;
+    u16 rawPosCopy;
+    s32 prevIdx;
+    s32 nextIdx;
+    s32 firstRank;
 
-    first = D_800BD390;
-    raw = *(volatile u16 *)((s8 *)arg0 + 0x216);
-    var_a1 = 0;
-    temp = (s32)((u32)raw << 16) >> 16;
-    rawcopy = raw;
-    if (first != temp) {
+    firstRank = racerRankOrder;
+    rawPos = *(volatile u16 *)((s8 *)racer + 0x216);
+    rankIdx = 0;
+    rawPos16 = (s32)((u32)rawPos << 16) >> 16;
+    rawPosCopy = rawPos;
+    if (firstRank != rawPos16) {
         do {
-            var_a1 += 1;
-        } while ((&D_800BD390)[var_a1] != (s16) rawcopy);
+            rankIdx += 1;
+        } while ((&racerRankOrder)[rankIdx] != (s16) rawPosCopy);
     }
-    temp_v1 = D_80093274 - var_a1;
-    temp_v0_2 = D_800B2CE8 + 1;
-    D_800B2CE8 = temp_v0_2;
-    if (temp_v1 != temp_v0_2) {
-        var_a1 = temp_v1;
-        if (temp_v1 < temp_v0_2) {
+    shiftCount = raceObjectCount - rankIdx;
+    newCount = rankedRacerCount + 1;
+    rankedRacerCount = newCount;
+    if (shiftCount != newCount) {
+        rankIdx = shiftCount;
+        if (shiftCount < newCount) {
 loop_5:
-            (&D_800BD390)[D_80093274 - var_a1] = (&D_800BD390)[(temp2 = D_80093274 - 1) - var_a1];
-            var_a1 += 1;
-            if (var_a1 < D_800B2CE8) {
+            (&racerRankOrder)[raceObjectCount - rankIdx] = (&racerRankOrder)[(prevIdx = raceObjectCount - 1) - rankIdx];
+            rankIdx += 1;
+            if (rankIdx < rankedRacerCount) {
                 goto loop_5;
             }
         } else {
-            while (D_800B2CE8 < var_a1) {
-                (&D_800BD390)[D_80093274 - var_a1] = (&D_800BD390)[(temp3 = D_80093274 + 1) - var_a1];
-                var_a1 -= 1;
+            while (rankedRacerCount < rankIdx) {
+                (&racerRankOrder)[raceObjectCount - rankIdx] = (&racerRankOrder)[(nextIdx = raceObjectCount + 1) - rankIdx];
+                rankIdx -= 1;
             }
         }
-        (&D_800BD390)[D_80093274 - D_800B2CE8] = *(u8 *)((s8 *)arg0 + 0x217);
+        (&racerRankOrder)[raceObjectCount - rankedRacerCount] = *(u8 *)((s8 *)racer + 0x217);
     }
-    if (D_80093268 == 0) {
-        *(s8 *)((s8 *)arg0 + 0xF0) = 1;
+    if (altSoundMode == 0) {
+        *(s8 *)((s8 *)racer + 0xF0) = 1;
         func_8006077C(1);
     }
-    return D_800B2CE8;
+    return rankedRacerCount;
 }
 

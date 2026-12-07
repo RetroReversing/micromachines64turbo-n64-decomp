@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800E4624(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) (arg1 << 8);
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s8 *, 0x10) = 0;
-    return arg1;
+/* Initialises a camera channel: stores value shifted left 8 bits, clears the two words after it and the byte at 0x10. */ /* Initialises a camera channel: stores value as 24.8 fixed point and clears the two accumulators and the flag byte at 0x10. */ s32 func_800E4624(void *channel, s32 value) {
+    M2C_FIELD(channel, s32 *, 0) = (s32) (value << 8);
+    M2C_FIELD(channel, s32 *, 4) = 0;
+    M2C_FIELD(channel, s32 *, 8) = 0;
+    M2C_FIELD(channel, s8 *, 0x10) = 0;
+    return value;
 }
 

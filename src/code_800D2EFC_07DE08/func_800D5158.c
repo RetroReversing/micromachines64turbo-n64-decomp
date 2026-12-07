@@ -1,14 +1,14 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_8003DA10(s32, s32 *);
-s32 func_800D51A0(s32, s32 *);
-void func_800D5158(s32 arg0)
+s32 findNearestObjectHit(s32, s32 *);
+s32 bounceOffSurfaceHit(s32, s32 *);
+/* Finds the nearest track surface hit for a mover's position, and if the hit tile is a bounce tile (type 1), reflects the mover off it. */ void func_800D5158(s32 mover)
 {
-  char sp10[0x28];
-  func_8003DA10(arg0 + 0x10, sp10);
-  if (*(s16 *)(sp10 + 0x26) == 1)
+  char hit[0x28];
+  findNearestObjectHit(mover + 0x10, hit);
+  if (*(s16 *)(hit + 0x26) == 1)
   {
-    func_800D51A0(arg0, sp10);
+    bounceOffSurfaceHit(mover, hit);
   }
 }
 

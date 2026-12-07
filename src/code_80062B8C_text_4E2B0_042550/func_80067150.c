@@ -15,38 +15,38 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern u8 D_800974B3;
-extern u8 D_800BD3C0;
-extern s32 D_800BD414;
+extern u8 trackObjectPhase;
+extern s32 trackObjectList;
 
-void *func_80067150(void *arg0) {
+/* Resets the track-object phase when the object is the track object list head, otherwise steps the phase cycle, then stores the phase and a heading byte in the object record. */ /* Resets the track-object phase when the object is the track object list head, otherwise steps the phase cycle, then stores the phase and a heading byte in the object record. */ void *func_80067150(void *record) {
 short __repair_constant = 2;
 
-    u8 var_v0;
+    u8 nextPhase;
 
-    if (arg0 == D_800BD414) {
-        D_800BD3C0 = 0;
+    if (record == trackObjectList) {
+        trackObjectPhase = 0;
     } else {
-        if (D_800BD3C0 == 0) {
-            var_v0 = 1;
+        if (trackObjectPhase == 0) {
+            nextPhase = 1;
             goto block_9;
         }
-        if (D_800BD3C0 != 1) {
-            if (D_800BD3C0 == 2) {
-                var_v0 = 3;
+        if (trackObjectPhase != 1) {
+            if (trackObjectPhase == 2) {
+                nextPhase = 3;
                 goto block_9;
             }
-            if (D_800BD3C0 == 3) {
-                var_v0 = 2;
+            if (trackObjectPhase == 3) {
+                nextPhase = 2;
                 goto block_9;
             }
         } else {
-            var_v0 = 2;
+            nextPhase = 2;
 block_9:
-            D_800BD3C0 = var_v0;
+            trackObjectPhase = nextPhase;
         }
     }
-    M2C_FIELD(arg0, u8 *, 0x19) = (u8) D_800BD3C0;
-    M2C_FIELD(arg0, u8 *, 0x1A) = (u8) D_800974B3;
-    return arg0;
+    M2C_FIELD(record, u8 *, 0x19) = (u8) trackObjectPhase;
+    M2C_FIELD(record, u8 *, 0x1A) = (u8) D_800974B3;
+    return record;
 }
 

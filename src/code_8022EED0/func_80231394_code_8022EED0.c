@@ -1,46 +1,46 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-extern void *D_800AD1E4;
-extern char D_8024569C[];
-extern char D_802461B8[];
-extern u8 D_80246F25;
+extern void *gfxCursor;
+extern char gGridCellMaterials[];
+extern char gMaterialTextureAddrs[];
+extern u8 gCurrentGridMaterial;
 
 typedef struct { unsigned int w0; unsigned int w1; } M2CCommandPair;
-void func_80231394_code_8022EED0(s32 arg0, s32 arg1) {
-    void **__base_D_800AD1E4;
-    char *__base_D_8024569C;
+/* Emits the RDP texture commands for a grid cell when its material differs from the last one emitted: sets the texture image and tile, then records the material as current. */ void func_80231394_code_8022EED0(s32 column, s32 row) {
+    void **cursor;
+    char *cellBase;
     s32 temp_v1;
-    u8 temp_a2;
-    void *temp_v1_2;
-    void *temp_v1_3;
-    void *temp_v1_4;
-    void *temp_v1_5;
-    u8 *temp;
-    u16 temp2;
+    u8 material;
+    void *cmd0;
+    void *cmd1;
+    void *cmd2;
+    void *cmd3;
+    u8 *cellPtr;
+    u16 column16;
 
-    arg1 &= 0xFFFF;
-    __base_D_8024569C = D_8024569C;
-    temp2 = arg0 & 0xFFFF;
-    temp = (u8 *)((arg1 * 0x38) + __base_D_8024569C + temp2);
-    temp_a2 = *temp;
-    arg0 = temp_a2 & 0xFF;
-    if (arg0 != D_80246F25) {
-        arg1 = *(u32 *)(D_802461B8 + (arg0 * 4));
-        __base_D_800AD1E4 = &D_800AD1E4;
-        temp_v1_2 = (*__base_D_800AD1E4);
-        (*__base_D_800AD1E4) = temp_v1_2 + 8;
-        *(s32 *)temp_v1_2 = 0xFD100000;
-        *((s32 *)temp_v1_2 + 1) = (s32) arg1;
-        temp_v1_3 = (*(M2CCommandPair **) __base_D_800AD1E4)++;
-        *(s32 *)temp_v1_3 = 0xF5100000;
-        *((s32 *)temp_v1_3 + 1) = 0x07014050;
-        temp_v1_4 = (*(M2CCommandPair **) __base_D_800AD1E4)++;
-        *(s32 *)temp_v1_4 = 0xE6000000;
-        *((s32 *)temp_v1_4 + 1) = 0;
-        temp_v1_5 = (*(M2CCommandPair **) __base_D_800AD1E4)++;
-        *(s32 *)temp_v1_5 = 0xF3000000;
-        *((s32 *)temp_v1_5 + 1) = 0x073FF100;
-        D_80246F25 = temp_a2;
+    row &= 0xFFFF;
+    cellBase = gGridCellMaterials;
+    column16 = column & 0xFFFF;
+    cellPtr = (u8 *)((row * 0x38) + cellBase + column16);
+    material = *cellPtr;
+    column = material & 0xFF;
+    if (column != gCurrentGridMaterial) {
+        row = *(u32 *)(gMaterialTextureAddrs + (column * 4));
+        cursor = &gfxCursor;
+        cmd0 = (*cursor);
+        (*cursor) = cmd0 + 8;
+        *(s32 *)cmd0 = 0xFD100000;
+        *((s32 *)cmd0 + 1) = (s32) row;
+        cmd1 = (*(M2CCommandPair **) cursor)++;
+        *(s32 *)cmd1 = 0xF5100000;
+        *((s32 *)cmd1 + 1) = 0x07014050;
+        cmd2 = (*(M2CCommandPair **) cursor)++;
+        *(s32 *)cmd2 = 0xE6000000;
+        *((s32 *)cmd2 + 1) = 0;
+        cmd3 = (*(M2CCommandPair **) cursor)++;
+        *(s32 *)cmd3 = 0xF3000000;
+        *((s32 *)cmd3 + 1) = 0x073FF100;
+        gCurrentGridMaterial = material;
     }
 }
 

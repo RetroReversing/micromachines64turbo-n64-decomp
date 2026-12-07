@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80049474(void *arg0) {
-    s16 temp_v0;
+/* Counts down the 16-bit timer at offset 0x126 of object, stopping at zero. */ void func_80049474(void *object) {
+    s16 timer;
 
-    temp_v0 = M2C_FIELD(arg0, s16 *, 0x126);
-    if (temp_v0 != 0) {
-        M2C_FIELD(arg0, s16 *, 0x126) = (s16) (temp_v0 - 1);
+    timer = M2C_FIELD(object, s16 *, 0x126);
+    if (timer != 0) {
+        M2C_FIELD(object, s16 *, 0x126) = (s16) (timer - 1);
     }
 }
 

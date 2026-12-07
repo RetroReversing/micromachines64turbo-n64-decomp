@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 typedef struct {
     u8 pad[0x18];
@@ -6,26 +6,27 @@ typedef struct {
     s16 f1C;
 } S_D_800BBE10;
 
-extern u16 D_80096C4E;
-void func_800577C0(void *arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4, s16 arg5);
+extern u16 gHudEntryPulsePhase;
+void setHudPanelTint(void *arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4, s16 arg5);
 
-void func_80059790(void *arg0, s32 arg1) {
-    S_D_800BBE10 *obj = arg0;
+/* Sets a HUD entry's tint. When pulse is nonzero, steps gHudEntryPulsePhase
+ * and uses a triangle wave for the brightness; otherwise uses a fixed grey tint. */
+void func_80059790(void *entry, s32 pulse) {
+    S_D_800BBE10 *obj = entry;
     s32 next;
     s32 color;
 
-    if (arg1 & 0xFF) {
-        next = (D_80096C4E + 4) % 96;
-        D_80096C4E = next;
-        if ((u16)D_80096C4E >= 0x31U) {
+    if (pulse & 0xFF) {
+        next = (gHudEntryPulsePhase + 4) % 96;
+        gHudEntryPulsePhase = next;
+        if ((u16)gHudEntryPulsePhase >= 0x31U) {
             color = 0xFA - next;
         } else {
-            color = D_80096C4E + 0x9A;
+            color = gHudEntryPulsePhase + 0x9A;
         }
         color &= 0xFF;
-        func_800577C0(obj, color, color, color, obj->f18, obj->f1C);
+        setHudPanelTint(obj, color, color, color, obj->f18, obj->f1C);
     } else {
-        func_800577C0(obj, 0x40, 0x40, 0x40, obj->f18, obj->f1C);
+        setHudPanelTint(obj, 0x40, 0x40, 0x40, obj->f18, obj->f1C);
     }
 }
-

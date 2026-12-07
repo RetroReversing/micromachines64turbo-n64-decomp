@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80058D20(s32, s32, M2C_UNK, M2C_UNK *); /* extern */
-extern s32 D_80093274;
-extern s32 D_80096A0C;
-extern M2C_UNK func_80058EE0;
+M2C_UNK sortElementsByCompare(s32, s32, M2C_UNK, M2C_UNK *); /* extern */
+extern s32 raceObjectCount;
+extern s32 gameState;
+extern M2C_UNK compareRaceObjectOrder;
 
-void func_8005901C(void) {
-    func_80058D20(D_80096A0C + 0x2980, D_80093274, 0x10, &func_80058EE0);
+/* Sorts the race entry table in gameState ascending by each entry's order byte. */ void func_8005901C(void) {
+    sortElementsByCompare(gameState + 0x2980, raceObjectCount, 0x10, &compareRaceObjectOrder);
 }
 

@@ -14,35 +14,35 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_80075A30(f32);                             /* extern */
-f32 func_80076950(f32);                             /* extern */
+f32 cosRadians(f32);                             /* extern */
+f32 sinRadians(f32);                             /* extern */
 
-void func_8002A3C8(void *arg0, void *arg1) {
-    f32 temp_fs0;
-    f32 temp_fs1;
-    f32 temp_fs2;
-    f32 temp_fs3;
-    f32 temp_fs4;
-    f32 temp_ft1;
-    f32 temp_ft2;
-    f32 temp_fv0;
+/* Builds a row-major 3x3 rotation matrix from three Euler angles (radians) read from offsets 0, 4 and 8 of angles, composed in X-Y-Z order. */ void func_8002A3C8(void *angles, void *matrix) {
+    f32 sinC;
+    f32 sinB;
+    f32 cosA;
+    f32 sinA;
+    f32 cosB;
+    f32 cosASinB;
+    f32 sinASinB;
+    f32 cosC;
 
-    temp_fs3 = func_80076950(M2C_FIELD(arg0, f32 *, 0));
-    temp_fs2 = func_80075A30(M2C_FIELD(arg0, f32 *, 0));
-    temp_fs1 = func_80076950(M2C_FIELD(arg0, f32 *, 4));
-    temp_fs4 = func_80075A30(M2C_FIELD(arg0, f32 *, 4));
-    temp_fs0 = func_80076950(M2C_FIELD(arg0, f32 *, 8));
-    temp_fv0 = func_80075A30(M2C_FIELD(arg0, f32 *, 8));
-    M2C_FIELD(arg1, f32 *, 0) = (f32) (temp_fs4 * temp_fv0);
-    temp_ft2 = temp_fs3 * temp_fs1;
-    M2C_FIELD(arg1, f32 *, 4) = (f32) ((temp_ft2 * temp_fv0) - (temp_fs2 * temp_fs0));
-    temp_ft1 = temp_fs2 * temp_fs1;
-    M2C_FIELD(arg1, f32 *, 8) = (f32) ((temp_ft1 * temp_fv0) + (temp_fs3 * temp_fs0));
-    M2C_FIELD(arg1, f32 *, 0xC) = (f32) (temp_fs4 * temp_fs0);
-    M2C_FIELD(arg1, f32 *, 0x10) = (f32) ((temp_ft2 * temp_fs0) + (temp_fs2 * temp_fv0));
-    M2C_FIELD(arg1, f32 *, 0x14) = (f32) ((temp_ft1 * temp_fs0) - (temp_fs3 * temp_fv0));
-    M2C_FIELD(arg1, f32 *, 0x18) = (f32) -temp_fs1;
-    M2C_FIELD(arg1, f32 *, 0x1C) = (f32) (temp_fs3 * temp_fs4);
-    M2C_FIELD(arg1, f32 *, 0x20) = (f32) (temp_fs2 * temp_fs4);
+    sinA = sinRadians(M2C_FIELD(angles, f32 *, 0));
+    cosA = cosRadians(M2C_FIELD(angles, f32 *, 0));
+    sinB = sinRadians(M2C_FIELD(angles, f32 *, 4));
+    cosB = cosRadians(M2C_FIELD(angles, f32 *, 4));
+    sinC = sinRadians(M2C_FIELD(angles, f32 *, 8));
+    cosC = cosRadians(M2C_FIELD(angles, f32 *, 8));
+    M2C_FIELD(matrix, f32 *, 0) = (f32) (cosB * cosC);
+    sinASinB = sinA * sinB;
+    M2C_FIELD(matrix, f32 *, 4) = (f32) ((sinASinB * cosC) - (cosA * sinC));
+    cosASinB = cosA * sinB;
+    M2C_FIELD(matrix, f32 *, 8) = (f32) ((cosASinB * cosC) + (sinA * sinC));
+    M2C_FIELD(matrix, f32 *, 0xC) = (f32) (cosB * sinC);
+    M2C_FIELD(matrix, f32 *, 0x10) = (f32) ((sinASinB * sinC) + (cosA * cosC));
+    M2C_FIELD(matrix, f32 *, 0x14) = (f32) ((cosASinB * sinC) - (sinA * cosC));
+    M2C_FIELD(matrix, f32 *, 0x18) = (f32) -sinB;
+    M2C_FIELD(matrix, f32 *, 0x1C) = (f32) (sinA * cosB);
+    M2C_FIELD(matrix, f32 *, 0x20) = (f32) (cosA * cosB);
 }
 

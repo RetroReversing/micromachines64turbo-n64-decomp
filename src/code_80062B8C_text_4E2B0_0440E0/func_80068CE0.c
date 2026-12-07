@@ -1,74 +1,74 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_80068EC4();
-extern s32 D_80093264;
-extern u8 D_80093268;
-extern void *D_80096A0C;
+s32 startSoundTrigger();
+extern s32 raceMode;
+extern u8 altSoundMode;
+extern void *gameState;
 typedef struct { u16 f0; u8 pad[14]; } Slot_800BDBA0;
-extern Slot_800BDBA0 D_800BDBA0[];
+extern Slot_800BDBA0 gMissileTrackTable[];
 extern char D_800BDBA4[];
 extern char D_800BDBAC[];
-extern s32 D_800BDEC0;
+extern s32 missileTrackCount;
 extern char D_800BDEC8[];
 typedef struct { s32 f0; u8 pad[12]; } Slot_800BDED4;
 extern Slot_800BDED4 D_800BDED4[];
 extern char D_800BDED8[];
-extern s32 *D_800BE1E8;
-extern s32 D_800BE1EC;
-extern s32 D_800BE1F0;
+extern s32 *freeTriggerList;
+extern s32 activeTriggerList;
+extern s32 sideMarkerCount;
 
 typedef struct { s32 f0, f1, f2, f3, f4, f5; } Args80068E;
 
+/* Rebuilds the sound trigger table at session start: points each slot at its record, clears the active list, and when sound mode is 0 and the game state flag is set, starts every trigger whose sound id is valid. */
 void func_80068CE0(void) {
-    Args80068E sp10;
-    s32 i;
-    s32 val;
-    s32 off;
-    void *temp_v1;
+    Args80068E triggerArgs;
+    s32 index;
+    s32 soundId;
+    s32 offset;
+    void *entry;
 
-    i = 0;
+    index = 0;
     do {
-        D_800BDED4[i].f0 = (i * 0x10) + (s32) D_800BDED8;
-        i += 1;
-    } while (i < 0x31);
-    D_800BDED4[i].f0 = 0;
-    D_800BE1E8 = D_800BDEC8;
-    D_800BE1EC = 0;
-    if ((D_80093268 == 0) && (*((u8 *) ((s8 *) D_80096A0C + 0x74)) != 0)) {
-        i = 0;
-        if (D_800BDEC0 > 0) {
+        D_800BDED4[index].f0 = (index * 0x10) + (s32) D_800BDED8;
+        index += 1;
+    } while (index < 0x31);
+    D_800BDED4[index].f0 = 0;
+    freeTriggerList = D_800BDEC8;
+    activeTriggerList = 0;
+    if ((altSoundMode == 0) && (*((u8 *) ((s8 *) gameState + 0x74)) != 0)) {
+        index = 0;
+        if (missileTrackCount > 0) {
             do {
-                off = i * 0x10;
-                temp_v1 = (void *) (off + D_800BDBA4);
-                sp10.f0 = (s32) *((s16 *) ((s8 *) temp_v1 + 0));
-                sp10.f1 = (s32) *((s16 *) ((s8 *) temp_v1 + 2));
-                sp10.f2 = (s32) *((s16 *) ((s8 *) temp_v1 + 4));
-                val = (s32) D_800BDBA0[i].f0;
-                if ((D_80093264 != 1) & (val >= 0xC)) {
-                    switch (val) {
+                offset = index * 0x10;
+                entry = (void *) (offset + D_800BDBA4);
+                triggerArgs.f0 = (s32) *((s16 *) ((s8 *) entry + 0));
+                triggerArgs.f1 = (s32) *((s16 *) ((s8 *) entry + 2));
+                triggerArgs.f2 = (s32) *((s16 *) ((s8 *) entry + 4));
+                soundId = (s32) gMissileTrackTable[index].f0;
+                if ((raceMode != 1) & (soundId >= 0xC)) {
+                    switch (soundId) {
                     case 0xC:
-                      val = 1;
+                      soundId = 1;
                       break;
                     case 0xD:
-                      val = 2;
+                      soundId = 2;
                       break;
                     case 0xE:
-                      val = 7;
+                      soundId = 7;
                       break;
                     case 0xF:
-                      val = -1;
+                      soundId = -1;
                       break;
                     default:
                       break;
                     }
                 }
-                if (val >= 0) {
-                    func_80068EC4(val & 0xFFFF, &sp10, *(s32 *) ((s8 *) D_800BDBAC + (i << 4)), i);
+                if (soundId >= 0) {
+                    startSoundTrigger(soundId & 0xFFFF, &triggerArgs, *(s32 *) ((s8 *) D_800BDBAC + (index << 4)), index);
                 }
-                i += 1;
-            } while (i < D_800BDEC0);
+                index += 1;
+            } while (index < missileTrackCount);
         }
     }
-    D_800BE1F0 = 0;
+    sideMarkerCount = 0;
 }
-

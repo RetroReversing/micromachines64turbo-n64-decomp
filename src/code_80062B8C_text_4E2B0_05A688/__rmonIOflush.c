@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,13 +16,13 @@ typedef s32 M2C_UNK32;
 
 s32 __osRdbSend(M2C_UNK *, M2C_UNK, M2C_UNK);       /* extern */
 
-void __rmonIOflush(void) {
-    M2C_UNK sp10;
-    s32 var_s0;
+/* Flushes the debug-monitor I/O channel by retrying a one-byte send of dummyByte until it reports at least one byte sent. */ void __rmonIOflush(void) {
+    M2C_UNK dummyByte;
+    s32 sentCount;
 
-    var_s0 = 0;
+    sentCount = 0;
     do {
-        var_s0 += __osRdbSend(&sp10, 1, 0xA);
-    } while (var_s0 <= 0);
+        sentCount += __osRdbSend(&dummyByte, 1, 0xA);
+    } while (sentCount <= 0);
 }
 

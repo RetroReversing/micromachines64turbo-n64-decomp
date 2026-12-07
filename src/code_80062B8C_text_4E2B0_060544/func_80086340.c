@@ -6,11 +6,11 @@ typedef struct {
     u8 fieldD3;
 } Rec_func_80086340;
 
-u8 *func_80086340(void *arg0, u8 *arg1)
+/* Stores the next stream byte in the record's tag field at 0xD3, clears the field before it, and returns the advanced stream pointer. */ u8 *func_80086340(void *record, u8 *stream)
 {
-    ((Rec_func_80086340 *)arg0)->fieldD3 = (u8)*arg1++;
-    ((Rec_func_80086340 *)arg0)->fieldD2 = 0;
-    return arg1;
+    ((Rec_func_80086340 *)record)->fieldD3 = (u8)*stream++;
+    ((Rec_func_80086340 *)record)->fieldD2 = 0;
+    return stream;
 }
 
 

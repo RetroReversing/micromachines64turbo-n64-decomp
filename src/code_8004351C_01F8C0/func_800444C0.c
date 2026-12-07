@@ -1,20 +1,20 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 typedef struct { s32 f0; s32 f4; s32 f8; } Rec12;
-extern void *D_800B2D98;
-extern Rec12 *D_800B2D9C;
+extern void *gRecordTable;
+extern Rec12 *hudSlotTable;
 
-s32 func_800444C0(s16 arg0, s16 arg1, s32 arg2) {
-    s32 var_s0;
-    s32 n = 0x20;
-    u16 *src = (u16 *)((char *)D_800B2D98 + D_800B2D9C[arg0].f4);
-    if (arg2 != 0) {
-        var_s0 = arg2;
-        D_800B2D9C[arg1].f4 = var_s0;
+/* Copies a 0x20-byte HUD slot header to another slot and returns the offset after it; a nonzero newOffset resets the destination offset first. */ s32 func_800444C0(s16 srcSlot, s16 dstSlot, s32 newOffset) {
+    s32 dstOffset;
+    s32 headerSize = 0x20;
+    u16 *srcHeader = (u16 *)((char *)gRecordTable + hudSlotTable[srcSlot].f4);
+    if (newOffset != 0) {
+        dstOffset = newOffset;
+        hudSlotTable[dstSlot].f4 = dstOffset;
     } else {
-        var_s0 = D_800B2D9C[arg1].f4;
+        dstOffset = hudSlotTable[dstSlot].f4;
     }
-    func_80044330(src, (u16 *)((char *)D_800B2D98 + var_s0), n);
-    return var_s0 + n;
+    copyHalfwordBuffer(srcHeader, (u16 *)((char *)gRecordTable + dstOffset), headerSize);
+    return dstOffset + headerSize;
 }
 

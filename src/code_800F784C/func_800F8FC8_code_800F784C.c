@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_80108220;
+extern void *raceHudBase;
 
-s32 func_800F8FC8_code_800F784C(s32 arg0) {
-    int temp;
-    int temp2;
-    u8 temp3;
+/* Reads the race HUD value in tenths, uses it to interpolate between two adjacent bytes of a lookup table, and returns the result as a byte. */ s32 func_800F8FC8_code_800F784C(s32 table) {
+    int scaledDelta;
+    int index;
+    u8 baseValue;
 
-    temp2 = ((*(u16 *)((s8 *)D_80108220 + 0x978)) / 10) & 0xFFFF;
-    temp = ((((*(u16 *)((s8 *)D_80108220 + 0x978)) % 10) & 0xFFFF) * ((*(u8 *)((s8 *)(temp2 + arg0) + 1)) - (*(u8 *)((s8 *)(temp2 + arg0) + 0)))) / 10;
-    temp3 = *(u8 *)((s8 *)(temp2 + arg0) + 0);
-    return (temp3 + temp) & 0xFF;
+    index = ((*(u16 *)((s8 *)raceHudBase + 0x978)) / 10) & 0xFFFF;
+    scaledDelta = ((((*(u16 *)((s8 *)raceHudBase + 0x978)) % 10) & 0xFFFF) * ((*(u8 *)((s8 *)(index + table) + 1)) - (*(u8 *)((s8 *)(index + table) + 0)))) / 10;
+    baseValue = *(u8 *)((s8 *)(index + table) + 0);
+    return (baseValue + scaledDelta) & 0xFF;
 }
 

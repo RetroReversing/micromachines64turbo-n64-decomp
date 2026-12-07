@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,20 +18,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80039454(void *, s32); /* matched callee */
-s32 func_80039244(void *); /* extern */
-extern s32 D_80093274;
+void scaleRacerPhysicsValues(void *, s32); /* matched callee */
+s32 applyPhysicsTuning(void *); /* extern */
+extern s32 raceObjectCount;
 extern s32 D_80094024;
 extern s32 D_800941C0;
 extern s32 D_800941C4;
 extern s32 D_800941C8;
 extern s32 D_800941CC;
 extern u16 D_800941D2;
-extern s32 D_800B31B0;
-extern u8 D_802081A8[];
+extern s32 maxGridCellValue;
+extern u8 raceObjects[];
 extern s16 D_802082C8;
 
-void func_80038FC4(void) {
+/* Cycles one racer per tick (counter in D_80094024); for the racer due this tick, nudges its speed scale (0x124) toward a catch-up target based on its progress gap to the leader, then applies it. */ void func_80038FC4(void) {
     s16 temp_a2;
     s32 temp_a0;
     s32 temp_a0_2;
@@ -59,17 +59,17 @@ s32 __repair_phase_temp_v1;
     {
         temp_v0 = D_80094024 + 1;
         D_80094024 = temp_v0;
-        if (temp_v0 >= (D_80093274 * 0xA))
+        if (temp_v0 >= (raceObjectCount * 0xA))
         {
             D_80094024 = 0;
         }
         temp_v1 = D_80094024 / 10;
-        { temp_s2 = ((u8 *) D_802081A8) + temp_v1 * 0x270; }
+        { temp_s2 = ((u8 *) raceObjects) + temp_v1 * 0x270; }
         if ((D_80094024 == (temp_v1 * 0xA)) && ((*(s16 *)((s8 *)temp_s2 + 0x120)) != 0))
         {
-            temp_s1 = ((*(s16 *)((s8 *)D_802081A8 + 0x13E)) * (temp_a1_1 = D_800B31B0 - 1)) + (*(s16 *)((s8 *)D_802081A8 + 0x142));
+            temp_s1 = ((*(s16 *)((s8 *)raceObjects + 0x13E)) * (temp_a1_1 = maxGridCellValue - 1)) + (*(s16 *)((s8 *)raceObjects + 0x142));
             temp_s0 = ((*(s16 *)((s8 *)temp_s2 + 0x13E)) * temp_a1_1) + (*(s16 *)((s8 *)temp_s2 + 0x142));
-            func_80039244(temp_s2);
+            applyPhysicsTuning(temp_s2);
             __repair_phase_temp_v1 = (s16)((*(s16 *)((s8 *)temp_s2 + 0x124)));
             var_a1 = __repair_phase_temp_v1 * D_800941CC;
             var_v0 = var_a1;
@@ -129,7 +129,7 @@ block_20: ;
             {
                 var_a1 = var_a0 + 0xFFF;
             }
-            func_80039454(temp_s2, var_a1 >> 0xC);
+            scaleRacerPhysicsValues(temp_s2, var_a1 >> 0xC);
         }
     }
 }

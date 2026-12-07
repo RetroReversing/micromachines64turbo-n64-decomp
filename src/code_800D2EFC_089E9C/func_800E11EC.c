@@ -1,45 +1,45 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-extern u8 D_8011EB68;
-extern s16 D_8011EB6A;
-extern u8 D_8011EB6C;
+extern u8 raceStartPhase;
+extern s16 countdownStep;
+extern u8 countdownStepStarted;
 extern s8 D_8011EB6E;
-extern s16 D_80122522;
+extern s16 countdownFinalStep;
 
-void func_8002B31C(s8 arg0, s8 arg1, s8 arg2);
-s32 func_8002B4BC(void);
-void func_8002B4CC(s8 arg0, s32 arg1, s8 arg2, s8 arg3, u8 arg4, u8 arg5);
+void setClearColor(s8 arg0, s8 arg1, s8 arg2);
+s32 isTimedFadeIdle(void);
+void setScreenFade(s8 arg0, s32 arg1, s8 arg2, s8 arg3, u8 arg4, u8 arg5);
 
-u8 func_800E11EC(void) {
-    u8 ret = 0;
+/* Runs one step of the race start countdown: plays each step's cue and waits for it to finish, returning 1 when a countdown step completes and raceStartPhase advances. */ u8 func_800E11EC(void) {
+    u8 finished = 0;
 
-    if (D_8011EB6A == 0) {
-        if (D_8011EB6C == 0) {
-            func_8002B4CC(1, 0x3F800000, 0, 0, 0, 8);
-            D_8011EB6C = 1;
+    if (countdownStep == 0) {
+        if (countdownStepStarted == 0) {
+            setScreenFade(1, 0x3F800000, 0, 0, 0, 8);
+            countdownStepStarted = 1;
             D_8011EB6E = 1;
-        } else if ((u8) func_8002B4BC() == 1) {
-            D_8011EB6A = 1;
-            D_8011EB6C = 0;
+        } else if ((u8) isTimedFadeIdle() == 1) {
+            countdownStep = 1;
+            countdownStepStarted = 0;
         }
-        return ret;
+        return finished;
     }
-    if (D_8011EB6A == D_80122522) {
-        if (D_8011EB6C == 0) {
-            func_8002B4CC(0, 0x3F800000, 0, 0, 0, 8);
-            D_8011EB6C = 1;
-        } else if ((u8) func_8002B4BC() == 1) {
-            D_8011EB6A = 0;
-            D_8011EB6C = 0;
-            if (D_8011EB68 == 0) {
-                func_8002B31C(0, 0, 0);
+    if (countdownStep == countdownFinalStep) {
+        if (countdownStepStarted == 0) {
+            setScreenFade(0, 0x3F800000, 0, 0, 0, 8);
+            countdownStepStarted = 1;
+        } else if ((u8) isTimedFadeIdle() == 1) {
+            countdownStep = 0;
+            countdownStepStarted = 0;
+            if (raceStartPhase == 0) {
+                setClearColor(0, 0, 0);
             }
-            D_8011EB68 += 1;
+            raceStartPhase += 1;
             D_8011EB6E = 1;
-            ret = 1;
+            finished = 1;
         }
-        return ret;
+        return finished;
     }
-    D_8011EB6A = (u16) D_8011EB6A + 1;
-    return ret;
+    countdownStep = (u16) countdownStep + 1;
+    return finished;
 }

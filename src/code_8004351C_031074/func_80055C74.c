@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80068BF8(s32);                         /* extern */
-extern s16 D_801252F4;
+M2C_UNK recycleListNode(s32);                         /* extern */
+extern s16 racerModeTimer;
 
-void func_80055C74(void *arg0) {
-    D_801252F4 = 0x3E8;
-    func_80068BF8(M2C_FIELD(arg0, s32 *, 0x168));
-    M2C_FIELD(arg0, s16 *, 0x160) = 0;
+/* Sets the global timer to 1000, returns the racer's list node at 0x168 to the free pool, and clears the racer's mode state. */ void func_80055C74(void *racer) {
+    racerModeTimer = 0x3E8;
+    recycleListNode(M2C_FIELD(racer, s32 *, 0x168));
+    M2C_FIELD(racer, s16 *, 0x160) = 0;
 }
 

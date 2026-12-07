@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 #endif
 
 typedef struct { unsigned char pad_0[178]; short field_B2; short field_B4; } __repair_record_arg0;
-u8 *func_80085800(void *arg0, u8 *arg1) {
+/* Stores the next stream byte in the record's value field, clears its flag field, and returns the advanced stream pointer. */ /* Stores the next stream byte in the record's value field, clears its flag field, and returns the advanced stream pointer. */ u8 *func_80085800(void *record, u8 *stream) {
 
-    ((__repair_record_arg0*)arg0)->field_B4 = (s16) *arg1++;
-    ((__repair_record_arg0*)arg0)->field_B2 = 0;
-    return arg1;
+    ((__repair_record_arg0*)record)->field_B4 = (s16) *stream++;
+    ((__repair_record_arg0*)record)->field_B2 = 0;
+    return stream;
 }

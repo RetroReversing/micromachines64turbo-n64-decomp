@@ -1,25 +1,25 @@
 #include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_80049530();                                /* extern */
-extern s16 D_800B8448;
-extern s16 D_800B8520;
-extern s16 D_800B8522;
-extern s16 D_800B8526;
-extern s16 D_800B8528;
+s32 fixedCos12();                                /* extern */
+extern s16 dampScale;
+extern s16 movingAgainstSegment;
+extern s16 moveHeading;
+extern s16 gDampVelocity;
+extern s16 segmentHeading;
 
 int abs(int);
-void func_80050AC4(void) {
-    s32 var_v0;
-    s32 temp;
+/* Sets gDampVelocity from the scaled absolute heading cosine, and flags movingAgainstSegment when the car faces away from the segment. */ void func_80050AC4(void) {
+    s32 cosAbs;
+    s32 scaled;
 
-    do { var_v0 = abs(func_80049530());
-    temp = (s32) (D_800B8448 * var_v0) >> 0xC;
-    D_800B8526 = (s16) temp; } while (0);
-    if (((D_800B8528 - D_800B8522) + 0x400) & 0x800) {
-        D_800B8520 = 1;
+    do { cosAbs = abs(fixedCos12());
+    scaled = (s32) (dampScale * cosAbs) >> 0xC;
+    gDampVelocity = (s16) scaled; } while (0);
+    if (((segmentHeading - moveHeading) + 0x400) & 0x800) {
+        movingAgainstSegment = 1;
         return;
     }
-    D_800B8520 = 0;
+    movingAgainstSegment = 0;
 }
 

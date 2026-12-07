@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,23 +14,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800BE1EC;
+extern void *activeTriggerList;
 
-void func_80069468(void *arg0) {
-    s16 temp_v0;
-    s16 key;
-    void *var_v1;
+/* Clears the active flag on the trigger list entry whose id matches this object's trigger id, by moving that entry's id from the 0x64-offset range back. */ void func_80069468(void *obj) {
+    s16 nodeId;
+    s16 triggerId;
+    void *node;
 
-    key = (s16) (M2C_FIELD(arg0, const u16 *, 0x216) + 0x64);
-    var_v1 = D_800BE1EC;
-    if (var_v1 != NULL) {
+    triggerId = (s16) (M2C_FIELD(obj, const u16 *, 0x216) + 0x64);
+    node = activeTriggerList;
+    if (node != NULL) {
         do {
-            temp_v0 = M2C_FIELD(var_v1, const s16 *, 8);
-            if (temp_v0 == key) {
-                M2C_FIELD(var_v1, s16 *, 8) = (s16) (temp_v0 - 0x64);
+            nodeId = M2C_FIELD(node, const s16 *, 8);
+            if (nodeId == triggerId) {
+                M2C_FIELD(node, s16 *, 8) = (s16) (nodeId - 0x64);
             }
-            var_v1 = M2C_FIELD(var_v1, M2C_UNK **, 0xC);
-        } while (var_v1 != NULL);
+            node = M2C_FIELD(node, M2C_UNK **, 0xC);
+        } while (node != NULL);
     }
 }
 

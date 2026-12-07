@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,29 +14,29 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800D0AF0();
-extern s32 D_80093274;
-extern s32 D_80108750;
-extern char D_802081A8[];
+s32 spawnRacerJitterEffect();
+extern s32 raceObjectCount;
+extern s32 raceStageCounter;
+extern char raceObjects[];
 
-void func_800D0B98(void) {
-    s32 var_s0;
-    s32 var_v0;
-    void *temp_a0;
+/* Spawns a jitter effect on each racer whose flags at 0x12E and 0x130 are both clear, once the race stage counter reaches 11. */ void func_800D0B98(void) {
+    s32 racerIndex;
+    s32 unusedV0;
+    void *racer;
 /* Inferred frame reservation; original purpose unknown. */
 char __repair_stack_padding[8];
 
-    if (D_80108750 >= 0xB) {
-        var_s0 = 0;
-        if (D_80093274 > 0) {
+    if (raceStageCounter >= 0xB) {
+        racerIndex = 0;
+        if (raceObjectCount > 0) {
             do {
-                temp_a0 = (((((var_s0 * 4) + var_s0) * 8) - var_s0) * 0x10) + D_802081A8;
-                var_s0 += 1;
-                if ((M2C_FIELD(temp_a0, u8 *, 0x12E) == 0) && (M2C_FIELD(temp_a0, u8 *, 0x130) == 0)) {
-                    func_800D0AF0(temp_a0);
+                racer = (((((racerIndex * 4) + racerIndex) * 8) - racerIndex) * 0x10) + raceObjects;
+                racerIndex += 1;
+                if ((M2C_FIELD(racer, u8 *, 0x12E) == 0) && (M2C_FIELD(racer, u8 *, 0x130) == 0)) {
+                    spawnRacerJitterEffect(racer);
                 }
                 
-            } while (var_s0 < D_80093274);
+            } while (racerIndex < raceObjectCount);
         }
     }
 }

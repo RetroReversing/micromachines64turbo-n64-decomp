@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80087A4C(s32, M2C_UNK);                /* extern */
-s32 func_80087BA4(s32);                             /* extern */
-extern s32 D_80093994;
+M2C_UNK setGroupSlotState(s32, M2C_UNK);                /* extern */
+s32 countGroupSlots(s32);                             /* extern */
+extern s32 currentGroupSlot;
 
-void func_800312AC(void) {
-    if (D_80093994 != 0) {
-        func_80087A4C(D_80093994, 0);
+/* Releases the current group's pool slots: clears their state, waits until none remain, then clears currentGroupSlot */ void func_800312AC(void) {
+    if (currentGroupSlot != 0) {
+        setGroupSlotState(currentGroupSlot, 0);
         do {
 
-        } while (func_80087BA4(D_80093994) != 0);
+        } while (countGroupSlots(currentGroupSlot) != 0);
     }
-    D_80093994 = 0;
+    currentGroupSlot = 0;
 }
 

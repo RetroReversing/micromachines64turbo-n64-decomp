@@ -1,42 +1,42 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_8002F9D0();
-s8 func_80031C14();
-s32 func_80087950();
-s32 func_80087A4C();
-s32 func_80087C70();
-s32 func_80087E34(s32, f32);
+s32 tryAllocVoiceSlot();
+s8 mapSfxIdToSlot();
+s32 countSlotsByFilter();
+s32 setGroupSlotState();
+s32 setSlotLevelByObjectId();
+s32 setOwnedSlotOffset(s32, f32);
 extern f32 D_80025E9C;
 extern u8 D_80093A39[];
 extern u8 D_80093A3C[];
 extern char D_800AD408[];
-extern char D_801D20D0[];
+extern char overlayDataRam[];
 
-void func_80031B14(s32 arg0) {
-    s32 *temp_s0;
-    s32 temp_a0;
-    s32 temp_s1;
-    s32 temp_v0;
-    s32 temp;
-    s16 idx = arg0;
-    int temp2;
-    int temp3;
+/* Plays sound effect sfxIndex (0-11) on its fixed slot when the sound table has room: stops the slot's previous sound, starts the new one, and sets its level and offset. */ /* Plays a sound effect in a free sound slot: stops the slot's previous sound, starts the new one from the sound table, and sets its level and offset. */ void func_80031B14(s32 sfxIndex) {
+    s32 *slotPtr;
+    s32 prevSlot;
+    s32 entryOffset;
+    s32 newSlot;
+    s32 slotByteOffset;
+    s16 slotIndex = sfxIndex;
+    int slotOffset4;
+    int entryOffset6;
 
-    if ((func_80087950(3) < 0x18) && ((u16) arg0 < 0xC)) {
-        do { temp = idx * 4; } while (0);
-        temp_a0 = *(s32 *)(D_800AD408 + temp);
-        if (temp_a0 != 0) {
-            func_80087A4C(temp_a0, 0);
+    if ((countSlotsByFilter(3) < 0x18) && ((u16) sfxIndex < 0xC)) {
+        do { slotByteOffset = slotIndex * 4; } while (0);
+        prevSlot = *(s32 *)(D_800AD408 + slotByteOffset);
+        if (prevSlot != 0) {
+            setGroupSlotState(prevSlot, 0);
         }
-        temp3 = idx * 6;
-        temp2 = idx * 4;
-        temp_s1 = temp3;
-        temp_v0 = func_8002F9D0(D_801D20D0, func_80031C14(*(D_80093A39 + temp_s1)));
-        temp_s0 = temp2 + D_800AD408;
-        *temp_s0 = temp_v0;
-        func_80087C70(temp_v0, (s32) ((f32) *(u16 *)(D_80093A3C + temp_s1) * D_80025E9C));
-        func_80087E34(*temp_s0, 5.0f);
+        entryOffset6 = slotIndex * 6;
+        slotOffset4 = slotIndex * 4;
+        entryOffset = entryOffset6;
+        newSlot = tryAllocVoiceSlot(overlayDataRam, mapSfxIdToSlot(*(D_80093A39 + entryOffset)));
+        slotPtr = slotOffset4 + D_800AD408;
+        *slotPtr = newSlot;
+        setSlotLevelByObjectId(newSlot, (s32) ((f32) *(u16 *)(D_80093A3C + entryOffset) * D_80025E9C));
+        setOwnedSlotOffset(*slotPtr, 5.0f);
     }
 }
 

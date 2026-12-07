@@ -1,34 +1,34 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_8005939C();
-s32 func_800593C0(u8 *arg0, u8 *arg1)
+s32 stringLength();
+/* Returns 1 when the two strings have the same length and the same bytes, otherwise 0. */ s32 func_800593C0(u8 *left, u8 *right)
 {
-  s32 temp_s0;
-  s32 var_s3;
-  u8 *var_s1;
-  u8 *var_s2;
+  s32 leftLen;
+  s32 equal;
+  u8 *leftPtr;
+  u8 *rightPtr;
   do
   {
     do
     {
-      var_s1 = arg0;
+      leftPtr = left;
     }
     while (0);
-    var_s2 = arg1;
+    rightPtr = right;
   }
   while (0);
-  var_s3 = 1;
-  temp_s0 = func_8005939C();
-  if (temp_s0 != func_8005939C(var_s2))
+  equal = 1;
+  leftLen = stringLength();
+  if (leftLen != stringLength(rightPtr))
   {
     return 0;
   }
-  while (*var_s1)
+  while (*leftPtr)
   {
-    { s32 mask = -((*var_s1) == (*var_s2)); var_s3 = var_s3 & mask; }
-    var_s1++;
-    var_s2++;
+    { s32 mask = -((*leftPtr) == (*rightPtr)); equal = equal & mask; }
+    leftPtr++;
+    rightPtr++;
   }
-  return var_s3 & 0xFF;
+  return equal & 0xFF;
 }
 

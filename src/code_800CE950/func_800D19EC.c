@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern s32 D_800974C8;
+extern s32 gMixLevelWord;
 
-void func_800D19EC(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp;
-    temp = (arg1 << 5) + 0x8000;
-    D_800974C8 = arg2 + temp + (arg0 << 0xA);
+/* Packs three mix levels into gMixLevelWord: levelHigh at bit 10, levelMid at bit 5 with a 0x8000 bias, and levelLow in the low bits. */ void func_800D19EC(s32 levelHigh, s32 levelMid, s32 levelLow) {
+    s32 packed;
+    packed = (levelMid << 5) + 0x8000;
+    gMixLevelWord = levelLow + packed + (levelHigh << 0xA);
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,50 +14,50 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80030A10(s32, s32, s32, void *);           /* extern */
-M2C_UNK func_80087C70(s32, s32);                    /* extern */
+s32 squaredLengthS32Vec3(s32, s32, s32, void *);           /* extern */
+M2C_UNK setSlotLevelByObjectId(s32, s32);                    /* extern */
 extern f32 D_80025E24;
-extern M2C_UNK D_800AD220;
-extern M2C_UNK D_800AD270;
-extern s32 D_800AD300[];
+extern M2C_UNK slotFadeEnabled;
+extern M2C_UNK slotFadeTargets;
+extern s32 slotFadeObjectIds[];
 extern M2C_UNK D_80125340;
 
-void func_80030B88(s16 arg0, void *arg1, s16 arg2) {
-    s32 temp_s1;
-    s32 var_a0;
-    s32 arg2c;
-    s32 var_v1;
-    f32 temp;
-    s32 temp2;
+/* Ramps a sound channel's volume toward a target that falls off with the distance from the listener, then applies the new volume to the channel. */ void func_80030B88(s16 channel, void *srcPos, s16 baseVolume) {
+    s32 curVolume;
+    s32 targetVolume;
+    s32 maxVolume;
+    s32 dist;
+    f32 volF;
+    s32 volDelta;
 
-    if ((arg0 != -1) && (*((u8 *)((s8 *)&D_800AD220 + arg0)) != 0)) {
-        var_v1 = 0;
-        if (arg1 != NULL) {
-            var_v1 = func_80030A10((s32) (M2C_FIELD(arg1, s32 *, 0) + M2C_FIELD(&D_80125340, s32 *, 0)) >> 6, (s32) (M2C_FIELD(arg1, s32 *, 4) + M2C_FIELD(&D_80125340, s32 *, 4)) >> 6, (s32) (M2C_FIELD(arg1, s32 *, 8) + M2C_FIELD(&D_80125340, s32 *, 8)) >> 6, arg1);
+    if ((channel != -1) && (*((u8 *)((s8 *)&slotFadeEnabled + channel)) != 0)) {
+        dist = 0;
+        if (srcPos != NULL) {
+            dist = squaredLengthS32Vec3((s32) (M2C_FIELD(srcPos, s32 *, 0) + M2C_FIELD(&D_80125340, s32 *, 0)) >> 6, (s32) (M2C_FIELD(srcPos, s32 *, 4) + M2C_FIELD(&D_80125340, s32 *, 4)) >> 6, (s32) (M2C_FIELD(srcPos, s32 *, 8) + M2C_FIELD(&D_80125340, s32 *, 8)) >> 6, srcPos);
         }
-        var_a0 = (s32) (arg2 * 0x15E) / (s32) (var_v1 + 1);
-        arg2c = (s32) arg2;
-        if (arg2c < var_a0) {
-            var_a0 = arg2c;
+        targetVolume = (s32) (baseVolume * 0x15E) / (s32) (dist + 1);
+        maxVolume = (s32) baseVolume;
+        if (maxVolume < targetVolume) {
+            targetVolume = maxVolume;
         }
-        temp_s1 = *((s16 *)((s8 *)&D_800AD270 + ((s32) (arg0 << 0x10) >> 0xF)));
-        if (temp_s1 < var_a0) {
-            if ((var_a0 - temp_s1) >= 0x200) {
-                temp_s1 = temp_s1 + 0x200;
+        curVolume = *((s16 *)((s8 *)&slotFadeTargets + ((s32) (channel << 0x10) >> 0xF)));
+        if (curVolume < targetVolume) {
+            if ((targetVolume - curVolume) >= 0x200) {
+                curVolume = curVolume + 0x200;
             } else {
-                temp_s1 = var_a0;
+                curVolume = targetVolume;
             }
         } else {
-            temp2 = temp_s1 - var_a0;
-            temp_s1 = temp_s1 - 0x200;
-            if (temp2 < 0x200) {
-                temp_s1 = var_a0;
+            volDelta = curVolume - targetVolume;
+            curVolume = curVolume - 0x200;
+            if (volDelta < 0x200) {
+                curVolume = targetVolume;
             }
         }
-        temp = (f32) temp_s1;
-        temp = temp / D_80025E24;
-        func_80087C70(D_800AD300[arg0], (s32) temp);
-        *((s16 *)((s8 *)&D_800AD270 + (arg0 * 2))) = (s16) temp_s1;
+        volF = (f32) curVolume;
+        volF = volF / D_80025E24;
+        setSlotLevelByObjectId(slotFadeObjectIds[channel], (s32) volF);
+        *((s16 *)((s8 *)&slotFadeTargets + (channel * 2))) = (s16) curVolume;
     }
 }
 

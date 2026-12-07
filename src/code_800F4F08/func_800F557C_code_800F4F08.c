@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,19 +18,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_80108220;
+extern void *raceHudBase;
 
-s32 func_800F557C_code_800F4F08(void) {
-    s32 var_v0;
+/* Returns 1 while the HUD blink counter is below 15 (skip this blink), otherwise wraps the counter to 0 once it reaches 20 and returns 0. */ /* Returns 1 while the HUD blink counter is below 15, otherwise wraps the counter to 0 once it reaches 20 and returns 0. */ s32 func_800F557C_code_800F4F08(void) {
+    s32 skipBlink;
 
-    var_v0 = 1;
-    if ((u16) M2C_FIELD(D_80108220, u16 *, 4) < 0xFU) {
-        return var_v0;
+    skipBlink = 1;
+    if ((u16) M2C_FIELD(raceHudBase, u16 *, 4) < 0xFU) {
+        return skipBlink;
     }
-    if ((u16) M2C_FIELD(D_80108220, u16 *, 4) >= 0x14U) {
-        M2C_FIELD(D_80108220, u16 *, 4) = 0U;
+    if ((u16) M2C_FIELD(raceHudBase, u16 *, 4) >= 0x14U) {
+        M2C_FIELD(raceHudBase, u16 *, 4) = 0U;
     }
-    var_v0 = 0;
-    return var_v0;
+    skipBlink = 0;
+    return skipBlink;
 }
 

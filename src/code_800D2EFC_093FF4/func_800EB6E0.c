@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,45 +18,45 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8004CA7C();
-s32 func_80058C94();
-s32 func_800E8A8C();
-s32 func_800EB0A8();
-s32 func_800FFC30_code_800F784C();
-void func_800EB344();
-extern s32 D_80093278;
+void initResourceSlotTable();
+s32 randomRoll32000();
+s32 getCurrentHudEntry();
+s32 lookupHudGroupEntry();
+s32 findHudEntry();
+void updateStatusFlags();
+extern s32 raceHudPage;
 extern u8 D_8009328D;
-extern void *D_80096A0C;
-extern u8 D_801080CA;
-extern char D_801080CC[];
+extern void *gameState;
+extern u8 hudFoundGroup;
+extern char hudFoundEntry[];
 extern char D_80108118[];
-extern u8 D_80108224;
-extern char D_801083B0[];
+extern u8 lastRaceHudPage;
+extern char hudEntryKeys[];
 
-s32 func_800EB6E0(s32 arg0) {
-    s32 var_s1;
-    s32 var_v0;
-    u8 temp_a0;
+/* Chooses the race HUD page for the current race mode, stores it, and returns whether the HUD needs a redraw. */ s32 func_800EB6E0(s32 forceRefresh) {
+    s32 needRedraw;
+    s32 needRedrawFlag;
+    u8 raceMode;
 
-    var_s1 = 0;
-    if ((D_8009328D == 0) && ((((u32) (M2C_FIELD(D_80096A0C, u8 *, 0x70) - 3) < 2U) && !(M2C_FIELD(D_80096A0C, s32 *, 0x296C) & 0xFFFF0000)) || (temp_a0 = M2C_FIELD(D_80096A0C, u8 *, 0x70), (((temp_a0 == 0xB) | (temp_a0 == 5)) != 0)) || (((temp_a0 == 9) | (temp_a0 == 7)) != 0) || ((M2C_FIELD(D_80096A0C, u8 *, 0x70) == 8) && ((((u8) M2C_FIELD(D_80096A0C, u8 *, 0x6E) < 5U) && ((M2C_FIELD(D_80096A0C, s32 *, 0x297C) & 0xFFFF00) == 0x10000)) || ((M2C_FIELD(D_80096A0C, u8 *, 0x70) == 8) && ((u8) M2C_FIELD(D_80096A0C, u8 *, 0x6E) >= 5U) && !(M2C_FIELD(D_80096A0C, s32 *, 0x297C) & 0xFFFF00)))))) {
-        var_s1 = 1;
+    needRedraw = 0;
+    if ((D_8009328D == 0) && ((((u32) (M2C_FIELD(gameState, u8 *, 0x70) - 3) < 2U) && !(M2C_FIELD(gameState, s32 *, 0x296C) & 0xFFFF0000)) || (raceMode = M2C_FIELD(gameState, u8 *, 0x70), (((raceMode == 0xB) | (raceMode == 5)) != 0)) || (((raceMode == 9) | (raceMode == 7)) != 0) || ((M2C_FIELD(gameState, u8 *, 0x70) == 8) && ((((u8) M2C_FIELD(gameState, u8 *, 0x6E) < 5U) && ((M2C_FIELD(gameState, s32 *, 0x297C) & 0xFFFF00) == 0x10000)) || ((M2C_FIELD(gameState, u8 *, 0x70) == 8) && ((u8) M2C_FIELD(gameState, u8 *, 0x6E) >= 5U) && !(M2C_FIELD(gameState, s32 *, 0x297C) & 0xFFFF00)))))) {
+        needRedraw = 1;
     }
-    func_8004CA7C();
-    if (arg0 & 0xFF) {
-        func_800EB344();
+    initResourceSlotTable();
+    if (forceRefresh & 0xFF) {
+        updateStatusFlags();
     }
     if (D_8009328D != 0) {
-        M2C_FIELD(D_80096A0C, u8 *, 0x72) = (u8) func_800FFC30_code_800F784C((s32) *(D_80108118 + (func_80058C94() % 7)));
-    } else if (((((M2C_FIELD(D_80096A0C, u8 *, 0x70)) == 0) | ((M2C_FIELD(D_80096A0C, u8 *, 0x70)) == 2)) != 0) || ((((M2C_FIELD(D_80096A0C, u8 *, 0x70)) == 1) | ((M2C_FIELD(D_80096A0C, u8 *, 0x70)) == 6)) != 0) || (M2C_FIELD(D_80096A0C, u8 *, 0x70) == 4)) {
-        M2C_FIELD(D_80096A0C, u8 *, 0x72) = (u8) func_800E8A8C();
+        M2C_FIELD(gameState, u8 *, 0x72) = (u8) findHudEntry((s32) *(D_80108118 + (randomRoll32000() % 7)));
+    } else if (((((M2C_FIELD(gameState, u8 *, 0x70)) == 0) | ((M2C_FIELD(gameState, u8 *, 0x70)) == 2)) != 0) || ((((M2C_FIELD(gameState, u8 *, 0x70)) == 1) | ((M2C_FIELD(gameState, u8 *, 0x70)) == 6)) != 0) || (M2C_FIELD(gameState, u8 *, 0x70) == 4)) {
+        M2C_FIELD(gameState, u8 *, 0x72) = (u8) getCurrentHudEntry();
     } else {
-        M2C_FIELD(D_80096A0C, u8 *, 0x72) = (u8) func_800EB0A8((s32) D_801080CA, (s32) *(D_801080CC + D_801080CA));
+        M2C_FIELD(gameState, u8 *, 0x72) = (u8) lookupHudGroupEntry((s32) hudFoundGroup, (s32) *(hudFoundEntry + hudFoundGroup));
     }
-    if (M2C_FIELD(D_80096A0C, u8 *, 0x70) != 0xA) {
-        D_80093278 = (s32) *(D_801083B0 + M2C_FIELD(D_80096A0C, u8 *, 0x72));
+    if (M2C_FIELD(gameState, u8 *, 0x70) != 0xA) {
+        raceHudPage = (s32) *(hudEntryKeys + M2C_FIELD(gameState, u8 *, 0x72));
     }
-    var_v0 = var_s1 & 0xFF;
-    return (var_v0 != 0) || (D_80108224 != D_80093278) || (M2C_FIELD(D_80096A0C, u8 *, 0x70) == 0xA);
+    needRedrawFlag = needRedraw & 0xFF;
+    return (needRedrawFlag != 0) || (lastRaceHudPage != raceHudPage) || (M2C_FIELD(gameState, u8 *, 0x70) == 0xA);
 }
 

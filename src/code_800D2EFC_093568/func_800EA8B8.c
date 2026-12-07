@@ -3,23 +3,23 @@
 extern char D_80107E94[];
 extern char D_801255B0[];
 
-s32 func_800EA8B8(s16 arg0, s32 arg1) {
-    char *base;
-    s32 k;
-    s32 o;
-    s32 h;
-    s32 idx;
-    char *gp;
-    char *p;
+/* Reads a 16-bit value from a 0x1F4-byte row of a table (row selected by rowIndex, column by the low 16 bits of column) and adds a per-row 32-bit base from a second table. */ s32 func_800EA8B8(s16 rowIndex, s32 column) {
+    char *table;
+    s32 row;
+    s32 entryAddr;
+    s32 entry;
+    s32 baseOffset;
+    char *baseTable;
+    char *rowPtr;
 
-    k = arg0;
-    base = D_801255B0;
-    p = base + k * 0x1F4;
-    o = ((s32)(arg1 << 0x10)) >> 0xF;
-    o = o + (s32)p;
-    gp = D_80107E94;
-    idx = arg0 * 4;
-    h = *(s16 *)o;
-    return h + *(s32 *)(gp + idx);
+    row = rowIndex;
+    table = D_801255B0;
+    rowPtr = table + row * 0x1F4;
+    entryAddr = ((s32)(column << 0x10)) >> 0xF;
+    entryAddr = entryAddr + (s32)rowPtr;
+    baseTable = D_80107E94;
+    baseOffset = rowIndex * 4;
+    entry = *(s16 *)entryAddr;
+    return entry + *(s32 *)(baseTable + baseOffset);
 }
 

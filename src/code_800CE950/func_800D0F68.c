@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,34 +14,34 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_80057DF0();
-s32 func_800588E4();
-s32 func_800668D0();
-void *func_800CE9D0();
-void *func_800CEB10();
+s32 getRacerNameBankEntry();
+s32 getRacerName();
+s32 startFadeMessage();
+void *popFreeObjectNode();
+void *findActiveObjectByKey();
 extern u8 D_8009328E;
-extern s32 D_800FFC70;
-extern s32 func_800D0C38;
+extern s32 gBannerPhase;
+extern s32 updateRaceBannerTimer;
 
-void func_800D0F68(s32 arg0) {
-    s32 var_v0;
-    void *temp_v0;
+/* Shows a racer's name in the banner message and starts the banner's timer callback. */ void func_800D0F68(s32 racerIndex) {
+    s32 racerName;
+    void *bannerNode;
 
-    temp_v0 = func_800CEB10(7);
-    if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, s16 *, 0x14) = 0xC7;
+    bannerNode = findActiveObjectByKey(7);
+    if (bannerNode != NULL) {
+        M2C_FIELD(bannerNode, s16 *, 0x14) = 0xC7;
     }
-    temp_v0 = func_800CE9D0();
-    M2C_FIELD(temp_v0, s16 *, 0) = 5;
-    M2C_FIELD(temp_v0, s32 **, 4) = &func_800D0C38;
+    bannerNode = popFreeObjectNode();
+    M2C_FIELD(bannerNode, s16 *, 0) = 5;
+    M2C_FIELD(bannerNode, s32 **, 4) = &updateRaceBannerTimer;
     if (D_8009328E != 0) {
-        var_v0 = func_80057DF0(arg0 >> 1);
+        racerName = getRacerNameBankEntry(racerIndex >> 1);
     } else {
-        var_v0 = func_800588E4(arg0);
+        racerName = getRacerName(racerIndex);
     }
-    func_800668D0(1, var_v0);
-    M2C_FIELD(temp_v0, s16 *, 0x14) = 0;
-    M2C_FIELD(temp_v0, s16 *, 0x16) = arg0;
-    D_800FFC70 = 2;
+    startFadeMessage(1, racerName);
+    M2C_FIELD(bannerNode, s16 *, 0x14) = 0;
+    M2C_FIELD(bannerNode, s16 *, 0x16) = racerIndex;
+    gBannerPhase = 2;
 }
 

@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-/* identical to func_8006AC50 (matched), with its names changed by decompdecomp */
+/* identical to initRaceMarkers (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,43 +15,43 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800E76F4();
-s32 func_800E775C();
-extern void *D_800B2D90;
-extern void *D_800B2FF8;
-extern char D_800BE208[];
-extern char D_800BE20C[];
-extern char D_800BE210[];
-extern char D_800BE220[];
-extern char D_800C1B20[];
+s32 initRacerSlotEntries();
+s32 setRacerSlotData();
+extern void *nodeDataTable;
+extern void *collisionNodeList;
+extern char markerActive[];
+extern char markerState[];
+extern char markerTimer[];
+extern char markerNodes[];
+extern char markerSlots[];
 extern char D_E0B4460[];
 
-void func_8006B2F0(void) {
-  s32 wide_sum;
-    s32 temp_s1;
-    s32 var_s4;
-    void *temp_s0;
-    void *var_s3;
+/* Gives each collision node of type 0x22 a marker slot, with its own racer slot data and a short timer. */ void func_8006B2F0(void) {
+  s32 nodeTag;
+    s32 slot;
+    s32 markerCount;
+    void *slotData;
+    void *node;
 
-    var_s3 = D_800B2FF8;
-    var_s4 = 0;
-    if (var_s3 != NULL) {
+    node = collisionNodeList;
+    markerCount = 0;
+    if (node != NULL) {
         do {
-            if ((*(s32 *)((s8 *)var_s3 + 0x10)) == 0x22) {
-                temp_s1 = var_s4 & 0xFF;
-                temp_s0 = (temp_s1 * 0x4D0) + D_800C1B20;
-                func_800E76F4(temp_s0, (*(s32 *)((s8 *)D_800B2D90 + 0x88)), 0, 2);
-                func_800E775C(temp_s0, D_E0B4460, 0);
-                wide_sum = var_s4 + 0xF0;
-                (*(s8 *)((s8 *)var_s3 + 0x74)) = (s8) wide_sum;
-                *(D_800BE20C + temp_s1) = 0;
-                *(s16 *)((temp_s1 * 2) + D_800BE210) = 0x19;
-                *(D_800BE208 + temp_s1) = 1;
-                *(s32 *)((temp_s1 * 4) + D_800BE220) = var_s3;
-                var_s4 += 1;
+            if ((*(s32 *)((s8 *)node + 0x10)) == 0x22) {
+                slot = markerCount & 0xFF;
+                slotData = (slot * 0x4D0) + markerSlots;
+                initRacerSlotEntries(slotData, (*(s32 *)((s8 *)nodeDataTable + 0x88)), 0, 2);
+                setRacerSlotData(slotData, D_E0B4460, 0);
+                nodeTag = markerCount + 0xF0;
+                (*(s8 *)((s8 *)node + 0x74)) = (s8) nodeTag;
+                *(markerState + slot) = 0;
+                *(s16 *)((slot * 2) + markerTimer) = 0x19;
+                *(markerActive + slot) = 1;
+                *(s32 *)((slot * 4) + markerNodes) = node;
+                markerCount += 1;
             }
-            var_s3 = (*(s32 **)((s8 *)var_s3 + 0x20));
-        } while (var_s3 != NULL);
+            node = (*(s32 **)((s8 *)node + 0x20));
+        } while (node != NULL);
     }
 }
 

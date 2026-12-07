@@ -1,23 +1,23 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 typedef s32 M2C_UNK;
-extern M2C_UNK func_800386C8(s32, s32);
-extern s32 D_80093274;
-extern s32 D_800B28AC;
+extern M2C_UNK updateRacerLabel(s32, s32);
+extern s32 raceObjectCount;
+extern s32 activeRacerCount;
 typedef struct { u8 f0; u8 pad[15]; } Slot_80208240;
-extern Slot_80208240 D_80208240[];
+extern Slot_80208240 racerLabelSlots[];
 
-void func_80038600(s32 arg0) {
-    s32 i;
+/* Counts the active racer label slots into activeRacerCount, then updates the label for every race object. */ void func_80038600(s32 flags) {
+    s32 index;
 
-    D_800B28AC = 0;
-    for (i = 0; i < D_80093274; i++) {
-        if (D_80208240[((i * 4 + i) * 8 - i)].f0 != 0) {
-            D_800B28AC += 1;
+    activeRacerCount = 0;
+    for (index = 0; index < raceObjectCount; index++) {
+        if (racerLabelSlots[((index * 4 + index) * 8 - index)].f0 != 0) {
+            activeRacerCount += 1;
         }
     }
-    for (i = 0; i < D_80093274; i++) {
-        func_800386C8(i, arg0);
+    for (index = 0; index < raceObjectCount; index++) {
+        updateRacerLabel(index, flags);
     }
 }
 

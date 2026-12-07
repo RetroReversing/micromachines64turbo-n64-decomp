@@ -1,37 +1,38 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_8002FCDC(s16, s16, s16, void *);
-s32 func_800494A0(s32);
-s32 func_80049530(s32);
-s32 func_80058C94();
+s32 playSfxAtPosition(s16, s16, s16, void *);
+s32 fixedSin12(s32);
+s32 fixedCos12(s32);
+s32 randomRoll32000();
 int abs(int);
-inline static int inline_fn(s32 arg0)
+inline static int scaledSin(s32 angle)
 {
-  return func_800494A0(arg0) * 0x96;
+  return fixedSin12(angle) * 0x96;
 }
-inline static int inline_fn2(s32 arg0)
+inline static int scaledCos(s32 angle)
 {
-  return func_80049530(arg0) * 0x96;
+  return fixedCos12(angle) * 0x96;
 }
 
-void func_8003E498(void *arg0, void *arg1, s32 arg2, s32 arg3)
+/* Pushes two colliding objects apart along the collision angle, applies the impulse to both, and plays a crash sound at objA. */
+void func_8003E498(void *objA, void *objB, s32 angle, s32 impulse)
 {
-  s16 temp_s0;
-  s32 var_s1;
-  s32 var_s5;
-  s16 temp;
-  s16 temp2;
-  s32 temp_s0_copy;
-  var_s1 = abs((*((s16 *) (((char *) arg1) + 0x3C))) - (*((s16 *) (((char *) arg0) + 0x3C))));
-  var_s5 = abs((*((s16 *) (((char *) arg1) + 0x3E))) - (*((s16 *) (((char *) arg0) + 0x3E))));
-  *((u16 *) (((char *) arg0) + 0x44)) = (u16) ((*((u16 *) (((char *) arg0) + 0x44))) - (((s32) (var_s1 * (func_80049530(arg2) >> 6))) >> 6));
-  *((u16 *) (((char *) arg0) + 0x46)) = (u16) ((*((u16 *) (((char *) arg0) + 0x46))) - (((s32) (var_s5 * (func_800494A0(arg2) >> 6))) >> 6));
-  *((u16 *) (((char *) arg1) + 0x44)) = (u16) ((*((u16 *) (((char *) arg1) + 0x44))) + (((s32) (var_s1 * (func_80049530(arg2) >> 6))) >> 6));
+  s16 sfxId;
+  s32 dxAbs;
+  s32 dzAbs;
+  s16 sfxVolumeArg;
+  s16 sfxVolume;
+  s32 sfxIdArg;
+  dxAbs = abs((*((s16 *) (((char *) objB) + 0x3C))) - (*((s16 *) (((char *) objA) + 0x3C))));
+  dzAbs = abs((*((s16 *) (((char *) objB) + 0x3E))) - (*((s16 *) (((char *) objA) + 0x3E))));
+  *((u16 *) (((char *) objA) + 0x44)) = (u16) ((*((u16 *) (((char *) objA) + 0x44))) - (((s32) (dxAbs * (fixedCos12(angle) >> 6))) >> 6));
+  *((u16 *) (((char *) objA) + 0x46)) = (u16) ((*((u16 *) (((char *) objA) + 0x46))) - (((s32) (dzAbs * (fixedSin12(angle) >> 6))) >> 6));
+  *((u16 *) (((char *) objB) + 0x44)) = (u16) ((*((u16 *) (((char *) objB) + 0x44))) + (((s32) (dxAbs * (fixedCos12(angle) >> 6))) >> 6));
   do
   {
     do
     {
-      *((u16 *) (((char *) arg1) + 0x46)) = (u16) ((*((u16 *) (((char *) arg1) + 0x46))) + (((s32) (var_s5 * (func_800494A0(arg2) >> 6))) >> 6));
+      *((u16 *) (((char *) objB) + 0x46)) = (u16) ((*((u16 *) (((char *) objB) + 0x46))) + (((s32) (dzAbs * (fixedSin12(angle) >> 6))) >> 6));
     }
     while (0);
   }
@@ -40,7 +41,7 @@ void func_8003E498(void *arg0, void *arg1, s32 arg2, s32 arg3)
   {
     do
     {
-      *((s32 *) (((char *) arg0) + 0x4C)) = (s32) ((*((s32 *) (((char *) arg0) + 0x4C))) - (((s32) (arg3 * inline_fn2(arg2))) >> 0xC));
+      *((s32 *) (((char *) objA) + 0x4C)) = (s32) ((*((s32 *) (((char *) objA) + 0x4C))) - (((s32) (impulse * scaledCos(angle))) >> 0xC));
     }
     while (0);
   }
@@ -49,7 +50,7 @@ void func_8003E498(void *arg0, void *arg1, s32 arg2, s32 arg3)
   {
     do
     {
-      *((s32 *) (((char *) arg0) + 0x50)) = (s32) ((*((s32 *) (((char *) arg0) + 0x50))) - (((s32) (arg3 * inline_fn(arg2))) >> 0xC));
+      *((s32 *) (((char *) objA) + 0x50)) = (s32) ((*((s32 *) (((char *) objA) + 0x50))) - (((s32) (impulse * scaledSin(angle))) >> 0xC));
     }
     while (0);
   }
@@ -58,7 +59,7 @@ void func_8003E498(void *arg0, void *arg1, s32 arg2, s32 arg3)
   {
     do
     {
-      *((s32 *) (((char *) arg1) + 0x4C)) = (s32) ((((s32) (arg3 * inline_fn2(arg2))) >> 0xC) + (*((s32 *) (((char *) arg1) + 0x4C))));
+      *((s32 *) (((char *) objB) + 0x4C)) = (s32) ((((s32) (impulse * scaledCos(angle))) >> 0xC) + (*((s32 *) (((char *) objB) + 0x4C))));
     }
     while (0);
   }
@@ -67,17 +68,17 @@ void func_8003E498(void *arg0, void *arg1, s32 arg2, s32 arg3)
   {
     do
     {
-      *((s32 *) (((char *) arg1) + 0x50)) = (s32) ((((s32) (arg3 * inline_fn(arg2))) >> 0xC) + (*((s32 *) (((char *) arg1) + 0x50))));
+      *((s32 *) (((char *) objB) + 0x50)) = (s32) ((((s32) (impulse * scaledSin(angle))) >> 0xC) + (*((s32 *) (((char *) objB) + 0x50))));
     }
     while (0);
   }
   while (0);
-  temp2 = (s16) ((((s32) (var_s1 + var_s5)) >> 5) + 0x14);
-  temp_s0 = (func_80058C94() % 6) + 0xA;
-  temp = temp2;
+  sfxVolume = (s16) ((((s32) (dxAbs + dzAbs)) >> 5) + 0x14);
+  sfxId = (randomRoll32000() % 6) + 0xA;
+  sfxVolumeArg = sfxVolume;
   do
   {
-    temp_s0_copy = temp_s0;
+    sfxIdArg = sfxId;
     do
     {
       do
@@ -86,7 +87,7 @@ void func_8003E498(void *arg0, void *arg1, s32 arg2, s32 arg3)
         {
           do
           {
-            func_8002FCDC(temp_s0_copy, (s16) (func_80058C94() % 3), temp, arg0 + 0xD4);
+            playSfxAtPosition(sfxIdArg, (s16) (randomRoll32000() % 3), sfxVolumeArg, objA + 0xD4);
           }
           while (0);
         }
@@ -97,7 +98,7 @@ void func_8003E498(void *arg0, void *arg1, s32 arg2, s32 arg3)
     while (0);
   }
   while (0);
-  *((s16 *) (((char *) arg0) + 0xBE)) = 0;
-  *((s16 *) (((char *) arg1) + 0xBE)) = 0;
+  *((s16 *) (((char *) objA) + 0xBE)) = 0;
+  *((s16 *) (((char *) objB) + 0xBE)) = 0;
 }
 

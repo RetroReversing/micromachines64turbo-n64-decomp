@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_8003EBD4();
+s32 findNearestGridCellId();
 
+/* Returns 1 when the nearest grid cell id for the second argument is lower than the one for the first. */
 s32 func_8003EDC4(s32 arg0, s32 arg1) {
-    s32 temp_s0;
+    s32 firstCellId;
 
     do
     {
-      temp_s0 = func_8003EBD4();
+      firstCellId = findNearestGridCellId();
     }
     while (0);
-    return func_8003EBD4(arg1) < temp_s0;
+    return findNearestGridCellId(arg1) < firstCellId;
 }
-

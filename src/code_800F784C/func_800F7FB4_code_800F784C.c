@@ -1,30 +1,30 @@
 #include "decompdecomp_sync_dc6189095b124fa1b61b.h"
 #line 1 "func.c"
-s32 func_800E89D0();
-s32 func_800E8BDC();
-s32 func_800F64E0_code_800F4F08();
-extern void *D_80096A0C;
+s32 getCupRaceCount();
+s32 getRaceSlotTier();
+s32 beginAwardPresentation();
+extern void *gameState;
 extern u8 D_8010837C[];
 
-s32 func_800F7FB4_code_800F784C(void)
+/* Checks the race-award conditions for the player's slot; if they all hold, starts the award for that racer and returns 1, otherwise returns 0. */ s32 func_800F7FB4_code_800F784C(void)
 {
-    s32 temp_s0;
-    void *temp_s1;
+    s32 slotIndex;
+    void *playerRacer;
 
-    temp_s1 = (*(u8 *)((s8 *)D_80096A0C + 0x2953) * 0x510) + 0xA8 + D_80096A0C;
-    temp_s0 = *(u8 *)((s8 *)D_80096A0C + 0x2951);
-    temp_s0 = temp_s0 < func_800E89D0(*(u8 *)((s8 *)D_80096A0C + 0x2950)) - 1;
-    if (temp_s0 != 0) {
+    playerRacer = (*(u8 *)((s8 *)gameState + 0x2953) * 0x510) + 0xA8 + gameState;
+    slotIndex = *(u8 *)((s8 *)gameState + 0x2951);
+    slotIndex = slotIndex < getCupRaceCount(*(u8 *)((s8 *)gameState + 0x2950)) - 1;
+    if (slotIndex != 0) {
         return 0;
     }
-    temp_s0 = 0;
-    while (temp_s0 < func_800E89D0(*(u8 *)((s8 *)D_80096A0C + 0x2950))) {
-        if (func_800E8BDC(temp_s1, *(u8 *)((s8 *)D_80096A0C + 0x2950), temp_s0) >= 2) {
+    slotIndex = 0;
+    while (slotIndex < getCupRaceCount(*(u8 *)((s8 *)gameState + 0x2950))) {
+        if (getRaceSlotTier(playerRacer, *(u8 *)((s8 *)gameState + 0x2950), slotIndex) >= 2) {
             return 0;
         }
-        temp_s0++;
+        slotIndex++;
     }
-    func_800F64E0_code_800F4F08(temp_s1, *(D_8010837C + *(u8 *)((s8 *)D_80096A0C + 0x2950)));
+    beginAwardPresentation(playerRacer, *(D_8010837C + *(u8 *)((s8 *)gameState + 0x2950)));
     return 1;
 }
 

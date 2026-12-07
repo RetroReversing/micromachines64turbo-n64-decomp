@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,38 +14,38 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80049630(s32, s32);                    /* extern */
-s32 func_8004AAC0(s16 *, s32 *);            /* extern */
-s32 func_8004AD48(s32 *);                   /* extern */
-s32 func_8004AD9C(s32 *);                   /* extern */
-s32 func_8004ADC0(u16 *, s32);                  /* extern */
-s32 func_8004B0A0(s32 *, void *, s32);      /* extern */
-extern s32 D_800958D0;
-extern s32 D_800B37D8;
+s32 atan2Angle(s32, s32);                    /* extern */
+s32 buildRotationMatrix(s16 *, s32 *);            /* extern */
+s32 loadTransformMatrix(s32 *);                   /* extern */
+s32 setTransformOrigin(s32 *);                   /* extern */
+s32 transformPointByMatrix(u16 *, s32);                  /* extern */
+s32 multiplyMatrix3x3Fixed(s32 *, void *, s32);      /* extern */
+extern s32 viewCamera;
+extern s32 viewportOffset;
 
-void func_8004A964(void *arg0, s32 arg1, void *arg2) {
-    s16 sp10[3];
-    u16 sp18[3];
-    char sp20[0x20];
-    s32 temp_s0;
-    s32 half;
-    s32 temp_s3;
+/* Builds a view rotation from the viewport's half-extents, applies it to the camera, and transforms the object's point through it. */ void func_8004A964(void *arg0, s32 arg1, void *arg2) {
+    s16 rotAngles[3];
+    u16 point[3];
+    char matrix[0x20];
+    s32 halfY;
+    s32 halfX;
+    s32 angle;
 
-    temp_s3 = ((*(s16 *)((s8 *)arg2 + 0)) + (*(s16 *)((s8 *)arg2 + 4))) - (*(s16 *)((s8 *)&D_800B37D8 + 0));
-    half = temp_s3 / 2;
-    temp_s0 = (s32) (((*(s16 *)((s8 *)arg2 + 2)) + (*(s16 *)((s8 *)arg2 + 6))) - (*(s16 *)((s8 *)&D_800B37D8 + 2))) / 2;
-    temp_s3 = func_80049630(0x100, half);
-    sp10[0] = func_80049630(0x100, temp_s0);
-    sp10[1] = -temp_s3;
-    sp10[2] = 0;
-    func_8004AAC0(sp10, sp20);
-    func_8004B0A0(sp20, arg0, arg1);
-    sp18[0] = M2C_FIELD(arg0, u16 *, 0x16);
-    sp18[1] = M2C_FIELD(arg0, u16 *, 0x1A);
-    sp18[2] = (*(u16 *)((s8 *)arg0 + 0x1E));
-    func_8004AD9C(&D_800958D0);
-    func_8004AD48(sp20);
-    func_8004ADC0(sp18, arg1 + 0x14);
+    angle = ((*(s16 *)((s8 *)arg2 + 0)) + (*(s16 *)((s8 *)arg2 + 4))) - (*(s16 *)((s8 *)&viewportOffset + 0));
+    halfX = angle / 2;
+    halfY = (s32) (((*(s16 *)((s8 *)arg2 + 2)) + (*(s16 *)((s8 *)arg2 + 6))) - (*(s16 *)((s8 *)&viewportOffset + 2))) / 2;
+    angle = atan2Angle(0x100, halfX);
+    rotAngles[0] = atan2Angle(0x100, halfY);
+    rotAngles[1] = -angle;
+    rotAngles[2] = 0;
+    buildRotationMatrix(rotAngles, matrix);
+    multiplyMatrix3x3Fixed(matrix, arg0, arg1);
+    point[0] = M2C_FIELD(arg0, u16 *, 0x16);
+    point[1] = M2C_FIELD(arg0, u16 *, 0x1A);
+    point[2] = (*(u16 *)((s8 *)arg0 + 0x1E));
+    setTransformOrigin(&viewCamera);
+    loadTransformMatrix(matrix);
+    transformPointByMatrix(point, arg1 + 0x14);
 }
 
 

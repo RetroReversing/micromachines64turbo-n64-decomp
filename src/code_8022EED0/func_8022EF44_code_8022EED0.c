@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80247E48;
+extern M2C_UNK flyCamMode;
 
-M2C_UNK *func_8022EF44_code_8022EED0(void) {
-    return &D_80247E48;
+/* Returns the address of the fly-camera mode variable. */ M2C_UNK *func_8022EF44_code_8022EED0(void) {
+    return &flyCamMode;
 }
 

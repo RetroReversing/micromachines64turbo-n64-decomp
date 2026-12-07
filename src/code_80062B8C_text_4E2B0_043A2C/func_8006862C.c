@@ -1,33 +1,33 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
+#include "decompdecomp_sync_c4f6524442afd6f65d9a.h"
 #line 1 "func.c"
-s32 *func_8002C52C(void);
-extern s32 D_80096A0C;
-extern s8 D_800BD998;
+s32 *getPadStatusTable(void);
+extern s32 gameState;
+extern s8 gActivePadCount;
 
-s32 func_8006862C(void) {
-    s32 count;
-    s32 zeros;
+/* Counts the connected pads whose status byte is zero; if no pad is connected, returns the active pad count instead. */ s32 func_8006862C(void) {
+    s32 connectedCount;
+    s32 readyCount;
     s32 i;
-    u8 *entries;
-    s8 *states;
+    u8 *statusEntries;
+    s8 *stateBytes;
 
-    count = 0;
-    zeros = 0;
-    entries = (u8 *) func_8002C52C();
+    connectedCount = 0;
+    readyCount = 0;
+    statusEntries = (u8 *) getPadStatusTable();
     i = 0;
-    states = (s8 *) D_80096A0C;
+    stateBytes = (s8 *) gameState;
     do {
-        s8 *state = states + i;
+        s8 *state = stateBytes + i;
         if (state[0x79] >= 0) {
-            u8 *entry = entries + i * 4;
-            zeros += entry[3] == 0;
-            count += 1;
+            u8 *entry = statusEntries + i * 4;
+            readyCount += entry[3] == 0;
+            connectedCount += 1;
         }
         i += 1;
     } while (i < 4);
-    if (count == 0) {
-        return D_800BD998;
+    if (connectedCount == 0) {
+        return gActivePadCount;
     }
-    return zeros;
+    return readyCount;
 }
 

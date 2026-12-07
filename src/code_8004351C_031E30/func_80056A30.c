@@ -1,100 +1,106 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-void func_80031B14(s32);
-s32 func_800570B8(s32);
-void func_80059868(s32);
-void func_800598D0(void);
-s32 func_8005992C(void);
-s32 func_800684A0(void);
-s32 func_80056100(void);
-s32 func_8005630C(void);
-void func_800572EC(u8 *, s32, s32, s16, u16, u16, u8);
-void func_800E6C9C(s32, s32);
-extern void *D_80096A0C;
-extern u8 D_800BBC70[];
-extern u8 D_800BBC78[];
-extern u8 D_800BBC79[];
-extern u8 D_800BBC7C[];
-extern u8 D_800BBC7D;
-extern u8 D_800BBC7E[];
-extern s32 D_800BD0A4;
+typedef struct {
+    u8 phase;
+    u8 selectedCount;
+    u8 complete;
+    u8 animSlot[4];
+} SecondaryMenuState;
 
-/* probe */
+extern SecondaryMenuState secondaryMenuState;
+extern void *gameState;
+extern u8 menuPickedIds[8];
+extern s32 menuTransitionIndex;
+
+s32 isMenuAnimRunning(s32);
+void playSfx(s32);
+s32 updateSecondaryMenuDisplay(void);
+s32 handleMenuPickPress(void);
+s32 getPadPressedBits(void);
+void startMenuAnim(u8 *, s32, s32, s16, u16, u16, u8);
+void runMenuTransition(s32);
+void raiseMenuConfirmFlag(void);
+s32 getMenuConfirmFlag(void);
+void startMenuTransition(s32, s32);
+
+/* Runs the pick menu's five-phase state machine: waits for the picks, starts the
+ * slide-in animations, and copies the picked IDs into the game state on confirm.
+ * Returns 1 once the menu has finished and the caller can move on. */
 s32 func_80056A30(void)
 {
-    s32 temp_s1;
-    u8 temp_v0;
-    s32 var_a0_4;
-    u8 temp_s0;
+    s32 frameReady;
+    s32 i;
+    u8 gameMode;
+    u8 mode;
 
-    temp_s1 = func_8005630C();
-    switch (D_800BBC78[0]) {
+    frameReady = updateSecondaryMenuDisplay();
+    switch (secondaryMenuState.phase) {
     case 0:
-        if (!(func_800570B8(D_800BBC7C[0]) & 0xFF)) {
-            if (!(func_800570B8(D_800BBC7C[-1]) & 0xFF)) {
-                if (temp_s1 & 0xFF) {
-                    D_800BBC7C[-4] = 1;
-                    func_800572EC(&D_800BBC7C[2], 2, 0x1E, 0, 0, 0x2000, 1);
-                    func_80031B14(9);
+        if (!(isMenuAnimRunning(secondaryMenuState.animSlot[1]) & 0xFF)) {
+            if (!(isMenuAnimRunning(secondaryMenuState.animSlot[0]) & 0xFF)) {
+                if (frameReady & 0xFF) {
+                    secondaryMenuState.phase = 1;
+                    startMenuAnim(&secondaryMenuState.animSlot[3], 2, 0x1E, 0, 0, 0x2000, 1);
+                    playSfx(9);
                     return 0;
                 }
             }
         }
         return 0;
     case 1:
-        if (!(func_800570B8(D_800BBC7E[0]) & 0xFF)) {
-            D_800BBC7E[-6] = 2;
+        if (!(isMenuAnimRunning(secondaryMenuState.animSlot[3]) & 0xFF)) {
+            secondaryMenuState.phase = 2;
         }
         return 0;
     case 2:
-        if (func_800684A0() & 0x4000) {
-            func_800598D0();
-            D_800BBC78[0] = 3;
-            D_800BBC78[2] = 1;
-            func_800572EC(&D_800BBC78[4], 3, 0x1E, 0, 0, 0x140, 1);
-            if (((u8 *)D_80096A0C)[0x70] == 9) {
-                func_800572EC(&D_800BBC78[5], 3, 0x1E, 0, 0, 0x3E8, 1);
+        if (getPadPressedBits() & 0x4000) {
+            raiseMenuConfirmFlag();
+            secondaryMenuState.phase = 3;
+            secondaryMenuState.complete = 1;
+            startMenuAnim(&secondaryMenuState.animSlot[1], 3, 0x1E, 0, 0, 0x140, 1);
+            if (((u8 *)gameState)[0x70] == 9) {
+                startMenuAnim(&secondaryMenuState.animSlot[2], 3, 0x1E, 0, 0, 0x3E8, 1);
             } else {
-                func_800572EC(D_800BBC7E, 2, 0x1E, 0, 0x2000, 0, 1);
+                startMenuAnim(&secondaryMenuState.animSlot[3], 2, 0x1E, 0, 0x2000, 0, 1);
             }
-            func_80031B14(0xA);
+            playSfx(0xA);
         }
-        if (!(func_80056100() & 0xFF)) {
+        if (!(handleMenuPickPress() & 0xFF)) {
             return 0;
         }
-        if ((((u8 *)D_80096A0C)[0x70] == 8) && (D_800BBC79[0] != 0)) {
-            D_800BBC79[-1] = 3;
-            D_800BBC79[1] = 1;
-        } else if (((u32)(((u8 *)((union { void *a; void *b; } *)&D_80096A0C)->b)[0x70] - 3) < 2) ||
-                   ((((u8 *)D_80096A0C)[0x70] == 9) && (D_800BBC79[0] >= ((u8 *)D_80096A0C)[0x6E] - 2)) ||
-                   (D_800BBC79[0] >= ((u8 *)D_80096A0C)[0x6E] - 1)) {
-            D_800BBC78[0] = 3;
-            D_800BBC78[2] = 1;
+        if ((((u8 *)gameState)[0x70] == 8) && (secondaryMenuState.selectedCount != 0)) {
+            secondaryMenuState.phase = 3;
+            secondaryMenuState.complete = 1;
+        } else if (((u32)(((u8 *)((union { void *a; void *b; } *)&gameState)->b)[0x70] - 3) < 2) ||
+                   ((((u8 *)gameState)[0x70] == 9) && (secondaryMenuState.selectedCount >= ((u8 *)gameState)[0x6E] - 2)) ||
+                   (secondaryMenuState.selectedCount >= ((u8 *)gameState)[0x6E] - 1)) {
+            secondaryMenuState.phase = 3;
+            secondaryMenuState.complete = 1;
         } else {
-            D_800BBC78[0] = 3;
+            secondaryMenuState.phase = 3;
         }
-        func_800572EC(D_800BBC7C, 3, 0x1E, 0, 0, 0x140, 1);
-        func_80031B14(0xA);
-        if (((u8 *)D_80096A0C)[0x70] == 9) {
-            func_800572EC(&D_800BBC7D, 3, 0x1E, 0, 0, 0x3E8, 1);
+        startMenuAnim(&secondaryMenuState.animSlot[1], 3, 0x1E, 0, 0, 0x140, 1);
+        playSfx(0xA);
+        if (((u8 *)gameState)[0x70] == 9) {
+            startMenuAnim(&secondaryMenuState.animSlot[2], 3, 0x1E, 0, 0, 0x3E8, 1);
         } else {
-            func_800572EC(D_800BBC7E, 2, 0x1E, 0, 0x2000, 0, 1);
+            startMenuAnim(&secondaryMenuState.animSlot[3], 2, 0x1E, 0, 0x2000, 0, 1);
         }
         return 0;
     case 3:
-        if (!(func_800570B8(D_800BBC7E[0]) & 0xFF)) {
-            if (!(func_800570B8(D_800BBC7E[-1]) & 0xFF)) {
-                if (D_800BBC7E[-4] != 0) {
-                    D_800BBC7E[-6] = 4;
-                    func_800E6C9C(6, 3);
-                    func_800572EC(&D_800BBC7E[-3], 3, 0x1E, 0, 0, 0x140, 1);
-                    func_80031B14(0xA);
+        if (!(isMenuAnimRunning(secondaryMenuState.animSlot[3]) & 0xFF)) {
+            if (!(isMenuAnimRunning(secondaryMenuState.animSlot[2]) & 0xFF)) {
+                if (secondaryMenuState.complete != 0) {
+                    secondaryMenuState.phase = 4;
+                    startMenuTransition(6, 3);
+                    startMenuAnim(&secondaryMenuState.animSlot[0], 3, 0x1E, 0, 0, 0x140, 1);
+                    playSfx(0xA);
                     return 0;
                 }
-                temp_s0 = ((u8 *)D_80096A0C)[0x70];
-                if (temp_s0 == 9) {
-                    if (func_800570B8(D_800BBC7D) & 0xFF) {
-                        if (((u8 *)D_80096A0C)[0x70] != temp_s0) {
+                mode = ((u8 *)gameState)[0x70];
+                if (mode == 9) {
+                    if (isMenuAnimRunning(secondaryMenuState.animSlot[2]) & 0xFF) {
+                        if (((u8 *)gameState)[0x70] != mode) {
                             goto check_update;
                         }
                         return 0;
@@ -102,35 +108,35 @@ s32 func_80056A30(void)
                     goto do_update;
                 }
 check_update:
-                if (!(func_800570B8(D_800BBC7E[0]) & 0xFF)) {
+                if (!(isMenuAnimRunning(secondaryMenuState.animSlot[3]) & 0xFF)) {
 do_update:
-                    if (((u8 *)D_80096A0C)[0x70] == 9) {
-                        D_800BBC79[0] = D_800BBC79[0] + 2;
+                    if (((u8 *)gameState)[0x70] == 9) {
+                        secondaryMenuState.selectedCount += 2;
                     } else {
-                        D_800BBC79[0] = D_800BBC79[0] + 1;
+                        secondaryMenuState.selectedCount += 1;
                     }
-                    D_800BBC78[0] = 1;
-                    func_800572EC(&D_800BBC78[4], 2, 0x1E, 0, 0x140, 0, 1);
-                    func_800572EC(&D_800BBC78[6], 2, 0x1E, 0, 0, 0x2000, 1);
-                    func_800572EC(&D_800BBC78[5], 0, 1, 0, 0, 0, 1);
-                    func_80031B14(9);
+                    secondaryMenuState.phase = 1;
+                    startMenuAnim(&secondaryMenuState.animSlot[1], 2, 0x1E, 0, 0x140, 0, 1);
+                    startMenuAnim(&secondaryMenuState.animSlot[3], 2, 0x1E, 0, 0, 0x2000, 1);
+                    startMenuAnim(&secondaryMenuState.animSlot[2], 0, 1, 0, 0, 0, 1);
+                    playSfx(9);
                 }
             }
         }
         return 0;
     case 4:
-        if (!(func_800570B8(D_800BBC7C[0]) & 0xFF)) {
-            if (!(func_800570B8(D_800BBC7C[-1]) & 0xFF)) {
-                if (temp_s1 & 0xFF) {
-                    if (!(func_8005992C() & 0xFF)) {
-                        for (var_a0_4 = 0; var_a0_4 < 8; var_a0_4++) {
-                            ((u8 *)((u8 *)D_80096A0C + var_a0_4))[0x79] = D_800BBC70[var_a0_4];
+        if (!(isMenuAnimRunning(secondaryMenuState.animSlot[1]) & 0xFF)) {
+            if (!(isMenuAnimRunning(secondaryMenuState.animSlot[0]) & 0xFF)) {
+                if (frameReady & 0xFF) {
+                    if (!(getMenuConfirmFlag() & 0xFF)) {
+                        for (i = 0; i < 8; i++) {
+                            ((u8 *)((u8 *)gameState + i))[0x79] = menuPickedIds[i];
                         }
-                        temp_v0 = ((u8 *)D_80096A0C)[0x70];
-                        if (((temp_v0 == 8) | (temp_v0 == 3)) || (((u8 *)D_80096A0C)[0x70] == 4)) {
-                            if (!(func_8005992C() & 0xFF)) {
-                                D_800BD0A4 = 0;
-                                func_80059868(0);
+                        gameMode = ((u8 *)gameState)[0x70];
+                        if (((gameMode == 8) | (gameMode == 3)) || (((u8 *)gameState)[0x70] == 4)) {
+                            if (!(getMenuConfirmFlag() & 0xFF)) {
+                                menuTransitionIndex = 0;
+                                runMenuTransition(0);
                                 return 0;
                             }
                         }

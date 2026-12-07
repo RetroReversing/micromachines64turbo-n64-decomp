@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,19 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_8002CC90();                              /* extern */
-M2C_UNK func_8004D03C(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
-extern M2C_UNK D_80025D00;
-extern M2C_UNK D_80025D14;
-extern s32 D_8009321C;
-extern u8 D_80093228;
+void *getPadInput();                              /* extern */
+M2C_UNK addFormattedTextEntry(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
+extern M2C_UNK frameCountText;
+extern M2C_UNK overrunText;
+extern s32 frameCounter;
+extern u8 frameOverrunVisible;
 
-void func_8002D134(void) {
-    func_8004D03C(&D_80025D00, 0x28, 0x50, 0, 0, 0, D_8009321C, 0, 0, 0);
-    if (D_80093228 == 1) {
-        func_8004D03C(&D_80025D14, 0x28, 0x64, 0, 0, 0, 0, 0, 0, 0);
-        if (M2C_FIELD(func_8002CC90(), u16 *, 6) & 0x2000) {
-            D_80093228 = 0;
+/* Draws the frame counter each frame, plus the overrun label while frameOverrunVisible is set; that flag is cleared when pad bit 0x2000 is held. */ void func_8002D134(void) {
+    addFormattedTextEntry(&frameCountText, 0x28, 0x50, 0, 0, 0, frameCounter, 0, 0, 0);
+    if (frameOverrunVisible == 1) {
+        addFormattedTextEntry(&overrunText, 0x28, 0x64, 0, 0, 0, 0, 0, 0, 0);
+        if (M2C_FIELD(getPadInput(), u16 *, 6) & 0x2000) {
+            frameOverrunVisible = 0;
         }
     }
 }

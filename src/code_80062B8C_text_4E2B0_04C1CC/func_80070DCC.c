@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,29 +14,29 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002FCDC(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
+M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
 M2C_UNK func_80047588(M2C_UNK);                     /* extern */
-M2C_UNK func_8006EE64(void *);                      /* extern */
-M2C_UNK func_80070F84(void *);                      /* extern */
+M2C_UNK dispatchRacerEffectState(void *);                      /* extern */
+M2C_UNK respawnNearbyRacers(void *);                      /* extern */
 
-void func_80070DCC(void *arg0) {
-    u16 temp_v0;
-    void *temp_s1;
+/* Counts down a racer's scene event, playing its sound and respawning nearby racers when the countdown reaches its threshold, and dispatches the racer effect when the state runs out. */ void func_80070DCC(void *racer) {
+    u16 timeLeft;
+    void *sceneState;
 
-    temp_v0 = M2C_FIELD(arg0, u16 *, 0x25C) - M2C_FIELD(arg0, u16 *, 0x25E);
-    M2C_FIELD(arg0, u16 *, 0x25C) = temp_v0;
-    temp_s1 = arg0 + 0x258;
-    if ((s16) temp_v0 < 0x28) {
-        func_8002FCDC(0x23, 0, 0x80, arg0 + 0xD4);
-        M2C_FIELD(arg0, u16 *, 0x25E) = (u16) -(s32) M2C_FIELD(arg0, u16 *, 0x25E);
+    timeLeft = M2C_FIELD(racer, u16 *, 0x25C) - M2C_FIELD(racer, u16 *, 0x25E);
+    M2C_FIELD(racer, u16 *, 0x25C) = timeLeft;
+    sceneState = racer + 0x258;
+    if ((s16) timeLeft < 0x28) {
+        playSfxAtPosition(0x23, 0, 0x80, racer + 0xD4);
+        M2C_FIELD(racer, u16 *, 0x25E) = (u16) -(s32) M2C_FIELD(racer, u16 *, 0x25E);
         func_80047588(0x708);
-        func_80070F84(arg0);
+        respawnNearbyRacers(racer);
     }
-    if (M2C_FIELD(temp_s1, s16 *, 4) >= 0x259) {
-        M2C_FIELD(temp_s1, s16 *, 4) = 0x258;
-        M2C_FIELD(temp_s1, s16 *, 6) = 0;
-        if (M2C_FIELD(arg0, s16 *, 0x258) == 0) {
-            func_8006EE64(arg0);
+    if (M2C_FIELD(sceneState, s16 *, 4) >= 0x259) {
+        M2C_FIELD(sceneState, s16 *, 4) = 0x258;
+        M2C_FIELD(sceneState, s16 *, 6) = 0;
+        if (M2C_FIELD(racer, s16 *, 0x258) == 0) {
+            dispatchRacerEffectState(racer);
         }
     }
 }

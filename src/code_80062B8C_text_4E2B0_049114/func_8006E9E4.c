@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8006E9E4(void *arg0, void *arg1) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, u16 *, 0) = (u16) M2C_FIELD(arg1, u16 *, 2);
-        M2C_FIELD(arg0, u16 *, 2) = (u16) M2C_FIELD(arg1, u16 *, 6);
-        M2C_FIELD(arg0, u16 *, 4) = (u16) M2C_FIELD(arg1, u16 *, 0xA);
+/* If dst is non-null, copies three 16-bit fields from src (offsets 2, 6, 10) into the first three 16-bit slots of dst (offsets 0, 2, 4). */ void func_8006E9E4(void *dst, void *src) {
+    if (dst != NULL) {
+        M2C_FIELD(dst, u16 *, 0) = (u16) M2C_FIELD(src, u16 *, 2);
+        M2C_FIELD(dst, u16 *, 2) = (u16) M2C_FIELD(src, u16 *, 6);
+        M2C_FIELD(dst, u16 *, 4) = (u16) M2C_FIELD(src, u16 *, 0xA);
     }
 }
 

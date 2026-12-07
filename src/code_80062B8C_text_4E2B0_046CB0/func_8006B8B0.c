@@ -1,61 +1,61 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-extern s32 func_8006A6F4();
-extern void func_800D7F24(void *, s32, s32, s32, s32);
-extern void func_800E76F4(void *, s32, s32, s32);
-extern void func_800E775C(void *, void *, s32);
-extern s32 *D_800B2D90;
-extern void *D_800B2FF8;
-extern u8 D_800BE268;
-extern char D_800BFE40[];
-extern void *D_800C2E60;
-extern void *D_800C2E64;
+extern s32 initTrackMarkers();
+extern void createRacerObject(void *, s32, s32, s32, s32);
+extern void initRacerSlotEntries(void *, s32, s32, s32);
+extern void setRacerSlotData(void *, void *, s32);
+extern s32 *nodeDataTable;
+extern void *collisionNodeList;
+extern u8 racerSlotNext;
+extern char racerSlots[];
+extern void *leftRacerNode;
+extern void *rightRacerNode;
 extern s32 D_800C2E68;
 extern char D_E0B42F8[];
 
-void func_8006B8B0(void)
+/* Clears racer slot state, then walks the collision node list and claims the first left (0x2C) and right (0x2D) racer-start nodes, creating a racer object for each. */ void func_8006B8B0(void)
 {
-    void *var_s0;
-    void **base60;
-    void **base64;
-    char *base;
-    s32 one;
-    s32 neg;
+    void *node;
+    void **leftNodeSlot;
+    void **rightNodeSlot;
+    char *slotBase;
+    s32 unitValue;
+    s32 forwardOffset;
 
-    D_800BE268 = 0;
-    func_8006A6F4();
-    var_s0 = D_800B2FF8;
-    if (var_s0 != NULL) {
-        base60 = &D_800C2E60;
-        one = 1;
-        neg = -0x24F;
-        base = D_800BFE40;
-        base64 = &D_800C2E64;
+    racerSlotNext = 0;
+    initTrackMarkers();
+    node = collisionNodeList;
+    if (node != NULL) {
+        leftNodeSlot = &leftRacerNode;
+        unitValue = 1;
+        forwardOffset = -0x24F;
+        slotBase = racerSlots;
+        rightNodeSlot = &rightRacerNode;
         do {
-            if (*(s32 *)((char *)var_s0 + 0x10) == 0x2C && *base60 == NULL) {
-                *base60 = var_s0;
-                *(s16 *)((char *)var_s0 + 0) = 0;
-                *(s16 *)((char *)var_s0 + 2) = one;
-                *(s16 *)((char *)var_s0 + 4) = neg;
-                func_800E76F4((void *)((D_800BE268 * 0x4D0) + (s32)base), D_800B2D90[*(s32 *)((char *)var_s0 + 0x10)], 0, 3);
-                func_800E775C((void *)((D_800BE268 * 0x4D0) + (s32)base), D_E0B42F8, 1);
-                *(u8 *)((char *)var_s0 + 0x74) = D_800BE268;
-                func_800D7F24(*base60, 0, 5, 0x10, D_800BE268);
-                D_800BE268 = D_800BE268 + 1;
+            if (*(s32 *)((char *)node + 0x10) == 0x2C && *leftNodeSlot == NULL) {
+                *leftNodeSlot = node;
+                *(s16 *)((char *)node + 0) = 0;
+                *(s16 *)((char *)node + 2) = unitValue;
+                *(s16 *)((char *)node + 4) = forwardOffset;
+                initRacerSlotEntries((void *)((racerSlotNext * 0x4D0) + (s32)slotBase), nodeDataTable[*(s32 *)((char *)node + 0x10)], 0, 3);
+                setRacerSlotData((void *)((racerSlotNext * 0x4D0) + (s32)slotBase), D_E0B42F8, 1);
+                *(u8 *)((char *)node + 0x74) = racerSlotNext;
+                createRacerObject(*leftNodeSlot, 0, 5, 0x10, racerSlotNext);
+                racerSlotNext = racerSlotNext + 1;
             }
-            if (*(s32 *)((char *)var_s0 + 0x10) == 0x2D && *base64 == NULL) {
-                *base64 = var_s0;
-                *(s16 *)((char *)var_s0 + 0) = one;
-                *(s16 *)((char *)var_s0 + 2) = 0;
-                *(s16 *)((char *)var_s0 + 4) = neg;
-                func_800E76F4((void *)((D_800BE268 * 0x4D0) + (s32)base), D_800B2D90[*(s32 *)((char *)var_s0 + 0x10)], 0, 3);
-                func_800E775C((void *)((D_800BE268 * 0x4D0) + (s32)base), D_E0B42F8, 1);
-                *(u8 *)((char *)var_s0 + 0x74) = D_800BE268;
-                func_800D7F24(*base64, 6, 0xD, 0x14, D_800BE268);
-                D_800BE268 = D_800BE268 + 1;
+            if (*(s32 *)((char *)node + 0x10) == 0x2D && *rightNodeSlot == NULL) {
+                *rightNodeSlot = node;
+                *(s16 *)((char *)node + 0) = unitValue;
+                *(s16 *)((char *)node + 2) = 0;
+                *(s16 *)((char *)node + 4) = forwardOffset;
+                initRacerSlotEntries((void *)((racerSlotNext * 0x4D0) + (s32)slotBase), nodeDataTable[*(s32 *)((char *)node + 0x10)], 0, 3);
+                setRacerSlotData((void *)((racerSlotNext * 0x4D0) + (s32)slotBase), D_E0B42F8, 1);
+                *(u8 *)((char *)node + 0x74) = racerSlotNext;
+                createRacerObject(*rightNodeSlot, 6, 0xD, 0x14, racerSlotNext);
+                racerSlotNext = racerSlotNext + 1;
             }
-            var_s0 = *(void **)((char *)var_s0 + 0x20);
-        } while (var_s0 != NULL);
+            node = *(void **)((char *)node + 0x20);
+        } while (node != NULL);
     }
     D_800C2E68 = 0;
 }

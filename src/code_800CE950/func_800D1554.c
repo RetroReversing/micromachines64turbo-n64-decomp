@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,74 +14,74 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002FCDC(s32, s32, s32, s32); /* extern */
-s32 func_80066C7C(s32);                     /* extern */
-s32 func_80066C94(s32);                     /* extern */
-s32 func_80066CB0(s32, s32);                /* extern */
-s32 func_800CEA20(void *);                      /* extern */
-extern s32 D_800B8560;
-extern s32 D_800FFC70;
+s32 playSfxAtPosition(s32, s32, s32, s32); /* extern */
+s32 clearSlideBannerFlag(s32);                     /* extern */
+s32 setSlideBannerFlag(s32);                     /* extern */
+s32 setBannerSlotPos(s32, s32);                /* extern */
+s32 freeObjectNode(void *);                      /* extern */
+extern s32 sequenceState;
+extern s32 gBannerPhase;
 
-void func_800D1554(void *arg0) {
-    s32 var_s1;
-    s32 var_v0_2;
-    u16 temp_v0;
-    u16 temp_v1;
-    s32 var_v0_3;
+/* Per-frame update for a race slide banner: counts frames, eases its Y position and speed toward the banner's rest point, then frees it once its timed slide-out ends. */
+void func_800D1554(void *banner) {
+    s32 frameCount;
+    s32 stepOffset;
+    u16 frameU16;
+    u16 newSpeed;
+    s32 newVel;
   s32 __repair_narrow_temp_v1;
 
-    func_80066CB0(0, arg0 + 0xC);
+    setBannerSlotPos(0, banner + 0xC);
     do {
-    (*(u16 *)((s8 *)arg0 + 0x14)) = (*(u16 *)((s8 *)arg0 + 0x14)) + 1;
-    temp_v0 = (*(u16 *)((s8 *)arg0 + 0x14));
-    var_s1 = (s16) temp_v0;
+    (*(u16 *)((s8 *)banner + 0x14)) = (*(u16 *)((s8 *)banner + 0x14)) + 1;
+    frameU16 = (*(u16 *)((s8 *)banner + 0x14));
+    frameCount = (s16) frameU16;
     } while (0);
-    if ((D_800B8560 >= 2) || (D_800FFC70 != 4)) {
-        if (var_s1 < 0x78) {
-            (*(u16 *)((s8 *)arg0 + 0x14)) = 0x78U;
-            var_s1 = 0x78;
+    if ((sequenceState >= 2) || (gBannerPhase != 4)) {
+        if (frameCount < 0x78) {
+            (*(u16 *)((s8 *)banner + 0x14)) = 0x78U;
+            frameCount = 0x78;
         }
     }
-    if (var_s1 < 0x1B) {
-        (*(s16 *)((s8 *)arg0 + 0xE)) = (s16) ((u16) (*(s16 *)((s8 *)arg0 + 0xE)) + ((s16) (*(u16 *)((s8 *)arg0 + 0x12)) / 256));
+    if (frameCount < 0x1B) {
+        (*(s16 *)((s8 *)banner + 0xE)) = (s16) ((u16) (*(s16 *)((s8 *)banner + 0xE)) + ((s16) (*(u16 *)((s8 *)banner + 0x12)) / 256));
     } else {
-        if (var_s1 < 0x78) {
-            temp_v1 = ((s16) ((*(u16 *)((s8 *)arg0 + 0x12)) + ((0x8E - (*(s16 *)((s8 *)arg0 + 0xE))) * ((var_s1 * 8) - 0x48))) * 5) / 6;
-            (*(u16 *)((s8 *)arg0 + 0x12)) = temp_v1;
-            __repair_narrow_temp_v1 = (s16) temp_v1;
-            var_v0_2 = __repair_narrow_temp_v1 + 0x80;
-            if (var_v0_2 < 0) {
-                var_v0_2 = __repair_narrow_temp_v1 + 0x17F;
+        if (frameCount < 0x78) {
+            newSpeed = ((s16) ((*(u16 *)((s8 *)banner + 0x12)) + ((0x8E - (*(s16 *)((s8 *)banner + 0xE))) * ((frameCount * 8) - 0x48))) * 5) / 6;
+            (*(u16 *)((s8 *)banner + 0x12)) = newSpeed;
+            __repair_narrow_temp_v1 = (s16) newSpeed;
+            stepOffset = __repair_narrow_temp_v1 + 0x80;
+            if (stepOffset < 0) {
+                stepOffset = __repair_narrow_temp_v1 + 0x17F;
             }
-            (*(s16 *)((s8 *)arg0 + 0xE)) = (s16) ((u16) (*(s16 *)((s8 *)arg0 + 0xE)) + (var_v0_2 >> 8));
-            if (var_s1 & 8) {
-                if (!(var_s1 & 7)) {
-                    func_8002FCDC(0x30, 0, 0x80, 0);
+            (*(s16 *)((s8 *)banner + 0xE)) = (s16) ((u16) (*(s16 *)((s8 *)banner + 0xE)) + (stepOffset >> 8));
+            if (frameCount & 8) {
+                if (!(frameCount & 7)) {
+                    playSfxAtPosition(0x30, 0, 0x80, 0);
                 }
-                func_80066C94(0);
+                setSlideBannerFlag(0);
             } else {
-                func_80066C7C(0);
+                clearSlideBannerFlag(0);
             }
         } else {
-            if (var_s1 == 0x78) {
-                func_80066C94(0);
-                var_v0_3 = -2U;
+            if (frameCount == 0x78) {
+                setSlideBannerFlag(0);
+                newVel = -2U;
                 goto block_21;
             }
-            if (var_s1 >= 0x79) {
-                (*(s16 *)((s8 *)arg0 + 0xE)) = (s16) ((u16) (*(s16 *)((s8 *)arg0 + 0xE)) + (*(u16 *)((s8 *)arg0 + 0x12)));
-                var_v0_3 = (*(u16 *)((s8 *)arg0 + 0x12)) - 2;
+            if (frameCount >= 0x79) {
+                (*(s16 *)((s8 *)banner + 0xE)) = (s16) ((u16) (*(s16 *)((s8 *)banner + 0xE)) + (*(u16 *)((s8 *)banner + 0x12)));
+                newVel = (*(u16 *)((s8 *)banner + 0x12)) - 2;
 block_21:
-                (*(u16 *)((s8 *)arg0 + 0x12)) = var_v0_3;
+                (*(u16 *)((s8 *)banner + 0x12)) = newVel;
             }
         }
     }
-    if ((*(s16 *)((s8 *)arg0 + 0xE)) < -0xC8) {
-        (*(s16 *)((s8 *)arg0 + 0xE)) = -0xC8;
+    if ((*(s16 *)((s8 *)banner + 0xE)) < -0xC8) {
+        (*(s16 *)((s8 *)banner + 0xE)) = -0xC8;
     }
-    if (var_s1 == 0xA0) {
-        func_80066C7C(0);
-        func_800CEA20(arg0);
+    if (frameCount == 0xA0) {
+        clearSlideBannerFlag(0);
+        freeObjectNode(banner);
     }
 }
-

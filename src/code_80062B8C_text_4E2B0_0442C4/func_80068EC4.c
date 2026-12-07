@@ -14,19 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80068E88();                              /* extern */
-void *func_800D6824(M2C_UNK, s32, M2C_UNK, M2C_UNK); /* extern */
+void *allocTriggerNode();                              /* extern */
+void *spawnTrackMarker(M2C_UNK, s32, M2C_UNK, M2C_UNK); /* extern */
 
-void func_80068EC4(s16 arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void *temp_v0;
+/* Takes a trigger node with allocTriggerNode and spawns a track marker for it at racerPos; the node records markerIndex and the marker's link is cleared. */ void func_80068EC4(s16 markerIndex, M2C_UNK racerPos, M2C_UNK markerArg, M2C_UNK markerParam) {
+    void *trigger;
 
-    do { temp_v0 = func_80068E88(); } while (0);
-    if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, M2C_UNK **, 4) = func_800D6824(arg1, arg0 & 0xFFFF, arg2, arg3);
-        do { M2C_FIELD(temp_v0, s16 *, 0) = arg0; } while (0);
-        do { M2C_FIELD(temp_v0, s16 *, 8) = -1; } while (0);
-        do { M2C_FIELD(temp_v0, s16 *, 0xA) = -1; } while (0);
-        do { M2C_FIELD(M2C_FIELD(temp_v0, M2C_UNK **, 4), s8 *, 0x44) = 0; } while (0);
+    do { trigger = allocTriggerNode(); } while (0);
+    if (trigger != NULL) {
+        M2C_FIELD(trigger, M2C_UNK **, 4) = spawnTrackMarker(racerPos, markerIndex & 0xFFFF, markerArg, markerParam);
+        do { M2C_FIELD(trigger, s16 *, 0) = markerIndex; } while (0);
+        do { M2C_FIELD(trigger, s16 *, 8) = -1; } while (0);
+        do { M2C_FIELD(trigger, s16 *, 0xA) = -1; } while (0);
+        do { M2C_FIELD(M2C_FIELD(trigger, M2C_UNK **, 4), s8 *, 0x44) = 0; } while (0);
     }
 }
 

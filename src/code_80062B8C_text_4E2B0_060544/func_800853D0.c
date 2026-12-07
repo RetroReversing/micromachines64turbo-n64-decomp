@@ -2,19 +2,19 @@
 #line 1 "func.c"
 typedef struct {
     u8 pad00[0x2C];
-    f32 field2C;
+    f32 startValue;
     u8 pad30[0x20];
-    f32 field50;
+    f32 latchedValue;
     u8 pad54[0x64];
-    u8 fieldB8;
-} Rec_func_800853D0;
-u8 *func_800853D0(void *arg0, u8 *arg1)
+    u8 flag;
+} ReadFlagRecord;
+
+/* Reads one flag byte from the command stream into the record; when the flag is set, latches the start value. Returns the advanced stream pointer. */
+u8 *func_800853D0(void *rec, u8 *stream)
 {
-    ((Rec_func_800853D0 *)arg0)->fieldB8 = (u8)*arg1++;
-    if (((Rec_func_800853D0 *)arg0)->fieldB8 != 0) {
-        ((Rec_func_800853D0 *)arg0)->field50 = ((Rec_func_800853D0 *)arg0)->field2C;
+    ((ReadFlagRecord *)rec)->flag = (u8)*stream++;
+    if (((ReadFlagRecord *)rec)->flag != 0) {
+        ((ReadFlagRecord *)rec)->latchedValue = ((ReadFlagRecord *)rec)->startValue;
     }
-    return arg1;
+    return stream;
 }
-
-

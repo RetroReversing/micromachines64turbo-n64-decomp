@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800BD9A0[];
+extern s32 gMappedPadButtons[];
 
-s32 func_800685BC(s32 arg0) {
-    return D_800BD9A0[arg0];
+/* Returns the mapped pad button word for the given player from gMappedPadButtons. */ s32 func_800685BC(s32 player) {
+    return gMappedPadButtons[player];
 }
 

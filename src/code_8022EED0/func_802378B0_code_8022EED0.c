@@ -1,117 +1,117 @@
-#include "decompdecomp_sync_3e21fd0916485f23e2ff.h"
+#include "decompdecomp_sync_0d70065572118eecd75d.h"
 #line 1 "func.c"
-void *func_8002CC90(void);
-s32 func_80234648_code_8022EED0(f32, f32, u8 *, u8 *, u8 *, u8 *);
-void func_80235680_code_8022EED0(s32);
-s32 func_80236E40_code_8022EED0(u8, s32);
-extern void *D_80096A0C;
+void *getPadInput(void);
+s32 lookupTrackCell(f32, f32, u8 *, u8 *, u8 *, u8 *);
+void initAiRacerSlot(s32);
+s32 stepRacerCommand(u8, s32);
+extern void *gameState;
 extern f64 D_8022E520;
-extern char D_80257AF0[];
-extern char D_80257AF4[];
-extern char D_80257AFC[];
-extern char D_80257B10[];
-extern unsigned char D_80257B14[];
-extern char D_80257B1C[];
-extern unsigned char D_80257B22[];
-extern u8 D_8025A5E8;
-void func_802378B0_code_8022EED0(void)
+extern char aiRacerSlots[];
+extern char aiPosX[];
+extern char aiPosZ[];
+extern char aiPathPtr[];
+extern unsigned char aiPathIndex[];
+extern char aiTimer[];
+extern unsigned char aiMode[];
+extern u8 cachedRacerCount;
+/* Per-frame AI racer update: spawns and retires slots as the racer count changes, checks each racer's track cell, and advances its command path. */ void func_802378B0_code_8022EED0(void)
 {
-  char *__base_D_80257AF0;
-  u8 sp18;
-  u8 sp19;
-  u8 sp1A;
-  u8 sp1B;
-  s32 temp_a0_2;
-  s32 temp_a0_4;
-  s32 temp_a0_5;
-  s32 temp_s0;
-  s32 temp_s0_2;
+  char *slotBase;
+  u8 cellType;
+  u8 cellArg1;
+  u8 cellArg2;
+  u8 cellArg3;
+  s32 slotOffsetA;
+  s32 slotOffsetB;
+  s32 slotOffsetC;
+  s32 slotOffset;
+  s32 pathSlotOffset;
   s32 var_a1;
-  s32 var_s1;
-  s32 var_v1;
-  s32 var_v1_2;
-  u32 temp_v1;
-  u32 temp_v1_shift;
-  u8 *temp_v1_2;
-  u8 temp_a0;
-  void *temp_a0_3;
-  func_8002CC90();
-  temp_a0 = *((u8 *) (((s8 *) D_80096A0C) + 0x6E));
-  temp_v1 = temp_a0 & 0xFF;
-  if ((temp_v1 != D_8025A5E8) && (((u8) D_8025A5E8) < temp_v1))
+  s32 slot;
+  s32 biasedX;
+  s32 nextSlot;
+  u32 racerCount;
+  u32 cellX;
+  u8 *pathPtr;
+  u8 racerCountByte;
+  void *pathCmdPtr;
+  getPadInput();
+  racerCountByte = *((u8 *) (((s8 *) gameState) + 0x6E));
+  racerCount = racerCountByte & 0xFF;
+  if ((racerCount != cachedRacerCount) && (((u8) cachedRacerCount) < racerCount))
   {
-    D_8025A5E8 = temp_a0;
-    if (temp_v1 != 1)
+    cachedRacerCount = racerCountByte;
+    if (racerCount != 1)
     {
-      var_s1 = 1;
+      slot = 1;
       do
       {
-        func_80235680_code_8022EED0(var_s1 & 0xFF);
-        var_s1 += 1;
+        initAiRacerSlot(slot & 0xFF);
+        slot += 1;
       }
-      while ((var_s1 & 0xFF) != (temp_a0 & 0xFF));
+      while ((slot & 0xFF) != (racerCountByte & 0xFF));
     }
   }
-  var_s1 = 1;
+  slot = 1;
   do
   {
-    temp_s0 = (var_s1 & 0xFF) * 0x3C;
-    func_80234648_code_8022EED0((var_v1 = 1, *((f32 *) (D_80257AF4 + temp_s0))), *((f32 *) (D_80257AFC + temp_s0)), &sp18, &sp19, &sp1A, &sp1B);
-    var_v1 = (s32) ((f64)(*((f32 *) (D_80257AF4 + temp_s0))) + D_8022E520);
-    if (var_v1 < 0)
+    slotOffset = (slot & 0xFF) * 0x3C;
+    lookupTrackCell((biasedX = 1, *((f32 *) (aiPosX + slotOffset))), *((f32 *) (aiPosZ + slotOffset)), &cellType, &cellArg1, &cellArg2, &cellArg3);
+    biasedX = (s32) ((f64)(*((f32 *) (aiPosX + slotOffset))) + D_8022E520);
+    if (biasedX < 0)
     {
-      var_v1 += 0x1F;
+      biasedX += 0x1F;
     }
-    temp_v1_shift = ((u32) var_v1) >> 5;
-    temp_a0_2 = (var_s1 & 0xFF) * 0x3C;
+    cellX = ((u32) biasedX) >> 5;
+    slotOffsetA = (slot & 0xFF) * 0x3C;
     do
     {
-      if ((*((s32 *) (D_80257B10 + temp_a0_2))) != 0)
+      if ((*((s32 *) (aiPathPtr + slotOffsetA))) != 0)
       {
-        if (((*(D_80257B22 + temp_a0_2)) == 1) && ((sp18 == 1) & (((temp_v1_shift & 0xFF) == 0xF))))
+        if (((*(aiMode + slotOffsetA)) == 1) && ((cellType == 1) & (((cellX & 0xFF) == 0xF))))
         {
-          *((s32 *) (D_80257B10 + temp_a0_2)) = 0;
-          *((u8 *) (((s8 *) D_80096A0C) + 0x6E)) -= 1;
+          *((s32 *) (aiPathPtr + slotOffsetA)) = 0;
+          *((u8 *) (((s8 *) gameState) + 0x6E)) -= 1;
         }
-        if ((*((u8 *) (((s8 *) D_80096A0C) + 0x6E))) == 0)
+        if ((*((u8 *) (((s8 *) gameState) + 0x6E))) == 0)
         {
-          *((u8 *) (((s8 *) D_80096A0C) + 0x6E)) = 1U;
+          *((u8 *) (((s8 *) gameState) + 0x6E)) = 1U;
         }
-        D_8025A5E8 = *((u8 *) (((s8 *) D_80096A0C) + 0x6E));
+        cachedRacerCount = *((u8 *) (((s8 *) gameState) + 0x6E));
       }
     }
     while (0);
-    var_s1 += 1;
+    slot += 1;
   }
-  while ((var_s1 & 0xFF) != 8);
-  var_s1 = 0;
-  if (D_8025A5E8 != 0)
+  while ((slot & 0xFF) != 8);
+  slot = 0;
+  if (cachedRacerCount != 0)
   {
     do
     {
-      __base_D_80257AF0 = D_80257AF0;
-      temp_s0_2 = (var_s1 & 0xFF) * 0x3C;
-      temp_v1_2 = *((s32 *) (D_80257B10 + temp_s0_2));
-      if ((temp_v1_2 != NULL) && ((*((s16 *) (D_80257B1C + temp_s0_2))) == 0))
+      slotBase = aiRacerSlots;
+      pathSlotOffset = (slot & 0xFF) * 0x3C;
+      pathPtr = *((s32 *) (aiPathPtr + pathSlotOffset));
+      if ((pathPtr != NULL) && ((*((s16 *) (aiTimer + pathSlotOffset))) == 0))
       {
-        if (func_80236E40_code_8022EED0(*temp_v1_2, var_s1 & 0xFF) & 0xFF)
+        if (stepRacerCommand(*pathPtr, slot & 0xFF) & 0xFF)
         {
-          void *temp_a1;
-          { temp_a1 = temp_s0_2 + __base_D_80257AF0; }
-          *((s8 *) (((s8 *) temp_a1) + 0x24)) = (s8) ((*(D_80257B14 + temp_s0_2)) + 1);
-          temp_a0_3 = *((s32 *) (D_80257B10 + temp_s0_2));
-          if ((*(D_80257B14 + temp_s0_2)) == (*((u8 *) (((s8 *) temp_a0_3) + 1))))
+          void *slotPtr;
+          { slotPtr = pathSlotOffset + slotBase; }
+          *((s8 *) (((s8 *) slotPtr) + 0x24)) = (s8) ((*(aiPathIndex + pathSlotOffset)) + 1);
+          pathCmdPtr = *((s32 *) (aiPathPtr + pathSlotOffset));
+          if ((*(aiPathIndex + pathSlotOffset)) == (*((u8 *) (((s8 *) pathCmdPtr) + 1))))
           {
-            *((s32 **) (((s8 *) temp_a1) + 0x20)) = (void *) (temp_a0_3 + 2);
-            *(D_80257B14 + temp_s0_2) = 0;
+            *((s32 **) (((s8 *) slotPtr) + 0x20)) = (void *) (pathCmdPtr + 2);
+            *(aiPathIndex + pathSlotOffset) = 0;
           }
         }
-        temp_a0_4 = (var_s1 & 0xFF) * 0x3C;
-        var_s1 += 1;
-        if ((*((u8 *) (*((s32 *) (D_80257B10 + temp_a0_4))))) == 0xFF)
+        slotOffsetB = (slot & 0xFF) * 0x3C;
+        slot += 1;
+        if ((*((u8 *) (*((s32 *) (aiPathPtr + slotOffsetB))))) == 0xFF)
         {
-          *((s32 *) (D_80257B10 + temp_a0_4)) = 0;
-          var_v1_2 = (unsigned short) (var_s1 & 0xFF);
+          *((s32 *) (aiPathPtr + slotOffsetB)) = 0;
+          nextSlot = (unsigned short) (slot & 0xFF);
         }
         else
         {
@@ -120,19 +120,19 @@ void func_802378B0_code_8022EED0(void)
       }
       else
       {
-        temp_a0_5 = (var_s1 & 0xFF) * 0x3C;
-        *((s16 *) (((s8 *) ((char *)(temp_a0_5 + (int) __base_D_80257AF0))) + 0x2C)) = (s16) ((*((u16 *) (D_80257B1C + temp_a0_5))) - 1);
-        var_s1 += 1;
-        if ((*((s16 *) (D_80257B1C + temp_a0_5))) < 0)
+        slotOffsetC = (slot & 0xFF) * 0x3C;
+        *((s16 *) (((s8 *) ((char *)(slotOffsetC + (int) slotBase))) + 0x2C)) = (s16) ((*((u16 *) (aiTimer + slotOffsetC))) - 1);
+        slot += 1;
+        if ((*((s16 *) (aiTimer + slotOffsetC))) < 0)
         {
-          *((s16 *) (D_80257B1C + temp_a0_5)) = 0;
+          *((s16 *) (aiTimer + slotOffsetC)) = 0;
         }
         block_28:
-        var_v1_2 = (unsigned short) (var_s1 & 0xFF);
+        nextSlot = (unsigned short) (slot & 0xFF);
 
       }
     }
-    while (var_v1_2 != D_8025A5E8);
+    while (nextSlot != cachedRacerCount);
   }
 }
 

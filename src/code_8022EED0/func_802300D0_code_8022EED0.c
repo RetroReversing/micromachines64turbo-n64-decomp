@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_800364FC();                                /* extern */
+s32 checkPadState();                                /* extern */
 
-s32 func_802300D0_code_8022EED0(void) {
-    switch (func_800364FC()) {
+/* Maps the controller state from checkPadState to the slot-selection code used by resolveSlotSelection. */ s32 func_802300D0_code_8022EED0(void) {
+    switch (checkPadState()) {
         case 0:
             return 2;
         case 1:

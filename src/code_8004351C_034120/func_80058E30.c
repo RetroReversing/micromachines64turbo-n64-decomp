@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80058E30(void *arg0, void *arg1) {
-    return M2C_FIELD(arg0, s32 *, 4) - M2C_FIELD(arg1, s32 *, 4);
+/* qsort-style comparator: orders two race entries by the word at offset 4, ascending. */ s32 func_80058E30(void *entryA, void *entryB) {
+    return M2C_FIELD(entryA, s32 *, 4) - M2C_FIELD(entryB, s32 *, 4);
 }
 

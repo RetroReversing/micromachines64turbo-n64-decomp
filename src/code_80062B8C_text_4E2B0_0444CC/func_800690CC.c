@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,102 +14,102 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002FCDC(s32, s32, s32, void *); /* extern */
-s32 func_8006F3C0(void *);                 /* extern */
-s32 func_8006F4DC(void);                    /* extern */
-s32 func_8006FCE0(void *);                 /* extern */
-s32 func_8006FDD4(void);                    /* extern */
-s32 func_8007046C(void *);                 /* extern */
-s32 func_80070548(void *);                 /* extern */
-s32 func_80070A5C(void *);                 /* extern */
-s32 func_80070C94(void *);                 /* extern */
-s32 func_80070D20(void);                    /* extern */
-s32 func_800711FC(void *);                 /* extern */
-s32 func_800713BC(void *);                 /* extern */
-s32 func_800716B0(void *);                 /* extern */
-s32 func_80071A2C(void);                    /* extern */
-s32 func_800D0B98();                            /* extern */
-extern void *D_800BE1EC;
+s32 playSfxAtPosition(s32, s32, s32, void *); /* extern */
+s32 initEventObject(void *);                 /* extern */
+s32 initRacerEventObjects(void);                    /* extern */
+s32 advanceEventTimer(void *);                 /* extern */
+s32 advanceRacerEventObjects(void);                    /* extern */
+s32 startActorEventSequence(void *);                 /* extern */
+s32 resetRacerEffectToState8(void *);                 /* extern */
+s32 startRacerEffect(void *);                 /* extern */
+s32 startRacerSceneEvent(void *);                 /* extern */
+s32 startRacerSceneEvents(void);                    /* extern */
+s32 startTimedObjectSound(void *);                 /* extern */
+s32 resetRacerEffectToState10(void *);                 /* extern */
+s32 resetRacerEffectToState11(void *);                 /* extern */
+s32 startRacerHudScenes(void);                    /* extern */
+s32 spawnJitterOnIdleRacers();                            /* extern */
+extern void *activeTriggerList;
 
-void func_800690CC(void *arg0, s32 arg1) {
-    s32 temp_s1;
-    s32 var_a1;
-    s32 var_a0;
-    u16 temp_v0;
-    void *var_v1;
+/* Runs the action of a trigger record for an actor, unless the actor is already in activeTriggerList; then sets the trigger's owner and timer and plays a sound at the actor. */
+void func_800690CC(void *actor, s32 triggerRec) {
+    s32 trigger;
+    s32 actorId;
+    s32 actorRegistered;
+    u16 triggerType;
+    void *node;
 
-    
-    temp_s1 = (arg1);
-    var_v1 = D_800BE1EC;
-    var_a0 = 0;
-    if (var_v1 != NULL) {
-        var_a1 = (*(s16 *)((s8 *)arg0 + 0x216));
+    trigger = triggerRec;
+    node = activeTriggerList;
+    actorRegistered = 0;
+    if (node != NULL) {
+        actorId = (*(s16 *)((s8 *)actor + 0x216));
         do {
-            if ((*(s16 *)((s8 *)var_v1 + 8)) == var_a1) {
-                var_a0 = 1;
+            if ((*(s16 *)((s8 *)node + 8)) == actorId) {
+                actorRegistered = 1;
             }
-            var_v1 = (*(s32 **)((s8 *)var_v1 + 0xC));
-        } while (var_v1 != NULL);
+            node = (*(s32 **)((s8 *)node + 0xC));
+        } while (node != NULL);
     }
-    if (!(var_a0 & 0xFF)) {
-        temp_v0 = (*(u16 *)((s8 *)temp_s1 + 0));
-        switch (temp_v0) {
+    if (!(actorRegistered & 0xFF)) {
+        triggerType = (*(u16 *)((s8 *)trigger + 0));
+        switch (triggerType) {
         case 1:
-            func_8006F3C0(arg0);
+            initEventObject(actor);
             break;
         case 2:
-            func_8006FCE0(arg0);
+            advanceEventTimer(actor);
             break;
         case 5:
-            func_8007046C(arg0);
-            (*(u8 *)((s8 *)arg0 + 0x260)) = 1;
+            startActorEventSequence(actor);
+            (*(u8 *)((s8 *)actor + 0x260)) = 1;
             break;
         case 6:
-            func_80070A5C(arg0);
+            startRacerEffect(actor);
             break;
         case 7:
-            func_80070C94(arg0);
+            startRacerSceneEvent(actor);
             break;
         case 3:
         case 8:
-            func_80070548(arg0);
+            resetRacerEffectToState8(actor);
             break;
         case 9:
-            func_800711FC(arg0);
+            startTimedObjectSound(actor);
             break;
         case 10:
-            func_800713BC(arg0);
+            resetRacerEffectToState10(actor);
             break;
         case 11:
-            func_800716B0(arg0);
+            resetRacerEffectToState11(actor);
             break;
         case 12:
-            func_8006F4DC();
+            initRacerEventObjects();
 block_21:
-            func_800D0B98();
+            spawnJitterOnIdleRacers();
             break;
         case 13:
-            func_8006FDD4();
+            advanceRacerEventObjects();
             goto block_21;
         case 14:
-            func_80070D20();
+            startRacerSceneEvents();
             goto block_21;
         case 15:
-            func_80071A2C();
+            startRacerHudScenes();
             {
-            func_800D0B98();break;}
+            spawnJitterOnIdleRacers();break;}
         }
-        if ((*(s32 **)((s8 *)temp_s1 + 4)) != NULL) {
-            (*(s16 *)((s8 *)temp_s1 + 8)) = (u16) (*(s16 *)((s8 *)arg0 + 0x216));
-            (*(u8 *)((s8 *)(*(s32 **)((s8 *)(*(s32 **)((s8 *)temp_s1 + 4)) + 0x58)) + 0x6E)) = 0;
-            (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_s1 + 4)) + 0x46)) = 0xFFFF;
-            if ((u16) (*(u16 *)((s8 *)temp_s1 + 0)) >= 0xCU) {
-                (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_s1 + 4)) + 0x5E)) = 0x258;
+        if ((*(s32 **)((s8 *)trigger + 4)) != NULL) {
+            (*(s16 *)((s8 *)trigger + 8)) = (u16) (*(s16 *)((s8 *)actor + 0x216));
+            (*(u8 *)((s8 *)(*(s32 **)((s8 *)(*(s32 **)((s8 *)trigger + 4)) + 0x58)) + 0x6E)) = 0;
+            (*(u16 *)((s8 *)(*(s32 **)((s8 *)trigger + 4)) + 0x46)) = 0xFFFF;
+            if ((u16) (*(u16 *)((s8 *)trigger + 0)) >= 0xCU) {
+                (*(u16 *)((s8 *)(*(s32 **)((s8 *)trigger + 4)) + 0x5E)) = 0x258;
             } else {
-                (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_s1 + 4)) + 0x5E)) = 0x12C;
+                (*(u16 *)((s8 *)(*(s32 **)((s8 *)trigger + 4)) + 0x5E)) = 0x12C;
             }
         }
-        func_8002FCDC(0x1E, 0, 0x80, arg0 + 0xD4);
+        playSfxAtPosition(0x1E, 0, 0x80, actor + 0xD4);
     }
 }
 

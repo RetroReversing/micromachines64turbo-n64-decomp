@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 typedef struct 
 {
@@ -13,13 +13,13 @@ typedef struct
   short unk16;
 } Record_D_80248130;
 extern Record_D_80248130 D_80248130;
-s32 func_80029B4C();
-s32 func_800E76F4();
-s32 func_800E775C();
-s32 func_8022EED0_code_8022EED0();
+s32 normalizeVec3();
+s32 initRacerSlotEntries();
+s32 setRacerSlotData();
+s32 initCameraSystem();
 s32 func_80230C30_code_8022EED0();
-s32 func_80230EE4_code_8022EED0();
-s32 func_80235840_code_8022EED0();
+s32 computeTrackSegmentNormal();
+s32 initAiRacers();
 extern char D_3036C68[];
 extern s32 D_80094268;
 extern s32 D_80100AC4;
@@ -42,7 +42,7 @@ extern Slot_80246C48 D_80246C48[];
 extern char D_80246C4C[];
 extern char D_80246C50[];
 extern u8 D_80246F24;
-extern char D_80248160[];
+extern char trackNormalBytes[];
 extern char D_80248161[];
 extern char D_80248162[];
 extern s32 D_8024C2E0;
@@ -56,7 +56,7 @@ inline static int inline_fn(s16 arg0)
 }
 
 #define var_s2_2 var_s2
-void func_80230630_code_8022EED0(void)
+/* Sets up the track cell grid and object slots, then queues their display-list commands. */ void func_80230630_code_8022EED0(void)
 {
   f32 sp10[3];
   f32 sp20[3];
@@ -64,18 +64,18 @@ void func_80230630_code_8022EED0(void)
   s16 temp_v0;
   s16 temp_v0_2;
   s16 temp_v0_4;
-  s16 var_s0;
-  s32 var_s1;
+  s16 col;
+  s32 row;
   s16 var_s2;
-  s16 var_s3;
+  s16 subIndex;
   
   s16 var_v0_5;
   s32 temp_a0;
   s32 temp_s0;
-  s32 temp_s0_2;
+  s32 entryOffset;
   s32 temp_s0_3;
   s32 temp_s1;
-  s32 temp_v1_2;
+  s32 cellOffset;
   s32 temp_v1_3;
   s32 var_s2_3;
   s32 var_v0;
@@ -90,31 +90,31 @@ void func_80230630_code_8022EED0(void)
   void *var_a0;
   int temp;
   int temp2;
-  var_s1 = 0;
+  row = 0;
   D_802440C4 = 0xFFFF;
   D_80100AC4 = 8;
-  func_80235840_code_8022EED0();
-  func_8022EED0_code_8022EED0();
+  initAiRacers();
+  initCameraSystem();
   do {
-    var_s0 = 0;
+    col = 0;
     do {
-      if (((s16)var_s1 == 0) | (var_s0 == 0) || ((s16)var_s1 == 0x39) | (var_s0 == 0x31)) {
-        temp_v1_2 = (s16)var_s1 * 3 + var_s0 * 0xAB;
-        D_80248160[temp_v1_2] = 0;
-        D_80248161[temp_v1_2] = 0x7F;
-        D_80248162[temp_v1_2] = 0;
+      if (((s16)row == 0) | (col == 0) || ((s16)row == 0x39) | (col == 0x31)) {
+        cellOffset = (s16)row * 3 + col * 0xAB;
+        trackNormalBytes[cellOffset] = 0;
+        D_80248161[cellOffset] = 0x7F;
+        D_80248162[cellOffset] = 0;
       } else {
-        func_80230EE4_code_8022EED0((u16)var_s1, (u16)var_s0);
+        computeTrackSegmentNormal((u16)row, (u16)col);
       }
-      ++var_s0;
-    } while (var_s0 != 0x31);
-    temp = var_s1 + 1;
-    var_s1 = temp;
+      ++col;
+    } while (col != 0x31);
+    temp = row + 1;
+    row = temp;
   } while ((s16)temp != 0x39);
   sp20[0] = D_8022E290;
   sp20[1] = D_8022E294;
   sp20[2] = D_8022E298;
-  func_80029B4C(sp20, sp10);
+  normalizeVec3(sp20, sp10);
   D_80248130.unk0 = sp10[0];
   D_80248130.unk4 = sp10[1];
   D_80248130.unk8 = sp10[2];
@@ -131,21 +131,21 @@ void func_80230630_code_8022EED0(void)
 do
   {
     temp_s0 = var_s2 * 0x14;
-    func_800E76F4((var_s2 * 0x4D0) + D_8024C2E0, *((s32 *) (D_802468C8 + temp_s0)), 0, 2U);
+    initRacerSlotEntries((var_s2 * 0x4D0) + D_8024C2E0, *((s32 *) (D_802468C8 + temp_s0)), 0, 2U);
     if ((*((s32 *) (D_802468C8 + temp_s0))) == D_3036C68)
     {
       if (var_s2 == 1)
       {
         var_a0 = D_8024C2E0 + 0x4D0;
         var_a1 = D_E09E230;
-        func_800E775C(var_a0, var_a1, 0);
+        setRacerSlotData(var_a0, var_a1, 0);
       }
       else
       {
         temp = (var_s2 * 0x4D0) + D_8024C2E0;
         var_a1 = D_E09E2E0;
         var_a0 = temp;
-        func_800E775C(var_a0, var_a1, 0);
+        setRacerSlotData(var_a0, var_a1, 0);
       }
     }
     else
@@ -153,13 +153,13 @@ do
     {
       var_a0 = (var_s2 * 0x4D0) + D_8024C2E0;
       var_a1 = D_E09FB30;
-      func_800E775C(var_a0, var_a1, 0);
+      setRacerSlotData(var_a0, var_a1, 0);
     }
     else
     {
       var_a0 = (var_s2 * 0x4D0) + D_8024C2E0;
       var_a1 = D_E09E0E8;
-      func_800E775C(var_a0, var_a1, 0);
+      setRacerSlotData(var_a0, var_a1, 0);
     }
     temp_v0_3 = inline_fn(var_s2) + D_8024C2E0;
     *((f32 *) (((char *) temp_v0_3) + 0x3B8)) = (f32) D_8022E29C;
@@ -177,20 +177,20 @@ do
     if ((temp_a1 & 0xFF) != 0xFA)
     {
       *(D_802468BE + temp_a0) = D_80246F24;
-      var_s3 = 0;
+      subIndex = 0;
       if ((*(D_802468BD + temp_a0)) != 0)
       {
         do
         {
           temp_s1_2 = (D_80246F24 * 0x4D0) + D_8024C2E0;
-          temp_s0_2 = ((temp_a1 & 0xFF) + var_s3) * 0x14;
-          func_800E76F4(temp_s1_2, *((s32 *) (D_80246C40 + temp_s0_2)), 0, *((D_80245C48 + 0x1000) + temp_s0_2));
-          func_800E775C(temp_s1_2, *((s32 *) (D_80246C44 + temp_s0_2)), 0);
-          *((f32 *) (((char *) temp_s1_2) + 0x3B8)) = *((f32 *) (D_80246C4C + temp_s0_2));
-          *((u16 *) (((char *) temp_s1_2) + 0x3BC)) = (u16) (*((u16 *) (D_80246C50 + temp_s0_2)));
+          entryOffset = ((temp_a1 & 0xFF) + subIndex) * 0x14;
+          initRacerSlotEntries(temp_s1_2, *((s32 *) (D_80246C40 + entryOffset)), 0, *((D_80245C48 + 0x1000) + entryOffset));
+          setRacerSlotData(temp_s1_2, *((s32 *) (D_80246C44 + entryOffset)), 0);
+          *((f32 *) (((char *) temp_s1_2) + 0x3B8)) = *((f32 *) (D_80246C4C + entryOffset));
+          *((u16 *) (((char *) temp_s1_2) + 0x3BC)) = (u16) (*((u16 *) (D_80246C50 + entryOffset)));
           D_80246F24 += 1;
-          temp_v0_4 = var_s3 + 1;
-          var_s3 = temp_v0_4;
+          temp_v0_4 = subIndex + 1;
+          subIndex = temp_v0_4;
         }
         while (temp_v0_4 != (*(D_802468BD + (((var_s2_2 << 2) + var_s2_2) << 2))));
       }
@@ -209,8 +209,8 @@ temp_v1_3 = var_s2_2 * 16;
       *(D_80246325 + temp_v1_3) = D_80246F24;
       temp_s1_2 = (D_80246F24 * 0x4D0) + D_8024C2E0;
       temp_s0_3 = temp_a0_2 * 0x14;
-      func_800E76F4(temp_s1_2, *((s32 *) (D_80246C40 + temp_s0_3)), 0, D_80246C48[temp_a0_2].f0);
-      func_800E775C(temp_s1_2, *((s32 *) (D_80246C44 + temp_s0_3)), 1);
+      initRacerSlotEntries(temp_s1_2, *((s32 *) (D_80246C40 + temp_s0_3)), 0, D_80246C48[temp_a0_2].f0);
+      setRacerSlotData(temp_s1_2, *((s32 *) (D_80246C44 + temp_s0_3)), 1);
       *((f32 *) (((char *) temp_s1_2) + 0x3B8)) = *((f32 *) (D_80246C4C + temp_s0_3));
       *((u16 *) (((char *) temp_s1_2) + 0x3BC)) = (u16) (*((u16 *) (D_80246C50 + temp_s0_3)));
       D_80246F24 += 1;

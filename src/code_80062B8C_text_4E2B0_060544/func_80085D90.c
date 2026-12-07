@@ -23,7 +23,7 @@ typedef struct {
     s8 mD6;
 } Rec_func_80085D90_arg0;
 
-s32 func_80085D90(void *arg0, s32 arg1) {
-    (((Rec_func_80085D90_arg0 *) arg0)->mD6) = 1;
-    return arg1;
+/* Sets the flag byte at offset 0xD6 of a record to 1 and returns the second argument unchanged. */ s32 func_80085D90(void *record, s32 result) {
+    (((Rec_func_80085D90_arg0 *) record)->mD6) = 1;
+    return result;
 }

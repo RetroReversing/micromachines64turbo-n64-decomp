@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80248110;
-extern M2C_UNK D_80248114;
+extern M2C_UNK slotSelectFlags;
+extern M2C_UNK slotSelectAux;
 
 void func_80230080_code_8022EED0(void) {
     s32 temp_v1;
@@ -31,9 +31,9 @@ void func_80230080_code_8022EED0(void) {
     s8 *temp2;
 
     var_a1 = 0;
-    base1 = (s32)&D_80248110;
+    base1 = (s32)&slotSelectFlags;
     val = 1;
-    base2 = (s32)&D_80248114;
+    base2 = (s32)&slotSelectAux;
     do {
         var_a0 = 0;
 loop_2:

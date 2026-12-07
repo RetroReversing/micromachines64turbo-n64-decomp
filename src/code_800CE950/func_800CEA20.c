@@ -1,33 +1,34 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 typedef struct Node {
   char pad[8];
   struct Node *next;
 } Node;
-extern Node *D_80108744;
-extern Node *D_80108748;
-extern s32 D_80108750;
-void func_800CEA20(Node *arg0)
+extern Node *freeObjectNodeList;
+extern Node *activeObjectList;
+extern s32 raceStageCounter;
+
+/* Unlinks a node from the active object list and pushes it onto the free list. */
+void func_800CEA20(Node *node)
 {
   Node *cur;
-  cur = D_80108748;
-  if (cur == arg0)
+  cur = activeObjectList;
+  if (cur == node)
   {
-    D_80108748 = arg0->next;
+    activeObjectList = node->next;
   }
   else
   {
-    while ((cur->next != arg0) & (cur != NULL))
+    while ((cur->next != node) & (cur != NULL))
     {
       cur = cur->next;
     }
     if (cur != NULL)
     {
-      cur->next = arg0->next;
+      cur->next = node->next;
     }
   }
-  arg0->next = D_80108744;
-  D_80108744 = arg0;
-  D_80108750 += 1;
+  node->next = freeObjectNodeList;
+  freeObjectNodeList = node;
+  raceStageCounter += 1;
 }
-

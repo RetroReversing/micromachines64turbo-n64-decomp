@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,40 +14,40 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800690CC(void *, void *);              /* extern */
-extern void *D_800BE1EC;
+M2C_UNK dispatchTriggerEvent(void *, void *);              /* extern */
+extern void *activeTriggerList;
 
 int abs(int);
-void func_80068F50(void *arg0) {
-    s32 temp_s2;
-    s32 var_v0;
-    s32 var_v0_2;
-    s32 var_v0_3;
-    void *temp_a0;
-    void *temp_s1;
-    void *var_a1;
+/* Walks the active trigger list and dispatches each trigger inside the object's box that passes its checks. */ void func_80068F50(void *object) {
+    s32 rangeZ;
+    s32 dx;
+    s32 dy;
+    s32 dz;
+    void *triggerPos;
+    void *nextTrigger;
+    void *trigger;
 
-    if ((M2C_FIELD(arg0, u8 *, 0x130) == 0) && (M2C_FIELD(arg0, u16 *, 0x160) == 0) && (M2C_FIELD(arg0, u8 *, 0x12E) == 0)) {
-        var_a1 = D_800BE1EC;
-        temp_s2 = (-(M2C_FIELD(arg0, s32 *, 0x1C) >= 0x3A99) & 0xFA00) | 0x3200;
-        if (var_a1 != NULL) {
+    if ((M2C_FIELD(object, u8 *, 0x130) == 0) && (M2C_FIELD(object, u16 *, 0x160) == 0) && (M2C_FIELD(object, u8 *, 0x12E) == 0)) {
+        trigger = activeTriggerList;
+        rangeZ = (-(M2C_FIELD(object, s32 *, 0x1C) >= 0x3A99) & 0xFA00) | 0x3200;
+        if (trigger != NULL) {
             do {
-                temp_s1 = M2C_FIELD(var_a1, M2C_UNK **, 0xC);
-                if (M2C_FIELD(var_a1, s16 *, 8) < 0) {
-                    temp_a0 = M2C_FIELD(var_a1, M2C_UNK **, 4);
-                    var_v0 = abs(M2C_FIELD(arg0, s32 *, 0) - M2C_FIELD(temp_a0, s32 *, 0));
-                    if (var_v0 < 0x3200) {
-                        var_v0_2 = abs(M2C_FIELD(arg0, s32 *, 4) - M2C_FIELD(temp_a0, s32 *, 4));
-                        if (var_v0_2 < 0x3200) {
-                            var_v0_3 = abs(M2C_FIELD(arg0, s32 *, 8) - M2C_FIELD(temp_a0, s32 *, 8));
-                            if ((var_v0_3 < temp_s2) && (((M2C_FIELD(var_a1, s16 *, 0xA) != M2C_FIELD(arg0, s16 *, 0x216)) && ((u16) M2C_FIELD(var_a1, u16 *, 0) < 0xCU)) || (M2C_FIELD(M2C_FIELD(var_a1, M2C_UNK **, 4), u16 *, 0x5E) == 0))) {
-                                func_800690CC(arg0, var_a1);
+                nextTrigger = M2C_FIELD(trigger, M2C_UNK **, 0xC);
+                if (M2C_FIELD(trigger, s16 *, 8) < 0) {
+                    triggerPos = M2C_FIELD(trigger, M2C_UNK **, 4);
+                    dx = abs(M2C_FIELD(object, s32 *, 0) - M2C_FIELD(triggerPos, s32 *, 0));
+                    if (dx < 0x3200) {
+                        dy = abs(M2C_FIELD(object, s32 *, 4) - M2C_FIELD(triggerPos, s32 *, 4));
+                        if (dy < 0x3200) {
+                            dz = abs(M2C_FIELD(object, s32 *, 8) - M2C_FIELD(triggerPos, s32 *, 8));
+                            if ((dz < rangeZ) && (((M2C_FIELD(trigger, s16 *, 0xA) != M2C_FIELD(object, s16 *, 0x216)) && ((u16) M2C_FIELD(trigger, u16 *, 0) < 0xCU)) || (M2C_FIELD(M2C_FIELD(trigger, M2C_UNK **, 4), u16 *, 0x5E) == 0))) {
+                                dispatchTriggerEvent(object, trigger);
                             }
                         }
                     }
                 }
-                var_a1 = temp_s1;
-            } while (var_a1 != NULL);
+                trigger = nextTrigger;
+            } while (trigger != NULL);
         }
     }
 }

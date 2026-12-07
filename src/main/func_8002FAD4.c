@@ -1,21 +1,21 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_8002FA20();
-s32 func_80088164();
-s32 func_8008850C();
-s32 func_800886D4();
-extern char D_B00D97B0[];
+s32 dmaRomToRam();
+s32 relocateAssetSegment();
+s32 relocateVoiceRecord();
+s32 setSegmentRecordLink();
+extern char gAuxOverlayRomEnd[];
 extern char D_B00DB4D0[];
 extern char D_B011DDD0[];
-extern char D_B011EDF0[];
+extern char segmentARomStart[];
 
-void func_8002FAD4(s32 arg0, s32 arg1) {
-    func_8002FA20(D_B00D97B0, arg0, D_B00DB4D0 - (s32) &D_B00D97B0);
-    func_8002FA20(D_B011DDD0, arg1, D_B011EDF0 - (s32) &D_B011DDD0);
+/* Copies two ROM segments into RAM, then relocates the asset pointers in both loaded regions. */ void func_8002FAD4(s32 ramCodeBase, s32 ramDataBase) {
+    dmaRomToRam(gAuxOverlayRomEnd, ramCodeBase, D_B00DB4D0 - (s32) &gAuxOverlayRomEnd);
+    dmaRomToRam(D_B011DDD0, ramDataBase, segmentARomStart - (s32) &D_B011DDD0);
     do { } while (0);
-    func_80088164(arg0, D_B00DB4D0);
-    func_8008850C(arg1);
-    func_800886D4(arg1, arg0);
+    relocateAssetSegment(ramCodeBase, D_B00DB4D0);
+    relocateVoiceRecord(ramDataBase);
+    setSegmentRecordLink(ramDataBase, ramCodeBase);
 }
 

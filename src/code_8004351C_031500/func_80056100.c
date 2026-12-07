@@ -1,13 +1,13 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
+#include "decompdecomp_sync_c4f6524442afd6f65d9a.h"
 #line 1 "func.c"
-s32 func_80031B14();
-s32 func_800684A0();
-s32 func_80068578();
-s32 func_800685E4();
-extern s32 D_80096520;
-extern void *D_80096A0C;
-extern s8 D_800BBC70[];
-extern u8 D_800BBC79;
+s32 playSfx();
+s32 getPadPressedBits();
+s32 findRawPadSlotWithButtons();
+s32 clearMenuPickSlots();
+extern s32 prevPadPressedBits;
+extern void *gameState;
+extern s8 menuPickedIds[];
+extern u8 menuPickCount;
 
 typedef struct {
     u8 pad0[0x70];
@@ -18,55 +18,55 @@ typedef struct {
     u8 f297B[0x10];
 } MMState;
 
-s32 func_80056100(void)
+/* On a fresh A press, picks or un-picks the menu slot under the cursor, updating the picked-ID lists for the current menu; returns 1 when the pick state changed. */ s32 func_80056100(void)
 {
-  s32 temp_v0;
-  s32 temp_v0_2;
-  s32 temp;
-  s32 temp_v1;
-  s32 temp_s0;
-  s32 temp_v1_2;
-  s32 i;
-  s32 c;
-  s32 count;
+  s32 padPressed;
+  s32 padPressedMasked;
+  s32 changedBits;
+  s32 newPresses;
+  s32 slotIndex;
+  s32 menuState;
+  s32 j;
+  s32 pickedId;
+  s32 pickCount;
   s32 pad[6];
-  temp_v0 = func_800684A0();
-  temp = (temp_v0 & 0xFFFF) ^ D_80096520;
-  temp_v0_2 = temp_v0 & 0xFFFF;
-  temp_v1 = temp & temp_v0_2;
-  D_80096520 = temp_v0_2;
-  if (temp_v1 & 0x1000)
+  padPressed = getPadPressedBits();
+  changedBits = (padPressed & 0xFFFF) ^ prevPadPressedBits;
+  padPressedMasked = padPressed & 0xFFFF;
+  newPresses = changedBits & padPressedMasked;
+  prevPadPressedBits = padPressedMasked;
+  if (newPresses & 0x1000)
   {
-    func_80031B14(6);
-    temp_s0 = func_80068578(0x1000);
-    if (((MMState *)D_80096A0C)->f71 == 2)
+    playSfx(6);
+    slotIndex = findRawPadSlotWithButtons(0x1000);
+    if (((MMState *)gameState)->f71 == 2)
     {
-      count = D_800BBC79;
-      if (count > 0)
+      pickCount = menuPickCount;
+      if (pickCount > 0)
       {
-        c = D_800BBC70[temp_s0];
-        i = 0;
+        pickedId = menuPickedIds[slotIndex];
+        j = 0;
         do
         {
-          if (c == i)
+          if (pickedId == j)
           {
             return 0;
           }
-          i++;
+          j++;
         }
-        while (i < D_800BBC79);
+        while (j < menuPickCount);
       }
-      D_800BBC70[temp_s0] = D_800BBC79;
+      menuPickedIds[slotIndex] = menuPickCount;
       return 1;
     }
-    temp_v1_2 = ((MMState *)D_80096A0C)->f70;
-    if (temp_v1_2 != 9)
+    menuState = ((MMState *)gameState)->f70;
+    if (menuState != 9)
     {
-      if (temp_v1_2 < 10)
+      if (menuState < 10)
       {
-        if (temp_v1_2 < 5)
+        if (menuState < 5)
         {
-          if (temp_v1_2 < 3)
+          if (menuState < 3)
           {
             goto generic;
           }
@@ -74,50 +74,50 @@ s32 func_80056100(void)
         }
         goto generic;
       }
-      if (temp_v1_2 == 10)
+      if (menuState == 10)
       {
         goto clear;
       }
       goto generic;
     }
-    count = D_800BBC79;
-    if (count > 0)
+    pickCount = menuPickCount;
+    if (pickCount > 0)
     {
-      i = 0;
+      j = 0;
       do
       {
-        if (((MMState *)D_80096A0C)->f2964[i / 2] == temp_s0)
+        if (((MMState *)gameState)->f2964[j / 2] == slotIndex)
         {
           return 0;
         }
-        i += 2;
+        j += 2;
       }
-      while (i < D_800BBC79);
+      while (j < menuPickCount);
     }
-    ((MMState *)D_80096A0C)->f2964[D_800BBC79 / 2] = temp_s0;
+    ((MMState *)gameState)->f2964[menuPickCount / 2] = slotIndex;
     return 1;
     clear:
-    func_800685E4(D_800BBC70);
+    clearMenuPickSlots(menuPickedIds);
 
-    D_800BBC70[temp_s0] = 0;
+    menuPickedIds[slotIndex] = 0;
     return 1;
     generic:
-    count = D_800BBC79;
+    pickCount = menuPickCount;
 
-    if (count > 0)
+    if (pickCount > 0)
     {
-      i = 0;
+      j = 0;
       do
       {
-        if (((MMState *)D_80096A0C)->f297B[i] == temp_s0)
+        if (((MMState *)gameState)->f297B[j] == slotIndex)
         {
           return 0;
         }
-        i++;
+        j++;
       }
-      while (i < D_800BBC79);
+      while (j < menuPickCount);
     }
-    ((MMState *)D_80096A0C)->f297B[D_800BBC79] = temp_s0;
+    ((MMState *)gameState)->f297B[menuPickCount] = slotIndex;
     return 1;
   }
   return 0;

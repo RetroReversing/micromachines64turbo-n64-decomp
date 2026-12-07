@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002CC90();                            /* extern */
-M2C_UNK func_8022EF54_code_8022EED0();              /* extern */
-extern s8 D_80247E40;
+M2C_UNK getPadInput();                            /* extern */
+M2C_UNK updateFlyCamera();              /* extern */
+extern s8 gAuxOverlayBssStart;
 
-void func_8022F444_code_8022EED0(s32 arg0) {
-    func_8002CC90();
-    if ((arg0 & 0xFF) == 2) {
-        D_80247E40 = 1;
-        func_8022EF54_code_8022EED0();
+/* Polls pad input and, when command is 2, flags the overlay and updates the fly camera. */ void func_8022F444_code_8022EED0(s32 command) {
+    getPadInput();
+    if ((command & 0xFF) == 2) {
+        gAuxOverlayBssStart = 1;
+        updateFlyCamera();
     }
 }
 

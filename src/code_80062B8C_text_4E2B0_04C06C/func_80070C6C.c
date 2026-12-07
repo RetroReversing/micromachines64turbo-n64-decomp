@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80044B70(s16);                         /* extern */
+M2C_UNK releaseSlot(s16);                         /* extern */
 
-void func_80070C6C(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x24A) = 0;
-    func_80044B70(M2C_FIELD(arg0, s16 *, 0x25A));
+/* Clears the object's 16-bit flag at 0x24A and releases the slot whose id is stored at 0x25A. */ void func_80070C6C(void *obj) {
+    M2C_FIELD(obj, s16 *, 0x24A) = 0;
+    releaseSlot(M2C_FIELD(obj, s16 *, 0x25A));
 }
 

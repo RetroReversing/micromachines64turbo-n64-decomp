@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,34 +14,33 @@ typedef s32 M2C_UNK32;
 #endif
 
 s8 func_8005CC8C();
-s16 func_800DB984();
-s32 func_800DBFBC();
-extern char D_8011745E[];
+s16 allocPolySlot();
+s32 isPolyPoolNearlyFull();
+extern char polyVertRows[];
 
-s32 func_800DCF1C(s32 arg0, s32 arg1, s32 arg2, s16 arg3) {
-    s16 var_s1;
-    void *temp_s0;
+/* Writes one poly vertex row for a slot: uses the given slot, or allocates one when slotIndex is -1. Sets its position (z pulled back by 0x1E), white opaque colour and draw flags, and sets the extra flag byte when isPolyPoolNearlyFull allows it. Returns the slot index. */
+s32 func_800DCF1C(s32 x, s32 y, s32 z, s16 slotIndex) {
+    s16 slot;
+    void *vertex;
 
-    var_s1 = arg3;
-    if ((arg3 != -1) || (var_s1 = func_800DB984(1, 3), (var_s1 != arg3))) {
-        temp_s0 = (void *)(s32)var_s1;
-        temp_s0 = ((s32)temp_s0 * 0x24) + D_8011745E;
-        M2C_FIELD(temp_s0, s16 *, 0) = arg0;
-        M2C_FIELD(temp_s0, s16 *, 2) = arg1;
-        M2C_FIELD(temp_s0, s16 *, 4) = (s16) (arg2 - 0x1E);
-        M2C_FIELD(temp_s0, u8 *, 6) = 0xFF;
-        M2C_FIELD(temp_s0, u8 *, 7) = 0xFF;
-        M2C_FIELD(temp_s0, u8 *, 8) = 0xFF;
-        M2C_FIELD(temp_s0, u8 *, 9) = 0xFF;
-        M2C_FIELD(temp_s0, s16 *, 0xC) = 0xA0;
-        M2C_FIELD(temp_s0, s8 *, 0x10) = 0;
-        M2C_FIELD(temp_s0, s8 *, 0x12) = 0;
-        M2C_FIELD(temp_s0, s8 *, 0x13) = 1;
-        if (!(func_800DBFBC() & 0xFF)) {
-            M2C_FIELD(temp_s0, s8 *, 0x11) = func_8005CC8C(temp_s0, 1, 6, 0, 0x1E, 1, 2, 4, 0x2D);
+    slot = slotIndex;
+    if ((slotIndex != -1) || (slot = allocPolySlot(1, 3), (slot != slotIndex))) {
+        vertex = (void *)(s32)slot;
+        vertex = ((s32)vertex * 0x24) + polyVertRows;
+        M2C_FIELD(vertex, s16 *, 0) = x;
+        M2C_FIELD(vertex, s16 *, 2) = y;
+        M2C_FIELD(vertex, s16 *, 4) = (s16) (z - 0x1E);
+        M2C_FIELD(vertex, u8 *, 6) = 0xFF;
+        M2C_FIELD(vertex, u8 *, 7) = 0xFF;
+        M2C_FIELD(vertex, u8 *, 8) = 0xFF;
+        M2C_FIELD(vertex, u8 *, 9) = 0xFF;
+        M2C_FIELD(vertex, s16 *, 0xC) = 0xA0;
+        M2C_FIELD(vertex, s8 *, 0x10) = 0;
+        M2C_FIELD(vertex, s8 *, 0x12) = 0;
+        M2C_FIELD(vertex, s8 *, 0x13) = 1;
+        if (!(isPolyPoolNearlyFull() & 0xFF)) {
+            M2C_FIELD(vertex, s8 *, 0x11) = func_8005CC8C(vertex, 1, 6, 0, 0x1E, 1, 2, 4, 0x2D);
         }
     }
-    return (s32) (var_s1 << 0x10) >> 0x10;
+    return (s32) (slot << 0x10) >> 0x10;
 }
-
-

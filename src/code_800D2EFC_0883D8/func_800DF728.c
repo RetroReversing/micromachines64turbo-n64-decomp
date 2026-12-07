@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,8 +16,8 @@ typedef s32 M2C_UNK32;
 
 s32 osVirtualToPhysical(void *);                          /* extern */
 typedef struct { s32 w0; s32 w1; } CursorRec8;
-extern struct { CursorRec8 *block; } D_800AD1E4;
-extern void *D_800AD200;
+extern struct { CursorRec8 *block; } gfxCursor;
+extern void *renderState;
 extern u16 D_8011EAD0[];
 extern u16 D_8011EAD2[];
 extern u16 D_8011EAD4[];
@@ -27,130 +27,130 @@ extern u16 D_8011EB12[];
 extern u16 D_8011EB14[];
 extern u16 D_8011EB16[];
 
-void func_800DF728(s32 arg0, s32 arg1) {
-  s32 temp_a2;
-  s32 temp_s0;
-  s32 temp_s0_2;
-  s32 temp_s1;
-  s32 temp_v0_2;
-  s32 var_a0;
-  s32 var_t0;
-  CursorRec8 *temp_a0_2;
-  void *temp_s3;
+/* Appends quadCount quads: writes 4 vertices per quad into the vertex buffer, then queues the G_VTX load and two G_TRI2 per quad. */
+void func_800DF728(s32 zValue, s32 quadCount) {
+  s32 vtxSegAddr;
+  s32 vtxPhysBase;
+  s32 vtxPhysBase2;
+  s32 quadTotal;
+  s32 countByte;
+  s32 vtxIdx;
+  s32 i;
+  CursorRec8 *dlCmd;
+  void *vtxBuf;
   void *temp_v0;
-  CursorRec8 *temp_v1;
-  CursorRec8 *temp_v1_2;
-  temp_s3 = (*(s32 **)((s8 *)D_800AD200 + 0x1130C));
-  temp_s1 = arg1 & 0xFF;
-  (*(s32 **)((s8 *)D_800AD200 + 0x1130C)) = (void *) ((u32) (temp_s1 << 6) + (u32) temp_s3);
-  temp_s0 = osVirtualToPhysical(temp_s3);
-  temp_s0_2 = (temp_s0 - osVirtualToPhysical(D_800AD200)) + 0x01000000;
-  var_t0 = 0;
-  if (temp_s1 != 0)
+  CursorRec8 *dl1;
+  CursorRec8 *dl2;
+  vtxBuf = (*(s32 **)((s8 *)renderState + 0x1130C));
+  quadTotal = quadCount & 0xFF;
+  (*(s32 **)((s8 *)renderState + 0x1130C)) = (void *) ((u32) (quadTotal << 6) + (u32) vtxBuf);
+  vtxPhysBase = osVirtualToPhysical(vtxBuf);
+  vtxPhysBase2 = (vtxPhysBase - osVirtualToPhysical(renderState)) + 0x01000000;
+  i = 0;
+  if (quadTotal != 0)
   {
 do
     {
-      (*(u16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0)) = D_8011EAD0[var_t0 & 0xFFFF];
-      (*(u16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 2)) = D_8011EB10[var_t0 & 0xFFFF];
-      (*(s16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 4)) = arg0;
-      (*(s16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 6)) = 0;
-      (*(s16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 8)) = 0;
-      (*(s16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0xA)) = 0;
-      (*(u8 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0xC)) = 0xFF;
-      (*(u8 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0xD)) = 0xFF;
-      (*(u8 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0xE)) = 0xFF;
-      (*(u8 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0xF)) = 0xFF;
-      (*(u16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x10)) = D_8011EAD2[var_t0 & 0xFFFF];
-      (*(u16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x12)) = D_8011EB12[var_t0 & 0xFFFF];
-      (*(s16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x14)) = arg0;
-      (*(s16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x16)) = 0;
-      (*(s16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x18)) = 0x800;
-      (*(s16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x1A)) = 0;
-      (*(u8 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x1C)) = 0xFF;
-      (*(u8 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x1D)) = 0xFF;
-      (*(u8 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x1E)) = 0xFF;
-      (*(u8 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x1F)) = 0xFF;
-      (*(u16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x20)) = D_8011EAD4[var_t0 & 0xFFFF];
-      (*(u16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x22)) = D_8011EB14[var_t0 & 0xFFFF];
-      (*(s16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x24)) = arg0;
-      (*(s16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x26)) = 0;
-      (*(s16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x28)) = 0x800;
-      (*(s16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x2A)) = 0x800;
-      (*(u8 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x2C)) = 0xFF;
-      (*(u8 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x2D)) = 0xFF;
-      (*(u8 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x2E)) = 0xFF;
-      (*(u8 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x2F)) = 0xFF;
-      (*(u16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x30)) = D_8011EAD6[var_t0 & 0xFFFF];
-      (*(u16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x32)) = D_8011EB16[var_t0 & 0xFFFF];
-      (*(s16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x34)) = arg0;
-      (*(s16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x36)) = 0;
-      (*(s16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x38)) = 0;
-      (*(s16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x3A)) = 0x800;
-      (*(u8 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x3C)) = 0xFF;
-      (*(u8 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x3D)) = 0xFF;
-      (*(u8 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x3E)) = 0xFF;
-      (*(u8 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x3F)) = 0xFF;
-      var_t0 += 4;
+      (*(u16 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0)) = D_8011EAD0[i & 0xFFFF];
+      (*(u16 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 2)) = D_8011EB10[i & 0xFFFF];
+      (*(s16 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 4)) = zValue;
+      (*(s16 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 6)) = 0;
+      (*(s16 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 8)) = 0;
+      (*(s16 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0xA)) = 0;
+      (*(u8 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0xC)) = 0xFF;
+      (*(u8 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0xD)) = 0xFF;
+      (*(u8 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0xE)) = 0xFF;
+      (*(u8 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0xF)) = 0xFF;
+      (*(u16 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0x10)) = D_8011EAD2[i & 0xFFFF];
+      (*(u16 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0x12)) = D_8011EB12[i & 0xFFFF];
+      (*(s16 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0x14)) = zValue;
+      (*(s16 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0x16)) = 0;
+      (*(s16 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0x18)) = 0x800;
+      (*(s16 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0x1A)) = 0;
+      (*(u8 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0x1C)) = 0xFF;
+      (*(u8 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0x1D)) = 0xFF;
+      (*(u8 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0x1E)) = 0xFF;
+      (*(u8 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0x1F)) = 0xFF;
+      (*(u16 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0x20)) = D_8011EAD4[i & 0xFFFF];
+      (*(u16 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0x22)) = D_8011EB14[i & 0xFFFF];
+      (*(s16 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0x24)) = zValue;
+      (*(s16 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0x26)) = 0;
+      (*(s16 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0x28)) = 0x800;
+      (*(s16 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0x2A)) = 0x800;
+      (*(u8 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0x2C)) = 0xFF;
+      (*(u8 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0x2D)) = 0xFF;
+      (*(u8 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0x2E)) = 0xFF;
+      (*(u8 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0x2F)) = 0xFF;
+      (*(u16 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0x30)) = D_8011EAD6[i & 0xFFFF];
+      (*(u16 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0x32)) = D_8011EB16[i & 0xFFFF];
+      (*(s16 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0x34)) = zValue;
+      (*(s16 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0x36)) = 0;
+      (*(s16 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0x38)) = 0;
+      (*(s16 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0x3A)) = 0x800;
+      (*(u8 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0x3C)) = 0xFF;
+      (*(u8 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0x3D)) = 0xFF;
+      (*(u8 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0x3E)) = 0xFF;
+      (*(u8 *)((s8 *)(((i & 0xFFFF) * 0x10) + vtxBuf) + 0x3F)) = 0xFF;
+      i += 4;
     }
-    while ((var_t0 & 0xFFFF) < ((arg1 & 0xFF) * 4));
+    while ((i & 0xFFFF) < ((quadCount & 0xFF) * 4));
   }
-  temp_a0_2 = (D_800AD1E4.block)++;
-  temp_v0_2 = arg1 & 0xFF;
+  dl1 = (gfxCursor.block)++;
+  countByte = quadCount & 0xFF;
   do
   {
-    temp_a0_2->w0 = (s32) ((((temp_v0_2 << 0xC) | ((temp_v0_2 << 6) - 1)) & 0xFFFF) | 0x04000000);
+    dl1->w0 = (s32) ((((countByte << 0xC) | ((countByte << 6) - 1)) & 0xFFFF) | 0x04000000);
   }
   while (0);
-  temp_a0_2->w1 = temp_s0_2;
-  var_t0 = 0; if (arg1 & 0xFF)
+  dl1->w1 = vtxPhysBase2;
+  i = 0; if (quadCount & 0xFF)
   {
     do
     {
-      temp_v1 = (D_800AD1E4.block)++;
+      dl2 = (gfxCursor.block)++;
       loop_goto_1:
       {
-        temp_v1->w0 = (s32) (((var_t0 & 7) << 8) | 0xBB000001);
+        dl2->w0 = (s32) (((i & 7) << 8) | 0xBB000001);
       }
       if (0)
       {
           goto loop_goto_1;
       }
-      temp_v1->w1 = 0x80008000;
-      temp_a2 = (var_t0 & 0xFFFF) * 4;
-      temp_v1_2 = (D_800AD1E4.block)++;
-      if ((temp_a2 & 0xFFFF) == 0)
+      dl2->w1 = 0x80008000;
+      vtxIdx = (i & 0xFFFF) * 4;
+      dlCmd = (gfxCursor.block)++;
+      if ((vtxIdx & 0xFFFF) == 0)
       {
-        temp_v1_2->w0 = 0xB1000204;
+        dlCmd->w0 = 0xB1000204;
       }
       else
       {
-        if ((temp_a2 & 0xFFFF) == 1)
+        if ((vtxIdx & 0xFFFF) == 1)
         {
-          temp_v1_2->w0 = 0xB1040602;
+          dlCmd->w0 = 0xB1040602;
         }
         else
         {
-          temp_v1_2->w0 = (s32) ((((((temp_a2 & 0xFFFF) + 2) * 2) & 0xFF) << 0x10) | (((temp_a2 & 0xFFFF) << 9) & 0xF800) | ((((temp_a2 & 0xFFFF) + 1) * 2) & 0xFF) | 0xB1000000);
+          dlCmd->w0 = (s32) ((((((vtxIdx & 0xFFFF) + 2) * 2) & 0xFF) << 0x10) | (((vtxIdx & 0xFFFF) << 9) & 0xF800) | ((((vtxIdx & 0xFFFF) + 1) * 2) & 0xFF) | 0xB1000000);
         }
       }
-      if ((temp_a2 & 0xFFFF) == 0)
+      if ((vtxIdx & 0xFFFF) == 0)
       {
-        temp_v1_2->w1 = 0x406;
+        dlCmd->w1 = 0x406;
       }
       else
       {
-        if ((temp_a2 & 0xFFFF) == 1)
+        if ((vtxIdx & 0xFFFF) == 1)
         {
-          temp_v1_2->w1 = 0x60802;
+          dlCmd->w1 = 0x60802;
         }
         else
         {
-          temp_v1_2->w1 = (s32) ((((((temp_a2 & 0xFFFF) + 3) * 2) & 0xFF) << 0x10) | (((temp_a2 & 0xFFFF) << 9) & 0xF800) | ((((temp_a2 & 0xFFFF) + 2) * 2) & 0xFF));
+          dlCmd->w1 = (s32) ((((((vtxIdx & 0xFFFF) + 3) * 2) & 0xFF) << 0x10) | (((vtxIdx & 0xFFFF) << 9) & 0xF800) | ((((vtxIdx & 0xFFFF) + 2) * 2) & 0xFF));
         }
       }
-      var_t0 += 1;
+      i += 1;
     }
-    while ((u32) (var_t0 & 0xFFFF) < (u32) (arg1 & 0xFF));
+    while ((u32) (i & 0xFFFF) < (u32) (quadCount & 0xFF));
   }
 }
-

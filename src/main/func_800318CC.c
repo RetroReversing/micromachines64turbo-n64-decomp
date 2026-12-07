@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,23 +14,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002F9D0(M2C_UNK *, s8);                   /* extern */
-s32 func_80087950(M2C_UNK);                         /* extern */
-M2C_UNK func_80087A4C(s32, M2C_UNK);                /* extern */
-M2C_UNK func_80087C70(s32, M2C_UNK);                /* extern */
-M2C_UNK func_80087E34(s32, f32);                /* extern */
-extern s32 D_80093998;
-extern M2C_UNK D_801CE6C0;
+s32 tryAllocVoiceSlot(M2C_UNK *, s8);                   /* extern */
+s32 countSlotsByFilter(M2C_UNK);                         /* extern */
+M2C_UNK setGroupSlotState(s32, M2C_UNK);                /* extern */
+M2C_UNK setSlotLevelByObjectId(s32, M2C_UNK);                /* extern */
+M2C_UNK setOwnedSlotOffset(s32, f32);                /* extern */
+extern s32 trackedSlotObject;
+extern M2C_UNK slotObjectTemplate;
 
-void func_800318CC(s8 arg0) {
+/* Replaces the tracked slot object with a new one of the given type, if there is room among the slots: releases the old object, spawns the new one, and sets its offset and level. */ void func_800318CC(s8 objectType) {
 
-    if ((func_80087950(3) < 0x18) && (arg0 != -1)) {
-        if (D_80093998 != 0) {
-            func_80087A4C(D_80093998, 0);
+    if ((countSlotsByFilter(3) < 0x18) && (objectType != -1)) {
+        if (trackedSlotObject != 0) {
+            setGroupSlotState(trackedSlotObject, 0);
         }
-        D_80093998 = func_8002F9D0(&D_801CE6C0, arg0);
-        func_80087E34(D_80093998, 5.0f);
-        func_80087C70(D_80093998, 0x100);
+        trackedSlotObject = tryAllocVoiceSlot(&slotObjectTemplate, objectType);
+        setOwnedSlotOffset(trackedSlotObject, 5.0f);
+        setSlotLevelByObjectId(trackedSlotObject, 0x100);
     }
 }
 

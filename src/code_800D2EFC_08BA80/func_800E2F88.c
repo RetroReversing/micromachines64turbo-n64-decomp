@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800E2DA0();                                /* extern */
-extern f32 D_80122530[];
+s32 getSortEntryIndex();                                /* extern */
+extern f32 objectDepthTable[];
 
-void func_800E2F88(s32 arg0, s32 arg1) {
-    D_80122530[func_800E2DA0(arg0, arg1)] = (f32) arg1;
+/* Stores a depth value in objectDepthTable at the sort index derived from the object's address. */ void func_800E2F88(s32 object, s32 depth) {
+    objectDepthTable[getSortEntryIndex(object, depth)] = (f32) depth;
 }
 

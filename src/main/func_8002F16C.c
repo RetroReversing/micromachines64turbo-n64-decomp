@@ -1,116 +1,116 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_8002FCDC();
-s32 func_80038D1C();
-s32 func_8004077C();
-extern u8 D_8009328F;
-extern u8 D_80093290;
-extern u8 D_80093291;
-extern u8 D_80093292;
-extern u8 D_80093293;
-extern u8 D_80093294;
-extern u8 D_80093295;
-extern s8 D_80093296;
-extern s8 D_80093297;
-extern s8 D_80093298;
-extern s8 D_80093299;
-extern s8 D_8009329A;
-extern s8 D_8009329B;
-extern s8 D_8009329C;
-extern s32 D_800932A8;
-extern u32 D_800932AC;
-extern char D_800932C0[];
-extern s8 D_8009444C;
-extern s32 D_800AD194;
-extern s32 D_800B2FD8;
+s32 playSfxAtPosition();
+void flushRaceObjectQueue();
+void advanceRaceObjectFrame();
+extern u8 cheatToggle0;
+extern u8 cheatToggle2;
+extern u8 cheatToggle3;
+extern u8 cheatToggle4;
+extern u8 cheatToggle5;
+extern u8 cheatToggle6;
+extern u8 cheatToggle7;
+extern s8 cheatPending0;
+extern s8 cheatPending2;
+extern s8 cheatPending3;
+extern s8 cheatPending4;
+extern s8 cheatPending5;
+extern s8 cheatPending6;
+extern s8 cheatPending7;
+extern s32 cheatProgress;
+extern u32 cheatIndex;
+extern char cheatSequences[];
+extern s8 cameraAssistEnabled;
+extern s32 prevPadButtons;
+extern s32 cameraSwayVelocity;
 
-void func_8002F16C(s32 arg0)
+/* Tracks the eight-button cheat sequences: a sequence that is fully entered toggles its cheat and plays a sound. */
+void func_8002F16C(s32 buttons)
 {
-  s32 temp_a1;
-  s32 temp2;
-  s32 idx;
-  s32 *p;
-  u32 var_v1;
+  s32 pressed;
+  s32 nextProgress;
+  s32 progress;
+  s32 *seq;
+  u32 i;
 
-  temp_a1 = (arg0 ^ D_800AD194) & arg0;
-  D_800AD194 = arg0;
-  if (temp_a1 != 0)
+  pressed = (buttons ^ prevPadButtons) & buttons;
+  prevPadButtons = buttons;
+  if (pressed != 0)
   {
-    if (D_800932AC == (-1U))
+    if (cheatIndex == (-1U))
     {
-      for (var_v1 = 0; (s32) var_v1 < 8; var_v1 += 1)
+      for (i = 0; (s32) i < 8; i += 1)
       {
-        if (*(s32 *)(D_800932C0 + (var_v1 << 5)) == temp_a1)
+        if (*(s32 *)(cheatSequences + (i << 5)) == pressed)
         {
-          D_800932A8 = 1;
-          D_800932AC = var_v1;
+          cheatProgress = 1;
+          cheatIndex = i;
         }
       }
       return;
     }
-    p = (s32 *)(D_800932C0 + (D_800932AC << 5));
-    idx = D_800932A8;
-    if (p[idx] == temp_a1)
+    seq = (s32 *)(cheatSequences + (cheatIndex << 5));
+    progress = cheatProgress;
+    if (seq[progress] == pressed)
     {
-      temp2 = idx + 1;
-      D_800932A8 = temp2;
-      if (temp2 == 8)
+      nextProgress = progress + 1;
+      cheatProgress = nextProgress;
+      if (nextProgress == 8)
       {
-        func_8002FCDC(1, 0, 0x80, 0);
-        switch (D_800932AC)
+        playSfxAtPosition(1, 0, 0x80, 0);
+        switch (cheatIndex)
         {
           case 0:
-            D_8009328F = D_8009328F == 0;
-            D_80093296 = 1;
+            cheatToggle0 = cheatToggle0 == 0;
+            cheatPending0 = 1;
             break;
           case 1:
-            func_8004077C();
+            advanceRaceObjectFrame();
             break;
           case 2:
-            D_80093290 = D_80093290 == 0;
-            D_80093297 = 1;
-            D_8009444C = 1;
-            D_800B2FD8 = -0x1F40;
+            cheatToggle2 = cheatToggle2 == 0;
+            cheatPending2 = 1;
+            cameraAssistEnabled = 1;
+            cameraSwayVelocity = -0x1F40;
             break;
           case 3:
-            D_80093291 = D_80093291 == 0;
-            D_80093298 = 1;
+            cheatToggle3 = cheatToggle3 == 0;
+            cheatPending3 = 1;
             break;
           case 4:
-            D_80093292 = D_80093292 == 0;
-            D_80093299 = 1;
-            func_80038D1C();
+            cheatToggle4 = cheatToggle4 == 0;
+            cheatPending4 = 1;
+            flushRaceObjectQueue();
             break;
           case 5:
-            D_80093293 = D_80093293 == 0;
-            D_8009329A = 1;
+            cheatToggle5 = cheatToggle5 == 0;
+            cheatPending5 = 1;
             break;
           case 6:
-            D_80093294 = D_80093294 == 0;
-            D_8009329B = 1;
+            cheatToggle6 = cheatToggle6 == 0;
+            cheatPending6 = 1;
             break;
           case 7:
-            D_80093295 = D_80093295 == 0;
-            D_8009329C = 1;
+            cheatToggle7 = cheatToggle7 == 0;
+            cheatPending7 = 1;
             break;
         }
-        D_800932A8 = 0;
-        D_800932AC = -1U;
+        cheatProgress = 0;
+        cheatIndex = -1U;
       }
     }
     else
     {
-      D_800932A8 = 0;
-      D_800932AC = -1U;
-      for (var_v1 = 0; (s32) var_v1 < 8; var_v1 += 1)
+      cheatProgress = 0;
+      cheatIndex = -1U;
+      for (i = 0; (s32) i < 8; i += 1)
       {
-        if (*(s32 *)(D_800932C0 + (var_v1 << 5)) == temp_a1)
+        if (*(s32 *)(cheatSequences + (i << 5)) == pressed)
         {
-          D_800932A8 = 1;
-          D_800932AC = var_v1;
+          cheatProgress = 1;
+          cheatIndex = i;
         }
       }
     }
   }
 }
-

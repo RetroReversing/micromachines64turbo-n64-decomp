@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-/* identical to func_8006F4DC (matched), with its names changed by decompdecomp */
+/* identical to initRacerEventObjects (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,29 +15,29 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002FCDC();
-s32 func_8007195C();
-extern s32 D_80093274;
-extern char D_802081A8[];
+s32 playSfxAtPosition();
+s32 startRacerHudScene();
+extern s32 raceObjectCount;
+extern char raceObjects[];
 
-void func_80071A2C(void) {
-    s32 var_s1;
+/* For each race object that is not in a special state, plays a sound at it and starts its HUD scene. */ void func_80071A2C(void) {
+    s32 i;
     s32 var_v0;
-    void *temp_s0;
+    void *racer;
 /* Inferred frame reservation; original purpose unknown. */
 char __repair_stack_padding[8];
 
-    var_s1 = 0;
-    if (D_80093274 > 0) {
+    i = 0;
+    if (raceObjectCount > 0) {
         do {
-            temp_s0 = (((((var_s1 * 4) + var_s1) * 8) - var_s1) * 0x10) + D_802081A8;
-            if ((M2C_FIELD(temp_s0, u8 *, 0x12E) == 0) && (M2C_FIELD(temp_s0, u8 *, 0x130) == 0)) {
-                func_8002FCDC(0x31, 0, 0x80, temp_s0 + 0xD4);
-                func_8007195C(temp_s0);
+            racer = (((((i * 4) + i) * 8) - i) * 0x10) + raceObjects;
+            if ((M2C_FIELD(racer, u8 *, 0x12E) == 0) && (M2C_FIELD(racer, u8 *, 0x130) == 0)) {
+                playSfxAtPosition(0x31, 0, 0x80, racer + 0xD4);
+                startRacerHudScene(racer);
             }
-            var_s1 += 1;
+            i += 1;
             
-        } while (var_s1 < D_80093274);
+        } while (i < raceObjectCount);
     }
 }
 

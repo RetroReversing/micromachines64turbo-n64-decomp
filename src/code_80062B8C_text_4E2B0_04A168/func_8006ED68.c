@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,38 +14,38 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006FA40();                            /* extern */
-s32 func_80070104();                            /* extern */
-s32 func_8007081C(void *, s32);                     /* extern */
-s32 func_800710C8();                            /* extern */
-s32 func_8007151C();                            /* extern */
-s32 func_800717C4();                            /* extern */
+s32 checkNearbyRacerBearing();                            /* extern */
+s32 checkNearbyRacerSpacing();                            /* extern */
+s32 updateRacerProximity(void *, s32);                     /* extern */
+s32 checkNearbyRacerProximity();                            /* extern */
+s32 checkNearbyRacerHeading();                            /* extern */
+s32 checkRacerBlocking();                            /* extern */
 
-void func_8006ED68(void *arg0) {
-    s32 var_a1;
-    u16 temp_v0;
+/* Runs the proximity check for the racer's current mode, unless the racer is inactive or flagged at 0x130. */ void func_8006ED68(void *racer) {
+    s32 proximityRange;
+    u16 checkMode;
 
-    if (((*(u8 *)((s8 *)arg0 + 0x98)) != 0) && ((*(u8 *)((s8 *)arg0 + 0x130)) == 0)) {
-        temp_v0 = (*(u16 *)((s8 *)arg0 + 0x24A));
-        switch (temp_v0) {
+    if (((*(u8 *)((s8 *)racer + 0x98)) != 0) && ((*(u8 *)((s8 *)racer + 0x130)) == 0)) {
+        checkMode = (*(u16 *)((s8 *)racer + 0x24A));
+        switch (checkMode) {
         case 1:
-            func_8006FA40();
+            checkNearbyRacerBearing();
             return;
         case 2:
-            func_80070104();
+            checkNearbyRacerSpacing();
             return;
         case 7:
-            func_800710C8();
+            checkNearbyRacerProximity();
             return;
         case 8:
-            var_a1 = 0x12C; 
-            func_8007081C(arg0, var_a1);
+            proximityRange = 0x12C; 
+            updateRacerProximity(racer, proximityRange);
             break;
         case 10:
-            func_8007151C();
+            checkNearbyRacerHeading();
             return;
         case 11:
-            func_800717C4();
+            checkRacerBlocking();
             return;
         case 3:
         case 4:
@@ -55,9 +55,9 @@ void func_8006ED68(void *arg0) {
         case 12:
             break;
         default:
-            var_a1 = 0x1B8;
-            if ((*(s16 *)((s8 *)arg0 + 0x11C)) == 0xE) {
-                func_8007081C(arg0, var_a1);
+            proximityRange = 0x1B8;
+            if ((*(s16 *)((s8 *)racer + 0x11C)) == 0xE) {
+                updateRacerProximity(racer, proximityRange);
             break;
             }
             break;

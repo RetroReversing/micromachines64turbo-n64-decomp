@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* identical to func_8002813C in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800AB76C in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
@@ -32,35 +32,35 @@ extern void __scExec(OSSched*, OSScTask*, OSScTask*);
 /* Called when the RSP finishes a task. A yielded graphics task is requeued so it
  * resumes later; otherwise the task is completed. Then the next RSP/RDP tasks
  * are scheduled and started. */
-void __scHandleRSP(OSSched* sched) {
-    OSScTask* task;
+/* Called when the RSP finishes a task: requeues a yielded graphics task or completes it, then schedules and starts the next RSP/RDP tasks (idleFlags: bit 1 = RSP idle, bit 0 = RDP idle). */ void __scHandleRSP(OSSched* sched) {
+    OSScTask* finishedTask;
     OSScTask* nextRspTask = 0;
     OSScTask* nextRdpTask = 0;
-    s32 schedState;
+    s32 idleFlags;
 
-    task = sched->curRSPTask;
+    finishedTask = sched->curRSPTask;
     sched->curRSPTask = 0;
 
-    if ((task->state & 0x10) && osSpTaskYielded(&task->list)) {
-        task->state |= 0x20;
-        task->totalTime += osGetTime() - task->startTime;
-        if ((task->flags & 7) == 3) {
-            task->next = sched->gfxListHead;
-            sched->gfxListHead = task;
+    if ((finishedTask->state & 0x10) && osSpTaskYielded(&finishedTask->list)) {
+        finishedTask->state |= 0x20;
+        finishedTask->totalTime += osGetTime() - finishedTask->startTime;
+        if ((finishedTask->flags & 7) == 3) {
+            finishedTask->next = sched->gfxListHead;
+            sched->gfxListHead = finishedTask;
             if (sched->gfxListTail == 0) {
-                sched->gfxListTail = task;
+                sched->gfxListTail = finishedTask;
             }
         }
     } else {
-        task->state &= ~2;
-        __scTaskComplete(sched, task);
+        finishedTask->state &= ~2;
+        __scTaskComplete(sched, finishedTask);
     }
 
-    schedState = (sched->curRSPTask == 0) << 1;
+    idleFlags = (sched->curRSPTask == 0) << 1;
     if (sched->curRDPTask == 0) {
-        schedState |= 1;
+        idleFlags |= 1;
     }
-    if (__scSchedule(sched, &nextRspTask, &nextRdpTask, schedState) != schedState) {
+    if (__scSchedule(sched, &nextRspTask, &nextRdpTask, idleFlags) != idleFlags) {
         __scExec(sched, nextRspTask, nextRdpTask);
     }
 }

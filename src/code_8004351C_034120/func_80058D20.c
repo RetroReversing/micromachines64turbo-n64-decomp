@@ -1,46 +1,47 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-void func_80058D20(s32 arg0, s32 arg1, u32 arg2, s32 (*arg3)(s32, s32)) {
+/* Exchange sort over numElems elements of elemSize bytes: for each element i, any later element j that compares below it (compare(i, j) > 0) is swapped with it byte by byte. */
+void func_80058D20(s32 arrayBase, s32 numElems, u32 elemSize, s32 (*compareFn)(s32, s32)) {
     s32 pad[2];
     s32 n;
     u32 stride;
     s32 (*cmp)(s32, s32);
     s32 base;
-    s32 var_s3;
-    s32 var_s0;
-    s32 temp_lo;
-    u32 var_a2;
-    u8 *temp_a0;
-    u8 *temp_v1;
-    u8 temp_a1;
+    s32 i;
+    s32 j;
+    s32 iOffset;
+    u32 byteIdx;
+    u8 *jByte;
+    u8 *iByte;
+    u8 tmp;
 
-    n = arg1;
-    stride = arg2;
-    cmp = arg3;
-    base = arg0;
-    var_s3 = 0;
-    while (var_s3 < n) {
-        var_s0 = n - 1;
-        if (var_s3 < var_s0) {
-            temp_lo = var_s3 * stride;
+    n = numElems;
+    stride = elemSize;
+    cmp = compareFn;
+    base = arrayBase;
+    i = 0;
+    while (i < n) {
+        j = n - 1;
+        if (i < j) {
+            iOffset = i * stride;
             do {
-                if (cmp(base + temp_lo, base + (var_s0 * stride)) > 0) {
-                    var_a2 = 0;
+                if (cmp(base + iOffset, base + (j * stride)) > 0) {
+                    byteIdx = 0;
                     if (stride != 0) {
                         do {
-                            temp_a0 = base + ((var_s0 * stride) + var_a2);
-                            temp_a1 = *temp_a0;
-                            temp_v1 = base + (temp_lo + var_a2);
-                            *temp_a0 = *temp_v1;
-                            var_a2 += 1;
-                            *temp_v1 = temp_a1;
-                        } while (var_a2 < stride);
+                            jByte = base + ((j * stride) + byteIdx);
+                            tmp = *jByte;
+                            iByte = base + (iOffset + byteIdx);
+                            *jByte = *iByte;
+                            byteIdx += 1;
+                            *iByte = tmp;
+                        } while (byteIdx < stride);
                     }
                 }
-                var_s0 -= 1;
-            } while (var_s3 < var_s0);
+                j -= 1;
+            } while (i < j);
         }
-        var_s3 += 1;
+        i += 1;
     }
 }
 

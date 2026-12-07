@@ -1,22 +1,22 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_80087A4C();
-extern char D_800AD220[];
-extern char D_800AD300[];
+s32 setGroupSlotState();
+extern char slotFadeEnabled[];
+extern char slotFadeObjectIds[];
 
-void func_80030A40(s16 arg0) {
-    s32 temp_a0;
-    s32 temp_v0;
+/* If a fade is active for the slot, clears its owned object state and resets the slot's fade flag and object id. */ void func_80030A40(s16 slot) {
+    s32 objectId;
+    s32 slotIndex;
 
-    if (*(D_800AD220 + arg0) != 0) {
-        temp_a0 = *(s32 *)(D_800AD300 + (arg0 * 4));
-        if (temp_a0 != 0) {
-            func_80087A4C(temp_a0, 0);
+    if (*(slotFadeEnabled + slot) != 0) {
+        objectId = *(s32 *)(slotFadeObjectIds + (slot * 4));
+        if (objectId != 0) {
+            setGroupSlotState(objectId, 0);
         }
-        temp_v0 = (arg0 << 0x10) >> 0x10;
-        *(D_800AD220 + temp_v0) = 0;
-        *(s32 *)(D_800AD300 + (temp_v0 * 4)) = 0;
+        slotIndex = (slot << 0x10) >> 0x10;
+        *(slotFadeEnabled + slotIndex) = 0;
+        *(s32 *)(slotFadeObjectIds + (slotIndex * 4)) = 0;
     }
 }
 

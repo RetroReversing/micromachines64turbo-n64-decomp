@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002FCDC(s32, s32, s32, s32 *); /* extern */
+s32 playSfxAtPosition(s32, s32, s32, s32 *); /* extern */
 
-void func_800D2EFC(const void *arg0) {
-    s32 sp10[3];
+/* Plays sound effect 0x35 at the three s16 position values stored at offsets 8, 0xA and 0xC of the object. */
+void func_800D2EFC(const void *object) {
+    s32 position[3];
     s16 *temp;
 
-    temp = (const s16 *)((s8 *)arg0 + 8);
-    sp10[0] = (s32) (*temp);
-    sp10[1] = (s32) (*(const s16 *)((s8 *)arg0 + 0xA));
-    sp10[2] = (s32) (*(const s16 *)((s8 *)arg0 + 0xC));
-    do { func_8002FCDC(0x35, 0, 0x80, sp10); } while (0);
+    temp = (const s16 *)((s8 *)object + 8);
+    position[0] = (s32) (*temp);
+    position[1] = (s32) (*(const s16 *)((s8 *)object + 0xA));
+    position[2] = (s32) (*(const s16 *)((s8 *)object + 0xC));
+    do { playSfxAtPosition(0x35, 0, 0x80, position); } while (0);
 }
-

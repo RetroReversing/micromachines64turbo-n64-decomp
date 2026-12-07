@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 static __inline__ u16 __repair_inline(u16 a) { return a; }
 /* machine draft (m2c) */
@@ -15,53 +15,53 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s16 D_80117432;
-extern u16 D_80117434;
-extern char D_80117458[];
-extern char D_8011745A[];
-extern char D_8011ACC0[];
-extern char D_8011ACC2[];
-extern char D_8011ACC4[];
-extern char D_8011ACC6[];
+extern s16 firstFreePolyIndex;
+extern u16 activePolyCount;
+extern char polyRecords[];
+extern char polyRows[];
+extern char drawListEntries[];
+extern char polySlotStarts[];
+extern char polySlotEnds[];
+extern char drawListPolyCount[];
 
-void func_800DBE68(s32 arg0) {
+/* Frees every polygon in one draw list slot: marks each linked polygon free, updates the free-index and count bookkeeping, then resets the slot's list head. */ void func_800DBE68(s32 drawListIndex) {
     u8 *__base_D_8011745A;
     s32 __index_D_8011745A;
-    s32 lit_FC;
-    s16 var_v0;
+    s32 freePolyState;
+    s16 polyIndex;
 
-    s32 temp_v0;
-    u32 temp_v1;
-    int temp;
+    s32 slotOffsetAll;
+    u32 slotIndex;
+    int polyOffset;
 
     __base_D_8011745A = 0;
 
-    do { temp_v1 = arg0 & 0xFF; } while (0);
-    if (temp_v1 < 0x32U)
+    do { slotIndex = drawListIndex & 0xFF; } while (0);
+    if (slotIndex < 0x32U)
     {
-      u16 temp_v1_2;
-      temp_v1_2 = temp_v1 * 8;
+      u16 slotOffset;
+      slotOffset = slotIndex * 8;
 do { } while (0);
-      if (((u8) *(D_8011ACC0 + temp_v1_2) < 5U))
+      if (((u8) *(drawListEntries + slotOffset) < 5U))
       {
-        do { var_v0 = (s16)*(u16 *)(D_8011ACC2 + temp_v1_2); } while (0);
-        while ((var_v0 != -2) & (var_v0 != -4)) {
-  s8 *temp2; lit_FC = 0xFC; temp_v1_2 = (arg0 & 0xFF) * 8;
-                temp = var_v0 * 0x24;
-                *(u8 *)(D_80117458 + temp) = lit_FC;
-                if (var_v0 < D_80117432) {
-                    D_80117432 = var_v0;
+        do { polyIndex = (s16)*(u16 *)(polySlotStarts + slotOffset); } while (0);
+        while ((polyIndex != -2) & (polyIndex != -4)) {
+  s8 *entry; freePolyState = 0xFC; slotOffset = (drawListIndex & 0xFF) * 8;
+                polyOffset = polyIndex * 0x24;
+                *(u8 *)(polyRecords + polyOffset) = freePolyState;
+                if (polyIndex < firstFreePolyIndex) {
+                    firstFreePolyIndex = polyIndex;
                 }
-                do { D_80117434 -= 1;
-                temp2 = (s8 *)(temp_v1_2 + D_8011ACC0);
-                (*(s16 *)(temp2 + 6)) = (s16) (*(u16 *)(D_8011ACC6 + temp_v1_2) - 1);
-                __index_D_8011745A = var_v0 * 0x24;
-                __base_D_8011745A = D_8011745A;
-                var_v0 = (s16) (*(u16 *)(__base_D_8011745A + __index_D_8011745A)); } while (0);
+                do { activePolyCount -= 1;
+                entry = (s8 *)(slotOffset + drawListEntries);
+                (*(s16 *)(entry + 6)) = (s16) (*(u16 *)(drawListPolyCount + slotOffset) - 1);
+                __index_D_8011745A = polyIndex * 0x24;
+                __base_D_8011745A = polyRows;
+                polyIndex = (s16) (*(u16 *)(__base_D_8011745A + __index_D_8011745A)); } while (0);
             }
-        do { do { do { temp_v0 = (arg0 & 0xFF) * 8; } while (0); } while (0); } while (0);
-        *(s16 *)(D_8011ACC2 + temp_v0) = -4;
-        *(s16 *)(D_8011ACC4 + temp_v0) = -4;
+        do { do { do { slotOffsetAll = (drawListIndex & 0xFF) * 8; } while (0); } while (0); } while (0);
+        *(s16 *)(polySlotStarts + slotOffsetAll) = -4;
+        *(s16 *)(polySlotEnds + slotOffsetAll) = -4;
       }
     }
 }

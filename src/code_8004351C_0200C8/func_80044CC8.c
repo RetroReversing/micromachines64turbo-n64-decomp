@@ -1,19 +1,19 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-extern s32 D_800B2FDC;
-extern s32 D_800B2FE8;
-extern char D_802028C8[];
+extern s32 freeSlotListHead;
+extern s32 usedSlotHead;
+extern char slotLinksA[];
 typedef struct { u32 f0; u8 pad[80]; } Slot_802028E0;
-extern Slot_802028E0 D_802028E0[];
+extern Slot_802028E0 gSlotPool[];
 
-void func_80044CC8(s32 arg0) {
-    s32 temp_v1;
-    temp_v1 = arg0 * 0x54;
-    if (*(s32 *)(D_802028C8 + temp_v1) != -1) {
-        *(s32 *)(D_802028C8 + temp_v1) = -1;
+/* Unlinks a slot from the in-use list and pushes it onto the free list. */ void func_80044CC8(s32 slotIndex) {
+    s32 slotOffset;
+    slotOffset = slotIndex * 0x54;
+    if (*(s32 *)(slotLinksA + slotOffset) != -1) {
+        *(s32 *)(slotLinksA + slotOffset) = -1;
     }
-    D_800B2FE8 = D_802028E0[arg0].f0;
-    D_802028E0[arg0].f0 = D_800B2FDC;
-    D_800B2FDC = arg0;
+    usedSlotHead = gSlotPool[slotIndex].f0;
+    gSlotPool[slotIndex].f0 = freeSlotListHead;
+    freeSlotListHead = slotIndex;
 }
 

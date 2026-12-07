@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,21 +14,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern s32 D_80125290;
 typedef struct { u16 f0; u8 pad[202]; } Slot_801DD91C;
-extern Slot_801DD91C D_801DD91C[];
+extern Slot_801DD91C gRaceHudSlots[];
 
-void func_800D3490(void) {
-    u8 temp_a0;
-    s32 temp_a1;
+/* Sets the flag on four race HUD slots to 1 when the first race counter is at least the second, and to 0 otherwise; the first slot depends on the HUD page. */ void func_800D3490(void) {
+    u8 aheadFlag;
+    s32 firstSlot;
 
-    temp_a0 = ((u32) ~((*(s32 *)((s8 *)&D_80125290 + 0)) - (*(s32 *)((s8 *)&D_80125290 + 0x10))) >> 0x1F);
-    temp_a1 = (-(D_80093278 != 2) & 6) | 2;
-    D_801DD91C[temp_a1].f0 = temp_a0;
-    D_801DD91C[temp_a1 + 1].f0 = temp_a0;
-    D_801DD91C[temp_a1 + 2].f0 = temp_a0;
-    D_801DD91C[temp_a1 + 3].f0 = temp_a0;
+    aheadFlag = ((u32) ~((*(s32 *)((s8 *)&D_80125290 + 0)) - (*(s32 *)((s8 *)&D_80125290 + 0x10))) >> 0x1F);
+    firstSlot = (-(raceHudPage != 2) & 6) | 2;
+    gRaceHudSlots[firstSlot].f0 = aheadFlag;
+    gRaceHudSlots[firstSlot + 1].f0 = aheadFlag;
+    gRaceHudSlots[firstSlot + 2].f0 = aheadFlag;
+    gRaceHudSlots[firstSlot + 3].f0 = aheadFlag;
 }
 
 

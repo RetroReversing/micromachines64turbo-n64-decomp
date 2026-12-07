@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -13,28 +13,28 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_801005D0;
+extern s32 sortQueueCount;
 extern u8 D_801005D3;
-extern char D_801225EC[];
-extern char D_801225C0[];
-extern char D_80124B40[];
-extern char D_80124B44[];
-extern f32 D_80122530[];
+extern char sortQueueFlags[];
+extern char sortQueueObjects[];
+extern char sortQueueDepths[];
+extern char sortQueueKinds[];
+extern f32 objectDepthTable[];
 extern f64 D_800CDA08;
-s32 func_800E2DA0(void);
+s32 getSortEntryIndex(void);
 
-void func_800E2FC8(s32 arg0, u8 arg1) {
-    s32 off;
-    s32 idx;
-    s32 idx8;
+/* Appends an entry to the sort queue for an object: marks its flags, records the object, and stores its depth and kind in the parallel arrays. */ void func_800E2FC8(s32 arg0, u8 object) {
+    s32 entryOffset;
+    s32 depthIndex;
+    s32 slotOffset;
 
-    off = D_801005D0 * 48;
-    M2C_FIELD(D_801225EC, s16 *, off) = 2;
-    M2C_FIELD(D_801225C0, s32 *, off) = arg1;
-    idx = func_800E2DA0();
-    idx8 = D_801005D0 * 8;
-    M2C_FIELD(D_80124B40, f32 *, idx8) = (f32) ((f64) D_80122530[idx] + D_800CDA08);
-    M2C_FIELD(D_80124B44, u8 *, idx8) = D_801005D3;
-    D_801005D0 = D_801005D0 + 1;
+    entryOffset = sortQueueCount * 48;
+    M2C_FIELD(sortQueueFlags, s16 *, entryOffset) = 2;
+    M2C_FIELD(sortQueueObjects, s32 *, entryOffset) = object;
+    depthIndex = getSortEntryIndex();
+    slotOffset = sortQueueCount * 8;
+    M2C_FIELD(sortQueueDepths, f32 *, slotOffset) = (f32) ((f64) objectDepthTable[depthIndex] + D_800CDA08);
+    M2C_FIELD(sortQueueKinds, u8 *, slotOffset) = D_801005D3;
+    sortQueueCount = sortQueueCount + 1;
 }
 

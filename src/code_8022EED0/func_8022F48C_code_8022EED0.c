@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,25 +14,25 @@ typedef s32 M2C_UNK32;
 
 #endif
 
-M2C_UNK func_800E3C3C(M2C_UNK *);                   /* extern */
-M2C_UNK func_800E4540(M2C_UNK *);                   /* extern */
-M2C_UNK func_8022F5CC_code_8022EED0(M2C_UNK *);     /* extern */
+M2C_UNK updateCameraAngles(M2C_UNK *);                   /* extern */
+M2C_UNK updateCameraChannels(M2C_UNK *);                   /* extern */
+M2C_UNK updateCameraTracking(M2C_UNK *);     /* extern */
 M2C_UNK buildCameraViewDisplayList(M2C_UNK *);     /* extern */
-extern void *D_800AD200;
-extern M2C_UNK D_80125280;
-extern s32 D_80247E44;
-extern s32 D_80247E84;
+extern void *renderState;
+extern M2C_UNK cameraState;
+extern s32 projMatrixAddr;
+extern s32 viewMatrixAddr;
 
-void func_8022F48C_code_8022EED0(void) {
-    s32 *temp;
-    D_80247E84 = (*(s32 *)((s8 *)(D_800AD200) + (0x11308)));
-    temp = (s32 *)((s8 *)(D_800AD200) + (0x11308));
-    (*temp) = (s32) ((*(s32 *)((s8 *)(D_800AD200) + (0x11308))) + 0x40);
-    D_80247E44 = (*(s32 *)((s8 *)(D_800AD200) + (0x11308)));
-    (*(s32 *)((s8 *)(D_800AD200) + (0x11308))) = (s32) ((*(s32 *)((s8 *)(D_800AD200) + (0x11308))) + 0x40);
-    func_8022F5CC_code_8022EED0(&D_80125280);
-    func_800E4540(&D_80125280);
-    func_800E3C3C(&D_80125280);
-    buildCameraViewDisplayList(&D_80125280);
+/* Reserves a view and projection matrix slot in the render state, then updates the camera tracking, channels, angles and display list. */ void func_8022F48C_code_8022EED0(void) {
+    s32 *matrixAllocPtr;
+    viewMatrixAddr = (*(s32 *)((s8 *)(renderState) + (0x11308)));
+    matrixAllocPtr = (s32 *)((s8 *)(renderState) + (0x11308));
+    (*matrixAllocPtr) = (s32) ((*(s32 *)((s8 *)(renderState) + (0x11308))) + 0x40);
+    projMatrixAddr = (*(s32 *)((s8 *)(renderState) + (0x11308)));
+    (*(s32 *)((s8 *)(renderState) + (0x11308))) = (s32) ((*(s32 *)((s8 *)(renderState) + (0x11308))) + 0x40);
+    updateCameraTracking(&cameraState);
+    updateCameraChannels(&cameraState);
+    updateCameraAngles(&cameraState);
+    buildCameraViewDisplayList(&cameraState);
 }
 

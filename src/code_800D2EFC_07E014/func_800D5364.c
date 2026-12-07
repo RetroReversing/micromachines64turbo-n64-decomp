@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-extern s32 D_801D22E0;
+extern s32 trackTileMap;
 typedef struct {
     s8 pad0[0x4];
     s16 f4;
@@ -22,76 +22,76 @@ typedef struct {
     s8 pad88[0x9C - 0x88];
     s32 f9C;
 } B;
-s32 func_800D5364(void *arg0, s32 arg1, s32 arg2)
+/* Returns nonzero if the track cell next to the object (dx, dy cells away) is drivable (tile type 1 or 0x20). */ s32 func_800D5364(void *obj, s32 dx, s32 dy)
 {
-  s32 *__base_D_801D22E0;
-  s32 var_t0;
-  s32 temp_lo;
-  s32 var_t2;
-  s32 var_t4;
-  u8 temp_v0;
-  B *b;
-  s32 sum;
-  s32 sum_b3;
-  s32 sum_b2;
+  s32 *tileMapBase;
+  s32 tileX;
+  s32 tileY;
+  s32 cellX;
+  s32 mapPage;
+  u8 tileType;
+  B *trackGrid;
+  s32 cellY;
+  s32 nextTileIndex2;
+  s32 prevTileIndex;
   s32 __repair_phase_sum;
 
-  var_t0 = ((A *)arg0)->f4 / (*((B **)((char *)arg0 + 0x14)))->f80;
-  temp_lo = ((A *)arg0)->f6 / (*((B **)((char *)arg0 + 0x14)))->f84;
-  b = *((B **)((char *)arg0 + 0x14));
-  var_t4 = *(u16 *)((char *)((A *)arg0)->f1C + 2);
-  var_t2 = (((s32)((A *)arg0)->fC * 8) / (*((B **)((char *)arg0 + 0x14)))->f80) + arg1;
+  tileX = ((A *)obj)->f4 / (*((B **)((char *)obj + 0x14)))->f80;
+  tileY = ((A *)obj)->f6 / (*((B **)((char *)obj + 0x14)))->f84;
+  trackGrid = *((B **)((char *)obj + 0x14));
+  mapPage = *(u16 *)((char *)((A *)obj)->f1C + 2);
+  cellX = (((s32)((A *)obj)->fC * 8) / (*((B **)((char *)obj + 0x14)))->f80) + dx;
 
-  if (var_t2 < 0)
+  if (cellX < 0)
   {
-    s32 sum_arm;
-    if (var_t0 == 0) return 0;
-    var_t0 -= 1;
-    sum_arm = temp_lo + (var_t0 * b->f7C);
-    var_t4 = *(u16 *)((char *)((sum_arm * 0xA) + b->f9C) + 2);
-    var_t2 = 7;
+    s32 armTileIndex;
+    if (tileX == 0) return 0;
+    tileX -= 1;
+    armTileIndex = tileY + (tileX * trackGrid->f7C);
+    mapPage = *(u16 *)((char *)((armTileIndex * 0xA) + trackGrid->f9C) + 2);
+    cellX = 7;
     goto block_8;
   }
-  if (var_t2 >= 8)
+  if (cellX >= 8)
   {
     s32 __repair_phase_sum_a1;
-    s32 sum_a1;
-    s32 temp2_arm;
-    temp2_arm = b->f78 - 1;
-    if (var_t0 == temp2_arm) return 0;
-    var_t0 += 1;
-    __repair_phase_sum_a1 = (var_t0 * b->f7C); sum_a1 = temp_lo + __repair_phase_sum_a1;
-    var_t4 = *(u16 *)((char *)((sum_a1 * 0xA) + b->f9C) + 2);
-    var_t2 = 0;
+    s32 nextTileIndex;
+    s32 lastTileX;
+    lastTileX = trackGrid->f78 - 1;
+    if (tileX == lastTileX) return 0;
+    tileX += 1;
+    __repair_phase_sum_a1 = (tileX * trackGrid->f7C); nextTileIndex = tileY + __repair_phase_sum_a1;
+    mapPage = *(u16 *)((char *)((nextTileIndex * 0xA) + trackGrid->f9C) + 2);
+    cellX = 0;
     goto block_8;
   }
   goto block_8;
 
 block_8:
-  sum = (((s32)((A *)arg0)->fE * 8) / (*((B **)((char *)arg0 + 0x14)))->f84) + arg2;
-  if (sum < 0)
+  cellY = (((s32)((A *)obj)->fE * 8) / (*((B **)((char *)obj + 0x14)))->f84) + dy;
+  if (cellY < 0)
   {
-    if (temp_lo == 0) return 0;
-    temp_lo -= 1;
-    sum_b2 = temp_lo + (var_t0 * b->f7C);
-    var_t4 = *(u16 *)((char *)((sum_b2 * 0xA) + b->f9C) + 2);
-    sum = 7;
+    if (tileY == 0) return 0;
+    tileY -= 1;
+    prevTileIndex = tileY + (tileX * trackGrid->f7C);
+    mapPage = *(u16 *)((char *)((prevTileIndex * 0xA) + trackGrid->f9C) + 2);
+    cellY = 7;
     goto block_15;
   }
-  if (((sum - 1) + 1) > 7)
+  if (((cellY - 1) + 1) > 7)
   {
-    if (temp_lo == (b->f7C - 1)) return 0;
-    temp_lo += 1;
-    sum_b3 = temp_lo + (var_t0 * b->f7C);
-    var_t4 = *(u16 *)((char *)((sum_b3 * 0xA) + b->f9C) + 2);
-    sum = 0;
+    if (tileY == (trackGrid->f7C - 1)) return 0;
+    tileY += 1;
+    nextTileIndex2 = tileY + (tileX * trackGrid->f7C);
+    mapPage = *(u16 *)((char *)((nextTileIndex2 * 0xA) + trackGrid->f9C) + 2);
+    cellY = 0;
     goto block_15;
   }
-  __base_D_801D22E0 = &D_801D22E0;
+  tileMapBase = &trackTileMap;
 block_15:
-  __base_D_801D22E0 = &D_801D22E0;
-  __repair_phase_sum = ((var_t4 << 6) + (s32)__base_D_801D22E0) + ((var_t2 * 8) + sum);
-  temp_v0 = *(u8 *)__repair_phase_sum;
-  return (temp_v0 == 1) | (temp_v0 == 0x20);
+  tileMapBase = &trackTileMap;
+  __repair_phase_sum = ((mapPage << 6) + (s32)tileMapBase) + ((cellX * 8) + cellY);
+  tileType = *(u8 *)__repair_phase_sum;
+  return (tileType == 1) | (tileType == 0x20);
 }
 

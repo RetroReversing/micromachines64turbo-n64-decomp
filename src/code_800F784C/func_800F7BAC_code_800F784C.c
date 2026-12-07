@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,19 +18,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800F784C_code_800F784C(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-extern void *D_80096A0C;
+M2C_UNK setRaceHudScreen(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+extern void *gameState;
 
-void func_800F7BAC_code_800F784C(void) {
+/* Chooses the race HUD screen from the current game mode (screen 0xD for modes below 2, otherwise 8) and slides both side panels in. */ void func_800F7BAC_code_800F784C(void) {
     M2C_UNK var_a0;
 
-    if ((u8) M2C_FIELD(D_80096A0C, u8 *, 0x70) < 2U)
+    if ((u8) M2C_FIELD(gameState, u8 *, 0x70) < 2U)
     {
-      func_800F784C_code_800F784C(0xD, 1, 1);
+      setRaceHudScreen(0xD, 1, 1);
     }
     else
     {
-      func_800F784C_code_800F784C(8, 1, 1);
+      setRaceHudScreen(8, 1, 1);
     }
 }
 

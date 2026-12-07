@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern M2C_UNK D_800B2600;
+extern M2C_UNK rumbleMesgQueue;
 
-void func_80037BF0(void) {
-    osSendMesg(&D_800B2600, 0, 0);
+/* Sends an empty message to rumbleMesgQueue to wake the rumble thread. */ void func_80037BF0(void) {
+    osSendMesg(&rumbleMesgQueue, 0, 0);
 }
 

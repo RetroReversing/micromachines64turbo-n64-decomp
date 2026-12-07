@@ -1,48 +1,48 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-extern s32 D_800AD208;
-extern u8 D_800B8650;
-extern u8 D_800B8656;
-extern u8 D_802081A8[];
+extern s32 racerSlotCount;
+extern u8 raceStartLatched;
+extern u8 gridPlacementPending;
+extern u8 raceObjects[];
 
-s32 func_800546D0(u8 *arg0) {
-    s32 a1;
-    s32 a2;
-    s32 t1;
-    s32 f;
-    u8 *cell;
+/* Polls the race start gate for one racer: latches the start once every racer is ready and returns 1 when the racer should run the start action. */ s32 func_800546D0(u8 *racer) {
+    s32 slotIndex;
+    s32 allReady;
+    s32 lastSlotIndex;
+    s32 isReady;
+    u8 *slot;
 
-    a2 = 1;
-    if (*(s16 *)(arg0 + 0x132) == 0) {
-        *(s16 *)(arg0 + 0x132) = 1;
-        D_800B8650 = 0;
+    allReady = 1;
+    if (*(s16 *)(racer + 0x132) == 0) {
+        *(s16 *)(racer + 0x132) = 1;
+        raceStartLatched = 0;
     }
-    if (D_800B8650 != 0) {
+    if (raceStartLatched != 0) {
         return 1;
     }
-    for (a1 = 0; a1 < D_800AD208; a1++) {
-        cell = D_802081A8 + a1 * 0x270;
-        if (*(u16 *)(cell + 0x12E) == 0 && *(u8 *)(cell + 0x9C) == 0) {
-            f = (*(u16 *)(cell + 0x160) == 2);
-            a2 &= -f;
+    for (slotIndex = 0; slotIndex < racerSlotCount; slotIndex++) {
+        slot = raceObjects + slotIndex * 0x270;
+        if (*(u16 *)(slot + 0x12E) == 0 && *(u8 *)(slot + 0x9C) == 0) {
+            isReady = (*(u16 *)(slot + 0x160) == 2);
+            allReady &= -isReady;
         }
     }
-    if ((a2 & 0xFF) == 0) {
-        D_800B8656 = 0;
+    if ((allReady & 0xFF) == 0) {
+        gridPlacementPending = 0;
         return 1;
     }
-    a2 = 1;
-    for (a1 = 0; a1 < D_800AD208; a1++) {
-        cell = D_802081A8 + a1 * 0x270;
-        if (*(u16 *)(cell + 0x12E) == 0) {
-            f = (*(s16 *)(cell + 0x132) != 0);
-            a2 &= -f;
-            t1 = *(s16 *)(cell + 0x216);
+    allReady = 1;
+    for (slotIndex = 0; slotIndex < racerSlotCount; slotIndex++) {
+        slot = raceObjects + slotIndex * 0x270;
+        if (*(u16 *)(slot + 0x12E) == 0) {
+            isReady = (*(s16 *)(slot + 0x132) != 0);
+            allReady &= -isReady;
+            lastSlotIndex = *(s16 *)(slot + 0x216);
         }
     }
-    if ((a2 & 0xFF) != 0) {
-        if (t1 == *(s16 *)(arg0 + 0x216)) {
-            D_800B8650 = 1;
+    if ((allReady & 0xFF) != 0) {
+        if (lastSlotIndex == *(s16 *)(racer + 0x216)) {
+            raceStartLatched = 1;
         }
     }
     return 0;

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* identical to func_80023A84 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __rmonHitBreak in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
@@ -6,7 +6,6 @@
 /* identical to func_80079904 in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8010FEB4 in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __rmonHitBreak in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -24,33 +23,33 @@ M2C_UNK __rmonStopUserThreads(M2C_UNK);             /* extern */
 M2C_UNK osInvalICache(s32 *, M2C_UNK);              /* extern */
 M2C_UNK osWritebackDCache(s32 *, M2C_UNK);          /* extern */
 M2C_UNK rmonFindFaultedThreads();                   /* extern */
-extern s32 *D_800C72C0;
-extern s32 D_800C72C4;
-extern s32 *D_800C7340;
-extern s32 D_800C7344;
+extern s32 *sTempBreakpoint;
+extern s32 sTempBreakpointOrigInsn;
+extern s32 *sFallThroughBreakpoint;
+extern s32 sFallThroughBreakpointOrigInsn;
 
-/* On a breakpoint hit, restores the original instructions at the breakpoint addresses (if still BREAK), then stops user threads and finds the faulted ones. */ void __rmonHitBreak(void) {
-    u32 insn;
+/* On a breakpoint hit, restores the original instructions at the breakpoint addresses (if still BREAK), then stops user threads and finds the faulted ones. */
+void __rmonHitBreak(void) {
+    u32 breakInsn;
 
-    if (D_800C72C0 != NULL) {
-        insn = *D_800C72C0;
-        if ((insn & 0xFC00003F) == 0xD) {
-            *D_800C72C0 = D_800C72C4;
-            osWritebackDCache(D_800C72C0, 4);
-            osInvalICache(D_800C72C0, 4);
+    if (sTempBreakpoint != NULL) {
+        breakInsn = *sTempBreakpoint;
+        if ((breakInsn & 0xFC00003F) == 0xD) {
+            *sTempBreakpoint = sTempBreakpointOrigInsn;
+            osWritebackDCache(sTempBreakpoint, 4);
+            osInvalICache(sTempBreakpoint, 4);
         }
-        D_800C72C0 = NULL;
+        sTempBreakpoint = NULL;
     }
-    if (D_800C7340 != NULL) {
-        insn = *D_800C7340;
-        if ((insn & 0xFC00003F) == 0xD) {
-            *D_800C7340 = D_800C7344;
-            osWritebackDCache(D_800C7340, 4);
-            osInvalICache(D_800C7340, 4);
+    if (sFallThroughBreakpoint != NULL) {
+        breakInsn = *sFallThroughBreakpoint;
+        if ((breakInsn & 0xFC00003F) == 0xD) {
+            *sFallThroughBreakpoint = sFallThroughBreakpointOrigInsn;
+            osWritebackDCache(sFallThroughBreakpoint, 4);
+            osInvalICache(sFallThroughBreakpoint, 4);
         }
-        D_800C7340 = NULL;
+        sFallThroughBreakpoint = NULL;
     }
     __rmonStopUserThreads(0);
     rmonFindFaultedThreads();
 }
-

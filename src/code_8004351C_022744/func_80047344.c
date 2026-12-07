@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80202898;
+extern s32 transformSlots;
 
-s32 func_80047344(s32 arg0) {
-    return (s32) ((((arg0 - (s32) &D_80202898) * -0xc30c30c3) << 14)) >> 0x10;
+/* Converts a pointer into the transformSlots array into its element index. */ /* Returns the index of slotAddr within the transformSlots array, computed from the pointer difference. */ s32 func_80047344(s32 slotAddr) {
+    return (s32) ((((slotAddr - (s32) &transformSlots) * -0xc30c30c3) << 14)) >> 0x10;
 }
 

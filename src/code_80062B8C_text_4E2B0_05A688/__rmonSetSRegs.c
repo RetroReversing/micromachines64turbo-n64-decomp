@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* identical to func_80024E0C in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __rmonSetSRegs in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
@@ -39,45 +39,45 @@ typedef struct {
     s32 object;
 } KKObjectEvent;
 
-u32 __rmonReadWordAt(u32 *addr);
-void __rmonWriteWordTo(u32 *addr, u32 val);
+u32 rmonReadRcpWord(u32 *addr);
+void rmonWriteWordWhenSpIdle(u32 *addr, u32 val);
 int __rmonRCPrunning(void);
 void __rmonStepRCP(void);
 void __rmonSendReply(KKHeader *const block, u32 blockSize, u32 replyType);
-extern u32 D_800CB710;
-extern u32 D_800CB714;
-extern u32 D_800CB718;
+extern u32 rmonSavedSpPc;
+extern u32 rmonSavedSpImemWord;
+extern u32 rmonSavedSpDmem0;
 
-/* Writes the 32 scalar registers and SP state the debugger sent into the RSP through DMEM and IMEM, restores the saved RSP state, then sends the reply. Returns -4 if the RSP is still running. */ s32 __rmonSetSRegs(KKHeader *req) {
+/* Writes the 32 scalar registers and SP state the debugger sent into the RSP through DMEM and IMEM, restores the saved RSP state, then sends the reply. Returns -4 if the RSP is still running. */ /* Writes the 32 scalar registers and SP state the debugger sent into the RSP through DMEM and IMEM, restores the saved RSP state, then sends the reply. Returns -4 if the RSP is still running. */ s32 __rmonSetSRegs(KKHeader *req) {
     register KKCpScalarRegsetRequest *request = (KKCpScalarRegsetRequest *)req;
     KKObjectEvent replyEvent;
     int sregIndex;
-    u32 loadInstr;
+    u32 lwInstr;
 
     if (__rmonRCPrunning()) {
         return -4;
     }
 
-    D_800CB710 = __rmonReadWordAt((u32 *)0x04080000);
-    D_800CB714 = __rmonReadWordAt((u32 *)0x04001000);
-    D_800CB718 = __rmonReadWordAt((u32 *)0x04000000);
+    rmonSavedSpPc = rmonReadRcpWord((u32 *)0x04080000);
+    rmonSavedSpImemWord = rmonReadRcpWord((u32 *)0x04001000);
+    rmonSavedSpDmem0 = rmonReadRcpWord((u32 *)0x04000000);
     for (sregIndex = 0; sregIndex < 32; sregIndex++) {
-        __rmonWriteWordTo((u32 *)0x04000000, request->registers.sregs[sregIndex]);
-        loadInstr = 0x8C000000;
-        loadInstr |= (sregIndex & 0x1F) << 16;
-        __rmonWriteWordTo((u32 *)0x04001000, loadInstr);
-        __rmonWriteWordTo((u32 *)0x04080000, 0);
+        rmonWriteWordWhenSpIdle((u32 *)0x04000000, request->registers.sregs[sregIndex]);
+        lwInstr = 0x8C000000;
+        lwInstr |= (sregIndex & 0x1F) << 16;
+        rmonWriteWordWhenSpIdle((u32 *)0x04001000, lwInstr);
+        rmonWriteWordWhenSpIdle((u32 *)0x04080000, 0);
         __rmonStepRCP();
     }
-    __rmonWriteWordTo((u32 *)0x04000000, D_800CB718);
-    __rmonWriteWordTo((u32 *)0x04001000, D_800CB714);
-    __rmonWriteWordTo((u32 *)0x04080000, D_800CB710);
+    rmonWriteWordWhenSpIdle((u32 *)0x04000000, rmonSavedSpDmem0);
+    rmonWriteWordWhenSpIdle((u32 *)0x04001000, rmonSavedSpImemWord);
+    rmonWriteWordWhenSpIdle((u32 *)0x04080000, rmonSavedSpPc);
 
-    __rmonWriteWordTo((u32 *)0x04040004, request->registers.sp_dram_addr);
-    __rmonWriteWordTo((u32 *)0x04040000, request->registers.sp_mem_addr);
-    __rmonWriteWordTo((u32 *)0x04080000, request->registers.sp_pc & 0xFFF);
-    __rmonWriteWordTo((u32 *)0x0404000C, request->registers.sp_wr_len);
-    __rmonWriteWordTo((u32 *)0x04040010, request->registers.sp_status);
+    rmonWriteWordWhenSpIdle((u32 *)0x04040004, request->registers.sp_dram_addr);
+    rmonWriteWordWhenSpIdle((u32 *)0x04040000, request->registers.sp_mem_addr);
+    rmonWriteWordWhenSpIdle((u32 *)0x04080000, request->registers.sp_pc & 0xFFF);
+    rmonWriteWordWhenSpIdle((u32 *)0x0404000C, request->registers.sp_wr_len);
+    rmonWriteWordWhenSpIdle((u32 *)0x04040010, request->registers.sp_status);
 
     replyEvent.object = request->tid;
     replyEvent.header.code = request->header.code;

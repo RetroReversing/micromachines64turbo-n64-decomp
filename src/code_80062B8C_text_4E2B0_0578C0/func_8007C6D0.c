@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582223.h"
+
 /* identical to func_80281B48 in SCARS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800869E0 in Starshot (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007EF10 in Supercross (local match library) (matched), with its names changed by decompdecomp */
@@ -87,4 +87,3 @@ u32 func_8007C6D0(s32 mq, s32 channel, u16 address, s32 buffer)
     func_80077530();
     return res;
 }
-

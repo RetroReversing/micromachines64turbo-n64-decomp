@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,35 +14,35 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80054FF8();                            /* extern */
-M2C_UNK func_800552EC();                            /* extern */
-M2C_UNK func_800554A4();                            /* extern */
-M2C_UNK func_800556B8();                            /* extern */
-M2C_UNK func_80055C74();                            /* extern */
-M2C_UNK func_800560E0();                            /* extern */
+M2C_UNK releaseRacerModeNode();                            /* extern */
+M2C_UNK releaseObjectResources();                            /* extern */
+M2C_UNK resetRacerScriptState();                            /* extern */
+M2C_UNK resetRacerScriptStateCopy();                            /* extern */
+M2C_UNK endRacerModeState();                            /* extern */
+M2C_UNK clearRacerModeState();                            /* extern */
 
-void func_80054190(void *arg0) {
-    u16 temp_v0;
+/* Dispatches the racer's mode state (field 0x160) to the matching mode update routine; unknown states do nothing. */ /* Dispatches the racer's current mode state (field 0x160) to the matching mode update routine; state 9 and unknown states do nothing extra. */ void func_80054190(void *arg0) {
+    u16 modeState;
 
-    temp_v0 = M2C_FIELD(arg0, u16 *, 0x160);
-    switch (temp_v0) {
+    modeState = M2C_FIELD(arg0, u16 *, 0x160);
+    switch (modeState) {
     case 1:
-        func_80054FF8();
+        releaseRacerModeNode();
         return;
     case 3:
-        func_80055C74();
+        endRacerModeState();
         return;
     case 6:
-        func_800552EC();
+        releaseObjectResources();
         return;
     case 7:
-        func_800554A4();
+        resetRacerScriptState();
         return;
     case 8:
-        func_800556B8();
+        resetRacerScriptStateCopy();
         return;
     case 9:
-        func_800560E0();
+        clearRacerModeState();
         /* fallthrough */
     default:
         return;

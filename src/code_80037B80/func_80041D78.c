@@ -1,24 +1,25 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_80044120();
-s32 func_800449BC();
-extern s32 D_80094270;
-extern s32 D_8009427C;
-extern s32 D_800AD44C;
-extern s32 D_800AD450;
-extern s32 D_801253C4;
-extern char D_8038F800[];
+s32 loadSlotAssetTable();
+s32 loadAssetTableFromRom();
+extern s32 dmaHeapTop;
+extern s32 heapBase;
+extern s32 groupSlotTable;
+extern s32 groupTable;
+extern s32 dmaHeapFree;
+extern char ramHeapEnd[];
 
+/* Lays out the asset heap, 16-byte aligned from heapBase: the group table, then the group slot table 0x1D58 bytes later, with the DMA heap top after them. Loads the slot asset table and sets the free DMA space. */
 void func_80041D78(void) {
     s32 a;
     s32 x;
-    a = (D_8009427C + 0xF) & ~0xF;
-    a = func_800449BC(a) + 0xF;
-    x = a & ~0xF;
-    D_800AD450 = x;
-    D_800AD44C = x + 0x1D58;
-    D_80094270 = (x + 0x2DBF) & ~0xF;
-    func_80044120(1);
-    D_801253C4 = D_8038F800 - D_80094270;
-}
 
+    a = (heapBase + 0xF) & ~0xF;
+    a = loadAssetTableFromRom(a) + 0xF;
+    x = a & ~0xF;
+    groupTable = x;
+    groupSlotTable = x + 0x1D58;
+    dmaHeapTop = (x + 0x2DBF) & ~0xF;
+    loadSlotAssetTable(1);
+    dmaHeapFree = ramHeapEnd - dmaHeapTop;
+}

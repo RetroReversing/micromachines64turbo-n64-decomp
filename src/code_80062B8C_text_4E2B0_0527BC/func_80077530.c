@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern M2C_UNK D_800C5520;
+extern M2C_UNK __osSiAccessQueue;
 
-void func_80077530(void) {
-    osSendMesg(&D_800C5520, 0, 0);
+/* Releases the SI access queue by sending a null message to it, letting the next queued SI request run. */ void func_80077530(void) {
+    osSendMesg(&__osSiAccessQueue, 0, 0);
 }
 

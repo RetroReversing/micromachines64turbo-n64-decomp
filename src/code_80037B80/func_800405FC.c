@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800BD3B0;
+extern s32 raceStopwatchSnapshot;
 
-void func_800405FC(void *arg0) {
-    s32 temp_a1;
+/* Stores the stopwatch time at this checkpoint and keeps the racer's best split (the shortest time since the previous checkpoint). */ void func_800405FC(void *racer) {
+    s32 splitTime;
 
-    temp_a1 = D_800BD3B0 - M2C_FIELD(arg0, s32 *, 0x23C);
-    M2C_FIELD(arg0, s32 *, 0x23C) = (s32) D_800BD3B0;
-    if (temp_a1 < M2C_FIELD(arg0, s32 *, 0x240)) {
-        M2C_FIELD(arg0, s32 *, 0x240) = temp_a1;
+    splitTime = raceStopwatchSnapshot - M2C_FIELD(racer, s32 *, 0x23C);
+    M2C_FIELD(racer, s32 *, 0x23C) = (s32) raceStopwatchSnapshot;
+    if (splitTime < M2C_FIELD(racer, s32 *, 0x240)) {
+        M2C_FIELD(racer, s32 *, 0x240) = splitTime;
     }
 }
 

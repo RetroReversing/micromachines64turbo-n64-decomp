@@ -1,33 +1,33 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-extern s32 D_80093274;
-extern char D_800B2DA8[];
-extern char D_800B2DB0[];
-extern char D_800B2DB1[];
-extern char D_800B2DB2[];
+extern s32 raceObjectCount;
+extern char racerBufferPtrs[];
+extern char racerBufferParamA[];
+extern char racerBufferParamB[];
+extern char racerBufferDirty[];
 
-s32 func_80044080(s32 arg0, s32 arg1) {
+/* Searches the racer buffer slots for the entry whose two key bytes match, and returns its buffered address (0 if none). */ s32 func_80044080(s32 keyA, s32 keyB) {
     u8 __repair_frame[8];
     char *__base_D_800B2DA8;
-    s32 temp_v1;
-    s32 var_a2;
-    s32 temp;
-    s32 temp2;
+    s32 entryOffset;
+    s32 slot;
+    s32 slotCopy;
+    s32 slotTriple;
 
-    var_a2 = 0;
-    if (D_80093274 > 0) {
+    slot = 0;
+    if (raceObjectCount > 0) {
         do {
-            temp2 = var_a2 * 3;
-            temp_v1 = temp2 * 4;
-            var_a2 += 1;
-            temp = temp2;
-            if (*(D_800B2DB0 + temp_v1) == (arg0 & 0xFF) &&
-                *(D_800B2DB1 + temp_v1) == (arg1 & 0xFF)) {
-                __base_D_800B2DA8 = D_800B2DA8;
-                return *(s32 *)(__base_D_800B2DA8 + temp_v1 +
-                                *(D_800B2DB2 + temp_v1) * 4);
+            slotTriple = slot * 3;
+            entryOffset = slotTriple * 4;
+            slot += 1;
+            slotCopy = slotTriple;
+            if (*(racerBufferParamA + entryOffset) == (keyA & 0xFF) &&
+                *(racerBufferParamB + entryOffset) == (keyB & 0xFF)) {
+                __base_D_800B2DA8 = racerBufferPtrs;
+                return *(s32 *)(__base_D_800B2DA8 + entryOffset +
+                                *(racerBufferDirty + entryOffset) * 4);
             }
-        } while (var_a2 < D_80093274);
+        } while (slot < raceObjectCount);
     }
     return 0;
 }

@@ -1,3 +1,3 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-void func_802247E0(char *p, int value) { *(char *)(p + (10)) = value; }
+/* Stores a byte at offset 0xA of a menu item record. */ void func_802247E0(char *item, int value) { *(char *)(item + (10)) = value; }

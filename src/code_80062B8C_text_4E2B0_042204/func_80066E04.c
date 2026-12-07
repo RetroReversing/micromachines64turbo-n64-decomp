@@ -1,55 +1,56 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 extern f64 D_80027188;
-extern u64 D_800BD2C0[1];
-extern u64 D_800BD380;
-extern s8 D_800BD388;
+extern u64 gAccumulatedTime[1];
+extern u64 gTimeBaseHi;
+extern s8 gTimeBaseCaptured;
 extern u64 osGetTime(void);
 extern s32 func_800750F0(u64, u64);
-extern f64 func_80075320(u64);
-extern s64 func_80075130(f64);
+extern f64 int64ToDouble(u64);
+extern s64 doubleToFixed64(f64);
 
+/* Adds the time elapsed since gTimeBaseHi to the accumulated 64-bit timer, then clears gTimeBaseCaptured. */
 void func_80066E04(void) {
-    u64 t;
-    u32 hold;
-    u64 *p;
-    u64 *q;
-    f64 fs0, fa0, fs1, sum;
+    u64 nowTicks;
+    u32 scratch;
+    u64 *accumTime;
+    u64 *accumTimeAlias;
+    f64 accumSecs, elapsedSecs, scaledNow, newAccum;
 
-    t = osGetTime();
-    p = D_800BD2C0;
-    q = &D_800BD2C0[0];
+    nowTicks = osGetTime();
+    accumTime = gAccumulatedTime;
+    accumTimeAlias = &gAccumulatedTime[0];
 
-    if (func_800750F0(p[0], 0) > 0) {
-        fs0 = func_80075320(p[0]);
+    if (func_800750F0(accumTime[0], 0) > 0) {
+        accumSecs = int64ToDouble(accumTime[0]);
     } else {
-        fs0 = func_80075320((q[0] & 1) | (q[0] >> 1));
-        hold = (u32)(fs0 * (1.0 / 4294967296.0));
-        fs0 += fs0;
+        accumSecs = int64ToDouble((accumTimeAlias[0] & 1) | (accumTimeAlias[0] >> 1));
+        scratch = (u32)(accumSecs * (1.0 / 4294967296.0));
+        accumSecs += accumSecs;
     }
 
-    if (func_800750F0(t, 0) > 0) {
-        fa0 = func_80075320(t);
+    if (func_800750F0(nowTicks, 0) > 0) {
+        elapsedSecs = int64ToDouble(nowTicks);
     } else {
-        fa0 = func_80075320((t & 1) | (t >> 1));
-        hold = (u32)(fa0 * (1.0 / 4294967296.0));
-        fa0 += fa0;
+        elapsedSecs = int64ToDouble((nowTicks & 1) | (nowTicks >> 1));
+        scratch = (u32)(elapsedSecs * (1.0 / 4294967296.0));
+        elapsedSecs += elapsedSecs;
     }
 
-    fs1 = fa0 * D_80027188;
+    scaledNow = elapsedSecs * D_80027188;
 
-    if (func_800750F0(D_800BD380, 0) > 0) {
-        fa0 = fs1 - func_80075320(D_800BD380);
+    if (func_800750F0(gTimeBaseHi, 0) > 0) {
+        elapsedSecs = scaledNow - int64ToDouble(gTimeBaseHi);
     } else {
-        fa0 = func_80075320((D_800BD380 & 1) | (D_800BD380 >> 1));
-        fa0 = fs1 - (fa0 + fa0);
+        elapsedSecs = int64ToDouble((gTimeBaseHi & 1) | (gTimeBaseHi >> 1));
+        elapsedSecs = scaledNow - (elapsedSecs + elapsedSecs);
     }
 
-    sum = fs0 + fa0;
-    hold = (u32)(fs0 * (1.0 / 18446744073709551616.0));
-    p[0] = (u64)func_80075130(sum);
+    newAccum = accumSecs + elapsedSecs;
+    scratch = (u32)(accumSecs * (1.0 / 18446744073709551616.0));
+    accumTime[0] = (u64)doubleToFixed64(newAccum);
 
-    hold = 0; D_800BD388 = hold;
+    scratch = 0;
+    gTimeBaseCaptured = scratch;
 }
-
 

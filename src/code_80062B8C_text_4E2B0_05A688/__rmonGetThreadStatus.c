@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* identical to func_800256F0 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __rmonGetThreadStatus in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
@@ -37,76 +37,76 @@ typedef struct OSThread {
     u32 pc;
 } OSThread;
 
-extern u32 __rmonReadWordAt(u32);
-extern OSThread* func_800841C0(void);
+extern u32 rmonReadRcpWord(u32);
+extern OSThread* getActiveThreadQueue(void);
 extern s32 __rmonRCPrunning(void);
-extern u8 D_800C73D0;
+extern u8 gRmonBreakPending;
 
-/* Fills a KKThreadStatus reply for the RSP (method 1) or a libultra thread, reporting its priority, state, PC and the instruction there. */ s32 __rmonGetThreadStatus(s32 method, s32 id, KKStatusEvent* reply) {
-    OSThread* thread;
-    u32 insn;
+/* Fills a KKThreadStatus reply for the RSP (method 1) or a libultra thread, reporting its priority, state, PC and the instruction there. */ /* Fills a KKThreadStatus reply for the RSP (method 1) or a libultra thread, reporting its priority, state, PC and the instruction there. */ s32 __rmonGetThreadStatus(s32 method, s32 id, KKStatusEvent* statusEvent) {
+    OSThread* threadPtr;
+    u32 instrWord;
 
-    reply->status.tid = id;
+    statusEvent->status.tid = id;
     if (method == 1) {
-        reply->status.pid = 0x3E9;
+        statusEvent->status.pid = 0x3E9;
     } else {
-        reply->status.pid = 0x3EA;
+        statusEvent->status.pid = 0x3EA;
     }
-    reply->status.why = 1;
-    reply->status.what = 0;
-    reply->status.info.major = 0;
-    reply->status.info.minor = 0;
-    reply->status.rv = 0;
+    statusEvent->status.why = 1;
+    statusEvent->status.what = 0;
+    statusEvent->status.info.major = 0;
+    statusEvent->status.info.minor = 0;
+    statusEvent->status.rv = 0;
     if (method == 1) {
-        reply->status.start = 0x04001000;
-        reply->status.priority = 0x2A;
+        statusEvent->status.start = 0x04001000;
+        statusEvent->status.priority = 0x2A;
         if (__rmonRCPrunning() != 0) {
-            reply->status.flags = 4;
-            reply->status.info.addr = 0;
-            reply->status.instr = 0;
+            statusEvent->status.flags = 4;
+            statusEvent->status.info.addr = 0;
+            statusEvent->status.instr = 0;
         } else {
-            reply->status.flags = method;
-            reply->status.info.addr = __rmonReadWordAt(0x04080000) + 0x04001000;
-            insn = __rmonReadWordAt(reply->status.info.addr);
-            if ((insn & 0xFC00003F) == 0xD) {
-                insn = 0xD;
+            statusEvent->status.flags = method;
+            statusEvent->status.info.addr = rmonReadRcpWord(0x04080000) + 0x04001000;
+            instrWord = rmonReadRcpWord(statusEvent->status.info.addr);
+            if ((instrWord & 0xFC00003F) == 0xD) {
+                instrWord = 0xD;
             }
-            if (D_800C73D0 != 0) {
-                reply->status.why = 2;
-                reply->status.info.major = 2;
-                reply->status.info.minor = 4;
+            if (gRmonBreakPending != 0) {
+                statusEvent->status.why = 2;
+                statusEvent->status.info.major = 2;
+                statusEvent->status.info.minor = 4;
             }
-            reply->status.instr = insn;
+            statusEvent->status.instr = instrWord;
         }
         return 0;
     }
-    thread = func_800841C0();
-    while (thread->priority != -1) {
-        if (thread->id == id) {
+    threadPtr = getActiveThreadQueue();
+    while (threadPtr->priority != -1) {
+        if (threadPtr->id == id) {
             break;
         }
-        thread = thread->tlnext;
+        threadPtr = threadPtr->tlnext;
     }
-    if (thread->priority == -1) {
+    if (threadPtr->priority == -1) {
         return -2;
     }
-    reply->status.priority = thread->priority;
-    reply->status.flags = thread->state ? thread->state : 1;
-    reply->status.info.addr = thread->pc;
-    insn = *(u32*)thread->pc;
-    if ((insn & 0xFC00003F) == 0xD) {
-        insn = 0xD;
+    statusEvent->status.priority = threadPtr->priority;
+    statusEvent->status.flags = threadPtr->state ? threadPtr->state : 1;
+    statusEvent->status.info.addr = threadPtr->pc;
+    instrWord = *(u32*)threadPtr->pc;
+    if ((instrWord & 0xFC00003F) == 0xD) {
+        instrWord = 0xD;
     }
-    reply->status.instr = insn;
-    reply->status.start = (s32)thread;
-    if (thread->flags & 1) {
-        reply->status.why = 2;
-        reply->status.info.major = 2;
-        reply->status.info.minor = 4;
-    } else if (thread->flags & 2) {
-        reply->status.why = 2;
-        reply->status.info.major = 1;
-        reply->status.info.minor = 2;
+    statusEvent->status.instr = instrWord;
+    statusEvent->status.start = (s32)threadPtr;
+    if (threadPtr->flags & 1) {
+        statusEvent->status.why = 2;
+        statusEvent->status.info.major = 2;
+        statusEvent->status.info.minor = 4;
+    } else if (threadPtr->flags & 2) {
+        statusEvent->status.why = 2;
+        statusEvent->status.info.major = 1;
+        statusEvent->status.info.minor = 2;
     }
     return 0;
 }

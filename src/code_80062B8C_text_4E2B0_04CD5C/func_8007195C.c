@@ -14,23 +14,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80039244(void *);                      /* extern */
-M2C_UNK func_8006EFB0();                            /* extern */
-extern s32 D_80093278;
-extern s8 D_80100669;
+M2C_UNK applyPhysicsTuning(void *);                      /* extern */
+M2C_UNK drainRacerEffectState();                            /* extern */
+extern s32 raceHudPage;
+extern s8 cameraLeashEnabled;
 
-void func_8007195C(void *arg0) {
+/* Starts the racer HUD scene: drains pending effects, sets the scene state and HUD timers, picks the tuning index for the HUD page, applies physics tuning, and enables the camera leash. */ void func_8007195C(void *racer) {
 
-    func_8006EFB0();
-    M2C_FIELD(arg0, s16 *, 0x24A) = 0xC;
-    M2C_FIELD(arg0, s8 *, 0x254) = 1;
-    M2C_FIELD(arg0, s16 *, 0x258) = 0x1E;
-    if (D_80093278 == 3) {
-        M2C_FIELD(arg0, s16 *, 0x11C) = 0x25;
+    drainRacerEffectState();
+    M2C_FIELD(racer, s16 *, 0x24A) = 0xC;
+    M2C_FIELD(racer, s8 *, 0x254) = 1;
+    M2C_FIELD(racer, s16 *, 0x258) = 0x1E;
+    if (raceHudPage == 3) {
+        M2C_FIELD(racer, s16 *, 0x11C) = 0x25;
     } else {
-        M2C_FIELD(arg0, s16 *, 0x11C) = 0x24;
+        M2C_FIELD(racer, s16 *, 0x11C) = 0x24;
     }
-    func_80039244(arg0);
-    D_80100669 = 1;
+    applyPhysicsTuning(racer);
+    cameraLeashEnabled = 1;
 }
 

@@ -1,14 +1,14 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_800834E0();
+s32 osSpRawReadIo();
 
-s32 __rmonReadWordAt(s32 arg0) {
-    s32 sp10;
+/* Reads a word from an RCP register address in the 0x04000000-0x04FFFFFF range, or returns 0 for other addresses. */ s32 __rmonReadWordAt(s32 address) {
+    s32 value;
 
-    if ((u32) (arg0 + 0xFC000000) <= 0xFFFFFFU) {
-    func_800834E0(arg0, &sp10);
-    return sp10;
+    if ((u32) (address + 0xFC000000) <= 0xFFFFFFU) {
+    osSpRawReadIo(address, &value);
+    return value;
     }
     return 0;
 }

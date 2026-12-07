@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800DB7F0(M2C_UNK);                         /* extern */
+s32 insertDrawListEntry(M2C_UNK);                         /* extern */
 
 s32 func_800DD670(void) {
-    return func_800DB7F0(3) & 0xFF;
+    return insertDrawListEntry(3) & 0xFF;
 }
 

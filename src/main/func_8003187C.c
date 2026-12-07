@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,18 +14,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800318CC(s8);                          /* extern */
-extern s8 D_80093441;
-extern s8 D_80093442;
+M2C_UNK setTrackedSlotObject(s8);                          /* extern */
+extern s8 keypadCharIndex;
+extern s8 keypadChar;
 
-void func_8003187C(void) {
-    s8 temp_v0;
+/* Counts down keypadChar; when it reaches zero, re-creates the tracked slot object for keypadCharIndex */ void func_8003187C(void) {
+    s8 remaining;
 
-    if (D_80093442 > 0) {
-        temp_v0 = D_80093442 - 1;
-        D_80093442 = temp_v0;
-        if ((temp_v0 << 0x18) == 0) {
-            func_800318CC(D_80093441);
+    if (keypadChar > 0) {
+        remaining = keypadChar - 1;
+        keypadChar = remaining;
+        if ((remaining << 0x18) == 0) {
+            setTrackedSlotObject(keypadCharIndex);
         }
     }
 }

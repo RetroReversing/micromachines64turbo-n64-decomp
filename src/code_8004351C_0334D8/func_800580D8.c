@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_80096A0C;
+extern void *gameState;
 
-void func_800580D8(void) {
-    M2C_FIELD(D_80096A0C, s32 *, 0x2970) = 0x7FFFFFFF;
-    M2C_FIELD(D_80096A0C, s8 *, 0x296C) = 0;
-    M2C_FIELD(D_80096A0C, s8 *, 0x296D) = 0;
+/* Resets the race best-time slot in gameState to "no time" (0x7FFFFFFF) and clears the two flag bytes beside it. */ void func_800580D8(void) {
+    M2C_FIELD(gameState, s32 *, 0x2970) = 0x7FFFFFFF;
+    M2C_FIELD(gameState, s8 *, 0x296C) = 0;
+    M2C_FIELD(gameState, s8 *, 0x296D) = 0;
 }
 

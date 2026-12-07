@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80058250();                            /* extern */
-extern s16 D_80096B10;
-extern s8 D_80125592;
+M2C_UNK updateRaceSlotsForState();                            /* extern */
+extern s16 localPlayerSlot;
+extern s8 menuPlayMode;
 
-void func_80059EAC(void) {
-    D_80096B10 = 0;
-    D_80125592 = 1;
-    func_80058250();
+/* Resets the local player's slot to 0, sets the flag at menuPlayMode, and refreshes the race slot tables. */ void func_80059EAC(void) {
+    localPlayerSlot = 0;
+    menuPlayMode = 1;
+    updateRaceSlotsForState();
 }
 

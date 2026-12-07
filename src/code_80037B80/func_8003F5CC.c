@@ -1,26 +1,26 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 s32 func_8006077C(s32 a);
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern u16 D_80093276;
-extern s32 D_800B2CE8;
-extern u8 D_800BD390[];
-extern u8 D_802081A8[];
+extern s32 rankedRacerCount;
+extern u8 racerRankOrder[];
+extern u8 raceObjects[];
 
-void func_8003F5CC(void) {
-    s32 i;
-    s32 j;
-    u8 *entry;
+/* Gives each race object that has not yet been placed its finishing place, taken from the rank order list. */ void func_8003F5CC(void) {
+    s32 objIndex;
+    s32 rankIndex;
+    u8 *racer;
 
-    for (i = 0; i < D_80093274; i++) {
-        entry = D_802081A8 + i * 0x270;
-        if (entry[0x130] == 0) {
-            for (j = 0; j < D_80093274; j++) {
-                if (D_800BD390[j] == i) {
-                    entry[0xF0] = 1;
-                    D_800B2CE8++;
-                    entry[0x130] = 1;
-                    *(s16 *)(entry + 0x248) = D_80093276 - j;
+    for (objIndex = 0; objIndex < raceObjectCount; objIndex++) {
+        racer = raceObjects + objIndex * 0x270;
+        if (racer[0x130] == 0) {
+            for (rankIndex = 0; rankIndex < raceObjectCount; rankIndex++) {
+                if (racerRankOrder[rankIndex] == objIndex) {
+                    racer[0xF0] = 1;
+                    rankedRacerCount++;
+                    racer[0x130] = 1;
+                    *(s16 *)(racer + 0x248) = D_80093276 - rankIndex;
                     func_8006077C(1);
                 }
             }

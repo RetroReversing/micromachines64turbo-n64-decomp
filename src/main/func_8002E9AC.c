@@ -4,49 +4,49 @@
 
 extern s32 D_800AD188;
 extern s32 D_800AD18C;
-extern void *D_800AD1E4;
+extern void *gfxCursor;
 
-void func_8002E9AC(void)
+/* Appends RDP setup commands (pipe sync, other modes, combine, primitive colour) and a fill rectangle to the display list. */ void func_8002E9AC(void)
 {
     void **__base_D_800AD1E4;
-    void *temp_v1;
-    void *temp_v1_2;
-    void *temp_v1_3;
-    void *temp_v1_4;
-    void *temp_v1_5;
-    void *temp_v1_6;
-    void *temp_a1;
-    s32 temp_v0;
+    void *gfx0;
+    void *gfx1;
+    void *gfx2;
+    void *gfx3;
+    void *gfx4;
+    void *gfx5;
+    void *gfxFill;
+    s32 rectX;
 
-    __base_D_800AD1E4 = &D_800AD1E4;
-    temp_v1 = *__base_D_800AD1E4;
-    *__base_D_800AD1E4 = temp_v1 + 8;
-    M2C_FIELD(temp_v1, s32 *, 0) = 0xE7000000;
-    M2C_FIELD(temp_v1, s32 *, 4) = 0;
-    temp_v1_2 = *__base_D_800AD1E4;
-    *__base_D_800AD1E4 = temp_v1_2 + 8;
-    M2C_FIELD(temp_v1_2, s32 *, 0) = 0xB900031D;
-    M2C_FIELD(temp_v1_2, s32 *, 4) = 0x5049D8;
-    temp_v1_3 = *__base_D_800AD1E4;
-    *__base_D_800AD1E4 = temp_v1_3 + 8;
-    M2C_FIELD(temp_v1_3, s32 *, 0) = 0xBB000000;
-    M2C_FIELD(temp_v1_3, s32 *, 4) = 0x80008000;
-    temp_v1_4 = *__base_D_800AD1E4;
-    *__base_D_800AD1E4 = temp_v1_4 + 8;
-    M2C_FIELD(temp_v1_4, s32 *, 0) = 0xBA001301;
-    M2C_FIELD(temp_v1_4, s32 *, 4) = 0;
-    temp_v1_5 = *__base_D_800AD1E4;
-    *__base_D_800AD1E4 = temp_v1_5 + 8;
-    M2C_FIELD(temp_v1_5, s32 *, 0) = 0xFCFFFFFF;
-    M2C_FIELD(temp_v1_5, s32 *, 4) = 0xFFFDF6FB;
-    temp_v1_6 = *__base_D_800AD1E4;
-    *__base_D_800AD1E4 = temp_v1_6 + 8;
-    M2C_FIELD(temp_v1_6, s32 *, 0) = 0xFA000000;
-    M2C_FIELD(temp_v1_6, s32 *, 4) = 0xB4;
-    temp_a1 = *__base_D_800AD1E4;
-    *__base_D_800AD1E4 = temp_a1 + 8;
-    temp_v0 = D_800AD188;
-    M2C_FIELD(temp_a1, s32 *, 0) = (((temp_v0 + D_800AD18C) & 0x3FF) * 4) | 0xF6500000;
-    M2C_FIELD(temp_a1, s32 *, 4) = (temp_v0 & 0x3FF) * 4;
+    __base_D_800AD1E4 = &gfxCursor;
+    gfx0 = *__base_D_800AD1E4;
+    *__base_D_800AD1E4 = gfx0 + 8;
+    M2C_FIELD(gfx0, s32 *, 0) = 0xE7000000;
+    M2C_FIELD(gfx0, s32 *, 4) = 0;
+    gfx1 = *__base_D_800AD1E4;
+    *__base_D_800AD1E4 = gfx1 + 8;
+    M2C_FIELD(gfx1, s32 *, 0) = 0xB900031D;
+    M2C_FIELD(gfx1, s32 *, 4) = 0x5049D8;
+    gfx2 = *__base_D_800AD1E4;
+    *__base_D_800AD1E4 = gfx2 + 8;
+    M2C_FIELD(gfx2, s32 *, 0) = 0xBB000000;
+    M2C_FIELD(gfx2, s32 *, 4) = 0x80008000;
+    gfx3 = *__base_D_800AD1E4;
+    *__base_D_800AD1E4 = gfx3 + 8;
+    M2C_FIELD(gfx3, s32 *, 0) = 0xBA001301;
+    M2C_FIELD(gfx3, s32 *, 4) = 0;
+    gfx4 = *__base_D_800AD1E4;
+    *__base_D_800AD1E4 = gfx4 + 8;
+    M2C_FIELD(gfx4, s32 *, 0) = 0xFCFFFFFF;
+    M2C_FIELD(gfx4, s32 *, 4) = 0xFFFDF6FB;
+    gfx5 = *__base_D_800AD1E4;
+    *__base_D_800AD1E4 = gfx5 + 8;
+    M2C_FIELD(gfx5, s32 *, 0) = 0xFA000000;
+    M2C_FIELD(gfx5, s32 *, 4) = 0xB4;
+    gfxFill = *__base_D_800AD1E4;
+    *__base_D_800AD1E4 = gfxFill + 8;
+    rectX = D_800AD188;
+    M2C_FIELD(gfxFill, s32 *, 0) = (((rectX + D_800AD18C) & 0x3FF) * 4) | 0xF6500000;
+    M2C_FIELD(gfxFill, s32 *, 4) = (rectX & 0x3FF) * 4;
 }
 

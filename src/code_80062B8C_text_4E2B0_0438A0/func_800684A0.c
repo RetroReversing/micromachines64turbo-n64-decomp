@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -13,17 +13,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800681C8(M2C_UNK);                     /* extern */
-extern M2C_UNK D_800BD9C0;
+M2C_UNK updatePadInput(M2C_UNK);                     /* extern */
+extern M2C_UNK gRawPadButtons;
 
-s32 func_800684A0(void) {
-    s32 i;
-    s32 acc;
-    acc = 0;
-    func_800681C8(0);
-    for (i = 0; i < 8; i++) {
-        acc |= ((s32 *)&D_800BD9C0)[i];
+/* Polls the pad input and returns the OR of all eight raw button words. */ s32 func_800684A0(void) {
+    s32 slotIndex;
+    s32 pressedBits;
+    pressedBits = 0;
+    updatePadInput(0);
+    for (slotIndex = 0; slotIndex < 8; slotIndex++) {
+        pressedBits |= ((s32 *)&gRawPadButtons)[slotIndex];
     }
-    return acc;
+    return pressedBits;
 }
 

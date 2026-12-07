@@ -1,16 +1,19 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-u8 *func_80085E88(MmRecPush *r, u8 *p)
+/* Saves the current game state fields into slot fDB of the push stack and advances the count.
+ * Returns the cursor after the first byte read from p. */
+u8 *func_80085E88(MmRecPush *rec, u8 *cursor)
 {
-    s32 i = r->fDB;
-    r->b1[i] = *p++;
-    r->a0[i] = (s32)p;
-    r->a1[i] = r->f38;
-    r->a2[i] = r->f34;
-    r->b2[i] = r->fBC;
-    r->b3[i] = (u32)r->f70;
-    r->h1[i] = r->fA2;
-    r->h2[i] = r->fA4;
-    r->fDB++;
-    return p;
+    s32 slot = rec->fDB;
+    rec->b1[slot] = *cursor++;
+    rec->a0[slot] = (s32)cursor;
+    rec->a1[slot] = rec->f38;
+    rec->a2[slot] = rec->f34;
+    rec->b2[slot] = rec->fBC;
+    rec->b3[slot] = (u32)rec->f70;
+    rec->h1[slot] = rec->fA2;
+    rec->h2[slot] = rec->fA4;
+    rec->fDB++;
+    return cursor;
 }
+

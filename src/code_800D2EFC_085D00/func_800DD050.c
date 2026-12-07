@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -15,27 +14,27 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8005CE64();
-extern char D_80117458[];
-extern char D_8011745E[];
+extern char polyRecords[];
+extern char polyVertRows[];
 
-void func_800DD050(s16 arg0, s16 arg1, s32 arg2, s16 arg3, u8 arg4) {
-    s32 temp_a0;
-    u8 temp_a1;
-    void *temp_a0_2;
+/* Writes one vertex (x, y, z less 0x1E, shade) into a poly record. Records are 0x24 bytes; only a live record of type 3 is written, and its pending byte, if not 0xFD, is passed on to func_8005CE64. */
+void func_800DD050(s16 x, s16 y, s32 z, s16 polyIndex, u8 shade) {
+    s32 polyOffset;
+    u8 pendingCmd;
+    void *poly;
 
-    if (arg3 != -1) {
-        temp_a0 = arg3 * 0x24;
-        if (*(D_80117458 + temp_a0) == 3) {
-            temp_a0_2 = temp_a0 + D_8011745E;
-            M2C_FIELD(temp_a0_2, s16 *, 0) = arg0;
-            M2C_FIELD(temp_a0_2, s16 *, 2) = arg1;
-            M2C_FIELD(temp_a0_2, s16 *, 4) = (s16) (arg2 - 0x1E);
-            M2C_FIELD(temp_a0_2, u8 *, 0x14) = arg4;
-            temp_a1 = M2C_FIELD(temp_a0_2, u8 *, 0x11);
-            if (temp_a1 != 0xFD) {
-                func_8005CE64(temp_a0_2, temp_a1);
+    if (polyIndex != -1) {
+        polyOffset = polyIndex * 0x24;
+        if (*(polyRecords + polyOffset) == 3) {
+            poly = polyOffset + polyVertRows;
+            M2C_FIELD(poly, s16 *, 0) = x;
+            M2C_FIELD(poly, s16 *, 2) = y;
+            M2C_FIELD(poly, s16 *, 4) = (s16) (z - 0x1E);
+            M2C_FIELD(poly, u8 *, 0x14) = shade;
+            pendingCmd = M2C_FIELD(poly, u8 *, 0x11);
+            if (pendingCmd != 0xFD) {
+                func_8005CE64(poly, pendingCmd);
             }
         }
     }
 }
-

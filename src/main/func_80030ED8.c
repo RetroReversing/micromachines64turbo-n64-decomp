@@ -8,24 +8,24 @@ extern char D_800937EC[];
 extern char D_80093838[];
 extern char D_80093880[];
 extern char D_800938D0[];
-extern u8 D_800B2D94;
+extern u8 gSoundTableMode;
 
-s16 func_80030ED8(s32 arg0) {
-    switch (D_800B2D94) {
+/* Returns the s16 entry at index for the sound table chosen by the current sound mode, or -1 for unknown modes. */ s16 func_80030ED8(s32 index) {
+    switch (gSoundTableMode) {
     case 0:
-        return *(s16 *)(D_8009379C + ((s32) (arg0 << 0x10) >> 0xF));
+        return *(s16 *)(D_8009379C + ((s32) (index << 0x10) >> 0xF));
     case 1:
-        return *(s16 *)(D_80093710 + ((s32) (arg0 << 0x10) >> 0xF));
+        return *(s16 *)(D_80093710 + ((s32) (index << 0x10) >> 0xF));
     case 5:
-        return *(s16 *)(D_80093754 + ((s32) (arg0 << 0x10) >> 0xF));
+        return *(s16 *)(D_80093754 + ((s32) (index << 0x10) >> 0xF));
     case 4:
-        return *(s16 *)(D_800937EC + ((s32) (arg0 << 0x10) >> 0xF));
+        return *(s16 *)(D_800937EC + ((s32) (index << 0x10) >> 0xF));
     case 6:
-        return *(s16 *)(D_80093838 + ((s32) (arg0 << 0x10) >> 0xF));
+        return *(s16 *)(D_80093838 + ((s32) (index << 0x10) >> 0xF));
     case 3:
-        return *(s16 *)(D_80093880 + ((s32) (arg0 << 0x10) >> 0xF));
+        return *(s16 *)(D_80093880 + ((s32) (index << 0x10) >> 0xF));
     case 2:
-        return *(s16 *)(D_800938D0 + ((s32) (arg0 << 0x10) >> 0xF));
+        return *(s16 *)(D_800938D0 + ((s32) (index << 0x10) >> 0xF));
     default:
         return -1;
     }

@@ -1,101 +1,101 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-s32 func_80031B14();
-s32 func_800570B8();
-s32 func_800572EC();
-s32 func_80059868();
-s32 func_800598D0();
-s32 func_8005992C();
-s32 func_80068454();
-s32 func_800684A0();
-s32 func_800E6C9C();
-s32 func_800E8FD4();
-s32 func_80222D60_code_80222D60();
+s32 playSfx();
+s32 isMenuAnimRunning();
+s32 startMenuAnim();
+s32 runMenuTransition();
+s32 raiseMenuConfirmFlag();
+s32 getMenuConfirmFlag();
+s32 getPadHeldButtons();
+s32 getPadPressedBits();
+s32 startMenuTransition();
+s32 fillGroupSlotFlags();
+s32 drawPlayerSelectRows();
 typedef struct { u8 b0; u8 b1; u8 b2; u8 b3; u8 b4; } ModeStruct;
-extern void *D_80096A0C;
+extern void *gameState;
 extern ModeStruct D_800BBE30;
-extern s32 D_800BD0A4;
-extern u8 D_80125590;
-extern u8 D_80125592;
-extern s32 D_80228350;
+extern s32 menuTransitionIndex;
+extern u8 menuRefreshFlag;
+extern u8 menuPlayMode;
+extern s32 lastPadPressedBits;
 
-s32 func_802234A4_code_80222D60(void)
+/* Runs one frame of the player-select menu: moves the cursor with the pad, starts the exit animation on confirm, and returns 1 when a player choice is confirmed. */ s32 func_802234A4_code_80222D60(void)
 {
-  s32 s0;
-  s32 s1;
-  s32 s2;
-  s32 v;
-  s32 v1;
-  s32 mode;
+  s32 pressed;
+  s32 confirmPressed;
+  s32 held;
+  s32 changedBits;
+  s32 pressedBits;
+  s32 menuState;
 
-  s0 = func_800684A0();
-  v = s0 ^ D_80228350;
-  v1 = s0 & 0xFFFF;
-  D_80228350 = v1;
-  s0 = v & v1;
-  s2 = func_80068454();
-  s1 = func_80222D60_code_80222D60();
-  mode = D_800BBE30.b0;
-  switch (mode) {
+  pressed = getPadPressedBits();
+  changedBits = pressed ^ lastPadPressedBits;
+  pressedBits = pressed & 0xFFFF;
+  lastPadPressedBits = pressedBits;
+  pressed = changedBits & pressedBits;
+  held = getPadHeldButtons();
+  confirmPressed = drawPlayerSelectRows();
+  menuState = D_800BBE30.b0;
+  switch (menuState) {
   case 0:
-    if (!(func_800570B8(D_800BBE30.b1) & 0xFF)) {
-      if (s1 & 0xFF) {
+    if (!(isMenuAnimRunning(D_800BBE30.b1) & 0xFF)) {
+      if (confirmPressed & 0xFF) {
         D_800BBE30.b0 = 2;
       }
     }
     return 0;
   case 2:
-    if (D_80125592 != 0)
+    if (menuPlayMode != 0)
     {
-      if ((s0 & 0x800) || (s2 & 1))
+      if ((pressed & 0x800) || (held & 1))
       {
-        if (((u8 *)D_80096A0C)[0x2950] != 0)
+        if (((u8 *)gameState)[0x2950] != 0)
         {
-          func_80031B14(0);
-          ((u8 *)D_80096A0C)[0x2950] = ((u8 *)D_80096A0C)[0x2950] - 1;
+          playSfx(0);
+          ((u8 *)gameState)[0x2950] = ((u8 *)gameState)[0x2950] - 1;
         }
       }
-      if ((s0 & 0x400) || (s2 & 2))
+      if ((pressed & 0x400) || (held & 2))
       {
-        if ((s32) ((u8 *)D_80096A0C)[0x2950] < D_800BBE30.b4 - 1)
+        if ((s32) ((u8 *)gameState)[0x2950] < D_800BBE30.b4 - 1)
         {
-          func_80031B14(0);
-          ((u8 *)D_80096A0C)[0x2950] = ((u8 *)D_80096A0C)[0x2950] + 1;
+          playSfx(0);
+          ((u8 *)gameState)[0x2950] = ((u8 *)gameState)[0x2950] + 1;
         }
       }
     }
-    if (s0 & 0x4000)
+    if (pressed & 0x4000)
     {
-      func_800598D0();
+      raiseMenuConfirmFlag();
       goto block_25;
     }
-    if (!(s0 & 0x9000))
+    if (!(pressed & 0x9000))
     {
       return 0;
     }
-    func_80031B14(6);
+    playSfx(6);
 block_25:
     D_800BBE30.b0 = 1;
-    func_800572EC(&D_800BBE30.b2, 3, 0xF, 0, 0, 0x140, 1);
-    func_800572EC(&D_800BBE30.b1, 3, 0xF, 0, 0, 0x140, 1);
-    func_800E6C9C(6, 3);
-    func_80031B14(10);
+    startMenuAnim(&D_800BBE30.b2, 3, 0xF, 0, 0, 0x140, 1);
+    startMenuAnim(&D_800BBE30.b1, 3, 0xF, 0, 0, 0x140, 1);
+    startMenuTransition(6, 3);
+    playSfx(10);
     return 0;
   case 1:
-    if (func_800570B8(D_800BBE30.b1) & 0xFF) {
+    if (isMenuAnimRunning(D_800BBE30.b1) & 0xFF) {
       return 0;
     }
-    if (!(s1 & 0xFF)) {
+    if (!(confirmPressed & 0xFF)) {
       return 0;
     }
-    if (D_80125590 == 0) {
-      if (!(func_8005992C() & 0xFF)) {
-        func_800E8FD4();
+    if (menuRefreshFlag == 0) {
+      if (!(getMenuConfirmFlag() & 0xFF)) {
+        fillGroupSlotFlags();
       }
       return 1;
     }
-    D_800BD0A4 = 6;
-    func_80059868(6);
+    menuTransitionIndex = 6;
+    runMenuTransition(6);
     return 0;
   default:
     return 0;

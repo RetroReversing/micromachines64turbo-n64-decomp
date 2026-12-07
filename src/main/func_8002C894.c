@@ -1,133 +1,133 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-extern char D_8009B680[];
+extern char padInputTable[];
 typedef struct 
 {
   s32 w[2];
 } __repair_words2;
-void func_8002C894(s32 arg0)
+/* Updates one racer slot: copies its input entry, clamps the velocity to +/-50, and sets the slot's flag bits for large forward and side motion. */ void func_8002C894(s32 racerIndex)
 {
-  char var_v0;
-  short var_v0_2;
-  s32 var_v0_3;
-  s32 var_v0_5;
+  char clampLow;
+  short clampHigh;
+  s32 absForward;
+  s32 absSideMax;
   s32 var_v0_7;
   s32 var_v0_9;
   s32 __repair_var_v1_1;
-  s32 var_v1_2;
+  s32 absSide;
   s32 var_v1_3;
   s32 var_v1_4;
   u16 var_v0_10;
   u16 var_v0_4;
   u16 var_v0_8;
-  void *temp_a1;
-  void *temp_a2;
-  void *temp_a2_2;
-  void *temp_a3;
-  temp_a2 = (arg0 * 0x18) + D_8009B680;
-  temp_a1 = (arg0 * 0x10) + (D_8009B680 + 0x80);
-  *((u16 *) (((s8 *) temp_a2) + 0)) = (u16) (*((u16 *) (((s8 *) temp_a2) + 2)));
-  if ((*((u16 *) (((s8 *) temp_a1) + 0xE))) == 0xFFFF)
+  void *inputEntry;
+  void *slot;
+  void *slotState;
+  void *velocity;
+  slot = (racerIndex * 0x18) + padInputTable;
+  inputEntry = (racerIndex * 0x10) + (padInputTable + 0x80);
+  *((u16 *) (((s8 *) slot) + 0)) = (u16) (*((u16 *) (((s8 *) slot) + 2)));
+  if ((*((u16 *) (((s8 *) inputEntry) + 0xE))) == 0xFFFF)
   {
-    *((u16 *) (((s8 *) temp_a2) + 2)) = 0U;
+    *((u16 *) (((s8 *) slot) + 2)) = 0U;
   }
   else
   {
-    *((u16 *) (((s8 *) temp_a2) + 2)) = (u16) (*((u16 *) (((s8 *) temp_a1) + 0xE)));
+    *((u16 *) (((s8 *) slot) + 2)) = (u16) (*((u16 *) (((s8 *) inputEntry) + 0xE)));
   }
-  *((u16 *) (((s8 *) temp_a2) + 4)) = (u16) (*((u16 *) (((s8 *) temp_a1) + 4)));
-  *((u16 *) (((s8 *) temp_a2) + 6)) = (u16) (*((u16 *) (((s8 *) temp_a1) + 6)));
-  *((u16 *) (((s8 *) temp_a2) + 8)) = (u16) (*((u16 *) (((s8 *) temp_a1) + 8)));
-  *((u16 *) (((s8 *) temp_a1) + 0xE)) = 0xFFFFU;
-  *((u16 *) (((s8 *) temp_a1) + 4)) = 0U;
-  *((u16 *) (((s8 *) temp_a1) + 6)) = 0U;
-  *((u16 *) (((s8 *) temp_a1) + 8)) = 0U;
-  temp_a2_2 = (arg0 * 0x18) + D_8009B680;
-  temp_a3 = (arg0 * 8) + (D_8009B680 + 0x60);
-  if (((u32) (*((u32 *) (((s8 *) D_8009B680) + 0xC8)))) >= 2U)
+  *((u16 *) (((s8 *) slot) + 4)) = (u16) (*((u16 *) (((s8 *) inputEntry) + 4)));
+  *((u16 *) (((s8 *) slot) + 6)) = (u16) (*((u16 *) (((s8 *) inputEntry) + 6)));
+  *((u16 *) (((s8 *) slot) + 8)) = (u16) (*((u16 *) (((s8 *) inputEntry) + 8)));
+  *((u16 *) (((s8 *) inputEntry) + 0xE)) = 0xFFFFU;
+  *((u16 *) (((s8 *) inputEntry) + 4)) = 0U;
+  *((u16 *) (((s8 *) inputEntry) + 6)) = 0U;
+  *((u16 *) (((s8 *) inputEntry) + 8)) = 0U;
+  slotState = (racerIndex * 0x18) + padInputTable;
+  velocity = (racerIndex * 8) + (padInputTable + 0x60);
+  if (((u32) (*((u32 *) (((s8 *) padInputTable) + 0xC8)))) >= 2U)
   {
-    *((s32 *) (((s8 *) temp_a3) + 0)) = (s32) (((s32) (*((s32 *) (((s8 *) temp_a3) + 0)))) / ((s32) (*((u32 *) (((s8 *) D_8009B680) + 0xC8)))));
-    *((s32 *) (((s8 *) temp_a3) + 4)) = (s32) (((s32) (*((s32 *) (((s8 *) temp_a3) + 4)))) / ((s32) (*((u32 *) (((s8 *) D_8009B680) + 0xC8)))));
+    *((s32 *) (((s8 *) velocity) + 0)) = (s32) (((s32) (*((s32 *) (((s8 *) velocity) + 0)))) / ((s32) (*((u32 *) (((s8 *) padInputTable) + 0xC8)))));
+    *((s32 *) (((s8 *) velocity) + 4)) = (s32) (((s32) (*((s32 *) (((s8 *) velocity) + 4)))) / ((s32) (*((u32 *) (((s8 *) padInputTable) + 0xC8)))));
   }
-  var_v0 = 0x32;
-  if ((*((s32 *) (((s8 *) temp_a3) + 0))) >= 0x33)
+  clampLow = 0x32;
+  if ((*((s32 *) (((s8 *) velocity) + 0))) >= 0x33)
   {
-    *((s32 *) (((s8 *) temp_a3) + 0)) = var_v0;
+    *((s32 *) (((s8 *) velocity) + 0)) = clampLow;
   }
   else
-    if (var_v0 = -0x32, ((*((s32 *) (((s8 *) temp_a3) + 0))) < (-0x32)) != 0)
+    if (clampLow = -0x32, ((*((s32 *) (((s8 *) velocity) + 0))) < (-0x32)) != 0)
   {
-    *((s32 *) (((s8 *) temp_a3) + 0)) = var_v0;
+    *((s32 *) (((s8 *) velocity) + 0)) = clampLow;
   }
-  var_v0_2 = 0x32;
-  if ((*((s32 *) (((s8 *) temp_a3) + 4))) >= 0x33)
+  clampHigh = 0x32;
+  if ((*((s32 *) (((s8 *) velocity) + 4))) >= 0x33)
   {
-    *((s32 *) (((s8 *) temp_a3) + 4)) = var_v0_2;
+    *((s32 *) (((s8 *) velocity) + 4)) = clampHigh;
   }
   else
-    if (var_v0_2 = -0x32, ((*((s32 *) (((s8 *) temp_a3) + 4))) < (-0x32)) != 0)
+    if (clampHigh = -0x32, ((*((s32 *) (((s8 *) velocity) + 4))) < (-0x32)) != 0)
   {
-    *((s32 *) (((s8 *) temp_a3) + 4)) = var_v0_2;
+    *((s32 *) (((s8 *) velocity) + 4)) = clampHigh;
   }
-  *((__repair_words2 *) (((s8 *) temp_a2_2) + 0x10)) = *((__repair_words2 *) (((s8 *) temp_a3) + 0x0));
-  *((u16 *) (((s8 *) temp_a2_2) + 0xA)) = 0U;
-  __repair_var_v1_1 = *((s32 *) (((s8 *) temp_a3) + 4));
+  *((__repair_words2 *) (((s8 *) slotState) + 0x10)) = *((__repair_words2 *) (((s8 *) velocity) + 0x0));
+  *((u16 *) (((s8 *) slotState) + 0xA)) = 0U;
+  __repair_var_v1_1 = *((s32 *) (((s8 *) velocity) + 4));
   if (__repair_var_v1_1 >= 0x15)
   {
-    if (!((*((u16 *) (((s8 *) temp_a2_2) + 0xC))) & 1))
+    if (!((*((u16 *) (((s8 *) slotState) + 0xC))) & 1))
     {
       if (__repair_var_v1_1 < 0)
       {
         __repair_var_v1_1 = -__repair_var_v1_1;
       }
-      var_v0_3 = *((s32 *) (((s8 *) temp_a3) + 0));
-      if (var_v0_3 < 0)
+      absForward = *((s32 *) (((s8 *) velocity) + 0));
+      if (absForward < 0)
       {
-        var_v0_3 = -var_v0_3;
+        absForward = -absForward;
       }
-      if ((__repair_var_v1_1 = __repair_var_v1_1 < var_v0_3) == 0)
+      if ((__repair_var_v1_1 = __repair_var_v1_1 < absForward) == 0)
       {
-        *((u16 *) (((s8 *) temp_a2_2) + 0xA)) = 1U;
+        *((u16 *) (((s8 *) slotState) + 0xA)) = 1U;
       }
     }
-    var_v0_4 = (*((u16 *) (((s8 *) temp_a2_2) + 0xC))) | 1;
+    var_v0_4 = (*((u16 *) (((s8 *) slotState) + 0xC))) | 1;
   }
   else
   {
-    var_v0_4 = (*((u16 *) (((s8 *) temp_a2_2) + 0xC))) & 0xFFFE;
+    var_v0_4 = (*((u16 *) (((s8 *) slotState) + 0xC))) & 0xFFFE;
   }
   do
   {
-    *((u16 *) (((s8 *) temp_a2_2) + 0xC)) = var_v0_4;
-    var_v1_2 = *((s32 *) (((s8 *) temp_a3) + 4));
-    if (var_v1_2 < (-0x14))
+    *((u16 *) (((s8 *) slotState) + 0xC)) = var_v0_4;
+    absSide = *((s32 *) (((s8 *) velocity) + 4));
+    if (absSide < (-0x14))
     {
-      if (!((*((volatile u16 *) (((s8 *) temp_a2_2) + 0xC))) & 2))
+      if (!((*((volatile u16 *) (((s8 *) slotState) + 0xC))) & 2))
       {
-        if (var_v1_2 < 0)
+        if (absSide < 0)
         {
-          var_v1_2 = -var_v1_2;
+          absSide = -absSide;
         }
-        var_v0_5 = *((s32 *) (((s8 *) temp_a3) + 0));
-        if (var_v0_5 < 0)
+        absSideMax = *((s32 *) (((s8 *) velocity) + 0));
+        if (absSideMax < 0)
         {
-          var_v0_5 = -var_v0_5;
+          absSideMax = -absSideMax;
         }
-        if ((var_v1_2 = var_v1_2 < var_v0_5, var_v1_2) == 0)
+        if ((absSide = absSide < absSideMax, absSide) == 0)
         {
-          *((u16 *) (((s8 *) temp_a2_2) + 0xA)) |= 2;
+          *((u16 *) (((s8 *) slotState) + 0xA)) |= 2;
         }
       }
-      *((u16 *) (((s8 *) temp_a2_2) + 0xC)) = (*((u16 *) (((s8 *) temp_a2_2) + 0xC))) | 2;
+      *((u16 *) (((s8 *) slotState) + 0xC)) = (*((u16 *) (((s8 *) slotState) + 0xC))) | 2;
     }
     else
     {
-      *((u16 *) (((s8 *) temp_a2_2) + 0xC)) = (*((u16 *) (((s8 *) temp_a2_2) + 0xC))) & 0xFFFD;
+      *((u16 *) (((s8 *) slotState) + 0xC)) = (*((u16 *) (((s8 *) slotState) + 0xC))) & 0xFFFD;
     }
-    var_v1_3 = *((s32 *) (((s8 *) temp_a3) + 0));
+    var_v1_3 = *((s32 *) (((s8 *) velocity) + 0));
     if (var_v1_3 < (-0x14))
     {
-      if (!((*((u16 *) (((s8 *) temp_a2_2) + 0xC))) & 4))
+      if (!((*((u16 *) (((s8 *) slotState) + 0xC))) & 4))
       {
         do
         {
@@ -137,53 +137,53 @@ void func_8002C894(s32 arg0)
           }
         }
         while (0);
-        var_v0_7 = *((s32 *) (((s8 *) temp_a3) + 4));
+        var_v0_7 = *((s32 *) (((s8 *) velocity) + 4));
         if (var_v0_7 < 0)
         {
           var_v0_7 = -var_v0_7;
         }
         if ((var_v1_3 = var_v1_3 < var_v0_7, var_v1_3) == 0)
         {
-          *((u16 *) (((s8 *) temp_a2_2) + 0xA)) |= 4;
+          *((u16 *) (((s8 *) slotState) + 0xA)) |= 4;
         }
       }
-      var_v0_8 = (*((u16 *) (((s8 *) temp_a2_2) + 0xC))) | 4;
+      var_v0_8 = (*((u16 *) (((s8 *) slotState) + 0xC))) | 4;
     }
     else
     {
-      var_v0_8 = (*((u16 *) (((s8 *) temp_a2_2) + 0xC))) & 0xFFFB;
+      var_v0_8 = (*((u16 *) (((s8 *) slotState) + 0xC))) & 0xFFFB;
     }
-    *((u16 *) (((s8 *) temp_a2_2) + 0xC)) = var_v0_8;
-    var_v1_4 = *((s32 *) (((s8 *) temp_a3) + 0));
+    *((u16 *) (((s8 *) slotState) + 0xC)) = var_v0_8;
+    var_v1_4 = *((s32 *) (((s8 *) velocity) + 0));
   }
   while (0);
   if (var_v1_4 >= 0x15)
   {
-    if (!((*((u16 *) (((s8 *) temp_a2_2) + 0xC))) & 8))
+    if (!((*((u16 *) (((s8 *) slotState) + 0xC))) & 8))
     {
       if (var_v1_4 < 0)
       {
         var_v1_4 = -var_v1_4;
       }
-      var_v0_9 = *((s32 *) (((s8 *) temp_a3) + 4));
+      var_v0_9 = *((s32 *) (((s8 *) velocity) + 4));
       if (var_v0_9 < 0)
       {
         var_v0_9 = -var_v0_9;
       }
       if ((var_v1_4 = var_v1_4 < var_v0_9) == 0)
       {
-        *((u16 *) (((s8 *) temp_a2_2) + 0xA)) |= 8;
+        *((u16 *) (((s8 *) slotState) + 0xA)) |= 8;
       }
     }
-    var_v0_10 = (*((u16 *) (((s8 *) temp_a2_2) + 0xC))) | 8;
+    var_v0_10 = (*((u16 *) (((s8 *) slotState) + 0xC))) | 8;
   }
   else
   {
-    var_v0_10 = (*((u16 *) (((s8 *) temp_a2_2) + 0xC))) & 0xFFF7;
+    var_v0_10 = (*((u16 *) (((s8 *) slotState) + 0xC))) & 0xFFF7;
   }
-  *((u16 *) (((s8 *) temp_a2_2) + 0xC)) = var_v0_10;
-  *((s32 *) (((s8 *) temp_a3) + 0)) = 0;
-  *((s32 *) (((s8 *) temp_a3) + 4)) = 0;
+  *((u16 *) (((s8 *) slotState) + 0xC)) = var_v0_10;
+  *((s32 *) (((s8 *) velocity) + 0)) = 0;
+  *((s32 *) (((s8 *) velocity) + 4)) = 0;
 }
 
 

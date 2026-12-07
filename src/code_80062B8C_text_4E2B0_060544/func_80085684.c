@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_c7cefbdd3978eac7cc6f.h"
 #line 1 "func.c"
-extern s32 D_800CCF34;
-extern void *D_800CCF3C;
+extern s32 gObjectSlotCount;
+extern void *gObjectSlotPool;
 extern s32 D_800CCF44;
 
 typedef struct {
@@ -17,28 +17,28 @@ typedef struct {
     char padAA[0x86];
 } Rec;
 
-u8 *func_80085684(Rec *arg0, u8 *arg1) {
-    Rec *sp0;
-    s32 sp4;
-    s32 sp8;
-    s32 spC;
+/* Reads one byte from stream, scales it by 0x6000/120 over D_800CCF44, and stores it in obj's scale fields (directly if obj has its flag, else into every fixed slot with the same id); returns the advanced stream pointer. */ u8 *func_80085684(Rec *obj, u8 *stream) {
+    Rec *slot;
+    s32 slotIndex;
+    s32 scaledValue;
+    s32 weightedValue;
 
-    sp8 = (((s32)*arg1++ * 0x6000) / 120) / D_800CCF44;
-    spC = (arg0->field98 * sp8) >> 7;
-    if (arg0->field78 != 0) {
-        arg0->field9C = (u16)sp8;
+    scaledValue = (((s32)*stream++ * 0x6000) / 120) / D_800CCF44;
+    weightedValue = (obj->field98 * scaledValue) >> 7;
+    if (obj->field78 != 0) {
+        obj->field9C = (u16)scaledValue;
     } else {
-        sp4 = 0;
-        sp0 = (Rec *)D_800CCF3C;
-        while (sp4 < D_800CCF34) {
-            if (sp0->field74 == arg0->field74) {
-                sp0->fieldA8 = (u16)sp8;
-                sp0->field9C = (u16)spC;
+        slotIndex = 0;
+        slot = (Rec *)gObjectSlotPool;
+        while (slotIndex < gObjectSlotCount) {
+            if (slot->field74 == obj->field74) {
+                slot->fieldA8 = (u16)scaledValue;
+                slot->field9C = (u16)weightedValue;
             }
-            sp4++;
-            sp0++;
+            slotIndex++;
+            slot++;
         }
     }
-    return arg1;
+    return stream;
 }
 

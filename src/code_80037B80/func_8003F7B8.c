@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u16 func_8003F7B8(void *arg0) {
-    M2C_FIELD(arg0, u16 *, 0x162) = (u16) M2C_FIELD(arg0, u16 *, 0x11A);
-    return M2C_FIELD(arg0, u16 *, 0x162);
+/* Moves the racer's pending state code into its current state and returns the new state. */ u16 func_8003F7B8(void *racer) {
+    M2C_FIELD(racer, u16 *, 0x162) = (u16) M2C_FIELD(racer, u16 *, 0x11A);
+    return M2C_FIELD(racer, u16 *, 0x162);
 }
 

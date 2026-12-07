@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_27373e97d6baf76b55a1.h"
+#include "decompdecomp_sync_22bb2a4bce11f42f3f7e.h"
 #line 1 "func.c"
 #ifndef _SHIFTL
 #define _SHIFTL(v, s, w) ((unsigned int)(((unsigned int)(v) & ((0x01 << (w)) - 1)) << (s)))
@@ -36,34 +36,34 @@
 #ifndef gRawWords
 #define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
 #endif
-extern u32 D_800931D0[];
+extern u32 textureAddrTable[];
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
-extern Gfx *D_800AD1E4[];
+extern Gfx *gfxCursor[];
 
-void func_8002C12C(s32 arg0)
+/* Emits the display list that sets up the RDP and loads the texture texId from textureAddrTable into TMEM. */ void func_8002C12C(s32 texId)
 {
-    u32 tex;
-    arg0 &= 0xFF;
-    tex = D_800931D0[arg0];
-    gRawWords(D_800AD1E4[0]++, 0xE7000000, 0);
-    gRawWords(D_800AD1E4[0]++, 0xBA001402, 0);
-    gRawWords(D_800AD1E4[0]++, 0xB6000000, 0x3000);
-    gRawWords(D_800AD1E4[0]++, 0xB7000000, 0x22205);
-    gRawWords(D_800AD1E4[0]++, 0xB7000000, 0x40000);
-    gDPSetCombine(D_800AD1E4[0]++, 0xffffff, 0xFFFCF87C);
-    gRawWords(D_800AD1E4[0]++, 0xB900031D, 0x552078);
-    gRawWords(D_800AD1E4[0]++, 0xBA000602, 0x40);
-    gRawWords(D_800AD1E4[0]++, 0xBA001301, 0x80000);
-    gRawWords(D_800AD1E4[0]++, 0xBA001001, 0);
-    gRawWords(D_800AD1E4[0]++, 0xBA000C02, 0x2000);
-    gRawWords(D_800AD1E4[0]++, 0xBA000E02, 0);
-    gRawWords(D_800AD1E4[0]++, 0xBB000001, 0x07C007C0);
-    gDPSetTextureImage(D_800AD1E4[0]++, 0, 2, 1, tex);
-    gDPSetTile(D_800AD1E4[0]++, 0, 2, 0, 0, 7, 0, 0, 5, 0, 0, 5, 0);
-    gDPLoadSync(D_800AD1E4[0]++);
-    gDPLoadBlock(D_800AD1E4[0]++, 7, 0, 0, 0x3ff, 0x100);
-    gRawWords(D_800AD1E4[0]++, 0xE7000000, 0);
-    gDPSetTile(D_800AD1E4[0]++, 0, 2, 8, 0, 0, 0, 0, 5, 0, 0, 5, 0);
-    gDPSetTileSize(D_800AD1E4[0]++, 0, 0, 0, 0x7c, 0x7c);
+    u32 texAddr;
+    texId &= 0xFF;
+    texAddr = textureAddrTable[texId];
+    gRawWords(gfxCursor[0]++, 0xE7000000, 0);
+    gRawWords(gfxCursor[0]++, 0xBA001402, 0);
+    gRawWords(gfxCursor[0]++, 0xB6000000, 0x3000);
+    gRawWords(gfxCursor[0]++, 0xB7000000, 0x22205);
+    gRawWords(gfxCursor[0]++, 0xB7000000, 0x40000);
+    gDPSetCombine(gfxCursor[0]++, 0xffffff, 0xFFFCF87C);
+    gRawWords(gfxCursor[0]++, 0xB900031D, 0x552078);
+    gRawWords(gfxCursor[0]++, 0xBA000602, 0x40);
+    gRawWords(gfxCursor[0]++, 0xBA001301, 0x80000);
+    gRawWords(gfxCursor[0]++, 0xBA001001, 0);
+    gRawWords(gfxCursor[0]++, 0xBA000C02, 0x2000);
+    gRawWords(gfxCursor[0]++, 0xBA000E02, 0);
+    gRawWords(gfxCursor[0]++, 0xBB000001, 0x07C007C0);
+    gDPSetTextureImage(gfxCursor[0]++, 0, 2, 1, texAddr);
+    gDPSetTile(gfxCursor[0]++, 0, 2, 0, 0, 7, 0, 0, 5, 0, 0, 5, 0);
+    gDPLoadSync(gfxCursor[0]++);
+    gDPLoadBlock(gfxCursor[0]++, 7, 0, 0, 0x3ff, 0x100);
+    gRawWords(gfxCursor[0]++, 0xE7000000, 0);
+    gDPSetTile(gfxCursor[0]++, 0, 2, 8, 0, 0, 0, 0, 5, 0, 0, 5, 0);
+    gDPSetTileSize(gfxCursor[0]++, 0, 0, 0, 0x7c, 0x7c);
 }
 

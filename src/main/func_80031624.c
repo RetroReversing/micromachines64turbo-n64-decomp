@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,19 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003119C(s32, s16, M2C_UNK);           /* extern */
+M2C_UNK loadSegmentGroup(s32, s16, M2C_UNK);           /* extern */
 extern s16 D_800936DA;
-extern s32 D_800939F8;
-extern s32 D_80093A00;
+extern s32 activeSegmentGroup;
+extern s32 segmentLoadDelay;
 
-void func_80031624(void) {
-    s32 temp_v0;
+/* Counts down segmentLoadDelay; when it reaches zero, loads the active segment group if one is set. */ void func_80031624(void) {
+    s32 remaining;
 
-    if (D_80093A00 > 0) {
-        temp_v0 = D_80093A00 - 1;
-        D_80093A00 = temp_v0;
-        if ((temp_v0 == 0) && (D_800939F8 != 0)) {
-            func_8003119C(D_800939F8, D_800936DA, 1);
+    if (segmentLoadDelay > 0) {
+        remaining = segmentLoadDelay - 1;
+        segmentLoadDelay = remaining;
+        if ((remaining == 0) && (activeSegmentGroup != 0)) {
+            loadSegmentGroup(activeSegmentGroup, D_800936DA, 1);
         }
     }
 }

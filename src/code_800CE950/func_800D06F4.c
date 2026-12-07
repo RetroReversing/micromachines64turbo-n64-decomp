@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80065FBC();                            /* extern */
-M2C_UNK func_800CEA20(void *);                      /* extern */
+M2C_UNK clearRaceSplitRecorded();                            /* extern */
+M2C_UNK freeObjectNode(void *);                      /* extern */
 
-void func_800D06F4(void *arg0) {
-    u16 temp_v0;
+/* Counts down an object's timer (+0xC); when it reaches zero, clears the race split flag and frees the object node. */ void func_800D06F4(void *node) {
+    u16 remainingTicks;
 
-    temp_v0 = M2C_FIELD(arg0, u16 *, 0xC) - 1;
-    M2C_FIELD(arg0, u16 *, 0xC) = temp_v0;
-    if ((temp_v0 << 0x10) == 0) {
-        func_80065FBC();
-        func_800CEA20(arg0);
+    remainingTicks = M2C_FIELD(node, u16 *, 0xC) - 1;
+    M2C_FIELD(node, u16 *, 0xC) = remainingTicks;
+    if ((remainingTicks << 0x10) == 0) {
+        clearRaceSplitRecorded();
+        freeObjectNode(node);
     }
 }
 

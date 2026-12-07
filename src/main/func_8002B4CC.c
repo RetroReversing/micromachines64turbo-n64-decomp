@@ -1,19 +1,19 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern f32 D_8009B5F4;
-extern s32 D_8009B5F8;
-extern s8 D_8009B5FC;
-extern s8 D_8009B5FD;
-extern s8 D_8009B5FE;
-extern u8 D_8009B5FF;
+extern f32 fadeDuration;
+extern s32 fadeScale;
+extern s8 fadeReverse;
+extern s8 sFadeColorR;
+extern s8 sFadeColorG;
+extern u8 sFadeColorB;
 
-void func_8002B4CC(s8 arg0, s32 arg1, s8 arg2, s8 arg3, u8 arg4, u8 arg5) {
-    D_8009B5F4 = (f32) arg5;
-    D_8009B5FD = arg2;
-    D_8009B5FE = arg3;
-    D_8009B5FF = arg4;
-    D_8009B5FC = arg0;
-    D_8009B5F8 = arg1;
+/* Stores the parameters for the next screen fade: direction, scale, RGB colour and duration. */
+void func_8002B4CC(s8 reverse, s32 scale, s8 r, s8 g, u8 b, u8 duration) {
+    fadeDuration = (f32) duration;
+    sFadeColorR = r;
+    sFadeColorG = g;
+    sFadeColorB = b;
+    fadeReverse = reverse;
+    fadeScale = scale;
 }
 

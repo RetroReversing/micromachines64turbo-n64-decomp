@@ -1,25 +1,14 @@
-#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
+#include "decompdecomp_sync_997df1218a447cbd6533.h"
 #line 1 "func.c"
-extern f64 D_800276B8;
-extern f64 D_800276C0;
+extern f64 fractionDivisor;
+extern f64 piConstant;
 
-typedef struct {
-    unsigned char pad_0[0x20];
-    f32 field_20;
-    unsigned char pad_24[0x92];
-    unsigned char field_B6;
-    unsigned char pad_B7[0x1E];
-    unsigned char field_D5;
-    unsigned char pad_D6[0x6];
-    f32 field_DC;
-} Rec;
-
-u8 *func_800858D0(void *arg0, u8 *arg1)
+/* Reads a TuningRecord's flag, count, fraction and angle step from a byte stream; returns the stream position after the bytes it consumed. */
+u8 *func_800858D0(void *record, u8 *stream)
 {
-    ((Rec *)arg0)->field_B6 = *arg1++;
-    ((Rec *)arg0)->field_D5 = *arg1++;
-    ((Rec *)arg0)->field_20 = (f32)((f64)(f32)*arg1++ / D_800276B8);
-    ((Rec *)arg0)->field_DC = (f32)(D_800276C0 / (f64)(f32)((Rec *)arg0)->field_D5);
-    return arg1;
+    ((TuningRecord *)record)->flag = *stream++;
+    ((TuningRecord *)record)->count = *stream++;
+    ((TuningRecord *)record)->fraction = (f32)((f64)(f32)*stream++ / fractionDivisor);
+    ((TuningRecord *)record)->angleStep = (f32)(piConstant / (f64)(f32)((TuningRecord *)record)->count);
+    return stream;
 }
-

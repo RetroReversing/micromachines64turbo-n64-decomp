@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,28 +14,28 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800494A0();                                /* extern */
-s16 func_80049530(s32);                             /* extern */
-M2C_UNK func_8004B0A0(s16 *, s32, s32);             /* extern */
+s32 fixedSin12();                                /* extern */
+s16 fixedCos12(s32);                             /* extern */
+M2C_UNK multiplyMatrix3x3Fixed(s16 *, s32, s32);             /* extern */
 
-s32 func_8004AC94(s32 arg0, s32 arg1) {
-    s16 sp10[13];
-    s16 temp_s0;
-    s16 temp_v0;
+/* Builds a 2D rotation about Z in 12-bit fixed point and multiplies it into the given 3x3 matrix in place. */ s32 func_8004AC94(s32 angle, s32 matrix) {
+    s16 rot[13];
+    s16 sinAngle;
+    s16 cosAngle;
 
-    temp_s0 = func_800494A0();
-    temp_v0 = func_80049530(arg0);
-    sp10[0] = temp_v0;
-    temp_v0 = sp10[0];
-    sp10[1] = -temp_s0;
-    sp10[2] = 0;
-    sp10[3] = temp_s0;
-    sp10[4] = temp_v0;
-    sp10[5] = 0;
-    sp10[6] = 0;
-    sp10[7] = 0;
-    sp10[8] = 0x1000;
-    func_8004B0A0(sp10, arg1, arg1);
-    return arg1;
+    sinAngle = fixedSin12();
+    cosAngle = fixedCos12(angle);
+    rot[0] = cosAngle;
+    cosAngle = rot[0];
+    rot[1] = -sinAngle;
+    rot[2] = 0;
+    rot[3] = sinAngle;
+    rot[4] = cosAngle;
+    rot[5] = 0;
+    rot[6] = 0;
+    rot[7] = 0;
+    rot[8] = 0x1000;
+    multiplyMatrix3x3Fixed(rot, matrix, matrix);
+    return matrix;
 }
 

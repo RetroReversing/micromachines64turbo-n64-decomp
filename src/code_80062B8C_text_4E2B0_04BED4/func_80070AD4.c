@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006F14C();                            /* extern */
+M2C_UNK clearObjectFadeSlot();                            /* extern */
 
-void func_80070AD4(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x24C) = 0;
-    M2C_FIELD(arg0, s16 *, 0x24A) = 0;
-    func_8006F14C();
+/* Clears the racer's state and its 0x24C flag, then releases its object fade slot. */ void func_80070AD4(void *racer) {
+    M2C_FIELD(racer, s8 *, 0x24C) = 0;
+    M2C_FIELD(racer, s16 *, 0x24A) = 0;
+    clearObjectFadeSlot();
 }
 

@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,39 +13,39 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006CEF8(s32, u8, s32, s32);           /* extern */
-extern s32 D_800974D0;
-extern s32 D_800974D4;
-extern s32 D_800974D8;
-extern u8 D_800974E9;
-extern s32 D_801E13E8;
+M2C_UNK appendInputRecord(s32, u8, s32, s32);           /* extern */
+extern s32 gLastInputButtons;
+extern s32 gLastInputStickX;
+extern s32 gLastInputStickY;
+extern u8 gInputRunLength;
+extern s32 gAltSoundRecord;
 extern M2C_UNK D_802082D8;
 
-void func_8006CE1C(s32 arg0, s16 arg1, s16 arg2) {
-    s32 var_a0;
-    s32 var_a2;
-    s32 var_a3;
-    u8 var_a1;
+/* Records one frame of player input (buttons and stick position). Repeats of the previous sample are counted in gInputRunLength and only written out when the sample changes or the run reaches 0xFE. */
+void func_8006CE1C(s32 buttons, s16 stickX, s16 stickY) {
+    s32 buttonsMasked;
+    s32 stickXShifted;
+    s32 stickYShifted;
+    u8 runLength;
 
-    if (((arg0 & 0xFFFF) != D_800974D0) || (arg1 != D_800974D4) || (arg2 != D_800974D8)) {
-        var_a2 = arg1 << 0x10;
-        var_a3 = arg2 << 0x10;
-        var_a1 = D_800974E9;
-        var_a0 = arg0 & 0xFFFF;
-        func_8006CEF8(var_a0, var_a1, var_a2 >> 0x10, var_a3 >> 0x10);
+    if (((buttons & 0xFFFF) != gLastInputButtons) || (stickX != gLastInputStickX) || (stickY != gLastInputStickY)) {
+        stickXShifted = stickX << 0x10;
+        stickYShifted = stickY << 0x10;
+        runLength = gInputRunLength;
+        buttonsMasked = buttons & 0xFFFF;
+        appendInputRecord(buttonsMasked, runLength, stickXShifted >> 0x10, stickYShifted >> 0x10);
     } else {
-        var_a2 = arg1 << 0x10;
-        if (D_800974E9 == 0xFE) {
-            var_a3 = arg2 << 0x10;
-            var_a0 = arg0 & 0xFFFF;
-            var_a1 = 0xFE;
-            func_8006CEF8(var_a0, var_a1, var_a2 >> 0x10, var_a3 >> 0x10);
+        stickXShifted = stickX << 0x10;
+        if (gInputRunLength == 0xFE) {
+            stickYShifted = stickY << 0x10;
+            buttonsMasked = buttons & 0xFFFF;
+            runLength = 0xFE;
+            appendInputRecord(buttonsMasked, runLength, stickXShifted >> 0x10, stickYShifted >> 0x10);
         } else {
-            D_800974E9 += 1;
+            gInputRunLength += 1;
         }
     }
     if (M2C_FIELD(&D_802082D8, u8 *, 0) != 0) {
-        D_801E13E8 = M2C_FIELD(&D_802082D8, s32 *, 0x114);
+        gAltSoundRecord = M2C_FIELD(&D_802082D8, s32 *, 0x114);
     }
 }
-

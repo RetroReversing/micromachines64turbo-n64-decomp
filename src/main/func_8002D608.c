@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,192 +14,193 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002B31C(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-M2C_UNK func_8002C3A0();                            /* extern */
-M2C_UNK func_8002F6E0();                            /* extern */
-M2C_UNK func_8002FB70();                            /* extern */
-M2C_UNK func_8002FC0C();                            /* extern */
-M2C_UNK func_80030D40();                            /* extern */
-M2C_UNK func_800312AC();                            /* extern */
-M2C_UNK func_800316C4();                            /* extern */
-M2C_UNK func_80031970();                            /* extern */
-M2C_UNK func_80031DA8(M2C_UNK);                     /* extern */
-M2C_UNK func_80037FC4(s32);                         /* extern */
+M2C_UNK setClearColor(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK loadProjectionParams();                            /* extern */
+M2C_UNK updateRacerSlotCount();                            /* extern */
+M2C_UNK drainPendingSlots();                            /* extern */
+M2C_UNK resetSlotFadeState();                            /* extern */
+M2C_UNK loadAllAssetSegments();                            /* extern */
+M2C_UNK releaseCurrentGroupSlot();                            /* extern */
+M2C_UNK initSegmentBuffers();                            /* extern */
+M2C_UNK resetKeypadState();                            /* extern */
+M2C_UNK setSoundBanksReady(M2C_UNK);                     /* extern */
+M2C_UNK setRumbleActive(s32);                         /* extern */
 M2C_UNK func_8003A25C();                            /* extern */
-M2C_UNK func_80041250(u8 *, u8 *);                  /* extern */
-M2C_UNK func_800413C8(u8, u8);                      /* extern */
-M2C_UNK func_80043E70();                            /* extern */
-M2C_UNK func_80044738();                            /* extern */
-M2C_UNK func_80044A40();                            /* extern */
-M2C_UNK func_80044A90();                            /* extern */
-M2C_UNK func_80044E8C();                            /* extern */
-M2C_UNK func_80046164();                            /* extern */
-M2C_UNK func_80047674(M2C_UNK *);                   /* extern */
-M2C_UNK func_80047F7C();                            /* extern */
-M2C_UNK func_8004CA7C();                            /* extern */
-M2C_UNK func_8004EA90();                            /* extern */
-M2C_UNK func_80052620();                            /* extern */
+M2C_UNK splitRaceHudPage(u8 *, u8 *);                  /* extern */
+M2C_UNK enterGameMode(u8, u8);                      /* extern */
+M2C_UNK loadRacerAssetBuffers();                            /* extern */
+M2C_UNK loadSessionOverlay();                            /* extern */
+M2C_UNK initSlotFlagBytes();                            /* extern */
+M2C_UNK resetSlotsAndForward();                            /* extern */
+M2C_UNK updateLightDirections();                            /* extern */
+M2C_UNK initSlotDataPool();                            /* extern */
+M2C_UNK resetCameraView(M2C_UNK *);                   /* extern */
+M2C_UNK scanObjectGrids();                            /* extern */
+M2C_UNK initResourceSlotTable();                            /* extern */
+M2C_UNK initTrackScale();                            /* extern */
+M2C_UNK resetScriptSequence();                            /* extern */
 M2C_UNK func_8005E910();                            /* extern */
-M2C_UNK func_800665A8();                            /* extern */
-M2C_UNK func_80067090();                            /* extern */
-M2C_UNK func_80067230();                            /* extern */
-M2C_UNK func_80068150();                            /* extern */
-M2C_UNK func_80068B60();                            /* extern */
-M2C_UNK func_80068C80();                            /* extern */
-M2C_UNK func_80068CE0();                            /* extern */
-M2C_UNK func_8006C87C(s32);                         /* extern */
-M2C_UNK func_8006CC2C();                            /* extern */
-M2C_UNK func_8006D5FC();                            /* extern */
-M2C_UNK func_8006D630();                            /* extern */
-M2C_UNK func_800CE950();                            /* extern */
-M2C_UNK func_800CEDE0();                            /* extern */
-M2C_UNK func_800D1A14(s32);                         /* extern */
-M2C_UNK func_800D3204(s32);                         /* extern */
-M2C_UNK func_800D405C(s32);                         /* extern */
-M2C_UNK func_800D4CD0();                            /* extern */
-M2C_UNK func_800DC86C();                            /* extern */
-M2C_UNK func_800E3B00(M2C_UNK *);                   /* extern */
-M2C_UNK func_800E4C68();                            /* extern */
-M2C_UNK func_800E61C0();                            /* extern */
+M2C_UNK resetRaceCountdownState();                            /* extern */
+M2C_UNK initTrackObjectSlots();                            /* extern */
+M2C_UNK updateTrackObjects();                            /* extern */
+M2C_UNK initEngineSfxTable();                            /* extern */
+M2C_UNK initNodeFreeList();                            /* extern */
+M2C_UNK resetMissileTrackCount();                            /* extern */
+M2C_UNK resetSoundTriggers();                            /* extern */
+M2C_UNK initRaceStage(s32);                         /* extern */
+M2C_UNK snapshotRaceHudEntries();                            /* extern */
+M2C_UNK clearSideMarkerTable();                            /* extern */
+M2C_UNK initEffectSlotPool();                            /* extern */
+M2C_UNK initObjectNodePool();                            /* extern */
+M2C_UNK spawnRaceStartTimer();                            /* extern */
+M2C_UNK setCourseEnvironment(s32);                         /* extern */
+M2C_UNK setSessionTimers(s32);                         /* extern */
+M2C_UNK startRaceHudPageSound(s32);                         /* extern */
+M2C_UNK initObjectPoolsAndMarkers();                            /* extern */
+M2C_UNK resetDrawLists();                            /* extern */
+M2C_UNK initCameraState(M2C_UNK *);                   /* extern */
+M2C_UNK setDefaultViewport();                            /* extern */
+M2C_UNK resetDmaHeap();                            /* extern */
 M2C_UNK func_8012C910();                            /* extern */
 M2C_UNK func_8012CA88();                            /* extern */
 M2C_UNK func_8012D944();                            /* extern */
-extern u8 D_80093268;
-extern s32 D_80093274;
-extern s32 D_80093278;
-extern s8 D_80093285;
+extern u8 altSoundMode;
+extern s32 raceObjectCount;
+extern s32 raceHudPage;
+extern s8 raceBannerDone;
 extern s8 D_80093286;
 extern s8 D_80093287;
-extern s8 D_80093288;
+extern s8 cameraAssistSuppressed;
 extern s8 D_80093289;
 extern s8 D_8009328A;
-extern s8 D_8009328B;
+extern s8 cameraAssistLatched;
 extern s8 D_8009328C;
-extern s8 D_8009328F;
-extern s8 D_80093290;
-extern s8 D_80093291;
-extern s8 D_80093292;
-extern s8 D_80093293;
-extern s8 D_80093294;
-extern s8 D_80093295;
-extern s8 D_80093296;
-extern s8 D_80093297;
-extern s8 D_80093298;
-extern s8 D_80093299;
-extern s8 D_8009329A;
-extern s8 D_8009329B;
-extern s8 D_8009329C;
+extern s8 cheatToggle0;
+extern s8 cheatToggle2;
+extern s8 cheatToggle3;
+extern s8 cheatToggle4;
+extern s8 cheatToggle5;
+extern s8 cheatToggle6;
+extern s8 cheatToggle7;
+extern s8 cheatPending0;
+extern s8 cheatPending2;
+extern s8 cheatPending3;
+extern s8 cheatPending4;
+extern s8 cheatPending5;
+extern s8 cheatPending6;
+extern s8 cheatPending7;
 extern s32 D_800932A4;
-extern s32 D_800932A8;
-extern s32 D_800932AC;
+extern s32 cheatProgress;
+extern s32 cheatIndex;
 extern s32 D_800932B0;
-extern void *D_80096A0C;
+extern void *gameState;
 extern s32 D_800AD190;
-extern s32 D_800AD194;
+extern s32 prevPadButtons;
 extern s32 D_800AD198;
-extern s32 D_800AD19C;
+extern s32 cameraAssistCount;
 extern s8 D_800AD1A0;
 extern s8 D_800AD1B0;
 extern s16 D_800AD1D0;
 extern s8 D_800AD20E;
-extern M2C_UNK D_80125280;
+extern M2C_UNK cameraState;
 extern s32 D_80132840;
 extern s32 D_801328C0;
 
+/* Resets the game session: starts the sound and race subsystems, sets the first game mode, and clears the per-race state. */
 void func_8002D608(void) {
-    u8 sp10;
-    u8 sp11;
+    u8 nextMode;
+    u8 nextSub;
 
-    func_8002FB70();
-    func_800312AC();
-    func_80044738();
-    func_800E61C0();
-    func_800316C4();
-    func_8002C3A0();
-    func_80031970();
-    func_80031DA8(1);
-    func_8002FC0C();
-    func_80030D40();
-    func_80046164();
-    func_80044A40();
-    func_80068C80();
+    drainPendingSlots();
+    releaseCurrentGroupSlot();
+    loadSessionOverlay();
+    resetDmaHeap();
+    initSegmentBuffers();
+    loadProjectionParams();
+    resetKeypadState();
+    setSoundBanksReady(1);
+    resetSlotFadeState();
+    loadAllAssetSegments();
+    initSlotDataPool();
+    initSlotFlagBytes();
+    resetMissileTrackCount();
     func_8012C910();
-    func_80067090();
-    func_80041250(&sp10, &sp11);
-    func_800D1A14(D_80093278);
-    func_8002B31C(0, 0, 0);
-    func_800413C8(sp10, sp11);
+    initTrackObjectSlots();
+    splitRaceHudPage(&nextMode, &nextSub);
+    setCourseEnvironment(raceHudPage);
+    setClearColor(0, 0, 0);
+    enterGameMode(nextMode, nextSub);
     func_8012CA88();
     func_8012D944();
-    func_80067230();
-    func_80047F7C();
-    func_800CE950();
-    func_8004CA7C();
-    func_80044A90();
-    func_800D4CD0();
-    func_80052620();
-    func_80044E8C();
-    func_80068B60();
-    func_800E3B00(&D_80125280);
+    updateTrackObjects();
+    scanObjectGrids();
+    initObjectNodePool();
+    initResourceSlotTable();
+    resetSlotsAndForward();
+    initObjectPoolsAndMarkers();
+    resetScriptSequence();
+    updateLightDirections();
+    initNodeFreeList();
+    initCameraState(&cameraState);
     func_8005E910();
-    func_8006D630();
-    func_800DC86C();
-    D_80093285 = 0;
+    initEffectSlotPool();
+    resetDrawLists();
+    raceBannerDone = 0;
     D_80093286 = 0;
     D_80093287 = 0;
-    func_8002F6E0();
-    func_8004EA90();
-    if (D_80093268 != 0) {
-        D_80093274 = 2;
+    updateRacerSlotCount();
+    initTrackScale();
+    if (altSoundMode != 0) {
+        raceObjectCount = 2;
     }
     func_8003A25C();
-    func_80043E70();
-    func_800665A8();
-    func_80068CE0();
-    func_8006D5FC();
-    func_800D3204(D_80093278);
-    func_800CEDE0();
-    func_800D405C(D_80093278);
-    func_800E4C68();
-    func_80047674(&D_80125280);
-    func_8006C87C(D_80093278);
-    if (D_80093268 != 0) {
-        func_8006CC2C();
+    loadRacerAssetBuffers();
+    resetRaceCountdownState();
+    resetSoundTriggers();
+    clearSideMarkerTable();
+    setSessionTimers(raceHudPage);
+    spawnRaceStartTimer();
+    startRaceHudPageSound(raceHudPage);
+    setDefaultViewport();
+    resetCameraView(&cameraState);
+    initRaceStage(raceHudPage);
+    if (altSoundMode != 0) {
+        snapshotRaceHudEntries();
     }
-    D_80093288 = 0;
+    cameraAssistSuppressed = 0;
     D_80093289 = 0;
-    D_8009328B = 0;
+    cameraAssistLatched = 0;
     D_8009328A = 0;
     D_800932B0 = 0;
     D_800AD1D0 = 0;
     D_8009328C = 0;
-    D_8009328F = 0;
-    D_80093290 = 0;
-    D_80093291 = 0;
-    D_80093292 = 0;
-    D_80093293 = 0;
-    D_80093294 = 0;
-    D_80093295 = 0;
-    D_80093296 = 0;
-    D_80093297 = 0;
-    D_80093298 = 0;
-    D_80093299 = 0;
-    D_8009329A = 0;
-    D_8009329B = 0;
-    D_8009329C = 0;
+    cheatToggle0 = 0;
+    cheatToggle2 = 0;
+    cheatToggle3 = 0;
+    cheatToggle4 = 0;
+    cheatToggle5 = 0;
+    cheatToggle6 = 0;
+    cheatToggle7 = 0;
+    cheatPending0 = 0;
+    cheatPending2 = 0;
+    cheatPending3 = 0;
+    cheatPending4 = 0;
+    cheatPending5 = 0;
+    cheatPending6 = 0;
+    cheatPending7 = 0;
     D_800AD1A0 = 0;
     D_800AD20E = 0;
     D_800932A4 = 0;
     D_800AD190 = 0;
-    D_800AD194 = 0;
+    prevPadButtons = 0;
     D_800AD198 = 0;
     D_800AD1B0 = 0;
-    D_800932A8 = 0;
-    D_800932AC = -1;
-    func_80068150();
-    func_80037FC4(M2C_FIELD(D_80096A0C, u8 *, 0x70) != 9);
+    cheatProgress = 0;
+    cheatIndex = -1;
+    initEngineSfxTable();
+    setRumbleActive(M2C_FIELD(gameState, u8 *, 0x70) != 9);
     D_80132840 = 0;
     D_801328C0 = 0;
-    D_800AD19C = 0;
+    cameraAssistCount = 0;
 }
 

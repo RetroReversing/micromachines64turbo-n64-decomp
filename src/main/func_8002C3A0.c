@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,17 +13,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f64 D_80025CE0;
-extern M2C_UNK D_800931E8;
-extern f32 D_8009B600;
-extern f32 D_8009B604;
-extern f32 D_8009B608;
-extern f32 D_8009B60C;
+extern f64 kProjParamDivisor;
+extern M2C_UNK gProjParamsRaw;
+extern f32 gProjScaleX;
+extern f32 gProjScaleY;
+extern f32 gProjOffsetX;
+extern f32 gProjOffsetY;
 
+/* Converts the raw s16 projection parameters (scale X/Y, offset X/Y, in 1/4 units) into the float globals used by the projection code. */
 void func_8002C3A0(void) {
-    D_8009B600 = (f32) ((f64) M2C_FIELD(&D_800931E8, s16 *, 0) / D_80025CE0);
-    D_8009B604 = (f32) ((f64) M2C_FIELD(&D_800931E8, s16 *, 2) / D_80025CE0);
-    D_8009B608 = (f32) ((f64) M2C_FIELD(&D_800931E8, s16 *, 8) / D_80025CE0);
-    D_8009B60C = (f32) ((f64) M2C_FIELD(&D_800931E8, s16 *, 0xA) / D_80025CE0);
+    gProjScaleX = (f32) ((f64) M2C_FIELD(&gProjParamsRaw, s16 *, 0) / kProjParamDivisor);
+    gProjScaleY = (f32) ((f64) M2C_FIELD(&gProjParamsRaw, s16 *, 2) / kProjParamDivisor);
+    gProjOffsetX = (f32) ((f64) M2C_FIELD(&gProjParamsRaw, s16 *, 8) / kProjParamDivisor);
+    gProjOffsetY = (f32) ((f64) M2C_FIELD(&gProjParamsRaw, s16 *, 0xA) / kProjParamDivisor);
 }
-

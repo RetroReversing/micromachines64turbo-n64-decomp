@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_504187d70e36a4da210d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,24 +14,24 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80065F30();                            /* extern */
-void *func_800CE9D0();                              /* extern */
-void *func_800CEB10(M2C_UNK);                       /* extern */
-extern s32 D_80093264;
-extern M2C_UNK func_800D06F4;
+M2C_UNK updateRaceSplitTime();                            /* extern */
+void *popFreeObjectNode();                              /* extern */
+void *findActiveObjectByKey(M2C_UNK);                       /* extern */
+extern s32 raceMode;
+extern M2C_UNK tickObjectTimer;
 
-void func_800D0740(void) {
-    void *var_v1;
+/* Records a split and arms the 180-frame split-display timer node (key 4) outside of race mode 1. */ void func_800D0740(void) {
+    void *timerNode;
 
-    if (D_80093264 != 1) {
-        var_v1 = func_800CEB10(4);
-        if (var_v1 == NULL) {
-            var_v1 = func_800CE9D0();
-            M2C_FIELD(var_v1, s16 *, 0) = 4;
-            M2C_FIELD(var_v1, M2C_UNK **, 4) = &func_800D06F4;
+    if (raceMode != 1) {
+        timerNode = findActiveObjectByKey(4);
+        if (timerNode == NULL) {
+            timerNode = popFreeObjectNode();
+            M2C_FIELD(timerNode, s16 *, 0) = 4;
+            M2C_FIELD(timerNode, M2C_UNK **, 4) = &tickObjectTimer;
         }
-        M2C_FIELD(var_v1, s16 *, 0xC) = 0xB4;
-        func_80065F30();
+        M2C_FIELD(timerNode, s16 *, 0xC) = 0xB4;
+        updateRaceSplitTime();
     }
 }
 
