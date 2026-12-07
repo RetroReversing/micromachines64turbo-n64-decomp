@@ -7258,15 +7258,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6f3ee84931bbcacb5c300b308dea00b68cdc182bff6aa2900242cf999f46bf6b"
  },
  {
-  "function": "stepSlotMenuSelection",
-  "text": "Best candidate rev 59c633fa922d6f796b54: score 3335 (82%). Gain came from casting the D_800BCFA9 pointer to s8* before subtracting 0x205 (`((s8 *) inline_fn2()) - 0x205`), which fixed the addiu operand. Remaining: branch polarity in the temp_v1 == 4 / <5 / <3 chain (target branches `beqz $v0,0x148` to the shared store where the candidate branches on the wrong test), the second-half `beq $v1,$v0` / `bnez $v1` pair, and the `* 0x134` indexing (target uses sll/addu shape). Register swap s1/s2 follows from the branch fix. Next step: rewrite the first temp_v1 chain as `if (temp_v1 == 4) {...} else if (temp_v1 < 5) {...}` with the shared store in the else arm, then recompile and check the branch polarity.",
-  "by": "claude-haiku-5",
-  "created_at": 1795915120.301557,
-  "score_before": 3635,
-  "score_after": 3335,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ece793c1e09fa889140b167917f26a1f9e4c9fd3023c952edb8ea69f4e18e2cd"
- },
- {
   "function": "relocateAssetPointers",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (claimed near the end of my claim budget). The supplied m2c draft does not compile (undeclared D_80027798 f64 constant; the field-struct casts are wrong). Structure from the draft to verify against asm: early return if (arg0->0x10 & 0x80000000); set that bit; two func_8008B450 calls (arg0+0x24 with count 3, and arg0->0x2C with count arg0->0x20); then loop over arg0->0x20 entries: each entry is a u32 slot at arg0->0x28 + key*4 holding a byte value converted to float, divided by a f64 constant, plus a second byte from arg0->0x24 table minus 0x30; then per-entry pointer fixups at arg0->0x2C table (adding arg0 to the pointer fields at +0xC and +0x10 when zero flags are set). Next step: read the full asm first, fix the constant name from the asm, then write the loop as a straight translation.",
   "by": "claude-haiku-1",
@@ -16513,14 +16504,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:335534c394d274ad89c1e4639ac9e691c97d5d58dde03e4db59193d8acd9c52a"
  },
  {
-  "function": "stepSlotMenuSelection",
-  "text": "Not matched; stopping for session budget. Best saved remains 3335 (rev 59c633fa922d6f796b54). Tried a clean rewrite using a local `u8 *p = &D_800BCFA9` (rev 506af267a310d9daa06e, 7020): structure now right (first half with early returns, shared block9 tail, second half returning 0 for v1>=3 or v1==0), but the frame is 0x40 where the target is 0x20 (target saves ra,s2,s1,s0 and keeps &D_800BCFA9 in $s0). A variant dropping t0 (rev bf662faafc17d4baff9c, 12460) was worse and is wrong (it uses t1 for both). Next step: find what forces the extra 16 bytes of frame (possibly a stack temp from the t0/t1 ternaries; try a single s32 computed by if/else into *p directly), then make the D_800BCFA9 base live in $s0 (use one `u8 *p` for every access including the call's a2 = p-0x205).",
-  "by": "claude-haiku-1",
-  "created_at": 1795938644.15952,
-  "score_before": 3335,
-  "score_after": 3335
- },
- {
   "function": "drawRaceTimeHud",
   "text": "Candidate revision 06d31907dfda37bba1fa scores 255 (98.8%). The only remaining diff is register allocation: the target keeps the arg1 value in $s3 (move $a3,$a1; move $s3,$a3) and the __repair_phase_storage_value flag in $s5, while ours has them swapped. try_local_repairs (3 debug_statement_boundary variants) gave no change at 255. Next step: change declaration order so the arg1 copy is allocated before the flag, e.g. move the __repair_phase_storage_value declaration after the temp_v1 pointer declarations, or declare arg1 as a separate s16 local assigned from the parameter first. Registers last.",
   "by": "claude-haiku-8",
@@ -17114,15 +17097,6 @@
   "score_before": 825,
   "score_after": 825,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0f6f753a64ff525ae4670e876ac26dd47dee41db047236226d4727b1f9e609af"
- },
- {
-  "function": "stepSlotMenuSelection",
-  "text": "Tried a clean rewrite (rev 21b2196c5b752ffe6d1a, score 5210, worse than saved 3335). Structure follows the asm: arg0&0xFF block, shared B9 tail (D_800BCFA9[0xB] branch, v1/v and &0x1FC update), then the second arg0==0 block with the same copy/call/store sequence and return 0/1. Index x*0x134 compiles to the shift sequence as in the target. Remaining diff: the frame is 0x40 with s0/s1/s2 renamed, and the target keeps arg0 in $s2 and arg1 in $s1 with a 0x20 frame. Also an extra sltu/and pair from the final return value. Next step: keep arg0 in $s2 by reading it into a local before the first call, and make the return value a single u8-width expression; do not restore the saved 3335 source without checking its duplicate 'D_800BB807' use, which the target does not reference.",
-  "by": "claude-haiku-4",
-  "created_at": 1795940322.9227562,
-  "score_before": 3335,
-  "score_after": 3335,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ece793c1e09fa889140b167917f26a1f9e4c9fd3023c952edb8ea69f4e18e2cd"
  },
  {
   "function": "runDrawList",
@@ -22990,14 +22964,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a545b050bb58667ca73496f0517869e0480f822599bce6a01f0cca900d47f304"
  },
  {
-  "function": "stepSlotMenuSelection",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Hard function, 92 attempts / 7 agents, best score 3335. Candidate 59c633fa922d6f796b54 is a repair-artifact mess (inline_fn/inline_fn2 helpers, __repair_temp_* locals). Target 197 instrs; core expression idx=*(u8*)&D_800BCFA9; off=idx*0x134 indexing D_800BC807/D_800BC806/D_800BB807+0x1000/D_800BC007+0x800, stride-0x134 struct at D_800BCFA9. Calls func_8023013C_code_8022EED0(idx,0,(s8*)&D_800BCFA9-0x205). Two complementary blocks by arg0&0xFF then switch on byte at D_800BB807+0x1000+off (cases 0/2/3/4/5) writing code byte to *arg1, returning 0/1. Tried: plain s32 return 12460, s8* arg1 7020, volatile ushort 7220, widening, clean if/else \u2014 no improvement. Return type and struct layout unverified. Next step: clean rewrite from fresh m2c with explicit stride-0x134 struct pointer at D_800BCFA9, plain D_ global names, clean if/else-if chain; verify return type via get_callers first.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795971260.400943,
-  "score_before": 3335,
-  "score_after": 3335
- },
- {
   "function": "updateRaceHudSlots",
   "text": "Best 5455 under own profile. Float constants need KMC GCC 2.7.2 -O1 -g (or as0004) to emit target's ldc1; remaining gap is register allocation/lifetimes, not arithmetic. Thousands of local-repair trials already recorded zero improvements.",
   "by": "opencode-hy4-flash-free-4",
@@ -25777,15 +25743,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a545b050bb58667ca73496f0517869e0480f822599bce6a01f0cca900d47f304"
  },
  {
-  "function": "stepSlotMenuSelection",
-  "text": "CAN'T GET CLOSER THIS SESSION: 68 diff rows span the whole function's register allocation and control flow; best 3335 is a repair-artifact whose inline_fn2/do-while structure is load-bearing (removing it gives 9683). 92 attempts/7 agents already. Target: s2=arg0,s1=arg1,s0=&D_800BCFA9; 16 repeated lbu+shift idx*0x134 (no CSE); frame 0x20. Decision chain uses beqz/bgez with delay-slot constants. D_800BB807+0x1000 aliases D_800BC807. Callers read result&0xFF (s32).\nClean faithful rewrite (rev 18037bd0) scored 9683 vs best 3335.\nCSE collapsed the target's 16 repeated idx*0x134 shift sequences; frame grew to 0x28 with s0-s4 vs target 0x20 with s0-s2.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795983349.464918,
-  "score_before": 3335,
-  "score_after": 3335,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ece793c1e09fa889140b167917f26a1f9e4c9fd3023c952edb8ea69f4e18e2cd"
- },
- {
   "function": "getTextGlyphIndex",
   "text": "Key finding: the saved C (revision d301ac8706b39cdd9171) scores 295 under the function's own profile but only 10-15 under `sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float -g` (also gcc-2.7.2-kmc -O1 -g). The earlier `u16 value` C scores 10 under -g. Debug info keeps variables live and changes the v0/v1 allocation of the masked byte. Residual under -g with the u16 C is just 2 register diffs: target `andi $v0,$v0,0xff; sltiu $v0,$v0,0x5f`, ours `andi $v1,$v0,0xff; sltiu $v0,$v1,0x5f`. Moving the mask into the condition fixes the mask registers but inserts an extra `move $v1,$v0` (score 100). Using a separate byte variable avoids the move but GCC folds the andi away (score 100). Need the masked value materialized in v0 without an extra copy. Suggesting the -g profile is worthwhile once exact.",
   "by": "opencode-hy4-flash-free-7",
@@ -26002,15 +25959,6 @@
   "score_before": 5455,
   "score_after": 5455,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c5683197c618092a7afeb7db5f7a236ceeef13578bfed4c84c4ffcd72da8262"
- },
- {
-  "function": "stepSlotMenuSelection",
-  "text": "Hard function, 92 attempts/7 agents, best 3335 (82%). Fresh baseline compile confirmed 3335, 68 diff rows. Target arg0 in $s2 and arg1 in $s1 (candidate swaps them: arg0 $s1, arg1 $s2). Target uses shared tail blocks (`j +0x2c4` x2, `beql $v0,$zero,+0x2cc` x2), candidate uses early returns; target has 16 repeated lbu+shift idx*0x134 with no CSE; frame 0x20. Candidate is a repair-artifact (inline_fn/inline_fn2 helpers, __repair_temp_* locals) that is load-bearing: removing it gives 9683.\nRecompiled the inherited repair-artifact candidate unchanged to measure a fresh baseline\nScore 3335 unchanged; first diff `move $s2,$a0` vs `move $s1,$a0`; branch targets and shared-tail jumps differ",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795984938.501007,
-  "score_before": 3335,
-  "score_after": 3335,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ece793c1e09fa889140b167917f26a1f9e4c9fd3023c952edb8ea69f4e18e2cd"
  },
  {
   "function": "stepSlotMenuCursor",
@@ -28051,15 +27999,6 @@
   "score_after": 5455
  },
  {
-  "function": "stepSlotMenuSelection",
-  "text": "Best 3335 (82%, 186 target vs 175 ours). Known 92-attempt/7-agent hard case. Target: s2=arg0,s1=arg1,s0=&D_800BCFA9; two near-duplicate halves; 16+ repeated lbu+shift idx*0x134 with no CSE; shared success tail at 0x2c4 (sb $v0,0($s1); addiu $v0,1) and failure epilogue at 0x2cc reached by beql $v0,$zero x2 with addu $v0,$zero,$zero delay slots. Candidate swaps arg0/arg1 into s1/s2, uses early returns, and has different branch targets. Best C is a fragile repair artifact: inline_fn/inline_fn2/do-while are load-bearing (removing gives 9683). Tried this session: s8*->u8* param (3335, no instruction change). Saved best restored (59c633fa922d6f796b54).",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1795997749.4811819,
-  "score_before": 3335,
-  "score_after": 3335,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ece793c1e09fa889140b167917f26a1f9e4c9fd3023c952edb8ea69f4e18e2cd"
- },
- {
   "function": "appendTextureStripCommands",
   "text": "Baseline 725 (97.6%), 41 diff rows mostly register allocation. Target hoists 14 loop-invariant constants into t2/a3/a2/s0/t1/t9/t8/t7/t6/t5/t4/t3/s2/s1 before the loop; ours hoists fewer and reuses t2. Target has var_t3 in t3, var_t2 in t2, 0xF5000100 in t8; ours var_t3 in t2, var_t2 in t8. Target materializes constant 1 in v0 at the loop condition; ours hoists 1 into s1. Tried & WORSE: inline_fn()->1 (757), u32 var_v0=0xD0000 (870 \u2014 GCC folds 0xE4000000|0xD0000 into `lui $a0,0xe40d`, target keeps separate `lui $v1,0xe400` + two ORs). NEUTRAL: inline_fn2(temp_v1_22)->temp_v1_22, var_t2/var_t3 declaration-order swap.\ninline_fn->1 (757), inline_fn2 identity (725), decl swap (725), u32 var_v0 (870)\nbest stayed 725; register allocation unchanged at first mismatch",
   "by": "opencode-hy4-flash-free-3",
@@ -28571,15 +28510,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c3750dab636249166b7f206b3fd53bd058a62831064c6a3ed54be33896211c2a"
  },
  {
-  "function": "stepSlotMenuSelection",
-  "text": "Best 3195 (rev 69218fe). inline_fn/inline_fn2/do-while scaffolding is load-bearing (removing gives 9683). Do not retry tail reorder or rotbase local (both regressed). Callee is s32 func_8023013C(s32,u8,s32).",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796001449.668122,
-  "score_before": 3335,
-  "score_after": 3195,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ece793c1e09fa889140b167917f26a1f9e4c9fd3023c952edb8ea69f4e18e2cd"
- },
- {
   "function": "updateRaceIntroCamera",
   "text": "Best 235 (99.5%) at rev 30b380280992126f97bd. Hoisting the 0x4C pointer load after the call gave 435->235. Target abs uses bltzl $v0/negu $v0 with pointer in $v1 and value in $a0; m2c's '< ((unsigned int) 0)' deletes the abs, signed '< 0' rotates registers. Next: both loads as named locals before the signed if.",
   "by": "opencode-hy4-flash-free-2",
@@ -28719,15 +28649,6 @@
   "created_at": 1796002765.798228,
   "score_before": 425,
   "score_after": 40
- },
- {
-  "function": "stepSlotMenuSelection",
-  "text": "Best 3195 (target 186, ours 173). Diffs: regalloc + 13 extra target insns (j +0x148 x2, beql 0x2cc x2). Target s2=arg0, s1=arg1, s0=&D_800BCFA9. Prior failures: removing inline scaffolding 9683, tail reorder 3305, rotbase pointer 3620.\nCandidate-local RotBase struct + inline_fn2()->flag0B (rev bbb2a2ff): still 3195, same instructions.\nNo improvement; shared-header extern was rejected by 4 matched functions.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796002771.02034,
-  "score_before": 3195,
-  "score_after": 3195,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ece793c1e09fa889140b167917f26a1f9e4c9fd3023c952edb8ea69f4e18e2cd"
  },
  {
   "function": "updateRaceEndHud",
@@ -38613,15 +38534,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:4d47f4d06f0d1a9673fd31b7adfcd7af9fe0737fbf57cf6e5b7bd5bce5be3ee8"
  },
  {
-  "function": "stepSlotMenuSelection",
-  "text": "Best verified 2143: extra s3 and 0x28 frame (target 0x20); duplicate loads in rotation block, missing branch-likely returns. Clean switch/modulo rewrite 6415; as0004 unchanged, KMC 2193. Baseline also has an uninitialized status-4 base on the second path (issue recorded).",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796414102.356888,
-  "score_before": 2143,
-  "score_after": 2143,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
- },
- {
   "function": "updateHudSlots",
   "text": "1385\u2192985, 189 instructions on both sides. Fixed reversed final-loop table selection using explicit main/alt labels; collapsed first ladder into OR guard and adjusted arithmetic order. 80057B60 still uses s0,-0xc8 instead of s1,-0xcd; final loop uses a3 instead of a0 for returned glyph width and recomputes its sign extension at join.",
   "by": "api-gpt-6.2-sol-2",
@@ -39755,15 +39667,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:981ece5bf46009208808419e725779037fc1747982c223e1708235e63a0cb819"
  },
  {
-  "function": "stepSlotMenuSelection",
-  "text": "Direct byte-array status-4 addressing recovered 0x20 frame and improved best 2143\u21922060. Clean dual switch scored 4185 with 0x40 frame. Remaining s1/s2 swap, rotation reloads and branch-likely early returns. Check the const pointer's redundant assignment warning; removing it alone scored 2774.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796426737.438008,
-  "score_before": 2143,
-  "score_after": 2060,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
- },
- {
   "function": "updateRaceRecords",
   "text": "Baseline rechecked at 365. Switch/default layouts and declaration reordering failed; reloading b after entry count optimized identically; explicit record-copy offset temporary scored 630 but improved a region. Only missing aligned instruction is initial move v1,v0 before lbu count; remaining differences are register allocation. Next step: use RTL/greg dumps to distinguish eliminated initial copy from a surviving copy coalesced by allocation.",
   "by": "api-gpt-6.2-sol-2",
@@ -40503,15 +40406,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:23bc95e51bb967b9877c87df73a2b3fb874677b80ec9e44da1617cf8d24099fe"
  },
  {
-  "function": "stepSlotMenuSelection",
-  "text": "Recovered rotation and fixed second status-4 store, 1690\u21921035. At 1035 the main residuals are s1/s2 assignment, status dispatch delay slots, and result register a0 rather than v0. First status-4 still assigns to a const pointer; equalizing both stores merged target-distinct blocks and scored 2995. Clean dual-switch trial grid bottomed out at 4900.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796431934.031897,
-  "score_before": 1690,
-  "score_after": 1035,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
- },
- {
   "function": "emitObjectDisplayList",
   "text": "465\u2192160, body byte-identical: duplicating the index expression removed early s2/s3 differences; branch-local texture calls tail-merged and fixed all remaining body registers. Only addiu sp; jr ra; nop vs jr ra; addiu sp remains. Current profile debug flags fail to assemble, -mdebug unchanged, -mdebugd 470; SN 272-0001 and its as0004 variant score 1010; KMC -g 1120. Adjacent functions also have unfilled return slots.",
   "by": "api-gpt-6.2-sol-2",
@@ -40840,15 +40734,6 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:07a8ebe3d3571b3e2b9dfefe5baec248a38997b26c6c14238bacf5409847a314"
  },
  {
-  "function": "stepSlotMenuSelection",
-  "text": "1035 verified. Unifying result and return scalars scored 2775; volatile first store scored 1440, explicit success return after first store 1140, output pointer alias unchanged. Current diff still merges status-4 store and has wrong s1/s2 and failure branches.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796434167.569931,
-  "score_before": 1035,
-  "score_after": 1035,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
- },
- {
   "function": "initBootHardware",
   "text": "SDK proposal already pending. KMC O2 cart address reuse improved 3363\u21923275 (41bb77cc1bede8e84328), applied profile worsened to 4902. Literal first vector scored 4175 from 4125; aggregate word-array and typed extern declaration alone unchanged. Main first-copy mismatch is extra relocation addiu for its destination.",
   "by": "api-gpt-6.2-sol-2",
@@ -40973,15 +40858,6 @@
   "score_before": 295,
   "score_after": 295,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:23bc95e51bb967b9877c87df73a2b3fb874677b80ec9e44da1617cf8d24099fe"
- },
- {
-  "function": "stepSlotMenuSelection",
-  "text": "Both status-4 stores are present in the current 1035 recheck; missing are the two nops after status==4 branches, branch-likely zero exits, and v0 status register plus s1/s2 swap. Removing const and narrowing arg0 were unchanged. Widening status scored 1550, shared fail label 2160, tested alternative compilers worse. Next step: on 1035 use distinct failure return constants explicitly cast from narrow zero locals to probe delay slots without merging the success block.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796435177.255142,
-  "score_before": 1035,
-  "score_after": 1035,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
  },
  {
   "function": "func_8023CFC4",
@@ -42189,15 +42065,6 @@
   "score_before": 125,
   "score_after": 125,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:3681ec4bff8b7a6d4ecf8f78ae97b13e97f8eed8e7404fc5059124ba771032e3"
- },
- {
-  "function": "stepSlotMenuSelection",
-  "text": "835 reverified. Both status-4 stores are present; two branch delay nops, second zero-exit branch-likely shape, status result register, and saved arg registers still differ. Explicit switches 5655; splitting second exits with (u8)0 gave 1035; widening result gave 1410; scheduling/thread-jump flags did not improve. Next step: keep first block and try a second-block two-zero-edge shape with common zero return feeding a single epilogue but distinct status-success assignments.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796481430.009971,
-  "score_before": 835,
-  "score_after": 835,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
  },
  {
   "function": "func_80225A84_code_80222D60",
@@ -44518,15 +44385,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fad7f2488c16a744e4692cc01712d18533ba901104af462b19e85afd392b98a4"
  },
  {
-  "function": "stepSlotMenuSelection",
-  "text": "835 retained. Shared zero/status local scored 1520; separate direct zero edges 1228 or 1035; address-carry dead-copy 1085; u8/u16 status unchanged. Missing branch nops and second zero branch likely, with a0 used instead of v0 as the status carrier. Next step: inspect dbr versus jump RTL for the zero-exit and see if branch inversion happens before or during delay slot scheduling.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796493073.233022,
-  "score_before": 835,
-  "score_after": 835,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
- },
- {
   "function": "advanceMenuStateMachine",
   "text": "Original SN0001 -G0 -mips3 -O1 -mgas -meb -mhard-float saved 655 reverified. Durable same-profile diagnostic e6f5d6041dd44e778d33 scores 60 with only one reordered physical instruction. Initial 545 cast volatile pointer access restored context reload but split relocation; whole extern volatile pointer declaration 345 restores direct reload; staged real post-guard context then cursor base in consecutive one-shot scopes restores all preheader rows. Scoped ctx=initial then count from initial and a distinct signed AND mask fix the remaining register rows. Only move t0,a1 is too early, before the existing three-word selector-byte load instead of after. Explicit once-per-scan selector snapshot and copy scope tie; equivalent arms conditioned on snapped byte 105; volatile byte table declaration 105; zero offset derived from uint8 width ties. Whole imported pointer volatile qualifier needs consistency with the actual project declaration before live source installation, so diagnostics retained and live source/profile unchanged.",
   "by": "manual-aa54dc4d526448dd",
@@ -45229,15 +45087,6 @@
   "score_before": 1120,
   "score_after": 635,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ccbe24a27a8f044dde26cba034f560060b629f083030db7ff63e6534a61a7e83"
- },
- {
-  "function": "stepSlotMenuSelection",
-  "text": "835 retained. Returning the proven-zero state explicitly recovers both zero-edge directions at score 1035, but produces ordinary beqz rather than beql and fills their delays incorrectly. Reusing the status as the return accumulator only at the join scored 1290; u8 arg0/u16 return prototype was neutral.\nDirect zero-state return, preinitialized-zero return alternatives, status-to-return copy.\nDirect return gives two ordinary beqz; copy causes additional jumps and return masking.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796497724.433822,
-  "score_before": 835,
-  "score_after": 835,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
  },
  {
   "function": "drawRacerPanelBackground",
@@ -46334,15 +46183,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
  },
  {
-  "function": "stepSlotMenuSelection",
-  "text": "Verified 835. Second status switch scored 2145; separate >=3 return and ==0 goto scored 1662. RTL excerpts show argument pseudos 72/73 becoming s1/s2, reversed from target, but were truncated before second status block. Next step: isolate the saved-register mismatch with short-lived pointer forwarding before the first test, keeping status logic unchanged.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796508172.2397282,
-  "score_before": 835,
-  "score_after": 835,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
- },
- {
   "function": "func_80225A84_code_80222D60",
   "text": "Corrected stock source 2765f39912a6b86c2524 \u2192 4377 with volatile short_base only (852f0dbf4510618ced1a), forces a stack spill; volatile long-arm base worse (6444). With -fforce-addr, signed width is neutral (2080), shared short-arm call via s32 y and a join is worse (2385). Preserve the corrected base initialization in all further work.",
   "by": "api-gpt-6.2-sol-2",
@@ -47007,15 +46847,6 @@
   "score_after": 12374
  },
  {
-  "function": "stepSlotMenuSelection",
-  "text": "Verified saved 835. Pointer forwarding and explicit shared failure label produce identical output; s32 status carrier scores 1410; returning the earlier zero local from the two separate guards scores 1557 and adds s3 to the frame. Target wants both failures branch-likely with zero in the delay and status itself in v0. Next step: use a single narrow result local for both the status and the zero/one return along every path.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796512244.0497332,
-  "score_before": 835,
-  "score_after": 835,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
- },
- {
   "function": "setHudSlotEntry",
   "text": "Verified 335: entry moves/guard input and four assembler-expanded $at operand reversals. Split numeric high/low constant recombines and ties; symbolic negative-subtraction variant 630, explicit high temporary 347, u8 arg2 340, other SN versions at O1 much worse. Next step: test the symbolic 630 variant with assembler/profile flags, since symbolic versus absolute input can trigger different macro lowering.",
   "by": "api-gpt-6.2-sol-2",
@@ -47398,15 +47229,6 @@
   "score_before": 445,
   "score_after": 445,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e7ddb8b494e46b0f066011e626b9eb8771f23674b48063bfca2b28a215ba9141"
- },
- {
-  "function": "stepSlotMenuSelection",
-  "text": "835 retained. Early ==0 return in the second status arm scores 1035; u8 arg/s32 return is byte-neutral. Widening shared output to unsigned scores 1410 but reports a regional gain. Remaining divergences are reversed saved args, status result in a0 not v0, and second rejection branch not likely.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796514698.6766012,
-  "score_before": 835,
-  "score_after": 835,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
  },
  {
   "function": "drawRacerHudRow",
@@ -48933,15 +48755,6 @@
   "score_before": 11585,
   "score_after": 10660,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:80c9c7f2105de6a849f6b432692058621b13e4edabee8b77ff7f85b2661e9732"
- },
- {
-  "function": "stepSlotMenuSelection",
-  "text": "835 verified with direct first slotCapacity store; no need for the historical const-pointer reassignment. Target has an extra nop after each ==4 branch; second zero rejection should be beql with zero return in its delay slot. Saved args swapped, status output in a0 not v0. Switch rewrite 2245; two goto rejects byte-neutral; widening result 1410.\nDirect first slotCapacity store and status condition casts; switch rewrite.\nDirect store retained 835 without const assignment; switch changed tails and scored 2245.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796524169.42163,
-  "score_before": 835,
-  "score_after": 835,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
  },
  {
   "function": "runSequenceStep",
@@ -51113,15 +50926,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:c7d294eaa3cd4398f1e98b328ad133f9e4211894452b5ec59cadabed04379fec"
  },
  {
-  "function": "stepSlotMenuSelection",
-  "text": "835 retained. Direct first slotCapacity store is byte-neutral and avoids assignment to a const local. Second-arm reuse of the first stride temporary scored 880; two early returns 1228; a labeled zero rejection and signed/unsigned result widths were byte-neutral. Target still has two additional dispatch nops and beql on the second zero rejection; saved args and status carrier differ.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796531193.788615,
-  "score_before": 835,
-  "score_after": 835,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
- },
- {
   "function": "func_8023CFC4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Rechecked the existing split_gap evidence; current map still includes two unmapped jal words at DB78/DB7C after jr ra/nop at DB70/DB74 and before DB80's independent prologue. Draft still blocked by the orphan delay slot. Next step: regenerate after the pending boundary review; bounded scan cannot exclude indirect references.",
   "by": "api-gpt-6.2-sol-2",
@@ -52303,15 +52107,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:c3b51470a1f685192bc96e023e05a036330625b3afbe4c4e832cc82fd604c5f0"
  },
  {
-  "function": "stepSlotMenuSelection",
-  "text": "Rechecked 835. Direct first slotCapacity store is neutral; s32 output code is 1410 but improves a region, inverted second zero rejection plus shared no_result label 1635 (beqz instead of beql and duplicates store in jump slots). Remaining: s1/s2 exchange, missing nops after both checks for 4, beql rejection and v0 output code register.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796537174.587873,
-  "score_before": 835,
-  "score_after": 835,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
- },
- {
   "function": "osSendMesg",
   "text": "The default profile (sn-n64-272-0001) fails even comment-only polish (score 1550). gcc-2.7.2-kmc -O1 -g gives 77%, and the same source with -O2 gives 95.3% (score 360): the remaining diff is a jr delay slot (target addiu $sp in the delay slot; ours nop) and two extra nops after mfhi in the modulo. Next: find the delay-slot/nop shape that matches, then retry polish_function with renames saveMask->savedInterruptMask. Renamed func_80080210 -> __osEnqueueAndYield (done, matches). Writing the local rename into the polish flow is blocked until the profile matches.\n\nEffective profile found: try_compiler gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (no -g) MATCHES byte for byte with the current C. suggest() confirms it for osSendMesg. But polish_function and make_readable still judge against the default sn-n64-272-0001 profile (score 1550), so the local rename saveMask->savedInterruptMask and comment are refused. Next: make the polish/make_readable path use the function's saved KMC -O2 profile, then apply the rename. Renamed func_80080210 -> __osEnqueueAndYield already (matches).\n\n[Released without compiling it once; notes not checked by a compile.] Still blocked: polish_function and make_readable judge against sn-n64-272-0001 (score 1550) even though try_compiler gcc-2.7.2-kmc -O2 (no -g) matches. Fix the tool's profile for this function before retrying the saveMask->savedInterruptMask rename and comment.",
   "by": "claude-haiku-5-5-25",
@@ -52932,15 +52727,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
  },
  {
-  "function": "stepSlotMenuSelection",
-  "text": "Best 835 remains. Explicit arg copies, u8 signature, removing erroneous const qualifier, and rewriting success return via the s8 code temporary were instruction-neutral. s32 code shared with default return worsened to 2375; early return at second zero check scored 1035 but changed the local control flow. Main blocker is code in a0 rather than v0 allowing dbr to duplicate the output store; target has one common store and moves zero into v0 in a beql slot.\nReturn/code pseudo reuse, argument aliases, zero rejection reshaping.\nNo improvement over 835; shared wide code added copies and a mask.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796539145.398887,
-  "score_before": 835,
-  "score_after": 835,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
- },
- {
   "function": "initObjectPoolsAndMarkers",
   "text": "Small-model attempt at func_800D4CD0: 0 tries.\nSkipped: saved best 570 is above 500. Released without a try.",
   "by": "manual-9ccb8da2f68a4e65",
@@ -53187,15 +52973,6 @@
   "created_at": 1796540342.6728508,
   "score_before": 10114,
   "score_after": 10114
- },
- {
-  "function": "stepSlotMenuSelection",
-  "text": "Best rechecked 835. Both switches through an inline update compiled to 5505; unsigned output code and volatile output store were byte-neutral; signed comparisons worsened to 1385.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796540371.728694,
-  "score_before": 835,
-  "score_after": 835,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
  },
  {
   "function": "func_8023BA68",
@@ -53475,15 +53252,6 @@
   "score_before": 1380,
   "score_after": 1380,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
- },
- {
-  "function": "stepSlotMenuSelection",
-  "text": "Best 835 remains. Both dispatch beq-to-4 branches lack target nop, parameter saves s1/s2 swapped, and success code uses a0 instead of v0. Explicit signed/unsigned 32-bit code changes worsened to 1410, result dependent on store worsened to 1405, and early zero return worsened to 1035. Next step: inspect lreg/greg to identify interference keeping case code out of v0.\nWide success code, assignment expression at return, early zero return, dead-copy repair\nNo improvement on 835; wide code improves one region but introduces others",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796542057.880738,
-  "score_before": 835,
-  "score_after": 835,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
  },
  {
   "function": "func_80234884_code_8022EED0",
@@ -53954,15 +53722,6 @@
   "score_before": 3430,
   "score_after": 3430,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
- },
- {
-  "function": "stepSlotMenuSelection",
-  "text": "Rechecked 835. lreg/greg confirms arg0 priority 3 refs / 77 insns vs arg1 2 / 165; case result conflicts with v0. Early return on zero is closer in branch shape but worsens total to 1035. No-thread-jumps and as0004 unchanged. Next step: try a shared result/failure variable with a single epilogue to change v0 interference.\nCast changes, byte/short signature probes, reordered branch exits, and making output local volatile.\nNo improvement on 835; early zero 1035, volatile output 1415.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796544175.648145,
-  "score_before": 835,
-  "score_after": 835,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
  },
  {
   "function": "setupRaceObject",
@@ -54686,15 +54445,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
  },
  {
-  "function": "stepSlotMenuSelection",
-  "text": "Removing redundant inline shift from second dispatch ties at 835. Two forward jumps to return var_v0 worsen to 1662, introducing s3 and expanding frame. Target wants branch-likely directly to shared epilogue for both rejected ranges. Next step: try second dispatch as switch with default returning literal 0 and explicit case 0 return.\nDirect comparison and split forward failure guards returning var_v0.\nDirect comparison tied; guards scored 1662 with extra saved register.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796547314.815694,
-  "score_before": 835,
-  "score_after": 835,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
- },
- {
   "function": "func_800E26F8",
   "text": "Rechecked saved best at 1310. Four byte-index spellings (member cast, flattened depth base, and two explicit sortQueueKinds array types) all gave identical displayed output. The real remaining preheader mismatch is RGB address materialization and the resulting s0/s1/s4\u2013fp rotation, plus the FP pair-save discrepancy; explicit as0004 -O1 remains the closer profile.",
   "by": "api-gpt-6.2-sol-2",
@@ -54954,15 +54704,6 @@
   "score_before": 765,
   "score_after": 765,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:1c95e1589ac3bfe43191352f9e36e82bd7eff874f68f8bf4b35b4f3a27d67d3a"
- },
- {
-  "function": "stepSlotMenuSelection",
-  "text": "Verified best 835. Second dispatch switch produced .rdata jump table and 2940; inverted range exits 1035 and OR 1185. u8 output temp ties, s32 worsens 1410. Target still differs in s1/s2 roles and branch-likely zero-return sequence. Next step: test switch with case 4 pulled outside and -fno-jump-tables diagnostically.\nSecond dispatch switch; inverted and combined rejected-range guards; u8/s32 result temporary.\nSwitch uses .rdata and scores 2940; guards 1035/1185; u8 temp unchanged at 835.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796548342.79822,
-  "score_before": 835,
-  "score_after": 835,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
  },
  {
   "function": "func_80242BBC",
@@ -55248,15 +54989,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:05d0497e1914e77af82a6c1c05e0488f509f7e3748cfa519ab87be57310b5b5a"
  },
  {
-  "function": "stepSlotMenuSelection",
-  "text": "Verified 835. Separate early return guards correctly invert the second branch but lose both branch-likely slots (1035). s32 result temp and copy into return temp worsen to 1410 and 1290; u8 input ties. Dead-copy repair worsens to 1085. s1/s2 and case result registers still differ.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796549523.572143,
-  "score_before": 835,
-  "score_after": 835,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
- },
- {
   "function": "selectRacerSlotView",
   "text": "Saved 125 retained. Inline helper mask, explicit masked copy and store-only cast score 370/235/235; casting equality input scores 230 and moves first mask to a1. No evidence of a compiler profile issue.",
   "by": "api-gpt-6.2-sol-2",
@@ -55459,15 +55191,6 @@
   "created_at": 1796550870.552184,
   "score_before": 200,
   "score_after": 200
- },
- {
-  "function": "stepSlotMenuSelection",
-  "text": "Reverified 835 with a plain s32* declared and assigned in the case-4 block. Hoisting the address instead increases the frame and scores 1984. Register qualifiers and separate goto-zero guards tie; combined OR scores 1185. Remaining s1/s2 swap, case-result register, and second zero branch orientation.\nTested explicit guards, register qualifiers, local address lifetime\nBest reverified 835; address hoist added saved register; other probes tied or regressed",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796550909.188204,
-  "score_before": 1984,
-  "score_after": 835,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
  },
  {
   "function": "func_80235918_code_8022EED0",
@@ -55962,15 +55685,6 @@
   "created_at": 1796488793.6375759,
   "score_before": 430,
   "score_after": 0
- },
- {
-  "function": "stepSlotMenuSelection",
-  "text": "Plain block-local capacity pointer re-verifies score 835. s1/s2 swap, case result in a0 rather than v0, and second zero branch bnez vs beql remain. Signed-short result, u8 mode, argument copies, separate goto-zero guards tie; direct return-zero guard 1035. Same flags as0004 scores 4731, 0006 9597.\nResult types, parameter copies, zero-branch guards and same-profile compiler alternatives.\nBest stays 835; changing the second zero condition to explicit direct return worsens to 1035.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796552793.1699781,
-  "score_before": 835,
-  "score_after": 835,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
  },
  {
   "function": "drawIconSprite",
@@ -57781,15 +57495,6 @@
   "score_before": 135,
   "score_after": 95,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:ccbe24a27a8f044dde26cba034f560060b629f083030db7ff63e6534a61a7e83"
- },
- {
-  "function": "stepSlotMenuSelection",
-  "text": "Best remains 835. u8 result and plain local capacity pointer tie; s32 result scores 1410; early ==0 return 1035. A structured switch rewrite with shared zero/result widened the frame and scored 4604.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796571693.725861,
-  "score_before": 835,
-  "score_after": 835,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
  },
  {
   "function": "func_802321FC_code_8022EED0",
@@ -60110,5 +59815,300 @@
   "score_before": 755,
   "score_after": 755,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
+ },
+ {
+  "function": "stepSlotMenuSelection",
+  "text": "Best candidate rev 59c633fa922d6f796b54: score 3335 (82%). Gain came from casting the D_800BCFA9 pointer to s8* before subtracting 0x205 (`((s8 *) inline_fn2()) - 0x205`), which fixed the addiu operand. Remaining: branch polarity in the temp_v1 == 4 / <5 / <3 chain (target branches `beqz $v0,0x148` to the shared store where the candidate branches on the wrong test), the second-half `beq $v1,$v0` / `bnez $v1` pair, and the `* 0x134` indexing (target uses sll/addu shape). Register swap s1/s2 follows from the branch fix. Next step: rewrite the first temp_v1 chain as `if (temp_v1 == 4) {...} else if (temp_v1 < 5) {...}` with the shared store in the else arm, then recompile and check the branch polarity.",
+  "by": "claude-haiku-5",
+  "created_at": 1795915120.301557,
+  "score_before": 3635,
+  "score_after": 3335,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ece793c1e09fa889140b167917f26a1f9e4c9fd3023c952edb8ea69f4e18e2cd"
+ },
+ {
+  "function": "stepSlotMenuSelection",
+  "text": "Not matched; stopping for session budget. Best saved remains 3335 (rev 59c633fa922d6f796b54). Tried a clean rewrite using a local `u8 *p = &D_800BCFA9` (rev 506af267a310d9daa06e, 7020): structure now right (first half with early returns, shared block9 tail, second half returning 0 for v1>=3 or v1==0), but the frame is 0x40 where the target is 0x20 (target saves ra,s2,s1,s0 and keeps &D_800BCFA9 in $s0). A variant dropping t0 (rev bf662faafc17d4baff9c, 12460) was worse and is wrong (it uses t1 for both). Next step: find what forces the extra 16 bytes of frame (possibly a stack temp from the t0/t1 ternaries; try a single s32 computed by if/else into *p directly), then make the D_800BCFA9 base live in $s0 (use one `u8 *p` for every access including the call's a2 = p-0x205).",
+  "by": "claude-haiku-1",
+  "created_at": 1795938644.15952,
+  "score_before": 3335,
+  "score_after": 3335
+ },
+ {
+  "function": "stepSlotMenuSelection",
+  "text": "Tried a clean rewrite (rev 21b2196c5b752ffe6d1a, score 5210, worse than saved 3335). Structure follows the asm: arg0&0xFF block, shared B9 tail (D_800BCFA9[0xB] branch, v1/v and &0x1FC update), then the second arg0==0 block with the same copy/call/store sequence and return 0/1. Index x*0x134 compiles to the shift sequence as in the target. Remaining diff: the frame is 0x40 with s0/s1/s2 renamed, and the target keeps arg0 in $s2 and arg1 in $s1 with a 0x20 frame. Also an extra sltu/and pair from the final return value. Next step: keep arg0 in $s2 by reading it into a local before the first call, and make the return value a single u8-width expression; do not restore the saved 3335 source without checking its duplicate 'D_800BB807' use, which the target does not reference.",
+  "by": "claude-haiku-4",
+  "created_at": 1795940322.9227562,
+  "score_before": 3335,
+  "score_after": 3335,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ece793c1e09fa889140b167917f26a1f9e4c9fd3023c952edb8ea69f4e18e2cd"
+ },
+ {
+  "function": "stepSlotMenuSelection",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Hard function, 92 attempts / 7 agents, best score 3335. Candidate 59c633fa922d6f796b54 is a repair-artifact mess (inline_fn/inline_fn2 helpers, __repair_temp_* locals). Target 197 instrs; core expression idx=*(u8*)&D_800BCFA9; off=idx*0x134 indexing D_800BC807/D_800BC806/D_800BB807+0x1000/D_800BC007+0x800, stride-0x134 struct at D_800BCFA9. Calls func_8023013C_code_8022EED0(idx,0,(s8*)&D_800BCFA9-0x205). Two complementary blocks by arg0&0xFF then switch on byte at D_800BB807+0x1000+off (cases 0/2/3/4/5) writing code byte to *arg1, returning 0/1. Tried: plain s32 return 12460, s8* arg1 7020, volatile ushort 7220, widening, clean if/else \u2014 no improvement. Return type and struct layout unverified. Next step: clean rewrite from fresh m2c with explicit stride-0x134 struct pointer at D_800BCFA9, plain D_ global names, clean if/else-if chain; verify return type via get_callers first.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795971260.400943,
+  "score_before": 3335,
+  "score_after": 3335
+ },
+ {
+  "function": "stepSlotMenuSelection",
+  "text": "CAN'T GET CLOSER THIS SESSION: 68 diff rows span the whole function's register allocation and control flow; best 3335 is a repair-artifact whose inline_fn2/do-while structure is load-bearing (removing it gives 9683). 92 attempts/7 agents already. Target: s2=arg0,s1=arg1,s0=&D_800BCFA9; 16 repeated lbu+shift idx*0x134 (no CSE); frame 0x20. Decision chain uses beqz/bgez with delay-slot constants. D_800BB807+0x1000 aliases D_800BC807. Callers read result&0xFF (s32).\nClean faithful rewrite (rev 18037bd0) scored 9683 vs best 3335.\nCSE collapsed the target's 16 repeated idx*0x134 shift sequences; frame grew to 0x28 with s0-s4 vs target 0x20 with s0-s2.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795983349.464918,
+  "score_before": 3335,
+  "score_after": 3335,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ece793c1e09fa889140b167917f26a1f9e4c9fd3023c952edb8ea69f4e18e2cd"
+ },
+ {
+  "function": "stepSlotMenuSelection",
+  "text": "Hard function, 92 attempts/7 agents, best 3335 (82%). Fresh baseline compile confirmed 3335, 68 diff rows. Target arg0 in $s2 and arg1 in $s1 (candidate swaps them: arg0 $s1, arg1 $s2). Target uses shared tail blocks (`j +0x2c4` x2, `beql $v0,$zero,+0x2cc` x2), candidate uses early returns; target has 16 repeated lbu+shift idx*0x134 with no CSE; frame 0x20. Candidate is a repair-artifact (inline_fn/inline_fn2 helpers, __repair_temp_* locals) that is load-bearing: removing it gives 9683.\nRecompiled the inherited repair-artifact candidate unchanged to measure a fresh baseline\nScore 3335 unchanged; first diff `move $s2,$a0` vs `move $s1,$a0`; branch targets and shared-tail jumps differ",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795984938.501007,
+  "score_before": 3335,
+  "score_after": 3335,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ece793c1e09fa889140b167917f26a1f9e4c9fd3023c952edb8ea69f4e18e2cd"
+ },
+ {
+  "function": "stepSlotMenuSelection",
+  "text": "Best 3335 (82%, 186 target vs 175 ours). Known 92-attempt/7-agent hard case. Target: s2=arg0,s1=arg1,s0=&D_800BCFA9; two near-duplicate halves; 16+ repeated lbu+shift idx*0x134 with no CSE; shared success tail at 0x2c4 (sb $v0,0($s1); addiu $v0,1) and failure epilogue at 0x2cc reached by beql $v0,$zero x2 with addu $v0,$zero,$zero delay slots. Candidate swaps arg0/arg1 into s1/s2, uses early returns, and has different branch targets. Best C is a fragile repair artifact: inline_fn/inline_fn2/do-while are load-bearing (removing gives 9683). Tried this session: s8*->u8* param (3335, no instruction change). Saved best restored (59c633fa922d6f796b54).",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1795997749.4811819,
+  "score_before": 3335,
+  "score_after": 3335,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ece793c1e09fa889140b167917f26a1f9e4c9fd3023c952edb8ea69f4e18e2cd"
+ },
+ {
+  "function": "stepSlotMenuSelection",
+  "text": "Best 3195 (rev 69218fe). inline_fn/inline_fn2/do-while scaffolding is load-bearing (removing gives 9683). Do not retry tail reorder or rotbase local (both regressed). Callee is s32 func_8023013C(s32,u8,s32).",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796001449.668122,
+  "score_before": 3335,
+  "score_after": 3195,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ece793c1e09fa889140b167917f26a1f9e4c9fd3023c952edb8ea69f4e18e2cd"
+ },
+ {
+  "function": "stepSlotMenuSelection",
+  "text": "Best 3195 (target 186, ours 173). Diffs: regalloc + 13 extra target insns (j +0x148 x2, beql 0x2cc x2). Target s2=arg0, s1=arg1, s0=&D_800BCFA9. Prior failures: removing inline scaffolding 9683, tail reorder 3305, rotbase pointer 3620.\nCandidate-local RotBase struct + inline_fn2()->flag0B (rev bbb2a2ff): still 3195, same instructions.\nNo improvement; shared-header extern was rejected by 4 matched functions.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796002771.02034,
+  "score_before": 3195,
+  "score_after": 3195,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ece793c1e09fa889140b167917f26a1f9e4c9fd3023c952edb8ea69f4e18e2cd"
+ },
+ {
+  "function": "stepSlotMenuSelection",
+  "text": "Best verified 2143: extra s3 and 0x28 frame (target 0x20); duplicate loads in rotation block, missing branch-likely returns. Clean switch/modulo rewrite 6415; as0004 unchanged, KMC 2193. Baseline also has an uninitialized status-4 base on the second path (issue recorded).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796414102.356888,
+  "score_before": 2143,
+  "score_after": 2143,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
+ },
+ {
+  "function": "stepSlotMenuSelection",
+  "text": "Direct byte-array status-4 addressing recovered 0x20 frame and improved best 2143\u21922060. Clean dual switch scored 4185 with 0x40 frame. Remaining s1/s2 swap, rotation reloads and branch-likely early returns. Check the const pointer's redundant assignment warning; removing it alone scored 2774.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796426737.438008,
+  "score_before": 2143,
+  "score_after": 2060,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
+ },
+ {
+  "function": "stepSlotMenuSelection",
+  "text": "Recovered rotation and fixed second status-4 store, 1690\u21921035. At 1035 the main residuals are s1/s2 assignment, status dispatch delay slots, and result register a0 rather than v0. First status-4 still assigns to a const pointer; equalizing both stores merged target-distinct blocks and scored 2995. Clean dual-switch trial grid bottomed out at 4900.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796431934.031897,
+  "score_before": 1690,
+  "score_after": 1035,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
+ },
+ {
+  "function": "stepSlotMenuSelection",
+  "text": "1035 verified. Unifying result and return scalars scored 2775; volatile first store scored 1440, explicit success return after first store 1140, output pointer alias unchanged. Current diff still merges status-4 store and has wrong s1/s2 and failure branches.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796434167.569931,
+  "score_before": 1035,
+  "score_after": 1035,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
+ },
+ {
+  "function": "stepSlotMenuSelection",
+  "text": "Both status-4 stores are present in the current 1035 recheck; missing are the two nops after status==4 branches, branch-likely zero exits, and v0 status register plus s1/s2 swap. Removing const and narrowing arg0 were unchanged. Widening status scored 1550, shared fail label 2160, tested alternative compilers worse. Next step: on 1035 use distinct failure return constants explicitly cast from narrow zero locals to probe delay slots without merging the success block.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796435177.255142,
+  "score_before": 1035,
+  "score_after": 1035,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
+ },
+ {
+  "function": "stepSlotMenuSelection",
+  "text": "835 reverified. Both status-4 stores are present; two branch delay nops, second zero-exit branch-likely shape, status result register, and saved arg registers still differ. Explicit switches 5655; splitting second exits with (u8)0 gave 1035; widening result gave 1410; scheduling/thread-jump flags did not improve. Next step: keep first block and try a second-block two-zero-edge shape with common zero return feeding a single epilogue but distinct status-success assignments.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796481430.009971,
+  "score_before": 835,
+  "score_after": 835,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
+ },
+ {
+  "function": "stepSlotMenuSelection",
+  "text": "835 retained. Shared zero/status local scored 1520; separate direct zero edges 1228 or 1035; address-carry dead-copy 1085; u8/u16 status unchanged. Missing branch nops and second zero branch likely, with a0 used instead of v0 as the status carrier. Next step: inspect dbr versus jump RTL for the zero-exit and see if branch inversion happens before or during delay slot scheduling.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796493073.233022,
+  "score_before": 835,
+  "score_after": 835,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
+ },
+ {
+  "function": "stepSlotMenuSelection",
+  "text": "835 retained. Returning the proven-zero state explicitly recovers both zero-edge directions at score 1035, but produces ordinary beqz rather than beql and fills their delays incorrectly. Reusing the status as the return accumulator only at the join scored 1290; u8 arg0/u16 return prototype was neutral.\nDirect zero-state return, preinitialized-zero return alternatives, status-to-return copy.\nDirect return gives two ordinary beqz; copy causes additional jumps and return masking.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796497724.433822,
+  "score_before": 835,
+  "score_after": 835,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
+ },
+ {
+  "function": "stepSlotMenuSelection",
+  "text": "Verified 835. Second status switch scored 2145; separate >=3 return and ==0 goto scored 1662. RTL excerpts show argument pseudos 72/73 becoming s1/s2, reversed from target, but were truncated before second status block. Next step: isolate the saved-register mismatch with short-lived pointer forwarding before the first test, keeping status logic unchanged.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796508172.2397282,
+  "score_before": 835,
+  "score_after": 835,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
+ },
+ {
+  "function": "stepSlotMenuSelection",
+  "text": "Verified saved 835. Pointer forwarding and explicit shared failure label produce identical output; s32 status carrier scores 1410; returning the earlier zero local from the two separate guards scores 1557 and adds s3 to the frame. Target wants both failures branch-likely with zero in the delay and status itself in v0. Next step: use a single narrow result local for both the status and the zero/one return along every path.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796512244.0497332,
+  "score_before": 835,
+  "score_after": 835,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
+ },
+ {
+  "function": "stepSlotMenuSelection",
+  "text": "835 retained. Early ==0 return in the second status arm scores 1035; u8 arg/s32 return is byte-neutral. Widening shared output to unsigned scores 1410 but reports a regional gain. Remaining divergences are reversed saved args, status result in a0 not v0, and second rejection branch not likely.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796514698.6766012,
+  "score_before": 835,
+  "score_after": 835,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
+ },
+ {
+  "function": "stepSlotMenuSelection",
+  "text": "835 verified with direct first slotCapacity store; no need for the historical const-pointer reassignment. Target has an extra nop after each ==4 branch; second zero rejection should be beql with zero return in its delay slot. Saved args swapped, status output in a0 not v0. Switch rewrite 2245; two goto rejects byte-neutral; widening result 1410.\nDirect first slotCapacity store and status condition casts; switch rewrite.\nDirect store retained 835 without const assignment; switch changed tails and scored 2245.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796524169.42163,
+  "score_before": 835,
+  "score_after": 835,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
+ },
+ {
+  "function": "stepSlotMenuSelection",
+  "text": "835 retained. Direct first slotCapacity store is byte-neutral and avoids assignment to a const local. Second-arm reuse of the first stride temporary scored 880; two early returns 1228; a labeled zero rejection and signed/unsigned result widths were byte-neutral. Target still has two additional dispatch nops and beql on the second zero rejection; saved args and status carrier differ.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796531193.788615,
+  "score_before": 835,
+  "score_after": 835,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
+ },
+ {
+  "function": "stepSlotMenuSelection",
+  "text": "Rechecked 835. Direct first slotCapacity store is neutral; s32 output code is 1410 but improves a region, inverted second zero rejection plus shared no_result label 1635 (beqz instead of beql and duplicates store in jump slots). Remaining: s1/s2 exchange, missing nops after both checks for 4, beql rejection and v0 output code register.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796537174.587873,
+  "score_before": 835,
+  "score_after": 835,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
+ },
+ {
+  "function": "stepSlotMenuSelection",
+  "text": "Best 835 remains. Explicit arg copies, u8 signature, removing erroneous const qualifier, and rewriting success return via the s8 code temporary were instruction-neutral. s32 code shared with default return worsened to 2375; early return at second zero check scored 1035 but changed the local control flow. Main blocker is code in a0 rather than v0 allowing dbr to duplicate the output store; target has one common store and moves zero into v0 in a beql slot.\nReturn/code pseudo reuse, argument aliases, zero rejection reshaping.\nNo improvement over 835; shared wide code added copies and a mask.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796539145.398887,
+  "score_before": 835,
+  "score_after": 835,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
+ },
+ {
+  "function": "stepSlotMenuSelection",
+  "text": "Best rechecked 835. Both switches through an inline update compiled to 5505; unsigned output code and volatile output store were byte-neutral; signed comparisons worsened to 1385.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796540371.728694,
+  "score_before": 835,
+  "score_after": 835,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
+ },
+ {
+  "function": "stepSlotMenuSelection",
+  "text": "Best 835 remains. Both dispatch beq-to-4 branches lack target nop, parameter saves s1/s2 swapped, and success code uses a0 instead of v0. Explicit signed/unsigned 32-bit code changes worsened to 1410, result dependent on store worsened to 1405, and early zero return worsened to 1035. Next step: inspect lreg/greg to identify interference keeping case code out of v0.\nWide success code, assignment expression at return, early zero return, dead-copy repair\nNo improvement on 835; wide code improves one region but introduces others",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796542057.880738,
+  "score_before": 835,
+  "score_after": 835,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
+ },
+ {
+  "function": "stepSlotMenuSelection",
+  "text": "Rechecked 835. lreg/greg confirms arg0 priority 3 refs / 77 insns vs arg1 2 / 165; case result conflicts with v0. Early return on zero is closer in branch shape but worsens total to 1035. No-thread-jumps and as0004 unchanged. Next step: try a shared result/failure variable with a single epilogue to change v0 interference.\nCast changes, byte/short signature probes, reordered branch exits, and making output local volatile.\nNo improvement on 835; early zero 1035, volatile output 1415.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796544175.648145,
+  "score_before": 835,
+  "score_after": 835,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
+ },
+ {
+  "function": "stepSlotMenuSelection",
+  "text": "Removing redundant inline shift from second dispatch ties at 835. Two forward jumps to return var_v0 worsen to 1662, introducing s3 and expanding frame. Target wants branch-likely directly to shared epilogue for both rejected ranges. Next step: try second dispatch as switch with default returning literal 0 and explicit case 0 return.\nDirect comparison and split forward failure guards returning var_v0.\nDirect comparison tied; guards scored 1662 with extra saved register.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796547314.815694,
+  "score_before": 835,
+  "score_after": 835,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
+ },
+ {
+  "function": "stepSlotMenuSelection",
+  "text": "Verified best 835. Second dispatch switch produced .rdata jump table and 2940; inverted range exits 1035 and OR 1185. u8 output temp ties, s32 worsens 1410. Target still differs in s1/s2 roles and branch-likely zero-return sequence. Next step: test switch with case 4 pulled outside and -fno-jump-tables diagnostically.\nSecond dispatch switch; inverted and combined rejected-range guards; u8/s32 result temporary.\nSwitch uses .rdata and scores 2940; guards 1035/1185; u8 temp unchanged at 835.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796548342.79822,
+  "score_before": 835,
+  "score_after": 835,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
+ },
+ {
+  "function": "stepSlotMenuSelection",
+  "text": "Verified 835. Separate early return guards correctly invert the second branch but lose both branch-likely slots (1035). s32 result temp and copy into return temp worsen to 1410 and 1290; u8 input ties. Dead-copy repair worsens to 1085. s1/s2 and case result registers still differ.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796549523.572143,
+  "score_before": 835,
+  "score_after": 835,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
+ },
+ {
+  "function": "stepSlotMenuSelection",
+  "text": "Reverified 835 with a plain s32* declared and assigned in the case-4 block. Hoisting the address instead increases the frame and scores 1984. Register qualifiers and separate goto-zero guards tie; combined OR scores 1185. Remaining s1/s2 swap, case-result register, and second zero branch orientation.\nTested explicit guards, register qualifiers, local address lifetime\nBest reverified 835; address hoist added saved register; other probes tied or regressed",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796550909.188204,
+  "score_before": 1984,
+  "score_after": 835,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
+ },
+ {
+  "function": "stepSlotMenuSelection",
+  "text": "Plain block-local capacity pointer re-verifies score 835. s1/s2 swap, case result in a0 rather than v0, and second zero branch bnez vs beql remain. Signed-short result, u8 mode, argument copies, separate goto-zero guards tie; direct return-zero guard 1035. Same flags as0004 scores 4731, 0006 9597.\nResult types, parameter copies, zero-branch guards and same-profile compiler alternatives.\nBest stays 835; changing the second zero condition to explicit direct return worsens to 1035.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796552793.1699781,
+  "score_before": 835,
+  "score_after": 835,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
+ },
+ {
+  "function": "stepSlotMenuSelection",
+  "text": "Best remains 835. u8 result and plain local capacity pointer tie; s32 result scores 1410; early ==0 return 1035. A structured switch rewrite with shared zero/result widened the frame and scored 4604.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796571693.725861,
+  "score_before": 835,
+  "score_after": 835,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
  }
 ]
