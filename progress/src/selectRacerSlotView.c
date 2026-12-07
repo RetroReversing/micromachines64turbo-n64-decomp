@@ -14,170 +14,164 @@ extern char D_E09E230[];
 extern char D_E09E2E0[];
 extern char D_E09FA80[];
 extern char D_E09FB30[];
-inline static int inline_fn(char *arg0)
+inline static int racerPtrFromSlotByte(char *slotByte)
 {
-  return ((*arg0) * 0x4D0) + D_8024C2E0;
+  return ((*slotByte) * 0x4D0) + D_8024C2E0;
 }
 
-inline static int inline_fn2(s32 arg0)
+inline static int racerOffsetFromSlot(s32 slotIndex)
 {
-  return (arg0 & 0xFF) * 0x4D0;
+  return (slotIndex & 0xFF) * 0x4D0;
 }
 
-inline static int inline_fn23(int arg0, int arg1)
+inline static int maskBits(int value, int mask)
 {
-  return arg0 & arg1;
+  return value & mask;
 }
 
-void selectRacerSlotView(s32 arg0)
+/* Selects racer slot slotIndex as the camera view: clears the per-slot flags, re-tags each racer's type for the selected slot, and flags the racers in its group. */
+void selectRacerSlotView(s32 slotIndex)
 {
   char *__repair_addr;
   s32 loop_literal0;
   u8 *__base_D_802468BF;
   u8 *__base_D_802468BD;
-  s32 *var_a1_2;
-  s32 *var_a1;
-  s32 temp_a0;
-  s32 temp_a0_2;
+  s32 slotOffset;
+  s32 slotOffsetA;
   s32 __repair_phase_temp_a0_3;
-  s32 temp_a1;
-  s32 temp_a1_2;
-  s32 temp_s3;
-  s32 temp_v0;
-  s32 temp_v1;
-  s32 var_a0; /* record live baseline */
-  s32 var_a3;
-  s32 var_s1;
-  s32 var_v0;
-  s32 var_v1;
-  s32 idx_copy;
-  void *temp_s0_2;
-  u8 i;
-  s32 jm;
-  s32 cnt;
-  s32 sh;
-  s32 cur;
-  cameraOffsetIndex = arg0;
-  i = 0;
+  s32 entryByteOff;
+  s32 entryByteOff2;
+  s32 selectedOffset;
+  s32 nextEntry;
+  s32 pairIndex;
+  s32 entry;
+  s32 entryIdx;
+  s32 pairIndexByte;
+  s32 pairLimit;
+  void *racer;
+  s32 racerType;
+  u8 slot;
+  cameraOffsetIndex = slotIndex;
+  slot = 0;
   do
   {
-    if (i != (u8) arg0)
+    if (slot != (u8) slotIndex)
     {
-      if (((((u8) arg0 != 2) && ((u8) arg0 != 3)) & ((u8) arg0 != 4)) && !(((u8) arg0 == 5) || ((u8) arg0 == 6))
-          && ((((i == 2) || (i == 3)) | (i == 4)) || ((i == 5) || (i == 6))))
+      if (((((u8) slotIndex != 2) && ((u8) slotIndex != 3)) & ((u8) slotIndex != 4)) && !(((u8) slotIndex == 5) || ((u8) slotIndex == 6))
+          && ((((slot == 2) || (slot == 3)) | (slot == 4)) || ((slot == 5) || (slot == 6))))
       {
-        temp_a0_2 = i * 0x14;
-        *(D_802468BF + temp_a0_2) = 0;
+        slotOffsetA = slot * 0x14;
+        *(D_802468BF + slotOffsetA) = 0;
       }
       else
       {
-        temp_a0 = i * 0x14;
-        *(D_802468BF + temp_a0) = 0;
-        temp_s0_2 = (i * 0x4D0) + D_8024C2E0;
-        if ((*((s32 *) (D_802468C8 + temp_a0))) == D_3028070)
+        slotOffset = slot * 0x14;
+        *(D_802468BF + slotOffset) = 0;
+        racer = (slot * 0x4D0) + D_8024C2E0;
+        if ((*((s32 *) (D_802468C8 + slotOffset))) == D_3028070)
         {
-          if ((*((s32 *) (((s8 *) temp_s0_2) + 0x3B0))) == D_E09E028)
+          if ((*((s32 *) (((s8 *) racer) + 0x3B0))) == D_E09E028)
           {
-            setRacerSlotData(temp_s0_2, D_E09E0E8, 0);
+            setRacerSlotData(racer, D_E09E0E8, 0);
           }
-          if ((*((s32 *) (((s8 *) temp_s0_2) + 0x3B0))) == D_E09FA80)
+          if ((*((s32 *) (((s8 *) racer) + 0x3B0))) == D_E09FA80)
           {
-            setRacerSlotData(temp_s0_2, D_E09FB30, 0);
+            setRacerSlotData(racer, D_E09FB30, 0);
           }
         }
-        else if ((cur = (*((s32 *) (((s8 *) temp_s0_2) + 0x3B0)))) == D_E09E230)
+        else if ((racerType = (*((s32 *) (((s8 *) racer) + 0x3B0)))) == D_E09E230)
         {
-          setRacerSlotData(temp_s0_2, D_E09E2E0, 0);
+          setRacerSlotData(racer, D_E09E2E0, 0);
         }
       }
     }
-    i++;
+    slot++;
   }
-  while (i != 0x16);
-  __repair_phase_temp_a0_3 = arg0 & 0xFF;
-  temp_v1 = __repair_phase_temp_a0_3 * 0x14;
-  *(D_802468BF + temp_v1) = 1;
-  temp_s0_2 = (__repair_phase_temp_a0_3 * 0x4D0) + D_8024C2E0;
-  if ((*((s32 *) (D_802468C8 + temp_v1))) == D_3028070)
+  while (slot != 0x16);
+  __repair_phase_temp_a0_3 = slotIndex & 0xFF;
+  selectedOffset = __repair_phase_temp_a0_3 * 0x14;
+  *(D_802468BF + selectedOffset) = 1;
+  racer = (__repair_phase_temp_a0_3 * 0x4D0) + D_8024C2E0;
+  if ((*((s32 *) (D_802468C8 + selectedOffset))) == D_3028070)
   {
-    if (((u32) inline_fn23(arg0 - 7, 0xFF)) < 4U)
+    if (((u32) maskBits(slotIndex - 7, 0xFF)) < 4U)
     {
-      if ((*((s32 *) (((s8 *) temp_s0_2) + 0x3B0))) != D_E09FA80)
+      if ((*((s32 *) (((s8 *) racer) + 0x3B0))) != D_E09FA80)
       {
-        setRacerSlotData(temp_s0_2, D_E09FA80, 0);
+        setRacerSlotData(racer, D_E09FA80, 0);
       }
     }
     else
-      if ((*((s32 *) (((s8 *) temp_s0_2) + 0x3B0))) != D_E09E028)
+      if ((*((s32 *) (((s8 *) racer) + 0x3B0))) != D_E09E028)
     {
-      setRacerSlotData(temp_s0_2, D_E09E028, 0);
+      setRacerSlotData(racer, D_E09E028, 0);
     }
   }
   else
-    if ((*((s32 *) (((s8 *) temp_s0_2) + 0x3B0))) != D_E09E230)
+    if ((*((s32 *) (((s8 *) racer) + 0x3B0))) != D_E09E230)
   {
-    setRacerSlotData(temp_s0_2, D_E09E230, 0);
+    setRacerSlotData(racer, D_E09E230, 0);
   }
-  i = 0;
+  slot = 0;
   loop_literal0 = 0x16;
   {
     do
     {
-      var_v1 = i & 0xFF;
-      __repair_phase_temp_a0_3 = (var_v1 * 5) * 4;
-      idx_copy = var_v1;
+      entry = slot & 0xFF;
+      __repair_phase_temp_a0_3 = (entry * 5) * 4;
+      entryIdx = entry;
       if ((*(D_802468BC + __repair_phase_temp_a0_3)) == 0xFA)
       {
-        i += 1;
+        slot += 1;
       }
       else
       {
-        temp_v0 = i & 0xFF;
-        if (var_v1 == (arg0 & 0xFF))
+        nextEntry = slot & 0xFF;
+        if (entry == (slotIndex & 0xFF))
         {
-          var_a3 = 0;
+          pairIndex = 0;
           if ((*(D_802468BD + __repair_phase_temp_a0_3)) != 0)
           {
-            do { temp_a1 = idx_copy, temp_a1 <<= 2; } while (0);
+            do { entryByteOff = entryIdx, entryByteOff <<= 2; } while (0);
             do
             {
-              temp_a1 += idx_copy; temp_a1 <<= 2;
-              *((s8 *) (((s8 *) (__repair_addr = (char *) ((((*((D_802468BD + 0x1) + temp_a1)) * 0x4D0) + D_8024C2E0) + ((var_a3 & 0xFF) * 0x4D0)))) + 0x3BE)) = 1;
-              var_a3 += 1;
+              entryByteOff += entryIdx; entryByteOff <<= 2;
+              *((s8 *) (((s8 *) (__repair_addr = (char *) ((((*((D_802468BD + 0x1) + entryByteOff)) * 0x4D0) + D_8024C2E0) + ((pairIndex & 0xFF) * 0x4D0)))) + 0x3BE)) = 1;
+              pairIndex += 1;
             }
-            while (jm = var_a3 & 0xFF, cnt = (*((D_802458BD + 0x1000) + temp_a1)), temp_a1 = idx_copy, temp_a1 <<= 2, jm != cnt);
-            i += 1;
+            while (pairIndexByte = pairIndex & 0xFF, pairLimit = (*((D_802458BD + 0x1000) + entryByteOff)), entryByteOff = entryIdx, entryByteOff <<= 2, pairIndexByte != pairLimit);
+            slot += 1;
           }
           else
           {
-            i += 1;
+            slot += 1;
           }
         }
         else
         {
           do
           {
-            var_a3 = 0;
+            pairIndex = 0;
           }
           while (0);
           do {
-          idx_copy = temp_v0 | 0; idx_copy &= 0xFF;
-          var_v1 = temp_v0 << 2; var_v1 += temp_v0; var_v1 <<= 2; __repair_phase_temp_a0_3 = var_v1;
+          entryIdx = nextEntry | 0; entryIdx &= 0xFF;
+          entry = nextEntry << 2; entry += nextEntry; entry <<= 2; __repair_phase_temp_a0_3 = entry;
           __base_D_802468BD = D_802468BD;
           if ((*(__base_D_802468BD + __repair_phase_temp_a0_3)) != 0)
           {
- do { loop_goto_1: { do { do { do { do { temp_a1_2 = ((idx_copy * 4) + idx_copy) * 4; } while (0); } while (0); } while (0); } while (0); *((s8 *) (((s8 *) (inline_fn((D_802468BD + 0x1) + temp_a1_2) + inline_fn2(var_a3))) + 0x3BE)) = 0; var_a3 += 1; } } while (0);
-            if ((var_a3 & 0xFF) != (*(D_802468BD + temp_a1_2)))
+ do { loop_goto_1: { do { do { do { do { entryByteOff2 = ((entryIdx * 4) + entryIdx) * 4; } while (0); } while (0); } while (0); } while (0); *((s8 *) (((s8 *) (racerPtrFromSlotByte((D_802468BD + 0x1) + entryByteOff2) + racerOffsetFromSlot(pairIndex))) + 0x3BE)) = 0; pairIndex += 1; } } while (0);
+            if ((pairIndex & 0xFF) != (*(D_802468BD + entryByteOff2)))
             {
               goto loop_goto_1;
             }
           }
           } while (0);
-          i += 1;
+          slot += 1;
         }
       }
-      var_v1 = i & 0xFF;
+      entry = slot & 0xFF;
     }
-    while (var_v1 != 0x16);
+    while (entry != 0x16);
   }
 }
