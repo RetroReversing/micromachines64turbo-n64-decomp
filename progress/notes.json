@@ -7976,15 +7976,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bd952771841da81e4348ca216c90b90e8ba7632c221d02c95468a26abad98955"
  },
  {
-  "function": "func_800DFB34",
-  "text": "Work through 7c304894521e550a4af8 reached score 3780 (target frame 0x80 now matches). Remaining: target repeatedly reloads sp1C/sp24/sp2C from stack (`lw $t1,0x1c($sp)` x5, `lw $a0,0x2c($sp)` at call) while candidate keeps them in registers; untested next step: make the frame array and its macros volatile (`volatile u8 sp[0x40]` with `*(volatile s32 *)(sp+0x04)` etc.) to force the loads/stores. Also target `addiu $a3,$s0,1` vs candidate `addiu $s3,$s3,4`. Effective compiler sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. Key fixes already proven: s16[2] D_80094434, s16* dst0/dst1 for EAD0/EB10, `u8 sp[0x40]` with offsets 0x04/0x0C/0x14/0x1E/0x24/0x2C/0x3C, `sp2C += 128`.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795916130.574931,
-  "score_before": 6809,
-  "score_after": 3780,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
- },
- {
   "function": "updateRaceHudStandings",
   "text": "Clean rewrite of the m2c draft scores 2317 (saved best 598 from earlier agent). Stack frame (0x48, sp10 at 0x10 with s32 pad[7] after sp10) and saved registers now match. Remaining diffs: switch lowering (mine emits sltiu/xori compare chains; target uses the D_800CE298 jump table after sltiu/beqz on mode) and loop/branch scheduling around the D_8009328E checks.\nClean switch/if rewrite with block_11 label shared by case 0/1 and the case-2 path; s32 sp10 then s32 pad[7] locals for the 0x48 frame.\nScore 2317 (saved best 598). Frame and saved-register stores now match; remaining differences are switch/branch shape and scheduling.",
   "by": "claude-haiku-1",
@@ -8026,15 +8017,6 @@
   "created_at": 1795916166.661474,
   "score_before": 9065,
   "score_after": 9065
- },
- {
-  "function": "func_800DFB34",
-  "text": "Still unmatched. Saved best 3780 (rev 7c304894521e550a4af8) is still the best. I tried making the whole sp[0x40] array and its macros volatile: that gives score 3935 (rev b9fbf11d473efd4854a2), with the 0x80 frame correct, but it's worse. Remaining diff is register and order: target keeps the sp1C value in $s6 (`addiu $s6,$v1,-0x1000; bgez $s6`) without reloading it, while the volatile version reloads it from 0x1c($sp). Next step: apply volatile only to the sp1C/sp24/sp2C/sp44 slots and keep the local var_v0 non-volatile, then compare with the saved best.",
-  "by": "claude-haiku-7",
-  "created_at": 1795916174.220161,
-  "score_before": 3780,
-  "score_after": 3780,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
  },
  {
   "function": "runObjectScript",
@@ -18008,15 +17990,6 @@
   "score_after": 4955
  },
  {
-  "function": "func_800DFB34",
-  "text": "(claude-haiku-8) Recompiled saved candidate 7c304894521e550a4af8: still 3780 (258 vs 256 insns), no change from prior agents. Diff: target reloads sp1C (lw $t1,0x1c($sp)) x5 and uses lbu $v1,($v0); candidate uses lhu $a1,0x36($sp) x3 and sw $v1,0x2c($sp). Not retried volatile variant (already 3935). Next step: untested - rewrite the inner byte load as `temp_v1 = ((u8 *)(sp44 + temp_v0_3))[var_s1]` with sp44 as u8* to get the lbu base form, then recheck the sp1C reload pattern.",
-  "by": "claude-haiku-8",
-  "created_at": 1795941735.482166,
-  "score_before": 3780,
-  "score_after": 3780,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
- },
- {
   "function": "loadAssetPairToSlot",
   "text": "Session haiku-9 tried a cleaned rewrite (no do-while wrappers, separate temporaries for the second block and loads, D_800B2D8C/D_800B2D70 reused via temp_v0_5/temp_v1_5): score 1533, 205 vs 201 insns. Worse than saved best 905. Diff: target frame is addiu $sp,-0x30 with ra at 0x2c, but the rewrite spills s7 and allocates a 0x38 frame with an extra sw $ra and shifted s-registers (arg1 lands in $s6 rather than $s5). The saved best is still the right starting point. Next step: from saved best 36d8243b4660, fix the frame size first (-0x30, ra at 0x2c), then give arg1 a register that lands in $s5 before touching the second block.",
   "by": "claude-haiku-1",
@@ -18630,15 +18603,6 @@
   "score_before": 305,
   "score_after": 300,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:335534c394d274ad89c1e4639ac9e691c97d5d58dde03e4db59193d8acd9c52a"
- },
- {
-  "function": "func_800DFB34",
-  "text": "Releasing at the effort budget for this session, not because it is exhausted. Best is 3630 (85.8%) at revision 74cc6a20fabcf91bed0a. The byte-load fix is recorded there. Remaining gap: the sp1C value should stay in a register ($t1), not reload from the stack; the target's hot loop does not spill sp36 to 0x36($sp). Next step: make sp36 a plain local u16 (drop the `sp36` macro) and recompile before changing register order.",
-  "by": "claude-haiku-6",
-  "created_at": 1795943729.1743731,
-  "score_before": 3780,
-  "score_after": 3630,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
  },
  {
   "function": "updateMenuCursorInput",
@@ -20110,14 +20074,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e931a9eda5bbbd8d95e98a1d8414b7a15fb004b51e9a167fa3c990f2f77125de"
  },
  {
-  "function": "func_800DFB34",
-  "text": "Stopping at the session's low effort budget. The saved 3630 source is still best. The plain-u16 sp36 change scored 6170, so it is worse. Next step: restore saved_best and change only the temporary feeding the sp+0x2C store so the lw for D_8011AEB0 stays in $t1.\nplain u16 local for sp36 instead of macro\nscored 6170, worse than saved 3630",
-  "by": "claude-haiku-2",
-  "created_at": 1795947167.820522,
-  "score_before": 3630,
-  "score_after": 3630
- },
- {
   "function": "emitRacerDisplayList",
   "text": "Not matched. Best 680 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (try_compiler; not saved). Own profile: 1630 (rev 3965af9c14fca7e5eddc). Two variants tried under the 680 profile both stayed at 680: (a) saved candidate's three-statement clamp; (b) sign constants declared up front, `r = (s32)t; sp20[i] = (s16)(r | sign)`. Both fail the same way: GCC folds `(s16)(x | 0x80000000)` to `(s16)x`, dropping the target's `lui $v0,0x8000` + `or $a0,$a0,$v0` pairs. Under the own profile there are also temp_s3 register/addressing diffs (target uses $at for the 0x11308 address, we use $s3). Next step: keep the OR alive through the halfword store (e.g. write an s32 temp, then copy the low half via an s16 array element from a volatile-free intermediate), and reload the D_800AD200 address into $at for each of the two 0x11308 accesses. Also drop the stray `__repair_rows` label and `if (0)` goto from the saved candidate.",
   "by": "claude-haiku-3",
@@ -20643,15 +20599,6 @@
   "score_before": 19284,
   "score_after": 19284,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:064eccadf4c503b56b04e037db6c23d03d7bebb1ab373c04da5c5556e303c537"
- },
- {
-  "function": "func_800DFB34",
-  "text": "Recompiled the saved best (revision 74cc6a20fabcf91bed0a) unchanged: score 3630, same as before, no improvement. Remaining diffs: target keeps sp1C in $t1 (lw $t1,0x1c($sp) x5) while ours reloads from stack; target has addiu $a3,$s0,1 and move $s0,$zero where ours uses $s3/$s5. Next step: make sp36 a plain local u16 (drop the sp36 macro) and recompile once; a plain-u16 sp36 variant previously scored 6170 (worse), so pair it with changing the temp feeding the sp+0x2C store.",
-  "by": "claude-haiku-3",
-  "created_at": 1795948108.078548,
-  "score_before": 3630,
-  "score_after": 3630,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
  },
  {
   "function": "drawTiledTextureRegion",
@@ -28085,15 +28032,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
  },
  {
-  "function": "func_800DFB34",
-  "text": "Best 3085. Fixes: real 2-arg prototype for func_800DF728; var_s6 used as delta intermediate. Failed: dst0/dst1 removal, temp_v0_3 split/removal, local repairs, flag search. Remaining diff is register allocation.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795995654.78429,
-  "score_before": 3630,
-  "score_after": 3085,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
- },
- {
   "function": "refreshSlotEntryFlags",
   "text": "Best now 1245 (was 1535). Key corrections: D_800BC6D4/D6/D7/D8/D9 are byte arrays indexed by off=i*15+D_800BCFA9[0]*308 (NOT 15-byte structs indexed by i); a reused s8 local initialized to 0 in `v < (s32)p[0x84]` produces the target's `slt $v0,$t7,$v0`; a single hoisted `u8 *base` for q/final-check removes one global reload. Remaining differences are mostly register allocation (target i=t2, count=t6, const1=t5, j=t1, base=a0+copy=t0; ours i=t1, count=t5, const1=t6, j=t0, base=t3), plus 3 missing instructions (`move a0,v0`, `move t0,a0`, `addiu v0,t2,1` in jump delay slot) and 3 extras (`addiu` in beqz delay slot, two `sll` in bne delay slots). Failed: two pointer locals p+r (1395), natural for-loop rewrite (3145), all-four arrays indexed by byte offsets with clean loops; type/declaration-order variants produced identical output; compiler experiments: current sn-n64-272-0001 best (1245), gcc-2.7.2-kmc -O1 1300.",
   "by": "opencode-hy4-flash-free-7",
@@ -29904,15 +29842,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:55f27273db93fbd62460c81abfda1c26deca1dbeaf587ff9eda227f7ce9a276a"
  },
  {
-  "function": "func_800DFB34",
-  "text": "Improved 3085\u21922850 by restoring m2c shape: sp3C stays at 0x3C and temp_s5=sp3C*4 (instead of sp3C=sp3C*4), and sp4C=var_s3*0xB is stored at sp+0x4C and used for the inner-loop byte pointer. compiler_passes(dbr) showed variable\u2192hardreg follows usage priority floor_log2(refs)*refs/live, not declaration order: var_s1=21refs/117live\u2192s0, var_s3=19/130\u2192s1, var_s2=26/196\u2192s2, var_s0=22/197\u2192s3, var_s6=14/175\u2192s6. Target needs var_s0\u2192s0, var_s1\u2192s1, var_s3\u2192s3; declaration-order swaps cannot change this (measured 3 variants, all 2850). Explicit base pointer locals were hoisted by GCC (no effect). Incremental var_s0 store rewrite scored 3785 (worse). Saved_best restored.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796008741.223356,
-  "score_before": 3085,
-  "score_after": 2850,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
- },
- {
   "function": "formatIntDigits",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 29; 19 differing rows (1 opcode, 10 register, 1 operand, 2 reordered, 3 inserted, 2 deleted; advisory).\nTarget: \nCandidate: sltu $v1, $zero, $v1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $t3, $t3, 1\n  = srl $v1, $t4, 0x1f\n> T:  | C: sltu $v1, $zero, $v1\n  = andi $v0, $a2, 0xff\n  = sltu $v0, $zero, $v0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nClaim auto-released at score 520 (best C revision 4bfbe8514cdc3caa4964). Key win: in the do-while loop back edge, do NOT write the sign check inline as `((u32)~temp_v1 >> 0x1F) & ((u32)(var_t3&0xFF)<temp_a0)` \u2014 with u8 temp_v1 the expression is constant-1 and GCC drops it (score 975); with s8 it folds to `bgez` (score 1100). Instead compute explicit temporaries: `temp_v1 = var_a3 - 1; var_a3 = temp_v1; temp3 = ~var_a3; temp2 = (u32)temp3 >> 0x1F; temp = (u32)(var_t3 & 0xFF) < temp_a0; } while (temp2 & temp);` \u2014 this recovers target's sll/sra/nor/srl/and sequence and score 520. Remaining diffs (17 rows): (1) extra `sltu $v1,$zero,$v1` after `srl $v1,$t4,31` from `if ((var_v1 != 0) & ((u32)(arg2&0xFF) != 0))` \u2014 every rewrite tried (drop !=0, &&, swapped operands, casts) made it worse; (2) loop-back registers swapped: target sign chain in $v1, width in $v0, `bnel $v1,$zero`; ours sign in $v0, width in $v1, `bnez $v0`; (3) table base `lui $t6` vs ours `lui $a2` and `nop`/`sll` order at loop guard. Untried next step: try `gcc-2.8.1-pm` (no -sn-as) or `sn-n64-281` compiler profiles via compiler_experiments, and experiment with declaring the back-edge temporaries in a different order/type to swap $v0/$v1.",
   "by": "opencode-hy4-flash-free-7",
@@ -31603,15 +31532,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:bfd1e036cec57957bea13c825c143dbfe70f4f3e011e9e4a1b173635a4595d0c"
  },
  {
-  "function": "func_800DFB34",
-  "text": "Improved this claim 2850 -> 2625 (256 target / 254 candidate insns, 96 diffs: 55 regalloc, 11 reordered, 4 missing, 3 different). Winning patch: replace `var_s0 = temp_a3 + 3;` with two statements `var_s0 = temp_a3; var_s0 += 3;` \u2014 GCC changes s-reg priorities (small assignment splits shift allocation). Also tried: extracting the D_8011AEB0 load into a temp before the sp2C store (2630, slightly worse), splitting temp_a3/var_s2 increments (no change), u8/u16 types for var_s0/1/2/3/temp_a3 (all worse 3012-3355), compiler_experiments -O2/0004/kmc/-fno-schedule-insns/-fno-delayed-branch/-fno-omit-frame-pointer (all worse or equal). Target s-regs: s0=var_s0, s1=var_s1, s3=var_s3, s4=temp_s4, s5=sp3C, s6=var_s6; ours rotates var_s0->s3, var_s1->s0, var_s3->s1. Target also canonicalizes D_8011AEBC as base and stores D_8011AEA4 at a negative offset from it (per shared knowledge note #4294967490), and uses $t1 for stack reloads (lw $t1,0x1c($sp) x5) where ours uses $v0/$v1. Next: change usage priority so var_s0 gets s0, var_s1 gets s1, var_s3 gets s3 (e.g. introduce/remove refs in the inner loop), and try declaring D_8011AEBC/D_8011AEA4 as fields of one struct so GCC uses the canonical negative-offset base.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796016831.240864,
-  "score_before": 2850,
-  "score_after": 2625,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
- },
- {
   "function": "updateRaceObjectAnim",
   "text": "Score 100 (one missing instruction). Target insns 96/97 after `jal func_8004B210; addiu $a1,$sp,0x10`: `lw $v0,0x1F4($s0); sll $v1,$v0,2`, where v1 is dead. Candidate emits the lw via `*(volatile s32 *)((s8 *)arg0 + 0x1F4);` but GCC DCEs any `<< 2` on it. Rechecked current inputs: saved_best 100. Tried: `<< 2` (100), `*4` (100), volatile u32 `<<2` (100), comma forms (100), two volatile reads (200), non-volatile `<<2` (200 - both lw and sll gone), volatile local with `d <<= 2` (311), `if (d << 2) {}` (100). compiler_experiments: KMC -O1 -g 300, KMC -O1 260, SN -g 23924 (current flags best). try_local_repairs 3 options all worse; prove_chain dead_local_stage/index_shift_spelling/statement_slide/temp_operand_stage found no child <100. Brief hint: 8/12 matched neighbours use KMC -O1 -g but that profile scores far worse here. Saved_best revision f86f4f7141f7f891db24 retained.",
   "by": "opencode-hy4-flash-free-6",
@@ -32988,15 +32908,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:8090a2b52640706ccba758627707b5abf808fb6581ff6fc9626e48cd56b9cd09"
  },
  {
-  "function": "func_800DFB34",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 20; 116 differing rows (89 register, 1 branch target, 4 operand, 8 reordered, 6 inserted, 8 deleted; advisory).\nTarget: lw $t1, %lo(D_8011AEB0)($at)\nCandidate: lw $v1, %lo(D_8011AEB0)($at)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $at, %hi(D_8011AEB0)\n  = addu $at, $at, $v0\nr T: lw $t1, %lo(D_8011AEB0)($at) | C: lw $v1, %lo(D_8011AEB0)($at)\nr T: sw $t1, 0x2c($sp) | C: sw $v1, 0x2c($sp)\n  = sh $zero, 0x36($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nHARD REGALLOC SINKHOLE: 14 agents, ~100 attempts, 2832 automatic repairs, 10066 measured trials; best only 2005 (92.1%, 256 target/254 candidate insns). Operations are all correct; only register allocation/order differ. Only productive change: prove_chain `loop_goto_form` converting the outer do/while into `loop_goto_1:` + `if (var_s3<0xB) goto loop_goto_1;`. Saved best d9e88a84c8dbfbe1f010. Declaration order of var_s0..var_s6 has NO effect. All local-repair families and 5 prove_chain family sets failed. Next step: use cc1 -dp -dl -dg on the preprocessed .i and the .lreg pseudo dump (search_learnings #1) to map which source pseudo must be narrowed/retyped to get target s-register order; try char-typing a byte flag per state-machine-handler learning. Avoid broad rewrites/local repairs, they are exhausted.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796024192.061715,
-  "score_before": 2015,
-  "score_after": 2005,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
- },
- {
   "function": "formatRacerStatusText",
   "text": "Best = 3200 (revision ca9f0e2190621f5f78be), 83 differing rows / 46 register diffs, purely regalloc+order (\"registers, stack slots and order aside, your instructions are the target's\"). Target 251 insns vs candidate 247. Core difference: global base D_80096A0C reloads into $a3 in target (case 7 after func_80058C7C call, case 4/6 else, case 5/9 else) and $a0 in cases 11/3; candidate uses $a1 everywhere. Also inline_fn line 13 target `addu $v0,$a0,$v0` vs candidate `addu $v0,$a1,$v0`. Tried: (1) swapping additive term order in case 7 to val*0xC before idx*0x510 and cases 11/3 to idx*0x510 before field*4 -> REGRESSED 3200->3510 (revision 74c0901218f07d3776f1); (2) try_local_repairs(compare=true) on saved best: loop_address_hoist 5476, char_table_word_read compile error, switch_label_arms_mixed identical 3200. search_flags: all 13 KMC flag variants 3200. compiler_map: no alternate compiler for 0x800EC968 range. Correct callees: func_80058C7C(s32)->s32, func_800591A0(s32,u8*)->void, func_800EA908(s16)->void; candidate declares all as s32(...)/(s32) \u2014 prototype mismatch may contribute.",
   "by": "opencode-hy4-flash-free-6",
@@ -33144,14 +33055,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
- },
- {
-  "function": "func_800DFB34",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Hard regalloc/control mismatch: best 2005, 111+ differing rows (89 register). First target-only row: `lw $t1, %lo(D_8011AEB0)($at)` / `sw $t1, 0x2c($sp)`; candidate uses $v1; also `move $s0,$zero` vs candidate `move $s2,$zero` and `lhu $v0,D_8011AEBC` vs $v1. Compiler profiles tested this session (diagnostic, same C, no improvement): current 2005; sn-n64-272-0001-as0004 2005; sn-n64-281 6817; sn-n64-272-0004 6462; sn-n64-272-0006 6457; gcc-2.8.1-pm-sn-as 7396. family_targets reports 23 untried declaration_order targets.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796025602.8990521,
-  "score_before": 2005,
-  "score_after": 2005
  },
  {
   "function": "drawRaceStandingsEntry",
@@ -34530,15 +34433,6 @@
   "score_before": 185,
   "score_after": 185,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:4b6be75359b7ea13895a7f764e0386246a9fb588459ad0f37462d6d3a947b78f"
- },
- {
-  "function": "func_800DFB34",
-  "text": "Best 2005 (rev d9e88a84c8dbfbe1f010). 111 diffs, 89 register. Target prologue: lw $t1 D_8011AEB0->0x2C($sp), var_s0=$s0, var_s2=$s2, D_8011AEBC load in $v0, D_80125010 trunc in $v1; ours swaps var_s0/var_s2 and uses $v1/$v0 for those loads. This session: 4 variants from baseline \u2014 declaration swap var_s2/var_s1/var_s0 = 2005 unchanged; adding var_s2=0 with var_s0=0 = 2025; (u16)var_s0 in one array index = 2215; (u8)var_s2 in one call = 2005 unchanged. 37 explicit patches historically, none better. lreg/lifetime rebalancing needed, not simple declaration/order/cast edits.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796032229.214491,
-  "score_before": 2005,
-  "score_after": 2005,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
  },
  {
   "function": "updateStatusFlags",
@@ -39431,15 +39325,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:20af95fa663689a6d80fd55cb2c1707600113cb880b7c144f31cf2f7a65aa3bf"
  },
  {
-  "function": "func_800DFB34",
-  "text": "Verified saved best 1100, 74 diff rows, mostly stack-slot and scratch allocation. Target reloads both viewport components after their division-result stores; arrays of stack bytes currently permit forwarding. Explicit scalar stack locals as a group scored 2171; splitting the first index/LHU into independent temporaries also worse. Next step: isolate just one volatile stack component before combining with other changes.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796415766.725437,
-  "score_before": 1100,
-  "score_after": 1100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
- },
- {
   "function": "updatePlayerRacerInput",
   "text": "Verified 580 baseline. First load pair at 0x84/0x1DC uses reversed registers; temp_a0_2 lifetime split and inverse spelling unchanged; reversing the loads costs 10. Splitting corrected quotient +1 out of accumulation scored 795 but reduced mismatch rows from 48 to 43, losing one instruction. Six branch inversions worse.",
   "by": "api-gpt-6.2-sol-2",
@@ -43415,15 +43300,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:5216683d6c8dec3a3ebb5b17d13a6aa16f6a8f22d190684f61b2d2b383439082"
  },
  {
-  "function": "func_800DFB34",
-  "text": "Improved 1100\u2192745, but target still consistently uses $t1 for stack traffic (initial sp2C stores, sp24 reload, loop offsets and counters), not candidate $v0/$v1. Volatile sp1C recovered its reload. Six-way combination of sp24 volatility, direct entry mask/LHU, address reassociation, aligned stack backing and simplified second index did not beat 745.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796484266.558401,
-  "score_before": 1100,
-  "score_after": 745,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
- },
- {
   "function": "func_80230C30_code_8022EED0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Reverified 115 at AS0004 explicit -O1. Address-of red and shift compare leave the same code. Updating tmp0 in saturation arm scores 185: red store and constant are in a0, but mfc1 also uses a0 and the blue store leaves the branch delay. Separate signed 16/32-bit copies score 590.",
   "by": "api-gpt-6.2-sol-2",
@@ -44021,15 +43897,6 @@
   "score_before": 2673,
   "score_after": 2673,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:75c857e5c8ed694304ed8fb6b62f3c15972417358e235348bced7eeb907eb87d"
- },
- {
-  "function": "func_800DFB34",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 12; 75 differing rows (67 register, 1 branch target, 4 reordered, 1 inserted, 2 deleted; advisory).\nTarget: andi $v1, $a1, 0xff\nCandidate: andi $s0, $a1, 0xff\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s0, 0x58($sp)\n  = move $a1, $a0\nr T: andi $v1, $a1, 0xff | C: andi $s0, $a1, 0xff\nr T: sll $v0, $v1, 3 | C: sll $v0, $s0, 3\nr T: addu $v0, $v0, $v1 | C: addu $v0, $v0, $s0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796487306.650759,
-  "score_before": 745,
-  "score_after": 565,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
  },
  {
   "function": "stepSlotMenuCursor",
@@ -44854,15 +44721,6 @@
   "created_at": 1796489863.7877178,
   "score_before": 10,
   "score_after": 10
- },
- {
-  "function": "func_800DFB34",
-  "text": "Score 565 retained at move-on: missing 0x24($sp) reload, 67 register mismatches mostly stack transfers via target $t1. Making sp24 globally volatile produced the reload but tail-merged the store and worsened to 760. Direct mask expression changed entry allocation but worsened to 655; typed call and pointer-only volatility gave identical output.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796489878.386264,
-  "score_before": 565,
-  "score_after": 565,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
  },
  {
   "function": "func_80226920_code_80222D60",
@@ -45909,14 +45767,6 @@
   "score_after": 10114
  },
  {
-  "function": "func_800DFB34",
-  "text": "Active 555 verified under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. The missing reload is exactly between the first true half-Y store at sp+0x24 and adding the signed D_80094434[1] Y origin; the target uses t1 repeatedly for stack transfers, while current SN anonymous scratch assigns other regs. Selective volatile access to the exact separate half-Y store/read yielded a real reload but overall 750 or worse (store/branch merge and scratch effects). Actual typed stack record and shared full scratch web across X/Y transfers and row offset calculations tied or worsened. Matched func_800DF728 is void(s32,s32). No candidate or compiler settings applied.",
-  "by": "manual-293d39a961114599",
-  "created_at": 1796494990.178347,
-  "score_before": 555,
-  "score_after": 555
- },
- {
   "function": "updateTwoDigitEntry",
   "text": "Low progress after 25 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 121; 9 differing rows (9 register; advisory).\nTarget: sll $v0, $v0, 1\nCandidate: sll $v1, $v0, 1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sll $v0, $v1, 2\n  = addu $v0, $v0, $v1\nr T: sll $v0, $v0, 1 | C: sll $v1, $v0, 1\nr T: lbu $v1, 1($s0) | C: lbu $v0, 1($s0)\nr T: addu $v1, $v0, $v1 | C: addu $a1, $v1, $v0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "api-gpt-6.2-sol-2",
@@ -46152,15 +46002,6 @@
   "created_at": 1796496328.226124,
   "score_before": 140,
   "score_after": 140
- },
- {
-  "function": "func_800DFB34",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 12; 74 differing rows (64 register, 1 branch target, 1 operand, 4 reordered, 3 inserted, 1 deleted; advisory).\nTarget: andi $v1, $a1, 0xff\nCandidate: andi $s0, $a1, 0xff\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s0, 0x58($sp)\n  = move $a1, $a0\nr T: andi $v1, $a1, 0xff | C: andi $s0, $a1, 0xff\nr T: sll $v0, $v1, 3 | C: sll $v0, $s0, 3\nr T: addu $v0, $v0, $v1 | C: addu $v0, $v0, $s0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nAuto-released at saved f8a032c7c8227afe25bc (545). Fusing `(var_s3 - 5) * var_s6` in sp54 assignment fixed two register mismatches. Selective volatile half-Y write/read scores 750 from 555; 31 combinations of entry mask, initial lhu, volatile half-Y, x reassociation and index type all worse. Remaining true missing instruction is `lw $t1,0x24($sp)` after half-Y store; $t1 also recurs throughout stack operations where C gets $v0/$v1. Next step: inspect GCC reload pass for whether target t1 is an actual spill reload, then try scalar locals (rather than aliased char-array slots) with pressure/lifetimes that spill them.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796496551.7673101,
-  "score_before": 555,
-  "score_after": 545,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
  },
  {
   "function": "spaceScriptSlotTimers",
@@ -46642,15 +46483,6 @@
   "score_before": 570,
   "score_after": 570,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
- },
- {
-  "function": "func_800DFB34",
-  "text": "Best remains 545. Only missing instruction is lw t1,0x24(sp) after signed Y origin load; volatile read alone or whole slot restored it but scored 740; staging origin then volatile read scored 745. Separate first masked argument or depth-load temps regressed to 640\u2013670. Typed func_8005E520 prototype was byte-neutral. Target repeatedly uses t1 as a spill scratch, unlike explicit array slots in candidate. Next step: test replacing only the Y slot with an address-taken scalar rather than another volatile read of the faux-stack array.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796501218.79124,
-  "score_before": 545,
-  "score_after": 545,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
  },
  {
   "function": "func_800FBB68_code_800F784C",
@@ -47165,15 +46997,6 @@
   "created_at": 1796506232.640949,
   "score_before": 10483,
   "score_after": 10483
- },
- {
-  "function": "func_800DFB34",
-  "text": "Improved 545\u2192440: combined scalar sp24/sp3C/sp4C/sp54 restored the missing t1 reload and 256 instruction count. Frame 0x90 instead of 0x80, 4 call setup reorders and remaining register differences. All remaining slots converted together scored ~1824; early temp and operand permutations did not beat 440; alternate compiler trials scored >5000. Next step: isolate the sp44 pointer in the inner-loop expression so its load can use the spill scratch while trimming the remaining array.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796506497.91696,
-  "score_before": 545,
-  "score_after": 440,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
  },
  {
   "function": "func_80234884_code_8022EED0",
@@ -48227,15 +48050,6 @@
   "score_before": 335,
   "score_after": 335,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:6dc2018191b2fe7b26ec9a45162dcd47de7ffd716ff0f8bda8658826a6e3eca5"
- },
- {
-  "function": "func_800DFB34",
-  "text": "Improved verified 435\u2192412\u2192391, all at 256 instructions. Moving sp44 to a scalar and shrinking backing array gave 0x88 frame; scalarizing sp2C restored target $t1 but shifted its offset and grew frame to 0x90. Array alignment neutral and relocating sp36 alone scored 682. Next step: scalarize sp1C with a paired shorter backing array and test allocation of the halfword sp36.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796512346.883727,
-  "score_before": 435,
-  "score_after": 391,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
  },
  {
   "function": "spaceScriptSlotTimers",
@@ -50262,15 +50076,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:80c9c7f2105de6a849f6b432692058621b13e4edabee8b77ff7f85b2661e9732"
  },
  {
-  "function": "func_800DFB34",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 105 differing rows (68 register, 33 stack, 4 reordered; advisory).\nTarget: addiu $sp, $sp, -0x80\nCandidate: addiu $sp, $sp, -0x90\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x80 | C: addiu $sp, $sp, -0x90\ns T: sw $ra, 0x7c($sp) | C: sw $ra, 0x8c($sp)\ns T: sw $fp, 0x78($sp) | C: sw $fp, 0x88($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796524110.877393,
-  "score_before": 363,
-  "score_after": 363,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
- },
- {
   "function": "stepSlotMenuSelection",
   "text": "835 verified with direct first slotCapacity store; no need for the historical const-pointer reassignment. Target has an extra nop after each ==4 branch; second zero rejection should be beql with zero return in its delay slot. Saved args swapped, status output in a0 not v0. Switch rewrite 2245; two goto rejects byte-neutral; widening result 1410.\nDirect first slotCapacity store and status condition casts; switch rewrite.\nDirect store retained 835 without const assignment; switch changed tails and scored 2245.",
   "by": "api-gpt-6.2-sol-2",
@@ -51029,15 +50834,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:7ec3dd5e749109b4daa18ff95836052fd4875f0e0b19787a291e4acdf5adde76"
  },
  {
-  "function": "func_800DFB34",
-  "text": "363 baseline verified; target 0x80 frame recovered via struct variant 82aab3c7fbdc17d87c29 (675, two X reloads lost). Volatile X restores both (550; best combination 545); fully volatile 1145. Initial index and load scratch decoupling plus multiply commutation did not close the gap. Saved 363 left intact.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796526620.886451,
-  "score_before": 363,
-  "score_after": 363,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
- },
- {
   "function": "func_8003F7CC",
   "text": "2106 reverified. Distinct first-loop iterator 2296, additionally dropping redundant guard 2306; guarded do/while 2518; one-element counter array neutral and counter union 2227. Explicit KMC flag probes selected the wrong default flags for this function (8436), so use exact effective profile.",
   "by": "api-gpt-6.2-sol-2",
@@ -51754,15 +51550,6 @@
   "score_before": 7210,
   "score_after": 4785,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:9bb924261f557d7f5fe24c93bdc38df6762f7da0353086d0a15a063c57bb70d8"
- },
- {
-  "function": "func_800DFB34",
-  "text": "Do not build on saved 343 unchanged: shrinking the byte array to 0x10 made sp36 at +0x1E out of bounds. Restoring valid storage with named struct fields scores 363 (revision 14cf2a1965c582a8cb9a), still frame 0x90. Several compact gap sizes worsen score. Initial index decoupling scores 443\u2013478. Next step: place the saved texture pointer or Y offset within the typed aggregate to avoid reserving duplicate spill/local space.\nReplace byte array casts with named struct fields; shrink struct gap in several variants.\nFull struct scores 363, shorter gaps 634\u2013681; saved 343 is out of bounds.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796529200.2219222,
-  "score_before": 363,
-  "score_after": 343,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
  },
  {
   "function": "osMotorInit",
@@ -53572,15 +53359,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:9d2f2e15360b46a738ee6c17b34d7b638963bbc9197b784b04e4104c4ca2b40e"
  },
  {
-  "function": "func_800DFB34",
-  "text": "Saved 337 uses an out-of-bounds sp36 macro; issue reported. Expanding u8 sp to 0x20 costs only 30 points (367), volatile Y gives 720, folding initial masked slot expression gives 437 but improves first region. Prefer legal scratch storage over tuning the OOB source.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796535711.79182,
-  "score_before": 337,
-  "score_after": 337,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
- },
- {
   "function": "startPositionalSound",
   "text": "Target's only s6 mentions are save, store into D_800AD240, restore. A defined D_800936DA initializer (diagnostic only) scored 535 vs rechecked 435 with low arg2; it adds two instructions at entry and is not established by the ROM. Historical best 335 uses an indeterminate read, already reported.\nUse D_800936DA as a diagnostic defined initializer.\nScore 535; added lui/lhu in prologue to otherwise preserve the s6 store.",
   "by": "api-gpt-6.2-sol-2",
@@ -54159,15 +53937,6 @@
   "score_before": 1640,
   "score_after": 1640,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:6faabd616a04e4089e6c01222cc03f6124c18fbf23b32b6bbc5c4c30794f8b90"
- },
- {
-  "function": "func_800DFB34",
-  "text": "At move-on. Saved 337 still has OOB sp36; don't treat it as valid C. In-bounds typed scratch scored 367 (all 256 instructions present but 0x90 vs 0x80 frame). Moving pointer into struct gave 390; more spill fields gave 554; volatile Y in scratch 732.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796537881.559959,
-  "score_before": 337,
-  "score_after": 337,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
  },
  {
   "function": "osRecvMesg",
@@ -57123,15 +56892,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:cb2d8927bf55faf34fa592b0e7a50a58ea1a6a5b52009f95123e795d4701c144"
  },
  {
-  "function": "func_800DFB34",
-  "text": "Saved-best lookup still returns dcc41c44806fa9faab2b. Adding aligned(4) to the 0x10 array scored 337 but retains the OOB sp36 at sp+0x1E (overlaps sp44 in that variant). Typed frame with exact offsets, revision 1df98ff2e928a64d1a8a, got all stack offsets right at 1145 but full volatile adds two masks and changes the Y store delay slot; nonvolatile typed frame scored 675 and lost the Y reload.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796550297.532904,
-  "score_before": 720,
-  "score_after": 337,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
- },
- {
   "function": "resolveVehicleTrackCollision",
   "text": "Saved best 160. Using -hi for both lower bounds fills first bound delay slot and fixes backedge displacement (3f3523c9fe0d25bb355b, 200). Reusing first loop's negated bound temp for second loop Z gives 610eae456581461a8b31 (460, only 5 displayed mismatches), alternate SN0001/as0004 profiles both 645 on it. Entry direct assignment, pointer locals for movement copies, and swapping declarations all identical on that seed.",
   "by": "api-gpt-6.2-sol-2",
@@ -57997,15 +57757,6 @@
   "score_before": 14135,
   "score_after": 14135,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:b283c9ee02d3d2289c691c02baa752738adc86da56150e40b1b911e41bccdd9a"
- },
- {
-  "function": "func_800DFB34",
-  "text": "Saved-best dcc41c44806fa9faab2b has an out-of-bounds sp36 (already reported). Enlarging scratch to 0x20 and aligning it got 367 (f855ec4278bc3b9e76ce), preserving offset 0x36 but shifting natural spills and frame by 0x10. Fully typed 0x40 frame with only X/Y volatile was tried as requested: b98527eee0cc601e1f8a, 745, exact offsets and frame size but different scratch registers/order. Plain typed frame 3468856670213be78665 got 675 with missing reloads; simplifying entry temporaries worsened selective-volatile variant. Making texture or row and height volatile there produced identical output.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796553220.5168781,
-  "score_before": 337,
-  "score_after": 337,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
  },
  {
   "function": "drawCountdownTileRow",
@@ -60110,5 +59861,254 @@
   "score_before": 1800,
   "score_after": 1800,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3e6798f2b01fdca17cd5d482e455d69a08adc396e2173c953ac3545d5391e1ce:3a06737a30e168dbb080e6cb01a89853d126af8cca1102937d49c7e904e3dc7c"
+ },
+ {
+  "function": "func_800DFB34",
+  "text": "Work through 7c304894521e550a4af8 reached score 3780 (target frame 0x80 now matches). Remaining: target repeatedly reloads sp1C/sp24/sp2C from stack (`lw $t1,0x1c($sp)` x5, `lw $a0,0x2c($sp)` at call) while candidate keeps them in registers; untested next step: make the frame array and its macros volatile (`volatile u8 sp[0x40]` with `*(volatile s32 *)(sp+0x04)` etc.) to force the loads/stores. Also target `addiu $a3,$s0,1` vs candidate `addiu $s3,$s3,4`. Effective compiler sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. Key fixes already proven: s16[2] D_80094434, s16* dst0/dst1 for EAD0/EB10, `u8 sp[0x40]` with offsets 0x04/0x0C/0x14/0x1E/0x24/0x2C/0x3C, `sp2C += 128`.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795916130.574931,
+  "score_before": 6809,
+  "score_after": 3780,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
+ },
+ {
+  "function": "func_800DFB34",
+  "text": "Still unmatched. Saved best 3780 (rev 7c304894521e550a4af8) is still the best. I tried making the whole sp[0x40] array and its macros volatile: that gives score 3935 (rev b9fbf11d473efd4854a2), with the 0x80 frame correct, but it's worse. Remaining diff is register and order: target keeps the sp1C value in $s6 (`addiu $s6,$v1,-0x1000; bgez $s6`) without reloading it, while the volatile version reloads it from 0x1c($sp). Next step: apply volatile only to the sp1C/sp24/sp2C/sp44 slots and keep the local var_v0 non-volatile, then compare with the saved best.",
+  "by": "claude-haiku-7",
+  "created_at": 1795916174.220161,
+  "score_before": 3780,
+  "score_after": 3780,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
+ },
+ {
+  "function": "func_800DFB34",
+  "text": "(claude-haiku-8) Recompiled saved candidate 7c304894521e550a4af8: still 3780 (258 vs 256 insns), no change from prior agents. Diff: target reloads sp1C (lw $t1,0x1c($sp)) x5 and uses lbu $v1,($v0); candidate uses lhu $a1,0x36($sp) x3 and sw $v1,0x2c($sp). Not retried volatile variant (already 3935). Next step: untested - rewrite the inner byte load as `temp_v1 = ((u8 *)(sp44 + temp_v0_3))[var_s1]` with sp44 as u8* to get the lbu base form, then recheck the sp1C reload pattern.",
+  "by": "claude-haiku-8",
+  "created_at": 1795941735.482166,
+  "score_before": 3780,
+  "score_after": 3780,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
+ },
+ {
+  "function": "func_800DFB34",
+  "text": "Releasing at the effort budget for this session, not because it is exhausted. Best is 3630 (85.8%) at revision 74cc6a20fabcf91bed0a. The byte-load fix is recorded there. Remaining gap: the sp1C value should stay in a register ($t1), not reload from the stack; the target's hot loop does not spill sp36 to 0x36($sp). Next step: make sp36 a plain local u16 (drop the `sp36` macro) and recompile before changing register order.",
+  "by": "claude-haiku-6",
+  "created_at": 1795943729.1743731,
+  "score_before": 3780,
+  "score_after": 3630,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
+ },
+ {
+  "function": "func_800DFB34",
+  "text": "Stopping at the session's low effort budget. The saved 3630 source is still best. The plain-u16 sp36 change scored 6170, so it is worse. Next step: restore saved_best and change only the temporary feeding the sp+0x2C store so the lw for D_8011AEB0 stays in $t1.\nplain u16 local for sp36 instead of macro\nscored 6170, worse than saved 3630",
+  "by": "claude-haiku-2",
+  "created_at": 1795947167.820522,
+  "score_before": 3630,
+  "score_after": 3630
+ },
+ {
+  "function": "func_800DFB34",
+  "text": "Recompiled the saved best (revision 74cc6a20fabcf91bed0a) unchanged: score 3630, same as before, no improvement. Remaining diffs: target keeps sp1C in $t1 (lw $t1,0x1c($sp) x5) while ours reloads from stack; target has addiu $a3,$s0,1 and move $s0,$zero where ours uses $s3/$s5. Next step: make sp36 a plain local u16 (drop the sp36 macro) and recompile once; a plain-u16 sp36 variant previously scored 6170 (worse), so pair it with changing the temp feeding the sp+0x2C store.",
+  "by": "claude-haiku-3",
+  "created_at": 1795948108.078548,
+  "score_before": 3630,
+  "score_after": 3630,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
+ },
+ {
+  "function": "func_800DFB34",
+  "text": "Best 3085. Fixes: real 2-arg prototype for func_800DF728; var_s6 used as delta intermediate. Failed: dst0/dst1 removal, temp_v0_3 split/removal, local repairs, flag search. Remaining diff is register allocation.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795995654.78429,
+  "score_before": 3630,
+  "score_after": 3085,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
+ },
+ {
+  "function": "func_800DFB34",
+  "text": "Improved 3085\u21922850 by restoring m2c shape: sp3C stays at 0x3C and temp_s5=sp3C*4 (instead of sp3C=sp3C*4), and sp4C=var_s3*0xB is stored at sp+0x4C and used for the inner-loop byte pointer. compiler_passes(dbr) showed variable\u2192hardreg follows usage priority floor_log2(refs)*refs/live, not declaration order: var_s1=21refs/117live\u2192s0, var_s3=19/130\u2192s1, var_s2=26/196\u2192s2, var_s0=22/197\u2192s3, var_s6=14/175\u2192s6. Target needs var_s0\u2192s0, var_s1\u2192s1, var_s3\u2192s3; declaration-order swaps cannot change this (measured 3 variants, all 2850). Explicit base pointer locals were hoisted by GCC (no effect). Incremental var_s0 store rewrite scored 3785 (worse). Saved_best restored.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796008741.223356,
+  "score_before": 3085,
+  "score_after": 2850,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
+ },
+ {
+  "function": "func_800DFB34",
+  "text": "Improved this claim 2850 -> 2625 (256 target / 254 candidate insns, 96 diffs: 55 regalloc, 11 reordered, 4 missing, 3 different). Winning patch: replace `var_s0 = temp_a3 + 3;` with two statements `var_s0 = temp_a3; var_s0 += 3;` \u2014 GCC changes s-reg priorities (small assignment splits shift allocation). Also tried: extracting the D_8011AEB0 load into a temp before the sp2C store (2630, slightly worse), splitting temp_a3/var_s2 increments (no change), u8/u16 types for var_s0/1/2/3/temp_a3 (all worse 3012-3355), compiler_experiments -O2/0004/kmc/-fno-schedule-insns/-fno-delayed-branch/-fno-omit-frame-pointer (all worse or equal). Target s-regs: s0=var_s0, s1=var_s1, s3=var_s3, s4=temp_s4, s5=sp3C, s6=var_s6; ours rotates var_s0->s3, var_s1->s0, var_s3->s1. Target also canonicalizes D_8011AEBC as base and stores D_8011AEA4 at a negative offset from it (per shared knowledge note #4294967490), and uses $t1 for stack reloads (lw $t1,0x1c($sp) x5) where ours uses $v0/$v1. Next: change usage priority so var_s0 gets s0, var_s1 gets s1, var_s3 gets s3 (e.g. introduce/remove refs in the inner loop), and try declaring D_8011AEBC/D_8011AEA4 as fields of one struct so GCC uses the canonical negative-offset base.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796016831.240864,
+  "score_before": 2850,
+  "score_after": 2625,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
+ },
+ {
+  "function": "func_800DFB34",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 20; 116 differing rows (89 register, 1 branch target, 4 operand, 8 reordered, 6 inserted, 8 deleted; advisory).\nTarget: lw $t1, %lo(D_8011AEB0)($at)\nCandidate: lw $v1, %lo(D_8011AEB0)($at)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $at, %hi(D_8011AEB0)\n  = addu $at, $at, $v0\nr T: lw $t1, %lo(D_8011AEB0)($at) | C: lw $v1, %lo(D_8011AEB0)($at)\nr T: sw $t1, 0x2c($sp) | C: sw $v1, 0x2c($sp)\n  = sh $zero, 0x36($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nHARD REGALLOC SINKHOLE: 14 agents, ~100 attempts, 2832 automatic repairs, 10066 measured trials; best only 2005 (92.1%, 256 target/254 candidate insns). Operations are all correct; only register allocation/order differ. Only productive change: prove_chain `loop_goto_form` converting the outer do/while into `loop_goto_1:` + `if (var_s3<0xB) goto loop_goto_1;`. Saved best d9e88a84c8dbfbe1f010. Declaration order of var_s0..var_s6 has NO effect. All local-repair families and 5 prove_chain family sets failed. Next step: use cc1 -dp -dl -dg on the preprocessed .i and the .lreg pseudo dump (search_learnings #1) to map which source pseudo must be narrowed/retyped to get target s-register order; try char-typing a byte flag per state-machine-handler learning. Avoid broad rewrites/local repairs, they are exhausted.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796024192.061715,
+  "score_before": 2015,
+  "score_after": 2005,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
+ },
+ {
+  "function": "func_800DFB34",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Hard regalloc/control mismatch: best 2005, 111+ differing rows (89 register). First target-only row: `lw $t1, %lo(D_8011AEB0)($at)` / `sw $t1, 0x2c($sp)`; candidate uses $v1; also `move $s0,$zero` vs candidate `move $s2,$zero` and `lhu $v0,D_8011AEBC` vs $v1. Compiler profiles tested this session (diagnostic, same C, no improvement): current 2005; sn-n64-272-0001-as0004 2005; sn-n64-281 6817; sn-n64-272-0004 6462; sn-n64-272-0006 6457; gcc-2.8.1-pm-sn-as 7396. family_targets reports 23 untried declaration_order targets.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796025602.8990521,
+  "score_before": 2005,
+  "score_after": 2005
+ },
+ {
+  "function": "func_800DFB34",
+  "text": "Best 2005 (rev d9e88a84c8dbfbe1f010). 111 diffs, 89 register. Target prologue: lw $t1 D_8011AEB0->0x2C($sp), var_s0=$s0, var_s2=$s2, D_8011AEBC load in $v0, D_80125010 trunc in $v1; ours swaps var_s0/var_s2 and uses $v1/$v0 for those loads. This session: 4 variants from baseline \u2014 declaration swap var_s2/var_s1/var_s0 = 2005 unchanged; adding var_s2=0 with var_s0=0 = 2025; (u16)var_s0 in one array index = 2215; (u8)var_s2 in one call = 2005 unchanged. 37 explicit patches historically, none better. lreg/lifetime rebalancing needed, not simple declaration/order/cast edits.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796032229.214491,
+  "score_before": 2005,
+  "score_after": 2005,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
+ },
+ {
+  "function": "func_800DFB34",
+  "text": "Verified saved best 1100, 74 diff rows, mostly stack-slot and scratch allocation. Target reloads both viewport components after their division-result stores; arrays of stack bytes currently permit forwarding. Explicit scalar stack locals as a group scored 2171; splitting the first index/LHU into independent temporaries also worse. Next step: isolate just one volatile stack component before combining with other changes.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796415766.725437,
+  "score_before": 1100,
+  "score_after": 1100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
+ },
+ {
+  "function": "func_800DFB34",
+  "text": "Improved 1100\u2192745, but target still consistently uses $t1 for stack traffic (initial sp2C stores, sp24 reload, loop offsets and counters), not candidate $v0/$v1. Volatile sp1C recovered its reload. Six-way combination of sp24 volatility, direct entry mask/LHU, address reassociation, aligned stack backing and simplified second index did not beat 745.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796484266.558401,
+  "score_before": 1100,
+  "score_after": 745,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
+ },
+ {
+  "function": "func_800DFB34",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 12; 75 differing rows (67 register, 1 branch target, 4 reordered, 1 inserted, 2 deleted; advisory).\nTarget: andi $v1, $a1, 0xff\nCandidate: andi $s0, $a1, 0xff\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s0, 0x58($sp)\n  = move $a1, $a0\nr T: andi $v1, $a1, 0xff | C: andi $s0, $a1, 0xff\nr T: sll $v0, $v1, 3 | C: sll $v0, $s0, 3\nr T: addu $v0, $v0, $v1 | C: addu $v0, $v0, $s0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796487306.650759,
+  "score_before": 745,
+  "score_after": 565,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
+ },
+ {
+  "function": "func_800DFB34",
+  "text": "Score 565 retained at move-on: missing 0x24($sp) reload, 67 register mismatches mostly stack transfers via target $t1. Making sp24 globally volatile produced the reload but tail-merged the store and worsened to 760. Direct mask expression changed entry allocation but worsened to 655; typed call and pointer-only volatility gave identical output.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796489878.386264,
+  "score_before": 565,
+  "score_after": 565,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
+ },
+ {
+  "function": "func_800DFB34",
+  "text": "Active 555 verified under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. The missing reload is exactly between the first true half-Y store at sp+0x24 and adding the signed D_80094434[1] Y origin; the target uses t1 repeatedly for stack transfers, while current SN anonymous scratch assigns other regs. Selective volatile access to the exact separate half-Y store/read yielded a real reload but overall 750 or worse (store/branch merge and scratch effects). Actual typed stack record and shared full scratch web across X/Y transfers and row offset calculations tied or worsened. Matched func_800DF728 is void(s32,s32). No candidate or compiler settings applied.",
+  "by": "manual-293d39a961114599",
+  "created_at": 1796494990.178347,
+  "score_before": 555,
+  "score_after": 555
+ },
+ {
+  "function": "func_800DFB34",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 12; 74 differing rows (64 register, 1 branch target, 1 operand, 4 reordered, 3 inserted, 1 deleted; advisory).\nTarget: andi $v1, $a1, 0xff\nCandidate: andi $s0, $a1, 0xff\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s0, 0x58($sp)\n  = move $a1, $a0\nr T: andi $v1, $a1, 0xff | C: andi $s0, $a1, 0xff\nr T: sll $v0, $v1, 3 | C: sll $v0, $s0, 3\nr T: addu $v0, $v0, $v1 | C: addu $v0, $v0, $s0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nAuto-released at saved f8a032c7c8227afe25bc (545). Fusing `(var_s3 - 5) * var_s6` in sp54 assignment fixed two register mismatches. Selective volatile half-Y write/read scores 750 from 555; 31 combinations of entry mask, initial lhu, volatile half-Y, x reassociation and index type all worse. Remaining true missing instruction is `lw $t1,0x24($sp)` after half-Y store; $t1 also recurs throughout stack operations where C gets $v0/$v1. Next step: inspect GCC reload pass for whether target t1 is an actual spill reload, then try scalar locals (rather than aliased char-array slots) with pressure/lifetimes that spill them.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796496551.7673101,
+  "score_before": 555,
+  "score_after": 545,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
+ },
+ {
+  "function": "func_800DFB34",
+  "text": "Best remains 545. Only missing instruction is lw t1,0x24(sp) after signed Y origin load; volatile read alone or whole slot restored it but scored 740; staging origin then volatile read scored 745. Separate first masked argument or depth-load temps regressed to 640\u2013670. Typed func_8005E520 prototype was byte-neutral. Target repeatedly uses t1 as a spill scratch, unlike explicit array slots in candidate. Next step: test replacing only the Y slot with an address-taken scalar rather than another volatile read of the faux-stack array.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796501218.79124,
+  "score_before": 545,
+  "score_after": 545,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
+ },
+ {
+  "function": "func_800DFB34",
+  "text": "Improved 545\u2192440: combined scalar sp24/sp3C/sp4C/sp54 restored the missing t1 reload and 256 instruction count. Frame 0x90 instead of 0x80, 4 call setup reorders and remaining register differences. All remaining slots converted together scored ~1824; early temp and operand permutations did not beat 440; alternate compiler trials scored >5000. Next step: isolate the sp44 pointer in the inner-loop expression so its load can use the spill scratch while trimming the remaining array.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796506497.91696,
+  "score_before": 545,
+  "score_after": 440,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
+ },
+ {
+  "function": "func_800DFB34",
+  "text": "Improved verified 435\u2192412\u2192391, all at 256 instructions. Moving sp44 to a scalar and shrinking backing array gave 0x88 frame; scalarizing sp2C restored target $t1 but shifted its offset and grew frame to 0x90. Array alignment neutral and relocating sp36 alone scored 682. Next step: scalarize sp1C with a paired shorter backing array and test allocation of the halfword sp36.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796512346.883727,
+  "score_before": 435,
+  "score_after": 391,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
+ },
+ {
+  "function": "func_800DFB34",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 105 differing rows (68 register, 33 stack, 4 reordered; advisory).\nTarget: addiu $sp, $sp, -0x80\nCandidate: addiu $sp, $sp, -0x90\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x80 | C: addiu $sp, $sp, -0x90\ns T: sw $ra, 0x7c($sp) | C: sw $ra, 0x8c($sp)\ns T: sw $fp, 0x78($sp) | C: sw $fp, 0x88($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796524110.877393,
+  "score_before": 363,
+  "score_after": 363,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
+ },
+ {
+  "function": "func_800DFB34",
+  "text": "363 baseline verified; target 0x80 frame recovered via struct variant 82aab3c7fbdc17d87c29 (675, two X reloads lost). Volatile X restores both (550; best combination 545); fully volatile 1145. Initial index and load scratch decoupling plus multiply commutation did not close the gap. Saved 363 left intact.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796526620.886451,
+  "score_before": 363,
+  "score_after": 363,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
+ },
+ {
+  "function": "func_800DFB34",
+  "text": "Do not build on saved 343 unchanged: shrinking the byte array to 0x10 made sp36 at +0x1E out of bounds. Restoring valid storage with named struct fields scores 363 (revision 14cf2a1965c582a8cb9a), still frame 0x90. Several compact gap sizes worsen score. Initial index decoupling scores 443\u2013478. Next step: place the saved texture pointer or Y offset within the typed aggregate to avoid reserving duplicate spill/local space.\nReplace byte array casts with named struct fields; shrink struct gap in several variants.\nFull struct scores 363, shorter gaps 634\u2013681; saved 343 is out of bounds.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796529200.2219222,
+  "score_before": 363,
+  "score_after": 343,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
+ },
+ {
+  "function": "func_800DFB34",
+  "text": "Saved 337 uses an out-of-bounds sp36 macro; issue reported. Expanding u8 sp to 0x20 costs only 30 points (367), volatile Y gives 720, folding initial masked slot expression gives 437 but improves first region. Prefer legal scratch storage over tuning the OOB source.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796535711.79182,
+  "score_before": 337,
+  "score_after": 337,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
+ },
+ {
+  "function": "func_800DFB34",
+  "text": "At move-on. Saved 337 still has OOB sp36; don't treat it as valid C. In-bounds typed scratch scored 367 (all 256 instructions present but 0x90 vs 0x80 frame). Moving pointer into struct gave 390; more spill fields gave 554; volatile Y in scratch 732.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796537881.559959,
+  "score_before": 337,
+  "score_after": 337,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
+ },
+ {
+  "function": "func_800DFB34",
+  "text": "Saved-best lookup still returns dcc41c44806fa9faab2b. Adding aligned(4) to the 0x10 array scored 337 but retains the OOB sp36 at sp+0x1E (overlaps sp44 in that variant). Typed frame with exact offsets, revision 1df98ff2e928a64d1a8a, got all stack offsets right at 1145 but full volatile adds two masks and changes the Y store delay slot; nonvolatile typed frame scored 675 and lost the Y reload.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796550297.532904,
+  "score_before": 720,
+  "score_after": 337,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
+ },
+ {
+  "function": "func_800DFB34",
+  "text": "Saved-best dcc41c44806fa9faab2b has an out-of-bounds sp36 (already reported). Enlarging scratch to 0x20 and aligning it got 367 (f855ec4278bc3b9e76ce), preserving offset 0x36 but shifting natural spills and frame by 0x10. Fully typed 0x40 frame with only X/Y volatile was tried as requested: b98527eee0cc601e1f8a, 745, exact offsets and frame size but different scratch registers/order. Plain typed frame 3468856670213be78665 got 675 with missing reloads; simplifying entry temporaries worsened selective-volatile variant. Making texture or row and height volatile there produced identical output.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796553220.5168781,
+  "score_before": 337,
+  "score_after": 337,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
  }
 ]

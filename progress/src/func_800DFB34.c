@@ -39,6 +39,9 @@ void func_800DFB34(s32 arg0)
     s16 vx;
     s16 vy;
     s32 d;
+    s16 z;
+    s32 zz;
+    s16 h;
     s32 rec;
     s32 w;
 
@@ -47,8 +50,9 @@ void func_800DFB34(s32 arg0)
     texPos = 0;
     n = 0;
     D_8011AEA4 = *(u16 *)(D_8011AEBC + off) - 5;
+    zz = (s16)(s32)D_80125010;
     count = 0;
-    d = (s16)(s32)D_80125010 - D_8011AEA4;
+    d = zz - D_8011AEA4;
     if (d > 0) {
         if (d < 100) return;
     } else if (D_8011AEA4 - (s16)(s32)D_80125010 < 100) {
