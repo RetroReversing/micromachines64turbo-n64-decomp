@@ -8211,15 +8211,6 @@
   "score_after": 3885
  },
  {
-  "function": "func_800E26F8",
-  "text": "Best current candidate revision a182826d8ab63bdc4a5c scores 8042 (76% match, 334 vs 336 insns). Shape: GFX_PUT macro writing through `void **base = &D_800AD1E4` (this matches the target's lw/sw via one $a0 base, a big win over direct global writes: 17612 -> 8042). Still differs: frame is 0x40 vs target 0x48 and the target saves f20 with sdc1 at 0x40($sp) (an 8-byte-aligned slot), so an extra 8-byte stack object or double is likely. Tried: f64 fbase (ldc1-style, 8102/worse) and f32 (8042 best). Target loads D_800CD9F0 with lwc1 so the global is f32; the extra 8 bytes are not from fbase. Next step: test an address-taken 8-byte local (e.g. s32 tmp[2]; (void)tmp;) to reach the 0x48 frame, then fix branch layout for the type==2 block (target beq $v1,$a3 near 0x378 and the bne/j pair around 0x4d8, which suggests the prev!=2 test order or 'else if' nesting differs). The saved_best (4977) source is the m2c/repair draft with __repair_rows junk and is not a better starting point.",
-  "by": "claude-haiku-8",
-  "created_at": 1795916541.604274,
-  "score_before": 33400,
-  "score_after": 8042,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
- },
- {
   "function": "recordSlotHit",
   "text": "[Released without compiling it once; notes not checked by a compile.] Draft fails to compile (cc1n64 exit 33) and is not usable as-is. Uses raw char[] externs for the D_801006xx table with (arg1 * 0x10) strides, plus do{}while(0) and manual byte-by-byte field writes. Next step: declare D_80100680 as a 16-byte-stride u8 table (e.g. u8 D_80100680[][0x10] or a struct per row) so the (arg1*0x10) index is one expression, then compile once to see the first mismatch.",
   "by": "claude-haiku-5",
@@ -18971,15 +18962,6 @@
   "score_after": 2550
  },
  {
-  "function": "func_800E26F8",
-  "text": "Not matched; releasing at low effort. Measured baseline rev 5e91ed3390490594e1c7 scores 4977. The first mismatch is the frame: target is addiu $sp,-0x48 with sdc1 $fs0 at 0x40; candidate is 0x40. Local repairs tried: join_tail_arm_split (5767, worse), call_weight_ladder and loop_address_hoist (no better). Reason it cannot get closer now: the frame fix needs temp_fs0 typed/placed as an 8-byte callee-saved slot, which changes the float arithmetic and the 0x80/0x28 var_v1 ladder together. Next step: change temp_fs0 to an f64 kept live across the calls (or add a dummy f64 local) and re-check the frame before touching control flow.",
-  "by": "claude-haiku-4",
-  "created_at": 1795945596.511552,
-  "score_before": 8042,
-  "score_after": 5767,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
- },
- {
   "function": "resolveVehicleTrackCollision",
   "text": "Session re-check: saved candidate 2e7979fe3a695624197f rechecked at 2470 (120 mismatch rows). try_local_repairs families (loop_address_hoist, signedness, declaration_order, call_arity, cfg_integer_lifetimes, sum_shape) gave 4230, 2665, 2470, 2470; none improved. First mismatch: target `move $s1,$a0` where candidate uses `move $s4,$a0` (register allocation of arg0 copy, its s-register save order at the prologue). Next step: untested. Try making arg0 the long-lived pointer by reading arg0 fields after the first call and see whether the s1/s4 assignment flips; the draft's temp_a0_2 / temp_a1_2 lifetimes also still differ.",
   "by": "claude-haiku-2",
@@ -20271,14 +20253,6 @@
   "score_before": 2470,
   "score_after": 2470,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:88021c7d48b453cb09d7758d7cbb274998eac9289aec97d2f44c281b3bc14088"
- },
- {
-  "function": "func_800E26F8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session (haiku-7); no compile run on the held candidate, so no new measurement. Baseline per previous handoff: rev 5e91ed3390490594e1c7 scores 4977; frame is 0x40 vs target 0x48 with an 8-byte sdc1 f20 slot at 0x40($sp). Next step: try declaring the float local as an 8-byte-aligned double-slot (or a second callee-saved f32 pair) to force the 0x48 frame before editing the GFX_PUT bodies, and check that D_80124B40[].f0 + temp_fs0 stays f32 arithmetic.",
-  "by": "claude-haiku-7",
-  "created_at": 1795948191.645555,
-  "score_before": 4977,
-  "score_after": 4977
  },
  {
   "function": "advanceMenuStateMachine",
@@ -28788,15 +28762,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:88021c7d48b453cb09d7758d7cbb274998eac9289aec97d2f44c281b3bc14088"
  },
  {
-  "function": "func_800E26F8",
-  "text": "Improved 4977 -> 4342 this session (SN64 0001 -O1). CORRECT DATA TYPES found: D_80124B44 is u8 (target lbu; candidate had M2C_UNK/lw), D_80124B40[].f0 is f32 at stride 8 (target lwc1; candidate had u16+lhu+mtc1+cvt.s.w). Both patches applied in current best. Prototypes verified from target: func_80045A18(s32) and func_800DFB34(s32) each take ONE arg ($a0 only), NOT the 2-arg forms in the m2c draft. REMAINING: target frame 0x48, saves fs0=f20 with sdc1 at 0x40($sp) and restores ldc1; candidate frame 0x40 and spills temp_fs0 to 0x10($sp) (swc1/lwc1 $f2). Target loads D_800CD9F0 into $fs0 once before loop and uses it at two sites (target lines 90 and 225: `lwc1 $fv0,%lo(D_80124B40)($at); add.s $fv0,$fv0,$fs0; trunc.w.s`). Target also computes `sll $v0,$s3,3` both before the loop head and at the loop increment; candidate's index computation differs. Target D_800AD1E4 base is in $a0 for the first 3 allocations then reloaded into $s1 for the loop; candidate holds one __base pointer in $s1. FAILED TRIALS: removing __base_D_800AD1E4 assignment -> 5707; flipping empty-then if(==0) -> no change (same diff reached before); local repairs pointer_in_loop_counter equal, call_weight_ladder 4872, join_tail_arm_split 4377 (all no better).\ndata-type patches (best 4342), branch-condition flip (no change), remove __base pointer (5707), three local-repair families (no better)\nbest candidate revision 49211307a06f860c8684 at score 4342; temp_fs0 still spilled to 0x10($sp)",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796006017.5962281,
-  "score_before": 5767,
-  "score_after": 4342,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
- },
- {
   "function": "refreshSlotEntryFlags",
   "text": "Best stays 1090 (saved_best 0af11ea36e738ff7e381). Target uses addiu v0,t1,1 in all bne delay slots and addu t1,v0; sll/sra v0; slt v0,v0,count at loop bottom; saved best emits sll v0,a3,0x18 in three slots. Target also has move a0,v0 after the global pointer load and move t0,a0 before inner addressing. Tried: cast removal + count via base = 1155; count revert only = 1155 (no effect); s32 var_v0_3 + store/increment swap = 1640 (guard folded away); m2c var_t2/shift structure with plain compares = 2080. Code size must stay 119.",
   "by": "opencode-hy4-flash-free-5",
@@ -30294,15 +30259,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:25d133e195a3acea36f50f370fa34d2d5c2315d68395cabb44e0b1c86f4f1630"
  },
  {
-  "function": "func_800E26F8",
-  "text": "Very large display-list loop (336 insns); best 4342 after 85 attempts by 7 agents, not close. Baseline 0ae4b567920893de216b retained. Target frame 0x48 with sdc1 $f20,0x40($sp) and $fs0 kept in f20; candidate frame 0x40 spills $f0 to 0x10($sp). Target uses $a0 for D_800AD1E4 base at entry and a second $s1 base inside loop; candidate uses $s1 at entry and lacks the loop base. Target has two `j func_800E26F8+0x4dc` tail jumps absent from candidate; candidate's `do{}while(0)` / `if(0) goto __repair_rows` scaffolding likely disrupted branch layout. Tried moving `temp_fs0 = D_800CD9F0;` to function top (alone: 4642; combined with removing late assignment: 4507), both worse than 4342. Historical macro form of __base_D_800AD1E4 scored 5707; plain pointer local is best so far.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796013844.505067,
-  "score_before": 4642,
-  "score_after": 4507,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
- },
- {
   "function": "updateRacerSegment",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nNear-match 165 (218/218 insns); only regalloc + delay-slot/order differ. Tested on rev b12c0715: (a) temp_a0 type s32/u8/u16 => 410 (worse; s16 is best); (b) removing `&0xFF` or `(u8)` cast => byte-identical to baseline (GCC folds, still emits andi $a1,$v0,0xff); (c) declaration reorder (temp_a0 first / var_a0,var_a1 first / temp_a0 just before var_a0) => all byte-identical to baseline, so GCC allocation here follows use order, not declaration order. UNTESTED next step: move `var_s0 = var_s3;` before `if (var_s3 != 0)` (target fills the beqz $s1 delay slot with addu $s0,$s3,$zero; ours emits nop + move) and/or spell the condition `(s16)(var_s3 << 0x10) != 0`. Claim auto-released at 4/4 move-on limit; re-claim to pursue.",
   "by": "opencode-hy4-flash-free-5",
@@ -31053,14 +31009,6 @@
   "score_before": 2105,
   "score_after": 2105,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:05d0497e1914e77af82a6c1c05e0488f509f7e3748cfa519ab87be57310b5b5a"
- },
- {
-  "function": "func_800E26F8",
-  "text": "Pivoted: 336-insn display-list loop, best 4342 after 85 attempts by 7 agents. Baseline revision 0ae4b567920893de216b (saved_best) verified at 4342. My one compile attempt used a hand-pasted full source and had a paren typo in the D_80132850 + 0xA2 store line (compile error, not a scored trial); saved_best was restored untouched. Frame target 0x48 with sdc1 $f20,0x40($sp) vs candidate 0x40 with $f0 spill at 0x10($sp) remains the structural wall; target also keeps $s1 as a second base inside the loop. Far more tractable near-matches are open (e.g. func_80047F7C score 5, func_80028290 score 60).",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796018115.27171,
-  "score_before": 4342,
-  "score_after": 4342
  },
  {
   "function": "drawMenuPanels",
@@ -32981,15 +32929,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:b0b0d474f5a24e484c49eb11a8ba09971aabbdde2204725697c63435680cd6c5"
  },
  {
-  "function": "func_800E26F8",
-  "text": "336-insn display-list loop; best 4307 after ~112 attempts across 11 agents, still 128 mismatch rows. Target frame 0x48 with sdc1 $f20,0x40($sp) and two `j func_800E26F8+0x4dc` tail jumps; candidate frame 0x40, $f0 spill at 0x10($sp), no tail jumps. Reverting to saved_best 957551412433f2c02da3 (clean source) is essential; current 7227ef... scored 7002. TESTED (this session): try_local_repairs(compare=true) on 957551412433f2c02da3: pointer_in_loop_counter=4307 equal, join_tail_arm_split=4837 worse, call_weight_ladder=4332 worse; no improvement. Historical tests: __base macro 5707; temp_fs0 hoisted 4642 / 4507; frame remains 64 vs 72. The `do{}while(0)` / `if(0) goto __repair_rows` scaffolding is inherited from m2c and likely blocks branch layout.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796029255.7561758,
-  "score_before": 4307,
-  "score_after": 4307,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
- },
- {
   "function": "controllerPakWorkerThread",
   "text": "Target is -O0 code (859 insns, jtbl_80026188); configured -O1 profile emits a 427-insn stub. Best diagnostic under gcc-2.7.2-kmc -O0 -g is 6110 (candidate 0b19e7c7). Fixes made: while-loop for case 1, flat shift forms for case 1/5 addresses, u16 load from D_800AF8B8 and s32 from D_800AF8B4. Need suggest() for exact -O0 match; also check jump-table bytes.\nraw-offset C under -O0 (6110); typed-array C (-O1) scored worse\n-O0 emits full body vs -O1 stub",
   "by": "opencode-hy4-flash-free-3",
@@ -34474,15 +34413,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
  },
  {
-  "function": "func_800E26F8",
-  "text": "336-insn display-list loop; 112+ attempts/11 agents, best 4307, ~128 mismatch rows. Target: frame 0x48 with sdc1 $f20,0x40($sp), $fs0 in f20, $a0 entry base for D_800AD1E4, second $s1 loop base, two tail jumps to +0x4dc. Candidate: frame 0x40, $f0 spill at 0x10($sp), $s1 entry base, m2c do/while(0) + if(0) goto scaffolding. This session: try_local_repairs(compare=true) on 957551412433f2c02da3: pointer_in_loop_counter 4307 (equal), join_tail_arm_split 4837 (worse), address_taken_local 4342 (worse, fewer remaining mismatch rows in a region but worse overall). Historical tested and worse: __base macro 5707, temp_fs0 hoist 4642/4507, volatile byte pointer, call_weight_ladder. Saved_best 957551412433f2c02da3 is the clean baseline; avoid inheriting mutated revisions.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796038980.319333,
-  "score_before": 4307,
-  "score_after": 4307,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
- },
- {
   "function": "accumulateElapsedTime",
   "text": "Correct compiler is sn-n64-272-0001-as0004 (score 215 vs 375 KMC); also fixes jal reorder. Remaining 5 SN64 diffs: 2 missing mov.d ($f20/$f12 from $f0) before doubling add.d, and final add.d operand order. Swapping sum operands moves fa0 to $f2. Failed: 2.0*, temps, inline, register, union, statement macro; other compilers worse. Next step: compiler_passes on SN64 to see combine eliminating mov.d.",
   "by": "opencode-hy4-flash-free-3",
@@ -35210,15 +35140,6 @@
   "score_before": 360,
   "score_after": 360,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
- },
- {
-  "function": "func_800E26F8",
-  "text": "336-insn display-list loop, score 4307 (87% match), 128 differing rows. Target prologue: frame 0x48, saves s0-s7/fp/ra at 0x18-0x3c, sdc1 $fs0,0x40($sp) (long-lived float D_800CD9F0 in callee-saved f20), $a0 = &D_800AD1E4 rematerialized at entry, $s0=0x2710, $a1=0xFFFF, $s3 loop counter. Candidate: frame 0x40, swc1 $f21,0x38($sp), base in saved reg, m2c do/while(0)+if(0)goto scaffolding. Target has two `j func_800E26F8+0x4dc` tail jumps the candidate lacks; candidate has `bnez $a0,0x4c4` + `addiu $v1,$zero,0x80` it shouldn't. A closer attempt (3709) exists under sn-n64-272-0001-as0004 but that is NOT the function's own profile. Saved best rev 957551412433f2c02da3. Next step: run prove_chain (exit_run_outline, ternary_argument) on the clean baseline, then target the loop-exit/tail expression so the two +0x4dc jumps appear and the float lands in f20. Do NOT repeat removing __base pointer local (much worse) or init-order swap (worse).",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796044957.1265678,
-  "score_before": 4307,
-  "score_after": 4307,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  },
  {
   "function": "getHudSlotValue",
@@ -38465,15 +38386,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:88021c7d48b453cb09d7758d7cbb274998eac9289aec97d2f44c281b3bc14088"
  },
  {
-  "function": "func_800E26F8",
-  "text": "Replaced dispatch with a real switch and typed 8-byte order / 48-byte item arrays; score 4307\u21923510\u21923120 with initializer order. Correct 0x48 frame but split FPR saves, missing RGB base, reused display-list base and shifted saved registers. Separate loop display-list base scores 3125 current, 2535 diagnostic as0004 (receipt b0b4e5e0c688c05ca5d3); block-local RGB pointer folded away, no improvement.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796420083.737361,
-  "score_before": 4307,
-  "score_after": 3120,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
- },
- {
   "function": "drawRacerHudRow",
   "text": "1880\u2192600; 389/389 instructions. Signed-widening via s16 in one range arm recovered separate checks; full six-argument 3rd draw call in both branches (rather than a shared four-argument call) lets compiler merge only the call itself. Factoring the post-call 0x2988 address using local base then offset fixed branch length. First remaining diff sll $s7,$s7,1 vs $s7,$s2,1; u32 shift and source aliases gave identical code. Most later differences are register allocation, particularly the final conditional text path.",
   "by": "api-gpt-6.2-sol-2",
@@ -39299,15 +39211,6 @@
   "score_before": 2983,
   "score_after": 915,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ad5767a7a192c2f82a5cfabe1cc730037a57c1305489f507d0a7bf0e053ad1e4"
- },
- {
-  "function": "func_800E26F8",
-  "text": "Verified baseline 2980. Volatile color pointer/cast and RGB declaration changes were instruction-identical; explicit count > 0 worsened to 3002. Target combines FPR saves and materializes a separate RGB base; remaining diff mostly register allocation.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796428366.7371259,
-  "score_before": 2980,
-  "score_after": 2980,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  },
  {
   "function": "drawRaceRankPanel",
@@ -40313,15 +40216,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:7ec3dd5e749109b4daa18ff95836052fd4875f0e0b19787a291e4acdf5adde76"
  },
  {
-  "function": "func_800E26F8",
-  "text": "SN-as0004 reverified 2380 diagnostic (matches FPR saves/restores); active 2980. Moving dl declaration into the loop setup scored 2985 / 2395; RGB indexed stores 3120 with a regional improvement; explicit default-intensity goto 3350; typed nextDepth 3190. Target still rematerializes the DL base and hoists RGB base; s0 splits lastDepth and case-0 item pointer.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796436258.4869561,
-  "score_before": 2980,
-  "score_after": 2980,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
- },
- {
   "function": "computeTrackSegmentNormal",
   "text": "Typed s16 indexed rewrite worsened 365\u2192640; as0004 O1 in-place first pointer scored 70 and declaration reorder tied 65. Remaining diagnostic differences are allocation; default additionally splits the double load. Next step: compare lreg priorities for row-byte and first-height pseudos and target the first conflicting live interval.",
   "by": "api-gpt-6.2-sol-2",
@@ -40559,15 +40453,6 @@
   "score_before": 634,
   "score_after": 634,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:9d8ae980f7e2beefbc7b78171baf2b0f6732a969bb69b65a1833a9a4ef8946c4"
- },
- {
-  "function": "func_800E26F8",
-  "text": "2980\u21921715 by moving mesh/RGB aliases before intensity conditional, byte-field RGB struct, and reusing intensity for scaling. as0004 was 1160 at prior 1760 revision; resolves the FPR pair. DL base is still one saved register across setup and loop vs separate target materializations. Shadow init alone worsened 60 at 1760, direct global initial packet writes worsened to 3515 at 2185. Next step: try struct packet macro with typed cursor and distinct initial/loop address scopes together.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796473296.595389,
-  "score_before": 2980,
-  "score_after": 1715,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  },
  {
   "function": "updateRaceEndHud",
@@ -41296,15 +41181,6 @@
   "score_before": 225,
   "score_after": 225,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
- },
- {
-  "function": "func_800E26F8",
-  "text": "Verified 1715; diagnostic as0004 1115 even with cse-follow-jumps or cse-skip-blocks disabled. Target rematerializes DL address at loop entry, hoists RGB address, and reuses s0 for lastDepth and mesh. Setup packet postincrement worsened to 2805; same macro throughout was byte-neutral. 256 combinations of DL shadow, RGB scope, float/multiply operand order, and intensity default did not improve.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796481885.381193,
-  "score_before": 1715,
-  "score_after": 1715,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  },
  {
   "function": "handleMenuPadInput",
@@ -42472,15 +42348,6 @@
   "score_after": 10
  },
  {
-  "function": "func_800E26F8",
-  "text": "Rechecked 1715. Sharing a union for mesh and lastDepth worsened to 2390; mesh-local calls alone 1740; integer lastDepth 2760. Related 0004/0006/970404 compilers at identical flags all exceed 3600. as0004 remains 1115, including with no-gcse or no-expensive-optimizations. Target materializes the DL address twice and reuses s0 in mesh case; C carries one DL address live from setup.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796488535.140565,
-  "score_before": 1715,
-  "score_after": 1715,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
- },
- {
   "function": "unsignedDivMod64",
   "text": "Pending SDK review. Rechecked 4465; fixing the uninitialized divisor gives 4555, and unified product gives 5675. Saved candidate issue recorded; do not treat it as behaviorally equivalent.",
   "by": "api-gpt-6.2-sol-2",
@@ -43062,15 +42929,6 @@
   "score_before": 460,
   "score_after": 460,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:064eccadf4c503b56b04e037db6c23d03d7bebb1ab373c04da5c5556e303c537"
- },
- {
-  "function": "func_800E26F8",
-  "text": "Verified 1715. Typed Gfx packet byte-neutral, shadowed setup DL worsens to 1775, direct global setup expands to 3045. Combined scoped setup and typed packet did not improve. CSE already sees one DL pseudo (74); loop pass lists constants hoisted but the DL address is present before setup.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796491386.904804,
-  "score_before": 1715,
-  "score_after": 1715,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  },
  {
   "function": "selectRacerSlotView",
@@ -44429,15 +44287,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:549bb2ea44e56f1e03c144ac6a30f3a45a113407685e1c4f86e50f871d7b3cd5"
  },
  {
-  "function": "func_800E26F8",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 11; 76 differing rows (2 opcode, 63 register, 1 operand, 6 inserted, 4 deleted; advisory).\nTarget: sdc1 $f20, 0x40($sp)\nCandidate: swc1 $f21, 0x40($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x1c($sp)\n  = sw $s0, 0x18($sp)\n| T: sdc1 $f20, 0x40($sp) | C: swc1 $f21, 0x40($sp)\n> T:  | C: swc1 $f20, 0x44($sp)\n  = ori $a1, $zero, 0xffff\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796502247.236935,
-  "score_before": 1715,
-  "score_after": 1715,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
- },
- {
   "function": "func_802397E8_code_8022EED0",
   "text": "3585 saved vs 3740 inherited, via case-8 if/else with common exit and case-6 explicit field expression. Case 4 still shares a tail with 8; native flags -fno-thread-jumps and as0004 are neutral; -fno-crossjumping unavailable. Case-6 using transition in call worsens (3875 / 3845). Case-10 selection relative to D_800BBF06 worsens (4075) and volatile status read is neutral. Next step: test a typed struct spanning the case-10 menu/transition fields, with the transition argument from that same struct.",
   "by": "api-gpt-6.2-sol-2",
@@ -44604,15 +44453,6 @@
   "score_before": 635,
   "score_after": 635,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ccbe24a27a8f044dde26cba034f560060b629f083030db7ff63e6534a61a7e83"
- },
- {
-  "function": "func_800E26F8",
-  "text": "Index pointer and explicit 48-byte scaling produce byte-identical candidate output at 1715, so no evidence of an indexing mismatch there. Scoped symbolic setup alias worsens to 1775. Prior extensive trials and compiler evidence indicate independent FPR-save and integer allocation issues.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796505042.019479,
-  "score_before": 1715,
-  "score_after": 1715,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  },
  {
   "function": "func_8023CFC4",
@@ -44815,15 +44655,6 @@
   "score_before": 14535,
   "score_after": 14535,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b283c9ee02d3d2289c691c02baa752738adc86da56150e40b1b911e41bccdd9a"
- },
- {
-  "function": "func_800E26F8",
-  "text": "Baseline 1715; AS0004 1115 with or without disabling CSE follow-jumps/skip-blocks. Target uses distinct DL bases ($a0 setup, $s1 loop) and hoists RGB base to $s4; candidate shares DL base across both and stages RGB in case 0. Postincrement typed packet, shadow setup, and adding an unused preheader RGB pointer left bytes unchanged; direct static RGB field stores worsened to 2810. Next step: test using the preheader RGB pointer in the actual case-0 field stores, removing the inner declaration (hoist-only test so far left that shadow in place).\nAdded a preheader rgb declaration without removing shadow; typed postincrement command packet and distinct setup spelling\nAll unchanged at 1715; AS0004 rechecked at 1115",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796507086.323359,
-  "score_before": 1715,
-  "score_after": 1715,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  },
  {
   "function": "func_802321FC_code_8022EED0",
@@ -45764,15 +45595,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8f2b77da000f20d8d02259b4a4bee72747c9f9b70e81caff25330d7984955b66"
  },
  {
-  "function": "func_800E26F8",
-  "text": "Verified 1715 baseline. RGB base remains staged in case 0 rather than loop preheader; DL base remains shared between setup and loop. Volatile setup alias 1775, typed packet pointer unchanged, extending mesh alias to calls 1740; AS0004 with no expensive optimizations or no rerun CSE still 1115.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796513643.0240908,
-  "score_before": 1715,
-  "score_after": 1715,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
- },
- {
   "function": "func_800EDE28",
   "text": "Use reported_corrected (1712); saved best has wrong Y arithmetic. Typed loop E600 packet unchanged, typed setup packet 1822, narrowing arg2 by explicit shifts or union introduced unmatched rodata (3835/3750). Target holds raw a2 in s2 and narrows inside the outer loop. KMC flag probes 5210, SN 0004 19532.\nChanged E600 packet type and arg2 low-half extraction; tested KMC CSE and strength-reduction flags.\nNo improvement on 1712; target still saves s2 and hoists E600.",
   "by": "api-gpt-6.2-sol-2",
@@ -46171,15 +45993,6 @@
   "score_before": 7712,
   "score_after": 7712,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:04b4a96870fd55f8b6404154be03abc3e59b2125962f9de188c08bfba717abc9"
- },
- {
-  "function": "func_800E26F8",
-  "text": "Best 1715 retained; AS0004 -O1 remains 1115. Loop-local shadow DL pointer was a regional alternative (74 differing rows vs 84 at 1715); moving RGB to the loop preheader then folded RGB stores into separate relocations and worsened to 2820. Direct u64 packet setup scored 3045. Next step: judge the regional shadow-DL variant under AS0004 before changing RGB.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796516552.435352,
-  "score_before": 1715,
-  "score_after": 1715,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  },
  {
   "function": "unsignedDivMod64",
@@ -47888,15 +47701,6 @@
   "score_after": 0
  },
  {
-  "function": "func_800E26F8",
-  "text": "Baseline 1715 reverified. AS0004 1115 unaffected by mips2, mfp32, no rerun CSE, or no GCSE; mfp64 1130. SN0004/0006/970404 at same O1 flags all worse. Target loop hoists RGB base in s4 and keeps literal 1 in a3; current does the reverse (hoists 1, emits absolute RGB relocs), shifting persistent registers. RGB volatile pointee and struct declaration unchanged; unsigned switch worsens dispatch.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796525539.190807,
-  "score_before": 1715,
-  "score_after": 1715,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
- },
- {
   "function": "spaceScriptSlotTimers",
   "text": "Reverified score 100: only missing nop after scriptSlotId bne, with shifted backedge displacement. GCC dbr confirms reorg moves the fallthrough sll into the slot. Explicit common-skip goto instead duplicates the taken-path slti into the slot (210); local key preload 340; alternate stack types add a base copy without restoring nop (250). Same -O1 on SN 0001-as0004 ties; other examined profiles worsen.",
   "by": "api-gpt-6.2-sol-2",
@@ -48558,15 +48362,6 @@
   "score_before": 2355,
   "score_after": 2230,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:c7d294eaa3cd4398f1e98b328ad133f9e4211894452b5ec59cadabed04379fec"
- },
- {
-  "function": "func_800E26F8",
-  "text": "Saved 1565 from 1715; same updated source on AS0004 at explicit -O1 gives 965 (trial 05182a35b24ca6c21b4c). AS0004 fixes the FP save/restore encoding, not outstanding source differences.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796528696.12383,
-  "score_before": 1715,
-  "score_after": 1565,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  },
  {
   "function": "drawCountdownTile",
@@ -49456,15 +49251,6 @@
   "score_before": 2375,
   "score_after": 935,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:a80b44b3612c22c70346f2ba14fc1aa2d45f6f2457aa9e500f6a0d8af70115f7"
- },
- {
-  "function": "func_800E26F8",
-  "text": "Verified 1565 default and 965 AS0004. Adjusting gfxCursor assignment scope or open-coding preamble worsened. RGB preloop shadow and register declarations did not alter assembly. AS0004 no CSE jump following/skipping unchanged. Main source gap is early gfxCursor base reuse and RGB base materialized only within case 0 rather than preheader.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796531344.977087,
-  "score_before": 1565,
-  "score_after": 1565,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  },
  {
   "function": "unsignedDivMod64",
@@ -50460,15 +50246,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:69feb61f69fb3386c4880bbeb0b6cc56bb7b03ae558c327cf546cab4773f5e2f"
  },
  {
-  "function": "func_800E26F8",
-  "text": "1565\u21921345 by initializing loop cursor inside guard, restoring setup and preheader address sequences. Remaining: $s0/$s1 etc. allocation, RGB address inside case instead of preheader, and FP save/restore pair vs doubleword. RGB preheader C init and swapped float operands did not improve. Diagnostic as0004 -O1 is 745 (d93369d08e2bda82a5c8).",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796536933.385041,
-  "score_before": 1565,
-  "score_after": 1345,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
- },
- {
   "function": "guOrthoF",
   "text": "guOrthoF is a library match (its stored C already has good names and a comment). A rewrite that drops the attribution comments and tidies the local declaration is refused at score 10675. The target uses sdc1/ldc1 and double constants, so the compile profile for this function likely isn't the project default. Left unchanged. Next step: check the stored profile with try_compiler or compiler_experiments before any edits.\n\n[Released without compiling it once; notes not checked by a compile.] Same as previous release: guOrthoF is still blocked. Rewrites are refused (score 10675) and the stored C is unchanged. Needs its compile profile checked before retrying.\n\n[Released without compiling it once; notes not checked by a compile.] Still blocked; claim_readable keeps returning it. Rewrites refused at score 10675. Stored C unchanged. Check its compile profile (sdc1/ldc1 target) before retrying.",
   "by": "claude-haiku-5-5-25",
@@ -51071,15 +50848,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
  },
  {
-  "function": "func_800E26F8",
-  "text": "Indexing and load widths already match (relocations resolve sortQueueDepths + 4 to sortQueueKinds). Current score 1345; as0004 745 removes FP spill opcode differences. Main C gap is moving RGB base to preheader and then allocating lastDepth/mesh to s0 and dl to s1.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796539070.1189198,
-  "score_before": 1345,
-  "score_after": 1345,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
- },
- {
   "function": "stepSlotMenuCursor",
   "text": "Early shift rechecked at 10 (only a2 vs v0). Late shift ties v0 correctly but dbr instead copies s0<<24 from the taken thread into the bound branch delay slot, 220. -fno-thread-jumps and -fno-cse-follow-jumps unchanged at 220; 0004/0006 worse. Explicit split subtraction/addition ties at 10.\nEarly vs late shift, count scratch, explicit addressing temps and branch optimization flags.\nOnly early shift gets exact instruction order; its shifted value interferes with the comparison in register allocation.",
   "by": "api-gpt-6.2-sol-2",
@@ -51448,15 +51216,6 @@
   "score_before": 245,
   "score_after": 145,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:7de8025052636278e5cd70c020cd2b3f21b9c8dacc29f4ae44f60d2659216eba"
- },
- {
-  "function": "func_800E26F8",
-  "text": "1345\u21921315 by passing item to first transform call and retaining mesh alias for later calls. as0004 -O1 now 715 (2a10db1a443a75057b7e); as0004 -O2 and cc1 0004/0006 substantially worse. RGB direct array writes 2610, function-scope init unchanged, 64 declaration permutations no gain. Next step: use typed RGB global struct and preheader address, testing whether member references, rather than array offsets, change loop address materialization.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796541337.831985,
-  "score_before": 1345,
-  "score_after": 1315,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  },
  {
   "function": "drawCountdownTileRow",
@@ -51844,15 +51603,6 @@
   "score_after": null
  },
  {
-  "function": "func_800E26F8",
-  "text": "Verified 1315; differences are FP save width, RGB base hoist and register allocation. Explicit unsigned index and moving RGB assignment to outer local without moving its position give same diff; widening lastDepth/lastType worsens; as0004 plus three loop-specific flags rejected.\nExplicit index, local repairs, narrow state width variants, and old GCC loop flags.\nSame best 1315; existing as0004 715 remains better diagnostically.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796543562.53663,
-  "score_before": 1315,
-  "score_after": 1315,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
- },
- {
   "function": "osContGetReadData",
   "text": "Stored C does not reproduce its match: rechecked score 1295 (historical 0). Both make_readable attempts were refused. The mismatch is the pointer split: the target keeps a2=pad+3 for errno/stick stores and t1=pad for button, but the candidate uses one pad pointer. Storing errno inside the condition, `if ((pad->errno = ...) != 0)`, cuts the score to 935 and puts the store in the delay slot, but the judge still refuses it. Rename-only edits have no effect on the judge. Next step: find a source shape that makes GCC split the pointer induction (for example, a separate pointer for the stick fields), or restore the original matching C.\n\n[Released without compiling it once; notes not checked by a compile.] Re-claimed and released without changes. The stored C still scores 1295 against the target; the best attempt was 935 with errno assigned inside the if condition, and it was refused. Pointer-split mismatch unresolved (see the earlier release notes). Not readable; claim_readable keeps returning this function, so the queue is blocked here.",
   "by": "claude-haiku-5-5-25",
@@ -52174,15 +51924,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
  },
  {
-  "function": "func_800E26F8",
-  "text": "Same 1315 with unsigned index, loop ++i, transform member address and redundant RGB assignments. Moving the sole RGB init to preheader hoists the address but scores 1645 / 1045 on as0004, each +330. Explicit same -O1 as0004 confirms 715, addressing FP pair saves. -mfp64 1330, -mno-split-addresses rejected.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796545190.472982,
-  "score_before": 1315,
-  "score_after": 1315,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
- },
- {
   "function": "func_80032020",
   "text": "[Released without compiling it once; notes not checked by a compile.] Extent still 5924 bytes; split at 0x80033610 has already been proposed. Rechecked that the extent includes a second 0x18 frame ending at 0x80033740, distinct from the 0x50 frame. Defer C trials until review.",
   "by": "api-gpt-6.2-sol-2",
@@ -52457,15 +52198,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:181f74de7b20930b25490070fb558a5aab56600ed9b3bbcd21a83cbf5ffb911f"
  },
  {
-  "function": "func_800E26F8",
-  "text": "Best 1310 retains static RGB pointer, which emits a non-original .rdata load; automatic local RGB eliminates it but scores 1315. Target index is a byte at sortQueueKinds + 8*i; separate typed table plus member reference had no score gain (alias relocation). as0004 remains the known FP-save-width fix. Next step: test natural typed RGB scalar extern and a typed local pointer initialized at case entry, on as0004.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796546320.87924,
-  "score_before": 1310,
-  "score_after": 1310,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
- },
- {
   "function": "initRaceRacers",
   "text": "Saved best 130 still has the flagged erroneous X dereference. Corrected seed 885d2ed39a6cf473c124 still scores 262; explicit byte offset and recomputing the offset from pointers worsened to 872/912, respectively. Correcting the three ordinary callee prototypes independently was neutral. SN with -g and as0004 both tie 262; KMC with neighbour flags scores 992. Next step: run compiler_passes(loop,greg) on corrected seed and identify why secondarySlotIds displaces the grid X base when Z uses an independent index.",
   "by": "api-gpt-6.2-sol-2",
@@ -52626,15 +52358,6 @@
   "score_before": 2875,
   "score_after": 2875,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
- },
- {
-  "function": "func_800E26F8",
-  "text": "Rechecked saved best at 1310. Four byte-index spellings (member cast, flattened depth base, and two explicit sortQueueKinds array types) all gave identical displayed output. The real remaining preheader mismatch is RGB address materialization and the resulting s0/s1/s4\u2013fp rotation, plus the FP pair-save discrepancy; explicit as0004 -O1 remains the closer profile.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796547376.9539049,
-  "score_before": 1310,
-  "score_after": 1310,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  },
  {
   "function": "func_800F3998",
@@ -52913,15 +52636,6 @@
   "score_before": 260,
   "score_after": 260,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:064eccadf4c503b56b04e037db6c23d03d7bebb1ab373c04da5c5556e303c537"
- },
- {
-  "function": "func_800E26F8",
-  "text": "Rechecked 1310. Static RGB leaves .rdata load; case-local RGB removal scores 1315, direct RGB 2610, entry-scope initialized RGB with as0004 scores 2010 versus existing 715 case-local diagnostic. Operand order, preliminary init order and local repairs did not improve. Target preheader loads RGB address after B700 constant; major residuals are saved-register assignments and FP pair save.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796548527.016716,
-  "score_before": 1310,
-  "score_after": 1310,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  },
  {
   "function": "sinAngle16",
@@ -53226,15 +52940,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:a6b5b7769faa0694cda50966121e6cb6a1c830cd883f9e032c174c007bb1d5ed"
  },
  {
-  "function": "func_800E26F8",
-  "text": "Current source under as0004 -O1 is 565 (48a04c15488c6efbb6dc), one opcode (`lw` for RGB pointer where target forms address) and 73 register differences. Normal automatic RGB pointer makes direct symbol stores and loses the shared base; trial scored 2610 under normal settings. No compiler choice applied.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796550599.571916,
-  "score_before": 1310,
-  "score_after": 1310,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
- },
- {
   "function": "func_800353E4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Existing boundary proposal still pending. Rechecked mapped evidence: symbol size 0x1E8 and all first-body direct edges confined before 0x800355CC; mapped extent 0x304 includes following code. No compile on old extent. Saved O1 candidate also resets its loop counter on every test, unlike the original; use historical O0 diagnostic as starting point once approved.",
   "by": "api-gpt-6.2-sol-2",
@@ -53505,15 +53210,6 @@
   "created_at": 1796552431.553385,
   "score_before": 200,
   "score_after": 200
- },
- {
-  "function": "func_800E26F8",
-  "text": "Normal profile still 1310, including split FPR saves and invalid .rdata relocation; as0004 -O1 still 565. Plain automatic RGB bases (including pointer-to-volatile) lower to direct-symbol stores (2010 diagnostic). Volatile RGB stores, declaration swaps and depth operand swaps do not improve the saved best. No usable source/profile pair yet.\nCompared ordinary and static RGB pointers under as0004 -O1, and permuted depth operands and cursor setup under normal profile.\nStatic retains a shared base but emits a .rdata load where ROM forms the address; auto loses the shared base, raising the diagnostic from 565 to 2010.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796552475.9144971,
-  "score_before": 1310,
-  "score_after": 1310,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  },
  {
   "function": "updateRestartMenu",
@@ -54398,15 +54094,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:b58178acd9c13141eacca26a145388e925e31e128b638bb289bb27694e041c76"
  },
  {
-  "function": "func_800E26F8",
-  "text": "Under as0004 -O1, word-array extern with retained static pointer ties 565. Plain automatic byte, word-cast and absolute-address pointers all score 2010 because the common RGB base is lost. -fstrength-reduce worsens to 2964; -fno-cse unsupported. Normal best 1310 unchanged.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796555567.868451,
-  "score_before": 1310,
-  "score_after": 1310,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
- },
- {
   "function": "initBootHardware",
   "text": "[Released without compiling it once; notes not checked by a compile.] SDK review previously proposed. The handoff's small-data test (KMC -O2 -G16) regressed to 9273. as0004 -O2 scored 3242; IDO 5.3 -O2 failed to compile. Baseline unchanged.",
   "by": "api-gpt-6.2-sol-2",
@@ -54670,15 +54357,6 @@
   "score_before": 75,
   "score_after": 75,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
- },
- {
-  "function": "func_800E26F8",
-  "text": "Rechecked 1310 and diagnostic 565 under as0004 -O1. Sequential byte postincrements scored 2515 normal. Nonconstant automatic RGB bases conditional on sortQueueCount retained a register-relative shape but added control flow (885\u2013930 under as0004 -O1); plain const automatic base was 2010. Next step: test actual static inline RGB helper taking destination as a parameter, using a full-source as0004 -O1 diagnostic; the helper must replace all three stores (only an unused helper was probed).",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796557206.913028,
-  "score_before": 1310,
-  "score_after": 1310,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  },
  {
   "function": "func_802397E8_code_8022EED0",
@@ -55477,15 +55155,6 @@
   "created_at": 1796572440.26455,
   "score_before": 12374,
   "score_after": 12374
- },
- {
-  "function": "func_800E26F8",
-  "text": "Normal 1310 retained; as0004 -O1 diagnostic 565 still leads. Inline helper hoists RGB address out of the shared base and scores 2865 normal. Volatile pointer field and volatile destination struct tie with no instruction change, while volatile pointee worsens. Switch signed cast and alternate inner test worsen as0004 -O1.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796572455.375906,
-  "score_before": 1310,
-  "score_after": 1310,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  },
  {
   "function": "func_80042568",
@@ -60146,5 +59815,336 @@
   "score_before": 1005,
   "score_after": 1005,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:fad7f2488c16a744e4692cc01712d18533ba901104af462b19e85afd392b98a4"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "Best current candidate revision a182826d8ab63bdc4a5c scores 8042 (76% match, 334 vs 336 insns). Shape: GFX_PUT macro writing through `void **base = &D_800AD1E4` (this matches the target's lw/sw via one $a0 base, a big win over direct global writes: 17612 -> 8042). Still differs: frame is 0x40 vs target 0x48 and the target saves f20 with sdc1 at 0x40($sp) (an 8-byte-aligned slot), so an extra 8-byte stack object or double is likely. Tried: f64 fbase (ldc1-style, 8102/worse) and f32 (8042 best). Target loads D_800CD9F0 with lwc1 so the global is f32; the extra 8 bytes are not from fbase. Next step: test an address-taken 8-byte local (e.g. s32 tmp[2]; (void)tmp;) to reach the 0x48 frame, then fix branch layout for the type==2 block (target beq $v1,$a3 near 0x378 and the bne/j pair around 0x4d8, which suggests the prev!=2 test order or 'else if' nesting differs). The saved_best (4977) source is the m2c/repair draft with __repair_rows junk and is not a better starting point.",
+  "by": "claude-haiku-8",
+  "created_at": 1795916541.604274,
+  "score_before": 33400,
+  "score_after": 8042,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "Not matched; releasing at low effort. Measured baseline rev 5e91ed3390490594e1c7 scores 4977. The first mismatch is the frame: target is addiu $sp,-0x48 with sdc1 $fs0 at 0x40; candidate is 0x40. Local repairs tried: join_tail_arm_split (5767, worse), call_weight_ladder and loop_address_hoist (no better). Reason it cannot get closer now: the frame fix needs temp_fs0 typed/placed as an 8-byte callee-saved slot, which changes the float arithmetic and the 0x80/0x28 var_v1 ladder together. Next step: change temp_fs0 to an f64 kept live across the calls (or add a dummy f64 local) and re-check the frame before touching control flow.",
+  "by": "claude-haiku-4",
+  "created_at": 1795945596.511552,
+  "score_before": 8042,
+  "score_after": 5767,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session (haiku-7); no compile run on the held candidate, so no new measurement. Baseline per previous handoff: rev 5e91ed3390490594e1c7 scores 4977; frame is 0x40 vs target 0x48 with an 8-byte sdc1 f20 slot at 0x40($sp). Next step: try declaring the float local as an 8-byte-aligned double-slot (or a second callee-saved f32 pair) to force the 0x48 frame before editing the GFX_PUT bodies, and check that D_80124B40[].f0 + temp_fs0 stays f32 arithmetic.",
+  "by": "claude-haiku-7",
+  "created_at": 1795948191.645555,
+  "score_before": 4977,
+  "score_after": 4977
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "Improved 4977 -> 4342 this session (SN64 0001 -O1). CORRECT DATA TYPES found: D_80124B44 is u8 (target lbu; candidate had M2C_UNK/lw), D_80124B40[].f0 is f32 at stride 8 (target lwc1; candidate had u16+lhu+mtc1+cvt.s.w). Both patches applied in current best. Prototypes verified from target: func_80045A18(s32) and func_800DFB34(s32) each take ONE arg ($a0 only), NOT the 2-arg forms in the m2c draft. REMAINING: target frame 0x48, saves fs0=f20 with sdc1 at 0x40($sp) and restores ldc1; candidate frame 0x40 and spills temp_fs0 to 0x10($sp) (swc1/lwc1 $f2). Target loads D_800CD9F0 into $fs0 once before loop and uses it at two sites (target lines 90 and 225: `lwc1 $fv0,%lo(D_80124B40)($at); add.s $fv0,$fv0,$fs0; trunc.w.s`). Target also computes `sll $v0,$s3,3` both before the loop head and at the loop increment; candidate's index computation differs. Target D_800AD1E4 base is in $a0 for the first 3 allocations then reloaded into $s1 for the loop; candidate holds one __base pointer in $s1. FAILED TRIALS: removing __base_D_800AD1E4 assignment -> 5707; flipping empty-then if(==0) -> no change (same diff reached before); local repairs pointer_in_loop_counter equal, call_weight_ladder 4872, join_tail_arm_split 4377 (all no better).\ndata-type patches (best 4342), branch-condition flip (no change), remove __base pointer (5707), three local-repair families (no better)\nbest candidate revision 49211307a06f860c8684 at score 4342; temp_fs0 still spilled to 0x10($sp)",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796006017.5962281,
+  "score_before": 5767,
+  "score_after": 4342,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "Very large display-list loop (336 insns); best 4342 after 85 attempts by 7 agents, not close. Baseline 0ae4b567920893de216b retained. Target frame 0x48 with sdc1 $f20,0x40($sp) and $fs0 kept in f20; candidate frame 0x40 spills $f0 to 0x10($sp). Target uses $a0 for D_800AD1E4 base at entry and a second $s1 base inside loop; candidate uses $s1 at entry and lacks the loop base. Target has two `j func_800E26F8+0x4dc` tail jumps absent from candidate; candidate's `do{}while(0)` / `if(0) goto __repair_rows` scaffolding likely disrupted branch layout. Tried moving `temp_fs0 = D_800CD9F0;` to function top (alone: 4642; combined with removing late assignment: 4507), both worse than 4342. Historical macro form of __base_D_800AD1E4 scored 5707; plain pointer local is best so far.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796013844.505067,
+  "score_before": 4642,
+  "score_after": 4507,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "Pivoted: 336-insn display-list loop, best 4342 after 85 attempts by 7 agents. Baseline revision 0ae4b567920893de216b (saved_best) verified at 4342. My one compile attempt used a hand-pasted full source and had a paren typo in the D_80132850 + 0xA2 store line (compile error, not a scored trial); saved_best was restored untouched. Frame target 0x48 with sdc1 $f20,0x40($sp) vs candidate 0x40 with $f0 spill at 0x10($sp) remains the structural wall; target also keeps $s1 as a second base inside the loop. Far more tractable near-matches are open (e.g. func_80047F7C score 5, func_80028290 score 60).",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796018115.27171,
+  "score_before": 4342,
+  "score_after": 4342
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "336-insn display-list loop; best 4307 after ~112 attempts across 11 agents, still 128 mismatch rows. Target frame 0x48 with sdc1 $f20,0x40($sp) and two `j func_800E26F8+0x4dc` tail jumps; candidate frame 0x40, $f0 spill at 0x10($sp), no tail jumps. Reverting to saved_best 957551412433f2c02da3 (clean source) is essential; current 7227ef... scored 7002. TESTED (this session): try_local_repairs(compare=true) on 957551412433f2c02da3: pointer_in_loop_counter=4307 equal, join_tail_arm_split=4837 worse, call_weight_ladder=4332 worse; no improvement. Historical tests: __base macro 5707; temp_fs0 hoisted 4642 / 4507; frame remains 64 vs 72. The `do{}while(0)` / `if(0) goto __repair_rows` scaffolding is inherited from m2c and likely blocks branch layout.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796029255.7561758,
+  "score_before": 4307,
+  "score_after": 4307,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "336-insn display-list loop; 112+ attempts/11 agents, best 4307, ~128 mismatch rows. Target: frame 0x48 with sdc1 $f20,0x40($sp), $fs0 in f20, $a0 entry base for D_800AD1E4, second $s1 loop base, two tail jumps to +0x4dc. Candidate: frame 0x40, $f0 spill at 0x10($sp), $s1 entry base, m2c do/while(0) + if(0) goto scaffolding. This session: try_local_repairs(compare=true) on 957551412433f2c02da3: pointer_in_loop_counter 4307 (equal), join_tail_arm_split 4837 (worse), address_taken_local 4342 (worse, fewer remaining mismatch rows in a region but worse overall). Historical tested and worse: __base macro 5707, temp_fs0 hoist 4642/4507, volatile byte pointer, call_weight_ladder. Saved_best 957551412433f2c02da3 is the clean baseline; avoid inheriting mutated revisions.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796038980.319333,
+  "score_before": 4307,
+  "score_after": 4307,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "336-insn display-list loop, score 4307 (87% match), 128 differing rows. Target prologue: frame 0x48, saves s0-s7/fp/ra at 0x18-0x3c, sdc1 $fs0,0x40($sp) (long-lived float D_800CD9F0 in callee-saved f20), $a0 = &D_800AD1E4 rematerialized at entry, $s0=0x2710, $a1=0xFFFF, $s3 loop counter. Candidate: frame 0x40, swc1 $f21,0x38($sp), base in saved reg, m2c do/while(0)+if(0)goto scaffolding. Target has two `j func_800E26F8+0x4dc` tail jumps the candidate lacks; candidate has `bnez $a0,0x4c4` + `addiu $v1,$zero,0x80` it shouldn't. A closer attempt (3709) exists under sn-n64-272-0001-as0004 but that is NOT the function's own profile. Saved best rev 957551412433f2c02da3. Next step: run prove_chain (exit_run_outline, ternary_argument) on the clean baseline, then target the loop-exit/tail expression so the two +0x4dc jumps appear and the float lands in f20. Do NOT repeat removing __base pointer local (much worse) or init-order swap (worse).",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796044957.1265678,
+  "score_before": 4307,
+  "score_after": 4307,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "Replaced dispatch with a real switch and typed 8-byte order / 48-byte item arrays; score 4307\u21923510\u21923120 with initializer order. Correct 0x48 frame but split FPR saves, missing RGB base, reused display-list base and shifted saved registers. Separate loop display-list base scores 3125 current, 2535 diagnostic as0004 (receipt b0b4e5e0c688c05ca5d3); block-local RGB pointer folded away, no improvement.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796420083.737361,
+  "score_before": 4307,
+  "score_after": 3120,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "Verified baseline 2980. Volatile color pointer/cast and RGB declaration changes were instruction-identical; explicit count > 0 worsened to 3002. Target combines FPR saves and materializes a separate RGB base; remaining diff mostly register allocation.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796428366.7371259,
+  "score_before": 2980,
+  "score_after": 2980,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "SN-as0004 reverified 2380 diagnostic (matches FPR saves/restores); active 2980. Moving dl declaration into the loop setup scored 2985 / 2395; RGB indexed stores 3120 with a regional improvement; explicit default-intensity goto 3350; typed nextDepth 3190. Target still rematerializes the DL base and hoists RGB base; s0 splits lastDepth and case-0 item pointer.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796436258.4869561,
+  "score_before": 2980,
+  "score_after": 2980,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "2980\u21921715 by moving mesh/RGB aliases before intensity conditional, byte-field RGB struct, and reusing intensity for scaling. as0004 was 1160 at prior 1760 revision; resolves the FPR pair. DL base is still one saved register across setup and loop vs separate target materializations. Shadow init alone worsened 60 at 1760, direct global initial packet writes worsened to 3515 at 2185. Next step: try struct packet macro with typed cursor and distinct initial/loop address scopes together.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796473296.595389,
+  "score_before": 2980,
+  "score_after": 1715,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "Verified 1715; diagnostic as0004 1115 even with cse-follow-jumps or cse-skip-blocks disabled. Target rematerializes DL address at loop entry, hoists RGB address, and reuses s0 for lastDepth and mesh. Setup packet postincrement worsened to 2805; same macro throughout was byte-neutral. 256 combinations of DL shadow, RGB scope, float/multiply operand order, and intensity default did not improve.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796481885.381193,
+  "score_before": 1715,
+  "score_after": 1715,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "Rechecked 1715. Sharing a union for mesh and lastDepth worsened to 2390; mesh-local calls alone 1740; integer lastDepth 2760. Related 0004/0006/970404 compilers at identical flags all exceed 3600. as0004 remains 1115, including with no-gcse or no-expensive-optimizations. Target materializes the DL address twice and reuses s0 in mesh case; C carries one DL address live from setup.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796488535.140565,
+  "score_before": 1715,
+  "score_after": 1715,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "Verified 1715. Typed Gfx packet byte-neutral, shadowed setup DL worsens to 1775, direct global setup expands to 3045. Combined scoped setup and typed packet did not improve. CSE already sees one DL pseudo (74); loop pass lists constants hoisted but the DL address is present before setup.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796491386.904804,
+  "score_before": 1715,
+  "score_after": 1715,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 11; 76 differing rows (2 opcode, 63 register, 1 operand, 6 inserted, 4 deleted; advisory).\nTarget: sdc1 $f20, 0x40($sp)\nCandidate: swc1 $f21, 0x40($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x1c($sp)\n  = sw $s0, 0x18($sp)\n| T: sdc1 $f20, 0x40($sp) | C: swc1 $f21, 0x40($sp)\n> T:  | C: swc1 $f20, 0x44($sp)\n  = ori $a1, $zero, 0xffff\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796502247.236935,
+  "score_before": 1715,
+  "score_after": 1715,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "Index pointer and explicit 48-byte scaling produce byte-identical candidate output at 1715, so no evidence of an indexing mismatch there. Scoped symbolic setup alias worsens to 1775. Prior extensive trials and compiler evidence indicate independent FPR-save and integer allocation issues.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796505042.019479,
+  "score_before": 1715,
+  "score_after": 1715,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "Baseline 1715; AS0004 1115 with or without disabling CSE follow-jumps/skip-blocks. Target uses distinct DL bases ($a0 setup, $s1 loop) and hoists RGB base to $s4; candidate shares DL base across both and stages RGB in case 0. Postincrement typed packet, shadow setup, and adding an unused preheader RGB pointer left bytes unchanged; direct static RGB field stores worsened to 2810. Next step: test using the preheader RGB pointer in the actual case-0 field stores, removing the inner declaration (hoist-only test so far left that shadow in place).\nAdded a preheader rgb declaration without removing shadow; typed postincrement command packet and distinct setup spelling\nAll unchanged at 1715; AS0004 rechecked at 1115",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796507086.323359,
+  "score_before": 1715,
+  "score_after": 1715,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "Verified 1715 baseline. RGB base remains staged in case 0 rather than loop preheader; DL base remains shared between setup and loop. Volatile setup alias 1775, typed packet pointer unchanged, extending mesh alias to calls 1740; AS0004 with no expensive optimizations or no rerun CSE still 1115.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796513643.0240908,
+  "score_before": 1715,
+  "score_after": 1715,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "Best 1715 retained; AS0004 -O1 remains 1115. Loop-local shadow DL pointer was a regional alternative (74 differing rows vs 84 at 1715); moving RGB to the loop preheader then folded RGB stores into separate relocations and worsened to 2820. Direct u64 packet setup scored 3045. Next step: judge the regional shadow-DL variant under AS0004 before changing RGB.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796516552.435352,
+  "score_before": 1715,
+  "score_after": 1715,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "Baseline 1715 reverified. AS0004 1115 unaffected by mips2, mfp32, no rerun CSE, or no GCSE; mfp64 1130. SN0004/0006/970404 at same O1 flags all worse. Target loop hoists RGB base in s4 and keeps literal 1 in a3; current does the reverse (hoists 1, emits absolute RGB relocs), shifting persistent registers. RGB volatile pointee and struct declaration unchanged; unsigned switch worsens dispatch.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796525539.190807,
+  "score_before": 1715,
+  "score_after": 1715,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "Saved 1565 from 1715; same updated source on AS0004 at explicit -O1 gives 965 (trial 05182a35b24ca6c21b4c). AS0004 fixes the FP save/restore encoding, not outstanding source differences.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796528696.12383,
+  "score_before": 1715,
+  "score_after": 1565,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "Verified 1565 default and 965 AS0004. Adjusting gfxCursor assignment scope or open-coding preamble worsened. RGB preloop shadow and register declarations did not alter assembly. AS0004 no CSE jump following/skipping unchanged. Main source gap is early gfxCursor base reuse and RGB base materialized only within case 0 rather than preheader.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796531344.977087,
+  "score_before": 1565,
+  "score_after": 1565,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "1565\u21921345 by initializing loop cursor inside guard, restoring setup and preheader address sequences. Remaining: $s0/$s1 etc. allocation, RGB address inside case instead of preheader, and FP save/restore pair vs doubleword. RGB preheader C init and swapped float operands did not improve. Diagnostic as0004 -O1 is 745 (d93369d08e2bda82a5c8).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796536933.385041,
+  "score_before": 1565,
+  "score_after": 1345,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "Indexing and load widths already match (relocations resolve sortQueueDepths + 4 to sortQueueKinds). Current score 1345; as0004 745 removes FP spill opcode differences. Main C gap is moving RGB base to preheader and then allocating lastDepth/mesh to s0 and dl to s1.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796539070.1189198,
+  "score_before": 1345,
+  "score_after": 1345,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "1345\u21921315 by passing item to first transform call and retaining mesh alias for later calls. as0004 -O1 now 715 (2a10db1a443a75057b7e); as0004 -O2 and cc1 0004/0006 substantially worse. RGB direct array writes 2610, function-scope init unchanged, 64 declaration permutations no gain. Next step: use typed RGB global struct and preheader address, testing whether member references, rather than array offsets, change loop address materialization.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796541337.831985,
+  "score_before": 1345,
+  "score_after": 1315,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "Verified 1315; differences are FP save width, RGB base hoist and register allocation. Explicit unsigned index and moving RGB assignment to outer local without moving its position give same diff; widening lastDepth/lastType worsens; as0004 plus three loop-specific flags rejected.\nExplicit index, local repairs, narrow state width variants, and old GCC loop flags.\nSame best 1315; existing as0004 715 remains better diagnostically.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796543562.53663,
+  "score_before": 1315,
+  "score_after": 1315,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "Same 1315 with unsigned index, loop ++i, transform member address and redundant RGB assignments. Moving the sole RGB init to preheader hoists the address but scores 1645 / 1045 on as0004, each +330. Explicit same -O1 as0004 confirms 715, addressing FP pair saves. -mfp64 1330, -mno-split-addresses rejected.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796545190.472982,
+  "score_before": 1315,
+  "score_after": 1315,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "Best 1310 retains static RGB pointer, which emits a non-original .rdata load; automatic local RGB eliminates it but scores 1315. Target index is a byte at sortQueueKinds + 8*i; separate typed table plus member reference had no score gain (alias relocation). as0004 remains the known FP-save-width fix. Next step: test natural typed RGB scalar extern and a typed local pointer initialized at case entry, on as0004.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796546320.87924,
+  "score_before": 1310,
+  "score_after": 1310,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "Rechecked saved best at 1310. Four byte-index spellings (member cast, flattened depth base, and two explicit sortQueueKinds array types) all gave identical displayed output. The real remaining preheader mismatch is RGB address materialization and the resulting s0/s1/s4\u2013fp rotation, plus the FP pair-save discrepancy; explicit as0004 -O1 remains the closer profile.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796547376.9539049,
+  "score_before": 1310,
+  "score_after": 1310,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "Rechecked 1310. Static RGB leaves .rdata load; case-local RGB removal scores 1315, direct RGB 2610, entry-scope initialized RGB with as0004 scores 2010 versus existing 715 case-local diagnostic. Operand order, preliminary init order and local repairs did not improve. Target preheader loads RGB address after B700 constant; major residuals are saved-register assignments and FP pair save.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796548527.016716,
+  "score_before": 1310,
+  "score_after": 1310,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "Current source under as0004 -O1 is 565 (48a04c15488c6efbb6dc), one opcode (`lw` for RGB pointer where target forms address) and 73 register differences. Normal automatic RGB pointer makes direct symbol stores and loses the shared base; trial scored 2610 under normal settings. No compiler choice applied.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796550599.571916,
+  "score_before": 1310,
+  "score_after": 1310,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "Normal profile still 1310, including split FPR saves and invalid .rdata relocation; as0004 -O1 still 565. Plain automatic RGB bases (including pointer-to-volatile) lower to direct-symbol stores (2010 diagnostic). Volatile RGB stores, declaration swaps and depth operand swaps do not improve the saved best. No usable source/profile pair yet.\nCompared ordinary and static RGB pointers under as0004 -O1, and permuted depth operands and cursor setup under normal profile.\nStatic retains a shared base but emits a .rdata load where ROM forms the address; auto loses the shared base, raising the diagnostic from 565 to 2010.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796552475.9144971,
+  "score_before": 1310,
+  "score_after": 1310,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "Under as0004 -O1, word-array extern with retained static pointer ties 565. Plain automatic byte, word-cast and absolute-address pointers all score 2010 because the common RGB base is lost. -fstrength-reduce worsens to 2964; -fno-cse unsupported. Normal best 1310 unchanged.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796555567.868451,
+  "score_before": 1310,
+  "score_after": 1310,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "Rechecked 1310 and diagnostic 565 under as0004 -O1. Sequential byte postincrements scored 2515 normal. Nonconstant automatic RGB bases conditional on sortQueueCount retained a register-relative shape but added control flow (885\u2013930 under as0004 -O1); plain const automatic base was 2010. Next step: test actual static inline RGB helper taking destination as a parameter, using a full-source as0004 -O1 diagnostic; the helper must replace all three stores (only an unused helper was probed).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796557206.913028,
+  "score_before": 1310,
+  "score_after": 1310,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "Normal 1310 retained; as0004 -O1 diagnostic 565 still leads. Inline helper hoists RGB address out of the shared base and scores 2865 normal. Volatile pointer field and volatile destination struct tie with no instruction change, while volatile pointee worsens. Switch signed cast and alternate inner test worsen as0004 -O1.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796572455.375906,
+  "score_before": 1310,
+  "score_after": 1310,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  }
 ]
