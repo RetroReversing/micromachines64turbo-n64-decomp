@@ -10,7 +10,7 @@ s32 setTransformOrigin();
 s32 transformPointByMatrix();
 s32 spawnExhaustSmoke();
 s32 setRacerSlotData();
-s32 func_800E78E8();
+s32 updateRacerSlotTransitions();
 extern char D_20640A0[];
 extern s16 D_800936DA;
 extern char viewCamera[];
@@ -48,8 +48,8 @@ extern char D_E0B3C90[];
   s16 var_v0_2;
   void *temp_s0;
   s32 temp_a0;
-  func_800E78E8(((*((u8 *) (((char *) arg0) + 0x80))) * 0x4D0) + racerSlots);
-  func_800E78E8(((*((u8 *) (((char *) arg0) + 0x81))) * 0x4D0) + racerSlots);
+  updateRacerSlotTransitions(((*((u8 *) (((char *) arg0) + 0x80))) * 0x4D0) + racerSlots);
+  updateRacerSlotTransitions(((*((u8 *) (((char *) arg0) + 0x81))) * 0x4D0) + racerSlots);
   temp_v1 = *((s16 *) (((char *) arg0) + 0x76));
   if (temp_v1 >= (-0x23))
   {

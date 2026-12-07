@@ -4,7 +4,7 @@ s32 loadTransformMatrix(void *);
 s32 setTransformOrigin(s32 *);
 s32 transformPointByMatrix(s16 *, s32 *, s32 *);
 s32 advanceTrackMarker(void *);
-s32 func_800E78E8(void *);
+s32 updateRacerSlotTransitions(void *);
 extern s32 viewCamera;
 extern s16 trackMarkers[][4];
 extern s32 racerSlots;
@@ -21,7 +21,7 @@ extern u16 D_80100454;
     void *spriteObj;
 
     phase = *(u16 *)((s8 *)obj + 0x78);
-    func_800E78E8((*(u8 *)((s8 *)obj + 0x86) * 0x4D0) + (u8 *)&racerSlots);
+    updateRacerSlotTransitions((*(u8 *)((s8 *)obj + 0x86) * 0x4D0) + (u8 *)&racerSlots);
     if (phase == 0) {
         *(s16 *)((s8 *)obj + 0x30) = 0;
         *(s16 *)((s8 *)obj + 0x32) = 0;

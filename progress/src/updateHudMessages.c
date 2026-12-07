@@ -1,7 +1,7 @@
 s32 lcgRandomMod();
 s32 playHudSfxAtObjectPosition();
 s32 setRacerSlotData();
-s32 func_800E78E8();
+s32 updateRacerSlotTransitions();
 s32 setPlayerSlotData();
 s32 updateHudAnimation();
 extern s32 lastCollidedNode;
@@ -52,7 +52,7 @@ extern char D_E0B47B0[];
   void *var_a0;
   if (playerRacerFound == 1)
   {
-    func_800E78E8((playerSlotIndex * 0x4D0) + racerSlots);
+    updateRacerSlotTransitions((playerSlotIndex * 0x4D0) + racerSlots);
   }
   if (D_800BE258 == 1)
   {
@@ -65,7 +65,7 @@ extern char D_E0B47B0[];
         D_800BE260 = 0x1E;
       }
     }
-    func_800E78E8((D_800BE259 * 0x4D0) + racerSlots);
+    updateRacerSlotTransitions((D_800BE259 * 0x4D0) + racerSlots);
     if (D_800BE260 > 0)
     {
       D_800BE260 -= 1;
@@ -116,7 +116,7 @@ extern char D_E0B47B0[];
         {
           *aiTimerPtr = aiTimerValue - 1;
         }
-        func_800E78E8((__repair_i * 0x4D0) + aiRacerSlotArray);
+        updateRacerSlotTransitions((__repair_i * 0x4D0) + aiRacerSlotArray);
       }
     }
 
@@ -163,7 +163,7 @@ extern char D_E0B47B0[];
         }
         markerOffset = markerSlot * 4;
       }
-      if ((func_800E78E8(((((((markerOffset + markerSlot) * 4) - markerSlot) * 4) + markerSlot) * 0x10) + markerSlots) & 0xFF) == 1)
+      if ((updateRacerSlotTransitions(((((((markerOffset + markerSlot) * 4) - markerSlot) * 4) + markerSlot) * 0x10) + markerSlots) & 0xFF) == 1)
       {
         if ((*(markerState + markerSlot)) == 0)
         {

@@ -2,7 +2,7 @@ s32 playSfx();
 f32 cosRadians(f32);
 f32 sinRadians(f32);
 s32 setRacerSlotData();
-s8 func_800E78E8();
+s8 updateRacerSlotTransitions();
 extern f32 D_8022E4F4;
 extern f32 D_8022E4F8;
 extern f32 D_8022E4FC;
@@ -191,7 +191,7 @@ inline static char *inline_fn(s32 arg0)
   }
   var_s0 = arg1 & 0xFF;
   {
-    s8 activity = func_800E78E8((var_s0 * 0x4D0) + D_80257F68);
+    s8 activity = updateRacerSlotTransitions((var_s0 * 0x4D0) + D_80257F68);
     temp_a0 = var_s0 * 0x3C;
     aiActive[temp_a0] = activity;
   }

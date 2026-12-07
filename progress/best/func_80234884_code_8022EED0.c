@@ -28,7 +28,7 @@ s32 getMenuConfirmFlag();
 s32 updatePadInput();
 s32 getPadHeldButtons();
 s32 getPadPressedBits();
-s32 func_800E78E8();
+s32 updateRacerSlotTransitions();
 s32 func_800EA940();
 s32 func_802341DC_code_8022EED0();
 void *lookupTrackCell(f32, f32, u8 *, u8 *, u8 *, u8 *);
@@ -525,7 +525,7 @@ void func_80234884_code_8022EED0(s32 arg0)
       {
         var_s2_5 = 0;
         do {
-          func_800E78E8(var_s2_5 * 0x4D0 + D_8024C2E0);
+          updateRacerSlotTransitions(var_s2_5 * 0x4D0 + D_8024C2E0);
           ++var_s2_5;
         } while (var_s2_5 != D_80246F24);
       }

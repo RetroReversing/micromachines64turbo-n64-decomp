@@ -18,7 +18,7 @@ inline static int inline_fn(s32 arg0, int arg1)
   return (arg0 + 0x38) * arg1;
 }
 
-void func_80064668(s32 arg0, s32 arg1)
+void drawRaceRankList(s32 arg0, s32 arg1)
 {
   s16 var_s0 = 0x22;
   s16 var_t8 = 0x26;

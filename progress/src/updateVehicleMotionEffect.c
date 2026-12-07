@@ -19,7 +19,7 @@ s32 loadTransformMatrix();
 s32 setTransformOrigin();
 s32 transformPointByMatrix();
 s32 steerToTrackMarker();
-s32 func_800E78E8();
+s32 updateRacerSlotTransitions();
 extern char viewCamera[];
 extern char racerSlots[];
 
@@ -37,7 +37,7 @@ extern char racerSlots[];
     int temp2;
 
     phaseTimer = (*(u16 *)((s8 *)object + 0x7C));
-    func_800E78E8(((*(u8 *)((s8 *)object + 0x86)) * 0x4D0) + racerSlots);
+    updateRacerSlotTransitions(((*(u8 *)((s8 *)object + 0x86)) * 0x4D0) + racerSlots);
     velocity[0] = fixedSin12((*(s16 *)((s8 *)object + 0x78)));
     temp_v0 = fixedCos12((*(s16 *)((s8 *)object + 0x78)));
     velocity[1] = ((s16) ((s32) ((temp_v0 >> 0x1F) + temp_v0) >> 1));
