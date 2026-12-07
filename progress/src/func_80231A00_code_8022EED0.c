@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK buildTransformMatrix(s32 *, s16 *, s16 *, s32);    /* extern */
-u8 isPointOnScreen(); /* extern */
+s32 isPointOnScreen(); /* extern */
 M2C_UNK buildGridSurfaceDisplayList(s32, s32);      /* extern */
 void *getAiRacerSlotsPtr(void *, M2C_UNK); /* extern */
 s32 osVirtualToPhysical(s32);                       /* extern */
@@ -31,17 +31,18 @@ extern s8 gCurrentGridMaterial;
 
 void func_80231A00_code_8022EED0(void) {
     struct {
-        volatile s32 p10[3]; s32 pad10;
+        s32 p10[3]; s32 pad10;
         s32 p20[4], p30[4], p40[4], p50[4];
         u16 p60[4]; s16 p68[4];
         s32 p70[4], p80[4], p90[4], pA0[4], pB0[4];
-        u8 padC[7], c7, padD[7], cf, padE[7], d7, padF[7], df;
-        u8 padG[6]; volatile u16 e6;
-        u8 padH[6]; volatile u16 ee;
-        u8 padI[7], f7;
-        s32 padJ; s32 fc;
 
     } locals;
+    u8 spC7, spCF, spD7, spDF;
+    u16 spE6, spEE;
+    u8 spF7;
+    s32 spFC;
+    s32 c1, c2;
+    u16 dx;
 #define sp10 locals.p10
 #define sp20 locals.p20
 #define sp30 locals.p30
@@ -54,14 +55,6 @@ void func_80231A00_code_8022EED0(void) {
 #define sp90 locals.p90
 #define spA0 locals.pA0
 #define spB0 locals.pB0
-#define spC7 locals.c7
-#define spCF locals.cf
-#define spD7 locals.d7
-#define spDF locals.df
-#define spE6 locals.e6
-#define spEE locals.ee
-#define spF7 locals.f7
-#define spFC locals.fc
 #define sp104 locals.l104
 #define sp10C locals.l10c
 
@@ -197,17 +190,18 @@ void func_80231A00_code_8022EED0(void) {
     var_v1 = (u32)var_v1 >> 5;
     spEE = var_v1;
     var_s4 = 0;
-    spFC = (s16) spE6 < 0xD;
-    do {
+do {
         var_s0 = 0;
         temp = var_s0 & 0xFFFF;
-        temp_v0_2 = var_s4 & 0xFFFF;
         {
-        s32 x = temp_v0_2 << 5;
-        temp_s6 = x + 0x80;
-        temp_s5 = x + 0x40;
+        s32 x;
 
         do {
+        temp_v0_2 = var_s4 & 0xFFFF;
+        x = temp_v0_2 << 5;
+        temp_s6 = x + 0x80;
+        temp_s5 = x + 0x40;
+        c1 = temp_v0_2 < 0x11U;
         sp10[0] = x;
         sp10[1] = 0;
         temp_s2 = var_s0 & 0xFFFF;
@@ -249,10 +243,11 @@ void func_80231A00_code_8022EED0(void) {
         temp_s3 = isPointOnScreen(spA0[0], spA0[1], spA0[2]);
         temp_a1 = isPointOnScreen(spB0[0], spB0[1], spB0[2]);
         var_a0 = 0;
-        if ((spFC != 0) && ((temp_v0_2 < 0x11U) & (temp_s2 >= 0x18U))) {
+        if (((s16) spE6 < 0xD) && (c1 && (temp_s2 >= 0x18U))) {
             var_a0 = temp_s2 < 0x21U;
         }
-        if ((((u32) ((spE6 - 0x25) & 0xFFFF) < 4U) & ((s16) spEE == 0x15)) && ((temp_v0_2 == 0x20) & ((var_s0 & 0xFFFF) == 0x18))) {
+        dx = spE6 - 0x25;
+        if (((dx < 4U) && ((s16) spEE == 0x15)) && ((temp_v0_2 == 0x20) & ((var_s0 & 0xFFFF) == 0x18))) {
             var_a0 = 1;
         }
         if ((var_a0 & 0xFF) || (((spC7 == 0) & (spCF == 0)) < 1U) || (((spD7 == 0) & (spDF == 0)) < 1U) || (((spF7 == 0) & !(temp_fp & 0xFF)) < 1U) || ((!(temp_s7 & 0xFF) & !(temp_s3 & 0xFF)) < 1U) || ((temp_a1 & 0xFF) > 0U)) {
