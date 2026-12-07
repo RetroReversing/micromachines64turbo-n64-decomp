@@ -7701,15 +7701,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5ad60e80fa037f04f5a972a9b4633cd967c428db7e749a6e6b12fa85d11aa36f"
  },
  {
-  "function": "func_80225A84_code_80222D60",
-  "text": "Best candidate is saved_best 3e2bc115d7c7c32afbcc at score 4955 (75.7%, 200 vs 204 insns). Compiles cleanly. Remaining diffs: (1) comparisons on var_v1 are emitted as sltiu (unsigned) but target uses signed slti for `< 3`, `< 8`, `< 6`; (2) the early `if (var_v1 < 6U)` / `< 4U` / `< 2U` chain should be signed; (3) the block around `D_800BBE04` base is loaded into $s1 instead of $s0; (4) one `move $s2, $s3` missing. Dead-looking `if (1) {}` and `do {} while(0)` in the draft may need removal or reshaping. Next step: make var_v1 and the comparisons signed (s32, no unsigned_short cast), then re-measure; ignore the 20080 stub-revision tried this session (9 insns, worse).",
-  "by": "claude-haiku-6",
-  "created_at": 1795915836.7807639,
-  "score_before": 20080,
-  "score_after": 4955,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b95975105d2db8e7ec91d3a1c7beed9052d3d2686b50f6c1c97d745357667ae"
- },
- {
   "function": "placeTrackObject",
   "text": "Frame 0x48 vs 0x40; 75-row diff remains. Local repairs and deleting the dead base local did not improve score 2031. Best revision is c55a86d5fda5e47f316e.\nDeleted the unused base local; assembly unchanged.\nScore 2031; frame still 0x48.",
   "by": "opencode-hungerg-free-3",
@@ -17609,14 +17600,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b55434c71874f9aa8ff3332a9d933c3802b9adcc218b80c0778cdb0f1b09ee40"
  },
  {
-  "function": "func_80225A84_code_80222D60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session 2 (haiku-5.5): claimed, no compile_and_diff run. Saved best 3e2bc115d7c7 rechecked at 4955 (200 vs 204 insns). Current candidate 22216aa2649f14bbdd91 fails to compile (undeclared D_800BBDFC/D_800BBC04/D_800BBC44 errors), so use 3e2bc115d7c7 as the base. Remaining diffs per earlier notes: signed vs unsigned compares (slti vs sltiu for < 3, < 8, < 6); D_800BBE04 base register should be $s0 not $s1; the var_v1 chain. Next step: rewrite the 0x80225A84 body from the assembly as structured if/else rather than the goto-based permuter output, keeping the signed compares, then compare.",
-  "by": "claude-haiku-3",
-  "created_at": 1795941727.0847108,
-  "score_before": 4955,
-  "score_after": 4955
- },
- {
   "function": "loadAssetPairToSlot",
   "text": "Session haiku-9 tried a cleaned rewrite (no do-while wrappers, separate temporaries for the second block and loads, D_800B2D8C/D_800B2D70 reused via temp_v0_5/temp_v1_5): score 1533, 205 vs 201 insns. Worse than saved best 905. Diff: target frame is addiu $sp,-0x30 with ra at 0x2c, but the rewrite spills s7 and allocates a 0x38 frame with an extra sw $ra and shifted s-registers (arg1 lands in $s6 rather than $s5). The saved best is still the right starting point. Next step: from saved best 36d8243b4660, fix the frame size first (-0x30, ra at 0x2c), then give arg1 a register that lands in $s5 before touching the second block.",
   "by": "claude-haiku-1",
@@ -18257,15 +18240,6 @@
   "score_before": 1525,
   "score_after": 1525,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bca8148f0d226d2116eee4fdd344bdf83f48e691cb31aee693eaabbd99ca9a5d"
- },
- {
-  "function": "func_80225A84_code_80222D60",
-  "text": "Not matched. Saved best 4955 (revision 22216aa2649f14bbdd91) still stands. Tried rewriting with plain int/signed compares and the D_800BBDFC base written as &D_800BBDFC - off/2: scored 8275, worse (lui/lhu base register and sltiu/slti mix both wrong). The target mixes slti and sltiu on the same var_v1, so the signedness must come from separate typed locals, not a blanket change. Next step: from saved_best, change only the three compares to match the target's sequence (slti for <3, <8, <6 at the top; sltiu for <6 and <4 in the chain) and keep the saved source otherwise.",
-  "by": "claude-haiku-4",
-  "created_at": 1795943824.460567,
-  "score_before": 4955,
-  "score_after": 4955,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b95975105d2db8e7ec91d3a1c7beed9052d3d2686b50f6c1c97d745357667ae"
  },
  {
   "function": "initializeAudioVoices",
@@ -27197,15 +27171,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:181f74de7b20930b25490070fb558a5aab56600ed9b3bbcd21a83cbf5ffb911f"
  },
  {
-  "function": "func_80225A84_code_80222D60",
-  "text": "Best 4955 (75.7% match) unchanged after this session. Tried: clean m2c draft with matched prototypes void(void*,s16,s16)/u32(s32) -> 10065 (much worse, keep mangled best); dropped redundant `byte1>=3` from first condition -> still 4955 but target really has that b1<3 check (slti $v0,$v1,3; bnez B10), so restored; introduced s16 b1 local for byte1 -> 5715 (worse, GCC emitted move $a0,$v1 + sltiu/and chain); try_local_repairs compare=true (loop_address_hoist, signedness uint, declaration_order) -> 6380/4955/4955, baseline retained; search_flags -> project flags already optimal. Remaining differences: 1 opcode + 17 register + 5 branch target + 26 reordered + 13 inserted + 19 deleted. Key targets unmatched: slti (signed) vs candidate sltiu for byte1 comparisons; bnel (branch-likely) in D0C path; target keeps D_800BBE04 base in s0 in all switch arms while candidate uses s1/s0 swapped; target loads D_800BBDFC once into a0 then reuses s0. Also candidate has extra `move $s2,$s3`. Prototypes in saved best may be wrong: func_800578C4 and func_8022489C are matched as void(void*,s16,s16), func_80225150 as u32(s32), but changing them in the clean draft hurt.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795996130.7536,
-  "score_before": 4955,
-  "score_after": 4955,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b95975105d2db8e7ec91d3a1c7beed9052d3d2686b50f6c1c97d745357667ae"
- },
- {
   "function": "computeTrackSegmentNormal",
   "text": "Stalled at 985 after 2332 trials. Baseline c97a4a49ca1764decf66 has correct frame 0xd8/5 saved regs. Target wants early base LUI/ADDIU for D_80244056 and ldc1 for D_8022E2B8; ours loads base late and splits f64 into two lwc1. Rejected: address reorder 1330, mutable base 2428 (extra $s5, frame 0xe0), row array 6504, f64 variants 985-2008. as0004 profile 1108 but wrong frame.",
   "by": "opencode-hy4-flash-free-2",
@@ -28989,15 +28954,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
  },
  {
-  "function": "func_80225A84_code_80222D60",
-  "text": "Best 4955 (rev 09f485ab79b87b121877, 200 vs 204 insns). Diff: byte1 comparisons slti vs sltiu; var_v1<6 sltiu vs slti; block layout differs (==5 branch 0x1f4 vs 0x254); register swaps $s0/$s1. Tried and rejected: u8 var_v1 (5260, extra andi), u32 var_v1 (5035), s32 byte1 local (5765), removing casts (same asm). Prototype review: caller s32 vs matched void callees.\nu8/u32 var_v1; s32 byte1 local; remove (s32) casts\nall worse or no change; best stays 4955",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796009318.0306518,
-  "score_before": 4955,
-  "score_after": 4955,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:7b95975105d2db8e7ec91d3a1c7beed9052d3d2686b50f6c1c97d745357667ae"
- },
- {
   "function": "emitRacerDisplayList",
   "text": "Best 1225 (95.1%). Dropping -g under gcc-2.7.2-kmc improves the same C to 945. 96 attempts across 10 agents, no exact match.",
   "by": "opencode-hy4-flash-free-4",
@@ -30556,15 +30512,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:bfd1e036cec57957bea13c825c143dbfe70f4f3e011e9e4a1b173635a4595d0c"
  },
  {
-  "function": "func_80225A84_code_80222D60",
-  "text": "Hard function (74+ attempts historically). Best now 4835, revision b6b9d04d87d2e21b1a76 (target 204 insns, ours 200). Key finding: reading D_800BBE09+1 as `s8` instead of `u8` in the first condition changes 3 `sltiu` to target's `slti` (4955 -> 4835), but emits `lb` where target has `lbu` (1 remaining opcode diff). A clean full rewrite from assembly using `s32 x` local scored 13775: GCC folds `x>=3 && x<8 && x>=6` into `addiu x,-3; sltiu x,5` and reorders compares, so keep the original m2c expression shape with three separate reads. Target control flow: sel in {2,3,7} -> B78 (0x114), sel==5 -> C78 (0x1F4), sel in {0,1,4,6,>=8} -> D0C (0x288). BUG in current C: D0C/block_23 passes `(s16)temp_s2` (func_80057108 result) to func_800578C4; target passes `(s16)` of func_80225150's return (`addu $s2,$v0,$zero`), with `bnel` and `sll $s0,$s2,16` delay slot. Fixing D0C alone scores 5175 (worse) \u2014 must be combined with register/base fixes. Target uses $s0 for D_800BBE04 base in B78/D0C and $s1 in C78; candidate uses one shared `__base_D_800BBE04`. C78 path also uses `__base_D_800BBE04` uninitialized when sel==5. Declaration for separate `s32 *__base_c78;` is already added in revision b6b9d04d87d2e21b1a76 (neutral). compile_variants does NOT combine patches \u2014 apply sequentially with compile_patch. First remaining diff: `lb $v1,1($v1)` vs target `lbu $v1,1($v1)`; other diffs are register allocation and branch targets (0x1f4 vs 0x254) that follow from block layout.\ns8 reads in first condition (4835, best); s32-local full rewrite (13775); D0C value fix alone (5175); declaration-only (4835 neutral); compile_variants combine=true does not apply cumulative patches\n3 opcode diffs fixed (sltiu->slti), score 4955->4835; remaining first diff is lb vs lbu at D_800BBE09+1",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796017190.041879,
-  "score_before": 4955,
-  "score_after": 4835,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:7b95975105d2db8e7ec91d3a1c7beed9052d3d2686b50f6c1c97d745357667ae"
- },
- {
   "function": "respawnCarOnTrack",
   "text": "Baseline 865 (gcc-2.8.1-pm-sn-as, 191 target insns vs 187 ours). Diff: division block has x/magic in v0/v1 target vs v1/v0 ours; target emits `subu v1,v1,v0; addiu v0,zero,3; bne v1,v0`, ours `addiu v0,v0,-3; bne v1,v0`. Later: target three `addiu v0,zero,5` in branch delay slots vs ours one `addiu a1,zero,5`; target `addiu a2,zero,1` in func_80037FE4 delay slot vs ours `move a2,a1`; epilogue jr/nop order. Six single patches on rev 1ae1426dcdf12b41ba1c were all neutral or error: division local via temp_v1, matched func_80037FE4 prototype, swap var_v0/var_v0_2 declaration order, var_v0_2 as s16, matched func_80054190 prototype (compile error: too few args), explicit (u8)0xC arg. 31 prior agents tried flipping the comparison operands with no effect.\n\nNear-match 865, 19 diff rows. Division-block register pair swap (x/magic v0/v1 target vs v1/v0 ours) plus missing `subu v1,v1,v0` and constant materialization in delay slots. Six independent patches all neutral (score unchanged) or compile error. Compiler is gcc-2.8.1-pm-sn-as for this range, not the project default.",
   "by": "opencode-hy4-flash-free-5",
@@ -31808,15 +31755,6 @@
   "created_at": 1796025250.9782279,
   "score_before": 1150,
   "score_after": 1150
- },
- {
-  "function": "func_80225A84_code_80222D60",
-  "text": "Hard function (74+ attempts). This session improved 4835 -> 4635 by changing `int var_v1;` to `u32 var_v1;` (target uses sltiu for the selector compares). Saved best revision ad020c63186269b4f4f6. Key constraint: keep m2c's repeated inline s8 reads for D_800BBE09+1 \u2014 collapsing to an s32 local scored 5560, volatile 5747, plain u8 inline 4955; target's lbu+slti combination is not reachable by simple type changes. Raw address at diff row 138 (D_800BBE04 vs D_800BBC04) is just symbolic-vs-raw: D_800BBC04 == D_800BBE04-0x200. Remaining diffs are dominated by control-flow layout: target branches to 0x288/0x2f0/0x310 while ours branches to 0x1f0, with target having a duplicated D_800BBE04-based block ours lacks. Next step: read target assembly 0x70-0x190 page and restructure the C switch so block_17 and block_23 are separate labeled blocks with the target's exact ordering, rather than trying more local type/patch variants (all exhausted).",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796025333.179481,
-  "score_before": 4835,
-  "score_after": 4635,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:7b95975105d2db8e7ec91d3a1c7beed9052d3d2686b50f6c1c97d745357667ae"
  },
  {
   "function": "projectSegmentZAtTargetX",
@@ -33262,15 +33200,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:99a508a025723a3782bad61f954719a83184eb981bb259a02b3344505c994279"
  },
  {
-  "function": "func_80225A84_code_80222D60",
-  "text": "Important: the m2c `__base_D_800BBE04 - 0x90` offsets are in s32* units, so byte offset = 4x (0x90 -> target -0x240, 0xAC -> -0x2B0, 0x9E -> -0x278, 0x80 -> -0x200, 0x70 -> -0x1C0, 0x88 -> -0x220). Writing the target byte offsets literally into the s32* expression quadrupled them and scored 5145; saved best ad020c63186269b4f4f6 (4635) has the correct original spellings. Remaining diffs are control flow / call argument registers and two retained-copy instructions (`lbu $v1,1($v1)` vs our `lb`; target's final `move $v0,$s3`), not arithmetic. Changing the +1 reads from s8 to u8 fixes lbu but flips the three comparisons to sltiu (5035).\n\nSaved best ad020c63186269b4f4f6 (4635) is correct; do not change the s32* pointer offsets (they are in 4-byte units - see note). Tried u8 reads at D_800BBE09+1 (fixes lbu but flips slti->sltiu, 5035), explicit (s32) cast (no effect), and literal byte offsets (5145, much worse). Remaining: control-flow/call-argument registers, target-only retained copies (`move $v0,$s3` on the byte<2 return), target `lbu` + signed compares vs s8 `lb` + signed compares.\nu8 inline reads (5035), (s32) cast (no change), byte-unit offsets (5145)\nbest remains 4635; three slti vs sltiu opcodes and retained-copy instructions still differ",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796033344.782351,
-  "score_before": 4635,
-  "score_after": 4635,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:7b95975105d2db8e7ec91d3a1c7beed9052d3d2686b50f6c1c97d745357667ae"
- },
- {
   "function": "updateSecondaryMenuDisplay",
   "text": "Compiled the inherited candidate once: score 2375 rechecked (271 insns target / 274 candidate, 50 diff rows). Remaining mismatch starts in the prologue: target keeps `temp_s3` result in $s3 and does the s16 conversion earlier; candidate uses $s4 and reorders the sll/sra; also target-only `j func_8005630C+0x3a0` and different sprintf argument load order. 125+ prior attempts on this function with no better score; pivoting to a near-match function with higher yield.",
   "by": "opencode-hy4-flash-free-5",
@@ -33522,15 +33451,6 @@
   "created_at": 1796035070.099,
   "score_before": 5580,
   "score_after": 5580
- },
- {
-  "function": "func_80225A84_code_80222D60",
-  "text": "Best 4635 (77.2%) at revision ad020c63186269b4f4f6. 204 target insns vs 200 candidate; 79 diff rows: 1 opcode, 17 regalloc, 5 branch target, 2 operand, 23 reordered, 13 inserted, 18 deleted. Key diffs: target lbu $v1,1($v1) vs candidate lb (s8 cast in saved best); target emits block_17 then main path (v1==5) then block_23, candidate emits block_23 before main path; extra `move $s2,$s3` in candidate. Tried and rejected: changing field-1 load to u8 (5035, sltiu+simplified condition); m2c draft with u8 types/void* prototypes (10065); full goto restructure with explicit block order and s32 t1 local (10705); local repairs (prototype 4635 unchanged, var_a2 widen 4850, var_v0\u2192var_v1 4660). Keep the repeated s8-cast expression: its spelling prevents GCC from collapsing the four comparisons. Offset spellings: m2c __base_D_800BBE04 - 0x90 etc. are s32* units; byte offsets are 4x.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796035282.813222,
-  "score_before": 4635,
-  "score_after": 4635,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:7b95975105d2db8e7ec91d3a1c7beed9052d3d2686b50f6c1c97d745357667ae"
  },
  {
   "function": "parseHexByte",
@@ -37633,15 +37553,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:2f4825b7579f6bb5bdeb77d775b3602ad4dbd79ae53e77222d6025a81e1aa088"
  },
  {
-  "function": "func_80225A84_code_80222D60",
-  "text": "4635\u21922995 by moving default handler after selector 5 (ROM order) and initializing individual bases. Best still has an uninitialized BBE04 pointer on jump into case 2/3; reported corrected f8aabe0e9dfef8b425c2 is 4495 and uses actual switches, getting lbu and correct block order. On clean rewrite GCC folds related operands to direct %lo(symbol+offset) instead of a shared register; O2 gave 7925 on earlier clean attempt. Diagnose that before tuning registers.\nMoved default block after selector 5. Explicitly moving BBE04 assignment after label fixed C but scored 3960; two real switches plus corrected bases scored 4495.\n2995 best, but flagged for uninitialized pointer on selectors 2/3. Real switches correct lb/lbu portion.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796416070.404907,
-  "score_before": 4635,
-  "score_after": 2995,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
- },
- {
   "function": "updateBobbingAnimation",
   "text": "Frame remains 0x70 vs 0x58; separate aggregate assignment locals and union wrapper produce identical score-429 output. Explicit word copies and aggregate initializers are worse. Next step: look at RTL stack-slot allocation to identify the extra 24 bytes before modifying source again.",
   "by": "api-gpt-6.2-sol-2",
@@ -38578,15 +38489,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:2f4825b7579f6bb5bdeb77d775b3602ad4dbd79ae53e77222d6025a81e1aa088"
  },
  {
-  "function": "func_80225A84_code_80222D60",
-  "text": "Saved 2995 still has uninitialized BBE04 pointer. Moving assignment after label fixes that but scores 3960; -fno-cse-follow-jumps had identical score; -mno-split-addresses unsupported. Reported corrected source has matching first dispatch; changing its width helper signature to s32(u8) worsened 4495\u21924580. Next step: inspect the corrected source's RTL/CSE dumps to locate where the BBE04 live range disappears (especially case 5), then test a layout-based rewrite that keeps address uses together.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796427491.672621,
-  "score_before": 2995,
-  "score_after": 2995,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
- },
- {
   "function": "drawRaceStandingsEntry",
   "text": "as0004 -O1 trial 0a76ab4823c5db95c46a scores 795 using the matched callee's u8 prototype and hardcoded q base. Symbolic flag table worsened to 2145. Normal profile -mfp64 worsened, -mgp32 -mfp32 unchanged. As0004 still allocates raw selector directly to s4 instead of a0 then delay-slot copy to s5.\nHardcoded q base while spelling index first; tried symbolic flag bytes and FP mode flags.\nDiagnostic 795 retained; symbolic table 2145; no normal-profile improvement.",
   "by": "api-gpt-6.2-sol-2",
@@ -39180,15 +39082,6 @@
   "created_at": 1796432517.233577,
   "score_before": 10114,
   "score_after": 10114
- },
- {
-  "function": "func_80225A84_code_80222D60",
-  "text": "Do not trust saved-best 2995: it retains the reported uninitialized pointer. On corrected switch source f8aabe0e9dfef8b425c2, -fforce-addr improves 4495\u21923020, unlike register/volatile source changes and -fno-cse-follow-jumps. Stock profile still folds the short BBE04 arm into absolute references; repeated call-address operands keep the base live in the longer arm.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796432551.160746,
-  "score_before": 2995,
-  "score_after": 2995,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
  },
  {
   "function": "drawRaceStandingsEntry",
@@ -40065,15 +39958,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
  },
  {
-  "function": "func_80225A84_code_80222D60",
-  "text": "Saved 2995 has an uninitialized base; do not optimize it as valid source. Corrected switch ffca83b6bb876bc5ecbd (positive case-5 guard) scores 4465 stock and 2840 with -fforce-addr, trial 5136f32189a2fc45031d. Adding -fno-gcse unchanged; -O2 worse 7570. The stock short arm's BBE04 accesses still fold to absolute references.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796477661.063424,
-  "score_before": 2995,
-  "score_after": 2995,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
- },
- {
   "function": "updateRaceObjectMarker",
   "text": "Verified score 15, only product/branch/copy v0/a2 reversal. Carrying product via temp_v0 gave byte-identical score 15; reusing var_a2 for preceding call arithmetic scored 25, reversed negative-only branch 310, explicit s16 division 315. Declaration shifts were neutral.",
   "by": "api-gpt-6.2-sol-2",
@@ -40474,15 +40358,6 @@
   "score_before": 125,
   "score_after": 125,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:3681ec4bff8b7a6d4ecf8f78ae97b13e97f8eed8e7404fc5059124ba771032e3"
- },
- {
-  "function": "func_80225A84_code_80222D60",
-  "text": "Corrected alternative b0480f741913cb28490c also returns mode on the case-5 no-extra-call edge (target delay slot), unlike previous diagnostic source. First switch instead of explicit range expression improves valid stock C 6185\u21925205. With -fforce-addr scores 2620 (trial 35835fd71a71620aa33a); s32 width worsens to 3210. Saved 2995 still has uninitialized base. Next step on corrected profile: route final BYTE(0) and the case-5 miss through an explicit shared return of mode, then inspect branch and saved-register allocation.\nRestore first switch, correct case-5 return, probe -fforce-addr and widened width.\nValid stock 5205; -fforce-addr diagnostic 2620; widened width with that flag 3210.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796481486.388864,
-  "score_before": 2995,
-  "score_after": 2995,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
  },
  {
   "function": "layoutRaceEndMenu",
@@ -41981,15 +41856,6 @@
   "score_after": null
  },
  {
-  "function": "func_80225A84_code_80222D60",
-  "text": "Separate short-arm base and branch-local calls improved the prior valid -fforce-addr trial 2620 to 2275; s32 func_80057108 improves further to 2080 (trial 48b1dc872d382155cb2b, verified stock 4840 as corrected candidate). Stock still folds BBE04 and BBE09 offsets to absolutes. Do not use inherited 2995 uninitialized source.\nSeparated two branch base variables and widened func_80057108 return as indicated by callers.\nStock 5035 to 4840 after the prototype; -fforce-addr 2275 to 2080.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796490011.363929,
-  "score_before": 2995,
-  "score_after": 2995,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
- },
- {
   "function": "updateCarTrackCollision",
   "text": "Historical 995 remains invalid (independent uninitialized output field); attached corrected 1130 revision to quality. Duplicating first probe call source on its two arms restored target frame/length but rotated arg0 from s2 to s3. -fno-expensive-optimizations unchanged, -fno-regmove unsupported. Late angle +0x800 in second arm worsens to 1626; signedness unchanged.\nNest both first-probe arms; alter second offset placement, angle type, and first-probe staging.\n1130 from correct-buffer 1146, restored ra at 0x54 but still the wrong long-lived angle/arg0 register allocation.",
   "by": "api-gpt-6.2-sol-2",
@@ -42441,15 +42307,6 @@
   "score_before": 4500,
   "score_after": 4500,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:673b43992740b2a06d2187635aae1bdb642b97c02fe3db7c7eac68f516f2c6b5"
- },
- {
-  "function": "func_80225A84_code_80222D60",
-  "text": "Use reported_corrected, not the uninitialized best. On -fforce-addr, as0004 and final return via BYTE(0) unchanged at 2080; merging the short-arm call raises score to 2400; s32 width to 2715 (stock 5506). Next step: keep u16 width and make branch-local BB E04 bases carry a real aggregate layout, checking whether offset loads survive without -fforce-addr.\nShared first short-arm call, s32 width, as0004 and final return BYTE(0) on corrected candidate.\n2080 unchanged on the latter two; call merge 2400, width 2715 under -fforce-addr.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796493004.2007139,
-  "score_before": 2995,
-  "score_after": 2995,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
  },
  {
   "function": "advanceMenuStateMachine",
@@ -43849,24 +43706,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
  },
  {
-  "function": "func_80225A84_code_80222D60",
-  "text": "Corrected stock source 2765f39912a6b86c2524 \u2192 4377 with volatile short_base only (852f0dbf4510618ced1a), forces a stack spill; volatile long-arm base worse (6444). With -fforce-addr, signed width is neutral (2080), shared short-arm call via s32 y and a join is worse (2385). Preserve the corrected base initialization in all further work.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796508245.195981,
-  "score_before": 2995,
-  "score_after": 2995,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
- },
- {
-  "function": "func_80225A84_code_80222D60",
-  "text": "Corrected stock source 2765f39912a6b86c2524 \u2192 4377 with volatile short_base only (852f0dbf4510618ced1a), forces a stack spill; volatile long-arm base worse (6444). With -fforce-addr, signed width is neutral (2080), shared short-arm call via s32 y and a join is worse (2385). Preserve the corrected base initialization in all further work.\n\nUse reported_corrected, not the uninitialized best. Signed width neutral at 2080 under -fforce-addr; shared short-arm call with s32 y worsened to 2385. Volatile short_base improved stock 4840 to 4377 but adds a spill; volatile long-arm base worsens stock to 6444.\nSigned width and joined short-arm call on -fforce-addr; separately volatile local base pointers on stock.\nSigned width neutral; join worsened; volatile short base folds fewer offsets but alters frame.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796508245.195981,
-  "score_before": 2995,
-  "score_after": 2995,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
- },
- {
   "function": "func_8005B220",
   "text": "[Released without compiling it once; notes not checked by a compile.] Pending boundary review, no whole-extent C. Corrected prior handoff: 0x8005B254 is a second consecutive loop, not a confirmed independent entry. First return is 0x8005B280 (nop at 284); next routine starts 288 and has an observed jal. After approval compile two consecutive u8 do/while loops clearing 8 halfwords at D_800BD0B0 and 28 at D_800BD0C0.",
   "by": "api-gpt-6.2-sol-2",
@@ -43997,15 +43836,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:6dc2018191b2fe7b26ec9a45162dcd47de7ffd716ff0f8bda8658826a6e3eca5"
  },
  {
-  "function": "func_80225A84_code_80222D60",
-  "text": "Do not optimize the uninitialized saved best. Moving block_17 before the base initialization fixes selectors 2/3, scores 3960 stock and 2740 with -fforce-addr (trial 8e99a9e11dd2df122822); unsigned flag byte under that profile worsens to 3140. Reported_corrected is still the better diagnostic root at 2080 with -fforce-addr. Stock s32 width worsens 4840\u21925506; hoisting the short-arm adjustment into int y worsens to 5115. Volatile BYTE recovers first address but inserts nop and andi (4700).\nStock width type and short-arm joined adjustment\nBoth worse on stock flags; the previously measured -fforce-addr root remains best among corrected candidates.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796509000.385696,
-  "score_before": 2995,
-  "score_after": 2995,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
- },
- {
   "function": "func_80242BBC",
   "text": "Sharing case 22 via block_151 worsens 10360\u219210530; target joins after setting a0 and stack args, so whole-call sharing is too early. u8 * for var_a0_3 fixes warnings but leaves bytes unchanged. Two input mask/XOR rewrites independently score 10535.\nJoined case 22 to case 23/26 via block_151; tested u8 pointer and early masked-input lifetime.\nWhole-call sharing 10530 vs 10360 best; pointer type neutral.",
   "by": "api-gpt-6.2-sol-2",
@@ -44092,15 +43922,6 @@
   "created_at": 1796510006.910669,
   "score_before": 10114,
   "score_after": 10114
- },
- {
-  "function": "func_80225A84_code_80222D60",
-  "text": "Saved best still has the reported uninitialized-base issue; start from reported_corrected. Corrected 4840 stock \u2192 4700 with volatile flag-byte reads, but still emits a redundant mask after lbu. Under -fforce-addr, sharing the first short-arm call with a ternary scored 2660, or 2400 with s16 y; both worse than the corrected 2080 diagnostic.\nMerged short-arm adjustment into a ternary or signed short before the call under -fforce-addr.\nBoth near-profile trials worsened (2660 and 2400 versus 2080).",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796510037.921642,
-  "score_before": 2995,
-  "score_after": 2995,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
  },
  {
   "function": "drawRacerHudRow",
@@ -44564,15 +44385,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:29c7464287624216afbb6d650bfa7a85624800f62aaf3ac1055c3c132becb96c"
  },
  {
-  "function": "func_80225A84_code_80222D60",
-  "text": "Do not tune saved best: selectors 2/3 enter with uninitialized base. On reported_corrected, volatile 3-byte flag aggregate scored 7270 stock versus historical 4840; the selector load missed the outer branch slot and got an extra andi. Keep distinct flag symbols for now. Next step: use corrected -fforce-addr diagnostic and try hoisting only the nonvolatile selector-byte read before the outer guard to get the movable load in the delay slot.\nVolatile three-byte flag aggregate on corrected base.\nScore 7270 stock, worse than corrected 4840; selector read still missed guard slot.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796514090.311415,
-  "score_before": 2995,
-  "score_after": 2995,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
- },
- {
   "function": "func_800F3998",
   "text": "Verified 14475. F0810 u8 return/pointer prototype and removal of redundant u8 cast were neutral, as were explicit gotos in the entry done assignment. GCC KMC nearest-neighbor O1 profile 17050; current O2 48060; forced frame pointer 16420. Target first difference is missing allocated fp save, not necessarily a hard frame pointer. Next: isolate fp live range in target before changing frame layout.",
   "by": "api-gpt-6.2-sol-2",
@@ -44713,15 +44525,6 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
- },
- {
-  "function": "func_80225A84_code_80222D60",
-  "text": "Minimal correction of saved best moves block_17 label above BBE04 base initialization (43ae8309996d2ace535f, stock 3960; -fforce-addr 2740 or 2635 with s32 func_80057108). It retains the nearly exact initial dispatch except lb instead of lbu. Hoisting BYTE(1) ahead of guard in reported_corrected worsens stock to 5135 and -fforce-addr to 2685, versus 2080 unhoisted diagnostic.\n\nStock 3960 with minimal initialization correction versus invalid saved 2995. -fforce-addr favors the corrected switch candidate (2080); selector hoist worsens it (2685). Corrected minimal label move exposes lb/lbu and rematerialization mismatches.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796515306.930631,
-  "score_before": 2995,
-  "score_after": 2995,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
  },
  {
   "function": "resolveVehicleTrackCollision",
@@ -45926,15 +45729,6 @@
   "score_after": 0
  },
  {
-  "function": "func_80225A84_code_80222D60",
-  "text": "Explicit mismatch branch to default, shared final call and s32 animation return improved 2645\u21922505. Saved source has uninitialized base on selectors 2/3 (reported); hoisting initialization before dispatch scored 2660, moving the label before initialization under -fforce-addr scored 2410 (trial e58e487b77fb33fe707c), a safer seed. Explicit byte-load/int-temp dispatch plus broader pointer rearrangement did not improve.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796523402.949897,
-  "score_before": 2895,
-  "score_after": 2505,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
- },
- {
   "function": "func_8005B220",
   "text": "[Released without compiling it once; notes not checked by a compile.] Existing split review still pending. Current mapped scan confirms JAL 0x8005BC20 to 0x8005B288, after return at 0x8005B280 and its delay slot. No valid whole-extent draft. After approved split, compile the two u8 do/while loops clearing 8 and 28 halfwords at D_800BD0B0 and D_800BD0C0.",
   "by": "api-gpt-6.2-sol-2",
@@ -47129,15 +46923,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
  },
  {
-  "function": "func_80225A84_code_80222D60",
-  "text": "Moving base assignment after block_17 fixes the uninitialized base; verified 3630 under default, 2410 with -fforce-addr (9ecdb7850aca921d8186). Default constant-folds early case-2/3/7 uses into absolute references instead of retaining the target's shared s0 base. Changing the signed mode byte to an int temporary from lbu scores 3450 alone on the inherited source.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796528749.0854468,
-  "score_before": 2505,
-  "score_after": 2505,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
- },
- {
   "function": "func_80032020",
   "text": "[Released without compiling it once; notes not checked by a compile.] Existing split at 0x80033610 pending review. Mapped target still contains two frame/return pairs (0x50 and 0x18); do not tune as one function. The prior SN -O0 result was 43893 vs 124181 at the normal profile on the merged extent.\nRechecked the mapped extent; previous SN -O0 trial scored 43893 on the merged target.\nNo boundary change has been applied; both frames remain mapped to one entry.",
   "by": "api-gpt-6.2-sol-2",
@@ -47289,15 +47074,6 @@
   "score_before": 250,
   "score_after": 250,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:59f4cafd787ee9912288828d3909321725697900d1aff225555a57f3b0064fba"
- },
- {
-  "function": "func_80225A84_code_80222D60",
-  "text": "On the corrected base initialization, unsigned mode with left-associated comparisons collapses range tests to sltiu, worse at 4415 default / 3195 force-addr. Right association partially recovers under force-addr (2710), still behind safe 2410. Do not optimize uninitialized saved best as if it were valid.\nCombined unsigned mode and corrected label with -fforce-addr, tested grouping and repeated unsigned byte expression.\nAll combined trials worse than corrected 2410; right grouping closest at 2710.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796529781.131249,
-  "score_before": 2505,
-  "score_after": 2505,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
  },
  {
   "function": "lzDecompress",
@@ -47901,15 +47677,6 @@
   "created_at": 1796530835.472251,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "func_80225A84_code_80222D60",
-  "text": "Saved best 22a76b009dd19a50f585 has an uninitialized base on a goto path. Correcting it alone scores 3630; volatile pointer anchor recovers relative load/store code (2867) but adds stack traffic and grows the frame 0x28\u21920x30. On safe switch-shaped source, joining the conditional y before the call scores 5010 default / 2400 with force-addr (trial 7a4119cbd70f1b21a936); an int width there worsens to 3185. Next step: use force-addr and test early join with the corrected goto-shaped dispatcher, not the unsafe saved best.\nCorrect base initialization with and without a volatile local pointer; test one joined-y call under force-addr on a separate safe switch candidate.\nCorrect initialization 3630; volatile 2867 but frame grows; joined y on switch candidate 2400 force-addr.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796531006.584882,
-  "score_before": 2505,
-  "score_after": 2505,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
  },
  {
   "function": "func_8023BA68",
@@ -48724,15 +48491,6 @@
   "score_after": null
  },
  {
-  "function": "func_80225A84_code_80222D60",
-  "text": "Saved best has uninitialized base on jump to block_17. Safe switch rewrite with merged first Y argument and 32-bit width scored 5816 default / 3140 with -fforce-addr; splitting mode/sel assignments didn't improve it. Older safe force-addr trial 2080 remains a better diagnostic baseline.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796536175.1487732,
-  "score_before": 5816,
-  "score_after": 5816,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
- },
- {
   "function": "updateSlotFadeOffset",
   "text": "Safe direct-exit C reproduces the 35 diagnostic under AS0004 O1 (e8d4d9b2c35727b2d57b with current symbols). Reusing index rather than arg1 for the post-conversion offset lost the sample copy and scored 230; mutating arg1 or sampled in the subtraction scored 235/230. Default profile still introduces different address expansions. Do not tune the unsafe best's -1 path.\nSafe direct exits and post-conversion reuse of index, arg1, or sampled. Reproduced seven-register-only diagnostic.\nOnly arg1 reuse with separate sampled copy preserves all opcodes. Sample and index registers are swapped until final index shift.",
   "by": "api-gpt-6.2-sol-2",
@@ -49485,15 +49243,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:53db78899dbb0cfd19c8af9a3cbc029b3b3621b0537c43547d4ccdea2e87de05"
  },
  {
-  "function": "func_80225A84_code_80222D60",
-  "text": "Moving block_17 above the base initialization makes both incoming edges valid (3630 regular, 2410 force-addr, trial d491cfd06aa345fa3c5d). Simple u8 local for kind makes lbu but adds andi and collapses branches (4560). Previous safe 2080 diagnostic still preferable.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796539905.474742,
-  "score_before": 5816,
-  "score_after": 3630,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
- },
- {
   "function": "drawTextLine",
   "text": "[Released without compiling it once; notes not checked by a compile.] AS0004 95 reverified: 17 register rows (incoming moves/mode, then v0-v1 inversion throughout diff/vertical calculation), extra NOP after mtc1. Swapping declarations or compound subtraction unchanged; direct half expression 120; moving/removing float-zero initializer worsened. AS0006 445, AS0004 -fno-peephole unchanged.",
   "by": "api-gpt-6.2-sol-2",
@@ -49965,15 +49714,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:86bb4e19de05ff39625cab0a81efe63517cf075a2f7e0fcdd7cb6f1b09aa4443"
  },
  {
-  "function": "func_80225A84_code_80222D60",
-  "text": "The saved 2505 source bypasses base initialization for sel=2/3 (reported). Safe label move rechecked at 3630, shared first Y call on that base 3800, flattened switch variant 6316. Main mismatch on safe C: direct reloc loads replace the shared s0 base; first kind load is lb, target lbu. Prior safe -fforce-addr trial remains closer.\nMoved initialization after block_17 label; also tested shared Y argument and early-return switch rewrite.\nSafe label move scored 3630: GCC folded first-arm base accesses into separate symbols rather than retaining s0; shared Y rewrite scored 3800.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796543121.9802508,
-  "score_before": 3430,
-  "score_after": 3430,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
- },
- {
   "function": "drawRaceHudSlotPanel",
   "text": "Low progress after 26 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 71 differing rows (1 opcode, 32 register, 26 stack, 6 operand, 2 inserted, 4 deleted; advisory).\nTarget: addiu $sp, $sp, -0x60\nCandidate: addiu $sp, $sp, -0x68\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x60 | C: addiu $sp, $sp, -0x68\ns T: sw $ra, 0x5c($sp) | C: sw $ra, 0x64($sp)\ns T: sw $fp, 0x58($sp) | C: sw $fp, 0x60($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "api-gpt-6.2-sol-2",
@@ -50150,15 +49890,6 @@
   "score_before": 1520,
   "score_after": 1520,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1c54ee1ef03bd127985fe7f8ab519c4213f491d147beeae13bbc29e37b854700"
- },
- {
-  "function": "func_80225A84_code_80222D60",
-  "text": "Saved best skips base initialization on sel=2/3; do not tune it without addressing that. Using &D_800BBE09-5 after label scores 3630; unsigned expression 4030, volatile pointer 5251, volatile halfword 3690. Next step: start safe 2080 forced-address source and test a typed aggregate for the adjacent byte and halfword fields.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796544134.1111639,
-  "score_before": 3430,
-  "score_after": 3430,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
  },
  {
   "function": "setupRaceObject",
@@ -50451,15 +50182,6 @@
   "created_at": 1796545614.112546,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "func_80225A84_code_80222D60",
-  "text": "Saved best still has the reported skipped initialization for sel 2/3. Safe D_800BBDFC aggregate scored 7245 normal, 5775 with -fforce-addr, using the wrong base for three blocks. Unsigned byte loaded into an int switch fixed the initial lb/lbu mismatch on corrected C (3930 to 3730, forced address 2510). Keep the earlier safe 2080 forced-address source as starting point for further profile diagnostics.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796545638.586109,
-  "score_before": 3430,
-  "score_after": 3430,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
  },
  {
   "function": "func_8023CFC4",
@@ -51006,15 +50728,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:80c9c7f2105de6a849f6b432692058621b13e4edabee8b77ff7f85b2661e9732"
  },
  {
-  "function": "func_80225A84_code_80222D60",
-  "text": "Saved best 2505 has known skipped base initialization. Moving block_17 above base initialization is safe but scores 3630; forcing address formation and joining its first Y call scored 2565; same Y join plus scoped pointers on the safe switch diagnostic scored 2425, worse than its original 2080. The Y join gains target shape but allocates v0, not a2, and loses addiu for the one-off D_800BBDFC load. Next step: keep both first Y calls in source on the safe 2080 diagnostic and test seeding a signed Y temporary to 0x30 before the branch, with forced addresses.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796549161.878654,
-  "score_before": 3430,
-  "score_after": 3430,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
- },
- {
   "function": "func_800FA810_code_800F784C",
   "text": "Two alternate volatile load/store choices at double allocation tie 3180; first also ties AS0004 480. Casting both initial racer addresses to unsigned integer sums worsens AS0004 to 1030. Next step: test commuted integer additions with isolated intermediate offset to recover target operand order, or skip that hunk if AS0004 diff already has it exact.\nIsolated volatile load/store removal and cast both entry racer addresses to unsigned sums.\nVolatile variants tie normal 3180 (first also diagnostic 480). Racer address casts worsened diagnostic to 1030.",
   "by": "api-gpt-6.2-sol-2",
@@ -51428,15 +51141,6 @@
   "created_at": 1796552331.975111,
   "score_before": 1070,
   "score_after": 1070
- },
- {
-  "function": "func_80225A84_code_80222D60",
-  "text": "Saved best skips initialization on two case values (reported). Safe label fix 3630 normal, 2410 with -fforce-addr; Y join under that profile 2565, range invert tied 2410, unsigned choice local 3195, u16 return 2505. Prior safe switch diagnostic remains stronger (2080).\nFixed label dominance; tested Y join and switch range inversion under -fforce-addr.\nAddress formation improved with flag but current-profile safe fix is 3630 vs unsafe 2505.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796552390.657314,
-  "score_before": 4766,
-  "score_after": 3630,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
  },
  {
   "function": "drawCenteredFillRect",
@@ -52345,15 +52049,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:b283c9ee02d3d2289c691c02baa752738adc86da56150e40b1b911e41bccdd9a"
  },
  {
-  "function": "func_80225A84_code_80222D60",
-  "text": "Safe input switch + output switch, joined y, int width: 5811 normal, 3200 force-addr. u16 width reduces force-addr to 2485 (trial 039d386a7f078fa7514d); not better than historical safe force-addr 2080. Saved 2505 skips initialization; do not use as valid C as-is. Next step: on safe 2080 switch seed, use branch-local base and width declarations so the default base need not share the case-5 base live range.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796556232.567169,
-  "score_before": 3430,
-  "score_after": 3430,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
- },
- {
   "function": "drawSlotSelectMenu",
   "text": "140 reverified (28 register rows). AS0004 ties; -fforce-addr 2751. A 63-combination sweep of row pointer casts, arg copy, capacity index and sprintf arithmetic did not improve. Explicit s32 row accumulator loses fp and gives 736; pointer-to-array row gives 140. Changing sprintf to variadic, K&R, or s32 third arg is identical.\nRow temporaries and pointer casts, sprintf prototype variations, and profile diagnostics\nNo improvement from 140; a scoped integer row accumulator removes the fp allocation and worsens the match",
   "by": "api-gpt-6.2-sol-2",
@@ -52546,15 +52241,6 @@
   "score_before": 8905,
   "score_after": 8905,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:80c9c7f2105de6a849f6b432692058621b13e4edabee8b77ff7f85b2661e9732"
- },
- {
-  "function": "func_80225A84_code_80222D60",
-  "text": "Saved best has reported uninitialized-pointer path; prefer safe diagnostics. Bounded split-local probe on force-addr switch/switch reached 2140 with unjoined Y, versus historical 2080 shared-local. Ordinary split-local joined Y 5060, including folded symbolic accesses the target keeps base-relative. Next step: try split locals with u16 widths and unjoined Y together; prior probes varied these independently.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796557698.946744,
-  "score_before": 3430,
-  "score_after": 3430,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
  },
  {
   "function": "func_8023BA68",
@@ -52983,15 +52669,6 @@
   "score_before": 1,
   "score_after": 1,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:4a8186dd640a69b2935523eb337e0ed711d7b1037d8c61ca2fb1cbf3a0f4b197"
- },
- {
-  "function": "func_80225A84_code_80222D60",
-  "text": "On the corrected body, byte switch cases 3/6/7 reproduce entry through row 60 (3430 normal, 2210 with force-addr, trial f9de91e0626412a394e8). Explicit unsigned range tests emit sltiu (4030). Remaining mismatch mainly base-relative HUD memory/call arguments; saved best skips base init and is not a valid starting body without correction.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796571331.571594,
-  "score_before": 3430,
-  "score_after": 3430,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
  },
  {
   "function": "drawRaceRankList",
@@ -60162,5 +59839,328 @@
   "score_before": 1536,
   "score_after": 1536,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:a6b5b7769faa0694cda50966121e6cb6a1c830cd883f9e032c174c007bb1d5ed"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "Best candidate is saved_best 3e2bc115d7c7c32afbcc at score 4955 (75.7%, 200 vs 204 insns). Compiles cleanly. Remaining diffs: (1) comparisons on var_v1 are emitted as sltiu (unsigned) but target uses signed slti for `< 3`, `< 8`, `< 6`; (2) the early `if (var_v1 < 6U)` / `< 4U` / `< 2U` chain should be signed; (3) the block around `D_800BBE04` base is loaded into $s1 instead of $s0; (4) one `move $s2, $s3` missing. Dead-looking `if (1) {}` and `do {} while(0)` in the draft may need removal or reshaping. Next step: make var_v1 and the comparisons signed (s32, no unsigned_short cast), then re-measure; ignore the 20080 stub-revision tried this session (9 insns, worse).",
+  "by": "claude-haiku-6",
+  "created_at": 1795915836.7807639,
+  "score_before": 20080,
+  "score_after": 4955,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b95975105d2db8e7ec91d3a1c7beed9052d3d2686b50f6c1c97d745357667ae"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session 2 (haiku-5.5): claimed, no compile_and_diff run. Saved best 3e2bc115d7c7 rechecked at 4955 (200 vs 204 insns). Current candidate 22216aa2649f14bbdd91 fails to compile (undeclared D_800BBDFC/D_800BBC04/D_800BBC44 errors), so use 3e2bc115d7c7 as the base. Remaining diffs per earlier notes: signed vs unsigned compares (slti vs sltiu for < 3, < 8, < 6); D_800BBE04 base register should be $s0 not $s1; the var_v1 chain. Next step: rewrite the 0x80225A84 body from the assembly as structured if/else rather than the goto-based permuter output, keeping the signed compares, then compare.",
+  "by": "claude-haiku-3",
+  "created_at": 1795941727.0847108,
+  "score_before": 4955,
+  "score_after": 4955
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "Not matched. Saved best 4955 (revision 22216aa2649f14bbdd91) still stands. Tried rewriting with plain int/signed compares and the D_800BBDFC base written as &D_800BBDFC - off/2: scored 8275, worse (lui/lhu base register and sltiu/slti mix both wrong). The target mixes slti and sltiu on the same var_v1, so the signedness must come from separate typed locals, not a blanket change. Next step: from saved_best, change only the three compares to match the target's sequence (slti for <3, <8, <6 at the top; sltiu for <6 and <4 in the chain) and keep the saved source otherwise.",
+  "by": "claude-haiku-4",
+  "created_at": 1795943824.460567,
+  "score_before": 4955,
+  "score_after": 4955,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b95975105d2db8e7ec91d3a1c7beed9052d3d2686b50f6c1c97d745357667ae"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "Best 4955 (75.7% match) unchanged after this session. Tried: clean m2c draft with matched prototypes void(void*,s16,s16)/u32(s32) -> 10065 (much worse, keep mangled best); dropped redundant `byte1>=3` from first condition -> still 4955 but target really has that b1<3 check (slti $v0,$v1,3; bnez B10), so restored; introduced s16 b1 local for byte1 -> 5715 (worse, GCC emitted move $a0,$v1 + sltiu/and chain); try_local_repairs compare=true (loop_address_hoist, signedness uint, declaration_order) -> 6380/4955/4955, baseline retained; search_flags -> project flags already optimal. Remaining differences: 1 opcode + 17 register + 5 branch target + 26 reordered + 13 inserted + 19 deleted. Key targets unmatched: slti (signed) vs candidate sltiu for byte1 comparisons; bnel (branch-likely) in D0C path; target keeps D_800BBE04 base in s0 in all switch arms while candidate uses s1/s0 swapped; target loads D_800BBDFC once into a0 then reuses s0. Also candidate has extra `move $s2,$s3`. Prototypes in saved best may be wrong: func_800578C4 and func_8022489C are matched as void(void*,s16,s16), func_80225150 as u32(s32), but changing them in the clean draft hurt.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795996130.7536,
+  "score_before": 4955,
+  "score_after": 4955,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b95975105d2db8e7ec91d3a1c7beed9052d3d2686b50f6c1c97d745357667ae"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "Best 4955 (rev 09f485ab79b87b121877, 200 vs 204 insns). Diff: byte1 comparisons slti vs sltiu; var_v1<6 sltiu vs slti; block layout differs (==5 branch 0x1f4 vs 0x254); register swaps $s0/$s1. Tried and rejected: u8 var_v1 (5260, extra andi), u32 var_v1 (5035), s32 byte1 local (5765), removing casts (same asm). Prototype review: caller s32 vs matched void callees.\nu8/u32 var_v1; s32 byte1 local; remove (s32) casts\nall worse or no change; best stays 4955",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796009318.0306518,
+  "score_before": 4955,
+  "score_after": 4955,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:7b95975105d2db8e7ec91d3a1c7beed9052d3d2686b50f6c1c97d745357667ae"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "Hard function (74+ attempts historically). Best now 4835, revision b6b9d04d87d2e21b1a76 (target 204 insns, ours 200). Key finding: reading D_800BBE09+1 as `s8` instead of `u8` in the first condition changes 3 `sltiu` to target's `slti` (4955 -> 4835), but emits `lb` where target has `lbu` (1 remaining opcode diff). A clean full rewrite from assembly using `s32 x` local scored 13775: GCC folds `x>=3 && x<8 && x>=6` into `addiu x,-3; sltiu x,5` and reorders compares, so keep the original m2c expression shape with three separate reads. Target control flow: sel in {2,3,7} -> B78 (0x114), sel==5 -> C78 (0x1F4), sel in {0,1,4,6,>=8} -> D0C (0x288). BUG in current C: D0C/block_23 passes `(s16)temp_s2` (func_80057108 result) to func_800578C4; target passes `(s16)` of func_80225150's return (`addu $s2,$v0,$zero`), with `bnel` and `sll $s0,$s2,16` delay slot. Fixing D0C alone scores 5175 (worse) \u2014 must be combined with register/base fixes. Target uses $s0 for D_800BBE04 base in B78/D0C and $s1 in C78; candidate uses one shared `__base_D_800BBE04`. C78 path also uses `__base_D_800BBE04` uninitialized when sel==5. Declaration for separate `s32 *__base_c78;` is already added in revision b6b9d04d87d2e21b1a76 (neutral). compile_variants does NOT combine patches \u2014 apply sequentially with compile_patch. First remaining diff: `lb $v1,1($v1)` vs target `lbu $v1,1($v1)`; other diffs are register allocation and branch targets (0x1f4 vs 0x254) that follow from block layout.\ns8 reads in first condition (4835, best); s32-local full rewrite (13775); D0C value fix alone (5175); declaration-only (4835 neutral); compile_variants combine=true does not apply cumulative patches\n3 opcode diffs fixed (sltiu->slti), score 4955->4835; remaining first diff is lb vs lbu at D_800BBE09+1",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796017190.041879,
+  "score_before": 4955,
+  "score_after": 4835,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:7b95975105d2db8e7ec91d3a1c7beed9052d3d2686b50f6c1c97d745357667ae"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "Hard function (74+ attempts). This session improved 4835 -> 4635 by changing `int var_v1;` to `u32 var_v1;` (target uses sltiu for the selector compares). Saved best revision ad020c63186269b4f4f6. Key constraint: keep m2c's repeated inline s8 reads for D_800BBE09+1 \u2014 collapsing to an s32 local scored 5560, volatile 5747, plain u8 inline 4955; target's lbu+slti combination is not reachable by simple type changes. Raw address at diff row 138 (D_800BBE04 vs D_800BBC04) is just symbolic-vs-raw: D_800BBC04 == D_800BBE04-0x200. Remaining diffs are dominated by control-flow layout: target branches to 0x288/0x2f0/0x310 while ours branches to 0x1f0, with target having a duplicated D_800BBE04-based block ours lacks. Next step: read target assembly 0x70-0x190 page and restructure the C switch so block_17 and block_23 are separate labeled blocks with the target's exact ordering, rather than trying more local type/patch variants (all exhausted).",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796025333.179481,
+  "score_before": 4835,
+  "score_after": 4635,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:7b95975105d2db8e7ec91d3a1c7beed9052d3d2686b50f6c1c97d745357667ae"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "Important: the m2c `__base_D_800BBE04 - 0x90` offsets are in s32* units, so byte offset = 4x (0x90 -> target -0x240, 0xAC -> -0x2B0, 0x9E -> -0x278, 0x80 -> -0x200, 0x70 -> -0x1C0, 0x88 -> -0x220). Writing the target byte offsets literally into the s32* expression quadrupled them and scored 5145; saved best ad020c63186269b4f4f6 (4635) has the correct original spellings. Remaining diffs are control flow / call argument registers and two retained-copy instructions (`lbu $v1,1($v1)` vs our `lb`; target's final `move $v0,$s3`), not arithmetic. Changing the +1 reads from s8 to u8 fixes lbu but flips the three comparisons to sltiu (5035).\n\nSaved best ad020c63186269b4f4f6 (4635) is correct; do not change the s32* pointer offsets (they are in 4-byte units - see note). Tried u8 reads at D_800BBE09+1 (fixes lbu but flips slti->sltiu, 5035), explicit (s32) cast (no effect), and literal byte offsets (5145, much worse). Remaining: control-flow/call-argument registers, target-only retained copies (`move $v0,$s3` on the byte<2 return), target `lbu` + signed compares vs s8 `lb` + signed compares.\nu8 inline reads (5035), (s32) cast (no change), byte-unit offsets (5145)\nbest remains 4635; three slti vs sltiu opcodes and retained-copy instructions still differ",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796033344.782351,
+  "score_before": 4635,
+  "score_after": 4635,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:7b95975105d2db8e7ec91d3a1c7beed9052d3d2686b50f6c1c97d745357667ae"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "Best 4635 (77.2%) at revision ad020c63186269b4f4f6. 204 target insns vs 200 candidate; 79 diff rows: 1 opcode, 17 regalloc, 5 branch target, 2 operand, 23 reordered, 13 inserted, 18 deleted. Key diffs: target lbu $v1,1($v1) vs candidate lb (s8 cast in saved best); target emits block_17 then main path (v1==5) then block_23, candidate emits block_23 before main path; extra `move $s2,$s3` in candidate. Tried and rejected: changing field-1 load to u8 (5035, sltiu+simplified condition); m2c draft with u8 types/void* prototypes (10065); full goto restructure with explicit block order and s32 t1 local (10705); local repairs (prototype 4635 unchanged, var_a2 widen 4850, var_v0\u2192var_v1 4660). Keep the repeated s8-cast expression: its spelling prevents GCC from collapsing the four comparisons. Offset spellings: m2c __base_D_800BBE04 - 0x90 etc. are s32* units; byte offsets are 4x.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796035282.813222,
+  "score_before": 4635,
+  "score_after": 4635,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:7b95975105d2db8e7ec91d3a1c7beed9052d3d2686b50f6c1c97d745357667ae"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "4635\u21922995 by moving default handler after selector 5 (ROM order) and initializing individual bases. Best still has an uninitialized BBE04 pointer on jump into case 2/3; reported corrected f8aabe0e9dfef8b425c2 is 4495 and uses actual switches, getting lbu and correct block order. On clean rewrite GCC folds related operands to direct %lo(symbol+offset) instead of a shared register; O2 gave 7925 on earlier clean attempt. Diagnose that before tuning registers.\nMoved default block after selector 5. Explicitly moving BBE04 assignment after label fixed C but scored 3960; two real switches plus corrected bases scored 4495.\n2995 best, but flagged for uninitialized pointer on selectors 2/3. Real switches correct lb/lbu portion.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796416070.404907,
+  "score_before": 4635,
+  "score_after": 2995,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "Saved 2995 still has uninitialized BBE04 pointer. Moving assignment after label fixes that but scores 3960; -fno-cse-follow-jumps had identical score; -mno-split-addresses unsupported. Reported corrected source has matching first dispatch; changing its width helper signature to s32(u8) worsened 4495\u21924580. Next step: inspect the corrected source's RTL/CSE dumps to locate where the BBE04 live range disappears (especially case 5), then test a layout-based rewrite that keeps address uses together.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796427491.672621,
+  "score_before": 2995,
+  "score_after": 2995,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "Do not trust saved-best 2995: it retains the reported uninitialized pointer. On corrected switch source f8aabe0e9dfef8b425c2, -fforce-addr improves 4495\u21923020, unlike register/volatile source changes and -fno-cse-follow-jumps. Stock profile still folds the short BBE04 arm into absolute references; repeated call-address operands keep the base live in the longer arm.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796432551.160746,
+  "score_before": 2995,
+  "score_after": 2995,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "Saved 2995 has an uninitialized base; do not optimize it as valid source. Corrected switch ffca83b6bb876bc5ecbd (positive case-5 guard) scores 4465 stock and 2840 with -fforce-addr, trial 5136f32189a2fc45031d. Adding -fno-gcse unchanged; -O2 worse 7570. The stock short arm's BBE04 accesses still fold to absolute references.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796477661.063424,
+  "score_before": 2995,
+  "score_after": 2995,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "Corrected alternative b0480f741913cb28490c also returns mode on the case-5 no-extra-call edge (target delay slot), unlike previous diagnostic source. First switch instead of explicit range expression improves valid stock C 6185\u21925205. With -fforce-addr scores 2620 (trial 35835fd71a71620aa33a); s32 width worsens to 3210. Saved 2995 still has uninitialized base. Next step on corrected profile: route final BYTE(0) and the case-5 miss through an explicit shared return of mode, then inspect branch and saved-register allocation.\nRestore first switch, correct case-5 return, probe -fforce-addr and widened width.\nValid stock 5205; -fforce-addr diagnostic 2620; widened width with that flag 3210.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796481486.388864,
+  "score_before": 2995,
+  "score_after": 2995,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "Separate short-arm base and branch-local calls improved the prior valid -fforce-addr trial 2620 to 2275; s32 func_80057108 improves further to 2080 (trial 48b1dc872d382155cb2b, verified stock 4840 as corrected candidate). Stock still folds BBE04 and BBE09 offsets to absolutes. Do not use inherited 2995 uninitialized source.\nSeparated two branch base variables and widened func_80057108 return as indicated by callers.\nStock 5035 to 4840 after the prototype; -fforce-addr 2275 to 2080.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796490011.363929,
+  "score_before": 2995,
+  "score_after": 2995,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "Use reported_corrected, not the uninitialized best. On -fforce-addr, as0004 and final return via BYTE(0) unchanged at 2080; merging the short-arm call raises score to 2400; s32 width to 2715 (stock 5506). Next step: keep u16 width and make branch-local BB E04 bases carry a real aggregate layout, checking whether offset loads survive without -fforce-addr.\nShared first short-arm call, s32 width, as0004 and final return BYTE(0) on corrected candidate.\n2080 unchanged on the latter two; call merge 2400, width 2715 under -fforce-addr.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796493004.2007139,
+  "score_before": 2995,
+  "score_after": 2995,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "Corrected stock source 2765f39912a6b86c2524 \u2192 4377 with volatile short_base only (852f0dbf4510618ced1a), forces a stack spill; volatile long-arm base worse (6444). With -fforce-addr, signed width is neutral (2080), shared short-arm call via s32 y and a join is worse (2385). Preserve the corrected base initialization in all further work.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796508245.195981,
+  "score_before": 2995,
+  "score_after": 2995,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "Corrected stock source 2765f39912a6b86c2524 \u2192 4377 with volatile short_base only (852f0dbf4510618ced1a), forces a stack spill; volatile long-arm base worse (6444). With -fforce-addr, signed width is neutral (2080), shared short-arm call via s32 y and a join is worse (2385). Preserve the corrected base initialization in all further work.\n\nUse reported_corrected, not the uninitialized best. Signed width neutral at 2080 under -fforce-addr; shared short-arm call with s32 y worsened to 2385. Volatile short_base improved stock 4840 to 4377 but adds a spill; volatile long-arm base worsens stock to 6444.\nSigned width and joined short-arm call on -fforce-addr; separately volatile local base pointers on stock.\nSigned width neutral; join worsened; volatile short base folds fewer offsets but alters frame.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796508245.195981,
+  "score_before": 2995,
+  "score_after": 2995,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "Do not optimize the uninitialized saved best. Moving block_17 before the base initialization fixes selectors 2/3, scores 3960 stock and 2740 with -fforce-addr (trial 8e99a9e11dd2df122822); unsigned flag byte under that profile worsens to 3140. Reported_corrected is still the better diagnostic root at 2080 with -fforce-addr. Stock s32 width worsens 4840\u21925506; hoisting the short-arm adjustment into int y worsens to 5115. Volatile BYTE recovers first address but inserts nop and andi (4700).\nStock width type and short-arm joined adjustment\nBoth worse on stock flags; the previously measured -fforce-addr root remains best among corrected candidates.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796509000.385696,
+  "score_before": 2995,
+  "score_after": 2995,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "Saved best still has the reported uninitialized-base issue; start from reported_corrected. Corrected 4840 stock \u2192 4700 with volatile flag-byte reads, but still emits a redundant mask after lbu. Under -fforce-addr, sharing the first short-arm call with a ternary scored 2660, or 2400 with s16 y; both worse than the corrected 2080 diagnostic.\nMerged short-arm adjustment into a ternary or signed short before the call under -fforce-addr.\nBoth near-profile trials worsened (2660 and 2400 versus 2080).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796510037.921642,
+  "score_before": 2995,
+  "score_after": 2995,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "Do not tune saved best: selectors 2/3 enter with uninitialized base. On reported_corrected, volatile 3-byte flag aggregate scored 7270 stock versus historical 4840; the selector load missed the outer branch slot and got an extra andi. Keep distinct flag symbols for now. Next step: use corrected -fforce-addr diagnostic and try hoisting only the nonvolatile selector-byte read before the outer guard to get the movable load in the delay slot.\nVolatile three-byte flag aggregate on corrected base.\nScore 7270 stock, worse than corrected 4840; selector read still missed guard slot.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796514090.311415,
+  "score_before": 2995,
+  "score_after": 2995,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "Minimal correction of saved best moves block_17 label above BBE04 base initialization (43ae8309996d2ace535f, stock 3960; -fforce-addr 2740 or 2635 with s32 func_80057108). It retains the nearly exact initial dispatch except lb instead of lbu. Hoisting BYTE(1) ahead of guard in reported_corrected worsens stock to 5135 and -fforce-addr to 2685, versus 2080 unhoisted diagnostic.\n\nStock 3960 with minimal initialization correction versus invalid saved 2995. -fforce-addr favors the corrected switch candidate (2080); selector hoist worsens it (2685). Corrected minimal label move exposes lb/lbu and rematerialization mismatches.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796515306.930631,
+  "score_before": 2995,
+  "score_after": 2995,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "Explicit mismatch branch to default, shared final call and s32 animation return improved 2645\u21922505. Saved source has uninitialized base on selectors 2/3 (reported); hoisting initialization before dispatch scored 2660, moving the label before initialization under -fforce-addr scored 2410 (trial e58e487b77fb33fe707c), a safer seed. Explicit byte-load/int-temp dispatch plus broader pointer rearrangement did not improve.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796523402.949897,
+  "score_before": 2895,
+  "score_after": 2505,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "Moving base assignment after block_17 fixes the uninitialized base; verified 3630 under default, 2410 with -fforce-addr (9ecdb7850aca921d8186). Default constant-folds early case-2/3/7 uses into absolute references instead of retaining the target's shared s0 base. Changing the signed mode byte to an int temporary from lbu scores 3450 alone on the inherited source.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796528749.0854468,
+  "score_before": 2505,
+  "score_after": 2505,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "On the corrected base initialization, unsigned mode with left-associated comparisons collapses range tests to sltiu, worse at 4415 default / 3195 force-addr. Right association partially recovers under force-addr (2710), still behind safe 2410. Do not optimize uninitialized saved best as if it were valid.\nCombined unsigned mode and corrected label with -fforce-addr, tested grouping and repeated unsigned byte expression.\nAll combined trials worse than corrected 2410; right grouping closest at 2710.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796529781.131249,
+  "score_before": 2505,
+  "score_after": 2505,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "Saved best 22a76b009dd19a50f585 has an uninitialized base on a goto path. Correcting it alone scores 3630; volatile pointer anchor recovers relative load/store code (2867) but adds stack traffic and grows the frame 0x28\u21920x30. On safe switch-shaped source, joining the conditional y before the call scores 5010 default / 2400 with force-addr (trial 7a4119cbd70f1b21a936); an int width there worsens to 3185. Next step: use force-addr and test early join with the corrected goto-shaped dispatcher, not the unsafe saved best.\nCorrect base initialization with and without a volatile local pointer; test one joined-y call under force-addr on a separate safe switch candidate.\nCorrect initialization 3630; volatile 2867 but frame grows; joined y on switch candidate 2400 force-addr.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796531006.584882,
+  "score_before": 2505,
+  "score_after": 2505,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "Saved best has uninitialized base on jump to block_17. Safe switch rewrite with merged first Y argument and 32-bit width scored 5816 default / 3140 with -fforce-addr; splitting mode/sel assignments didn't improve it. Older safe force-addr trial 2080 remains a better diagnostic baseline.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796536175.1487732,
+  "score_before": 5816,
+  "score_after": 5816,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "Moving block_17 above the base initialization makes both incoming edges valid (3630 regular, 2410 force-addr, trial d491cfd06aa345fa3c5d). Simple u8 local for kind makes lbu but adds andi and collapses branches (4560). Previous safe 2080 diagnostic still preferable.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796539905.474742,
+  "score_before": 5816,
+  "score_after": 3630,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "The saved 2505 source bypasses base initialization for sel=2/3 (reported). Safe label move rechecked at 3630, shared first Y call on that base 3800, flattened switch variant 6316. Main mismatch on safe C: direct reloc loads replace the shared s0 base; first kind load is lb, target lbu. Prior safe -fforce-addr trial remains closer.\nMoved initialization after block_17 label; also tested shared Y argument and early-return switch rewrite.\nSafe label move scored 3630: GCC folded first-arm base accesses into separate symbols rather than retaining s0; shared Y rewrite scored 3800.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796543121.9802508,
+  "score_before": 3430,
+  "score_after": 3430,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "Saved best skips base initialization on sel=2/3; do not tune it without addressing that. Using &D_800BBE09-5 after label scores 3630; unsigned expression 4030, volatile pointer 5251, volatile halfword 3690. Next step: start safe 2080 forced-address source and test a typed aggregate for the adjacent byte and halfword fields.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796544134.1111639,
+  "score_before": 3430,
+  "score_after": 3430,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "Saved best still has the reported skipped initialization for sel 2/3. Safe D_800BBDFC aggregate scored 7245 normal, 5775 with -fforce-addr, using the wrong base for three blocks. Unsigned byte loaded into an int switch fixed the initial lb/lbu mismatch on corrected C (3930 to 3730, forced address 2510). Keep the earlier safe 2080 forced-address source as starting point for further profile diagnostics.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796545638.586109,
+  "score_before": 3430,
+  "score_after": 3430,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "Saved best 2505 has known skipped base initialization. Moving block_17 above base initialization is safe but scores 3630; forcing address formation and joining its first Y call scored 2565; same Y join plus scoped pointers on the safe switch diagnostic scored 2425, worse than its original 2080. The Y join gains target shape but allocates v0, not a2, and loses addiu for the one-off D_800BBDFC load. Next step: keep both first Y calls in source on the safe 2080 diagnostic and test seeding a signed Y temporary to 0x30 before the branch, with forced addresses.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796549161.878654,
+  "score_before": 3430,
+  "score_after": 3430,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "Saved best skips initialization on two case values (reported). Safe label fix 3630 normal, 2410 with -fforce-addr; Y join under that profile 2565, range invert tied 2410, unsigned choice local 3195, u16 return 2505. Prior safe switch diagnostic remains stronger (2080).\nFixed label dominance; tested Y join and switch range inversion under -fforce-addr.\nAddress formation improved with flag but current-profile safe fix is 3630 vs unsafe 2505.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796552390.657314,
+  "score_before": 4766,
+  "score_after": 3630,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "Safe input switch + output switch, joined y, int width: 5811 normal, 3200 force-addr. u16 width reduces force-addr to 2485 (trial 039d386a7f078fa7514d); not better than historical safe force-addr 2080. Saved 2505 skips initialization; do not use as valid C as-is. Next step: on safe 2080 switch seed, use branch-local base and width declarations so the default base need not share the case-5 base live range.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796556232.567169,
+  "score_before": 3430,
+  "score_after": 3430,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "Saved best has reported uninitialized-pointer path; prefer safe diagnostics. Bounded split-local probe on force-addr switch/switch reached 2140 with unjoined Y, versus historical 2080 shared-local. Ordinary split-local joined Y 5060, including folded symbolic accesses the target keeps base-relative. Next step: try split locals with u16 widths and unjoined Y together; prior probes varied these independently.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796557698.946744,
+  "score_before": 3430,
+  "score_after": 3430,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
+ },
+ {
+  "function": "func_80225A84_code_80222D60",
+  "text": "On the corrected body, byte switch cases 3/6/7 reproduce entry through row 60 (3430 normal, 2210 with force-addr, trial f9de91e0626412a394e8). Explicit unsigned range tests emit sltiu (4030). Remaining mismatch mainly base-relative HUD memory/call arguments; saved best skips base init and is not a valid starting body without correction.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796571331.571594,
+  "score_before": 3430,
+  "score_after": 3430,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
  }
 ]
