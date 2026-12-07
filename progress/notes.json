@@ -8440,14 +8440,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:522c904fa1c83a4e8ed11061552c4476f3088b80439d47662ab1c8a81633578d"
  },
  {
-  "function": "drawHudSprite",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at 2208 bytes; no compile yet. The m2c draft does not build: SN64 cc1n64 exits 33 on it. Its problems: D_800AD1E4 is used in the draft but the draft declares it extern with a different context, and the draft's `__repair_branch_var_*` declarations and dangling `else guard_value = ...` lines are invalid. The function is a display-list builder: each command is written as two u32 words through D_800AD1E4 (`temp = D_800AD1E4; D_800AD1E4 = temp + 8;`), with the opcodes from the target. Next step: write it as a helper macro for the 8-byte gDPxxx-style append, then rebuild the viewport/scale section from get_assembly, starting with the first 10 commands before the osViSetSpecialFeatures calls. No match this session.",
-  "by": "claude-haiku-5",
-  "created_at": 1795916741.480486,
-  "score_before": 26100,
-  "score_after": 26100
- },
- {
   "function": "updateBobbingAnimation",
   "text": "Saved best remains ab19acd38b874e6dea0a (score 1134, frame 0x70). A natural signed-short table loop reduced the diff to 26 rows and frame 0x60 (c176774831e9714c5ce0, score 1179): only clamp branch shape, initial index load/address calculation, and one 8-byte stack slot remained. Clamp rewrites (combined range, inverted nested condition, direct global stores) all regressed to 1959\u20132499. Explicit shift-based indexing with the natural loop inflated the frame to 0x78 (658b5c02b3a94fb86427).\nNatural `while (entry < 0)` loop on the shift-based candidate; explicit `(index << 16) >> 15` address expressions; four clamp-condition shapes.\nNatural loop reached frame 0x60 and 26 diff rows but score 1179; explicit address expressions reached frame 0x78; clamp alternatives scored 1959\u20132499.",
   "by": "opencode-hungerg-free-3",
@@ -19587,15 +19579,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a2626e5fc220e8af29e7da5080d03cf3f9a6685e6484edcd0ae1826ade9d3123"
  },
  {
-  "function": "drawHudSprite",
-  "text": "Not matched. Best kept is the saved draft (26100). My hand-written C (score 35468, revision 16349ebcf1d0b4091a66) is worse. The target is 552 insns with many branch-guarded `or` chains: the arg2/arg3 size-bit selections are compiled as branches to a shared tail (`bnez/bnel ... 0x31c`, `j +0x31c`), not as straight-line ifs. The saved draft's `guard_value` chains are invalid C. Also the stack frame is -0x38 and saves ra/fp/s7..s0, which the candidate does not reproduce. The draft also needs D_800AD1E4 declared as `extern char D_800AD1E4[]` (with the `*((s32 **)(((char *)D_800AD1E4)+off))` pattern, as in the other display-list function in this unit). The osViSetSpecialFeatures call names are likely wrong: check the callees via get_callers before trusting them.",
-  "by": "claude-haiku-3",
-  "created_at": 1795946260.298916,
-  "score_before": 35468,
-  "score_after": 35468,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
- },
- {
   "function": "runGameStateLoop",
   "text": "Session 2 (low effort): cannot get closer from this draft in this session. The stripped rewrite is a stub (146 of 617 insns, score 48584) and the saved best (3360) already has the switch structure; rebuilding the display-list builder (osVirtualToPhysical x58, D_800AD200 writes) and switch 2 needs more context than one session allows. Next step: restore saved best and rebuild the display-list builder before tuning registers.\nStripped main-loop rewrite with 3-case switch and osSendMesg tail\nscore 48584 (146 of 617 insns); worse than saved best 3360",
   "by": "claude-haiku-1",
@@ -21812,15 +21795,6 @@
   "score_before": 620,
   "score_after": 620,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9c227571dc9e7522e8fa7ee88e31e9e8550b7fa6a3be2bba7fa2a8de62e736ac"
- },
- {
-  "function": "drawHudSprite",
-  "text": "Not matched. Compiled a 47-insn stub this session (score 53417, worse than saved best 26100); it has no loop/branch structure, so it proves nothing. The m2c draft does not build (undeclared D_800AD1E4, invalid __repair_branch_var declarations, dangling else lines). Target: 552 insns, frame -0x38 with ra/fp/s7..s0 saves; the display-list pattern is `p = D_800AD1E4; D_800AD1E4 = p + 8; sw word0; sw word1` repeated ~58 times, and the arg2/arg3 size-bit selection is a chain of branches to a shared tail (bnez to 0x31c, j +0x31c). Next step: restore saved_best (get_candidate base=saved_best), declare D_800AD1E4 as a Gfx-style pointer, and rebuild the frame and the first osViSetSpecialFeatures block before the size-bit logic.",
-  "by": "claude-haiku-7",
-  "created_at": 1795952516.851894,
-  "score_before": 35468,
-  "score_after": 35468,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
  },
  {
   "function": "setupRaceHudPage",
@@ -32313,14 +32287,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:ee4fad36a591b1e9fc7030fea05556b845cece414a8d9e82a29dc317a3d995bc"
  },
  {
-  "function": "drawHudSprite",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Large ~8KB display-list builder writing 8-byte GBI commands through global D_800AD1E4 plus two osViSetSpecialFeatures calls. Best score 26100 after 44 attempts/7 agents. Main suspect: the two m2c if/else threshold ladders (arg3 and arg2 selecting 0x0700xxxx + 0x10..0xB0) left as unused __repair_branch_var_* locals. Check the current first mismatch before editing.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796020858.025418,
-  "score_before": 26100,
-  "score_after": 26100
- },
- {
   "function": "piStartDma",
   "text": "Best 185 (revision 7fc0561729a66dc24003). Remaining diff is 8 rows, all regalloc/reordering around the post-call stores: target has `lui a1,0xa450; ori a1,a1,4; addu a0,v0; addu v0,zero,zero; lui v1,%hi(D_A4500000); sw a0,D; sw s1,0(a1)`, ours has `lui v1; ori v1; sw v0,D(at); sw s1,(v1); addiu v0,-1` placement. Tried var_v0 return local before/inside/after the call, a `phys` temp, and returning D_A4500000: 185/185/185/225. Historical: gcc-2.7.2-kmc -O2 -fno-expensive-optimizations -g gave 325; O0/O1/sn64/2.8 worse. Not C semantics \u2014 pure register allocation.\nvar_v0 locals before/after call, phys temp, return-global probe, 4/4 move-on\nall source variants scored 185 or worse; no register-allocation change",
   "by": "opencode-hy4-flash-free-2",
@@ -32942,15 +32908,6 @@
   "score_before": 1175,
   "score_after": 1175,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:8383a1df738cfefd6c1096a6f0506728f1e41598a79ec1809fca78305a95bacb"
- },
- {
-  "function": "drawHudSprite",
-  "text": "Score 26100 -> 12707 (76.9%) via cached pointer-to-global. Target is 552 insns / frame -0x38 (10 saved regs ra,fp,s7..s0 + 16 outgoing arg bytes), candidate 514 insns / frame -0x40. Target register map: $fp=a0,$s6=a1,$s5=a2,$s2=a3(+$s7 copy),$s4=arg4@0x48,$s3=arg5@0x4c,$s0=&D_800AD1E4 (re-materialized 4x). Candidate map differs. Remaining: 330 diff rows, mostly register allocation plus branch shape (target bnel-to-shared-tail 0x318/0x31c x11, candidate bnez). Both osViSetSpecialFeatures calls pass ONE arg in the jal delay slot (target: addiu $a0,$zero,0x80/0x40); changing prototype to `s32 osViSetSpecialFeatures(u32);` plus single-arg second call scored 12742 (35 worse, neutral) - keep or discard. Clean if/else ladders + s16 arg3 scored 18390 (much worse: 18 extra sll/sra sign extensions) - do NOT repeat.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796025472.6698391,
-  "score_before": 26100,
-  "score_after": 12707,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
  },
  {
   "function": "loadSampleBankTable",
@@ -34275,15 +34232,6 @@
   "score_before": 430,
   "score_after": 430,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:223d2b88f65bcb3a93089f5a8e4dc601b13dccd1239ab8fe18b92c3c71b41e5d"
- },
- {
-  "function": "drawHudSprite",
-  "text": "Hard display-list builder (552 insns, ~58 global-pointer appends). Best stays score 12707 (rev 3174b89ffea33f02ef83): target frame -0x38, register map $fp=a0,$s6=a1,$s5=a2,$s2=a3(+$s7 copy),$s4/$s3=stack args,$s0=&D_800AD1E4; candidate frame -0x40 with different allocation. This session: declaration_order repairs (3 trials) inert (12707); clean if/else ladders assigning var_v1/var_v1_3 with (s16)arg3 casts scored 15745/13845 (worse) - do NOT repeat. Target ladder shape (bnel with lui in delay slot + shared ori tails) is better approximated by the existing dummy-branch-var structure. Target also emits `sra $v1,$v1,0xe` for arg2 high-word masks vs candidate `sra 0x10; sll 2`.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796031846.450976,
-  "score_before": 12707,
-  "score_after": 12707,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
  },
  {
   "function": "drawRaceStartOverlay",
@@ -37039,14 +36987,6 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:6422f505b716e670fd548b436cd24edf7fd4e1d750a2113820ee5cd2229cf314"
  },
  {
-  "function": "drawHudSprite",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Huge display-list builder (552 insns, ~58 global-pointer appends). Best saved score 12707 (rev 3174b89ffea33f02ef83), target frame -0x38 vs candidate -0x40; register map known: $fp=a0, $s6=a1, $s5=a2, $s2=a3(+$s7 copy), $s4/$s3=stack args, $s0=&D_800AD1E4. Raw m2c draft fails to compile: D_800AD1E4 undeclared in one variant and malformed __repair_branch_var_* / dangling `else guard_value = ...`. Not productive for a fresh session; need the frame/register allocation fixed first.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796052507.786138,
-  "score_before": 12707,
-  "score_after": 12707
- },
- {
   "function": "drawTextCharAndAdvance",
   "text": "Best 350 restored (rev b69c4b4db4ca90f35176). Target regs: arg0->s0, arg1->t0, arg2->s1, byte@0x1E->s2, byte@0x1F->s3; v1 holds the func_8004DB9C result and the FP result. Best diff: arg0 in s2 / byte in s0 (swap), extra `andi v0,s0,0xffff` before final add, 2 nops, bnez target 0xf0 vs 0xe8. lreg priority = floor_log2(refs)*refs/live (compiler_passes(passes=[\"lreg\"])): best has temp_s2(u16) 7/46=.304->s0, arg2 4/38=.211->s1, arg0 4/63=.127->s2, temp_s3 3/47=.064->s3. Need arg0 priority above arg2. Trial results this session: (a) split temp_s2 into u8 b1e + s32 var_v1 (rev 70e51c5) = 435: removes andi+nops, correct s2/s3 for bytes, but arg2 .211 takes s0 and arg0 .133 takes s1, and the target's `sll v0,v1,16; sra v0,v0,16` s16 pair is folded away; (b) same + separate `s32 a0arg = arg2 & 0xFF` (rev e77c318) = 445: no register change, bnez 0xe4; (c) removed arg2 local + u32 var_v1 (rev 294ac2d) = 1855: linker `.rodata+0x0` error from unsigned FP conversion, FP code badly wrong. Confirmed gcc-2.7.2-kmc is right compiler (sn-n64-272-0001 emits lwc1 not ldc1). Caller func_80057B60 (matched) declares `s32 func_80057A4C(s32,s32,u8,void*,s32)` and passes 5 args; the 5th is unused by the callee.\nSplit temp_s2 into u8 b1e + s32 var_v1 (score 435); adding `s32 a0arg = arg2 & 0xFF` did NOT lower lreg arg2 refs from 4 (score 445). Eliminating the arg2 local with u32 var_v1 scored 1855 (unsigned FP link error).\nSplit removed the extra `andi 0xffff` and both nops and put bytes in s2/s3, but arg2 (.211) took s0 and arg0 (.133) took s1; the `(s16)` cast pair on the func result was folded because var_v1 is s32 assigned from an s8 return.",
   "by": "opencode-hy4-flash-free-2",
@@ -39696,15 +39636,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
  },
  {
-  "function": "drawHudSprite",
-  "text": "Best 5590 with s16 arg3, target frame size recovered but argument copies and many s-register assignments differ. Width ternary rewrite worsened. Check original first height ladder: it destructively truncates s2, yet the raw s7 copy is truncated anew for the multiply and second height ladder.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796422520.7197812,
-  "score_before": 5966,
-  "score_after": 5590,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
- },
- {
   "function": "drawAiRacerModels",
   "text": "7182\u21922890. Compact display-list macros with signed slot index, nested positive FP comparisons, a shared near-threshold local, and padded arrays recover control flow and 0x80 frame. The six-arg func_80234648 call is confirmed by the two stack stores at sp+0x10/+0x14; dropping them scored 8182. Remaining main split: SN saves f20\u2013f23 as words; target paired sdc1 and only one preload each of k/d. KMC diagnostic 2075 (66ef32c4e0d896ed70ad); SN -mfp64 3385.",
   "by": "api-gpt-6.2-sol-2",
@@ -42123,15 +42054,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bb9ad0f8cd01dfbc6b9ce45983908988615bb356f74140973ec33c90f1186bf8"
  },
  {
-  "function": "drawHudSprite",
-  "text": "5590\u21923585: recovered cursor rematerialization and moved F300 high-word packing ahead of its DXT divide. Plain direct global and KMC diagnostic worse. Final verified best initializes dlp within NEXT and packs only once. Residual prologue callee-saved allocation mismatch plus 2nd height ladder branch-likely and tile-size shifts. Narrowing x/y or assigning truncated value back to arg3 worsens.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796476642.14515,
-  "score_before": 5590,
-  "score_after": 3585,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
- },
- {
   "function": "func_80042568",
   "text": "5767\u21923737; separated object-loop index, used explicit index/count entry conditions, split tail row store bases, and recovered part of the sort loop. Frame grew from 0x90 to 0xb0 (ROM 0xd0), ID pointer still spills at 0x5c; making global count volatile throughout worsened to 4157. Next step: isolate volatile count reads to the sort entry and preheader only, with a do-while body to reproduce the two ROM loads and preincremented index.",
   "by": "api-gpt-6.2-sol-2",
@@ -42717,15 +42639,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:3681ec4bff8b7a6d4ecf8f78ae97b13e97f8eed8e7404fc5059124ba771032e3"
  },
  {
-  "function": "drawHudSprite",
-  "text": "3585\u21923520: explicit signed shift pair for first height ladder recovers s2 for argument carrier. Second shift pair 3530, second ladder if/else 6810, reordering x/y copies ties and fixes neither ordering nor allocation. Palette still in s1 (target s3) and packet cursor / sync literal allocation differs throughout.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796481334.963082,
-  "score_before": 3585,
-  "score_after": 3520,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
- },
- {
   "function": "stepSlotMenuSelection",
   "text": "835 reverified. Both status-4 stores are present; two branch delay nops, second zero-exit branch-likely shape, status result register, and saved arg registers still differ. Explicit switches 5655; splitting second exits with (u8)0 gave 1035; widening result gave 1410; scheduling/thread-jump flags did not improve. Next step: keep first block and try a second-block two-zero-edge shape with common zero return feeding a single epilogue but distinct status-success assignments.",
   "by": "api-gpt-6.2-sol-2",
@@ -43038,15 +42951,6 @@
   "score_before": 1940,
   "score_after": 1940,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ccbe24a27a8f044dde26cba034f560060b629f083030db7ff63e6534a61a7e83"
- },
- {
-  "function": "drawHudSprite",
-  "text": "Low progress after 35 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 12; 204 differing rows (3 opcode, 190 register, 2 operand, 2 reordered, 3 inserted, 4 deleted; advisory).\nTarget: lw $s4, 0x48($sp)\nCandidate: lw $s3, 0x48($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s0, 0x10($sp)\n  = move $s2, $a3\nr T: lw $s4, 0x48($sp) | C: lw $s3, 0x48($sp)\nr T: lw $s3, 0x4c($sp) | C: lw $s1, 0x4c($sp)\nr T: move $fp, $a0 | C: move $s5, $a2\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796483553.045148,
-  "score_before": 2715,
-  "score_after": 2330,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
  },
  {
   "function": "stepSlotMenuCursor",
@@ -43660,15 +43564,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
  },
  {
-  "function": "drawHudSprite",
-  "text": "Block-local cursor alias and staging old command pointer before assignment reduced saved score from 2330 to 1930. Target cursor and arg4 carriers now match, arg3/arg5 remain swapped and setup move order differs. Argument alias variants did not improve; advertised repair families had no children.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796486680.0965261,
-  "score_before": 2330,
-  "score_after": 1930,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
- },
- {
   "function": "func_800EE494",
   "text": "575\u2192565 via staged 20-byte table index, both address registers fixed. Remaining coordinate register cluster, one switch beql, and epilogue. Staged X load/subtract improves regional rows but worsens globally; Y accumulation staging and declaration permutations failed. SN 2.7.2 scored 2115, PM without SN assembler 3750; explicit if tree for the short switch 4420.",
   "by": "api-gpt-6.2-sol-2",
@@ -44277,15 +44172,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
  },
  {
-  "function": "drawHudSprite",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 11; 95 differing rows (92 register, 3 inserted; advisory).\nTarget: move $s2, $a3\nCandidate: move $s3, $a3\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x14($sp)\n  = sw $s0, 0x10($sp)\nr T: move $s2, $a3 | C: move $s3, $a3\n  = lw $s4, 0x48($sp)\nr T: lw $s3, 0x4c($sp) | C: lw $s2, 0x4c($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796488991.025435,
-  "score_before": 695,
-  "score_after": 695,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
- },
- {
   "function": "setHudSlotEntry",
   "text": "Score 335 remains. Parameter alias permutations and early masks were equal or worse (340\u2013595). Integer sum commutation and biased base at first absolute load compiled identically. Target's four indexed macro expansions differ in operand order, outside the prologue move differences.",
   "by": "api-gpt-6.2-sol-2",
@@ -44687,15 +44573,6 @@
   "score_before": 250,
   "score_after": 250,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:59f4cafd787ee9912288828d3909321725697900d1aff225555a57f3b0064fba"
- },
- {
-  "function": "drawHudSprite",
-  "text": "Saved 665 (from 695) by making endY u16, which trades its pre-add sign extension for an andi but improves late allocation. X remains s32. Swapped s2/s3 persist; first compare-chain result is in a1 instead of v0, command pointer a2 instead of a1, and later cursor a3 instead of a0/a1. Width ternary and goto exits made branch layout worse. Straight raw s32 dimensions plus explicit casts worsened allocation.\nEndpoint signed/unsigned local narrowing, argument copy permutations, explicit width ternary/goto chains, paired cursor alias.\nu16 endY improved 695 to 665; s16 endY on newer prologue gave 695 but only 82 differing rows, a useful regional alternative.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796490457.735552,
-  "score_before": 695,
-  "score_after": 665,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
  },
  {
   "function": "addHighScoreEntry",
@@ -45357,15 +45234,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b74c89cad64de9fbf4700e09b805d166dbc8a095f9a74160d6f957b92474af16"
  },
  {
-  "function": "drawHudSprite",
-  "text": "665 reverified. Width and cursor result allocations plus s2/s3 remain off. Local command increment spelling ties or worsens; s16 endY 760, u16 endX 700, and compiler 0004 10340. Caller-saves and omit-frame-pointer flags tie.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796493771.148556,
-  "score_before": 665,
-  "score_after": 665,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
- },
- {
   "function": "stepSlotMenuCursor",
   "text": "Live baseline retained at 10. Bounded isolated control of 55 early scale forms kept failure control paths intact while varying unsigned equivalent subtract/negation, narrow proven scale encodings and equivalent guard recovery from scaled>>4 (a0 signed byte has already passed its negative guard). Then 40 variants put the actual bound Boolean into the eventual scale scratch and overwrite only in its successful scope, or use the same existing early scale to reconstruct the original signed byte on failure. Different mathematical representations and live ranges did not beat 10. No new memory accesses, profile apply or live submission. Remaining early sll/subu use a2 instead of v0; established complementary late variant recovers v0 but changes DBR failure-path filling.",
   "by": "manual-7477b29f65a94215",
@@ -45987,15 +45855,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e7ddb8b494e46b0f066011e626b9eb8771f23674b48063bfca2b28a215ba9141"
  },
  {
-  "function": "drawHudSprite",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 14; 83 differing rows (79 register, 3 inserted, 1 deleted; advisory).\nTarget: move $fp, $a0\nCandidate: move $s5, $a2\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lw $s4, 0x48($sp)\n  = lw $s3, 0x4c($sp)\nr T: move $fp, $a0 | C: move $s5, $a2\nr T: move $s6, $a1 | C: move $s7, $s2\nr T: move $s5, $a2 | C: move $s6, $a1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nFinal independent end-coordinate trials on ae97f17717197319594c: both sums as u32 and signed/reversed Y sum scored 620; reordering the Y mask/OR scored 795 vs 590 baseline. Avoid repeating those type/order switches.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796497964.978394,
-  "score_before": 665,
-  "score_after": 590,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
- },
- {
   "function": "func_800EDE28",
   "text": "Saved 1795 omits the Y offset; corrected output-bit candidate a40a046cee65c9d285bd scores 2022, with 8-byte rather than 16-byte frame and loop register differences. Exact semantic sign extensions in 2a3bca33d838897aa557 score 3470 KMC / 3455 SN: frame disappears and switch table loses mapping. Reassigning display-list base at preheader had no effect.",
   "by": "api-gpt-6.2-sol-2",
@@ -46202,15 +46061,6 @@
   "score_before": 75,
   "score_after": 75,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
- },
- {
-  "function": "drawHudSprite",
-  "text": "Live SN 0001 -G0 -mips3 -O1 -mgas -meb -mhard-float 590\u2192570, attempt 1236950640547, 552 target instructions. Keep same formal integer widths and copy actual X, Y, signed width, signed height in ABI order before command generation. This fixes four entry register/move rows. First height raw direct roles tie; true nested sign extension or equal input arms worsen. The two extra instructions at current570 are sra v0,v0,16 immediately before X end-coordinate sum and andi a2,v0,0xffff after Y end-coordinate sum. Target adds raw preserved s5/s7 to coordinate, then uses only masked low bits. Rebinding raw s32 formals with explicit original s16 consumers was diagnostic and scored1424\u20131812, no ABI change saved. Same-width modular endpoint variants 600\u20131534. Matched callers pass exactly signed halfword-loaded dimensions or small constants. In global.c the two current width chain result pseudos93/95 (12 refs/34 live each) favor a1 rather than target v0 due earlier allocation; cursor131 uses a3 (17 refs/88 live), intended a0 for first phase and a1 later. Mirrored localization of existing full width result into GNU store RHS and actual typed cursor claims grouped per command phase tied570 or regressed; no inserted/duplicate writes. Remaining large allocation and two endpoint insertions need a new real lifetime lever.",
-  "by": "manual-3489bf6439134403",
-  "created_at": 1796499418.6376781,
-  "score_before": 590,
-  "score_after": 570,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
  },
  {
   "function": "drawTextLine",
@@ -46762,15 +46612,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
  },
  {
-  "function": "drawHudSprite",
-  "text": "Saved best 540, but identical text rechecked at 795 on first patch comparison. Moving the height copy first produced 560 with an entry move-order regression; widening endY alone produced 590, and using original formal inputs in the rectangle command damaged allocation. Look at the rectangle left-edge source: the F2 width pack likely leaves a partial sign-extension feeding the later addition instead of the target's direct saved-register add.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796505819.9487412,
-  "score_before": 540,
-  "score_after": 540,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
- },
- {
   "function": "func_80242BBC",
   "text": "Case 24/7/8 direct sound calls and a private block_151 tail reproduce the 10360 baseline; compiler merges them either way. Matched 3F988 accepts one s8 and target sets only a0; adding sp20 was 11365. Prefix mask/XOR rewrites were 10560\u201310960. Next step: probe case 17's persistent address base across the single-arg call.\nDirect sound calls in case 24/7/8; extra assumed argument to 3F988; input mask/XOR reorder.\nDirect calls same score and same diff; other trials regressed. Target 3F988 call uses lb a0,0(s0), and keeps s0 for the following sb.",
   "by": "api-gpt-6.2-sol-2",
@@ -46945,15 +46786,6 @@
   "score_before": 1715,
   "score_after": 1715,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
- },
- {
-  "function": "drawHudSprite",
-  "text": "540\u2192470 by using full-width unsigned E4 coordinate sums, with signed width and unsigned short height. Final diff remains 54 register rows and 2 extra instructions. Adding separate signed copies of the formals scored 1674; explicit F5 pointer update 1140; replacing F2 height shift with multiplication scored 495 from 470.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796507158.176254,
-  "score_before": 540,
-  "score_after": 470,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
  },
  {
   "function": "func_802321FC_code_8022EED0",
@@ -47688,15 +47520,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b58178acd9c13141eacca26a145388e925e31e128b638bb289bb27694e041c76"
  },
  {
-  "function": "drawHudSprite",
-  "text": "Verified best 470. Diff first swaps F550 packet pointer a1\u2192a2; the only extra ops are sra width and andi height before E4 additions (target uses s5 and s7 directly).",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796511062.7614841,
-  "score_before": 470,
-  "score_after": 470,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
- },
- {
   "function": "func_8004FCA0",
   "text": "Releasing to resume the explicitly requested func_800E6438. Frame 0x40 vs target 0x58; 1737 candidate needs semantic correction (outer X failure result uninitialized, issue filed).",
   "by": "api-gpt-6.2-sol-2",
@@ -48130,15 +47953,6 @@
   "created_at": 1796513772.5751271,
   "score_before": 755,
   "score_after": 755
- },
- {
-  "function": "drawHudSprite",
-  "text": "Verified 470. F550/F540 packet pointers compete with the width-ladder result (target a1/v0, candidate a2/a1). Width-ladder ternary scored 2270; explicit dlp access tied. 62 word-formal/E4 carrier combinations did not beat 470; alternate defaults were >18000, and -fno-schedule-insns tied. Two extra extensions remain before E4 sums.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796513829.300361,
-  "score_before": 470,
-  "score_after": 470,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
  },
  {
   "function": "func_80042568",
@@ -49785,15 +49599,6 @@
   "score_after": 0
  },
  {
-  "function": "drawHudSprite",
-  "text": "Current baseline verified at 470: 54 register rows plus two inserted instructions. Assignment-at-use in the load-block arithmetic tied with identical diff; unsigned narrowing worsened (1030\u201310399).",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796523481.190549,
-  "score_before": 470,
-  "score_after": 470,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
- },
- {
   "function": "drawRaceRankList",
   "text": "Verified 485; first 204 rows exact. Loop needs a2=count copy before index calc and a1=a2 at backedge; current compiler coalesces both. Natural B300 store order improved tail but worsened total to 530. 63 combinations of count/counter types, guard, backedge assignment and store order didn't beat 485.",
   "by": "api-gpt-6.2-sol-2",
@@ -50934,15 +50739,6 @@
   "created_at": 1796527724.7081048,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "drawHudSprite",
-  "text": "Best remains db131451982ab8b36d66 at 470. Only non-register differences are redundant sign-extension and andi before the two end-coordinate adds. Using raw s32 parameters in both adds removed those late differences but extended live ranges across osViSetSpecialFeatures and changed the frame to 0x40 plus many earlier regs (1672); narrow intermediates in the adds scored 500\u2013760. Destination/temp reuse permutations did not improve.\ns32 raw end-coordinate inputs in both adds; narrowing the sums; reused command pointer/OR temporaries.\nNo improvement; raw s32 path fixes late arithmetic but introduces a live-range spill.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796527774.967844,
-  "score_before": 470,
-  "score_after": 470,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
  },
  {
   "function": "func_8023CFC4",
@@ -52340,15 +52136,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:9bb924261f557d7f5fe24c93bdc38df6762f7da0353086d0a15a063c57bb70d8"
  },
  {
-  "function": "drawHudSprite",
-  "text": "Signed endY cast 570, worse than saved 470; local s16 coordinates and one raw height made allocation worse. Raw width/height uses plus widened declarations tested combinatorially, min 570 from the signed-endY base. Alternate compiler defaults scored >=19372. End-coordinate adds consume only low 14 bits; target uses raw carriers, but na\u00efve raw uses keep both raw and narrowed temporaries alive across VI call.\nCombined parameter/local width and raw end-coordinate add alternatives.\nNo improvement over saved 470; retaining raw and narrowed values inflated frame and disturbed prior command registers.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796532529.6107268,
-  "score_before": 570,
-  "score_after": 570,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
- },
- {
   "function": "setupRaceObject",
   "text": "PM O2 score 140 unchanged after folding product/divide; scratch families declined. SN 0001 and as0004 O1 true void both 20 (fb8f0c58b2608e7693be, 1024f8a26ce1873210de), SN 0004 O1 1560; retaining unsigned long gives 120. Explicit product expansion or moving the quotient into the pointer branch regresses. Next step: change the local carrier of the first product while preserving the shared call-argument narrowing and late quotient.\nFused product/divide and verified the true-void SN O1 profiles.\nPM remains 140; SN 0001 and as0004 tie at 20 with true void.",
   "by": "api-gpt-6.2-sol-2",
@@ -52809,15 +52596,6 @@
   "score_before": 1767,
   "score_after": 1767,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
- },
- {
-  "function": "drawHudSprite",
-  "text": "Verified 470 (552 vs 554 instructions): extra sra and andi before endX/endY sums; remaining mismatches predominantly command-pointer/scratch allocation. u16 endX 500; raw endX/EndY via incoming names with widened formals and/or explicit dlp for texture rectangle did not improve in 15 judged combinations. Direct assignment in NEXT(temp_v1_16) scored 575. Next step: test a paired rewrite of F200 and E400 dimensions using a common wide width/height carrier and explicit narrowing only for F200, preserving signed-local uses in the earlier tile commands.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796534266.736873,
-  "score_before": 500,
-  "score_after": 470,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
  },
  {
   "function": "drawTextLine",
@@ -53574,15 +53352,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:b58178acd9c13141eacca26a145388e925e31e128b638bb289bb27694e041c76"
  },
  {
-  "function": "drawHudSprite",
-  "text": "Verified best remains 470. Shared F200/E400 cursor with raw incoming narrow arguments scored 1419 and added stack spills; isolated explicit dlp accesses and widened formals matched baseline output, changing narrow locals regressed. Next step: shift the command pointer lifetime at F550 by combining its advance and first word store with a typed command pointer.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796537707.3834538,
-  "score_before": 470,
-  "score_after": 470,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
- },
- {
   "function": "loadSlotAssetTable",
   "text": "Small-model attempt at func_80044120: 6 tries.\n  best 265 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 265 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 565 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 735 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2114 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved 505 -> 265 (own profile). Repairs: the saved C's flag was 0xFF & (s0<4) with arg0 & temp, which is not the target's boolean (arg0 & 0xFF) != 0 guarding s0 < 4 (sltu s4); the per-global base pointers (u8 *p0,p1,p2 = &D_800936E0 / &D_800936E8 / &D_800B2CD8) give the target's lui s5/s6/s7 hoisting; var_s3 as s32 drops the andi. Remaining rows: frame 0x38 vs 0x40 (8 bytes of locals missing), sltu scheduled after the s5 lui, addu operand order on the D_800B2CD8 pointer.",
   "by": "manual-8828134bfc4342b5",
@@ -54005,15 +53774,6 @@
   "score_before": 6175,
   "score_after": 6175,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:fad7f2488c16a744e4692cc01712d18533ba901104af462b19e85afd392b98a4"
- },
- {
-  "function": "drawHudSprite",
-  "text": "Typed F550 pointer explicit load/advance unchanged; postincrement 925 vs 470. Narrow end sums 910. Widening and raw incoming sums with explicit depth/height casts (31 combinations) no improvement. Extra sign/zero extension in rectangle end sums remains.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796539008.9405289,
-  "score_before": 470,
-  "score_after": 470,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
  },
  {
   "function": "__osViInit",
@@ -56580,15 +56340,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
  },
  {
-  "function": "drawHudSprite",
-  "text": "Saved 470 remains (54 register rows and two extra extensions in rectangle end coordinates). Raw short inputs for end sums caused spills (1504); widening both incoming dimensions on that variant removed the two isolated extra end-sum instructions but changed frame and branch code (1672). Local type/order/source reuse yielded no improvement.\nBoth end sums sourced directly from incoming dimensions; also tested both dimensions as s32 incoming while preserving short locals.\nThe s32-input variant removed isolated rectangle extensions, but introduced frame/branch regressions. Saved best retains original signature.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796550098.738855,
-  "score_before": 470,
-  "score_after": 470,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
- },
- {
   "function": "func_80230C30_code_8022EED0",
   "text": "Normal profile reverified 725; local element cast unchanged; loop index/address/control alternatives worse. AS0004 O1 best recorded 20 (only red carrier a1 instead of a0). Signed short carrier and -g each 495; s32 carrier 380; single tmp0 conditional in-branch write 185 but misses unconditional final store. Full 0004 failed to build under supplied flags.",
   "by": "api-gpt-6.2-sol-2",
@@ -57992,15 +57743,6 @@
   "score_after": 2875
  },
  {
-  "function": "drawHudSprite",
-  "text": "Saved 470 (54 register rows and two extra narrow extensions in the end sums). Signed narrow sums 850/910, unsigned 16-bit sums 575, explicit sign-mask shift 1010, direct parameter substitutions in both sums and tile dimensions including widened form were permuted (31 exact tests, no gain). Local families also retained baseline. Next step: isolate the second tile command's long-lived packet pointer allocation, independent of end-sum width.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796555647.165884,
-  "score_before": 470,
-  "score_after": 470,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
- },
- {
   "function": "func_80227A24_code_80222D60",
   "text": "Union-to-pointer-pun conversion of the three angular inputs regresses normal profile to 7820 vs 7595 rechecked, but improves as0004 -O1 diagnostic to 5120 (d7580a4cc13834060b5e). It wrongly spills a3 before loading f20 under normal profile. Reusing temp_a1 for updateHudAnimation scored 10070 on the pun source; hardcoding D_802286A8 scored 8115, declaration reordering neutral. The saved best remains the union source.\nReinterpreted the three GPR/stack input bits via pointer casts rather than unions.\nas0004 -O1 5180\u21925120, normal 7595\u21927820 with extra a3 spill.",
   "by": "api-gpt-6.2-sol-2",
@@ -58247,15 +57989,6 @@
   "score_before": 140,
   "score_after": 140,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
- },
- {
-  "function": "drawHudSprite",
-  "text": "Verified best 470; both tile words retain pointer in a2 instead of a1, and first width OR chain uses a1 instead of v0. Ternary for first width chain added 20 extensions (2270); do/while scoping around first command or the OR chain did not improve. Two extra rectangle end extensions remain.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796556833.334595,
-  "score_before": 470,
-  "score_after": 470,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
  },
  {
   "function": "func_80227A24_code_80222D60",
@@ -59120,15 +58853,6 @@
   "score_before": 75,
   "score_after": 75,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
- },
- {
-  "function": "drawHudSprite",
-  "text": "Best 470 restored: 54 register rows and two extra extensions at end sums. First width ternary with explicit s32 width (rather than comparing s16 at each arm) scored 1095 and disrupted the preceding depth allocation. Second tile OR operand reversal and pointer cast were byte-neutral. Scratch repair family declined unsupported syntax.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796571635.951078,
-  "score_before": 470,
-  "score_after": 470,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
  },
  {
   "function": "spaceScriptSlotTimers",
@@ -60110,5 +59834,281 @@
   "created_at": 1796578608.854364,
   "score_before": 385,
   "score_after": 385
+ },
+ {
+  "function": "drawHudSprite",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at 2208 bytes; no compile yet. The m2c draft does not build: SN64 cc1n64 exits 33 on it. Its problems: D_800AD1E4 is used in the draft but the draft declares it extern with a different context, and the draft's `__repair_branch_var_*` declarations and dangling `else guard_value = ...` lines are invalid. The function is a display-list builder: each command is written as two u32 words through D_800AD1E4 (`temp = D_800AD1E4; D_800AD1E4 = temp + 8;`), with the opcodes from the target. Next step: write it as a helper macro for the 8-byte gDPxxx-style append, then rebuild the viewport/scale section from get_assembly, starting with the first 10 commands before the osViSetSpecialFeatures calls. No match this session.",
+  "by": "claude-haiku-5",
+  "created_at": 1795916741.480486,
+  "score_before": 26100,
+  "score_after": 26100
+ },
+ {
+  "function": "drawHudSprite",
+  "text": "Not matched. Best kept is the saved draft (26100). My hand-written C (score 35468, revision 16349ebcf1d0b4091a66) is worse. The target is 552 insns with many branch-guarded `or` chains: the arg2/arg3 size-bit selections are compiled as branches to a shared tail (`bnez/bnel ... 0x31c`, `j +0x31c`), not as straight-line ifs. The saved draft's `guard_value` chains are invalid C. Also the stack frame is -0x38 and saves ra/fp/s7..s0, which the candidate does not reproduce. The draft also needs D_800AD1E4 declared as `extern char D_800AD1E4[]` (with the `*((s32 **)(((char *)D_800AD1E4)+off))` pattern, as in the other display-list function in this unit). The osViSetSpecialFeatures call names are likely wrong: check the callees via get_callers before trusting them.",
+  "by": "claude-haiku-3",
+  "created_at": 1795946260.298916,
+  "score_before": 35468,
+  "score_after": 35468,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
+ },
+ {
+  "function": "drawHudSprite",
+  "text": "Not matched. Compiled a 47-insn stub this session (score 53417, worse than saved best 26100); it has no loop/branch structure, so it proves nothing. The m2c draft does not build (undeclared D_800AD1E4, invalid __repair_branch_var declarations, dangling else lines). Target: 552 insns, frame -0x38 with ra/fp/s7..s0 saves; the display-list pattern is `p = D_800AD1E4; D_800AD1E4 = p + 8; sw word0; sw word1` repeated ~58 times, and the arg2/arg3 size-bit selection is a chain of branches to a shared tail (bnez to 0x31c, j +0x31c). Next step: restore saved_best (get_candidate base=saved_best), declare D_800AD1E4 as a Gfx-style pointer, and rebuild the frame and the first osViSetSpecialFeatures block before the size-bit logic.",
+  "by": "claude-haiku-7",
+  "created_at": 1795952516.851894,
+  "score_before": 35468,
+  "score_after": 35468,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
+ },
+ {
+  "function": "drawHudSprite",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Large ~8KB display-list builder writing 8-byte GBI commands through global D_800AD1E4 plus two osViSetSpecialFeatures calls. Best score 26100 after 44 attempts/7 agents. Main suspect: the two m2c if/else threshold ladders (arg3 and arg2 selecting 0x0700xxxx + 0x10..0xB0) left as unused __repair_branch_var_* locals. Check the current first mismatch before editing.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796020858.025418,
+  "score_before": 26100,
+  "score_after": 26100
+ },
+ {
+  "function": "drawHudSprite",
+  "text": "Score 26100 -> 12707 (76.9%) via cached pointer-to-global. Target is 552 insns / frame -0x38 (10 saved regs ra,fp,s7..s0 + 16 outgoing arg bytes), candidate 514 insns / frame -0x40. Target register map: $fp=a0,$s6=a1,$s5=a2,$s2=a3(+$s7 copy),$s4=arg4@0x48,$s3=arg5@0x4c,$s0=&D_800AD1E4 (re-materialized 4x). Candidate map differs. Remaining: 330 diff rows, mostly register allocation plus branch shape (target bnel-to-shared-tail 0x318/0x31c x11, candidate bnez). Both osViSetSpecialFeatures calls pass ONE arg in the jal delay slot (target: addiu $a0,$zero,0x80/0x40); changing prototype to `s32 osViSetSpecialFeatures(u32);` plus single-arg second call scored 12742 (35 worse, neutral) - keep or discard. Clean if/else ladders + s16 arg3 scored 18390 (much worse: 18 extra sll/sra sign extensions) - do NOT repeat.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796025472.6698391,
+  "score_before": 26100,
+  "score_after": 12707,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
+ },
+ {
+  "function": "drawHudSprite",
+  "text": "Hard display-list builder (552 insns, ~58 global-pointer appends). Best stays score 12707 (rev 3174b89ffea33f02ef83): target frame -0x38, register map $fp=a0,$s6=a1,$s5=a2,$s2=a3(+$s7 copy),$s4/$s3=stack args,$s0=&D_800AD1E4; candidate frame -0x40 with different allocation. This session: declaration_order repairs (3 trials) inert (12707); clean if/else ladders assigning var_v1/var_v1_3 with (s16)arg3 casts scored 15745/13845 (worse) - do NOT repeat. Target ladder shape (bnel with lui in delay slot + shared ori tails) is better approximated by the existing dummy-branch-var structure. Target also emits `sra $v1,$v1,0xe` for arg2 high-word masks vs candidate `sra 0x10; sll 2`.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796031846.450976,
+  "score_before": 12707,
+  "score_after": 12707,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
+ },
+ {
+  "function": "drawHudSprite",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Huge display-list builder (552 insns, ~58 global-pointer appends). Best saved score 12707 (rev 3174b89ffea33f02ef83), target frame -0x38 vs candidate -0x40; register map known: $fp=a0, $s6=a1, $s5=a2, $s2=a3(+$s7 copy), $s4/$s3=stack args, $s0=&D_800AD1E4. Raw m2c draft fails to compile: D_800AD1E4 undeclared in one variant and malformed __repair_branch_var_* / dangling `else guard_value = ...`. Not productive for a fresh session; need the frame/register allocation fixed first.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796052507.786138,
+  "score_before": 12707,
+  "score_after": 12707
+ },
+ {
+  "function": "drawHudSprite",
+  "text": "Best 5590 with s16 arg3, target frame size recovered but argument copies and many s-register assignments differ. Width ternary rewrite worsened. Check original first height ladder: it destructively truncates s2, yet the raw s7 copy is truncated anew for the multiply and second height ladder.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796422520.7197812,
+  "score_before": 5966,
+  "score_after": 5590,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
+ },
+ {
+  "function": "drawHudSprite",
+  "text": "5590\u21923585: recovered cursor rematerialization and moved F300 high-word packing ahead of its DXT divide. Plain direct global and KMC diagnostic worse. Final verified best initializes dlp within NEXT and packs only once. Residual prologue callee-saved allocation mismatch plus 2nd height ladder branch-likely and tile-size shifts. Narrowing x/y or assigning truncated value back to arg3 worsens.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796476642.14515,
+  "score_before": 5590,
+  "score_after": 3585,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
+ },
+ {
+  "function": "drawHudSprite",
+  "text": "3585\u21923520: explicit signed shift pair for first height ladder recovers s2 for argument carrier. Second shift pair 3530, second ladder if/else 6810, reordering x/y copies ties and fixes neither ordering nor allocation. Palette still in s1 (target s3) and packet cursor / sync literal allocation differs throughout.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796481334.963082,
+  "score_before": 3585,
+  "score_after": 3520,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
+ },
+ {
+  "function": "drawHudSprite",
+  "text": "Low progress after 35 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 12; 204 differing rows (3 opcode, 190 register, 2 operand, 2 reordered, 3 inserted, 4 deleted; advisory).\nTarget: lw $s4, 0x48($sp)\nCandidate: lw $s3, 0x48($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s0, 0x10($sp)\n  = move $s2, $a3\nr T: lw $s4, 0x48($sp) | C: lw $s3, 0x48($sp)\nr T: lw $s3, 0x4c($sp) | C: lw $s1, 0x4c($sp)\nr T: move $fp, $a0 | C: move $s5, $a2\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796483553.045148,
+  "score_before": 2715,
+  "score_after": 2330,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
+ },
+ {
+  "function": "drawHudSprite",
+  "text": "Block-local cursor alias and staging old command pointer before assignment reduced saved score from 2330 to 1930. Target cursor and arg4 carriers now match, arg3/arg5 remain swapped and setup move order differs. Argument alias variants did not improve; advertised repair families had no children.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796486680.0965261,
+  "score_before": 2330,
+  "score_after": 1930,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
+ },
+ {
+  "function": "drawHudSprite",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 11; 95 differing rows (92 register, 3 inserted; advisory).\nTarget: move $s2, $a3\nCandidate: move $s3, $a3\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x14($sp)\n  = sw $s0, 0x10($sp)\nr T: move $s2, $a3 | C: move $s3, $a3\n  = lw $s4, 0x48($sp)\nr T: lw $s3, 0x4c($sp) | C: lw $s2, 0x4c($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796488991.025435,
+  "score_before": 695,
+  "score_after": 695,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
+ },
+ {
+  "function": "drawHudSprite",
+  "text": "Saved 665 (from 695) by making endY u16, which trades its pre-add sign extension for an andi but improves late allocation. X remains s32. Swapped s2/s3 persist; first compare-chain result is in a1 instead of v0, command pointer a2 instead of a1, and later cursor a3 instead of a0/a1. Width ternary and goto exits made branch layout worse. Straight raw s32 dimensions plus explicit casts worsened allocation.\nEndpoint signed/unsigned local narrowing, argument copy permutations, explicit width ternary/goto chains, paired cursor alias.\nu16 endY improved 695 to 665; s16 endY on newer prologue gave 695 but only 82 differing rows, a useful regional alternative.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796490457.735552,
+  "score_before": 695,
+  "score_after": 665,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
+ },
+ {
+  "function": "drawHudSprite",
+  "text": "665 reverified. Width and cursor result allocations plus s2/s3 remain off. Local command increment spelling ties or worsens; s16 endY 760, u16 endX 700, and compiler 0004 10340. Caller-saves and omit-frame-pointer flags tie.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796493771.148556,
+  "score_before": 665,
+  "score_after": 665,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
+ },
+ {
+  "function": "drawHudSprite",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 14; 83 differing rows (79 register, 3 inserted, 1 deleted; advisory).\nTarget: move $fp, $a0\nCandidate: move $s5, $a2\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lw $s4, 0x48($sp)\n  = lw $s3, 0x4c($sp)\nr T: move $fp, $a0 | C: move $s5, $a2\nr T: move $s6, $a1 | C: move $s7, $s2\nr T: move $s5, $a2 | C: move $s6, $a1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nFinal independent end-coordinate trials on ae97f17717197319594c: both sums as u32 and signed/reversed Y sum scored 620; reordering the Y mask/OR scored 795 vs 590 baseline. Avoid repeating those type/order switches.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796497964.978394,
+  "score_before": 665,
+  "score_after": 590,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
+ },
+ {
+  "function": "drawHudSprite",
+  "text": "Live SN 0001 -G0 -mips3 -O1 -mgas -meb -mhard-float 590\u2192570, attempt 1236950640547, 552 target instructions. Keep same formal integer widths and copy actual X, Y, signed width, signed height in ABI order before command generation. This fixes four entry register/move rows. First height raw direct roles tie; true nested sign extension or equal input arms worsen. The two extra instructions at current570 are sra v0,v0,16 immediately before X end-coordinate sum and andi a2,v0,0xffff after Y end-coordinate sum. Target adds raw preserved s5/s7 to coordinate, then uses only masked low bits. Rebinding raw s32 formals with explicit original s16 consumers was diagnostic and scored1424\u20131812, no ABI change saved. Same-width modular endpoint variants 600\u20131534. Matched callers pass exactly signed halfword-loaded dimensions or small constants. In global.c the two current width chain result pseudos93/95 (12 refs/34 live each) favor a1 rather than target v0 due earlier allocation; cursor131 uses a3 (17 refs/88 live), intended a0 for first phase and a1 later. Mirrored localization of existing full width result into GNU store RHS and actual typed cursor claims grouped per command phase tied570 or regressed; no inserted/duplicate writes. Remaining large allocation and two endpoint insertions need a new real lifetime lever.",
+  "by": "manual-3489bf6439134403",
+  "created_at": 1796499418.6376781,
+  "score_before": 590,
+  "score_after": 570,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
+ },
+ {
+  "function": "drawHudSprite",
+  "text": "Saved best 540, but identical text rechecked at 795 on first patch comparison. Moving the height copy first produced 560 with an entry move-order regression; widening endY alone produced 590, and using original formal inputs in the rectangle command damaged allocation. Look at the rectangle left-edge source: the F2 width pack likely leaves a partial sign-extension feeding the later addition instead of the target's direct saved-register add.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796505819.9487412,
+  "score_before": 540,
+  "score_after": 540,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
+ },
+ {
+  "function": "drawHudSprite",
+  "text": "540\u2192470 by using full-width unsigned E4 coordinate sums, with signed width and unsigned short height. Final diff remains 54 register rows and 2 extra instructions. Adding separate signed copies of the formals scored 1674; explicit F5 pointer update 1140; replacing F2 height shift with multiplication scored 495 from 470.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796507158.176254,
+  "score_before": 540,
+  "score_after": 470,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
+ },
+ {
+  "function": "drawHudSprite",
+  "text": "Verified best 470. Diff first swaps F550 packet pointer a1\u2192a2; the only extra ops are sra width and andi height before E4 additions (target uses s5 and s7 directly).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796511062.7614841,
+  "score_before": 470,
+  "score_after": 470,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
+ },
+ {
+  "function": "drawHudSprite",
+  "text": "Verified 470. F550/F540 packet pointers compete with the width-ladder result (target a1/v0, candidate a2/a1). Width-ladder ternary scored 2270; explicit dlp access tied. 62 word-formal/E4 carrier combinations did not beat 470; alternate defaults were >18000, and -fno-schedule-insns tied. Two extra extensions remain before E4 sums.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796513829.300361,
+  "score_before": 470,
+  "score_after": 470,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
+ },
+ {
+  "function": "drawHudSprite",
+  "text": "Current baseline verified at 470: 54 register rows plus two inserted instructions. Assignment-at-use in the load-block arithmetic tied with identical diff; unsigned narrowing worsened (1030\u201310399).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796523481.190549,
+  "score_before": 470,
+  "score_after": 470,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
+ },
+ {
+  "function": "drawHudSprite",
+  "text": "Best remains db131451982ab8b36d66 at 470. Only non-register differences are redundant sign-extension and andi before the two end-coordinate adds. Using raw s32 parameters in both adds removed those late differences but extended live ranges across osViSetSpecialFeatures and changed the frame to 0x40 plus many earlier regs (1672); narrow intermediates in the adds scored 500\u2013760. Destination/temp reuse permutations did not improve.\ns32 raw end-coordinate inputs in both adds; narrowing the sums; reused command pointer/OR temporaries.\nNo improvement; raw s32 path fixes late arithmetic but introduces a live-range spill.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796527774.967844,
+  "score_before": 470,
+  "score_after": 470,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
+ },
+ {
+  "function": "drawHudSprite",
+  "text": "Signed endY cast 570, worse than saved 470; local s16 coordinates and one raw height made allocation worse. Raw width/height uses plus widened declarations tested combinatorially, min 570 from the signed-endY base. Alternate compiler defaults scored >=19372. End-coordinate adds consume only low 14 bits; target uses raw carriers, but na\u00efve raw uses keep both raw and narrowed temporaries alive across VI call.\nCombined parameter/local width and raw end-coordinate add alternatives.\nNo improvement over saved 470; retaining raw and narrowed values inflated frame and disturbed prior command registers.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796532529.6107268,
+  "score_before": 570,
+  "score_after": 570,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
+ },
+ {
+  "function": "drawHudSprite",
+  "text": "Verified 470 (552 vs 554 instructions): extra sra and andi before endX/endY sums; remaining mismatches predominantly command-pointer/scratch allocation. u16 endX 500; raw endX/EndY via incoming names with widened formals and/or explicit dlp for texture rectangle did not improve in 15 judged combinations. Direct assignment in NEXT(temp_v1_16) scored 575. Next step: test a paired rewrite of F200 and E400 dimensions using a common wide width/height carrier and explicit narrowing only for F200, preserving signed-local uses in the earlier tile commands.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796534266.736873,
+  "score_before": 500,
+  "score_after": 470,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
+ },
+ {
+  "function": "drawHudSprite",
+  "text": "Verified best remains 470. Shared F200/E400 cursor with raw incoming narrow arguments scored 1419 and added stack spills; isolated explicit dlp accesses and widened formals matched baseline output, changing narrow locals regressed. Next step: shift the command pointer lifetime at F550 by combining its advance and first word store with a typed command pointer.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796537707.3834538,
+  "score_before": 470,
+  "score_after": 470,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
+ },
+ {
+  "function": "drawHudSprite",
+  "text": "Typed F550 pointer explicit load/advance unchanged; postincrement 925 vs 470. Narrow end sums 910. Widening and raw incoming sums with explicit depth/height casts (31 combinations) no improvement. Extra sign/zero extension in rectangle end sums remains.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796539008.9405289,
+  "score_before": 470,
+  "score_after": 470,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
+ },
+ {
+  "function": "drawHudSprite",
+  "text": "Saved 470 remains (54 register rows and two extra extensions in rectangle end coordinates). Raw short inputs for end sums caused spills (1504); widening both incoming dimensions on that variant removed the two isolated extra end-sum instructions but changed frame and branch code (1672). Local type/order/source reuse yielded no improvement.\nBoth end sums sourced directly from incoming dimensions; also tested both dimensions as s32 incoming while preserving short locals.\nThe s32-input variant removed isolated rectangle extensions, but introduced frame/branch regressions. Saved best retains original signature.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796550098.738855,
+  "score_before": 470,
+  "score_after": 470,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
+ },
+ {
+  "function": "drawHudSprite",
+  "text": "Saved 470 (54 register rows and two extra narrow extensions in the end sums). Signed narrow sums 850/910, unsigned 16-bit sums 575, explicit sign-mask shift 1010, direct parameter substitutions in both sums and tile dimensions including widened form were permuted (31 exact tests, no gain). Local families also retained baseline. Next step: isolate the second tile command's long-lived packet pointer allocation, independent of end-sum width.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796555647.165884,
+  "score_before": 470,
+  "score_after": 470,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
+ },
+ {
+  "function": "drawHudSprite",
+  "text": "Verified best 470; both tile words retain pointer in a2 instead of a1, and first width OR chain uses a1 instead of v0. Ternary for first width chain added 20 extensions (2270); do/while scoping around first command or the OR chain did not improve. Two extra rectangle end extensions remain.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796556833.334595,
+  "score_before": 470,
+  "score_after": 470,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
+ },
+ {
+  "function": "drawHudSprite",
+  "text": "Best 470 restored: 54 register rows and two extra extensions at end sums. First width ternary with explicit s32 width (rather than comparing s16 at each arm) scored 1095 and disrupted the preceding depth allocation. Second tile OR operand reversal and pointer cast were byte-neutral. Scratch repair family declined unsupported syntax.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796571635.951078,
+  "score_before": 470,
+  "score_after": 470,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
  }
 ]

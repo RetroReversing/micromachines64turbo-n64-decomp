@@ -1,3 +1,5 @@
+#define LOG2(x) ((x) < 3 ? 1 : (x) < 5 ? 2 : (x) < 9 ? 3 : (x) < 17 ? 4 : (x) < 33 ? 5 : (x) < 65 ? 6 : (x) < 129 ? 7 : (x) < 257 ? 8 : (x) < 513 ? 9 : (x) < 1025 ? 10 : 11)
+#define MAXZ(v) ((v) > 0 ? (v) : 0)
 /* machine draft (m2c) with cached &gfxCursor pointer */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -66,7 +68,6 @@ void drawHudSprite(s32 arg0_in, s32 arg1_in, s16 arg2_in, s16 arg3_in, s32 arg4,
     void *temp_v1_8;
     void *temp_v1_9;
   u32 guard_value_3;
-  void **dlp;
 #define NEXT(t) { void **p = &gfxCursor; void *cmd = *p; *p = (s8 *)cmd + 8; t = cmd; }
   arg0=arg0_in; arg1=arg1_in; arg2=arg2_in; arg3=arg3_in;    NEXT(temp_v1);
     (*(s32 *)((s8 *)temp_v1 + 0)) = 0xE7000000;
@@ -122,46 +123,8 @@ void drawHudSprite(s32 arg0_in, s32 arg1_in, s16 arg2_in, s16 arg3_in, s32 arg4,
     (*(s32 *)((s8 *)temp_v1_15 + 4)) = arg4;
     NEXT(temp_v1_16);
     (*(s32 *)((s8 *)temp_v1_16 + 0)) = 0xF5500000;
-    {
-        s32 depth = arg3;
-        var_v1 = depth < 3 ? 0x07004000 : depth < 5 ? 0x07008000 : depth < 9 ? 0x0700C000 :
-            depth < 0x11 ? 0x07010000 : depth < 0x21 ? 0x07014000 : depth < 0x41 ? 0x07018000 :
-            depth < 0x81 ? 0x0701C000 : depth < 0x101 ? 0x07020000 : depth < 0x201 ? 0x07024000 :
-            ({ s32 suffix = -(depth >= 0x401) & 0x0702C000; suffix | 0x07028000; });
-    }
-    var_v0 = var_v1 | 0x10;
-    if (arg2 >= 3) {
-        var_v0 = var_v1 | 0x20;
-        if (arg2 >= 5) {
-            var_v0 = var_v1 | 0x30;
-            if (arg2 >= 9) {
-                var_v0 = var_v1 | 0x40;
-                if (arg2 >= 0x11) {
-                    var_v0 = var_v1 | 0x50;
-                    if (arg2 >= 0x21) {
-                        var_v0 = var_v1 | 0x60;
-                        if (arg2 >= 0x41) {
-                            var_v0 = var_v1 | 0x70;
-                            if (arg2 >= 0x81) {
-                                var_v0 = var_v1 | 0x80;
-                                if (arg2 >= 0x101) {
-                                    var_v0 = var_v1 | 0x90;
-                                    if (arg2 >= 0x201) {
-                                        var_v0 = var_v1 | 0xA0;
-                                        if (arg2 >= 0x401) {
-                                            var_v0 = var_v1 | 0xB0;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
+    var_v0 = 0x07000000 | (LOG2(arg3) << 14) | (LOG2(arg2) << 4);
     (*(s32 *)((s8 *)temp_v1_16 + 4)) = var_v0;
-    dlp = &gfxCursor;
     NEXT(temp_v1_17);
     (*(s32 *)((s8 *)temp_v1_17 + 0)) = 0xE6000000;
     (*(s32 *)((s8 *)temp_v1_17 + 4)) = 0;
@@ -181,11 +144,9 @@ void drawHudSprite(s32 arg0_in, s32 arg1_in, s16 arg2_in, s16 arg3_in, s32 arg4,
     if ((arg2 / 16) > 0) {
         var_v0_3 = (var_v1_2 / (s32) (arg2 / 16)) & 0xFFF;
         (*(s32 *)((s8 *)temp_v1_18 + 4)) = (var_a0 | var_v0_3);
-        dlp = &gfxCursor;
     } else {
         var_v0_3 = var_v1_2 & 0xFFF;
         (*(s32 *)((s8 *)temp_v1_18 + 4)) = (var_a0 | var_v0_3);
-        dlp = &gfxCursor;
     }
     NEXT(temp_v1_19);
     (*(s32 *)((s8 *)temp_v1_19 + 0)) = 0xE7000000;
@@ -195,57 +156,13 @@ void drawHudSprite(s32 arg0_in, s32 arg1_in, s16 arg2_in, s16 arg3_in, s32 arg4,
       *p = (s8 *)tmp + 8;
       temp_v1_20 = tmp; }
     (*(s32 *)((s8 *)temp_v1_20 + 0)) = (s32) (((((s32) (((s32) (arg2 << 0x10) >> 0x11) + 7) >> 3) & 0x1FF) << 9) | 0xF5400000);
-    {
-        s32 height = (s16)arg3;
-        var_v1_3 = height < 3 ? 0x4000 : height < 5 ? 0x8000 : height < 9 ? 0xC000 :
-            height < 0x11 ? 0x10000 : height < 0x21 ? 0x14000 : height < 0x41 ? 0x18000 :
-            height < 0x81 ? 0x1C000 : height < 0x101 ? 0x20000 : height < 0x201 ? 0x24000 :
-            ({ s32 suffix = -(height >= 0x401) & 0x2C000; suffix | 0x28000; });
-    }
-    var_v0_4 = var_v1_3 | 0x10;
-    if (arg2 >= 3) {
-        var_v0_4 = var_v1_3 | 0x20;
-        if (arg2 >= 5) {
-            var_v0_4 = var_v1_3 | 0x30;
-            if (arg2 >= 9) {
-                var_v0_4 = var_v1_3 | 0x40;
-                if (arg2 >= 0x11) {
-                    var_v0_4 = var_v1_3 | 0x50;
-                    if (arg2 >= 0x21) {
-                        var_v0_4 = var_v1_3 | 0x60;
-                        if (arg2 >= 0x41) {
-                            var_v0_4 = var_v1_3 | 0x70;
-                            if (arg2 >= 0x81) {
-                                var_v0_4 = var_v1_3 | 0x80;
-                                if (arg2 >= 0x101) {
-                                    var_v0_4 = var_v1_3 | 0x90;
-                                    if (arg2 >= 0x201) {
-                                        var_v0_4 = var_v1_3 | 0xA0;
-                                        if (arg2 >= 0x401) {
-                                            var_v0_4 = var_v1_3 | 0xB0;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
+    var_v0_4 = (LOG2(arg3) << 14) | (LOG2(arg2) << 4);
     (*(s32 *)((s8 *)temp_v1_20 + 4)) = var_v0_4;
-    dlp = &gfxCursor;
     NEXT(temp_a0);
     (*(s32 *)((s8 *)temp_a0 + 0)) = 0xF2000000;
-    { u32 w = (((((s32)((u32)arg2 << 16) >> 14) - 4) & 0xFFF) << 12);
-      u32 h = ((((s32)((u32)arg3 << 16) >> 14) - 4) & 0xFFF);
-      (*(s32 *)((s8 *)temp_a0 + 4)) = w | h; }
+    (*(s32 *)((s8 *)temp_a0 + 4)) = ((((arg2 - 1) << 2) & 0xFFF) << 12) | (((arg3 - 1) << 2) & 0xFFF);
     NEXT(temp_a2);
-    { u32 endX = (u32)arg0 + (s32)arg2;
-      u32 x = (((endX * 4) & ((s32) ~(s16) (endX * 4) >> 31) & 0xFFF) << 12);
-      u32 endY = (u32)arg1 + (u16)arg3;
-      u32 y = ((endY * 4) & ((s32) ~(s16) (endY * 4) >> 31) & 0xFFF) | 0xE4000000;
-      (*(s32 *)((s8 *)temp_a2 + 0)) = x | y; }
+    (*(s32 *)((s8 *)temp_a2 + 0)) = 0xE4000000 | ((MAXZ((s16)((arg0 + arg2) << 2)) & 0xFFF) << 12) | (MAXZ((s16)((arg1 + arg3) << 2)) & 0xFFF);
     temp_a3 = arg0 * 4;
     (*(s32 *)((s8 *)temp_a2 + 4)) = (s32) ((((arg0 * 4) & ((s32) ~temp_a3 >> 0x1F) & 0xFFF) << 0xC) | ((arg1 * 4) & ((s32) ~(s16) (arg1 * 4) >> 0x1F) & 0xFFF));
     { void **p = &gfxCursor;
