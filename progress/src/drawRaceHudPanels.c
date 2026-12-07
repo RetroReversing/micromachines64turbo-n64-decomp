@@ -8,7 +8,7 @@ s32 drawSpriteRect();
 s32 func_80061AD4();
 s32 drawRaceTimeHud();
 s32 drawTextureVariant();
-s32 func_800638D4();
+s32 drawRacerPanelBackground();
 s32 drawRaceHudSlotPanel();
 u32 getRacerSlotPackedValue();
 s32 drawRaceRankList();
@@ -214,7 +214,7 @@ typedef struct
       {
         var_t1 = 0xC;
       }
-      func_800638D4(var_t1 & 0xFF, var_t0_3 & 0xFF, 8U, (var_t0_3 >> 8) & 0xFF);
+      drawRacerPanelBackground(var_t1 & 0xFF, var_t0_3 & 0xFF, 8U, (var_t0_3 >> 8) & 0xFF);
       var_t0_2 = 0x100;
       if (D_8009328E == 0)
       {
@@ -316,7 +316,7 @@ typedef struct
       } while (temp_v1_18);
       drawRaceRankList(*((u8 *) D_80093277), D_800BD319);
       var_t0_3 = getRacerSlotPackedValue(0);
-      func_800638D4(D_802083F3, var_t0_3 & 0xFF, *((u8 *) D_80093277), (var_t0_3 >> 8) & 0xFF);
+      drawRacerPanelBackground(D_802083F3, var_t0_3 & 0xFF, *((u8 *) D_80093277), (var_t0_3 >> 8) & 0xFF);
     }
 
   }

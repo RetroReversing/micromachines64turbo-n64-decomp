@@ -1,5 +1,3 @@
-#define sp1C (*(volatile s32 *)(sp + 0x04))
-#define sp36 (*(u16 *)(sp + 0x1E))
 extern s16 cameraOffsetVec[2];
 s32 func_8005E520();
 void emitQuadBatch(s32, s32);
@@ -23,172 +21,95 @@ extern u16 D_8011EB52;
 extern f32 D_80125010;
 void func_800DFB34(s32 arg0)
 {
-  u8 sp[0x10];
-  s32 *sp2C;
-  void *sp44;
-  s32 sp3C;
-  s32 sp24;
-  s32 sp4C;
-  s32 temp_a0;
-  s32 temp_a0_2;
-  s32 temp_a1;
-  s16 temp_a1_2;
-  s16 temp_a2;
-  s16 temp_t0;
-  s16 temp_v0_2;
-  u16 temp_a3;
-  s32 temp_s4;
-  s32 temp_s5;
-  s32 temp_v0;
-  s32 temp_v0_3;
-  s32 temp_v0_4;
-  s32 temp_v0_5;
-  s32 sp54;
-  s32 temp_v0_6;
-  s32 temp_v0_7;
-  s32 var_s0;
-  s32 var_s1;
-  s32 var_s2;
-  s32 var_s3;
-  s32 var_s6;
-  s32 var_v0;
-  u8 temp_v1;
-  int temp;
-  var_s0 = arg0 & 0xFF; temp_v0 = var_s0 * 0x8C;
-  sp2C = *((s32 **) (gTrackSlotRecords + temp_v0));
-  sp36 = 0;
-  var_s0 = 0;
-  temp_s5 = *((u16 *) (D_8011AEBC + temp_v0)); temp_v0_2 = temp_s5 - 5;
-  D_8011AEA4 = temp_v0_2;
-  temp = ((s16) ((s32) D_80125010)) - temp_v0_2;
-  temp_v0_3 = temp;
-  var_s2 = 0;
-  if (temp_v0_3 > 0)
-  {
-    if (temp_v0_3 < (0x64 & 0xFF))
-    {
-      return;
-    }
-    goto block_4;
-  }
-  if ((D_8011AEA4 - ((s16) ((s32) D_80125010))) >= 0x64)
-  {
-    block_4:
-    var_s6 = 0x14C;
+    s32 x;
+    s32 y;
+    s32 *tex;
+    u16 texPos;
+    u32 index;
+    char *table;
+    u32 offset;
+    s32 dy;
+    u16 n;
+    u16 count;
+    s32 size;
+    s32 half;
+    s32 row;
+    s32 col;
+    s32 off;
+    s16 vx;
+    s16 vy;
+    s32 d;
+    s32 rec;
 
-    if (D_800C2EB4 != 0)
-    {
-      var_s6 = wobbleScale - 0x1000;
-      var_v0 = var_s6;
-      if (var_s6 < 0)
-      {
-        var_v0 = wobbleScale - 0xFE1;
-      }
-      temp_v0_7 = (var_v0 >> 5) * 2; var_s6 = temp_v0_7 + 0x14C;
-      sp1C = ((s32) wobbleOffsetX) / 2;
-      sp1C += cameraOffsetVec[0];
-      sp24 = ((s32) wobbleOffsetY) / 2;
-      sp24 += cameraOffsetVec[1];
+    off = (arg0 & 0xFF) * 0x8C;
+    tex = *(s32 **)(gTrackSlotRecords + off);
+    texPos = 0;
+    n = 0;
+    D_8011AEA4 = *(u16 *)(D_8011AEBC + off) - 5;
+    count = 0;
+    d = (s16)(s32)D_80125010 - D_8011AEA4;
+    if (d > 0) {
+        if (d < 100) return;
+    } else if (D_8011AEA4 - (s16)(s32)D_80125010 < 100) {
+        return;
     }
-    else
-    {
-      sp1C = cameraOffsetVec[0];
-      do
-      {
-        sp24 = cameraOffsetVec[1];
-      }
-      while (0);
+    size = 0x14C;
+    if (D_800C2EB4 != 0) {
+        size = ((wobbleScale - 0x1000) / 32) * 2 + 0x14C;
+        x = wobbleOffsetX / 2;
+        x += cameraOffsetVec[0];
+        y = wobbleOffsetY / 2;
+        y += cameraOffsetVec[1];
+    } else {
+        x = cameraOffsetVec[0];
+        y = cameraOffsetVec[1];
     }
-    temp_s4 = var_s6 / 2;
-    var_s3 = 0;
-    temp_v0_3 = arg0 & 0xFF; sp3C = temp_v0_3 * 0x23;
-    loop_goto_1:
-    {
-      var_s1 = 0;
-      temp_s5 = sp3C * 4;
-      sp44 = temp_s5 + gTrackCellTables;
-      sp4C = var_s3 * 0xB;
-      sp54 = (var_s6 ^ 0) * (var_s3 - 5);
-      for (;;)
-      {
-        temp = sp4C + var_s1;
-        temp_v1 = ((u8 *) sp44)[temp];
-        if (temp_v1 != 0)
-        {
-          if (temp_v1 == 2)
-          {
-            func_8005E520(D_20899F0, sp36, var_s2 & 0xFF, 0x20, 0x20);
-          }
-          else
-          {
-            func_8005E520(sp2C, sp36, var_s2 & 0xFF, 0x20, 0x20);
-            sp2C += 128;
-          }
-          sp36 += 0x40;
-          temp_a0 = ((((var_s1 - 5) * var_s6) + (*((u16 *) (D_8011AEB8 + temp_s5)))) + D_8011EB50) + sp1C;
-          D_8011AEA0 = temp_a0;
-          temp_a1 = (((*((u16 *) (D_8011AEBA + temp_s5))) + sp54) + D_8011EB52) + sp24;
-          D_8011AEA2 = temp_a1;
-          D_8011EAD0[var_s0 & 0xFFFF] = temp_a0 - temp_s4;
-          D_8011EB10[var_s0 & 0xFFFF] = (temp_a2 = temp_a1 - temp_s4);
-          temp_a3 = var_s0 + 1;
-          temp_a0_2 = temp_a0 + temp_s4;
-          D_8011EAD0[temp_a3 & 0xFFFF] = temp_a0 + temp_s4;
-          D_8011EB10[temp_a3 & 0xFFFF] = temp_a2;
-          D_8011EAD0[(temp_a3 + 1) & 0xFFFF] = temp_a0 + temp_s4;
-          ;
-          D_8011EB10[(temp_a3 + 1) & 0xFFFF] = temp_a1 + temp_s4;
-          D_8011EAD0[(temp_a3 + 2) & 0xFFFF] = temp_a0 - temp_s4;
-          D_8011EB10[(temp_a3 + 2) & 0xFFFF] = temp_a1 + temp_s4;
-          var_s2 += 1;
-          var_s0 = temp_a3;
-          var_s0 += 3;
-          if ((var_s2 & 0xFFFF) == 8)
-          {
-            emitQuadBatch(D_8011AEA4, var_s2 & 0xFF);
-            do
-            {
-              var_s2 = 0;
+    half = size / 2;
+    row = 0;
+    do {
+    { u32 t = arg0 & 0xFF; index = t * 35; }
+outer:
+        col = 0;
+        rec = index * 4;
+        table = gTrackCellTables + rec;
+        offset = row * 11;
+        dy = (row - 5) * size;
+        do {
+            if (table[offset + col] != 0) {
+                if (table[offset + col] == 2) {
+                    func_8005E520(D_20899F0, texPos, count & 0xFF, 0x20, 0x20);
+                } else {
+                    func_8005E520(tex, texPos, count & 0xFF, 0x20, 0x20);
+                    tex += 128;
+                }
+                texPos += 0x40;
+                vx = D_8011AEA0 = (col - 5) * size + *(u16 *)(D_8011AEB8 + rec) + D_8011EB50 + x;
+                vy = D_8011AEA2 = *(u16 *)(D_8011AEBA + rec) + dy + D_8011EB52 + y;
+                D_8011EAD0[n] = vx - half;
+                D_8011EB10[n] = vy - half;
+                n++;
+                D_8011EAD0[n] = vx + half;
+                D_8011EB10[n] = vy - half;
+                n++;
+                D_8011EAD0[n] = vx + half;
+                D_8011EB10[n] = vy + half;
+                n++;
+                D_8011EAD0[n] = vx - half;
+                D_8011EB10[n] = vy + half;
+                n++;
+                count++;
+                if (count == 8) {
+                    emitQuadBatch(D_8011AEA4, count & 0xFF);
+                    count = 0;
+                    n = 0;
+                }
             }
-            while (0);
-            var_s0 = 0;
-          }
-        }
-        do
-        {
-          do
-          {
-            var_s1 += 1;
-          }
-          while (0);
-        }
-        while (0);
-        if (var_s1 < 0xB)
-        {
-          continue;
-        }
-        break;
-      }
-
-      do
-      {
-        do
-        {
-          var_s3 += 1;
-        }
-        while (0);
-      }
-      while (0);
+            col++;
+        } while (col < 11);
+        row++;
+        if (row < 11) goto outer;
+    } while (0);
+    if (count != 0) {
+        emitQuadBatch(D_8011AEA4, count & 0xFF);
     }
-
-    if (var_s3 < 0xB)
-    {
-      goto loop_goto_1;
-    }
-    if (var_s2 & 0xFFFF)
-    {
-      emitQuadBatch(D_8011AEA4, var_s2 & 0xFF);
-    }
-  }
 }
-

@@ -30,14 +30,12 @@ inline static int inline_fn2()
   return 4;
 }
 
-void func_800638D4(s32 arg0, u8 arg1, u8 arg2, u8 arg3)
+/* Draws one racer's HUD panel background as display-list commands: a textured rect strip for the slot, or several rows when multiRow is set. */
+void drawRacerPanelBackground(s32 slotIndex, u8 count, u8 rowIndex, u8 multiRow)
 {
-  s32 key;
   u32 e4;
-  s16 var_14 = 0x14;
-  s16 var_19 = 0x19;
-  u8 sp1F;
-  s32 var_a1;
+  s16 baseX = 0x14;
+  s16 baseY = 0x19;
   void *temp_a0;
   void *temp_v0;
   void *temp_v0_10;
@@ -153,7 +151,7 @@ void func_800638D4(s32 arg0, u8 arg1, u8 arg2, u8 arg3)
   *((s32 *) (((char *) temp_v1_14) + 0)) = 0xB3000000;
   *((s32 *) (((char *) temp_v1_14) + 4)) = 0xFC00FC00;
   e4 = 0xE4000000;
-  drawIndexedSprite(0x20, 0x19, arg0 & 0xFF);
+  drawIndexedSprite(0x20, 0x19, slotIndex & 0xFF);
   temp_v0_3 = gfxCursor[0];
   gfxCursor[0] = temp_v0_3 + 8;
   *((s32 *) (((char *) temp_v0_3) + 0)) = 0xE7000000;
@@ -222,7 +220,7 @@ void func_800638D4(s32 arg0, u8 arg1, u8 arg2, u8 arg3)
   gfxCursor[0] = temp_v1_21 + 8;
   *((s32 *) (((char *) temp_v1_21) + 0)) = (  {
     u32 b = 0xAC000;
-    (((((arg2 & 0xFF) * 0x38) + 0x74) & 0xFFF) | e4) | b;
+    (((((rowIndex & 0xFF) * 0x38) + 0x74) & 0xFFF) | e4) | b;
   }
 );
   *((s32 *) (((char *) temp_v1_21) + inline_fn2())) = 0x6C094;
@@ -253,12 +251,12 @@ void func_800638D4(s32 arg0, u8 arg1, u8 arg2, u8 arg3)
     *((s32 *) (((char *) temp_v0_15) + 0)) = 0xE7000000;
     *((s32 *) (((char *) temp_v0_15) + 4)) = 0;
     { u8 i;
-    if (arg3 == 0)
+    if (multiRow == 0)
     {
       {
         gRawWords(gfxCursor[0]++, (        {
           u32 _x = 0x7C000;
-          u32 _y = (arg1 + 0x28) * inline_fn2();
+          u32 _y = (count + 0x28) * inline_fn2();
           _y |= e4;
           _y | _x;
         }
@@ -269,19 +267,19 @@ void func_800638D4(s32 arg0, u8 arg1, u8 arg2, u8 arg3)
     }
     else
     {
-      for (i = 0; i < arg1; i++)
+      for (i = 0; i < count; i++)
       {
         temp_a0 = gfxCursor[0];
         gfxCursor[0] = temp_a0 + 8;
         {
-          s32 arg0 = (i & 0xFF) * inline_fn2();
+          s32 slotOffset = (i & 0xFF) * inline_fn2();
           *((s32 *) (((char *) temp_a0) + 0)) = (          {
-            u32 _x = (var_14 + 0xB) << 0xE;
-            u32 _y = (((var_19 + ((short) (arg0 + 0x12))) * 4) & 0xFFF) | 0xE4000000;
+            u32 _x = (baseX + 0xB) << 0xE;
+            u32 _y = (((baseY + ((short) (slotOffset + 0x12))) * 4) & 0xFFF) | 0xE4000000;
             _x | _y;
           }
 );
-          *((s32 *) (((char *) temp_a0) + inline_fn2())) = (((var_14 + 9) << 5) << 9) | (((var_19 + ((short) (arg0 + 0xF))) * 4) & 0xFFF);
+          *((s32 *) (((char *) temp_a0) + inline_fn2())) = (((baseX + 9) << 5) << 9) | (((baseY + ((short) (slotOffset + 0xF))) * 4) & 0xFFF);
           temp_v1_28 = gfxCursor[0];
           gfxCursor[0] = temp_v1_28 + 8;
           *((s32 *) (((char *) temp_v1_28) + 0)) = 0xB4000000;
@@ -317,4 +315,3 @@ void func_800638D4(s32 arg0, u8 arg1, u8 arg2, u8 arg3)
   *((s32 *) (((char *) temp_v0_17) + 0)) = 0xE7000000;
   *((s32 *) (((char *) temp_v0_17) + inline_fn2())) = 0;
 }
-
