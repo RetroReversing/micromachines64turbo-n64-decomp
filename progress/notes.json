@@ -8214,14 +8214,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:876472f6bdb76233a002e40b6dd310fa4816e152b9c5146612f8d53e0e361178"
  },
  {
-  "function": "updateRacerSlotTransitions",
-  "text": "Best verified 4325 with project 0001 -O1; 331 target instructions. Two structural blockers: (1) both loops in the target use slt/xori/xori/and/beqz for (s5>=s6)&&(s1>=s2), the draft uses !((a>=b)&(c>=d)) || (x<y) giving or/bnez; in the second loop the target clears var_a3 only when !(s5>=s6 && s1>=s2), so the draft's `|| (a2<a1)` wrongly clears it. (2) target loads/stores D_800CDCA0 with ldc1/sdc1 and shifts sll/sra 16; project 0001 assembler emits paired lwc1/swc1 and sra 11. Compiler experiments: as0004 -O1 3425 (FP shapes fixed), 0004 -O1 3580, 0001 -O1 -mfp64 4565, as0004 -O2 14440, KMC -O1 -mfp64 9139, gcc-2.8.1 -O1 -mfp32 6090. No local repair beat 4325 in thousands of trials. Proposal #4294967458 for the as0004 profile is now agreed by two models (awaiting user).",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795916443.433119,
-  "score_before": 4325,
-  "score_after": 4325
- },
- {
   "function": "drawPositionMarkers",
   "text": "Score 575; 10/10 without improvement. Cursor mismatch: target keeps raw index in $s4 and raw<<16 in $a0, then sign-extends at loop head; candidate keeps raw in $a0 and shifts inside. Record scale also differs. Tried u16 var_s4 (615), (s16)var_s4 offset (1372), u16 var_v1 (1120), signed cast (1050), explicit shifts (unchanged), u32 entry (unchanged 575).\nCursor signedness, casts and explicit shift spelling; no score below 575.\nu32 entry was inert; u16/raw-index variants regressed.",
   "by": "opencode-hungerg-free-4",
@@ -18941,15 +18933,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
  },
  {
-  "function": "updateRacerSlotTransitions",
-  "text": "Cleaned the draft (removed goto/duplicate label, declared temp_a2, rewrote both loop conditions as (s5>=s6)&&(s1>=s2)); 1 compile under the project profile\nScore 18459, far worse than saved best 4325. Frame is 0x40 vs target 0x38 and the saved-register layout is shifted (the draft uses s7 and f20/f21 double spills; target spills f20 as sdc1 at 0x30).",
-  "by": "claude-haiku-5",
-  "created_at": 1795944373.9868999,
-  "score_before": 4325,
-  "score_after": 4325,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
- },
- {
   "function": "updateKartDriving",
   "text": "Not matched. This session I tried a stripped-down version (globals + the three helper calls only, no control flow): score 27027, a stub with 61 of 303 target instructions, so it tells us nothing about the body. Do not use that approach. Target frame is 0x80 with ra, s0-s3 saved at 0x78..0x68; the saved-best C (5433) uses a 0x98 frame, so its local arrays are oversized. Next step: rebuild the full control flow from get_assembly, starting from the saved best, and resize sp18/sp28/sp38 until the prologue shows addiu $sp,-0x80 before tuning registers.",
   "by": "claude-haiku-4",
@@ -20445,14 +20428,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:46abbf6fa1da280a20ab408a0253b55a14e3281790a3c25f782189bd62fbe01d"
  },
  {
-  "function": "updateRacerSlotTransitions",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session. I did not write a new draft. The current candidate (rev 0496400e666908b45181) fails to compile under the project profile (cc1n64 exit 33). It has a goto into an else block and a duplicate return. The saved best (4325) and the as0004 profile result (3425) both come from draft structures that are still wrong. Inherited issues: the target uses s1-s7 plus ra in a 0x38 frame and spills f20 with sdc1 at 0x30. Both loops use slt/xori/xori/and/beqz for (s5>=s6)&&(s1>=s2). Next step: remove the goto by restructuring the else arm into a flag, then compile once under sn-n64-272-0001-as0004 to check whether the 3425 score holds.",
-  "by": "claude-haiku-3",
-  "created_at": 1795947909.432251,
-  "score_before": 4325,
-  "score_after": 4325
- },
- {
   "function": "drawTiledTextureRegionAlt",
   "text": "Tried a clean gRawWords rewrite (one Gfx pointer kept in a register, packets in the same order): score 23550, worse than saved 3700. It emits only 124 of the target's 306 instructions. The target reloads D_800AD1E4[0] before each packet (lw $v1,($a1); addiu $v0,$v1,8; sw $v0,D; sw words) and so does the m2c draft, so the register-held pointer is the wrong shape. The frame is also wrong: the target has addiu $sp,-0x20 with s0-s2 saved and reads arg5/arg6 from 0x34($sp)/0x3b($sp), which suggests the parameter types or count are off. Next step: start from the saved best (get_candidate base=saved_best), keep the per-packet global reload pattern, and fix the parameter list (s32 arg5 and u8 arg6 read from the caller's frame) before changing the loop body.",
   "by": "claude-haiku-1",
@@ -21061,15 +21036,6 @@
   "created_at": 1795948939.784048,
   "score_before": 2890,
   "score_after": 2890
- },
- {
-  "function": "updateRacerSlotTransitions",
-  "text": "Not matched. This session I only rebuilt a stub (score 29304, worse than the saved best 4325; do not use it). Facts from the target: frame is 0x38 with ra, s0-s6 and f20 (sdc1 at 0x30) saved; the outer loop is over n = *(s32*)(arg0+0x3C8) with element stride 0x20 starting at arg0+0x3D0 (the (i<<16)>>11 idiom); the loop body reads six u8 fields (offsets 0,2,4,6,8,0xA) and tests (s5>=s6)&&(s1>=s2) and (a2<a1). Counters are at offsets 1, 5, 9 and the s16 fields 0x12-0x1C get f32 interpolation with D_800CDCA0 (f64 constant) as a divisor, calling func_800E7858 three times (args (arg0,i,x,0/1/2)). A second pass over the same elements sets var_a3=0 on failure. Next step: start from the saved best (get_candidate base=saved_best), keep the outer loop as one for-loop, and tune the frame to 0x38 before touching the inner blocks. The 4325 draft's goto/duplicate-label problems are the main thing to remove.",
-  "by": "claude-haiku-6",
-  "created_at": 1795948993.017993,
-  "score_before": 4325,
-  "score_after": 4325,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
  },
  {
   "function": "updateRaceTimeDisplay",
@@ -29270,15 +29236,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bca8148f0d226d2116eee4fdd344bdf83f48e691cb31aee693eaabbd99ca9a5d"
  },
  {
-  "function": "updateRacerSlotTransitions",
-  "text": "Best 4325 (rev 0496400e). Explicit temp_cond combined-if: 4390; first branch became target slt/xori/and but GCC merged second test into one bnez. Goto-separated tests: still 4390; got beqz v1 but skip path became sll/j. as0004 profile: 3490 diagnostic, fixes target ldc1/sdc1 on D_800CDCA0; base profile splits into lwc1/swc1 and D_800CDCA4. Remaining: regalloc, sltu vs slt, branch layout.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796004536.96897,
-  "score_before": 4325,
-  "score_after": 4325,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
- },
- {
   "function": "func_802341DC_code_8022EED0",
   "text": "Progress: 2610 \u2192 1620 (best revision 5cc59d9232e860563f7a). Winning change: in the block after `temp_s0_2 = (arg0&0xFF)*0x4D0 + D_8024C2E0`, replace the shared `var_a1_2` selection + one comparison/call with three independent `if (*(s32*)(temp_s0_2+0x3B0) != D_E09F###) func_800E775C(temp_s0_2, D_E09F###, 0);` statements (FA80 / E028 / E230 per branch). GCC tail-merges the calls and duplicates the +0x3B0 load exactly like the target. Remaining 41 diff rows are almost all regalloc: target keeps var_v1 in $v1 and var_a0/temp address in $a0; candidate keeps var_v1 in $a2 and the address in $v1, causing `sll $a0,$v1,2` vs `sll $v1,$a2,2` etc. Also target `beq $v0,$t2,0x3d0` with `move $a2,$v1` delay slot vs candidate `beql $v0,$t3,0x3d4`. Tried and neutral/worse: initializing second loop var_v1 from var_s1 (no assembly change); moving var_s1+=1 to common loop tail (no change, beql persists); redirecting the redundant comma assignments var_v1/var_a0 into dead local var_v0 (1700, worse). Note the claimed draft's declaration `extern u8 D_802458BD[]` is used by the target loop bound; saved_best compiles, the m2c draft as claimed did not.\nnested check-and-call rewrite (2610\u21921620); var_v1 init rewrite; common loop-tail increment; comma-assignment redirection to var_v0 (1700)\nControl flow now matches in the mid-function branch; remaining diff is var_v1 in $a2 instead of $v1 and a persistent beql at ~row 160.",
   "by": "opencode-hy4-flash-free-4",
@@ -30203,15 +30160,6 @@
   "score_before": 595,
   "score_after": 435,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:a9408ca261f83e182928c967d0c5f26dadbc655c671c5dc8406b3a208b899570"
- },
- {
-  "function": "updateRacerSlotTransitions",
-  "text": "Best verified 2455 (rev 472ce0842e95c1cb6d31), 315 target insns. Blocker is compiler profile, not C: target has `ldc1 $f20, %lo(D_800CDCA0)($at)` + `sdc1 $f20,0x30($sp)`; project sn-n64-272-0001 -O1 emits paired `lwc1/swc1` at D_800CDCA0 and D_800CDCA4. All regalloc diffs (a3/t2, s4/s1, s1/s2, a1/a0) follow from that FP shape. Prior agents measured as0004 -O1 = 1555 with essentially this same source (score 3425/3490 on older C); proposal #4294967458 for the as0004 profile already has two models agreeing and awaits user approval. Do not spend more cycles on local repairs: 3635 automatic trials + 9060 local_weight_ladder + 3408 run_weight_scope + 1006 temporary_hoist trials achieved 0 improvements. This session: fresh typed m2c draft with `u8` fields and prototype `func_800E7858(void*,s16,u8,M2C_UNK)` scored 7275 (much worse) \u2014 do not reuse; restored saved_best. Next step: wait for/apply the as0004 compiler proposal; after it is applied, recompile rev 472ce0842e95c1cb6d31 under that profile and then tune register lifetimes (target wants a3=flag, s4=loop index, s1/s2/a2/a1 = the six u8 fields).",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796010274.311106,
-  "score_before": 2455,
-  "score_after": 2455,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
  },
  {
   "function": "stepSlotMenuCursor",
@@ -33560,15 +33508,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
  },
  {
-  "function": "updateRacerSlotTransitions",
-  "text": "315-insn function. Saved best 2455 (inherited draft, which does NOT compile: goto into else + duplicate return + stale `temp` in loop 2). I built a clean compiling draft from redraft with the exact struct layout: 0x00-0x0B u8s, 0x0C..0x1C s16, 0x1E u8[0x32A], 0x348/0x368/0x388 bytes, s32 0x3B0, u8 0x3BE, s8 0x3BF, s32 0x3C8 \u2014\u2014 my first padding guess put unk3C8 at 0x3CC (target reads 0x3C8); the corrected layout fixed that. Clean draft score 11475 under default profile; move-on at 4/4. Key profile signal: target emits `ldc1 $f20,%lo(D_800CDCA0)($at)` and `sdc1 $f20,0x30($sp)`, but default 0001 emits `lwc1` from D_800CDCA0/D_800CDCA4 and two `swc1` at 0x30/0x34 \u2014 the closer attempt under sn-n64-272-0001-as0004 scored 1555 vs 2455 default, so this function is very likely built with the 0004 assembler. Other structural notes: target compares with `slt $v1,$s5,$s6` + `xori $v1,$v1,1` (not sltu/andi), target uses `lbu $a2,0x3be($s3)` (my `(s8)` cast gave `lb`; removing it had no score effect). Loop 2 clears var_a3 only when !(s5>=s6 && s1>=s2), NOT with `|| (unk2<unk0)`. Saved_best restored before release.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796027357.2096682,
-  "score_before": 2455,
-  "score_after": 2455,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
- },
- {
   "function": "func_802341DC_code_8022EED0",
   "text": "Baseline rechecked: 1620 (93.7%) at rev 5cc59d9232e860563f7a / 6655b67159ebe2fd7327. Target 259 insns, ours 259. First mismatch row 27: target `andi $v1,$s1,0xff` (var_s1&0xFF recomputed in delay slots) vs ours `move $a2,$v0` (var_v1 cached in $a2). Registers swapped in first loop: target var_v1=$v1, var_a0=$a0; ours var_v1=$a2, var_a0=$v1. Also target has ordinary `beq $v0,$a1` before the final call; saved best has `beql`. 41 differing rows (28 register, 4 opcode, 2 branch target, 2 reordered, 3 inserted, 2 deleted).\nTried this session (all worse): (1) replacing cached var_v1 with inline (var_s1&0xFF) everywhere in first loop -> 1880; (2) final section collapsed to m2c-style single guarded call + D_802468BE instead of D_802468BD+1 -> 2620 (253 insns); (3) full clean m2c draft with s32 arg0 -> 12436, because `*(&D_802468BF + ...)` makes gcc hoist the global base into $s4 and emits lw/sw instead of the target's lui/addu/sb; the saved best's array-decay `D_802468BF + index` style is essential.\nNext step: keep saved best and remove ONLY the repair scaffolding (`__base_D_802468BF = 0; __base_D_802468BD = 0;` and __index locals) in one compile; if unchanged, use try_local_repairs(compare=true) on rev 5cc59d9232e860563f7a for the register-only first-loop diff.\ninline var_s1&0xFF (1880), single guarded final call + D_802468BE (2620), full m2c draft (12436)\nall worse than rechecked 1620; m2c global-address-of style causes $s4 base and lw/sw instead of lui/addu/sb",
   "by": "opencode-hy4-flash-free-7",
@@ -34966,14 +34905,6 @@
   "score_before": 610,
   "score_after": 375,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:be3f7b22626c80cb7c784bc7a28305dd4f4a9e7df573de1c8f96e676d07ff3f0"
- },
- {
-  "function": "updateRacerSlotTransitions",
-  "text": "func_800E78E8 (315 insns, 171+ attempts, best 1995 default profile). PROFILE IS THE MAIN BLOCKER: function's assigned profile sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float emits TWO swc1 spills in the prologue (0x30/0x34), but ROM has ONE sdc1 $f20,0x30($sp). Compiling saved_best C with try_compiler(compiler='sn-n64-272-0001-as0004', same flags) gives score 1095 and the prologue matches exactly (sdc1 $f20,0x30($sp)); so the real compiler is almost certainly the 0004 assembler variant. That requires a user-approved suggest() to change this function's profile \u2014 compile_and_diff always judges under the assigned profile. Remaining gap under as0004 is 59 register-allocation rows: target arg0=$s3, counter=$s4, temp->$s0, temp_s5=$s5, temp_s6=$s6, temp_s1=$s1, temp_s2=$s2, temp_a1=$a1; candidate (as0004) arg0=$s4, counter=$s2, temp_s5=$s6, temp_s6=$s5, temp_s2=$s3, temp_a1=$a0. ~15k prior local-weight/declaration-order trials found no match. Matched twin func_800E8354 (76% similar, exact C) is the structural template. Prototypes from matched callees: void func_800E775C(void*,s32,s8); s32 func_800E7858(s32,s16,s16,s32) \u2014 current draft uses void*/s32 mismatches. Saved_best revision 9b11e062341ead6cd614 (rechecked 1995); current 0a36... is worse (2095).",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796035017.949166,
-  "score_before": 1995,
-  "score_after": 1995
  },
  {
   "function": "drawFillRect",
@@ -37256,15 +37187,6 @@
   "score_before": 350,
   "score_after": 350,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
- },
- {
-  "function": "updateRacerSlotTransitions",
-  "text": "Restored saved_best (rev 21db8ef132b214c8809a, score 1810) before handing off. Attempted a twin-style rewrite adapted from matched func_800E8354 (removed cond/x5/x6/x1/x2 locals, reused temp_a2 across the three checks, inlined second-loop condition) -> score 2595 (worse), rev d73ca89bfd89a092d0e1. The rewrite changed D_800CDCA0 handling from ldc1 $fs0 to separate lwc1 loads and moved arg0 from $s3 to $s1; register pressure/lifetime, not control flow, is the likely blocker. Target first mismatch remains sdc1 $f20,0x30($sp) vs swc1 $f21 plus register shifts ($s3/$s4/$a3 in target). Earlier report: same C scores 910 under sn-n64-272-0001-as0004, so compiler profile is suspect.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796052736.2885408,
-  "score_before": 1810,
-  "score_after": 1810,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
  },
  {
   "function": "drawCountdownTileRow",
@@ -39602,15 +39524,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
  },
  {
-  "function": "updateRacerSlotTransitions",
-  "text": "Best 1115 under current profile; exact instruction shape except paired FP loads/stores plus register allocation. Reusing var_s4 for scan scored 1120, and inlining the second condition scored 1825. Target second scan has a sticky failure flag: either failed comparison path reaches move $a3,$zero, but the pass path leaves it unchanged. Current C assigns cond on every iteration and thus loses that property. Diagnostic 3bc24e6efbb8ae916436: 140 with sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float on saved best; same profile with shared index scored 150. Next step: work on the sticky flag using a separate comparison temp and explicit continue in the second scan, judging with 0004 as a diagnostic.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796418423.6977909,
-  "score_before": 1115,
-  "score_after": 1115,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
- },
- {
   "function": "func_802341DC_code_8022EED0",
   "text": "Best 1120 verified, 258/259 instructions. First-loop early continue did force recomputed index ANDI instead of move from masked condition, but allocated $a2 and scored 1215. Explicit tail skip over a common increment scored 1315, replacing rather than restoring target's two moves. Reusing middle block's offset for 0x4D0 scored 1190. First loop still has wrong register carrier and branch before clear-only store; second loop has beql instead of beq plus move.",
   "by": "api-gpt-6.2-sol-2",
@@ -40616,15 +40529,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
  },
  {
-  "function": "updateRacerSlotTransitions",
-  "text": "Reverified 1115 on effective 0001, 215 on 0001-as0004, 140 on both 0004 and 0006 (-O1), only registers differing on those last two. Sticky flag correction scored 360 (inlined) or 385 (reuse x5) on 0004; x5 version 1155 on effective profile. Reported validity issue separately.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796427768.451353,
-  "score_before": 1115,
-  "score_after": 1115,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
- },
- {
   "function": "func_800DF074",
   "text": "Shared stack pointer array fix (59c0d3aae2a50b183d25) scores 1449 vs rechecked 1436, but fixes invalid access; compiler hoists sp+0x10 as new s5, pushing flags base to s6. 17 type/volatile/access permutations on it did not improve. Assembler-only 0001-as0004 at explicit -O1 scores 641 on historical saved source; typed biased pointer 902 and reload/short-circuit edit 676 under same profile. Do not mistake historic 941 for same-input baseline.",
   "by": "api-gpt-6.2-sol-2",
@@ -41371,14 +41275,6 @@
   "score_before": 3245,
   "score_after": 3245,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:062db94d4034c51ed5b222b45e66928cd0ed5d78c6ddaed721ef7973c1348485"
- },
- {
-  "function": "updateRacerSlotTransitions",
-  "text": "[Released without compiling it once; notes not checked by a compile.] On 0004 the correct sticky scan with separate goto edges scored 1265, explicit if/else setting the same next index scored 565, vs invalid historical 140. Effective toolchain still expands FP pairs. Next step: keep sticky condition, and vary whether the loop index is widened until the termination compare (target moves pre-truncation v0 into s4).",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796432595.086637,
-  "score_before": 1115,
-  "score_after": 1115
  },
  {
   "function": "drawRaceRankPanel",
@@ -43450,15 +43346,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:90c2bcc30bcc278fb2c773dfb165a0a11daa12a6dd02ff9703fce8af375653c3"
  },
  {
-  "function": "updateRacerSlotTransitions",
-  "text": "The saved 1115 source is known to clear/restore cond incorrectly. Valid sticky 9ec7ab7904e03ad83c0e scores 1155 effective and 385 under SN0004 -O1. Reusing first index scored 375 trial baa88dff8d1544fd3562, u8 flag also 375; widening increment worsened. FP pair mismatch needs profile and cannot be repaired by changing scan C.\nSticky x5 check, reused first index or narrowed flag on SN0004, tried explicit branch and widened next index.\nCorrect sticky behavior at 1155 effective; best newly tested valid 0004 diagnostic 375.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796484515.085311,
-  "score_before": 1115,
-  "score_after": 1115,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
- },
- {
   "function": "scanSegmentCell",
   "text": "145 retained, with the loop backedge skipping the D_800B8440 load and 27 register differences. Paired do/while conversion, unsigned cnt, reordered conditions and explicit continue did not improve; volatile 630; local scratch families found no children.\ndo/while with signed and unsigned short; volatile load, including explicit temp; explicit continue\nBest stays 145; volatile repairs reload but worsens other regions to 630",
   "by": "api-gpt-6.2-sol-2",
@@ -43634,15 +43521,6 @@
   "score_before": 600,
   "score_after": 585,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b58178acd9c13141eacca26a145388e925e31e128b638bb289bb27694e041c76"
- },
- {
-  "function": "updateRacerSlotTransitions",
-  "text": "Starting 1115 reverified but has non-sticky scan (invalid). Tested semantically sticky if/else with duplicated ++scan (1630), staged ok &= predicate (2545), and separate fail arms (2125) under effective profile; none better than prior corrected 1155. SN0004 remains the stronger diagnostic profile due to FP pairs; use the corrected source, not historical 140.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796485495.759176,
-  "score_before": 1115,
-  "score_after": 1115,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
  },
  {
   "function": "func_800EDE28",
@@ -43905,15 +43783,6 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
- },
- {
-  "function": "updateRacerSlotTransitions",
-  "text": "Saved best remains semantically non-sticky. Valid duplicated increment with break/continue scored 2340; explicit fail/step labels scored 1230 under SN0004 -O1 (trial 26ad5c0c4cca5e07aa9e), worse than earlier sticky 375. Target has the same s4 register for both loops, and increments v0 in both the successful branch delay slot and after clearing a3 on failure.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796486643.236866,
-  "score_before": 1115,
-  "score_after": 1115,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
  },
  {
   "function": "drawHudSprite",
@@ -45089,15 +44958,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
  },
  {
-  "function": "updateRacerSlotTransitions",
-  "text": "Sticky scan without sharing the counter scores 1330 effective, 585 under both SN0004/SN0006. Valid shared-counter diagnostic baa88dff8d1544fd3562 at 375 remains closer. Compiler experiments cannot use a diagnostic revision as baseline; use try_compiler with the full edited trial source.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796491261.258904,
-  "score_before": 1115,
-  "score_after": 1115,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
- },
- {
   "function": "loadRaceScene",
   "text": "Correct void(void) initializer reverified at 260, differing only in both block-copy scratch triples and stack-restore delay slot. Builtin memcpy, const pointer locals, packed union member, and fixed t-register flags all left that diff unchanged. Saved 250 source has bogus initializer args; retain e9e89a429fe2212dfd88 as the faithful reference.",
   "by": "api-gpt-6.2-sol-2",
@@ -45760,14 +45620,6 @@
   "score_before": 16866,
   "score_after": 16866,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b283c9ee02d3d2289c691c02baa752738adc86da56150e40b1b911e41bccdd9a"
- },
- {
-  "function": "updateRacerSlotTransitions",
-  "text": "Faithful sticky baseline is durable trial baa88dff8d1544fd3562 at 375 with SN 0004 -G0 -mips3 -O1 -mgas -meb -mhard-float. Isolated 335: declare s32 flags alongside cond, write only the first loop row's pairwise comparison to flags and read it in that first loop's following conditional. Keep cond initially 1 and reset once before the second scan, with its existing sticky failure assignment to 0. This fixes the first row's Boolean and sticky a3 allocation without changing reads or memory effects. Another 50 controls preserving the target's second-loop count guard reload, preheader counter placement and weighting actual first-row field4 load/compare did not beat 335. Remaining mostly counter s2 versus s4 and field4 s4 versus s2, plus the second entry count is reused from v1 instead of the target lw. No live source or profile applied. The inherited 1115 and unsafe historical 140 do not preserve sticky failure, do not submit those as faithful.",
-  "by": "manual-6ac7f8052f144be1",
-  "created_at": 1796494365.35994,
-  "score_before": 1115,
-  "score_after": 1115
  },
  {
   "function": "func_8004FCA0",
@@ -46451,14 +46303,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:59f4cafd787ee9912288828d3909321725697900d1aff225555a57f3b0064fba"
  },
  {
-  "function": "updateRacerSlotTransitions",
-  "text": "Durable faithful 335 trial 97ac976df4a6b085a9a4 under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float. Keep sticky failure across all second-loop rows. Older 330 trial 0d34c94b6859746cc184 is also unsafe: it overwrites cond each row. 335 still has 27 regs and one optimised-away real second-entry count reload. Making both real second count reads volatile (440), field4 narrow types, staging Boolean compare and holding the original field4 in a separate across-call carrier (420+) did not improve the faithful profile. No live source or profile applied.",
-  "by": "manual-4fa2a7a1329c4a7b",
-  "created_at": 1796499286.6252742,
-  "score_before": 1115,
-  "score_after": 1115
- },
- {
   "function": "func_800FA810_code_800F784C",
   "text": "Recovered the separate case 3/4 load+jump before shared case 7 call (5120\u21925020; as0004 diagnostic 2520). Literal halfword index tied. Widening the merged byte temporary or callee parameter individually did not remove the added andi. Main remaining differences are paired FP load/save opcodes under active assembler and unmapped jump-table relocation.",
   "by": "api-gpt-6.2-sol-2",
@@ -46929,15 +46773,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:05d0497e1914e77af82a6c1c05e0488f509f7e3748cfa519ab87be57310b5b5a"
  },
  {
-  "function": "updateRacerSlotTransitions",
-  "text": "Found and reported a semantic issue in saved 1075 and historical 140 diagnostic: phase two overwrites all-finished instead of latching it false. Corrected separate signed predicate and branch-specific next-index carry at 88bf64ae103d434b8dc7 scores 1265 current, 365 as0004 (4e5c78b9a4d0cda7081b), 595 SN0004 at -O1. Narrowing scan flag or widening scan index worsened.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796504907.120037,
-  "score_before": 1075,
-  "score_after": 1075,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
- },
- {
   "function": "func_800DF074",
   "text": "Do not optimize invalid saved 941. Reported corrected again with typed pointer-ring candidate 4924e609ae6ca6956dd4 (1436 current, 1126 as0004). Volatile pointer elements worsen; direct typed index and regrouped track==0x16 guard tie; KMC rejects -fno-loop-optimize. SN coalesces ring address into hoisted s5, pushing other loop address to s6. as0004 fixes double-load lowering but not stack hoist.\nTyped ring; volatile elements; index normalization; alternate SN profile; regrouping OR guard.\nTyped ring fixes UB and gets correct 0x48 allocation; still uses extra s6, stack base hoisted, and redundant track test missing.",
   "by": "api-gpt-6.2-sol-2",
@@ -47229,15 +47064,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b74c89cad64de9fbf4700e09b805d166dbc8a095f9a74160d6f957b92474af16"
  },
  {
-  "function": "updateRacerSlotTransitions",
-  "text": "Faithful 120 diagnostic trial 84b20f6e314103667dab under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (current normal profile 1110 before b/BB reuse; do not tune semantically incorrect saved best). Making the first loop tail count volatile restores the second loop's missing entry lw (335\u2192135); reusing the first and second offset-0 byte temporary improves to 120. Splitting the scan index worsened to 360; changing field4 to s16 did nothing, u8 with reuse worsened to 330. Next step: alter relative allocator lifetimes for index and offset-4 byte by staging index narrowing at the first two call sites rather than at the final site.\nMade only first-loop exit and scan-loop count initialization volatile, and shared phase 1/2 offset-0 byte temporary in faithful source under SN0004 -O1.\n335\u2192120 diagnostic, register-only; normal profile still emits paired swc1/lwc1 in place of sdc1/ldc1.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796506931.513689,
-  "score_before": 1075,
-  "score_after": 1075,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
- },
- {
   "function": "func_800F3998",
   "text": "Best 14535 unchanged. Moving racer count load ahead of index increment scored 14595. Target common tail at 800F4D4C evaluates offset 0x895 first and uses bitwise AND with done. Faithful bitwise expression scored 14865, but SN introduced masks and different exit arrangement; signed volatile byte cast worsened. u8 return prototypes for 800570B8 and 800F0810 were instruction-neutral, 800589B0 and 800685BC worsened. Target frame includes fp, candidate does not.\nRacer count load scheduling, bitwise common-tail check, and narrow return prototypes.\nBest 14535 retained; tail still has wrong evaluation structure and frame lacks fp.",
   "by": "api-gpt-6.2-sol-2",
@@ -47467,15 +47293,6 @@
   "score_before": 3120,
   "score_after": 2620,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
- },
- {
-  "function": "updateRacerSlotTransitions",
-  "text": "Saved 1070 now preserves the all-finished latch. Trial 3ac477857512ae339422 under SN0004 has exactly 19 register differences (95), all s2/s4 swap of index and offset-4 limit. Narrowing, declaration order, register storage specifier, selected next-index forms and scan reuse of s2 did not resolve the swap. No profile applied; suggest requires exact. Next step: rejudge the same source under SN0004 after changing the scope of the first-pass limit and next-index locals to alter GCC's allocation priorities; preserve all delay-slot instructions.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796508095.052897,
-  "score_before": 1075,
-  "score_after": 1070,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
  },
  {
   "function": "stepSlotMenuSelection",
@@ -47741,15 +47558,6 @@
   "score_before": 990,
   "score_after": 875,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:5216683d6c8dec3a3ebb5b17d13a6aa16f6a8f22d190684f61b2d2b383439082"
- },
- {
-  "function": "updateRacerSlotTransitions",
-  "text": "Explicit SN0004 -O1 reverified 95 (1f12eb8a6a53ffac2e7e); declaration movement and second-call index copy tie. Reusing offset-4 limit for scan byte, index increment, or third-call index worsens. Unsigned second comparison scores 1265 under normal judge. O2 test is not comparable.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796509406.483649,
-  "score_before": 1070,
-  "score_after": 1070,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
  },
  {
   "function": "getGlyphWidth",
@@ -52247,15 +52055,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:04b4a96870fd55f8b6404154be03abc3e59b2125962f9de188c08bfba717abc9"
  },
  {
-  "function": "updateRacerSlotTransitions",
-  "text": "Normal profile 1265\u21921070 with i++. SN 0004 -O1 is 95 (trial bd704f100fc78506113e for i++), only 19 register rows; notably i and first-loop field4 use s2/s4 instead of s4/s2. SN0006 ties, AS0004 170. Register keyword, s16 field4, and index declaration reorder tie on SN0004; u8 field4 and split second-loop index worsen. Sticky completion is preserved.\nIndex increment simplification and diagnostic allocation/type trials on SN0004.\nDefault rechecked improved by 195; SN0004 holds at register-only 95.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796530396.014403,
-  "score_before": 1070,
-  "score_after": 1070,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
- },
- {
   "function": "func_800FBB68_code_800F784C",
   "text": "Saved 1460 retained. Simplifying the left-button short circuit gave 1645, explicit three-edge goto with mask assignments 1795, and reassociating sprite Y gave 1695 without hoisting. Target loop preheader specifically computes s5 = (s16)arg2 then s6 = s5 - 8; next step: test a CSE/compiler pass dump around that loop to determine which pass removes the invariant, before further source-only reassociation.\nButton short-circuit and explicit GOTO variants, plus sprite Y reassociation.\nNo improvement to saved 1460; Y invariant remained absent.",
   "by": "api-gpt-6.2-sol-2",
@@ -53032,15 +52831,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:e08d8f5dc390ad38451c41c8ef9e2a5159d07b655e71930f52dd1c0d77ea84b9"
  },
  {
-  "function": "updateRacerSlotTransitions",
-  "text": "SN 0004 and 0006 explicit -O1 reproduce the whole instruction stream except the s2/s4 allocation swap (95). AS0004 scores 170. Narrowing field4 to s16, register qualifiers, and -g did not change 95; distinct scoped loop counters raised it to 320. Keep the sticky second-scan cond.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796533391.519628,
-  "score_before": 1070,
-  "score_after": 1070,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
- },
- {
   "function": "func_800F3998",
   "text": "Still 14475. Inverting the entry flag condition scored 14815, explicit gotos tied; splitting or ternary-folding the menu-transition assignment scored 16275. A substantial first-loop allocation difference is rooted in target hoisting the comparison constant 9 into $fp (not saved at all in candidate) and preserving the pad-result simultaneously in $v1/$s1.\nEntry condition reversal/gotos and transition assignment shapes.\nNo improvement; mode-9 constant remains inside the loop and no $fp save.",
   "by": "api-gpt-6.2-sol-2",
@@ -53414,15 +53204,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:9bb924261f557d7f5fe24c93bdc38df6762f7da0353086d0a15a063c57bb70d8"
  },
  {
-  "function": "updateRacerSlotTransitions",
-  "text": "Sticky faithful compact source now 265 diagnostic trial 250e9b15f21a151a6ece on SN 0004 O1 (also 0006). Moved second i=0 into guarded block and swapped volatileness to guard rather than count. Recovers separate count loads; 19 registers, extra andi, two reordered rows, branch target. Active 0001 compiled same edit at 1375 vs rechecked 1085; active double loads/stores expand into paired singles. Avoid unsafe historical 95. Next step: preserve second guard reload but get i=0 back in delay slot using a true loop-entry control-flow rewrite.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796535198.9170198,
-  "score_before": 1070,
-  "score_after": 1070,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
- },
- {
   "function": "func_80042568",
   "text": "Saved 935 rechecked; 31 advisory differences. Sort offset rewrites using prior offset +4 or unsigned multiplication scored 1130\u20131245, so retained baseline. Earlier room/object slot hoisting remains unresolved.",
   "by": "api-gpt-6.2-sol-2",
@@ -53721,15 +53502,6 @@
   "score_before": 315,
   "score_after": 315,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:7de8025052636278e5cd70c020cd2b3f21b9c8dacc29f4ae44f60d2659216eba"
- },
- {
-  "function": "updateRacerSlotTransitions",
-  "text": "Reverified sticky candidate at active 1070 and SN 0004 -O1 diagnostic 95 (3f65eed941268191f130), solely s2/s4 allocation swap. Forward goto on second guard gives 400 (eec89aa82edf7c013e18); guard/initializer alternative 265. Split second index 125; reuse first field temp for second count 175; short field4 ties 95.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796536593.658514,
-  "score_before": 1070,
-  "score_after": 1070,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
  },
  {
   "function": "func_802341DC_code_8022EED0",
@@ -54806,15 +54578,6 @@
   "score_after": 9729
  },
  {
-  "function": "updateRacerSlotTransitions",
-  "text": "Active profile emits paired singles instead of three double load/save instructions. SN 0004 -O1 trial 956343f80cbe12efb4a8 scores 95 (s2/s4 swap only). Operand spelling, byte scratch for field 4 and -mfp64 did not help. Next: change reuse of the field-4 temporary across loops under SN 0004 without adding a memory load.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796540418.9587631,
-  "score_before": 1070,
-  "score_after": 1070,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
- },
- {
   "function": "projectVehicleQuads",
   "text": "Reverified saved 270. Separate typed low-Z pointer scored 370; first guard on sp260 alone scored 560; staging twice in the update of a for loop scored 1250; register storage class on map halves unchanged. Entry move and absent backedge sll remain. Next: compare GCC jump/loop/dbr dumps to determine why the first offset shift remains after the backedge label.",
   "by": "api-gpt-6.2-sol-2",
@@ -55226,15 +54989,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
  },
  {
-  "function": "updateRacerSlotTransitions",
-  "text": "SN 0004 -O1 still 95 (s2/s4 swap). Explicit second field-4 reuse 155, both fields 635, reuse second count as s2/s5/s6 175/590/135. Second index as s2/s1/n 660/600/125. Register qualifiers and narrowing first field 4 tie. Merging second count guard and load scores 1540 active vs saved 1070.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796542496.7732038,
-  "score_before": 1070,
-  "score_after": 1070,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
- },
- {
   "function": "func_80230C30_code_8022EED0",
   "text": "Active 725 reverified; local sign/order/goto variants 725/730/845. AS0004 O1 diagnostic 2056b24e7485c0352ab6 reproduces score 20 (four red-carrier operands); assigning carrier again from rgb[0] 495, reusing s32 tmp0 380. This still needs profile change only once exact.",
   "by": "api-gpt-6.2-sol-2",
@@ -55456,14 +55210,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
- },
- {
-  "function": "updateRacerSlotTransitions",
-  "text": "[Released without compiling it once; notes not checked by a compile.] SN 0004 and 0006 O1 both score 95; 0001-as0004 scores 170. Distinct signed index, separated increments in either loop, and earlier field declaration tie 95; shadowing the first index worsens to 155. The remaining defect on 0004 is the s2/s4 swap between field 4 and loop index.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796543536.729137,
-  "score_before": 1070,
-  "score_after": 1070
  },
  {
   "function": "func_8005B220",
@@ -55954,15 +55700,6 @@
   "created_at": 1795809352.615233,
   "score_before": 20,
   "score_after": 20
- },
- {
-  "function": "updateRacerSlotTransitions",
-  "text": "Active SN 0001 remains 1070 with paired 32-bit FPU loads/stores instead of ldc1/sdc1. -mfp64 scored 1310. SN 0004 must be set explicitly to -O1 (omitted flags used -O2, >22000); explicit -O1 still 95. Moving field-4 load later scored 195, reuse for last call index 185, split index increment ties 95.\nExplicit SN 0004 O1 with split increment and field-4 lifetime variations; SN 0001 with -mfp64.\nNo improvement from 95 diagnostic / 1070 normal.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796545237.605706,
-  "score_before": 1070,
-  "score_after": 1070,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
  },
  {
   "function": "resolveVehicleTrackCollision",
@@ -56962,15 +56699,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:7b10f1a3fffdbe211ca314b440f93f4462dde1164bd308777671c077eb39978e"
  },
  {
-  "function": "updateRacerSlotTransitions",
-  "text": "SN0004 O1 remains 95 with the index/field-4 register swap. Early field load 130, signed short field and index simplification each 95, shadowed second index 320. Unsigned byte field on normal profile is 1280 vs 1070 due to two added masks.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796549412.2722108,
-  "score_before": 1070,
-  "score_after": 1070,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
- },
- {
   "function": "func_80042568",
   "text": "Retained 910. Deriving marker ID from adjacent byte spill scores 1722, using the local pointer for both calls and store 1232. Sort preincrement improves its local region but gives 1015 overall; using offset+4 scores 1105, removing u16 cast 1225.\nMarker ID address carrier and sort neighbor index variants.\nID address still hoisted outside room loop into spill; sort still has extra andi.",
   "by": "api-gpt-6.2-sol-2",
@@ -57221,14 +56949,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:c7d294eaa3cd4398f1e98b328ad133f9e4211894452b5ec59cadabed04379fec"
  },
  {
-  "function": "updateRacerSlotTransitions",
-  "text": "[Released without compiling it once; notes not checked by a compile.] SN 0004 with explicit O1: s16 field4 cast, reversed >= and elimination of the third call's index temporary all tie 95; swap field load order 110; u8 cast at use 195; eliminating comma index assignment 1655. Need s2/s4 allocation swap, not compiler O2 (22910).",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796550770.237324,
-  "score_before": 1070,
-  "score_after": 1070
- },
- {
   "function": "func_800638D4",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 239; 19 differing rows (19 register; advisory).\nTarget: lw $v1, ($fp)\nCandidate: lw $a0, ($fp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s7, ($v0)\n  = sw $zero, 4($v0)\nr T: lw $v1, ($fp) | C: lw $a0, ($fp)\nr T: addiu $v0, $v1, 8 | C: addiu $v0, $a0, 8\n  = sw $v0, ($fp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "api-gpt-6.2-sol-2",
@@ -57467,14 +57187,6 @@
   "score_before": 200,
   "score_after": 160,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:88021c7d48b453cb09d7758d7cbb274998eac9289aec97d2f44c281b3bc14088"
- },
- {
-  "function": "updateRacerSlotTransitions",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Current 0001 reverified 1070. SN0004 O1 diagnostic remains 95; widening i scores 2010, explicit s16 increment ties 95, reusing scheduled n scores 100, narrow temporary for field 4 ties 95. Need isolate the allocation priority difference without changing the output shape.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796552331.975111,
-  "score_before": 1070,
-  "score_after": 1070
  },
  {
   "function": "func_80225A84_code_80222D60",
@@ -58296,15 +58008,6 @@
   "score_before": 1490,
   "score_after": 1320,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:c7d294eaa3cd4398f1e98b328ad133f9e4211894452b5ec59cadabed04379fec"
- },
- {
-  "function": "updateRacerSlotTransitions",
-  "text": "0001 still gives paired swc1/lwc1 rather than sdc1/ldc1, and the signedness/scope tests did not beat the saved score. 0004 O1 score 95 still; first-loop index scope worsens to 155 and separate third-call s16 index ties 95. Narrow field-4 local worsens to 305 under 0004.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796554562.2589529,
-  "score_before": 1070,
-  "score_after": 1070,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
  },
  {
   "function": "startPositionalSound",
@@ -59666,15 +59369,6 @@
   "score_after": 85
  },
  {
-  "function": "updateRacerSlotTransitions",
-  "text": "Active 0001 score 1070, including paired FP saves/restores. 0004 and 0006 at explicit -O1 score 95; 0004 has exclusively register differences, notably $s2/$s4 swap for first-loop i and UB(p,4). 0001-as0004 scores 170. Goto tail duplication/macro expansion tie, second loop goto 1105.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796571437.957911,
-  "score_before": 1070,
-  "score_after": 1070,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
- },
- {
   "function": "func_800638D4",
   "text": "Stalled at 95 (19 regalloc rows, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g). Root cause from greg/lreg: target reloads literal 0xE4000000 into spill reg $t7 (reg 15) at both dynamic E4 rectangles while keeping 0xAC000 and 0x7C000 in $a0 without CSE-folding them together. Using literal 0xE4000000 folds with 0xAC000/0x7C000 (625/920/965); using a second local op2 gets CSE-merged across blocks into $a2 (185); reusing key in sp1F==0 gives key a pref for $a1 which blocks var_a1 (pseudo 82) from taking $a1 in global.c. prove_chain (200 children) found no improvement on 95.",
   "by": "manual-e249437550604d50",
@@ -59978,5 +59672,311 @@
   "score_before": 410,
   "score_after": 410,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:e7ddb8b494e46b0f066011e626b9eb8771f23674b48063bfca2b28a215ba9141"
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "Best verified 4325 with project 0001 -O1; 331 target instructions. Two structural blockers: (1) both loops in the target use slt/xori/xori/and/beqz for (s5>=s6)&&(s1>=s2), the draft uses !((a>=b)&(c>=d)) || (x<y) giving or/bnez; in the second loop the target clears var_a3 only when !(s5>=s6 && s1>=s2), so the draft's `|| (a2<a1)` wrongly clears it. (2) target loads/stores D_800CDCA0 with ldc1/sdc1 and shifts sll/sra 16; project 0001 assembler emits paired lwc1/swc1 and sra 11. Compiler experiments: as0004 -O1 3425 (FP shapes fixed), 0004 -O1 3580, 0001 -O1 -mfp64 4565, as0004 -O2 14440, KMC -O1 -mfp64 9139, gcc-2.8.1 -O1 -mfp32 6090. No local repair beat 4325 in thousands of trials. Proposal #4294967458 for the as0004 profile is now agreed by two models (awaiting user).",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795916443.433119,
+  "score_before": 4325,
+  "score_after": 4325
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "Cleaned the draft (removed goto/duplicate label, declared temp_a2, rewrote both loop conditions as (s5>=s6)&&(s1>=s2)); 1 compile under the project profile\nScore 18459, far worse than saved best 4325. Frame is 0x40 vs target 0x38 and the saved-register layout is shifted (the draft uses s7 and f20/f21 double spills; target spills f20 as sdc1 at 0x30).",
+  "by": "claude-haiku-5",
+  "created_at": 1795944373.9868999,
+  "score_before": 4325,
+  "score_after": 4325,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session. I did not write a new draft. The current candidate (rev 0496400e666908b45181) fails to compile under the project profile (cc1n64 exit 33). It has a goto into an else block and a duplicate return. The saved best (4325) and the as0004 profile result (3425) both come from draft structures that are still wrong. Inherited issues: the target uses s1-s7 plus ra in a 0x38 frame and spills f20 with sdc1 at 0x30. Both loops use slt/xori/xori/and/beqz for (s5>=s6)&&(s1>=s2). Next step: remove the goto by restructuring the else arm into a flag, then compile once under sn-n64-272-0001-as0004 to check whether the 3425 score holds.",
+  "by": "claude-haiku-3",
+  "created_at": 1795947909.432251,
+  "score_before": 4325,
+  "score_after": 4325
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "Not matched. This session I only rebuilt a stub (score 29304, worse than the saved best 4325; do not use it). Facts from the target: frame is 0x38 with ra, s0-s6 and f20 (sdc1 at 0x30) saved; the outer loop is over n = *(s32*)(arg0+0x3C8) with element stride 0x20 starting at arg0+0x3D0 (the (i<<16)>>11 idiom); the loop body reads six u8 fields (offsets 0,2,4,6,8,0xA) and tests (s5>=s6)&&(s1>=s2) and (a2<a1). Counters are at offsets 1, 5, 9 and the s16 fields 0x12-0x1C get f32 interpolation with D_800CDCA0 (f64 constant) as a divisor, calling func_800E7858 three times (args (arg0,i,x,0/1/2)). A second pass over the same elements sets var_a3=0 on failure. Next step: start from the saved best (get_candidate base=saved_best), keep the outer loop as one for-loop, and tune the frame to 0x38 before touching the inner blocks. The 4325 draft's goto/duplicate-label problems are the main thing to remove.",
+  "by": "claude-haiku-6",
+  "created_at": 1795948993.017993,
+  "score_before": 4325,
+  "score_after": 4325,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "Best 4325 (rev 0496400e). Explicit temp_cond combined-if: 4390; first branch became target slt/xori/and but GCC merged second test into one bnez. Goto-separated tests: still 4390; got beqz v1 but skip path became sll/j. as0004 profile: 3490 diagnostic, fixes target ldc1/sdc1 on D_800CDCA0; base profile splits into lwc1/swc1 and D_800CDCA4. Remaining: regalloc, sltu vs slt, branch layout.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796004536.96897,
+  "score_before": 4325,
+  "score_after": 4325,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "Best verified 2455 (rev 472ce0842e95c1cb6d31), 315 target insns. Blocker is compiler profile, not C: target has `ldc1 $f20, %lo(D_800CDCA0)($at)` + `sdc1 $f20,0x30($sp)`; project sn-n64-272-0001 -O1 emits paired `lwc1/swc1` at D_800CDCA0 and D_800CDCA4. All regalloc diffs (a3/t2, s4/s1, s1/s2, a1/a0) follow from that FP shape. Prior agents measured as0004 -O1 = 1555 with essentially this same source (score 3425/3490 on older C); proposal #4294967458 for the as0004 profile already has two models agreeing and awaits user approval. Do not spend more cycles on local repairs: 3635 automatic trials + 9060 local_weight_ladder + 3408 run_weight_scope + 1006 temporary_hoist trials achieved 0 improvements. This session: fresh typed m2c draft with `u8` fields and prototype `func_800E7858(void*,s16,u8,M2C_UNK)` scored 7275 (much worse) \u2014 do not reuse; restored saved_best. Next step: wait for/apply the as0004 compiler proposal; after it is applied, recompile rev 472ce0842e95c1cb6d31 under that profile and then tune register lifetimes (target wants a3=flag, s4=loop index, s1/s2/a2/a1 = the six u8 fields).",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796010274.311106,
+  "score_before": 2455,
+  "score_after": 2455,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "315-insn function. Saved best 2455 (inherited draft, which does NOT compile: goto into else + duplicate return + stale `temp` in loop 2). I built a clean compiling draft from redraft with the exact struct layout: 0x00-0x0B u8s, 0x0C..0x1C s16, 0x1E u8[0x32A], 0x348/0x368/0x388 bytes, s32 0x3B0, u8 0x3BE, s8 0x3BF, s32 0x3C8 \u2014\u2014 my first padding guess put unk3C8 at 0x3CC (target reads 0x3C8); the corrected layout fixed that. Clean draft score 11475 under default profile; move-on at 4/4. Key profile signal: target emits `ldc1 $f20,%lo(D_800CDCA0)($at)` and `sdc1 $f20,0x30($sp)`, but default 0001 emits `lwc1` from D_800CDCA0/D_800CDCA4 and two `swc1` at 0x30/0x34 \u2014 the closer attempt under sn-n64-272-0001-as0004 scored 1555 vs 2455 default, so this function is very likely built with the 0004 assembler. Other structural notes: target compares with `slt $v1,$s5,$s6` + `xori $v1,$v1,1` (not sltu/andi), target uses `lbu $a2,0x3be($s3)` (my `(s8)` cast gave `lb`; removing it had no score effect). Loop 2 clears var_a3 only when !(s5>=s6 && s1>=s2), NOT with `|| (unk2<unk0)`. Saved_best restored before release.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796027357.2096682,
+  "score_before": 2455,
+  "score_after": 2455,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "func_800E78E8 (315 insns, 171+ attempts, best 1995 default profile). PROFILE IS THE MAIN BLOCKER: function's assigned profile sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float emits TWO swc1 spills in the prologue (0x30/0x34), but ROM has ONE sdc1 $f20,0x30($sp). Compiling saved_best C with try_compiler(compiler='sn-n64-272-0001-as0004', same flags) gives score 1095 and the prologue matches exactly (sdc1 $f20,0x30($sp)); so the real compiler is almost certainly the 0004 assembler variant. That requires a user-approved suggest() to change this function's profile \u2014 compile_and_diff always judges under the assigned profile. Remaining gap under as0004 is 59 register-allocation rows: target arg0=$s3, counter=$s4, temp->$s0, temp_s5=$s5, temp_s6=$s6, temp_s1=$s1, temp_s2=$s2, temp_a1=$a1; candidate (as0004) arg0=$s4, counter=$s2, temp_s5=$s6, temp_s6=$s5, temp_s2=$s3, temp_a1=$a0. ~15k prior local-weight/declaration-order trials found no match. Matched twin func_800E8354 (76% similar, exact C) is the structural template. Prototypes from matched callees: void func_800E775C(void*,s32,s8); s32 func_800E7858(s32,s16,s16,s32) \u2014 current draft uses void*/s32 mismatches. Saved_best revision 9b11e062341ead6cd614 (rechecked 1995); current 0a36... is worse (2095).",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796035017.949166,
+  "score_before": 1995,
+  "score_after": 1995
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "Restored saved_best (rev 21db8ef132b214c8809a, score 1810) before handing off. Attempted a twin-style rewrite adapted from matched func_800E8354 (removed cond/x5/x6/x1/x2 locals, reused temp_a2 across the three checks, inlined second-loop condition) -> score 2595 (worse), rev d73ca89bfd89a092d0e1. The rewrite changed D_800CDCA0 handling from ldc1 $fs0 to separate lwc1 loads and moved arg0 from $s3 to $s1; register pressure/lifetime, not control flow, is the likely blocker. Target first mismatch remains sdc1 $f20,0x30($sp) vs swc1 $f21 plus register shifts ($s3/$s4/$a3 in target). Earlier report: same C scores 910 under sn-n64-272-0001-as0004, so compiler profile is suspect.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796052736.2885408,
+  "score_before": 1810,
+  "score_after": 1810,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "Best 1115 under current profile; exact instruction shape except paired FP loads/stores plus register allocation. Reusing var_s4 for scan scored 1120, and inlining the second condition scored 1825. Target second scan has a sticky failure flag: either failed comparison path reaches move $a3,$zero, but the pass path leaves it unchanged. Current C assigns cond on every iteration and thus loses that property. Diagnostic 3bc24e6efbb8ae916436: 140 with sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float on saved best; same profile with shared index scored 150. Next step: work on the sticky flag using a separate comparison temp and explicit continue in the second scan, judging with 0004 as a diagnostic.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796418423.6977909,
+  "score_before": 1115,
+  "score_after": 1115,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "Reverified 1115 on effective 0001, 215 on 0001-as0004, 140 on both 0004 and 0006 (-O1), only registers differing on those last two. Sticky flag correction scored 360 (inlined) or 385 (reuse x5) on 0004; x5 version 1155 on effective profile. Reported validity issue separately.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796427768.451353,
+  "score_before": 1115,
+  "score_after": 1115,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "[Released without compiling it once; notes not checked by a compile.] On 0004 the correct sticky scan with separate goto edges scored 1265, explicit if/else setting the same next index scored 565, vs invalid historical 140. Effective toolchain still expands FP pairs. Next step: keep sticky condition, and vary whether the loop index is widened until the termination compare (target moves pre-truncation v0 into s4).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796432595.086637,
+  "score_before": 1115,
+  "score_after": 1115
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "The saved 1115 source is known to clear/restore cond incorrectly. Valid sticky 9ec7ab7904e03ad83c0e scores 1155 effective and 385 under SN0004 -O1. Reusing first index scored 375 trial baa88dff8d1544fd3562, u8 flag also 375; widening increment worsened. FP pair mismatch needs profile and cannot be repaired by changing scan C.\nSticky x5 check, reused first index or narrowed flag on SN0004, tried explicit branch and widened next index.\nCorrect sticky behavior at 1155 effective; best newly tested valid 0004 diagnostic 375.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796484515.085311,
+  "score_before": 1115,
+  "score_after": 1115,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "Starting 1115 reverified but has non-sticky scan (invalid). Tested semantically sticky if/else with duplicated ++scan (1630), staged ok &= predicate (2545), and separate fail arms (2125) under effective profile; none better than prior corrected 1155. SN0004 remains the stronger diagnostic profile due to FP pairs; use the corrected source, not historical 140.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796485495.759176,
+  "score_before": 1115,
+  "score_after": 1115,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "Saved best remains semantically non-sticky. Valid duplicated increment with break/continue scored 2340; explicit fail/step labels scored 1230 under SN0004 -O1 (trial 26ad5c0c4cca5e07aa9e), worse than earlier sticky 375. Target has the same s4 register for both loops, and increments v0 in both the successful branch delay slot and after clearing a3 on failure.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796486643.236866,
+  "score_before": 1115,
+  "score_after": 1115,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "Sticky scan without sharing the counter scores 1330 effective, 585 under both SN0004/SN0006. Valid shared-counter diagnostic baa88dff8d1544fd3562 at 375 remains closer. Compiler experiments cannot use a diagnostic revision as baseline; use try_compiler with the full edited trial source.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796491261.258904,
+  "score_before": 1115,
+  "score_after": 1115,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "Faithful sticky baseline is durable trial baa88dff8d1544fd3562 at 375 with SN 0004 -G0 -mips3 -O1 -mgas -meb -mhard-float. Isolated 335: declare s32 flags alongside cond, write only the first loop row's pairwise comparison to flags and read it in that first loop's following conditional. Keep cond initially 1 and reset once before the second scan, with its existing sticky failure assignment to 0. This fixes the first row's Boolean and sticky a3 allocation without changing reads or memory effects. Another 50 controls preserving the target's second-loop count guard reload, preheader counter placement and weighting actual first-row field4 load/compare did not beat 335. Remaining mostly counter s2 versus s4 and field4 s4 versus s2, plus the second entry count is reused from v1 instead of the target lw. No live source or profile applied. The inherited 1115 and unsafe historical 140 do not preserve sticky failure, do not submit those as faithful.",
+  "by": "manual-6ac7f8052f144be1",
+  "created_at": 1796494365.35994,
+  "score_before": 1115,
+  "score_after": 1115
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "Durable faithful 335 trial 97ac976df4a6b085a9a4 under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float. Keep sticky failure across all second-loop rows. Older 330 trial 0d34c94b6859746cc184 is also unsafe: it overwrites cond each row. 335 still has 27 regs and one optimised-away real second-entry count reload. Making both real second count reads volatile (440), field4 narrow types, staging Boolean compare and holding the original field4 in a separate across-call carrier (420+) did not improve the faithful profile. No live source or profile applied.",
+  "by": "manual-4fa2a7a1329c4a7b",
+  "created_at": 1796499286.6252742,
+  "score_before": 1115,
+  "score_after": 1115
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "Found and reported a semantic issue in saved 1075 and historical 140 diagnostic: phase two overwrites all-finished instead of latching it false. Corrected separate signed predicate and branch-specific next-index carry at 88bf64ae103d434b8dc7 scores 1265 current, 365 as0004 (4e5c78b9a4d0cda7081b), 595 SN0004 at -O1. Narrowing scan flag or widening scan index worsened.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796504907.120037,
+  "score_before": 1075,
+  "score_after": 1075,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "Faithful 120 diagnostic trial 84b20f6e314103667dab under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (current normal profile 1110 before b/BB reuse; do not tune semantically incorrect saved best). Making the first loop tail count volatile restores the second loop's missing entry lw (335\u2192135); reusing the first and second offset-0 byte temporary improves to 120. Splitting the scan index worsened to 360; changing field4 to s16 did nothing, u8 with reuse worsened to 330. Next step: alter relative allocator lifetimes for index and offset-4 byte by staging index narrowing at the first two call sites rather than at the final site.\nMade only first-loop exit and scan-loop count initialization volatile, and shared phase 1/2 offset-0 byte temporary in faithful source under SN0004 -O1.\n335\u2192120 diagnostic, register-only; normal profile still emits paired swc1/lwc1 in place of sdc1/ldc1.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796506931.513689,
+  "score_before": 1075,
+  "score_after": 1075,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "Saved 1070 now preserves the all-finished latch. Trial 3ac477857512ae339422 under SN0004 has exactly 19 register differences (95), all s2/s4 swap of index and offset-4 limit. Narrowing, declaration order, register storage specifier, selected next-index forms and scan reuse of s2 did not resolve the swap. No profile applied; suggest requires exact. Next step: rejudge the same source under SN0004 after changing the scope of the first-pass limit and next-index locals to alter GCC's allocation priorities; preserve all delay-slot instructions.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796508095.052897,
+  "score_before": 1075,
+  "score_after": 1070,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "Explicit SN0004 -O1 reverified 95 (1f12eb8a6a53ffac2e7e); declaration movement and second-call index copy tie. Reusing offset-4 limit for scan byte, index increment, or third-call index worsens. Unsigned second comparison scores 1265 under normal judge. O2 test is not comparable.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796509406.483649,
+  "score_before": 1070,
+  "score_after": 1070,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "Normal profile 1265\u21921070 with i++. SN 0004 -O1 is 95 (trial bd704f100fc78506113e for i++), only 19 register rows; notably i and first-loop field4 use s2/s4 instead of s4/s2. SN0006 ties, AS0004 170. Register keyword, s16 field4, and index declaration reorder tie on SN0004; u8 field4 and split second-loop index worsen. Sticky completion is preserved.\nIndex increment simplification and diagnostic allocation/type trials on SN0004.\nDefault rechecked improved by 195; SN0004 holds at register-only 95.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796530396.014403,
+  "score_before": 1070,
+  "score_after": 1070,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "SN 0004 and 0006 explicit -O1 reproduce the whole instruction stream except the s2/s4 allocation swap (95). AS0004 scores 170. Narrowing field4 to s16, register qualifiers, and -g did not change 95; distinct scoped loop counters raised it to 320. Keep the sticky second-scan cond.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796533391.519628,
+  "score_before": 1070,
+  "score_after": 1070,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "Sticky faithful compact source now 265 diagnostic trial 250e9b15f21a151a6ece on SN 0004 O1 (also 0006). Moved second i=0 into guarded block and swapped volatileness to guard rather than count. Recovers separate count loads; 19 registers, extra andi, two reordered rows, branch target. Active 0001 compiled same edit at 1375 vs rechecked 1085; active double loads/stores expand into paired singles. Avoid unsafe historical 95. Next step: preserve second guard reload but get i=0 back in delay slot using a true loop-entry control-flow rewrite.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796535198.9170198,
+  "score_before": 1070,
+  "score_after": 1070,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "Reverified sticky candidate at active 1070 and SN 0004 -O1 diagnostic 95 (3f65eed941268191f130), solely s2/s4 allocation swap. Forward goto on second guard gives 400 (eec89aa82edf7c013e18); guard/initializer alternative 265. Split second index 125; reuse first field temp for second count 175; short field4 ties 95.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796536593.658514,
+  "score_before": 1070,
+  "score_after": 1070,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "Active profile emits paired singles instead of three double load/save instructions. SN 0004 -O1 trial 956343f80cbe12efb4a8 scores 95 (s2/s4 swap only). Operand spelling, byte scratch for field 4 and -mfp64 did not help. Next: change reuse of the field-4 temporary across loops under SN 0004 without adding a memory load.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796540418.9587631,
+  "score_before": 1070,
+  "score_after": 1070,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "SN 0004 -O1 still 95 (s2/s4 swap). Explicit second field-4 reuse 155, both fields 635, reuse second count as s2/s5/s6 175/590/135. Second index as s2/s1/n 660/600/125. Register qualifiers and narrowing first field 4 tie. Merging second count guard and load scores 1540 active vs saved 1070.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796542496.7732038,
+  "score_before": 1070,
+  "score_after": 1070,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "[Released without compiling it once; notes not checked by a compile.] SN 0004 and 0006 O1 both score 95; 0001-as0004 scores 170. Distinct signed index, separated increments in either loop, and earlier field declaration tie 95; shadowing the first index worsens to 155. The remaining defect on 0004 is the s2/s4 swap between field 4 and loop index.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796543536.729137,
+  "score_before": 1070,
+  "score_after": 1070
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "Active SN 0001 remains 1070 with paired 32-bit FPU loads/stores instead of ldc1/sdc1. -mfp64 scored 1310. SN 0004 must be set explicitly to -O1 (omitted flags used -O2, >22000); explicit -O1 still 95. Moving field-4 load later scored 195, reuse for last call index 185, split index increment ties 95.\nExplicit SN 0004 O1 with split increment and field-4 lifetime variations; SN 0001 with -mfp64.\nNo improvement from 95 diagnostic / 1070 normal.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796545237.605706,
+  "score_before": 1070,
+  "score_after": 1070,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "SN0004 O1 remains 95 with the index/field-4 register swap. Early field load 130, signed short field and index simplification each 95, shadowed second index 320. Unsigned byte field on normal profile is 1280 vs 1070 due to two added masks.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796549412.2722108,
+  "score_before": 1070,
+  "score_after": 1070,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "[Released without compiling it once; notes not checked by a compile.] SN 0004 with explicit O1: s16 field4 cast, reversed >= and elimination of the third call's index temporary all tie 95; swap field load order 110; u8 cast at use 195; eliminating comma index assignment 1655. Need s2/s4 allocation swap, not compiler O2 (22910).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796550770.237324,
+  "score_before": 1070,
+  "score_after": 1070
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Current 0001 reverified 1070. SN0004 O1 diagnostic remains 95; widening i scores 2010, explicit s16 increment ties 95, reusing scheduled n scores 100, narrow temporary for field 4 ties 95. Need isolate the allocation priority difference without changing the output shape.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796552331.975111,
+  "score_before": 1070,
+  "score_after": 1070
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "0001 still gives paired swc1/lwc1 rather than sdc1/ldc1, and the signedness/scope tests did not beat the saved score. 0004 O1 score 95 still; first-loop index scope worsens to 155 and separate third-call s16 index ties 95. Narrow field-4 local worsens to 305 under 0004.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796554562.2589529,
+  "score_before": 1070,
+  "score_after": 1070,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
+ },
+ {
+  "function": "updateRacerSlotTransitions",
+  "text": "Active 0001 score 1070, including paired FP saves/restores. 0004 and 0006 at explicit -O1 score 95; 0004 has exclusively register differences, notably $s2/$s4 swap for first-loop i and UB(p,4). 0001-as0004 scores 170. Goto tail duplication/macro expansion tie, second loop goto 1105.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796571437.957911,
+  "score_before": 1070,
+  "score_after": 1070,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
  }
 ]
