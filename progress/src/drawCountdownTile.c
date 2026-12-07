@@ -1,5 +1,5 @@
 extern void *gfxCursor;
-void drawCountdownTile(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+/* Appends the display-list commands that draw one countdown digit tile: loads its two textures and emits a texture rectangle at the given position, then resets the RDP mode. */ void drawCountdownTile(s32 tileTexB, s32 tileTexA, s32 tileX, s32 tileY)
 {
   void **__base_D_800AD1E4;
   s16 temp_a2;
@@ -7,13 +7,13 @@ void drawCountdownTile(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   s32 temp_v0_4;
   s32 temp_v0_4_web;
   s32 var_a2;
-  void *temp_a1;
+  void *texRectCmd;
   void *temp_v0;
   void *temp_v0_2;
   void *temp_v1;
   void *temp_v1_10;
   void *temp_v1_11;
-  void *temp_v1_12;
+  void *rdpHalfCmd;
   void *temp_v1_14;
   void *temp_v1_2;
   void *temp_v1_3;
@@ -23,15 +23,15 @@ void drawCountdownTile(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   void *temp_v1_7;
   void *temp_v1_8;
   void *temp_v1_9;
-  s32 yCopy;
-  void *cursorEnd;
+  s32 tileYCopy;
+  void *tailCmd;
   var_a2 = 0;
-  yCopy = arg3;
+  tileYCopy = tileY;
   __base_D_800AD1E4 = &gfxCursor;
   temp_v1 = *__base_D_800AD1E4;
   *__base_D_800AD1E4 = temp_v1 + 8;
   *((s32 *) (((s8 *) temp_v1) + 0)) = 0xFD100000;
-  *((s32 *) (((s8 *) temp_v1) + 4)) = arg1;
+  *((s32 *) (((s8 *) temp_v1) + 4)) = tileTexA;
   {
     void **__fence___base_D_800AD1E4;
     do
@@ -63,7 +63,7 @@ void drawCountdownTile(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   temp_v1_7 = *__base_D_800AD1E4;
   *__base_D_800AD1E4 = temp_v1_7 + 8;
   *((s32 *) (((s8 *) temp_v1_7) + 0)) = 0xFD500000;
-  *((s32 *) (((s8 *) temp_v1_7) + 4)) = arg0;
+  *((s32 *) (((s8 *) temp_v1_7) + 4)) = tileTexB;
   temp_v1_8 = *__base_D_800AD1E4;
   *__base_D_800AD1E4 = temp_v1_8 + 8;
   *((s32 *) (((s8 *) temp_v1_8) + 0)) = 0xF5500000;
@@ -88,16 +88,16 @@ void drawCountdownTile(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   *__base_D_800AD1E4 = temp_v1_11 + 8;
   *((s32 *) (((s8 *) temp_v1_11) + 0)) = 0xF2000000;
   *((s32 *) (((s8 *) temp_v1_11) + 4)) = 0xFC09C;
-  temp_a1 = *__base_D_800AD1E4;
-  *__base_D_800AD1E4 = temp_a1 + 8;
-  temp_v0_3 = arg2 + 0x40;
-  *((s32 *) (((s8 *) temp_a1) + 0)) = (s32) ((0xE4000000 | ((((temp_v0_3 * 4) & (((s32) (~((s16) (temp_v0_3 * 4)))) >> 0x1F)) & 0xFFF) << 0xC)) | ((((arg3 + 0x28) * 4) & (((s32) (~((s16) ((arg3 + 0x28) * 4)))) >> 0x1F)) & 0xFFF));
-  temp_a2 = arg2 * 4;
+  texRectCmd = *__base_D_800AD1E4;
+  *__base_D_800AD1E4 = texRectCmd + 8;
+  temp_v0_3 = tileX + 0x40;
+  *((s32 *) (((s8 *) texRectCmd) + 0)) = (s32) ((0xE4000000 | ((((temp_v0_3 * 4) & (((s32) (~((s16) (temp_v0_3 * 4)))) >> 0x1F)) & 0xFFF) << 0xC)) | ((((tileY + 0x28) * 4) & (((s32) (~((s16) ((tileY + 0x28) * 4)))) >> 0x1F)) & 0xFFF));
+  temp_a2 = tileX * 4;
   do
   {
-    *((s32 *) (((s8 *) temp_a1) + 4)) = (s32) (((((arg2 * 4) & (((s32) (~temp_a2)) >> 0x1F)) & 0xFFF) << 0xC) | (((arg3 * 4) & (((s32) (~((s16) (arg3 * 4)))) >> 0x1F)) & 0xFFF));
-    temp_v1_12 = (*__base_D_800AD1E4 += 8) - 8;
-    *((s32 *) (((s8 *) temp_v1_12) + 0)) = 0xB4000000;
+    *((s32 *) (((s8 *) texRectCmd) + 4)) = (s32) (((((tileX * 4) & (((s32) (~temp_a2)) >> 0x1F)) & 0xFFF) << 0xC) | (((tileY * 4) & (((s32) (~((s16) (tileY * 4)))) >> 0x1F)) & 0xFFF));
+    rdpHalfCmd = (*__base_D_800AD1E4 += 8) - 8;
+    *((s32 *) (((s8 *) rdpHalfCmd) + 0)) = 0xB4000000;
     if (temp_a2 < 0)
     {
       temp_v0_4 = temp_a2 * 8;
@@ -109,21 +109,21 @@ void drawCountdownTile(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     {
       var_a2 = 0;
     }
-    *((s32 *) (((s8 *) temp_v1_12) + 4)) = var_a2;
+    *((s32 *) (((s8 *) rdpHalfCmd) + 4)) = var_a2;
   }
   while (0);
-  if (((s16) yCopy) < 0)
+  if (((s16) tileYCopy) < 0)
   {
-    temp_v0_4 = yCopy << 0x12;
+    temp_v0_4 = tileYCopy << 0x12;
     temp_v0_4 >>= 0xD;
-    *((s32 *) (((s8 *) temp_v1_12) + 4)) = (s32) (((-((-((((s32) (yCopy << 0x12)) >> 0xD) < 1)) & (((s32) (yCopy << 0x12)) >> 0xD))) & 0xFFFF) | var_a2);
+    *((s32 *) (((s8 *) rdpHalfCmd) + 4)) = (s32) (((-((-((((s32) (tileYCopy << 0x12)) >> 0xD) < 1)) & (((s32) (tileYCopy << 0x12)) >> 0xD))) & 0xFFFF) | var_a2);
   }
   {
     void **__base2_D_800AD1E4;
     __base2_D_800AD1E4 = &gfxCursor;
-    cursorEnd = *__base2_D_800AD1E4;
-    *__base2_D_800AD1E4 = cursorEnd + 8;
+    tailCmd = *__base2_D_800AD1E4;
+    *__base2_D_800AD1E4 = tailCmd + 8;
   }
-  *((s32 *) (((s8 *) cursorEnd) + 0)) = 0xB3000000;
-  *((s32 *) (((s8 *) cursorEnd) + 4)) = 0x04000400;
+  *((s32 *) (((s8 *) tailCmd) + 0)) = 0xB3000000;
+  *((s32 *) (((s8 *) tailCmd) + 4)) = 0x04000400;
 }
