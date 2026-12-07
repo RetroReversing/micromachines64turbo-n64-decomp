@@ -41,14 +41,11 @@ inline static s32 inline_fn(s32 arg0)
   return arg0 << 5;
 }
 
-void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
+void func_800FBB68_code_800F784C(arg0, arg1, arg2)
+  s32 arg0;
+  u16 arg1;
+  s32 arg2;
 {
-  volatile struct 
-  {
-    u16 padding[3];
-    u16 x;
-    u32 end;
-  } saved;
   s32 *var_a0;
   s32 var_a1;
   s32 var_a2;
@@ -67,31 +64,25 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
   s32 temp_v0;
   s32 temp_v1;
   s32 var_a0_3;
-  s32 var_a1_2;
   s32 var_a2_2;
   s32 var_s0;
   s32 var_s0_2;
-  s32 var_s1_3;
+  s32 var_s1_2;
   s32 var_s2;
   s32 var_s3;
   s32 var_v0_2;
-  s32 var_v0_3;
   s8 var_v0;
   u8 temp_a0_2;
   u8 temp_s0;
   u8 temp_s0_5;
   u8 temp_v1_2;
   u8 temp_v1_3;
-  u8 temp_v1_5;
   s32 var_s1;
-  s32 var_s1_2;
   void *temp_a1_2;
   void *temp_fp;
   void *temp_v1_4;
   void *var_a0_2;
-  #define temp_s1_2 var_s1_2
   s32 screenOffset;
-  saved.x = arg1;
   screenOffset = arg2;
 #define arg2 screenOffset
   temp_fp = (((*((u8 *) (((s8 *) gameState) + 0x2953))) * 0x510) + 0xA8) + gameState;
@@ -166,7 +157,9 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
         *((s8 *) (((s8 *) raceHudBase) + 0x1AB)) = 0;
         var_a0 = getHudString(0x37);
         var_a0_2 = raceHudBase;
-        goto block_31;
+        drawHudText(var_a0, var_a0_2 + 0x18C, 0);
+
+        *((s8 *) (((s8 *) raceHudBase) + 0x1AB)) = 1;
       }
     }
     else
@@ -191,7 +184,6 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
       *((s8 *) (((s8 *) raceHudBase) + 0x1AB)) = 0;
       var_a0_2 = raceHudBase;
       var_a0 = var_a0_2 + 6;
-      block_31:
       drawHudText(var_a0, var_a0_2 + 0x18C, 0);
 
       *((s8 *) (((s8 *) raceHudBase) + 0x1AB)) = 1;
@@ -224,17 +216,15 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
   {
     sprintf(raceHudBase + 6, &D_800CE4F8, temp_fp + 1, getHudString(9), (s32) (*((u8 *) (((s8 *) gameState) + 0x2952))));
     drawHudText(raceHudBase + 6, raceHudBase + 0x1AC, 0);
-    temp_v1_4 = raceHudBase;
     var_s1_2 = 0;
-    do
+    temp_v1_2 = ((u8 *) raceHudBase)[0x6D6];
+    temp_v1_4 = raceHudBase;
+    if (var_s1_2 < temp_v1_2)
     {
-      var_v0_2 = ((u8 *) temp_v1_4)[0x6D6];
-    }
-    while (0);
-    if (var_v0_2 > 0)
-    {
+      s32 tintFlags = 0x1000;
       s32 narrowed = (s16) arg2;
       s32 arg2 = narrowed;
+      s32 arg2m8 = arg2 - 8;
       do
       {
         temp_a0 = var_s1_2 << 5;
@@ -242,16 +232,16 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
         {
           u32 p = temp_a0 + 0x30C;
           p += (u32)temp_v1_4;
-          setHudPanelTint((void *)p, 0xFF, 0xFF, 0xFF, 0, 0x1000);
+          setHudPanelTint((void *)p, 0xFF, 0xFF, 0xFF, 0, tintFlags);
         }
         else
         {
           u32 p = temp_a0 + 0x30C;
           p += (u32)raceHudBase;
-          setHudPanelTint((void *)p, 0xB4, 0xB4, 0xFF, 0, 0x1000);
+          setHudPanelTint((void *)p, 0xB4, 0xB4, 0xFF, 0, tintFlags);
         }
         temp_s0_4 = inline_fn(var_s1_2) + 0x30C;
-        setHudElementPos(temp_s0_4 + raceHudBase, (s16) saved.x, 0);
+        setHudElementPos(temp_s0_4 + raceHudBase, (s16) arg1, 0);
         drawHudText(getHudTableValue(var_s1_2), temp_s0_4 + raceHudBase, 0);
         var_s2 = 0;
         temp_s4 = var_s1_2 * 0x14;
@@ -261,52 +251,39 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
           u8 *state;
           var_s3 = getRaceSlotTier(temp_fp, var_s1_2, var_s2);
           state = gameState;
-          var_s0_2 = inline_fn(var_s2);
-          if (var_s1_2 == state[0x2950])
+
+          if (var_s1_2 == state[0x2950] && var_s2 == state[0x2951] && (((u8 *)raceHudBase)[0x6D4] == 0 || (((u8 *)raceHudBase)[0x6D4] == 1 && updateBlinkPhase() == 0)))
           {
-            do
-            {
-              var_v0_3 = var_s0_2 + arg2;
-            }
-            while (0);
-            if ((var_s2 == state[0x2951]) && (((temp_v1_5 = *((u8 *) (((s8 *) raceHudBase) + 0x6D4)), temp_v1_5 == 0)) || (((var_v0_3 = arg2 + var_s0_2, temp_v1_5 == 1)) && ((var_v0_3 = arg2 + var_s0_2, updateBlinkPhase() == 0)))))
-            {
-              var_s3 = 3;
-              var_s0_2 = inline_fn(var_s2);
-              goto block_50;
-            }
-          }
-          else
-          {
-            block_50:
-            var_v0_3 = arg2 + var_s0_2;
+            var_s3 = 3;
 
           }
+          var_s0_2 = inline_fn(var_s2);
+          do { var_v0_2 = arg2 + var_s0_2; } while (0);
           {
-            s32 y = var_v0_3 + 0x8F;
+            s32 y = var_v0_2 + 0x8F;
             s32 x = temp_s4 + 0x38;
             drawHudSpriteById(0, (s16) y, (s16) x);
           }
           if (var_s3 != 3)
           {
-            temp_a1 = (var_s0_2 + (arg2 - 8)) + 0x98;
+            do { var_v0_2 = var_s0_2 + arg2m8; } while (0); temp_a1 = var_v0_2 + 0x98;
             temp_a2 = temp_s4 + 0x37;
             if (((u32) ((*((u8 *) (((s8 *) gameState) + 0x70))) - 1)) < 2U)
             {
-              var_a1_2 = temp_a1 << 0x10;
+              temp_a1 = temp_a1 << 0x10;
               var_a2_2 = temp_a2 << 0x10;
               var_a0_3 = 1;
             }
             else
             {
               var_a0_3 = var_s3 + 2;
-              var_a1_2 = temp_a1 << 16;
+              temp_a1 = temp_a1 << 16;
               var_a2_2 = temp_a2 << 16;
               var_a0_3 &= 0xFF;
             }
-            drawHudSpriteById(var_a0_3, var_a1_2 >> 16, (s16) (var_a2_2 >> 0x10));
+            drawHudSpriteById(var_a0_3, temp_a1 >> 16, (s16) (var_a2_2 >> 0x10));
           }
-          var_s2 += 1;
+          do { var_s2 += 1; } while (0);
           goto loop_43;
         }
 
@@ -407,16 +384,16 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
       temp_s0_5 = *((u8 *) (((s8 *) gameState) + 0x2951));
       if (((s32) temp_s0_5) >= func_800E89D0(*((u8 *) (((s8 *) gameState) + 0x2950))))
       {
-        var_s1_3 = 0;
+        var_s1_2 = 0;
         if ((*((u8 *) (((s8 *) gameState) + 0x70))) == 0)
         {
           do
           {
             loop_89:
-            if (var_s1_3 < func_800E89D0(*((u8 *) (((s8 *) gameState) + 0x2950))))
+            if (var_s1_2 < func_800E89D0(*((u8 *) (((s8 *) gameState) + 0x2950))))
             {
-              temp_ret = sumGroupSlots(*((u8 *) (((s8 *) gameState) + 0x2950)), var_s1_3); temp_a1_2 = temp_fp + (temp_ret / 10);
-              *((u8 *) (((s8 *) temp_a1_2) + 0x392)) = (u8) ((*((u8 *) (((s8 *) temp_a1_2) + 0x392))) | (1 << ((temp_ret % 10) - 1))); var_s1_3 += 1;
+              temp_ret = sumGroupSlots(*((u8 *) (((s8 *) gameState) + 0x2950)), var_s1_2); temp_a1_2 = temp_fp + (temp_ret / 10);
+              *((u8 *) (((s8 *) temp_a1_2) + 0x392)) = (u8) ((*((u8 *) (((s8 *) temp_a1_2) + 0x392))) | (1 << ((temp_ret % 10) - 1))); var_s1_2 += 1;
               goto loop_89;
             }
 

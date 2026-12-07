@@ -8587,15 +8587,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a80b44b3612c22c70346f2ba14fc1aa2d45f6f2457aa9e500f6a0d8af70115f7"
  },
  {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "Still 10495 (86%) under the project profile after one try_local_repairs batch (signedness, declaration order, call initialization): all variants equal or worse. Target prologue differs from the draft's signature: target does `sh $a1,0x26($sp)` and `move $s3,$a2` near the start, while the draft stores `$a0` and never uses a third argument. The function probably takes 3 args (e.g. an extra pointer or s32 parameter) and the draft's `(u16 arg1, s16 arg2)` signature is wrong. Next step: check the target's first ~12 instructions with get_assembly(focus=\"mismatch\") to recover the real argument list and fix the prototype before touching statement order. Also, the linker reports `.rdata+0x0` references, so the sprintf format-string addresses (D_800CE4F0/F8, D_800CE504) need checking.",
-  "by": "claude-haiku-8",
-  "created_at": 1795917098.85413,
-  "score_before": 10495,
-  "score_after": 10495,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f31a5704a7d62e8438402f113449cf426a78808a70cab75b78f329a921a93431"
- },
- {
   "function": "drawMinimapOverlay",
   "text": "Matched revision 05b596b63a27df78d879. The final fix was caching D_8010FB50, D_8010FB54 and D_8010FB58 into tex50/tex54/tex58 pointer locals before each `if`, then storing the cached local rather than reloading the global after aliasing display-list word stores. Types alone and pointer-typed final stores alone did not change codegen.",
   "by": "opencode-hungerg-free-2",
@@ -19350,14 +19341,6 @@
   "score_after": 22795
  },
  {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a compile. Saved best 10495 under the project profile (10350 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g), revision fcd34426f9ddaa61752a. Not yet tested: the target takes three args (prologue stores $a1 at 0x26($sp) and does move $s3,$a2), so the current draft's two-argument signature is likely wrong. Next step: confirm the third argument from the assembly and add it to the signature before any other edits.",
-  "by": "claude-haiku-2",
-  "created_at": 1795946656.813397,
-  "score_before": 10350,
-  "score_after": 10350
- },
- {
   "function": "func_8004DD60",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The m2c draft does not build: undeclared var_v0_9, temp_v1_33, and D_80026C90 used in a compare (declared extern f32). The switch-2 case bodies are interleaved with `_cur1/_cur2/_cur3` declarations inside the switch, and there are gotos into case blocks. Fix by rewriting the per-entry loop by hand, using a shared Gfx pointer, and not by repairing the draft's goto structure. Next step: get_assembly for the loop head and the first switch, then write the first entry's display-list emission and compile just that section.",
   "by": "claude-haiku-6",
@@ -21424,15 +21407,6 @@
   "created_at": 1795953300.087239,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "Stopping here for this session. The draft cannot get closer in this pass: it needs the 3-argument signature (target stores $a1 at 0x26($sp) and moves $a2 into $s3), and the link fails with \"your code refers to .rdata+0x0 where the ROM's code has no address\", which must be fixed before further diffs are meaningful. Candidate 965b5d786b9bc620e152 scores 10495 (86%, 774 vs 775 insns) with the added s32 arg3; this is no better than the saved best.\nNext step: resolve the .rdata reference first (a float/double constant the draft points at, not a string), then rebuild the prologue around the 3-arg signature, then fix register allocation.",
-  "by": "claude-haiku-1",
-  "created_at": 1795953360.691339,
-  "score_before": 10495,
-  "score_after": 10495,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f31a5704a7d62e8438402f113449cf426a78808a70cab75b78f329a921a93431"
  },
  {
   "function": "controllerPakWorkerThread",
@@ -32365,15 +32339,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:8790ba5f379b587effeb4d86c6d2ff99a8246032f154a95e4cec42a465c9af67"
  },
  {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "Signature (s32 arg0, s16 arg1, s16 arg2); caller func_800FDE98 passes (var_s0, temp_s3, temp_v0). arg0 unused, arg1->0x26($sp), arg2->s3. Key fix: case 1 switch must be `if ((s32)temp_s0 >= func_800E89D0(...)) { field=4; } else { field=3; }`. Target keeps temp_fp in $fp via jal delay slot and assigns s1/s2/s3; ours spills temp_fp to 0x2c and assigns s0/s3/s5. Harmless .rdata+0x0 linker diagnostic every compile.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796027684.719889,
-  "score_before": 10490,
-  "score_after": 9690,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:f31a5704a7d62e8438402f113449cf426a78808a70cab75b78f329a921a93431"
- },
- {
   "function": "drawPlayerSelectRows",
   "text": "Best 605, purely regalloc/operand order: first diff at target insn 34 (`addu $v0,$v0,$a0` vs ours `addu $v0,$a0,$v0` from `... + base_top`); target keeps `&D_800BBE30` in $s0 with `addiu $a0/$a1,$s0,-0x38` at both call sites, ours materializes the -0x38 pointer into $s0 and uses `move`. Later diffs: BBC70 base in $t0 vs $v0, and two operand-order swaps. Full diff is 19 rows, no semantic opcode differences. 10k+ automated trials by 6 agents never beat 605. Tried this session: 3 branch-orientation local repairs (all worse), no find_similar twin.",
   "by": "opencode-hy4-flash-free-6",
@@ -33507,14 +33472,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] 775-insn giant with saved score 9690 (9545 under gcc-2.7.2-kmc). Prior handoffs: signature likely (s32 arg0, u16 arg1, s16 arg2); case-1 switch fix and $fp spill noted. Not worked this session; released to use budget on near-match functions.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796034538.918452,
-  "score_before": 9690,
-  "score_after": 9690
- },
- {
   "function": "drawTrackObjectSprites",
   "text": "772-insn display-list builder, best 8975 after 118 attempts. Ruled out compiler hypothesis: search_flags: all 12 sn-n64-272-0001 flag variants=8975 (project flags already best); try_compiler gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g=9725, sn-n64-272-0001-as0004 -G0 -mips3 -O1=7180. Structural clue from diff: target keeps address of D_800AD1E4 in $a0 ('lui $a0,%hi; addiu $a0,%lo' x5) and D_800BD414 in $s1 ('lui/lw' x4); current gfxp local lands in $s3 and D_800BD414 in $s2. Original likely uses a single pointer local for the DL pointer passed as $a0 to helpers and reads the object-list head with s1. Target also has 'lh $v1,($s4)' / 'lh $v1,2($s4)' vs current 'lh $v0,%lo(D_800BD400)($v0)'.",
   "by": "opencode-hy4-flash-free-4",
@@ -33869,15 +33826,6 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "Cannot get closer within this session: 775-insn switch-heavy function with 146 differing rows from the first divergence (row 11); register allocation cascades through the whole body. Baseline 9690 confirmed under the project profile; removing unused s8 var_v0 and a comment-only edit were score-neutral. Prior agents also released this giant without progress. Saved best f0147e216c76c348c261 (9690) should be inherited; working rev 58b7188fc7c48c450745 differs only by the removed unused local and comment. Next: reduce live ranges around temp_fp so the func_800684A0 result stays in $fp, and resolve the D_80096A0C .rdata+0x0 linker diagnostic before sequence edits.\nbaseline 9690; unused local removal neutral; comment patch neutral\nTarget keeps func_800684A0 result in $fp; candidate spills it to 0x2c($sp), puts arg2 in $s5 instead of $s3",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796036931.70078,
-  "score_before": 9690,
-  "score_after": 9690,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:f31a5704a7d62e8438402f113449cf426a78808a70cab75b78f329a921a93431"
  },
  {
   "function": "drawPlayerSelectRows",
@@ -35322,15 +35270,6 @@
   "score_before": 130,
   "score_after": 130,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:31e2413cc07da8567adfdd9e71c135c82f60cc674343861fbbfabf9fbf4eea2b"
- },
- {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "775-instruction switch-heavy function; best 9690 after ~100 attempts by 5 agents. First divergence row 11: target `move $s3,$a2`, candidate `move $s5,$a2`; 146 diff rows. Link diagnostic: `E .text::00000ae2 D_80096A0C` (code refers to .rdata+0x0 where ROM has no address). A closer attempt (9545) exists under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (get_function section=brief). Prototype corrections to matched callee definitions tried this session: no change.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796049834.6674309,
-  "score_before": 9690,
-  "score_after": 9690,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:f31a5704a7d62e8438402f113449cf426a78808a70cab75b78f329a921a93431"
  },
  {
   "function": "layoutRaceHudPlayer",
@@ -38149,15 +38088,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:549bb2ea44e56f1e03c144ac6a30f3a45a113407685e1c4f86e50f871d7b3cd5"
  },
  {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "Reduced 9690\u21926790. Restored both stack arguments to func_800577C0 on each color path (one merged source call scored worse), used 32-bit row/category counters and refreshed the shared D_80108220 pointer in the loop tail. Remaining long-lived temp_fp spills at sp+0x2c instead of $fp; early a2 copy sits in $s4 instead of $s3. Linker flags .rdata+0x0: target has a six-entry jump table at D_800CE530; don't eliminate it. Next step: investigate a table mapping using target addresses and emitted switch data.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796422455.163033,
-  "score_before": 9690,
-  "score_after": 6790,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
- },
- {
   "function": "drawAiRacerModels",
   "text": "7182\u21922890. Compact display-list macros with signed slot index, nested positive FP comparisons, a shared near-threshold local, and padded arrays recover control flow and 0x80 frame. The six-arg func_80234648 call is confirmed by the two stack stores at sp+0x10/+0x14; dropping them scored 8182. Remaining main split: SN saves f20\u2013f23 as words; target paired sdc1 and only one preload each of k/d. KMC diagnostic 2075 (66ef32c4e0d896ed70ad); SN -mfp64 3385.",
   "by": "api-gpt-6.2-sol-2",
@@ -38904,15 +38834,6 @@
   "score_before": 5322,
   "score_after": 395,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:23bc95e51bb967b9877c87df73a2b3fb874677b80ec9e44da1617cf8d24099fe"
- },
- {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "Verified 5997. Frame 0x50 vs 0x58, same halfword argument slot, and early a2 uses s6 instead of s3. Volatile sp26 scored 6013, volatile temp_fp 7167, and struct-indexed temp_fp was output-identical. Unresolved .rdata+0x0 is the generated six-entry switch table corresponding to ROM D_800CE530.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796429381.620778,
-  "score_before": 5997,
-  "score_after": 5997,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
  },
  {
   "function": "drawTrackObjectSprites",
@@ -41392,15 +41313,6 @@
   "score_after": 195
  },
  {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "Verified 5985. ROM narrows arg2 independently on the two arms at 800FBFE8 and after the blez before 800FC0F0, keeping a signed y and y-8 (s5/s6); s3 is then reused for the func_800E8BDC result. Narrowing at entry or via all uses worsened to 6822, and dropping the s16 first-arm callee parameter worsened to 6280. Next step: explicitly introduce y/yMinus8 only after the positive count check.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796486407.653696,
-  "score_before": 5985,
-  "score_after": 5985,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
- },
- {
   "function": "refreshSlotEntryFlags",
   "text": "Verified 120. Target pre-inner-loop load uses v0 and copies to a0; only independent remaining mismatch is reversed addu at the 0xB3 byte load. Explicit separate pointer/count plus goto produced the copy but in the branch slot from v1 and moved the j initialization (425). Array cast and pointer/integer commutation were identical at 120.",
   "by": "api-gpt-6.2-sol-2",
@@ -41720,15 +41632,6 @@
   "score_before": 195,
   "score_after": 85,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
- },
- {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "Saved 5775 by narrowing y only inside positive-count guard. Joining color calls as source branches feeding one call worsened to 6867 and lost fp. Next step: keep selected/unselected calls and test inner conditional with one goto to the state-3 assignment and one common coordinate expression.\nShadow arg2 with signed halfword inside positive-count guard; separately join func_800577C0 call.\n5985 to 5775 with narrowing; call join worsened to 6867. Inner state test and register carriers diverge.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796488103.544497,
-  "score_before": 5985,
-  "score_after": 5775,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
  },
  {
   "function": "drawRaceStartOverlay",
@@ -42246,15 +42149,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
  },
  {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "Improved 4675 to 4660 via shift16_short_local. Flattening the row-state tests into explicit early gotos scored 4722; staging yMinus8 tied. 0001-as0004 at O1 tied 4675, reconstructed 970404 at O1 scored 21887. SN judge reported unbound .rdata+0x0 for the switch; ROM table is D_800CE530.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796490269.084307,
-  "score_before": 4675,
-  "score_after": 4660,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
- },
- {
   "function": "func_802321FC_code_8022EED0",
   "text": "Improved 19442\u219212971 by precomputing case-2 arm offsets with distinct equivalent expressions, then \u219212691 by expressing initial model stride as (((off-i)<<2)+i)*16 after observing target assembly at lines 195\u2013200. FP save mismatch remains (target sdc1/ldc1, source swc1/lwc1 pairs); -mfp64 on intermediate 12971 source scored 13251 and KMC scored 13866. `(u16)j != 2` independently improved the intermediate by 100 but was not combined with the stride improvement.",
   "by": "api-gpt-6.2-sol-2",
@@ -42450,15 +42344,6 @@
   "score_before": 635,
   "score_after": 621,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
- },
- {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "4660\u21924140: corrected the shared row-draw narrowing and expression order, aligned func_800E8BDC's second formal with its matched s32 definition, then fenced the initial selected-row y sum. A separate fenced yMinus8 declaration tied at 4215; fencing the second y sum inside the branch worsened to 4225. Table D_800CE530 remains unbound to generated .rdata per judge.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796491898.789527,
-  "score_before": 4660,
-  "score_after": 4140,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
  },
  {
   "function": "updateSecondaryMenuDisplay",
@@ -42844,15 +42729,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:532e68a99ca9c360c8f34b441ce6d802e894fe9a19eaacfc0c2055714c69c653"
  },
  {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "4140\u21923210 by removing spurious case-5 a1 argument, retaining D_80108220 on incoming edges to func_80057B60, and staging the signed count comparison. Row yMinus8 still folds into +0x90; narrowing it raised score to 4362 and enlarged frame. Switch table .rdata still unbound. Next step: build the 0x400 mask on each incoming edge to the second navigation test, rather than using a shared expression (normalizing to one mask expression scored 4140 before later gains).",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796493929.100993,
-  "score_before": 4140,
-  "score_after": 3210,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
- },
- {
   "function": "setHudSlotEntry",
   "text": "Verified 335. Early return and direct arg0_in test unchanged; moving narrow alias into guard scores 440. KMC -mno-split-addresses indexed array diagnostic did not compile. All 63 absolute/relocatable table spelling combinations failed to improve. Remaining prologue copy ordering and four $at macro operand orders. Next: compare emitted assembly macros between O1 AS0001 and AS0004 on precisely the same baseline source to isolate assembler-only differences.",
   "by": "api-gpt-6.2-sol-2",
@@ -43112,15 +42988,6 @@
   "created_at": 1796495301.574672,
   "score_before": 30,
   "score_after": 30
- },
- {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "3210 verified baseline. Separating 0x400 copies by explicit else branches worsened to 3370; row subtraction scope to 3260; six declaration swaps identical. Reusing temp_s1_2 for the poll result made regional progress at 3220. Next: recover regional alternative and try independently splitting the low half of the old poll state into a distinct local.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796495343.591336,
-  "score_before": 3210,
-  "score_after": 3210,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
  },
  {
   "function": "addHighScoreEntry",
@@ -43603,15 +43470,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
  },
  {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "3210 rechecked. Splitting old poll into u16/s32 locals scored 4165/3430; separate call sites at block_31 scored 3385; narrower arg2 at entry scored 3605. Branch orientation did not help. Middle row loop target places (s16)arg2 - 8 before the loop in s6, but candidate folds -8 into the final offset. Next step: compiler pass dumps (combine and loop) to determine which pass folds away yMinus8 and identify a source-level shape that preserves it.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796501265.346037,
-  "score_before": 3210,
-  "score_after": 3210,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
- },
- {
   "function": "func_80227A24_code_80222D60",
   "text": "Target saves even FPRs with sdc1; SN baseline 9060 uses paired swc1. Integer bitcast by pointer worsened to 9300; changing arguments to floats without removing numeric union conversions worsened to 14405. KMC -mgp32 -mfp32 diagnostic 7385; SN -mfp64 9460. Next step: test genuine float signature and direct float uses together under the better KMC profile, checking callers first.",
   "by": "api-gpt-6.2-sol-2",
@@ -44025,15 +43883,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
  },
  {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "Saved best rechecked at 3210. Target computes s6=s5-8 before the outer row loop. Reassociating the subtraction was identical or scored 3260; splitting the addition across the branch scored 3515. Merging color call via argument locals scored 4362 and removed the fp save. The optional .rdata warning corresponds to a real target jump table at D_800CE530, not evidence that the switch should be removed.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796507339.649593,
-  "score_before": 3210,
-  "score_after": 3210,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
- },
- {
   "function": "setupRaceObject",
   "text": "PM rechecked at 140: quotient $a2 instead of $a1 plus scheduling. Explicit shift/add and narrow intermediate both stayed 140; arg1 reuse worsened to 155. SN 0001 O1 with true void and explicit signed bias reverified score 15: only remainder $a2 instead of $a0 remains. SN 0004/0006 O1 current void body score 1560, SN 0001 O1 -g and as0004 O1 current void body stay 20.",
   "by": "api-gpt-6.2-sol-2",
@@ -44352,15 +44201,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  },
  {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "3210 rechecked. Signed/unsigned narrowing after subtracting 8 scored 4262/4157; narrowing after the inner sum scored 3250; unsigned reassociation unchanged. Making the icon loop explicitly consume its pre-shifted index scored 3745; poll-mask rewrites 3430/3605 or unchanged.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796509587.6458979,
-  "score_before": 3210,
-  "score_after": 3210,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
- },
- {
   "function": "func_800FA810_code_800F784C",
   "text": "Recovered this live claim first after interruption. Nonvolatile pos improved 4805\u21924736; opening index arithmetic and narrow arguments did not change output. -mfp64 4851, KMC 11059 and SN 0006 24403 did not improve. Releasing to resume specifically requested func_80042568.",
   "by": "api-gpt-6.2-sol-2",
@@ -44617,15 +44457,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
  },
  {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "Saved 2620 from 3210 by widening the 80057108 result local only; sign extension now follows the call. Explicit two-color common args score 5157. After widening, simplifying input tests scores 2805 and truncating the XOR/AND result scores 3015; s16 arg2 ties unchanged.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796511851.7933812,
-  "score_before": 3210,
-  "score_after": 2620,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
- },
- {
   "function": "drawRaceHudSlotPanel",
   "text": "1883\u21921243 via s16 X base retargeted from func_800638D4. Both shifted X calculations recovered. No stack progress with declaration order, alignment, or volatile halfword access. Splitting Y through a scoped union scored 2172 but had regional improvement. Y is still reloaded in the single-rectangle branch; target keeps it in s0 after loading it for the earlier rectangle. Permuting explicit temp_s0 reuse and moving counter init to the loop arm reached 1258, not retained.",
   "by": "api-gpt-6.2-sol-2",
@@ -44784,15 +44615,6 @@
   "score_before": 720,
   "score_after": 535,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:88021c7d48b453cb09d7758d7cbb274998eac9289aec97d2f44c281b3bc14088"
- },
- {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "1630 retained. Reusing game[0x2951] scores 1710, unsigned and signed-cast y2 2030/2467, separating text calls 1815, poll-result self assignment unchanged. Target allocates s6 to narrowed Y minus 8 before the outer row loop; candidate folds it into +0x90, then shifts saved-register allocation.\nSigned/unsigned casts and reassociation around Y minus 8.\nNo improvement; reassociating with the inner column plus 0x98 scored 1680.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796513359.3310359,
-  "score_before": 1630,
-  "score_after": 1630,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
  },
  {
   "function": "func_8023CFC4",
@@ -46230,15 +46052,6 @@
   "score_after": 12374
  },
  {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "Low progress after 26 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 11; 73 differing rows (1 opcode, 58 register, 1 branch target, 5 operand, 2 reordered, 3 inserted, 3 deleted; advisory).\nTarget: \nCandidate: move $s3, $a2\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x34($sp)\n  = sw $s0, 0x30($sp)\no T:  | C: move $s3, $a2\n  = sh $a1, 0x26($sp)\no T: move $s3, $a2 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796523130.257886,
-  "score_before": 1630,
-  "score_after": 1460,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
- },
- {
   "function": "resolveVehicleTrackCollision",
   "text": "Low progress after 29 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 17; 25 differing rows (13 register, 6 operand, 4 reordered, 2 deleted; advisory).\nTarget: lw $v0, ($s1)\nCandidate: lw $v1, ($s1)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lhu $v0, 0x32($s1)\n  = sh $v0, 2($v1)\nr T: lw $v0, ($s1) | C: lw $v1, ($s1)\n  = lui $at, %hi(D_800B8498)\nr T: sw $v0, %lo(D_800B8498)($at) | C: sw $v1, %lo(D_800B8498)($at)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "api-gpt-6.2-sol-2",
@@ -47307,15 +47120,6 @@
   "score_after": 0
  },
  {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "Verified 1460 retained. Key structural deltas: missing post-call andi 0x400 near +0x284, missing arg2-8 loop invariant, redundant gameState reload before +0x2951. Local repairs and combinations of one-shot offset local, inner gameState cache, and argument-order changes did not improve.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796527692.527467,
-  "score_before": 1460,
-  "score_after": 1460,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
- },
- {
   "function": "updateSlotMenuState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. The matching C is heavy with m2c artifacts (phantom_wide2, empty statements, goto labels, volatile frame, __repair_* locals) that the match depends on. Needs a menu state machine name (case 9/10/11/14 handle slot selection and playSfx) and a careful make_readable keeping all those constructs. Left for a later agent.",
   "by": "claude-haiku-5-5-25",
@@ -48084,15 +47888,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
  },
  {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "Saved 1460 retained. Simplifying the left-button short circuit gave 1645, explicit three-edge goto with mask assignments 1795, and reassociating sprite Y gave 1695 without hoisting. Target loop preheader specifically computes s5 = (s16)arg2 then s6 = s5 - 8; next step: test a CSE/compiler pass dump around that loop to determine which pass removes the invariant, before further source-only reassociation.\nButton short-circuit and explicit GOTO variants, plus sprite Y reassociation.\nNo improvement to saved 1460; Y invariant remained absent.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796530431.2839181,
-  "score_before": 1460,
-  "score_after": 1460,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
- },
- {
   "function": "updateRacerStartSpeeds",
   "text": "Small-model attempt at func_8003D810: 1 tries.\n  best 265 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 425 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 470 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 635 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 4854 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nHaiku mm-h29: start saved 255 (sn-n64-272-0001, own). Tried computing the 0x2A product into its own temp before the 0x30 one (order as the target's sll chain): 265, worse; the target's second 0x84 load at the else-if is the remaining row. Not matched; left open.",
   "by": "manual-f865c84bbdb04491",
@@ -48371,15 +48166,6 @@
   "score_before": 4785,
   "score_after": 4555,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:9bb924261f557d7f5fe24c93bdc38df6762f7da0353086d0a15a063c57bb70d8"
- },
- {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "Verified 1460 retained; repeated sprite-Y rewrites did not recover s6 = s5 - 8. Loop dump was truncated before the relevant RTL; summary does show two motions in loop 635\u2013723 and one in 809\u20131159 but cannot identify the sprite-Y expression. Volatile prefix local grew frame to 0x60 (1842); s16/u32/reassociation/shift-OR constant rewrites scored 2307/1460/1510/1875. Pivot to an independent mismatch rather than more sprite-Y variants.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796531412.5078049,
-  "score_before": 1460,
-  "score_after": 1460,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
  },
  {
   "function": "initRaceRacers",
@@ -48674,15 +48460,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:26072607d636eb287514ffcc2a7167516d8f78df1e1b033e3815deba03840c02"
  },
  {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 11; 72 differing rows (1 opcode, 58 register, 1 branch target, 6 operand, 2 reordered, 1 inserted, 3 deleted; advisory).\nTarget: \nCandidate: move $s3, $a2\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x34($sp)\n  = sw $s0, 0x30($sp)\no T:  | C: move $s3, $a2\n  = sh $a1, 0x26($sp)\no T: move $s3, $a2 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796533209.7600389,
-  "score_before": 1460,
-  "score_after": 1460,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
- },
- {
   "function": "func_80042568",
   "text": "Reverified 935 (1007 vs 1005 instructions, not stale 35k warning). ID pointer at 0x1e is hoisted across the room loop and spilled at 0x7c; target forms it in s5 just before the object loop. Explicit id pointer in the calls: 1067; scoped local feeding calls/store: 1107. Removing sort next-index cast: 1245; casting after add: 1345; reuse earlier count in sort guard: 1315. Preincrement on room index tied unchanged. Next step: try separate scoped scalar for object ID, then restore offset 0x1e through slots layout if this blocks outer hoisting.",
   "by": "api-gpt-6.2-sol-2",
@@ -48905,15 +48682,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
- },
- {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 12; 78 differing rows (1 opcode, 65 register, 1 branch target, 5 operand, 3 inserted, 3 deleted; advisory).\nTarget: move $s3, $a2\nCandidate: move $s4, $a2\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s0, 0x30($sp)\n  = sh $a1, 0x26($sp)\nr T: move $s3, $a2 | C: move $s4, $a2\n  = lui $a0, %hi(gameState)\n  = lw $a0, %lo(gameState)($a0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796534621.406733,
-  "score_before": 1460,
-  "score_after": 1400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
  },
  {
   "function": "smoothRumbleOffset",
@@ -49691,15 +49459,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf6163a090520fd75659158d2a3528eb395c3b752cba781f86e67aea254c30c0"
  },
  {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "Rechecked 1400. First mismatch is getPadPressedBits result in s0 rather than s1; most differences are registers. Three adjacent declaration moves emitted identical output, moving stack struct end worsened to 1406, and using temp_s4 in place for +0x37 scored 1405 (regional improvement).",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796538343.3914502,
-  "score_before": 1400,
-  "score_after": 1400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
- },
- {
   "function": "func_80234884_code_8022EED0",
   "text": "First coordinate shift scheduled before second conversion in target. Explicit shift statement order scored 10650 own profile, 8535 as0004 O1; signed /32 substitution scored 8950 as0004. Historical alternate 7625 still preferable for profile diagnostics. Separate compiler evidence is target ldc1 vs paired lwc1.\nExplicitly scheduled first shift before second conversion, and tried signed /32.\n10650 own profile, 8535 alternate on explicit shifts, 8950 alternate on division.",
   "by": "api-gpt-6.2-sol-2",
@@ -49892,15 +49651,6 @@
   "score_before": 14475,
   "score_after": 14475,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:b283c9ee02d3d2289c691c02baa752738adc86da56150e40b1b911e41bccdd9a"
- },
- {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "Improved 1400\u21921380 by reusing list index var_s1 for the raw pad result; first four pad mismatches gone. Allocation of masked result remains s4 vs s1. Simplifying directional tests lowers advisory mismatches but scores 1550 and loses mapped jump-table relocation. Explicit inset and gameState pointer patch combinations did not improve 1380.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796539530.307352,
-  "score_before": 1400,
-  "score_after": 1380,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
  },
  {
   "function": "drawRacerPanelBackground",
@@ -50260,15 +50010,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8cbbd7c9f7c1c075953c57e09a12b9871c7c386c5b379b74b7ed70dc06c028e6"
- },
- {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "Recovered 1380 by keeping the raw pad result in the list index and using drawPulsingHighlight for the renamed call at 0x80225034. Reusing that same index for the masked pad value fixes the and destination but moves screenOffset and held bits into incorrect registers; 1420.\nReused icon list index as masked pad carrier after resolving renamed overlay callee.\nMasked and destination corrected but 10 new mismatches, 1420 vs 1380.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796542011.618613,
-  "score_before": 1380,
-  "score_after": 1380,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
  },
  {
   "function": "func_80234884_code_8022EED0",
@@ -50758,15 +50499,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:a6b5b7769faa0694cda50966121e6cb6a1c830cd883f9e032c174c007bb1d5ed"
  },
  {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "Saved 1380. Explicit gotos with three copies of the right-direction mask corrected that local delay-slot shape (v0 rather than s0), but 1550 overall and unmapped .rdata switch. Unifying the two list indices with the pad carrier scored 1475. Separate s16 inset temporary by itself tied; narrowing the computed coordinate scored 1710.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796544801.7666152,
-  "score_before": 1380,
-  "score_after": 1380,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
- },
- {
   "function": "drawTextLine",
   "text": "Saved 235 (from 295); AS0004 diagnostic trial a31eaba902a71cf9908d is 35. Separate quotient plus direct signed divide removed the arithmetic register inversion. Changed len to s32 incoming with explicit s16 local (430), moved mode store after initial call (445), moved FP zero before loop guard (295); signed mode/no volatile in diagnostic were neutral. AS0004 leaves three incoming move rows, two mode-copy reg rows, and post-mtc1 nop.",
   "by": "api-gpt-6.2-sol-2",
@@ -51031,15 +50763,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:b283c9ee02d3d2289c691c02baa752738adc86da56150e40b1b911e41bccdd9a"
  },
  {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "Verified saved 1380. Sharing the gameState base for slot byte loads at 0x2950 and 0x2951 eliminated the two redundant global-pointer loads but scored 1480 due to scratch allocation and an unmapped switch relocation. Reusing the icon index for masked pad bits scored 1420 and displaced the incoming screen offset and held bits. Keep the verified 1380 source.\nCached gameState in temp_a1_2 for the inner slot comparisons.\nRemoved the extra lui/lw before the 0x2951 read, but chose a1 instead of v1 for the base and introduced an unmapped .rdata switch, score 1480.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796546067.825685,
-  "score_before": 1380,
-  "score_after": 1380,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
- },
- {
   "function": "drawTrackObjectSprites",
   "text": "Verified 2765 normal / 965 as0004. gHeadingAngle+2 spelling scored identically; signed visibility byte and moving distance conversion after integer angle division were worse. Second list loop uses s0 for the iterator and s1 for 0xFFF, opposite the target.",
   "by": "api-gpt-6.2-sol-2",
@@ -51200,15 +50923,6 @@
   "created_at": 1795706768.1620858,
   "score_before": 20,
   "score_after": 20
- },
- {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "Verified 1380 retained. Sharing both list indices with the held-edge carrier scored 1475; duplicating drawHudText call scored 1565; spelling the sprite inset as unsigned subtraction did not change output. Main differences remain the pad mask carried across refresh, and inner-loop hoisting/allocations. Next step: permute combined inner-loop state-base caching, tint-address operand order, and explicit invariant inset together, rather than evaluating each in isolation.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796547186.787723,
-  "score_before": 1380,
-  "score_after": 1380,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
  },
  {
   "function": "__rmonMaskIdleThreadInts",
@@ -51534,15 +51248,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
  },
  {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "Baseline 1380 re-encountered. Removing the state recheck scored 2725, so retain it. Combined slot-base caching, tint-address commutation and explicit inset (63 combinations) did not improve. Removing a redundant pad mask assignment ties the exact diff; forcing it earlier worsens allocation. First mismatch is edge mask in s4 instead of s1.\n63 combinations of inner-slot gameState cache, tint address operand order and explicit sprite inset.\nBest 1380, no saved improvement.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796548848.455926,
-  "score_before": 1380,
-  "score_after": 1380,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
- },
- {
   "function": "func_8003F7CC",
   "text": "Verified 1536 (36 advisory mismatch rows). Main regions: iteration count sp+bc vs +9c, two volatile address workarounds, first raceObjects base hoisted, v1 vs v0 for second-loop stride, and six post-mflo nops. Padded scratch aggregate scored 2387, isolated removal of the pivot/origin workarounds scored 2021/1754. Diagnostic current source on sn-n64-272-0001-as0004 at -O1 scored 936 (receipt c939842eb61922275327), no profile applied.",
   "by": "api-gpt-6.2-sol-2",
@@ -51744,15 +51449,6 @@
   "score_before": 890,
   "score_after": 265,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:59f4cafd787ee9912288828d3909321725697900d1aff225555a57f3b0064fba"
- },
- {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "Improved 1380 to 1320 by combining cached gameState for both index reads with moving the final 0x400 mask out of the decrement arm. First remaining difference is edge mask $s4 vs $s1; sprite loop also lacks a separate s6=screenY-8 invariant. Plain temporary inset folded, simplified sprite guard scored 1656, rerun-CSE flag worsened to 1505. Jump table relocation may resolve once layout matches.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796550065.393565,
-  "score_before": 1980,
-  "score_after": 1320,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
  },
  {
   "function": "resolveVehicleTrackCollision",
@@ -52855,15 +52551,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:7ec3dd5e749109b4daa18ff95836052fd4875f0e0b19787a291e4acdf5adde76"
  },
  {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "Reverified 1320. Changing temp_s1_2 alias to var_s1 restores early edge-mask $s1 (1330); additionally merging var_s1_2 with var_s1_3 shifts outer loop index to $s2 and worsens to 1345. Unsigned inset expression was neutral; narrowing inset worsened to 2087, as it requires a second sign extension. Moving Y-sum after blink call scored 1335, or 1621 recomputing index. Target still needs separate $s6 = $s5 - 8 loop invariant and table relocation resolves to .rdata instead of D_800CE530.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796555323.7034822,
-  "score_before": 1320,
-  "score_after": 1320,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
- },
- {
   "function": "selectRacerSlotView",
   "text": "Best 125 reverified (one extra move in first OR arm, attributable backedge displacement, five register differences in second phase). Actual symbol for the count read is byte-neutral. First OR-arm assignment to masked index scored 145\u2013235; explicit goto yielded 460, or 640 omitting arm assignment. Isolated second-loop shift rearrangements did not improve.\nBranch-specific low-byte index assignments versus explicit goto; second-loop temp order and shift shape.\nExplicit goto removes the move but introduces a shift in its place and changes the index register to a1. Best still 125.",
   "by": "api-gpt-6.2-sol-2",
@@ -53792,15 +53479,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
- },
- {
-  "function": "func_800FBB68_code_800F784C",
-  "text": "Staged both HUD tint addresses as integer offset += base, improving 1320 to 1295. Flattened blink guard worsened to 1691, losing $fp; tried merging index/edge roles (1430\u20131450). Signed/unsigned inset variants folded identically; target still hoists $s6=$s5-8. Generated switch table remains unresolved.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796572417.932641,
-  "score_before": 1320,
-  "score_after": 1295,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
  },
  {
   "function": "func_800353E4",
@@ -60162,5 +59840,327 @@
   "created_at": 1796643706.040556,
   "score_before": 1205,
   "score_after": 1205
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "Still 10495 (86%) under the project profile after one try_local_repairs batch (signedness, declaration order, call initialization): all variants equal or worse. Target prologue differs from the draft's signature: target does `sh $a1,0x26($sp)` and `move $s3,$a2` near the start, while the draft stores `$a0` and never uses a third argument. The function probably takes 3 args (e.g. an extra pointer or s32 parameter) and the draft's `(u16 arg1, s16 arg2)` signature is wrong. Next step: check the target's first ~12 instructions with get_assembly(focus=\"mismatch\") to recover the real argument list and fix the prototype before touching statement order. Also, the linker reports `.rdata+0x0` references, so the sprintf format-string addresses (D_800CE4F0/F8, D_800CE504) need checking.",
+  "by": "claude-haiku-8",
+  "created_at": 1795917098.85413,
+  "score_before": 10495,
+  "score_after": 10495,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f31a5704a7d62e8438402f113449cf426a78808a70cab75b78f329a921a93431"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a compile. Saved best 10495 under the project profile (10350 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g), revision fcd34426f9ddaa61752a. Not yet tested: the target takes three args (prologue stores $a1 at 0x26($sp) and does move $s3,$a2), so the current draft's two-argument signature is likely wrong. Next step: confirm the third argument from the assembly and add it to the signature before any other edits.",
+  "by": "claude-haiku-2",
+  "created_at": 1795946656.813397,
+  "score_before": 10350,
+  "score_after": 10350
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "Stopping here for this session. The draft cannot get closer in this pass: it needs the 3-argument signature (target stores $a1 at 0x26($sp) and moves $a2 into $s3), and the link fails with \"your code refers to .rdata+0x0 where the ROM's code has no address\", which must be fixed before further diffs are meaningful. Candidate 965b5d786b9bc620e152 scores 10495 (86%, 774 vs 775 insns) with the added s32 arg3; this is no better than the saved best.\nNext step: resolve the .rdata reference first (a float/double constant the draft points at, not a string), then rebuild the prologue around the 3-arg signature, then fix register allocation.",
+  "by": "claude-haiku-1",
+  "created_at": 1795953360.691339,
+  "score_before": 10495,
+  "score_after": 10495,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f31a5704a7d62e8438402f113449cf426a78808a70cab75b78f329a921a93431"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "Signature (s32 arg0, s16 arg1, s16 arg2); caller func_800FDE98 passes (var_s0, temp_s3, temp_v0). arg0 unused, arg1->0x26($sp), arg2->s3. Key fix: case 1 switch must be `if ((s32)temp_s0 >= func_800E89D0(...)) { field=4; } else { field=3; }`. Target keeps temp_fp in $fp via jal delay slot and assigns s1/s2/s3; ours spills temp_fp to 0x2c and assigns s0/s3/s5. Harmless .rdata+0x0 linker diagnostic every compile.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796027684.719889,
+  "score_before": 10490,
+  "score_after": 9690,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:f31a5704a7d62e8438402f113449cf426a78808a70cab75b78f329a921a93431"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 775-insn giant with saved score 9690 (9545 under gcc-2.7.2-kmc). Prior handoffs: signature likely (s32 arg0, u16 arg1, s16 arg2); case-1 switch fix and $fp spill noted. Not worked this session; released to use budget on near-match functions.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796034538.918452,
+  "score_before": 9690,
+  "score_after": 9690
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "Cannot get closer within this session: 775-insn switch-heavy function with 146 differing rows from the first divergence (row 11); register allocation cascades through the whole body. Baseline 9690 confirmed under the project profile; removing unused s8 var_v0 and a comment-only edit were score-neutral. Prior agents also released this giant without progress. Saved best f0147e216c76c348c261 (9690) should be inherited; working rev 58b7188fc7c48c450745 differs only by the removed unused local and comment. Next: reduce live ranges around temp_fp so the func_800684A0 result stays in $fp, and resolve the D_80096A0C .rdata+0x0 linker diagnostic before sequence edits.\nbaseline 9690; unused local removal neutral; comment patch neutral\nTarget keeps func_800684A0 result in $fp; candidate spills it to 0x2c($sp), puts arg2 in $s5 instead of $s3",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796036931.70078,
+  "score_before": 9690,
+  "score_after": 9690,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:f31a5704a7d62e8438402f113449cf426a78808a70cab75b78f329a921a93431"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "775-instruction switch-heavy function; best 9690 after ~100 attempts by 5 agents. First divergence row 11: target `move $s3,$a2`, candidate `move $s5,$a2`; 146 diff rows. Link diagnostic: `E .text::00000ae2 D_80096A0C` (code refers to .rdata+0x0 where ROM has no address). A closer attempt (9545) exists under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (get_function section=brief). Prototype corrections to matched callee definitions tried this session: no change.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796049834.6674309,
+  "score_before": 9690,
+  "score_after": 9690,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:f31a5704a7d62e8438402f113449cf426a78808a70cab75b78f329a921a93431"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "Reduced 9690\u21926790. Restored both stack arguments to func_800577C0 on each color path (one merged source call scored worse), used 32-bit row/category counters and refreshed the shared D_80108220 pointer in the loop tail. Remaining long-lived temp_fp spills at sp+0x2c instead of $fp; early a2 copy sits in $s4 instead of $s3. Linker flags .rdata+0x0: target has a six-entry jump table at D_800CE530; don't eliminate it. Next step: investigate a table mapping using target addresses and emitted switch data.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796422455.163033,
+  "score_before": 9690,
+  "score_after": 6790,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "Verified 5997. Frame 0x50 vs 0x58, same halfword argument slot, and early a2 uses s6 instead of s3. Volatile sp26 scored 6013, volatile temp_fp 7167, and struct-indexed temp_fp was output-identical. Unresolved .rdata+0x0 is the generated six-entry switch table corresponding to ROM D_800CE530.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796429381.620778,
+  "score_before": 5997,
+  "score_after": 5997,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "Verified 5985. ROM narrows arg2 independently on the two arms at 800FBFE8 and after the blez before 800FC0F0, keeping a signed y and y-8 (s5/s6); s3 is then reused for the func_800E8BDC result. Narrowing at entry or via all uses worsened to 6822, and dropping the s16 first-arm callee parameter worsened to 6280. Next step: explicitly introduce y/yMinus8 only after the positive count check.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796486407.653696,
+  "score_before": 5985,
+  "score_after": 5985,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "Saved 5775 by narrowing y only inside positive-count guard. Joining color calls as source branches feeding one call worsened to 6867 and lost fp. Next step: keep selected/unselected calls and test inner conditional with one goto to the state-3 assignment and one common coordinate expression.\nShadow arg2 with signed halfword inside positive-count guard; separately join func_800577C0 call.\n5985 to 5775 with narrowing; call join worsened to 6867. Inner state test and register carriers diverge.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796488103.544497,
+  "score_before": 5985,
+  "score_after": 5775,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "Improved 4675 to 4660 via shift16_short_local. Flattening the row-state tests into explicit early gotos scored 4722; staging yMinus8 tied. 0001-as0004 at O1 tied 4675, reconstructed 970404 at O1 scored 21887. SN judge reported unbound .rdata+0x0 for the switch; ROM table is D_800CE530.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796490269.084307,
+  "score_before": 4675,
+  "score_after": 4660,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "4660\u21924140: corrected the shared row-draw narrowing and expression order, aligned func_800E8BDC's second formal with its matched s32 definition, then fenced the initial selected-row y sum. A separate fenced yMinus8 declaration tied at 4215; fencing the second y sum inside the branch worsened to 4225. Table D_800CE530 remains unbound to generated .rdata per judge.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796491898.789527,
+  "score_before": 4660,
+  "score_after": 4140,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "4140\u21923210 by removing spurious case-5 a1 argument, retaining D_80108220 on incoming edges to func_80057B60, and staging the signed count comparison. Row yMinus8 still folds into +0x90; narrowing it raised score to 4362 and enlarged frame. Switch table .rdata still unbound. Next step: build the 0x400 mask on each incoming edge to the second navigation test, rather than using a shared expression (normalizing to one mask expression scored 4140 before later gains).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796493929.100993,
+  "score_before": 4140,
+  "score_after": 3210,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "3210 verified baseline. Separating 0x400 copies by explicit else branches worsened to 3370; row subtraction scope to 3260; six declaration swaps identical. Reusing temp_s1_2 for the poll result made regional progress at 3220. Next: recover regional alternative and try independently splitting the low half of the old poll state into a distinct local.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796495343.591336,
+  "score_before": 3210,
+  "score_after": 3210,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "3210 rechecked. Splitting old poll into u16/s32 locals scored 4165/3430; separate call sites at block_31 scored 3385; narrower arg2 at entry scored 3605. Branch orientation did not help. Middle row loop target places (s16)arg2 - 8 before the loop in s6, but candidate folds -8 into the final offset. Next step: compiler pass dumps (combine and loop) to determine which pass folds away yMinus8 and identify a source-level shape that preserves it.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796501265.346037,
+  "score_before": 3210,
+  "score_after": 3210,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "Saved best rechecked at 3210. Target computes s6=s5-8 before the outer row loop. Reassociating the subtraction was identical or scored 3260; splitting the addition across the branch scored 3515. Merging color call via argument locals scored 4362 and removed the fp save. The optional .rdata warning corresponds to a real target jump table at D_800CE530, not evidence that the switch should be removed.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796507339.649593,
+  "score_before": 3210,
+  "score_after": 3210,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "3210 rechecked. Signed/unsigned narrowing after subtracting 8 scored 4262/4157; narrowing after the inner sum scored 3250; unsigned reassociation unchanged. Making the icon loop explicitly consume its pre-shifted index scored 3745; poll-mask rewrites 3430/3605 or unchanged.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796509587.6458979,
+  "score_before": 3210,
+  "score_after": 3210,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "Saved 2620 from 3210 by widening the 80057108 result local only; sign extension now follows the call. Explicit two-color common args score 5157. After widening, simplifying input tests scores 2805 and truncating the XOR/AND result scores 3015; s16 arg2 ties unchanged.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796511851.7933812,
+  "score_before": 3210,
+  "score_after": 2620,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "1630 retained. Reusing game[0x2951] scores 1710, unsigned and signed-cast y2 2030/2467, separating text calls 1815, poll-result self assignment unchanged. Target allocates s6 to narrowed Y minus 8 before the outer row loop; candidate folds it into +0x90, then shifts saved-register allocation.\nSigned/unsigned casts and reassociation around Y minus 8.\nNo improvement; reassociating with the inner column plus 0x98 scored 1680.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796513359.3310359,
+  "score_before": 1630,
+  "score_after": 1630,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "Low progress after 26 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 11; 73 differing rows (1 opcode, 58 register, 1 branch target, 5 operand, 2 reordered, 3 inserted, 3 deleted; advisory).\nTarget: \nCandidate: move $s3, $a2\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x34($sp)\n  = sw $s0, 0x30($sp)\no T:  | C: move $s3, $a2\n  = sh $a1, 0x26($sp)\no T: move $s3, $a2 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796523130.257886,
+  "score_before": 1630,
+  "score_after": 1460,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "Verified 1460 retained. Key structural deltas: missing post-call andi 0x400 near +0x284, missing arg2-8 loop invariant, redundant gameState reload before +0x2951. Local repairs and combinations of one-shot offset local, inner gameState cache, and argument-order changes did not improve.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796527692.527467,
+  "score_before": 1460,
+  "score_after": 1460,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "Saved 1460 retained. Simplifying the left-button short circuit gave 1645, explicit three-edge goto with mask assignments 1795, and reassociating sprite Y gave 1695 without hoisting. Target loop preheader specifically computes s5 = (s16)arg2 then s6 = s5 - 8; next step: test a CSE/compiler pass dump around that loop to determine which pass removes the invariant, before further source-only reassociation.\nButton short-circuit and explicit GOTO variants, plus sprite Y reassociation.\nNo improvement to saved 1460; Y invariant remained absent.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796530431.2839181,
+  "score_before": 1460,
+  "score_after": 1460,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "Verified 1460 retained; repeated sprite-Y rewrites did not recover s6 = s5 - 8. Loop dump was truncated before the relevant RTL; summary does show two motions in loop 635\u2013723 and one in 809\u20131159 but cannot identify the sprite-Y expression. Volatile prefix local grew frame to 0x60 (1842); s16/u32/reassociation/shift-OR constant rewrites scored 2307/1460/1510/1875. Pivot to an independent mismatch rather than more sprite-Y variants.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796531412.5078049,
+  "score_before": 1460,
+  "score_after": 1460,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 11; 72 differing rows (1 opcode, 58 register, 1 branch target, 6 operand, 2 reordered, 1 inserted, 3 deleted; advisory).\nTarget: \nCandidate: move $s3, $a2\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x34($sp)\n  = sw $s0, 0x30($sp)\no T:  | C: move $s3, $a2\n  = sh $a1, 0x26($sp)\no T: move $s3, $a2 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796533209.7600389,
+  "score_before": 1460,
+  "score_after": 1460,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 12; 78 differing rows (1 opcode, 65 register, 1 branch target, 5 operand, 3 inserted, 3 deleted; advisory).\nTarget: move $s3, $a2\nCandidate: move $s4, $a2\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s0, 0x30($sp)\n  = sh $a1, 0x26($sp)\nr T: move $s3, $a2 | C: move $s4, $a2\n  = lui $a0, %hi(gameState)\n  = lw $a0, %lo(gameState)($a0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796534621.406733,
+  "score_before": 1460,
+  "score_after": 1400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "Rechecked 1400. First mismatch is getPadPressedBits result in s0 rather than s1; most differences are registers. Three adjacent declaration moves emitted identical output, moving stack struct end worsened to 1406, and using temp_s4 in place for +0x37 scored 1405 (regional improvement).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796538343.3914502,
+  "score_before": 1400,
+  "score_after": 1400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "Improved 1400\u21921380 by reusing list index var_s1 for the raw pad result; first four pad mismatches gone. Allocation of masked result remains s4 vs s1. Simplifying directional tests lowers advisory mismatches but scores 1550 and loses mapped jump-table relocation. Explicit inset and gameState pointer patch combinations did not improve 1380.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796539530.307352,
+  "score_before": 1400,
+  "score_after": 1380,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "Recovered 1380 by keeping the raw pad result in the list index and using drawPulsingHighlight for the renamed call at 0x80225034. Reusing that same index for the masked pad value fixes the and destination but moves screenOffset and held bits into incorrect registers; 1420.\nReused icon list index as masked pad carrier after resolving renamed overlay callee.\nMasked and destination corrected but 10 new mismatches, 1420 vs 1380.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796542011.618613,
+  "score_before": 1380,
+  "score_after": 1380,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "Saved 1380. Explicit gotos with three copies of the right-direction mask corrected that local delay-slot shape (v0 rather than s0), but 1550 overall and unmapped .rdata switch. Unifying the two list indices with the pad carrier scored 1475. Separate s16 inset temporary by itself tied; narrowing the computed coordinate scored 1710.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796544801.7666152,
+  "score_before": 1380,
+  "score_after": 1380,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "Verified saved 1380. Sharing the gameState base for slot byte loads at 0x2950 and 0x2951 eliminated the two redundant global-pointer loads but scored 1480 due to scratch allocation and an unmapped switch relocation. Reusing the icon index for masked pad bits scored 1420 and displaced the incoming screen offset and held bits. Keep the verified 1380 source.\nCached gameState in temp_a1_2 for the inner slot comparisons.\nRemoved the extra lui/lw before the 0x2951 read, but chose a1 instead of v1 for the base and introduced an unmapped .rdata switch, score 1480.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796546067.825685,
+  "score_before": 1380,
+  "score_after": 1380,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "Verified 1380 retained. Sharing both list indices with the held-edge carrier scored 1475; duplicating drawHudText call scored 1565; spelling the sprite inset as unsigned subtraction did not change output. Main differences remain the pad mask carried across refresh, and inner-loop hoisting/allocations. Next step: permute combined inner-loop state-base caching, tint-address operand order, and explicit invariant inset together, rather than evaluating each in isolation.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796547186.787723,
+  "score_before": 1380,
+  "score_after": 1380,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "Baseline 1380 re-encountered. Removing the state recheck scored 2725, so retain it. Combined slot-base caching, tint-address commutation and explicit inset (63 combinations) did not improve. Removing a redundant pad mask assignment ties the exact diff; forcing it earlier worsens allocation. First mismatch is edge mask in s4 instead of s1.\n63 combinations of inner-slot gameState cache, tint address operand order and explicit sprite inset.\nBest 1380, no saved improvement.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796548848.455926,
+  "score_before": 1380,
+  "score_after": 1380,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "Improved 1380 to 1320 by combining cached gameState for both index reads with moving the final 0x400 mask out of the decrement arm. First remaining difference is edge mask $s4 vs $s1; sprite loop also lacks a separate s6=screenY-8 invariant. Plain temporary inset folded, simplified sprite guard scored 1656, rerun-CSE flag worsened to 1505. Jump table relocation may resolve once layout matches.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796550065.393565,
+  "score_before": 1980,
+  "score_after": 1320,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "Reverified 1320. Changing temp_s1_2 alias to var_s1 restores early edge-mask $s1 (1330); additionally merging var_s1_2 with var_s1_3 shifts outer loop index to $s2 and worsens to 1345. Unsigned inset expression was neutral; narrowing inset worsened to 2087, as it requires a second sign extension. Moving Y-sum after blink call scored 1335, or 1621 recomputing index. Target still needs separate $s6 = $s5 - 8 loop invariant and table relocation resolves to .rdata instead of D_800CE530.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796555323.7034822,
+  "score_before": 1320,
+  "score_after": 1320,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "Staged both HUD tint addresses as integer offset += base, improving 1320 to 1295. Flattened blink guard worsened to 1691, losing $fp; tried merging index/edge roles (1430\u20131450). Signed/unsigned inset variants folded identically; target still hoists $s6=$s5-8. Generated switch table remains unresolved.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796572417.932641,
+  "score_before": 1320,
+  "score_after": 1295,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
  }
 ]
