@@ -42,6 +42,11 @@ void func_80230C30_code_8022EED0(void) {
     s32 idx_2;
     f32 t;
     f32 zero;
+    s32 tmp0;
+    u16 red;
+    u16 red2;
+    u16 v1_2;
+    u16 v1_3;
 
     sp20[0] = D_80248130.f0;
     sp20[1] = D_80248130.f4;
@@ -68,19 +73,14 @@ void func_80230C30_code_8022EED0(void) {
             sp10[2] = D_80248162[idx_1];
             normalizeVec3(sp10, out);
             t = vec3Dot(out, sp20);
-            if (t < zero) {
-                t = zero;
-            }
-            s32 tmp0;
-            u16 v1_2;
-            u16 v1_3;
+            if (t < zero) t = zero;
             tmp0 = (s32)((t * (f32)coef.a) + (f32)coef.d);
-            rgb[0] = (s16)tmp0;
+            red = (s16)tmp0; rgb[0] = red;
             rgb[1] = (u16)(s32)((t * (f32)coef.b) + (f32)coef.e);
             rgb[2] = (u16)(s32)((t * (f32)coef.c) + (f32)coef.f);
-            if ((s16)tmp0 >= 0x100) {
-                rgb[0] = 0xFF;
-            }
+            red2 = red;
+            if ((s16)tmp0 >= 0x100) { red2 = 0xFF; }
+            rgb[0] = red2;
             v1_2 = rgb[1];
             if ((s16)rgb[1] >= 0x100) {
                 v1_2 = 0xFF;

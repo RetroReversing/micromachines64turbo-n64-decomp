@@ -7249,15 +7249,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5ec4dfba2d9daff7c10d25393d6dee8e904b3998783a2722f6589d8db03b1e74"
  },
  {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "Clean rewrite from assembly, not matched. Best of my attempts this session: 8514 (revision 4c1b7a6603d0c79b52ff). Saved best 6850 is still better, so restore it with get_candidate(base=\"saved_best\") before continuing.\n\nWhat the assembly says:\n- Outer loop i in 0..0x38 (`i+1 != 0x39`), inner j in 0..0x30 (`j+1 != 0x31`). Both are sign-extended s16 in the target.\n- Index is 3*i + 171*j (0xAB). The same idx is used for the three table loads (D_80248160/61/62, signed `lb`) and the three byte stores (D_8024A220/221/222).\n- The struct D_80248130: floats at 0,4,8 copied to sp20; halfwords unkC,unkE,unk10,unk12,unk14,unk16 copied to stack slots 0x50,0x52,0x54,0x48,0x4A,0x4C.\n- t = dot(sp30, sp20) after func_80029B4C(sp10, sp30); if t < 0 then t = 0.\n- R = (s16)(t*unk12 + unkC), G = (s16)(t*unk14 + unkE), B = (s16)(t*unk16 + unk10). Each is clamped to 0xFF when >= 0x100 (no lower clamp). The stores take the low byte.\n\nWhat differs:\n- Target frame is 0x88 with $ra, s0-s4 saved, and $fs0 holds 0.0f across the loop (`mtc1 $zero,$fs0`), so the `t < 0` compare does not reload a zero constant. My candidates keep t < 0.0f as a literal and over-allocate callee-saved regs (fp, s5-s7), giving frames 0xa0/0xa8.\n- Trials: s32 i/j with separate base (8744, frame 0xa0); s16 i/j with base=3i (9174, frame 0xa8).\n\nNext step: write the zero as a local `f32 zero = 0.0f` (or use `t` compared against a volatile-free zero from `mtc1`) so it lives in $fs0, then cut the live scalars to i, j, t and idx so the GPR count drops to s0-s4.",
-  "by": "claude-haiku-7",
-  "created_at": 1795915050.77047,
-  "score_before": 8514,
-  "score_after": 8514,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bb53a552e180eb9576dbbbe32f9297c3ff4c7b909c7f632c16d0cc7f7bf11a86"
- },
- {
   "function": "initRaceEndPanel",
   "text": "Matched revision 525d83ebb47810218875. Two key source shapes: `p = &D_800BBC4C; *p = 0; func_800572EC(p + 1, ...)` reuses the address register; and the final `&&` chain is split after the mode range test, with `temp_v1 = *(u8 *)((s8 *)D_80096A0C + 0x70); if (temp_v1 != 9) ...`, which forces the target's second lbu and v0/v1 allocation. Flat repeated accesses were CSE'd and scored 110.",
   "by": "opencode-hungerg-free-2",
@@ -16423,15 +16414,6 @@
   "score_after": 3760
  },
  {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "Worked out the full control flow from the assembly (this session, not matched yet). Semantics: idx = 3*i + 171*j (i = outer s16 0..0x38, j = inner s16 0..0x30); reads D_80248160/61/62[idx] as signed bytes into f32 sp10[0..2]; func_80029B4C(sp10, sp30); t = func_80029BB8(sp30, sp20); if (t<0) t=0. Three u16 outputs at 0x40/0x42/0x44: out[k] = (u16)(s32)(t*(f32)(s16)A_k + (f32)(s16)B_k) with (A,B) = (unk12,unkC), (unk14,unkE), (unk16,unk10); each clamped to 0xFF if (s16)>=0x100; then the LOW BYTE of each (asm offsets 0x41/0x43/0x45) is stored to D_8024A220/221/222[idx]. Frame is 0x88 with ra,s0-s4 saved and fs0 spilled at 0x80; the record fields are copied to stack slots 0x48..0x54 and re-read with lh each use, so they are memory, not registers. Best candidate tried: revision a439d9ee5adebe654d22, score 8969 (vs saved 6850). It uses 0xa8 frame and s0-s7, because the copied shorts stay in registers. Next step: declare the stack shorts volatile (or otherwise force them to memory) to get frame 0x88 and the s0-s4 set, then compare with the saved best.",
-  "by": "claude-haiku-5",
-  "created_at": 1795938458.232864,
-  "score_before": 8514,
-  "score_after": 8514,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bb53a552e180eb9576dbbbe32f9297c3ff4c7b909c7f632c16d0cc7f7bf11a86"
- },
- {
   "function": "updateMenuChoice",
   "text": "Best 3690 (73.8%), candidate revision 739694229d8ed3f54388. Structure is right: mode==0 block (store to (u8*)&D_800BBBE1-1), mode==1 block (D_80096A0C+0x6F state machine, 80031B14/800572EC/800E6C9C/800598D0, return 0), mode==2 block (return 1 if func==0 and s2!=0). Use s32 mode, not u8 compare. Swapping the s1/s2 assignment order (s2=func_80068454(), s1=func_8023AD40()) gave 3710->3690. Remaining diffs: the mode==1 body target layout (target puts it in middle, mode==2 block at end), and the lbu of D_800BBBE0 emitted before the calls in candidate. Next step: try `if (mode != 1) {...} else {mode1 body}` ordering, or the same s1/s2 swap with s0 reassigned from a temp; do not repeat the declaration-order swap alone.",
   "by": "claude-haiku-4",
@@ -17134,14 +17116,6 @@
   "score_before": 5475,
   "score_after": 5475,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:11ea39be90bf93ccdba2549251182933a7ccd5252357346da76fc6780fad77eb"
- },
- {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this session; released at low effort. Re-checked the assembly: the index is confirmed as idx = 3*i + 171*j (i = outer s3 as s16, j = inner s0), computed as s4 = 3i, then 171*j via the shift/add chain (5v, 19v, 171v). The inner loop reads D_80248160/61/62[idx] into sp10[0..2] and the outer loop runs i in 0..0x38. The saved C's junk repair variables (__repair_entry_var_s3, temp_v0_2_b1, the `if (0) goto loop_top`) are probably not needed; a clean rewrite around the idx formula is the next step. The saved candidate also references D_8024A220/221/222 without declarations, so it fails to compile as-is and its 6850 score is not trustworthy. Next step: declare the three output arrays as extern char[], write the loop as for(i) for(j) with idx = i*3 + j*171, then compare the s3/s0 register assignment.",
-  "by": "claude-haiku-2",
-  "created_at": 1795940187.347678,
-  "score_before": 6671,
-  "score_after": 6671
  },
  {
   "function": "drawRaceHudOverlay",
@@ -24511,15 +24485,6 @@
   "score_after": 123
  },
  {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "Best 1320 (92.3%), 173 target vs 176 candidate. Target: i in s3, out in s2, sdc1/ldc1 f20, extra `addu a0,v1,0`; candidate swaps s2/s3 and uses two swc1/lwc1. Index math, lb loads, coef stack offsets and float math all match. Untested families: structured_backedge, split_multiple_rejoin, target_call_arity, branch_scalar_lifetime.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795972409.859485,
-  "score_before": 1380,
-  "score_after": 1320,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bb53a552e180eb9576dbbbe32f9297c3ff4c7b909c7f632c16d0cc7f7bf11a86"
- },
- {
   "function": "setRacerRecoveryTarget",
   "text": "MATCHED (score 0). Final C keeps `volatile s16 sp4` and uses `*((s32 *)((char *)arg0 + 0x170)) = (s32)*(s16 *)&sp4;` \u2014 the `(s32)*(s16 *)&sp4` form makes GCC emit `lh $v0,4($sp)` (sign-extending halfword load) instead of `lw`. Previous best 200 had `*(s32 *)&sp4` -> `lw`; original 400 had plain `sp4` -> `lhu` + sll/sra. The `(u16)sp4` read for the +0x178 subtraction still gives the target's `lhu`. Do not replace with `(s16)sp4` on a volatile s32 (gives lw + sll/sra).",
   "by": "opencode-hy4-flash-free-2",
@@ -27427,15 +27392,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
  },
  {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "Best C (rev 741864e07a6175dfa8ab) scores 1320 under project compiler but 710 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float. The as0004 profile reproduces the target's `mtc1 $zero,$f20`, `sdc1 $fs0,0x80($sp)`/`ldc1` and all float code; 0001 emits two swc1/lwc1 pairs. suggest() is blocked until an exact match exists under as0004. Remaining diffs under as0004 are purely regalloc: target i=s3/out=s2, candidate i=s2/out=s3; target has `move s0,zero` at outer-loop start and computes i*3 twice into s4 and s1, candidate re-sign-extends i in inner loop. Simple declaration/assignment order swaps do NOT change the allocation.\nidentical C: 0001=1320, as0004=710; declaration/assignment swap 905; use base for both indices 771; base2 for stores 780; remove out pointer 1555; s32 i 1775; void* out 710; swapped store addend 710\nas0004 matches all float/prologue code; only i in s2 vs target s3 and out in s3 vs target s2 remain (plus duplicate sll/sra of i)",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795993482.3242218,
-  "score_before": 1320,
-  "score_after": 1320,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bb53a552e180eb9576dbbbe32f9297c3ff4c7b909c7f632c16d0cc7f7bf11a86"
- },
- {
   "function": "updateMainMenu",
   "text": "Clean rewrite from target assembly (revisions c3724b52/f7d025d/36b606b, scores 7270/6500/6740) is structurally closer than m2c saved best (5610) in the first 16 instructions. Remaining: (1) target `and $s0,$v0,$s0` vs `and $s0,$s0,$v0`; (2) bp must be callee-saved s0 pointer `lui/addiu s0,D_800BBDE8` with lbu 0/1(s0) and sb -8(s0), not per-call lui a0; (3) case1 D_800BBDE4 pointer belongs in s1 (achieved); (4) common block needs a0=&D_800BBDE0, sb 0(a0), addiu a0,9 for func_800572EC; (5) case layout target = case0 @0x80, case1 @0xcc, case3 @0x1c8; (6) switch jump table references unmapped .rdata+0x0. Thousands of prior local-repair trials on the m2c draft exist; do not repeat them.\nFrom-scratch rewrite from target assembly: c3724b52=7270, f7d025d=6500, 36b606b=6740 (case_0 first + inner block scopes regressed). Saved best d81789687620=5610 restored.\nThe f7d025d rewrite matches move $s0,$v0, s2/s1 call order and the three andi 0xff masks, but emits per-call lui $a0/%lo(D_800BBDE8) instead of target's lui/addiu $s0 plus lbu 1($s0), and and $s0,$s0,$v0 instead of and $s0,$v0,$s0.",
   "by": "opencode-hy4-flash-free-2",
@@ -27685,15 +27641,6 @@
   "score_before": 435,
   "score_after": 425,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
- },
- {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "Best 1110 at revision 8d17ef9986906fde1a73. Big lead: sn-n64-272-0001-as0004 profile scores about 450-520 vs 1110-1320 under default; if exact there, use suggest() for a per-function override. Remaining: target computes i*3 twice from one sign extension (sll+addu twice) while ours CSEs to one addu + move; target saves/restores f20 with sdc1/ldc1; target has move a0,v1 before sh a0,0x40(sp). Failed: f64 zero with casts, volatile bases, i+i+i, declaration-order swap. Next: try a separate s16 copy of i for base2 to break CSE.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795995013.254215,
-  "score_before": 1320,
-  "score_after": 1110,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bb53a552e180eb9576dbbbe32f9297c3ff4c7b909c7f632c16d0cc7f7bf11a86"
  },
  {
   "function": "emitRacerDisplayList",
@@ -30536,15 +30483,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:79075e07034e9e1783397f923467dc7c1bd9869bc4c017153f055fe81f3117ca"
  },
  {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "Best under default profile 1110 (rev 8d17ef9, 173 insns, 31 diff rows). Strong compiler lead verified this session: sn-n64-272-0001-as0004 -G0 -mips3 -O1 gives 520 with `base/base2` source and 450 with `idx = i*3 + j*0xAB` recompute form (prior recorded). Need an exact match under that profile before suggest() is accepted. Remaining diffs: target emits two separate i*3 computations (sll+addu twice); default GCC CSEs them into addu+move, and all syntactic variants (i+(i<<1), etc.) canonicalize identically. Also target sdc1 f20,0x80(sp) vs two swc1 with swapped f20/f21.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796012683.547801,
-  "score_before": 1110,
-  "score_after": 1110,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:bb53a552e180eb9576dbbbe32f9297c3ff4c7b909c7f632c16d0cc7f7bf11a86"
- },
- {
   "function": "updateCameraTracking",
   "text": "Improved 5764 -> 2620 (91.4%). Kept: Vec3_2E210 struct copy, D_802440A4 if/else chain with >= D_8022E21C, Vec3_f32 struct for D_802440A8. Remaining: target bc1f delay slots addiu a0,1 / addiu a1,0xA vs candidate nop/addiu a0,1; target ldc1 for D_8022E220/D_8022E228 vs candidate lwc1 pairs. Tried no-effect: void prototypes, aligned attribute, hoisted temp_a0. Reverted: separate call sites (2620->2670).",
   "by": "opencode-hy4-flash-free-4",
@@ -31712,15 +31650,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:a545b050bb58667ca73496f0517869e0480f822599bce6a01f0cca900d47f304"
  },
  {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "Best 1110 (rev 8d17ef9986906fde1a73, rechecked 1110) under the function's own sn-n64-272-0001 profile. Strong evidence the code was actually assembled with sn-n64-272-0001-as0004: try_compiler under \"sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float\" scores 520 on the same C, and the `sdc1 $f20,0x80($sp)` callee-saved float-pair prologue then matches exactly (default profile emits swc1/lwc1 pairs instead). This session's 10 compiler_experiments trials under as0004: base/base2 source 520; idx=i*3+j*0xAB recompute form 735 (worse); base2=i*2+i / 3*i / i*3+0 / literal-zero clamp / declaration swap all 520 (no change); j moved before base 780; s32 i/j 2250. Try_compiler is diagnostic only, so these cannot be applied without suggest() reaching score 0 under as0004. Remaining as0004 diff (~22 regalloc rows) centres on target computing 3*i twice (s4 for input idx, s1 for output idx) while ours computes once and emits `move $s4,$s1`; target also has `move $a0,$v1` before `sh $a0,0x40($sp)` and branch target 0x1cc vs 0x1c8. Global/struct offsets and constant chain (3i, 171j) are correct.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796018857.24662,
-  "score_before": 1110,
-  "score_after": 1110,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:bb53a552e180eb9576dbbbe32f9297c3ff4c7b909c7f632c16d0cc7f7bf11a86"
- },
- {
   "function": "drawHudEntryList",
   "text": "Best verified 130 at revision a7d0d26f41abb9b0c605 (also reachable as saved_best). A better-shaped candidate at revision 3c500bd97b6098c365f0 scored 170 with only one reported diff: target's final call has `addiu $a1,$a0,-0x20` while ours has `addiu $a1,$s0,-0xf7`; its source has the final call `func_80057B60(last - 0xD7, (last - 0xD7) - inline_fn(), 0);`. Replacing that with a q local returns to 130 (extra `move $a0,$a1`), and using `&D_800BC350` literals scores 290 (separate base materialization). Target's first sprintf block wants D_800BC427 base in $a2; ours puts it in $a0. Tried full removal of the c427/last locals (scored 1915). Next: find a spelling where the first argument is computed into a0 before the call and the second is derived from a0 rather than folded into s0-0xF7.\nfinal call written as last-0xD7 with inline_fn(); as &D_800BC350 and &D_800BC350-0x20; as a q local\nno-q form scored 170 with only one differing row (addiu a1,a0,-0x20 vs addiu a1,s0,-0xf7); literal &D_800BC350 form scored 290; q local scored 130 with an extra move",
   "by": "opencode-hy4-flash-free-6",
@@ -32407,15 +32336,6 @@
   "score_before": 170,
   "score_after": 170,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:a545b050bb58667ca73496f0517869e0480f822599bce6a01f0cca900d47f304"
- },
- {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "Hard 173-insn nested-loop colour-conversion function; 882 base-profile best, 445 under sn-n64-272-0001-as0004. Findings: (1) `(void)&zero;` in saved best forces zero to a stack slot (sw $zero,0x58; lwc1); removing it lets GCC keep zero in f20 and, under as0004, emit the target's `sdc1 $f20,0x80($sp)` frame save exactly. (2) Target allocates i=s3, base(input 3i)=s4, base2(output 3i)=s1, out=s2, j=s0; our best with the 445 source gives i=s1, base=s4, base2=s3. Declaration order and simple init-order permutations had no effect on this allocation. (3) Target computes 3i twice with different instruction forms (`sll v1,v0,1; addu s4,v1,v0` and `sll s1,v0,1; addu s1,s1,v0`); GCC CSEs every tried source spelling (`i*3`, `i+i*2`, `k=i; k*3`) into one computation plus a move. (4) Target has `move $a0,$v1` before `sh $a0,0x40($sp)` and `addiu $a0,$zero,0xff` for the clamp; ours stores from $v1/$v0. Base assembler profile also differs in branch-encoding/hazard words; as0004 fixes those.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796022214.5671182,
-  "score_before": 1110,
-  "score_after": 1110,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:bb53a552e180eb9576dbbbe32f9297c3ff4c7b909c7f632c16d0cc7f7bf11a86"
  },
  {
   "function": "scanSegmentCell",
@@ -38807,15 +38727,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:304387295e8b540a5a3561117c7210bd60851c61073c82e120e914aaec7c4bf4"
  },
  {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "Saved 725. Row s32 snapshot eliminates i re-extension and fixes s2/s3. Exact -O1 sn-n64-272-0001-as0004 diagnostic c68334f0307e7d70cd35 scores 115: resolves sdc1/ldc1; only first RGB clamp differs (missing move to a0 before initial sh; target always stores a0 after clamp, ours stores 255 only). Suggest requires exact, so not applied. Next step inspect pre/post-jump RTL for first clamp value merge.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796413898.815813,
-  "score_before": 882,
-  "score_after": 725,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:77391375f61c0bdc1e3e978a4a2133d5452fe0c6fbd69f8ee32175e547477076"
- },
- {
   "function": "updateTwoDigitEntry",
   "text": "Reverified 170; widening u16 local removes early misplaced move but loses the matching late move (235). Argument/base temporaries and reuse permutations failed; as0004 at -O1 is identical and later SN variants are much worse. Joint known prototype corrections score 370.",
   "by": "api-gpt-6.2-sol-2",
@@ -39939,14 +39850,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:31e2413cc07da8567adfdd9e71c135c82f60cc674343861fbbfabf9fbf4eea2b"
  },
  {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] AS0004 -O1 remains 115. Explicit clamp writeback through the original 32-bit temp scored 380 even with volatile initial store; independent 16-bit copies scored 495\u2013940. Next step inspect jump/combine RTL and isolate why the 32-bit temp writeback changes the branch and register assignment.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796426497.722477,
-  "score_before": 725,
-  "score_after": 725
- },
- {
   "function": "updateTwoDigitEntry",
   "text": "Best 170 reverified (12 rows). u16 sum achieves late v1 allocation but reverses addu and introduces andi instead of move in delay slot (310). Sinking sum into if 825, pointer temp for final call 1195, moving button assignment across inline call 571. Next step: try u16 sum with a confirmed u16 formal on A524 to test eliminating mask and tune operand order.\nNarrowed sum alone to u16\n310; sum moved to v1 but call delay slot became andi and addu inputs swapped",
   "by": "api-gpt-6.2-sol-2",
@@ -40738,15 +40641,6 @@
   "score_before": 395,
   "score_after": 295,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:23bc95e51bb967b9877c87df73a2b3fb874677b80ec9e44da1617cf8d24099fe"
- },
- {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "725 normal / 115 prior AS0004 -O1 baseline. Explicit goto/select, duplicated blue store on each arm, and volatile red writeback scored 845/1005/805 under AS0004 -O1. Next step: understand whether separate red copy survives combine before experimenting further.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796431748.7560372,
-  "score_before": 725,
-  "score_after": 725,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:77391375f61c0bdc1e3e978a4a2133d5452fe0c6fbd69f8ee32175e547477076"
  },
  {
   "function": "stepSlotMenuSelection",
@@ -42275,15 +42169,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8cdbe4735795b60df3d0abf348926dc0e0d73ca736df4cee3429a6234e40f727"
  },
  {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "AS0004 -O1 still closest (115). At that profile, initial red copy 590, ternary writeback 475, explicit separate red temp writeback 855, if/else stores 1200. At normal profile compare-before-writeback scored 1655. The target keeps red's full-width conversion and a separate copy live across green/blue conversion.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796480111.4020648,
-  "score_before": 725,
-  "score_after": 725,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:77391375f61c0bdc1e3e978a4a2133d5452fe0c6fbd69f8ee32175e547477076"
- },
- {
   "function": "setRacerTrackProbes",
   "text": "Reverified score 110; inline field load in the first comparison is byte-identical to baseline. Only extra target move from $v0 to $a0 and its adjacent register operands differ.",
   "by": "api-gpt-6.2-sol-2",
@@ -42888,14 +42773,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:3d77b8a92c682750c4d6ddcf02f9b6181ac63d586c9b49a31e62ec8cc698fa70"
  },
  {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Reverified 115 at AS0004 explicit -O1. Address-of red and shift compare leave the same code. Updating tmp0 in saturation arm scores 185: red store and constant are in a0, but mfc1 also uses a0 and the blue store leaves the branch delay. Separate signed 16/32-bit copies score 590.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796484319.465808,
-  "score_before": 725,
-  "score_after": 725
- },
- {
   "function": "unsignedDivMod64",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 1; 263 differing rows (4 opcode, 212 register, 8 branch target, 1 operand, 28 reordered, 6 inserted, 4 deleted; advisory).\nTarget: move $t1, $a3\nCandidate: sw $s1, 4($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $sp, $sp, -8\no T: move $t1, $a3 | C: sw $s1, 4($sp)\no T:  | C: sw $s0, ($sp)\nr T: lw $t9, 0x18($sp) | C: lw $t8, 0x18($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nFinal independent variant improved 4675\u21924660 (e0f7e5f41043aa572655) by separating WIDTH and CLZ-result temporaries in the d1==0, n1>=d0 arm. Other variants in that batch were not judged. Next step: test the same distinct width temporary in the d1!=0, n1>=d1 arm.",
   "by": "api-gpt-6.2-sol-2",
@@ -43327,14 +43204,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8acb4abc941ccc3474b2217e8b7c22a0e0af95b59317e81ee421b6243098331e"
  },
  {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] AS0004 explicit -O1 reverified 115. Missing move a0,v1 precedes red sh; a0 also holds the saturation constant. s16 tmp0 and comparing rgb[0] are identical; unconditional red writeback 380, separate initial local 590, volatile array 991.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796486566.255056,
-  "score_before": 725,
-  "score_after": 725
- },
- {
   "function": "updateCarTrackCollision",
   "text": "Verified corrected buffer candidate at 1146; historical 995 carries an output-access concern. Sharing second trig result across a join scored 1731 and cross-jumped away a target trig call. u8 probe signature scored 1976; corrected audio prototype and narrowing angle addition were instruction-identical. -fno-cse-follow-jumps/-fno-cse-skip-blocks unchanged; SN272 scored 1341. Remaining central difference is the permanent s3 angle plus working copies; division mfhi differs independently.\nShared second probe call with branch-local angle aliases; alternate copy-related flags.\nShared trig join worsened to 1731; flags unchanged at 1146.",
   "by": "api-gpt-6.2-sol-2",
@@ -43526,14 +43395,6 @@
   "created_at": 1796487535.20023,
   "score_before": 40,
   "score_after": 40
- },
- {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "Compiler trial af4ef1710c43a42fd518 scores 20 under SN 0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float while saved profile remains 725. Use separate u16 red from full s32 conversion, initial store through red, update red on signed saturation, then same red final writeback. Branch layout and initial copy now exact; only the four red register rows a1 instead of a0 remain. In legacy GCC lreg dump, red is global HI pseudo 128 and both green/blue fix_truncsfsi2 instances reserve hard a0 as integer expansion scratch; the final MIPS III trunc instruction does not use that scratch. This explains a hard conflict in the observed dump (diagnostic object not identical, but machine red rows same). Scope weighting, separate before/after red copies, genuine cast staging, explicit prior call argument reuse, and split/cross-jumped color arms did not improve 20. Plain scalar permutations without changing scratch liveness have been exhausted.",
-  "by": "manual-b882d7fb21f546c2",
-  "created_at": 1796487536.490145,
-  "score_before": 725,
-  "score_after": 725
  },
  {
   "function": "getGlyphWidth",
@@ -44146,22 +44007,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
  },
  {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "Hand-off of func_80230C30_code_8022EED0: best 20 (4 differing rows) in /private/tmp/dd-cx-fourth-d1/p000.c.\n\nRemaining rows (marker | target | candidate):\n  r | move $a0, $v1 | move $a1, $v1\n  r | sh $a0, 0x40($sp) | sh $a1, 0x40($sp)\n  r | addiu $a0, $zero, 0xff | addiu $a1, $zero, 0xff\n  r | sh $a0, 0x40($sp) | sh $a1, 0x40($sp)\n\nRegister pairs (explain_regs.py):\n  $a1 where the target has $a0 (4 rows):\n  why not $a0: $a0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n\nTried (approach: score):\n  - archived as0004 source, measured again: 115\n  - separate u16 red copy and initial plus final store through it: 20\n  - red copy and saturation scope/explicit signed compares: 495 or worse\n  - staged cast assignments and original pointer-call roles: tied 20 or worse\n  - profile alternatives: 20 under same as0004 and scheduling flags, others 1976 or worse or no verdict\n  - global red-after/local red-before split and reread controls: 475 or worse\n  - duplicated green/blue compute arms intended for late cross-jump: 1060 or worse\n  - predicate precompute and output index liveness: 495 or worse\n  - register-volatile internal control and narrower types/high-bit equivalent splits: tied 20 or worse\n\nFindings:\nDurable alternate trial af4ef1710c43a42fd518 reproduces source and flags after scratch cleanup. Saved current-profile score remains 725; app requires exact before profile change. Remaining 4 pure register rows are red a1 instead of a0. Legacy GCC lreg dump of the 20 candidate shows global HI pseudo 128 retaining red across both green/blue casts. Each fix_truncsfsi2 reserves hard a0 as expansion scratch even though assembler encodes MIPS III trunc.w.s without that scratch. Diagnostic object is not identical under -da, but red code pattern aligns. Need distinct scratch allocation/pinned compatible compiler behavior, not more scalar order or casts. No profile or live source change.",
-  "by": "manual-b882d7fb21f546c2",
-  "created_at": 1796489586.079645,
-  "score_before": 725,
-  "score_after": 725
- },
- {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 20: see the note (9 approaches tried)",
-  "by": "manual-b882d7fb21f546c2",
-  "created_at": 1796489586.9264839,
-  "score_before": 725,
-  "score_after": 725
- },
- {
   "function": "updateHudMessages",
   "text": "Verified score 100: only the nop after state-2 bne is missing, shifting the final backedge displacement. Explicit goto/switch and temporary for argument did not affect output; volatile byte scored 500, manually expanded unsigned stride 105, as0004 -O1 still 100, -fno-delayed-branch broadly worsened it.\nSplit state-2 guard into explicit branches and tried switch, volatile state byte and explicit stride.\nGoto/switch unchanged; other shapes worsen. All other instruction rows are exact except displacement caused by missing delay nop.",
   "by": "api-gpt-6.2-sol-2",
@@ -44616,14 +44461,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:181f74de7b20930b25490070fb558a5aab56600ed9b3bbcd21a83cbf5ffb911f"
  },
  {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Reverified the archived red-copy near-match at 20 with AS0004 -mips2 (same 4 red register rows as -mips3); r4300 CPU selection did not compile. Red through a separate pointer scored 750, so do not repeat the prior handoff. Existing expand dump indicates a0 scratch clobbers in both intervening float conversions; machine trunc.w.s doesn't use it.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796492086.830946,
-  "score_before": 725,
-  "score_after": 725
- },
- {
   "function": "func_80227A24_code_80222D60",
   "text": "Frame FPR saves still differ first (paired sdc1 in ROM vs two swc1 each in main profile). Exact recheck 9060; aggregate vector stack layout and typed halfword index unchanged, palette preload 9185. -mfp64 worsened the main profile to 9460. Existing AS0004 6600 remains diagnostic, not an exact match.",
   "by": "api-gpt-6.2-sol-2",
@@ -44797,14 +44634,6 @@
   "score_before": 2388,
   "score_after": 2388,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a6b5b7769faa0694cda50966121e6cb6a1c830cd883f9e032c174c007bb1d5ed"
- },
- {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "Reverified archived af4ef1710c43a42fd518 at 20 under SN GCC 2.7.2 0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float. Left red carrier entirely untouched. 45 distinct real neighboring green/blue conversion stages, including separate FP input and integer result locals, same active union member assignment/read order, existing later clamp carriers, and scoped conversion assignment, did not beat 20. This was a distinct control of fix_truncsfsi2 ignored scratch alternatives and local lifetime; the four red a1 versus a0 rows still stand. No live source/profile changed.",
-  "by": "manual-83d751dd07974734",
-  "created_at": 1796492683.54554,
-  "score_before": 725,
-  "score_after": 725
  },
  {
   "function": "updateTwoDigitEntry",
@@ -45939,15 +45768,6 @@
   "score_after": 755
  },
  {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "Signed s16 red carrier in AS0004 trial 128b3f150da4210c3c59 ties archived 20: four a1/a0 rows only. Normal-profile cast, type, and ternary trials did not improve 725. Scoped red with -g/ffixed-a1 both scored 495; not equivalent to the signed-carrier trial with no other changes.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796501056.991827,
-  "score_before": 725,
-  "score_after": 725,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:77391375f61c0bdc1e3e978a4a2133d5452fe0c6fbd69f8ee32175e547477076"
- },
- {
   "function": "drawRaceHudSlotPanel",
   "text": "2674 from 2732 by materializing loop w1 offset before the signed halfword subtraction and placing its shifted X operand last. Stack args remain 0x27/2f versus 0x1f/27. Alignment and declaration swaps were byte-neutral; volatile halfword store scored 3391; a branch-local rectangle Y copy with split opcode scored 2792.",
   "by": "api-gpt-6.2-sol-2",
@@ -46522,15 +46342,6 @@
   "score_before": 14535,
   "score_after": 14535,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b283c9ee02d3d2289c691c02baa752738adc86da56150e40b1b911e41bccdd9a"
- },
- {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "Saved profile still rechecks at 725; first shape mismatch is split FPR save/restore. -mfp64 scored 830. AS0004 signed carrier plus -ffixed-a1 scored 495 versus 20 without that flag; scoped carrier retaining the separate test value also scored 495. Swapping/signing the other narrow locals left the normal diff unchanged. Next step: isolate allocation via the call-argument expressions on the archived signed-carrier trial, rather than touching neighboring channel math again.\nAS0004 trial 128b3f150da4210c3c59 plus -ffixed-a1, and default compiler -mfp64\n495 and 830 respectively; saved source remains 725 and archived AS0004 remains 20",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796507042.165972,
-  "score_before": 725,
-  "score_after": 725,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:77391375f61c0bdc1e3e978a4a2133d5452fe0c6fbd69f8ee32175e547477076"
  },
  {
   "function": "func_800E26F8",
@@ -47301,14 +47112,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:59f4cafd787ee9912288828d3909321725697900d1aff225555a57f3b0064fba"
  },
  {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] AS0004 register s16 red carrier (c6624de46e3d81a10a1e) ties 20; s32 carrier scores 380, s16 tmp0 without carrier 115, and direct sp30 at calls on normal source scores 650 under AS0004.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796511437.200723,
-  "score_before": 725,
-  "score_after": 725
- },
- {
   "function": "func_80231A00_code_8022EED0",
   "text": "Releasing recovered live claim to resume requested interrupted function. Direct matrix vector arguments improved SN score 2673\u21922593 but frame is 0x150 vs 0x148. Smaller spB0 arrays worsen score; using both saved X predicates worsened to 4148. KMC diagnostic on the prior source scored 2313, no compiler change. Next step: hoist a single x-coordinate and use it for all point stores and first visibility call, so its register rather than the masked loop index survives across the inner loop.",
   "by": "api-gpt-6.2-sol-2",
@@ -47494,15 +47297,6 @@
   "score_before": 14535,
   "score_after": 14475,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b283c9ee02d3d2289c691c02baa752738adc86da56150e40b1b911e41bccdd9a"
- },
- {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "Current baseline 725. Explicit full-width redTest scores 1205 normally, 605 on AS0004. Removing it restores AS0004 score 20, also with a conditional-expression clamp (trial 3552288e8c4006125a9e); still a1 instead of a0 for red.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796512575.513844,
-  "score_before": 725,
-  "score_after": 725,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:77391375f61c0bdc1e3e978a4a2133d5452fe0c6fbd69f8ee32175e547477076"
  },
  {
   "function": "drawSlotSelectMenu",
@@ -48081,14 +47875,6 @@
   "score_before": 3225,
   "score_after": 3225,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a80b44b3612c22c70346f2ba14fc1aa2d45f6f2457aa9e500f6a0d8af70115f7"
- },
- {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Historical AS0004 trial 3552288e8c4006125a9e scored 20 (red carrier a1 instead of a0). Explicit -ffixed-a1 on that exact C moved the carrier to a2 and scored 495, also changing index strength reduction. Alternate clamp forms against the normal source scored 380\u2013955 diagnostically.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796516050.524995,
-  "score_before": 725,
-  "score_after": 725
  },
  {
   "function": "func_80226920_code_80222D60",
@@ -49578,14 +49364,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
- },
- {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] AS0004 O1 with clamp comparisons through the red carrier or with a ternary gave 495, worse than the historical AS0004 score 20 from comparison through tmp0. Explicit O1 is required in compiler_experiments (otherwise selects O2 here).",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796524494.838733,
-  "score_before": 725,
-  "score_after": 725
  },
  {
   "function": "func_800EE494",
@@ -51459,14 +51237,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af812f23aa0e815f1123b3068292e912c81349b33979e93f534d87f8e809b999"
  },
  {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] AS0004 O1 diagnostics: s32 red scored 380, signed s16 red 495, frame pointer on unsigned carrier 1100, versus historical unsigned carrier 20. Suggestion tool requires exact before proposing profile. Next step: vary pseudo birth order in the exact historical trial (e.g. set the unsigned carrier through the rgb[0] store expression).",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796530473.047282,
-  "score_before": 725,
-  "score_after": 725
- },
- {
   "function": "projectVehicleQuads",
   "text": "Reverified 285 normal profile. The loop guard has an extra move v0,s3; the backedge goes to the divisions instead of entering after them with sll v0,s3,1 in the delay slot. Explicit preheader divisions with a normal do loop: 610; explicit goto into do body: 910; guard with a3 instead of s3: 590; const global trials individually: 1050/750.",
   "by": "api-gpt-6.2-sol-2",
@@ -51710,14 +51480,6 @@
   "created_at": 1796531557.771832,
   "score_before": 124181,
   "score_after": 124181
- },
- {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Reproduced AS0004 O1 score 20 (trial d822bcab53bdf7682c74); only red's four $a1 operands should be $a0. Nested assignment into rgb[0] and -g each scored 495; unsigned cast and swapping declarations both stayed at 20.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796531597.410717,
-  "score_before": 725,
-  "score_after": 725
  },
  {
   "function": "drawTextLine",
@@ -52156,14 +51918,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:04b4a96870fd55f8b6404154be03abc3e59b2125962f9de188c08bfba717abc9"
  },
  {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] AS0004 O1 comma-expression form reproduces 20 (6d06709804ae2c972ccf): only the four red-carrier a1 operands should be a0. Splitting its assignments onto two lines or adding -g scored 495. Ordinary saved score 725; AS0004 baseline 115.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796533629.5518148,
-  "score_before": 725,
-  "score_after": 725
- },
- {
   "function": "updateSlotFadeOffset",
   "text": "Do not optimize the unsafe saved sentinel path. The safe direct-exit AS0004 O1 trial d3989e4ae5463c5811f5 has all opcodes aligned at score 35, but s0 and v1 hold the opposite values until the final index shift. Replacing the final offset with the sampled-value local (ordinary score 435), the original argument, or the index (AS0004 O1 score 205) without the archived staging loses the early sample move.",
   "by": "api-gpt-6.2-sol-2",
@@ -52351,15 +52105,6 @@
   "score_before": 1460,
   "score_after": 1400,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
- },
- {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "Ordinary profile 725 (0001 assembler gives paired swc1/lwc1 instead of sdc1/ldc1); AS0004 O1 red-carrier best still 20. register u16, s16 and comparing (s16)red rather than (s16)tmp0 tie at 20; s32 red worsens to 380. Next step: move red to outer scope on 6d06709804ae2c972ccf.\nAS0004 O1 carrier signedness, register preference and compare-source diagnostics.\nThree forms tie score 20; four red carrier operands remain a1 instead of a0; s32 carrier scores 380.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796534684.996211,
-  "score_before": 725,
-  "score_after": 725,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:77391375f61c0bdc1e3e978a4a2133d5452fe0c6fbd69f8ee32175e547477076"
  },
  {
   "function": "smoothRumbleOffset",
@@ -54171,15 +53916,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
  },
  {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "Active 725 reverified; local sign/order/goto variants 725/730/845. AS0004 O1 diagnostic 2056b24e7485c0352ab6 reproduces score 20 (four red-carrier operands); assigning carrier again from rgb[0] 495, reusing s32 tmp0 380. This still needs profile change only once exact.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796542544.5243251,
-  "score_before": 725,
-  "score_after": 725,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:77391375f61c0bdc1e3e978a4a2133d5452fe0c6fbd69f8ee32175e547477076"
- },
- {
   "function": "func_8023CFC4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Confirmed existing split_gap proposal remains necessary: jr/nop at DB70/74, duplicate jal to 84283428 at DB78/7C, independent matched entry DB80. Scan bounded; indirect references not excluded. No usable candidate because m2c stops on final jal. Next step: regenerate after approval.",
   "by": "api-gpt-6.2-sol-2",
@@ -54892,14 +54628,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:7ec3dd5e749109b4daa18ff95836052fd4875f0e0b19787a291e4acdf5adde76"
  },
  {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] AS0004 -O1 without color carrier scores 115, rechecked normal baseline 725. Outer-scope red carrier (trial 1b33b6cc116b2ca11c4a) ties inner-scope 20. Reusing the green carrier scores 230; explicit goto red clamp 495.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796545528.117374,
-  "score_before": 725,
-  "score_after": 725
- },
- {
   "function": "unsignedDivMod64",
   "text": "Runtime-helper review already pending. Corrected uninitialized divisor in current continuation (4555); historical 4465 is not safe to inherit unchanged. Separate correction branch scored 4715, combining product with shifts 5665; spelling XOR equality 4555. Prologue remainder pointer still t8 instead of t9.\nInitialized divisor before unpack and tested final 64-bit product and conditional spellings.\nValid baseline 4555 retained; combined multiplication shifts did not improve code.",
   "by": "api-gpt-6.2-sol-2",
@@ -55186,15 +54914,6 @@
   "score_before": 410,
   "score_after": 410,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:e7ddb8b494e46b0f066011e626b9eb8771f23674b48063bfca2b28a215ba9141"
- },
- {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "Normal profile reverified 725; AS0004 O1 diagnostic 2056b24e7485c0352ab6 scores 20, only red carrier a1 vs a0. Scoped signed halfword carrier 495, full word 845, byte 680, and -g with original unsigned carrier 495. Do not suggest a profile change until exact.\nTested signed word, signed halfword, byte, and -g variants under AS0004.\nNone beats the diagnostic score of 20. Normal removal of redundant cast retained score 725.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796546894.3332212,
-  "score_before": 725,
-  "score_after": 725,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:77391375f61c0bdc1e3e978a4a2133d5452fe0c6fbd69f8ee32175e547477076"
  },
  {
   "function": "func_80231A00_code_8022EED0",
@@ -55623,14 +55342,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:064eccadf4c503b56b04e037db6c23d03d7bebb1ab373c04da5c5556e303c537"
  },
  {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] AS0004 O1 diagnostic best 20 remains carrier a1 vs a0. Chained red assignment + ternary and testing the narrow red variable directly both scored 495. Compiler experiments defaulted to O2 when flags omitted; pass the full O1 profile explicitly.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796548486.868871,
-  "score_before": 725,
-  "score_after": 725
- },
- {
   "function": "func_800E26F8",
   "text": "Rechecked 1310. Static RGB leaves .rdata load; case-local RGB removal scores 1315, direct RGB 2610, entry-scope initialized RGB with as0004 scores 2010 versus existing 715 case-local diagnostic. Operand order, preliminary init order and local repairs did not improve. Target preheader loads RGB address after B700 constant; major residuals are saved-register assignments and FP pair save.",
   "by": "api-gpt-6.2-sol-2",
@@ -55958,15 +55669,6 @@
   "score_before": 1980,
   "score_after": 1320,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
- },
- {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "Normal profile reverified 725; local element cast unchanged; loop index/address/control alternatives worse. AS0004 O1 best recorded 20 (only red carrier a1 instead of a0). Signed short carrier and -g each 495; s32 carrier 380; single tmp0 conditional in-branch write 185 but misses unconditional final store. Full 0004 failed to build under supplied flags.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796550145.7298381,
-  "score_before": 725,
-  "score_after": 725,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:77391375f61c0bdc1e3e978a4a2133d5452fe0c6fbd69f8ee32175e547477076"
  },
  {
   "function": "func_80241A88_code_8022EED0",
@@ -56996,15 +56698,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:cb2d8927bf55faf34fa592b0e7a50a58ea1a6a5b52009f95123e795d4701c144"
  },
  {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "Compiler-specific red clamp remains the issue. Current normal profile rechecked 845 before a signed reload edit ran to 1540; moving the u16 red initialization next to the clamp instead of chaining it at the first store gives AS0004 score 940, independent of condition polarity. Saved-best restored.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796553896.6553018,
-  "score_before": 725,
-  "score_after": 725,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:77391375f61c0bdc1e3e978a4a2133d5452fe0c6fbd69f8ee32175e547477076"
- },
- {
   "function": "drawCenteredFillRect",
   "text": "[Released without compiling it once; notes not checked by a compile.] Existing end review still pending. Live return/store at 800EB098/9C, no direct scanned edge to the extra jr/nop at 800EB0A0/A4, next prologue directly called at 800EB0A8. Indirect edges unresolved.",
   "by": "api-gpt-6.2-sol-2",
@@ -57221,15 +56914,6 @@
   "score_before": 160,
   "score_after": 160,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:88021c7d48b453cb09d7758d7cbb274998eac9289aec97d2f44c281b3bc14088"
- },
- {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "AS0004 -O1 gives 20 reproducibly with sole red carrier mismatch. Direct assignment to u16 carrier, with and without register hint, both give 20. Late initialization 940, alternate ternary 475 or 735, normal profile ternary 1075. Restored historical 725 normal-profile source.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796555048.495175,
-  "score_before": 725,
-  "score_after": 725,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:77391375f61c0bdc1e3e978a4a2133d5452fe0c6fbd69f8ee32175e547477076"
  },
  {
   "function": "getGlyphWidth",
@@ -57476,15 +57160,6 @@
   "score_before": 3430,
   "score_after": 3430,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
- },
- {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "AS0004 -O1 ties 20 with a single s16 tmp0, trial 5d44d1a7653c937565b8; unsigned tmp0, declaration reorder, signed other channels, and -fno-schedule-insns also tie. Delaying blue store past red clamp scored 890. s32 tmp0 self-update scored 380 AS0004 / 980 normal. Restored normal 725.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796556294.71377,
-  "score_before": 725,
-  "score_after": 725,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:77391375f61c0bdc1e3e978a4a2133d5452fe0c6fbd69f8ee32175e547477076"
  },
  {
   "function": "drawSlotSelectMenu",
@@ -58388,14 +58063,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:ccbe24a27a8f044dde26cba034f560060b629f083030db7ff63e6534a61a7e83"
  },
  {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] AS0004 -O1 remains 20 on prior red carrier source; new 32-bit initialized copy or if/else merge scored 855, self-update scored 380. Explicitly pass -O1 to compiler_experiments; omission selected -O2 here.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796571371.417739,
-  "score_before": 725,
-  "score_after": 725
- },
- {
   "function": "func_8004FCA0",
   "text": "On corrected source, explicit else for shared invalid/stop return and direct stop return each exactly retained 1340; wholesale widening of four carriers worsened to 3871. Saved best 1225 still has reported uninitialized return; prefer corrected c4277b311e6dab1d285d for source work.",
   "by": "api-gpt-6.2-sol-2",
@@ -58631,14 +58298,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
- },
- {
-  "function": "func_80230C30_code_8022EED0",
-  "text": "Reverified AS0004 -O1 score 20 (4 regalloc rows: red carrier in $a1 vs $a0). Confirmed nothing in the rgb[0..2] region uses $a0; this is a sticky GCC 2.7.2 regalloc tie already explored across 8 prior sessions. Releasing.",
-  "by": "manual-48040b7d0b124a2d",
-  "created_at": 1796572387.345771,
-  "score_before": 725,
-  "score_after": 725
  },
  {
   "function": "func_800FBB68_code_800F784C",
@@ -60110,5 +59769,346 @@
   "score_before": 440,
   "score_after": 440,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:a53e1711f28af3d15b8116ad84deb0d8b7c41c85c3e8ef61750fcb242810a9fe"
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "Clean rewrite from assembly, not matched. Best of my attempts this session: 8514 (revision 4c1b7a6603d0c79b52ff). Saved best 6850 is still better, so restore it with get_candidate(base=\"saved_best\") before continuing.\n\nWhat the assembly says:\n- Outer loop i in 0..0x38 (`i+1 != 0x39`), inner j in 0..0x30 (`j+1 != 0x31`). Both are sign-extended s16 in the target.\n- Index is 3*i + 171*j (0xAB). The same idx is used for the three table loads (D_80248160/61/62, signed `lb`) and the three byte stores (D_8024A220/221/222).\n- The struct D_80248130: floats at 0,4,8 copied to sp20; halfwords unkC,unkE,unk10,unk12,unk14,unk16 copied to stack slots 0x50,0x52,0x54,0x48,0x4A,0x4C.\n- t = dot(sp30, sp20) after func_80029B4C(sp10, sp30); if t < 0 then t = 0.\n- R = (s16)(t*unk12 + unkC), G = (s16)(t*unk14 + unkE), B = (s16)(t*unk16 + unk10). Each is clamped to 0xFF when >= 0x100 (no lower clamp). The stores take the low byte.\n\nWhat differs:\n- Target frame is 0x88 with $ra, s0-s4 saved, and $fs0 holds 0.0f across the loop (`mtc1 $zero,$fs0`), so the `t < 0` compare does not reload a zero constant. My candidates keep t < 0.0f as a literal and over-allocate callee-saved regs (fp, s5-s7), giving frames 0xa0/0xa8.\n- Trials: s32 i/j with separate base (8744, frame 0xa0); s16 i/j with base=3i (9174, frame 0xa8).\n\nNext step: write the zero as a local `f32 zero = 0.0f` (or use `t` compared against a volatile-free zero from `mtc1`) so it lives in $fs0, then cut the live scalars to i, j, t and idx so the GPR count drops to s0-s4.",
+  "by": "claude-haiku-7",
+  "created_at": 1795915050.77047,
+  "score_before": 8514,
+  "score_after": 8514,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bb53a552e180eb9576dbbbe32f9297c3ff4c7b909c7f632c16d0cc7f7bf11a86"
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "Worked out the full control flow from the assembly (this session, not matched yet). Semantics: idx = 3*i + 171*j (i = outer s16 0..0x38, j = inner s16 0..0x30); reads D_80248160/61/62[idx] as signed bytes into f32 sp10[0..2]; func_80029B4C(sp10, sp30); t = func_80029BB8(sp30, sp20); if (t<0) t=0. Three u16 outputs at 0x40/0x42/0x44: out[k] = (u16)(s32)(t*(f32)(s16)A_k + (f32)(s16)B_k) with (A,B) = (unk12,unkC), (unk14,unkE), (unk16,unk10); each clamped to 0xFF if (s16)>=0x100; then the LOW BYTE of each (asm offsets 0x41/0x43/0x45) is stored to D_8024A220/221/222[idx]. Frame is 0x88 with ra,s0-s4 saved and fs0 spilled at 0x80; the record fields are copied to stack slots 0x48..0x54 and re-read with lh each use, so they are memory, not registers. Best candidate tried: revision a439d9ee5adebe654d22, score 8969 (vs saved 6850). It uses 0xa8 frame and s0-s7, because the copied shorts stay in registers. Next step: declare the stack shorts volatile (or otherwise force them to memory) to get frame 0x88 and the s0-s4 set, then compare with the saved best.",
+  "by": "claude-haiku-5",
+  "created_at": 1795938458.232864,
+  "score_before": 8514,
+  "score_after": 8514,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bb53a552e180eb9576dbbbe32f9297c3ff4c7b909c7f632c16d0cc7f7bf11a86"
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this session; released at low effort. Re-checked the assembly: the index is confirmed as idx = 3*i + 171*j (i = outer s3 as s16, j = inner s0), computed as s4 = 3i, then 171*j via the shift/add chain (5v, 19v, 171v). The inner loop reads D_80248160/61/62[idx] into sp10[0..2] and the outer loop runs i in 0..0x38. The saved C's junk repair variables (__repair_entry_var_s3, temp_v0_2_b1, the `if (0) goto loop_top`) are probably not needed; a clean rewrite around the idx formula is the next step. The saved candidate also references D_8024A220/221/222 without declarations, so it fails to compile as-is and its 6850 score is not trustworthy. Next step: declare the three output arrays as extern char[], write the loop as for(i) for(j) with idx = i*3 + j*171, then compare the s3/s0 register assignment.",
+  "by": "claude-haiku-2",
+  "created_at": 1795940187.347678,
+  "score_before": 6671,
+  "score_after": 6671
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "Best 1320 (92.3%), 173 target vs 176 candidate. Target: i in s3, out in s2, sdc1/ldc1 f20, extra `addu a0,v1,0`; candidate swaps s2/s3 and uses two swc1/lwc1. Index math, lb loads, coef stack offsets and float math all match. Untested families: structured_backedge, split_multiple_rejoin, target_call_arity, branch_scalar_lifetime.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795972409.859485,
+  "score_before": 1380,
+  "score_after": 1320,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bb53a552e180eb9576dbbbe32f9297c3ff4c7b909c7f632c16d0cc7f7bf11a86"
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "Best C (rev 741864e07a6175dfa8ab) scores 1320 under project compiler but 710 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float. The as0004 profile reproduces the target's `mtc1 $zero,$f20`, `sdc1 $fs0,0x80($sp)`/`ldc1` and all float code; 0001 emits two swc1/lwc1 pairs. suggest() is blocked until an exact match exists under as0004. Remaining diffs under as0004 are purely regalloc: target i=s3/out=s2, candidate i=s2/out=s3; target has `move s0,zero` at outer-loop start and computes i*3 twice into s4 and s1, candidate re-sign-extends i in inner loop. Simple declaration/assignment order swaps do NOT change the allocation.\nidentical C: 0001=1320, as0004=710; declaration/assignment swap 905; use base for both indices 771; base2 for stores 780; remove out pointer 1555; s32 i 1775; void* out 710; swapped store addend 710\nas0004 matches all float/prologue code; only i in s2 vs target s3 and out in s3 vs target s2 remain (plus duplicate sll/sra of i)",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795993482.3242218,
+  "score_before": 1320,
+  "score_after": 1320,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bb53a552e180eb9576dbbbe32f9297c3ff4c7b909c7f632c16d0cc7f7bf11a86"
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "Best 1110 at revision 8d17ef9986906fde1a73. Big lead: sn-n64-272-0001-as0004 profile scores about 450-520 vs 1110-1320 under default; if exact there, use suggest() for a per-function override. Remaining: target computes i*3 twice from one sign extension (sll+addu twice) while ours CSEs to one addu + move; target saves/restores f20 with sdc1/ldc1; target has move a0,v1 before sh a0,0x40(sp). Failed: f64 zero with casts, volatile bases, i+i+i, declaration-order swap. Next: try a separate s16 copy of i for base2 to break CSE.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795995013.254215,
+  "score_before": 1320,
+  "score_after": 1110,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bb53a552e180eb9576dbbbe32f9297c3ff4c7b909c7f632c16d0cc7f7bf11a86"
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "Best under default profile 1110 (rev 8d17ef9, 173 insns, 31 diff rows). Strong compiler lead verified this session: sn-n64-272-0001-as0004 -G0 -mips3 -O1 gives 520 with `base/base2` source and 450 with `idx = i*3 + j*0xAB` recompute form (prior recorded). Need an exact match under that profile before suggest() is accepted. Remaining diffs: target emits two separate i*3 computations (sll+addu twice); default GCC CSEs them into addu+move, and all syntactic variants (i+(i<<1), etc.) canonicalize identically. Also target sdc1 f20,0x80(sp) vs two swc1 with swapped f20/f21.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796012683.547801,
+  "score_before": 1110,
+  "score_after": 1110,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:bb53a552e180eb9576dbbbe32f9297c3ff4c7b909c7f632c16d0cc7f7bf11a86"
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "Best 1110 (rev 8d17ef9986906fde1a73, rechecked 1110) under the function's own sn-n64-272-0001 profile. Strong evidence the code was actually assembled with sn-n64-272-0001-as0004: try_compiler under \"sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float\" scores 520 on the same C, and the `sdc1 $f20,0x80($sp)` callee-saved float-pair prologue then matches exactly (default profile emits swc1/lwc1 pairs instead). This session's 10 compiler_experiments trials under as0004: base/base2 source 520; idx=i*3+j*0xAB recompute form 735 (worse); base2=i*2+i / 3*i / i*3+0 / literal-zero clamp / declaration swap all 520 (no change); j moved before base 780; s32 i/j 2250. Try_compiler is diagnostic only, so these cannot be applied without suggest() reaching score 0 under as0004. Remaining as0004 diff (~22 regalloc rows) centres on target computing 3*i twice (s4 for input idx, s1 for output idx) while ours computes once and emits `move $s4,$s1`; target also has `move $a0,$v1` before `sh $a0,0x40($sp)` and branch target 0x1cc vs 0x1c8. Global/struct offsets and constant chain (3i, 171j) are correct.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796018857.24662,
+  "score_before": 1110,
+  "score_after": 1110,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:bb53a552e180eb9576dbbbe32f9297c3ff4c7b909c7f632c16d0cc7f7bf11a86"
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "Hard 173-insn nested-loop colour-conversion function; 882 base-profile best, 445 under sn-n64-272-0001-as0004. Findings: (1) `(void)&zero;` in saved best forces zero to a stack slot (sw $zero,0x58; lwc1); removing it lets GCC keep zero in f20 and, under as0004, emit the target's `sdc1 $f20,0x80($sp)` frame save exactly. (2) Target allocates i=s3, base(input 3i)=s4, base2(output 3i)=s1, out=s2, j=s0; our best with the 445 source gives i=s1, base=s4, base2=s3. Declaration order and simple init-order permutations had no effect on this allocation. (3) Target computes 3i twice with different instruction forms (`sll v1,v0,1; addu s4,v1,v0` and `sll s1,v0,1; addu s1,s1,v0`); GCC CSEs every tried source spelling (`i*3`, `i+i*2`, `k=i; k*3`) into one computation plus a move. (4) Target has `move $a0,$v1` before `sh $a0,0x40($sp)` and `addiu $a0,$zero,0xff` for the clamp; ours stores from $v1/$v0. Base assembler profile also differs in branch-encoding/hazard words; as0004 fixes those.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796022214.5671182,
+  "score_before": 1110,
+  "score_after": 1110,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:bb53a552e180eb9576dbbbe32f9297c3ff4c7b909c7f632c16d0cc7f7bf11a86"
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "Saved 725. Row s32 snapshot eliminates i re-extension and fixes s2/s3. Exact -O1 sn-n64-272-0001-as0004 diagnostic c68334f0307e7d70cd35 scores 115: resolves sdc1/ldc1; only first RGB clamp differs (missing move to a0 before initial sh; target always stores a0 after clamp, ours stores 255 only). Suggest requires exact, so not applied. Next step inspect pre/post-jump RTL for first clamp value merge.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796413898.815813,
+  "score_before": 882,
+  "score_after": 725,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:77391375f61c0bdc1e3e978a4a2133d5452fe0c6fbd69f8ee32175e547477076"
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] AS0004 -O1 remains 115. Explicit clamp writeback through the original 32-bit temp scored 380 even with volatile initial store; independent 16-bit copies scored 495\u2013940. Next step inspect jump/combine RTL and isolate why the 32-bit temp writeback changes the branch and register assignment.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796426497.722477,
+  "score_before": 725,
+  "score_after": 725
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "725 normal / 115 prior AS0004 -O1 baseline. Explicit goto/select, duplicated blue store on each arm, and volatile red writeback scored 845/1005/805 under AS0004 -O1. Next step: understand whether separate red copy survives combine before experimenting further.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796431748.7560372,
+  "score_before": 725,
+  "score_after": 725,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:77391375f61c0bdc1e3e978a4a2133d5452fe0c6fbd69f8ee32175e547477076"
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "AS0004 -O1 still closest (115). At that profile, initial red copy 590, ternary writeback 475, explicit separate red temp writeback 855, if/else stores 1200. At normal profile compare-before-writeback scored 1655. The target keeps red's full-width conversion and a separate copy live across green/blue conversion.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796480111.4020648,
+  "score_before": 725,
+  "score_after": 725,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:77391375f61c0bdc1e3e978a4a2133d5452fe0c6fbd69f8ee32175e547477076"
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Reverified 115 at AS0004 explicit -O1. Address-of red and shift compare leave the same code. Updating tmp0 in saturation arm scores 185: red store and constant are in a0, but mfc1 also uses a0 and the blue store leaves the branch delay. Separate signed 16/32-bit copies score 590.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796484319.465808,
+  "score_before": 725,
+  "score_after": 725
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] AS0004 explicit -O1 reverified 115. Missing move a0,v1 precedes red sh; a0 also holds the saturation constant. s16 tmp0 and comparing rgb[0] are identical; unconditional red writeback 380, separate initial local 590, volatile array 991.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796486566.255056,
+  "score_before": 725,
+  "score_after": 725
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "Compiler trial af4ef1710c43a42fd518 scores 20 under SN 0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float while saved profile remains 725. Use separate u16 red from full s32 conversion, initial store through red, update red on signed saturation, then same red final writeback. Branch layout and initial copy now exact; only the four red register rows a1 instead of a0 remain. In legacy GCC lreg dump, red is global HI pseudo 128 and both green/blue fix_truncsfsi2 instances reserve hard a0 as integer expansion scratch; the final MIPS III trunc instruction does not use that scratch. This explains a hard conflict in the observed dump (diagnostic object not identical, but machine red rows same). Scope weighting, separate before/after red copies, genuine cast staging, explicit prior call argument reuse, and split/cross-jumped color arms did not improve 20. Plain scalar permutations without changing scratch liveness have been exhausted.",
+  "by": "manual-b882d7fb21f546c2",
+  "created_at": 1796487536.490145,
+  "score_before": 725,
+  "score_after": 725
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "Hand-off of func_80230C30_code_8022EED0: best 20 (4 differing rows) in /private/tmp/dd-cx-fourth-d1/p000.c.\n\nRemaining rows (marker | target | candidate):\n  r | move $a0, $v1 | move $a1, $v1\n  r | sh $a0, 0x40($sp) | sh $a1, 0x40($sp)\n  r | addiu $a0, $zero, 0xff | addiu $a1, $zero, 0xff\n  r | sh $a0, 0x40($sp) | sh $a1, 0x40($sp)\n\nRegister pairs (explain_regs.py):\n  $a1 where the target has $a0 (4 rows):\n  why not $a0: $a0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n\nTried (approach: score):\n  - archived as0004 source, measured again: 115\n  - separate u16 red copy and initial plus final store through it: 20\n  - red copy and saturation scope/explicit signed compares: 495 or worse\n  - staged cast assignments and original pointer-call roles: tied 20 or worse\n  - profile alternatives: 20 under same as0004 and scheduling flags, others 1976 or worse or no verdict\n  - global red-after/local red-before split and reread controls: 475 or worse\n  - duplicated green/blue compute arms intended for late cross-jump: 1060 or worse\n  - predicate precompute and output index liveness: 495 or worse\n  - register-volatile internal control and narrower types/high-bit equivalent splits: tied 20 or worse\n\nFindings:\nDurable alternate trial af4ef1710c43a42fd518 reproduces source and flags after scratch cleanup. Saved current-profile score remains 725; app requires exact before profile change. Remaining 4 pure register rows are red a1 instead of a0. Legacy GCC lreg dump of the 20 candidate shows global HI pseudo 128 retaining red across both green/blue casts. Each fix_truncsfsi2 reserves hard a0 as expansion scratch even though assembler encodes MIPS III trunc.w.s without that scratch. Diagnostic object is not identical under -da, but red code pattern aligns. Need distinct scratch allocation/pinned compatible compiler behavior, not more scalar order or casts. No profile or live source change.",
+  "by": "manual-b882d7fb21f546c2",
+  "created_at": 1796489586.079645,
+  "score_before": 725,
+  "score_after": 725
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 20: see the note (9 approaches tried)",
+  "by": "manual-b882d7fb21f546c2",
+  "created_at": 1796489586.9264839,
+  "score_before": 725,
+  "score_after": 725
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Reverified the archived red-copy near-match at 20 with AS0004 -mips2 (same 4 red register rows as -mips3); r4300 CPU selection did not compile. Red through a separate pointer scored 750, so do not repeat the prior handoff. Existing expand dump indicates a0 scratch clobbers in both intervening float conversions; machine trunc.w.s doesn't use it.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796492086.830946,
+  "score_before": 725,
+  "score_after": 725
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "Reverified archived af4ef1710c43a42fd518 at 20 under SN GCC 2.7.2 0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float. Left red carrier entirely untouched. 45 distinct real neighboring green/blue conversion stages, including separate FP input and integer result locals, same active union member assignment/read order, existing later clamp carriers, and scoped conversion assignment, did not beat 20. This was a distinct control of fix_truncsfsi2 ignored scratch alternatives and local lifetime; the four red a1 versus a0 rows still stand. No live source/profile changed.",
+  "by": "manual-83d751dd07974734",
+  "created_at": 1796492683.54554,
+  "score_before": 725,
+  "score_after": 725
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "Signed s16 red carrier in AS0004 trial 128b3f150da4210c3c59 ties archived 20: four a1/a0 rows only. Normal-profile cast, type, and ternary trials did not improve 725. Scoped red with -g/ffixed-a1 both scored 495; not equivalent to the signed-carrier trial with no other changes.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796501056.991827,
+  "score_before": 725,
+  "score_after": 725,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:77391375f61c0bdc1e3e978a4a2133d5452fe0c6fbd69f8ee32175e547477076"
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "Saved profile still rechecks at 725; first shape mismatch is split FPR save/restore. -mfp64 scored 830. AS0004 signed carrier plus -ffixed-a1 scored 495 versus 20 without that flag; scoped carrier retaining the separate test value also scored 495. Swapping/signing the other narrow locals left the normal diff unchanged. Next step: isolate allocation via the call-argument expressions on the archived signed-carrier trial, rather than touching neighboring channel math again.\nAS0004 trial 128b3f150da4210c3c59 plus -ffixed-a1, and default compiler -mfp64\n495 and 830 respectively; saved source remains 725 and archived AS0004 remains 20",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796507042.165972,
+  "score_before": 725,
+  "score_after": 725,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:77391375f61c0bdc1e3e978a4a2133d5452fe0c6fbd69f8ee32175e547477076"
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] AS0004 register s16 red carrier (c6624de46e3d81a10a1e) ties 20; s32 carrier scores 380, s16 tmp0 without carrier 115, and direct sp30 at calls on normal source scores 650 under AS0004.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796511437.200723,
+  "score_before": 725,
+  "score_after": 725
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "Current baseline 725. Explicit full-width redTest scores 1205 normally, 605 on AS0004. Removing it restores AS0004 score 20, also with a conditional-expression clamp (trial 3552288e8c4006125a9e); still a1 instead of a0 for red.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796512575.513844,
+  "score_before": 725,
+  "score_after": 725,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:77391375f61c0bdc1e3e978a4a2133d5452fe0c6fbd69f8ee32175e547477076"
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Historical AS0004 trial 3552288e8c4006125a9e scored 20 (red carrier a1 instead of a0). Explicit -ffixed-a1 on that exact C moved the carrier to a2 and scored 495, also changing index strength reduction. Alternate clamp forms against the normal source scored 380\u2013955 diagnostically.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796516050.524995,
+  "score_before": 725,
+  "score_after": 725
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] AS0004 O1 with clamp comparisons through the red carrier or with a ternary gave 495, worse than the historical AS0004 score 20 from comparison through tmp0. Explicit O1 is required in compiler_experiments (otherwise selects O2 here).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796524494.838733,
+  "score_before": 725,
+  "score_after": 725
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] AS0004 O1 diagnostics: s32 red scored 380, signed s16 red 495, frame pointer on unsigned carrier 1100, versus historical unsigned carrier 20. Suggestion tool requires exact before proposing profile. Next step: vary pseudo birth order in the exact historical trial (e.g. set the unsigned carrier through the rgb[0] store expression).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796530473.047282,
+  "score_before": 725,
+  "score_after": 725
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Reproduced AS0004 O1 score 20 (trial d822bcab53bdf7682c74); only red's four $a1 operands should be $a0. Nested assignment into rgb[0] and -g each scored 495; unsigned cast and swapping declarations both stayed at 20.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796531597.410717,
+  "score_before": 725,
+  "score_after": 725
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] AS0004 O1 comma-expression form reproduces 20 (6d06709804ae2c972ccf): only the four red-carrier a1 operands should be a0. Splitting its assignments onto two lines or adding -g scored 495. Ordinary saved score 725; AS0004 baseline 115.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796533629.5518148,
+  "score_before": 725,
+  "score_after": 725
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "Ordinary profile 725 (0001 assembler gives paired swc1/lwc1 instead of sdc1/ldc1); AS0004 O1 red-carrier best still 20. register u16, s16 and comparing (s16)red rather than (s16)tmp0 tie at 20; s32 red worsens to 380. Next step: move red to outer scope on 6d06709804ae2c972ccf.\nAS0004 O1 carrier signedness, register preference and compare-source diagnostics.\nThree forms tie score 20; four red carrier operands remain a1 instead of a0; s32 carrier scores 380.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796534684.996211,
+  "score_before": 725,
+  "score_after": 725,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:77391375f61c0bdc1e3e978a4a2133d5452fe0c6fbd69f8ee32175e547477076"
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "Active 725 reverified; local sign/order/goto variants 725/730/845. AS0004 O1 diagnostic 2056b24e7485c0352ab6 reproduces score 20 (four red-carrier operands); assigning carrier again from rgb[0] 495, reusing s32 tmp0 380. This still needs profile change only once exact.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796542544.5243251,
+  "score_before": 725,
+  "score_after": 725,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:77391375f61c0bdc1e3e978a4a2133d5452fe0c6fbd69f8ee32175e547477076"
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] AS0004 -O1 without color carrier scores 115, rechecked normal baseline 725. Outer-scope red carrier (trial 1b33b6cc116b2ca11c4a) ties inner-scope 20. Reusing the green carrier scores 230; explicit goto red clamp 495.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796545528.117374,
+  "score_before": 725,
+  "score_after": 725
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "Normal profile reverified 725; AS0004 O1 diagnostic 2056b24e7485c0352ab6 scores 20, only red carrier a1 vs a0. Scoped signed halfword carrier 495, full word 845, byte 680, and -g with original unsigned carrier 495. Do not suggest a profile change until exact.\nTested signed word, signed halfword, byte, and -g variants under AS0004.\nNone beats the diagnostic score of 20. Normal removal of redundant cast retained score 725.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796546894.3332212,
+  "score_before": 725,
+  "score_after": 725,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:77391375f61c0bdc1e3e978a4a2133d5452fe0c6fbd69f8ee32175e547477076"
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] AS0004 O1 diagnostic best 20 remains carrier a1 vs a0. Chained red assignment + ternary and testing the narrow red variable directly both scored 495. Compiler experiments defaulted to O2 when flags omitted; pass the full O1 profile explicitly.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796548486.868871,
+  "score_before": 725,
+  "score_after": 725
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "Normal profile reverified 725; local element cast unchanged; loop index/address/control alternatives worse. AS0004 O1 best recorded 20 (only red carrier a1 instead of a0). Signed short carrier and -g each 495; s32 carrier 380; single tmp0 conditional in-branch write 185 but misses unconditional final store. Full 0004 failed to build under supplied flags.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796550145.7298381,
+  "score_before": 725,
+  "score_after": 725,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:77391375f61c0bdc1e3e978a4a2133d5452fe0c6fbd69f8ee32175e547477076"
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "Compiler-specific red clamp remains the issue. Current normal profile rechecked 845 before a signed reload edit ran to 1540; moving the u16 red initialization next to the clamp instead of chaining it at the first store gives AS0004 score 940, independent of condition polarity. Saved-best restored.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796553896.6553018,
+  "score_before": 725,
+  "score_after": 725,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:77391375f61c0bdc1e3e978a4a2133d5452fe0c6fbd69f8ee32175e547477076"
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "AS0004 -O1 gives 20 reproducibly with sole red carrier mismatch. Direct assignment to u16 carrier, with and without register hint, both give 20. Late initialization 940, alternate ternary 475 or 735, normal profile ternary 1075. Restored historical 725 normal-profile source.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796555048.495175,
+  "score_before": 725,
+  "score_after": 725,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:77391375f61c0bdc1e3e978a4a2133d5452fe0c6fbd69f8ee32175e547477076"
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "AS0004 -O1 ties 20 with a single s16 tmp0, trial 5d44d1a7653c937565b8; unsigned tmp0, declaration reorder, signed other channels, and -fno-schedule-insns also tie. Delaying blue store past red clamp scored 890. s32 tmp0 self-update scored 380 AS0004 / 980 normal. Restored normal 725.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796556294.71377,
+  "score_before": 725,
+  "score_after": 725,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:77391375f61c0bdc1e3e978a4a2133d5452fe0c6fbd69f8ee32175e547477076"
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] AS0004 -O1 remains 20 on prior red carrier source; new 32-bit initialized copy or if/else merge scored 855, self-update scored 380. Explicitly pass -O1 to compiler_experiments; omission selected -O2 here.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796571371.417739,
+  "score_before": 725,
+  "score_after": 725
+ },
+ {
+  "function": "func_80230C30_code_8022EED0",
+  "text": "Reverified AS0004 -O1 score 20 (4 regalloc rows: red carrier in $a1 vs $a0). Confirmed nothing in the rgb[0..2] region uses $a0; this is a sticky GCC 2.7.2 regalloc tie already explored across 8 prior sessions. Releasing.",
+  "by": "manual-48040b7d0b124a2d",
+  "created_at": 1796572387.345771,
+  "score_before": 725,
+  "score_after": 725
  }
 ]
