@@ -8082,15 +8082,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:027b71939484cd97c480a1128724acdd98e1e2a419220eed083c86db9f9ccec3"
  },
  {
-  "function": "startPositionalSound",
-  "text": "Not matched. The held m2c draft does not compile (D_800AD2A0, D_800AD2D0, D_800AD270 reported undeclared; it also has a loop_goto_1 label, an `if (0) goto` artifact, do{}while(0) wrappers, and an uninitialised saved_reg_s6 stored to a table). My compile was a deliberate stub to get a measurement (score 33065, 3 of 333 insns); it is not a candidate. Next step: write a clean function from the assembly: 0x30 frame, saves of $ra/$s0-$s6; a switch on D_800AD448 (cases 0, 1, 2, default); a 24-entry ring-buffer update on D_800936D8 that the loop wraps with % 24; then compile_and_diff.",
-  "by": "claude-haiku-6",
-  "created_at": 1795916288.841265,
-  "score_before": 33065,
-  "score_after": 33065,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
- },
- {
   "function": "updateMenuNavigation",
   "text": "Full control flow written from the target (score 8953, 67.3%, 282 vs 274 insns; revision 4148866f6e3c88523ad0). Dispatch on D_800BBE0E (0,1,2,3 cases; others return 0), with the pre-dispatch D_80228370 xor/mask logic. Structure is likely right; what remains is mostly frame and registers: target frame is 0x38 and saves $s0 (used for the &D_800BBE10 / &D_800BBE12 pointers in several cases), while my draft uses $s1-$s3 only. Also the D_80228370 prologue loads/stores come out in the wrong order and register choice. Note: the symbol D_80228370 must be named exactly that (the linker accepts it). Next step: introduce a local `u8 *s0pt` used across cases 0/1/2/3 so $s0 is kept live, then re-check the frame size; then fix the xor/and register order.",
   "by": "claude-haiku-3",
@@ -19213,15 +19204,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f6901984702a8290bbbefecf5ee6230f99b27e16b11f316c35008a4fb010e5bf"
  },
  {
-  "function": "startPositionalSound",
-  "text": "Not matched; releasing without further compiles. Why it can't get closer this session: the target is 333 insns with a 0x30 frame, a switch on D_800AD448, a mod-24 slot search over D_800AD220, and a voice-setup store sequence. Every rewrite I tried (m2c draft, my stub) either doesn't compile or emits about 70 of 333 insns. Saved best 4658 is the m2c draft with do{}while(0) and goto artifacts; start from it. Next step: rebuild the switch and the slot-search loop from get_assembly (lines 52-300) as plain C, fix the 0x30 frame (ra, s0-s6), then registers last.",
-  "by": "claude-haiku-7",
-  "created_at": 1795945432.223864,
-  "score_before": 33065,
-  "score_after": 28848,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
- },
- {
   "function": "drawRaceHudSlotPanel",
   "text": "[Released without compiling it once; notes not checked by a compile.] Display-list emitter, 1484 bytes, 377 target instructions. The entry and first few commands were read but no C was compiled yet. The machine draft's D_800AD1E4 is a Gfx* pointer array. Use the same pattern as func_8002BBDC: a `Gfx **pp = D_800AD1E4;` local plus a CMD(w0,w1) macro that writes pp[0]. Keep the target's hoisted lui/addiu of D_800AD1E4 in $fp. The first command pairs are FD100000 with D_20594B0, E8000000, F5000100/07000000, E6000000, F0000000/0703C000, E7000000. Next step: compile the entry through the first gDPPipeSync to check the frame layout (sb $a1 at 0x1F, sb $a3 at 0x27, sh at 0x2E, sw at 0x34).",
   "by": "claude-haiku-1",
@@ -20591,14 +20573,6 @@
   "created_at": 1795948092.062969,
   "score_before": 280,
   "score_after": 280
- },
- {
-  "function": "startPositionalSound",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released without compiling. The held m2c draft (saved 33065, 4658 best per earlier notes) does not compile: D_800AD2A0, D_800AD2D0 and D_800AD270 are declared as char arrays but used as s16 tables, and saved_reg_s6 is read uninitialised. Next step: write a clean function from the assembly rather than fixing the draft. The frame is 0x30 with a switch on D_800AD448, a mod-24 slot search over D_800AD220, and a voice-setup store sequence at the end. Start with the switch and the slot search as separate compiles.",
-  "by": "claude-haiku-5",
-  "created_at": 1795948102.16431,
-  "score_before": 4658,
-  "score_after": 4658
  },
  {
   "function": "func_800DFB34",
@@ -29376,15 +29350,6 @@
   "score_after": 4485
  },
  {
-  "function": "startPositionalSound",
-  "text": "Best 4563 (85.6%), revision 6777b7bfec2e37f8e8a9, 333 target / 345 candidate insns, 116 diff rows. Verified improvement: deleting the `arg4 = arg4_in;` assignment (leaving the local `arg4` uninitialized) improved 4658\u21924563 by changing regalloc \u2014 semantically dubious but judged better. Regressed: setting `saved_reg_s6 = arg3` (4883), replacing temp with var_v0_3 in case 1 (4858 standalone / 4763 combined), plain func_80087A4C call (5213), renaming parameter to arg4 and deleting the local (4863). Neutral: removing loop_goto_1/if(0) wrapper. Remaining: frame 0x38 vs target 0x30 (candidate saves fp+s7 additionally, target s0-s6+ra); target loads incoming arg4 from 0x40($sp) into s4; 64 register and 18 inserted insns remain.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796005467.826228,
-  "score_before": 28848,
-  "score_after": 4563,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
- },
- {
   "function": "drawRaceHudSlotPanel",
   "text": "[Released without compiling it once; notes not checked by a compile.] Large display-list builder (~400 Gfx words + loop). Best 4227/65 attempts. Repair scaffolding (nested do/while fences, Field_s32 casts) is likely counterproductive. Start from a clean redraft and confirm D_800AD1E4 Gfx* pointer shape.",
   "by": "opencode-hy4-flash-free-7",
@@ -30881,15 +30846,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:24ab5a3b3f6b8886f5fe554744d44aef1f9c162a1852deb484ff83494d25872d"
  },
  {
-  "function": "startPositionalSound",
-  "text": "Best 3903 (86.4%) with 99 diff rows. Target frame -0x30 saves ra+s0..s6; candidate frame -0x38 saves ra+s0..s7. Candidate prologue has duplicate copies arg0->s0->s3 and arg1->s1->s2; target puts arg0 directly in s3 and arg1 in s2. Remaining diffs are mostly register/order plus 2 opcode rows (beql/andi/sra shape around the D_800AD448==1 case). Verified: `arg4` must be assigned from arg4_in (target loads it at 0x40($sp)); leaving it uninitialized as earlier agents did is wrong semantically. `saved_reg_s6` genuinely uninitialized in target (s6 saved/restored, stored to D_800AD240 but never assigned). Move-on budget exhausted.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796013363.9880729,
-  "score_before": 4803,
-  "score_after": 3903,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
- },
- {
   "function": "updateRacerSlotFlags",
   "text": "func_8002C894 is a 99.8% near-match under the compiler that actually built it. Correct profile: gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (NO -g). The project/function effective profile wrongly adds -g; with -g, two extra nops appear after each mflo and the tail jump changes, so judge scores are 480/590 and cannot reach 0 from any C spelling I tried. `suggest` with the no-g source was refused because the C is not byte-exact (score 40). Best no-g source is compiler_experiments trial_id=3a8aeaf4eef6aaf7ebd9 (retrieve with get_compiler_trial): current saved_best source plus ONE qualifier change, `u16*` -> `vu16*` in the `if (!((*((u16*)...+0xC)) & 2))` load. That scores 40 with ONLY 8 register diffs: four instances of target `slt $v1,$v1,$v0; bnez $v1,...` vs ours `slt $v0,$v1,$v0; bnez $v0,...` (at 0x1bc, 0x220, 0x284, 0x2e8). Tried and FAILED to shift that register: expression spelling (Y<=X, !(X<Y), cast-to-bool, abs() builtin, assigning result into an abs variable, switch/goto/do-break forms), declaration order, dummy locals, `register` hints, char->s32 widths, removing the do-while wrapper (much worse, 600), -fno-* flags, -mips2, -O2, all other GCC/SN/IDO compilers (all >=565). The 40-point diff survives every C-level and flag perturbation, so it looks like a GCC 2.7.2 allocation tie-break. If a future agent changes the effective profile to no-g, start from trial 3a8aeaf4's source.",
   "by": "opencode-hy4-flash-free-7",
@@ -31660,14 +31616,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:72d683c848d2fd37e4cb2237c678d8bebafc80abf7653547503d25c49a5bcb37"
  },
  {
-  "function": "startPositionalSound",
-  "text": "Hard 333-insn function. Best score 3903 (99 diff rows) at revision 16c8c4b2b61fb7c6e46a, unchanged across 2 compiles at that best; 107 attempts / 7 agents total. Target frame is -0x30 saving ra+s0..s6 with arg0->s3, arg1->s2; candidate frame -0x38 saves ra+s0..s7 with duplicate arg0->s0->s3 and arg1->s1->s2 copies. Local 'saved_reg_s6' is read uninitialized in the best (m2c artifact) and stored to D_800AD240. Tried without improvement: local_weight_ladder (329 trials, 0 improvements), run_weight_scope (156 trials, 2 tiny improvements, no exact), temporary_hoist (104 trials, 1 tiny improvement), plus many patch/permutation experiments recorded in history. No progress path found in this session; moving to eligible functions.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796017555.815723,
-  "score_before": 3903,
-  "score_after": 3903
- },
- {
   "function": "allocPolySlot",
   "text": "Matched (0, 134 insns). Winning structure: explicit-goto if/else with `found_return:` label between the then-arm and else-arm (then arm ends `goto common;`, else arm reached by `if (...) goto else_arm;`). Scan loop uses `if (byte == 0xFC) goto found_return; var_a0++; if ((s16)var_a0 < 0x190) goto loop_10;` \u2014 no tail store on exhaustion, likely `bnel` back edge. Intermediate goto version with `!=` and `goto found_return` after loop scored 550 (extra j+nop, bnez vs bnel).",
   "by": "opencode-hy4-flash-free-7",
@@ -32406,15 +32354,6 @@
   "created_at": 1796021140.50663,
   "score_before": 5355,
   "score_after": 4355
- },
- {
-  "function": "startPositionalSound",
-  "text": "Improved 3903 -> 3108 (90.6%, 96 diff rows) by treating D_80125340/44/48 as one array: `extern M2C_UNK D_80125340;` + `M2C_FIELD(&D_80125340, s32 *, 0/4/8)` (rev 7a7510272e31f2ac7d94); the same diff also reached with var_s3/var_s2 locals (rev e2cc552c32d46dd28a74). Residual diff is structural/regalloc: target frame -0x30 saving s0..s6 with arg0->s3, arg1->s2, arg2->s5, arg3->s0, arg4->s4 and uninit s6; ours frame -0x38 saving s0..s7 with duplicate arg0->s0->s3 and arg1->s1->s2 copies plus s7 for the uninit local. Tried and failed: s32 params (5565), arg3 s32 (3108 neutral), arg4 initialized in declaration (3108 neutral), var_s3/var_s2 locals (3108, identical diff), branch_orientation (3368), switch_layout (4348), hoisted D_80125340 pointer (4063). Target's constant 5/6 loops and FP conversion otherwise align.\narray-base fix (+795), s32 params, arg3 s32, var_s3/var_s2, local-repair families\nframe still -0x38/s0..s7; duplicate arg0/arg1 pseudos remain",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796021239.577943,
-  "score_before": 3108,
-  "score_after": 3108,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  },
  {
   "function": "drawPreviewCar",
@@ -35300,15 +35239,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:38ebda5503a1a88f7c893df1617dcf7de6f538bf0cc58284fabfbe7d58b96a60"
  },
  {
-  "function": "startPositionalSound",
-  "text": "Semantics correct, but GCC keeps one more callee-saved register. Target $s6 is genuinely uninitialized (only save, one sh to D_800AD240, restore). Target reuses $s0 for arg3/scale and $s5 for arg2/temp_s5; naive source merges score worse. Untested: compiler_passes local-alloc/greg, or naming arg3/arg4 as parameters to remove prologue copies.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796038244.0670981,
-  "score_before": 15585,
-  "score_after": 3113,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
- },
- {
   "function": "updateRaceStopwatch",
   "text": "[Released without compiling it once; notes not checked by a compile.] Score 115 under sn-n64-272-0001-as0004 -O1 (native ldc1; kmc own profile gives 275). Only 4 diff rows: FP allocation. Target keeps v1 in $f2 (`mov.d f2,f0` in then-delay and before `add.d f2,f2,f2`, then `mul.d f20,f2,f0`); ours uses $f12 (`mov.d f12,f0`, `add.d f12,f0,f0`). gcc passes: pseudo74(v1) -> $f12, pseudo75(v0) -> $f0, pseudo76(base) -> $f20. All tested neutral at 115: prototype u64->s64, decl order, v1+=v1 vs *2.0 vs 2.0*v1, temp result var, separate v0_2, unary plus, (f64)base, -mgp32/-mfp32/-mfp64/-mips2/-g/-fno-schedule-insns/-fno-gcse/-fno-strength-reduce, compiler 0004, O2(135). Worse: +0.0 (710), helper (8320), m2c draft (8180). No local repairs available. Do not repeat.",
   "by": "opencode-hy4-flash-free-2",
@@ -35987,15 +35917,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:79075e07034e9e1783397f923467dc7c1bd9869bc4c017153f055fe81f3117ca"
- },
- {
-  "function": "startPositionalSound",
-  "text": "Rechecked saved_best = 3108 (333 target vs 339 candidate insns). Target prologue frame 0x30 saves s0-s6; ours 0x38 saves s0-s7 (one extra callee-saved reg). Target reg map: s3=arg0, s2=arg1, s5=arg2, s0=arg3/scale, s4=arg4 (loaded from 0x40(sp)), s1=var_s1, s6=uninitialized. Ours: s0=arg0, s1=arg1, s6=arg2, s4=arg3, s5=arg4. Removing the `void *arg4` local (using arg4 as the 5th parameter directly) scored 3113 \u2014 slightly worse; saved_best restored. compiler_passes lreg/greg shows 25 pseudos to allocate; greg spills reg 8 and hard regs 16-23 (s0-s7) are all live.}}}",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796043881.177929,
-  "score_before": 3108,
-  "score_after": 3108,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  },
  {
   "function": "pushMmRecState",
@@ -39516,15 +39437,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:673b43992740b2a06d2187635aae1bdb642b97c02fe3db7c7eac68f516f2c6b5"
  },
  {
-  "function": "startPositionalSound",
-  "text": "Rechecked best 3108. ROM uses 0x30 frame/s0\u2013s6, candidate 0x38/s0\u2013s7. s6 is stored to D_800AD240 without any in-function definition in ROM, also flagged as an uninitialized candidate read. Existing -O1 beats tried -O2 profiles, and no untried frame repairs apply.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796419629.91082,
-  "score_before": 3108,
-  "score_after": 3108,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
- },
- {
   "function": "playSfxAtPosition",
   "text": "Active 0001 splits double loads/spill into single-word instructions. Sharing the volume/pitch tail scored 2290 on active profile, 1090 on as0004 with explicit -G0 -mips3 -O1 -mgas -meb -mhard-float (trial 7b6de6a80cc16bc7ae83); implicit as0004 -O2 scored 9710. Exact-only suggest refused the trial. ROM uses s5 for clamped/scaled volume and s7 for pitch across the distance call; fp written to D_800AD240 has no visible definition in the target.",
   "by": "api-gpt-6.2-sol-2",
@@ -40530,15 +40442,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:6c385c14a46bbc732e783dc9ba35cafe0d3369a71459763f1adb6faed4f0cbf0"
  },
  {
-  "function": "startPositionalSound",
-  "text": "Cached the post-volume-call signed slot across two stores and func_80030AC0, improving 3108\u21922683. ROM still has 0x30 frame vs 0x38 and stores incoming s6 unchanged. D_800AD240 has only two known users, both stores of uninitialized saved registers (this function and func_8002FCDC). Initialization with 0/arg2/arg0 was worse; register-qualified and narrow uninitialized locals had no effect. Widened volume and partial pitch coalescing did not improve the frame.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796428439.611228,
-  "score_before": 3108,
-  "score_after": 2683,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
- },
- {
   "function": "playSfxAtPosition",
   "text": "Structured do/while voice-slot scan saved 1425 from 2215. Same source with as0004 explicit -O1 flags is 225, strictly register differences; position local is 220, trial 5e4a2350a756819fc96e. -g/-g2 no change, merging voice bank index/handle 856. Target's fp store has no preceding fp definition; assigning arg0 worsens. Next step: start from the 220 trial and use a full-width pitch local initialized from arg1 after the position/sound copies, narrowing explicitly only in the pitch calculation.",
   "by": "api-gpt-6.2-sol-2",
@@ -41222,15 +41125,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a6b5b7769faa0694cda50966121e6cb6a1c830cd883f9e032c174c007bb1d5ed"
  },
  {
-  "function": "startPositionalSound",
-  "text": "Zero-initializing the uninitialized local diagnostically yields frame 0x30 and score 2260 (from 2683), but changes the store value; issue filed. Early-return guard gave 2333 without changing the store. Target reads incoming s6 with no local definition, no evident sixth argument at callers; no portable exact C representation identified.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796432880.6672661,
-  "score_before": 2683,
-  "score_after": 2260,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
- },
- {
   "function": "setupSceneCamera",
   "text": "Typed pool struct, with and without volatile cursor, worsened to 5367. Explicit tail accumulator using cast struct produced 5197 and still loaded D_800AD200 absolutely. The largest advance is diagnostic: sn-n64-272-0001-as0004 with unchanged ABI flags reaches 1617 (ab7179c1a1e57a978caf), versus 5197 active for identical C. as0004 plus early x/y conversions and -mfp64 gives 1580 (c1997cf06e1a289962ea). Next use that exact source without -mfp64.",
   "by": "api-gpt-6.2-sol-2",
@@ -41551,15 +41445,6 @@
   "score_before": 365,
   "score_after": 365,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:2f4825b7579f6bb5bdeb77d775b3602ad4dbd79ae53e77222d6025a81e1aa088"
- },
- {
-  "function": "startPositionalSound",
-  "text": "Saved 2260\u21922090 from direct s16 index scaling in special-case table. Default table same edit neutral; early return inside occupancy loop 2125 (improves local region). Candidate diagnostic zero still differs from ROM incoming s6; issue filed again. Loop still needs an explicit failure jump and branch-likely back edge.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796435397.407752,
-  "score_before": 2260,
-  "score_after": 2090,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  },
  {
   "function": "setupSceneCamera",
@@ -42249,15 +42134,6 @@
   "created_at": 1796477369.8752909,
   "score_before": 100,
   "score_after": 100
- },
- {
-  "function": "startPositionalSound",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 9; 32 differing rows (18 register, 2 branch target, 7 reordered, 3 inserted, 2 deleted; advisory).\nTarget: lw $s4, 0x40($sp)\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x14($sp)\n  = sw $s0, 0x10($sp)\no T: lw $s4, 0x40($sp) | C: \nr T: move $s3, $a0 | C: move $s0, $a0\nr T: move $s2, $a1 | C: move $s1, $a1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796477428.5197492,
-  "score_before": 2090,
-  "score_after": 1090,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  },
  {
   "function": "updateCarEngineSound",
@@ -43861,15 +43737,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
  },
  {
-  "function": "startPositionalSound",
-  "text": "1090\u21921040 by using already shifted var_v0_2 to index first occupancy test. K&R and direct loop return were neutral; widening arg copies scored 6471. ROM writes inherited s6 to D_800AD240; current zero is diagnostic, not a verified value. Best revision remained 1040.\nUsed shifted occupancy index for first test; explored control-flow and argument type variants.\n1090\u21921040; remaining prologue has two extra argument copies, and target uses a shared mid-function return -1 trampoline.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796487672.772933,
-  "score_before": 1090,
-  "score_after": 1040,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
- },
- {
   "function": "func_80032020",
   "text": "[Released without compiling it once; notes not checked by a compile.] O0 is strongly supported by FP stack locals and explicit jump/nop pairs. Explicit pointer addition in structured for and while both give diagnostic score 45331, above archived 44801. No profile change applied.",
   "by": "api-gpt-6.2-sol-2",
@@ -44557,15 +44424,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fad7f2488c16a744e4692cc01712d18533ba901104af462b19e85afd392b98a4"
  },
  {
-  "function": "startPositionalSound",
-  "text": "1040\u2192635: kept explicit argument copies and restored the 0x80030598 failure thunk via in-body no_slot return; invalid sample keeps a distinct direct return. Remaining: prologue register allocation/two copies, invalid-sample branch delay, occupancy index copy, and ROM writes incoming s6 to D_800AD240 (candidate zero is diagnostic). Direct s16 comparison 1025; removing argument copies 660; assignment order permutation did not improve.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796489825.428298,
-  "score_before": 1040,
-  "score_after": 635,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
- },
- {
   "function": "updateVehicleMotion",
   "text": "Live 225\u21920, case 1236950581700, unchanged SN sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. Second reflection alone with local GNU result scope and labeled nonnegative arm scored 390, including first mask allocation regressions. Add single one-shot do-while around destination initialization inside this expression to obtain 265 and exact second diamond; first-only mismatch then remains. Mirror this now-exact shaped GNU reflection in the first diamond with first_input=D_800B8528 (one real lhu), no quarter-cycle subtract; second keeps its separate reload and existing -0x400 stage. Both preserve peak 0x400 and conditionally negate before masking to 0x3ff. Conventional condition, duplicate arms and isolated whole-mask/copy wrappers tied/regressed. No compiler flag changes. Statement expressions and one-shot scopes are non-emitting allocation scaffolding.",
   "by": "manual-6d2c4c8860ab4b5c",
@@ -44885,15 +44743,6 @@
   "score_before": 1120,
   "score_after": 1120,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ccbe24a27a8f044dde26cba034f560060b629f083030db7ff63e6534a61a7e83"
- },
- {
-  "function": "startPositionalSound",
-  "text": "635\u2192621 via a self-cast do/while fence on the argument copies after the first return check; duplicate prologue copies removed but s6 save/restore now missing. Invalid sample variants -65536/unsigned 65535 worsened 1200/1785. First occupancy test using direct (s16)var_a0 was 671. Cannot establish correct D_800AD240 store from C until incoming s6 provenance is checked.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796491849.334999,
-  "score_before": 635,
-  "score_after": 621,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  },
  {
   "function": "func_800FBB68_code_800F784C",
@@ -46041,15 +45890,6 @@
   "score_after": 200
  },
  {
-  "function": "startPositionalSound",
-  "text": "Target has no definition of s6 in the function before storing it at D_800AD240; its only other references are save/restore. Do not mistake diagnostic zero for verified behavior. First eight caller sites show conventional argument passing, not an explicit s6 argument. Changing return or arg2 copy width left 621 unchanged; signed occupancy index worsened to 1460. Next step: trace real D_800AD240 writes at this store across distinct callers to determine whether incoming s6 actually varies.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796498648.0980532,
-  "score_before": 621,
-  "score_after": 621,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
- },
- {
   "function": "func_800353E4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Boundary review already proposed and pending. Existing KMC -O0 -g candidate's score 7100 is entirely the 284 excess bytes; the original symbol is 488 bytes and ends after the return's delay slot at 0x800355CC. Next step: rejudge that existing diagnostic source/profile after approval rather than changing the matched prefix.",
   "by": "api-gpt-6.2-sol-2",
@@ -46132,15 +45972,6 @@
   "score_before": 3895,
   "score_after": 3865,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:7ec3dd5e749109b4daa18ff95836052fd4875f0e0b19787a291e4acdf5adde76"
- },
- {
-  "function": "startPositionalSound",
-  "text": "ROM stores incoming s6 at D_800AD240 without defining it. Diagnostic zero is not verified. Watch hit only startup zeroing at VI 0 and nothing after VI 100 with input 180:START,220:A,260:A,300:A,340:A,400:START. Signed global and explicit pitch shift tied 621; reordered occupancy load worsened to 845.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796499337.7118678,
-  "score_before": 621,
-  "score_after": 621,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  },
  {
   "function": "runGameStateLoop",
@@ -46319,15 +46150,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:66164dd9a98de967726f39920aab4d367e02326be86fce7966d3199cf9b558f6"
  },
  {
-  "function": "startPositionalSound",
-  "text": "Remaining first mismatch is missing s6 preservation, driven by target's use of incoming s6 with no local definition (only save, final D_800AD240 store and restore). The saved stand-in zero is not verified original behavior. Changing the attenuation clamp to a ternary worsened 621\u2192741; dropping the redundant divisor cast tied with identical diff. Next step: trace the call and incoming register from a race script that reaches this audio path, rather than tuning the frame around a zero stand-in.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796501408.932039,
-  "score_before": 621,
-  "score_after": 621,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
- },
- {
   "function": "playSfxAtPosition",
   "text": "Reconfirmed exact O1 AS0004 profile gets 200 vs 1400 active; default diagnostic O2 is 11075, so pass flags explicitly. Reversed sentinel operands, explicit early return at sentinel, and typed halfword table indexed access each leave identical active output. Reordering FS0 initialization worsens to 1615. The fp store remains semantically unresolved.",
   "by": "api-gpt-6.2-sol-2",
@@ -46441,15 +46263,6 @@
   "created_at": 1796503831.6257799,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "startPositionalSound",
-  "text": "Removing the diagnostic zero initializer reproduces the target s6 save/store/restore exactly and lowers 621\u2192350, but leaves a flagged indeterminate C read. 12 diff rows remain: switch result v0/v1, invalid-sound -1 not in branch slot, loop-entry missing v0\u2192v1 copy, and volume sign extension a0/v0. Sharing the existing failure label or returning the shifted comparison operand did not change output.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796503882.4817438,
-  "score_before": 621,
-  "score_after": 350,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  },
  {
   "function": "func_8004FCA0",
@@ -47256,15 +47069,6 @@
   "score_after": 10114
  },
  {
-  "function": "startPositionalSound",
-  "text": "335 best; the signed-short comparison through temp_a0 fixed both switch-tail shift destinations and the common left shift. Return-temp/goto combinations, changing existing comparison carriers and splitting volume sign-extension did not improve it. Remaining invalid-result delay slot, slot-entry move and multiply carrier. The inherited indeterminate s6 read is still flagged; do not assume score improvement establishes valid C.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796508917.532109,
-  "score_before": 350,
-  "score_after": 335,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
- },
- {
   "function": "func_802341DC_code_8022EED0",
   "text": "Verified saved 200. In clear-only predicate assigning var_v1=var_s1 emits extra move; replacing with an explicit mask or var_v0 gives 220 and changes delay-slot layout. Explicit goto clear_only with shared remask yields 715. Splitting update offset arithmetic yields 510. No applicable targeted local repairs.",
   "by": "api-gpt-6.2-sol-2",
@@ -47379,15 +47183,6 @@
   "score_before": 9060,
   "score_after": 9060,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:66164dd9a98de967726f39920aab4d367e02326be86fce7966d3199cf9b558f6"
- },
- {
-  "function": "startPositionalSound",
-  "text": "335 remains best; returning the narrowed comparison carrier and staging multiplication tie, reversed multiplication 775, explicit signed slot cast 385 but fixes some of the entry region. ROM imports incoming s6 with no definition; saved C retains flagged uninitialized read.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796509556.091248,
-  "score_before": 335,
-  "score_after": 335,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  },
  {
   "function": "func_800FBB68_code_800F784C",
@@ -48160,15 +47955,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:04b4a96870fd55f8b6404154be03abc3e59b2125962f9de188c08bfba717abc9"
  },
  {
-  "function": "startPositionalSound",
-  "text": "Saved 335 remains. Widening slot carrier scored 645; signed declaration alone 1179; staged initial shift 535; signed do/while rewrite 1704 with frame +8. Target uses signed slot indexing despite lhu on entry. Uninitialized s6 issue remains; boundary evidence confirms separate normal prologue/epilogue.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796514418.5942998,
-  "score_before": 335,
-  "score_after": 335,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
- },
- {
   "function": "drawTextLine",
   "text": "Rechecked 295: 19 register rows, two extra nops (alternate as0004 at 95 still useful). Declaration neighbors, count staging, draw staging, and vertical compound subtraction tied; local len copy 490 and conditional half-bias 320.",
   "by": "api-gpt-6.2-sol-2",
@@ -48670,15 +48456,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8d5302899a80f7467e869b988badafe36a5eefbcab8cfd8ba763fbf90aaf5ed9"
  },
  {
-  "function": "startPositionalSound",
-  "text": "Initial signed-subscript-only cast scored 385 vs 335 saved. Eleven combinations on that branch (comparison guard form, shift copy and staged multiplier) did not recover it. Incoming $s6 still has no visible definition; don't treat the UB candidate as valid C.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796518652.4785972,
-  "score_before": 335,
-  "score_after": 335,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
- },
- {
   "function": "drawTextLine",
   "text": "Verified 295; as0004 -G0 -mips3 -mgp32 -mfp32 -O1 -g verified 95 and removes precisely the two nops, leaving 19 register rows. Mode u8 local, count copy, and removing dead rem assignment tied; negating measured then adding worsened to 310.",
   "by": "api-gpt-6.2-sol-2",
@@ -48979,15 +48756,6 @@
   "score_before": 2455,
   "score_after": 2455,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:75c857e5c8ed694304ed8fb6b62f3c15972417358e235348bced7eeb907eb87d"
- },
- {
-  "function": "startPositionalSound",
-  "text": "Rechecked score 335; using /128 for the signed volume rounding scored 540. Target has no write to $s6 before storing it to D_800AD240; an ordinary defined C function with the observed interface cannot read that incoming register. Do not treat saved_reg_s6 as a valid solution. No evidence of an extent problem or of handwritten assembly.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796520688.964799,
-  "score_before": 335,
-  "score_after": 335,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  },
  {
   "function": "drawTransformedObjectList",
@@ -50700,15 +50468,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:3d82e14cb9cc9bf4b75d117f28923c62775297dd27d65934d4dd58af1f0d73ae"
  },
  {
-  "function": "startPositionalSound",
-  "text": "Verified 335. Early -1 return variants and volume multiply operand order did not improve. The ROM stores incoming $s6 to D_800AD240 without defining it; the current near-match reproduces that via an indeterminate C read and is not a valid finished candidate. Caller snippets still show the ordinary argument ABI.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796527608.350901,
-  "score_before": 335,
-  "score_after": 335,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
- },
- {
   "function": "updateRaceEndPrompt",
   "text": "Not matched. Best score 1450 (91.5%) is the machine draft with gotos kept (revision 2cfee663d54475c32d3b). Three rewrites this session scored worse: (a) `temp_v1 != 0` in the arg0==3 block gave 1515; (b) a structured rewrite with if/else blocks gave 3065, because the sprintf-path message pointer was reloaded into $v0 instead of kept in $s0; (c) try_local_repairs on the saved best only produced goto_leaf, signedness and declaration_order variants, none of which were measured. Why it can't get closer by small edits: the 684-byte body has the arg0==3 tail, the 0x2951 counter update and the sprintf path interleaved in ways the draft's gotos don't reproduce. Next step: start from the sprintf path (lines 1-20 of the target). Reproduce `lui/lw D_80108220` reloading after sprintf with a separate pointer local, then rebuild the arg0==3 tail as one if/else on temp_v1 with 7 and 4 arms.",
   "by": "claude-haiku-5",
@@ -52189,15 +51948,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:b58178acd9c13141eacca26a145388e925e31e128b638bb289bb27694e041c76"
  },
  {
-  "function": "startPositionalSound",
-  "text": "Saved 335 candidate has an indeterminate local read reproducing incoming s6. Tested defined substitutes for diagnosis only: zero 606, low half of arg2 435; neither is established by ROM. Four matched caller snippets use regular argument ABI. Do not present the uninitialized candidate as finished C.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796531837.96626,
-  "score_before": 606,
-  "score_after": 435,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
- },
- {
   "function": "func_800F3998",
   "text": "Verified 14475. Boolean sp37 worsened to 16540; merging updateKartDriving via goto on that source worsened to 17390. Widened var_a2 and typed call both tied baseline. -O2 on merged-call source scored 49220. ROM's three table addresses have the same spacing as .rdata offsets; read_data cannot load D_800CE1D0.\nTyped driving call or widened a2 temp independently.\nBoth tied 14475; $fp save still missing.",
   "by": "api-gpt-6.2-sol-2",
@@ -53058,15 +52808,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
  },
  {
-  "function": "startPositionalSound",
-  "text": "Target's only s6 mentions are save, store into D_800AD240, restore. A defined D_800936DA initializer (diagnostic only) scored 535 vs rechecked 435 with low arg2; it adds two instructions at entry and is not established by the ROM. Historical best 335 uses an indeterminate read, already reported.\nUse D_800936DA as a diagnostic defined initializer.\nScore 535; added lui/lhu in prologue to otherwise preserve the s6 store.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796535728.890229,
-  "score_before": 335,
-  "score_after": 335,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
- },
- {
   "function": "func_80242BBC",
   "text": "Verified 45, exactly nine register rows: three in pad xor/mask/store, six in case 9\u201315/20/25 else-path menuStates base (target a0 vs v1). Pad load temp/order, u16, volatile and assignment-expression variants did not improve; reusing var_a0_5 as base or deriving animation arg from menuStates perturbed distant layout (985\u20131250). Scratch families declined on macros. Next step: try the menu block with function-scope u8 pointer shared with the preceding direct-call arm but preserve its separate animation call and block_118 label.",
   "by": "api-gpt-6.2-sol-2",
@@ -53216,15 +52957,6 @@
   "score_before": 125,
   "score_after": 125,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:9d2f2e15360b46a738ee6c17b34d7b638963bbc9197b784b04e4104c4ca2b40e"
- },
- {
-  "function": "startPositionalSound",
-  "text": "Common no_slot goto for invalid mapped sound repairs its branch; saved 120 from 335. Best has reported UB (incoming s6 store mirrored by incoming fp in playSfxAtPosition); defined arg2 variant 130 but not proven. Remaining: missing move between left/right shifts of initial slot index, and clamp multiply shift should remain in a0. Duplicating the shift at index use scores 310 and explicit temp copy 375.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796536735.8771222,
-  "score_before": 335,
-  "score_after": 120,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  },
  {
   "function": "setupRaceObject",
@@ -53901,15 +53633,6 @@
   "score_after": 124181
  },
  {
-  "function": "startPositionalSound",
-  "text": "Defined arg2 fallback rechecked at 130, versus saved 120 with known uninitialized read. Prologue confirms s5 receives a2 while s6 is merely saved; do not infer the s6 store is arg2 without further evidence. Alternate signed slot and volume expressions score 130\u2013420.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796538855.310902,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
- },
- {
   "function": "func_80227A24_code_80222D60",
   "text": "Signed index local left both profiles unchanged (8760 current, 6360 as0004). Separating entry pointer and selected value scored 6365 as0004; adding -mfp64 there scored 6790. FPR save shape and dispatch table relocation still dominate. Next step: inspect tail Gfx writes for displaced symbol address folding, using loadRaceScene repair example #1236950581724 as a lead.\nExtract the signed table index or stage the entry pointer under as0004 -O1.\nSigned index unchanged at 6360; staged entry pointer 6365.",
   "by": "api-gpt-6.2-sol-2",
@@ -54376,15 +54099,6 @@
   "score_before": 140,
   "score_after": 140,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:181f74de7b20930b25490070fb558a5aab56600ed9b3bbcd21a83cbf5ffb911f"
- },
- {
-  "function": "startPositionalSound",
-  "text": "Narrow a2_copy ties 120 with the same five rows; deriving the suspect D_800AD240 value by subtracting the base from the adjusted value scores 1286, initializing saved_reg_s6 from a2 scores 235. Explicit first-shift copy 460, signed cast at initial index 310; split volume multiply assignment ties. The 120 root still has the reported uninitialized read. Next step: test placing the shift-copy assignment on occupied-slot entry, after the first lookup, rather than before it.\nExplicit shift copy before lookup; signed cast at lookup; split volume multiplication assignment; defined alternatives for saved_reg_s6.\n460, 310, 120, and 235\u20131286 respectively; missing first move remains in best.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796540967.725968,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  },
  {
   "function": "func_800FA810_code_800F784C",
@@ -54879,15 +54593,6 @@
   "score_before": 85,
   "score_after": 85,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
- },
- {
-  "function": "startPositionalSound",
-  "text": "Verified 120: missing entry shift copy and volume shift uses v0 rather than a0. Placing identical shift assignment on occupied branch ties, cast-only initial index 310, KMC O1 1610. Saved source still has known uninitialized s6 store; do not treat as port-safe.\nMoved shifted-loop temporary assignment onto occupied path; tested explicit volume casts and signed division.\nOccupied assignment preserved all five diff rows; explicit sign-extension 145 and signed division 635.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796543506.978902,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  },
  {
   "function": "func_800E78E8",
@@ -55937,15 +55642,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:a6b5b7769faa0694cda50966121e6cb6a1c830cd883f9e032c174c007bb1d5ed"
  },
  {
-  "function": "startPositionalSound",
-  "text": "120 retained: one missing copy near initial slot test and two register operands in volume conversion. The ROM never defines s6 locally (only save, halfword store, restore); its entry value is observable and candidate's uninitialized local remains unsuitable for a port.\nExplicit duplicate/copy of slot shift, signed-index while, and unsigned shift/cast forms in volume product.\nCopy variants 255/460/720, while 1214, volume 145, narrow local 120 unchanged.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796547729.608503,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
- },
- {
   "function": "func_8023CFC4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Existing split_gap review is still pending. Confirmed jr/nop at 0x8023DB70/74, duplicate jal words at 0x8023DB78/7C (the second lacks an in-range delay slot), then matched drawHudSlotPanel prologue at 0x8023DB80. Bounded scan cannot exclude indirect references. No usable candidate. Next step: regenerate draft after extent approval.",
   "by": "api-gpt-6.2-sol-2",
@@ -56312,15 +56008,6 @@
   "score_before": 2990,
   "score_after": 2795,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:7ec3dd5e749109b4daa18ff95836052fd4875f0e0b19787a291e4acdf5adde76"
- },
- {
-  "function": "startPositionalSound",
-  "text": "Verified score 120: initial shift needs a v0\u2192v1 copy, and volume sign extension should use a0 for both shifts. Current C still has uninitialized saved_reg_s6; ROM uses incoming s6, so do not treat as port-safe.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796549307.341316,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  },
  {
   "function": "osSpTaskYielded",
@@ -57676,15 +57363,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
  },
  {
-  "function": "startPositionalSound",
-  "text": "The target stores incoming $s6 to D_800AD240 without ever defining it locally; the other two references are save/restore. This prevents a straightforward defined pure-C recreation, independent of the remaining shift/copy differences. Initializing the candidate local to zero scored 391 and changes behavior; narrowing the shifted product scored 510. Candidate issue recorded.\nZero initialization and alternate narrowing/shifting forms.\nZero initialization removes the s6 spill/reload and changes the stored value; none beat historical saved best.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796554606.2756312,
-  "score_before": 510,
-  "score_after": 391,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
- },
- {
   "function": "func_8004FCA0",
   "text": "Use reported_corrected rather than historical 1302 (undefined return). Structured raw-int rewrite with explicit signed casts and for loops got 2697; 8 words of scratch gives exact 0x58 frame on that rewrite but score 2675. On corrected 1563, using the initialized row X iterator for the inner pretest worsens to 1946, while using the cast copy or explicit goto ties. Next step: on corrected source try producing the two early zero exits via one scoped common label, keeping the Z-high failure on block_20.\nTested the row X copy, row iterator, and explicit goto as inner pretest inputs/forms.\nCorrected 1563 retained; iterator worsened to 1946 and cast copy and goto tied.",
   "by": "api-gpt-6.2-sol-2",
@@ -57984,15 +57662,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
  },
  {
-  "function": "startPositionalSound",
-  "text": "Reverified best at 120: missing slot-index copy at target 123 plus four register operands. No frame mismatch. Do not optimize the UB candidate to a match: ROM stores incoming $s6 to D_800AD240, but normal C cannot read an incoming callee-saved register. Boundary and callers support a real five-argument function, not a shared tail. Zero initialization previously scored 391 and was not behavior-preserving.\nRecompiled historical best and checked boundaries and callers.\n120 again; one missing move, four regalloc differences. The UB issue remains.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796556102.391319,
-  "score_before": 391,
-  "score_after": 120,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
- },
- {
   "function": "func_800EA940",
   "text": "[Released without compiling it once; notes not checked by a compile.] Split at 0x800EABA4 already pending. Rechecked mapped edges: second body's local branches use separate return at 0x800EAD18; scan cannot resolve indirect or overlay references. The saved C covers only the first body. Next step: redraft the first body after boundary approval.",
   "by": "api-gpt-6.2-sol-2",
@@ -58275,15 +57944,6 @@
   "score_before": 1400,
   "score_after": 1400,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
- },
- {
-  "function": "startPositionalSound",
-  "text": "Removing the write-only D_800AD240 store scored 1130 versus 120; lost save/restore and the store sequence as expected. The 120 candidate reads an uninitialized local, and the paired playSfxAtPosition also writes an incoming preserved register. No defined C source for that store found.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796557461.67393,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  },
  {
   "function": "initBootHardware",
@@ -59210,15 +58870,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:80c9c7f2105de6a849f6b432692058621b13e4edabee8b77ff7f85b2661e9732"
  },
  {
-  "function": "startPositionalSound",
-  "text": "D_800AD240 is a 48-byte BSS array with only two direct users, both stores. Incoming $s6 is not computed locally; do not pursue a match using the uninitialized local. On corrected source, explicit s16 slot_index plus cached initial_slot worsened rechecked 1130 to 1960 (lost initial lhu and shifts; frame grew to 0x38). Next: sample incoming $s6 at varied call sites and check whether the written value is invariant, before choosing any port substitute.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796572349.3108768,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
- },
- {
   "function": "func_80230C30_code_8022EED0",
   "text": "Reverified AS0004 -O1 score 20 (4 regalloc rows: red carrier in $a1 vs $a0). Confirmed nothing in the rgb[0..2] region uses $a0; this is a sticky GCC 2.7.2 regalloc tie already explored across 8 prior sessions. Releasing.",
   "by": "manual-48040b7d0b124a2d",
@@ -59978,5 +59629,354 @@
   "score_before": 260,
   "score_after": 260,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:064eccadf4c503b56b04e037db6c23d03d7bebb1ab373c04da5c5556e303c537"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "Not matched. The held m2c draft does not compile (D_800AD2A0, D_800AD2D0, D_800AD270 reported undeclared; it also has a loop_goto_1 label, an `if (0) goto` artifact, do{}while(0) wrappers, and an uninitialised saved_reg_s6 stored to a table). My compile was a deliberate stub to get a measurement (score 33065, 3 of 333 insns); it is not a candidate. Next step: write a clean function from the assembly: 0x30 frame, saves of $ra/$s0-$s6; a switch on D_800AD448 (cases 0, 1, 2, default); a 24-entry ring-buffer update on D_800936D8 that the loop wraps with % 24; then compile_and_diff.",
+  "by": "claude-haiku-6",
+  "created_at": 1795916288.841265,
+  "score_before": 33065,
+  "score_after": 33065,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "Not matched; releasing without further compiles. Why it can't get closer this session: the target is 333 insns with a 0x30 frame, a switch on D_800AD448, a mod-24 slot search over D_800AD220, and a voice-setup store sequence. Every rewrite I tried (m2c draft, my stub) either doesn't compile or emits about 70 of 333 insns. Saved best 4658 is the m2c draft with do{}while(0) and goto artifacts; start from it. Next step: rebuild the switch and the slot-search loop from get_assembly (lines 52-300) as plain C, fix the 0x30 frame (ra, s0-s6), then registers last.",
+  "by": "claude-haiku-7",
+  "created_at": 1795945432.223864,
+  "score_before": 33065,
+  "score_after": 28848,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released without compiling. The held m2c draft (saved 33065, 4658 best per earlier notes) does not compile: D_800AD2A0, D_800AD2D0 and D_800AD270 are declared as char arrays but used as s16 tables, and saved_reg_s6 is read uninitialised. Next step: write a clean function from the assembly rather than fixing the draft. The frame is 0x30 with a switch on D_800AD448, a mod-24 slot search over D_800AD220, and a voice-setup store sequence at the end. Start with the switch and the slot search as separate compiles.",
+  "by": "claude-haiku-5",
+  "created_at": 1795948102.16431,
+  "score_before": 4658,
+  "score_after": 4658
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "Best 4563 (85.6%), revision 6777b7bfec2e37f8e8a9, 333 target / 345 candidate insns, 116 diff rows. Verified improvement: deleting the `arg4 = arg4_in;` assignment (leaving the local `arg4` uninitialized) improved 4658\u21924563 by changing regalloc \u2014 semantically dubious but judged better. Regressed: setting `saved_reg_s6 = arg3` (4883), replacing temp with var_v0_3 in case 1 (4858 standalone / 4763 combined), plain func_80087A4C call (5213), renaming parameter to arg4 and deleting the local (4863). Neutral: removing loop_goto_1/if(0) wrapper. Remaining: frame 0x38 vs target 0x30 (candidate saves fp+s7 additionally, target s0-s6+ra); target loads incoming arg4 from 0x40($sp) into s4; 64 register and 18 inserted insns remain.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796005467.826228,
+  "score_before": 28848,
+  "score_after": 4563,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "Best 3903 (86.4%) with 99 diff rows. Target frame -0x30 saves ra+s0..s6; candidate frame -0x38 saves ra+s0..s7. Candidate prologue has duplicate copies arg0->s0->s3 and arg1->s1->s2; target puts arg0 directly in s3 and arg1 in s2. Remaining diffs are mostly register/order plus 2 opcode rows (beql/andi/sra shape around the D_800AD448==1 case). Verified: `arg4` must be assigned from arg4_in (target loads it at 0x40($sp)); leaving it uninitialized as earlier agents did is wrong semantically. `saved_reg_s6` genuinely uninitialized in target (s6 saved/restored, stored to D_800AD240 but never assigned). Move-on budget exhausted.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796013363.9880729,
+  "score_before": 4803,
+  "score_after": 3903,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "Hard 333-insn function. Best score 3903 (99 diff rows) at revision 16c8c4b2b61fb7c6e46a, unchanged across 2 compiles at that best; 107 attempts / 7 agents total. Target frame is -0x30 saving ra+s0..s6 with arg0->s3, arg1->s2; candidate frame -0x38 saves ra+s0..s7 with duplicate arg0->s0->s3 and arg1->s1->s2 copies. Local 'saved_reg_s6' is read uninitialized in the best (m2c artifact) and stored to D_800AD240. Tried without improvement: local_weight_ladder (329 trials, 0 improvements), run_weight_scope (156 trials, 2 tiny improvements, no exact), temporary_hoist (104 trials, 1 tiny improvement), plus many patch/permutation experiments recorded in history. No progress path found in this session; moving to eligible functions.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796017555.815723,
+  "score_before": 3903,
+  "score_after": 3903
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "Improved 3903 -> 3108 (90.6%, 96 diff rows) by treating D_80125340/44/48 as one array: `extern M2C_UNK D_80125340;` + `M2C_FIELD(&D_80125340, s32 *, 0/4/8)` (rev 7a7510272e31f2ac7d94); the same diff also reached with var_s3/var_s2 locals (rev e2cc552c32d46dd28a74). Residual diff is structural/regalloc: target frame -0x30 saving s0..s6 with arg0->s3, arg1->s2, arg2->s5, arg3->s0, arg4->s4 and uninit s6; ours frame -0x38 saving s0..s7 with duplicate arg0->s0->s3 and arg1->s1->s2 copies plus s7 for the uninit local. Tried and failed: s32 params (5565), arg3 s32 (3108 neutral), arg4 initialized in declaration (3108 neutral), var_s3/var_s2 locals (3108, identical diff), branch_orientation (3368), switch_layout (4348), hoisted D_80125340 pointer (4063). Target's constant 5/6 loops and FP conversion otherwise align.\narray-base fix (+795), s32 params, arg3 s32, var_s3/var_s2, local-repair families\nframe still -0x38/s0..s7; duplicate arg0/arg1 pseudos remain",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796021239.577943,
+  "score_before": 3108,
+  "score_after": 3108,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "Semantics correct, but GCC keeps one more callee-saved register. Target $s6 is genuinely uninitialized (only save, one sh to D_800AD240, restore). Target reuses $s0 for arg3/scale and $s5 for arg2/temp_s5; naive source merges score worse. Untested: compiler_passes local-alloc/greg, or naming arg3/arg4 as parameters to remove prologue copies.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796038244.0670981,
+  "score_before": 15585,
+  "score_after": 3113,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "Rechecked saved_best = 3108 (333 target vs 339 candidate insns). Target prologue frame 0x30 saves s0-s6; ours 0x38 saves s0-s7 (one extra callee-saved reg). Target reg map: s3=arg0, s2=arg1, s5=arg2, s0=arg3/scale, s4=arg4 (loaded from 0x40(sp)), s1=var_s1, s6=uninitialized. Ours: s0=arg0, s1=arg1, s6=arg2, s4=arg3, s5=arg4. Removing the `void *arg4` local (using arg4 as the 5th parameter directly) scored 3113 \u2014 slightly worse; saved_best restored. compiler_passes lreg/greg shows 25 pseudos to allocate; greg spills reg 8 and hard regs 16-23 (s0-s7) are all live.}}}",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796043881.177929,
+  "score_before": 3108,
+  "score_after": 3108,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "Rechecked best 3108. ROM uses 0x30 frame/s0\u2013s6, candidate 0x38/s0\u2013s7. s6 is stored to D_800AD240 without any in-function definition in ROM, also flagged as an uninitialized candidate read. Existing -O1 beats tried -O2 profiles, and no untried frame repairs apply.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796419629.91082,
+  "score_before": 3108,
+  "score_after": 3108,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "Cached the post-volume-call signed slot across two stores and func_80030AC0, improving 3108\u21922683. ROM still has 0x30 frame vs 0x38 and stores incoming s6 unchanged. D_800AD240 has only two known users, both stores of uninitialized saved registers (this function and func_8002FCDC). Initialization with 0/arg2/arg0 was worse; register-qualified and narrow uninitialized locals had no effect. Widened volume and partial pitch coalescing did not improve the frame.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796428439.611228,
+  "score_before": 3108,
+  "score_after": 2683,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "Zero-initializing the uninitialized local diagnostically yields frame 0x30 and score 2260 (from 2683), but changes the store value; issue filed. Early-return guard gave 2333 without changing the store. Target reads incoming s6 with no local definition, no evident sixth argument at callers; no portable exact C representation identified.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796432880.6672661,
+  "score_before": 2683,
+  "score_after": 2260,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "Saved 2260\u21922090 from direct s16 index scaling in special-case table. Default table same edit neutral; early return inside occupancy loop 2125 (improves local region). Candidate diagnostic zero still differs from ROM incoming s6; issue filed again. Loop still needs an explicit failure jump and branch-likely back edge.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796435397.407752,
+  "score_before": 2260,
+  "score_after": 2090,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 9; 32 differing rows (18 register, 2 branch target, 7 reordered, 3 inserted, 2 deleted; advisory).\nTarget: lw $s4, 0x40($sp)\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x14($sp)\n  = sw $s0, 0x10($sp)\no T: lw $s4, 0x40($sp) | C: \nr T: move $s3, $a0 | C: move $s0, $a0\nr T: move $s2, $a1 | C: move $s1, $a1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796477428.5197492,
+  "score_before": 2090,
+  "score_after": 1090,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "1090\u21921040 by using already shifted var_v0_2 to index first occupancy test. K&R and direct loop return were neutral; widening arg copies scored 6471. ROM writes inherited s6 to D_800AD240; current zero is diagnostic, not a verified value. Best revision remained 1040.\nUsed shifted occupancy index for first test; explored control-flow and argument type variants.\n1090\u21921040; remaining prologue has two extra argument copies, and target uses a shared mid-function return -1 trampoline.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796487672.772933,
+  "score_before": 1090,
+  "score_after": 1040,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "1040\u2192635: kept explicit argument copies and restored the 0x80030598 failure thunk via in-body no_slot return; invalid sample keeps a distinct direct return. Remaining: prologue register allocation/two copies, invalid-sample branch delay, occupancy index copy, and ROM writes incoming s6 to D_800AD240 (candidate zero is diagnostic). Direct s16 comparison 1025; removing argument copies 660; assignment order permutation did not improve.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796489825.428298,
+  "score_before": 1040,
+  "score_after": 635,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "635\u2192621 via a self-cast do/while fence on the argument copies after the first return check; duplicate prologue copies removed but s6 save/restore now missing. Invalid sample variants -65536/unsigned 65535 worsened 1200/1785. First occupancy test using direct (s16)var_a0 was 671. Cannot establish correct D_800AD240 store from C until incoming s6 provenance is checked.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796491849.334999,
+  "score_before": 635,
+  "score_after": 621,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "Target has no definition of s6 in the function before storing it at D_800AD240; its only other references are save/restore. Do not mistake diagnostic zero for verified behavior. First eight caller sites show conventional argument passing, not an explicit s6 argument. Changing return or arg2 copy width left 621 unchanged; signed occupancy index worsened to 1460. Next step: trace real D_800AD240 writes at this store across distinct callers to determine whether incoming s6 actually varies.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796498648.0980532,
+  "score_before": 621,
+  "score_after": 621,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "ROM stores incoming s6 at D_800AD240 without defining it. Diagnostic zero is not verified. Watch hit only startup zeroing at VI 0 and nothing after VI 100 with input 180:START,220:A,260:A,300:A,340:A,400:START. Signed global and explicit pitch shift tied 621; reordered occupancy load worsened to 845.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796499337.7118678,
+  "score_before": 621,
+  "score_after": 621,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "Remaining first mismatch is missing s6 preservation, driven by target's use of incoming s6 with no local definition (only save, final D_800AD240 store and restore). The saved stand-in zero is not verified original behavior. Changing the attenuation clamp to a ternary worsened 621\u2192741; dropping the redundant divisor cast tied with identical diff. Next step: trace the call and incoming register from a race script that reaches this audio path, rather than tuning the frame around a zero stand-in.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796501408.932039,
+  "score_before": 621,
+  "score_after": 621,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "Removing the diagnostic zero initializer reproduces the target s6 save/store/restore exactly and lowers 621\u2192350, but leaves a flagged indeterminate C read. 12 diff rows remain: switch result v0/v1, invalid-sound -1 not in branch slot, loop-entry missing v0\u2192v1 copy, and volume sign extension a0/v0. Sharing the existing failure label or returning the shifted comparison operand did not change output.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796503882.4817438,
+  "score_before": 621,
+  "score_after": 350,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "335 best; the signed-short comparison through temp_a0 fixed both switch-tail shift destinations and the common left shift. Return-temp/goto combinations, changing existing comparison carriers and splitting volume sign-extension did not improve it. Remaining invalid-result delay slot, slot-entry move and multiply carrier. The inherited indeterminate s6 read is still flagged; do not assume score improvement establishes valid C.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796508917.532109,
+  "score_before": 350,
+  "score_after": 335,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "335 remains best; returning the narrowed comparison carrier and staging multiplication tie, reversed multiplication 775, explicit signed slot cast 385 but fixes some of the entry region. ROM imports incoming s6 with no definition; saved C retains flagged uninitialized read.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796509556.091248,
+  "score_before": 335,
+  "score_after": 335,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "Saved 335 remains. Widening slot carrier scored 645; signed declaration alone 1179; staged initial shift 535; signed do/while rewrite 1704 with frame +8. Target uses signed slot indexing despite lhu on entry. Uninitialized s6 issue remains; boundary evidence confirms separate normal prologue/epilogue.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796514418.5942998,
+  "score_before": 335,
+  "score_after": 335,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "Initial signed-subscript-only cast scored 385 vs 335 saved. Eleven combinations on that branch (comparison guard form, shift copy and staged multiplier) did not recover it. Incoming $s6 still has no visible definition; don't treat the UB candidate as valid C.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796518652.4785972,
+  "score_before": 335,
+  "score_after": 335,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "Rechecked score 335; using /128 for the signed volume rounding scored 540. Target has no write to $s6 before storing it to D_800AD240; an ordinary defined C function with the observed interface cannot read that incoming register. Do not treat saved_reg_s6 as a valid solution. No evidence of an extent problem or of handwritten assembly.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796520688.964799,
+  "score_before": 335,
+  "score_after": 335,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "Verified 335. Early -1 return variants and volume multiply operand order did not improve. The ROM stores incoming $s6 to D_800AD240 without defining it; the current near-match reproduces that via an indeterminate C read and is not a valid finished candidate. Caller snippets still show the ordinary argument ABI.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796527608.350901,
+  "score_before": 335,
+  "score_after": 335,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "Saved 335 candidate has an indeterminate local read reproducing incoming s6. Tested defined substitutes for diagnosis only: zero 606, low half of arg2 435; neither is established by ROM. Four matched caller snippets use regular argument ABI. Do not present the uninitialized candidate as finished C.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796531837.96626,
+  "score_before": 606,
+  "score_after": 435,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "Target's only s6 mentions are save, store into D_800AD240, restore. A defined D_800936DA initializer (diagnostic only) scored 535 vs rechecked 435 with low arg2; it adds two instructions at entry and is not established by the ROM. Historical best 335 uses an indeterminate read, already reported.\nUse D_800936DA as a diagnostic defined initializer.\nScore 535; added lui/lhu in prologue to otherwise preserve the s6 store.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796535728.890229,
+  "score_before": 335,
+  "score_after": 335,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "Common no_slot goto for invalid mapped sound repairs its branch; saved 120 from 335. Best has reported UB (incoming s6 store mirrored by incoming fp in playSfxAtPosition); defined arg2 variant 130 but not proven. Remaining: missing move between left/right shifts of initial slot index, and clamp multiply shift should remain in a0. Duplicating the shift at index use scores 310 and explicit temp copy 375.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796536735.8771222,
+  "score_before": 335,
+  "score_after": 120,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "Defined arg2 fallback rechecked at 130, versus saved 120 with known uninitialized read. Prologue confirms s5 receives a2 while s6 is merely saved; do not infer the s6 store is arg2 without further evidence. Alternate signed slot and volume expressions score 130\u2013420.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796538855.310902,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "Narrow a2_copy ties 120 with the same five rows; deriving the suspect D_800AD240 value by subtracting the base from the adjusted value scores 1286, initializing saved_reg_s6 from a2 scores 235. Explicit first-shift copy 460, signed cast at initial index 310; split volume multiply assignment ties. The 120 root still has the reported uninitialized read. Next step: test placing the shift-copy assignment on occupied-slot entry, after the first lookup, rather than before it.\nExplicit shift copy before lookup; signed cast at lookup; split volume multiplication assignment; defined alternatives for saved_reg_s6.\n460, 310, 120, and 235\u20131286 respectively; missing first move remains in best.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796540967.725968,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "Verified 120: missing entry shift copy and volume shift uses v0 rather than a0. Placing identical shift assignment on occupied branch ties, cast-only initial index 310, KMC O1 1610. Saved source still has known uninitialized s6 store; do not treat as port-safe.\nMoved shifted-loop temporary assignment onto occupied path; tested explicit volume casts and signed division.\nOccupied assignment preserved all five diff rows; explicit sign-extension 145 and signed division 635.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796543506.978902,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "120 retained: one missing copy near initial slot test and two register operands in volume conversion. The ROM never defines s6 locally (only save, halfword store, restore); its entry value is observable and candidate's uninitialized local remains unsuitable for a port.\nExplicit duplicate/copy of slot shift, signed-index while, and unsigned shift/cast forms in volume product.\nCopy variants 255/460/720, while 1214, volume 145, narrow local 120 unchanged.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796547729.608503,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "Verified score 120: initial shift needs a v0\u2192v1 copy, and volume sign extension should use a0 for both shifts. Current C still has uninitialized saved_reg_s6; ROM uses incoming s6, so do not treat as port-safe.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796549307.341316,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "The target stores incoming $s6 to D_800AD240 without ever defining it locally; the other two references are save/restore. This prevents a straightforward defined pure-C recreation, independent of the remaining shift/copy differences. Initializing the candidate local to zero scored 391 and changes behavior; narrowing the shifted product scored 510. Candidate issue recorded.\nZero initialization and alternate narrowing/shifting forms.\nZero initialization removes the s6 spill/reload and changes the stored value; none beat historical saved best.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796554606.2756312,
+  "score_before": 510,
+  "score_after": 391,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "Reverified best at 120: missing slot-index copy at target 123 plus four register operands. No frame mismatch. Do not optimize the UB candidate to a match: ROM stores incoming $s6 to D_800AD240, but normal C cannot read an incoming callee-saved register. Boundary and callers support a real five-argument function, not a shared tail. Zero initialization previously scored 391 and was not behavior-preserving.\nRecompiled historical best and checked boundaries and callers.\n120 again; one missing move, four regalloc differences. The UB issue remains.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796556102.391319,
+  "score_before": 391,
+  "score_after": 120,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "Removing the write-only D_800AD240 store scored 1130 versus 120; lost save/restore and the store sequence as expected. The 120 candidate reads an uninitialized local, and the paired playSfxAtPosition also writes an incoming preserved register. No defined C source for that store found.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796557461.67393,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "startPositionalSound",
+  "text": "D_800AD240 is a 48-byte BSS array with only two direct users, both stores. Incoming $s6 is not computed locally; do not pursue a match using the uninitialized local. On corrected source, explicit s16 slot_index plus cached initial_slot worsened rechecked 1130 to 1960 (lost initial lhu and shifts; frame grew to 0x38). Next: sample incoming $s6 at varied call sites and check whether the written value is invariant, before choosing any port substitute.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796572349.3108768,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  }
 ]

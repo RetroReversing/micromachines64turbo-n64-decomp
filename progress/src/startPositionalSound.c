@@ -45,139 +45,142 @@ extern s16 activeSoundSlot;
 extern s16 activeSoundBank;
 extern u8 gSoundTableMode;
 
-s16 startPositionalSound(s16 arg0, s16 arg1, s32 arg2, s16 arg3, void *arg4_in) {
-    void * arg4;
+/* Starts a sound effect on a free voice slot from a 24-slot ring, optionally attenuated by distance from soundPos; returns the slot index or -1 if no slot is free. */
+s16 startPositionalSound(s16 assetGroup, s16 soundIndex, s32 pitchOffset, s16 volume, void *soundPosIn) {
+    void * soundPos;
     s16 saved_reg_s6;
-    s16 temp_s5;
+    s16 pitch;
+    s16 voiceId;
     s16 var_s0;
     s16 var_s1;
     s16 var_v0;
-    s32 temp_a0;
+    s32 oldObjectId;
     s32 temp_v0;
-    s32 temp_v1_2;
+    s32 slotOffset;
     s32 var_a0_2;
     s32 var_s0_2;
     s32 var_v0_2;
-    s32 var_v1_2;
+    s32 distSq;
     u16 temp_v1;
     u16 var_a0;
-    s16 temp_s0;
+    s16 baseVolume;
 
     s16 a0_copy, a1_copy;
     s32 a2_copy;
-    arg4 = arg4_in;
-    a0_copy = arg0;
-    a1_copy = arg1;
-    a2_copy = arg2;
-    var_s0 = arg3;
-#define arg0 a0_copy
-#define arg1 a1_copy
-#define arg2 a2_copy
+    soundPos = soundPosIn;
+    a0_copy = assetGroup;
+    a1_copy = soundIndex;
+    a2_copy = pitchOffset;
+    var_s0 = volume;
+#define assetGroup a0_copy
+#define soundIndex a1_copy
+#define pitchOffset a2_copy
     if (countSlotsByFilter(3) >= 0x18) goto no_slot;
     do { a0_copy = (s16)a0_copy; a1_copy = (s16)a1_copy; } while (0);
     {
-        if (arg0 == D_800936DA) {
-            if (arg1 < 0x32) {
+        if (assetGroup == D_800936DA) {
+            if (soundIndex < 0x32) {
                 setActiveSoundBank(1);
-                arg0 = (s16) segmentBTableIndex;
+                assetGroup = (s16) segmentBTableIndex;
             } else {
                 setActiveSoundBank(2);
-                arg0 = (s16) segmentDTableIndex;
+                assetGroup = (s16) segmentDTableIndex;
             }
         }
         switch (activeSoundBank) {
             case 0:
                 var_s1 = *(u8 *)(D_800936F0 + *(s16 *)(slotAssetIdCopies + (activeSoundSlot * 2)));
-                var_s1 += arg1;
+                var_s1 += soundIndex;
                 break;
             case 1:
-                if ((gSoundTableMode == 2) && (((u32) ((u16)((u16)arg1 - 0x18)) < 6U) != 0)) {
-                    arg0 = (s16) segmentDTableIndex;
+                if ((gSoundTableMode == 2) && (((u32) ((u16)((u16)soundIndex - 0x18)) < 6U) != 0)) {
+                    assetGroup = (s16) segmentDTableIndex;
                     setActiveSoundBank(2);
-                    var_s1 = (s16) *(u16 *)(D_80093958 + ((s32)((u32)(u16)arg1 << 16) >> 15));
+                    var_s1 = (s16) *(u16 *)(D_80093958 + ((s32)((u32)(u16)soundIndex << 16) >> 15));
                 } else {
-                    var_s1 = (s16) *(u16 *)(D_80093710 + ((s32)(arg1 << 0x10) >> 0xF));
+                    var_s1 = (s16) *(u16 *)(D_80093710 + ((s32)(soundIndex << 0x10) >> 0xF));
                 }
                 break;
             case 2:
-                if (arg1 == 0x64) {
-                    arg0 = (s16) segmentBTableIndex;
+                if (soundIndex == 0x64) {
+                    assetGroup = (s16) segmentBTableIndex;
                     setActiveSoundBank(1);
                     var_s1 = 3;
-                } else if (arg1 == 0x65) {
-                    arg0 = (s16) segmentBTableIndex;
+                } else if (soundIndex == 0x65) {
+                    assetGroup = (s16) segmentBTableIndex;
                     setActiveSoundBank(1);
                     var_s1 = 4;
                 } else {
-                    var_s1 = lookupSoundTableValue(arg1);
+                    var_s1 = lookupSoundTableValue(soundIndex);
                 }
                 break;
         default:
-                var_s1 = arg1;
+                var_s1 = soundIndex;
                 break;
             }
         if ((s16)var_s1 == -1) goto no_slot;
+        voiceId = var_s1;
         {
             var_a0 = D_800936D8;
             {
-            s32 w;
+            s32 slotCursor;
             var_v0_2 = var_a0 << 0x10;
-            w = var_v0_2;
+            slotCursor = var_v0_2;
             if (*(slotFadeEnabled + (var_v0_2 >> 0x10)) != 0) {
                 do {
-                    var_a0 = ((w >> 0x10) + 1) % 24;
+                    var_a0 = ((slotCursor >> 0x10) + 1) % 24;
                     if ((s16) var_a0 == (s16) D_800936D8) {
                         goto no_slot;
                     }
-                    w = var_a0 << 0x10;
-                } while (*(slotFadeEnabled + (w >> 0x10)) != 0);
-                var_v0_2 = w;
+                    slotCursor = var_a0 << 0x10;
+                } while (*(slotFadeEnabled + (slotCursor >> 0x10)) != 0);
+                var_v0_2 = slotCursor;
             }
             }
             D_800936D8 = var_a0;
             if (var_s0 >= 0x80) {
                 var_s0 = 0x7F;
             }
-            { s32 vol = var_s0; var_a0_2 = vol * *(s16 *)(D_80093448 + (arg1 * 6)); }
+            { s32 clampedVolume = var_s0; var_a0_2 = clampedVolume * *(s16 *)(D_80093448 + (soundIndex * 6)); }
             if (var_a0_2 < 0) {
                 var_a0_2 += 0x7F;
             }
-            temp_s0 = (u32) var_a0_2 >> 7;
-            temp_s5 = *(u16 *)(D_80093446 + (arg1 * 6)) + arg2;
-            if (arg4 == NULL) {
-                var_v1_2 = 0;
+            baseVolume = (u32) var_a0_2 >> 7;
+            pitch = *(u16 *)(D_80093446 + (soundIndex * 6)) + pitchOffset;
+            if (soundPos == NULL) {
+                distSq = 0;
             } else {
                 goto have_pos;
 no_slot:
                 return -1;
 have_pos:
-                var_v1_2 = squaredLengthS32Vec3((s32) (M2C_FIELD(arg4, s32 *, 0) + M2C_FIELD(&D_80125340, s32 *, 0)) >> 6, (s32) (M2C_FIELD(arg4, s32 *, 4) + M2C_FIELD(&D_80125340, s32 *, 4)) >> 6, (s32) (M2C_FIELD(arg4, s32 *, 8) + M2C_FIELD(&D_80125340, s32 *, 8)) >> 6);
+                distSq = squaredLengthS32Vec3((s32) (M2C_FIELD(soundPos, s32 *, 0) + M2C_FIELD(&D_80125340, s32 *, 0)) >> 6, (s32) (M2C_FIELD(soundPos, s32 *, 4) + M2C_FIELD(&D_80125340, s32 *, 4)) >> 6, (s32) (M2C_FIELD(soundPos, s32 *, 8) + M2C_FIELD(&D_80125340, s32 *, 8)) >> 6);
             }
-            var_s0_2 = (s32) ((s16) temp_s0 * 0x15E) / (s32) (var_v1_2 + 1);
-            if ((s16) temp_s0 < var_s0_2) {
-                var_s0_2 = (s16) temp_s0;
+            var_s0_2 = (s32) ((s16) baseVolume * 0x15E) / (s32) (distSq + 1);
+            if ((s16) baseVolume < var_s0_2) {
+                var_s0_2 = (s16) baseVolume;
             }
-            temp_a0 = *(s32 *)(slotFadeObjectIds + ((s16) D_800936D8 * 4));
-            if (temp_a0 != 0) {
-                setGroupSlotState(temp_a0, 0);
+            oldObjectId = *(s32 *)(slotFadeObjectIds + ((s16) D_800936D8 * 4));
+            if (oldObjectId != 0) {
+                setGroupSlotState(oldObjectId, 0);
             }
-            temp_v0 = tryAllocVoiceSlot(*(s32 *)(gAssetSlots + (((s32)(arg0 << 0x10)) >> 0xE)), var_s1);
+            temp_v0 = tryAllocVoiceSlot(*(s32 *)(gAssetSlots + (((s32)(assetGroup << 0x10)) >> 0xE)), var_s1);
             *(s32 *)(slotFadeObjectIds + ((s16) D_800936D8 * 4)) = temp_v0;
             setSlotLevelByObjectId(temp_v0, (s32) ((f32) var_s0_2 * D_80025E08));
             {
                 s32 slot = (s16) D_800936D8;
                 *(s32 *)(D_800AD360 + (slot * 4)) = 0;
-                *(s16 *)(D_800AD3C0 + (slot * 2)) = *(u16 *)(D_80093446 + (arg1 * 6));
-                func_80030AC0(slot, (s16) (temp_s5 << 7));
+                *(s16 *)(D_800AD3C0 + (slot * 2)) = *(u16 *)(D_80093446 + (soundIndex * 6));
+                func_80030AC0(slot, (s16) (pitch << 7));
             }
             *(slotFadeEnabled + (s16) D_800936D8) = 1;
             var_v0 = (s16) D_800936D8;
             D_800936D8 = (var_v0 + 1) % 24;
-            temp_v1_2 = var_v0 * 2;
-            *(s16 *)(D_800AD240 + temp_v1_2) = saved_reg_s6;
-            *(s16 *)(D_800AD2A0 + temp_v1_2) = temp_s5;
-            *(s16 *)(D_800AD2D0 + temp_v1_2) = 0;
-            *(s16 *)(slotFadeTargets + temp_v1_2) = (s16) var_s0_2;
+            slotOffset = var_v0 * 2;
+            *(s16 *)(D_800AD240 + slotOffset) = saved_reg_s6;
+            *(s16 *)(D_800AD2A0 + slotOffset) = pitch;
+            *(s16 *)(D_800AD2D0 + slotOffset) = 0;
+            *(s16 *)(slotFadeTargets + slotOffset) = (s16) var_s0_2;
             return var_v0;
         }
         return -1;
