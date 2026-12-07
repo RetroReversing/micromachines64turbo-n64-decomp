@@ -6,7 +6,7 @@ extern char slotFadeObjectIds[];
 extern char slotFadeOffsets[];
 extern char slotFadeBase[];
 
-/* Moves a slot's fade offset toward the given position and pushes it to the slot's owned object. */ s32 updateSlotFadeOffset(s16 slotIndex, s32 position) {
+/* Converts a slot's position (relative to its base, 1/128 units) into a fade offset, stores it, and applies it to the slot's owned object. */ /* Moves a slot's fade offset toward the given position and pushes it to the slot's owned object. */ s32 updateSlotFadeOffset(s16 slotIndex, s32 position) {
     f32 fadeOffset;
     s32 delta;
     s32 remaining;
