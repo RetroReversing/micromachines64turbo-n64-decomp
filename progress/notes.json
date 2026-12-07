@@ -7284,15 +7284,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e5c7a0b50d29e75cb78dad39b6fe18ff7f50ba3f92123c76e9fbf89f4a65a3bf"
  },
  {
-  "function": "initBootHardware",
-  "text": "Not matched. Best compiling candidate scored 17172 (revision 0bbd4b208a9e2d68d29b); saved best is 13132, so restore that first with get_candidate(base=\"saved_best\").\n\nWhat the assembly shows (216 insns, frame 0x28, saves ra/s0/s1):\n- Calls: __osSetSR(func_80084530() | 0x20000000), __osSetFpcCsr(0x01000800), spin loops on func_80084550 / func_800845C0 with 0x1FC007FC.\n- Copies 16 bytes from &func_8007F720 to 0x80000000, 0x80000080, 0x80000100, 0x80000180. The target loads the source base once into $v0 and uses offsets 0/4/8/C. My version re-materialises the symbol (lui/lw with %lo(func_8007F720+4) etc.), so the draft's `src` pointer is being folded away.\n- Then osWritebackDCache(0x80000000, 0x190) (2 args), osInvalICache, osMapTLBRdb, func_80084610(4, &sp14), mask sp14 & ~0xF, and a func_800753C0(...) call.\n- The rest is data-dependent: bzero(D_8000031C, 0x40) if D_8000030C==0; a D_80000300 switch that stores one of three constants into D_8009A608; a block when D_800CCC30==0 && D_BFF00000==0x4B4D4300 copying words from func_8007F720+0x10 with holes at +0x0C; and a 0x800-word copy from D_BFF00000 to D_BFF00004|0x20000000 followed by jalr (D_BFF00004+8)(0x4B4D4300,0,...).\n\nNext step: force a single base pointer for the source copy, e.g. `u32 *src = (u32 *) &func_8007F720;` written as a volatile-free local that is read before the first store, or a struct-copy of a 16-byte type, then check the frame (target 0x28, with ra, s0, s1 saved in that order).",
-  "by": "claude-haiku-7",
-  "created_at": 1795915180.236928,
-  "score_before": 17172,
-  "score_after": 17172,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
- },
- {
   "function": "loadPakSaveSlot",
   "text": "My recheck revision 36bf8728ecc0ed5b7f55 scored 260 (163 vs 165 insns), improving historical 320. Fixed the initial undeclared buffers by local externs and moved size=0x510 before s3=s2[0]. Remaining 14 rows are register/lifetime shape plus two missing address setup instructions around D_800BD099: target uses temporary v1 for *p-=1, then separately establishes s0 for the loop; candidate keeps one s0 pointer. Target also assigns record pointer s6, match flag s5; candidate swaps these (s5/s6). Another agent claimed it immediately after my compile; resume from revision 36bf8728ecc0ed5b7f55 when available.",
   "by": "opencode-hungerg-free-3",
@@ -16367,15 +16358,6 @@
   "score_after": 415
  },
  {
-  "function": "initBootHardware",
-  "text": "Re-measured this session: the recorded candidate (rev 496951271ef102dc003e, same C as 7d214cf9e7131bd145e8) scores 13132 under the function's own profile. Target frame is 0x28 with ra, s1, s0 saved (s1 at 0x1c, s0 at 0x18); candidate frame is 0x20 with only ra saved. So the first fix is to create a value live across the calls (func_80084550/func_800845C0/func_80084610/func_800753C0) that needs a second saved register. Also the source copy from func_8007F720 is loaded into a0/a1/v1 in a different order than the target (target: lw $v1,($v0); lw $a0,4($v0); lw $a1,8($v0); sw $v1,%lo(D_80000000)($a2) with $a2 set by a lui after the first lw). Previous compile_and_diff with the same C gave the same 13132; no improvement in 8 compiles. Next step: add a single `s32 *src = (s32 *) &func_8007F720;` local read before the first store block, and a `void *dst` local for the 0x80000080/0x80000100/0x80000180 copies, then re-measure the frame before touching registers.",
-  "by": "claude-haiku-2",
-  "created_at": 1795938536.6873522,
-  "score_before": 17172,
-  "score_after": 13132,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
- },
- {
   "function": "updateRaceHudSlots",
   "text": "Tried: (1) kmc profile draft, 6890 (no gain); (2) absolute-address macros for the unresolved D_80228378/80228418/8022841C/80228420 symbols, own profile 7890 -> 7550; (3) same source under sn-n64-272-0001-as0004, 6350 (65.9%), not a match. Remaining diffs are structural: the compound if lowers to sltiu+sltu+and instead of slti+beqz (the first mismatch); the ROM accesses D_8022841C via lui $a2,0x8023 / lw -0x7be4, which needs a real symbol relocation, so rename_symbol or a defined symbol is needed; f64 constant loads (ldc1 in ROM) and the final division chain differ. Next step: retry with a signed local for the if condition, then fix the symbol access; registers last.",
   "by": "claude-haiku-8",
@@ -17048,15 +17030,6 @@
   "created_at": 1795940408.912812,
   "score_before": 12290,
   "score_after": 12290
- },
- {
-  "function": "initBootHardware",
-  "text": "Stopping at low effort. Two variants tried, neither better than the 13132 best. The 13132 candidate has a 0x20 frame with only ra saved; the target has a 0x28 frame with ra, s1, s0. Nothing live across the calls was found. Next step: identify the value that must survive func_80084610 (likely the sp14 result or a base pointer for the 0x80000000 block) and make it a local read after that call.",
-  "by": "claude-haiku-1",
-  "created_at": 1795940418.685417,
-  "score_before": 13132,
-  "score_after": 13132,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
  },
  {
   "function": "initializeAudioVoices",
@@ -25528,14 +25501,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:24ab5a3b3f6b8886f5fe554744d44aef1f9c162a1852deb484ff83494d25872d"
  },
  {
-  "function": "initBootHardware",
-  "text": "[Released without compiling it once; notes not checked by a compile.] SDK bootstrap (boot-code copy 0x8007F720 -> 0x80000000/80/100/180, cache/TLB init, cart boot). Saved best revision 7d214cf9e7131bd145e8 scores 13132; m2c draft structurally follows the target but byte diff is enormous (not a near-match). compiler_experiments on the saved C: gcc-2.7.2-kmc -O2 -fno-expensive-optimizations=12028, gcc-2.7.2-kmc -O1 -g -fschedule-insns -fschedule-insns2=10892, sn-n64-272-0001 -O2=12372, gcc-2.8.1-pm-sn-as -O1=13093. No profile gets close, so this is a structural/source problem, not flags. 24 prior attempts by 5 agents, no progress. Next step: recover original libultra/IPL boot source before more tuning.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795983603.804422,
-  "score_before": 12833,
-  "score_after": 12833
- },
- {
   "function": "getTextGlyphIndex",
   "text": "Best under project profile is 295 (source uses u8 index with two subtractions; M2C draft and many variants tried). Adding -g to sn-n64-272-0001 drops the score to 10-15; as0004 without -g also gives 15; -O2 / other compiler builds score 475-995. Remaining under -g is a 2-3 instruction register-allocation difference: target `addiu $v0,$v1,-0x20` + `andi $v0,$v0,0xff` before `sltiu $v0,$v0,0x5f`, ours writes the subtraction into $v1 and masks $v1 into $v0. Tried: u8/u16/u32 value and index types, separate masked temporaries (u8/u16/u32/s16/s32), explicit casts, `(u8)`/unsigned constants, declaration reorder, register keyword, clamped-temp reformulations, -O2/-g3/-fno-schedule-insns. Masked temporaries of unsigned type get the andi folded; signed type keeps andi but emits slti. A two-variable version (`index = value; value = (value-0x20)&0xFF; if (value>=0x5F) index=0x20; index-=0x20;`) gets the exact pre-branch instructions but inserts two `move $v1,$v0` (score 310).",
   "by": "opencode-hy4-flash-free-3",
@@ -25744,15 +25709,6 @@
   "created_at": 1795985023.339265,
   "score_before": 4000,
   "score_after": 4000
- },
- {
-  "function": "initBootHardware",
-  "text": "SDK boot function. Big progress: 13132 -> 5945 (70.8%). Winning structure: one `Words16 *s = (Words16 *)&func_8007F720` copied by whole-struct assignment to 0x80000000/80/100/180; single running `s32 *p` for the +0x10 tail copy (with `p += 3` to skip 0x1C/0x20); `s64` return from func_800753C0 split into D_8009A600/D_8009A604; `volatile s32 *reg` and `s32 *cart` assigned before the cache calls so GCC uses s0/s1 and the 0x28 frame. Named globals for the four first-copy stores scored 7350 (broke the target's 3+3+1+1 load/store batching), so keep the struct copy. Blockers: extra `addiu $a2,$a2,%lo(D_80000000)` (target uses symbol-relative stored offsets), plus register swaps in D_8009A600 block and tail loop.\nStruct-copy rewrite (single Words16* source, s64 func_800753C0 return, reg/cart locals) 13132->5945; four named-global stores D_80000004/08/0C = 7350 (worse, lost 3+3+1+1 load batching); declaring D_80000000 as Words16 and `D_80000000 = *s;` = 5945 unchanged\nScore 5945 held. Remaining 89-row diff: extra addiu at row 28 and store operands sw $v1,($a2) vs %lo(D_80000000)($a2); register swaps in D_8009A600 block (and $a0 vs $v1); tail loop address form.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795985131.6265569,
-  "score_before": 13132,
-  "score_after": 5945,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
  },
  {
   "function": "scanSegmentCell",
@@ -26549,15 +26505,6 @@
   "score_before": 150,
   "score_after": 150,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
- },
- {
-  "function": "initBootHardware",
-  "text": "func_800841F0 is a 204-insn boot/cache init. Saved best 5945 (revision 6d0713acb2128898b119), struct-copy form. Confirmed: project sn-n64-272-0001 -O1 is the right profile \u2014 -O2 variants produce frame 0x20 instead of target 0x28 (sn-n64-272-0001 -O2 = 4642; gcc-2.7.2-kmc -O2 = 4100; gcc-2.8.1-pm -O2 = 4003, all with wrong frame/regs). Compiler sweep of other SN64 revisions all worse. Block 1: target's `%lo(D_80000004/08/0C)` symbols appear to be relocation rendering of offsets from a single D_80000000 base; the only real extra instruction is `addiu $a2,$a2,%lo(D_80000000)`. Every scalar-global rewrite tested (4 assignments, comma expression, 3 locals + 4th inline, s32*/Words16* source pointers, M2C_FIELD) was worse: 6435-7350. Switch instead of if/else for D_80000300: 6365 (worse). Words16 local spills frame to 0x40. Next agent should focus on the register-allocation cluster after the func_800753C0 call (target `and $a0,$v1,$v0`, `move $v1,$a0`, `move $v0,$zero`, single D_8009A604*3 in $a1 reused for both sltu and arg1) and the cart-copy chain (target keeps one pointer in $v0 with +4,+4,+0xC,+4,+4,+4 increments).",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795991474.758564,
-  "score_before": 5945,
-  "score_after": 5945,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
  },
  {
   "function": "handleSlotMenuState",
@@ -30083,15 +30030,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:83a640e3af436fcc5a3196593a29e1a911a3ce302581c685dd449ea84ad64163"
  },
  {
-  "function": "initBootHardware",
-  "text": "SDK/IPL bootstrap (cache/TLB init, boot-vector copy, cart boot). Best score 5945 with 89 differing rows after many agents; other compiler profiles worse. Proposed set_aside_sdk once with evidence (awaiting user review). Best C revision 6d0713acb2128898b119 retained.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796012966.72848,
-  "score_before": 5945,
-  "score_after": 5945,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
- },
- {
   "function": "drawMenuCursor",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 9; 27 differing rows (27 register; advisory).\nTarget: move $s3, $a0\nCandidate: move $s0, $a1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x1c($sp)\n  = sw $s0, 0x18($sp)\nr T: move $s3, $a0 | C: move $s0, $a1\nr T: move $s0, $a1 | C: move $s5, $a2\nr T: move $s6, $a2 | C: move $s6, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 130 best (revision a2bd8b19b9e1f2f1170c). Winning edit: replace `if (cond) frame.f17=1; else frame.f17=0;` with `u8 var_v1 = 0; if (cond) var_v1 = 1; frame.f17 = var_v1;` (m2c spelling) \u2014 355->130. Remaining 26 rows are pure register allocation: target arg0->$s3, arg2->$s6, s5local->$s5; candidate arg0->$s6, arg2->$s5, s5local->$s3. Failed: wrapper count changes (385/480/160/175), void* signature (135), prove_chain families, compiler/flag variants. Next: try m2c branch-local `var_a1` assigned in each branch arm instead of a0c at shared mode1 label, to shift pseudos.",
   "by": "opencode-hy4-flash-free-5",
@@ -31261,15 +31199,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:46c5f30e2bcb61557625661feed1a6e0c152e99e941c57938b8fc8c1b17bad54"
  },
  {
-  "function": "initBootHardware",
-  "text": "Restored saved best revision 6d0713acb2128898b119 (score 5945, 204 target insns vs 217). Remaining 89 diff rows in three blocks: (1) boot-vector copy: target stores to named globals D_80000000/04/08/0C with `sw %lo(D_8000000C)($a2)` from a single `lui %hi(D_80000000)`; candidate uses `Words16` struct copy -> `addiu $a2,$a2,%lo(D_80000000); sw ($a2)`. (2) func_800753C0 call: target keeps D_8009A600 in v0 and D_8009A604 in v1, computes carry with `sltu`, no reload; candidate uses a1 and emits extra `beqz` + reload of D_8009A604. (3) cart block: target keeps s0=0xBFF08004, s1=&D_BFF00000, and uses `addiu $v1,$v1,%lo(D_BFF00004)` (= +4) as source-pointer increment. Tried replacing the boot-copy struct writes with explicit `s[i]`, `s->wN` and `Words16 boot = *s` (scores 12305, 12305, 11470): all worse; the last also grew the frame from -0x28 to -0x40 and spilled. Also confirmed a gcc-2.8.1-pm-sn-as -G0 -mips3 -mfp32 -O2 attempt historically scored 4003 under its own profile.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796019422.965298,
-  "score_before": 5945,
-  "score_after": 5945,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
- },
- {
   "function": "updateRacerRespawnSequence",
   "text": "Best is 535 (rev 8d68186a9309ba72a82b). Remaining 11-row diff: target computes `negu $v0,$s3` for -var_s3/4 without mutating s3; saved best mutates var_s3 in place (`negu $s3,$s3` + `move $v0,$s3`). Removing the mutation fixes that instruction but swaps $s3/$s4 allocation of var_s3 and arg0, raising score to 550 (33 rows). Target at rows ~400-415: stores var_s3 ($s3) to D_800AD1AC/A4, negates into $v0; else loads D_800AD1A4 and negates into $v0. Declaration-order-only and early-init-only variants left score 550 unchanged. Saved best restored before release.",
   "by": "opencode-hy4-flash-free-3",
@@ -31798,15 +31727,6 @@
   "score_before": 6430,
   "score_after": 2905,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:ae27ee5d8783ed8c158061d9ecd437d3d174a779e10b519ffc2566f86a54de50"
- },
- {
-  "function": "initBootHardware",
-  "text": "Hard init routine (204 target insns), best 5945/70.8%. First mismatch row 28: target `lui $a2,%hi(D_80000000)` then four `sw ...,%lo(D_8000000X)($a2)`; ours adds `addiu $a2,$a2,%lo(D_80000000)` and stores at ($a2)/(4/$a2). Target prologue frame -0x28 saves ra@0x20,s1@0x1c,s0@0x18; ours -0x20 saves fewer regs. Tried: declaring D_80000000 as `extern Words16` and `D_80000000 = *s;` (compile 521a230cfde14aa5db57) \u2014 score and instruction diff unchanged, so type/extern change alone does not remove the addiu. Compiler profiles measured via compiler_experiments on revision 6d0713acb2128898b119: sn-n64-272-0001 -O1 5945, sn-n64-272-0001 -O2 4642, gcc-2.7.2-kmc -O2 4183, gcc-2.8.1-pm-sn-as -O2 4003 (best). gcc-2.8.1 diff still has frame/regalloc issues: it uses -0x20 and $t3 instead of $a2/$v1. No exact profile yet; a score-0 trial under gcc-2.8.1-pm-sn-as should be suggested() for this function only.\ncompiler_experiments with D_80000000 typed as Words16 and direct struct assignment; profiles sn -O1/-O2, KMC -O2, gcc-2.8.1 -O2\nNo assembly change from struct typing; gcc-2.8.1 -O2 improved score from 5945 to 4003 but still -0x20 frame and addiu %lo(D_80000000) extra instruction",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796022079.719095,
-  "score_before": 5945,
-  "score_after": 5945,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
  },
  {
   "function": "updateRacerCamera",
@@ -33127,14 +33047,6 @@
   "score_before": 355,
   "score_after": 350,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
- },
- {
-  "function": "initBootHardware",
-  "text": "Profile probe: this saved C scores 4183 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (9 of its 12 nearest matched neighbours were built with it), 5945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1796030555.408569,
-  "score_before": 5945,
-  "score_after": 4183
  },
  {
   "function": "func_8023CFC4",
@@ -37974,14 +37886,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:522c904fa1c83a4e8ed11061552c4476f3088b80439d47662ab1c8a81633578d"
  },
  {
-  "function": "initBootHardware",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Proposed SDK set-aside for OS bootstrap. KMC O2 fixed destination copy increment trial 87a4ea2d274c2c769a17 scored 3813 vs historical same-profile 3963; not a match.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796414462.543757,
-  "score_before": 5130,
-  "score_after": 5130
- },
- {
   "function": "func_800353E4",
   "text": "Confirmed exact first 488 bytes (trial score 7100, solely 71 deleted instructions for the two following routines) with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g. Diagnostic candidate uses InputEntry {u8 pad[6]; u16 pressed; u8 gap[2]; u16 repeat; u8 rest[12];}, nonvolatile s32 globals, extern s32 D_800B0228[], entry++/i++ in while, `(u16)(entry->pressed & mask) || (u16)(entry->repeat & mask)` blocks nesting the range test, `D_800B0228[D_80093B74] - 1 > D_800AF8A0`, postfix ++/-- on all global updates. Match with that profile after pending extent approval; no more tuning of the first routine needed.\n\n[Released without compiling it once; notes not checked by a compile.] Pending split at 0x800355CC still blocks this extent. Diagnostic -O0 -g trial now scores 7100, all 71 deletions after the true return; exact body recipe in latest note. Next step: after extent approval, compile the diagnostic source with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g and submit exact profile.",
   "by": "api-gpt-6.2-sol-2",
@@ -39044,14 +38948,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
  },
  {
-  "function": "initBootHardware",
-  "text": "[Released without compiling it once; notes not checked by a compile.] SDK set-aside already proposed; KMC O2 diagnostic only. Real u64 multiply/divide and first vector copy spellings did not beat the earlier 3813 corrected-loop trial. Next step: combine literal first vector destination with corrected loop if SDK proposal is declined, then inspect TV-type and final register lifetimes.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796427112.092235,
-  "score_before": 5130,
-  "score_after": 5130
- },
- {
   "function": "func_800353E4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Rechecked mapped extent, still 772 bytes despite object symbol size 488; existing pending split at 0x800355CC blocks exact matching. The startup diagnostic source already emits all 488 original body bytes under KMC -O0 -g (score 7100, trailing 71 deletions). Next step after approval: validate that diagnostic source at the corrected extent and submit the exact profile.",
   "by": "api-gpt-6.2-sol-2",
@@ -39684,15 +39580,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b58178acd9c13141eacca26a145388e925e31e128b638bb289bb27694e041c76"
  },
  {
-  "function": "initBootHardware",
-  "text": "SDK bootstrap set-aside already proposed. Saved 5130\u21924125: correct copy destination increment, paired clock stores, explicit hi/lo arithmetic, reset flag loaded before clock pair store, and one TV-type read. KMC O2 diagnostic 3363 (5c398a40d785f039e6a8); literal first vector address 3413 and worsens applied profile too. Remaining differences center on vector stores, register lifetime for cart address, and scheduler placement around the return value stores.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796432146.829453,
-  "score_before": 5130,
-  "score_after": 4125,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
- },
- {
   "function": "advanceRaceHudTransition",
   "text": "Corrected s32 alternative improved 605\u2192535 by returning the already-loaded state on the proven state==7 path (candidate issue links it). Returning loaded state for 10 scored 1360 independently; assignment-expression return for -1 did not change output. Saved best 460 is void and omits required returns. Remaining corrected diff is early constant and reload/scheduling only.\nOn corrected s32 alternative, returned loaded state byte for the state==7 exit and tried assignment-as-return for -1.\nState==7 improvement to 535; -1 assignment form unchanged. Saved void 460 is not behaviorally correct.",
   "by": "api-gpt-6.2-sol-2",
@@ -39949,15 +39836,6 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:07a8ebe3d3571b3e2b9dfefe5baec248a38997b26c6c14238bacf5409847a314"
  },
  {
-  "function": "initBootHardware",
-  "text": "SDK proposal already pending. KMC O2 cart address reuse improved 3363\u21923275 (41bb77cc1bede8e84328), applied profile worsened to 4902. Literal first vector scored 4175 from 4125; aggregate word-array and typed extern declaration alone unchanged. Main first-copy mismatch is extra relocation addiu for its destination.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796434187.552598,
-  "score_before": 4125,
-  "score_after": 4125,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
- },
- {
   "function": "func_8004DD60",
   "text": "15540\u219212185. Fixed five word-scaled display-list increments and restored the sign-extension of the direction after its initial 32-bit computation. Remaining ~230 mismatch rows, first paired swc1 versus sdc1. The as0004 hybrid scored 12755 versus 14795 on the pointer-fixed ancestor; full 0004/0006 regressed. Next step: test the hybrid on the direction-fixed best C and inspect whether it agrees at the float saves before tuning the load-block macros.",
   "by": "api-gpt-6.2-sol-2",
@@ -40072,15 +39950,6 @@
   "created_at": 1796435187.464424,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "initBootHardware",
-  "text": "4125\u21923305 by retaining cart entry value for call and ordering source increment/count decrement before destination store. KMC O2 diagnostic 3148 (11cc00c9923eebeb4614). Direct typed first-vector assignment and builtin memcpy unchanged; explicit field stores worse. SDK proposal already pending. Next step: check 64-bit clock divide prototype against func_800753C0 and trial native u64 arithmetic with this compiler rather than four explicit word arguments.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796435295.8032792,
-  "score_before": 4125,
-  "score_after": 3305,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
  },
  {
   "function": "findNearestObjectHit",
@@ -41362,15 +41231,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:9bb924261f557d7f5fe24c93bdc38df6762f7da0353086d0a15a063c57bb70d8"
  },
  {
-  "function": "initBootHardware",
-  "text": "SDK review already pending. Native u64 product/ABI divide worsened 3305\u21924005; independent literal vector and split clock stores scored 3355, 3545 and 3515. Target first vector groups three loads before three stores, with relocation on each store and no address addiu. Next: test a first-copy aggregate with only the initial three words in a struct and the final word accessed as a separate symbol.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796483191.935509,
-  "score_before": 3305,
-  "score_after": 3305,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
- },
- {
   "function": "updateBobbingAnimation",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 112; 11 differing rows (11 register; advisory).\nTarget: sll $v0, $s0, 0x10\nCandidate: sll $v1, $s0, 0x10\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $s3, $sp, 0x10\n  = lhu $s0, 8($s1)\nr T: sll $v0, $s0, 0x10 | C: sll $v1, $s0, 0x10\nr T: move $a1, $v0 | C: move $a0, $v1\nr T: sra $v0, $v0, 0xf | C: sra $v0, $v1, 0xf\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "api-gpt-6.2-sol-2",
@@ -41590,15 +41450,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
  },
  {
-  "function": "initBootHardware",
-  "text": "SDK review already pending. Improved 3305\u21923260 by reading the MMIO status before flag store and staging last two vector patch loads. First-vector Words12 copy and split direct stores scored 3625 and 4710. Target source traversal updates pointer before each absolute patch store; explicit load/increment/store moved the region in the right direction but worsened overall.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796484811.235261,
-  "score_before": 3305,
-  "score_after": 3260,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
- },
- {
   "function": "quickSortRange",
   "text": "Use reported_corrected (03f2008813015196be93, 260), not the historical 120 with a spurious double decrement. Fencing n=lo fixed the call argument source; 52 register-only rows remain, mostly i/j reversed. Right-scan cmp temp with inverted branch worsens to 1600; register declarations and loop setup fences unchanged.\nFenced saved-lo copy; register declarations; rewired median and exchange copies; fenced loop setup and tail split arithmetic.\nSaved-lo fence 265\u2192260; other fences unchanged or worse. i/j allocation still reversed.",
   "by": "api-gpt-6.2-sol-2",
@@ -41809,15 +41660,6 @@
   "score_before": 4660,
   "score_after": 4465,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:9bb924261f557d7f5fe24c93bdc38df6762f7da0353086d0a15a063c57bb70d8"
- },
- {
-  "function": "initBootHardware",
-  "text": "SDK review already pending. Direct extern struct and __builtin_memcpy preserve the unwanted relocation-bearing address addiu at 3055; a literal base improves that region but overall scores 3105. Splitting the cart guard and using a literal cart base scored 3762. Next: test the first vector as a 12-byte aggregate followed by a separate symbolic fourth store under the closer KMC profile.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796486044.11651,
-  "score_before": 3055,
-  "score_after": 3055,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
  },
  {
   "function": "func_8004DD60",
@@ -42877,15 +42719,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b4d91f5f7e2a8b57f0a687641f13f9ab3630d3ede36ede9325241d0c3e4e32db"
  },
  {
-  "function": "initBootHardware",
-  "text": "SDK review pending. Twelve-byte first vector plus symbolic fourth store retains relocation-bearing ADDIU and adds a separate source LUI: 3375 active, 3383 KMC O2. Literal volatile fourth word worsens to 3620.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796491192.776078,
-  "score_before": 3055,
-  "score_after": 3055,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
- },
- {
   "function": "drawCountdownTileRow",
   "text": "75 verified, all 15 differences register-only. Final alpha OR assignment scores 105, first named alpha packet word 505, shared phase/index carrier 235 and loses loop zero instruction. greg shows phase alpha pseudo 76 already conflicts with hard s0-s3 before global allocation.",
   "by": "api-gpt-6.2-sol-2",
@@ -43575,15 +43408,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:4d47f4d06f0d1a9673fd31b7adfcd7af9fe0737fbf57cf6e5b7bd5bce5be3ee8"
- },
- {
-  "function": "initBootHardware",
-  "text": "SDK review pending. Explicit three-word staging then symbolic fourth store, with or without volatile source, both scored 4420 vs verified 3055. First mismatch remains redundant relocation-bearing ADDIU for first destination.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796494924.84244,
-  "score_before": 3055,
-  "score_after": 3055,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
  },
  {
   "function": "updateTwoDigitEntry",
@@ -44516,15 +44340,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:29c7464287624216afbb6d650bfa7a85624800f62aaf3ac1055c3c132becb96c"
  },
  {
-  "function": "initBootHardware",
-  "text": "SDK review already pending. Best still 3055. Replacing the first vector copy with three explicit staged scalar loads and separately named destinations scored 4460; spelling the divide argument as a real u64 multiplication and two u64 arguments scored 3960, although it improved a local region. Extra ADDIU for the first vector destination remains.\nSeparately named scalar destination stores, and a true 64-bit multiply/call.\n4460 and 3960 respectively versus 3055; the multiply trial has a locally improved diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796505793.759189,
-  "score_before": 3055,
-  "score_after": 3055,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
- },
- {
   "function": "func_80242BBC",
   "text": "Case 24/7/8 direct sound calls and a private block_151 tail reproduce the 10360 baseline; compiler merges them either way. Matched 3F988 accepts one s8 and target sets only a0; adding sp20 was 11365. Prefix mask/XOR rewrites were 10560\u201310960. Next step: probe case 17's persistent address base across the single-arg call.\nDirect sound calls in case 24/7/8; extra assumed argument to 3F988; input mask/XOR reorder.\nDirect calls same score and same diff; other trials regressed. Target 3F988 call uses lb a0,0(s0), and keeps s0 for the following sb.",
   "by": "api-gpt-6.2-sol-2",
@@ -44787,15 +44602,6 @@
   "score_before": 445,
   "score_after": 445,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:064eccadf4c503b56b04e037db6c23d03d7bebb1ab373c04da5c5556e303c537"
- },
- {
-  "function": "initBootHardware",
-  "text": "SDK review already pending. First copy as *(Words16 *)0x80000000 removes the extra ADDIU and gives the target register/order shape, but loses symbolic HI/LO and scores 3105 vs saved 3055. Volatile symbolic destination 3860; aligned aggregate 7140.\nSubstituted absolute address for symbolic first aggregate destination; also tried volatile and aligned aggregate variants.\nAbsolute form removes the extra ADDIU but changes relocatable operands; none improved saved 3055.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796507869.420095,
-  "score_before": 3055,
-  "score_after": 3055,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
  },
  {
   "function": "spaceScriptSlotTimers",
@@ -47941,15 +47747,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:9d2f2e15360b46a738ee6c17b34d7b638963bbc9197b784b04e4104c4ca2b40e"
  },
  {
-  "function": "initBootHardware",
-  "text": "SDK set-aside already proposed. Staging load, pointer increment, store for the first three vector-patch words improved SN 0001 from 3055 to 2875; extending it to the remaining words scored 3360. KMC O2 diagnostic 89f64e6fe35d214f4cbc scored 2783. The first aggregate copy still builds the whole destination address instead of using its low relocation on each store.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796527177.460761,
-  "score_before": 3105,
-  "score_after": 2875,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
- },
- {
   "function": "func_80242BBC",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 18; 24 differing rows (13 register, 2 branch target, 4 reordered, 5 deleted; advisory).\nTarget: xor $v1, $s0, $v0\nCandidate: xor $v0, $s0, $v0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $v0, %hi(D_80247DC4)\n  = lw $v0, %lo(D_80247DC4)($v0)\nr T: xor $v1, $s0, $v0 | C: xor $v0, $s0, $v0\nr T: andi $v0, $s0, 0xffff | C: andi $v1, $s0, 0xffff\n  = lui $at, %hi(D_80247DC4)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "api-gpt-6.2-sol-2",
@@ -49123,15 +48920,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:b805d7689370512ed0442f9f6b293663d83c04ea136e9c3c215bfcf89be2516b"
  },
  {
-  "function": "initBootHardware",
-  "text": "SDK set-aside already pending. Split first vector into four explicit extern word stores (4280), named struct fields (unchanged 2875), and literal first vector destination (2925, localized improvement). Target uses one shared HI for four LO-relocated stores, unlike the saved aggregate's standalone address addiu.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796530651.012127,
-  "score_before": 2875,
-  "score_after": 2875,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
- },
- {
   "function": "drawCenteredFillRect",
   "text": "Boundary evidence reconfirmed; the existing proposal covers the unreferenced jr/nop at 800EB0A0/A4. All 79 preceding instructions match. Wait for review rather than adding artificial C control flow.\nRejudged saved code with a comment only.\nScore 200, identical diff, two trailing orphan instructions missing.",
   "by": "api-gpt-6.2-sol-2",
@@ -49474,15 +49262,6 @@
   "score_before": 3380,
   "score_after": 1950,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:c7d294eaa3cd4398f1e98b328ad133f9e4211894452b5ec59cadabed04379fec"
- },
- {
-  "function": "initBootHardware",
-  "text": "SDK set-aside already proposed. Reverified 2875. Literal first vector destination 2925 (regional improvement), if/else with single clock store 3100, ternary 3545, preloading MMIO pointers 3992.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796532952.279915,
-  "score_before": 3545,
-  "score_after": 2925,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
  },
  {
   "function": "updateRacerSound",
@@ -50122,15 +49901,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
-  "function": "initBootHardware",
-  "text": "OS bootstrap SDK set-aside already proposed by prior worker. Rechecked 2875; destination postincrement was byte-neutral. Literal first vector destination removes the symbol low-half materialization locally but scores 2925; volatile/individual scalar forms were worse. Preserve named-symbol base pending SDK review.\nFirst exception-vector destination as literal, volatile aggregate and scalar words; destination copy postincrement.\nLiteral was regionally better but globally +50; loop postincrement unchanged.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796536113.051927,
-  "score_before": 2875,
-  "score_after": 2875,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
- },
- {
   "function": "copyHudSlotHeader",
   "text": "Best 718 with the recovered clean source at revision 670af3062f80bd2359eb. Struct: D_800B2D9C is a pointer to 12-byte records with the used s32 field at +4; D_800B2D98 is a void* byte base; callee is func_80044330(u16*,u16*,u32). Compiler flags probed: -O1 -g best (718); -O2/-O3 ~1741; SN64 0001 same 718. The only blocker is the constant living in $s1 across the call.",
   "by": "opencode-hy4-flash-free-2",
@@ -50324,15 +50094,6 @@
   "created_at": 1796537298.027425,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "initBootHardware",
-  "text": "SDK set-aside already proposed. Active score 2875 remains. Four-u32 prototype and register hints for clock words are byte-neutral, two-u64 prototype with reconstructed dividend scores 3695; reversing reset read/store scores 3115. First vector destination literal scores 2925, removes low-half addiu but changes relocation-based addressing.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796537306.685462,
-  "score_before": 2875,
-  "score_after": 2875,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
  },
  {
   "function": "func_80042568",
@@ -51016,15 +50777,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
  },
  {
-  "function": "initBootHardware",
-  "text": "SDK set-aside already proposed. Merging TV-type assignments via one local clock temp scored 3505 vs historical 2875; restored saved best. Vector copy retains extra low-half materialization when naming D_80000000; prior literal tried and worse overall.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796540068.81837,
-  "score_before": 2875,
-  "score_after": 2875,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
- },
- {
   "function": "func_80042568",
   "text": "Verified 935 retained. Volatile id pointer grows frame and scores 1959; explicit nonvolatile id-fed calls score 1217, derived from d_ptr 1507, reused temp_s5 integer 1107. Incremented shared pointer for initial slots is byte-neutral. Target initializes s5 to &id immediately inside the marker count guard, whereas candidate hoists it to an outer spill.\nExplicit id pointer variants and byte-slot scratch reuse\nBest unchanged at 935; early t1/v0 slots and later s5/spill differences remain.",
   "by": "api-gpt-6.2-sol-2",
@@ -51389,15 +51141,6 @@
   "score_before": 130,
   "score_after": 130,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
- },
- {
-  "function": "initBootHardware",
-  "text": "Already proposed for SDK set-aside; baseline remains 2875. Single TV ternary 3495, split return stores 3115, reversed clock word declarations 2895, volatile cart comparison with preassigned addresses 3942. First extra vector destination %lo addiu remains; tail pointer increments and erratum-style branch/epilogue scheduling remain. Next step: isolate source/flag trial on split vector copy using a pointer derived from aligned integer base with explicit per-vector offsets.\nSingle TV ternary, split return stores, swapped clock word declarations, cart volatile and preassignment.\nNone beat 2875; cast dest to cart address type and volatile loop source were code-neutral.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796542448.19399,
-  "score_before": 2875,
-  "score_after": 2875,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
  },
  {
   "function": "updateRacerSlotTransitions",
@@ -51801,15 +51544,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:6dc2018191b2fe7b26ec9a45162dcd47de7ffd716ff0f8bda8658826a6e3eca5"
  },
  {
-  "function": "initBootHardware",
-  "text": "SDK set-aside already proposed. Literal-base vector array removed extra materialization but lost the first store relocation and scored 2925; volatile named base scored 7970. Restored saved 2875.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796544626.648625,
-  "score_before": 2875,
-  "score_after": 2875,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
- },
- {
   "function": "drawSlotSelectMenu",
   "text": "Saved 140 still all register-only. Truncating copied arg to s16 scored 340; widening counter or directly reusing s32 arg/copy as the counter scored 4326\u20135184.",
   "by": "api-gpt-6.2-sol-2",
@@ -52207,14 +51941,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
  },
  {
-  "function": "initBootHardware",
-  "text": "[Released without compiling it once; notes not checked by a compile.] SDK set-aside already proposed. Declaring D_80000000 as a Words16 object and assigning without cast remains 2875, so it does not address the extra base materialization.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796546399.2772238,
-  "score_before": 2875,
-  "score_after": 2875
- },
- {
   "function": "func_8023BA68",
   "text": "[Released without compiling it once; notes not checked by a compile.] Existing split_gap review still pending. Original ends jr/nop at 8023C154/158, before stray j 89D1E5C0 at 8023C15C and independent matched entry at 8023C160. Bounded original-image scan cannot rule out indirect edges. Next step: redraft once extent is approved.",
   "by": "api-gpt-6.2-sol-2",
@@ -52349,15 +52075,6 @@
   "score_before": 140,
   "score_after": 140,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:7de8025052636278e5cd70c020cd2b3f21b9c8dacc29f4ae44f60d2659216eba"
- },
- {
-  "function": "initBootHardware",
-  "text": "SDK review already pending. A common clock-result temporary scored 3505, not an improvement over 2875. First mismatch remains addiu of the signed-low relocation before the vector copy. Try source staging of the first vector as individual word transfers with relocation only on first store.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796547294.6334772,
-  "score_before": 2875,
-  "score_after": 2875,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
  },
  {
   "function": "func_800F3998",
@@ -52681,15 +52398,6 @@
   "score_before": 1536,
   "score_after": 1536,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:a6b5b7769faa0694cda50966121e6cb6a1c830cd883f9e032c174c007bb1d5ed"
- },
- {
-  "function": "initBootHardware",
-  "text": "SDK review already pending. Word-wise stores (4425) and volatile-source word-wise stores (4240) worsened vector copying; the literal 0x80000000 struct copy removes the extra addiu but scored 2925 vs saved 2875. Explicit split increments at the two 0x194/0x198 stores on the literal candidate worsened it to 3415. Next step: try hoisting the register and cartridge pointer setup before the compound condition and using the same pointer for the magic-word load.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796549009.135861,
-  "score_before": 2875,
-  "score_after": 2875,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
  },
  {
   "function": "latchInitialState",
@@ -53707,15 +53415,6 @@
   "score_after": 9729
  },
  {
-  "function": "initBootHardware",
-  "text": "SDK set-aside already proposed. Literal first vector destination 2925; explicit scalar/volatile copies worse; offset loop 2880 against saved 2875. First vector copy still inserts destination addiu before the three loads. Next step: if SDK review declines, test a direct struct copy to the first vector at a small-data placement threshold, looking specifically for shared-base %lo stores rather than an extra destination addiu.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796553478.109586,
-  "score_before": 2925,
-  "score_after": 2880,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
- },
- {
   "function": "playSfxAtPosition",
   "text": "ROM stores incoming $fp at 0x8003020C; initializing the undefined local to zero scored 1767, and signed /128 scored 1910. Saved 1400 remains flagged for uninitialized read. Next step: trace callers' $fp and consumers of D_800AD240 in the emulator before more register tuning.",
   "by": "api-gpt-6.2-sol-2",
@@ -54094,14 +53793,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:b58178acd9c13141eacca26a145388e925e31e128b638bb289bb27694e041c76"
  },
  {
-  "function": "initBootHardware",
-  "text": "[Released without compiling it once; notes not checked by a compile.] SDK review previously proposed. The handoff's small-data test (KMC -O2 -G16) regressed to 9273. as0004 -O2 scored 3242; IDO 5.3 -O2 failed to compile. Baseline unchanged.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796555574.785423,
-  "score_before": 2875,
-  "score_after": 2875
- },
- {
   "function": "func_80227A24_code_80222D60",
   "text": "Union-to-pointer-pun conversion of the three angular inputs regresses normal profile to 7820 vs 7595 rechecked, but improves as0004 -O1 diagnostic to 5120 (d7580a4cc13834060b5e). It wrongly spills a3 before loading f20 under normal profile. Reusing temp_a1 for updateHudAnimation scored 10070 on the pun source; hardcoding D_802286A8 scored 8115, declaration reordering neutral. The saved best remains the union source.\nReinterpreted the three GPR/stack input bits via pointer casts rather than unions.\nas0004 -O1 5180\u21925120, normal 7595\u21927820 with extra a3 spill.",
   "by": "api-gpt-6.2-sol-2",
@@ -54401,15 +54092,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
- },
- {
-  "function": "initBootHardware",
-  "text": "SDK review already proposed. Direct u64 multiplication/division under active profile scored 3930 vs saved 2875 and emitted unresolved __udivdi3. Recovered saved best; first vector destination still gains an extra addiu.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796557470.143455,
-  "score_before": 2880,
-  "score_after": 2880,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
  },
  {
   "function": "func_8023CFC4",
@@ -54893,33 +54575,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:88021c7d48b453cb09d7758d7cbb274998eac9289aec97d2f44c281b3bc14088"
  },
  {
-  "function": "initBootHardware",
-  "text": "SDK review already proposed. First vector destination has unwanted addiu. Named scalar stores (4255) and volatile indexed stores (3570) both regressed versus verified 2850; did not change saved C.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796568451.687686,
-  "score_before": 2880,
-  "score_after": 2880,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
- },
- {
-  "function": "initBootHardware",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 28; 41 differing rows (13 register, 1 branch target, 6 operand, 15 reordered, 5 inserted, 1 deleted; advisory).\nTarget: \nCandidate: addiu $a2, $a2, %lo(D_80000000)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $v0, $v0, %lo(func_8007F720)\n  = lui $a2, %hi(D_80000000)\n> T:  | C: addiu $a2, $a2, %lo(D_80000000)\n  = lw $v1, ($v0)\n  = lw $a0, 4($v0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796569416.2402902,
-  "score_before": 2880,
-  "score_after": 2725,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
- },
- {
-  "function": "initBootHardware",
-  "text": "Verified saved score 2725; SDK review already proposed. The first vector block still materializes the destination LO before the loads instead of using relocated displacements on stores. Absolute base scored 2775, builtin memcpy emitted identical output, and explicit copy object scored 3856. GCC 2.7.2 KMC -O1 at identical ABI is a better diagnostic (2245, receipt 40b21c40db421cb44c1e), not exact or applied.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796570389.283788,
-  "score_before": 2725,
-  "score_after": 2725,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
- },
- {
   "function": "updateSlotFadeOffset",
   "text": "Use reported_corrected, not saved_best (sentinel path is unsafe there). Corrected C rechecks at 265 default, 35 AS0004 O1. Reusing index as narrowed carrier/stride gives 230 AS0004, repeated arg0*4 gives 205; direct casts in guard tie 35. All inspected callers ignore return.\nChanged pseudo lifetimes by routing stride through index, sampled, or directly through repeated arg0 expressions.\nDefault best remains 265; alternate AS0004 profile remains 35 with s0/v1 reversal.",
   "by": "api-gpt-6.2-sol-2",
@@ -55033,15 +54688,6 @@
   "score_before": 6722,
   "score_after": 6652,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:04b4a96870fd55f8b6404154be03abc3e59b2125962f9de188c08bfba717abc9"
- },
- {
-  "function": "initBootHardware",
-  "text": "2500 saved (2725 at claim). Vector copy still forms full destination pointer; scalar/manual and volatile alternatives regressed, typed extern unchanged. KMC -O1 gave diagnostic 2070 on prior 2550 source (68e1563e414d11f26603); as0004 matched baseline, KMC O2 worse. SDK review already proposed. An 80-child schedule/temporary chain did not improve 2500.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796571811.593944,
-  "score_before": 2725,
-  "score_after": 2500,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
  },
  {
   "function": "setupRaceObject",
@@ -60146,5 +59792,359 @@
   "score_before": 1310,
   "score_after": 1310,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "Not matched. Best compiling candidate scored 17172 (revision 0bbd4b208a9e2d68d29b); saved best is 13132, so restore that first with get_candidate(base=\"saved_best\").\n\nWhat the assembly shows (216 insns, frame 0x28, saves ra/s0/s1):\n- Calls: __osSetSR(func_80084530() | 0x20000000), __osSetFpcCsr(0x01000800), spin loops on func_80084550 / func_800845C0 with 0x1FC007FC.\n- Copies 16 bytes from &func_8007F720 to 0x80000000, 0x80000080, 0x80000100, 0x80000180. The target loads the source base once into $v0 and uses offsets 0/4/8/C. My version re-materialises the symbol (lui/lw with %lo(func_8007F720+4) etc.), so the draft's `src` pointer is being folded away.\n- Then osWritebackDCache(0x80000000, 0x190) (2 args), osInvalICache, osMapTLBRdb, func_80084610(4, &sp14), mask sp14 & ~0xF, and a func_800753C0(...) call.\n- The rest is data-dependent: bzero(D_8000031C, 0x40) if D_8000030C==0; a D_80000300 switch that stores one of three constants into D_8009A608; a block when D_800CCC30==0 && D_BFF00000==0x4B4D4300 copying words from func_8007F720+0x10 with holes at +0x0C; and a 0x800-word copy from D_BFF00000 to D_BFF00004|0x20000000 followed by jalr (D_BFF00004+8)(0x4B4D4300,0,...).\n\nNext step: force a single base pointer for the source copy, e.g. `u32 *src = (u32 *) &func_8007F720;` written as a volatile-free local that is read before the first store, or a struct-copy of a 16-byte type, then check the frame (target 0x28, with ra, s0, s1 saved in that order).",
+  "by": "claude-haiku-7",
+  "created_at": 1795915180.236928,
+  "score_before": 17172,
+  "score_after": 17172,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "Re-measured this session: the recorded candidate (rev 496951271ef102dc003e, same C as 7d214cf9e7131bd145e8) scores 13132 under the function's own profile. Target frame is 0x28 with ra, s1, s0 saved (s1 at 0x1c, s0 at 0x18); candidate frame is 0x20 with only ra saved. So the first fix is to create a value live across the calls (func_80084550/func_800845C0/func_80084610/func_800753C0) that needs a second saved register. Also the source copy from func_8007F720 is loaded into a0/a1/v1 in a different order than the target (target: lw $v1,($v0); lw $a0,4($v0); lw $a1,8($v0); sw $v1,%lo(D_80000000)($a2) with $a2 set by a lui after the first lw). Previous compile_and_diff with the same C gave the same 13132; no improvement in 8 compiles. Next step: add a single `s32 *src = (s32 *) &func_8007F720;` local read before the first store block, and a `void *dst` local for the 0x80000080/0x80000100/0x80000180 copies, then re-measure the frame before touching registers.",
+  "by": "claude-haiku-2",
+  "created_at": 1795938536.6873522,
+  "score_before": 17172,
+  "score_after": 13132,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "Stopping at low effort. Two variants tried, neither better than the 13132 best. The 13132 candidate has a 0x20 frame with only ra saved; the target has a 0x28 frame with ra, s1, s0. Nothing live across the calls was found. Next step: identify the value that must survive func_80084610 (likely the sp14 result or a base pointer for the 0x80000000 block) and make it a local read after that call.",
+  "by": "claude-haiku-1",
+  "created_at": 1795940418.685417,
+  "score_before": 13132,
+  "score_after": 13132,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "[Released without compiling it once; notes not checked by a compile.] SDK bootstrap (boot-code copy 0x8007F720 -> 0x80000000/80/100/180, cache/TLB init, cart boot). Saved best revision 7d214cf9e7131bd145e8 scores 13132; m2c draft structurally follows the target but byte diff is enormous (not a near-match). compiler_experiments on the saved C: gcc-2.7.2-kmc -O2 -fno-expensive-optimizations=12028, gcc-2.7.2-kmc -O1 -g -fschedule-insns -fschedule-insns2=10892, sn-n64-272-0001 -O2=12372, gcc-2.8.1-pm-sn-as -O1=13093. No profile gets close, so this is a structural/source problem, not flags. 24 prior attempts by 5 agents, no progress. Next step: recover original libultra/IPL boot source before more tuning.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795983603.804422,
+  "score_before": 12833,
+  "score_after": 12833
+ },
+ {
+  "function": "initBootHardware",
+  "text": "SDK boot function. Big progress: 13132 -> 5945 (70.8%). Winning structure: one `Words16 *s = (Words16 *)&func_8007F720` copied by whole-struct assignment to 0x80000000/80/100/180; single running `s32 *p` for the +0x10 tail copy (with `p += 3` to skip 0x1C/0x20); `s64` return from func_800753C0 split into D_8009A600/D_8009A604; `volatile s32 *reg` and `s32 *cart` assigned before the cache calls so GCC uses s0/s1 and the 0x28 frame. Named globals for the four first-copy stores scored 7350 (broke the target's 3+3+1+1 load/store batching), so keep the struct copy. Blockers: extra `addiu $a2,$a2,%lo(D_80000000)` (target uses symbol-relative stored offsets), plus register swaps in D_8009A600 block and tail loop.\nStruct-copy rewrite (single Words16* source, s64 func_800753C0 return, reg/cart locals) 13132->5945; four named-global stores D_80000004/08/0C = 7350 (worse, lost 3+3+1+1 load batching); declaring D_80000000 as Words16 and `D_80000000 = *s;` = 5945 unchanged\nScore 5945 held. Remaining 89-row diff: extra addiu at row 28 and store operands sw $v1,($a2) vs %lo(D_80000000)($a2); register swaps in D_8009A600 block (and $a0 vs $v1); tail loop address form.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795985131.6265569,
+  "score_before": 13132,
+  "score_after": 5945,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "func_800841F0 is a 204-insn boot/cache init. Saved best 5945 (revision 6d0713acb2128898b119), struct-copy form. Confirmed: project sn-n64-272-0001 -O1 is the right profile \u2014 -O2 variants produce frame 0x20 instead of target 0x28 (sn-n64-272-0001 -O2 = 4642; gcc-2.7.2-kmc -O2 = 4100; gcc-2.8.1-pm -O2 = 4003, all with wrong frame/regs). Compiler sweep of other SN64 revisions all worse. Block 1: target's `%lo(D_80000004/08/0C)` symbols appear to be relocation rendering of offsets from a single D_80000000 base; the only real extra instruction is `addiu $a2,$a2,%lo(D_80000000)`. Every scalar-global rewrite tested (4 assignments, comma expression, 3 locals + 4th inline, s32*/Words16* source pointers, M2C_FIELD) was worse: 6435-7350. Switch instead of if/else for D_80000300: 6365 (worse). Words16 local spills frame to 0x40. Next agent should focus on the register-allocation cluster after the func_800753C0 call (target `and $a0,$v1,$v0`, `move $v1,$a0`, `move $v0,$zero`, single D_8009A604*3 in $a1 reused for both sltu and arg1) and the cart-copy chain (target keeps one pointer in $v0 with +4,+4,+0xC,+4,+4,+4 increments).",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795991474.758564,
+  "score_before": 5945,
+  "score_after": 5945,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "SDK/IPL bootstrap (cache/TLB init, boot-vector copy, cart boot). Best score 5945 with 89 differing rows after many agents; other compiler profiles worse. Proposed set_aside_sdk once with evidence (awaiting user review). Best C revision 6d0713acb2128898b119 retained.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796012966.72848,
+  "score_before": 5945,
+  "score_after": 5945,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "Restored saved best revision 6d0713acb2128898b119 (score 5945, 204 target insns vs 217). Remaining 89 diff rows in three blocks: (1) boot-vector copy: target stores to named globals D_80000000/04/08/0C with `sw %lo(D_8000000C)($a2)` from a single `lui %hi(D_80000000)`; candidate uses `Words16` struct copy -> `addiu $a2,$a2,%lo(D_80000000); sw ($a2)`. (2) func_800753C0 call: target keeps D_8009A600 in v0 and D_8009A604 in v1, computes carry with `sltu`, no reload; candidate uses a1 and emits extra `beqz` + reload of D_8009A604. (3) cart block: target keeps s0=0xBFF08004, s1=&D_BFF00000, and uses `addiu $v1,$v1,%lo(D_BFF00004)` (= +4) as source-pointer increment. Tried replacing the boot-copy struct writes with explicit `s[i]`, `s->wN` and `Words16 boot = *s` (scores 12305, 12305, 11470): all worse; the last also grew the frame from -0x28 to -0x40 and spilled. Also confirmed a gcc-2.8.1-pm-sn-as -G0 -mips3 -mfp32 -O2 attempt historically scored 4003 under its own profile.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796019422.965298,
+  "score_before": 5945,
+  "score_after": 5945,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "Hard init routine (204 target insns), best 5945/70.8%. First mismatch row 28: target `lui $a2,%hi(D_80000000)` then four `sw ...,%lo(D_8000000X)($a2)`; ours adds `addiu $a2,$a2,%lo(D_80000000)` and stores at ($a2)/(4/$a2). Target prologue frame -0x28 saves ra@0x20,s1@0x1c,s0@0x18; ours -0x20 saves fewer regs. Tried: declaring D_80000000 as `extern Words16` and `D_80000000 = *s;` (compile 521a230cfde14aa5db57) \u2014 score and instruction diff unchanged, so type/extern change alone does not remove the addiu. Compiler profiles measured via compiler_experiments on revision 6d0713acb2128898b119: sn-n64-272-0001 -O1 5945, sn-n64-272-0001 -O2 4642, gcc-2.7.2-kmc -O2 4183, gcc-2.8.1-pm-sn-as -O2 4003 (best). gcc-2.8.1 diff still has frame/regalloc issues: it uses -0x20 and $t3 instead of $a2/$v1. No exact profile yet; a score-0 trial under gcc-2.8.1-pm-sn-as should be suggested() for this function only.\ncompiler_experiments with D_80000000 typed as Words16 and direct struct assignment; profiles sn -O1/-O2, KMC -O2, gcc-2.8.1 -O2\nNo assembly change from struct typing; gcc-2.8.1 -O2 improved score from 5945 to 4003 but still -0x20 frame and addiu %lo(D_80000000) extra instruction",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796022079.719095,
+  "score_before": 5945,
+  "score_after": 5945,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "Profile probe: this saved C scores 4183 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (9 of its 12 nearest matched neighbours were built with it), 5945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1796030555.408569,
+  "score_before": 5945,
+  "score_after": 4183
+ },
+ {
+  "function": "initBootHardware",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Proposed SDK set-aside for OS bootstrap. KMC O2 fixed destination copy increment trial 87a4ea2d274c2c769a17 scored 3813 vs historical same-profile 3963; not a match.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796414462.543757,
+  "score_before": 5130,
+  "score_after": 5130
+ },
+ {
+  "function": "initBootHardware",
+  "text": "[Released without compiling it once; notes not checked by a compile.] SDK set-aside already proposed; KMC O2 diagnostic only. Real u64 multiply/divide and first vector copy spellings did not beat the earlier 3813 corrected-loop trial. Next step: combine literal first vector destination with corrected loop if SDK proposal is declined, then inspect TV-type and final register lifetimes.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796427112.092235,
+  "score_before": 5130,
+  "score_after": 5130
+ },
+ {
+  "function": "initBootHardware",
+  "text": "SDK bootstrap set-aside already proposed. Saved 5130\u21924125: correct copy destination increment, paired clock stores, explicit hi/lo arithmetic, reset flag loaded before clock pair store, and one TV-type read. KMC O2 diagnostic 3363 (5c398a40d785f039e6a8); literal first vector address 3413 and worsens applied profile too. Remaining differences center on vector stores, register lifetime for cart address, and scheduler placement around the return value stores.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796432146.829453,
+  "score_before": 5130,
+  "score_after": 4125,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "SDK proposal already pending. KMC O2 cart address reuse improved 3363\u21923275 (41bb77cc1bede8e84328), applied profile worsened to 4902. Literal first vector scored 4175 from 4125; aggregate word-array and typed extern declaration alone unchanged. Main first-copy mismatch is extra relocation addiu for its destination.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796434187.552598,
+  "score_before": 4125,
+  "score_after": 4125,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "4125\u21923305 by retaining cart entry value for call and ordering source increment/count decrement before destination store. KMC O2 diagnostic 3148 (11cc00c9923eebeb4614). Direct typed first-vector assignment and builtin memcpy unchanged; explicit field stores worse. SDK proposal already pending. Next step: check 64-bit clock divide prototype against func_800753C0 and trial native u64 arithmetic with this compiler rather than four explicit word arguments.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796435295.8032792,
+  "score_before": 4125,
+  "score_after": 3305,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "SDK review already pending. Native u64 product/ABI divide worsened 3305\u21924005; independent literal vector and split clock stores scored 3355, 3545 and 3515. Target first vector groups three loads before three stores, with relocation on each store and no address addiu. Next: test a first-copy aggregate with only the initial three words in a struct and the final word accessed as a separate symbol.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796483191.935509,
+  "score_before": 3305,
+  "score_after": 3305,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "SDK review already pending. Improved 3305\u21923260 by reading the MMIO status before flag store and staging last two vector patch loads. First-vector Words12 copy and split direct stores scored 3625 and 4710. Target source traversal updates pointer before each absolute patch store; explicit load/increment/store moved the region in the right direction but worsened overall.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796484811.235261,
+  "score_before": 3305,
+  "score_after": 3260,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "SDK review already pending. Direct extern struct and __builtin_memcpy preserve the unwanted relocation-bearing address addiu at 3055; a literal base improves that region but overall scores 3105. Splitting the cart guard and using a literal cart base scored 3762. Next: test the first vector as a 12-byte aggregate followed by a separate symbolic fourth store under the closer KMC profile.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796486044.11651,
+  "score_before": 3055,
+  "score_after": 3055,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "SDK review pending. Twelve-byte first vector plus symbolic fourth store retains relocation-bearing ADDIU and adds a separate source LUI: 3375 active, 3383 KMC O2. Literal volatile fourth word worsens to 3620.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796491192.776078,
+  "score_before": 3055,
+  "score_after": 3055,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "SDK review pending. Explicit three-word staging then symbolic fourth store, with or without volatile source, both scored 4420 vs verified 3055. First mismatch remains redundant relocation-bearing ADDIU for first destination.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796494924.84244,
+  "score_before": 3055,
+  "score_after": 3055,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "SDK review already pending. Best still 3055. Replacing the first vector copy with three explicit staged scalar loads and separately named destinations scored 4460; spelling the divide argument as a real u64 multiplication and two u64 arguments scored 3960, although it improved a local region. Extra ADDIU for the first vector destination remains.\nSeparately named scalar destination stores, and a true 64-bit multiply/call.\n4460 and 3960 respectively versus 3055; the multiply trial has a locally improved diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796505793.759189,
+  "score_before": 3055,
+  "score_after": 3055,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "SDK review already pending. First copy as *(Words16 *)0x80000000 removes the extra ADDIU and gives the target register/order shape, but loses symbolic HI/LO and scores 3105 vs saved 3055. Volatile symbolic destination 3860; aligned aggregate 7140.\nSubstituted absolute address for symbolic first aggregate destination; also tried volatile and aligned aggregate variants.\nAbsolute form removes the extra ADDIU but changes relocatable operands; none improved saved 3055.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796507869.420095,
+  "score_before": 3055,
+  "score_after": 3055,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "SDK set-aside already proposed. Staging load, pointer increment, store for the first three vector-patch words improved SN 0001 from 3055 to 2875; extending it to the remaining words scored 3360. KMC O2 diagnostic 89f64e6fe35d214f4cbc scored 2783. The first aggregate copy still builds the whole destination address instead of using its low relocation on each store.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796527177.460761,
+  "score_before": 3105,
+  "score_after": 2875,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "SDK set-aside already pending. Split first vector into four explicit extern word stores (4280), named struct fields (unchanged 2875), and literal first vector destination (2925, localized improvement). Target uses one shared HI for four LO-relocated stores, unlike the saved aggregate's standalone address addiu.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796530651.012127,
+  "score_before": 2875,
+  "score_after": 2875,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "SDK set-aside already proposed. Reverified 2875. Literal first vector destination 2925 (regional improvement), if/else with single clock store 3100, ternary 3545, preloading MMIO pointers 3992.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796532952.279915,
+  "score_before": 3545,
+  "score_after": 2925,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "OS bootstrap SDK set-aside already proposed by prior worker. Rechecked 2875; destination postincrement was byte-neutral. Literal first vector destination removes the symbol low-half materialization locally but scores 2925; volatile/individual scalar forms were worse. Preserve named-symbol base pending SDK review.\nFirst exception-vector destination as literal, volatile aggregate and scalar words; destination copy postincrement.\nLiteral was regionally better but globally +50; loop postincrement unchanged.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796536113.051927,
+  "score_before": 2875,
+  "score_after": 2875,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "SDK set-aside already proposed. Active score 2875 remains. Four-u32 prototype and register hints for clock words are byte-neutral, two-u64 prototype with reconstructed dividend scores 3695; reversing reset read/store scores 3115. First vector destination literal scores 2925, removes low-half addiu but changes relocation-based addressing.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796537306.685462,
+  "score_before": 2875,
+  "score_after": 2875,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "SDK set-aside already proposed. Merging TV-type assignments via one local clock temp scored 3505 vs historical 2875; restored saved best. Vector copy retains extra low-half materialization when naming D_80000000; prior literal tried and worse overall.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796540068.81837,
+  "score_before": 2875,
+  "score_after": 2875,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "Already proposed for SDK set-aside; baseline remains 2875. Single TV ternary 3495, split return stores 3115, reversed clock word declarations 2895, volatile cart comparison with preassigned addresses 3942. First extra vector destination %lo addiu remains; tail pointer increments and erratum-style branch/epilogue scheduling remain. Next step: isolate source/flag trial on split vector copy using a pointer derived from aligned integer base with explicit per-vector offsets.\nSingle TV ternary, split return stores, swapped clock word declarations, cart volatile and preassignment.\nNone beat 2875; cast dest to cart address type and volatile loop source were code-neutral.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796542448.19399,
+  "score_before": 2875,
+  "score_after": 2875,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "SDK set-aside already proposed. Literal-base vector array removed extra materialization but lost the first store relocation and scored 2925; volatile named base scored 7970. Restored saved 2875.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796544626.648625,
+  "score_before": 2875,
+  "score_after": 2875,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "[Released without compiling it once; notes not checked by a compile.] SDK set-aside already proposed. Declaring D_80000000 as a Words16 object and assigning without cast remains 2875, so it does not address the extra base materialization.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796546399.2772238,
+  "score_before": 2875,
+  "score_after": 2875
+ },
+ {
+  "function": "initBootHardware",
+  "text": "SDK review already pending. A common clock-result temporary scored 3505, not an improvement over 2875. First mismatch remains addiu of the signed-low relocation before the vector copy. Try source staging of the first vector as individual word transfers with relocation only on first store.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796547294.6334772,
+  "score_before": 2875,
+  "score_after": 2875,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "SDK review already pending. Word-wise stores (4425) and volatile-source word-wise stores (4240) worsened vector copying; the literal 0x80000000 struct copy removes the extra addiu but scored 2925 vs saved 2875. Explicit split increments at the two 0x194/0x198 stores on the literal candidate worsened it to 3415. Next step: try hoisting the register and cartridge pointer setup before the compound condition and using the same pointer for the magic-word load.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796549009.135861,
+  "score_before": 2875,
+  "score_after": 2875,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "SDK set-aside already proposed. Literal first vector destination 2925; explicit scalar/volatile copies worse; offset loop 2880 against saved 2875. First vector copy still inserts destination addiu before the three loads. Next step: if SDK review declines, test a direct struct copy to the first vector at a small-data placement threshold, looking specifically for shared-base %lo stores rather than an extra destination addiu.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796553478.109586,
+  "score_before": 2925,
+  "score_after": 2880,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "[Released without compiling it once; notes not checked by a compile.] SDK review previously proposed. The handoff's small-data test (KMC -O2 -G16) regressed to 9273. as0004 -O2 scored 3242; IDO 5.3 -O2 failed to compile. Baseline unchanged.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796555574.785423,
+  "score_before": 2875,
+  "score_after": 2875
+ },
+ {
+  "function": "initBootHardware",
+  "text": "SDK review already proposed. Direct u64 multiplication/division under active profile scored 3930 vs saved 2875 and emitted unresolved __udivdi3. Recovered saved best; first vector destination still gains an extra addiu.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796557470.143455,
+  "score_before": 2880,
+  "score_after": 2880,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "SDK review already proposed. First vector destination has unwanted addiu. Named scalar stores (4255) and volatile indexed stores (3570) both regressed versus verified 2850; did not change saved C.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796568451.687686,
+  "score_before": 2880,
+  "score_after": 2880,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 28; 41 differing rows (13 register, 1 branch target, 6 operand, 15 reordered, 5 inserted, 1 deleted; advisory).\nTarget: \nCandidate: addiu $a2, $a2, %lo(D_80000000)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $v0, $v0, %lo(func_8007F720)\n  = lui $a2, %hi(D_80000000)\n> T:  | C: addiu $a2, $a2, %lo(D_80000000)\n  = lw $v1, ($v0)\n  = lw $a0, 4($v0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796569416.2402902,
+  "score_before": 2880,
+  "score_after": 2725,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "Verified saved score 2725; SDK review already proposed. The first vector block still materializes the destination LO before the loads instead of using relocated displacements on stores. Absolute base scored 2775, builtin memcpy emitted identical output, and explicit copy object scored 3856. GCC 2.7.2 KMC -O1 at identical ABI is a better diagnostic (2245, receipt 40b21c40db421cb44c1e), not exact or applied.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796570389.283788,
+  "score_before": 2725,
+  "score_after": 2725,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
+ },
+ {
+  "function": "initBootHardware",
+  "text": "2500 saved (2725 at claim). Vector copy still forms full destination pointer; scalar/manual and volatile alternatives regressed, typed extern unchanged. KMC -O1 gave diagnostic 2070 on prior 2550 source (68e1563e414d11f26603); as0004 matched baseline, KMC O2 worse. SDK review already proposed. An 80-child schedule/temporary chain did not improve 2500.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796571811.593944,
+  "score_before": 2725,
+  "score_after": 2500,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
  }
 ]
