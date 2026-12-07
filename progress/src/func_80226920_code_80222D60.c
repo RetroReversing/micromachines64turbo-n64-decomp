@@ -61,7 +61,7 @@ extern u8 menuRefreshFlag;
 typedef struct { char pad[0x8460]; s32 countdown; char pad2[0x28c]; s32 previous; } OverlayState;
 #define D_80228460_code_80222D60 (((OverlayState *)0x80220000)->countdown)
 #define menuSelectedItem (((OverlayState *)0x80220000)->previous)
-#define D_802288C0_code_80222D60 (*(u8 *)0x802288C0)
+extern u8 raceEntryOrder[];
 
 s32 func_80226920_code_80222D60(void) {
     s32 var_s0;
@@ -119,7 +119,7 @@ s32 func_80226920_code_80222D60(void) {
                 initSlotSelectMenu(1, 0);
                 break;
             case 7:
-                initSlotSelectMenu(0, *(&D_802288C0_code_80222D60 + selectCursor));
+                initSlotSelectMenu(0, raceEntryOrder[selectCursor]);
                 break;
             case 11:
                 D_80228460_code_80222D60 = 6;
@@ -194,9 +194,7 @@ block_52:
         initHudPanel(&D_800BBBC4, 3, 1, 1, var_v0_3, 8, 0x9CU, 0x20U);
         initCenteredHudPanel(&D_800BBB8C, (s32) &raceEndPanelImage, 3, 0, 0U, 0xAAU, -0x52, 0x3C, 0x40, 0x14);
         initCenteredHudPanel(&D_800BBB54, (s32) &raceEndPanelImage, 3, 0, 0U, 0xAAU, -0x52, 0x5C, 0x40, 0x14);
-        M2C_FIELD(&menuToggleFlag, u8 *, 0) = 0U;
-        M2C_FIELD(&menuToggleFlag, s8 *, -5) = 5;
-        M2C_FIELD(&menuToggleFlag, s8 *, -6) = 0;
+        do { var_a0 = (s32)&menuToggleFlag; } while (0); M2C_FIELD(var_a0, u8 *, 0) = 0; M2C_FIELD(var_a0, u8 *, -5) = 5; M2C_FIELD(var_a0, u8 *, -6) = 0;
 block_45:
         do { startMenuAnim(&D_800BBE04, 2, 0xF, 0, var_v0_3, 0, 1); } while (0);
         playSfx(9);
@@ -289,6 +287,8 @@ block_75:
     default: {
         u8 *state;
         goto tail_loaded;
+    case 9:
+    case 10:
 block_76:
         temp_v1_2 = D_800BBE09;
 tail_loaded:

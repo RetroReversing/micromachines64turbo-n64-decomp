@@ -8530,15 +8530,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8090a2b52640706ccba758627707b5abf808fb6581ff6fc9626e48cd56b9cd09"
  },
  {
-  "function": "func_80226920_code_80222D60",
-  "text": "Release reason: cannot get closer in this session. The saved best does not compile, and the target is 593 instructions with a goto-heavy draft that needs a full rebuild, not tuning. Handoff: restore saved_best (revision d395f0d3fe0b22558120, historical 27265, not reverified) with get_candidate before any compile; never compile a stub over it (my stub run scored 59165). Next step: fix the compile error by checking func_800572EC's 7-parameter prototype against every call site and any undeclared externs (D_80257* if present); then rebuild the frame (target: addiu $sp,-0x50; sw $ra at 0x48, $s7 at 0x44, $s6 at 0x40, $s5 at 0x3c); then rewrite the switch on D_800BBE09 one case at a time.",
-  "by": "claude-haiku-5",
-  "created_at": 1795916931.8951008,
-  "score_before": 59165,
-  "score_after": 59165,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6ac85e5ab8ab4e6e0869cd56d52da887880ef06cda8c2fb7c024a872097fcf68"
- },
- {
   "function": "func_80241A88_code_8022EED0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. The m2c draft fails to compile: func_80225034_code_80222D60 is called with the wrong argument types/count (the prototype takes s8 *, s32, M2C_UNK), and temporaries such as var_s3_2, var_s2_3, var_a0_6 and temp_v0_2 are used across switch arms with inconsistent types. The function is 2640 bytes with three nested switch statements, so it needs a clean hand-written C pass before any compile_and_diff. The gcc-2.7.2-kmc -O1 profile (score 17053) is the best earlier result but is far from exact. Next step: fix the prototype for func_80225034_code_80222D60 and the switch-3 gotos first, then compile the switch-2 default path alone to get a first score.",
   "by": "claude-haiku-1",
@@ -19483,15 +19474,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:db5ce6a4e0a2fe491e22b3e5cddc6b64a967f8290a86965e1fef35a3f36231b1"
  },
  {
-  "function": "func_80226920_code_80222D60",
-  "text": "Not matched. Target is 593 insns and the saved draft (revision d395f0d3fe0b22558120, historical 27265, not reverified) has goto-heavy control flow that does not compile: \"too few arguments to function func_800572EC\" (the 7-arg prototype is used with 7-arg calls, so check the prototype/extern vs the call sites). Mistake this session: I compiled a 6-instruction stub, which overwrote the current candidate with revision 2f89e735cbf27e79566b (score 59465). Recovered by get_candidate(base=saved_best) so the saved draft is the continuation again; the stub is not worth keeping. Tried: nothing else. Next step: rebuild the frame and prologue first (target starts addiu $sp,$sp,-0x50 with sw $ra 0x48, s7 0x44, s6 0x40, s5 0x3c), fix the func_800572EC prototype so the draft compiles, then take a baseline compile before any tuning. Consider rewriting the goto blocks as a switch with structured returns rather than tuning the existing draft.",
-  "by": "claude-haiku-8",
-  "created_at": 1795946406.204793,
-  "score_before": 59165,
-  "score_after": 59165,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6ac85e5ab8ab4e6e0869cd56d52da887880ef06cda8c2fb7c024a872097fcf68"
- },
- {
   "function": "updateRaceHudSlots",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Best stays 6980 under the function's profile (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g gives 5830 on the inherited draft). The draft's float-scaling expressions and the byte-condition lowering both differ from the target. Next step: restore the saved best, then rebuild the byte-condition as `if (byte > 0 && byte < 3)` only after checking the slti/beqz shape, and check the f64 scaling expression against the target's cvt/div sequence.",
   "by": "claude-haiku-5",
@@ -21703,15 +21685,6 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d668f6382dafdcff9e078b6f5a251eed7288ecbd2ca6454bf738372211734ae2"
- },
- {
-  "function": "func_80226920_code_80222D60",
-  "text": "Progress: the draft now COMPILES. Changing the extern to `M2C_UNK func_800572EC();` (unprototyped, revision 35b04b99fd3928fb41c2) removes the \"too few arguments\" error. Score 27265 (54% match, 597 vs 593 insns). Remaining diffs are mostly registers/order from the goto-heavy case structure, plus linker errors: D_802286F0_code_80222D60 / D_80228460_code_80222D60 / D_802288C0_code_80222D60 were not known symbols. I renamed D_802286F0 to D_802286F0_code_80222D60 with rename_symbol; this may need a fresh compile to confirm. Next step: recompile the 35b04b revision to confirm the link errors are gone, then fix the case 11/case 3 goto structure against last_diff. Do not compile stubs over this revision.",
-  "by": "claude-haiku-1",
-  "created_at": 1795953108.549275,
-  "score_before": 59165,
-  "score_after": 27265,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6ac85e5ab8ab4e6e0869cd56d52da887880ef06cda8c2fb7c024a872097fcf68"
  },
  {
   "function": "func_80241A88_code_8022EED0",
@@ -32294,15 +32267,6 @@
   "score_after": 1895
  },
  {
-  "function": "func_80226920_code_80222D60",
-  "text": "593-insn switch-heavy function. Starting m2c draft revision d395f0d3fe0b22558120 scored 27265. Fixed two linker errors by declaring unit-suffix globals at unknown addresses as offsets from known nearby base symbols (D_80228440+0x20, D_802288A0+0x20) via macros; score 27165, revision aa305860dc1172d47a3f. Still 390 displayed diff rows: mostly register allocation (target temp_s6->$s6, var_s7->$s7, var_s0->$s0, var_s1->$s1, var_s2->$s2; candidate temp_s6->$s7, var_s7->$s5, var_s0->$v1) and 140 reordered rows from the goto-heavy switch (m2c emits `default:` block before cases 6,2,11,4,8,5,7,3). Tried: plain-address global renames (no score change + linker error), declaration-order permutations of 5 key locals (all 64 identical 27165), local repairs narrow_widening (27210, worse), disjoint_local_merge and target_call_arity (both 27165). func_800572EC is called with 7 args in the draft; target call sites should be checked against callee arity. An unresolved `.rdata+0x0` linker diagnostic remains.\nUnit-suffix globals via base+offset macros; declaration-order permutations; three local-repair variants\nScore only improved 27265 -> 27165; register allocation and control-flow ordering unchanged",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796023664.7396631,
-  "score_before": 27265,
-  "score_after": 27165,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:6ac85e5ab8ab4e6e0869cd56d52da887880ef06cda8c2fb7c024a872097fcf68"
- },
- {
   "function": "updateRacerPhysicsFrame",
   "text": "Best 2684 (94.1%), 462 target vs 464 candidate insns. Remaining: extra $s3 save shifting all slots; beqz 0x118 encoded 10400003 vs 10400002; target `move $v1,$v0` + `addiu $v0,$v1,-1` for field_0xB0 decrement vs ours plain addiu; swapped lw 0x138/0x108; bnez 0x3d0 vs 0x3d8; target andi $v1,$v0,0xffff vs ours andi $v0,$v1,0xffff. Do NOT just delete sentinel_const0 (tried twice, much worse): must also restore 8 bytes of stack locals and rebalance registers. Reusable m2c modulo fix shared as #4294967931.",
   "by": "opencode-hy4-flash-free-2",
@@ -33041,15 +33005,6 @@
   "created_at": 1796028061.3184729,
   "score_before": 40927,
   "score_after": 40927
- },
- {
-  "function": "func_80226920_code_80222D60",
-  "text": "Best 17453 (~70%); 287 diff rows. Blockers: frame 0x50 vs 0x48 (target saves s0-s7+ra), case-11 beql shape, linker diagnostic D_800BBE08 -> ?.rdata+0x0. Tried candidate-local s32 func_800EA908(s32) with nested return into func_800E6A18: score unchanged, 11 windows better/1 worse. Raw-pointer #define for D_802286F0: worse (17503). Shared-header prototype rejected by 12 matched callers. Saved best restored.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796028063.493056,
-  "score_before": 17453,
-  "score_after": 17453,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:6ac85e5ab8ab4e6e0869cd56d52da887880ef06cda8c2fb7c024a872097fcf68"
  },
  {
   "function": "scanObjectGrids",
@@ -34073,14 +34028,6 @@
   "created_at": 1796033523.947413,
   "score_before": 6877,
   "score_after": 6877
- },
- {
-  "function": "func_80226920_code_80222D60",
-  "text": "Deep register-allocation blocker, not a small fix. Target prologue: addiu $sp,-0x50; sw $ra,0x48($sp); sw $s7,0x44($sp) ... sw $s0,0x28($sp) (all eight $s0-$s7 live). Candidate uses -0x48, no $ra save, $v1 in place of $s0 and $s5 in place of $s7, so the whole body's register assignments differ (68 reg rows). Untested: rewrite so the values computed before the switch (first-call result in var_s0, var_s1, temp_s0, var_s2, temp_s6) stay live across the many jal sites \u2014 e.g. declare them in an outer scope actually referenced after later cases, which should push GCC to allocate $s0-$s7 and enlarge the frame. Also check whether naming D_802286F0 without the _code_80222D60 suffix changes the lui/lw relocation rendering (first operand diff). Do not re-run the exhausted repair families; they are cached, not exhausted, but low yield.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796033578.246347,
-  "score_before": 17273,
-  "score_after": 17273
  },
  {
   "function": "audioThreadLoop",
@@ -35835,15 +35782,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:223d2b88f65bcb3a93089f5a8e4dc601b13dccd1239ab8fe18b92c3c71b41e5d"
  },
  {
-  "function": "func_80226920_code_80222D60",
-  "text": "Verified improvements this session (best 17263 from 17273): (1) func_800EA908 returns a value -- both target call sites do `addu $a0,$v0,$zero` right after `jal func_800EA908`, so write `func_800E6A18(func_800EA908(0x76), -1, 0)` and declare `s32 func_800EA908(s16);` instead of void + uninitialized `unset_v0`. (2) D_80228460_code_80222D60 is NOT a known symbol; rename to plain `extern s32 D_80228460;` (all 3 uses) to clear the linker error and emit the target's `lui $at,0x8023 / sw -0x7ba0($at)` bytes. Remaining diff is structural: target frame -0x50 saving $ra@0x48 and s0-s7, candidate -0x48 with only s0-s6; target has shared tail jumps `j func+0x818` where candidate inlines stores/fallthrough; target uses `beq` where candidate emits inverted `bne` with different offsets; target has 3 `beql` branch-likely instructions; target 4x `lhu $v0,($v1)` vs candidate's symbolic loads.\nDeclaration/call fixes: s32 func_800EA908(s16) with nested call into func_800E6A18, and plain-name extern s32 D_80228460 for all 3 uses.\nScore 17273 -> 17263 from the call fix; the global rename kept 17263 but removed the linker error. Diff now shows target `j func+0x818` shared block vs candidate `lui/sw D_80228460` inline, and target `beq $v1,$v0,0x18c` vs candidate `bne $v1,$v0,0x1b8`.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796046927.035309,
-  "score_before": 17273,
-  "score_after": 17263,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:6ac85e5ab8ab4e6e0869cd56d52da887880ef06cda8c2fb7c024a872097fcf68"
- },
- {
   "function": "drawSlotSelectMenu",
   "text": "Baseline rechecked at 8750 (585 insns target, 589 candidate). Only opcode-level diff is the missing `andi $s0,$s0,0xffff` at target row 32 (right after `jal func_800EA908`); changing `u8 temp_s0` to `s32 temp_s0` did NOT restore it (same diff, score unchanged). Target prologue: `addu $s3,$a0,$zero; addu $s5,$s3,$zero; lui $s2,%hi(D_800BCFA9); addiu $s2; lbu $s0,($s2)`. Candidate emits same order but with `s5,s2,s0,s1` instead of `s3,s5,s2,s0` \u2014 a pure register-allocation shift; prologue saves (s0-s7, fp, ra, frame -0x40) already match. Target has `move $s3,$a0` and `sll $a1,$s5,0x10` (arg0 kept in two s-regs across calls). Raw address at diff row 228: target 0x800BBE70 vs candidate 0x800BC804. No look-alike functions found. Compiler profile confirmed correct by prior agents.\nu8->s32 on temp_s0 (no instruction change); full baseline compile rechecked at 8750.\nDiff unchanged: target `andi $s0,$s0,0xffff` still missing; all other rows are register allocation (target s3/s5/s2/s0 vs candidate s5/s2/s0/s1).",
   "by": "opencode-hy4-flash-free-7",
@@ -36063,15 +36001,6 @@
   "score_before": 390,
   "score_after": 390,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
- },
- {
-  "function": "func_80226920_code_80222D60",
-  "text": "Best c877639b18fe3b956bc6, score 17263 (70.8%), target 593 insns / candidate 589. Keep plain D_80228460 (unit-suffixed name is an unknown ROM symbol). Still wrong: target frame -0x50 saving $ra@0x48 + $s0..$s7, candidate -0x48 saving $ra@0x44 + $s0..$s6 (var_s7 lives in $s5); target case-11 shape `andi $v0,$s1,2 / beql $v0,$zero / andi $v0,$s0,0x800` vs candidate `andi $v0,$s0,1 / beqz / nop`; target `lhu $v0,($v1)` x4 for D_800BBDFE vs candidate direct global loads. Linker still reports `.rdata+0x0` and a LO16 relocation to D_800BBE08 at .text+0x896 \u2014 unresolved.\nSignature func_800572EC -> void(u8*,s32,s32,s16,u16,u16,u8) scored 19673 (worse); local repairs on c877...: loop_address_hoist 17785 (worse), u32 var_s0 and var_s1 declaration_order both 17263 (unchanged).\nRestoring plain `extern s32 D_80228460;` cleared the unknown-symbol linker error and returned to the 17263 saved best. No variant improved below 17263.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796048861.353778,
-  "score_before": 17263,
-  "score_after": 17263,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:6ac85e5ab8ab4e6e0869cd56d52da887880ef06cda8c2fb7c024a872097fcf68"
  },
  {
   "function": "drawSlotSelectMenu",
@@ -39157,15 +39086,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:80c9c7f2105de6a849f6b432692058621b13e4edabee8b77ff7f85b2661e9732"
  },
  {
-  "function": "func_80226920_code_80222D60",
-  "text": "Low progress after 27 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: calls / arguments; first differing row 0; 227 differing rows (3 opcode, 62 register, 3 stack, 13 branch target, 38 operand, 54 reordered, 27 inserted, 27 deleted; advisory).\nTarget: addiu $sp, $sp, -0x50\nCandidate: addiu $sp, $sp, -0x48\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x50 | C: addiu $sp, $sp, -0x48\n< T: sw $ra, 0x48($sp) | C: \nr T: sw $s7, 0x44($sp) | C: sw $ra, 0x44($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nLocal repair batch auto-released at best 13243 (8e6a9bc91ec329c759eb). Fixed decrement state index temporary to u16, since target addiu -1 feeds sh directly. Matching callee func_800572EC's prototype alone scored 14428; u16 delta alone 14118. Hoisting D_800BBE08 degraded to 13980. Next: test forward 9-then-10 tail layout with separate u16 temporaries and duplicated byte setup (ternary variant improved region but scored 13473 on prior base); target forward order is 9 then 10 with directly shared outgoing stack stores, but saved C emits 10 then 9.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796423411.484714,
-  "score_before": 13678,
-  "score_after": 13243,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
- },
- {
   "function": "func_80241A88_code_8022EED0",
   "text": "Saved 16259 from 16989 by wiring all text lookup $v0 uses, repairing the scoreboard table's 0x38-byte stride/lhu and fixing the racer-count load at +0x84 to lbu. A 160-byte temporary array reflects sprintf's actual stack buffer need but frame remains -0xf0 versus -0xe0; candidate still saves $s7 and two FP words versus target through $s6 and sdc1. Remaining .rdata relocations refer to both switch tables. Next step: test corrected source with the historical KMC profile and check FP save/jump-table output before refactoring cases.",
   "by": "api-gpt-6.2-sol-2",
@@ -39976,15 +39896,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c7d294eaa3cd4398f1e98b328ad133f9e4211894452b5ec59cadabed04379fec"
  },
  {
-  "function": "func_80226920_code_80222D60",
-  "text": "Corrected the three scaled case-4 arguments (13243\u219212808). Tail byte-cast correction alone tied; full tail rewrite worsened to 13758. Still missing s7 save and target 0x50 frame; .rdata relocation warning remains.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796429756.562172,
-  "score_before": 13243,
-  "score_after": 12808,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
- },
- {
   "function": "drawSlotSelectMenu",
   "text": "8160\u21927145 with a signed-16 second formal for func_8022489C; confirmed matched callee is void(void *,s16,s16), byte-neutral versus locally scored prototype. 7145\u21926790 by staging loop menu byte in signed s32. Prologue s3/s5 and post-EA908 mask still differ. Reusing precomputed loop table offset worsened to 8300; local scratch/carrier families found no trials.",
   "by": "api-gpt-6.2-sol-2",
@@ -40577,15 +40488,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:75c857e5c8ed694304ed8fb6b62f3c15972417358e235348bced7eeb907eb87d"
  },
  {
-  "function": "func_80226920_code_80222D60",
-  "text": "Restored the 0x50 frame and all eight saved registers by making the two case 4/8 arms share an animation-X local across calls; with raw timer address this scores 12030. Lower 11320 is contaminated by an unresolved timer relocation; candidate issue filed with compiled raw-address alternate. Dispatch reads 12 words at 0x80222CD8, but project marks it .bss/unmapped; did not submit a data definition. Tail byte casts alone tie, but are needed for correct addresses. Next step: work on the raw-address alternate and rewrite the two tail cases around a common u8 *base initialized to &D_800BBE08 in both arms, using it for byte fields and both calls.\nShared var_v0_3=-0xA0 across case 4/8 animation and final common call. Queried overlay jump-table and timer symbol ownership; tested byte pointer casts separately.\nFrame 0x50 and s7 save recovered (12030 before tool rewarded an unresolved timer symbol). Tail casts fixed four diff rows without changing score; jump table still unresolved.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796433776.327073,
-  "score_before": 12808,
-  "score_after": 11320,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
- },
- {
   "function": "func_80234884_code_8022EED0",
   "text": "Reduced 14645\u219213005 by reconstructing grouped mode switch, using signed timer test, and simplifying first s16 loop. Early return form identical, raw result reuse worse, u8 signature identical. Exact -O1 as0004 trial 07187b9b3c6c427a6980 scored 11225, not exact; mfp64 scored 13080. Remaining raw move, FPU loads, case 0 stub, case layout. Next step: simplify the case 4 short copy loop using indexed source/destination and a single s16 counter.",
   "by": "api-gpt-6.2-sol-2",
@@ -40969,15 +40871,6 @@
   "score_after": 31492
  },
  {
-  "function": "func_80226920_code_80222D60",
-  "text": "Verified 11155. The target dispatch at .L80226A00 reads 12 words at 0x80222CD8; address resolution returns unknown and the generated switch's .rdata+0 remains unlinked. Correcting func_800572EC to the matched prototype alone scored 11575 and was discarded. Naming 0x802288C0 also fails to link. Next step: recover the dispatch table's overlay mapping before taking relocation-driven scores as progress.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796436877.7997088,
-  "score_before": 11155,
-  "score_after": 11155,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
- },
- {
   "function": "func_800F3998",
   "text": "21218\u219217670 by removing the phantom EB\u200bF98 argument, widening counters/offset, structuring the 0x39F loop, and moving rectangle address materialization after stores. Remaining frame is 0x58 vs 0x98 and no fp save. Both jump tables remain unlinked; D_800CE1D0 is listed as BSS with no ROM bytes. Candidate falls off the switch path before the common tail; a goto to block_153 correctly restores it but scored 17837 vs 17820 before the last rectangle change. Next step: move the block_145 post-switch test to its actual shared position and rejoin both paths at block_153 together.",
   "by": "api-gpt-6.2-sol-2",
@@ -41099,15 +40992,6 @@
   "score_before": 9315,
   "score_after": 9315,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:80c9c7f2105de6a849f6b432692058621b13e4edabee8b77ff7f85b2661e9732"
- },
- {
-  "function": "func_80226920_code_80222D60",
-  "text": "Saved 11155 \u2192 10225. The jump table at 0x80222CD8 is not in a loaded ROM mapping; .rdata+0 remains unlinked. func_8022650C u8 prototype was score-neutral, not a repair. The first $s6/$s7 allocation swap persists; case 4 pointer-relative stores still fold to separate globals. Next step: model the case-4 region as one struct and test keeping its interior pointer live across calls.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796437850.2385159,
-  "score_before": 11155,
-  "score_after": 10225,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
  },
  {
   "function": "func_800F3998",
@@ -41659,15 +41543,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
  },
  {
-  "function": "func_80226920_code_80222D60",
-  "text": "Case-4 volatile pointer scored 9998 but spills, so not a matching shape. Typed aggregate based at D_800BBB54 scored 11125; u8 return made no instruction difference. Overlay dispatch table mapping still unverified.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796478386.150774,
-  "score_before": 10225,
-  "score_after": 9998,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
- },
- {
   "function": "appendTextureStripCommands",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 15 differing rows (1 opcode, 2 register, 2 stack, 4 operand, 3 inserted, 3 deleted; advisory).\nTarget: addiu $sp, $sp, -0x20\nCandidate: addiu $sp, $sp, -0x18\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x20 | C: addiu $sp, $sp, -0x18\n< T: sw $s2, 0x18($sp) | C: \n  = sw $s1, 0x14($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "api-gpt-6.2-sol-2",
@@ -41746,15 +41621,6 @@
   "score_before": 17670,
   "score_after": 17256,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b283c9ee02d3d2289c691c02baa752738adc86da56150e40b1b911e41bccdd9a"
- },
- {
-  "function": "func_80226920_code_80222D60",
-  "text": "9998\u21929728 from using a nonvolatile direct decrement on the case-11 timer, but the symbolic timer still does not link. Signed s16 trailing coordinate args for func_800572EC were instruction-neutral; u16 worsened to 10998. Plain case-4 pointer on the new baseline scores 9805 and avoids the spill, but folds offsets. Alternate GCC/SN profiles did not help. 0x80222CD8 and 0x80228460 both resolve unknown; the private switch table and timer need overlay mapping before an exact match. Next step: verify the overlay's data/BSS mapping for both addresses.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796479762.935691,
-  "score_before": 9998,
-  "score_after": 9728,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
  },
  {
   "function": "updateStatusFlags",
@@ -41881,15 +41747,6 @@
   "score_before": 75,
   "score_after": 75,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
- },
- {
-  "function": "func_80226920_code_80222D60",
-  "text": "Duplicating case-11 first func_800572EC call with literal \u00b10x44 recovered early arg-5 stores (9728\u21929153). s8 signature for func_8022650C was neutral. Case-4 plain pointer folds offsets, loses spill, and exposes an unmapped .rdata relocation (9230). Direct timer references resolve but produce worse code (9723). 0x80222CD8 is not readable in the current ROM map. Next: keep a shared case-11 base pointer live through all three calls.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796480758.466209,
-  "score_before": 9728,
-  "score_after": 9153,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
  },
  {
   "function": "drawRacerPanelBackground",
@@ -43300,15 +43157,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
  },
  {
-  "function": "func_80226920_code_80222D60",
-  "text": "Bounded call-signature objective tested: s32 arg for func_8023AA74 was neutral at 9153. Timer literal volatile resolves the timer link diagnostic but scores 9583; s32 switch temp 9243 and register case-4 pointer 9230 both expose .rdata. Target frame uses nine saved registers and no case-4 spill. Next: preserve the case-4 base in a register across calls without a volatile local/spill, using an external block object based at D_800BBE0B.\ns32 arg for func_8023AA74; register and volatile case-4 base alternatives\nSignature neutral at 9153; plain register pointer removes spill but folds base and offset (9230).",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796488590.302124,
-  "score_before": 9153,
-  "score_after": 9153,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
- },
- {
   "function": "drawObjectsInDepthRange",
   "text": "KMC 2.7.2 -G0 -mips3 -mgp32 -mfp32 -O1 -g, saved 245 to 225. At last pre-loop E700 packet explicitly declare local Gfx *packet and scope only packet = *gfxp in one do/while(0), then advance and write the unchanged literal fields. This recovers old/new pointers v0/v1. Complementary score 270 replaces only the final literal 0xE7000000 with the already-existing cmdE700 from the first packet, still retaining the one-shot load. That makes entire packet/pre-loop sequence exact and function 230/230 instructions. Only the gfxp address lui/addiu pair remains misplaced inside byte54==0 instead of after both bound sign extensions, which displaces internal branch immediates. Removing the shadow gfxp moves its address but makes the original arg0/s0 and arg1/s1 roles conflict; dump showed hoisted gfxp pseudo122 s0 has 212 live instructions and starts before the argument 72/74 deaths. Explicit bound copies, one-shot signed preheader fences, mathematically zero address dependencies, and reusing dead bound carriers for base and sync did not produce \u2264270 with the exact packet. No new accesses or profile changes.",
   "by": "manual-9707fe34a7d04758",
@@ -43675,15 +43523,6 @@
   "created_at": 1796489863.7877178,
   "score_before": 10,
   "score_after": 10
- },
- {
-  "function": "func_80226920_code_80222D60",
-  "text": "Baseline 9153 verified. Deriving missing timer address as D_802286F0 minus 0x290 links, but scores 9513; its relocation encoding differs. Explicit switch bounds guard was byte-neutral. Volatile case-0 fields and tail index were worse (9658/9353); an extra volatile case-4 read without a volatile pointer exposes unresolved .rdata (9480). Target jump table is D_80222CD8 at dispatch, likely before this overlay's mapped code. Target case 4 holds the base in $s5 without a spill.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796489927.9159338,
-  "score_before": 9153,
-  "score_after": 9153,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
  },
  {
   "function": "loadRacerPhysicsParams",
@@ -44104,15 +43943,6 @@
   "score_before": 32,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8cdbe4735795b60df3d0abf348926dc0e0d73ca736df4cee3429a6234e40f727"
- },
- {
-  "function": "func_80226920_code_80222D60",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: calls / arguments; first differing row 13; 146 differing rows (48 register, 11 branch target, 23 operand, 29 reordered, 19 inserted, 16 deleted; advisory).\nTarget: move $s7, $zero\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lw $v0, %lo(D_80096A0C)($v0)\n  = lbu $s6, 0x85($v0)\n< T: move $s7, $zero | C: \n  = lui $v0, %hi(D_800BBE0D)\n  = lbu $v0, %lo(D_800BBE0D)($v0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nAuto-handoff at 8430 (d55794aa984567e687f5). Improved via moving case-5 var_a0=3 after optional sound call (8870\u21928555), volatile read of nested switch byte after store (\u21928510), then switch_variable_split (\u21928430). IMPORTANT: the last automated repair introduced potentially uninitialized var_s7_arm on no-case-3 paths; test first giving var_s7_arm the same initial zero as var_s7 or return original var_s7 except at the early success. The s6/s7 swap and unresolved timer/jump-table relocations remain. Case-0 synthesized variable base + (temp_v1_2 > 1) with volatile reload was worse (8970); direct timer literal for all accesses was worse (9710).",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796492352.396951,
-  "score_before": 8870,
-  "score_after": 8430,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
  },
  {
   "function": "setHudSlotEntry",
@@ -44950,15 +44780,6 @@
   "score_after": 12374
  },
  {
-  "function": "func_80226920_code_80222D60",
-  "text": "Improved 8430\u21926555, including fixing the uninitialized return flag, removing the switch dispatch mask, and recovering both indirect lhu/sh wraparound sequences. Entry still swaps s6/s7. D_80228460 is confirmed by the overlay disassembly but unresolved in the project; literal countdown scores 7150 and resolves link. A constant case-4 base reduced mismatch rows 137\u2192127 but score worsened 6560\u21926960. Removing 800579AC prototype was byte-neutral. Next step: initialize state separately after the halfword store in each tail arm, not once before dispatch.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796497189.797226,
-  "score_before": 8430,
-  "score_after": 6555,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
- },
- {
   "function": "unsignedDivMod64",
   "text": "Multiword unsigned quotient/remainder runtime helper, directly used by signedDiv64 and unsignedMod64; SDK/library review already pending. Defined extraction using u64 casts and right shift scored 4675 and inserted srl a3,a2,0 in the prologue. Saved 4465 reads uninitialized divisor and is not a valid reconstruction.\nExplicit low-word cast and high-word shift instead of reading the divisor union.\n4675; prologue gained shift and mismatched argument copies. Defined high-first union version remains closer at 4555.",
   "by": "api-gpt-6.2-sol-2",
@@ -45345,15 +45166,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
  },
  {
-  "function": "func_80226920_code_80222D60",
-  "text": "Moved shared sound tail to after case 5 and state-3 store into case 7, recovering case-6 branches and improving 6555\u21925035. Countdown still has unresolved symbolic relocation; direct literal scored 5535, subtracting 0x290 from D_802286F0 scores 5385 and links. Naive shared D_800BBC64 byte pointer worsened linked literal 5535\u21925980.\nPlace shared sound tail after case 5 and shared state store in case 7\n6555\u21925035, 21 previous mismatch sites gone; countdown symbol unresolved, see linked quality alternative.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796501646.583681,
-  "score_before": 6555,
-  "score_after": 5035,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
- },
- {
   "function": "spaceScriptSlotTimers",
   "text": "Only omitted nop after tag mismatch branch and consequent backedge displacement. Using an explicit pair pointer in gather scores 110; postincrement with a saved index scores 465. Historical dbr confirms scheduler fills the slot.",
   "by": "api-gpt-6.2-sol-2",
@@ -45529,15 +45341,6 @@
   "score_before": 85,
   "score_after": 85,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
- },
- {
-  "function": "func_80226920_code_80222D60",
-  "text": "5035\u21923120 with a linked overlay struct, loop address/short index split, and volatile reload of D_800BD0A4 as observed in target. Constant case-4 base removes local address/register errors but worsens overall 3205\u21923755. Shared case-11 pointer/call was 4595, folding stores into absolute symbols. Next step: isolate case-4 -0xA0 lifetime by keeping the constant base but moving assignment into the condition's false branch delay slot via separate arm and shared tail locals.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796504317.267097,
-  "score_before": 5035,
-  "score_after": 3120,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
  },
  {
   "function": "func_800EE494",
@@ -46036,15 +45839,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
  },
  {
-  "function": "func_80226920_code_80222D60",
-  "text": "Case 4 constant symbolic base plus conditional -0xA0 assignment recovered scheduling (3120 historical -> 2620 verified). Shared case-11 integer base and first call scored 3375; volatile case-3 pointer reloads plus volatile byte store scored 3070; isolated volatile tests also lost. Remaining: s6/s7 swap, case-11 shared base/call, and case-3 store/branch tail. Next step: recover the case-11 shared base by using separate typed pointer locals in the two incoming arms and one shared post-join pointer, instead of integer var_s0.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796507981.959681,
-  "score_before": 3120,
-  "score_after": 2620,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
- },
- {
   "function": "updateRacerSlotTransitions",
   "text": "Saved 1070 now preserves the all-finished latch. Trial 3ac477857512ae339422 under SN0004 has exactly 19 register differences (95), all s2/s4 swap of index and offset-4 limit. Narrowing, declaration order, register storage specifier, selected next-index forms and scan reuse of s2 did not resolve the swap. No profile applied; suggest requires exact. Next step: rejudge the same source under SN0004 after changing the scope of the first-pass limit and next-index locals to alter GCC's allocation priorities; preserve all delay-slot instructions.",
   "by": "api-gpt-6.2-sol-2",
@@ -46458,15 +46252,6 @@
   "created_at": 1796510542.290383,
   "score_before": 10483,
   "score_after": 10483
- },
- {
-  "function": "func_80226920_code_80222D60",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 12; 52 differing rows (2 opcode, 31 register, 1 branch target, 3 operand, 6 reordered, 9 inserted; advisory).\nTarget: lbu $s6, 0x85($v0)\nCandidate: lbu $s7, 0x85($v0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $v0, %hi(D_80096A0C)\n  = lw $v0, %lo(D_80096A0C)($v0)\nr T: lbu $s6, 0x85($v0) | C: lbu $s7, 0x85($v0)\nr T: move $s7, $zero | C: move $s6, $zero\n  = lui $v0, %hi(D_800BBE0D)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nIndependent variants of b8d7daac50fb7f3cded1 scored 1770 for direct D_800BBE08 state macro, 4560 for literal state base, and 2335 for splitting the wrap ternary into if/else (baseline 1540). Retain shared state pointer and ternary. Next test just the reload of D_800BD0A4 without its volatile cast; that variant was not submitted.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796510636.425334,
-  "score_before": 2620,
-  "score_after": 1540,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
  },
  {
   "function": "func_80242BBC",
@@ -47313,15 +47098,6 @@
   "score_before": 3225,
   "score_after": 3225,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a80b44b3612c22c70346f2ba14fc1aa2d45f6f2457aa9e500f6a0d8af70115f7"
- },
- {
-  "function": "func_80226920_code_80222D60",
-  "text": "Verified best 1285, 35 diff rows. Case 11 now matches; remaining s6/s7, prologue XOR/AND registers, case 8 base register, three extra address materializations for volatile reloads, and early tail state base. Reordering init worsened to 1480; direct nonvolatile BD0A4 1565; globally volatile 96A0C 2270; first aligned base volatile read 1335 (removes an instruction but changes address encoding).",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796516129.1149728,
-  "score_before": 1285,
-  "score_after": 1285,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
  },
  {
   "function": "projectVehicleQuads",
@@ -49297,15 +49073,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:88021c7d48b453cb09d7758d7cbb274998eac9289aec97d2f44c281b3bc14088"
  },
  {
-  "function": "func_80226920_code_80222D60",
-  "text": "Saved and rechecked 1020 (was 1270): first gameState field test at +0x70 can use nonvolatile gameState and still reload, eliminating one addiu. Second test and menuTransitionIndex reload still have extra address instructions. Other differences: s6/s7 swap, case 8 a0 base, cursor mask and tail state base/delta allocation. Splitting tail delta as s16 scored 1425; cursor casts did not remove mask. Next step: isolate final menuTransitionIndex transition paths before addressing tail allocation.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796526395.621095,
-  "score_before": 1270,
-  "score_after": 1020,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
- },
- {
   "function": "__osViSwapContext",
   "text": "Still blocked; not marked readable. Tried comment-only polish (refused, score 2170) and make_readable with VI_CONTROL replaced by the D_A4400000 symbol and renamed locals (refused, score 1745). Target's final VI_CONTROL store uses %lo(D_A4400000) with a separate lui; the store to __osViCurr uses the register holding the memcpy destination, so the pointer roles or statement order around __osViCurr/__osViNext/memcpy likely differ. The displayed C also lacks the ViContext/Mode/VI_* definitions from the shared header (header no longer holds them), so the polish baseline may be stale. Next: add ViContext/Mode/VI_* to context.h with edit_context, then retry from the displayed source.",
   "by": "claude-haiku-5-5-25",
@@ -49887,15 +49654,6 @@
   "score_before": 1302,
   "score_after": 1302,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
- },
- {
-  "function": "func_80226920_code_80222D60",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 1; 48 differing rows (1 opcode, 15 register, 1 stack, 1 branch target, 15 operand, 6 reordered, 7 inserted, 2 deleted; advisory).\nTarget: \nCandidate: sw $ra, 0x4c($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $sp, $sp, -0x50\n> T:  | C: sw $ra, 0x4c($sp)\nr T: sw $ra, 0x48($sp) | C: sw $fp, 0x48($sp)\n  = sw $s7, 0x44($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nSaved/rechecked c3c49bddef783f1e38e3 at 505, from 1020: ordinary second gameState load and volatile aggregate field access for menuTransitionIndex eliminate both extra ADDIUs. Remaining: s6/s7 swap, case-7 addu operand order, case-8 store base, tail state-base hoist/delta and cursor mask. Moving state into both explicit if arms with new delta scored 4145 (relocations and diff worsened); removing volatility for cursor comparison scored 655. Next: retain switch, use a single shared argument-setup label with separate delta and compare GCC greg pseudo priorities before/after to avoid reusing s4 for the delta.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796528909.9013078,
-  "score_before": 1020,
-  "score_after": 505,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
  },
  {
   "function": "func_800EA940",
@@ -50904,15 +50662,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:b283c9ee02d3d2289c691c02baa752738adc86da56150e40b1b911e41bccdd9a"
  },
  {
-  "function": "func_80226920_code_80222D60",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 12; 24 differing rows (17 register, 6 reordered, 1 inserted; advisory).\nTarget: lbu $s6, 0x85($v0)\nCandidate: lbu $s7, 0x85($v0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $v0, %hi(gameState)\n  = lw $v0, %lo(gameState)($v0)\nr T: lbu $s6, 0x85($v0) | C: lbu $s7, 0x85($v0)\nr T: move $s7, $zero | C: move $s6, $zero\n  = lui $v0, %hi(D_800BBE0D)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nAuto-released on low progress; c3c49bddef783f1e38e3 rechecked at 505 (17 reg, 6 reordered, 1 inserted). Target s6 is gameState byte and s7 is zero; candidate swaps them. u8 gameState temp worsened to 900, u16 unchanged; u8 return flag unchanged, reversing entry assignments 700; four adjacent declaration swaps unchanged. Next step: inspect compiler_passes flow/greg priorities for both live ranges before further edits; check reference counts from the tail's two selectCursor updates and two return sites.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796532013.557976,
-  "score_before": 505,
-  "score_after": 505,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
- },
- {
   "function": "func_80241A88_code_8022EED0",
   "text": "6810\u21921130. Re-homed shared call tails, closed the slotMenuState switch before rendering, restored final jump table bounds, and separated the branch-local base and inner byte flag. All jump-table relocations now resolve. Remaining: early s1/s2 and row-index/base allocation, one missing slotMenuState reload, final text producer v0 vs a0, and split FPR saves. AS0004 scored 1440 before the final 10-point improvement; current search_flags tied at best 1130.",
   "by": "api-gpt-6.2-sol-2",
@@ -51045,15 +50794,6 @@
   "score_before": 3545,
   "score_after": 2925,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
- },
- {
-  "function": "func_80226920_code_80222D60",
-  "text": "Saved best rechecked at 505. Tail per-arm base assignments do move the base to the correct region, but make stores use separate absolute symbols (1685). Narrow casts on the volatile cursor comparison leave the extra andi unchanged; a plain first read worsens to 655. Case-8 local pointer trial changed whole-function allocation, scoring 1240.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796533022.657546,
-  "score_before": 505,
-  "score_after": 505,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
  },
  {
   "function": "updateRacerSound",
@@ -52183,15 +51923,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:eaa6cb65b1d30d67cd9271e95aebeb36ef3b2f1eb44543acb39bf957461075f3"
  },
  {
-  "function": "func_80226920_code_80222D60",
-  "text": "505 retained. Remaining s6/s7 swap, early shared D_800BBE08 base, s4 vs v0 for tail delta, and redundant cursor mask. Narrow/struct compare stayed 505; explicit split stores scored 1300; initializer reorder scored 700.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796537830.201909,
-  "score_before": 505,
-  "score_after": 505,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
- },
- {
   "function": "osRecvMesg",
   "text": "Polish and make_readable both refused with score 1640 even for the verbatim matched C plus a comment, and for a single flags->block rename. The judged candidate is not the submitted source: its diff shows a different frame (sw $ra/$s1-$s4 saves, bnez $v0 vs target bnez $v1). get_candidate(saved_best) needs an open hold. Likely the candidate revision is corrupted; needs a tool-side reset to the score-0 source before this can be polished.\n\n[Released without compiling it once; notes not checked by a compile.] Re-claimed immediately after release; still refused (score 1640) for the same candidate-mismatch reason. Queue returns this function until its candidate revision is repaired. Not worth re-claiming before a tool-side fix.",
   "by": "claude-haiku-5-5-25",
@@ -52568,15 +52299,6 @@
   "score_before": 1761,
   "score_after": 1761,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:a6b5b7769faa0694cda50966121e6cb6a1c830cd883f9e032c174c007bb1d5ed"
- },
- {
-  "function": "func_80226920_code_80222D60",
-  "text": "Saved best 314c5093cbc87e7b410c was freshly verified at 505; exploratory if/else tail scored 5365. Retain the switch. Target differs in tail base scheduling, tail delta register, extra cursor mask, and s6/s7 swap. Declaration swap/late base combinations did not beat 505.\nScoped the tail delta separately, and tested duplicated base assignments and declaration swaps in combinations.\nScoped delta alone improved a region but scored 560; none of the combinations beat 505.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796539270.032256,
-  "score_before": 505,
-  "score_after": 505,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
  },
  {
   "function": "func_8004FCA0",
@@ -54587,15 +54309,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:a6b5b7769faa0694cda50966121e6cb6a1c830cd883f9e032c174c007bb1d5ed"
  },
  {
-  "function": "func_80226920_code_80222D60",
-  "text": "505 retained (24 advisory rows): s6/s7 swapped, history base hoisted, cursor mask, and s4 for signed tail delta. A dedicated delta removes that register issue in its region but worsens other allocations (560). Both signed/unsigned widened named cursor reads were neutral; splitting stores worsened to 1200.\nCursor comparison variants and explicit tail delta\nWidened local cursor unchanged; dedicated delta scored 560 vs 505",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796548965.543123,
-  "score_before": 505,
-  "score_after": 505,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
- },
- {
   "function": "initBootHardware",
   "text": "SDK review already pending. Word-wise stores (4425) and volatile-source word-wise stores (4240) worsened vector copying; the literal 0x80000000 struct copy removes the extra addiu but scored 2925 vs saved 2875. Explicit split increments at the two 0x194/0x198 stores on the literal candidate worsened it to 3415. Next step: try hoisting the register and cartridge pointer setup before the compound condition and using the same pointer for the magic-word load.",
   "by": "api-gpt-6.2-sol-2",
@@ -56088,15 +55801,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:7ec3dd5e749109b4daa18ff95836052fd4875f0e0b19787a291e4acdf5adde76"
  },
  {
-  "function": "func_80226920_code_80222D60",
-  "text": "Reverified 505 with current headers, 24 advisory differences. Local declaration order and signedness edits for s0/s1/s2 were neutral; hoisting bases for D_800BBE04 and menuToggleFlag worsened to 2636 and 950. First mismatch is the s6/s7 swap at the gameState byte read and return accumulator initialization. Next step: diagnose allocator priority before changing more types.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796555252.2851672,
-  "score_before": 505,
-  "score_after": 505,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
- },
- {
   "function": "func_800FBB68_code_800F784C",
   "text": "Reverified 1320. Changing temp_s1_2 alias to var_s1 restores early edge-mask $s1 (1330); additionally merging var_s1_2 with var_s1_3 shifts outer loop index to $s2 and worsens to 1345. Unsigned inset expression was neutral; narrowing inset worsened to 2087, as it requires a second sign extension. Moving Y-sum after blink call scored 1335, or 1621 recomputing index. Target still needs separate $s6 = $s5 - 8 loop invariant and table relocation resolves to .rdata instead of D_800CE530.",
   "by": "api-gpt-6.2-sol-2",
@@ -56779,15 +56483,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:80c9c7f2105de6a849f6b432692058621b13e4edabee8b77ff7f85b2661e9732"
  },
  {
-  "function": "func_80226920_code_80222D60",
-  "text": "505 reverified. greg identifies return accumulator pseudo 75 allocated to s6 before endpoint pseudo 88 (s7); assignment reversal does not flip the allocation. Moving history base into both arms loses shared address and scores 1685; unsigned accumulator neutral, unsigned endpoint worse.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796561373.165695,
-  "score_before": 505,
-  "score_after": 505,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
- },
- {
   "function": "drawRacerPanelBackground",
   "text": "95 reverified (19 register rows); 63 permutation combinations did not improve. Retain the arg0 carrier for first FA opcode; var_a1 raised score to 110. Splitting key in the straight-line rectangle improved one region but scored 185 overall.",
   "by": "api-gpt-6.2-sol-2",
@@ -56867,15 +56562,6 @@
   "score_before": 45,
   "score_after": 45,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d1b7ce1d4e4d56cb6db0d7917f711221b638ff678e3d8ed128cd7f6b4a2a5582:8f2b77da000f20d8d02259b4a4bee72747c9f9b70e81caff25330d7984955b66"
- },
- {
-  "function": "func_80226920_code_80222D60",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 106; 24 differing rows (10 register, 5 operand, 5 reordered, 4 inserted; advisory).\nTarget: addu $at, $at, $v0\nCandidate: addu $at, $v0, $at\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lhu $v0, %lo(selectCursor)($v0)\n  = lui $at, 0x8023\nr T: addu $at, $at, $v0 | C: addu $at, $v0, $at\n  = lbu $a1, -0x7740($at)\n  = jal initSlotSelectMenu\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796562360.3864708,
-  "score_before": 505,
-  "score_after": 470,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
  },
  {
   "function": "drawRacerPanelBackground",
@@ -56968,15 +56654,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:6dc2018191b2fe7b26ec9a45162dcd47de7ffd716ff0f8bda8658826a6e3eca5"
  },
  {
-  "function": "func_80226920_code_80222D60",
-  "text": "Improved 470 to 370 by making only case 9's first cursor read nonvolatile (removes the extra andi). Remaining: literal addu operands, case 8 base scratch allocation, tail history address hoist and delta scratch register. Simply sinking `state` into both arms and splitting delta together scored 1605 (earlier save-register swap and losing shared history base); sinking only one arm scored 920.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796563874.628565,
-  "score_before": 470,
-  "score_after": 370,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
- },
- {
   "function": "func_800FA810_code_800F784C",
   "text": "AS0004 -O1 remains the promising diagnostic at 450; default profile splits COP1 pairs. Unsigned index plus compound assignment near HUD ratio worsened AS0004 to 690; commuting the original signed-char indexing expression recovered stock 3150. Both profiles still cannot link first jump table to D_800CE490.\nCompound assignment with unsigned HUD index and commuted original index; explicit AS0004 -O1 diagnostic.\nCompound form 690 vs AS0004 450; commuted stock form 3150.",
   "by": "api-gpt-6.2-sol-2",
@@ -57029,15 +56706,6 @@
   "score_before": 140,
   "score_after": 140,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:181f74de7b20930b25490070fb558a5aab56600ed9b3bbcd21a83cbf5ffb911f"
- },
- {
-  "function": "func_80226920_code_80222D60",
-  "text": "Reverified 370. Case 8 carrier shared with the first call argument scored 1105; case 8 volatile stores scored 865. Literal cursor address forms were byte-identical to baseline. Tail macro substituting gMenuHistory directly scored 610. Local repairs did not improve baseline.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796564870.577039,
-  "score_before": 370,
-  "score_after": 370,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
  },
  {
   "function": "func_80234884_code_8022EED0",
@@ -57287,14 +56955,6 @@
   "score_before": 410,
   "score_after": 410,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:e7ddb8b494e46b0f066011e626b9eb8771f23674b48063bfca2b28a215ba9141"
- },
- {
-  "function": "func_80226920_code_80222D60",
-  "text": "Verified saved score 370 (3 remaining spots: overlay literal addu $at,$v0,$at at 0x802288C0, case 8 menuToggleFlag $v0 vs $a0, tail gMenuHistory hoist + delta $s4 vs $v0). Confirmed extern u8 D_802288C0_code_80222D60[] is an unknown symbol (665) and sinking state + splitting delta reproduces 1605. Releasing.",
-  "by": "manual-d0fe404c34ce4aea",
-  "created_at": 1796572169.7491462,
-  "score_before": 370,
-  "score_after": 370
  },
  {
   "function": "drawCountdownTile",
@@ -60110,5 +59770,363 @@
   "score_before": 941,
   "score_after": 941,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Release reason: cannot get closer in this session. The saved best does not compile, and the target is 593 instructions with a goto-heavy draft that needs a full rebuild, not tuning. Handoff: restore saved_best (revision d395f0d3fe0b22558120, historical 27265, not reverified) with get_candidate before any compile; never compile a stub over it (my stub run scored 59165). Next step: fix the compile error by checking func_800572EC's 7-parameter prototype against every call site and any undeclared externs (D_80257* if present); then rebuild the frame (target: addiu $sp,-0x50; sw $ra at 0x48, $s7 at 0x44, $s6 at 0x40, $s5 at 0x3c); then rewrite the switch on D_800BBE09 one case at a time.",
+  "by": "claude-haiku-5",
+  "created_at": 1795916931.8951008,
+  "score_before": 59165,
+  "score_after": 59165,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6ac85e5ab8ab4e6e0869cd56d52da887880ef06cda8c2fb7c024a872097fcf68"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Not matched. Target is 593 insns and the saved draft (revision d395f0d3fe0b22558120, historical 27265, not reverified) has goto-heavy control flow that does not compile: \"too few arguments to function func_800572EC\" (the 7-arg prototype is used with 7-arg calls, so check the prototype/extern vs the call sites). Mistake this session: I compiled a 6-instruction stub, which overwrote the current candidate with revision 2f89e735cbf27e79566b (score 59465). Recovered by get_candidate(base=saved_best) so the saved draft is the continuation again; the stub is not worth keeping. Tried: nothing else. Next step: rebuild the frame and prologue first (target starts addiu $sp,$sp,-0x50 with sw $ra 0x48, s7 0x44, s6 0x40, s5 0x3c), fix the func_800572EC prototype so the draft compiles, then take a baseline compile before any tuning. Consider rewriting the goto blocks as a switch with structured returns rather than tuning the existing draft.",
+  "by": "claude-haiku-8",
+  "created_at": 1795946406.204793,
+  "score_before": 59165,
+  "score_after": 59165,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6ac85e5ab8ab4e6e0869cd56d52da887880ef06cda8c2fb7c024a872097fcf68"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Progress: the draft now COMPILES. Changing the extern to `M2C_UNK func_800572EC();` (unprototyped, revision 35b04b99fd3928fb41c2) removes the \"too few arguments\" error. Score 27265 (54% match, 597 vs 593 insns). Remaining diffs are mostly registers/order from the goto-heavy case structure, plus linker errors: D_802286F0_code_80222D60 / D_80228460_code_80222D60 / D_802288C0_code_80222D60 were not known symbols. I renamed D_802286F0 to D_802286F0_code_80222D60 with rename_symbol; this may need a fresh compile to confirm. Next step: recompile the 35b04b revision to confirm the link errors are gone, then fix the case 11/case 3 goto structure against last_diff. Do not compile stubs over this revision.",
+  "by": "claude-haiku-1",
+  "created_at": 1795953108.549275,
+  "score_before": 59165,
+  "score_after": 27265,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6ac85e5ab8ab4e6e0869cd56d52da887880ef06cda8c2fb7c024a872097fcf68"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "593-insn switch-heavy function. Starting m2c draft revision d395f0d3fe0b22558120 scored 27265. Fixed two linker errors by declaring unit-suffix globals at unknown addresses as offsets from known nearby base symbols (D_80228440+0x20, D_802288A0+0x20) via macros; score 27165, revision aa305860dc1172d47a3f. Still 390 displayed diff rows: mostly register allocation (target temp_s6->$s6, var_s7->$s7, var_s0->$s0, var_s1->$s1, var_s2->$s2; candidate temp_s6->$s7, var_s7->$s5, var_s0->$v1) and 140 reordered rows from the goto-heavy switch (m2c emits `default:` block before cases 6,2,11,4,8,5,7,3). Tried: plain-address global renames (no score change + linker error), declaration-order permutations of 5 key locals (all 64 identical 27165), local repairs narrow_widening (27210, worse), disjoint_local_merge and target_call_arity (both 27165). func_800572EC is called with 7 args in the draft; target call sites should be checked against callee arity. An unresolved `.rdata+0x0` linker diagnostic remains.\nUnit-suffix globals via base+offset macros; declaration-order permutations; three local-repair variants\nScore only improved 27265 -> 27165; register allocation and control-flow ordering unchanged",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796023664.7396631,
+  "score_before": 27265,
+  "score_after": 27165,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:6ac85e5ab8ab4e6e0869cd56d52da887880ef06cda8c2fb7c024a872097fcf68"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Best 17453 (~70%); 287 diff rows. Blockers: frame 0x50 vs 0x48 (target saves s0-s7+ra), case-11 beql shape, linker diagnostic D_800BBE08 -> ?.rdata+0x0. Tried candidate-local s32 func_800EA908(s32) with nested return into func_800E6A18: score unchanged, 11 windows better/1 worse. Raw-pointer #define for D_802286F0: worse (17503). Shared-header prototype rejected by 12 matched callers. Saved best restored.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796028063.493056,
+  "score_before": 17453,
+  "score_after": 17453,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:6ac85e5ab8ab4e6e0869cd56d52da887880ef06cda8c2fb7c024a872097fcf68"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Deep register-allocation blocker, not a small fix. Target prologue: addiu $sp,-0x50; sw $ra,0x48($sp); sw $s7,0x44($sp) ... sw $s0,0x28($sp) (all eight $s0-$s7 live). Candidate uses -0x48, no $ra save, $v1 in place of $s0 and $s5 in place of $s7, so the whole body's register assignments differ (68 reg rows). Untested: rewrite so the values computed before the switch (first-call result in var_s0, var_s1, temp_s0, var_s2, temp_s6) stay live across the many jal sites \u2014 e.g. declare them in an outer scope actually referenced after later cases, which should push GCC to allocate $s0-$s7 and enlarge the frame. Also check whether naming D_802286F0 without the _code_80222D60 suffix changes the lui/lw relocation rendering (first operand diff). Do not re-run the exhausted repair families; they are cached, not exhausted, but low yield.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796033578.246347,
+  "score_before": 17273,
+  "score_after": 17273
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Verified improvements this session (best 17263 from 17273): (1) func_800EA908 returns a value -- both target call sites do `addu $a0,$v0,$zero` right after `jal func_800EA908`, so write `func_800E6A18(func_800EA908(0x76), -1, 0)` and declare `s32 func_800EA908(s16);` instead of void + uninitialized `unset_v0`. (2) D_80228460_code_80222D60 is NOT a known symbol; rename to plain `extern s32 D_80228460;` (all 3 uses) to clear the linker error and emit the target's `lui $at,0x8023 / sw -0x7ba0($at)` bytes. Remaining diff is structural: target frame -0x50 saving $ra@0x48 and s0-s7, candidate -0x48 with only s0-s6; target has shared tail jumps `j func+0x818` where candidate inlines stores/fallthrough; target uses `beq` where candidate emits inverted `bne` with different offsets; target has 3 `beql` branch-likely instructions; target 4x `lhu $v0,($v1)` vs candidate's symbolic loads.\nDeclaration/call fixes: s32 func_800EA908(s16) with nested call into func_800E6A18, and plain-name extern s32 D_80228460 for all 3 uses.\nScore 17273 -> 17263 from the call fix; the global rename kept 17263 but removed the linker error. Diff now shows target `j func+0x818` shared block vs candidate `lui/sw D_80228460` inline, and target `beq $v1,$v0,0x18c` vs candidate `bne $v1,$v0,0x1b8`.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796046927.035309,
+  "score_before": 17273,
+  "score_after": 17263,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:6ac85e5ab8ab4e6e0869cd56d52da887880ef06cda8c2fb7c024a872097fcf68"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Best c877639b18fe3b956bc6, score 17263 (70.8%), target 593 insns / candidate 589. Keep plain D_80228460 (unit-suffixed name is an unknown ROM symbol). Still wrong: target frame -0x50 saving $ra@0x48 + $s0..$s7, candidate -0x48 saving $ra@0x44 + $s0..$s6 (var_s7 lives in $s5); target case-11 shape `andi $v0,$s1,2 / beql $v0,$zero / andi $v0,$s0,0x800` vs candidate `andi $v0,$s0,1 / beqz / nop`; target `lhu $v0,($v1)` x4 for D_800BBDFE vs candidate direct global loads. Linker still reports `.rdata+0x0` and a LO16 relocation to D_800BBE08 at .text+0x896 \u2014 unresolved.\nSignature func_800572EC -> void(u8*,s32,s32,s16,u16,u16,u8) scored 19673 (worse); local repairs on c877...: loop_address_hoist 17785 (worse), u32 var_s0 and var_s1 declaration_order both 17263 (unchanged).\nRestoring plain `extern s32 D_80228460;` cleared the unknown-symbol linker error and returned to the 17263 saved best. No variant improved below 17263.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796048861.353778,
+  "score_before": 17263,
+  "score_after": 17263,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:6ac85e5ab8ab4e6e0869cd56d52da887880ef06cda8c2fb7c024a872097fcf68"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Low progress after 27 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: calls / arguments; first differing row 0; 227 differing rows (3 opcode, 62 register, 3 stack, 13 branch target, 38 operand, 54 reordered, 27 inserted, 27 deleted; advisory).\nTarget: addiu $sp, $sp, -0x50\nCandidate: addiu $sp, $sp, -0x48\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x50 | C: addiu $sp, $sp, -0x48\n< T: sw $ra, 0x48($sp) | C: \nr T: sw $s7, 0x44($sp) | C: sw $ra, 0x44($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nLocal repair batch auto-released at best 13243 (8e6a9bc91ec329c759eb). Fixed decrement state index temporary to u16, since target addiu -1 feeds sh directly. Matching callee func_800572EC's prototype alone scored 14428; u16 delta alone 14118. Hoisting D_800BBE08 degraded to 13980. Next: test forward 9-then-10 tail layout with separate u16 temporaries and duplicated byte setup (ternary variant improved region but scored 13473 on prior base); target forward order is 9 then 10 with directly shared outgoing stack stores, but saved C emits 10 then 9.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796423411.484714,
+  "score_before": 13678,
+  "score_after": 13243,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Corrected the three scaled case-4 arguments (13243\u219212808). Tail byte-cast correction alone tied; full tail rewrite worsened to 13758. Still missing s7 save and target 0x50 frame; .rdata relocation warning remains.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796429756.562172,
+  "score_before": 13243,
+  "score_after": 12808,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Restored the 0x50 frame and all eight saved registers by making the two case 4/8 arms share an animation-X local across calls; with raw timer address this scores 12030. Lower 11320 is contaminated by an unresolved timer relocation; candidate issue filed with compiled raw-address alternate. Dispatch reads 12 words at 0x80222CD8, but project marks it .bss/unmapped; did not submit a data definition. Tail byte casts alone tie, but are needed for correct addresses. Next step: work on the raw-address alternate and rewrite the two tail cases around a common u8 *base initialized to &D_800BBE08 in both arms, using it for byte fields and both calls.\nShared var_v0_3=-0xA0 across case 4/8 animation and final common call. Queried overlay jump-table and timer symbol ownership; tested byte pointer casts separately.\nFrame 0x50 and s7 save recovered (12030 before tool rewarded an unresolved timer symbol). Tail casts fixed four diff rows without changing score; jump table still unresolved.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796433776.327073,
+  "score_before": 12808,
+  "score_after": 11320,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Verified 11155. The target dispatch at .L80226A00 reads 12 words at 0x80222CD8; address resolution returns unknown and the generated switch's .rdata+0 remains unlinked. Correcting func_800572EC to the matched prototype alone scored 11575 and was discarded. Naming 0x802288C0 also fails to link. Next step: recover the dispatch table's overlay mapping before taking relocation-driven scores as progress.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796436877.7997088,
+  "score_before": 11155,
+  "score_after": 11155,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Saved 11155 \u2192 10225. The jump table at 0x80222CD8 is not in a loaded ROM mapping; .rdata+0 remains unlinked. func_8022650C u8 prototype was score-neutral, not a repair. The first $s6/$s7 allocation swap persists; case 4 pointer-relative stores still fold to separate globals. Next step: model the case-4 region as one struct and test keeping its interior pointer live across calls.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796437850.2385159,
+  "score_before": 11155,
+  "score_after": 10225,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Case-4 volatile pointer scored 9998 but spills, so not a matching shape. Typed aggregate based at D_800BBB54 scored 11125; u8 return made no instruction difference. Overlay dispatch table mapping still unverified.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796478386.150774,
+  "score_before": 10225,
+  "score_after": 9998,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "9998\u21929728 from using a nonvolatile direct decrement on the case-11 timer, but the symbolic timer still does not link. Signed s16 trailing coordinate args for func_800572EC were instruction-neutral; u16 worsened to 10998. Plain case-4 pointer on the new baseline scores 9805 and avoids the spill, but folds offsets. Alternate GCC/SN profiles did not help. 0x80222CD8 and 0x80228460 both resolve unknown; the private switch table and timer need overlay mapping before an exact match. Next step: verify the overlay's data/BSS mapping for both addresses.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796479762.935691,
+  "score_before": 9998,
+  "score_after": 9728,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Duplicating case-11 first func_800572EC call with literal \u00b10x44 recovered early arg-5 stores (9728\u21929153). s8 signature for func_8022650C was neutral. Case-4 plain pointer folds offsets, loses spill, and exposes an unmapped .rdata relocation (9230). Direct timer references resolve but produce worse code (9723). 0x80222CD8 is not readable in the current ROM map. Next: keep a shared case-11 base pointer live through all three calls.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796480758.466209,
+  "score_before": 9728,
+  "score_after": 9153,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Bounded call-signature objective tested: s32 arg for func_8023AA74 was neutral at 9153. Timer literal volatile resolves the timer link diagnostic but scores 9583; s32 switch temp 9243 and register case-4 pointer 9230 both expose .rdata. Target frame uses nine saved registers and no case-4 spill. Next: preserve the case-4 base in a register across calls without a volatile local/spill, using an external block object based at D_800BBE0B.\ns32 arg for func_8023AA74; register and volatile case-4 base alternatives\nSignature neutral at 9153; plain register pointer removes spill but folds base and offset (9230).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796488590.302124,
+  "score_before": 9153,
+  "score_after": 9153,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Baseline 9153 verified. Deriving missing timer address as D_802286F0 minus 0x290 links, but scores 9513; its relocation encoding differs. Explicit switch bounds guard was byte-neutral. Volatile case-0 fields and tail index were worse (9658/9353); an extra volatile case-4 read without a volatile pointer exposes unresolved .rdata (9480). Target jump table is D_80222CD8 at dispatch, likely before this overlay's mapped code. Target case 4 holds the base in $s5 without a spill.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796489927.9159338,
+  "score_before": 9153,
+  "score_after": 9153,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: calls / arguments; first differing row 13; 146 differing rows (48 register, 11 branch target, 23 operand, 29 reordered, 19 inserted, 16 deleted; advisory).\nTarget: move $s7, $zero\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lw $v0, %lo(D_80096A0C)($v0)\n  = lbu $s6, 0x85($v0)\n< T: move $s7, $zero | C: \n  = lui $v0, %hi(D_800BBE0D)\n  = lbu $v0, %lo(D_800BBE0D)($v0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nAuto-handoff at 8430 (d55794aa984567e687f5). Improved via moving case-5 var_a0=3 after optional sound call (8870\u21928555), volatile read of nested switch byte after store (\u21928510), then switch_variable_split (\u21928430). IMPORTANT: the last automated repair introduced potentially uninitialized var_s7_arm on no-case-3 paths; test first giving var_s7_arm the same initial zero as var_s7 or return original var_s7 except at the early success. The s6/s7 swap and unresolved timer/jump-table relocations remain. Case-0 synthesized variable base + (temp_v1_2 > 1) with volatile reload was worse (8970); direct timer literal for all accesses was worse (9710).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796492352.396951,
+  "score_before": 8870,
+  "score_after": 8430,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Improved 8430\u21926555, including fixing the uninitialized return flag, removing the switch dispatch mask, and recovering both indirect lhu/sh wraparound sequences. Entry still swaps s6/s7. D_80228460 is confirmed by the overlay disassembly but unresolved in the project; literal countdown scores 7150 and resolves link. A constant case-4 base reduced mismatch rows 137\u2192127 but score worsened 6560\u21926960. Removing 800579AC prototype was byte-neutral. Next step: initialize state separately after the halfword store in each tail arm, not once before dispatch.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796497189.797226,
+  "score_before": 8430,
+  "score_after": 6555,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Moved shared sound tail to after case 5 and state-3 store into case 7, recovering case-6 branches and improving 6555\u21925035. Countdown still has unresolved symbolic relocation; direct literal scored 5535, subtracting 0x290 from D_802286F0 scores 5385 and links. Naive shared D_800BBC64 byte pointer worsened linked literal 5535\u21925980.\nPlace shared sound tail after case 5 and shared state store in case 7\n6555\u21925035, 21 previous mismatch sites gone; countdown symbol unresolved, see linked quality alternative.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796501646.583681,
+  "score_before": 6555,
+  "score_after": 5035,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "5035\u21923120 with a linked overlay struct, loop address/short index split, and volatile reload of D_800BD0A4 as observed in target. Constant case-4 base removes local address/register errors but worsens overall 3205\u21923755. Shared case-11 pointer/call was 4595, folding stores into absolute symbols. Next step: isolate case-4 -0xA0 lifetime by keeping the constant base but moving assignment into the condition's false branch delay slot via separate arm and shared tail locals.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796504317.267097,
+  "score_before": 5035,
+  "score_after": 3120,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Case 4 constant symbolic base plus conditional -0xA0 assignment recovered scheduling (3120 historical -> 2620 verified). Shared case-11 integer base and first call scored 3375; volatile case-3 pointer reloads plus volatile byte store scored 3070; isolated volatile tests also lost. Remaining: s6/s7 swap, case-11 shared base/call, and case-3 store/branch tail. Next step: recover the case-11 shared base by using separate typed pointer locals in the two incoming arms and one shared post-join pointer, instead of integer var_s0.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796507981.959681,
+  "score_before": 3120,
+  "score_after": 2620,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 12; 52 differing rows (2 opcode, 31 register, 1 branch target, 3 operand, 6 reordered, 9 inserted; advisory).\nTarget: lbu $s6, 0x85($v0)\nCandidate: lbu $s7, 0x85($v0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $v0, %hi(D_80096A0C)\n  = lw $v0, %lo(D_80096A0C)($v0)\nr T: lbu $s6, 0x85($v0) | C: lbu $s7, 0x85($v0)\nr T: move $s7, $zero | C: move $s6, $zero\n  = lui $v0, %hi(D_800BBE0D)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nIndependent variants of b8d7daac50fb7f3cded1 scored 1770 for direct D_800BBE08 state macro, 4560 for literal state base, and 2335 for splitting the wrap ternary into if/else (baseline 1540). Retain shared state pointer and ternary. Next test just the reload of D_800BD0A4 without its volatile cast; that variant was not submitted.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796510636.425334,
+  "score_before": 2620,
+  "score_after": 1540,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Verified best 1285, 35 diff rows. Case 11 now matches; remaining s6/s7, prologue XOR/AND registers, case 8 base register, three extra address materializations for volatile reloads, and early tail state base. Reordering init worsened to 1480; direct nonvolatile BD0A4 1565; globally volatile 96A0C 2270; first aligned base volatile read 1335 (removes an instruction but changes address encoding).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796516129.1149728,
+  "score_before": 1285,
+  "score_after": 1285,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Saved and rechecked 1020 (was 1270): first gameState field test at +0x70 can use nonvolatile gameState and still reload, eliminating one addiu. Second test and menuTransitionIndex reload still have extra address instructions. Other differences: s6/s7 swap, case 8 a0 base, cursor mask and tail state base/delta allocation. Splitting tail delta as s16 scored 1425; cursor casts did not remove mask. Next step: isolate final menuTransitionIndex transition paths before addressing tail allocation.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796526395.621095,
+  "score_before": 1270,
+  "score_after": 1020,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 1; 48 differing rows (1 opcode, 15 register, 1 stack, 1 branch target, 15 operand, 6 reordered, 7 inserted, 2 deleted; advisory).\nTarget: \nCandidate: sw $ra, 0x4c($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $sp, $sp, -0x50\n> T:  | C: sw $ra, 0x4c($sp)\nr T: sw $ra, 0x48($sp) | C: sw $fp, 0x48($sp)\n  = sw $s7, 0x44($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nSaved/rechecked c3c49bddef783f1e38e3 at 505, from 1020: ordinary second gameState load and volatile aggregate field access for menuTransitionIndex eliminate both extra ADDIUs. Remaining: s6/s7 swap, case-7 addu operand order, case-8 store base, tail state-base hoist/delta and cursor mask. Moving state into both explicit if arms with new delta scored 4145 (relocations and diff worsened); removing volatility for cursor comparison scored 655. Next: retain switch, use a single shared argument-setup label with separate delta and compare GCC greg pseudo priorities before/after to avoid reusing s4 for the delta.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796528909.9013078,
+  "score_before": 1020,
+  "score_after": 505,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 12; 24 differing rows (17 register, 6 reordered, 1 inserted; advisory).\nTarget: lbu $s6, 0x85($v0)\nCandidate: lbu $s7, 0x85($v0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $v0, %hi(gameState)\n  = lw $v0, %lo(gameState)($v0)\nr T: lbu $s6, 0x85($v0) | C: lbu $s7, 0x85($v0)\nr T: move $s7, $zero | C: move $s6, $zero\n  = lui $v0, %hi(D_800BBE0D)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nAuto-released on low progress; c3c49bddef783f1e38e3 rechecked at 505 (17 reg, 6 reordered, 1 inserted). Target s6 is gameState byte and s7 is zero; candidate swaps them. u8 gameState temp worsened to 900, u16 unchanged; u8 return flag unchanged, reversing entry assignments 700; four adjacent declaration swaps unchanged. Next step: inspect compiler_passes flow/greg priorities for both live ranges before further edits; check reference counts from the tail's two selectCursor updates and two return sites.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796532013.557976,
+  "score_before": 505,
+  "score_after": 505,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Saved best rechecked at 505. Tail per-arm base assignments do move the base to the correct region, but make stores use separate absolute symbols (1685). Narrow casts on the volatile cursor comparison leave the extra andi unchanged; a plain first read worsens to 655. Case-8 local pointer trial changed whole-function allocation, scoring 1240.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796533022.657546,
+  "score_before": 505,
+  "score_after": 505,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "505 retained. Remaining s6/s7 swap, early shared D_800BBE08 base, s4 vs v0 for tail delta, and redundant cursor mask. Narrow/struct compare stayed 505; explicit split stores scored 1300; initializer reorder scored 700.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796537830.201909,
+  "score_before": 505,
+  "score_after": 505,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Saved best 314c5093cbc87e7b410c was freshly verified at 505; exploratory if/else tail scored 5365. Retain the switch. Target differs in tail base scheduling, tail delta register, extra cursor mask, and s6/s7 swap. Declaration swap/late base combinations did not beat 505.\nScoped the tail delta separately, and tested duplicated base assignments and declaration swaps in combinations.\nScoped delta alone improved a region but scored 560; none of the combinations beat 505.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796539270.032256,
+  "score_before": 505,
+  "score_after": 505,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "505 retained (24 advisory rows): s6/s7 swapped, history base hoisted, cursor mask, and s4 for signed tail delta. A dedicated delta removes that register issue in its region but worsens other allocations (560). Both signed/unsigned widened named cursor reads were neutral; splitting stores worsened to 1200.\nCursor comparison variants and explicit tail delta\nWidened local cursor unchanged; dedicated delta scored 560 vs 505",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796548965.543123,
+  "score_before": 505,
+  "score_after": 505,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Reverified 505 with current headers, 24 advisory differences. Local declaration order and signedness edits for s0/s1/s2 were neutral; hoisting bases for D_800BBE04 and menuToggleFlag worsened to 2636 and 950. First mismatch is the s6/s7 swap at the gameState byte read and return accumulator initialization. Next step: diagnose allocator priority before changing more types.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796555252.2851672,
+  "score_before": 505,
+  "score_after": 505,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "505 reverified. greg identifies return accumulator pseudo 75 allocated to s6 before endpoint pseudo 88 (s7); assignment reversal does not flip the allocation. Moving history base into both arms loses shared address and scores 1685; unsigned accumulator neutral, unsigned endpoint worse.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796561373.165695,
+  "score_before": 505,
+  "score_after": 505,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 106; 24 differing rows (10 register, 5 operand, 5 reordered, 4 inserted; advisory).\nTarget: addu $at, $at, $v0\nCandidate: addu $at, $v0, $at\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lhu $v0, %lo(selectCursor)($v0)\n  = lui $at, 0x8023\nr T: addu $at, $at, $v0 | C: addu $at, $v0, $at\n  = lbu $a1, -0x7740($at)\n  = jal initSlotSelectMenu\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796562360.3864708,
+  "score_before": 505,
+  "score_after": 470,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Improved 470 to 370 by making only case 9's first cursor read nonvolatile (removes the extra andi). Remaining: literal addu operands, case 8 base scratch allocation, tail history address hoist and delta scratch register. Simply sinking `state` into both arms and splitting delta together scored 1605 (earlier save-register swap and losing shared history base); sinking only one arm scored 920.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796563874.628565,
+  "score_before": 470,
+  "score_after": 370,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Reverified 370. Case 8 carrier shared with the first call argument scored 1105; case 8 volatile stores scored 865. Literal cursor address forms were byte-identical to baseline. Tail macro substituting gMenuHistory directly scored 610. Local repairs did not improve baseline.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796564870.577039,
+  "score_before": 370,
+  "score_after": 370,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Verified saved score 370 (3 remaining spots: overlay literal addu $at,$v0,$at at 0x802288C0, case 8 menuToggleFlag $v0 vs $a0, tail gMenuHistory hoist + delta $s4 vs $v0). Confirmed extern u8 D_802288C0_code_80222D60[] is an unknown symbol (665) and sinking state + splitting delta reproduces 1605. Releasing.",
+  "by": "manual-d0fe404c34ce4aea",
+  "created_at": 1796572169.7491462,
+  "score_before": 370,
+  "score_after": 370
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "Hand-off of func_80226920_code_80222D60: best 0 (2 differing rows) in w/a8.c.\n\nRemaining rows (marker | target | candidate):\n  i | lui $at, 0x8023 | lui $at, %hi(raceEntryOrder)\n  i | lbu $a1, -0x7740($at) | lbu $a1, %lo(raceEntryOrder)($at)\n\nRegister pairs (explain_regs.py):\n  none\n\nTried (approach: score):\n  - state sink + symbol stores (switch_arm_symbol_base): 370->50\n  - delta split + do-while weights (switch_result_web_weight): 35\n  - raceEntryOrder + case 8 var_a0 carrier fence (store_run_carrier_fence) + case 9/10 before block_76 (jump_table_label_cases): 0 byte-identical under fast_judge with #5867\n\nFindings:\nThis source is byte-identical (0) under the judge fixed in #5867 (overlay jump tables before code). The running app predates #5867 and records 300 for it. After the app restarts on main, run Check again or submit this source to record 0. Families in decomp-repair#2737, pinned 0.6.772.",
+  "by": "manual-5a65fc865b3f4563",
+  "created_at": 1796610599.560281,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3e6798f2b01fdca17cd5d482e455d69a08adc396e2173c953ac3545d5391e1ce:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "handed off at 0: see the note (3 approaches tried)",
+  "by": "manual-5a65fc865b3f4563",
+  "created_at": 1796610599.572966,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3e6798f2b01fdca17cd5d482e455d69a08adc396e2173c953ac3545d5391e1ce:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
  }
 ]
