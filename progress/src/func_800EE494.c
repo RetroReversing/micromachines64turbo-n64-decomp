@@ -66,12 +66,11 @@ s32 func_800EE494(void)
   s16 temp_v0;
   s16 var_a0;
   s32 temp_a0;
-  short temp_v1_2;
   s16 temp_v1_3;
   s32 var_a0_6;
   s32 var_a2;
   s32 var_a3;
-  s16 var_s0;
+  s32 var_s0;
   s32 var_s0_2;
   s32 var_s1;
   s32 var_v0;
@@ -148,16 +147,17 @@ s32 func_800EE494(void)
         case 19:
 
         case 21:
-          var_a3 = hudGroupFrameA + ((~(temp_v1_3 + 0x20)) + 1);
-          var_s1 = var_a3;
+          var_a3 = hudGroupFrameA; { s32 h = temp_v1_3; s32 w = h + 0x20; var_s1 = var_a3 = var_a3 - w; }
           var_a2 = (s8) hudGroupFrameB;
-          temp_v1_2 = temp_v1_3 / 2;
+          { s32 temp_v1_2 = temp_v1_3 / 2;
         {
           s32 adjustment = temp_v1_2 - 0x10;
           var_a2 += adjustment;
         }
-          var_s0 = ((s8) hudGroupFrameB) - (0x10 - temp_s0) + temp_v1_2;
-          goto block_6;
+          var_s0 = (s8) hudGroupFrameB;
+          { s32 t = temp_s0 - 0x10; var_s0 += t; }
+          var_s0 += temp_v1_2;
+          } goto block_6;
 
         case 12:
 
@@ -166,17 +166,17 @@ s32 func_800EE494(void)
         case 17:
 
         case 20:
-          var_a3 = hudGroupFrameA + ((~(temp_v1_3 + 0x20)) + 1);
-          var_s1 = var_a3;
+          var_a3 = hudGroupFrameA; { s32 h = temp_v1_3; s32 w = h + 0x20; var_s1 = var_a3 = var_a3 - w; }
           var_a2 = (s8) hudGroupFrameB;
-          temp_v1_2 = temp_v1_3 / 2;
+          { s32 temp_v1_2 = temp_v1_3 / 2;
         {
           s32 adjustment = temp_v1_2 + 0x10;
           var_a2 -= adjustment;
         }
           var_s0 = (s8) hudGroupFrameB;
-          var_s0 = (var_s0 - (0x10 - temp_s0)) - temp_v1_2;
-          goto block_6;
+          { s32 t = temp_s0 - 0x10; var_s0 += t; }
+          var_s0 -= temp_v1_2;
+          } goto block_6;
 
       }
 
@@ -197,7 +197,7 @@ s32 func_800EE494(void)
       switch_1_13:
       switch_1_14:
       switch_1_15:
-      var_a3 = hudGroupFrameA - 0x20;
+      var_s1 = var_a3 = hudGroupFrameA - 0x20;
 
 
 
@@ -212,22 +212,14 @@ s32 func_800EE494(void)
 
 
 
-      var_s1 = var_a3;
       var_a2 = ((s8) hudGroupFrameB) - 0x10;
       var_s0 = ((s8) hudGroupFrameB) - ((~(temp_s0 - 0x10)) + 1);
       block_6:
-      var_a0 = var_s1 + 0xA0;
-
       if (temp_t0 == 0x1000)
       {
-        {
-          u8 spriteId = playerHudAssetIndex;
-          drawHudSprite((s16) (var_a3 + 0xA0), (s16) (var_a2 + 0x78), 0x40, 0x30, ((s32 *) (&D_80107FCC))[playerHudAssetIndex], ((s32 *) (&D_80108048))[playerHudAssetIndex], 0xFF);
-        }
-        while (0);
-        var_a0 = var_s1 + 0xA0;
+        drawHudSprite((s16) (var_a3 + 0xA0), (s16) (var_a2 + 0x78), 0x40, 0x30, ((s32 *) (&D_80107FCC))[playerHudAssetIndex], ((s32 *) (&D_80108048))[playerHudAssetIndex], 0xFF);
       }
-      drawHudSprite(var_a0, (s16) (var_s0 + 0x78), 0x40, 0x30, ((s32 *) (&D_80107ED4))[playerHudAssetIndex], ((s32 *) (&D_80107F50))[playerHudAssetIndex], 0xFF);
+      drawHudSprite((s16) (var_s1 + 0xA0), (s16) (var_s0 + 0x78), 0x40, 0x30, ((s32 *) (&D_80107ED4))[playerHudAssetIndex], ((s32 *) (&D_80107F50))[playerHudAssetIndex], 0xFF);
       goto block_9;
     }
   }
@@ -388,27 +380,24 @@ s32 func_800EE494(void)
 
           case 5:
             switch_1_27:
-          var_a0_4 = 0x2B;
-
             if ((*((u8 *) (((char *) gameState) + 0x71))) == 2)
           {
-            var_a0_4 = 0x2A;
+            sprintf(raceHudBase + 6, getHudString(0x2A), (s32 *) (*((u8 *) (((char *) gameState) + 0x6E))));
           }
-            sprintf(raceHudBase + 6, getHudString(var_a0_4), (s32 *) (*((u8 *) (((char *) gameState) + 0x6E))));
+            else
+          {
+            sprintf(raceHudBase + 6, getHudString(0x2B), (s32 *) (*((u8 *) (((char *) gameState) + 0x6E))));
+          }
             break;
 
           case 6:
             switch_1_28:
-          var_a0_8 = 0x2D;
-
-            if ((*((u8 *) (((char *) gameState) + 0x71))) == 2)
-          {
-            var_a0_8 = 0x2C;
-          }
-            sprintf(sp40, getHudString(var_a0_8), (s32 *) (*((u8 *) (((char *) gameState) + 0x6E))));
+            { u8 *buf;
+            if ((*((u8 *) (((char *) gameState) + 0x71))) == 2) sprintf(buf = sp40, getHudString(0x2C), (s32 *) (*((u8 *) (((char *) gameState) + 0x6E)))); else sprintf(buf = sp40, getHudString(0x2D), (s32 *) (*((u8 *) (((char *) gameState) + 0x6E))));
             temp_s0_5 = getHudString(0x71);
             sprintf(spA8, temp_s0_5, getMenuSelectionLimit(*((u8 *) (((char *) gameState) + 0x2950))));
-            sprintf(raceHudBase + 6, &D_800CE04C, sp40, spA8, getHudTableValue(*((u8 *) (((char *) gameState) + 0x2950))));
+            sprintf(raceHudBase + 6, &D_800CE04C, buf, spA8, getHudTableValue(*((u8 *) (((char *) gameState) + 0x2950))));
+            }
             break;
 
           case 9:
@@ -456,4 +445,3 @@ s32 func_800EE494(void)
   }
   return var_v0;
 }
-
