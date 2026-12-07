@@ -13,7 +13,7 @@ s32 randomRoll32000();
 s32 resetRaceTransitionState();
 s32 initEffectSlotPool();
 s32 startMenuTransition();
-s32 func_800EB0A0();
+s32 updateRaceSoundStub();
 s32 refreshRaceHudState();
 s32 isRaceEndState();
 s32 startRaceHudMenuAnims();
@@ -151,7 +151,7 @@ char *__repair_phase___base_D_80108178;
     }
     else
     {
-      func_800EB0A0();
+      updateRaceSoundStub();
       if ((altSoundMode != 0) && ((*((u8 *) (((char *) gameState) + 0x296D))) != 0))
       {
         startMenuAnim(raceHudBase + 0x88C, 2, 0xF, 0, 0x140, 0, 1);

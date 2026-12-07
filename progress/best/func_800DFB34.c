@@ -30,7 +30,7 @@ void func_800DFB34(s32 arg0)
     u32 offset;
     s32 dy;
     u16 n;
-    u16 count;
+    s32 count;
     s32 size;
     s32 half;
     s32 row;
@@ -40,6 +40,7 @@ void func_800DFB34(s32 arg0)
     s16 vy;
     s32 d;
     s32 rec;
+    s32 w;
 
     off = (arg0 & 0xFF) * 0x8C;
     tex = *(s32 **)(gTrackSlotRecords + off);
@@ -77,13 +78,15 @@ outer:
         do {
             if (table[offset + col] != 0) {
                 if (table[offset + col] == 2) {
-                    func_8005E520(D_20899F0, texPos, count & 0xFF, 0x20, 0x20);
+                    w = 0x20;
+                    func_8005E520(D_20899F0, texPos, count & 0xFF, 0x20, w);
                 } else {
-                    func_8005E520(tex, texPos, count & 0xFF, 0x20, 0x20);
+                    w = 0x20;
+                    func_8005E520(tex, texPos, count & 0xFF, 0x20, w);
                     tex += 128;
                 }
                 texPos += 0x40;
-                vx = D_8011AEA0 = (col - 5) * size + *(u16 *)(D_8011AEB8 + rec) + D_8011EB50 + x;
+                vx = D_8011AEA0 = *(u16 *)(D_8011AEB8 + rec) + (col - 5) * size + D_8011EB50 + x;
                 vy = D_8011AEA2 = *(u16 *)(D_8011AEBA + rec) + dy + D_8011EB52 + y;
                 D_8011EAD0[n] = vx - half;
                 D_8011EB10[n] = vy - half;
@@ -98,7 +101,7 @@ outer:
                 D_8011EB10[n] = vy + half;
                 n++;
                 count++;
-                if (count == 8) {
+                if ((u16)count == 8) {
                     emitQuadBatch(D_8011AEA4, count & 0xFF);
                     count = 0;
                     n = 0;
@@ -109,7 +112,7 @@ outer:
         row++;
         if (row < 11) goto outer;
     } while (0);
-    if (count != 0) {
+    if ((u16)count != 0) {
         emitQuadBatch(D_8011AEA4, count & 0xFF);
     }
 }
