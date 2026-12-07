@@ -72,7 +72,6 @@ void func_800DF074(void)
 {
   void **base_D_80093210 = frameBufferTable;
   s32 sp10[3];
-  u8 sp[12];
   s16 temp_v0_2;
   s32 temp_a0;
   s32 temp_a0_2;
@@ -86,7 +85,6 @@ void func_800DF074(void)
   s8 temp_v0_6;
   void *temp_s0;
   void *var_s1;
-  f64 temp;
   
   var_s4 = 0;
   D_801004D0 = D_803DA800;
@@ -142,7 +140,7 @@ void func_800DF074(void)
     {
       *((u8 *) (((s8 *) D_8011AE60) + D_8011AE99)) = 0;
       temp_v1 = D_8011AE99 * 4;
-      temp_s0 = inline_fn((s32 **) (((s8 *) inline_fn2(sp, temp_v1)) + 0x10));
+      temp_s0 = (void *) *(s32 *)((u8 *) sp10 + temp_v1);
       temp_a0_2 = *((s32 *) (((s8 *) D_801004E0) + temp_v1));
       D_8011AE9C = temp_a0_2;
       buildTrackCellTable(temp_a0_2, sceneSlotCount);
@@ -175,8 +173,12 @@ void func_800DF074(void)
           sceneSlots[sceneSlotCount].m4 = ((u16) (*((s16 *) (((s8 *) temp_s0) + 8)))) - 0x32;
           sceneSlots[sceneSlotCount].m6 = (*((u16 *) (((s8 *) temp_s0) + 0xA))) + 0x32;
         }
-        else
-          if ((raceHudPage == 0x16) && (((*((s32 *) (((s8 *) temp_s0) + 0x10))) == raceHudPage) || ((raceHudPage == 0x16) && ((*((s32 *) (((s8 *) temp_s0) + 0x10))) == 0x19))))
+        else if ((raceHudPage == 0x16) && ((*((s32 *) (((s8 *) temp_s0) + 0x10))) == raceHudPage))
+        {
+          sceneSlots[sceneSlotCount].m4 = ((u16) (*((s16 *) (((s8 *) temp_s0) + 8)))) - 0xA;
+          sceneSlots[sceneSlotCount].m6 = (*((u16 *) (((s8 *) temp_s0) + 0xA))) + 0x28;
+        }
+        else if ((raceHudPage == 0x16) && ((*((s32 *) (((s8 *) temp_s0) + 0x10))) == 0x19))
         {
           sceneSlots[sceneSlotCount].m4 = ((u16) (*((s16 *) (((s8 *) temp_s0) + 8)))) - 0xA;
           sceneSlots[sceneSlotCount].m6 = (*((u16 *) (((s8 *) temp_s0) + 0xA))) + 0x28;

@@ -8294,14 +8294,6 @@
   "score_after": 325
  },
  {
-  "function": "func_800DF074",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best: gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, score 3006 (93.0%) on the saved candidate (rev 853385341621f39c11aa). Frame is 0x180 vs target 0x48: the locals 'u8 sp[256]' and 's32 sp10[16]' are far too large, so shrink them first. Target also has an extra mtc1 $zero,$f2/$f3 pair before the first FP subtract and a 'j' to the loop end that the candidate lacks. Loop structure (loop_3, block_6, block_18, block_37/39) is roughly right but needs rework. Next step: shrink the locals so the frame is 0x48, then fix the register and order diffs.",
-  "by": "claude-haiku-5",
-  "created_at": 1795916650.9739048,
-  "score_before": 3006,
-  "score_after": 3006
- },
- {
   "function": "func_8023BA68",
   "text": "[Released without compiling it once; notes not checked by a compile.] No C written yet. Target is a 446-instruction state machine in code_8022EED0: switches on D_800BBC18 (jump table at D_8022E808, cases 0-6), repeated calls to func_800572EC with 7-arg stack frame (0x10/0x14/0x18 slots), func_80031B14(n) state-change calls, func_800570B8 checks on D_800BBC1D/D_800BBC1F, and D_80096A0C->0x6E/0x71 field reads. Machine draft failed (missing delay slot on final `j func_89D1E5C0`). Suggested approach: split into per-case helper blocks with explicit goto labels matching the target's .L labels, and verify the delay-slot tail-calls before tuning. Next step: get_assembly lines 452-479 and write the dispatch skeleton first, then fill cases one at a time.",
   "by": "claude-haiku-1",
@@ -19307,15 +19299,6 @@
   "score_after": 5333
  },
  {
-  "function": "func_800DF074",
-  "text": "Best candidate rev 30ce8cc3b563f62427a3 (equivalent to a9d1b2a33ecfd687ec9a), score 2921 (93.1%). Helped: sp[256]->sp[12], sp10[16]->sp10[3], `f32 unset_f3 = 0.0f` (3501->2921). Still differs: frame 0x58 vs target 0x48; target uses ldc1 on D_800CD8D8 while ours uses lwc1 on D_800CD8D8 and D_800CD8DC, so the f64 global type/cast is likely wrong; mtc1 $zero placement differs. Next step: declare D_800CD8D8 as an f64 used directly in the multiply, drop the remaining f64 temp, and reduce locals to one 12-byte array to reach frame 0x48.",
-  "by": "claude-haiku-4",
-  "created_at": 1795946145.475921,
-  "score_before": 3501,
-  "score_after": 2921,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
- },
- {
   "function": "updateRacerRespawnSequence",
   "text": "Best stays 1891 (revision ee20c08c165b2e379777). Tried: changing the D_802082D7 byte-loop access from `(s8 *)&D_802082D7 + off` to `(u8 *)&D_802082D7 + off` (revision a7869e011d62ff7d1c51): score unchanged at 1891, same diff. Target still loads D_802082D7 via lui/%lo folded into lbu ($at base) and reloads 0x18($sp); candidate emits addiu $a1 with lbu via $v0. Next step: the diff starts at row 165, the first mismatch is the D_800AD208 bound load (target lui $a0 right after the D_802082D7 loop). Try moving the bound read into a local declared before the 0x1E loop so the lui for D_800AD208 is emitted first, then re-compare rows.",
   "by": "claude-haiku-5",
@@ -20987,15 +20970,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d738681ba6b61556b880858c32c532322c7eda30fd72e798fbeb5c772d8e7160"
  },
  {
-  "function": "func_800DF074",
-  "text": "Two more compiles this session, no improvement (best still 2921). (1) Inlining the f64 `temp` local gave the same 2921 score and same diff; frame is still 0x58 vs target 0x48. (2) Target locals appear to total ~24 bytes (0x10..0x28), ours ~40 bytes; sp[12]/sp10[3] alone do not explain the extra stack. Target loads D_800CD8D8 with ldc1, ours uses lwc1 pairs, so the global's type/use needs a second look. Next step: vary the size of `u8 sp[]` (8 vs 16) and compare the frame size before touching the loop body.\nremoved f64 temp local (inline D_8011AE70.unk4 expr)\nno score change, still 2921; frame 0x58 vs target 0x48",
-  "by": "claude-haiku-3",
-  "created_at": 1795949353.020818,
-  "score_before": 2921,
-  "score_after": 2921,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
- },
- {
   "function": "drawRaceRankPanel",
   "text": "Inherited candidate now compiles (fixed by the previous agent's draft). Best measured: revision dcca90f4196583ccdf4f, score 7660 (81.8%), 422 target insns vs 396 mine. Moving the s32 sp40[3] declaration to the top of locals (rev 3d84347e8537e3b3931a) scored 7669, worse. Remaining differences: frame layout. Target saves $f20 (sdc1 at 0x80), sw $ra at 0x78; mine sw $ra at 0x80 with no $f20 save. Target s16 array sp20 sits at 0x20 and s32 sp40 at 0x40, so the locals are packed lower than in mine. Next step: make the f32 local (temp_fs0) live across the calls so GCC keeps it in $f20 and grows the frame, then re-check the array offsets.\nReordered s32 sp40[3] declaration to the top (rev 3d84347e8537e3b3931a): 7669, worse.\nBest 7660 unchanged; no match.",
   "by": "claude-haiku-5",
@@ -22328,14 +22302,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:876472f6bdb76233a002e40b6dd310fa4816e152b9c5146612f8d53e0e361178"
  },
  {
-  "function": "func_800DF074",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Score 2921 (93.1%) after 120 attempts. Target frame 0x48 vs ours 0x58 (+16B locals); target ldc1 D_800CD8D8 once into ft0, reused for all three f64 multiplies; target zeroes fv1 with two mtc1 $zero and places sub.d/mul.d in a specific order (third result lands in fv1). Candidate keeps f64 temp local, base_D_80093210 and unset_f3 locals. Tried by prior agents: inline f64 temp (no change), sp[256]->sp[12] and sp10[16]->sp10[3] + unset_f3 (3501->2921), dropping pp-style local (worse). gcc-2.7.2-kmc -O1 -g scores 2676 but not exact. Objective: load width / indexing; check D_801004D4/D_801004E0 index width and struct-array stride.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795960370.606642,
-  "score_before": 2921,
-  "score_after": 2921
- },
- {
   "function": "findNearestObjectHit",
   "text": "Compiled the saved candidate (b57b52b4) under the function's own profile: 6621, no improvement. Under the base profile sn-n64-272-0001 it scores 6831 (try_compiler), so the old 6537 note does not reproduce. Target has frame 0x38 (ra@0x34, fp@0x30), keeps 0xF4240 in s4, and hoists &D_800B2730/2740/2748/2744 into s5/s7/s6/fp before the loop. Candidate frame is 0x48 (ra@0x30, no fp). Next step: add pointer locals for the four global addresses, assigned before the loop, and compile_and_diff with that; check the frame size first.",
   "by": "claude-haiku-4",
@@ -22459,23 +22425,6 @@
   "score_before": 1045,
   "score_after": 1045,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
- },
- {
-  "function": "func_800DF074",
-  "text": "Compiler evidence (diagnostic 2026-11-29): compiler_experiments on revision ea0618c24ed52a637f3a: sn-n64-272-0001 -O1 = 2801; gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g = 2606 (clearly better); KMC -O2 = 19784. The SN64 profile is likely wrong for this function (range #120 in compiler_map stops at 0x800DF074, the start of this function; neighbours at 0x800DF074+ may likewise be KMC -O1 -g, cf. the confirmed KMC range 0x80076950-0x8007A110). Diff evidence: target loads `ldc1 $ft0, %lo(D_800CD8D8)($at)` once and reuses it; the SN64 candidate emits two `lwc1` (D_800CD8D8 / D_800CD8DC). Target frame -0x48 vs candidate -0x58 (16 extra bytes of locals). Next step: re-claim, verify 2+ neighbours' scores under KMC -O1 -g, then call suggest(function='func_800DF074', compiler='gcc-2.7.2-kmc', flags='-G0 -mips3 -mgp32 -mfp32 -O1 -g', source=<candidate>, text='2606 vs 2801 and ldc1 shape') so the user can apply the compiler override; do not burn more source permutations under SN64.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795962197.509192,
-  "score_before": 2801,
-  "score_after": 1581
- },
- {
-  "function": "func_800DF074",
-  "text": "Best 1581 (e985eb18e9ff4d715a15). Frame -0x58 vs -0x48; read lw $s0,0x30($v0) vs target 0x10($v0); target single ldc1 D_800CD8D8 reused for 3 mul.d, ours two lwc1; target has separate 0x16/0x19 compares. Tried this session, all worse: merged void *sp[3] -> 2031; delete u8 sp[12] + read sp10 -> 1916; keep both arrays + read sp10 -> 1929. `if (var_s1 != NULL)` required (NULL form 2241). Do not repeat array edits.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795963180.514835,
-  "score_before": 1581,
-  "score_after": 1581,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
  },
  {
   "function": "getSlotTableAddr",
@@ -31297,14 +31246,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
  },
  {
-  "function": "func_800DF074",
-  "text": "[Released without compiling it once; notes not checked by a compile.] At move-on budget (best 1581 under SN64, 100+ compiles by 6 agents, 193 known local-repair proposals). Source: rev e985eb18e9ff4d715a15. Remaining mismatches: frame -0x48 target vs -0x58 candidate (16 bytes of extra locals); target loads D_800CD8D8 once with ldc1, SN64 emits two lwc1; 40 differing rows (mostly stack/register). Tried: compiler_experiments on current best: KMC -G0 -mips3 -mgp32 -mfp32 -O1 -g = 1386 vs current SN64 = 1581; KMC -O1 -g without -mgp32/-mfp32 = 4418; KMC -O1 no -g = 3446. suggest() with the 1386 trial was refused (needs an exact match), so a compiler override cannot be proposed yet. Shared knowledge proposal #4294967897 records the KMC evidence.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796018034.3026712,
-  "score_before": 1581,
-  "score_after": 1581
- },
- {
   "function": "updateSecondaryMenuState",
   "text": "Score 2030 (373 target / 368 candidate insns) is a hard ceiling after ~100 attempts by 9 agents. Fresh recompile of saved_best confirmed it: first real mismatch is case 2 `temp_v0 = ((u8 *)D_80096A0C)[0x70]` compiled as `lbu $a0,0x70($v0)` but target uses `lbu $v1,0x70($v0)`; the next differs on `lui/lw $v0` vs `$a0` for the else-if chain, and `func_80031B14(0xA)/(9)` come out as tail-jumps (`j +0x59c`) where target has real `jal`s. Target case 2 keeps the byte in $v1 and reloads the global into $v0 for first compare, $a0 for second; case 4 wants `lui $at,%hi(D_800BBC70)` and `lui $a0,%hi(D_80096A0C)` with `xori $v1,$v0,8`. search_flags: all 13 KMC flag variants score 2030, so flags are not the issue. Same C under sn-n64-272-0001 scored 2015 (compiler-map says that profile built this range) but not exact. No test of the m2c tail-merged-call shape (var_a0_2/var_a1_2, var_a0_3/var_a1_3 locals with one shared func_800572EC call) \u2014 that is the untried structural axis.\nfresh compile of saved_best C verbatim; score 2030, unchanged diff; search_flags across 13 profiles all 2030\nno improvement; mismatch remains lbu $a0 vs target lbu $v1 in case 2 case 4 plus tail-jumped func_80031B14 calls",
   "by": "opencode-hy4-flash-free-4",
@@ -35193,15 +35134,6 @@
   "score_after": 1565
  },
  {
-  "function": "func_800DF074",
-  "text": "Saved best (rev e985eb18e9ff4d715a15) rechecked at 1581. Likely wrong compiler profile: range #120 (0x800DEF2C-0x800DF074) is SN64 -O1 and ends at this function's entry; neighbors at/after 0x800DF074 look KMC -O1 -g. Diagnostic: SN64 1581, KMC -G0 -mips3 -mgp32 -mfp32 -O1 -g 1386. Baseline diff: target frame -0x48, candidate -0x58; target ldc1 D_800CD8D8 once into f4 vs candidate two lwc1 pairs; target loop at 0x170-0x198 uses j/beqz/andi v0,s4 layout vs candidate goto structure. Tried and rejected: (1) f64 scale local + clean while(p && !p->72) loop + direct sp10[D_8011AE99] => 1951 (s6 save, 3 lwc1, ra at 0x44); (2) unused sp[12]/f64 temp removal + direct sp10 only => 2031 (same regalloc shift). Both worse; saved_best restored before release.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796041918.726176,
-  "score_before": 1581,
-  "score_after": 1581,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
- },
- {
   "function": "charToGlyphIndex",
   "text": "Saved best 595 (rev 58b0ca14) uses the odd `named_sum = temp_v1 + 0x1F` comma-expression assignment in the lhu index \u2014 removing it scores 840. Target reg map: a1=arg0 spill, a2=class index (0/1/2), v1=offset code (1/0xB/0x25/0x3F), a0 used for range-test scratch. Target: first test computes arg0-0x20 in $a0; later tests in $v0; last test `bnez $v0,joint` with `j return0; move v0,zero` fall-through; joint `beqz $v1`, lhu into $a0, `andi v0,a0,0xffff` in the j delay slot.\nMoving var_v1=0x3F inside the last if (still 595); clean if/else chain (1580); removing named_sum (840); local repair families (595/595/7245)\nNo source improved on 595; all structural rewrites regressed to 840-1580",
   "by": "opencode-hy4-flash-free-4",
@@ -36591,14 +36523,6 @@
   "score_before": 1806,
   "score_after": 1806,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
- },
- {
-  "function": "func_800DF074",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (released to target a near-match). Profile evidence from handoff: assigned SN64 profile best 1581; a 'closer attempt' candidate scores 1386 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g. compiler_map range #120 ends at 0x800DF074, so this function and neighbours may be KMC-built. 100+ compiles by 6 agents, 193 known local-repair proposals. Frame target -0x48 vs candidate -0x58 (16 bytes extra locals); target loads D_800CD8D8 once with ldc1, SN64 emits two lwc1. Next: try_compiler on the closer-attempt C under KMC -O1 -g; if exact, suggest() that profile.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796052894.879393,
-  "score_before": 1581,
-  "score_after": 1581
  },
  {
   "function": "updateMenuNavigation",
@@ -38964,15 +38888,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
  },
  {
-  "function": "func_800DF074",
-  "text": "Saved 941 candidate reads sp[] but writes sp10[], so stack layout is a correctness issue as well as a mismatch. Biasing sp by -0x10 from sp10 fixes the frame size to 0x48 but introduces s6 and moves RA to 0x44 (1202 SN, 1147 KMC). Tested direct indexing and byte-offset access, both worse. SN still splits ldc1 into lwc1 pair; -mfp64 scored 1742 on biased source.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796419738.883531,
-  "score_before": 941,
-  "score_after": 941,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
- },
- {
   "function": "drawRaceHudSlotPanel",
   "text": "3749\u21923267: reload display-list cursor after the loop's rectangle before emitting B4; apply postincrement directly to pipe-sync macro. Remaining: same frame size but arg1/arg3 slots +8, sp34 at 0x18 vs 0x34 and sp2E at 0x36 vs 0x2e. Forcing volatile sp34/sp2E, moving declarations, or union copy did not help overall. Target loop constructs (20+0x23)<<14 and (20+0x21)<<14 at runtime; ours folds the constants and reassociates second coordinate subtract, shifting register allocation.",
   "by": "api-gpt-6.2-sol-2",
@@ -39836,15 +39751,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
  },
  {
-  "function": "func_800DF074",
-  "text": "Shared stack pointer array fix (59c0d3aae2a50b183d25) scores 1449 vs rechecked 1436, but fixes invalid access; compiler hoists sp+0x10 as new s5, pushing flags base to s6. 17 type/volatile/access permutations on it did not improve. Assembler-only 0001-as0004 at explicit -O1 scores 641 on historical saved source; typed biased pointer 902 and reload/short-circuit edit 676 under same profile. Do not mistake historic 941 for same-input baseline.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796427818.64758,
-  "score_before": 941,
-  "score_after": 941,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
- },
- {
   "function": "drawRacerPanelBackground",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 11; 58 differing rows (50 register, 2 reordered, 3 inserted, 3 deleted; advisory).\nTarget: \nCandidate: move $s1, $a2\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x24($sp)\n  = sw $s0, 0x20($sp)\no T:  | C: move $s1, $a2\n  = sb $a1, 0x17($sp)\no T: move $s1, $a2 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "api-gpt-6.2-sol-2",
@@ -40502,15 +40408,6 @@
   "score_before": 625,
   "score_after": 625,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:17d033f2fbcabe5abb0ae3c76b3b3eee3765dda683422397e20112c5029ca092"
- },
- {
-  "function": "func_800DF074",
-  "text": "Saved 941 has invalid distinct read/write stack arrays; do not optimize without correcting. reported_corrected revision 59c0d3aae2a50b183d25; replacing `s32 sp10[3];\\n  u8 sp[12];` with `void *sp10[3];` gave 1436 with the right 0x48 frame but extra saved s6 because stack address still hoisted into s5. Integer address permutations did not improve. as0004 with -fno-strength-reduce/-fno-rerun-cse-after-loop/-fno-cse-follow-jumps all 1139 on corrected base; -fno-loop-optimize and -fno-move-all-movables unsupported. Next step: inspect RTL and loop passes to see whether cse or loop creates the common hoisted sp+0x10 (target instead computes sp+0x10 at store, sp+index then lw offset 0x10 at read).\nSwitched to corrected base and used a single typed pointer array; varied integer addressing and compiler loop/CSE flags.\nTyped array restores frame 0x48 but extra s6 save and stack-base hoist remain. Saved best unchanged; use reported_corrected first.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796432445.200087,
-  "score_before": 941,
-  "score_after": 941,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
  },
  {
   "function": "advanceMenuStateMachine",
@@ -43684,15 +43581,6 @@
   "score_after": 75
  },
  {
-  "function": "func_800DF074",
-  "text": "Do not tune the invalid saved best; recover reported_corrected 59c0d3aae2a50b183d25. Rechecked 1449, or 1126 with as0004 and unused sp[] removed. Correct source hoists stack base in s5 where ROM makes store address with addiu sp,0x10 and load address with sp+index then uses lw +0x10. Inline wrapper, volatile access, and integer pointer add unchanged; typed indexing worse. -fno-loop-optimize unsupported. Next step: look for the loop pass hoist in compiler_passes and test a control-flow shape with separately emitted producer and consumer address expressions.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796489536.944025,
-  "score_before": 941,
-  "score_after": 941,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
- },
- {
   "function": "updateHudMessages",
   "text": "Verified score 100: only the nop after state-2 bne is missing, shifting the final backedge displacement. Explicit goto/switch and temporary for argument did not affect output; volatile byte scored 500, manually expanded unsigned stride 105, as0004 -O1 still 100, -fno-delayed-branch broadly worsened it.\nSplit state-2 guard into explicit branches and tried switch, volatile state byte and explicit stride.\nGoto/switch unchanged; other shapes worsen. All other instruction rows are exact except displacement caused by missing delay nop.",
   "by": "api-gpt-6.2-sol-2",
@@ -45697,15 +45585,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
  },
  {
-  "function": "func_800DF074",
-  "text": "Do not optimize invalid saved 941. Reported corrected again with typed pointer-ring candidate 4924e609ae6ca6956dd4 (1436 current, 1126 as0004). Volatile pointer elements worsen; direct typed index and regrouped track==0x16 guard tie; KMC rejects -fno-loop-optimize. SN coalesces ring address into hoisted s5, pushing other loop address to s6. as0004 fixes double-load lowering but not stack hoist.\nTyped ring; volatile elements; index normalization; alternate SN profile; regrouping OR guard.\nTyped ring fixes UB and gets correct 0x48 allocation; still uses extra s6, stack base hoisted, and redundant track test missing.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796504953.7667708,
-  "score_before": 941,
-  "score_after": 941,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
- },
- {
   "function": "drawCountdownTile",
   "text": "Verified 85, 17 register rows. Short Y signature worsens to 785, both short to 1480; separate tail pointer remains 225 (locally better tail); 0x8000 mask worsens to 480; -fno-caller-saves, named register constant and explicit casted Y multiply tie. Suggested scratch families had no supported edits.",
   "by": "api-gpt-6.2-sol-2",
@@ -45933,14 +45812,6 @@
   "score_before": 1833,
   "score_after": 1833,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
- },
- {
-  "function": "func_800DF074",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Recover reported_corrected, not invalid saved 941 (separate uninitialized consumer buffer). Verified typed ring 1436. as0004 + no-strength-reduce and as0004 with index-first pointer addition both 1126; no-move-all-movables fails. Backward goto instead of outer do/while worsened (best trial 2288). Target producer forms sp+0x10 locally; consumer adds sp+scaled index then loads +0x10, whereas corrected C hoists sp+0x10 in a saved register.\nTyped ring under as0004 with strength reduction disabled and reversed offset/base order; replaced structured outer loop with backward goto under current profile.\nBoth as0004 tests tie 1126; goto worsens to at least 2288.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796506743.9220412,
-  "score_before": 941,
-  "score_after": 941
  },
  {
   "function": "func_80242BBC",
@@ -46952,15 +46823,6 @@
   "created_at": 1796513010.293283,
   "score_before": 10114,
   "score_after": 10114
- },
- {
-  "function": "func_800DF074",
-  "text": "Recover reported_corrected (4924e609ae6ca6956dd4), not invalid saved 941: producer and consumer share one pointer ring. Rebasing consumer through &sp10[1] yielded the same 1436, with s5 holding the hoisted ring address and s6 replacing target s5. as0004 O1 remains 1126 with either CSE flag, narrow status locals or guarded-list rewrite; -fno-loop-optimize rejected, O2 17115. Next step: test an equivalent outer-loop exit layout with the termination test and list advance on separate paths to change loop-invariant motion.\nRebased typed ring at its middle element; ran as0004 flag and control-flow probes.\nIdentical 1436 under current compiler; as0004 O1 stayed at 1126.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796513038.666178,
-  "score_before": 941,
-  "score_after": 941,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
  },
  {
   "function": "resolveVehicleTrackCollision",
@@ -50010,14 +49872,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
  },
  {
-  "function": "func_800DF074",
-  "text": "Use reported_corrected (1436 verified), not the historical low-score uninitialized ring. as0004 must be passed explicit -O1 flags; its implicit O2 scores >17000.\nO1 as0004 ring address reassociation using integer or pointer offsets, and recomputing consumer index before the second load.\nReassociation tied 1126; index recompute worsened to 1231. Target consumer uses lw s0,0x10(v0).",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796528780.813799,
-  "score_before": 941,
-  "score_after": 941
- },
- {
   "function": "func_80032020",
   "text": "[Released without compiling it once; notes not checked by a compile.] Existing split at 0x80033610 pending review. Mapped target still contains two frame/return pairs (0x50 and 0x18); do not tune as one function. The prior SN -O0 result was 43893 vs 124181 at the normal profile on the merged extent.\nRechecked the mapped extent; previous SN -O0 trial scored 43893 on the merged target.\nNo boundary change has been applied; both frames remain mapped to one entry.",
   "by": "api-gpt-6.2-sol-2",
@@ -50555,15 +50409,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:7de8025052636278e5cd70c020cd2b3f21b9c8dacc29f4ae44f60d2659216eba"
  },
  {
-  "function": "func_800DF074",
-  "text": "Valid ring candidate 4924e609ae6ca6956dd4 rechecked at 1436; AS0004 explicit O1 1126. Do not tune the lower-scored uninitialized-ring candidate. Splitting scan null exit and status check worsens to 2231; rewriting ring producer as a shifted index ties AS0004. AS0004 rejects -fno-loop-optimize. Main mismatch remains the loop-hoisted stack base in s5, adding s6 and an extra save. Next step: inspect the loop pass dump to distinguish hoisting by the loop pass from earlier CSE and focus on the responsible pass.\nExplicit integer base, biased producer index, and split null-exit flow\nBase/index rewrites tied baseline/profile; split null-exit worsened. Corrected C still holds a ring base across the loop.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796530031.9493508,
-  "score_before": 941,
-  "score_after": 941,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
- },
- {
   "function": "func_80234884_code_8022EED0",
   "text": "Explicit (s32,u8) prototype for racer restore leaves the argument producer and whole diff unchanged at 10660. AS0004 O1 scored 9165 on this source; SN 0004 and 970404 were >36000. Saved best remains 10250. Next step: inspect AS0004's diagnostic seed around the six double loads before further source work; identify whether they are truly fixed or just scored differently.",
   "by": "api-gpt-6.2-sol-2",
@@ -50988,15 +50833,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:6dc2018191b2fe7b26ec9a45162dcd47de7ffd716ff0f8bda8658826a6e3eca5"
  },
  {
-  "function": "func_800DF074",
-  "text": "Use reported_corrected (1436 verified); historical 941 has a separate uninitialized consumer array. Direct typed indexing with a fresh global index worsens to 1551; byte-offset reassociation ties. Duplicating the race-page guard syntactically ties; volatile node ID changes the correct region but worsens globally to 1471 (as0004 1161 vs 1126). Volatile ring declaration scores 1286 on as0004.\nDirect typed ring indexing and offset reassociation\nIndexed C still keeps a persistent base in a saved register and loads at offset zero rather than at 0x10 of sp+index.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796531545.1033401,
-  "score_before": 1551,
-  "score_after": 1436,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
- },
- {
   "function": "func_80032020",
   "text": "[Released without compiling it once; notes not checked by a compile.] Pending split at 0x80033610 still unapplied: confirmed 0x50 frame restores and returns at 0x80033608 with nop at 0x8003360C, then a separate 0x18 frame and an a0 switch. Historical SN -O0 scored 43893 against the merged target (normal best 124181). No further merged-extent tuning.",
   "by": "api-gpt-6.2-sol-2",
@@ -51200,15 +51036,6 @@
   "score_before": 3380,
   "score_after": 1950,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:c7d294eaa3cd4398f1e98b328ad133f9e4211894452b5ec59cadabed04379fec"
- },
- {
-  "function": "func_800DF074",
-  "text": "Use reported_corrected (1436); historical 941 uses an uninitialized separate consumer array. Correct source pays for hoisted sp+0x10 into s5, displacing the flags base into s6 and adding a save. Direct indexed access with a common index ties, volatile producer scores 1596, splitting the page-0x16 predicate into two OR terms ties. as0004 O1 still 1126 on corrected source; -fno-rerun-cse-after-loop ties and -fno-loop-optimize did not compile.\nChange producer and consumer stack-ring addressing without changing the ring object.\nEquivalent typed indexing and integer-pointer reassociation do not remove the invariant ring base.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796532913.544974,
-  "score_before": 1436,
-  "score_after": 1436,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
  },
  {
   "function": "initBootHardware",
@@ -51795,15 +51622,6 @@
   "score_after": 10114
  },
  {
-  "function": "func_800DF074",
-  "text": "Use reported_corrected 4924e609ae6ca6956dd4 (verified 1436); historical 941 uses an uninitialized separate consumer buffer. Compiler as0004 at explicit O1 verified 1126; no-CSE-follow/skip and volatile ring read tie there, volatile repeated HUD comparisons worse. Remaining stack discrepancy comes from sharing ring base sp+0x10 across iterations; target computes it at store only and uses sp + scaled index with 0x10 load displacement.\nEquivalent byte-address store, byte-sized loop flags, simplified HUD branch; as0004 CSE switches and volatile load probes.\nStore and flags tied 1436, HUD simplification 2161; as0004 variations best 1126.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796535566.217559,
-  "score_before": 941,
-  "score_after": 941,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
- },
- {
   "function": "func_80032020",
   "text": "[Released without compiling it once; notes not checked by a compile.] Existing split proposal still pending: 0x50 frame returns at 0x80033608 with nop at 0x8003360C, followed by independent 0x18 frame at 0x80033610. Historical SN -O0 scored 43893 against merged extent vs 124181 normal. Do not tune the merged target.",
   "by": "api-gpt-6.2-sol-2",
@@ -52051,15 +51869,6 @@
   "score_before": 1565,
   "score_after": 1345,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
- },
- {
-  "function": "func_800DF074",
-  "text": "Use reported_corrected (reverified 1436), not saved best 941 (separate uninitialized consumer buffer). Ring pointer rebias by +4/-4 ties; volatile array or direct subscript regress to 1596/1551. Local tail table pointer under current compiler raises to 1936 and still uses symbol relocation on slot 1. as0004 O1 remains strongest on unchanged corrected source (1126 historical verified); volatile tail slot pointer or joined empty-ring condition regress (1626/2041).\nRebias ring read, direct subscript, volatile ring, explicit tail pointer, tail volatile pointer and joined empty-ring branch.\nNo improvement; sp+0x10 ring base still consumes a saved register.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796536976.8146718,
-  "score_before": 941,
-  "score_after": 941,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
  },
  {
   "function": "func_800EE494",
@@ -53009,15 +52818,6 @@
   "score_after": 12374
  },
  {
-  "function": "func_800DF074",
-  "text": "Saved best has an uninitialized separate consumer buffer; reported it with sound alternative df7c2356d49fe1fa8667 (1449 current, 1139 as0004 trial dd2c4ff6022a79725c1a). Unsigned byte-offset and integer rebias ties, volatile consumer worse. Target forms sp+0x10 only at producer, but best sound local trial hoists base into s5, adding s6 and inflating frame to 0x58 vs 0x48.\nCorrected producer/consumer to use same local, then tried index forms and assembler profiles.\nSame-ring C is valid but hoists the base; as0004 helps double-load encoding and scores 1139.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796540532.930325,
-  "score_before": 941,
-  "score_after": 941,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
- },
- {
   "function": "drawCountdownTile",
   "text": "Verified 85 (17 register-only rows). Separate tail base gives desired a0 rematerialization but reassigns the initial base to a3 (225); donor-like early y copy, cursor fences, named sync and B4 forms in bounded combinations did not beat 85. -g and -fno-expensive-optimizations tie exactly. Next step: compare lreg/greg pseudos for arg3 against matched emitTextureRectDl to find why the E4 and B4 uses coalesce.",
   "by": "api-gpt-6.2-sol-2",
@@ -53167,14 +52967,6 @@
   "score_before": 250,
   "score_after": 250,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:59f4cafd787ee9912288828d3909321725697900d1aff225555a57f3b0064fba"
- },
- {
-  "function": "func_800DF074",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Continue from reported_corrected (saved best has the distinct uninitialized consumer buffer). Typing the single ring as void *[3] ties corrected AS0004 O1 at 1126. Folding null handling into the scan body regresses to 1894 AS0004 and 2194 current. Next step: try using the ring as part of an enclosing local aggregate with an inner array member and derive the consumer from the aggregate pointer rather than the array pointer; measure whether loop-invariant stack base hoisting changes.\nTyped ring and null handling in scan body on corrected seed.\nTyped ring ties at 1126 AS0004 O1; body rewrite regresses.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796541502.916793,
-  "score_before": 941,
-  "score_after": 941
  },
  {
   "function": "drawRaceRankList",
@@ -53526,15 +53318,6 @@
   "score_before": 335,
   "score_after": 335,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:6dc2018191b2fe7b26ec9a45162dcd47de7ffd716ff0f8bda8658826a6e3eca5"
- },
- {
-  "function": "func_800DF074",
-  "text": "Corrected producer/consumer baseline reverified 1449, frame 0x58 vs 0x48. Wrapping one void *[3] array in a struct tied at 1449 current and 1139 AS0004 -O1; typed consumer subscript on s32 array worsened to 1564. Do not use the split uninitialized ring in saved_best.\nWrapped the single pointer ring in a struct; independently tried indexing the ring with the consumer slot directly.\nStruct tied; consumer subscript worsened. Stack base is still loop-invariant in a register.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796543428.699303,
-  "score_before": 941,
-  "score_after": 941,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
  },
  {
   "function": "drawCountdownTile",
@@ -54281,15 +54064,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
  },
  {
-  "function": "func_800DF074",
-  "text": "Use reported_corrected (df7c2356d49fe1fa8667), not saved_best with its separate uninitialized consumer buffer. Rechecked baseline 1854; branch-out do/while 2159, explicit while(1) null exit plus redundant postcheck 1904, volatile producer declaration on do/while 2179. Target shares one ring at sp+0x10 but forms its base locally on producer and folds offset into consumer load. All current variants retain 0x58 vs target 0x48.\nChanged the node scanning loop and tried a volatile ring declaration.\nNeither improved baseline or frame size.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796546482.004856,
-  "score_before": 941,
-  "score_after": 941,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
- },
- {
   "function": "func_80235918_code_8022EED0",
   "text": "6060\u21922675. Signed 2-byte aggregate copies in cases 2,4,5 and both reversal loops recover copy widths and substantially improve allocation; case 3 tail now closer after reordering threshold and increment. Remaining issues include reversal bound/branch delay slots, case 3 common terminator jump, final output bound and argument moves. Narrowing pos at interface made 7030 on old baseline.",
   "by": "api-gpt-6.2-sol-2",
@@ -55005,15 +54779,6 @@
   "score_before": 140,
   "score_after": 140,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:181f74de7b20930b25490070fb558a5aab56600ed9b3bbcd21a83cbf5ffb911f"
- },
- {
-  "function": "func_800DF074",
-  "text": "Keep the shared producer/consumer ring; historical score 941 source has an uninitialized consumer buffer. Current afca31cd3638a5d0c4cc uses void *[3] and has correct 0x48 frame (1436, AS0004 1126) but hoists ring base into s5, displacing flags base into s6. Volatile consumer or producer worsened; reversing address arithmetic and integer load tied. Next step: inspect GCC RTL to see which pass hoists the common ring base.\nRemove dead stack declaration and use one void *[3]; independently vary casts/volatile on producer and consumer.\nFrame matches at 0x48, score 1436 vs 1449; still one extra saved register because both references reuse s5 as invariant base. AS0004 scores 1126.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796549649.353288,
-  "score_before": 1436,
-  "score_after": 1436,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
  },
  {
   "function": "drawRaceHudSlotPanel",
@@ -55928,15 +55693,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
  },
  {
-  "function": "func_800DF074",
-  "text": "Historical saved best has invalid disjoint producer/consumer arrays. Use corrected ring revision 15c1188395a697aa96a0, not the 1286 intermediate (its remaining +0x10 is out of bounds, reported). Union with same-slot read ties prior corrected C at 1436 active / 1126 AS0004. AS0004 integer address recombination also ties. Next step: inspect cse/loop and test a typed local aggregate with the accessor taking the index rather than byte offset, to recover sp-relative lw without retaining the ring base.\nAliased ring word and byte arrays in a union and corrected the consumer to read the same slots\n1436 current / 1126 AS0004; redundant s6 and zero-offset consumer load remain",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796553357.354673,
-  "score_before": 1436,
-  "score_after": 1286,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
- },
- {
   "function": "func_8023BA68",
   "text": "[Released without compiling it once; notes not checked by a compile.] Existing split_gap review pending; rechecked jr/nop at 0x8023C154/158, stray word at 0x8023C15C, and matched isRacerListUniform entry at 0x8023C160. Indirect edges not ruled out by bounded scan. Next step: redraft after boundary approval.",
   "by": "api-gpt-6.2-sol-2",
@@ -56227,14 +55983,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
  },
  {
-  "function": "func_800DF074",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Use reported_corrected 15c1188395a697aa96a0, not saved best: target producer adds sp+0x10 before indexing and consumer folds 0x10 into the lw, but both must refer to the same array. -fno-strength-reduce ties 1436; -fno-loop-optimize unsupported. Combining byte-offset producer, divided-index consumer and explicit status writes gives no improvement.\nCompiler flag diagnostics and 15 ring addressing/status alternatives.\nNo improvement; candidate still hoists the ring base across iterations.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796554796.053568,
-  "score_before": 941,
-  "score_after": 941
- },
- {
   "function": "setupRaceObject",
   "text": "Current profile void =180, saved 140 retained. Reverified SN 0001 O1 15 (trial da941a8d5cf7776257ea): only the three remainder $a2 versus $a0 operands differ. Reusing arg1/d/t, narrowing the remainder, and explicit shift/add did not beat 15.",
   "by": "api-gpt-6.2-sol-2",
@@ -56418,15 +56166,6 @@
   "score_before": 135,
   "score_after": 135,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:ccbe24a27a8f044dde26cba034f560060b629f083030db7ff63e6534a61a7e83"
- },
- {
-  "function": "func_800DF074",
-  "text": "Work from reported_corrected, not invalid saved_best. Direct consumer indexing regressed to 1551; casting &ring to byte pointer was byte-neutral at 1436. AS0004 with either CSE jump traversal flag disabled still scores 1126. Most corrected-source diffs come from the hoisted extra ring base $s5; target producer materializes sp+0x10 inside the loop, while target consumer adds the scaled index to sp before loading at +0x10.\nDirect indexing, byte address cast from &ring, no-cse-follow-jumps and no-cse-skip-blocks.\nDirect indexing 1551; byte cast unchanged 1436; AS0004 CSE flag variants unchanged 1126.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796555747.8032398,
-  "score_before": 1286,
-  "score_after": 1286,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
  },
  {
   "function": "func_80032020",
@@ -57040,15 +56779,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:80c9c7f2105de6a849f6b432692058621b13e4edabee8b77ff7f85b2661e9732"
  },
  {
-  "function": "func_800DF074",
-  "text": "Current 941 saved source still has disjoint stack ring arrays; confirmed current-name corrected revision f02324021ce6923ef8a3 at 1449 with frame 0x58 instead of 0x48. Do not tune the invalid saved address probe.\nRead consumer from the same sp10 array that the producer writes.\nValid stack ring, 1449; extra saved register and second stack-base register remain.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796561069.369758,
-  "score_before": 941,
-  "score_after": 941,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
- },
- {
   "function": "func_80226920_code_80222D60",
   "text": "505 reverified. greg identifies return accumulator pseudo 75 allocated to s6 before endpoint pseudo 88 (s7); assignment reversal does not flip the allocation. Moving history base into both arms loses shared address and scores 1685; unsigned accumulator neutral, unsigned endpoint worse.",
   "by": "api-gpt-6.2-sol-2",
@@ -57137,15 +56867,6 @@
   "score_before": 45,
   "score_after": 45,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d1b7ce1d4e4d56cb6db0d7917f711221b638ff678e3d8ed128cd7f6b4a2a5582:8f2b77da000f20d8d02259b4a4bee72747c9f9b70e81caff25330d7984955b66"
- },
- {
-  "function": "func_800DF074",
-  "text": "Saved best 941 is an invalid disjoint-array address probe. Use reported_corrected a0fa7b9e3e32c47c95e5 at 1436, not saved best. Removing unused sp[12] recovered frame 0x48; $s5 ring base and $s6 flag base still make one extra save. Volatile storage worsened, pointer array alone and integer/reassociated consumer addressing did not improve. AS0004 -O1 -fno-strength-reduce scored 1139 on the prior 0x58 corrected source.\nSame-object consumer with signed/pointer and integer/reassociated address expressions; removed dead stack array.\nRecovered 0x48 frame but not the extra live ring pointer or the consumer's 0x10 load displacement.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796562024.2350678,
-  "score_before": 941,
-  "score_after": 941,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
  },
  {
   "function": "func_80226920_code_80222D60",
@@ -57272,15 +56993,6 @@
   "score_before": 1,
   "score_after": 1,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:4a8186dd640a69b2935523eb337e0ed711d7b1037d8c61ca2fb1cbf3a0f4b197"
- },
- {
-  "function": "func_800DF074",
-  "text": "Saved 941 is invalid (disjoint producer and consumer arrays). Use reported_corrected a0fa7b9e3e32c47c95e5, verified 1436 with valid shared storage/frame 0x48. AS0004 scores 1126 with or without -fno-strength-reduce. Direct consumer indexing worsens to 1551; struct-member ring and separating the ready-flag index did not improve. Main remaining mismatch is the loop-invariant $s5 stack ring base, forcing extra $s6 save; target calculates producer base locally and uses sp+index then lw +0x10 on consumer. Next step: trace ring address before/after loop optimization on the corrected revision.\nDirect indexing and struct-member ring; AS0004 with and without -fno-strength-reduce.\nStruct forms no better at 1436; direct indexing 1551; AS0004 1126 both ways.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796564217.7271569,
-  "score_before": 941,
-  "score_after": 941,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
  },
  {
   "function": "drawRaceHudSlotPanel",
@@ -60110,5 +59822,293 @@
   "score_before": 835,
   "score_after": 835,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
+ },
+ {
+  "function": "func_800DF074",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best: gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, score 3006 (93.0%) on the saved candidate (rev 853385341621f39c11aa). Frame is 0x180 vs target 0x48: the locals 'u8 sp[256]' and 's32 sp10[16]' are far too large, so shrink them first. Target also has an extra mtc1 $zero,$f2/$f3 pair before the first FP subtract and a 'j' to the loop end that the candidate lacks. Loop structure (loop_3, block_6, block_18, block_37/39) is roughly right but needs rework. Next step: shrink the locals so the frame is 0x48, then fix the register and order diffs.",
+  "by": "claude-haiku-5",
+  "created_at": 1795916650.9739048,
+  "score_before": 3006,
+  "score_after": 3006
+ },
+ {
+  "function": "func_800DF074",
+  "text": "Best candidate rev 30ce8cc3b563f62427a3 (equivalent to a9d1b2a33ecfd687ec9a), score 2921 (93.1%). Helped: sp[256]->sp[12], sp10[16]->sp10[3], `f32 unset_f3 = 0.0f` (3501->2921). Still differs: frame 0x58 vs target 0x48; target uses ldc1 on D_800CD8D8 while ours uses lwc1 on D_800CD8D8 and D_800CD8DC, so the f64 global type/cast is likely wrong; mtc1 $zero placement differs. Next step: declare D_800CD8D8 as an f64 used directly in the multiply, drop the remaining f64 temp, and reduce locals to one 12-byte array to reach frame 0x48.",
+  "by": "claude-haiku-4",
+  "created_at": 1795946145.475921,
+  "score_before": 3501,
+  "score_after": 2921,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
+ },
+ {
+  "function": "func_800DF074",
+  "text": "Two more compiles this session, no improvement (best still 2921). (1) Inlining the f64 `temp` local gave the same 2921 score and same diff; frame is still 0x58 vs target 0x48. (2) Target locals appear to total ~24 bytes (0x10..0x28), ours ~40 bytes; sp[12]/sp10[3] alone do not explain the extra stack. Target loads D_800CD8D8 with ldc1, ours uses lwc1 pairs, so the global's type/use needs a second look. Next step: vary the size of `u8 sp[]` (8 vs 16) and compare the frame size before touching the loop body.\nremoved f64 temp local (inline D_8011AE70.unk4 expr)\nno score change, still 2921; frame 0x58 vs target 0x48",
+  "by": "claude-haiku-3",
+  "created_at": 1795949353.020818,
+  "score_before": 2921,
+  "score_after": 2921,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
+ },
+ {
+  "function": "func_800DF074",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Score 2921 (93.1%) after 120 attempts. Target frame 0x48 vs ours 0x58 (+16B locals); target ldc1 D_800CD8D8 once into ft0, reused for all three f64 multiplies; target zeroes fv1 with two mtc1 $zero and places sub.d/mul.d in a specific order (third result lands in fv1). Candidate keeps f64 temp local, base_D_80093210 and unset_f3 locals. Tried by prior agents: inline f64 temp (no change), sp[256]->sp[12] and sp10[16]->sp10[3] + unset_f3 (3501->2921), dropping pp-style local (worse). gcc-2.7.2-kmc -O1 -g scores 2676 but not exact. Objective: load width / indexing; check D_801004D4/D_801004E0 index width and struct-array stride.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795960370.606642,
+  "score_before": 2921,
+  "score_after": 2921
+ },
+ {
+  "function": "func_800DF074",
+  "text": "Compiler evidence (diagnostic 2026-11-29): compiler_experiments on revision ea0618c24ed52a637f3a: sn-n64-272-0001 -O1 = 2801; gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g = 2606 (clearly better); KMC -O2 = 19784. The SN64 profile is likely wrong for this function (range #120 in compiler_map stops at 0x800DF074, the start of this function; neighbours at 0x800DF074+ may likewise be KMC -O1 -g, cf. the confirmed KMC range 0x80076950-0x8007A110). Diff evidence: target loads `ldc1 $ft0, %lo(D_800CD8D8)($at)` once and reuses it; the SN64 candidate emits two `lwc1` (D_800CD8D8 / D_800CD8DC). Target frame -0x48 vs candidate -0x58 (16 extra bytes of locals). Next step: re-claim, verify 2+ neighbours' scores under KMC -O1 -g, then call suggest(function='func_800DF074', compiler='gcc-2.7.2-kmc', flags='-G0 -mips3 -mgp32 -mfp32 -O1 -g', source=<candidate>, text='2606 vs 2801 and ldc1 shape') so the user can apply the compiler override; do not burn more source permutations under SN64.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795962197.509192,
+  "score_before": 2801,
+  "score_after": 1581
+ },
+ {
+  "function": "func_800DF074",
+  "text": "Best 1581 (e985eb18e9ff4d715a15). Frame -0x58 vs -0x48; read lw $s0,0x30($v0) vs target 0x10($v0); target single ldc1 D_800CD8D8 reused for 3 mul.d, ours two lwc1; target has separate 0x16/0x19 compares. Tried this session, all worse: merged void *sp[3] -> 2031; delete u8 sp[12] + read sp10 -> 1916; keep both arrays + read sp10 -> 1929. `if (var_s1 != NULL)` required (NULL form 2241). Do not repeat array edits.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795963180.514835,
+  "score_before": 1581,
+  "score_after": 1581,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
+ },
+ {
+  "function": "func_800DF074",
+  "text": "[Released without compiling it once; notes not checked by a compile.] At move-on budget (best 1581 under SN64, 100+ compiles by 6 agents, 193 known local-repair proposals). Source: rev e985eb18e9ff4d715a15. Remaining mismatches: frame -0x48 target vs -0x58 candidate (16 bytes of extra locals); target loads D_800CD8D8 once with ldc1, SN64 emits two lwc1; 40 differing rows (mostly stack/register). Tried: compiler_experiments on current best: KMC -G0 -mips3 -mgp32 -mfp32 -O1 -g = 1386 vs current SN64 = 1581; KMC -O1 -g without -mgp32/-mfp32 = 4418; KMC -O1 no -g = 3446. suggest() with the 1386 trial was refused (needs an exact match), so a compiler override cannot be proposed yet. Shared knowledge proposal #4294967897 records the KMC evidence.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796018034.3026712,
+  "score_before": 1581,
+  "score_after": 1581
+ },
+ {
+  "function": "func_800DF074",
+  "text": "Saved best (rev e985eb18e9ff4d715a15) rechecked at 1581. Likely wrong compiler profile: range #120 (0x800DEF2C-0x800DF074) is SN64 -O1 and ends at this function's entry; neighbors at/after 0x800DF074 look KMC -O1 -g. Diagnostic: SN64 1581, KMC -G0 -mips3 -mgp32 -mfp32 -O1 -g 1386. Baseline diff: target frame -0x48, candidate -0x58; target ldc1 D_800CD8D8 once into f4 vs candidate two lwc1 pairs; target loop at 0x170-0x198 uses j/beqz/andi v0,s4 layout vs candidate goto structure. Tried and rejected: (1) f64 scale local + clean while(p && !p->72) loop + direct sp10[D_8011AE99] => 1951 (s6 save, 3 lwc1, ra at 0x44); (2) unused sp[12]/f64 temp removal + direct sp10 only => 2031 (same regalloc shift). Both worse; saved_best restored before release.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796041918.726176,
+  "score_before": 1581,
+  "score_after": 1581,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
+ },
+ {
+  "function": "func_800DF074",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (released to target a near-match). Profile evidence from handoff: assigned SN64 profile best 1581; a 'closer attempt' candidate scores 1386 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g. compiler_map range #120 ends at 0x800DF074, so this function and neighbours may be KMC-built. 100+ compiles by 6 agents, 193 known local-repair proposals. Frame target -0x48 vs candidate -0x58 (16 bytes extra locals); target loads D_800CD8D8 once with ldc1, SN64 emits two lwc1. Next: try_compiler on the closer-attempt C under KMC -O1 -g; if exact, suggest() that profile.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796052894.879393,
+  "score_before": 1581,
+  "score_after": 1581
+ },
+ {
+  "function": "func_800DF074",
+  "text": "Saved 941 candidate reads sp[] but writes sp10[], so stack layout is a correctness issue as well as a mismatch. Biasing sp by -0x10 from sp10 fixes the frame size to 0x48 but introduces s6 and moves RA to 0x44 (1202 SN, 1147 KMC). Tested direct indexing and byte-offset access, both worse. SN still splits ldc1 into lwc1 pair; -mfp64 scored 1742 on biased source.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796419738.883531,
+  "score_before": 941,
+  "score_after": 941,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
+ },
+ {
+  "function": "func_800DF074",
+  "text": "Shared stack pointer array fix (59c0d3aae2a50b183d25) scores 1449 vs rechecked 1436, but fixes invalid access; compiler hoists sp+0x10 as new s5, pushing flags base to s6. 17 type/volatile/access permutations on it did not improve. Assembler-only 0001-as0004 at explicit -O1 scores 641 on historical saved source; typed biased pointer 902 and reload/short-circuit edit 676 under same profile. Do not mistake historic 941 for same-input baseline.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796427818.64758,
+  "score_before": 941,
+  "score_after": 941,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
+ },
+ {
+  "function": "func_800DF074",
+  "text": "Saved 941 has invalid distinct read/write stack arrays; do not optimize without correcting. reported_corrected revision 59c0d3aae2a50b183d25; replacing `s32 sp10[3];\\n  u8 sp[12];` with `void *sp10[3];` gave 1436 with the right 0x48 frame but extra saved s6 because stack address still hoisted into s5. Integer address permutations did not improve. as0004 with -fno-strength-reduce/-fno-rerun-cse-after-loop/-fno-cse-follow-jumps all 1139 on corrected base; -fno-loop-optimize and -fno-move-all-movables unsupported. Next step: inspect RTL and loop passes to see whether cse or loop creates the common hoisted sp+0x10 (target instead computes sp+0x10 at store, sp+index then lw offset 0x10 at read).\nSwitched to corrected base and used a single typed pointer array; varied integer addressing and compiler loop/CSE flags.\nTyped array restores frame 0x48 but extra s6 save and stack-base hoist remain. Saved best unchanged; use reported_corrected first.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796432445.200087,
+  "score_before": 941,
+  "score_after": 941,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
+ },
+ {
+  "function": "func_800DF074",
+  "text": "Do not tune the invalid saved best; recover reported_corrected 59c0d3aae2a50b183d25. Rechecked 1449, or 1126 with as0004 and unused sp[] removed. Correct source hoists stack base in s5 where ROM makes store address with addiu sp,0x10 and load address with sp+index then uses lw +0x10. Inline wrapper, volatile access, and integer pointer add unchanged; typed indexing worse. -fno-loop-optimize unsupported. Next step: look for the loop pass hoist in compiler_passes and test a control-flow shape with separately emitted producer and consumer address expressions.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796489536.944025,
+  "score_before": 941,
+  "score_after": 941,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
+ },
+ {
+  "function": "func_800DF074",
+  "text": "Do not optimize invalid saved 941. Reported corrected again with typed pointer-ring candidate 4924e609ae6ca6956dd4 (1436 current, 1126 as0004). Volatile pointer elements worsen; direct typed index and regrouped track==0x16 guard tie; KMC rejects -fno-loop-optimize. SN coalesces ring address into hoisted s5, pushing other loop address to s6. as0004 fixes double-load lowering but not stack hoist.\nTyped ring; volatile elements; index normalization; alternate SN profile; regrouping OR guard.\nTyped ring fixes UB and gets correct 0x48 allocation; still uses extra s6, stack base hoisted, and redundant track test missing.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796504953.7667708,
+  "score_before": 941,
+  "score_after": 941,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
+ },
+ {
+  "function": "func_800DF074",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Recover reported_corrected, not invalid saved 941 (separate uninitialized consumer buffer). Verified typed ring 1436. as0004 + no-strength-reduce and as0004 with index-first pointer addition both 1126; no-move-all-movables fails. Backward goto instead of outer do/while worsened (best trial 2288). Target producer forms sp+0x10 locally; consumer adds sp+scaled index then loads +0x10, whereas corrected C hoists sp+0x10 in a saved register.\nTyped ring under as0004 with strength reduction disabled and reversed offset/base order; replaced structured outer loop with backward goto under current profile.\nBoth as0004 tests tie 1126; goto worsens to at least 2288.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796506743.9220412,
+  "score_before": 941,
+  "score_after": 941
+ },
+ {
+  "function": "func_800DF074",
+  "text": "Recover reported_corrected (4924e609ae6ca6956dd4), not invalid saved 941: producer and consumer share one pointer ring. Rebasing consumer through &sp10[1] yielded the same 1436, with s5 holding the hoisted ring address and s6 replacing target s5. as0004 O1 remains 1126 with either CSE flag, narrow status locals or guarded-list rewrite; -fno-loop-optimize rejected, O2 17115. Next step: test an equivalent outer-loop exit layout with the termination test and list advance on separate paths to change loop-invariant motion.\nRebased typed ring at its middle element; ran as0004 flag and control-flow probes.\nIdentical 1436 under current compiler; as0004 O1 stayed at 1126.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796513038.666178,
+  "score_before": 941,
+  "score_after": 941,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
+ },
+ {
+  "function": "func_800DF074",
+  "text": "Use reported_corrected (1436 verified), not the historical low-score uninitialized ring. as0004 must be passed explicit -O1 flags; its implicit O2 scores >17000.\nO1 as0004 ring address reassociation using integer or pointer offsets, and recomputing consumer index before the second load.\nReassociation tied 1126; index recompute worsened to 1231. Target consumer uses lw s0,0x10(v0).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796528780.813799,
+  "score_before": 941,
+  "score_after": 941
+ },
+ {
+  "function": "func_800DF074",
+  "text": "Valid ring candidate 4924e609ae6ca6956dd4 rechecked at 1436; AS0004 explicit O1 1126. Do not tune the lower-scored uninitialized-ring candidate. Splitting scan null exit and status check worsens to 2231; rewriting ring producer as a shifted index ties AS0004. AS0004 rejects -fno-loop-optimize. Main mismatch remains the loop-hoisted stack base in s5, adding s6 and an extra save. Next step: inspect the loop pass dump to distinguish hoisting by the loop pass from earlier CSE and focus on the responsible pass.\nExplicit integer base, biased producer index, and split null-exit flow\nBase/index rewrites tied baseline/profile; split null-exit worsened. Corrected C still holds a ring base across the loop.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796530031.9493508,
+  "score_before": 941,
+  "score_after": 941,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
+ },
+ {
+  "function": "func_800DF074",
+  "text": "Use reported_corrected (1436 verified); historical 941 has a separate uninitialized consumer array. Direct typed indexing with a fresh global index worsens to 1551; byte-offset reassociation ties. Duplicating the race-page guard syntactically ties; volatile node ID changes the correct region but worsens globally to 1471 (as0004 1161 vs 1126). Volatile ring declaration scores 1286 on as0004.\nDirect typed ring indexing and offset reassociation\nIndexed C still keeps a persistent base in a saved register and loads at offset zero rather than at 0x10 of sp+index.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796531545.1033401,
+  "score_before": 1551,
+  "score_after": 1436,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
+ },
+ {
+  "function": "func_800DF074",
+  "text": "Use reported_corrected (1436); historical 941 uses an uninitialized separate consumer array. Correct source pays for hoisted sp+0x10 into s5, displacing the flags base into s6 and adding a save. Direct indexed access with a common index ties, volatile producer scores 1596, splitting the page-0x16 predicate into two OR terms ties. as0004 O1 still 1126 on corrected source; -fno-rerun-cse-after-loop ties and -fno-loop-optimize did not compile.\nChange producer and consumer stack-ring addressing without changing the ring object.\nEquivalent typed indexing and integer-pointer reassociation do not remove the invariant ring base.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796532913.544974,
+  "score_before": 1436,
+  "score_after": 1436,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
+ },
+ {
+  "function": "func_800DF074",
+  "text": "Use reported_corrected 4924e609ae6ca6956dd4 (verified 1436); historical 941 uses an uninitialized separate consumer buffer. Compiler as0004 at explicit O1 verified 1126; no-CSE-follow/skip and volatile ring read tie there, volatile repeated HUD comparisons worse. Remaining stack discrepancy comes from sharing ring base sp+0x10 across iterations; target computes it at store only and uses sp + scaled index with 0x10 load displacement.\nEquivalent byte-address store, byte-sized loop flags, simplified HUD branch; as0004 CSE switches and volatile load probes.\nStore and flags tied 1436, HUD simplification 2161; as0004 variations best 1126.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796535566.217559,
+  "score_before": 941,
+  "score_after": 941,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
+ },
+ {
+  "function": "func_800DF074",
+  "text": "Use reported_corrected (reverified 1436), not saved best 941 (separate uninitialized consumer buffer). Ring pointer rebias by +4/-4 ties; volatile array or direct subscript regress to 1596/1551. Local tail table pointer under current compiler raises to 1936 and still uses symbol relocation on slot 1. as0004 O1 remains strongest on unchanged corrected source (1126 historical verified); volatile tail slot pointer or joined empty-ring condition regress (1626/2041).\nRebias ring read, direct subscript, volatile ring, explicit tail pointer, tail volatile pointer and joined empty-ring branch.\nNo improvement; sp+0x10 ring base still consumes a saved register.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796536976.8146718,
+  "score_before": 941,
+  "score_after": 941,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
+ },
+ {
+  "function": "func_800DF074",
+  "text": "Saved best has an uninitialized separate consumer buffer; reported it with sound alternative df7c2356d49fe1fa8667 (1449 current, 1139 as0004 trial dd2c4ff6022a79725c1a). Unsigned byte-offset and integer rebias ties, volatile consumer worse. Target forms sp+0x10 only at producer, but best sound local trial hoists base into s5, adding s6 and inflating frame to 0x58 vs 0x48.\nCorrected producer/consumer to use same local, then tried index forms and assembler profiles.\nSame-ring C is valid but hoists the base; as0004 helps double-load encoding and scores 1139.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796540532.930325,
+  "score_before": 941,
+  "score_after": 941,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
+ },
+ {
+  "function": "func_800DF074",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Continue from reported_corrected (saved best has the distinct uninitialized consumer buffer). Typing the single ring as void *[3] ties corrected AS0004 O1 at 1126. Folding null handling into the scan body regresses to 1894 AS0004 and 2194 current. Next step: try using the ring as part of an enclosing local aggregate with an inner array member and derive the consumer from the aggregate pointer rather than the array pointer; measure whether loop-invariant stack base hoisting changes.\nTyped ring and null handling in scan body on corrected seed.\nTyped ring ties at 1126 AS0004 O1; body rewrite regresses.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796541502.916793,
+  "score_before": 941,
+  "score_after": 941
+ },
+ {
+  "function": "func_800DF074",
+  "text": "Corrected producer/consumer baseline reverified 1449, frame 0x58 vs 0x48. Wrapping one void *[3] array in a struct tied at 1449 current and 1139 AS0004 -O1; typed consumer subscript on s32 array worsened to 1564. Do not use the split uninitialized ring in saved_best.\nWrapped the single pointer ring in a struct; independently tried indexing the ring with the consumer slot directly.\nStruct tied; consumer subscript worsened. Stack base is still loop-invariant in a register.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796543428.699303,
+  "score_before": 941,
+  "score_after": 941,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
+ },
+ {
+  "function": "func_800DF074",
+  "text": "Use reported_corrected (df7c2356d49fe1fa8667), not saved_best with its separate uninitialized consumer buffer. Rechecked baseline 1854; branch-out do/while 2159, explicit while(1) null exit plus redundant postcheck 1904, volatile producer declaration on do/while 2179. Target shares one ring at sp+0x10 but forms its base locally on producer and folds offset into consumer load. All current variants retain 0x58 vs target 0x48.\nChanged the node scanning loop and tried a volatile ring declaration.\nNeither improved baseline or frame size.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796546482.004856,
+  "score_before": 941,
+  "score_after": 941,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
+ },
+ {
+  "function": "func_800DF074",
+  "text": "Keep the shared producer/consumer ring; historical score 941 source has an uninitialized consumer buffer. Current afca31cd3638a5d0c4cc uses void *[3] and has correct 0x48 frame (1436, AS0004 1126) but hoists ring base into s5, displacing flags base into s6. Volatile consumer or producer worsened; reversing address arithmetic and integer load tied. Next step: inspect GCC RTL to see which pass hoists the common ring base.\nRemove dead stack declaration and use one void *[3]; independently vary casts/volatile on producer and consumer.\nFrame matches at 0x48, score 1436 vs 1449; still one extra saved register because both references reuse s5 as invariant base. AS0004 scores 1126.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796549649.353288,
+  "score_before": 1436,
+  "score_after": 1436,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
+ },
+ {
+  "function": "func_800DF074",
+  "text": "Historical saved best has invalid disjoint producer/consumer arrays. Use corrected ring revision 15c1188395a697aa96a0, not the 1286 intermediate (its remaining +0x10 is out of bounds, reported). Union with same-slot read ties prior corrected C at 1436 active / 1126 AS0004. AS0004 integer address recombination also ties. Next step: inspect cse/loop and test a typed local aggregate with the accessor taking the index rather than byte offset, to recover sp-relative lw without retaining the ring base.\nAliased ring word and byte arrays in a union and corrected the consumer to read the same slots\n1436 current / 1126 AS0004; redundant s6 and zero-offset consumer load remain",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796553357.354673,
+  "score_before": 1436,
+  "score_after": 1286,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
+ },
+ {
+  "function": "func_800DF074",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Use reported_corrected 15c1188395a697aa96a0, not saved best: target producer adds sp+0x10 before indexing and consumer folds 0x10 into the lw, but both must refer to the same array. -fno-strength-reduce ties 1436; -fno-loop-optimize unsupported. Combining byte-offset producer, divided-index consumer and explicit status writes gives no improvement.\nCompiler flag diagnostics and 15 ring addressing/status alternatives.\nNo improvement; candidate still hoists the ring base across iterations.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796554796.053568,
+  "score_before": 941,
+  "score_after": 941
+ },
+ {
+  "function": "func_800DF074",
+  "text": "Work from reported_corrected, not invalid saved_best. Direct consumer indexing regressed to 1551; casting &ring to byte pointer was byte-neutral at 1436. AS0004 with either CSE jump traversal flag disabled still scores 1126. Most corrected-source diffs come from the hoisted extra ring base $s5; target producer materializes sp+0x10 inside the loop, while target consumer adds the scaled index to sp before loading at +0x10.\nDirect indexing, byte address cast from &ring, no-cse-follow-jumps and no-cse-skip-blocks.\nDirect indexing 1551; byte cast unchanged 1436; AS0004 CSE flag variants unchanged 1126.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796555747.8032398,
+  "score_before": 1286,
+  "score_after": 1286,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
+ },
+ {
+  "function": "func_800DF074",
+  "text": "Current 941 saved source still has disjoint stack ring arrays; confirmed current-name corrected revision f02324021ce6923ef8a3 at 1449 with frame 0x58 instead of 0x48. Do not tune the invalid saved address probe.\nRead consumer from the same sp10 array that the producer writes.\nValid stack ring, 1449; extra saved register and second stack-base register remain.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796561069.369758,
+  "score_before": 941,
+  "score_after": 941,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
+ },
+ {
+  "function": "func_800DF074",
+  "text": "Saved best 941 is an invalid disjoint-array address probe. Use reported_corrected a0fa7b9e3e32c47c95e5 at 1436, not saved best. Removing unused sp[12] recovered frame 0x48; $s5 ring base and $s6 flag base still make one extra save. Volatile storage worsened, pointer array alone and integer/reassociated consumer addressing did not improve. AS0004 -O1 -fno-strength-reduce scored 1139 on the prior 0x58 corrected source.\nSame-object consumer with signed/pointer and integer/reassociated address expressions; removed dead stack array.\nRecovered 0x48 frame but not the extra live ring pointer or the consumer's 0x10 load displacement.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796562024.2350678,
+  "score_before": 941,
+  "score_after": 941,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
+ },
+ {
+  "function": "func_800DF074",
+  "text": "Saved 941 is invalid (disjoint producer and consumer arrays). Use reported_corrected a0fa7b9e3e32c47c95e5, verified 1436 with valid shared storage/frame 0x48. AS0004 scores 1126 with or without -fno-strength-reduce. Direct consumer indexing worsens to 1551; struct-member ring and separating the ready-flag index did not improve. Main remaining mismatch is the loop-invariant $s5 stack ring base, forcing extra $s6 save; target calculates producer base locally and uses sp+index then lw +0x10 on consumer. Next step: trace ring address before/after loop optimization on the corrected revision.\nDirect indexing and struct-member ring; AS0004 with and without -fno-strength-reduce.\nStruct forms no better at 1436; direct indexing 1551; AS0004 1126 both ways.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796564217.7271569,
+  "score_before": 941,
+  "score_after": 941,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
  }
 ]
