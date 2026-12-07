@@ -34,6 +34,7 @@ inline static char *inline_fn(char *arg0, int arg1)
 s32 func_802397E8_code_8022EED0(void)
 {
   u8 *transition;
+  u8 *p;
   s32 *var_a0;
   s32 temp_s0;
   s32 temp_s1;
@@ -99,8 +100,8 @@ s32 func_802397E8_code_8022EED0(void)
       *((u8 *) inline_fn((char *) (&D_800BBF04), 1)) = 6U;
       if ((*((u8 *) inline_fn((char *) (&D_800BBF04), 9))) != 0)
       {
-        *((volatile s8 *) inline_fn((char *) (&D_800BBF04), 2)) = 0xA;
-        goto block_126;
+        *((s8 *) inline_fn((char *) (&D_800BBF04), 2)) = 0xA;
+        startMenuAnim(&D_800BBF0C, 3, 0x1E, 0, 0, -0x140, 1); goto block_128;
       }
       *((s8 *) inline_fn((char *) (&D_800BBF06), 0)) = 3;
       var_a0 = &D_800BBF0C;
@@ -359,9 +360,6 @@ s32 func_802397E8_code_8022EED0(void)
     case 10:
       var_s4 = 0;
       clearPadBlockedMask();
-      temp_v1_2 = gameState;
-      var_s1 = 0;
-      if (var_s1 != ((*((u8 *) inline_fn((char *) temp_v1_2, 0x84))) - 1))
     {
       typedef struct 
       {
@@ -373,35 +371,31 @@ s32 func_802397E8_code_8022EED0(void)
         u8 pad2[5];
         u8 fade;
       } Menu;
-      u8 *next = (u8 *) (&D_800BBF06);
-      Menu *menu = (Menu *) (&D_800BBE38);
-      do
+      for (var_s1 = 0; var_s1 != ((u8 *) gameState)[0x84] - 1; var_s1++)
       {
-        temp_s0_2 = *((u8 *) inline_fn((char *) inline_fn(temp_v1_2, var_s1 * 5), 0x2928));
+        temp_s0_2 = ((struct { u8 pad[0x2928]; struct { u8 b[5]; } e[1]; } *) gameState)->e[var_s1].b[0];
         if (checkPadState(temp_s0_2) == 8)
         {
           var_s4 = 1;
           D_8025A7B4 = temp_s0_2;
-          menu->selection = 1;
-          startMenuAnim(&menu->fade, 3, 0x1E, 0, 0, -0x140, 1);
+          (*(Menu *) &D_800BBE38).selection = 1;
+          startMenuAnim(&(*(Menu *) &D_800BBE38).fade, 3, 0x1E, 0, 0, -0x140, 1);
           playSfx(0xA);
-          menu->prev = menu->curr;
-          menu->curr = 6;
-          if ((u8) ((*((u32 *) inline_fn((char *) inline_fn((u8 *) (&D_8025A7B0), D_8025A7B4), 0))) >> 24))
+          *(u8 *) inline_fn((char *) &D_800BBE38, 0xCC) = *(u8 *) inline_fn((char *) &D_800BBE38, 0xCD);
+          *(u8 *) inline_fn((char *) &D_800BBE38, 0xCD) = 6;
+          if (D_8025A7B0[D_8025A7B4])
           {
-            menu->next = 9;
+            *(u8 *) inline_fn((char *) &D_800BBE38, 0xCE) = 9;
           }
           else
           {
+            u8 *next = (u8 *)&D_800BBF06;
             *next = 0x10;
             *((s32 *) inline_fn((char *) next, -0xCE)) = 1;
           }
           break;
         }
-        var_s1++;
-        temp_v1_2 = gameState;
       }
-      while (var_s1 != ((*((u8 *) inline_fn((char *) temp_v1_2, 0x84))) - 1));
     }
       if (!(var_s4 & 0xFF))
     {
@@ -439,7 +433,7 @@ s32 func_802397E8_code_8022EED0(void)
       *((u8 *) inline_fn((char *) (&D_800BBF04), 1)) = 6U;
       if ((*((u8 *) inline_fn((char *) (&D_800BBF04), 9))) != 0)
       {
-        *((volatile u8 *) inline_fn((char *) (&D_800BBF04), 2)) = 0xA;
+        *((u8 *) inline_fn((char *) (&D_800BBF04), 2)) = 0xA;
         goto block_126;
       }
       *((s8 *) inline_fn((char *) (&D_800BBF04), 2)) = 3;
@@ -461,12 +455,13 @@ s32 func_802397E8_code_8022EED0(void)
           *((s8 *) inline_fn((char *) (&D_800BBF0C), 2)) = loadPakSaveSlot(idx) == 0;
         }
       }
-      if ((*((u8 *) inline_fn((char *) (&D_800BBF0E), 0))) != 0)
+      p = (u8 *) inline_fn((char *) &D_800BBF0E, 0);
+      if (*p != 0)
       {
-        *((u8 *) inline_fn((char *) (&D_800BBF0E), -0xA)) = (u8) (*((u8 *) inline_fn((char *) (&D_800BBF0E), -9)));
-        *((u8 *) inline_fn((char *) (&D_800BBF0E), -9)) = 6U;
-        *((s8 *) inline_fn((char *) (&D_800BBF0E), -8)) = 4;
-        startMenuAnim(((u8 *) (&D_800BBF0E)) - 2, 3, 0x1E, 0, 0, -0x140, 1);
+        *(u8 *) inline_fn((char *) p, -0xA) = *(u8 *) inline_fn((char *) p, -9);
+        *(u8 *) inline_fn((char *) p, -9) = 6;
+        *(s8 *) inline_fn((char *) p, -8) = 4;
+        startMenuAnim(p - 2, 3, 0x1E, 0, 0, -0x140, 1);
         goto block_128;
       }
       if (((s32) (*((u8 *) inline_fn((char *) (&D_800BBF07), 0)))) < ((*((u8 *) inline_fn((char *) gameState, 0x84))) - 1))
@@ -478,9 +473,10 @@ s32 func_802397E8_code_8022EED0(void)
       }
       else
       {
-        *((u8 *) inline_fn((char *) (&D_800BBF04), 0)) = (u8) (*((u8 *) inline_fn((char *) (&D_800BBF04), 1)));
-        *((u8 *) inline_fn((char *) (&D_800BBF04), 1)) = 6U;
-        *((s8 *) inline_fn((char *) (&D_800BBF04), 2)) = 0xE;
+        p = (u8 *) inline_fn((char *) &D_800BBF04, 0);
+        *(u8 *) inline_fn((char *) p, 0) = *(u8 *) inline_fn((char *) p, 1);
+        *(u8 *) inline_fn((char *) p, 1) = 6;
+        *(s8 *) inline_fn((char *) p, 2) = 0xE;
         goto block_126;
       }
     }
@@ -504,4 +500,3 @@ s32 func_802397E8_code_8022EED0(void)
 
   return 0;
 }
-
