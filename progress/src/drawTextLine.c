@@ -6,91 +6,91 @@ extern s32 D_800CDC28;
 extern u16 menuWobbleTable[];
 extern s16 textCenterX;
 extern u8 D_80125430;
-void drawTextLine(u8 *str, s16 len, u16 width, u8 offset, u8 draw)
+/* Draws one line of text centred on textCenterX, wobbling each glyph by menuWobbleTable and advancing textCenterX; glyphs are only emitted when doDraw is set. */ void drawTextLine(u8 *text, s16 charCount, u16 targetWidth, u8 wobbleOffset, u8 doDraw)
 {
   u8 chr[2];
-  s32 rem;
-  s32 diff;
-  s32 xb;
-  s32 yb;
-  s32 prev;
-  s32 x;
-  s32 y;
-  char idx;
-  s32 initial;
-  s32 value;
-  s32 w;
-  u8 ch;
-  f32 zero;
-    initial = measureTextLineWidth(str, len);
-  prev = textCenterX;
+  s32 remWidth;
+  s32 widthSlack;
+  s32 glyphXBase;
+  s32 glyphYBase;
+  s32 oldCenterX;
+  s32 glyphX;
+  s32 glyphY;
+  char wobbleIndex;
+  s32 naturalWidth;
+  s32 newCenterX;
+  s32 wobble;
+  u8 glyph;
+  f32 zeroF;
+    naturalWidth = measureTextLineWidth(text, charCount);
+  oldCenterX = textCenterX;
   if (D_80125430)
   {
-    s32 r = (s16) initial;
-    value = prev + ((r + ((((s32) (width & 65535)) - r) / 2)) / 2);
+    s32 measuredW = (s16) naturalWidth;
+    newCenterX = oldCenterX + ((measuredW + ((((s32) (targetWidth & 65535)) - measuredW) / 2)) / 2);
   }
   else
   {
-    value = prev + 17;
+    newCenterX = oldCenterX + 17;
   }
-  textCenterX = value;
+  textCenterX = newCenterX;
   D_80125430 = 0;
   {
-    s32 expected = (u16) width;
-    s32 measured = (s16) initial;
-    diff = expected - measured;
+    s32 expected = (u16) targetWidth;
+    s32 measured = (s16) naturalWidth;
+    widthSlack = expected - measured;
   }
-  rem = initial;
+  remWidth = naturalWidth;
   {
-    s32 half = diff / 2;
-    xb = half - 148;
+    s32 half = widthSlack / 2;
+    glyphXBase = half - 148;
   }
   {
-    s32 quarter = diff / 4;
+    s32 quarter = widthSlack / 4;
     s32 vertical = ((u16) textCenterX) - quarter;
-    xb += 3; yb = vertical + 3;
+    glyphXBase += 3; glyphYBase = vertical + 3;
   }
-  rem = initial;
-  if (((s16) len) > 0)
+  remWidth = naturalWidth;
+  if (((s16) charCount) > 0)
   {
-    u8 off = offset;
-    zero = 0.0f;
+    u8 wobbleBase = wobbleOffset;
+    zeroF = 0.0f;
     do
     {
-      s32 pre_y;
-      s32 glyph_half;
-      ch = str[((s16) len) - ((unsigned long long) 1)];
-      idx = (len + off) - 1;
+      s32 rowY;
+      s32 halfGlyphH;
+      glyph = text[((s16) charCount) - ((unsigned long long) 1)];
+      wobbleIndex = (charCount + wobbleBase) - 1;
       {
-        s32 next = rem - ((s8) getGlyphWidth(ch, 0));
-        s32 base_x;
-        rem = next;
-        base_x = xb + next;
-        w = menuWobbleTable[(s8) idx];
-        x = base_x - w;
-        pre_y = yb - (((s16) next) / 2);
-        glyph_half = (((s16) w) / 2) - 32;
+        s32 nextRem = remWidth - ((s8) getGlyphWidth(glyph, 0));
+        s32 baseX;
+        remWidth = nextRem;
+        baseX = glyphXBase + nextRem;
+        wobble = menuWobbleTable[(s8) wobbleIndex];
+        glyphX = baseX - wobble;
+        rowY = glyphYBase - (((s16) nextRem) / 2);
+        halfGlyphH = (((s16) wobble) / 2) - 32;
       }
       {
         
         if (1)
         {
         }
-        y = pre_y + glyph_half;
-        if (draw)
+        glyphY = rowY + halfGlyphH;
+        if (doDraw)
         {
-          chr[0] = ch;
+          chr[0] = glyph;
           if (1)
           {
             chr[1] = 0;
           }
           setTextDrawParams(0, 0, 0, 0, 0, 0, 0);
-          addFormattedTextEntry(&D_800CDC28, x + 160, y + 120, zero, zero, zero, 0, 0, 0, chr);
+          addFormattedTextEntry(&D_800CDC28, glyphX + 160, glyphY + 120, zeroF, zeroF, zeroF, 0, 0, 0, chr);
         }
       }
-      --len;
+      --charCount;
     }
-    while (((s16) len) > 0);
+    while (((s16) charCount) > 0);
   }
 }
 
