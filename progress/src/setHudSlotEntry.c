@@ -4,40 +4,41 @@ extern char hudSlots[];
 extern char D_8012BCF8[];
 typedef struct { s32 v[6]; s32 a; s32 pad[4]; s32 b; } SetupEntry;
 extern SetupEntry racerSetupEntries[];
-#define D_802286A8 ((u16 *) ((char *) racerSetupEntries - 0x8C))
-#define D_802286C0 ((u16 *) ((char *) racerSetupEntries - 0x74))
+#define hudSlotValues ((u16 *) ((char *) racerSetupEntries - 0x8C))
+#define racerSlotValues ((u16 *) ((char *) racerSetupEntries - 0x74))
 
-void setHudSlotEntry(s32 arg0_in, s32 arg1_in, s32 arg2_in, s32 arg3_in) {
-    s8 arg0 = arg0_in;
-    u8 arg1 = arg1_in;
-    u8 arg2 = arg2_in;
-    s16 arg3 = arg3_in;
-    s32 a2;
-    char *p;
-    char *q;
-    s32 *b;
-    s32 w;
+/* Sets a HUD slot's value: picks the setup value from the racer table (racerFlag set) or the HUD table, refreshes the slot when its stored value or flags changed, and records the value in the matching slot table. */
+void setHudSlotEntry(s32 slotIn, s32 valueIn, s32 racerFlagIn, s32 racerIndexIn) {
+    s8 slot = slotIn;
+    u8 value = valueIn;
+    u8 racerFlag = racerFlagIn;
+    s16 racerIndex = racerIndexIn;
+    s32 setupValue;
+    char *slotPtr;
+    char *entryBase;
+    s32 *entries;
+    s32 slotWord;
 
-    if ((u8) arg0_in < 8) {
-        if (arg2 != 0) {
-            a2 = racerSetupEntries[(s8) arg0_in].a;
-            p = racerSlotBase + (s16) arg3_in * 0xB80;
+    if ((u8) slotIn < 8) {
+        if (racerFlag != 0) {
+            setupValue = racerSetupEntries[(s8) slotIn].a;
+            slotPtr = racerSlotBase + (s16) racerIndexIn * 0xB80;
         } else {
-            w = arg0;
-            b = (s32 *) racerSetupEntries;
-            q = (char *) b + w * 48;
-            a2 = *(s32 *) (q + arg1 * 4);
-            p = hudSlots + w * 0xB80;
+            slotWord = slot;
+            entries = (s32 *) racerSetupEntries;
+            entryBase = (char *) entries + slotWord * 48;
+            setupValue = *(s32 *) (entryBase + value * 4);
+            slotPtr = hudSlots + slotWord * 0xB80;
         }
-        if (*(s32 *) (p + 0x870) != a2 || *(u8 *) (p + 0x87A) != 0) {
-            setPlayerSlotData(p, a2, 0);
-            if (arg2 != 0) {
-                D_802286C0[arg3] = arg1;
+        if (*(s32 *) (slotPtr + 0x870) != setupValue || *(u8 *) (slotPtr + 0x87A) != 0) {
+            setPlayerSlotData(slotPtr, setupValue, 0);
+            if (racerFlag != 0) {
+                racerSlotValues[racerIndex] = value;
             } else {
-                D_802286A8[arg0] = arg1;
+                hudSlotValues[slot] = value;
             }
-            if (arg1 == 0xA) {
-                setPlayerSlotData(D_8012BCF8, racerSetupEntries[arg0].b, 0);
+            if (value == 0xA) {
+                setPlayerSlotData(D_8012BCF8, racerSetupEntries[slot].b, 0);
             }
         }
     }
