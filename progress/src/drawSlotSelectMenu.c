@@ -48,7 +48,7 @@ inline static int inline_fn2(s32 arg0)
   return arg0 * 5;
 }
 
-void func_80241164_code_8022EED0(s32 arg0)
+/* Draws the slot-select menu HUD: the page counter, the slot rows with their values and highlights, and the confirm, back and empty-slot labels. */ void drawSlotSelectMenu(s32 arg0)
 {
   s32 *temp_a0;
   u32 arg0_s3;

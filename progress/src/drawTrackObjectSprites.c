@@ -57,7 +57,7 @@ typedef struct { u8 f[4]; } Copy4;
 #define D_800271A8 (*(Copy4 *)&D_800271A8)
 #define gfxCursor (*(void **)((char *)&renderState - 0x1C))
 
-void func_80067540(void *arg0) {
+void drawTrackObjectSprites(void *arg0) {
     s16 *projected;
     Copy4 sp18;
     u16 sp20[3];

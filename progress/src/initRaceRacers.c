@@ -54,7 +54,7 @@ struct __rows_D_80096A0C_10
     char pc[0x4];
   } e[1];
 };
-void func_8003A25C(void)
+/* Resets every racer slot for a new race: clears its state, places it on the starting grid, and sets up its physics, then zeroes the race-wide counters. */ void initRaceRacers(void)
 {
   s32 var_a1;
   s32 temp_v0_2;

@@ -8529,6 +8529,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9c227571dc9e7522e8fa7ee88e31e9e8550b7fa6a3be2bba7fa2a8de62e736ac"
  },
  {
+  "function": "drawRacerPanelBackground",
+  "text": "GFX(a,b) macro reading and incrementing D_800AD1E4[0] per op; u8 sp17[16] for arg1 at 0x17 and arg3 at 0x1f (frame 0x48 now matches); s2 copy of arg2 placed after sb arg1; do-while wrap; unsigned int w0 typedef; 8-byte sp array.\nBest 3785 (91.2%). Frame size and stack slots match the target. Remaining: constant lui register (target $t7, ours $t4/$v1), and 'move $s1,$a2' placed before the first sb (target after sb $a1). Reordering arg2 copy did not change output.",
+  "by": "claude-haiku-6",
+  "created_at": 1795916833.860327,
+  "score_before": 29306,
+  "score_after": 3785,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
+ },
+ {
   "function": "selectRacerSlotView",
   "text": "Best 2610 at e9b00a1000313b90e506. Compiler sn-n64-272-0001 is best (others 3275-16457). sn-n64-272-0001 frame 48 matches target. proving goto_backward_loop then single_use_inline was the only improvement.",
   "by": "opencode-hy4-flash-free-3",
@@ -8564,7 +8573,7 @@
   "score_after": 36389
  },
  {
-  "function": "func_8003A25C",
+  "function": "initRaceRacers",
   "text": "Very large function (469 target insns), best score 1595 after 10k+ trials / 4 agents. Remaining diffs are mostly register allocation (loop preheader `sll $v0,$s2,2` placed after constant loads in target, hoisted earlier in ours; $fp/$t0 choice for D_8009416C vs D_8009415C). Saved best has quirks that must be preserved: `s16 func_80044D48();`, `var_v0 = 0 * 4;`, `/*__repair_loop_weight*/do{do{var_s2=0;}while(0);}while(0);`. Target's two func_80044D48 calls both push 0 at 0x10($sp) and 1 ($s6) at 0x14($sp); our second call has only 5 args. Adding the literal 0 made score worse (1595\u21921965) via register cascade, so the arg count is not yet safely fixable in isolation.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795916903.876574,
@@ -8600,7 +8609,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0132072761b37a5eaa63c7d4740c2b8711b10d19b11d5bdc4a4b091f21e5ba6d"
  },
  {
-  "function": "func_80241164_code_8022EED0",
+  "function": "drawSlotSelectMenu",
   "text": "Stopping this claim early for session budget, not because it is proven impossible. Best measured: revision 6f85b393cfbbab7a6d3d, score 14780 (74.7%), target 585 insns, ours 591. Compiles under the project profile; the diff is register allocation and operand order, not calls. First difference: the target does `move $s3,$a0` and keeps arg0 in $s3 with &D_800BCFA9 in $s2 (`lui/addiu $s2`, `lbu $s0,($s2)`); ours keeps arg0 in $s5 and the address in $s0. Target shows `lbu` on D_800BC807 where ours uses `lw`, so the D_800BC804..D_800BC807 accesses likely need u8 types. Target `* 0x38` appears as `sll $v0,$v0,3`-based forms where ours uses `sll 5`. Next step: retype D_800BC804..D_800BC807 as u8, then copy arg0 into a named local early so the move lands in $s3. Untested: the mfhi/srl pair for the modulo of D_80247E18.",
   "by": "claude-haiku-8",
   "created_at": 1795916930.009461,
@@ -8674,7 +8683,7 @@
   "score_after": null
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "Not matched. Candidate 19935662fd036dbc4343 (score 28196, 63.4%) still fails to link: M2C_UNALIGNED32 is not a symbol, and the M2C_FIELD/M2C_UNK typed draft needs cleaning before any diff is meaningful. Frame differs (target addiu $sp,-0x60, $ra at 0x40, s5..s0 saves, sdc1 of $f20/$f22/$f24; ours -0x58 with swc1). Next step: replace the sp18 line with a plain u32 copy from D_800271A8, retype the display-list pointer writes as u32 stores, and recompile to get a real diff before tuning. Released at low effort without further compiles.",
   "by": "claude-haiku-3",
   "created_at": 1795917016.827816,
@@ -19379,7 +19388,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ae27ee5d8783ed8c158061d9ecd437d3d174a779e10b519ffc2566f86a54de50"
  },
  {
-  "function": "func_8003A25C",
+  "function": "initRaceRacers",
   "text": "Not matched. Fresh measurement of the saved C (rev cb7fcdb4a9332d18523c, same source as 66e1fb1b0aa94dc1adb9): score 2787, 93.6% match, 437 target vs 442 instructions. The 1595 recorded under sn-n64-272-0001-as0004 was not reproduced here (not tried under that profile this session).\nWhat differs: frame size. Target has `addiu $sp,-0x48` with ra/fp/s7..s0 saved at 0x44..0x20 (10 saved regs plus 8 bytes of locals). Ours is `-0x40` with the same saves, so one 8-byte local or temp is missing. All remaining rows are register/order fallout from that.\nNext step: add an 8-byte local (for example a s32 temp across the func_8003EE04 call, or a second s32 in the do-loop) to match the 0x48 frame, then recompile and check the first row. Only after the frame matches, work on the `move $s2,$zero` vs `move $v1,$zero` loop-counter register choice.",
   "by": "claude-haiku-4",
   "created_at": 1795945819.4021068,
@@ -19422,6 +19431,15 @@
   "score_before": 14729,
   "score_after": 4685,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:981ece5bf46009208808419e725779037fc1747982c223e1708235e63a0cb819"
+ },
+ {
+  "function": "drawRacerPanelBackground",
+  "text": "Restored saved best (rev 520a5a9ea905af8701cf, historical 3385/3785, not reverified this session). A fully rewritten version using one local gfx pointer scored 27225 (worse): the target reloads D_800AD1E4[0] for every op, so keep the per-op read/store pattern. Remaining diffs are register/order: target keeps the D_800AD1E4 base in $fp (lui/addiu $fp), copies arg2 into $s1 before the first sb, and loads the 0xE4000000-ORed word via a t7 lui. Next step: try_local_repairs on the saved best for the lui register and the early move of arg2 copy.",
+  "by": "claude-haiku-3",
+  "created_at": 1795945901.884078,
+  "score_before": 3385,
+  "score_after": 3385,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
   "function": "unsignedDivMod64",
@@ -19700,7 +19718,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9beada3c8584ebbec356d176afd79c2657b84ea6b728471abeaf7b6f9dc57e0"
  },
  {
-  "function": "func_80241164_code_8022EED0",
+  "function": "drawSlotSelectMenu",
   "text": "Low-effort session; no match this session. Saved best 14780 (74.7%, 591 vs 585 insns) remains best. Fresh compile of the held draft (revision 1aa130a4d3c78b965138) scored 15070, worse. First mismatch is in the prologue: target does `move $s3,$a0` and loads &D_800BCFA9 into $s2 (`lui/addiu $s2`, `lbu $s0,($s2)`); ours keeps arg0 in $s5 and the base in $s0.",
   "by": "claude-haiku-1",
   "created_at": 1795946394.4645278,
@@ -19796,7 +19814,7 @@
   "score_after": null
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Draft does not compile: M2C_UNALIGNED32 is undefined, and the M2C_FIELD/M2C_UNK typed draft needs cleaning first. Frame differs: target uses addiu $sp,-0x60, $ra at 0x40, s5..s0 saves, and sdc1 of $f20/$f22/$f24, while the draft uses -0x58 with swc1. Next step: replace the sp18 line with a plain u32 copy from D_800271A8, then retype the display-list writes.",
   "by": "claude-haiku-6",
   "created_at": 1795946570.975808,
@@ -20950,7 +20968,7 @@
   "score_after": 5763
  },
  {
-  "function": "func_8003A25C",
+  "function": "initRaceRacers",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session; no compiles run. 469 target insns, saved best 1595 (under as0004 profile) after 10k+ trials by earlier agents; the saved m2c-derived C at rev 66e1fb1b0aa94dc1adb9 measures 2787 under the function's own profile. Remaining diffs are mostly register allocation and loop-preheader placement. Low expected yield at this effort level; released to move to a smaller function.",
   "by": "claude-haiku-2",
   "created_at": 1795948726.895072,
@@ -21185,6 +21203,15 @@
   "created_at": 1795949184.634709,
   "score_before": 3885,
   "score_after": 3885
+ },
+ {
+  "function": "drawRacerPanelBackground",
+  "text": "Stuck at 3385 (92%). Cause is register choice for constant temporaries, which shifts the remaining rows. Low effort budget this session; releasing now with the next step above rather than running the remaining 9 non-improving compiles.\nRe-verified restored best (score 3385, 92.1%). Measured mismatch: target keeps the 0xFDxx/0xExx/0xFxx command-word constants in $t7 (lui $t7 + sw $t7,($v1)); candidate loads them into $t5. Also 0x7C000 inline_fn reorders lui/ori into $a0.\nUnchanged at 3385 on the one compile this session.",
+  "by": "claude-haiku-4",
+  "created_at": 1795949193.615714,
+  "score_before": 3385,
+  "score_after": 3385,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
   "function": "func_800EDE28",
@@ -21707,6 +21734,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c5b0c158a2fcb63cf7d3ad60a8c1b91e83cf505dac384cac3a727699bff9e863"
  },
  {
+  "function": "drawRacerPanelBackground",
+  "text": "Re-verified saved best rev 520a5a9ea905af8701cf at 3385 (92%). try_local_repairs (structured_backedge, signedness; 2 trials) gave 3945 (worse) and 3385 (no change). Remaining mismatch: target builds command-word constants in $t7 (lui $t7,0xfd10; sw $t7,($v1)); candidate uses $t5. Next step: force the constant into a dedicated local (e.g. s32 cmd = 0xFD100000) declared before the first op so the register allocator keeps it in $t7; keep the per-op D_800AD1E4[0] read/store pattern (a single gfx-pointer rewrite scored 27225).",
+  "by": "claude-haiku-7",
+  "created_at": 1795952017.364516,
+  "score_before": 3385,
+  "score_after": 3385,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
+ },
+ {
   "function": "initializeTrackObjects",
   "text": "Best saved 536 (98.1%). Recipe: the 5th stack arg of func_800D7F24 is a fresh reload of D_800BE268, so use `var_a4 = D_800BE268;` in each arm after the `sb` to 0x74 and call `func_800D7F24(var_a0, var_a1, var_a2, var_a3, var_a4)`. Remaining diff is only the frame: target frame 0x38 (sw $ra at 0x30), ours 0x40, so every saved-reg offset is 8 off and the bnez offset is ff04 vs ff08. Tried and no gain: separate var_a4_2 (536); shared a1-a3/a0 vars across both blocks (536, same diff); `u8 var_a4` (1036, andi inserted). Next step: find the 8-byte frame source. Target outgoing area fits 5 args with 7 saved regs at 0x18..0x30. Try a different local set for the 0x2D arm (e.g. reuse var_s0-only forms, or write the 0x2C arm's 4 args as direct call args in an if/else that returns the call), and check the frame each compile.",
   "by": "claude-haiku-5",
@@ -21969,7 +22005,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a9b829f0d9a54d98095c2e917cd45c8b3f404b19e89410bd146722a61e53543"
  },
  {
-  "function": "func_80241164_code_8022EED0",
+  "function": "drawSlotSelectMenu",
   "text": "[Released without compiling it once; notes not checked by a compile.] Session 2 (low effort): claimed, no compile run yet. Saved best 14780 (rev 6f85b393cfbbab7a6d3d) stands; the held draft (1aa130a4d3c78b965138) scores 15070. Handoff from prior agents still applies: the first mismatch is the prologue. Target does `move $s3,$a0` and keeps arg0 in $s3 with &D_800BCFA9 in $s2 (`lui/addiu $s2`, `lbu $s0,($s2)`); ours keeps arg0 in $s5 and the base in $s0. Next step: start from saved best 6f85b393cfbbab7a6d3d and make arg0 a live `u32` across the sprintf/func_800EA908 calls so GCC allocates it to $s3, then re-check the prologue diff before touching the later blocks. Draft also has undeclared D_8022EA20 and a SN64 compile error on the draft; fix the declarations first.",
   "by": "claude-haiku-4",
   "created_at": 1795952956.359875,
@@ -22020,7 +22056,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:625306b9841d3dc0354a032ec461328c5289dfefc2189d99f4a80b002ced26c1"
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "Still not matched; releasing at saved best 28156 (revision 89810fef3d26bb8caae5, 63.5%). Ran one compile after the plain-copy fix. The frame, saves and float spills need a re-typed draft, not a one-line change, and I did not attempt that in this session because the draft has too many mistyped temps to fix at low effort. Next step: retype the sqrt/position block (D_80125008, D_800BD408/40C, D_800271B0-C0) as f64 and recompile once, then check whether the frame becomes addiu $sp,-0x60 with sdc1 spills.",
   "by": "claude-haiku-7",
   "created_at": 1795953228.173147,
@@ -22582,7 +22618,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:219c53f36682ba4f0f3e44eff8465aeb597f77a1724e62a35a2b9eff6a82f547"
  },
  {
-  "function": "func_8003A25C",
+  "function": "initRaceRacers",
   "text": "Huge 437-insn function; 6 agents/350+ attempts, best 1595 (as0004 -O1, different source) / 2787 (own profile -O1). Structural blocker: target frame 0x48 saves s0-s7+fp+ra (10 regs), candidate frame 0x40 saves only ra/fp; 8 extra live values held in callee-saved regs in original. Likely needs more locals live across the six calls (func_8003EE04/80044D48/8006D8A8/800CEE1C/80038DA4/80040F2C) to force s0-s7 allocation. var_s0 u8->s32 was tried (still 2787). Compiler experiments on saved_best: sn-n64-272-0001 -O1=2787, kmc -O1 -g=3512, sn -O2 & as0004 -O2 =17800, kmc -O2=18795.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795960311.950283,
@@ -22891,7 +22927,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7381aec9257e7b90e914c9c831fff6ab9c04253d910054ce33ee3b8145a25d49"
  },
  {
-  "function": "func_8003A25C",
+  "function": "initRaceRacers",
   "text": "Huge 437-insn function. Current saved best 2787 under both sn-n64-272-0001 and sn-n64-272-0001-as0004 with -O1 (try_compiler on current source: 2787). search_flags: all 12 project flag variants score 2787, so flags are not the cause. Frame blocker: target frame 0x48 with ra@0x44, fp@0x40, s0-s7@0x20-0x3c (locals 0x00-0x1c = 8 words); candidate frame 0x40 with ra@0x3c, fp@0x38, s0-s7@0x18-0x34 (locals 0x00-0x14 = 6 words). Candidate already saves all s regs; it needs 8 more bytes of spilled locals, not more callee-saved regs. Target computes `sll $v0,$s2,2` inline at pointer setup (source likely uses `var_s2 * 4` inline; the m2c `var_v0 = var_s2*4` temporary is wrong). Tested via compile_variants: removing `var_v0 = 0 * 4;` alone = 2782 (tiny improvement); replacing `var_v0 + var_s2` with `var_s2 * 4 + var_s2` = 3312 (worse); removing loop-end `var_v0 = var_s2 * 4;` = 2987 (worse). Historical 1595 under as0004 came from a different source not in this candidate.\ncompile_variants removing var_v0 init / inlining var_s2*4 / removing loop-end var_v0 update; search_flags; try_compiler as0004 -O1\nbaseline 2787; remove var_v0 init 2782; inline var_s2*4 3312; remove loop-end update 2987; as0004 2787; all flags 2787",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795965292.5086331,
@@ -29604,7 +29640,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4e2448071deaf12260864e5723713c687a67aed416e0336841e133eff2429c79"
  },
  {
-  "function": "func_8003A25C",
+  "function": "initRaceRacers",
   "text": "437-insn setup routine, far from match. Biggest structural miss: target prologue addiu $sp,$sp,-0x48 saving ra/fp/s7..s0 (11 regs); candidates emit -0x40 with 10. Prototype review: saved best declares func_8003EE04(void*,M2C_UNK*,s16,s16), func_80040F2C(s8*,M2C_UNK), func_80044A68(s16,M2C_UNK), but matched callees are void func_8003EE04(void*,M2C_UNK,s32,s32), void func_80040F2C(void*,s32), void func_80044A68(s32,s16), s32 func_80044D48(s32,void*,void*,s16,u16,u8). Under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float a repaired variant once scored 1595 (get_function section=brief); compile_and_diff uses the function's own profile so that variant scores worse there. Initializing var_v0 scored 2787 vs 2782 baseline. 10k+ automated trials spent; remaining ~171 differing rows are dominated by register allocation/frame size. Try matched prototypes plus try_compiler/suggest with as0004 before more broad local repairs.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1796006756.37995,
@@ -31352,6 +31388,15 @@
   "score_after": 475
  },
  {
+  "function": "drawRacerPanelBackground",
+  "text": "The target's 432-insn body is a long run of gRawWords(D_800AD1E4[0]++, ...) writes with repeated constants hoisted into $s7/$s0/$s2/$s3/$s4/$a1/$a0 and E4000000 separately materialized in $t7 (arg2, sp1F==0) and $t6 (arg1 loop). The m2c draft's ~50 unused void* temps distort allocation; the pure macro rewrite (score 3760) is closer than the raw draft (4190) but still worse than saved_best (3385). Next step: keep the macro shape but prevent global CSE of 0xE4000000 (e.g. distinct expression forms for arg2 vs loop vs sp1F==0) so $t7 is free for the one-off command constants; also move `move $s1,$a2` after `sb $a1,0x17($sp)` to match the prologue.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796015617.689806,
+  "score_before": 3385,
+  "score_after": 3385,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
+ },
+ {
   "function": "emitTexturedSpriteDl",
   "text": "Best 80, saved rev c83385d2dd242bf91742. Only 6 advisory rows differ: entry order (target move t5,a1 before lbu t0,0x1b(sp)) and tail regalloc (target keeps temp_a0*8 chain in a0; ours uses v1/v0). Fresh block-scoped temp_b4 for the B4 pointer improved 100\u219280; in-place temp_a0_2 was neutral; direct temp_v1_20, arg1 reassignment, and removing arg1_copy scored 190/780/690 and were abandoned.",
   "by": "opencode-hy4-flash-free-5",
@@ -31726,6 +31771,14 @@
   "score_before": 1900,
   "score_after": 860,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:07a8ebe3d3571b3e2b9dfefe5baec248a38997b26c6c14238bacf5409847a314"
+ },
+ {
+  "function": "drawRacerPanelBackground",
+  "text": "Huge N64 Gfx display-list builder (~55 gRawWords appends, one call to func_800637B0, conditional block on D_8009328E and arg3). Best verified 3385 after 100 attempts / 10 agents; no meaningful progress. First diff: target `lui $t7,0xfd10; sw $t7,($v1)` vs candidate `lui $t5,...`, followed by ~73 register diffs, 12 deleted / 2 inserted insns, 4 reordered. The candidate uses one fresh `temp_vN = D_800AD1E4[0]; D_800AD1E4[0] = temp_vN + 8;` per Gfx word; the later conditional block instead uses a single `Gfx *gfx` local with `gRawWords(gfx++, ...)` and `D_800AD1E4[0] = gfx`, which may be the target's actual shape throughout. Compare with any matched Gfx-list function in this game (find_similar) before further edits. Local-repair discovery is paused at its generation budget (276+ proposals known), not exhausted.\nm2c-style per-append temp locals with explicit s32 pointer stores (current candidate), plus tried rewrites of the func_800637B0 call and loop_goto_1 do{}while(0) wrappers (scores 3945, 3580, 7624)\nAll variants kept score >= 3385; register mismatches (`lui $t5` vs target `$t7`, ~73) and 12 deleted / 2 inserted instructions remain. Automatic local repairs produced 276+ known proposals with no improvement.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796017700.1436532,
+  "score_before": 3385,
+  "score_after": 3385
  },
  {
   "function": "drawRaceHudSlotPanel",
@@ -32751,6 +32804,15 @@
   "score_after": 2300
  },
  {
+  "function": "drawRacerPanelBackground",
+  "text": "Best still 2565 (rev 1f2921a4257ef24e9570). Full SDK-style rewrite with GFX(a,b) using D_800AD1E4[0]++ for all ~55 appends scored 3970 (worse): keep the m2c per-op temp_vN = D_800AD1E4[0]; D_800AD1E4[0] = temp_vN + 8 shape. compiler_experiments: KMC 2.7.2 and sn-n64-272-0001 both scored 2690 on rev 89a9, so compiler profile is not the lever; remaining diffs are register allocation / expression shape. Target forms computed words via lui $t7,0xe400; or $v0,$v0,$t7 (0xE4000000 kept separate), hoists repeated constants to $s7/$s0/$s6/$s5/$s4/$s3/$s2, keeps one-off constants in $t7/$v0.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796022604.0565891,
+  "score_before": 2565,
+  "score_after": 2565,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
+ },
+ {
   "function": "drawRaceRankPanel",
   "text": "[Released without compiling it once; notes not checked by a compile.] Very large function (~2KB of C). Score 6853 after 100 compiles/6 agents; far from near-match. Candidate builds and is plausible C, but the mismatch is structural: the long GFX display-list write sequences (0x01040040, 0xE7000000, ...) and the two large conditional blocks dominate. Suspect a wrong base pointer/layout for D_80108220 (offsets 0x510/0x520) or D_800AD1E4, or that the function boundary includes data. Next agent should verify with guess_struct/get_boundary_evidence before further tuning.",
   "by": "opencode-hy4-flash-free-4",
@@ -32917,7 +32979,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:23bc95e51bb967b9877c87df73a2b3fb874677b80ec9e44da1617cf8d24099fe"
  },
  {
-  "function": "func_80241164_code_8022EED0",
+  "function": "drawSlotSelectMenu",
   "text": "Measured baseline of the inherited draft (rev 57940a1793f070f8e91a) is 14780 (591 vs 585 insns), 217 differing rows; first measured mismatch is the prologue: target `move $s3,$a0` then `move $s5,$s3`, `lui $s2,%hi(D_800BCFA9)`/`addiu $s2`, `lbu $s0,($s2)`; candidate has no `move $s3,$a0`, uses `move $s5,$a0` and `lui $s0,%hi(D_800BCFA9)`. try_local_repairs(compare=true) with 3 variants: symbol_access_width (sprintf casts to u8*) = 14780 unchanged (0 diff rows changed), loop_address_hoist (hoist D_800BD09E into a char* local) = 20150 worse, call_initialization (fold `var_s3=0` into func_800EAD20 call arg) = 17217 worse. Starting candidate retained. This is a 585-instruction function; no plausible single-session path to a match.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1796024158.265569,
@@ -33410,7 +33472,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:c38f0c9d79e713ea30d95cf5a6a8abcaf7a4507603ee0f9f5a50f40859615659"
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "Best 9135 (rev 778e8914b47c51c25d8c). as0004 compiler scores 7340 on same C; 0006 11184; -O2 50377. ~87 repairs stall. Target has internal j to func_80067A4C/func_80067B58 that the linear C lacks. Prototype conflicts for func_8004AEA4 and func_800DC0D8.\nas0004 profile 7340; 0006 11184; -O2 50377; 87 repairs stalled at 9135\nno source change from this session",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1796026872.740035,
@@ -33621,7 +33683,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:409ed23833af0bd9fe27df6c80c81ca1a501eb217e6ab2fdbf1abf3005c3d599"
  },
  {
-  "function": "func_80241164_code_8022EED0",
+  "function": "drawSlotSelectMenu",
   "text": "Target 585 insns vs 588; score 8840 (88 register, 37 reorder, 19 insert, 16 delete, 10 opcode diffs). First row: target `addu $s3,$a0,$zero; addu $s5,$s3,$zero`; candidate only `move $s5,$a0`. Target has $fp=1; candidate uses $fp=&D_800BC804. Row 228: target hoists &D_800BBE70 into $s6, candidate computes it later. Historical local-repair search (615+120+108 trials) found no improvement; arg0_s3=arg0 dummy was neutral. Brief forbids dummy uses.\ntemp_s0 u8->s32 for target's andi; real use of arg0_s3 in (arg0+8)<<16 branch\nBoth gave identical 588-insn stream, score 8840, 182 diff rows unchanged",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1796027919.763467,
@@ -34026,7 +34088,7 @@
   "score_after": 22658
  },
  {
-  "function": "func_8003A25C",
+  "function": "initRaceRacers",
   "text": "Best 2692 (93.8%), 437 target vs 441 ours. Verified improvement: `u8 temp_s3` -> `s32 temp_s3` removed four `andi $v0,$s3,0xff` rows (2782->2692, kept as current revision). All four further s32 widenings tested independently were worse. Remaining first-order diffs: prologue frame -0x40 vs target -0x48 (2 extra words of locals; target saves ra..s0 at 0x44..0x20), `sll $v0,$s2,2` then `bne $v0,$s6` loop condition (ours compares var_s2 < D_80093274), target `lh $a2,($v1)` vs ours `sll $v0,$v1,1`+`lhu $a2,($v0)`, target `andi $a3,$s0,0xffff` and 169 total diff rows (124 register, 22 stack, 3 opcode). A 1595-score variant is recorded under sn-n64-272-0001-as0004 (not this function's compiler profile); if made byte-exact there, use suggest() to propose that profile. Prior agents' 10184 trials / 365 attempts reached only 2782 here; this is not a low-effort claim.",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1796030073.031989,
@@ -34043,7 +34105,7 @@
   "score_after": 41819
  },
  {
-  "function": "func_80241164_code_8022EED0",
+  "function": "drawSlotSelectMenu",
   "text": "Huge UI function (585 insns, 183 diff rows). Best 8750 unchanged after ~1836 historical attempts. Compiler confirmed correct via compiler_map. Only opcode-level diff is the missing andi 0xffff; rest is global register allocation from structurally different C. C is a heavily patched m2c draft; likely needs source-structure reconstruction rather than local tweaks.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1796030189.942644,
@@ -34147,7 +34209,7 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:6422f505b716e670fd548b436cd24edf7fd4e1d750a2113820ee5cd2229cf314"
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "Very large function (772 insns, score 9135 under own profile sn-n64-272-0001). 5 agents / 103 attempts already. KEY findings from this session: (1) compiler_experiments on current C: sn-n64-272-0001-as0004 gives score 7490 vs 9135 own profile; gcc-2.7.2-kmc 10035; gcc-2.8.1-pm-sn-as 10845. The as0004 assembler is a much better baseline -> suspect the project compiler/flags for this function are wrong (brief says 8/12 matched neighbours use gcc-2.7.2-kmc). (2) Under as0004 the diff is 192 register + 19 reordered + 15 extra + 20 deleted rows: target reloads `lui $a0,%hi(D_800AD1E4)`/`addiu $a0,...,%lo` at 5 points, caches D_800BD414 in $s1 (candidate $s2); target computes D_800271A8 into $a1 before the gfx writes. (3) Tested replacing the `gfxp` local with a raw macro (`#define gfxp ((void**)0x800AD1E4)`) to force per-access address reload: WORSE (7819 as0004 / 9664 own) - the cached gfxp pointer is correct; the 5 target reloads come from something else, likely source-level re-reading of the global after calls. (4) Prologue target uses `sdc1 $fs2/$fs1/$fs0` (callee-saved FP pairs) vs candidate `swc1` of odd f25/f24/f23 - candidate registers never settle. (5) Prototype review warning is real: caller decls for func_8004AEA4 (s32(void*,M2C_UNK*)) and func_800DC0D8 (M2C_UNK(u16*,...,s32,s32)) disagree with their matched definitions (s32(s16*,s16*) and void(s32,u8*,s16,s32,s32,u8*)) - try the matched signatures jointly.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1796030699.741744,
@@ -34835,7 +34897,7 @@
   "score_after": 9690
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "772-insn display-list builder, best 8975 after 118 attempts. Ruled out compiler hypothesis: search_flags: all 12 sn-n64-272-0001 flag variants=8975 (project flags already best); try_compiler gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g=9725, sn-n64-272-0001-as0004 -G0 -mips3 -O1=7180. Structural clue from diff: target keeps address of D_800AD1E4 in $a0 ('lui $a0,%hi; addiu $a0,%lo' x5) and D_800BD414 in $s1 ('lui/lw' x4); current gfxp local lands in $s3 and D_800BD414 in $s2. Original likely uses a single pointer local for the DL pointer passed as $a0 to helpers and reads the object-list head with s1. Target also has 'lh $v1,($s4)' / 'lh $v1,2($s4)' vs current 'lh $v0,%lo(D_800BD400)($v0)'.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1796034567.5253,
@@ -35521,7 +35583,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:219c53f36682ba4f0f3e44eff8465aeb597f77a1724e62a35a2b9eff6a82f547"
  },
  {
-  "function": "func_8003A25C",
+  "function": "initRaceRacers",
   "text": "Rechecked baseline 2692 (437 target insns vs 441 candidate). Old handoff saying candidate frame only saves ra/fp is obsolete: candidate already emits all 11 saves (s0-s7, fp, ra), just 8 bytes lower. Real prologue diff: target addiu $sp,-0x48 with saves at 0x20..0x44; candidate -0x40 with saves at 0x18..0x3c; candidate also emits an extra nop at instruction 30. Overall 169 differing rows (3 opcode, 124 register, 22 stack, 3 branch-target, 3 operand, 4 reordered, 7 inserted, 3 deleted). Session compile was a comment-only baseline patch; no structural edit tested. Score 1595 was reported only under sn-n64-272-0001-as0004, not the function's own profile.\nComment-only baseline recheck: score 2692, same 169-row diff; frame 0x40 vs target 0x48, all 11 callee saves present but shifted by 8 bytes, extra nop at target index 30.\nNo score change (2692); no structural edit attempted this session.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1796039850.454124,
@@ -35661,6 +35723,15 @@
   "score_before": 380,
   "score_after": 380,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
+ },
+ {
+  "function": "drawRacerPanelBackground",
+  "text": "Big N64 display-list builder (Gfx commands via D_800AD1E4[0]++). Saved best score 2565, all remaining diffs are register allocation (target constant regs $t7/$s0 vs ours $t5; ~100 rows), plus a few operand diffs in the loop. Prologue matches exactly (saves $s0-$s7 + $fp), so callee-saved allocation is right. Target loop computes ((i&0xff)*4 + 0x12 + 0x19)*4 as `addiu $v0,$v1,0x12; addu $v0,$a3,$v0` with $a3=0x19 loop-invariant; ours folds to `addiu $v0,$a2,0x2b`. Target keeps 0xE4000000 and 0x7C000 as separate registers in sp1F==0 branch; our inline_fn folds them to 0xE407C000. NOTE: replacing the ~50 distinct temp_v1_N pointer locals with ONE reused temp regressed to 3710 and moved the pointer register $v1 -> $a2; the many distinct temps are REQUIRED to keep pointer in $v1. Search_flags and compiler_experiments confirm only sn-n64-272-0001 -O1 is viable; other compilers score 6700-42000. try_local_repairs families (structured_backedge, signedness, declaration_order) found nothing better than 2565.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796041326.6716402,
+  "score_before": 3125,
+  "score_after": 2565,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
   "function": "func_800EDE28",
@@ -36110,6 +36181,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:a5c100b74afd0f41bea263bb40f794e115de43277165480ce006977d9f3e1322"
  },
  {
+  "function": "drawRacerPanelBackground",
+  "text": "Big N64 display-list builder (55+ gRawWords appends, one call to func_800637B0). Achieved real improvement: 2565 -> 2430 by making 0x19 a loop-invariant local var_19 (declared `s32 var_19 = 0x19;` at top of the `else if (arg1 != 0)` block, both loop stores use `var_19`). Target computes `addiu $a3,$zero,0x19` once and uses `addu $a3,...` in both stores; this recovers those ops. Remaining ~73 diffs are mostly register allocation: target uses $fp for D_800AD1E4, $a2 base inside loop, $a3=0x19, $a1=var_a1, $v1=var_14, $t7=constants; ours uses $a0/$a3/$t7 differently. Tried and REJECTED: reusing arg1 as loop counter with `u8 sp17 = arg1;` (score 2503, worse; it swapped the 0x17/0x1F stack stores and moved `move $s1,$a2`). try_local_repairs on the 2430 baseline: signedness (2430, no change), declaration_order (2755), table_slot_self_stage (2735). compiler/flag variants and single-temp/gRawWords rewrites were exhausted by earlier agents. Target at line 219 does two separate ORs (`lui $t7,0xe400; or ...; or $v0,$v0,$a0` with $a0=0xAC000) while ours folds them into `lui $v1,0xe40a; ori ...` \u2014 a candidate source that keeps them separate may gain. Saved best C restored before handoff.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796044356.588048,
+  "score_before": 2565,
+  "score_after": 2430,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
+ },
+ {
   "function": "updateFlyCamera",
   "text": "Stalled at 9567 (SN64). Target -0x48 frame, three sdc1 f64 spills; candidate -0x40, two. KMC 2.7.2 -mgp32 -mfp32 scores 7017 on same C; second profile 7077 with f64 temp_fs0_2. Target loads D_8022E1C0/C8 at point of use; candidate hoists them. Brief has malformed 6355 KMC variant.",
   "by": "opencode-hy4-flash-free-5",
@@ -36491,7 +36571,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:6ac85e5ab8ab4e6e0869cd56d52da887880ef06cda8c2fb7c024a872097fcf68"
  },
  {
-  "function": "func_80241164_code_8022EED0",
+  "function": "drawSlotSelectMenu",
   "text": "Baseline rechecked at 8750 (585 insns target, 589 candidate). Only opcode-level diff is the missing `andi $s0,$s0,0xffff` at target row 32 (right after `jal func_800EA908`); changing `u8 temp_s0` to `s32 temp_s0` did NOT restore it (same diff, score unchanged). Target prologue: `addu $s3,$a0,$zero; addu $s5,$s3,$zero; lui $s2,%hi(D_800BCFA9); addiu $s2; lbu $s0,($s2)`. Candidate emits same order but with `s5,s2,s0,s1` instead of `s3,s5,s2,s0` \u2014 a pure register-allocation shift; prologue saves (s0-s7, fp, ra, frame -0x40) already match. Target has `move $s3,$a0` and `sll $a1,$s5,0x10` (arg0 kept in two s-regs across calls). Raw address at diff row 228: target 0x800BBE70 vs candidate 0x800BC804. No look-alike functions found. Compiler profile confirmed correct by prior agents.\nu8->s32 on temp_s0 (no instruction change); full baseline compile rechecked at 8750.\nDiff unchanged: target `andi $s0,$s0,0xffff` still missing; all other rows are register allocation (target s3/s5/s2/s0 vs candidate s5/s2/s0/s1).",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1796047041.634419,
@@ -36584,7 +36664,7 @@
   "score_after": null
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "[Released without compiling it once; notes not checked by a compile.] 772-insn display-list builder, best 8975 after 118 attempts. Compiler ruled out: search_flags all 12 sn-n64-272-0001 variants = 8975; gcc-2.7.2-kmc = 9725; sn-n64-272-0001-as0004 = 7180. The saved 'validated experiment' patch is comment-only (adds a note to `void **gfxp = (void **)0x800AD1E4;`) and changes no code \u2014 do not waste a compile on it. Real issue: m2c's `void **gfxp = &D_800AD1E4;` local scaffolding reschedules the repeated address loads; target keeps &D_800AD1E4 in $a0 across the first DL-write block (lui/addiu x5). Fixing that alone is nowhere near a match (hundreds of diffs).",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1796047872.8044732,
@@ -36737,7 +36817,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:6ac85e5ab8ab4e6e0869cd56d52da887880ef06cda8c2fb7c024a872097fcf68"
  },
  {
-  "function": "func_80241164_code_8022EED0",
+  "function": "drawSlotSelectMenu",
   "text": "[Released without compiling it once; notes not checked by a compile.] 585-insn switch-heavy function; inherited best 8750. Prior agents: changing u8 temp_s0 to s32 did not restore the single missing `andi $s0,$s0,0xffff` after `jal func_800EA908` (target row 32); most other rows are regalloc/order. No compile this session; released to pursue a smaller/closer claim. Handoff notes from opencode-hy4-flash-free-7 and claude-haiku-4 still apply.",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1796048861.482302,
@@ -36932,7 +37012,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:0f6f753a64ff525ae4670e876ac26dd47dee41db047236226d4727b1f9e609af"
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "772-insn GFX command builder. Saved best 8975 at rev 255f676f52df2c61959c. as0004 profile scores 7180; pursue exactness there via try_compiler then suggest() on score 0. Unvalidated prototype mismatches: func_8004AEA4 and func_800DC0D8. Nested `void **gfxp = &D_800AD1E4` adds target-absent bne; file-scope pointer at 0x800AD1E4 matches target prologue.\ncompiler_experiments: kmc 9725, as0004 7180, gcc-2.8.1-pm-sn-as 10710; 170+ local repairs already known\nNo source change; as0004 remains strongest profile; saved best 8975 unchanged",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1796050432.8263838,
@@ -37107,6 +37187,15 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:5abe03ea3856456ceedc06c5682a150590c78b6562f6a328cf3e09c49d00491f"
+ },
+ {
+  "function": "drawRacerPanelBackground",
+  "text": "Baseline 91901bedabf54b8b32bd scores 2430; first divergence at target instruction ~239 (D_800AD1E4 pointer load uses $a0 instead of $v0). Target materializes 0xAC000 into $a0 (lui/ori) and ORs it separately from 0xE4000000 ($t7); baseline folds them into 0xE40AC000. Adding any new local enlarges the frame 0x48\u21920x50 and shifts every register, so avoid new locals. Tried split assignment with a new s32 local (score 3314, worse); earlier agents tried _SHIFTL(0xAC,12,16) (2870) and plain merged constant (2710). Later loop/tail blocks also differ in register allocation (target caches D_800AD1E4 base in $a2 in loop, $a0 in tail, and hoists loop constants into $t1..$t6).",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796052065.851701,
+  "score_before": 2710,
+  "score_after": 2710,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
   "function": "audioThreadLoop",
@@ -39567,7 +39656,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
  },
  {
-  "function": "func_8003A25C",
+  "function": "initRaceRacers",
   "text": "Best remeasured 1115. Matched callee 80044D48's signed fourth parameter removes two target andi instructions (1515); unsigned fourth parameter with s32 return scores 1115, identical diff, so not a solution. Ternary for final mode argument 1495; integer-cast address addition identical output.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796419411.9262211,
@@ -39693,6 +39782,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ee78bfd2966df0e548ed1fab14055a8b5018ac2d432c7615fb3d3246a513f42c"
  },
  {
+  "function": "drawRacerPanelBackground",
+  "text": "Low progress after 29 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 19; 112 differing rows (1 opcode, 106 register, 1 operand, 1 inserted, 3 deleted; advisory).\nTarget: lui $t7, 0xfd10\nCandidate: lui $t6, 0xfd10\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $v0, $v1, 8\n  = sw $v0, ($fp)\nr T: lui $t7, 0xfd10 | C: lui $t6, 0xfd10\nr T: sw $t7, ($v1) | C: sw $t6, ($v1)\n  = lui $v0, %hi(D_020594B0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796421094.166569,
+  "score_before": 2430,
+  "score_after": 1045,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
+ },
+ {
   "function": "emitObjectDisplayList",
   "text": "Low progress after 40 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 10; 66 differing rows (61 register, 4 reordered, 1 deleted; advisory).\nTarget: move $s1, $a0\nCandidate: addiu $v0, $zero, 0x34\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $v0, $zero, 5\n  = bne $v1, $v0, 0x38\no T: move $s1, $a0 | C: addiu $v0, $zero, 0x34\n  = lw $v1, 0x30($s1)\no T: addiu $v0, $zero, 0x34 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "api-gpt-6.2-sol-2",
@@ -39791,7 +39889,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:23bc95e51bb967b9877c87df73a2b3fb874677b80ec9e44da1617cf8d24099fe"
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "Saved 7075 from 7600. Both early rejects must jump to the explicit list-advance label; do/while continue skipped the advance. Symbolic &D_800AD1E4 now beats the literal. as0004 at identical flags scores 5275 (5da6e9d13002e530542a); -mfp64 on 0001 was worse. Six local repairs failed globally; D_800AD200 hoist was 7085 but improved its region. First divergent region still uses s3 as long-lived GFX pointer instead of a0 per straight-line group.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796422215.2169821,
@@ -39854,7 +39952,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fad7f2488c16a744e4692cc01712d18533ba901104af462b19e85afd392b98a4"
  },
  {
-  "function": "func_80241164_code_8022EED0",
+  "function": "drawSlotSelectMenu",
   "text": "Improved 8750\u21928160; first mismatch is still s3/s5 arg copies vs s5/s2, followed by base register allocation. The early mask is now emitted after the call, but in a2 rather than in-place. Variadic sprintf prototype was byte-neutral; s16 arg copy worsened. Still a broad structural and register diff, not a compiler verdict.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796422972.1955159,
@@ -40536,6 +40634,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
  },
  {
+  "function": "drawRacerPanelBackground",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 11; 58 differing rows (50 register, 2 reordered, 3 inserted, 3 deleted; advisory).\nTarget: \nCandidate: move $s1, $a2\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x24($sp)\n  = sw $s0, 0x20($sp)\no T:  | C: move $s1, $a2\n  = sb $a1, 0x17($sp)\no T: move $s1, $a2 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796427870.814501,
+  "score_before": 1045,
+  "score_after": 785,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
+ },
+ {
   "function": "selectRacerSlotView",
   "text": "Verified 1120\u21921030 by splitting the first-loop masked comparison from the index expression. First loop still has extra move into $a2 and needs remask in clear-only branch delay slot. Sharing second-loop increment with the 0xFA path alone scored 1225 and still produced beql. Next step: give the second-loop guard a separate index carrier that is also used after the branch, instead of changing only the increment target.",
   "by": "api-gpt-6.2-sol-2",
@@ -40725,7 +40832,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fad7f2488c16a744e4692cc01712d18533ba901104af462b19e85afd392b98a4"
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "Current 7075 verified; source is still a 772-instruction draft with pervasive register differences. In angle block, explicit builtin sqrtf and s16 angle cast each generated identical output; double sqrt worsened to 8340. Prologue FPR save mismatch is profile-related (as0004 closer per recorded trial). Next step: inspect as0004 diff around first visibility loop and verify func_8004AEA4\u2019s actual argument types before rewriting its bounds checks.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796429529.30805,
@@ -40761,7 +40868,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
  },
  {
-  "function": "func_80241164_code_8022EED0",
+  "function": "drawSlotSelectMenu",
   "text": "8160\u21927145 with a signed-16 second formal for func_8022489C; confirmed matched callee is void(void *,s16,s16), byte-neutral versus locally scored prototype. 7145\u21926790 by staging loop menu byte in signed s32. Prologue s3/s5 and post-EA908 mask still differ. Reusing precomputed loop table offset worsened to 8300; local scratch/carrier families found no trials.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796429822.851933,
@@ -41169,6 +41276,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:92c4a6b21d04804cea21a3a2ea02cd469db9655a78e0149910458e34fc7492ec"
  },
  {
+  "function": "drawRacerPanelBackground",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 11; 71 differing rows (65 register, 2 reordered, 2 inserted, 2 deleted; advisory).\nTarget: \nCandidate: move $s1, $a2\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x24($sp)\n  = sw $s0, 0x20($sp)\no T:  | C: move $s1, $a2\n  = sb $a1, 0x17($sp)\no T: move $s1, $a2 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796432230.798759,
+  "score_before": 785,
+  "score_after": 785,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
+ },
+ {
   "function": "func_800353E4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Boundary evidence still shows size 488 in the symbol table vs 772 in the mapped range. Existing split proposal and exact diagnostic remain applicable; no further source tuning before approval.",
   "by": "api-gpt-6.2-sol-2",
@@ -41336,7 +41452,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:673b43992740b2a06d2187635aae1bdb642b97c02fe3db7c7eac68f516f2c6b5"
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "Saved 6525 from 7075 by computing float distance quotient first and narrowing integer angle quotient before abs, matching the target angle block order. Same C as0004 diagnostic 4725 (4cda1f048a90cbcf4e5e), not applied. Matched func_8004AEA4 accepts two s16 pointers; prototype change alone emitted same output. Separate x/y rejection stores worsened both profiles (8759 / 6370). Remaining widespread GPR differences include long-lived gfxp; target uses &D_800AD200 in s3 for display-list updates in loops.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796433108.616226,
@@ -41720,7 +41836,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a80b44b3612c22c70346f2ba14fc1aa2d45f6f2457aa9e500f6a0d8af70115f7"
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "Shared arena-relative display-list address improved 6525\u21925529 (as0004 -O1 diagnostic 3694, receipt f230539270d61b98dfcf); using a function-entry projected-coordinate pointer worsens to 6550. Missing s5 save and FPR save encoding remain. Next step: try expressing the projected-coordinate base as a loop-preheader local, not a function-entry one.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796435977.095867,
@@ -42280,6 +42396,15 @@
   "score_after": 250
  },
  {
+  "function": "drawRacerPanelBackground",
+  "text": "785\u2192660. Narrow arg2 to u8 to recover the exact prologue and long display-list prefix; the low byte is still the only part consumed. Replacing the inner do opener with a block gave 695, and carrying the first FA opcode through var_a1 gave 660. Explicit reuse on the second opcode store, unsigned counter, and key assignment reordering failed to improve. Remaining discrepancies are register allocations plus instruction placement for E400 opcode and loop's 0x19. Next step: test an explicit local for the masked arg2 coordinate, with a separate statement for OR-ing the rectangle opcode inside the packet block.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796477348.6882381,
+  "score_before": 785,
+  "score_after": 660,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
+ },
+ {
   "function": "updateRaceObjectMarker",
   "text": "Saved 15 reproduced with SN GCC 2.7.2 Build 0001, -G0 -mips3 -O1 -mgas -meb -mhard-float. Only three rows differ, all in the product/sign-bias block: subu a2,v1,v0; bgez a2; move v0,a2 versus target subu v0,v1,v0; bgez v0; move a2,v0. No alternate profile or source was submitted. The first 400 existing-family children stayed at 15; the capped FP-model flip (25 children) also stayed at 15 in this integer function.\n\nTry the direct guard as the path to the exact allocation: remove only the pre-guard temp_v0 = var_a2 copy and test var_a2 >= 0 directly. It scores 20 but exactly isolates the desired change. This produces subu a1,v1,v0; bgez a1; move a2,a1; addiu a2,a1,4095. Substituting the product's a1 with v0 would make the complete function identical. In the direct variant's GCC lreg/greg dumps the raw product is pseudo 77 (4 refs / 4 live, priority 2.0), conflicts only with the object pointer pseudo 72 and sp, and lists preferences v0/v1/a1/a2. The rounded result (pseudo 75) gets a2. global.c: expand_preferences copies copy-preferences from 75 to 77 when the positive-arm copy kills 77, before pruning, then find_reg prefers a1. No hard v0 conflict is listed. This describes the observed dataflow; the propagated copy-preference is the source-based hypothesis for why a1 wins.\n\nFailed independent screens (isolated judge): using the matched void(void *, s16, s16) prototype and varying raw/rounded carriers did not beat 15. Splitting the first call's 1200 product into 75 and a left shift, and separating or narrowing the second shift, produced new 15s with exactly the original register rows. Distinct arithmetic-shift/s16 spellings, moving signed-bias calculation into both arms, alternate gotos/default-copy forms, direct signed division, and shadow output types failed to improve. Under the direct guard, staging 5*15*16 in an earlier call with existing scratch locals, reusing the raw product local in an earlier signed 4096 division, narrowing the two final call arguments and using the matched callee prototype, and reusing the raw carrier across both 5*15 stages held at 20 or worsened. Prefer the direct-guard 20 for allocator diagnostics; look for evidence of a source form that gives the raw product a direct v0 copy preference or avoids propagating the a1 preference while keeping the two final shifts and call arguments byte-identical.",
   "by": "manual-0c414bc268374ba7",
@@ -42659,7 +42784,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
  },
  {
-  "function": "func_8003A25C",
+  "function": "initRaceRacers",
   "text": "Low progress after 32 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 35; 21 differing rows (7 register, 3 operand, 4 inserted, 7 deleted; advisory).\nTarget: addiu $fp, $fp, %lo(D_8009416C)\nCandidate: addiu $fp, $fp, %lo(D_8009415C)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $s6, $zero, 1\n  = lui $fp, %hi(D_8009416C)\ni T: addiu $fp, $fp, %lo(D_8009416C) | C: addiu $fp, $fp, %lo(D_8009415C)\n  = addiu $s5, $zero, -1\n  = lui $s4, %hi(D_800958D0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796480287.893756,
@@ -42738,6 +42863,15 @@
   "score_before": 9728,
   "score_after": 9153,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "drawRacerPanelBackground",
+  "text": "Low progress after 34 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 230; 40 differing rows (38 register, 1 inserted, 1 deleted; advisory).\nTarget: lui $a1, 0xfa00\nCandidate: lui $a3, 0xfa00\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $v0, $v1, 8\n  = sw $v0, ($fp)\nr T: lui $a1, 0xfa00 | C: lui $a3, 0xfa00\nr T: sw $a1, ($v1) | C: sw $a3, ($v1)\n  = addiu $v0, $zero, 0x8ff\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796480821.915172,
+  "score_before": 660,
+  "score_after": 390,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
   "function": "drawMenuCursor",
@@ -43529,7 +43663,7 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:07a8ebe3d3571b3e2b9dfefe5baec248a38997b26c6c14238bacf5409847a314"
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "Saved 5529\u21924880 by hoisting projected-coordinate pointer in the first loop preheader; frame and GPR save offsets now match. Branch-guard merge and block-only xy indexing unchanged, adjacent BD3E0-relative symbols worsened to 6264. Same saved C as0004 -O1 scores 3080 (b30bab6de987603689a5); omit flags and it selects O2 (42595).",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796485637.0784152,
@@ -43798,6 +43932,15 @@
   "score_before": 575,
   "score_after": 565,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e7ddb8b494e46b0f066011e626b9eb8771f23674b48063bfca2b28a215ba9141"
+ },
+ {
+  "function": "drawRacerPanelBackground",
+  "text": "Reusing var_a1 for second FA command yields identical 390. Evaluating E4 opcode after coordinate arithmetic globally worsens (874\u20131619), despite a regional improvement in variant 2. Main diff starts with FA opcode in a3 instead of a1 and rectangle pointer in a0 instead of v1.\nThree E4 OR expression orders and explicit reuse of FA opcode carrier.\nNo improvement over 390.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796486789.292002,
+  "score_before": 390,
+  "score_after": 390,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
   "function": "drawRaceStartOverlay",
@@ -44102,7 +44245,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ee78bfd2966df0e548ed1fab14055a8b5018ac2d432c7615fb3d3246a513f42c"
  },
  {
-  "function": "func_80241164_code_8022EED0",
+  "function": "drawSlotSelectMenu",
   "text": "Current verified 6790. Exact callee prototype void(void *,s16,s16) is byte-neutral, as is staging the post-call sprintf mask. Direct global load 7185, narrow loop increment 6850, direct arg0 in else 6880. The lead mismatch is still s3/s5 vs s5/s2, then global base allocation. Next step: isolate a distinct long-lived base pointer instead of mixing direct globals and reconstructed offsets.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796487984.123456,
@@ -44321,7 +44464,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:05d0497e1914e77af82a6c1c05e0488f509f7e3748cfa519ab87be57310b5b5a"
  },
  {
-  "function": "func_8003A25C",
+  "function": "initRaceRacers",
   "text": "Reverified 625. Target inner spawn-mode arms join at .L8003A490 before scale, then reuse $v0 byte offset for both coordinate tables; current C duplicates scale and loads x early. Common typed x load trial 1330, split byte-offset trial 2095. Also target loads 1 into s0 before func_800CEE1C and retains for 0x228; dead standalone assignment neutral. Next: test whole spawn block with common byte offset and a typed struct containing both tables at offsets 0 and 0x10.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796488655.063832,
@@ -44345,6 +44488,15 @@
   "created_at": 1796488759.7822652,
   "score_before": 10114,
   "score_after": 10114
+ },
+ {
+  "function": "drawRacerPanelBackground",
+  "text": "Improved 365 -> 350 (rev e8ad508e87b19e91e3d9) via prove_chain reused_local_entry_copy. 32 diffs remain (30 regalloc, 1 extra, 1 missing around E4000000/FA000000). Moving 0xE4000000 after coord calc regresses to 859.",
+  "by": "manual-fdad9ad1e3654db6",
+  "created_at": 1796488770.439787,
+  "score_before": 365,
+  "score_after": 350,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
   "function": "func_802397E8_code_8022EED0",
@@ -44539,7 +44691,16 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
  },
  {
-  "function": "func_80067540",
+  "function": "drawRacerPanelBackground",
+  "text": "Rechecked 350. Delaying opcode to after the dynamic coordinate worsens overall (824\u2013859); combined sweep of that edit, removing FA carrier definition, alternate fixed-bar packet pointer, and loop index/key casts did not beat 350. Remaining shared register allocation divergence starts at FA opcode and affects both rectangle paths and loop.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796489425.649652,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
+ },
+ {
+  "function": "drawTrackObjectSprites",
   "text": "Saved 4880 C is invalid: projected is uninitialized. Correct preheader initialization scores 4900, or 3100 with as0004 (receipt 56a95608d87d74ae7d0b); entry initialization scored 5300, and explicit -mfp64 on original compiler with preheader initialization scored 5155. Keep the corrected initialization when tackling remaining register mismatches.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796489442.912113,
@@ -44847,7 +45008,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:75c857e5c8ed694304ed8fb6b62f3c15972417358e235348bced7eeb907eb87d"
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "Best remains 4880 and reads uninitialized projected; use the corrected 4900 C (3100 as0004, receipt 56a95608d87d74ae7d0b). Passing projected to the projection call scored 5100; block-local xy and moving negation scored 5529; reusing list iterator with entry init scored 5315. Measured 15 combinations around the first loop, no improvement. Target keeps separate symbol materializations for projection argument and post-call coordinate loads, and separately loads the render cursor's owner despite holding its address in s3.\nPreheader initialized projected, moved the negation after x load, and tried a volatile cursor-owner load across 15 combinations.\nPreheader init 4900; combinations did not beat reported-invalid 4880. as0004 produces the correct paired FPR save/restore shape.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796490696.326335,
@@ -45115,7 +45276,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e08d8f5dc390ad38451c41c8ef9e2a5159d07b655e71930f52dd1c0d77ea84b9"
  },
  {
-  "function": "func_8003A25C",
+  "function": "initRaceRacers",
   "text": "625\u2192570 live attempt 1236950638206, unchanged sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, 437/437. Assign existing var_s0 = 1 just before the +0x142 halfword store and first intervening call, and use that same scalar at the original +0x228 store. No new memory/call and no fence necessary. Earlier positions regressed; immediately at call tied 625. Explicit common selected coordinate index then one byte-scale for both symbol-preserving table accesses yielded 1330 vs 625; separately one-shot-fenced branch stride and explicit index join/goto yielded 1290 vs 570. The target retains duplicated player-stride arithmetic in both selection arms but merges coordinate-index flow before the shared pair of loads. Existing final mode call real prototype/explicit C guard/default alias forms tied or regressed. No exact or changed profile.",
   "by": "manual-3c9a872035934e90",
   "created_at": 1796492180.216191,
@@ -45271,7 +45432,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:4d47f4d06f0d1a9673fd31b7adfcd7af9fe0737fbf57cf6e5b7bd5bce5be3ee8"
  },
  {
-  "function": "func_8003A25C",
+  "function": "initRaceRacers",
   "text": "Rechecked 570. Dominant swap is s2 loop counter vs s0 repeated field value. Shared call with explicit byte offset regressed to 1950 and lost the fp coordinate base. Register keywords and unsigned halfword for repeated field were neutral; reusing that local in the tail scored 1015.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796492825.34802,
@@ -45532,6 +45693,14 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:6dc2018191b2fe7b26ec9a45162dcd47de7ffd716ff0f8bda8658826a6e3eca5"
  },
  {
+  "function": "drawRacerPanelBackground",
+  "text": "C4 reverified active 350, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g. Remaining 30 register rows + one misplaced E4 LUI represented as insertion/deletion. Pseudo82 initially carries arg0, then FA opcode and real loop index; global allocator finds conflicts hard v0/v1/a0/a1 from existing local allocation and chooses t0, while actual target reuses a1 for FA and loop index. Splitting argument/FA/index, weighting only actual increment, typed packet-word lvalues, shared opcode across actual E4/B4/B3 stores, and coordinate-first immediate OR layouts for both real E4 words did not beat 350. DBR shows adjacent B4/B3 t7 literals come from direct const-to-store reload splits, while E4 is a named local destructively reused by OR and assigned v1. Fifty bounded Rust children also no gain. Existing profile and saved source untouched.",
+  "by": "manual-aeb04836bd734f10",
+  "created_at": 1796494012.858164,
+  "score_before": 350,
+  "score_after": 350
+ },
+ {
   "function": "drawCountdownTile",
   "text": "Verified 85 (17 register rows). greg shows GCC's saved y pseudo 75 lives 148 insns and is allocated t1; target uses t2 for saved y, keeps a3 across the head, and uses t1 for the E600 word. The tail wants a0 instead of t0. A fresh tail-base local scored 225 (regional improvement), explicit x/y and sign stages 95, mixed direct tail load and old-base store 325. Next: try keeping the outgoing E600 constant as a named common packet word rather than perturbing the late y path again.\nRead lreg/greg; compiled fresh tail-base local, mixed direct/indirect tail, and staged low rectangle word.\n85 retained; fresh tail base scored 225 with a regional improvement; staged low word scored 95.",
   "by": "api-gpt-6.2-sol-2",
@@ -45565,6 +45734,15 @@
   "score_before": 305,
   "score_after": 275,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:90c2bcc30bcc278fb2c773dfb165a0a11daa12a6dd02ff9703fce8af375653c3"
+ },
+ {
+  "function": "drawRacerPanelBackground",
+  "text": "Verified 350. greg shows pseudo 82 conflicts with hard $a1 before global allocation, not merely competition with the loop bound pseudo, so priority-only changes won't suffice. Early arg0 masking scored 405\u2013465; FA-only temporary tied with changes. Splitting loop carrier and shifting E4 materialization in combinations did not beat 350. SN 0001/as0004 at same flags and KMC -fno-caller-saves/-fno-schedule-insns each tied.\nGreg inspection, call argument masking, isolated FA temporary, split loop carrier and packed-coordinate expression variants.\n30 register rows and displaced E4 LUI remain; direct nested OR scored 685 with local improvement but broad regressions.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796494263.94737,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
   "function": "spaceScriptSlotTimers",
@@ -45906,6 +46084,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:80c9c7f2105de6a849f6b432692058621b13e4edabee8b77ff7f85b2661e9732"
  },
  {
+  "function": "drawRacerPanelBackground",
+  "text": "350 reverified. Tested 63 combinations of rectangle expression, postincrements and branch setup; best tied. Sharing E4 across branches also tied at best; late E4 alone improved a region but worsened overall (859). SN 0004/0006/970404 are all >16000. Next step: inspect the regional alternate's greg dump for the first hard-a1 conflict after late E4, especially packet-pointer vs mask constant allocation.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796495817.9608152,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
+ },
+ {
   "function": "setHudSlotEntry",
   "text": "Reverified 335; six declaration reorderings were byte-identical. Forcing the direct incoming arg0 guard and assigning the narrow alias only inside increased to 440 (explicit u32 mask: 950); absolute spelling of the base-D_80228734 temp scored 385. Remaining prologue copies/guard and four AT addu operand reversals.",
   "by": "api-gpt-6.2-sol-2",
@@ -46020,7 +46207,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8f2b77da000f20d8d02259b4a4bee72747c9f9b70e81caff25330d7984955b66"
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "The 4880 saved source still has uninitialized projected. Rechecked preheader fix at 4900. Combining that with direct D_800AD1E4 outside the loops and/or early per-branch skip stores did not beat 4900 (other combinations 7251\u201326446). The later 2.7.2 profiles tested at their defaults (-O2) scored >63000. Next test as0004 with the valid preheader init plus an explicit retained pointer to the second-pass vector D_80125008, which target hoists into s2 before .L80067A9C.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796497042.899151,
@@ -46080,6 +46267,15 @@
   "score_before": 835,
   "score_after": 835,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
+ },
+ {
+  "function": "drawRacerPanelBackground",
+  "text": "350 reverified, still 30 register rows and one moved E4 load. Rectangle late construction gives 824\u2013859. 31 combinations of separating the arg0 carrier, sharing FA, and one late-E4 form tied 350 at best. Local split of the loop carrier alone scored 390.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796497814.133805,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
   "function": "func_800EE494",
@@ -46378,7 +46574,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e7ddb8b494e46b0f066011e626b9eb8771f23674b48063bfca2b28a215ba9141"
  },
  {
-  "function": "func_80241164_code_8022EED0",
+  "function": "drawSlotSelectMenu",
   "text": "6530\u21924265: put 0x17 handler before the main body, used direct terminal calls in both mode handlers, and staged D_80096A0C load ahead of index computation. The corrected variadic sprintf prototype was byte-neutral; a guessed s16 func_80057B60 formal worsened by 400. Remaining lead mismatch is s3/s5/s2 vs s5/s2/s1; loop also allocates a base for BC804 in fp instead of constant 1. Next step: stage both loop byte writes as a common loop-invariant value to test fp allocation.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796500832.43601,
@@ -46439,7 +46635,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:29c7464287624216afbb6d650bfa7a85624800f62aaf3ac1055c3c132becb96c"
  },
  {
-  "function": "func_8003A25C",
+  "function": "initRaceRacers",
   "text": "Saved 570 rechecked. Factoring the coordinate loads into one shared block with a common doubled byte offset scored 1290 and made fp hold D_8009415C instead of D_8009416C; using byte addressing on the a3 load alone was identical. Six branch inversions all regressed. Suggested scratch repair did not generate children through M2C_FIELD. Next step: retain the branch-local a2 setup but make both branches produce a pointer to the selected D_8009416C element, then dereference after a0 setup; use the index only for a3.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796501133.738296,
@@ -46529,7 +46725,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b283c9ee02d3d2289c691c02baa752738adc86da56150e40b1b911e41bccdd9a"
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "Initialized projected inside the first loop, improving the valid source 4900\u21924540 and replacing the invalid 4880 best. as0004 diagnostic equivalent scores 2740 (6d11f0cfe8802fd8942d), versus 3100 with preheader init. Explicit vector pointer and s16 angle return type were neutral under as0004. Duplicating first-pass skip stores scored 6921; a continue alternative scored 7121 and is not semantically valid. Remaining prologue difference is paired FP saves, and target materializes projection pointer before AD200. Next: isolate ordering by loading the x halfword before negating the computed radius, with C89 declarations kept first.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796502167.7539148,
@@ -47104,7 +47300,7 @@
   "score_after": 4465
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "Builtin sqrtf was byte-neutral, realigning Copy4 worsened (5045/5427), and explicit signed angle extraction and preload on as0004 remained 2740. Active profile produces paired swc1 where target has sdc1.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796507235.50974,
@@ -47164,6 +47360,15 @@
   "score_before": 3865,
   "score_after": 3865,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:7ec3dd5e749109b4daa18ff95836052fd4875f0e0b19787a291e4acdf5adde76"
+ },
+ {
+  "function": "drawRacerPanelBackground",
+  "text": "350 verified. 63 combinations of key type/address expression, sharing FA, late E4, and loop increment tied at best. Casting loop increment to u8 worsened to 450. Diff after second texture setup is 30 register rows and the early E4 load; loop differs by cyclic a1/t0/t1/t2 allocation.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796507483.888454,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
   "function": "func_800FA810_code_800F784C",
@@ -47376,6 +47581,15 @@
   "created_at": 1796508602.5221162,
   "score_before": null,
   "score_after": null
+ },
+ {
+  "function": "drawRacerPanelBackground",
+  "text": "350 verified: 30 register rows, one E4 lui emitted too early. KMC greg shows key pseudo 79 preference a1, with carrier pseudo 82 already allocated t0 and conflicting with hard reg 5; alternate O2 compilers all >31k. 63 combinations tied at 350 at best. Next step: make a separate byte snapshot of arg1 at entry so the original second formal can serve as the induction carrier without interfering with key.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796508683.320239,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
   "function": "drawCenteredFillRect",
@@ -47661,7 +47875,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c7d294eaa3cd4398f1e98b328ad133f9e4211894452b5ec59cadabed04379fec"
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "Active profile stays 4540; as0004 is known to reach 2740 and fixes paired FPR saves. Explicit s16 angle extraction and ternary clamp were byte-neutral. Widening pre-clamp sum worsened to 4730, widening 0xFFF wrap temporary to 5050. Target second pass deliberately compares against a word at B0 and uses the unsigned halfword at B2 for subtraction.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796510336.385469,
@@ -47686,6 +47900,15 @@
   "score_before": 75,
   "score_after": 75,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "drawRacerPanelBackground",
+  "text": "Recovered this live claim on restart before resuming the requested overlay function. Removing the arg3 assignment wrapper and making inline_fn2 a void prototype both verified at 350. First remaining difference is the 0xFA000000 carrier ($a1 vs $t0).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796510485.80186,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
   "function": "func_802321FC_code_8022EED0",
@@ -48068,7 +48291,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:77391375f61c0bdc1e3e978a4a2133d5452fe0c6fbd69f8ee32175e547477076"
  },
  {
-  "function": "func_80241164_code_8022EED0",
+  "function": "drawSlotSelectMenu",
   "text": "Recovered the divergent track comparison block and narrow backedge, 3805\u21922385. Remaining opening argument/menu register rotation and loop hoists: fp should hold 1, not BC804 base. Next step: investigate whether a post-copy parameter and loop index share a source lifetime, or prevent BC804 base hoist by using a record type and field offset.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796512671.247412,
@@ -48102,6 +48325,15 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
+ },
+ {
+  "function": "drawRacerPanelBackground",
+  "text": "Reverified 350: 30 register rows and one displaced E4 LUI. Initializing an entry byte snapshot as key scored 1494; moving key assignment into the condition scored 665 and eliminated the required branch-slot copy. Late E4 materialization via accumulator initialized by masked arg2 arithmetic scored 859, but improved a local region.\nChanged key acquisition and moved E4 literal to the OR operation.\nNone beat 350; late E4 literal caused broader allocation drift.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796512854.289729,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
   "function": "drawTextLine",
@@ -48192,7 +48424,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ccbe24a27a8f044dde26cba034f560060b629f083030db7ff63e6534a61a7e83"
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "Saved 4465 by seeding var_a0 from the angle before the asymmetric B0/B2 test. Diagnostic as0004 at explicit -O1 gives 2665 (63834943c6b0c27084c8) and fixes FPR save/restore pairs; omitted flags unexpectedly choose -O2 (42795). Iterator reuse 4480, volatile D_800AD200 load 4695, x-load/negate reorder neutral on as0004.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796513455.826489,
@@ -48343,6 +48575,15 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:5216683d6c8dec3a3ebb5b17d13a6aa16f6a8f22d190684f61b2d2b383439082"
  },
  {
+  "function": "drawRacerPanelBackground",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 230; 32 differing rows (30 register, 1 inserted, 1 deleted; advisory).\nTarget: lui $a1, 0xfa00\nCandidate: lui $t0, 0xfa00\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $v0, $v1, 8\n  = sw $v0, ($fp)\nr T: lui $a1, 0xfa00 | C: lui $t0, 0xfa00\nr T: sw $a1, ($v1) | C: sw $t0, ($v1)\n  = addiu $v0, $zero, 0x8ff\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796514246.934775,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
+ },
+ {
   "function": "func_8003F7CC",
   "text": "Declaration order improves 2123\u21922116, fixing seven stack rows; remaining spill is primarily the convergence counter at BC vs target 9C. 40 permutations of nearby declarations did not beat 2116. Current C with as0004 scores 1516 diagnostically (e435bb9f4119ec81fd93), consistent with the three extra mflo hazard-nop pairs in normal builds. The isolated cached-count first scan scored 2308; a separate zero-valued latch got fewer differing rows but scored 2321.",
   "by": "api-gpt-6.2-sol-2",
@@ -48379,7 +48620,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:05d0497e1914e77af82a6c1c05e0488f509f7e3748cfa519ab87be57310b5b5a"
  },
  {
-  "function": "func_80241164_code_8022EED0",
+  "function": "drawSlotSelectMenu",
   "text": "Low progress after 28 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 11; 87 differing rows (74 register, 2 branch target, 1 operand, 3 reordered, 5 inserted, 2 deleted; advisory).\nTarget: move $s3, $a0\nCandidate: move $s5, $a0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x1c($sp)\n  = sw $s0, 0x18($sp)\nr T: move $s3, $a0 | C: move $s5, $a0\nr T: move $s5, $s3 | C: move $s2, $s5\nr T: lui $s2, %hi(D_800BCFA9) | C: lui $s1, %hi(D_800BCFA9)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796514566.589798,
@@ -48476,7 +48717,7 @@
   "score_after": 124181
  },
  {
-  "function": "func_8003A25C",
+  "function": "initRaceRacers",
   "text": "Saved 465; s0/s2 swap dominates, plus duplicated coordinate shift. Hoisting the coordinate loads to the join with an explicit doubled byte offset raised score to 1175; spelling the a3 load by byte address in isolation was neutral. Existing candidate retained.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796515068.815253,
@@ -48566,7 +48807,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:4a9d06ba8570eb46b2aed3fe7986707523c01298460101261f903ba5887c328a"
  },
  {
-  "function": "func_80241164_code_8022EED0",
+  "function": "drawSlotSelectMenu",
   "text": "Verified 1150 retained. Initial count/lifetime and late sprintf staging increased score; spelling the track check as ((temp_a2 * 16 + track) * 16) had identical output. Scratch/parameter families had no applicable variants. Opening saved-register rotation and late sprintf multiplication order still differ.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796515522.688423,
@@ -48611,7 +48852,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:9d2f2e15360b46a738ee6c17b34d7b638963bbc9197b784b04e4104c4ca2b40e"
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "Restart recovered this live lease; measured halfword-aligned Copy4 instead of byte-aligned, 4695\u21924970. Original requested investigation is func_800DFB34. Next step: test local pointer to the byte-aligned Copy4 global to encourage the target single address setup for lwl/lwr, and use the diagnostic SN assembler profile to avoid split FPR saves.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796515725.527961,
@@ -49692,6 +49933,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:11831659ba7b7c57b5f6e811850452932191f8ec99b700c4eb477ecd518429f7"
  },
  {
+  "function": "drawRacerPanelBackground",
+  "text": "Best 350 retained. FA000000 is in t0 rather than a1, E4000000 is materialized too early in the arg2 rectangle, and loop registers differ. Prior breadth plus current explicit reuse/operand-order tests did not improve; direct E4 OR folded two constants and scored 1569; scratch families declined the macros.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796522247.28073,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
+ },
+ {
   "function": "stepSlotMenuCursor",
   "text": "Retained 10; shift in branch slot and subtract source use a2 instead of v0. Sinking shift into guarded block scores 220; staging compare into v0 before shift scores 90 with register changes throughout; phased subtraction scores 75. as0004 gives same 10.",
   "by": "api-gpt-6.2-sol-2",
@@ -49719,7 +49969,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:75c857e5c8ed694304ed8fb6b62f3c15972417358e235348bced7eeb907eb87d"
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "Saved 3960 (3960 vs original 4465) by separating the projected address passed to func_8004AEA4 from the address used for subsequent coordinate loads. Diagnostic as0004 with this fix gives 2160, trial 8d199548efce363ab5e3. Local pointer for Copy4 and moving x load above negate were unchanged. Raw absolute renderState restored the first missing lui/lw but scored 4010, so not kept. Still differs in FPR save/restore, renderState reloads and sprite/vertex saved register allocation.\nMaterialized the projection output argument via neighboring D_800BD3F4 + 12, leaving coordinate reads using D_800BD400.\n4465\u21923960; as0004 decreases to 2160. First renderState raw absolute experiment emitted desired shape but worsened score to 4010.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796522465.728596,
@@ -50223,7 +50473,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:8bc2df5065e63741fd3b305db8b7d45c63b57c9abe3babb92ccf7c3a95e70ce7"
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "Signed quotient __builtin_abs saved 3860 (from 3960). Best alternate as0004 O1 2060 (c7350ad6a5b5919048b7). mfp64 and SN0004 did not help. Reusing the sprite pointer across loops was 3875, aligned Copy4 and s32 clamp input worse. Target loads renderState via lui/lw for the vertex reservation but via s3 for the subsequent physical base call; candidate uses s3 for both. Next step: split the reservation base's expression from the later base reload using a typed renderState pointer and gfx cursor accessor, then score on as0004 O1.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796524599.6220238,
@@ -50400,7 +50650,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:2d825174540060e057b50ff36dfcebbc62914cce319b2ae0acdcb0bbf6d41a69"
  },
  {
-  "function": "func_80241164_code_8022EED0",
+  "function": "drawSlotSelectMenu",
   "text": "Verified saved score 370, 585 instructions each. Register allocation differs at entry and several multiplies in the loop; both copies of highlight call move a0 after rather than before guard. Ternary call argument unchanged; swapping the sprintf index expression improved its region but worsened score to 740. Narrowing entry arg copy worsened to 655; reordering menu init worsened to 565.\nExplicit offset reuse, array-of-struct syntax, and ternary call argument\nAll left the displayed output unchanged or slightly worse; saved baseline 370.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796524782.301582,
@@ -50478,7 +50728,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:1186891ffce459c4373ae46d375001015f4b1e40c58ab85cb669d8e2b1c2b348"
  },
  {
-  "function": "func_8003A25C",
+  "function": "initRaceRacers",
   "text": "Improved verified score 465\u2192320: reused loop var_s0 for fixedSin12 result, fixing all s0/s2 mismatches. Remaining sole block is second func_8003EE04 path: duplicated scale and early lh a2; displacement collateral. Common index then explicit pointer/load emits desired shared scale but folds away D_8009416C preheader base and instead hoists D_8009415C (1190; integer subtract-negated-base expression gets 1025).\nCommoned the selected index and explicitly split pointer computation from dereference.\nOne shared scale, but compiler emits symbolic indexed load rather than keeping D_8009416C in fp.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796525164.155999,
@@ -50616,6 +50866,15 @@
   "score_before": 10660,
   "score_after": 10250,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:80c9c7f2105de6a849f6b432692058621b13e4edabee8b77ff7f85b2661e9732"
+ },
+ {
+  "function": "drawRacerPanelBackground",
+  "text": "Reverified 340. 28 register rows plus misplaced E4 LUI. Flattened E4 OR expressions scored 849\u20131569; parameter reuse via arg0 scored 1060; unsigned carrier and comma-in-if tested identical. Removing FA temporary tied 340 with 3 changed diff rows, suggesting a useful complementary variant.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796526157.106988,
+  "score_before": 350,
+  "score_after": 340,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
   "function": "updateRacerEngineSound",
@@ -51541,7 +51800,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:a53e1711f28af3d15b8116ad84deb0d8b7c41c85c3e8ef61750fcb242810a9fe"
  },
  {
-  "function": "func_8003A25C",
+  "function": "initRaceRacers",
   "text": "The saved 130 is invalid, issue reported: it dereferences an X halfword as a pointer and uses the wrong Z byte offset. Use the verified 320 baseline 25b62b59cd16b81471e3 (original 8ead12a15624d614b7d7 equivalent) for semantic edits. A common explicit stride or duplicating the complete call (cf9e5d5587d447935345, 1025) gets one common shift but hoists secondarySlotIds rather than gridOffsetX. A common stride plus X base masking (1015) added extra work and still failed.\nPermuted X pointer/load placement and explicit Z stride; measured 130 was a non-equivalent permutation and has been flagged.\nStage-correct versions either duplicate the scale (320) or lose gridOffsetX in fp (1025).",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796529525.546722,
@@ -51898,7 +52157,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:66164dd9a98de967726f39920aab4d367e02326be86fce7966d3199cf9b558f6"
  },
  {
-  "function": "func_80241164_code_8022EED0",
+  "function": "drawSlotSelectMenu",
   "text": "370 \u2192 315; separate scoped s32 input for first slot-index multiply fixed nine registers, and temp_v0 reuse fixed two more. Remaining entry allocation, sprintf index product registers, and highlight call setup order. Scoped input at sprintf instead worsened to 1650. Next step: inspect lreg/greg allocation for duplicate entry carriers; compare parameter pseudo live ranges to var_s3's later loop-counter reuse.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796529979.178407,
@@ -52208,13 +52467,22 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:b805d7689370512ed0442f9f6b293663d83c04ea136e9c3c215bfcf89be2516b"
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "Restored 3860 best. KSEG0-remapping the first reservation symbol added mask instructions and scored 4787. A single volatile pointer load left the as0004 O1 diagnostic at 2060 (7654e6aca7bd61a95c1e). as0004 diagnostics must explicitly specify -O1; the default trial used -O2 and scored >42000.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796530714.1010401,
   "score_before": 3860,
   "score_after": 3860,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:549bb2ea44e56f1e03c144ac6a30f3a45a113407685e1c4f86e50f871d7b3cd5"
+ },
+ {
+  "function": "drawRacerPanelBackground",
+  "text": "Saved 340\u2192305 by reusing key as the E4 literal carrier in the nonloop branch. Earlier E4 staging with standalone locals or key costs hundreds of points elsewhere; direct FA literal is neutral in combined trials. Remaining 21 register mismatches and one early E4 LUI movement.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796530802.9804878,
+  "score_before": 340,
+  "score_after": 305,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
   "function": "steerRaceObjectsToward",
@@ -52338,7 +52606,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
  },
  {
-  "function": "func_8003A25C",
+  "function": "initRaceRacers",
   "text": "Use get_candidate(base=reported_corrected), NOT the invalid saved 130. Rechecked correct 320 has 8 mismatches around shared grid-offset indexing: early X lh and duplicate sll. Explicit shared byte offset with goto scores 1190 (removes gridOffsetX from fp and changes loop counter allocation); branch-specific typed X pointers and an indexed Z scored 1135; rewriting only one X read as a byte address scored 990.\nShared byte index and branch-local pointer variants.\nCorrected baseline 320 remains best usable; common X use loses the hoisted X base.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796531484.93822,
@@ -52561,7 +52829,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "Six local repairs left the verified 3860 baseline intact. First mismatch remains paired FP callee saves (sdc1 vs swc1), so tuning field representations under the default profile does not address it. Next step: inspect the full 2060 as0004 diagnostic diff under explicit -O1 and work on its first non-register mismatch.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796532777.285123,
@@ -52888,7 +53156,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:204a75b5bc986d71b3756ca22ac372b4fab491ccef1913d9b2dde927494017b9"
  },
  {
-  "function": "func_8003A25C",
+  "function": "initRaceRacers",
   "text": "Saved best 037687e8a0ccf21fbeb5 (historical 130) incorrectly converts a grid halfword to a pointer and indexes Z in bytes; flagged. Semantically corrected shared halfword offset and pointer form 34d71a60bda342d59117 gives 1190, using relocation folded into lh for X rather than loop-hoisted base in fp, and s0/s2 swapped. Value-temp alternative gives 680 but emits two shifts for sign-extension. Permuting explicit base hoist and s0 lifetime edits didn't beat saved best.\nCompute the shared byte offset after the branch and use properly scaled X and Z address arithmetic.\n1190: fixed the indexed halfword semantics, but X relocation folded into the lh rather than materializing a base in fp.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796533834.155597,
@@ -52904,6 +53172,15 @@
   "score_before": 795,
   "score_after": 795,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
+ },
+ {
+  "function": "drawRacerPanelBackground",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 69 differing rows (3 opcode, 38 register, 24 stack, 1 operand, 3 deleted; advisory).\nTarget: addiu $sp, $sp, -0x48\nCandidate: addiu $sp, $sp, -0x50\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x48 | C: addiu $sp, $sp, -0x50\ns T: sw $ra, 0x44($sp) | C: sw $ra, 0x4c($sp)\ns T: sw $fp, 0x40($sp) | C: sw $fp, 0x48($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796533934.865983,
+  "score_before": 270,
+  "score_after": 270,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
   "function": "drawRaceHudSlotPanel",
@@ -53101,7 +53378,7 @@
   "score_after": 200
  },
  {
-  "function": "func_8003A25C",
+  "function": "initRaceRacers",
   "text": "Target 0x8003A490 scales the chosen index once then reads signed X and Z halfwords; X base is hoisted into fp while Z uses a relocation. Restored saved best (historical 130, not validated as semantically correct). Fixing one arm alone scored 1560; the corrected common byte-offset form scored 1190. Unsigned or commuted address arithmetic did not change output; volatile X load scored 1215. Next step: test whether giving gridOffsetX an actual array declaration changes the address folding/hoisting without breaking the fixed load in the altSoundMode arm.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796534985.834912,
@@ -53367,6 +53644,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:e100dd187b491ee5c34f6377f1ab7ddb65f26df6e651de5ebc7e68e1f9d7c142"
  },
  {
+  "function": "drawRacerPanelBackground",
+  "text": "Low progress after 28 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 41 differing rows (19 register, 22 stack; advisory).\nTarget: addiu $sp, $sp, -0x48\nCandidate: addiu $sp, $sp, -0x50\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x48 | C: addiu $sp, $sp, -0x50\ns T: sw $ra, 0x44($sp) | C: sw $ra, 0x4c($sp)\ns T: sw $fp, 0x40($sp) | C: sw $fp, 0x48($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796536075.722156,
+  "score_before": 95,
+  "score_after": 95,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
+ },
+ {
   "function": "initBootHardware",
   "text": "OS bootstrap SDK set-aside already proposed by prior worker. Rechecked 2875; destination postincrement was byte-neutral. Literal first vector destination removes the symbol low-half materialization locally but scores 2925; volatile/individual scalar forms were worse. Preserve named-symbol base pending SDK review.\nFirst exception-vector destination as literal, volatile aggregate and scalar words; destination copy postincrement.\nLiteral was regionally better but globally +50; loop postincrement unchanged.",
   "by": "api-gpt-6.2-sol-2",
@@ -53428,7 +53714,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:cb2d8927bf55faf34fa592b0e7a50a58ea1a6a5b52009f95123e795d4701c144"
  },
  {
-  "function": "func_80241164_code_8022EED0",
+  "function": "drawSlotSelectMenu",
   "text": "315 retained (41 mismatch rows); argument copy/menu-base register allocation plus loop arithmetic and duplicated a0 scheduling remain. Sign/type and lifetime changes in argument prologue worsened or tied; branch ternary and && tied; sprintf reassociation or unsigned multiplication worsened substantially.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796536505.5677261,
@@ -53579,6 +53865,15 @@
   "score_before": 1550,
   "score_after": 1550,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:a86ca4b66a2372faf989fbcdac35df5410dec63cbc3aa833665c793310e83617"
+ },
+ {
+  "function": "drawRacerPanelBackground",
+  "text": "Reverified score 95, frame now exact in active profile; 19 register-only differences in dynamic rectangle and later loop. Parameter/register keyword changes neutral, sharing key for first dynamic E4 improves a region but gives 455 overall.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796537223.469971,
+  "score_before": 95,
+  "score_after": 95,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
   "function": "osSendMesg",
@@ -54041,7 +54336,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:7ec3dd5e749109b4daa18ff95836052fd4875f0e0b19787a291e4acdf5adde76"
  },
  {
-  "function": "func_80241164_code_8022EED0",
+  "function": "drawSlotSelectMenu",
   "text": "Rechecked 245/585 instructions, 38 differences largely allocation. Explicit signed cast on arg copy tied unchanged; naming sprintf bank/entry worsened to 1580/2165, track address reassociation tied. Switching argument carrier after the if gave 540/450; 540 was a regional improvement. Suggested local families had no untried applicable proposals.\nReverse which early branch sees the original arg and use the copied carrier for later calls.\n540 variant improved a target region but worsened the total; retained 245.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796538490.027006,
@@ -54121,7 +54416,7 @@
   "score_after": 12374
  },
  {
-  "function": "func_8003A25C",
+  "function": "initRaceRacers",
   "text": "Judge move-on at 16/16. Restored historical best, which still dereferences an integer grid halfword as a pointer. Correct separate Z halfword indexing on the inherited pointer-difference variant scored 1190, removing the stack-size symptom but leaving X base unhoisted and s0/s2 swapped.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796538774.666453,
@@ -54316,6 +54611,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
  },
  {
+  "function": "drawRacerPanelBackground",
+  "text": "Verified 95: 19 register-only rows starting at the first dynamic E4 rectangle. Reusing key there scores 455, separating the loop count from key or making the second E4 opcode a block local scores 185, and treating 0xE40AC000 as one literal scores 625. A 63-way combination of these carrier changes, cursor postincrement and loop type changes did not improve.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796539593.941021,
+  "score_before": 95,
+  "score_after": 95,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
+ },
+ {
   "function": "drawRacerHudRow",
   "text": "Restored the 389-instruction shape by keeping the post-formatRaceTime gameState pointer through the 0x2950/0x2951 loads (575\u219265). Exact profile retest: SN 0001 score 50; SN 970404 and 0004 much worse. Register qualifiers and branch equivalent permutations did not improve. Next step: inspect lreg priorities for the state/mode pair; target preserves state in v1 while loading the mode into a0.\nReuse state pointer on both lookupRaceTable inputs; probe register qualifiers, commutation, and SN profiles.\nCurrent-profile 575\u219265, now 13 register-only differences; SN 0001 at 50 is diagnostic only.",
   "by": "api-gpt-6.2-sol-2",
@@ -54414,7 +54718,7 @@
   "score_after": 295
  },
  {
-  "function": "func_8003A25C",
+  "function": "initRaceRacers",
   "text": "Saved score 130 restored, but has a flagged extra X dereference. Reported-corrected 3b46acaaed2624ae8145 scored 305: uses X pointer in both arms and derives Z index via pointer subtraction; X base hoists, leaving one extra subu and swapped s0/s2 and fp/s7. Independent Z with the same X pointer arms scored 910 (hoists secondarySlotIds instead). Absolute X address scored 1330. Next step: compare pre/post loop RTL between 305 and 910 for the exact stage that folds X base into the load.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796540056.9504158,
@@ -54660,7 +54964,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:b283c9ee02d3d2289c691c02baa752738adc86da56150e40b1b911e41bccdd9a"
  },
  {
-  "function": "func_80241164_code_8022EED0",
+  "function": "drawSlotSelectMenu",
   "text": "245\u2192145, all 29 remaining differences are registers. Staging first highlight argument before mode branch fixed move placement; inline_fn fixed track pointer operand order. Three sprintf reassociations scored 1635\u20132260; reversing mode test 435; requested carrier repairs had no applicable proposals. Next step: use greg allocation dump to compare first two parameter pseudo lifetimes and menu pointer priority before staging copies.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796541247.945795,
@@ -54904,7 +55208,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
  },
  {
-  "function": "func_8003A25C",
+  "function": "initRaceRacers",
   "text": "Corrected seed 885d2ed39a6cf473c124 scores 262: moving i=0 inside the positive-count guard fixes the s0/s2 swap; frame now 0x40 vs 0x48, raceObjects/grid X base fp/s7 swapped, extra subu recovers grid Z byte index. Replacing Z with independent indexing scores 872 (X base no longer hoisted). Saved 130 still has erroneous X dereference; issue updated with improved corrected alternative. Next step: compare loop RTL for 262 vs independent Z to find a way of retaining X hoist without extra subu.\nMoved i=0 inside positive-count guard, then tried independent Z indexing\n305 to 262, correct s0/s2; independent Z 872 with lost X hoist",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796542396.32237,
@@ -54992,7 +55296,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:f204a27a6ce5e9f78a123715c8dec317b7c6c815d8850f6db91ae69a27c5aae8"
  },
  {
-  "function": "func_80241164_code_8022EED0",
+  "function": "drawSlotSelectMenu",
   "text": "145\u2192140; all 28 remaining rows are register-only. In the empty-slot branch staging element byte offset into var_s0_2 fixed one row; same staging in occupied branch ties (changes five rows). Greg maps original arg pseudo 72 to s5 and loop counter to s3; they conflict in current C, unlike target where early original and loop counter both use s3.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796542701.8631291,
@@ -55010,7 +55314,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "Verified 3860 normal / 2060 as0004. Reusing list iterator worsens both by 15; first absolute renderState read worsens as0004 by 50, reordering declarations or projected-x initialization leaves 2060. Copy4 must remain byte-aligned. Remaining structural issues beyond FP saves are three direct renderState loads emitted as ($s3), and load/constant ordering before the last two loops.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796542806.602859,
@@ -55215,7 +55519,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:a80b44b3612c22c70346f2ba14fc1aa2d45f6f2457aa9e500f6a0d8af70115f7"
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "3860\u21922765 normal, 2060\u2192965 as0004 (-G0 -mips3 -O1 -mgas -meb -mhard-float, trial 90c75e2201deb2d31afc; same source as saved current). Alternate gfxCursor+0x1C spelling for each first renderState load recovered all three exact direct loads; volatile second load worsened. Moving third-loop float constant above the list load and fourth-loop constants between list load and guard improved. Main gaps now integer/FP register allocation and setup order; reused iterator or vertex pointer each worsens under as0004. FP save/restore pairs need as0004.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796543826.538508,
@@ -55431,7 +55735,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
  },
  {
-  "function": "func_80241164_code_8022EED0",
+  "function": "drawSlotSelectMenu",
   "text": "Saved 140 still all register-only. Truncating copied arg to s16 scored 340; widening counter or directly reusing s32 arg/copy as the counter scored 4326\u20135184.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796544641.1427221,
@@ -55819,7 +56123,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "Verified 2765 normal / 965 as0004. gHeadingAngle+2 spelling scored identically; signed visibility byte and moving distance conversion after integer angle division were worse. Second list loop uses s0 for the iterator and s1 for 0xFFF, opposite the target.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796546099.905545,
@@ -55899,7 +56203,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  },
  {
-  "function": "func_8003A25C",
+  "function": "initRaceRacers",
   "text": "Saved best 130 still has the flagged erroneous X dereference. Corrected seed 885d2ed39a6cf473c124 still scores 262; explicit byte offset and recomputing the offset from pointers worsened to 872/912, respectively. Correcting the three ordinary callee prototypes independently was neutral. SN with -g and as0004 both tie 262; KMC with neighbour flags scores 992. Next step: run compiler_passes(loop,greg) on corrected seed and identify why secondarySlotIds displaces the grid X base when Z uses an independent index.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796546391.070648,
@@ -56088,7 +56392,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:470b820f3b396a8f528a8ddff64922a5276fb320928b99f87936af629e93c2ec"
  },
  {
-  "function": "func_80241164_code_8022EED0",
+  "function": "drawSlotSelectMenu",
   "text": "140 remains all register-only. Using arg0_s3 after the first position call improves the entry region but scores 435; doing so only after the special branch scores 345. Staging occupied-slot byte offset ties; explicitly staging sprintf index multiplication scores 1535. Try the prologue with assignment to the actual argument instead of the separate var_a1 carrier, preserving a copy for the main menu.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796547275.702944,
@@ -56142,7 +56446,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:b283c9ee02d3d2289c691c02baa752738adc86da56150e40b1b911e41bccdd9a"
  },
  {
-  "function": "func_8003A25C",
+  "function": "initRaceRacers",
   "text": "Corrected seed rechecked at 350; casting both pointers to char* before subtraction to eliminate scaled pointer arithmetic instead worsened to 912 (Z addressing and loop allocation). Saved best remains semantically suspect as already flagged.\nByte pointer difference for Z on the corrected seed 885d2ed39a6cf473c124.\n350 to 912; frame remained 0x40 and Z lost its target indexed relocation addressing.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796547534.1016262,
@@ -56298,7 +56602,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:9bb924261f557d7f5fe24c93bdc38df6762f7da0353086d0a15a063c57bb70d8"
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "Normal baseline 2765; as0004 remains 965. Named const within wrap block ties under as0004; normal abs or widened local with unary negation both worsen to 3455. -mfp64 on normal 0001 worsens to 3165.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796548035.4991722,
@@ -56472,7 +56776,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:1f1f996403422932757d6110aa945d61173e7ccadb724d08466e67079ddd54ef"
  },
  {
-  "function": "func_80241164_code_8022EED0",
+  "function": "drawSlotSelectMenu",
   "text": "140 confirmed by equivalent prologue changes. Mutating/restoring actual arg0 scored 335/545; combining swapped sprintf addition, restaged row strides, and another capacity carrier produced no improvement (best 150 of 15). Residuals are entry $s3/$s5/$s2 lifetimes and three independent loop register regions.\nUsing actual argument as transient first-position carrier and restoring it from the saved copy.\nBest variant 335, original 140 retained.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796548555.947305,
@@ -56481,7 +56785,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:7de8025052636278e5cd70c020cd2b3f21b9c8dacc29f4ae44f60d2659216eba"
  },
  {
-  "function": "func_8003A25C",
+  "function": "initRaceRacers",
   "text": "Judge reached 16/16. Historical 130 source still has the flagged incorrect grid X dereference. Correct source 8c368dfaa15b782c866c is 240: an unused s32[2] exactly fixes the 0x48 frame. Remaining: nop after entry blez, s7/fp swapped and extra subu recovering Z offset from X pointer. Direct Z indexing worsened to 872, shared explicit byte offset to 1312, and assigning loop index before the guard to 305 before the frame repair. Next step: inspect loop and greg compiler passes on the corrected source to identify why X base is allocated first and whether CSE can recover the byte offset without the subu.\nUnused s32[2] in the corrected seed; independently tested initialization, explicit byte offset and alternate guard forms.\nExact frame and all stack offsets, 262 to 240; 10 rows still differ.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796548640.840854,
@@ -56631,7 +56935,7 @@
   "score_after": 9729
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "FP save instructions and second list loop allocation remain divergent. Retained 2765 normal / 965 as0004 diagnostic. Next step: on as0004 try limiting x/y coordinate temporaries to just the normalization block to shorten live ranges before angle wrapping.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796549342.74813,
@@ -56925,7 +57229,16 @@
   "score_after": 1070
  },
  {
-  "function": "func_8003A25C",
+  "function": "drawRacerPanelBackground",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 239; 19 differing rows (19 register; advisory).\nTarget: lw $v1, ($fp)\nCandidate: lw $a0, ($fp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s7, ($v0)\n  = sw $zero, 4($v0)\nr T: lw $v1, ($fp) | C: lw $a0, ($fp)\nr T: addiu $v0, $v1, 8 | C: addiu $v0, $a0, 8\n  = sw $v0, ($fp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796550825.22073,
+  "score_before": 625,
+  "score_after": 95,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
+ },
+ {
+  "function": "initRaceRacers",
   "text": "Semantically corrected 240 trial f7a6cbf8f78fe0077ab5 matches frame and leaves excess nop/subu, raceObjects/gridOffsetX s7/fp swap. Using var_v0_3 directly for Z scored 850; sharing byte offset after join scored 1290, folded X into indexed global load and lost required hoisted base. Do not rely on historical 130 source with wrong grid dereference.\nReplace pointer subtraction with direct index and then shared byte offset\nCompiler stopped hoisting gridOffsetX base in the shared-byte-offset version",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796550858.0523012,
@@ -57030,7 +57343,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:b58178acd9c13141eacca26a145388e925e31e128b638bb289bb27694e041c76"
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "Reverified normal score 2765; active -mfp32 stays 2765, as0004 O1 score 965 (trial 92c2ccf18e2d6bc22785). Copy4 halfword/word members worsen to 3270/3657; merging all four list iterators worsens as0004 O1 to 980. Active build saves individual FP regs instead of target pairs.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796551470.6992278,
@@ -57084,7 +57397,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:05d0497e1914e77af82a6c1c05e0488f509f7e3748cfa519ab87be57310b5b5a"
  },
  {
-  "function": "func_8003A25C",
+  "function": "initRaceRacers",
   "text": "Corrected source 9d63de82d6d7d5440f92 scores 140 (240 -> 140 by caching count before zeroing counter and jumping past loop on <=0, fills blez slot). Remaining s7/fp swap and redundant subu from computing Z offset via X pointer subtraction. Direct Z index 750 changes X into indexed relocation; explicit shared X/Z shift 1290 loses hoisted X. Historical 130 source has incorrect grid dereference; corrected 140 attached to quality report.\nCached count and unconditional counter init; direct unsigned/signed and shared-byte Z offset spells.\nGuard now exact. Retaining pointer difference keeps target X address mode but adds subu and swaps s7/fp.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796551827.7569652,
@@ -57120,7 +57433,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:cb2d8927bf55faf34fa592b0e7a50a58ea1a6a5b52009f95123e795d4701c144"
  },
  {
-  "function": "func_80241164_code_8022EED0",
+  "function": "drawSlotSelectMenu",
   "text": "Reverified the 140 candidate (28 register-only rows). 63 combinations on arg branch copy, initial menu load, sprintf offset and two row multiplication shapes tied or worsened. s16/u16/u32/register on arg0_s3 was identical; signed arg0 gave 345. Local parameter/scratch families had nothing applicable.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796552063.6467981,
@@ -57748,7 +58061,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
  },
  {
-  "function": "func_80241164_code_8022EED0",
+  "function": "drawSlotSelectMenu",
   "text": "140 reverified, 28 register-only rows in prologue, sprintf name offset, two HUD row addressing expressions and capacity offset. Loop-weight variants and 31 combinations of parameter copy/address accumulator changes did not improve. Integer sprintf accumulator improved that region but induced broad churn (1440).",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796553563.495522,
@@ -57933,7 +58246,7 @@
   "score_after": null
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "Ternary improved active score by 20, but the active compiler still saves FPR pairs as swc1 and obscures the small remaining source differences. as0004 trial e8f1264026d68ddb696f scores 945; -mfp64 worsens both compilers. Next step: isolate remaining register/scheduling differences with the as0004 diagnostic profile, starting at the heading-angle branch.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796554315.311178,
@@ -58142,7 +58455,7 @@
   "score_after": 12374
  },
  {
-  "function": "func_8003A25C",
+  "function": "initRaceRacers",
   "text": "Use semantically corrected revision 9d63de82d6d7d5440f92 (reported_corrected, 140), not historical incorrect 130. Extra subu and raceObjects/gridOffsetX s7/fp swap. Direct shifted Z index gave 750; pointer byte delta variants 790 or 1000.\nByte arithmetic and direct shifted Z indexing\n750\u20131000, lost existing hoisted X shape",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796555175.760133,
@@ -58284,7 +58597,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:c7d294eaa3cd4398f1e98b328ad133f9e4211894452b5ec59cadabed04379fec"
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "Best 2440; shared iterator and physical/vertex temps together reduced regalloc differences, and splitting first physical address subtraction recovered three instructions. as0004 O1 scored 655 before the split and restores paired FPR saves. Branching the FP load initializers and swapping multiply operands were neutral or worse. Remaining mul.s operands are consistently swapped by this compiler. Next step: try explicit FP factor loads inside the individual expressions and let LICM hoist the literal scales, testing as0004 at explicit O1.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796555978.399626,
@@ -58364,7 +58677,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:77391375f61c0bdc1e3e978a4a2133d5452fe0c6fbd69f8ee32175e547477076"
  },
  {
-  "function": "func_80241164_code_8022EED0",
+  "function": "drawSlotSelectMenu",
   "text": "140 reverified (28 register rows). AS0004 ties; -fforce-addr 2751. A 63-combination sweep of row pointer casts, arg copy, capacity index and sprintf arithmetic did not improve. Explicit s32 row accumulator loses fp and gives 736; pointer-to-array row gives 140. Changing sprintf to variadic, K&R, or s32 third arg is identical.\nRow temporaries and pointer casts, sprintf prototype variations, and profile diagnostics\nNo improvement from 140; a scoped integer row accumulator removes the fp allocation and worsens the match",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796556339.139665,
@@ -58470,7 +58783,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:b74c89cad64de9fbf4700e09b805d166dbc8a095f9a74160d6f957b92474af16"
  },
  {
-  "function": "func_8003A25C",
+  "function": "initRaceRacers",
   "text": "Reverified reported_corrected 9d63de82d6d7d5440f92 at 140. Typed RaceObject stride and operand swaps had no effect; explicit paired byte addresses scored 1025, early staged x/z loads with shared index scored 750, and hoisting viewCamera scored 390. Target still needs X hoisted, Z using indexed relocation with the same byte index, no subtract, and desired s7/fp allocation. Saved historical 130 has an invalid grid dereference.\nIndependent typed x/z loads and byte-offset staging\nStaged loads score 750: lose X base hoisting while removing the subtract.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796556768.816524,
@@ -58515,7 +58828,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:9d2f2e15360b46a738ee6c17b34d7b638963bbc9197b784b04e4104c4ca2b40e"
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "Split segmented address arithmetic in the two later passes (2440\u21922410). as0004 O1 scores 610 on this source, 320 with the first 15.0f scale literal instead of the preloaded temp (receipt 35eebc740c7ace1e8ffa); active judge worsens with that literal, and suggest requires an exact trial. Substituting all three literals through global macros did not improve; moving the last-pass initializers inside the null guard scored 670 under as0004. Next step: split final two scales into separate independent literal tests under as0004 after adding first-pass literal.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796557043.256305,
@@ -58578,7 +58891,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:cb2d8927bf55faf34fa592b0e7a50a58ea1a6a5b52009f95123e795d4701c144"
  },
  {
-  "function": "func_80241164_code_8022EED0",
+  "function": "drawSlotSelectMenu",
   "text": "140 reverified. Self-copy and unsigned copy leave diff unchanged. Removing the arg0_s3 use in the else arm scored 230 but improved a region; s16 copy 340 and direct slotMenuIndex load 625. Remaining differences are register-only.\nArgument copy type/use and direct slot index load.\nNo improvement over 140; removing the else-arm copy use scored 230 with a regional improvement.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796557375.16668,
@@ -58762,7 +59075,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:9d2f2e15360b46a738ee6c17b34d7b638963bbc9197b784b04e4104c4ca2b40e"
  },
  {
-  "function": "func_80067540",
+  "function": "drawTrackObjectSprites",
   "text": "Normal score 2410 reverified; signedness/declaration trials neutral and renderState hoist worse (3380). as0004 O1 third-pass literal plus fourth-pass 15.0f stays 320 (f6ea03074f6948589137); replacing fourth-pass 10.0f instead worsens to 900. 0004/0006 proper both 19059. Continue from diagnostic 35eebc740c7ace1e8ffa, not the ordinary compiler for the paired FPR saves.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796558001.983295,
@@ -58807,7 +59120,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:e7ddb8b494e46b0f066011e626b9eb8771f23674b48063bfca2b28a215ba9141"
  },
  {
-  "function": "func_80241164_code_8022EED0",
+  "function": "drawSlotSelectMenu",
   "text": "Reverified 140, all 28 rows register-only. Using arg0_s3 in both bank arms and changing the local pointer/count initialization tie exactly. Reusing row pointer variables across drawPulsingHighlight loses the good allocation (736/761). Fifteen combinations of staged sprintf arithmetic, capacity index, and row pointers bottom at 155.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796558458.815312,
@@ -58941,6 +59254,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
  },
  {
+  "function": "drawRacerPanelBackground",
+  "text": "95 reverified (19 register rows); 63 permutation combinations did not improve. Retain the arg0 carrier for first FA opcode; var_a1 raised score to 110. Splitting key in the straight-line rectangle improved one region but scored 185 overall.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796561410.009129,
+  "score_before": 95,
+  "score_after": 95,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
+ },
+ {
   "function": "setHudSlotEntry",
   "text": "335 reverified. Explicit AS0004 -O1 is neutral (335), literal base 385 under both assemblers. S32/u8 arg0 input retains 335; moving its copy into the guard scores 440. Splitting the first literal address into high base and signed low offset folds back.",
   "by": "api-gpt-6.2-sol-2",
@@ -59029,6 +59351,15 @@
   "score_before": 505,
   "score_after": 470,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "drawRacerPanelBackground",
+  "text": "Reverified 95, 19 register rows. Changing key signedness or the first rectangle post-increment was identical. Splitting loop counter scored 415; arg0 for first E4 scored 260; 15 combinations of opcode carriers and limit split did not improve.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796562387.803102,
+  "score_before": 95,
+  "score_after": 95,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
   "function": "setHudSlotEntry",
@@ -59155,6 +59486,15 @@
   "score_before": 312,
   "score_after": 312,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:29c7464287624216afbb6d650bfa7a85624800f62aaf3ac1055c3c132becb96c"
+ },
+ {
+  "function": "drawRacerPanelBackground",
+  "text": "19 register rows at 95. Shared E4 carrier/loop-limit split combinations did not beat 95; var_a1 as first opcode was 100 with regional improvement. First packet postincrement ties, gRawWords rewrite 485; AS0004 -O1 ties and 0004/0006 are much worse.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796564534.631519,
+  "score_before": 95,
+  "score_after": 95,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
   "function": "func_80234884_code_8022EED0",
@@ -59333,6 +59673,14 @@
   "score_before": 1070,
   "score_after": 1070,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
+ },
+ {
+  "function": "drawRacerPanelBackground",
+  "text": "Stalled at 95 (19 regalloc rows, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g). Root cause from greg/lreg: target reloads literal 0xE4000000 into spill reg $t7 (reg 15) at both dynamic E4 rectangles while keeping 0xAC000 and 0x7C000 in $a0 without CSE-folding them together. Using literal 0xE4000000 folds with 0xAC000/0x7C000 (625/920/965); using a second local op2 gets CSE-merged across blocks into $a2 (185); reusing key in sp1F==0 gives key a pref for $a1 which blocks var_a1 (pseudo 82) from taking $a1 in global.c. prove_chain (200 children) found no improvement on 95.",
+  "by": "manual-e249437550604d50",
+  "created_at": 1796571487.505166,
+  "score_before": 95,
+  "score_after": 95
  },
  {
   "function": "projectVehicleQuads",
@@ -59614,6 +59962,15 @@
   "score_after": 385
  },
  {
+  "function": "drawRacerPanelBackground",
+  "text": "Dropped 95 -> 40 (saved rev 5bdf074f2781d4f545a6, 8 pure regalloc rows left). Key breakthrough: initializing `u32 e4 = 0xE4000000;` before `drawIndexedSprite` makes `e4` live across the call, so `global.c` spills it (since all `$s` regs are full) and `reload` deletes the pre-call set and rematerializes `lui $t7, 0xe400` at both dynamic E4 rectangles without CSE-folding with `0xAC000`/`0x7C000`, matching both rectangles 100%. Remaining 8 rows are a 3-cycle in the final loop: `var_a1` (pseudo 83, priority 0.198) gets `$t1` instead of `$a1`, `sll` (pseudo 395, priority 0.067) gets `$t2` instead of `$t1`, and `key` (pseudo 79, priority 0.060) gets `$a1` instead of `$t2` because `key = arg1;` inherits `preferences: 5` (`$a1`) from parameter `arg1` (pseudo 73 -> 387 -> 79). Tested u32/u8/block-local `key`, `arg1 & 0xFF`, fresh loop counter `i`, swapping `key`/`var_a1`, and 120-variant `prove_chain` (all >= 40).",
+  "by": "manual-4f615dff67394e4f",
+  "created_at": 1796578843.953215,
+  "score_before": 95,
+  "score_after": 40,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
+ },
+ {
   "function": "func_800EE494",
   "text": "Recorded sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O1 trial 745430d6717aeed68f48 on rev 849e892b0bbce55dc70a: score 250 (down from 440, 10 regalloc + 1 extra/1 missing in all 706 insns). Key fixes: (1) temp_v1_2 widened from short to s32 and scoped as arm-local `{ s32 temp_v1_2 = temp_v1_3 / 2; ... }` (440->400->280, eliminated $t0/$a3/$a2/$a1 shift and $v1/$a0/$a1 cycle); (2) var_s0 widened to s32 with `{ s32 t = temp_s0 - 0x10; var_s0 += t; } var_s0 +/-= temp_v1_2` (270->250, 0 diffs on var_s0). Remaining 2 items: (a) `subu $a3,$a3,$v0; move $s1,$a3` vs `subu $s1,$a3,$v0; move $a3,$s1` in 3 switch arms (6 rows); (b) Case 6 `move $a1,$v0` in jal sprintf delay slot vs right after jal getHudString (4 regalloc + 1 extra/1 missing).",
   "by": "manual-f0e3915fb0124fca",
@@ -59744,362 +60101,5 @@
   "score_before": 40,
   "score_after": 40,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3e6798f2b01fdca17cd5d482e455d69a08adc396e2173c953ac3545d5391e1ce:1f1f996403422932757d6110aa945d61173e7ccadb724d08466e67079ddd54ef"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "GFX(a,b) macro reading and incrementing D_800AD1E4[0] per op; u8 sp17[16] for arg1 at 0x17 and arg3 at 0x1f (frame 0x48 now matches); s2 copy of arg2 placed after sb arg1; do-while wrap; unsigned int w0 typedef; 8-byte sp array.\nBest 3785 (91.2%). Frame size and stack slots match the target. Remaining: constant lui register (target $t7, ours $t4/$v1), and 'move $s1,$a2' placed before the first sb (target after sb $a1). Reordering arg2 copy did not change output.",
-  "by": "claude-haiku-6",
-  "created_at": 1795916833.860327,
-  "score_before": 29306,
-  "score_after": 3785,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "Restored saved best (rev 520a5a9ea905af8701cf, historical 3385/3785, not reverified this session). A fully rewritten version using one local gfx pointer scored 27225 (worse): the target reloads D_800AD1E4[0] for every op, so keep the per-op read/store pattern. Remaining diffs are register/order: target keeps the D_800AD1E4 base in $fp (lui/addiu $fp), copies arg2 into $s1 before the first sb, and loads the 0xE4000000-ORed word via a t7 lui. Next step: try_local_repairs on the saved best for the lui register and the early move of arg2 copy.",
-  "by": "claude-haiku-3",
-  "created_at": 1795945901.884078,
-  "score_before": 3385,
-  "score_after": 3385,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "Stuck at 3385 (92%). Cause is register choice for constant temporaries, which shifts the remaining rows. Low effort budget this session; releasing now with the next step above rather than running the remaining 9 non-improving compiles.\nRe-verified restored best (score 3385, 92.1%). Measured mismatch: target keeps the 0xFDxx/0xExx/0xFxx command-word constants in $t7 (lui $t7 + sw $t7,($v1)); candidate loads them into $t5. Also 0x7C000 inline_fn reorders lui/ori into $a0.\nUnchanged at 3385 on the one compile this session.",
-  "by": "claude-haiku-4",
-  "created_at": 1795949193.615714,
-  "score_before": 3385,
-  "score_after": 3385,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "Re-verified saved best rev 520a5a9ea905af8701cf at 3385 (92%). try_local_repairs (structured_backedge, signedness; 2 trials) gave 3945 (worse) and 3385 (no change). Remaining mismatch: target builds command-word constants in $t7 (lui $t7,0xfd10; sw $t7,($v1)); candidate uses $t5. Next step: force the constant into a dedicated local (e.g. s32 cmd = 0xFD100000) declared before the first op so the register allocator keeps it in $t7; keep the per-op D_800AD1E4[0] read/store pattern (a single gfx-pointer rewrite scored 27225).",
-  "by": "claude-haiku-7",
-  "created_at": 1795952017.364516,
-  "score_before": 3385,
-  "score_after": 3385,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "The target's 432-insn body is a long run of gRawWords(D_800AD1E4[0]++, ...) writes with repeated constants hoisted into $s7/$s0/$s2/$s3/$s4/$a1/$a0 and E4000000 separately materialized in $t7 (arg2, sp1F==0) and $t6 (arg1 loop). The m2c draft's ~50 unused void* temps distort allocation; the pure macro rewrite (score 3760) is closer than the raw draft (4190) but still worse than saved_best (3385). Next step: keep the macro shape but prevent global CSE of 0xE4000000 (e.g. distinct expression forms for arg2 vs loop vs sp1F==0) so $t7 is free for the one-off command constants; also move `move $s1,$a2` after `sb $a1,0x17($sp)` to match the prologue.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796015617.689806,
-  "score_before": 3385,
-  "score_after": 3385,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "Huge N64 Gfx display-list builder (~55 gRawWords appends, one call to func_800637B0, conditional block on D_8009328E and arg3). Best verified 3385 after 100 attempts / 10 agents; no meaningful progress. First diff: target `lui $t7,0xfd10; sw $t7,($v1)` vs candidate `lui $t5,...`, followed by ~73 register diffs, 12 deleted / 2 inserted insns, 4 reordered. The candidate uses one fresh `temp_vN = D_800AD1E4[0]; D_800AD1E4[0] = temp_vN + 8;` per Gfx word; the later conditional block instead uses a single `Gfx *gfx` local with `gRawWords(gfx++, ...)` and `D_800AD1E4[0] = gfx`, which may be the target's actual shape throughout. Compare with any matched Gfx-list function in this game (find_similar) before further edits. Local-repair discovery is paused at its generation budget (276+ proposals known), not exhausted.\nm2c-style per-append temp locals with explicit s32 pointer stores (current candidate), plus tried rewrites of the func_800637B0 call and loop_goto_1 do{}while(0) wrappers (scores 3945, 3580, 7624)\nAll variants kept score >= 3385; register mismatches (`lui $t5` vs target `$t7`, ~73) and 12 deleted / 2 inserted instructions remain. Automatic local repairs produced 276+ known proposals with no improvement.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796017700.1436532,
-  "score_before": 3385,
-  "score_after": 3385
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "Best still 2565 (rev 1f2921a4257ef24e9570). Full SDK-style rewrite with GFX(a,b) using D_800AD1E4[0]++ for all ~55 appends scored 3970 (worse): keep the m2c per-op temp_vN = D_800AD1E4[0]; D_800AD1E4[0] = temp_vN + 8 shape. compiler_experiments: KMC 2.7.2 and sn-n64-272-0001 both scored 2690 on rev 89a9, so compiler profile is not the lever; remaining diffs are register allocation / expression shape. Target forms computed words via lui $t7,0xe400; or $v0,$v0,$t7 (0xE4000000 kept separate), hoists repeated constants to $s7/$s0/$s6/$s5/$s4/$s3/$s2, keeps one-off constants in $t7/$v0.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796022604.0565891,
-  "score_before": 2565,
-  "score_after": 2565,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "Big N64 display-list builder (Gfx commands via D_800AD1E4[0]++). Saved best score 2565, all remaining diffs are register allocation (target constant regs $t7/$s0 vs ours $t5; ~100 rows), plus a few operand diffs in the loop. Prologue matches exactly (saves $s0-$s7 + $fp), so callee-saved allocation is right. Target loop computes ((i&0xff)*4 + 0x12 + 0x19)*4 as `addiu $v0,$v1,0x12; addu $v0,$a3,$v0` with $a3=0x19 loop-invariant; ours folds to `addiu $v0,$a2,0x2b`. Target keeps 0xE4000000 and 0x7C000 as separate registers in sp1F==0 branch; our inline_fn folds them to 0xE407C000. NOTE: replacing the ~50 distinct temp_v1_N pointer locals with ONE reused temp regressed to 3710 and moved the pointer register $v1 -> $a2; the many distinct temps are REQUIRED to keep pointer in $v1. Search_flags and compiler_experiments confirm only sn-n64-272-0001 -O1 is viable; other compilers score 6700-42000. try_local_repairs families (structured_backedge, signedness, declaration_order) found nothing better than 2565.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796041326.6716402,
-  "score_before": 3125,
-  "score_after": 2565,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "Big N64 display-list builder (55+ gRawWords appends, one call to func_800637B0). Achieved real improvement: 2565 -> 2430 by making 0x19 a loop-invariant local var_19 (declared `s32 var_19 = 0x19;` at top of the `else if (arg1 != 0)` block, both loop stores use `var_19`). Target computes `addiu $a3,$zero,0x19` once and uses `addu $a3,...` in both stores; this recovers those ops. Remaining ~73 diffs are mostly register allocation: target uses $fp for D_800AD1E4, $a2 base inside loop, $a3=0x19, $a1=var_a1, $v1=var_14, $t7=constants; ours uses $a0/$a3/$t7 differently. Tried and REJECTED: reusing arg1 as loop counter with `u8 sp17 = arg1;` (score 2503, worse; it swapped the 0x17/0x1F stack stores and moved `move $s1,$a2`). try_local_repairs on the 2430 baseline: signedness (2430, no change), declaration_order (2755), table_slot_self_stage (2735). compiler/flag variants and single-temp/gRawWords rewrites were exhausted by earlier agents. Target at line 219 does two separate ORs (`lui $t7,0xe400; or ...; or $v0,$v0,$a0` with $a0=0xAC000) while ours folds them into `lui $v1,0xe40a; ori ...` \u2014 a candidate source that keeps them separate may gain. Saved best C restored before handoff.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796044356.588048,
-  "score_before": 2565,
-  "score_after": 2430,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "Baseline 91901bedabf54b8b32bd scores 2430; first divergence at target instruction ~239 (D_800AD1E4 pointer load uses $a0 instead of $v0). Target materializes 0xAC000 into $a0 (lui/ori) and ORs it separately from 0xE4000000 ($t7); baseline folds them into 0xE40AC000. Adding any new local enlarges the frame 0x48\u21920x50 and shifts every register, so avoid new locals. Tried split assignment with a new s32 local (score 3314, worse); earlier agents tried _SHIFTL(0xAC,12,16) (2870) and plain merged constant (2710). Later loop/tail blocks also differ in register allocation (target caches D_800AD1E4 base in $a2 in loop, $a0 in tail, and hoists loop constants into $t1..$t6).",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796052065.851701,
-  "score_before": 2710,
-  "score_after": 2710,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "Low progress after 29 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 19; 112 differing rows (1 opcode, 106 register, 1 operand, 1 inserted, 3 deleted; advisory).\nTarget: lui $t7, 0xfd10\nCandidate: lui $t6, 0xfd10\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $v0, $v1, 8\n  = sw $v0, ($fp)\nr T: lui $t7, 0xfd10 | C: lui $t6, 0xfd10\nr T: sw $t7, ($v1) | C: sw $t6, ($v1)\n  = lui $v0, %hi(D_020594B0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796421094.166569,
-  "score_before": 2430,
-  "score_after": 1045,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 11; 58 differing rows (50 register, 2 reordered, 3 inserted, 3 deleted; advisory).\nTarget: \nCandidate: move $s1, $a2\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x24($sp)\n  = sw $s0, 0x20($sp)\no T:  | C: move $s1, $a2\n  = sb $a1, 0x17($sp)\no T: move $s1, $a2 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796427870.814501,
-  "score_before": 1045,
-  "score_after": 785,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 11; 71 differing rows (65 register, 2 reordered, 2 inserted, 2 deleted; advisory).\nTarget: \nCandidate: move $s1, $a2\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x24($sp)\n  = sw $s0, 0x20($sp)\no T:  | C: move $s1, $a2\n  = sb $a1, 0x17($sp)\no T: move $s1, $a2 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796432230.798759,
-  "score_before": 785,
-  "score_after": 785,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "785\u2192660. Narrow arg2 to u8 to recover the exact prologue and long display-list prefix; the low byte is still the only part consumed. Replacing the inner do opener with a block gave 695, and carrying the first FA opcode through var_a1 gave 660. Explicit reuse on the second opcode store, unsigned counter, and key assignment reordering failed to improve. Remaining discrepancies are register allocations plus instruction placement for E400 opcode and loop's 0x19. Next step: test an explicit local for the masked arg2 coordinate, with a separate statement for OR-ing the rectangle opcode inside the packet block.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796477348.6882381,
-  "score_before": 785,
-  "score_after": 660,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "Low progress after 34 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 230; 40 differing rows (38 register, 1 inserted, 1 deleted; advisory).\nTarget: lui $a1, 0xfa00\nCandidate: lui $a3, 0xfa00\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $v0, $v1, 8\n  = sw $v0, ($fp)\nr T: lui $a1, 0xfa00 | C: lui $a3, 0xfa00\nr T: sw $a1, ($v1) | C: sw $a3, ($v1)\n  = addiu $v0, $zero, 0x8ff\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796480821.915172,
-  "score_before": 660,
-  "score_after": 390,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "Reusing var_a1 for second FA command yields identical 390. Evaluating E4 opcode after coordinate arithmetic globally worsens (874\u20131619), despite a regional improvement in variant 2. Main diff starts with FA opcode in a3 instead of a1 and rectangle pointer in a0 instead of v1.\nThree E4 OR expression orders and explicit reuse of FA opcode carrier.\nNo improvement over 390.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796486789.292002,
-  "score_before": 390,
-  "score_after": 390,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "Improved 365 -> 350 (rev e8ad508e87b19e91e3d9) via prove_chain reused_local_entry_copy. 32 diffs remain (30 regalloc, 1 extra, 1 missing around E4000000/FA000000). Moving 0xE4000000 after coord calc regresses to 859.",
-  "by": "manual-fdad9ad1e3654db6",
-  "created_at": 1796488770.439787,
-  "score_before": 365,
-  "score_after": 350,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "Rechecked 350. Delaying opcode to after the dynamic coordinate worsens overall (824\u2013859); combined sweep of that edit, removing FA carrier definition, alternate fixed-bar packet pointer, and loop index/key casts did not beat 350. Remaining shared register allocation divergence starts at FA opcode and affects both rectangle paths and loop.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796489425.649652,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "C4 reverified active 350, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g. Remaining 30 register rows + one misplaced E4 LUI represented as insertion/deletion. Pseudo82 initially carries arg0, then FA opcode and real loop index; global allocator finds conflicts hard v0/v1/a0/a1 from existing local allocation and chooses t0, while actual target reuses a1 for FA and loop index. Splitting argument/FA/index, weighting only actual increment, typed packet-word lvalues, shared opcode across actual E4/B4/B3 stores, and coordinate-first immediate OR layouts for both real E4 words did not beat 350. DBR shows adjacent B4/B3 t7 literals come from direct const-to-store reload splits, while E4 is a named local destructively reused by OR and assigned v1. Fifty bounded Rust children also no gain. Existing profile and saved source untouched.",
-  "by": "manual-aeb04836bd734f10",
-  "created_at": 1796494012.858164,
-  "score_before": 350,
-  "score_after": 350
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "Verified 350. greg shows pseudo 82 conflicts with hard $a1 before global allocation, not merely competition with the loop bound pseudo, so priority-only changes won't suffice. Early arg0 masking scored 405\u2013465; FA-only temporary tied with changes. Splitting loop carrier and shifting E4 materialization in combinations did not beat 350. SN 0001/as0004 at same flags and KMC -fno-caller-saves/-fno-schedule-insns each tied.\nGreg inspection, call argument masking, isolated FA temporary, split loop carrier and packed-coordinate expression variants.\n30 register rows and displaced E4 LUI remain; direct nested OR scored 685 with local improvement but broad regressions.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796494263.94737,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "350 reverified. Tested 63 combinations of rectangle expression, postincrements and branch setup; best tied. Sharing E4 across branches also tied at best; late E4 alone improved a region but worsened overall (859). SN 0004/0006/970404 are all >16000. Next step: inspect the regional alternate's greg dump for the first hard-a1 conflict after late E4, especially packet-pointer vs mask constant allocation.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796495817.9608152,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "350 reverified, still 30 register rows and one moved E4 load. Rectangle late construction gives 824\u2013859. 31 combinations of separating the arg0 carrier, sharing FA, and one late-E4 form tied 350 at best. Local split of the loop carrier alone scored 390.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796497814.133805,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "350 verified. 63 combinations of key type/address expression, sharing FA, late E4, and loop increment tied at best. Casting loop increment to u8 worsened to 450. Diff after second texture setup is 30 register rows and the early E4 load; loop differs by cyclic a1/t0/t1/t2 allocation.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796507483.888454,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "350 verified: 30 register rows, one E4 lui emitted too early. KMC greg shows key pseudo 79 preference a1, with carrier pseudo 82 already allocated t0 and conflicting with hard reg 5; alternate O2 compilers all >31k. 63 combinations tied at 350 at best. Next step: make a separate byte snapshot of arg1 at entry so the original second formal can serve as the induction carrier without interfering with key.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796508683.320239,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "Recovered this live claim on restart before resuming the requested overlay function. Removing the arg3 assignment wrapper and making inline_fn2 a void prototype both verified at 350. First remaining difference is the 0xFA000000 carrier ($a1 vs $t0).",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796510485.80186,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "Reverified 350: 30 register rows and one displaced E4 LUI. Initializing an entry byte snapshot as key scored 1494; moving key assignment into the condition scored 665 and eliminated the required branch-slot copy. Late E4 materialization via accumulator initialized by masked arg2 arithmetic scored 859, but improved a local region.\nChanged key acquisition and moved E4 literal to the OR operation.\nNone beat 350; late E4 literal caused broader allocation drift.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796512854.289729,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 230; 32 differing rows (30 register, 1 inserted, 1 deleted; advisory).\nTarget: lui $a1, 0xfa00\nCandidate: lui $t0, 0xfa00\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $v0, $v1, 8\n  = sw $v0, ($fp)\nr T: lui $a1, 0xfa00 | C: lui $t0, 0xfa00\nr T: sw $a1, ($v1) | C: sw $t0, ($v1)\n  = addiu $v0, $zero, 0x8ff\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796514246.934775,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "Best 350 retained. FA000000 is in t0 rather than a1, E4000000 is materialized too early in the arg2 rectangle, and loop registers differ. Prior breadth plus current explicit reuse/operand-order tests did not improve; direct E4 OR folded two constants and scored 1569; scratch families declined the macros.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796522247.28073,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "Reverified 340. 28 register rows plus misplaced E4 LUI. Flattened E4 OR expressions scored 849\u20131569; parameter reuse via arg0 scored 1060; unsigned carrier and comma-in-if tested identical. Removing FA temporary tied 340 with 3 changed diff rows, suggesting a useful complementary variant.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796526157.106988,
-  "score_before": 350,
-  "score_after": 340,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "Saved 340\u2192305 by reusing key as the E4 literal carrier in the nonloop branch. Earlier E4 staging with standalone locals or key costs hundreds of points elsewhere; direct FA literal is neutral in combined trials. Remaining 21 register mismatches and one early E4 LUI movement.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796530802.9804878,
-  "score_before": 340,
-  "score_after": 305,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 69 differing rows (3 opcode, 38 register, 24 stack, 1 operand, 3 deleted; advisory).\nTarget: addiu $sp, $sp, -0x48\nCandidate: addiu $sp, $sp, -0x50\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x48 | C: addiu $sp, $sp, -0x50\ns T: sw $ra, 0x44($sp) | C: sw $ra, 0x4c($sp)\ns T: sw $fp, 0x40($sp) | C: sw $fp, 0x48($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796533934.865983,
-  "score_before": 270,
-  "score_after": 270,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "Low progress after 28 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 41 differing rows (19 register, 22 stack; advisory).\nTarget: addiu $sp, $sp, -0x48\nCandidate: addiu $sp, $sp, -0x50\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x48 | C: addiu $sp, $sp, -0x50\ns T: sw $ra, 0x44($sp) | C: sw $ra, 0x4c($sp)\ns T: sw $fp, 0x40($sp) | C: sw $fp, 0x48($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796536075.722156,
-  "score_before": 95,
-  "score_after": 95,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "Reverified score 95, frame now exact in active profile; 19 register-only differences in dynamic rectangle and later loop. Parameter/register keyword changes neutral, sharing key for first dynamic E4 improves a region but gives 455 overall.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796537223.469971,
-  "score_before": 95,
-  "score_after": 95,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "Verified 95: 19 register-only rows starting at the first dynamic E4 rectangle. Reusing key there scores 455, separating the loop count from key or making the second E4 opcode a block local scores 185, and treating 0xE40AC000 as one literal scores 625. A 63-way combination of these carrier changes, cursor postincrement and loop type changes did not improve.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796539593.941021,
-  "score_before": 95,
-  "score_after": 95,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 239; 19 differing rows (19 register; advisory).\nTarget: lw $v1, ($fp)\nCandidate: lw $a0, ($fp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s7, ($v0)\n  = sw $zero, 4($v0)\nr T: lw $v1, ($fp) | C: lw $a0, ($fp)\nr T: addiu $v0, $v1, 8 | C: addiu $v0, $a0, 8\n  = sw $v0, ($fp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796550825.22073,
-  "score_before": 625,
-  "score_after": 95,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "95 reverified (19 register rows); 63 permutation combinations did not improve. Retain the arg0 carrier for first FA opcode; var_a1 raised score to 110. Splitting key in the straight-line rectangle improved one region but scored 185 overall.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796561410.009129,
-  "score_before": 95,
-  "score_after": 95,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "Reverified 95, 19 register rows. Changing key signedness or the first rectangle post-increment was identical. Splitting loop counter scored 415; arg0 for first E4 scored 260; 15 combinations of opcode carriers and limit split did not improve.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796562387.803102,
-  "score_before": 95,
-  "score_after": 95,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "19 register rows at 95. Shared E4 carrier/loop-limit split combinations did not beat 95; var_a1 as first opcode was 100 with regional improvement. First packet postincrement ties, gRawWords rewrite 485; AS0004 -O1 ties and 0004/0006 are much worse.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796564534.631519,
-  "score_before": 95,
-  "score_after": 95,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "Stalled at 95 (19 regalloc rows, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g). Root cause from greg/lreg: target reloads literal 0xE4000000 into spill reg $t7 (reg 15) at both dynamic E4 rectangles while keeping 0xAC000 and 0x7C000 in $a0 without CSE-folding them together. Using literal 0xE4000000 folds with 0xAC000/0x7C000 (625/920/965); using a second local op2 gets CSE-merged across blocks into $a2 (185); reusing key in sp1F==0 gives key a pref for $a1 which blocks var_a1 (pseudo 82) from taking $a1 in global.c. prove_chain (200 children) found no improvement on 95.",
-  "by": "manual-e249437550604d50",
-  "created_at": 1796571487.505166,
-  "score_before": 95,
-  "score_after": 95
- },
- {
-  "function": "drawRacerPanelBackground",
-  "text": "Dropped 95 -> 40 (saved rev 5bdf074f2781d4f545a6, 8 pure regalloc rows left). Key breakthrough: initializing `u32 e4 = 0xE4000000;` before `drawIndexedSprite` makes `e4` live across the call, so `global.c` spills it (since all `$s` regs are full) and `reload` deletes the pre-call set and rematerializes `lui $t7, 0xe400` at both dynamic E4 rectangles without CSE-folding with `0xAC000`/`0x7C000`, matching both rectangles 100%. Remaining 8 rows are a 3-cycle in the final loop: `var_a1` (pseudo 83, priority 0.198) gets `$t1` instead of `$a1`, `sll` (pseudo 395, priority 0.067) gets `$t2` instead of `$t1`, and `key` (pseudo 79, priority 0.060) gets `$a1` instead of `$t2` because `key = arg1;` inherits `preferences: 5` (`$a1`) from parameter `arg1` (pseudo 73 -> 387 -> 79). Tested u32/u8/block-local `key`, `arg1 & 0xFF`, fresh loop counter `i`, swapping `key`/`var_a1`, and 120-variant `prove_chain` (all >= 40).",
-  "by": "manual-4f615dff67394e4f",
-  "created_at": 1796578843.953215,
-  "score_before": 95,
-  "score_after": 40,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  }
 ]

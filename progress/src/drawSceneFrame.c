@@ -27,7 +27,7 @@ s32 func_8005E3C8();
 s32 func_80060FEC();
 s32 func_8006134C();
 s32 drawRaceHudPanels();
-s32 func_80067540();
+s32 drawTrackObjectSprites();
 s32 updateAllObjectPoses();
 s32 drawMinimapOverlay();
 s32 updateEnvVectors();
@@ -91,7 +91,7 @@ block_7:
         func_8005E3C8();
     }
     func_80060FEC();
-    func_80067540(origin.rotMatrix, &cameraState);
+    drawTrackObjectSprites(origin.rotMatrix, &cameraState);
     drawRaceHudPanels();
     func_8004DD60();
     return;

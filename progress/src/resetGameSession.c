@@ -23,7 +23,7 @@ M2C_UNK initSegmentBuffers();                            /* extern */
 M2C_UNK resetKeypadState();                            /* extern */
 M2C_UNK setSoundBanksReady(M2C_UNK);                     /* extern */
 M2C_UNK setRumbleActive(s32);                         /* extern */
-M2C_UNK func_8003A25C();                            /* extern */
+M2C_UNK initRaceRacers();                            /* extern */
 M2C_UNK splitRaceHudPage(u8 *, u8 *);                  /* extern */
 M2C_UNK enterGameMode(u8, u8);                      /* extern */
 M2C_UNK loadRacerAssetBuffers();                            /* extern */
@@ -151,7 +151,7 @@ void resetGameSession(void) {
     if (altSoundMode != 0) {
         raceObjectCount = 2;
     }
-    func_8003A25C();
+    initRaceRacers();
     loadRacerAssetBuffers();
     resetRaceCountdownState();
     resetSoundTriggers();

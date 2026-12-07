@@ -12,7 +12,7 @@ s32 drawFillRect(s32 *, s32, s16, s16);
 s32 drawMenuCursor(s32 *, s8 *, s32);
 s32 drawPulsingHighlight(s8 *, s32, s32);
 s32 func_80227A24_code_80222D60(s16, s16, s32, f32, f32, f32, s32, s32);
-s32 func_80241164_code_8022EED0(s16);
+s32 drawSlotSelectMenu(s16);
 extern void *gameState;
 extern s32 selectGridPanels;
 extern u8 D_800BBE30;
@@ -325,7 +325,7 @@ block_77:
             return;
         default:
         case 1: case 42:
-            func_80241164_code_8022EED0(var_s5);
+            drawSlotSelectMenu(var_s5);
             return;
         }
     }
