@@ -30,7 +30,7 @@ s32 getPadHeldButtons();
 s32 getPadPressedBits();
 s32 updateRacerSlotTransitions();
 s32 func_800EA940();
-s32 func_802341DC_code_8022EED0();
+s32 selectRacerSlotView();
 void *lookupTrackCell(f32, f32, u8 *, u8 *, u8 *, u8 *);
 s32 initAiRacerPaths();
 void *getAiRacerSlotsPtr();
@@ -199,7 +199,7 @@ void func_80234884_code_8022EED0(s32 arg0)
             temp_s0 = D_80248120;
             temp_v0_7 = ((u8 *)temp_s0)[1];
             D_80246F29 = temp_v0_7;
-            func_802341DC_code_8022EED0(*((u8 *)temp_s0 + (s8)temp_v0_7 + 2));
+            selectRacerSlotView(*((u8 *)temp_s0 + (s8)temp_v0_7 + 2));
             break;
 
           case 2:
@@ -282,7 +282,7 @@ void func_80234884_code_8022EED0(s32 arg0)
       {
         D_80246F29 = (*((u8 *) (((char *) temp_s0_2) + 0))) - 1;
       }
-        func_802341DC_code_8022EED0(*((u8 *) (((char *) (temp_s0_2 + ((s8) D_80246F29))) + 2)));
+        selectRacerSlotView(*((u8 *) (((char *) (temp_s0_2 + ((s8) D_80246F29))) + 2)));
         if (temp_s3 & 0x8000)
       {
         initAiRacerPaths(*((u8 *) (((char *) (temp_s0_2 + ((s8) D_80246F29))) + 8)), 0);

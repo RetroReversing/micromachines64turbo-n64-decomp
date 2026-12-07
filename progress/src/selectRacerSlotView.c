@@ -29,7 +29,7 @@ inline static int inline_fn23(int arg0, int arg1)
   return arg0 & arg1;
 }
 
-void func_802341DC_code_8022EED0(s32 arg0)
+void selectRacerSlotView(s32 arg0)
 {
   char *__repair_addr;
   s32 loop_literal0;
@@ -120,7 +120,6 @@ void func_802341DC_code_8022EED0(s32 arg0)
   }
   i = 0;
   loop_literal0 = 0x16;
-  do
   {
     do
     {
@@ -161,6 +160,7 @@ void func_802341DC_code_8022EED0(s32 arg0)
             var_a3 = 0;
           }
           while (0);
+          do {
           idx_copy = temp_v0 | 0; idx_copy &= 0xFF;
           var_v1 = temp_v0 << 2; var_v1 += temp_v0; var_v1 <<= 2; __repair_phase_temp_a0_3 = var_v1;
           __base_D_802468BD = D_802468BD;
@@ -172,6 +172,7 @@ void func_802341DC_code_8022EED0(s32 arg0)
               goto loop_goto_1;
             }
           }
+          } while (0);
           i += 1;
         }
       }
@@ -179,5 +180,4 @@ void func_802341DC_code_8022EED0(s32 arg0)
     }
     while (var_v1 != 0x16);
   }
-  while (0);
 }
