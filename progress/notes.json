@@ -6470,15 +6470,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:725729eaf86392e009f6bc8dc66c109c04ab8d88237a987d8932dc80ef98f3a2"
  },
  {
-  "function": "stepSlotMenuCursor",
-  "text": "Control flow is understood (reconstructed in C): outer loop a1 in {0,1}; s0 = (a1==1 && table[cur*0x134]&1) ? prev-1 : prev^a1; s0-=2; inner loop over s0 with count=table[cur*0x134], flag table D_800BC6D4[a0*15+cur*0x134]; on zero: func_80031B14(0); D_800BD09E=9; D_800BCFAA=s0; return. Candidate cee01b9fc20f24d1ba93 (score 4535) uses `u8 *base = &D_800BCFA9` with base[0], base[1], base[0xF5]=9 and matches the prologue stack layout closely. Remaining mismatch: target keeps D_800BC805/D_800BC6D4 addresses as lui %hi into $at with a register index (`addu $at,$at,$v1; lbu %lo(sym)($at)`), while ours hoists lui into callee-saved/temp registers and uses `addu $v1,$v1,$a2`. Also target reloads `lui $s1` per use. Tried: pointer-into-table variant (no effect), direct global reads (worse, 8392). Next step: try declaring the tables as struct arrays or using `D_800BC805[cur*0x134]` inline per use without any temporaries, and try ordering the inner-loop reads of base[0] each iteration.",
-  "by": "claude-haiku-4",
-  "created_at": 1795913631.698684,
-  "score_before": 8392,
-  "score_after": 4535,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:ac0a7d72dd739da38a42e3875b32d31b7e98ec8010510e59d0910e2512076d45"
- },
- {
   "function": "pickWeightedSlot",
   "text": "Best 10 (99.9%), revision 73babebda9479adc1735. Key fixes found: sp10 as struct {u8 b[0x2C]} copied from D_800CDBE0; sp40 as struct {u8 b[11]} from D_800CDC0C; call func_80058C94 into q BEFORE reading sp40.b[arg1] (target reads it after the jal); index = q / (s32)(0x8000 / (s32)sp40.b[arg1]); pointer p=(u8*)&sp10 + (arg1<<2); byte = *(p+idx). Remaining 2 diffs are register-only: target computes sll $v1,$s1,2 and addiu $a0,$sp,0x10 (sp base in a0, shifted index in v1); mine has them swapped. Tried without gain: separate off/p variant (still 10), loop_weight repairs (no-op), statement-order of idx first (410). Next step: try declaring the sp10 base as a separate u8 *base local assigned before the index and combining into one expression, or try_compiler/compile_variants on the swap.",
   "by": "claude-haiku-2",
@@ -12629,15 +12620,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6560174c5065c03d81784b144d51558621aee331d9638303ce80a5678d80e288"
  },
  {
-  "function": "stepSlotMenuCursor",
-  "text": "Best 4590 (53.6%), revision 69dcf10385ca6db00938 (restored and re-verified). Move-on reached, 5/6 compiles without improvement. Remaining diff: target addresses D_800BC805 as `lui at; addu at,at,off; lbu %lo(D_800BC805)(at)` and reloads D_800BCFAA via lui/lbu absolute; the compiler hoists &D_800BC805 into a register instead. Next step: write table reads as direct symbol indexing `D_800BC805[off]` with off computed per access.",
-  "by": "claude-haiku-3",
-  "created_at": 1795922719.412896,
-  "score_before": 8712,
-  "score_after": 4590,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ac0a7d72dd739da38a42e3875b32d31b7e98ec8010510e59d0910e2512076d45"
- },
- {
   "function": "buildAiRacerPath",
   "text": "Unmatched. My hand rewrite (a while loop over idx with direct D_80257CD0/CD1 indexing) scored 9325 and is wrong: the target has a 0x30 frame (ra at 0x28, s1 0x24, s0 0x20) and two stack-address temps (sp+0x1a, sp+0x1b) stored at 0x10/0x14 for the func_80234648 out-params. Saved draft (1387, revision 8d477b2a2179fff507b6) is the base; it did not compile in the machine check because D_80257E10/CD0/CD1 were undeclared there. Next step: start from the saved draft with the extern declarations, and fix the frame size and the sp+0x1a/0x1b out-pointer addresses first.",
   "by": "claude-haiku-4",
@@ -13769,15 +13751,6 @@
   "score_before": 1020,
   "score_after": 355,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:afdde973ac4ba0f4e8506c94e5da0d1ee55f8d3b24b965b5865e4f07886d1efc"
- },
- {
-  "function": "stepSlotMenuCursor",
-  "text": "Best 915 (90.7%) at revision c3e2d029431e61d17677 (goto translation of the asm with `u8 *pb = &D_800BCFA9`, globals D_800BCFAA read/written directly, `s32 nine = 9` stored via `pb[0xF5]`, and `pb[1] = s0`). Not matched. Remaining diff: register choice in the `row*308` multiply (target loads the row into $v0 and computes 5v,<<2,-v,<<2,+v,<<2 from $v0 into $v1; ours loads into $v1). Tried: a separate `s32 row = *pb` for each of the three loads (still 915, same rows). Next step: keep the 915 source; try the multiply as `(s32)*pb * 308` written once and reused as `off` across both checks, or try_local_repairs on the 915 revision for the lbu/sll register order.",
-  "by": "claude-haiku-5",
-  "created_at": 1795930882.1302578,
-  "score_before": 4590,
-  "score_after": 915,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ac0a7d72dd739da38a42e3875b32d31b7e98ec8010510e59d0910e2512076d45"
  },
  {
   "function": "sampleTerrainHeight",
@@ -15392,15 +15365,6 @@
   "score_before": 265,
   "score_after": 265,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8ce3884af65aef12872e49739a9847333b82b4bab3411de3da6b5da17aa3c295"
- },
- {
-  "function": "stepSlotMenuCursor",
-  "text": "Best 350 (96.4%) at revision b7768b449e09c80b8631 (same score at c3b65f1df5a34ba3d750 with simpler C). Big wins this session: delete the final `D_800BD09E = 0xE;` store entirely (target falls straight into epilogue; 915\u2192615); use the global directly for the third offset (`off = D_800BCFA9 * 308`, 615\u2192375); explicit v0 temporaries for `D_800BCFAA` and `pb[1]` loads (375\u2192350). Remaining: 26 regalloc rows (target byte in $v0, 308-accumulator in $v1; ours reversed in all three shift chains), one inserted `sll $v0,$s0,24` in the beqz delay slot plus a missing one in the bnez delay slot (target puts `sll $v0,$a0,4` in beqz slot), and one final `sll $v0,$v0,24` vs `sll $v0,$a1,24`. Tried and unchanged: declaration reordering, u32 off, 308*expr, duplicating `(s8)s0` into both branches (identical instructions). try_local_repairs compare=true: prototype/signedness/declaration-order families all 350.\ndeclaration order, u32 off, 308*expr, explicit duplicate sign-extension branches, three local-repair families\nall judged 350 with identical register rows; byte stays in $v1 and accumulator in $v0; beqz delay slot still `sll $v0,$s0,24` instead of `sll $v0,$a0,4`",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795934254.3012521,
-  "score_before": 915,
-  "score_after": 350,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ac0a7d72dd739da38a42e3875b32d31b7e98ec8010510e59d0910e2512076d45"
  },
  {
   "function": "setupRaceResultsMenu",
@@ -25247,15 +25211,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:de434d141136c1e18fbd5f2ca73c31bece34d5df4399900d8f3fd9ed93349d8b"
  },
  {
-  "function": "stepSlotMenuCursor",
-  "text": "Best 195 at rev e5ed79528c64c36a030e. WIN: split only the 1st multiply into `v0 = *pb; off = v0 * 308;` using the shared existing s32 local v0 \u2014 350 to 195, removes all structural diffs (extra sll, beqz target, bnez likely-bit). A fresh temp b instead of v0 regresses to 345 and reintroduces structural diffs; the shared-v0 lifetime is essential. No effect/worse: splitting 2nd/3rd multiplies, declaration-order swaps, `(s8)v0` at loop bottom (500), machine draft (3358), do-while (830). Remaining 39 rows are pure regalloc: target byte in $v0 / product in $v1; ours byte $v1 / product $v0, plus $v0-vs-$v1 for `lbu 1($s1)`, D_800BCFAA load, `addiu $v0,$s0,-2`, `addiu $v0,$a1,1`, loop-bottom sll. Matched twin uses opposite allocation.\nshared-v0 split (195, best); fresh b temp (345); 2nd/3rd multiply splits, decl-order swaps (no change); (s8)v0 (500); machine draft (3358)\nOnly shared-v0 split improved; all regalloc-flip attempts no change or worse.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795977670.5670772,
-  "score_before": 350,
-  "score_after": 195,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ac0a7d72dd739da38a42e3875b32d31b7e98ec8010510e59d0910e2512076d45"
- },
- {
   "function": "charToGlyphIndex",
   "text": "Best stays 595 at rev 58b0ca14. Target: first range test in $a0 (addiu $a0,$a0,-0x20), var_a2 in $a2, arg0 copy in $a1, final classifier uses bnez into block_14 with j return0 before it. Candidate 595 has var_a2 in $a2 and arg0 in $a1 correct, but first test in $v0 from $a1, and final uses beqz. Tried and worse: reordering setup moves (605); using arg0_in in first test with/without `arg0_in=0` (605/2170); single parameter throughout (605, var_a2 lands in $a0); moving block_14 out with goto+early return (1540, bnel explosion); local repair families and narrowing/mask variants (no gain). Need a source form that gives the first test $a0 and keeps var_a2 in $a2.",
   "by": "opencode-hy4-flash-free-3",
@@ -26346,15 +26301,6 @@
   "score_before": 3335,
   "score_after": 3335,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ece793c1e09fa889140b167917f26a1f9e4c9fd3023c952edb8ea69f4e18e2cd"
- },
- {
-  "function": "stepSlotMenuCursor",
-  "text": "Pure register-allocation mismatch (score 110, 22 v0/v1 swap rows). Structure, prologue, control flow, globals and delay slots are all correct. A matched same-unit neighbor func_8023E92C_code_8022EED0 uses `extern s8 D_800BCFA9`, `char temp_v0_32`, and a fresh `(arg0*0xF)` product var, but copying that style here scored 1752 (lost the `lui $s1; addiu $s1` base pointer). Keep `extern u8 D_800BCFA9[]` + `u8 *pb = &D_800BCFA9`. 100+ attempts/13 agents; release.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795984944.357028,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ac0a7d72dd739da38a42e3875b32d31b7e98ec8010510e59d0910e2512076d45"
  },
  {
   "function": "pushMmRecState",
@@ -28022,15 +27968,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d8b30515b531b98b5a1f641a335c0511ce9e8a99adff89589c8d569720f35b5e"
  },
  {
-  "function": "stepSlotMenuCursor",
-  "text": "Verified baseline revision c10cdd87620909ab1a9c: score 110 (98.8%), 99 insns vs 99; ALL 22 remaining rows are register-only (pure v0/v1 swap in the *308 multiply chains).\nTarget: loaded byte in v0, multiply chain temporaries in v1 (`lbu v0,(s1); sll v1,v0,2; ...`). Draft: loaded byte in v1, chain in v0 (`lbu v1,(s1); sll v0,v1,2; ...`). Affects both the a1==1 branch multiply and the L5F0/L670 multiplies; also D_800BCFAA load and a1+1.\ngreg on baseline: pseudo74 (loaded byte) 17 refs/22 live priority 3.091 -> v1, pseudo76 (chain) 8 refs/12 live priority 2.0 -> v1; pseudo74 CONFLICTS with hard reg 2 (v0), which is why it cannot take v0. Target has no such conflict. Conflict likely comes from the fixed-v0 (s8)a1 sign-extension at loop top overlapping pseudo74's loop-spanning lifetime. Target places `sll v0,a1,24` in the back-edge delay slot (bnez at L6BC) and `sra v0,v0,24` at L58C, so v0 is free for the lbu.\nMatched sibling func_8023E92C_code_8022EED0 uses the SAME *308 chain but with the DRAFT's allocation (loaded byte v1, chain v0), source: `var_v0_web = (*(u8 *)((s8 *)&D_800BCFA9 + 0)); temp_v1_2 = var_v0_web * 0x134;`. Our target needs the opposite, so a different source shape must cause it.\nTried: baseline 110; local repairs loop_weight_scope/allocation_schedule_bridge 3 variants (110, 170, 110 \u2014 no change or worse); restructuring outer goto loop into do/while 715 (hoists `lui a2,%hi(D_800BC6D4)` early, extra insn); inline_fn fix attempt with `D_800BCFA9[0]` failed to compile because D_800BCFA9 is declared as a SCALAR `extern u8 D_800BCFA9;` (not an array) \u2014 `inline_fn(){return D_800BCFA9*308;}` is correct C and produces the target's `lui v0; lbu v0;...` for the last multiply.\nKeep `extern u8 D_800BCFA9;` (scalar) + `u8 *pb = &D_800BCFA9;`; do NOT switch to the sibling's `extern s8 D_800BCFA9;` style (scored 1752 for a prior agent, loses the lui $s1/addiu $s1 base pointer).\nNext step should target removing pseudo74's conflict with v0 by changing where the (s8)a1 sign-extension executes, not by swapping registers directly.\nlocal repair families (loop_weight_scope, allocation_schedule_bridge), outer loop restructured as do/while, sibling s8-pointer style (prior agent)\nlocal repairs 110/170/110 (no improvement); do/while 715 with hoisted D_800BC6D4 address and one extra insn",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1795995429.779379,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ac0a7d72dd739da38a42e3875b32d31b7e98ec8010510e59d0910e2512076d45"
- },
- {
   "function": "setHudSlotEntry",
   "text": "Best 435: target emits move s1=a0, s0=a1, s2=a2; ours s2=a2, s0=a1, s1=a0. Also target computes D_80228734 base before the index multiplies (lui 0x8023/addiu -0x78cc) and uses addu at,at,off while ours uses addu at,off,at. Removing the arg0 local gives 440; s32 arg0 parameter swaps s0/s1 (485); raw 0x80228734 literal gives 1015; do/while around the call and declaration-order changes are neutral (435).",
   "by": "opencode-hy4-flash-free-5",
@@ -28658,15 +28595,6 @@
   "score_before": 1885,
   "score_after": 1515,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:99a508a025723a3782bad61f954719a83184eb981bb259a02b3344505c994279"
- },
- {
-  "function": "stepSlotMenuCursor",
-  "text": "Best 85. Direct-expression 1st multiply fixes all first-multiply regalloc diffs; combine with restoring branch/order (beqz at target 0x108, sll a0,4 in delay slot, sll s0,24 at 0x67). Saved best remains 85.\noff=(*pb)*308 instead of v0=*pb; off=v0*308\nfixed 8 first-multiply regalloc rows but shifted branch targets; 265 vs 85",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1795999353.0916831,
-  "score_before": 110,
-  "score_after": 85,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ac0a7d72dd739da38a42e3875b32d31b7e98ec8010510e59d0910e2512076d45"
  },
  {
   "function": "loadRacerPhysicsParams",
@@ -30212,15 +30140,6 @@
   "score_before": 2455,
   "score_after": 2455,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
- },
- {
-  "function": "stepSlotMenuCursor",
-  "text": "Best 85 (99.1%), 99 insns vs 99; all 17 remaining rows are pure v0/v1 register swaps. Target cluster uses $v0 for the first *308 loaded byte, `addiu v0,s0,-2`, `addiu v0,a1,1`; the multiply chain is in $v1. Our C uses $v1 for those values and $v0 for the chain. The second and third *308 chains already match. Tried with no change to the diff: swapping declaration order of `off` and `v0` (still 85, same diff); `compiler_experiments` with -g, -O2, -fno-schedule-insns*, as0004 (all 85 or worse; gcc-2.7.2-kmc -O1 -g gives 130). Changing the first chain from `v0=*pb; off=v0*308` to `off=(*pb)*308`, or to a fresh `u8 b0; off=b0*308`, regresses to 265: the first chain stays swapped and additionally the beqz target moves 0x108\u21920x10c, `sll a0,4` leaves the delay slot, and `sll s0,24` moves. The exact first-chain source form is coupled to the branch schedule; do not change it in isolation.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796010289.368232,
-  "score_before": 85,
-  "score_after": 85,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:ac0a7d72dd739da38a42e3875b32d31b7e98ec8010510e59d0910e2512076d45"
  },
  {
   "function": "projectSegmentZAtTargetX",
@@ -35943,15 +35862,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:57c5415fe4b978d2cd8f35723ab015890029782cb1271bba49c712f1526a93b0"
  },
  {
-  "function": "stepSlotMenuCursor",
-  "text": "Best = 85 (99.1%), held by ~11 agents / 4999 trials; 17 register-only diffs remain (all $v0/$v1 allocation). Target: byte load `lbu $v0,($s1)` + 308-multiply chain in $v1; ours inverted. Target also has `addiu $v0,$s0,-2; move $s0,$v0; sll $v0,$v0,24` (one $v0 lifetime); ours uses $v1 for the addiu/move. Target reuses $v0 for (s8)a1, the byte load, a1+1 and the loop sign-ext \u2014 suggesting one source web that GCC split in our C. TRIED, all judged: flags (-g0, -O2, sn-n64-272-0004/0006) much worse; local repairs (loop_weight_scope, allocation_schedule_bridge) = 85/295/85 (no gain); declaration reorder + type/const/unused tweaks = 85; `v0=(s8)a1; if(v0==1)` = 100; loop-bottom `v0=(s8)a1` = 95; sibling-style s8*pb + (u8*) casts + s8 global = 210 (42 diffs). Do not repeat these.\nSaved-best C at revision 5dd51960978482de2a95 (score 85) with sibling-style s8*/cast rewrite, declaration reorder, v0=(s8)a1 hoisting and loop-bottom sign-ext variants\nAll variants scored 85 or worse (100, 95, 195, 210, 285-680); no diff row improved; 17 regalloc rows persist",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796042739.607272,
-  "score_before": 85,
-  "score_after": 85,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:ac0a7d72dd739da38a42e3875b32d31b7e98ec8010510e59d0910e2512076d45"
- },
- {
   "function": "advanceSlotMenuState",
   "text": "Best 600: 14 diffs = entry base $a1 vs $v0 (rows 3-6), switch delay constant 0xe vs 0xb (row 20), missing fresh `lui/addiu $a0,D_800BD09E` in case 0xC (rows 27-28) with loads from $a0 not $a1, `bnez` vs `bnel` (row 43), constants in $a0 vs $v0 (rows 44/59). Keep function-scope `base` pointer: removing it makes GCC fold negative offsets to D_800BCFB5.",
   "by": "opencode-hy4-flash-free-3",
@@ -39008,15 +38918,6 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
- },
- {
-  "function": "stepSlotMenuCursor",
-  "text": "Baseline 85 verified, 17 register-only differences. Splitting the first byte load into a block-local s32 index (8d0b0f9463dbed99b346, 225) fixes the entire opening register cluster but moves the fallback signed-byte cast into the range branch delay slot; only six diff rows remain, one of which is the final loop shift reading a1 rather than v0.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796411790.913296,
-  "score_before": 85,
-  "score_after": 85,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
  },
  {
   "function": "refreshSlotEntryFlags",
@@ -43278,15 +43179,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
  },
  {
-  "function": "stepSlotMenuCursor",
-  "text": "Verified SN 2.7.2 0001 -G0 -mips3 -O1 -mgas -meb -mhard-float at 85\u219265\u219255\u219250\u219210, 99 instructions and only two rows different. Saved revision bfeba6756ea3f2757bd4. Final changes: block-local s32 index at first byte load fixes initial stride register web; explicit scale before later bound check and (scaled-a0)+off restore branch delay shape and add operand order; reading v0 for outer re-entry comparison fixes its sign extension; wrapping the three real v0=a1+1 statements in one-shot do/while scopes and unwrapping scale restored every a1 row. The 85\u219265 alternate reused previous phase short-lived local for decrement. Remaining sll needs v0 instead of a2 and subu must read v0. GCC greg at 50 shows scale pseudo live across comparison\u2019s hard v0. Stage after guard removes conflict but reorg chooses shared fallback sign-extension shift as first branch slot. Archive 8d0b0f9463dbed99b346 (225) proves exact scale regs with wrong slots/displacements. Target first delay slot holds index shift and there are two fallback shifts on distinct paths before common sra. Probed alternate carriers, stride forms, plain/fenced postguard staging, independent fallback shifts that compiler merges, zero-trip layout, explicit guard inversion/gotos, weighted refs and SN/KMC or jump/CSE flags. Focused existing families proposed 3 children and did not improve 10. No profile change.",
-  "by": "manual-d4b7103ea4204717",
-  "created_at": 1796483568.785098,
-  "score_before": 85,
-  "score_after": 10,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
- },
- {
   "function": "parseHexByte",
   "text": "Saved 5 reproduces under SN 0001, unchanged. The only mismatch is digit-arm addiu v0,v1,0xd0 vs target a3; existing branch slot already copies v1=a3. RTL before first CSE uses shifted (pseudo 74), then make_regs_eqv makes longer-lived val (73) canonical and rewrites the source register. Modulo-byte return reuse can preserve older shifted only by causing branch inversion, removing the copy and three exact slots, score 695. Scope and destructive-copy variants tie 5 or worsen; volatile existing byte reads reach no better than 105. Local baseline repair chain checked 65 children with no gain. SN 0001-as0004 and KMC 2.7.2 O1 tie, SN 0004/0006 score 10, 970404 scores 670. Debug flags and the no-thread-jumps/no-expensive-optimizations options tie; disabling delay scheduling breaks many rows. Next test is false-edge layout and narrower CSE barrier, without touching profile.",
   "by": "manual-6c1c80f2e62b405a",
@@ -43590,14 +43482,6 @@
   "created_at": 1796485235.7983072,
   "score_before": 200,
   "score_after": 200
- },
- {
-  "function": "stepSlotMenuCursor",
-  "text": "Reconfirmed saved 10 via isolated SN 0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, no app compile/profile changes. Paired -da dumps isolate the final conflict: early named scaled=(u32)a0<<4 spans bounds load and compare; allocator chooses a2, reorg correctly moves the shift into beqz delay. With the shift inside the in-range arm the jump2 dump uses v0 and places that shift as the first fallthrough instruction (compare v0 marked dead), but reorg moves target label\u2019s common s0<<24 into first delay, leaving v0/a0<<4 in body and redirecting to shared sra. Exact register layout but wrong branch offsets/first slot = 220. Duplicated or asymmetrically staged fallback casts, explicit guard bool/v0 carrier, direct non-user scratch address expression, and simple scope wrappers all normalize to the same pair or worse. As0004 and -fno-cse-skip-blocks tie 10/220; -fno-delayed-branch much worse. A new solution must make reorg prefer fallthrough without losing v0 after branch; declaration swaps/repeating shift/cast grids won\u2019t help.",
-  "by": "manual-63336ad73e98418a",
-  "created_at": 1796485275.6333,
-  "score_before": 10,
-  "score_after": 10
  },
  {
   "function": "func_800DBB9C",
@@ -44032,14 +43916,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
  },
  {
-  "function": "stepSlotMenuCursor",
-  "text": "Confirmed saved score 10 (only sll $a2 vs $v0) and 220 (0 regalloc diffs, reorg picks target sll $v0,$s0,24 over fallthrough sll $v0,$a0,4). Compared with matched look-alike func_8023E81C_code_8022EED0 (same sn-n64-272-0001 -O1 profile, which DOES put sll $v0,$a0,4 in beqz delay slot via two-label separation across NOTE_INSN_BLOCK_END). Replicating the exact two-label jump2 structure (bnez->label172, beqz->label181) in vA still scored 220; for(;;) and do-while(0) wrappers did not flip mostly_true_jump for beqz. Leaving at saved 10.",
-  "by": "manual-7f09ea6561f54002",
-  "created_at": 1796487328.193001,
-  "score_before": 10,
-  "score_after": 10
- },
- {
   "function": "updateFlyCamera",
   "text": "Active profile still splits paired FP ops and has a 0x40 frame vs 0x48. Explicit shared x/y stages give as0004 1380 (trial 38f6f46d927b6054670d); making the array volatile worsens as0004 to 5092, and volatile alias for just four conversions/stores gives 3210. Next: use a non-volatile stack aggregate for the four movement slots and test how to retain stack loads without extra volatile moves.",
   "by": "api-gpt-6.2-sol-2",
@@ -44392,14 +44268,6 @@
   "score_before": 4792,
   "score_after": 4792,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:673b43992740b2a06d2187635aae1bdb642b97c02fe3db7c7eac68f516f2c6b5"
- },
- {
-  "function": "stepSlotMenuCursor",
-  "text": "Independent SN 0001 O1 verification: early scale 10, post-guard scale 220. The early saved source selects C++ fallback from a mixed declaration, whereas the plain late source compiles as C. Controlled cross-checks eliminate that frontend difference: early legacy-C declaration ties 10; late C++ cast/mixed-declaration ties 220. jump2 late has the v0 scale first on the beqz fallthrough (no intervening label), but both failure branches target the same single s0<<24; dbr copies that instruction into both delay slots and threads them to the shared sra. Explicit per-edge left shifts spelled multiply vs shift and joined at the signed right shift still merge and score 220. A real but provably one-shot captured-bound loop retains a redundant branch under this SN build (1180+); constant loop control ties 220. Natural outer/inner loops preserving retry paths score 655+. No source or profile submitted.",
-  "by": "manual-5aa5053d162e4105",
-  "created_at": 1796488491.5929039,
-  "score_before": 10,
-  "score_after": 10
  },
  {
   "function": "func_800E26F8",
@@ -44846,14 +44714,6 @@
   "score_before": 225,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
- },
- {
-  "function": "stepSlotMenuCursor",
-  "text": "Current 10/220 pair replayed across SN CPU and nearby compiler builds: -mips2, -fno-schedule-insns, -fno-schedule-insns2 each tie 10/220. SN 0004/0006 no better than 2436, 970404 late 3540, KMC late 265, -mcpu=VR4300 no verdict. Saved 10 preserved. A possible next diagnostic is control of distinct branch target label metadata, since the two late-failure edges share the shift and reorg copies it to both delay slots.",
-  "by": "manual-5aa5053d162e4105",
-  "created_at": 1796489863.7877178,
-  "score_before": 10,
-  "score_after": 10
  },
  {
   "function": "func_800DFB34",
@@ -45503,15 +45363,6 @@
   "score_after": 655
  },
  {
-  "function": "stepSlotMenuCursor",
-  "text": "Verified saved 10: only a2 versus v0 in the scale and subtract. Late scale, multiplication by 15, and explicit v0 reuse all score 220; explicitly splitting the two failure edges' s0 shifts scored 220 or 485. SN AS0004 reproduces 10/220. Next step: try materializing the branch compare before staging the early scale to shorten the overlapping v0 live range.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796493218.176785,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
- },
- {
   "function": "getGlyphWidth",
   "text": "[Released without compiling it once; notes not checked by a compile.] AS0004 -O1 plain last table index scores 45; uint8 cast, idx staging, -fno-thread-jumps and -fno-cse-follow-jumps/-fno-cse-skip-blocks leave it at 45. Trial 49bbf942acaab96c05c1 still has the best diagnostic (10, v1 on second mfc1/shift). No change to saved 755.",
   "by": "api-gpt-6.2-sol-2",
@@ -45647,14 +45498,6 @@
   "score_before": 665,
   "score_after": 665,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
- },
- {
-  "function": "stepSlotMenuCursor",
-  "text": "Live baseline retained at 10. Bounded isolated control of 55 early scale forms kept failure control paths intact while varying unsigned equivalent subtract/negation, narrow proven scale encodings and equivalent guard recovery from scaled>>4 (a0 signed byte has already passed its negative guard). Then 40 variants put the actual bound Boolean into the eventual scale scratch and overwrite only in its successful scope, or use the same existing early scale to reconstruct the original signed byte on failure. Different mathematical representations and live ranges did not beat 10. No new memory accesses, profile apply or live submission. Remaining early sll/subu use a2 instead of v0; established complementary late variant recovers v0 but changes DBR failure-path filling.",
-  "by": "manual-7477b29f65a94215",
-  "created_at": 1796493787.983673,
-  "score_before": 10,
-  "score_after": 10
  },
  {
   "function": "func_80227A24_code_80222D60",
@@ -45810,15 +45653,6 @@
   "score_before": 80,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ee78bfd2966df0e548ed1fab14055a8b5018ac2d432c7615fb3d3246a513f42c"
- },
- {
-  "function": "stepSlotMenuCursor",
-  "text": "Saved candidate is two register operands away: shift in beqz slot and its subu consumer use a2 instead of v0. Moving the shift into the guarded access, using 15*a0, or assigning v0 inside the guard scored 220; explicit precomputed limit/test scored 50, -g and as0004 preserved 10.\nPost-guard shift/index rewrites, local allocation repairs, -g and as0004.\nNo improvement over 10; the two register operands remain.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796494582.7724779,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
  },
  {
   "function": "setHudSlotEntry",
@@ -46556,15 +46390,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:04b4a96870fd55f8b6404154be03abc3e59b2125962f9de188c08bfba717abc9"
  },
  {
-  "function": "stepSlotMenuCursor",
-  "text": "Live score 10. GCC greg dump shows scaled pseudo 106 conflicts with hard register 2 (bound predicate) and lands in a2. Moving scale to guarded fallthrough via nested if, goto, short-circuit or multiply-by-15 scored 220; reusing bound variable scored 520. Explicit bound boolean 50; scheduling flag probes 220/880 on guarded scale. Next step: compare dbr RTL for guarded and precomputed scale to determine why the former won't take sll from fallthrough.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796500212.3203871,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
- },
- {
   "function": "func_800EE494",
   "text": "Reverified 455; 19 register diff rows and beql vs beqz in signed D_80107EA8 switch. First draw using common X worsens to 1590; declaration swap and register qualifiers byte-neutral. Splitting X arithmetic and refactoring two signed Y paths tested in combinations, best 645. Next step: invert first draw guard via goto to the second draw and test the join's influence on the two X live ranges.",
   "by": "api-gpt-6.2-sol-2",
@@ -46838,15 +46663,6 @@
   "score_before": 445,
   "score_after": 445,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:064eccadf4c503b56b04e037db6c23d03d7bebb1ab373c04da5c5556e303c537"
- },
- {
-  "function": "stepSlotMenuCursor",
-  "text": "Score 10 verified; only shift destination and subu input differ. Comma placements tie, explicit limit scores 50, shifting the unsigned byte scores 165, and SN0006 at the same flags scores 2436. No remaining applicable scratch-role/dead-copy/parameter-carrier proposals.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796504074.098506,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
  },
  {
   "function": "setHudSlotEntry",
@@ -47315,15 +47131,6 @@
   "created_at": 1796507241.709961,
   "score_before": 12374,
   "score_after": 12374
- },
- {
-  "function": "stepSlotMenuCursor",
-  "text": "Score 10 reverified. Guarding the shift allocates v0 correctly, but the delay-slot pass fills from the taken edge using the tail sign-extension's sll rather than from the fallthrough using the index shift. Duplicating the tail conversion with identical casts was neutral (220), mixed cast/explicit bit shifts was 605.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796507273.590838,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
  },
  {
   "function": "func_800FBB68_code_800F784C",
@@ -48051,15 +47858,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
  },
  {
-  "function": "stepSlotMenuCursor",
-  "text": "Verified score 10 with two register operands. Reusing v0 for the bound predicate ties; moving shift into success arm via v0 or *15 scores 220; moving tail increment ahead of tail sign conversion scores 360. Permuting scopes patterned after matched 8023E6F0 did not beat 10.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796511339.6630368,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
- },
- {
   "function": "drawRacerHudRow",
   "text": "465 retained. Pending final compare delay slot wants shift 2, not 5. Reusing updated integer address scratch was 1615; typed comparison pointer tied; simply switching return type to void scored 505 but improved a region; removing the narrow guard cast scored 1325.",
   "by": "api-gpt-6.2-sol-2",
@@ -48129,15 +47927,6 @@
   "score_before": 7535,
   "score_after": 7430,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fad7f2488c16a744e4692cc01712d18533ba901104af462b19e85afd392b98a4"
- },
- {
-  "function": "stepSlotMenuCursor",
-  "text": "Reverified score 10. Explicit goto to the shared tail with guarded shift scores 220, as does guarded *15. Short-circuit rewrite and register declaration tie unchanged. Alternate SN 272 profiles at the same -O1 do not improve (2436 or worse).",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796511805.727127,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
  },
  {
   "function": "func_800FBB68_code_800F784C",
@@ -48318,15 +48107,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:59f4cafd787ee9912288828d3909321725697900d1aff225555a57f3b0064fba"
  },
  {
-  "function": "stepSlotMenuCursor",
-  "text": "Score 10 reverified on actual saved_best bfeba6756ea3f2757bd4. Only the shift-in-slot destination and subtract source differ ($a2 vs $v0). The guarded multiply/shift gives score 220 because the tail sign shift takes the branch slot. Prioritize understanding pre-delay-slot scheduling, not control flow.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796512833.788427,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
- },
- {
   "function": "func_800638D4",
   "text": "Reverified 350: 30 register rows and one displaced E4 LUI. Initializing an entry byte snapshot as key scored 1494; moving key assignment into the condition scored 665 and eliminated the required branch-slot copy. Late E4 materialization via accumulator initialized by masked arg2 arithmetic scored 859, but improved a local region.\nChanged key acquisition and moved E4 literal to the OR operation.\nNone beat 350; late E4 literal caused broader allocation drift.",
   "by": "api-gpt-6.2-sol-2",
@@ -48502,15 +48282,6 @@
   "score_before": 3225,
   "score_after": 3225,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a80b44b3612c22c70346f2ba14fc1aa2d45f6f2457aa9e500f6a0d8af70115f7"
- },
- {
-  "function": "stepSlotMenuCursor",
-  "text": "Reverified score 10. Only the branch-slot shift and following subtract use a2 instead of v0. Early shift is live across the comparison in the allocator (lreg pseudo 106 spans five insns). Comma expression ties. Guarding the shift, assigning it to v0 in the guarded block, and using *15 either nested or short circuit all give 220: the tail sign shift claims the slot. Keep the score-10 base.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796513953.3169332,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
  },
  {
   "function": "func_8023BA68",
@@ -48879,15 +48650,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:9bb924261f557d7f5fe24c93bdc38df6762f7da0353086d0a15a063c57bb70d8"
  },
  {
-  "function": "stepSlotMenuCursor",
-  "text": "Reverified 10; the only differences are a2 vs v0 in the branch-slot shift and subtract. Staging compare before scaled moves the wrong lifetime (50); explicit v0 reused for compare and subtract stays at 10. Disabling preallocation scheduling has no effect, including on guarded *15 (220).",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796515900.3659809,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
- },
- {
   "function": "drawCountdownTile",
   "text": "Reverified 85, 17 register-only differences. Scoped final cursor fixes the final four registers but rotates earlier registers (225). Naming/reusing E600 and commuting the lower-Y mask did not complement it. s16 Y signature 785 and explicit arg3 mask assignment with save/restore 1270.",
   "by": "api-gpt-6.2-sol-2",
@@ -49164,15 +48926,6 @@
   "score_before": 335,
   "score_after": 335,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:6dc2018191b2fe7b26ec9a45162dcd47de7ffd716ff0f8bda8658826a6e3eca5"
- },
- {
-  "function": "stepSlotMenuCursor",
-  "text": "Score 10 reverified: only the shift in the branch slot and its input to subu use a2 rather than v0. Explicit limit load before the shift, including a single-iteration block and comma staging, scored 50; guarding the shift with reassociated pointer arithmetic scored 220. Six local repairs did not improve.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796519156.085877,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
  },
  {
   "function": "func_8023BA68",
@@ -49942,15 +49695,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
-  "function": "stepSlotMenuCursor",
-  "text": "Retained 10; shift in branch slot and subtract source use a2 instead of v0. Sinking shift into guarded block scores 220; staging compare into v0 before shift scores 90 with register changes throughout; phased subtraction scores 75. as0004 gives same 10.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796522295.2215219,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
- },
- {
   "function": "setupRaceObject",
   "text": "PM best reverified 140. Separate scoped row temporary ties at 140, explicit shift/add 145, swapping scaling statements 355, staging coordinate load/add 240. SN 0001 O1 void body reverified 20; the historical SN biased solution remains closer at 15.",
   "by": "api-gpt-6.2-sol-2",
@@ -50436,15 +50180,6 @@
   "score_before": 305,
   "score_after": 195,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:b58178acd9c13141eacca26a145388e925e31e128b638bb289bb27694e041c76"
- },
- {
-  "function": "stepSlotMenuCursor",
-  "text": "Explicit split of the two late-failure edges with separate <<24 assignments and shared >>24 can preserve every instruction and branch address (score 25); it changes late shift scratch to a0 and early shift scratch to a2. Tested 135 combinations of early scale placement and late temporary reuse, retaining score 10.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796524466.1781492,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
  },
  {
   "function": "func_80230C30_code_8022EED0",
@@ -51539,15 +51274,6 @@
   "score_before": 755,
   "score_after": 755,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
- },
- {
-  "function": "stepSlotMenuCursor",
-  "text": "Reverified 10; early sll/subu use a2 instead of v0. Allocation dump shows scale pseudo conflicts directly with hard v0. Post-guard multiply gives correct v0 but DBR steals target sll s0,24 for the first branch.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796528412.202406,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
  },
  {
   "function": "computeStepRate",
@@ -53067,15 +52793,6 @@
   "score_after": 0
  },
  {
-  "function": "stepSlotMenuCursor",
-  "text": "Reverified score 10 with the early shift in a C89 inner block. Three late-scale versions reusing the bound Boolean/count scratch each give 220 (changes delay-slot scheduling). GCC greg shows early scale pseudo 106 conflicts with hard v0 (reg 2); it receives a2, so merely changing its declaration scope cannot fix it.\nMove the shift below the bounds guard, reusing a comparison or count scratch.\nAll three variants scored 220 versus baseline 10.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796533493.626505,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
- },
- {
   "function": "func_80234884_code_8022EED0",
   "text": "Own-profile baseline/byte argument both 10250; dropping apparent extra playSfx args worsened to 10415. as0004 with explicit O1 scored 8755 on byte-argument trial, unchanged by removing its redundant mask; implicit flags were O2 and scored 19195. The historical alternate still looks better (7625).\nCompare byte parameter and implicit/explicit flags for as0004.\nByte parameter had no score benefit; explicit O1 restored paired double loads and improved the diagnostic markedly.",
   "by": "api-gpt-6.2-sol-2",
@@ -53280,15 +52997,6 @@
   "score_before": 885,
   "score_after": 690,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:5216683d6c8dec3a3ebb5b17d13a6aa16f6a8f22d190684f61b2d2b383439082"
- },
- {
-  "function": "stepSlotMenuCursor",
-  "text": "Best rechecked 10, just a2 instead of v0 in the scale delay slot and subu input. Late scale variants merge the two failure paths and put sign extension in the bound branch delay slot.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796534452.709288,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
  },
  {
   "function": "func_80235918_code_8022EED0",
@@ -53946,15 +53654,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:88021c7d48b453cb09d7758d7cbb274998eac9289aec97d2f44c281b3bc14088"
  },
  {
-  "function": "stepSlotMenuCursor",
-  "text": "Early scale best 10: only two register operands. Explicit v0 scale scored 405; named count scratch before early scale 50. Late scale scores 220: register exact, but dbr takes sign extension from branch target instead of moving shift from fallthrough; KMC on same late source 265. No verified repair.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796537519.192225,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
- },
- {
   "function": "playSfxAtPosition",
   "text": "D_800AD240 is a separate 48-byte BSS array preceding slotFadeTargets. Its only indexed users reported by get_data_unit are this routine and func_800302A4, which analogously writes inherited s6. Changing its declaration alone scored 1505 (best 1400); explicit typed zero or __builtin_frame_address(1) under AS0004 O1 scored 711/821 versus historical 200. Neither reproduces original value; no proof of a C match blocker beyond inherited-register semantics.\nInspect other BSS array users; test typed array and frame-address builtin.\nSecond user also writes an inherited register. Typed array alone did not improve score, and builtin changes prologue/allocation.",
   "by": "api-gpt-6.2-sol-2",
@@ -54512,15 +54211,6 @@
   "score_before": 1345,
   "score_after": 1345,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
- },
- {
-  "function": "stepSlotMenuCursor",
-  "text": "Early shift rechecked at 10 (only a2 vs v0). Late shift ties v0 correctly but dbr instead copies s0<<24 from the taken thread into the bound branch delay slot, 220. -fno-thread-jumps and -fno-cse-follow-jumps unchanged at 220; 0004/0006 worse. Explicit split subtraction/addition ties at 10.\nEarly vs late shift, count scratch, explicit addressing temps and branch optimization flags.\nOnly early shift gets exact instruction order; its shifted value interferes with the comparison in register allocation.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796539110.2489479,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
  },
  {
   "function": "stepSlotMenuSelection",
@@ -55305,15 +54995,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:7de8025052636278e5cd70c020cd2b3f21b9c8dacc29f4ae44f60d2659216eba"
  },
  {
-  "function": "stepSlotMenuCursor",
-  "text": "Best 10 still only shift destination and following subu input ($a2 vs $v0). Early shift conflicts with hard v0 for count comparison. Late shift gives v0 but dbr fills from the taken retry path. Explicit compare scratch before early shift gave 90; goto late shift gave 220; splitting only retry sign-extend gave 410. Postreload scheduling on late source gave 880 (off: 220).\nSeparated retry edge sign extension; varied comparison scratch lifetime and postreload scheduling.\nNo improvement from score 10.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796542752.735477,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
- },
- {
   "function": "func_80067540",
   "text": "Verified 3860 normal / 2060 as0004. Reusing list iterator worsens both by 15; first absolute renderState read worsens as0004 by 50, reordering declarations or projected-x initialization leaves 2060. Copy4 must remain byte-aligned. Remaining structural issues beyond FP saves are three direct renderState loads emitted as ($s3), and load/constant ordering before the last two loops.",
   "by": "api-gpt-6.2-sol-2",
@@ -55856,15 +55537,6 @@
   "score_before": 160,
   "score_after": 160,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:2db97d0aaf63adba8ac608107051997d3d308f8199fcac75f1f5089df73ef3ea"
- },
- {
-  "function": "stepSlotMenuCursor",
-  "text": "Best 10: only delay-slot shift destination and subu input differ. Saving the comparison as an explicit boolean before the early shift preserved instruction order but scored 50 (loop counter moved to a2, shift to a1); compound assignment/comma forms tie there. Shift after the branch scored 220 because dbr filled from the retry target. Scalar reuse/initialization moves did not beat 10.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796545140.8176389,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
  },
  {
   "function": "func_800E26F8",
@@ -57521,15 +57193,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:186808b73669bb5a8c446b68eeacbb3b0f4a01222a21c66bf18eb628c56bd1e0"
  },
  {
-  "function": "stepSlotMenuCursor",
-  "text": "Saved 10 retained. `off+(scaled-a0)` and `(off-a0)+scaled` get a1 correct (15) but leave three scale/address register rows. 192-way search of type, branch layout, timing and subexpression order found no better than 10.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796552561.3374872,
-  "score_before": 220,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
- },
- {
   "function": "drawRaceRankList",
   "text": "Reverified 135: all 27 differences are loop-register allocation, not the older 3262 structure issue. Unsigned racerRankOrder is required for lbu; changed char to u8 (330\u2192135). Narrowing the shared arg1 scaling/loop counter to u8 gave 615; swapping the initial var_a1/arg0 assignments gave 220; signed var_a1 and alternate casts/comparison were neutral. Scratch/parameter/dead-copy repairs returned no applicable edits.\nNarrowed shared counter and tested entry assignment reshapes.\nShared narrowing disrupted earlier matching setup; assigning var_a1 first changed entry registers but scored 220.",
   "by": "api-gpt-6.2-sol-2",
@@ -58280,15 +57943,6 @@
   "score_after": 9729
  },
  {
-  "function": "stepSlotMenuCursor",
-  "text": "Reverified 10: only delay-slot shift destination and subtraction input use $a2 instead of $v0. Boolean condition, explicit assignments and multiply do not improve; no eligible scratch-family variants. Next step: inspect dbr to see whether shift was moved from successor during delay-slot fill, and track its allocation from lreg.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796554447.0368829,
-  "score_before": 15,
-  "score_after": 10,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
- },
- {
   "function": "func_802397E8_code_8022EED0",
   "text": "Case 10 permutations lowered 1480 to 1320 by altering loop-invariant order. The two case 8/4 branches still cross-jump through a single shared store; making both stores volatile, inlining animation+sound in case 8, and disabling CSE jump following/skipping give unchanged assembly; inverted case 8 condition with common animation/sound worsens to 1825. Next step: locate the store-tail merge in GCC jump/dbr and use that pass's input shape to choose a source change.",
   "by": "api-gpt-6.2-sol-2",
@@ -58613,15 +58267,6 @@
   "score_before": 775,
   "score_after": 770,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:cb2d8927bf55faf34fa592b0e7a50a58ea1a6a5b52009f95123e795d4701c144"
- },
- {
-  "function": "stepSlotMenuCursor",
-  "text": "Score 10 retained. Allocation dump shows shift pseudo 106 conflicts with hard $v0 before dbr. Moving it into success body yields $v0 but dbr fills slot from failure path with s0 sign-extension (220). Comma inside comparison ties 10; alternate as0004 default profile 1340.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796556062.832713,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
  },
  {
   "function": "startPositionalSound",
@@ -59987,5 +59632,360 @@
   "score_before": 10122,
   "score_after": 10122,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:1186891ffce459c4373ae46d375001015f4b1e40c58ab85cb669d8e2b1c2b348"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Control flow is understood (reconstructed in C): outer loop a1 in {0,1}; s0 = (a1==1 && table[cur*0x134]&1) ? prev-1 : prev^a1; s0-=2; inner loop over s0 with count=table[cur*0x134], flag table D_800BC6D4[a0*15+cur*0x134]; on zero: func_80031B14(0); D_800BD09E=9; D_800BCFAA=s0; return. Candidate cee01b9fc20f24d1ba93 (score 4535) uses `u8 *base = &D_800BCFA9` with base[0], base[1], base[0xF5]=9 and matches the prologue stack layout closely. Remaining mismatch: target keeps D_800BC805/D_800BC6D4 addresses as lui %hi into $at with a register index (`addu $at,$at,$v1; lbu %lo(sym)($at)`), while ours hoists lui into callee-saved/temp registers and uses `addu $v1,$v1,$a2`. Also target reloads `lui $s1` per use. Tried: pointer-into-table variant (no effect), direct global reads (worse, 8392). Next step: try declaring the tables as struct arrays or using `D_800BC805[cur*0x134]` inline per use without any temporaries, and try ordering the inner-loop reads of base[0] each iteration.",
+  "by": "claude-haiku-4",
+  "created_at": 1795913631.698684,
+  "score_before": 8392,
+  "score_after": 4535,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:ac0a7d72dd739da38a42e3875b32d31b7e98ec8010510e59d0910e2512076d45"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Best 4590 (53.6%), revision 69dcf10385ca6db00938 (restored and re-verified). Move-on reached, 5/6 compiles without improvement. Remaining diff: target addresses D_800BC805 as `lui at; addu at,at,off; lbu %lo(D_800BC805)(at)` and reloads D_800BCFAA via lui/lbu absolute; the compiler hoists &D_800BC805 into a register instead. Next step: write table reads as direct symbol indexing `D_800BC805[off]` with off computed per access.",
+  "by": "claude-haiku-3",
+  "created_at": 1795922719.412896,
+  "score_before": 8712,
+  "score_after": 4590,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ac0a7d72dd739da38a42e3875b32d31b7e98ec8010510e59d0910e2512076d45"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Best 915 (90.7%) at revision c3e2d029431e61d17677 (goto translation of the asm with `u8 *pb = &D_800BCFA9`, globals D_800BCFAA read/written directly, `s32 nine = 9` stored via `pb[0xF5]`, and `pb[1] = s0`). Not matched. Remaining diff: register choice in the `row*308` multiply (target loads the row into $v0 and computes 5v,<<2,-v,<<2,+v,<<2 from $v0 into $v1; ours loads into $v1). Tried: a separate `s32 row = *pb` for each of the three loads (still 915, same rows). Next step: keep the 915 source; try the multiply as `(s32)*pb * 308` written once and reused as `off` across both checks, or try_local_repairs on the 915 revision for the lbu/sll register order.",
+  "by": "claude-haiku-5",
+  "created_at": 1795930882.1302578,
+  "score_before": 4590,
+  "score_after": 915,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ac0a7d72dd739da38a42e3875b32d31b7e98ec8010510e59d0910e2512076d45"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Best 350 (96.4%) at revision b7768b449e09c80b8631 (same score at c3b65f1df5a34ba3d750 with simpler C). Big wins this session: delete the final `D_800BD09E = 0xE;` store entirely (target falls straight into epilogue; 915\u2192615); use the global directly for the third offset (`off = D_800BCFA9 * 308`, 615\u2192375); explicit v0 temporaries for `D_800BCFAA` and `pb[1]` loads (375\u2192350). Remaining: 26 regalloc rows (target byte in $v0, 308-accumulator in $v1; ours reversed in all three shift chains), one inserted `sll $v0,$s0,24` in the beqz delay slot plus a missing one in the bnez delay slot (target puts `sll $v0,$a0,4` in beqz slot), and one final `sll $v0,$v0,24` vs `sll $v0,$a1,24`. Tried and unchanged: declaration reordering, u32 off, 308*expr, duplicating `(s8)s0` into both branches (identical instructions). try_local_repairs compare=true: prototype/signedness/declaration-order families all 350.\ndeclaration order, u32 off, 308*expr, explicit duplicate sign-extension branches, three local-repair families\nall judged 350 with identical register rows; byte stays in $v1 and accumulator in $v0; beqz delay slot still `sll $v0,$s0,24` instead of `sll $v0,$a0,4`",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795934254.3012521,
+  "score_before": 915,
+  "score_after": 350,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ac0a7d72dd739da38a42e3875b32d31b7e98ec8010510e59d0910e2512076d45"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Best 195 at rev e5ed79528c64c36a030e. WIN: split only the 1st multiply into `v0 = *pb; off = v0 * 308;` using the shared existing s32 local v0 \u2014 350 to 195, removes all structural diffs (extra sll, beqz target, bnez likely-bit). A fresh temp b instead of v0 regresses to 345 and reintroduces structural diffs; the shared-v0 lifetime is essential. No effect/worse: splitting 2nd/3rd multiplies, declaration-order swaps, `(s8)v0` at loop bottom (500), machine draft (3358), do-while (830). Remaining 39 rows are pure regalloc: target byte in $v0 / product in $v1; ours byte $v1 / product $v0, plus $v0-vs-$v1 for `lbu 1($s1)`, D_800BCFAA load, `addiu $v0,$s0,-2`, `addiu $v0,$a1,1`, loop-bottom sll. Matched twin uses opposite allocation.\nshared-v0 split (195, best); fresh b temp (345); 2nd/3rd multiply splits, decl-order swaps (no change); (s8)v0 (500); machine draft (3358)\nOnly shared-v0 split improved; all regalloc-flip attempts no change or worse.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795977670.5670772,
+  "score_before": 350,
+  "score_after": 195,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ac0a7d72dd739da38a42e3875b32d31b7e98ec8010510e59d0910e2512076d45"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Pure register-allocation mismatch (score 110, 22 v0/v1 swap rows). Structure, prologue, control flow, globals and delay slots are all correct. A matched same-unit neighbor func_8023E92C_code_8022EED0 uses `extern s8 D_800BCFA9`, `char temp_v0_32`, and a fresh `(arg0*0xF)` product var, but copying that style here scored 1752 (lost the `lui $s1; addiu $s1` base pointer). Keep `extern u8 D_800BCFA9[]` + `u8 *pb = &D_800BCFA9`. 100+ attempts/13 agents; release.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795984944.357028,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ac0a7d72dd739da38a42e3875b32d31b7e98ec8010510e59d0910e2512076d45"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Verified baseline revision c10cdd87620909ab1a9c: score 110 (98.8%), 99 insns vs 99; ALL 22 remaining rows are register-only (pure v0/v1 swap in the *308 multiply chains).\nTarget: loaded byte in v0, multiply chain temporaries in v1 (`lbu v0,(s1); sll v1,v0,2; ...`). Draft: loaded byte in v1, chain in v0 (`lbu v1,(s1); sll v0,v1,2; ...`). Affects both the a1==1 branch multiply and the L5F0/L670 multiplies; also D_800BCFAA load and a1+1.\ngreg on baseline: pseudo74 (loaded byte) 17 refs/22 live priority 3.091 -> v1, pseudo76 (chain) 8 refs/12 live priority 2.0 -> v1; pseudo74 CONFLICTS with hard reg 2 (v0), which is why it cannot take v0. Target has no such conflict. Conflict likely comes from the fixed-v0 (s8)a1 sign-extension at loop top overlapping pseudo74's loop-spanning lifetime. Target places `sll v0,a1,24` in the back-edge delay slot (bnez at L6BC) and `sra v0,v0,24` at L58C, so v0 is free for the lbu.\nMatched sibling func_8023E92C_code_8022EED0 uses the SAME *308 chain but with the DRAFT's allocation (loaded byte v1, chain v0), source: `var_v0_web = (*(u8 *)((s8 *)&D_800BCFA9 + 0)); temp_v1_2 = var_v0_web * 0x134;`. Our target needs the opposite, so a different source shape must cause it.\nTried: baseline 110; local repairs loop_weight_scope/allocation_schedule_bridge 3 variants (110, 170, 110 \u2014 no change or worse); restructuring outer goto loop into do/while 715 (hoists `lui a2,%hi(D_800BC6D4)` early, extra insn); inline_fn fix attempt with `D_800BCFA9[0]` failed to compile because D_800BCFA9 is declared as a SCALAR `extern u8 D_800BCFA9;` (not an array) \u2014 `inline_fn(){return D_800BCFA9*308;}` is correct C and produces the target's `lui v0; lbu v0;...` for the last multiply.\nKeep `extern u8 D_800BCFA9;` (scalar) + `u8 *pb = &D_800BCFA9;`; do NOT switch to the sibling's `extern s8 D_800BCFA9;` style (scored 1752 for a prior agent, loses the lui $s1/addiu $s1 base pointer).\nNext step should target removing pseudo74's conflict with v0 by changing where the (s8)a1 sign-extension executes, not by swapping registers directly.\nlocal repair families (loop_weight_scope, allocation_schedule_bridge), outer loop restructured as do/while, sibling s8-pointer style (prior agent)\nlocal repairs 110/170/110 (no improvement); do/while 715 with hoisted D_800BC6D4 address and one extra insn",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1795995429.779379,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ac0a7d72dd739da38a42e3875b32d31b7e98ec8010510e59d0910e2512076d45"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Best 85. Direct-expression 1st multiply fixes all first-multiply regalloc diffs; combine with restoring branch/order (beqz at target 0x108, sll a0,4 in delay slot, sll s0,24 at 0x67). Saved best remains 85.\noff=(*pb)*308 instead of v0=*pb; off=v0*308\nfixed 8 first-multiply regalloc rows but shifted branch targets; 265 vs 85",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1795999353.0916831,
+  "score_before": 110,
+  "score_after": 85,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ac0a7d72dd739da38a42e3875b32d31b7e98ec8010510e59d0910e2512076d45"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Best 85 (99.1%), 99 insns vs 99; all 17 remaining rows are pure v0/v1 register swaps. Target cluster uses $v0 for the first *308 loaded byte, `addiu v0,s0,-2`, `addiu v0,a1,1`; the multiply chain is in $v1. Our C uses $v1 for those values and $v0 for the chain. The second and third *308 chains already match. Tried with no change to the diff: swapping declaration order of `off` and `v0` (still 85, same diff); `compiler_experiments` with -g, -O2, -fno-schedule-insns*, as0004 (all 85 or worse; gcc-2.7.2-kmc -O1 -g gives 130). Changing the first chain from `v0=*pb; off=v0*308` to `off=(*pb)*308`, or to a fresh `u8 b0; off=b0*308`, regresses to 265: the first chain stays swapped and additionally the beqz target moves 0x108\u21920x10c, `sll a0,4` leaves the delay slot, and `sll s0,24` moves. The exact first-chain source form is coupled to the branch schedule; do not change it in isolation.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796010289.368232,
+  "score_before": 85,
+  "score_after": 85,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:ac0a7d72dd739da38a42e3875b32d31b7e98ec8010510e59d0910e2512076d45"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Best = 85 (99.1%), held by ~11 agents / 4999 trials; 17 register-only diffs remain (all $v0/$v1 allocation). Target: byte load `lbu $v0,($s1)` + 308-multiply chain in $v1; ours inverted. Target also has `addiu $v0,$s0,-2; move $s0,$v0; sll $v0,$v0,24` (one $v0 lifetime); ours uses $v1 for the addiu/move. Target reuses $v0 for (s8)a1, the byte load, a1+1 and the loop sign-ext \u2014 suggesting one source web that GCC split in our C. TRIED, all judged: flags (-g0, -O2, sn-n64-272-0004/0006) much worse; local repairs (loop_weight_scope, allocation_schedule_bridge) = 85/295/85 (no gain); declaration reorder + type/const/unused tweaks = 85; `v0=(s8)a1; if(v0==1)` = 100; loop-bottom `v0=(s8)a1` = 95; sibling-style s8*pb + (u8*) casts + s8 global = 210 (42 diffs). Do not repeat these.\nSaved-best C at revision 5dd51960978482de2a95 (score 85) with sibling-style s8*/cast rewrite, declaration reorder, v0=(s8)a1 hoisting and loop-bottom sign-ext variants\nAll variants scored 85 or worse (100, 95, 195, 210, 285-680); no diff row improved; 17 regalloc rows persist",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796042739.607272,
+  "score_before": 85,
+  "score_after": 85,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:ac0a7d72dd739da38a42e3875b32d31b7e98ec8010510e59d0910e2512076d45"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Baseline 85 verified, 17 register-only differences. Splitting the first byte load into a block-local s32 index (8d0b0f9463dbed99b346, 225) fixes the entire opening register cluster but moves the fallback signed-byte cast into the range branch delay slot; only six diff rows remain, one of which is the final loop shift reading a1 rather than v0.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796411790.913296,
+  "score_before": 85,
+  "score_after": 85,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Verified SN 2.7.2 0001 -G0 -mips3 -O1 -mgas -meb -mhard-float at 85\u219265\u219255\u219250\u219210, 99 instructions and only two rows different. Saved revision bfeba6756ea3f2757bd4. Final changes: block-local s32 index at first byte load fixes initial stride register web; explicit scale before later bound check and (scaled-a0)+off restore branch delay shape and add operand order; reading v0 for outer re-entry comparison fixes its sign extension; wrapping the three real v0=a1+1 statements in one-shot do/while scopes and unwrapping scale restored every a1 row. The 85\u219265 alternate reused previous phase short-lived local for decrement. Remaining sll needs v0 instead of a2 and subu must read v0. GCC greg at 50 shows scale pseudo live across comparison\u2019s hard v0. Stage after guard removes conflict but reorg chooses shared fallback sign-extension shift as first branch slot. Archive 8d0b0f9463dbed99b346 (225) proves exact scale regs with wrong slots/displacements. Target first delay slot holds index shift and there are two fallback shifts on distinct paths before common sra. Probed alternate carriers, stride forms, plain/fenced postguard staging, independent fallback shifts that compiler merges, zero-trip layout, explicit guard inversion/gotos, weighted refs and SN/KMC or jump/CSE flags. Focused existing families proposed 3 children and did not improve 10. No profile change.",
+  "by": "manual-d4b7103ea4204717",
+  "created_at": 1796483568.785098,
+  "score_before": 85,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Reconfirmed saved 10 via isolated SN 0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, no app compile/profile changes. Paired -da dumps isolate the final conflict: early named scaled=(u32)a0<<4 spans bounds load and compare; allocator chooses a2, reorg correctly moves the shift into beqz delay. With the shift inside the in-range arm the jump2 dump uses v0 and places that shift as the first fallthrough instruction (compare v0 marked dead), but reorg moves target label\u2019s common s0<<24 into first delay, leaving v0/a0<<4 in body and redirecting to shared sra. Exact register layout but wrong branch offsets/first slot = 220. Duplicated or asymmetrically staged fallback casts, explicit guard bool/v0 carrier, direct non-user scratch address expression, and simple scope wrappers all normalize to the same pair or worse. As0004 and -fno-cse-skip-blocks tie 10/220; -fno-delayed-branch much worse. A new solution must make reorg prefer fallthrough without losing v0 after branch; declaration swaps/repeating shift/cast grids won\u2019t help.",
+  "by": "manual-63336ad73e98418a",
+  "created_at": 1796485275.6333,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Confirmed saved score 10 (only sll $a2 vs $v0) and 220 (0 regalloc diffs, reorg picks target sll $v0,$s0,24 over fallthrough sll $v0,$a0,4). Compared with matched look-alike func_8023E81C_code_8022EED0 (same sn-n64-272-0001 -O1 profile, which DOES put sll $v0,$a0,4 in beqz delay slot via two-label separation across NOTE_INSN_BLOCK_END). Replicating the exact two-label jump2 structure (bnez->label172, beqz->label181) in vA still scored 220; for(;;) and do-while(0) wrappers did not flip mostly_true_jump for beqz. Leaving at saved 10.",
+  "by": "manual-7f09ea6561f54002",
+  "created_at": 1796487328.193001,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Independent SN 0001 O1 verification: early scale 10, post-guard scale 220. The early saved source selects C++ fallback from a mixed declaration, whereas the plain late source compiles as C. Controlled cross-checks eliminate that frontend difference: early legacy-C declaration ties 10; late C++ cast/mixed-declaration ties 220. jump2 late has the v0 scale first on the beqz fallthrough (no intervening label), but both failure branches target the same single s0<<24; dbr copies that instruction into both delay slots and threads them to the shared sra. Explicit per-edge left shifts spelled multiply vs shift and joined at the signed right shift still merge and score 220. A real but provably one-shot captured-bound loop retains a redundant branch under this SN build (1180+); constant loop control ties 220. Natural outer/inner loops preserving retry paths score 655+. No source or profile submitted.",
+  "by": "manual-5aa5053d162e4105",
+  "created_at": 1796488491.5929039,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Current 10/220 pair replayed across SN CPU and nearby compiler builds: -mips2, -fno-schedule-insns, -fno-schedule-insns2 each tie 10/220. SN 0004/0006 no better than 2436, 970404 late 3540, KMC late 265, -mcpu=VR4300 no verdict. Saved 10 preserved. A possible next diagnostic is control of distinct branch target label metadata, since the two late-failure edges share the shift and reorg copies it to both delay slots.",
+  "by": "manual-5aa5053d162e4105",
+  "created_at": 1796489863.7877178,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Verified saved 10: only a2 versus v0 in the scale and subtract. Late scale, multiplication by 15, and explicit v0 reuse all score 220; explicitly splitting the two failure edges' s0 shifts scored 220 or 485. SN AS0004 reproduces 10/220. Next step: try materializing the branch compare before staging the early scale to shorten the overlapping v0 live range.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796493218.176785,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Live baseline retained at 10. Bounded isolated control of 55 early scale forms kept failure control paths intact while varying unsigned equivalent subtract/negation, narrow proven scale encodings and equivalent guard recovery from scaled>>4 (a0 signed byte has already passed its negative guard). Then 40 variants put the actual bound Boolean into the eventual scale scratch and overwrite only in its successful scope, or use the same existing early scale to reconstruct the original signed byte on failure. Different mathematical representations and live ranges did not beat 10. No new memory accesses, profile apply or live submission. Remaining early sll/subu use a2 instead of v0; established complementary late variant recovers v0 but changes DBR failure-path filling.",
+  "by": "manual-7477b29f65a94215",
+  "created_at": 1796493787.983673,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Saved candidate is two register operands away: shift in beqz slot and its subu consumer use a2 instead of v0. Moving the shift into the guarded access, using 15*a0, or assigning v0 inside the guard scored 220; explicit precomputed limit/test scored 50, -g and as0004 preserved 10.\nPost-guard shift/index rewrites, local allocation repairs, -g and as0004.\nNo improvement over 10; the two register operands remain.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796494582.7724779,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Live score 10. GCC greg dump shows scaled pseudo 106 conflicts with hard register 2 (bound predicate) and lands in a2. Moving scale to guarded fallthrough via nested if, goto, short-circuit or multiply-by-15 scored 220; reusing bound variable scored 520. Explicit bound boolean 50; scheduling flag probes 220/880 on guarded scale. Next step: compare dbr RTL for guarded and precomputed scale to determine why the former won't take sll from fallthrough.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796500212.3203871,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Score 10 verified; only shift destination and subu input differ. Comma placements tie, explicit limit scores 50, shifting the unsigned byte scores 165, and SN0006 at the same flags scores 2436. No remaining applicable scratch-role/dead-copy/parameter-carrier proposals.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796504074.098506,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Score 10 reverified. Guarding the shift allocates v0 correctly, but the delay-slot pass fills from the taken edge using the tail sign-extension's sll rather than from the fallthrough using the index shift. Duplicating the tail conversion with identical casts was neutral (220), mixed cast/explicit bit shifts was 605.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796507273.590838,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Verified score 10 with two register operands. Reusing v0 for the bound predicate ties; moving shift into success arm via v0 or *15 scores 220; moving tail increment ahead of tail sign conversion scores 360. Permuting scopes patterned after matched 8023E6F0 did not beat 10.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796511339.6630368,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Reverified score 10. Explicit goto to the shared tail with guarded shift scores 220, as does guarded *15. Short-circuit rewrite and register declaration tie unchanged. Alternate SN 272 profiles at the same -O1 do not improve (2436 or worse).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796511805.727127,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Score 10 reverified on actual saved_best bfeba6756ea3f2757bd4. Only the shift-in-slot destination and subtract source differ ($a2 vs $v0). The guarded multiply/shift gives score 220 because the tail sign shift takes the branch slot. Prioritize understanding pre-delay-slot scheduling, not control flow.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796512833.788427,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Reverified score 10. Only the branch-slot shift and following subtract use a2 instead of v0. Early shift is live across the comparison in the allocator (lreg pseudo 106 spans five insns). Comma expression ties. Guarding the shift, assigning it to v0 in the guarded block, and using *15 either nested or short circuit all give 220: the tail sign shift claims the slot. Keep the score-10 base.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796513953.3169332,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Reverified 10; the only differences are a2 vs v0 in the branch-slot shift and subtract. Staging compare before scaled moves the wrong lifetime (50); explicit v0 reused for compare and subtract stays at 10. Disabling preallocation scheduling has no effect, including on guarded *15 (220).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796515900.3659809,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Score 10 reverified: only the shift in the branch slot and its input to subu use a2 rather than v0. Explicit limit load before the shift, including a single-iteration block and comma staging, scored 50; guarding the shift with reassociated pointer arithmetic scored 220. Six local repairs did not improve.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796519156.085877,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Retained 10; shift in branch slot and subtract source use a2 instead of v0. Sinking shift into guarded block scores 220; staging compare into v0 before shift scores 90 with register changes throughout; phased subtraction scores 75. as0004 gives same 10.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796522295.2215219,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Explicit split of the two late-failure edges with separate <<24 assignments and shared >>24 can preserve every instruction and branch address (score 25); it changes late shift scratch to a0 and early shift scratch to a2. Tested 135 combinations of early scale placement and late temporary reuse, retaining score 10.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796524466.1781492,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Reverified 10; early sll/subu use a2 instead of v0. Allocation dump shows scale pseudo conflicts directly with hard v0. Post-guard multiply gives correct v0 but DBR steals target sll s0,24 for the first branch.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796528412.202406,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Reverified score 10 with the early shift in a C89 inner block. Three late-scale versions reusing the bound Boolean/count scratch each give 220 (changes delay-slot scheduling). GCC greg shows early scale pseudo 106 conflicts with hard v0 (reg 2); it receives a2, so merely changing its declaration scope cannot fix it.\nMove the shift below the bounds guard, reusing a comparison or count scratch.\nAll three variants scored 220 versus baseline 10.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796533493.626505,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Best rechecked 10, just a2 instead of v0 in the scale delay slot and subu input. Late scale variants merge the two failure paths and put sign extension in the bound branch delay slot.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796534452.709288,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Early scale best 10: only two register operands. Explicit v0 scale scored 405; named count scratch before early scale 50. Late scale scores 220: register exact, but dbr takes sign extension from branch target instead of moving shift from fallthrough; KMC on same late source 265. No verified repair.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796537519.192225,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Early shift rechecked at 10 (only a2 vs v0). Late shift ties v0 correctly but dbr instead copies s0<<24 from the taken thread into the bound branch delay slot, 220. -fno-thread-jumps and -fno-cse-follow-jumps unchanged at 220; 0004/0006 worse. Explicit split subtraction/addition ties at 10.\nEarly vs late shift, count scratch, explicit addressing temps and branch optimization flags.\nOnly early shift gets exact instruction order; its shifted value interferes with the comparison in register allocation.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796539110.2489479,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Best 10 still only shift destination and following subu input ($a2 vs $v0). Early shift conflicts with hard v0 for count comparison. Late shift gives v0 but dbr fills from the taken retry path. Explicit compare scratch before early shift gave 90; goto late shift gave 220; splitting only retry sign-extend gave 410. Postreload scheduling on late source gave 880 (off: 220).\nSeparated retry edge sign extension; varied comparison scratch lifetime and postreload scheduling.\nNo improvement from score 10.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796542752.735477,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Best 10: only delay-slot shift destination and subu input differ. Saving the comparison as an explicit boolean before the early shift preserved instruction order but scored 50 (loop counter moved to a2, shift to a1); compound assignment/comma forms tie there. Shift after the branch scored 220 because dbr filled from the retry target. Scalar reuse/initialization moves did not beat 10.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796545140.8176389,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Saved 10 retained. `off+(scaled-a0)` and `(off-a0)+scaled` get a1 correct (15) but leave three scale/address register rows. 192-way search of type, branch layout, timing and subexpression order found no better than 10.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796552561.3374872,
+  "score_before": 220,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Reverified 10: only delay-slot shift destination and subtraction input use $a2 instead of $v0. Boolean condition, explicit assignments and multiply do not improve; no eligible scratch-family variants. Next step: inspect dbr to see whether shift was moved from successor during delay-slot fill, and track its allocation from lreg.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796554447.0368829,
+  "score_before": 15,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
+ },
+ {
+  "function": "stepSlotMenuCursor",
+  "text": "Score 10 retained. Allocation dump shows shift pseudo 106 conflicts with hard $v0 before dbr. Moving it into success body yields $v0 but dbr fills slot from failure path with s0 sign-extension (220). Comma inside comparison ties 10; alternate as0004 default profile 1340.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796556062.832713,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
  }
 ]
