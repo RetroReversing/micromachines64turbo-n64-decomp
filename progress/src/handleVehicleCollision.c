@@ -12,7 +12,7 @@ extern s32 raceMode;
 extern s32 currentRacerIndex;
 extern s32 sequenceState;
 extern s32 sequenceTick;
-extern s32 D_800B8570;
+extern s32 scriptTimerStep;
 extern u32 raceStage;
 extern s32 activeScriptCount;
 extern s32 D_800B8644;
@@ -55,7 +55,7 @@ extern IndexedRow scriptSlotTimers[];
         scriptSlotTimers[playerIndex].m0 = sequenceTick;
         scriptSlotTimers[playerIndex].m6 = (s16) collisionKind;
         scriptSlotTimers[playerIndex].m14 = D_800B8644;
-        sequenceTick += D_800B8570;
+        sequenceTick += scriptTimerStep;
     } else {
         if ((u32)(collisionKind - 9) < 2U) {
             collisionKind += 2;

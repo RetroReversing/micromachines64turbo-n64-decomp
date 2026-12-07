@@ -3,7 +3,7 @@ extern s32 racersFinished;
 extern s32 raceHudPage;
 extern s32 sequenceState;
 extern s32 sequenceCursor;
-extern s32 D_800B8570;
+extern s32 scriptTimerStep;
 extern s32 activeScriptCount;
 typedef struct { u8 f0; u8 pad[7]; } Slot_800B8584;
 extern Slot_800B8584 scriptSlotActive[];
@@ -39,8 +39,8 @@ half:
 skip:
     ;
     if ((raceMode == 1) && (racersFinished >= 4)) {
-        D_800B8570 = (s32) (var_a0 * 3) / (s32) racersFinished;
+        scriptTimerStep = (s32) (var_a0 * 3) / (s32) racersFinished;
         return;
     }
-    D_800B8570 = var_a0;
+    scriptTimerStep = var_a0;
 }

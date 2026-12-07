@@ -9,62 +9,62 @@ inline static int inline_fn()
   return slotMenuIndex * 308;
 }
 
-/* Moves the slot menu cursor to the next selectable entry, checking the current slot page and then the other page, and plays a sound when it lands on a free entry. */ void stepSlotMenuCursor(void)
+void stepSlotMenuCursor(void)
 {
-  s32 pass;
+  s32 a1;
   
 s32 __repair_phase_s0;
   s32 v0;
   s32 v0_b1;
 s32 __repair_phase_v0;
-  s32 candidate;
+  s32 a0;
 s32 __repair_phase_a0;
-  s32 entryOffset;
+  s32 off;
 s32 __repair_phase_off;
-  s32 cursorDefault;
-  u8 *menuPtr;
-  pass = 0;
-  menuPtr = &slotMenuIndex;
-  cursorDefault = 9;
+  s32 nine;
+  u8 *pb;
+  a1 = 0;
+  pb = &slotMenuIndex;
+  nine = 9;
   L58C:
-  if (((s8) pass) == 1)
+  if (((s8) a1) == 1)
   {
-    s32 menuIndex = *menuPtr;
-    entryOffset = menuIndex * 308;
-    if (slotEntryCount[entryOffset] & 1)
+    s32 index = *pb;
+    off = index * 308;
+    if (slotEntryCount[off] & 1)
     {
-      v0_b1 = menuPtr[1];
+      v0_b1 = pb[1];
       __repair_phase_s0 = v0_b1 - 1;
       goto L5EC;
     }
   }
 
   __repair_phase_v0 = slotMenuCursor;
-  __repair_phase_s0 = __repair_phase_v0 ^ pass;
+  __repair_phase_s0 = __repair_phase_v0 ^ a1;
   L5EC:
   v0 = __repair_phase_s0 - 2;
 
   L5F0:
   __repair_phase_s0 = v0;
 
-  candidate = (s8) __repair_phase_s0;
+  a0 = (s8) __repair_phase_s0;
   do
   {
-    if (candidate < 0)
+    if (a0 < 0)
     {
       goto L6BC;
     }
-    entryOffset = (*menuPtr) * 308;
+    off = (*pb) * 308;
   }
   while (0);
-  if (candidate < slotEntryCount[entryOffset])
+  if (a0 < slotEntryCount[off])
   {
-    s32 presentIdx; presentIdx = candidate * 0xF;
-    if (slotEntryPresent[presentIdx+entryOffset] == 0)
+    s32 so; so = a0 * 0xF;
+    if (slotEntryPresent[so+off] == 0)
     {
       playSfx(0);
-      menuPtr[0xF5] = cursorDefault;
-      menuPtr[1] = __repair_phase_s0;
+      pb[0xF5] = nine;
+      pb[1] = __repair_phase_s0;
       return;
     }
   }
@@ -80,8 +80,8 @@ s32 __repair_phase_off;
     goto L5F0;
   }
   L6BC:
-  v0 = pass + 1;
-  pass = v0;
+  v0 = a1 + 1;
+  a1 = v0;
   if (((s8) v0) < 2)
   {
     goto L58C;

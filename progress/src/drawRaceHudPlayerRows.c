@@ -3,7 +3,7 @@ s32 setHudElementPos(void *, s16, s16);
 s32 drawHudText(void *, void *, s32);
 s32 copyString(void *, s32);
 void *getHudString(s32);
-s32 func_800EAF64(s16, s16, s16, s16, s32);
+s32 drawCenteredFillRect(s16, s16, s16, s16, s32);
 s32 updateHudPanelPulse(s32);
 s32 setMenuHudPos(void *, s32, s16);
 s32 drawMenuCursor(void *, void *, s32);
@@ -73,12 +73,12 @@ void drawRaceHudPlayerRows(void) {
             temp_v1 = temp_s7 + (*(u16 *)((s8 *)((void *)(raceHudBase + ((temp_a2 + 1) << 5))) + 0x2AA)) + ((s16) (*(u16 *)((s8 *)((void *)(raceHudBase + ((temp_a2 + 1) << 5))) + 0x2AE)) / 2);
             temp_s3 = (s32) (temp_a1 + temp_v1) / 2;
             if (((u8 (*)[0x2]) gameState)[var_s2][0x296c] != 0x80) {
-                func_800EAF64(temp_a3, temp_a1, temp_s0_2, temp_a1, 1);
-                func_800EAF64(temp_s0_2, temp_a1, temp_s0_2, temp_s3, 0);
+                drawCenteredFillRect(temp_a3, temp_a1, temp_s0_2, temp_a1, 1);
+                drawCenteredFillRect(temp_s0_2, temp_a1, temp_s0_2, temp_s3, 0);
             }
             if ((*(u8 *)((s8 *)((var_s2 * 2) + gameState) + 0x296D)) != 0x80) {
-                func_800EAF64(temp_s0_2, temp_s3, temp_s0_2, temp_v1, 0);
-                func_800EAF64(temp_a3, temp_v1, temp_s0_2, temp_v1, 1);
+                drawCenteredFillRect(temp_s0_2, temp_s3, temp_s0_2, temp_v1, 0);
+                drawCenteredFillRect(temp_a3, temp_v1, temp_s0_2, temp_v1, 1);
             }
             var_s2 += 1;
         } while (var_s2 < 4);
@@ -114,12 +114,12 @@ void drawRaceHudPlayerRows(void) {
         temp_v1_2 = temp_s7 + (*(u16 *)((s8 *)(raceHudBase + ((temp_a2_2 + 1) << 5)) + 0x3AA)) + ((s16) (*(u16 *)((s8 *)(raceHudBase + ((temp_a2_2 + 1) << 5)) + 0x3AE)) / 2);
         temp_s3_2 = (s32) (temp_a1_2 + temp_v1_2) / 2;
         if (((u8 (*)[0x2]) gameState)[var_s2][0x2974] != 0x80) {
-            func_800EAF64(temp_a3_2, temp_a1_2, temp_s0_5, temp_a1_2, 1);
-            func_800EAF64(temp_s0_5, temp_a1_2, temp_s0_5, temp_s3_2, 0);
+            drawCenteredFillRect(temp_a3_2, temp_a1_2, temp_s0_5, temp_a1_2, 1);
+            drawCenteredFillRect(temp_s0_5, temp_a1_2, temp_s0_5, temp_s3_2, 0);
         }
         if ((*(u8 *)((s8 *)((var_s2 * 2) + gameState) + 0x2975)) != 0x80) {
-            func_800EAF64(temp_s0_5, temp_s3_2, temp_s0_5, temp_v1_2, 0);
-            func_800EAF64(temp_a3_2, temp_v1_2, temp_s0_5, temp_v1_2, 1);
+            drawCenteredFillRect(temp_s0_5, temp_s3_2, temp_s0_5, temp_v1_2, 0);
+            drawCenteredFillRect(temp_a3_2, temp_v1_2, temp_s0_5, temp_v1_2, 1);
         }
         var_s2 += 1;
     } while (var_s2 < 2);
@@ -137,12 +137,12 @@ void drawRaceHudPlayerRows(void) {
     temp_v0_3 = temp_s7 + (*(u16 *)((s8 *)raceHudBase + 0x44A)) + ((s16) (*(u16 *)((s8 *)raceHudBase + 0x44E)) / 2);
     temp_s3_3 = (s32) (temp_a1_3 + temp_v0_3) / 2;
     if ((*(u8 *)((s8 *)gameState + 0x2978)) != 0x80) {
-        func_800EAF64(temp_a2_3, temp_a1_3, temp_s0_7, temp_a1_3, 1);
-        func_800EAF64(temp_s0_7, temp_a1_3, temp_s0_7, temp_s3_3, 0);
+        drawCenteredFillRect(temp_a2_3, temp_a1_3, temp_s0_7, temp_a1_3, 1);
+        drawCenteredFillRect(temp_s0_7, temp_a1_3, temp_s0_7, temp_s3_3, 0);
     }
     if ((*(u8 *)((s8 *)gameState + 0x2979)) != 0x80) {
-        func_800EAF64(temp_s0_7, temp_s3_3, temp_s0_7, temp_v0_3, 0);
-        func_800EAF64(temp_a2_3, temp_v0_3, temp_s0_7, temp_v0_3, 1);
+        drawCenteredFillRect(temp_s0_7, temp_s3_3, temp_s0_7, temp_v0_3, 0);
+        drawCenteredFillRect(temp_a2_3, temp_v0_3, temp_s0_7, temp_v0_3, 1);
     }
     if ((u8) (*(u8 *)((s8 *)gameState + 0x297D)) < 2U) {
         sprintf(raceHudBase + 6, getHudString(0x1E), *((s32 *)((s8 *)&D_80125F90 + ((*(u8 *)((s8 *)gameState + 0x297D)) * 4))), (*(u8 *)((s8 *)gameState + 0x297E)) + 1);
