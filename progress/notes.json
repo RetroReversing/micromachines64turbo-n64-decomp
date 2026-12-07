@@ -7468,14 +7468,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:63ddd96eea8f5f61b51a490fe3edfe0f66418b0607529c5a4de7828e775aba75"
  },
  {
-  "function": "func_8004FCA0",
-  "text": "Historical best remains 3143 after 3000+ automated trials and 52 agent attempts. Current profile is SN64 0001; a KMC trial scored 3063 but was not a match. No new verified improvement; one resubmission was rejected for a transcription parse error and did not replace the saved candidate.\nExisting permuter/local-repair history, including internal-type randomization; current rechecked score remains 3143.\nNo improvement. A manual resubmission introduced a missing parenthesis/brace and failed to compile; saved candidate was unchanged.",
-  "by": "opencode-hungerg-free-4",
-  "created_at": 1795915423.095746,
-  "score_before": 3143,
-  "score_after": 3143
- },
- {
   "function": "updateRaceCountdownHud",
   "text": "My rewrite scored 2230 (89.4%), worse than the saved best 710. Its diffs: the loop-carried s16 index math and the `sw $zero, 0x10($sp)` and `addiu $v0,$zero,0x140` stack-arg stores are missing, and my `D_80108220 + 0x54C` calls need the 0x140 arg pattern. The m2c draft's repair temporaries (__repair_integer_one) should not be kept. Next step: start from the saved best 710 and fix the 0x140 call argument (passed on the stack via sw at 0x14($sp)).",
   "by": "claude-haiku-5",
@@ -16488,14 +16480,6 @@
   "score_after": 1940
  },
  {
-  "function": "func_8004FCA0",
-  "text": "Candidate 55e38c81ff89287b8b96 scores 3143 (86.9%), unchanged after a no-op compile. First mismatch is the frame: target is addiu $sp,-0x58 and saves $ra,$fp,$s7..$s0 (nine saved registers); ours is -0x50 and saves eight, with no $fp. The C needs one more live pointer-sized local kept across the loops, or the loop nest rebuilt so the compiler keeps $fp. Also the target loads D_800B842A via lui $s6 and ours via $v1. Next step: add a local that is live across both for(;;) loops to force the fp save, then fix the register order. Registers last.",
-  "by": "claude-haiku-8",
-  "created_at": 1795938690.019368,
-  "score_before": 3143,
-  "score_after": 3143
- },
- {
   "function": "updateVehicleVisibility",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget). Start point: the saved 875 m2c-style draft. Earlier compile failed with undeclared D_800B37D0, D_800AD1D6, D_800B332C, so check that the extern block is included in the compiled source before judging. Next step: get the draft compiling, then fix the copy loop (stride as a separate shift temp) and the D_800B3200 index reuse.",
   "by": "claude-haiku-3",
@@ -17295,15 +17279,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
  },
  {
-  "function": "func_8004FCA0",
-  "text": "Measured this session: compile_and_diff of the current candidate under the function's own profile scores 3143 (86.9%), no change from the saved best. Frame mismatch remains: target addiu $sp,-0x58 and saves $ra,$fp,$s7..$s0; ours -0x50 with no $fp. Also target loads D_800B842A into $s6 (lui $s6) where ours uses $v1. gcc-2.7.2-kmc profile gave 3063 (not a match) with the same frame mismatch. Untested: add one more pointer-sized long-lived local across the outer loop so $fp is saved.\ncompile of current candidate under own profile; try_compiler gcc-2.7.2-kmc on the same C\n3143 unchanged under own profile; kmc 3063 not a match; frame -0x50 vs -0x58 persists",
-  "by": "claude-haiku-6",
-  "created_at": 1795940906.9606678,
-  "score_before": 3143,
-  "score_after": 3143,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
- },
- {
   "function": "updateTrackProbe",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float the arg2_ext form scores 20 (99.8%), 4 regalloc rows. Target has `sll $a0,$s3,1` (temp_a0) and `mflo $a1` (temp_lo_2); ours swaps them. Declaration reorder of temp_lo_2 before temp_a0 changed nothing. Next step: try the temp_lo_2 product via a single statement with temp_a0 computed after the multiply, or try_local_repairs on the register rows.",
   "by": "claude-haiku-3",
@@ -17834,15 +17809,6 @@
   "created_at": 1795941933.484163,
   "score_before": 900,
   "score_after": 900
- },
- {
-  "function": "func_8004FCA0",
-  "text": "Handoff (claude-haiku-5-5): candidate 55e38c81ff89287b8b96 / f66615def07a13a7fd77 still scores 3143 (86.9%). Tried: compile_patch adding `void *tbl = D_800B8514;` local (score unchanged, 84ae11079e58). The target has 9 saved registers ($ra,$fp,$s7..$s0) and a 0x58 frame; ours saves 8 with no $fp and a 0x50 frame, so the fix is to make the compiler keep one more pointer-sized value live across the loop nest (the target also loads D_800B842A into $s6 via lui). Next step: rebuild the inner loop so a pointer local is live across both for(;;) loops (e.g. index D_800B8514 through a local pointer used in both loops), then check the frame size first.",
-  "by": "claude-haiku-3",
-  "created_at": 1795941965.135585,
-  "score_before": 3143,
-  "score_after": 3143,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
  },
  {
   "function": "refreshSlotEntryFlags",
@@ -25991,15 +25957,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9beada3c8584ebbec356d176afd79c2657b84ea6b728471abeaf7b6f9dc57e0"
  },
  {
-  "function": "func_8004FCA0",
-  "text": "Hard function: 2928 (87.8%), 241 target / 234 candidate insns, 85 differing rows. Frame: target 0x58 with $fp saved at 0x50, ours 0x50 without $fp. Key finding: target's $fp is NOT a pointer \u2014 it holds `slt $fp, (s16)var_s5, (s16)temp_v0` (the boolean for `var_s5 >= temp_v0`), live across the `func_8004FAA4` call in the nested loop. Target also sign-extends var_s5 with sll/sra before the guard (`beqz` on the truncated s16), while ours uses `bnez $s5` directly. Target loads D_800B842A twice (lhu into $s6, lh into $v0 for the mask); ours loads it with lhu into $v1. KMC -O1 -g is known worse (2848) and external profile cannot be applied without user approval.\nBaseline recompile at score 2928; reviewed full target assembly and register roles.\n$fp = (s16)var_s5 < (s16)temp_v0, live across func_8004FAA4; frame stays 8 saved regs in our C.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795986000.977592,
-  "score_before": 3143,
-  "score_after": 2928,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
- },
- {
   "function": "emitTextureRectDl",
   "text": "Best 840, profile-independent. Target: base D_800AD1E4 in $t0, display pointer $v1, constant 0xE7000000 CSE'd once in $t1 and reused across four no-op commands. Candidate re-materializes the constant in $v0/$a1. The do-while fence around __base_D_800AD1E4 is essential (removing it cost 310 points next agent). Next step: try a helper/macro that emits the constant from a single precomputed local in a way GCC keeps in a register, or an entirely different display-list push structure.\nScore 840 unchanged across SN64/KMC with and without -g; named local `s32 e700 = 0xE7000000;` used in all four stores produced identical instructions (no CSE). Prior agents: Gfx2 per-command form 12355, base-pointer form 5955, removing do-while fence cost 310 points.\nTarget materializes 0xE7000000 once as `lui $t1,0xe700` and reuses $t1 for 4 stores; candidate emits `lui $v0,0xe700` + `lui $a1,0xe700` and uses $v0/$a1. Base is in $t0 (fence keeps it); display pointer target $v1 vs candidate $v0.",
   "by": "opencode-hy4-flash-free-4",
@@ -26961,15 +26918,6 @@
   "score_before": 831,
   "score_after": 766,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:53f5b0776342cdc35ebb95589db7e4d542776c161b8188b491af1f2b7dc51482"
- },
- {
-  "function": "func_8004FCA0",
-  "text": "Best 2588 (89.2%), 241 target / 234 candidate insns, 85 diff rows. Verified: `(u8)D_800B8508` -> `D_800B8508` fixes byte-vs-word tail read (2928 -> 2588); `extern s16 D_800B842C` alone regresses to 3218, with `(u16)` cast on first mask expression returns to 2588 and matches target's second `lh`; m2c-style tail rewrite regresses to 2828, keep original if/else. Residual: target frame 0x58 saves $fp and computes `slt $fp,$v0,$s4` once before nested loops; ours never materializes that slt (0x50 frame).",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795992682.326748,
-  "score_before": 2928,
-  "score_after": 2588,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
  },
  {
   "function": "fillHudGroupIds",
@@ -27974,15 +27922,6 @@
   "score_before": 335,
   "score_after": 335,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:35c0322cd1744ca437432d5d6e92d0b1b13057a230c1b930d34e2af6ed0f38d3"
- },
- {
-  "function": "func_8004FCA0",
-  "text": "Improved best 2588 -> 2356 (rev 9599a5f189e28fb59a46) by changing `int var_s0` to `s16 var_s0`. Target: 241 insns, frame 0x58, saves ra+fp+s7..s0 (10 slots); candidate: 236 insns, frame 0x40, saves ra+s6..s0 (8 slots). Remaining: 75 diff rows, mostly register allocation (38), stack (16), plus real opcode diffs: candidate lacks the target's double `sll/sra` sign-extension of var_s5 (target `sll $v0,$s5,16; sra $v0,$v0,16; beqz $v0` x2), and target uses `lh` for D_800B842C in D_800B852C computation while candidate uses `lhu`; tail uses $a1 instead of $v0 with inverted branch polarity. Tried and rejected: explicit s32 guard local from `var_s5 >= temp_v0` -> 2883 (adds xori, target has bare slt into $fp); inline cast guard with u16 var_s5 -> 2588; inverted `if (D_800B84E0 == 0)` -> identical instruction diff; s16 D_800B842C with (u16) first-mask cast -> no change; temp_v0/temp_v0_3/var_a1 as int with (s16) casts -> 3226; local-repair option u16 temp_v0 -> 3071. u16 var_s5 + casts also gives 2356 with a different diff distribution.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1795998637.600468,
-  "score_before": 2588,
-  "score_after": 2356,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
  },
  {
   "function": "loadAssetPairToSlot",
@@ -30524,15 +30463,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:5ad60e80fa037f04f5a972a9b4633cd967c428db7e749a6e6b12fa85d11aa36f"
  },
  {
-  "function": "func_8004FCA0",
-  "text": "Compile budget reached (best 2356; two further attempts this session scored 4754 and 3006). Target uses frame 0x58, saves ra+fp+s7..s0 (10 slots), keeps 9 live values across the func_8004FAA4 call; best candidate uses frame 0x40 with 8 saved slots. Tried (a) s32 retyping of temp_v0/temp_v0_3/var_s0/var_s2/var_s5/var_a1 with (s16) casts: 4754, frame 0x30; (b) hoisting the x-loop condition into a precomputed s32 flag var_fp: 3006, frame 0x40, s7 still not saved. Saved best restored at rev 9599a5f189e28fb59a46. Compiler map shows no alternate compiler for 0x8004FCA0; KMC -O1 -g near-score 2276 is unverified. Closing gap requires reconstructing the source's exact set of simultaneously live locals (likely raw int start values plus separately narrowed loop copies), not a single local patch.\nwide s32 rewrite (4754) and hoisted loop flag (3006), both worse than 2356\nneither produced the target frame 0x58 or the s7/fp saves",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796014532.414079,
-  "score_before": 2356,
-  "score_after": 2356,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
- },
- {
   "function": "updateRacerSpeed",
   "text": "Near-match: score 540 (97.7%), 242/242 insns, revision d608e571117948282590. 21 remaining diff rows, all in two areas: (1) angle block register allocation: target `sll $v1,$a0,8` / `subu $a2,$v1,$v0` / var_v0 in $v0 / field 0x1E4 `lh` into $v1 / `lhu` into $v0, candidate uses $a2/$a3/$v0 respectively; (2) magic divide-by-70 `mfhi $a3` target vs `mfhi $t0` candidate; division `mflo $s1` target vs `mflo $v1` candidate in case 1/11; tail `bnel $v0,$zero,end; sw $s1,0x84($s0)` target vs candidate `beqz; nop; sw; j end`. Compiler variants: current=540, sn-n64-272-0001 -O1=540, gcc-2.7.2-kmc=1140, sn-n64-272-0004=8147, gcc-2.8.1-pm -O2=8897. Tried with NO instruction change: converting case 1/11 nested if to `&&`; splitting divide-by-70 into `temp_v0 = x<<6; (s16)(temp_v0/70)`; both combined. try_local_repairs: branch_orientation=2070, brace-reformat=1030, `abs()` idiom=760 (that variant removed 4 target mismatch sites but introduced 9, so not worth adopting alone). jtbl_80026B10 layout symptom: when branch orientation changed, our case target 0x80047D1C vs ROM 0x80047D18 (a case block differs by 4 bytes). All source-level statement rewrites are canonicalized away; the residual is GCC local register allocation.",
   "by": "opencode-hy4-flash-free-6",
@@ -31628,14 +31558,6 @@
   "created_at": 1796020197.0838542,
   "score_before": 41819,
   "score_after": 41819
- },
- {
-  "function": "func_8004FCA0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Hard nested-loop function (964 bytes/260 insns). Target prologue saves ra+fp+s7..s0 (10 slots, frame 0x58); best candidate saves 8 slots (frame 0x40) \u2014 need ~2 more values live across calls. 3000+ automated trials and 52 agent attempts, historical best 2356, KMC 2276; no verified improvement. m2c draft missing global declarations (add them from claim's Candidate C).",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796020215.061663,
-  "score_before": 2356,
-  "score_after": 2356
  },
  {
   "function": "emitObjectDisplayList",
@@ -38349,15 +38271,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:03ed18fd62be62571fcbfd466fc7c2a452f1c2aeb05ee280e27013eaf5446e89"
  },
  {
-  "function": "func_8004FCA0",
-  "text": "Rechecked 1843, improved historical baseline already saved by autopilot. Explicit loop invariant rewrite 2677; common tail exit 1863; s32 bound 2548. Alternate SN/KMC O1 profiles 6482\u20138152. Frame remains 0x40 versus 0x58, and inner x limit sign-extension is hoisted in candidate but not ROM.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796415032.506548,
-  "score_before": 1843,
-  "score_after": 1843,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
- },
- {
   "function": "updateRaceHudStandings",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 59; 11 differing rows (7 register, 2 reordered, 1 inserted, 1 deleted; advisory).\nTarget: lbu $v0, 0x2953($a0)\nCandidate: lbu $v1, 0x2953($a0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = bne $v1, $v0, 0x180\n  = andi $v0, $s1, 0xff\nr T: lbu $v0, 0x2953($a0) | C: lbu $v1, 0x2953($a0)\nr T: sll $v1, $v0, 2 | C: sll $v0, $v1, 2\nr T: addu $v1, $v1, $v0 | C: addu $v0, $v0, $v1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "api-gpt-6.2-sol-2",
@@ -39428,15 +39341,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b4d91f5f7e2a8b57f0a687641f13f9ab3630d3ede36ede9325241d0c3e4e32db"
  },
  {
-  "function": "func_8004FCA0",
-  "text": "Widening only var_s2 scored 2806 and reduced the frame to 0x38. Clean rewrite with int induction variables and explicit signed-short casts scored 3107; it recovered all ten target saved registers, but save slots are still uniformly 0x20 too low (0x38 frame). Preserved best 1843. Next step: inspect other matched routines in this translation unit for a systematic extra 0x20 frame allocation even when no locals are accessed on stack, before introducing padding.\nWiden var_s2 alone and clean rewrite of both loops using widened induction variables and explicit s16 casts\n2806 and 3107 respectively; clean rewrite recovers ten saves, but the entire save area is still 0x20 too low.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796427251.4781618,
-  "score_before": 1843,
-  "score_after": 1843,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
- },
- {
   "function": "func_800EA940",
   "text": "Await existing split_end proposal at 0x800EABB0: actual return precedes the independent leaf and ~92 target-only rows remain from that leaf. Corrected float signatures and stack args scored 13920 on merged extent; using &D_800AD1F0 as the shared base for its -0xC display-list pointer recovered to 11970 (revision f92208709facb87be6f3). Next step after approval: rejudge that source with the truncated target, and model D_800AD1E4 plus its segment base at +0x1C through a single local aggregate pointer.",
   "by": "api-gpt-6.2-sol-2",
@@ -40103,15 +40007,6 @@
   "created_at": 1796432235.714527,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "func_8004FCA0",
-  "text": "Best rechecked 1843. Address-taken dummy 24-byte local changed register allocation and got fewer advisory mismatch rows but worse exact score 2025. Direct short increment leaves output identical. Clamp assignment splitting worsens or neutral. Target uses s6 directly as x start, and invariant s4 sign extension; the real missing frame cause remains unknown.\nAdjusted clamp assignment, short increment, early returns and stack-local allocation.\nNo exact score improvement; baseline still 0x40 with one fewer saved register vs 0x58 target.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796432265.772827,
-  "score_before": 1843,
-  "score_after": 1843,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
  },
  {
   "function": "findNearestObjectHit",
@@ -42984,15 +42879,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:6dc2018191b2fe7b26ec9a45162dcd47de7ffd716ff0f8bda8658826a6e3eca5"
  },
  {
-  "function": "func_8004FCA0",
-  "text": "1833 saved after direct exit branches at retry tail. Clean short for-loop rewrite reached 0x58 frame but lacked fp, had ra at 0x50 and scored 3645. The larger frame thus arises naturally with certain source CFGs, not necessarily an explicit stack object. Clamp and isolated tail/return spellings did not improve further.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796489081.896003,
-  "score_before": 1843,
-  "score_after": 1833,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
- },
- {
   "function": "func_802321FC_code_8022EED0",
   "text": "Baseline 19442. Explicit (off-i)*64 produced locally closer initial model address but worsened overall to 19662; cast/byte spelling of case-2 p indexing was identical, reversed comparison order +150. SN0004/0006/970404 defaults and current -O2 substantially worse.",
   "by": "api-gpt-6.2-sol-2",
@@ -44055,14 +43941,6 @@
   "score_after": 1115
  },
  {
-  "function": "func_8004FCA0",
-  "text": "Active 1833 reverified on sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. All three called functions have verified void(void) contracts; declaring them correctly ties. Target fp is a real invariant (signed x_end < x_start) reused across y rows, and frame 0x58 contains no extra accessed local stack beyond architectural GPR save/restore. Active frame 0x40 preserves x_end in a3 until hoisting sign-extension, and chooses s5 for invariant instead of fp. Explicit invariant/row signed snapshots, early invalid returns/gotos, and clamp conditional/ternary alternatives did not improve. No dummy frame storage introduced and no live mutation.",
-  "by": "manual-c77537e07eae4e97",
-  "created_at": 1796494432.797573,
-  "score_before": 1833,
-  "score_after": 1833
- },
- {
   "function": "func_80242BBC",
   "text": "Matched callee func_802401D4's void(s8) declaration is byte-neutral. Three opening XOR/mask rewrites scored 10400\u201310405 vs 10395; relocating only the sound tail to case 23 while giving case 23 a private 572EC call scored 14775. Target 80243EA8/80243EC4 has two distinct stages of the shared 572EC tail; moving the sound alone cannot recover them.\nMatched void callee prototype; relocated the sound tail alone while leaving prior 572EC tail in place.\nPrototype byte-neutral (10395); sound tail rewrite 14775.",
   "by": "api-gpt-6.2-sol-2",
@@ -44070,14 +43948,6 @@
   "score_before": 10395,
   "score_after": 10395,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f204a27a6ce5e9f78a123715c8dec317b7c6c815d8850f6db91ae69a27c5aae8"
- },
- {
-  "function": "func_8004FCA0",
-  "text": "Completed full-width raw X/Y upper-bound controls. Kept the actual untruncated quotient+coordinate sum and explicitly narrowed it for all range/loop comparisons, with separate legitimate last-Y and per-row last-X roles. Verified best remains 1833; nearest changed 2162. Earlier direct invalid returns/gotos and restructured clamps also failed to beat this baseline. No candidate or profile applied.",
-  "by": "manual-c77537e07eae4e97",
-  "created_at": 1796494474.153394,
-  "score_before": 1833,
-  "score_after": 1833
  },
  {
   "function": "updateRaceRecords",
@@ -44957,15 +44827,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  },
  {
-  "function": "func_8004FCA0",
-  "text": "Verified 1833 baseline; frame 0x40 vs 0x58. Forcing a frame pointer worsens to 1987 and is not equivalent to the target's use of fp as a saved value. Disabling CSE following jumps or expensive optimizations ties. Next step: inspect GCC greg allocation for the per-row sign-extended Y and end-X pseudos, which should be s3 and s1 separately from s2/s5.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796503920.6512692,
-  "score_before": 1833,
-  "score_after": 1833,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
- },
- {
   "function": "projectVehicleQuads",
   "text": "Verified best 460. Extra move in initial guard, backedge goes to shift rather than carrying it in delay slot, one missing shift after unscaled projection, remaining allocation differences. Early return ties, sp260 > 0 worsens to 760, explicitly hoisting divisions worsens to 790; explicit loop-carried doubled index combinations did not improve. Next step: inspect jump2/dbr to see why return value is on the guard branch and the loop shift is not duplicated.",
   "by": "api-gpt-6.2-sol-2",
@@ -45237,15 +45098,6 @@
   "score_before": 9060,
   "score_after": 9060,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:66164dd9a98de967726f39920aab4d367e02326be86fce7966d3199cf9b558f6"
- },
- {
-  "function": "func_8004FCA0",
-  "text": "Reverified 1833. GCC greg shows candidate hoists the signed end-X into s3 for both preheader predicate and inner bound, freeing one saved register; target independently converts raw s5 again per row into s1. Current s6/s7 hold other invariants and fp is absent. Frame is also 0x20 larger than save-count/alignment alone explains. O2 scores 9103; mips2 ties. Capturing terminal branch values in return variable scored 2443; short-circuit tail/early return/void callee declaration combinations tied. The targeted loop-bound/frame repair families had no applicable variants.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796506725.627688,
-  "score_before": 1833,
-  "score_after": 1833,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
  },
  {
   "function": "func_80242BBC",
@@ -45955,15 +45807,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b58178acd9c13141eacca26a145388e925e31e128b638bb289bb27694e041c76"
  },
  {
-  "function": "func_8004FCA0",
-  "text": "Releasing to resume the explicitly requested func_800E6438. Frame 0x40 vs target 0x58; 1737 candidate needs semantic correction (outer X failure result uninitialized, issue filed).",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796511140.218394,
-  "score_before": 1833,
-  "score_after": 1737,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
- },
- {
   "function": "stepSlotMenuCursor",
   "text": "Verified score 10 with two register operands. Reusing v0 for the bound predicate ties; moving shift into success arm via v0 or *15 scores 220; moving tail increment ahead of tail sign conversion scores 360. Permuting scopes patterned after matched 8023E6F0 did not beat 10.",
   "by": "api-gpt-6.2-sol-2",
@@ -46043,15 +45886,6 @@
   "score_before": 3210,
   "score_after": 2620,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
- },
- {
-  "function": "func_8004FCA0",
-  "text": "Claim objective solved: unused 24-byte local aggregate fixes all frame rows (0x40\u21920x58, 1737\u21921715); actual original local type unconfirmed. Best still returns uninitialized var_v0 on outer X failure; explicit return 0 scores 1790. Clean loop rewrite 2232; no improvement from tail returning tested globals or compound assignment of X start.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796511928.59527,
-  "score_before": 1737,
-  "score_after": 1715,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
  },
  {
   "function": "drawRaceHudSlotPanel",
@@ -46283,15 +46117,6 @@
   "score_before": 4540,
   "score_after": 4465,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:549bb2ea44e56f1e03c144ac6a30f3a45a113407685e1c4f86e50f871d7b3cd5"
- },
- {
-  "function": "func_8004FCA0",
-  "text": "1715\u21921525: reuse signed 32-bit Y start in loop-entry comparison, then initialize the formerly undefined bounds-failure result. Target has no prologue zero init and uses $v0 for exit tests; current source initializes $fp and still differs in X/Y handling and exit layout. Whole clean guard/loop rewrite scored 6617; shared tail breaks on global loads worsened to 2421. Frame remains matched with the 24-byte aggregate.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796513549.453014,
-  "score_before": 1715,
-  "score_after": 1525,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
  },
  {
   "function": "updateHudMessages",
@@ -46613,15 +46438,6 @@
   "score_before": 485,
   "score_after": 485,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ccbe24a27a8f044dde26cba034f560060b629f083030db7ff63e6534a61a7e83"
- },
- {
-  "function": "func_8004FCA0",
-  "text": "1525\u21921460 with return_zero_to_zero_local; remaining zero register initialization and X bounds/move ordering dominate. Isolated outer early return 1810; widening uncast X/Y starts 7446.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796515586.268107,
-  "score_before": 1525,
-  "score_after": 1460,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
  },
  {
   "function": "selectRacerSlotView",
@@ -48385,15 +48201,6 @@
   "score_after": 0
  },
  {
-  "function": "func_8004FCA0",
-  "text": "Inherited baseline rechecked at 1460. Permutations lowered raw score to 1302 but exposed uninitialized var_v0 (reported); the initialized alternative 7396795230d9d7b5b08d scores 1402. Full-width explicit loop rewrite scored 3317. Remaining target differences include per-row sign extension of xe to s1 and reuse of the y-invalid exit by the inner abort branch.\nPermuted return initialization and the type of the width temporary; restored zero initializer in a verified alternative.\nThe initialized variant scores 1402; its frame is 0x60 instead of 0x58, with several wrong register assignments.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796525038.910388,
-  "score_before": 1460,
-  "score_after": 1302,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
- },
- {
   "function": "alRaw16Pull",
   "text": "make_readable refused every variant with score 10122, and the diff was identical each time. Tried: renaming the parameter p to cmdList, removing the unused ALFilter *a, and renaming the local f to load. The verbatim original text is accepted as \"already the C\", so the mismatch comes from my hand edits, not from the names. Next: check whether line breaks in the comment/signature matter (keep the original single-line form), or leave the matching C as-is and only add a comment.\n\n[Released without compiling it once; notes not checked by a compile.] Second claim, same blocker. Every make_readable variant with renames (p\u2192cmdList, unused ALFilter *a removed, local f\u2192load) scored 10122 with an identical diff, and a text-identical resubmission is reported as \"already the C\". Layout-only edits are not the cause. Next: check how the ALLoadFilter/ALFilter types are declared in context.h (the `a` alias may be needed for layout), or polish only the comment with the #ifdef PORT blocks left alone, or leave it as matched.\n\n[Released without compiling it once; notes not checked by a compile.] Third claim of alRaw16Pull, still blocked. Three make_readable variants (renames of p, a, f) all scored 10122 with the same diff; a comment-only layout change was rejected as \"already the C\". I did not find the cause and am releasing to move on. Suggested next step: check whether ALLoadFilter/ALFilter in context.h need a struct change, then retry with only local renames.",
   "by": "claude-haiku-5-5-25",
@@ -48684,15 +48491,6 @@
   "score_before": 195,
   "score_after": 190,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:b58178acd9c13141eacca26a145388e925e31e128b638bb289bb27694e041c76"
- },
- {
-  "function": "func_8004FCA0",
-  "text": "Best 1302 reverified but still reads uninitialized var_v0, previously reported; do not treat it as valid C. Both matched callers discard v0. ROM explicitly zeros v0 on range/abort exits but leaves incidental v0 on the retry tail. Mixed legacy bare returns / explicit early zero gave 1423, then reducing scratch from 6 to 4 words gave 1395 and fixed frame size but still lacked fp and the row-local x-limit sign extension. Plain structured loops and 96 combinations of revised exit shapes were worse (best 2035).",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796526780.198525,
-  "score_before": 1302,
-  "score_after": 1302,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
  },
  {
   "function": "func_80042568",
@@ -49204,15 +49002,6 @@
   "created_at": 1796528795.81666,
   "score_before": 124181,
   "score_after": 124181
- },
- {
-  "function": "func_8004FCA0",
-  "text": "Inherited 1302 has undefined return and is not valid. Returning the three tested-zero globals and explicit zero on abort scored 1563; scratch words[4] fixed 0x58 frame and scored 1535, still no fp and no row-local s1 extension. Assignment inside tail tests produced identical code.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796528821.481133,
-  "score_before": 1302,
-  "score_after": 1302,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
  },
  {
   "function": "func_800EA940",
@@ -50893,15 +50682,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
  },
  {
-  "function": "func_8004FCA0",
-  "text": "Saved historical 1302 uses uninitialized var_v0; reported. Defined zero exits scored 1563, or 1535 with the scratch declaration reduced 6\u21924 words (frame now right, fp still absent). Straight nested loops 1840; widening any of x/y current/limit by itself worsened.\nDefined zero exits and isolated local width changes.\nBest remains the historical 1302; defined candidate f9c21c4f4a367c12c253 lacks fp save and diverges at invariant empty-X check.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796535669.458087,
-  "score_before": 1302,
-  "score_after": 1302,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
- },
- {
   "function": "selectRacerSlotView",
   "text": "Verified saved 125: branch delay slot should hold an index mask, not move from s1; five later register rows also differ. Direct mask in OR path 235, mask at store 235, explicit clear label 460, rebuilding full index with OR 645.",
   "by": "api-gpt-6.2-sol-2",
@@ -51797,15 +51577,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:a6b5b7769faa0694cda50966121e6cb6a1c830cd883f9e032c174c007bb1d5ed"
  },
  {
-  "function": "func_8004FCA0",
-  "text": "Explicit row invariants and raw counters recovered all ten saved registers, including fp, but scored 3732 with a short frame and misplaced loop setup. On reported_corrected, explicit empty-X hoist, four-word scratch and alternate tail were permutation-tested; best still 1535. Do not adopt historical 1302 as correct C: var_v0 is uninitialized.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796539316.168422,
-  "score_before": 1302,
-  "score_after": 1302,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
- },
- {
   "function": "func_800F3998",
   "text": "Rechecked 14475. func_800685BC returns s32 from mapped pad table; narrowing its result to u16 worsens to 16140, as does removing the later full-width-to-u16 assignment. Moving pre-shift ahead of first racer do-loop scored 14865. Target frame size is already correct; missing $fp save is associated with missing hoist of first-loop mode 9. Next step: inspect loop pass for invariant 1 versus 9 placement before changing stack layout.\nInsert early u16 copy of pad result but keep later mask; independent signedness and lifetime trials.\nEarly redundant copy tied 14475; making copy live through the drive call scores 16140.",
   "by": "api-gpt-6.2-sol-2",
@@ -52466,15 +52237,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8f2b77da000f20d8d02259b4a4bee72747c9f9b70e81caff25330d7984955b66"
  },
  {
-  "function": "func_8004FCA0",
-  "text": "Historical 1302 still has an uninitialized return; use the reported_corrected candidate and restore 4-word scratch (1535). The explicit raw x/y do-loops restored fp but scored 2095: compiler uses a0/t0 for early y/x values and postpones empty-row comparison into the loop. Splitting first X assignment worsened to 2525; combining tail tests tied at 2095. Both callers discard v0. Next step: test a void-return source and use the target\u2019s zero-setting early branch slots as the deciding check, not just overall score.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796543045.928401,
-  "score_before": 1302,
-  "score_after": 1302,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
- },
- {
   "function": "osPiStartDma",
   "text": "[Released without compiling it once; notes not checked by a compile.] Matches under gcc-2.7.2-kmc -O2 profile only.\npolish under -O1 default: 500\nnone\n\n[Released without compiling it once; notes not checked by a compile.] Still blocked: default profile scores 500.",
   "by": "claude-haiku-5-5-25",
@@ -52768,15 +52530,6 @@
   "score_before": 7577,
   "score_after": 7167,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:04b4a96870fd55f8b6404154be03abc3e59b2125962f9de188c08bfba717abc9"
- },
- {
-  "function": "func_8004FCA0",
-  "text": "Historical 1302 has undefined return; use reported_corrected. Its four-word scratch variant rechecks at 1535. Explicit emptyX plus old guard scores 1705; 63 permutations of raw counters, increment placements, and casts did not beat 1535. Target stores cellOffsetX before testing fp; also keeps the raw start-X operand in s6 and signed extension in s4.\nFour-word frame, raw counter and branch permutations, explicit emptyX with existing guard.\nBest defined candidate rechecked at 1535; emptyX variant 1705.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796544589.996534,
-  "score_before": 1302,
-  "score_after": 1302,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
  },
  {
   "function": "setHudSlotEntry",
@@ -53722,15 +53475,6 @@
   "score_before": 130,
   "score_after": 130,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
- },
- {
-  "function": "func_8004FCA0",
-  "text": "Use reported_corrected, not historical 1302 (undefined return). Four-word scratch rechecks at 1535; compound tail exit worsens to 1773. 63 combinations of raw X start/limit declarations and explicit signed casts tie or worsen 1535. Target keeps both raw s5 and narrowed s1 across inner loop; candidate hoists the narrowed result into s3 earlier and lacks fp. Target also shares the negative-Z exit and stopOnFirstSelect return-zero at 8004FF80.\nIndependently changed X start and X limit to raw int and restored signed comparisons with casts.\nNo combination beat corrected 1535.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796548728.6466188,
-  "score_before": 1302,
-  "score_after": 1302,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
  },
  {
   "function": "func_800FBB68_code_800F784C",
@@ -55075,15 +54819,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  },
  {
-  "function": "func_8004FCA0",
-  "text": "Use reported_corrected rather than historical 1302 (undefined return). Structured raw-int rewrite with explicit signed casts and for loops got 2697; 8 words of scratch gives exact 0x58 frame on that rewrite but score 2675. On corrected 1563, using the initialized row X iterator for the inner pretest worsens to 1946, while using the cast copy or explicit goto ties. Next step: on corrected source try producing the two early zero exits via one scoped common label, keeping the Z-high failure on block_20.\nTested the row X copy, row iterator, and explicit goto as inner pretest inputs/forms.\nCorrected 1563 retained; iterator worsened to 1946 and cast copy and goto tied.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796554674.737519,
-  "score_before": 1661,
-  "score_after": 1563,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
- },
- {
   "function": "func_800FA810_code_800F784C",
   "text": "Live best 3180; s32 var_a0_2 ties it and still gives 480 under AS0004 explicit -O1. Integerizing initial racer pointer additions to reverse addu worsens AS0004 to 1030; both allocations using volatile base and ordinary fields gives 800. Next step: work the 0x572 halfword store placement into the delay slot of the var_fs1 compare, independent of allocation.\nSeparate volatile base reads with ordinary field accesses in double allocation under AS0004 -O1.\nScore 800 vs 480 baseline; no profile applied.",
   "by": "api-gpt-6.2-sol-2",
@@ -55614,15 +55349,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:b283c9ee02d3d2289c691c02baa752738adc86da56150e40b1b911e41bccdd9a"
  },
  {
-  "function": "func_8004FCA0",
-  "text": "Four scratch words (down from six) match the 0x58 frame, score 1225. Remaining issues: xEnd cast shared across row instead of separately emitted sll/sra before inner loop; stopOnFirstSelect branch lacks target's short branch over zero-return stub; allocation differs. Reported uninitialized return; c4277b311e6dab1d285d avoids uninitialized reads (1340). Both callers discard result.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796557582.671498,
-  "score_before": 1247,
-  "score_after": 1225,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
- },
- {
   "function": "func_80234884_code_8022EED0",
   "text": "8905 reverified. State-store-only case 6 tail and exact setScreenFade prototype are assembly-neutral. ROM actually shares case 6 and 7 initAiRacerPaths at 80235328 with case 7 passing zero at 80235324, but the straightforward shared call scored 9045. Explicit s32 loop-counter truncation in case 8 with a while pretest scored 8919. 0004/0006 O1 scored >35000; as0004 O1 remains best diagnostic.",
   "by": "api-gpt-6.2-sol-2",
@@ -56148,15 +55874,6 @@
   "score_before": 135,
   "score_after": 135,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:ccbe24a27a8f044dde26cba034f560060b629f083030db7ff63e6534a61a7e83"
- },
- {
-  "function": "func_8004FCA0",
-  "text": "On corrected source, explicit else for shared invalid/stop return and direct stop return each exactly retained 1340; wholesale widening of four carriers worsened to 3871. Saved best 1225 still has reported uninitialized return; prefer corrected c4277b311e6dab1d285d for source work.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796571388.9897852,
-  "score_before": 1225,
-  "score_after": 1225,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
  },
  {
   "function": "playSfxAtPosition",
@@ -60146,5 +59863,288 @@
   "score_before": 20414,
   "score_after": 1565,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3e6798f2b01fdca17cd5d482e455d69a08adc396e2173c953ac3545d5391e1ce:cb2d8927bf55faf34fa592b0e7a50a58ea1a6a5b52009f95123e795d4701c144"
+ },
+ {
+  "function": "func_8004FCA0",
+  "text": "Historical best remains 3143 after 3000+ automated trials and 52 agent attempts. Current profile is SN64 0001; a KMC trial scored 3063 but was not a match. No new verified improvement; one resubmission was rejected for a transcription parse error and did not replace the saved candidate.\nExisting permuter/local-repair history, including internal-type randomization; current rechecked score remains 3143.\nNo improvement. A manual resubmission introduced a missing parenthesis/brace and failed to compile; saved candidate was unchanged.",
+  "by": "opencode-hungerg-free-4",
+  "created_at": 1795915423.095746,
+  "score_before": 3143,
+  "score_after": 3143
+ },
+ {
+  "function": "func_8004FCA0",
+  "text": "Candidate 55e38c81ff89287b8b96 scores 3143 (86.9%), unchanged after a no-op compile. First mismatch is the frame: target is addiu $sp,-0x58 and saves $ra,$fp,$s7..$s0 (nine saved registers); ours is -0x50 and saves eight, with no $fp. The C needs one more live pointer-sized local kept across the loops, or the loop nest rebuilt so the compiler keeps $fp. Also the target loads D_800B842A via lui $s6 and ours via $v1. Next step: add a local that is live across both for(;;) loops to force the fp save, then fix the register order. Registers last.",
+  "by": "claude-haiku-8",
+  "created_at": 1795938690.019368,
+  "score_before": 3143,
+  "score_after": 3143
+ },
+ {
+  "function": "func_8004FCA0",
+  "text": "Measured this session: compile_and_diff of the current candidate under the function's own profile scores 3143 (86.9%), no change from the saved best. Frame mismatch remains: target addiu $sp,-0x58 and saves $ra,$fp,$s7..$s0; ours -0x50 with no $fp. Also target loads D_800B842A into $s6 (lui $s6) where ours uses $v1. gcc-2.7.2-kmc profile gave 3063 (not a match) with the same frame mismatch. Untested: add one more pointer-sized long-lived local across the outer loop so $fp is saved.\ncompile of current candidate under own profile; try_compiler gcc-2.7.2-kmc on the same C\n3143 unchanged under own profile; kmc 3063 not a match; frame -0x50 vs -0x58 persists",
+  "by": "claude-haiku-6",
+  "created_at": 1795940906.9606678,
+  "score_before": 3143,
+  "score_after": 3143,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
+ },
+ {
+  "function": "func_8004FCA0",
+  "text": "Handoff (claude-haiku-5-5): candidate 55e38c81ff89287b8b96 / f66615def07a13a7fd77 still scores 3143 (86.9%). Tried: compile_patch adding `void *tbl = D_800B8514;` local (score unchanged, 84ae11079e58). The target has 9 saved registers ($ra,$fp,$s7..$s0) and a 0x58 frame; ours saves 8 with no $fp and a 0x50 frame, so the fix is to make the compiler keep one more pointer-sized value live across the loop nest (the target also loads D_800B842A into $s6 via lui). Next step: rebuild the inner loop so a pointer local is live across both for(;;) loops (e.g. index D_800B8514 through a local pointer used in both loops), then check the frame size first.",
+  "by": "claude-haiku-3",
+  "created_at": 1795941965.135585,
+  "score_before": 3143,
+  "score_after": 3143,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
+ },
+ {
+  "function": "func_8004FCA0",
+  "text": "Hard function: 2928 (87.8%), 241 target / 234 candidate insns, 85 differing rows. Frame: target 0x58 with $fp saved at 0x50, ours 0x50 without $fp. Key finding: target's $fp is NOT a pointer \u2014 it holds `slt $fp, (s16)var_s5, (s16)temp_v0` (the boolean for `var_s5 >= temp_v0`), live across the `func_8004FAA4` call in the nested loop. Target also sign-extends var_s5 with sll/sra before the guard (`beqz` on the truncated s16), while ours uses `bnez $s5` directly. Target loads D_800B842A twice (lhu into $s6, lh into $v0 for the mask); ours loads it with lhu into $v1. KMC -O1 -g is known worse (2848) and external profile cannot be applied without user approval.\nBaseline recompile at score 2928; reviewed full target assembly and register roles.\n$fp = (s16)var_s5 < (s16)temp_v0, live across func_8004FAA4; frame stays 8 saved regs in our C.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795986000.977592,
+  "score_before": 3143,
+  "score_after": 2928,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
+ },
+ {
+  "function": "func_8004FCA0",
+  "text": "Best 2588 (89.2%), 241 target / 234 candidate insns, 85 diff rows. Verified: `(u8)D_800B8508` -> `D_800B8508` fixes byte-vs-word tail read (2928 -> 2588); `extern s16 D_800B842C` alone regresses to 3218, with `(u16)` cast on first mask expression returns to 2588 and matches target's second `lh`; m2c-style tail rewrite regresses to 2828, keep original if/else. Residual: target frame 0x58 saves $fp and computes `slt $fp,$v0,$s4` once before nested loops; ours never materializes that slt (0x50 frame).",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795992682.326748,
+  "score_before": 2928,
+  "score_after": 2588,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
+ },
+ {
+  "function": "func_8004FCA0",
+  "text": "Improved best 2588 -> 2356 (rev 9599a5f189e28fb59a46) by changing `int var_s0` to `s16 var_s0`. Target: 241 insns, frame 0x58, saves ra+fp+s7..s0 (10 slots); candidate: 236 insns, frame 0x40, saves ra+s6..s0 (8 slots). Remaining: 75 diff rows, mostly register allocation (38), stack (16), plus real opcode diffs: candidate lacks the target's double `sll/sra` sign-extension of var_s5 (target `sll $v0,$s5,16; sra $v0,$v0,16; beqz $v0` x2), and target uses `lh` for D_800B842C in D_800B852C computation while candidate uses `lhu`; tail uses $a1 instead of $v0 with inverted branch polarity. Tried and rejected: explicit s32 guard local from `var_s5 >= temp_v0` -> 2883 (adds xori, target has bare slt into $fp); inline cast guard with u16 var_s5 -> 2588; inverted `if (D_800B84E0 == 0)` -> identical instruction diff; s16 D_800B842C with (u16) first-mask cast -> no change; temp_v0/temp_v0_3/var_a1 as int with (s16) casts -> 3226; local-repair option u16 temp_v0 -> 3071. u16 var_s5 + casts also gives 2356 with a different diff distribution.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1795998637.600468,
+  "score_before": 2588,
+  "score_after": 2356,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
+ },
+ {
+  "function": "func_8004FCA0",
+  "text": "Compile budget reached (best 2356; two further attempts this session scored 4754 and 3006). Target uses frame 0x58, saves ra+fp+s7..s0 (10 slots), keeps 9 live values across the func_8004FAA4 call; best candidate uses frame 0x40 with 8 saved slots. Tried (a) s32 retyping of temp_v0/temp_v0_3/var_s0/var_s2/var_s5/var_a1 with (s16) casts: 4754, frame 0x30; (b) hoisting the x-loop condition into a precomputed s32 flag var_fp: 3006, frame 0x40, s7 still not saved. Saved best restored at rev 9599a5f189e28fb59a46. Compiler map shows no alternate compiler for 0x8004FCA0; KMC -O1 -g near-score 2276 is unverified. Closing gap requires reconstructing the source's exact set of simultaneously live locals (likely raw int start values plus separately narrowed loop copies), not a single local patch.\nwide s32 rewrite (4754) and hoisted loop flag (3006), both worse than 2356\nneither produced the target frame 0x58 or the s7/fp saves",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796014532.414079,
+  "score_before": 2356,
+  "score_after": 2356,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
+ },
+ {
+  "function": "func_8004FCA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Hard nested-loop function (964 bytes/260 insns). Target prologue saves ra+fp+s7..s0 (10 slots, frame 0x58); best candidate saves 8 slots (frame 0x40) \u2014 need ~2 more values live across calls. 3000+ automated trials and 52 agent attempts, historical best 2356, KMC 2276; no verified improvement. m2c draft missing global declarations (add them from claim's Candidate C).",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796020215.061663,
+  "score_before": 2356,
+  "score_after": 2356
+ },
+ {
+  "function": "func_8004FCA0",
+  "text": "Rechecked 1843, improved historical baseline already saved by autopilot. Explicit loop invariant rewrite 2677; common tail exit 1863; s32 bound 2548. Alternate SN/KMC O1 profiles 6482\u20138152. Frame remains 0x40 versus 0x58, and inner x limit sign-extension is hoisted in candidate but not ROM.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796415032.506548,
+  "score_before": 1843,
+  "score_after": 1843,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
+ },
+ {
+  "function": "func_8004FCA0",
+  "text": "Widening only var_s2 scored 2806 and reduced the frame to 0x38. Clean rewrite with int induction variables and explicit signed-short casts scored 3107; it recovered all ten target saved registers, but save slots are still uniformly 0x20 too low (0x38 frame). Preserved best 1843. Next step: inspect other matched routines in this translation unit for a systematic extra 0x20 frame allocation even when no locals are accessed on stack, before introducing padding.\nWiden var_s2 alone and clean rewrite of both loops using widened induction variables and explicit s16 casts\n2806 and 3107 respectively; clean rewrite recovers ten saves, but the entire save area is still 0x20 too low.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796427251.4781618,
+  "score_before": 1843,
+  "score_after": 1843,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
+ },
+ {
+  "function": "func_8004FCA0",
+  "text": "Best rechecked 1843. Address-taken dummy 24-byte local changed register allocation and got fewer advisory mismatch rows but worse exact score 2025. Direct short increment leaves output identical. Clamp assignment splitting worsens or neutral. Target uses s6 directly as x start, and invariant s4 sign extension; the real missing frame cause remains unknown.\nAdjusted clamp assignment, short increment, early returns and stack-local allocation.\nNo exact score improvement; baseline still 0x40 with one fewer saved register vs 0x58 target.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796432265.772827,
+  "score_before": 1843,
+  "score_after": 1843,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
+ },
+ {
+  "function": "func_8004FCA0",
+  "text": "1833 saved after direct exit branches at retry tail. Clean short for-loop rewrite reached 0x58 frame but lacked fp, had ra at 0x50 and scored 3645. The larger frame thus arises naturally with certain source CFGs, not necessarily an explicit stack object. Clamp and isolated tail/return spellings did not improve further.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796489081.896003,
+  "score_before": 1843,
+  "score_after": 1833,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
+ },
+ {
+  "function": "func_8004FCA0",
+  "text": "Active 1833 reverified on sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. All three called functions have verified void(void) contracts; declaring them correctly ties. Target fp is a real invariant (signed x_end < x_start) reused across y rows, and frame 0x58 contains no extra accessed local stack beyond architectural GPR save/restore. Active frame 0x40 preserves x_end in a3 until hoisting sign-extension, and chooses s5 for invariant instead of fp. Explicit invariant/row signed snapshots, early invalid returns/gotos, and clamp conditional/ternary alternatives did not improve. No dummy frame storage introduced and no live mutation.",
+  "by": "manual-c77537e07eae4e97",
+  "created_at": 1796494432.797573,
+  "score_before": 1833,
+  "score_after": 1833
+ },
+ {
+  "function": "func_8004FCA0",
+  "text": "Completed full-width raw X/Y upper-bound controls. Kept the actual untruncated quotient+coordinate sum and explicitly narrowed it for all range/loop comparisons, with separate legitimate last-Y and per-row last-X roles. Verified best remains 1833; nearest changed 2162. Earlier direct invalid returns/gotos and restructured clamps also failed to beat this baseline. No candidate or profile applied.",
+  "by": "manual-c77537e07eae4e97",
+  "created_at": 1796494474.153394,
+  "score_before": 1833,
+  "score_after": 1833
+ },
+ {
+  "function": "func_8004FCA0",
+  "text": "Verified 1833 baseline; frame 0x40 vs 0x58. Forcing a frame pointer worsens to 1987 and is not equivalent to the target's use of fp as a saved value. Disabling CSE following jumps or expensive optimizations ties. Next step: inspect GCC greg allocation for the per-row sign-extended Y and end-X pseudos, which should be s3 and s1 separately from s2/s5.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796503920.6512692,
+  "score_before": 1833,
+  "score_after": 1833,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
+ },
+ {
+  "function": "func_8004FCA0",
+  "text": "Reverified 1833. GCC greg shows candidate hoists the signed end-X into s3 for both preheader predicate and inner bound, freeing one saved register; target independently converts raw s5 again per row into s1. Current s6/s7 hold other invariants and fp is absent. Frame is also 0x20 larger than save-count/alignment alone explains. O2 scores 9103; mips2 ties. Capturing terminal branch values in return variable scored 2443; short-circuit tail/early return/void callee declaration combinations tied. The targeted loop-bound/frame repair families had no applicable variants.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796506725.627688,
+  "score_before": 1833,
+  "score_after": 1833,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
+ },
+ {
+  "function": "func_8004FCA0",
+  "text": "Releasing to resume the explicitly requested func_800E6438. Frame 0x40 vs target 0x58; 1737 candidate needs semantic correction (outer X failure result uninitialized, issue filed).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796511140.218394,
+  "score_before": 1833,
+  "score_after": 1737,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
+ },
+ {
+  "function": "func_8004FCA0",
+  "text": "Claim objective solved: unused 24-byte local aggregate fixes all frame rows (0x40\u21920x58, 1737\u21921715); actual original local type unconfirmed. Best still returns uninitialized var_v0 on outer X failure; explicit return 0 scores 1790. Clean loop rewrite 2232; no improvement from tail returning tested globals or compound assignment of X start.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796511928.59527,
+  "score_before": 1737,
+  "score_after": 1715,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
+ },
+ {
+  "function": "func_8004FCA0",
+  "text": "1715\u21921525: reuse signed 32-bit Y start in loop-entry comparison, then initialize the formerly undefined bounds-failure result. Target has no prologue zero init and uses $v0 for exit tests; current source initializes $fp and still differs in X/Y handling and exit layout. Whole clean guard/loop rewrite scored 6617; shared tail breaks on global loads worsened to 2421. Frame remains matched with the 24-byte aggregate.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796513549.453014,
+  "score_before": 1715,
+  "score_after": 1525,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
+ },
+ {
+  "function": "func_8004FCA0",
+  "text": "1525\u21921460 with return_zero_to_zero_local; remaining zero register initialization and X bounds/move ordering dominate. Isolated outer early return 1810; widening uncast X/Y starts 7446.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796515586.268107,
+  "score_before": 1525,
+  "score_after": 1460,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
+ },
+ {
+  "function": "func_8004FCA0",
+  "text": "Inherited baseline rechecked at 1460. Permutations lowered raw score to 1302 but exposed uninitialized var_v0 (reported); the initialized alternative 7396795230d9d7b5b08d scores 1402. Full-width explicit loop rewrite scored 3317. Remaining target differences include per-row sign extension of xe to s1 and reuse of the y-invalid exit by the inner abort branch.\nPermuted return initialization and the type of the width temporary; restored zero initializer in a verified alternative.\nThe initialized variant scores 1402; its frame is 0x60 instead of 0x58, with several wrong register assignments.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796525038.910388,
+  "score_before": 1460,
+  "score_after": 1302,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
+ },
+ {
+  "function": "func_8004FCA0",
+  "text": "Best 1302 reverified but still reads uninitialized var_v0, previously reported; do not treat it as valid C. Both matched callers discard v0. ROM explicitly zeros v0 on range/abort exits but leaves incidental v0 on the retry tail. Mixed legacy bare returns / explicit early zero gave 1423, then reducing scratch from 6 to 4 words gave 1395 and fixed frame size but still lacked fp and the row-local x-limit sign extension. Plain structured loops and 96 combinations of revised exit shapes were worse (best 2035).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796526780.198525,
+  "score_before": 1302,
+  "score_after": 1302,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
+ },
+ {
+  "function": "func_8004FCA0",
+  "text": "Inherited 1302 has undefined return and is not valid. Returning the three tested-zero globals and explicit zero on abort scored 1563; scratch words[4] fixed 0x58 frame and scored 1535, still no fp and no row-local s1 extension. Assignment inside tail tests produced identical code.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796528821.481133,
+  "score_before": 1302,
+  "score_after": 1302,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
+ },
+ {
+  "function": "func_8004FCA0",
+  "text": "Saved historical 1302 uses uninitialized var_v0; reported. Defined zero exits scored 1563, or 1535 with the scratch declaration reduced 6\u21924 words (frame now right, fp still absent). Straight nested loops 1840; widening any of x/y current/limit by itself worsened.\nDefined zero exits and isolated local width changes.\nBest remains the historical 1302; defined candidate f9c21c4f4a367c12c253 lacks fp save and diverges at invariant empty-X check.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796535669.458087,
+  "score_before": 1302,
+  "score_after": 1302,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
+ },
+ {
+  "function": "func_8004FCA0",
+  "text": "Explicit row invariants and raw counters recovered all ten saved registers, including fp, but scored 3732 with a short frame and misplaced loop setup. On reported_corrected, explicit empty-X hoist, four-word scratch and alternate tail were permutation-tested; best still 1535. Do not adopt historical 1302 as correct C: var_v0 is uninitialized.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796539316.168422,
+  "score_before": 1302,
+  "score_after": 1302,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
+ },
+ {
+  "function": "func_8004FCA0",
+  "text": "Historical 1302 still has an uninitialized return; use the reported_corrected candidate and restore 4-word scratch (1535). The explicit raw x/y do-loops restored fp but scored 2095: compiler uses a0/t0 for early y/x values and postpones empty-row comparison into the loop. Splitting first X assignment worsened to 2525; combining tail tests tied at 2095. Both callers discard v0. Next step: test a void-return source and use the target\u2019s zero-setting early branch slots as the deciding check, not just overall score.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796543045.928401,
+  "score_before": 1302,
+  "score_after": 1302,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
+ },
+ {
+  "function": "func_8004FCA0",
+  "text": "Historical 1302 has undefined return; use reported_corrected. Its four-word scratch variant rechecks at 1535. Explicit emptyX plus old guard scores 1705; 63 permutations of raw counters, increment placements, and casts did not beat 1535. Target stores cellOffsetX before testing fp; also keeps the raw start-X operand in s6 and signed extension in s4.\nFour-word frame, raw counter and branch permutations, explicit emptyX with existing guard.\nBest defined candidate rechecked at 1535; emptyX variant 1705.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796544589.996534,
+  "score_before": 1302,
+  "score_after": 1302,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
+ },
+ {
+  "function": "func_8004FCA0",
+  "text": "Use reported_corrected, not historical 1302 (undefined return). Four-word scratch rechecks at 1535; compound tail exit worsens to 1773. 63 combinations of raw X start/limit declarations and explicit signed casts tie or worsen 1535. Target keeps both raw s5 and narrowed s1 across inner loop; candidate hoists the narrowed result into s3 earlier and lacks fp. Target also shares the negative-Z exit and stopOnFirstSelect return-zero at 8004FF80.\nIndependently changed X start and X limit to raw int and restored signed comparisons with casts.\nNo combination beat corrected 1535.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796548728.6466188,
+  "score_before": 1302,
+  "score_after": 1302,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
+ },
+ {
+  "function": "func_8004FCA0",
+  "text": "Use reported_corrected rather than historical 1302 (undefined return). Structured raw-int rewrite with explicit signed casts and for loops got 2697; 8 words of scratch gives exact 0x58 frame on that rewrite but score 2675. On corrected 1563, using the initialized row X iterator for the inner pretest worsens to 1946, while using the cast copy or explicit goto ties. Next step: on corrected source try producing the two early zero exits via one scoped common label, keeping the Z-high failure on block_20.\nTested the row X copy, row iterator, and explicit goto as inner pretest inputs/forms.\nCorrected 1563 retained; iterator worsened to 1946 and cast copy and goto tied.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796554674.737519,
+  "score_before": 1661,
+  "score_after": 1563,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
+ },
+ {
+  "function": "func_8004FCA0",
+  "text": "Four scratch words (down from six) match the 0x58 frame, score 1225. Remaining issues: xEnd cast shared across row instead of separately emitted sll/sra before inner loop; stopOnFirstSelect branch lacks target's short branch over zero-return stub; allocation differs. Reported uninitialized return; c4277b311e6dab1d285d avoids uninitialized reads (1340). Both callers discard result.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796557582.671498,
+  "score_before": 1247,
+  "score_after": 1225,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
+ },
+ {
+  "function": "func_8004FCA0",
+  "text": "On corrected source, explicit else for shared invalid/stop return and direct stop return each exactly retained 1340; wholesale widening of four carriers worsened to 3871. Saved best 1225 still has reported uninitialized return; prefer corrected c4277b311e6dab1d285d for source work.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796571388.9897852,
+  "score_before": 1225,
+  "score_after": 1225,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
  }
 ]
