@@ -36,7 +36,7 @@ extern s32 D_80000194;
 extern s32 D_80000198;
 extern s32 D_8000019C;
 extern s32 D_800001A0;
-extern s32 D_80000300;
+extern s32 osTvType;
 extern s32 D_8000030C;
 extern char D_8000031C[];
 extern s32 D_8009A600;
@@ -107,7 +107,7 @@ void initBootHardware(void) {
     if (temp_a0 == 0) {
         bzero(D_8000031C, 0x40);
     }
-    { s32 tv = D_80000300;
+    { s32 tv = osTvType;
     if (tv == 0) {
         osViClock = 0x02F5B2D2;
     } else if (tv == 2) {

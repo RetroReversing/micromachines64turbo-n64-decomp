@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 extern M2C_UNK D_80125340;
 s32 tryAllocVoiceSlot();
 s32 squaredLengthS32Vec3();
-s32 func_80030AC0();
+s32 updateSlotFadeOffset();
 s32 setActiveSoundBank();
 s16 lookupSoundTableValue();
 s32 countSlotsByFilter();
@@ -39,8 +39,8 @@ extern char slotFadeTargets[];
 extern char D_800AD2A0[];
 extern char D_800AD2D0[];
 extern char slotFadeObjectIds[];
-extern char D_800AD360[];
-extern char D_800AD3C0[];
+extern char slotFadeOffsets[];
+extern char slotFadeBase[];
 extern s16 activeSoundSlot;
 extern s16 activeSoundBank;
 extern u8 gSoundTableMode;
@@ -169,9 +169,9 @@ have_pos:
             setSlotLevelByObjectId(temp_v0, (s32) ((f32) var_s0_2 * D_80025E08));
             {
                 s32 slot = (s16) D_800936D8;
-                *(s32 *)(D_800AD360 + (slot * 4)) = 0;
-                *(s16 *)(D_800AD3C0 + (slot * 2)) = *(u16 *)(D_80093446 + (soundIndex * 6));
-                func_80030AC0(slot, (s16) (pitch << 7));
+                *(s32 *)(slotFadeOffsets + (slot * 4)) = 0;
+                *(s16 *)(slotFadeBase + (slot * 2)) = *(u16 *)(D_80093446 + (soundIndex * 6));
+                updateSlotFadeOffset(slot, (s16) (pitch << 7));
             }
             *(slotFadeEnabled + (s16) D_800936D8) = 1;
             var_v0 = (s16) D_800936D8;

@@ -180,7 +180,7 @@ block_52:
     case 4: {
         u8 *p = &menuPadIndex;
         if (!(updateTwoDigitEntry(p[0]) & 0xFF) /****/ && (var_v0_3 = -0xA0)) goto block_76;
-        var_v0_3 = -0xA0;
+        do { var_v0_3 = -0xA0; } while (0);
         initHudPanel(p - 0x247, 3, 1, 1, var_v0_3, 8, 0x9CU, 0x20U);
         initCenteredHudPanel(p - 0x27F, (s32) &raceEndPanelImage, 3, 0, 0U, 0xAAU, -0x52, 0x3C, 0x40, 0x14);
         initCenteredHudPanel(p - 0x2B7, (s32) &raceEndPanelImage, 3, 0, 0U, 0xAAU, -0x52, 0x5C, 0x40, 0x14);
@@ -190,7 +190,7 @@ block_52:
         goto block_45;
     }
     case 8:
-        var_v0_3 = -0xA0;
+        do { var_v0_3 = -0xA0; } while (0);
         initHudPanel(&D_800BBBC4, 3, 1, 1, var_v0_3, 8, 0x9CU, 0x20U);
         initCenteredHudPanel(&D_800BBB8C, (s32) &raceEndPanelImage, 3, 0, 0U, 0xAAU, -0x52, 0x3C, 0x40, 0x14);
         initCenteredHudPanel(&D_800BBB54, (s32) &raceEndPanelImage, 3, 0, 0U, 0xAAU, -0x52, 0x5C, 0x40, 0x14);
@@ -198,7 +198,7 @@ block_52:
         M2C_FIELD(&menuToggleFlag, s8 *, -5) = 5;
         M2C_FIELD(&menuToggleFlag, s8 *, -6) = 0;
 block_45:
-        startMenuAnim(&D_800BBE04, 2, 0xF, 0, var_v0_3, 0, 1);
+        do { startMenuAnim(&D_800BBE04, 2, 0xF, 0, var_v0_3, 0, 1); } while (0);
         playSfx(9);
         goto block_76;
     case 5:
@@ -292,32 +292,33 @@ block_75:
 block_76:
         temp_v1_2 = D_800BBE09;
 tail_loaded:
-        state = (u8 *)&gMenuHistory;
         switch (temp_v1_2) {
         case 9: {
             volatile u16 *index = &selectCursor;
             u32 n = *(const u16 *)index;
             *index = n == temp_s6 ? 0 : *index + 1;
         }
-            state[0] = state[1];
-            state[2] = 0xB;
-            state[1] = 1;
-            var_v0_3 = 0x44;
+            state = (u8 *)&gMenuHistory;
+            ((u8 *)&gMenuHistory)[0] = ((u8 *)&gMenuHistory)[1];
+            ((u8 *)&gMenuHistory)[2] = 0xB;
+            ((u8 *)&gMenuHistory)[1] = 1;
+            delta = 0x44;
             break;
         case 10:
             {
                 volatile u16 *index = &selectCursor;
                 *index = *index == 0 ? temp_s6 : *index - 1;
             }
-            state[0] = state[1];
-            state[2] = 0xB;
-            state[1] = 1;
-            var_v0_3 = -0x44;
+            state = (u8 *)&gMenuHistory;
+            ((u8 *)&gMenuHistory)[0] = ((u8 *)&gMenuHistory)[1];
+            ((u8 *)&gMenuHistory)[2] = 0xB;
+            ((u8 *)&gMenuHistory)[1] = 1;
+            delta = -0x44;
             break;
         default:
             goto tail_return;
         }
-        startMenuAnim((s32 *)(state - 3), 0, 7, 0, var_v0_3, 0, 1);
+        startMenuAnim((s32 *)(state - 3), 0, 7, 0, delta, 0, 1);
         startMenuAnim((s32 *)(state - 4), 2, 7, 0, -0xA0, 0, 0);
     tail_return:
         return (u8)var_s7_arm;

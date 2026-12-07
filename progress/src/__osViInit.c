@@ -69,18 +69,18 @@
 /* identical to func_8003F210 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { s32 unk0; s32 unk4; } R8;
 typedef struct { s16 unk0; s16 pad2; s32 pad4; R8 *unk8; s32 unkC; } V;
-extern s32 D_80000300;
+extern s32 osTvType;
 extern u8 __osViContext[];
-extern s16 D_800990C2;
-extern s32 D_800990C4;
-extern s16 D_800990F2;
-extern s32 D_800990F4;
-extern V *D_800990F8;
+extern s16 osViCurrRetraceCount;
+extern s32 osViCurrPendingMsg;
+extern s16 osViNextRetraceCount;
+extern s32 osViNextPendingMsg;
+extern V *viCurrentModeTable;
 extern u8 *__osViCurr;
 extern V *__osViNext;
-extern u8 D_8009A430[];
-extern u8 D_8009A480[];
-extern u8 D_8009A3E0[];
+extern u8 viModeTablePal[];
+extern u8 viModeTableMpal[];
+extern u8 viModeTableNtsc[];
 extern s32 __osViSwapContext(void);
 extern void bzero(void *, s32);
 
@@ -88,16 +88,16 @@ extern void bzero(void *, s32);
     bzero(__osViContext, 0x60);
     __osViCurr = __osViContext;
     __osViNext = (V *)(__osViContext + 0x30);
-    D_800990F2 = 1;
-    D_800990C2 = 1;
-    D_800990F4 = 0x80000000;
-    D_800990C4 = 0x80000000;
-    if (D_80000300 == 0) {
-        D_800990F8 = (V *)D_8009A430;
-    } else if (D_80000300 == 2) {
-        D_800990F8 = (V *)D_8009A480;
+    osViNextRetraceCount = 1;
+    osViCurrRetraceCount = 1;
+    osViNextPendingMsg = 0x80000000;
+    osViCurrPendingMsg = 0x80000000;
+    if (osTvType == 0) {
+        viCurrentModeTable = (V *)viModeTablePal;
+    } else if (osTvType == 2) {
+        viCurrentModeTable = (V *)viModeTableMpal;
     } else {
-        D_800990F8 = (V *)D_8009A3E0;
+        viCurrentModeTable = (V *)viModeTableNtsc;
     }
     __osViNext->unk0 = 0x20;
     __osViNext->unkC = __osViNext->unk8->unk4;
