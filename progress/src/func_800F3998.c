@@ -73,12 +73,10 @@ extern void *raceHudBase;
 s32 func_800F3998(void) {
     struct { u16 x, y, w, h; } rect;
     volatile typeof(rect) *bounds = &rect;
-    struct { s32 hud; u8 padding[11]; u8 done; u8 workspace[56]; } status;
-#define sp28 status.hud
-#define sp37 status.done
+    s32 sp28;
+    u8 sp37;
     s16 var_a2;
     s32 var_s4;
-    s32 expectedMode;
     s32 temp_a0_2;
     s32 temp_a0_3;
     s32 temp_a1;
@@ -130,7 +128,8 @@ s32 func_800F3998(void) {
         initEngineSfxTable();
         D_801081AA = 0;
     }
-    if (M2C_FIELD(raceHudBase, u16 *, 0x898) != 0xB) {
+    statusBits = M2C_FIELD(raceHudBase, u16 *, 0x898);
+    if (statusBits != 0xB) {
         sp37 = 0;
     } else if (D_801080D7 == 0) {
         sp37 = 0;
@@ -162,82 +161,82 @@ s32 func_800F3998(void) {
                 goto block_64;
             }
             if ((u32) (M2C_FIELD(raceHudBase, u16 *, 0x898) - 2) >= 2U) {
+                s32 frameRacerCount;
                 var_s0 = 0;
-                if (raceObjectCount > 0) {
-                    do { expectedMode = 9; } while (0);
-                    do {
-                        var_a0 = var_s0 << 7;
-                        temp_s2 = var_a0 + 0x320 + raceHudBase;
-                        if (M2C_FIELD(raceHudBase, u16 *, 0x898) != 0) {
-                            var_s4 = getHudSlotValue(M2C_FIELD((raceHudBase + var_a0), u8 *, 0x38A));
-                        } else {
-                            var_s4 = -0x140;
-                        }
-                        if ((u8) M2C_FIELD(temp_s2, u8 *, 0x1C) < 2U) {
-                            if (M2C_FIELD(gameState, u8 *, 0x70) == expectedMode) {
-                                updateKartDriving(temp_s2, (u16)getMappedPadButtons((M2C_FIELD(raceHudBase, u8 *, 0x31E) * 2) + var_s0), 0);
-                            } else if (var_s0 < (s32) M2C_FIELD(gameState, u8 *, 0x6E)) {
-                                u32 portOrKart;
-                                s32 buttonBits = getMappedPadButtons(var_s0);
-                                temp_v1 = (u16)buttonBits;
-                                if ((M2C_FIELD(gameState, u8 *, 0x71) == 0) && (buttonBits & 0x1000) && (M2C_FIELD(temp_s2, u8 *, 0x1C) == 0)) {
-                                    var_a0_2 = 1;
-                                    goto check_racers;
-                                    do {
-                                        M2C_FIELD((raceHudBase + (var_a0_2 << 7)), s8 *, 0x39F) = 1;
-                                        ++var_a0_2;
-check_racers:;
-                                    } while (var_a0_2 < raceObjectCount);
-                                }
-                                if (M2C_FIELD(gameState, u8 *, 0x70) == 8) {
-                                    if (var_s0 == 0) {
-                                        s32 firstPort;
-                                        var_v0_2 = getPadInput();
-                                        firstPort = M2C_FIELD(gameState, u8 *, 0x297B);
-                                        var_s3 = (void *)(var_v0_2 + firstPort * 0x18);
-                                    }
-                                    if (var_s0 == 1) {
-                                        var_v0_2 = getPadInput();
-                                        portOrKart = M2C_FIELD(gameState, u8 *, 0x297C);
-                                        var_v1 = (s32)(portOrKart * 2U);
-                                        var_s3 = (void *)(var_v0_2 + (((u32)var_v1 + portOrKart) * 8U));
-                                    }
-                                } else {
-                                    var_v0_2 = getPadInput();
-                                    portOrKart = (u32)*(s32 *)(engineSfxTable + (var_s0 * 4));
-                                    var_v1 = (s32)(portOrKart * 2U);
-                                    var_s3 = (void *)(var_v0_2 + (((u32)var_v1 + portOrKart) * 8U));
-                                }
-                                var_a2 = M2C_FIELD(var_s3, s16 *, 0x12);
-                                var_a1 = temp_v1 & 0xFFFF;
-                                portOrKart = (u32)temp_s2;
-                                updateKartDriving((void *)portOrKart, var_a1, var_a2);
-                            } else {
-                                if (M2C_FIELD(temp_s2, u8 *, 0x7F) != 0) {
-                                    if (M2C_FIELD(temp_s2, u8 *, 0x7E) != 0) {
-                                        M2C_FIELD(temp_s2, u8 *, 0x7E) -= 1;
-                                    } else {
-                                        temp_ret = randomRoll32000() % 12;
-                                        M2C_FIELD(temp_s2, u8 *, 0x7E) = (u8) ((randomRoll32000() % 30) + 0x1E);
-                                        M2C_FIELD(temp_s2, u16 *, 0x7C) = (u16) *(u16 *)(D_801081AC + (temp_ret * 2));
-                                        M2C_FIELD(temp_s2, u8 *, 0x7F) -= 1;
-                                    }
-                                } else {
-                                    M2C_FIELD(temp_s2, u16 *, 0x7C) = 0x1000U;
-                                }
-                                var_a1 = M2C_FIELD(temp_s2, u16 *, 0x7C);
-block_45:
-                                var_a2 = 0;
-                              updateKartDriving(temp_s2, var_a1, var_a2);
-                            }
-                        }
-                        M2C_FIELD(temp_s2, s16 *, 0x62) = (s16) (bounds->x + M2C_FIELD(temp_s2, u16 *, 0x5E) + var_s4);
-                        M2C_FIELD(temp_s2, s16 *, 0x64) = (s16) (bounds->y + M2C_FIELD(temp_s2, u16 *, 0x60));
-                        M2C_FIELD(M2C_FIELD(temp_s2, s32 **, 0x74), s16 *, 0x18) = (s16) (((M2C_FIELD(temp_s2, s16 *, 0x4C) << 0xC) / 360) - 0x155);
-                        var_s6 &= (u8)drawRacerHudEntry(temp_s2, var_s0);
-                        var_s0 += 1;
-                        var_a0 = var_s0 << 7;
-                    } while (var_s0 < raceObjectCount);
+                frameRacerCount = raceObjectCount;
+                for (; var_s0 < frameRacerCount; frameRacerCount = raceObjectCount) {
+                    u8 expectedMode = 9;
+                                            var_a0 = var_s0 << 7;
+                                            temp_s2 = var_a0 + 0x320 + raceHudBase;
+                                            if (M2C_FIELD(raceHudBase, u16 *, 0x898) != 0) {
+                                                var_s4 = getHudSlotValue(M2C_FIELD((raceHudBase + var_a0), u8 *, 0x38A));
+                                            } else {
+                                                var_s4 = -0x140;
+                                            }
+                                            if ((u8) M2C_FIELD(temp_s2, u8 *, 0x1C) < 2U) {
+                                                if (M2C_FIELD(gameState, u8 *, 0x70) == expectedMode) {
+                                                    updateKartDriving(temp_s2, (u16)getMappedPadButtons((M2C_FIELD(raceHudBase, u8 *, 0x31E) * 2) + var_s0), 0);
+                                                } else if (var_s0 < (s32) M2C_FIELD(gameState, u8 *, 0x6E)) {
+                                                    u32 portOrKart;
+                                                    s32 buttonBits = getMappedPadButtons(var_s0);
+                                                    temp_v1 = (u16)buttonBits;
+                                                    if ((M2C_FIELD(gameState, u8 *, 0x71) == 0) && (buttonBits & 0x1000) && (M2C_FIELD(temp_s2, u8 *, 0x1C) == 0)) {
+                                                        var_a0_2 = 1;
+                                                        goto check_racers;
+                                                        do {
+                                                            M2C_FIELD((raceHudBase + (var_a0_2 << 7)), s8 *, 0x39F) = 1;
+                                                            ++var_a0_2;
+                    check_racers:;
+                                                        } while (var_a0_2 < raceObjectCount);
+                                                    }
+                                                    if (M2C_FIELD(gameState, u8 *, 0x70) == 8) {
+                                                        if (var_s0 == 0) {
+                                                            s32 firstPort;
+                                                            var_v0_2 = getPadInput();
+                                                            firstPort = M2C_FIELD(gameState, u8 *, 0x297B);
+                                                            var_s3 = (void *)(var_v0_2 + firstPort * 0x18);
+                                                        }
+                                                        if (var_s0 == 1) {
+                                                            var_v0_2 = getPadInput();
+                                                            portOrKart = M2C_FIELD(gameState, u8 *, 0x297C);
+                                                            var_v1 = (s32)(portOrKart * 2U);
+                                                            var_s3 = (void *)(var_v0_2 + (((u32)var_v1 + portOrKart) * 8U));
+                                                        }
+                                                    } else {
+                                                        var_v0_2 = getPadInput();
+                                                        portOrKart = (u32)*(s32 *)(engineSfxTable + (var_s0 * 4));
+                                                        var_v1 = (s32)(portOrKart * 2U);
+                                                        var_s3 = (void *)(var_v0_2 + (((u32)var_v1 + portOrKart) * 8U));
+                                                    }
+                                                    var_a2 = M2C_FIELD(var_s3, s16 *, 0x12);
+                                                    var_a1 = temp_v1 & 0xFFFF;
+                                                    portOrKart = (u32)temp_s2;
+                                                    updateKartDriving((void *)portOrKart, var_a1, var_a2);
+                                                } else {
+                                                    if (M2C_FIELD(temp_s2, u8 *, 0x7F) != 0) {
+                                                        if (M2C_FIELD(temp_s2, u8 *, 0x7E) != 0) {
+                                                            M2C_FIELD(temp_s2, u8 *, 0x7E) -= 1;
+                                                        } else {
+                                                            temp_ret = randomRoll32000() % 12;
+                                                            M2C_FIELD(temp_s2, u8 *, 0x7E) = (u8) ((randomRoll32000() % 30) + 0x1E);
+                                                            M2C_FIELD(temp_s2, u16 *, 0x7C) = (u16) *(u16 *)(D_801081AC + (temp_ret * 2));
+                                                            M2C_FIELD(temp_s2, u8 *, 0x7F) -= 1;
+                                                        }
+                                                    } else {
+                                                        M2C_FIELD(temp_s2, u16 *, 0x7C) = 0x1000U;
+                                                    }
+                                                    var_a1 = M2C_FIELD(temp_s2, u16 *, 0x7C);
+                    block_45:
+                                                    var_a2 = 0;
+                                                  updateKartDriving(temp_s2, var_a1, var_a2);
+                                                }
+                                            }
+                                            M2C_FIELD(temp_s2, s16 *, 0x62) = (s16) (bounds->x + M2C_FIELD(temp_s2, u16 *, 0x5E) + var_s4);
+                                            M2C_FIELD(temp_s2, s16 *, 0x64) = (s16) (bounds->y + M2C_FIELD(temp_s2, u16 *, 0x60));
+                                            M2C_FIELD(M2C_FIELD(temp_s2, s32 **, 0x74), s16 *, 0x18) = (s16) (((M2C_FIELD(temp_s2, s16 *, 0x4C) << 0xC) / 360) - 0x155);
+                                            var_s6 &= (u8)drawRacerHudEntry(temp_s2, var_s0);
+                                            var_s0 += 1;
+                                            var_a0 = var_s0 << 7;
                 }
                 updateRaceObjectSounds();
             }
@@ -323,26 +322,22 @@ switch_1_12:
                         wordScratch = (u32)raceObjectCount;
                         temp_a3 = (s32)wordScratch;
                         var_s0 = 0;
-                        if ((s32)wordScratch > 0) {
-                            do {
-                                u32 scaledHalf;
-                                temp_a0_2 = var_s0 << 7;
-                                if (M2C_FIELD(gameState, u8 *, 0x71) == 2) {
-                                    var_a0_4 = temp_a0_2 + raceHudBase;
-                                    temp_a3 -= 1;
-                                    var_a3 = temp_a3 - (var_s0 & 0xFE);
-                                    scaledHalf = (u32)var_a3 + (u32)var_a3;
-                                } else {
-                                    var_a0_4 = temp_a0_2 + raceHudBase;
-                                    temp_a3 = raceObjectCount;
-                                    temp_a3 -= 1;
-                                    var_a3 = temp_a3 - var_s0;
-                                    scaledHalf = (u32)var_a3 + (u32)var_a3;
-                                }
-                                startMenuAnim(var_a0_4 + 0x38A, 2, 0xF, (s32)(scaledHalf + (u32)var_a3), -0x140, 0, 1);
-                                var_s0 += 1;
+                        for (; var_s0 < temp_a3; var_s0 += 1, temp_a3 = raceObjectCount) {
+                            u32 scaledHalf;
+                            temp_a0_2 = var_s0 << 7;
+                            if (M2C_FIELD(gameState, u8 *, 0x71) == 2) {
+                                var_a0_4 = temp_a0_2 + raceHudBase;
+                                temp_a3 -= 1;
+                                var_a3 = temp_a3 - (var_s0 & 0xFE);
+                                scaledHalf = (u32)var_a3 + (u32)var_a3;
+                            } else {
+                                var_a0_4 = temp_a0_2 + raceHudBase;
                                 temp_a3 = raceObjectCount;
-                            } while (var_s0 < temp_a3);
+                                temp_a3 -= 1;
+                                var_a3 = temp_a3 - var_s0;
+                                scaledHalf = (u32)var_a3 + (u32)var_a3;
+                            }
+                            startMenuAnim(var_a0_4 + 0x38A, 2, 0xF, (s32)(scaledHalf + (u32)var_a3), -0x140, 0, 1);
                         }
                         break;
                     }
@@ -382,13 +377,10 @@ switch_1_15:
                     wordScratch = (u32)raceObjectCount;
                     temp_a3 = (s32)wordScratch;
                     var_s0 = 0;
-                    if ((s32)wordScratch > 0) {
-                        do {
-                            u8 *row = (u8 *)raceHudBase + (var_s0 << 7);
-                            temp_a3 -= 1;
-                            startMenuAnim(row + 0x38A, 2, 0xF, (temp_a3 - var_s0) * 3, -0x140, 0, 1);
-                            var_s0 += 1;
-                        } while (var_s0 < (temp_a3 = raceObjectCount));
+                    for (; var_s0 < temp_a3; var_s0 += 1, temp_a3 = raceObjectCount) {
+                        u8 *row = (u8 *)raceHudBase + (var_s0 << 7);
+                        temp_a3 -= 1;
+                        startMenuAnim(row + 0x38A, 2, 0xF, (temp_a3 - var_s0) * 3, -0x140, 0, 1);
                     }
                 }
                 goto block_145;
@@ -431,13 +423,10 @@ switch_1_17:
                     playMenuSfxAlt2();
                     wordScratch = (u32)raceObjectCount;
                     temp_a3_3 = (s32)wordScratch;
-                    if ((s32)wordScratch > 0) {
-                        do {
-                            u8 *row = (u8 *)raceHudBase + (var_s0 << 7);
-                            temp_a3_3 -= 1;
-                            startMenuAnim(row + 0x38A, 2, 0xF, (temp_a3_3 - var_s0) * 3, -0x140, 0, 1);
-                            var_s0 += 1;
-                        } while (var_s0 < (temp_a3_3 = raceObjectCount));
+                    for (; var_s0 < temp_a3_3; var_s0 += 1, temp_a3_3 = raceObjectCount) {
+                        u8 *row = (u8 *)raceHudBase + (var_s0 << 7);
+                        temp_a3_3 -= 1;
+                        startMenuAnim(row + 0x38A, 2, 0xF, (temp_a3_3 - var_s0) * 3, -0x140, 0, 1);
                     }
                     initializeRaceHudPlayers();
                     initAssetHeaps();
@@ -578,24 +567,18 @@ block_145:
                         clearMenuPickSlots(gameState + 0x79);
                         {
                             u8 *state;
-                            s32 limit;
                             wordScratch = (u32)gameState;
                             state = (u8 *)wordScratch;
                             wordScratch = ((u8 *)wordScratch)[0x6E];
-                            limit = (s32)(wordScratch >> 1);
                             temp_s0 = 0;
-                            if (limit <= 0) {
-                                goto block_153;
-                            }
-                            do {
+                            for (; temp_s0 < (s32)(wordScratch >> 1);) {
                                 wordScratch = (state + temp_s0)[0x2964];
                                 state += wordScratch;
                                 state[0x79] = temp_s0;
                                 temp_s0 += 1;
                                 state = gameState;
                                 wordScratch = state[0x6E];
-                                limit = (s32)(wordScratch >> 1);
-                            } while (temp_s0 < limit);
+                            }
                         }
                     }
                 }
@@ -603,24 +586,24 @@ block_145:
     }
     {
         s32 hudReady;
+        s8 completion;
 block_153:
         hudReady = M2C_FIELD(raceHudBase, u8 *, 0x895) != 0;
-        statusBits = sp37;
-        if (statusBits & (u32)hudReady) {
+        completion = (s8)sp37;
+        completion &= hudReady;
+        if (completion) {
             if ((D_8009328D == 0) && (M2C_FIELD(gameState, u8 *, 0x70) != 0xA)) {
                 var_s0 = 0;
-                if (raceObjectCount > 0) {
+                for (; var_s0 < raceObjectCount; ) {
+                    u8 *effectBase;
+                    s32 effectStride;
                     do {
-                        u8 *effectBase;
-                        s32 effectStride;
-                        do {
-                            effectBase = raceHudBase;
-                            effectStride = var_s0 << 7;
-                            temp_a0_3 = M2C_FIELD(effectBase + effectStride, s32 *, 0x390);
-                        } while (0);
-                        var_s0 += 1;
-                        freeEffectSlot(temp_a0_3);
-                    } while (var_s0 < raceObjectCount);
+                        effectBase = raceHudBase;
+                        effectStride = var_s0 << 7;
+                        temp_a0_3 = M2C_FIELD(effectBase + effectStride, s32 *, 0x390);
+                    } while (0);
+                    var_s0 += 1;
+                    freeEffectSlot(temp_a0_3);
                 }
             }
             if (M2C_FIELD(gameState, u8 *, 0x70) == 9) {
@@ -630,22 +613,19 @@ block_153:
                 assignRacerSlots(gameState);
             }
             var_s0 = 0;
-            if (raceObjectCount > 0) {
-                do {
-                    u8 *hudRow = (u8 *)raceHudBase + (var_s0 << 7);
-                    u8 *resultBase = gameState;
-                    temp_a1_2 = var_s0 * 0x10;
-                    temp_v0_6 = resultBase + temp_a1_2;
-                    M2C_FIELD(temp_v0_6, s32 *, 0x2980) = 0x7FFFFFFF;
-                    M2C_FIELD(temp_v0_6, s32 *, 0x2984) = 0x7FFFFFFF;
-                    M2C_FIELD(temp_v0_6, s8 *, 0x2989) = var_s0;
-                    M2C_FIELD((gameState + temp_a1_2), s8 *, 0x2988) = (s8) (var_s0 + 1);
-                    M2C_FIELD((gameState + temp_a1_2), u8 *, 0x298D) = (u8) hudRow[0x398];
-                    if (D_8009328E != 0) {
-                        M2C_FIELD((gameState + temp_a1_2), s8 *, 0x298A) = var_s0;
-                    }
-                    var_s0 += 1;
-                } while (var_s0 < raceObjectCount);
+            for (; var_s0 < raceObjectCount; var_s0 += 1) {
+                u8 *hudRow = (u8 *)raceHudBase + (var_s0 << 7);
+                u8 *resultBase = gameState;
+                temp_a1_2 = var_s0 * 0x10;
+                temp_v0_6 = resultBase + temp_a1_2;
+                M2C_FIELD(temp_v0_6, s32 *, 0x2980) = 0x7FFFFFFF;
+                M2C_FIELD(temp_v0_6, s32 *, 0x2984) = 0x7FFFFFFF;
+                M2C_FIELD(temp_v0_6, s8 *, 0x2989) = var_s0;
+                M2C_FIELD((gameState + temp_a1_2), s8 *, 0x2988) = (s8) (var_s0 + 1);
+                M2C_FIELD((gameState + temp_a1_2), u8 *, 0x298D) = (u8) hudRow[0x398];
+                if (D_8009328E != 0) {
+                    M2C_FIELD((gameState + temp_a1_2), s8 *, 0x298A) = var_s0;
+                }
             }
         }
         func_8004DD60();
