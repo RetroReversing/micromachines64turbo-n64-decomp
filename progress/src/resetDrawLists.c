@@ -1,4 +1,4 @@
-s32 func_8005B220(void);
+s32 clearRaceScratchTables(void);
 void setDrawListEntry(s32, s32);
 extern s32 raceObjectCount;
 extern u8 D_80093277;
@@ -47,7 +47,7 @@ extern char drawListPolyCount[];
 
     setDrawListEntry(0, 0);
     setDrawListEntry(2, 1);
-    func_8005B220();
+    clearRaceScratchTables();
     D_80117437 = D_80093277;
     if (D_80117437 < 2) {
         D_80117437 = 2;

@@ -23,9 +23,9 @@ s32 appendLightSetupCommands();
 s32 buildRotationMatrix();
 s32 copyVec3ToObject();
 s32 func_8004DD60();
-s32 func_8005E3C8();
-s32 func_80060FEC();
-s32 func_8006134C();
+s32 flushPolyDrawList();
+s32 emitSceneInitDl();
+s32 drawScreenFrameDl();
 s32 drawRaceHudPanels();
 s32 drawTrackObjectSprites();
 s32 updateAllObjectPoses();
@@ -34,7 +34,7 @@ s32 updateEnvVectors();
 s32 queueMarkedSlotsForSort();
 s32 resetSortQueue();
 s32 sortDrawQueueByDepth();
-s32 func_800E26F8();
+s32 drawSortQueue();
 s32 setDefaultViewport();
 s32 setupSceneCamera();
 s32 func_8012DFA0();
@@ -71,11 +71,11 @@ void drawSceneFrame(void) {
     updateRaceHudMarkers(origin.rotMatrix);
     queueActiveSlotsForSort();
     sortDrawQueueByDepth();
-    func_800E26F8();
+    drawSortQueue();
     func_80130EA8();
     drawMinimapOverlay();
     if (D_800B8640 != 0) {
-        func_8006134C();
+        drawScreenFrameDl();
     }
     if (cameraAssistSuppressed == 0) {
         if ((u32) (raceHudPage - 0x14) >= 0xAU) {
@@ -88,9 +88,9 @@ void drawSceneFrame(void) {
     }
 block_7:
     if ((isTimedFadeIdle() & 0xFF) == 1) {
-        func_8005E3C8();
+        flushPolyDrawList();
     }
-    func_80060FEC();
+    emitSceneInitDl();
     drawTrackObjectSprites(origin.rotMatrix, &cameraState);
     drawRaceHudPanels();
     func_8004DD60();
@@ -98,7 +98,7 @@ block_7:
 repair_exit:
     func_8004DD60();
         if ((isTimedFadeIdle() & 0xFF) == 1) {
-            func_8005E3C8();
+            flushPolyDrawList();
         }
         return;
 }

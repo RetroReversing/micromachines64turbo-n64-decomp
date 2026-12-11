@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s16 startPositionalSound(s16, M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
-M2C_UNK func_80060540(u8);                          /* extern */
+M2C_UNK markSoundSlotFading(u8);                          /* extern */
 M2C_UNK drainRacerEffectState();                            /* extern */
 extern s16 D_800936DA;
 
@@ -30,7 +30,7 @@ extern s16 D_800936DA;
         M2C_FIELD(actor, u16 *, 0x258) = 0x64U;
         M2C_FIELD(actor, s16 *, 0x260) = 0x1E;
         M2C_FIELD(actor, s16 *, 0x262) = 0;
-        func_80060540(M2C_FIELD(actor, u8 *, 0x217));
+        markSoundSlotFading(M2C_FIELD(actor, u8 *, 0x217));
         M2C_FIELD(actor, s16 *, 0x266) = 0;
         M2C_FIELD(actor, s16 *, 0x236) = startPositionalSound(D_800936DA, 0x26, 0, 0x80, actor + 0xD4);
         M2C_FIELD(actor, s32 *, 0x250) = 0x1E00;

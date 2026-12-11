@@ -16,10 +16,10 @@ M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
 M2C_UNK queueRumbleEffect(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK clearRacerSoundState(void *);                      /* extern */
 M2C_UNK updateRacerModeHandler();                            /* extern */
-M2C_UNK func_8005FE90(s32, s32, s32, M2C_UNK, s32); /* extern */
-M2C_UNK func_800603A8(s16, s16, s16, M2C_UNK);      /* extern */
-M2C_UNK func_80060BE8(void *, M2C_UNK, M2C_UNK);    /* extern */
-M2C_UNK func_80061754(u8);                          /* extern */
+M2C_UNK spawnImpactEffect(s32, s32, s32, M2C_UNK, s32); /* extern */
+M2C_UNK spawnDustPuff(s16, s16, s16, M2C_UNK);      /* extern */
+M2C_UNK emitRacerMarkEdge(void *, M2C_UNK, M2C_UNK);    /* extern */
+M2C_UNK resetHudRecord(u8);                          /* extern */
 void *allocPoolNode();                              /* extern */
 M2C_UNK releaseSecondaryFadeIfInactive(void *);                      /* extern */
 M2C_UNK resetCarEventState(void *);                      /* extern */
@@ -52,15 +52,15 @@ int abs(int);
         M2C_FIELD(car, s16 *, 0x1FC) = 0;
         M2C_FIELD(car, s16 *, 0x16E) = 1;
         M2C_FIELD(car, s16 *, 0x170) = 0x28;
-        func_80061754(M2C_FIELD(car, u8 *, 0x217));
+        resetHudRecord(M2C_FIELD(car, u8 *, 0x217));
         if (M2C_FIELD(car, s32 *, 0x1CC) == 6) {
-            func_8005FE90(M2C_FIELD(car, s32 *, 0xD4), M2C_FIELD(car, s32 *, 0xD8), M2C_FIELD(car, s32 *, 0xDC), 0xF0, 1);
+            spawnImpactEffect(M2C_FIELD(car, s32 *, 0xD4), M2C_FIELD(car, s32 *, 0xD8), M2C_FIELD(car, s32 *, 0xDC), 0xF0, 1);
             posPtr = car + 0xD4;
             spawnDebrisBurst(posPtr, ((s16) M2C_FIELD(car, u16 *, 0x40) / 2) + 0x708);
-            func_80060BE8(posPtr, 0x1F4, 0);
-            func_80060BE8(posPtr, 0x1F4, 4);
-            func_80060BE8(posPtr, 0x1F4, 8);
-            func_800603A8(M2C_FIELD(car, s16 *, 0xD6), M2C_FIELD(car, s16 *, 0xDA), M2C_FIELD(car, s16 *, 0xDE), 1);
+            emitRacerMarkEdge(posPtr, 0x1F4, 0);
+            emitRacerMarkEdge(posPtr, 0x1F4, 4);
+            emitRacerMarkEdge(posPtr, 0x1F4, 8);
+            spawnDustPuff(M2C_FIELD(car, s16 *, 0xD6), M2C_FIELD(car, s16 *, 0xDA), M2C_FIELD(car, s16 *, 0xDE), 1);
             if ((raceHudPage / 10) == 3) {
                 playSfxAtPosition(0x34, 0, 0x80, posPtr);
             } else {
@@ -80,7 +80,7 @@ int abs(int);
             } else {
                 soundPriority = (respawnMode & 4) | 4;
             }
-            func_8005FE90(M2C_FIELD(car, s32 *, 0xD4), M2C_FIELD(car, s32 *, 0xD8), M2C_FIELD(car, s32 *, 0xDC), 0xF0, soundPriority);
+            spawnImpactEffect(M2C_FIELD(car, s32 *, 0xD4), M2C_FIELD(car, s32 *, 0xD8), M2C_FIELD(car, s32 *, 0xDC), 0xF0, soundPriority);
         }
         clearRacerSoundState(car);
         if (altSoundMode == 0) {

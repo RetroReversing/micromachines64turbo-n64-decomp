@@ -11,11 +11,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005CE64();
+s32 storePolyVertexPos();
 extern char polyRecords[];
 extern char polyVertRows[];
 
-/* Writes one vertex (x, y, z less 0x1E, shade) into a poly record. Records are 0x24 bytes; only a live record of type 3 is written, and its pending byte, if not 0xFD, is passed on to func_8005CE64. */
+/* Writes one vertex (x, y, z less 0x1E, shade) into a poly record. Records are 0x24 bytes; only a live record of type 3 is written, and its pending byte, if not 0xFD, is passed on to storePolyVertexPos. */
 void setPolyVertex(s16 x, s16 y, s32 z, s16 polyIndex, u8 shade) {
     s32 polyOffset;
     u8 pendingCmd;
@@ -31,7 +31,7 @@ void setPolyVertex(s16 x, s16 y, s32 z, s16 polyIndex, u8 shade) {
             M2C_FIELD(poly, u8 *, 0x14) = shade;
             pendingCmd = M2C_FIELD(poly, u8 *, 0x11);
             if (pendingCmd != 0xFD) {
-                func_8005CE64(poly, pendingCmd);
+                storePolyVertexPos(poly, pendingCmd);
             }
         }
     }

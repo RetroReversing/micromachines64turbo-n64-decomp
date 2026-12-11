@@ -18,7 +18,7 @@ s32 buildRotationMatrix(s32, s32 *);          /* extern */
 s32 copyVec3ToObject(s32 *, s32);              /* extern */
 s32 buildObjectMatrix(s32 *, s32);              /* extern */
 s32 osVirtualToPhysical(s32);                             /* extern */
-s32 func_800EA940(s32);                     /* extern */
+s32 buildCameraMatrixDl(s32);                     /* extern */
 extern s32 D_20DA9C0;
 extern s32 D_20DFC80;
 extern s32 D_20E8B10;
@@ -83,7 +83,7 @@ extern u8 D_80107EC0[];
     (*(s32 **)((s8 *)&gfxCursor + 0)) = temp_v1_6 + 8;
     (*(s32 *)((s8 *)temp_v1_6 + 0)) = 0xB7000000;
     (*(s32 *)((s8 *)temp_v1_6 + 4)) = 0x20205;
-    func_800EA940(1);
+    buildCameraMatrixDl(1);
     emitTextureLoadDl(shadeLevel & 0xFF);
     matrixOffset = (*(s32 *)((s8 *)renderState + 0x11308));
     (*(s32 *)((s8 *)renderState + 0x11308)) = (s32) (matrixOffset + 0x40);

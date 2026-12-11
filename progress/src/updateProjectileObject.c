@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 playSfxAtPosition();
 s32 updateRaceObjectCatchUp();
-s32 func_8005FE90();
+s32 spawnImpactEffect();
 s32 stepProjectile();
 s32 freeObject();
 s32 spawnProjectileSpark();
@@ -27,7 +27,7 @@ s32 updateRacerScreenMarker();
     posBlock = projectile + 0x10;
     if ((stepProjectile(projectile, hitInfo, 1, 0) & 0xFF) || (M2C_FIELD(projectile, s16 *, 0x3C) != 0)) {
         playSfxAtPosition(0x13, 0, 0x80, (projectile + 0x10));
-        func_8005FE90(M2C_FIELD(projectile, s32 *, 0x10), M2C_FIELD(projectile, s32 *, 0x14), M2C_FIELD(projectile, s32 *, 0x18), 0xC8, 1);
+        spawnImpactEffect(M2C_FIELD(projectile, s32 *, 0x10), M2C_FIELD(projectile, s32 *, 0x14), M2C_FIELD(projectile, s32 *, 0x18), 0xC8, 1);
         do { do { do { spawnProjectileSpark((projectile + 0x10));
         updateRaceObjectCatchUp((projectile + 0x10), 0x258); } while (0); } while (0); } while (0);
         do { freeObject(projectile); } while (0);

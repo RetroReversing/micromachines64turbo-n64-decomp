@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005E520(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
-M2C_UNK func_8005E710(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+M2C_UNK loadTexturePiece(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
+M2C_UNK emitTextureLoadTileDl(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 s32 osVirtualToPhysical(s32);                             /* extern */
 M2C_UNK buildSpriteVertexBlock(void *, void *, s16, M2C_UNK, s32, s32); /* extern */
 extern M2C_UNK D_20725A0;
@@ -80,7 +80,7 @@ extern M2C_UNK D_8011ACCE;
         M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v0 + 8);
         M2C_FIELD(temp_v0, s32 *, 0) = 0xE7000000;
         M2C_FIELD(temp_v0, s32 *, 4) = 0;
-        func_8005E520(&D_20725A0, 0, 0, 0x20, 0x20);
+        loadTexturePiece(&D_20725A0, 0, 0, 0x20, 0x20);
         markerIndex = M2C_FIELD(&D_8011ACCE, u16 *, -4);
         markerIndexShifted = (s32)((u32)markerIndex << 16);
         {
@@ -112,7 +112,7 @@ extern M2C_UNK D_8011ACCE;
                             } else {
                                 textureIndex = M2C_FIELD(marker, u8 *, 0xF);
                             }
-                            func_8005E710(((textureIndex & 0xFF) << 0xB) + (u8 *)&D_20727A0, 0x40, 2, 1, 0x20, 0x20);
+                            emitTextureLoadTileDl(((textureIndex & 0xFF) << 0xB) + (u8 *)&D_20727A0, 0x40, 2, 1, 0x20, 0x20);
                             buildSpriteVertexBlock(marker, marker + 6, M2C_FIELD(marker, s16 *, 0xC), 0x20, 0x20, vertexBlock);
                             if ((u8) M2C_FIELD(marker, u8 *, 0xF) >= 8U) {
                                 temp_v1_9 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);

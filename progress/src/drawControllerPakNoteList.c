@@ -10,8 +10,8 @@ extern char D_80026224[]; extern char D_80026228[]; extern char D_8002622C[];
 extern char D_80026240[]; extern char D_80026254[];
 extern u8 D_80093B60; extern s32 controllerSlot; extern u16 D_80093B7C;
 extern u8 D_80093B7D; extern s8 D_80093B7E;
-extern s32 D_800AF898; extern s32 D_800AF89C; extern s32 D_800AF8A0;
-extern u8 D_800AF8A5; extern Word4 D_800AF8B0[][128]; extern s32 D_800B00C8[][16]; extern char menuSlotLookup[];
+extern s32 menuScrollTop; extern s32 menuScrollEnd; extern s32 menuSelection;
+extern u8 menuInputLocked; extern Word4 D_800AF8B0[][128]; extern s32 D_800B00C8[][16]; extern char menuSlotLookup[];
 
 /* Draws the controller pak note list: one row per note slot with its name and page count, then the free-space and save prompts. Returns the selected note index, or -1 if none is highlighted. */ s32 drawControllerPakNoteList(void) {
     s32 rowIndex; s32 noteIndex; u32 pageCount; s32 selectedNote; s8 noteName[24]; s8 noteExt[32];
@@ -27,11 +27,11 @@ extern u8 D_800AF8A5; extern Word4 D_800AF8B0[][128]; extern s32 D_800B00C8[][16
     setPrimColor(0xC8, 0xC8, 0x32, 0xFF);
     addFormattedTextEntry(D_800261C4, 0x19, 0x22, 0, 0, 0, 0U, 0, 0, NULL);
     addFormattedTextEntry(D_800261D0, 0xEB, 0x22, 0, 0, 0, 0U, 0, 0, NULL);
-    D_800AF89C = D_800AF898 + 6;
+    menuScrollEnd = menuScrollTop + 6;
     rowIndex = 0;
     while (rowIndex < 7) {
-        noteIndex = rowIndex + D_800AF898;
-        if (noteIndex == D_800AF8A0) { setPrimColor(D_80093B7D, D_80093B7D, D_80093B7D, 0xFF); }
+        noteIndex = rowIndex + menuScrollTop;
+        if (noteIndex == menuSelection) { setPrimColor(D_80093B7D, D_80093B7D, D_80093B7D, 0xFF); }
         else { setPrimColor(0x80, 0x80, 0x80, 0xFF); }
         if (D_800B00C8[controllerSlot][noteIndex] == 0) {
             copyGameStringToAscii((u8 *)((u8 *)D_800AF8B0 + (controllerSlot * 512) + (noteIndex * 32) + 0xE), noteName);
@@ -53,9 +53,9 @@ extern u8 D_800AF8A5; extern Word4 D_800AF8B0[][128]; extern s32 D_800B00C8[][16
     addFormattedTextEntry(D_800261E8, 0x19, 0x96, 0, 0, 0, *(s32 *)((controllerSlot * 4) + menuSlotLookup), 0, 0, NULL);
     addFormattedTextEntry(D_800261F8, 0x19, 0xA2, 0, 0, 0, *(s32 *)((controllerSlot * 4) + menuSlotLookup), 0, 0, NULL);
     setPrimColor(0xFF, 0x80, 0xFF, 0xFF);
-    if (D_800B00C8[controllerSlot][D_800AF8A0] == 0) {
-        if (D_800AF8A5 != 0) {
-            selectedNote = D_800AF8A0;
+    if (D_800B00C8[controllerSlot][menuSelection] == 0) {
+        if (menuInputLocked != 0) {
+            selectedNote = menuSelection;
             addFormattedTextEntry(D_8002621C, 0x19, 0xB8, 0, 0, 0, 0U, 0, 0, NULL);
             if (D_80093B60 == 0) {
                 setPrimColor(D_80093B7D, D_80093B7D, D_80093B7D, 0xFF);
@@ -74,7 +74,7 @@ extern u8 D_800AF8A5; extern Word4 D_800AF8B0[][128]; extern s32 D_800B00C8[][16
             addFormattedTextEntry(D_80026240, 0x19, 0xC8, 0, 0, 0, 0U, 0, 0, NULL);
         }
     } else {
-        D_800AF8A5 = 0;
+        menuInputLocked = 0;
         addFormattedTextEntry(D_80026254, 0x19, 0xB8, 0, 0, 0, 0U, 0, 0, NULL);
         setPrimColor(0xC8, 0xC8, 0x32, 0xFF);
         addFormattedTextEntry(D_80026240, 0x19, 0xC8, 0, 0, 0, 0U, 0, 0, NULL);

@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 s32 osViSetSpecialFeatures(); /* extern */
 extern void *gfxCursor;
 
-void drawHudSprite(s32 arg0_in, s32 arg1_in, s16 arg2_in, s16 arg3_in, s32 arg4, s32 arg5) {
+/* Emits the RDP display-list commands that draw one HUD sprite of width x height at (x, y), setting up its texture and tile state and restoring the default modes afterwards. */ void drawHudSprite(s32 arg0_in, s32 arg1_in, s16 arg2_in, s16 arg3_in, s32 arg4, s32 arg5) {
     s16 arg2; s16 arg3;
   s32 arg1;
   s32 arg0;

@@ -9,95 +9,95 @@ extern char D_80095ABC[];
 extern char D_80095B1C[];
 extern char D_80095B7C[];
 extern char gFontMaps[];
-s32 getGlyphWidth(s32 arg0, s32 arg1)
+/* Returns the advance width of one printable ASCII character in the given font style (-1 outside 0x20..0x7E, 3 for an unknown style). */ s32 getGlyphWidth(s32 charCode, s32 fontStyle)
 {
-  s32 temp_v1;
-  s32 var_v0_2;
-  s32 var_v0_4;
-  u8 temp_a0;
-  u8 temp_a0_2;
-  u8 temp_a0_3;
-  u8 temp_a0_4;
-  void *temp_a3;
-  u32 range_check;
-  u32 temp_b;
-  u32 idx;
-  do { temp_b = arg0; } while (0);
-  temp_a3 = ((arg1 & 0xFF) << 5) + gFontMaps;
-  range_check = (u32) ((arg0 - 0x20) & 0xFF);
-  if (range_check >= 0x5FU)
+  s32 styleIdx;
+  s32 advance;
+  s32 advanceAlt;
+  u8 entry0;
+  u8 entry1;
+  u8 entry2;
+  u8 entry3;
+  void *glyphInfo;
+  u32 charOffset;
+  u32 charIdx;
+  u32 tableIdx;
+  do { charIdx = charCode; } while (0);
+  glyphInfo = ((fontStyle & 0xFF) << 5) + gFontMaps;
+  charOffset = (u32) ((charCode - 0x20) & 0xFF);
+  if (charOffset >= 0x5FU)
   {
     return -1;
   }
-  temp_b -= 0x20;
-  if (!(arg1 & 0xFF))
+  charIdx -= 0x20;
+  if (!(fontStyle & 0xFF))
   {
-    idx = temp_b & 0xFF;
-    temp_a0 = *(D_80095A5C + idx);
-    if ((temp_a0 & 0xFF) == 0xFF)
+    tableIdx = charIdx & 0xFF;
+    entry0 = *(D_80095A5C + tableIdx);
+    if ((entry0 & 0xFF) == 0xFF)
     {
       do
       {
-        var_v0_2 = ((s32) (((f64) (((s32) (((*((u8 *) (((char *) temp_a3) + 2))) + 0xC) << 0x18)) >> 0x17)) / D_80026C60)) << 0x18;
+        advance = ((s32) (((f64) (((s32) (((*((u8 *) (((char *) glyphInfo) + 2))) + 0xC) << 0x18)) >> 0x17)) / D_80026C60)) << 0x18;
       }
       while (0);
     }
     else
     {
-      { s32 t = ((s32) (((f64) (((s32) (((*(D_80095940 + (temp_a0 & 0xFF))) + (*((u8 *) (((char *) temp_a3) + 2)))) << 0x18)) >> 0x17)) / D_80026C68));
-      var_v0_2 = t << 0x18; }
+      { s32 t = ((s32) (((f64) (((s32) (((*(D_80095940 + (entry0 & 0xFF))) + (*((u8 *) (((char *) glyphInfo) + 2)))) << 0x18)) >> 0x17)) / D_80026C68));
+      advance = t << 0x18; }
     }
     goto block_26;
   }
-  temp_v1 = arg1 & 0xFF;
-  if (temp_v1 == 1)
+  styleIdx = fontStyle & 0xFF;
+  if (styleIdx == 1)
   {
-    idx = temp_b & 0xFF;
-    temp_a0_2 = *(D_80095ABC + idx);
-    if ((temp_a0_2 & 0xFF) == 0xFF)
+    tableIdx = charIdx & 0xFF;
+    entry1 = *(D_80095ABC + tableIdx);
+    if ((entry1 & 0xFF) == 0xFF)
     {
-      var_v0_2 = ((*((u8 *) (((char *) temp_a3) + 2))) + 8) << 0x18;
+      advance = ((*((u8 *) (((char *) glyphInfo) + 2))) + 8) << 0x18;
       goto block_26;
     }
     else
     {
-      var_v0_2 = *(D_800959A8 + (temp_a0_2 & 0xFF));
-      temp_v1 = (*((u8 *) (((char *) temp_a3) + 2)));
-      var_v0_2 = (var_v0_2 + temp_v1) << 0x18;
+      advance = *(D_800959A8 + (entry1 & 0xFF));
+      styleIdx = (*((u8 *) (((char *) glyphInfo) + 2)));
+      advance = (advance + styleIdx) << 0x18;
       goto block_26;
     }
   }
-  if (temp_v1 == 2)
+  if (styleIdx == 2)
   {
-    idx = temp_b & 0xFF;
-    temp_a0_3 = *(D_80095B1C + idx);
-    if ((temp_a0_3 & 0xFF) == 0xFF)
+    tableIdx = charIdx & 0xFF;
+    entry2 = *(D_80095B1C + tableIdx);
+    if ((entry2 & 0xFF) == 0xFF)
     {
-      var_v0_2 = ((*((u8 *) (((char *) temp_a3) + 2))) + 9) << 0x18;
+      advance = ((*((u8 *) (((char *) glyphInfo) + 2))) + 9) << 0x18;
       goto block_26;
     }
     else
     {
-      var_v0_2 = *(D_80095980 + (temp_a0_3 & 0xFF));
-      temp_v1 = (*((u8 *) (((char *) temp_a3) + 2)));
-      var_v0_2 = (var_v0_2 + temp_v1) << 0x18;
+      advance = *(D_80095980 + (entry2 & 0xFF));
+      styleIdx = (*((u8 *) (((char *) glyphInfo) + 2)));
+      advance = (advance + styleIdx) << 0x18;
       goto block_26;
     }
   }
-  if ((arg1 & 0xFF) != 3) {
+  if ((fontStyle & 0xFF) != 3) {
         return 3;
     }
-temp_a0_4 = *(D_80095B7C + (temp_b & 0xFF));
-if ((temp_a0_4 & 0xFF) == 0xFF)
+entry3 = *(D_80095B7C + (charIdx & 0xFF));
+if ((entry3 & 0xFF) == 0xFF)
 {
-  var_v0_2 = ((*((u8 *) (((char *) temp_a3) + 2))) + 4) << 0x18;
+  advance = ((*((u8 *) (((char *) glyphInfo) + 2))) + 4) << 0x18;
 }
 else
 {
-  var_v0_2 = *(D_800959F8 + (temp_a0_4 & 0xFF));
-      temp_v1 = (*((u8 *) (((char *) temp_a3) + 2)));
-      var_v0_2 = (var_v0_2 + temp_v1) << 0x18;
+  advance = *(D_800959F8 + (entry3 & 0xFF));
+      styleIdx = (*((u8 *) (((char *) glyphInfo) + 2)));
+      advance = (advance + styleIdx) << 0x18;
 }
 block_26:
-return var_v0_2 >> 0x18;
+return advance >> 0x18;
 }

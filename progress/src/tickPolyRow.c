@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005B4D4();
-s32 func_800DBB9C();
+s32 emitPolyEdge();
+s32 removePolyFromDrawList();
 extern char D_80100470[];
 extern char polyVertRows[];
 
@@ -27,7 +27,7 @@ void tickPolyRow(s16 rowIndex) {
     }
     if (M2C_FIELD(row, u8 *, 0x12) == 1) {
         if ((u8) M2C_FIELD(row, u8 *, 9) < 0xBU) {
-            func_800DBB9C(rowIndex, 1);
+            removePolyFromDrawList(rowIndex, 1);
             return;
         }
         M2C_FIELD(row, u8 *, 9) -= 0xA;
@@ -35,7 +35,7 @@ void tickPolyRow(s16 rowIndex) {
     }
 block_6:
     if (M2C_FIELD(row, u8 *, 0x13) == 1) {
-        func_8005B4D4(row, D_80100470, 1, 0x78, 0, 0);
+        emitPolyEdge(row, D_80100470, 1, 0x78, 0, 0);
         M2C_FIELD(row, u8 *, 0x13) = 0U;
         return;
     }

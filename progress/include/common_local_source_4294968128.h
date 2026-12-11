@@ -22,7 +22,7 @@ typedef int s32_bool;
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
 
-s32 func_80030AC0(s16, s32);
+s32 updateSlotFadeOffset(s16, s32);
 s32 buildRotationMatrix(u16 *, s32 *);
 s32 loadTransformMatrix(s32 *);
 s32 setTransformOrigin(s32 *);

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 fixedSin12(s32);                             /* extern */
-M2C_UNK func_80061320(M2C_UNK, s32, s32);           /* extern */
+M2C_UNK setDebugVertColor(M2C_UNK, s32, s32);           /* extern */
 M2C_UNK spawnSoundVariation();                            /* extern */
 M2C_UNK updateRacerTrackProbes(M2C_UNK *, M2C_UNK);          /* extern */
 extern u8 D_800B8640;
@@ -21,7 +21,7 @@ extern s8 cameraHoldFlag;
 extern M2C_UNK cameraState;
 extern s32 D_80125298;
 
-/* Per-frame task callback: advances its phase counter, passes two sine-driven values to func_80061320, and sets or clears the sway flag depending on the speed threshold. */ /* Per-frame task callback: advances its phase counter, applies two sine-driven sway values to the sound channel, and toggles the sway flag depending on the speed threshold. */ void updateSwayTask(void *arg0) {
+/* Per-frame task callback: advances its phase counter, passes two sine-driven values to setDebugVertColor, and sets or clears the sway flag depending on the speed threshold. */ /* Per-frame task callback: advances its phase counter, applies two sine-driven sway values to the sound channel, and toggles the sway flag depending on the speed threshold. */ void updateSwayTask(void *arg0) {
     s32 nextPhase;
     s32 swayStep;
     s32 phase;
@@ -30,7 +30,7 @@ extern s32 D_80125298;
     nextPhase = phase + 0x20;
     M2C_FIELD(arg0, s32 *, 0xC) = nextPhase;
     swayStep = (fixedSin12(nextPhase) + 0x1000) / 33;
-    func_80061320(0xFA, swayStep, (fixedSin12(phase + 0x820) + 0x1000) / 33);
+    setDebugVertColor(0xFA, swayStep, (fixedSin12(phase + 0x820) + 0x1000) / 33);
     if (D_80125298 < 0x2EE0) {
         if (D_800B8640 != 0) {
             cameraHoldFlag = 0;

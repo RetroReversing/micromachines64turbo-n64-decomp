@@ -6,7 +6,7 @@ s32 scanTrackObjectsInRange(void *);
 s32 playImpactSound(void *, s32);
 s32 handleVehicleCollision(void *, s32);
 s32 respawnCarOnTrack(void *, s32);
-s32 func_800602A8(s16, s16, s16, s16);
+s32 spawnCollisionSparks(s16, s16, s16, s16);
 extern u8 altSoundMode;
 extern s32 raceHudPage;
 extern s32 D_80095CC4;
@@ -124,7 +124,7 @@ extern s32 engineSfxTable[];
         queueRumbleEffect(collisionScale, 0, 1, engineSfxTable[(*(s16 *)((s8 *)vehicle + 0x216))], 0xA);
       }
     }
-    func_800602A8((*(s16 *)((s8 *)vehicle + 0xD6)), (*(s16 *)((s8 *)vehicle + 0xDA)), (*(s16 *)((s8 *)vehicle + 0xDE)), (*(s16 *)((s8 *)vehicle + 0x8A)));
+    spawnCollisionSparks((*(s16 *)((s8 *)vehicle + 0xD6)), (*(s16 *)((s8 *)vehicle + 0xDA)), (*(s16 *)((s8 *)vehicle + 0xDE)), (*(s16 *)((s8 *)vehicle + 0x8A)));
     if ((lastSegmentIndex == 0x1F) && ((raceHudPage == 5) || ((racerSlotCount == 1) && (raceHudPage != 7))))
     {
       D_800B8644 = lastCollidedNode;

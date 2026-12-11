@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_8005C894();
 s32 func_8005D6A0();
-s32 func_8005DE68();
+s32 emitDepthBandPolyDl();
 s32 func_8005F73C();
 s32 drawSpriteBand();
 s32 drawObjectsInDepthRange();
@@ -49,7 +49,7 @@ extern char drawListEntries[];
     DL(0xBB000001, 0x80008000);
     DL(0xB6000000, -1);
     DL(0xB7000000, 0x205);
-    func_8005DE68(arg0, arg1);
+    emitDepthBandPolyDl(arg0, arg1);
     DL(0xE7000000, 0);
     DL(0xB900031D, 0x504A50);
     DL(0xBA001301, 0x80000);

@@ -40,7 +40,7 @@ extern u8 D_800BBC28;
 extern s32 D_800BBC29;
 extern s8 D_800BBC2A;
 extern s32 raceEndPanelImage;
-extern s32 D_80247B50;
+extern s32 lastFramePadButtons;
 
 typedef struct {
     s8 m0;
@@ -70,7 +70,7 @@ extern OffsetRowTable D_800BBC24;
     u8 unusedU8V1;
 
     do { do { do { clampValue = countReadyPads(0); } while (0); } while (0); } while (0);
-    D_80247B50 = 0xFFFF;
+    lastFramePadButtons = 0xFFFF;
     startMenuTransition(5, 3);
     playSfx(9);
     initHudPanel(&slotTable, 3, 2, 1, -0xA0, -0x46, 0x130U, 0xCU);

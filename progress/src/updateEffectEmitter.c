@@ -2,7 +2,7 @@ extern void freeObject(void *);
 extern void recycleListNode(void *);
 extern void clearRacerSoundState(void *);
 extern void enableAudioObjectMode(void *);
-extern void func_800603A8(s16, s16, s16, s32);
+extern void spawnDustPuff(s16, s16, s16, s32);
 extern s32 spawnEffectParticle(void *, void *, s16, u8);
 
 /* Runs one tick of an effect emitter: spawns child effects every other tick up to a cap, steps its timer, and frees all children when its lifetime ends. */ void updateEffectEmitter(void *arg0)
@@ -86,7 +86,7 @@ extern s32 spawnEffectParticle(void *, void *, s16, u8);
         return;
     }
     if ((s16)*(u16 *)((char *)arg0 + 0x1BE) == 0x30) {
-        func_800603A8(*(s16 *)((char *)arg0 + 0xD6), *(s16 *)((char *)arg0 + 0xDA), *(s16 *)((char *)arg0 + 0xDE), 3);
+        spawnDustPuff(*(s16 *)((char *)arg0 + 0xD6), *(s16 *)((char *)arg0 + 0xDA), *(s16 *)((char *)arg0 + 0xDE), 3);
         enableAudioObjectMode(arg0);
         for (slotIndex = 0; slotIndex < *(s16 *)((char *)arg0 + 0x1C0); slotIndex++) {
             loopChild = *(void **)((char *)arg0 + slotIndex * 4 + 0x168);

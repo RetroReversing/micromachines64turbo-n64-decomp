@@ -1,4 +1,4 @@
-s32 func_80060BE8();
+s32 emitRacerMarkEdge();
 s32 stepProjectile();
 s32 freeObject();
 /* Steps a projectile; on a hit of type 7 it runs the impact effect with a recoil scaled from its speed, then frees the projectile. */ /* Steps a projectile; if it hit something, plays a recoil sound for hit type 7 and then frees the projectile. */ void resolveProjectileHit(void *projectile)
@@ -17,7 +17,7 @@ s32 freeObject();
       }
       while (0);
       projectilePos = projectile + 0x10;
-      func_80060BE8(projectilePos, recoil / 0x4, 0);
+      emitRacerMarkEdge(projectilePos, recoil / 0x4, 0);
     }
     freeObject(projectile);
   }

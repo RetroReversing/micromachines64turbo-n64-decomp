@@ -6,7 +6,7 @@ s32 drainPendingSlots();
 s32 updateSlotFades();
 s32 setTextDrawParams();
 s32 setPrimColor(u8, u8, s32, s32);
-s32 func_800604C4();
+s32 emitCountdownMarkerEdge();
 s32 getPadPressedBits();
 s32 setupRaceStartSlots();
 s32 updateRaceCountdownStep();
@@ -145,7 +145,7 @@ extern char D_E0B6058[];
             newCountdown = countdownFrames + 1;
             countdownFrames = newCountdown;
             if ((s16) newCountdown == 0x7E) {
-                func_800604C4(0, 0xA, 0);
+                emitCountdownMarkerEdge(0, 0xA, 0);
             } else if ((s16) countdownFrames == 0xCA) {
                 initPlayerSlotEntries(sRacerSlot4, D_2049DC0, D_E0B6058, 2);
                 setPlayerSlotData(sRacerSlot4, D_E0B6058, 0);

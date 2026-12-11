@@ -16,7 +16,7 @@ M2C_UNK playSfxAtPosition(M2C_UNK, s16, M2C_UNK, void *); /* extern */
 M2C_UNK updateRaceObjectMarker(void *, void *);              /* extern */
 M2C_UNK updateRacerStateMachine(void *);                      /* extern */
 M2C_UNK updateRacerModeHandler(void *);                      /* extern */
-M2C_UNK func_80060BE8(void *, M2C_UNK, M2C_UNK);    /* extern */
+M2C_UNK emitRacerMarkEdge(void *, M2C_UNK, M2C_UNK);    /* extern */
 M2C_UNK spawnRacerJitterEffect(void *);                      /* extern */
 extern u8 altSoundMode;
 extern s32 D_801252A0;
@@ -55,8 +55,8 @@ void updateRacerDynamics(void *racer) {
             sfxPosAlt = racer + 0xD4;
             if (((bankId == 6) | (bankId == 0xA)) != 0) {
                 do { do { playSfxAtPosition(0x37, 0, 0x80, sfxPosAlt);
-                func_80060BE8(sfxPosAlt, 0x1F4, 0); } while (0); } while (0);
-                func_80060BE8(sfxPosAlt, 0x12C, 3);
+                emitRacerMarkEdge(sfxPosAlt, 0x1F4, 0); } while (0); } while (0);
+                emitRacerMarkEdge(sfxPosAlt, 0x12C, 3);
             }
         }
     }

@@ -8,11 +8,11 @@ extern u8 altSoundMode, D_8009328E;
 extern u8 D_80108210[], D_8010838C[], transformSlots[];
 extern f32 D_800CE3D8, D_800CE3DC, D_800CE3E0;
 extern s32 gLocalRacerPlace, gLocalRacerName;
-s32 buildTransformMatrix(), emitObjectDisplayList(), setTransformSlotPose(), setHudElementPos(), drawHudText(), getRacerName(), getMenuSelectionLimit(), getHudString(), func_800EABB0(), drawFillRect(), updateBlinkPhase(), osVirtualToPhysical();
-void func_80227A24_code_80222D60(s16, s16, s16, f32, f32, f32, u32, s32);
+s32 buildTransformMatrix(), emitObjectDisplayList(), setTransformSlotPose(), setHudElementPos(), drawHudText(), getRacerName(), getMenuSelectionLimit(), getHudString(), emitScissorDl(), drawFillRect(), updateBlinkPhase(), osVirtualToPhysical();
+void drawHudSlotEntry(s16, s16, s16, f32, f32, f32, u32, s32);
 #define CMD(w0,w1) { u32 *p = DL; DL = p+2; p[0] = (w0); p[1] = (u32)(w1); }
 #define HUDVAL(base,type,off) (*(type *)((base)+(off)))
-#define DRAW3(x,y,z,idx,sel) func_80227A24_code_80222D60(x, -78, 0, y, z, z, idx, sel)
+#define DRAW3(x,y,z,idx,sel) drawHudSlotEntry(x, -78, 0, y, z, z, idx, sel)
 /* Draws the race rank panel for the given panel mode: a rotating 3D badge in the split-screen layout, or a flat HUD strip otherwise. Shows the matching rank message when its condition holds. */
 void drawRaceRankPanel(s32 panelMode, s16 panelX) {
     HudVec16 rot[2];
@@ -73,7 +73,7 @@ void drawRaceRankPanel(s32 panelMode, s16 panelX) {
         s32 x = (s16)panelX - 67;
         s32 height = -78;
         s32 span = x + 160;
-        func_800EABB0((s16)(x+126), 84, (s16)(x+195), 198);
+        emitScissorDl((s16)(x+126), 84, (s16)(x+195), 198);
         if (D_8009328E != 0) {
             s32 index = gameState[0x2962];
             f32 y = D_800CE3D8;
@@ -82,13 +82,13 @@ void drawRaceRankPanel(s32 panelMode, s16 panelX) {
             s16 x16 = x;
             s16 h16 = height;
             f64 y = D_800CE3DC;
-            func_80227A24_code_80222D60(x16,h16,0,y,y,y,gLocalRacerPlace,0);
-            func_80227A24_code_80222D60(x16,h16,0,0.8f,y,y,11,gLocalRacerPlace);
+            drawHudSlotEntry(x16,h16,0,y,y,y,gLocalRacerPlace,0);
+            drawHudSlotEntry(x16,h16,0,0.8f,y,y,11,gLocalRacerPlace);
         }
         drawHudText(gLocalRacerName,raceHudBase+0x1ec,0);
         drawFillRect(D_8010838C,0,(s16)(span-40),183);
-        func_800EABB0(0,0,320,240);
-        func_80227A24_code_80222D60((s16)x,height,0,D_800CE3E0,D_800CE3E0,D_800CE3E0,10,0);
+        emitScissorDl(0,0,320,240);
+        drawHudSlotEntry((s16)x,height,0,D_800CE3E0,D_800CE3E0,D_800CE3E0,10,0);
         if (panelMode == 8) { msg = 57; goto show; }
         if ((panelMode == 3 || (panelMode == 5 && gameState[0x71] == 1 && *(u16 *)((u32)gameState - (0u - gameState[0x298a]*0x510u) + 0x416) >= getMenuSelectionLimit(gameState[0x2950]))) && (altSoundMode == 0 || (gameState[0x71] == 1 && *(u16 *)((u32)gameState - (0u - gameState[0x298a]*0x510u) + 0x416) >= getMenuSelectionLimit(gameState[0x2950])))) {
             if (updateBlinkPhase()) { msg = 62; goto show; }

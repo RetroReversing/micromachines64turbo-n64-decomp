@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80061320(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-M2C_UNK func_80061338();                            /* extern */
+M2C_UNK setDebugVertColor(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK requestSwayTask();                            /* extern */
 void *popFreeObjectNode();                              /* extern */
 extern M2C_UNK updateSwayTask;
 
@@ -24,6 +24,6 @@ extern M2C_UNK updateSwayTask;
     M2C_FIELD(task, s16 *, 0) = 0x10;
     M2C_FIELD(task, M2C_UNK **, 4) = &updateSwayTask;
     M2C_FIELD(task, s32 *, 0xC) = 0;
-    func_80061320(0xFA, 0xFA, 0);
-    func_80061338();
+    setDebugVertColor(0xFA, 0xFA, 0);
+    requestSwayTask();
 }

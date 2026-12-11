@@ -3,7 +3,7 @@ s32 tickSegmentLoadDelay();
 s32 func_8004DD60();
 s32 isMenuAnimRunning();
 s32 updatePadInput();
-s32 func_800EA940();
+s32 buildCameraMatrixDl();
 s32 updateRaceCallouts();
 s32 func_800F6910();
 s32 setRaceHudScreen();
@@ -25,7 +25,7 @@ extern u8 D_801260F1;
     u8 running;
     s32 nextScreen;
 
-    func_800EA940(0);
+    buildCameraMatrixDl(0);
     updatePadInput(0);
     if (raceScreenDone == 0) {
         buildScreenTextureDisplayList();

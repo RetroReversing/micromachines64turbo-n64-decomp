@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 s16 atan2Angle12(f32, f32);                        /* extern */
 s16 startPositionalSound();
-s32 func_8005FE90();
-s32 func_80060B9C();
+s32 spawnImpactEffect();
+s32 emitProximityEdge();
 s32 stepProjectile();
 s32 freeObject();
 s32 spawnProjectileSpark();
@@ -85,7 +85,7 @@ int abs(int);
         temp_s3 = arg0 + 0x10;
         spawnProjectileSpark(temp_s3, var_a1);
         if (var_s1 & 0xFF) {
-            func_8005FE90(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, s32 *, 0x18), 0xC8, 0);
+            spawnImpactEffect(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, s32 *, 0x18), 0xC8, 0);
             temp_s1 = var_s2 * 0x270;
             if (*(s16 *)(D_80208260 + temp_s1) == 0) {
                 *(s16 *)(D_802083E0 + temp_s1) = startPositionalSound(D_800936DA, 0x2E, 0, 0x7F, temp_s3);
@@ -95,5 +95,5 @@ int abs(int);
         freeObject(arg0);
         return;
     }
-    func_80060B9C((s16) M2C_FIELD(arg0, u16 *, 0x12), (s16) M2C_FIELD(arg0, u16 *, 0x16), (s16) M2C_FIELD(arg0, u16 *, 0x1A));
+    emitProximityEdge((s16) M2C_FIELD(arg0, u16 *, 0x12), (s16) M2C_FIELD(arg0, u16 *, 0x16), (s16) M2C_FIELD(arg0, u16 *, 0x1A));
 }

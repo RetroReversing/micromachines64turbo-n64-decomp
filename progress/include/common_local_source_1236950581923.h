@@ -62,3 +62,11 @@ typedef struct {
 } MmRecPush;
 extern f32 D_800276E0;
 
+/* Timer record filled by captureTimerValue / splitTimeDigits: raw tick count at unk8, split into 8 display digits in out[]. */
+typedef struct
+{
+  s64 unk0;
+  u64 unk8;
+  s64 unk10;
+  u8 out[8];
+} RaceTimer;

@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006074C(s8);                          /* extern */
+M2C_UNK deactivateSoundSlot(s8);                          /* extern */
 M2C_UNK clearObjectFadeSlot(void *);                      /* extern */
 
 /* Same as resetObjectEffectState, but passes the byte at 0x217 as a signed effect index. */ void resetSignedObjectEffectState(void *object) {
-    func_8006074C(M2C_FIELD(object, s8 *, 0x217));
+    deactivateSoundSlot(M2C_FIELD(object, s8 *, 0x217));
     M2C_FIELD(object, s16 *, 0x24A) = 0;
     clearObjectFadeSlot(object);
 }

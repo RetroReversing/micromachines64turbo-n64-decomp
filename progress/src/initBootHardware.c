@@ -20,7 +20,7 @@ extern u8 D_8000031C[];
 extern u32 D_800CCC30;
 extern u32 D_80000180, D_80000184, D_80000188, D_80000194, D_80000198, D_8000019C, D_800001A0;
 
-void initBootHardware(void) {
+/* Boot-time hardware setup: enables the FPU, installs the exception vector stubs, reads the cart clock, sets the VI clock for the TV type, and copies the boot monitor if present. */ void initBootHardware(void) {
     u32 pifdata;
     u32 clock = 0;
 

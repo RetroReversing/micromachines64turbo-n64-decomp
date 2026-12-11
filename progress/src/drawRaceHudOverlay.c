@@ -3,7 +3,7 @@ extern u8 itemHudState;
 extern u8 D_800BC126[];
 extern s32 gameState;
 extern s16 localPlayerSlot;
-extern s32 D_800BBB54;
+extern s32 raceHudState;
 extern s32 D_800BBB74;
 extern s32 D_800BBB94;
 extern s32 D_800BBBB4;
@@ -54,7 +54,7 @@ void drawSceneObjectDl(void);
             s32 gameBase = gameState;
             s32 playerOffset = localPlayerSlot * 16;
             s32 hudTextIndex = *(u8 *)(gameBase + playerOffset + 0x298A);
-            drawHudText((void *)(hudTextIndex * 0x510 + gameBase + 0xA9), &D_800BBB54, 0);
+            drawHudText((void *)(hudTextIndex * 0x510 + gameBase + 0xA9), &raceHudState, 0);
         }
         if ((u32)(gHudState[0] - 0xB) >= 2U) {
             drawItemDetailHud(*(u16 *)(gHudState + gHudState[1] * 2 - 0x3E));

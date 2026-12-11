@@ -1,5 +1,5 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_8005CE08();
+s32 flagDrawListFirstVertex();
 extern char polyRecords[];
 extern char polyRecordSlotId[];
 extern char polyRecordRetired[];
@@ -14,7 +14,7 @@ extern char polyRecordRetired[];
             *(polyRecordRetired + recordOffset) = 1;
             slotId = *(polyRecordSlotId + recordOffset);
             if (slotId != 0xFD) {
-                func_8005CE08(slotId);
+                flagDrawListFirstVertex(slotId);
             }
         }
     }

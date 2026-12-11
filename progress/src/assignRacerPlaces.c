@@ -1,4 +1,4 @@
-s32 func_8006077C(s32 a);
+s32 setTrackMapVisibleFlag(s32 a);
 extern s32 raceObjectCount;
 extern u16 D_80093276;
 extern s32 rankedRacerCount;
@@ -19,7 +19,7 @@ extern u8 raceObjects[];
                     rankedRacerCount++;
                     racer[0x130] = 1;
                     *(s16 *)(racer + 0x248) = D_80093276 - rankIndex;
-                    func_8006077C(1);
+                    setTrackMapVisibleFlag(1);
                 }
             }
         }

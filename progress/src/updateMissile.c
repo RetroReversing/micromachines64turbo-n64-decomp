@@ -1,5 +1,5 @@
 s32 playSfxAtPosition(s32, s32, s32, void *);
-s32 func_800603A8(s16, s16, s16, s32);
+s32 spawnDustPuff(s16, s16, s16, s32);
 s32 stepProjectile(void *, s32 *, s32, s32);
 s32 missileSnapToTrack(void *);
 /* Per-frame missile update: advances its flight and homing, copies the hit result into the owner, counts down the fuse, and on expiry detonates (explosion effects and sound) or, while still armed, toggles the owner's blink state. */ void updateMissile(void *missile)
@@ -32,7 +32,7 @@ s32 missileSnapToTrack(void *);
     {
       if (((u16) (*((u16 *) (((char *) missile) + 0x60)))) < 0xCU)
       {
-        func_800603A8(*((s16 *) (((char *) missile) + 0x12)), *((s16 *) (((char *) missile) + 0x16)), *((s16 *) (((char *) missile) + 0x1A)), 1);
+        spawnDustPuff(*((s16 *) (((char *) missile) + 0x12)), *((s16 *) (((char *) missile) + 0x16)), *((s16 *) (((char *) missile) + 0x1A)), 1);
         playSfxAtPosition(0x28, 0, 0x5A, missile + 0x10);
       }
       missileSnapToTrack(missile);

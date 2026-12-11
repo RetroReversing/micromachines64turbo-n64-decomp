@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80060C74(s8);                          /* extern */
+M2C_UNK drawRacerHeadingArrow(s8);                          /* extern */
 void *allocObjectNode();                              /* extern */
 extern u32 soundSlotIndex;
 extern u16 soundSerial;
@@ -36,7 +36,7 @@ extern M2C_UNK listenerOffset;
         M2C_FIELD(node, s16 *, 0x46) = 0xC;
         M2C_FIELD(node, s16 *, 0x4C) = 0;
         M2C_FIELD(&listenerOffset, s16 *, 4) = (s16) (M2C_FIELD(racer, u16 *, 0x90) - 0x800);
-        func_80060C74(M2C_FIELD(racer, s8 *, 0x217));
+        drawRacerHeadingArrow(M2C_FIELD(racer, s8 *, 0x217));
         if ((u32) soundSlotIndex >= 8U) {
             soundSlotIndex = 0;
         }

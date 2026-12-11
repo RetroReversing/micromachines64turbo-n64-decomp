@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s8 func_8005CC8C();
+s8 addPolyDrawEntry();
 s16 allocPolySlot();
 s32 isPolyPoolNearlyFull();
 extern char polyVertRows[];
@@ -37,7 +37,7 @@ s32 emitPolyVertexEntry(s32 x, s32 y, s32 z, s16 slotIndex) {
         M2C_FIELD(vertex, s8 *, 0x12) = 0;
         M2C_FIELD(vertex, s8 *, 0x13) = 1;
         if (!(isPolyPoolNearlyFull() & 0xFF)) {
-            M2C_FIELD(vertex, s8 *, 0x11) = func_8005CC8C(vertex, 1, 6, 0, 0x1E, 1, 2, 4, 0x2D);
+            M2C_FIELD(vertex, s8 *, 0x11) = addPolyDrawEntry(vertex, 1, 6, 0, 0x1E, 1, 2, 4, 0x2D);
         }
     }
     return (s32) (slot << 0x10) >> 0x10;

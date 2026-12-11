@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80060570(u8);                          /* extern */
+M2C_UNK clearSoundSlotFading(u8);                          /* extern */
 M2C_UNK clearObjectFadeSlot(void *);                      /* extern */
 
-/* Resets an object's effect state: clears the byte-indexed effect via func_80060570, zeroes the 0x24A timer, and releases its fade slot. */ void resetObjectEffectState(void *object) {
-    func_80060570(M2C_FIELD(object, u8 *, 0x217));
+/* Resets an object's effect state: clears the byte-indexed effect via clearSoundSlotFading, zeroes the 0x24A timer, and releases its fade slot. */ void resetObjectEffectState(void *object) {
+    clearSoundSlotFading(M2C_FIELD(object, u8 *, 0x217));
     M2C_FIELD(object, s16 *, 0x24A) = 0;
     clearObjectFadeSlot(object);
 }

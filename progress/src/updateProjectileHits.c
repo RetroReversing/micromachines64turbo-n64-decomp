@@ -1,7 +1,7 @@
 s32 playSfxAtPosition();
 s32 steerRaceObjectsToward();
 s32 respawnCarOnTrack();
-s32 func_8005FE90();
+s32 spawnImpactEffect();
 s32 stepProjectile();
 s32 freeObject();
 s32 spawnProjectileSpark();
@@ -53,7 +53,7 @@ void updateProjectileHits(void *projectile) {
             }
             if ((hit & 0xFF) != 0) {
                 playSfxAtPosition(0x13, 0, 0x80, (projectile + 0x10));
-                func_8005FE90(*(s32 *)((s8 *)projectile + 0x10), *(s32 *)((s8 *)projectile + 0x10), *(s32 *)((s8 *)projectile + 0x10), 0xC8, 6);
+                spawnImpactEffect(*(s32 *)((s8 *)projectile + 0x10), *(s32 *)((s8 *)projectile + 0x10), *(s32 *)((s8 *)projectile + 0x10), 0xC8, 6);
                 spawnProjectileSpark((projectile + 0x10));
                 respawnCarOnTrack((hitIndex * 0x270) + raceObjects, 1);
                 steerRaceObjectsToward((projectile + 0x10));

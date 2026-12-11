@@ -1,5 +1,5 @@
 extern void *gameState;
-extern s32 D_800BBB54[];
+extern s32 raceHudState[];
 extern s32 D_800BBB8C[];
 extern s32 D_800BBBC4[];
 extern s32 D_800BBBE4[];
@@ -19,7 +19,7 @@ extern s32 raceEndPanelImage[];
 
     buildSelectableSlotList();
     initCenteredHudPanel(D_800BBB8C, raceEndPanelImage, 3, 0, 0, 0, 0, 0x18, 0x50, 0x18);
-    initCenteredHudPanel(D_800BBB54, raceEndPanelImage, 3, 0, 0, 0, 0, 0x38, 0x50, 0x18);
+    initCenteredHudPanel(raceHudState, raceEndPanelImage, 3, 0, 0, 0, 0, 0x38, 0x50, 0x18);
     initHudPanel(D_800BBBC4, 1, 1, 1, -0xA0, -0x14, 0x140, 0x18);
     initHudPanel(D_800BBBE4, 3, 1, 1, -0xA0, -0x28, 0x9C, 0x20);
     initHudPanel(D_800BBC04, 1, 1, 1, -0xA0, -0x18, 0x9C, 0x20);

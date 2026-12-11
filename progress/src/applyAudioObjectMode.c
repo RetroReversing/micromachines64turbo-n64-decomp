@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK setAudioSlotWord0(s16, M2C_UNK);                /* extern */
-M2C_UNK func_80060514(u8, M2C_UNK);                 /* extern */
-M2C_UNK func_80060540(u8);                          /* extern */
+M2C_UNK setSoundSlotLevel(u8, M2C_UNK);                 /* extern */
+M2C_UNK markSoundSlotFading(u8);                          /* extern */
 
 /* Handles one audio object mode change: modes 1 and 7 act directly, modes 2 and 5 set the 0x250 field and call helpers, modes 6 and 9 store a constant to 0x250. */ void applyAudioObjectMode(void *audioObj) {
     s32 modeValue;
@@ -27,11 +27,11 @@ M2C_UNK func_80060540(u8);                          /* extern */
         return;
     case 2:
         M2C_FIELD(audioObj, s32 *, 0x250) = 0x1E00;
-        func_80060540(M2C_FIELD(audioObj, u8 *, 0x217));
+        markSoundSlotFading(M2C_FIELD(audioObj, u8 *, 0x217));
         return;
     case 5:
         M2C_FIELD(audioObj, s32 *, 0x250) = 0x3F80;
-        func_80060514(M2C_FIELD(audioObj, u8 *, 0x217), 1);
+        setSoundSlotLevel(M2C_FIELD(audioObj, u8 *, 0x217), 1);
         return;
     case 6:
         modeValue = 0x1068;

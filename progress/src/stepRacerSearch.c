@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_8004FCA0();
+s32 searchRacerNeighborCells();
 s32 advanceRacerPosition();
 s32 wrapRacerX();
 s32 wrapRacerZ();
@@ -33,7 +33,7 @@ extern u8 bestTargetInitDone;
         wrapRacerX(shadowXPtr);
     }
 loop_4:
-    func_8004FCA0();
+    searchRacerNeighborCells();
     if (stopOnFirstSelect != 0) {
         advanceRacerPosition();
         if (stopOnFirstSelect != 0) {

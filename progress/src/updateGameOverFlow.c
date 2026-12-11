@@ -9,7 +9,7 @@ s32 updateRaceFinishHud(void *);
 s32 updateGameOverScreen(s32, s16, s16);
 s32 updateRaceEndHud(s32, s16, s16);
 s32 func_800FA810_code_800F784C(s32, s16, s16);
-s32 func_800FBB68_code_800F784C(s32, s16, s16);
+s32 updateRaceResultsHud(s32, s16, s16);
 s32 updateRaceCountdownHud(s32, s16, s16);
 s32 updateRaceResultMenu(s32, s16, s16);
 s32 updateRaceTimeDisplay(s32, s16, s16);
@@ -111,7 +111,7 @@ extern u16 D_8010824A;
       break;
 
     case 6:
-      func_800FBB68_code_800F784C(menuState, inputFade, otherInputFade);
+      updateRaceResultsHud(menuState, inputFade, otherInputFade);
       break;
 
     case 7:

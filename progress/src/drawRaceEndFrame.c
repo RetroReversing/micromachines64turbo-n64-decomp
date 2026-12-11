@@ -22,7 +22,7 @@ M2C_UNK emitTiledRectGrid(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *, s32); /
 M2C_UNK func_8004DD60();                            /* extern */
 M2C_UNK updateCameraFrame();              /* extern */
 M2C_UNK computeViewProjMatrix();              /* extern */
-M2C_UNK func_80231A00_code_8022EED0();              /* extern */
+M2C_UNK drawVisibleGridSurfaces();              /* extern */
 M2C_UNK func_802321FC_code_8022EED0();              /* extern */
 M2C_UNK emitHudPanelDisplayList();              /* extern */
 M2C_UNK drawTransformedObjectList();              /* extern */
@@ -69,7 +69,7 @@ block_4:
     M2C_FIELD(setCmd, s32 *, 4) = 0x2204;
     emitRdpInitCommands();
     getAiRacerSlotsPtr();
-    func_80231A00_code_8022EED0();
+    drawVisibleGridSurfaces();
     drawAiRacerModels();
     drawTransformedObjectList();
     func_802321FC_code_8022EED0();

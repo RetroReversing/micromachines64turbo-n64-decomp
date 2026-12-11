@@ -52,7 +52,7 @@ s32 resetKeypadState();
 s32 loadOverlaySegments();
 s32 resetAssetSlots();
 s32 setSoundBanksReady();
-s32 func_80032020();
+s32 updateControllerPakScreen();
 s32 resetPadState();
 s32 setSaveKeys();
 s32 rumbleStopAllChannels();
@@ -66,7 +66,7 @@ s32 func_8004DD60();
 s32 resetInputRecordState();
 s32 resetAltSoundRecord();
 s32 osVirtualToPhysical();
-s32 func_800DF074();
+s32 buildTrackSceneFrame();
 s32 setupRaceStart();
 u8 updateControllerPakStatus();
 s32 showControllerPakMessage();
@@ -283,7 +283,7 @@ for (;;)
             {
                 u8 result;
                 if (((s32) D_800AD20F >> D_800AD1D2) & 1)
-                    result = func_80032020(D_800AD1D2);
+                    result = updateControllerPakScreen(D_800AD1D2);
                 else
                     result = 1;
                 if (result != 0)
@@ -392,7 +392,7 @@ else
                 resetGameSession();
                 finishGfxDisplayList();
                 osViBlack(1);
-                func_800DF074();
+                buildTrackSceneFrame();
                 buildRdpSetupDisplayList();
                 osViBlack(0);
                 updateRaceFrame();

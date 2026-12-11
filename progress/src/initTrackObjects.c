@@ -15,7 +15,7 @@ s32 normalizeVec3();
 s32 initRacerSlotEntries();
 s32 setRacerSlotData();
 s32 initCameraSystem();
-s32 func_80230C30_code_8022EED0();
+s32 bakeTrackVertexLighting();
 s32 computeTrackSegmentNormal();
 s32 initAiRacers();
 extern char D_3036C68[];
@@ -122,7 +122,7 @@ inline static int inline_fn(s16 arg0)
   D_80248130.unk12 = 0xD2;
   D_80248130.unk14 = 0xD2;
   D_80248130.unk16 = 0xD2;
-  func_80230C30_code_8022EED0();
+  bakeTrackVertexLighting();
   D_8024C2E0 = D_80094268;
   D_80246F24 = 0;
   var_s2 = 0;

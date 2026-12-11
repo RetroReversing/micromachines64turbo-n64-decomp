@@ -11,13 +11,13 @@ extern char gBaseOverlayRam[];
 extern char gMainOverlayRom[];
 extern char gBaseOverlayRom[];
 extern s32 drawPlayerSelectRows;
-extern s32 func_80227A24_code_80222D60;
+extern s32 drawHudSlotEntry;
 
 /* Loads the main overlay: invalidates its code and data caches, DMAs it from ROM into overlayHeapBase, and clears the gap up to gBaseOverlayRam. */ void loadMainOverlay(void) {
     s32 *__base_func_80227A24_code_80222D60;
     char *__base_D_80228888;
     s32 *temp;
-    __base_func_80227A24_code_80222D60 = &func_80227A24_code_80222D60;
+    __base_func_80227A24_code_80222D60 = &drawHudSlotEntry;
     temp = __base_func_80227A24_code_80222D60 + 0x241;
     osInvalICache(&drawPlayerSelectRows, (s32) temp - (s32) &drawPlayerSelectRows);
     __base_D_80228888 = gMainOverlayDataEnd;

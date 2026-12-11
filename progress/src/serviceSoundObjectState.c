@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK updateSoundChannelVolume(s16, void *, s16);            /* extern */
 M2C_UNK setAudioSlotWord0(s16, M2C_UNK);                /* extern */
-M2C_UNK func_80060514(u8, M2C_UNK);                 /* extern */
-M2C_UNK func_80060570(u8);                          /* extern */
+M2C_UNK setSoundSlotLevel(u8, M2C_UNK);                 /* extern */
+M2C_UNK clearSoundSlotFading(u8);                          /* extern */
 
 /* Clears the object's pending flag, runs the per-state stop or release action, then applies the current volume to the sound channel when one is assigned. */ void serviceSoundObjectState(void *soundObj) {
     s16 channelIndex;
@@ -38,10 +38,10 @@ M2C_UNK func_80060570(u8);                          /* extern */
         M2C_FIELD(M2C_FIELD(soundObj, M2C_UNK **, 0x260), s8 *, 0x19) = 0;
         break;
     case 2:
-        func_80060570(M2C_FIELD(soundObj, u8 *, 0x217));
+        clearSoundSlotFading(M2C_FIELD(soundObj, u8 *, 0x217));
         break;
     case 5:
-        func_80060514(M2C_FIELD(soundObj, u8 *, 0x217), 0);
+        setSoundSlotLevel(M2C_FIELD(soundObj, u8 *, 0x217), 0);
         break;
     case 7:
         setAudioSlotWord0(M2C_FIELD(soundObj, s16 *, 0x25A), 0);

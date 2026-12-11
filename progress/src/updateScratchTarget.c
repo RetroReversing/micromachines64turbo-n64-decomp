@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK snapRacerToScratchCell();                            /* extern */
 M2C_UNK stepRacerTrackSegment();                            /* extern */
 s32 stepRacerSearch();                                /* extern */
-M2C_UNK func_8004FCA0();                            /* extern */
+M2C_UNK searchRacerNeighborCells();                            /* extern */
 M2C_UNK advanceRacerPosition();                            /* extern */
 extern s16 gRacerFrameCount;
 extern s32 scratchPosX;
@@ -37,7 +37,7 @@ extern u8 bestTargetInitDone;
     gRacerFrameCount = 0;
     gSegmentStepCount = 0;
 loop_1:
-    func_8004FCA0();
+    searchRacerNeighborCells();
     if (stopOnFirstSelect != 0) {
         advanceRacerPosition();
         if (stopOnFirstSelect != 0) {

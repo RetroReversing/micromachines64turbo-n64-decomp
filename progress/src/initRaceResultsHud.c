@@ -23,7 +23,7 @@ s32 getHudString(M2C_UNK);                         /* extern */
 M2C_UNK initCenteredHudPanel(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK setupRaceResultsMenu();              /* extern */
 extern void *gameState;
-extern M2C_UNK D_800BBB54;
+extern M2C_UNK raceHudState;
 extern M2C_UNK D_800BBB74;
 extern M2C_UNK D_800BBB94;
 extern M2C_UNK D_800BBBB4;
@@ -40,7 +40,7 @@ extern u8 menuRefreshFlag;
     s32 statusStringId;
 
     initEngineSfxTable();
-    initHudPanel(&D_800BBB54, 3, 1, 1, -0x20, -0x58, 0x80, 0xC);
+    initHudPanel(&raceHudState, 3, 1, 1, -0x20, -0x58, 0x80, 0xC);
     initHudPanel(&D_800BBB74, 1, 1, 0, 0x12, 0, 0x70, 0x50);
     initHudPanel(&D_800BBB94, 3, 0, 2, 0xE, -0x4E, 0x70, 0x50);
     initHudPanel(&D_800BBBB4, 3, 2, 2, 0x1A, -0x4E, 0x70, 0x50);

@@ -1,48 +1,41 @@
-typedef struct
+void captureTimerValue(RaceTimer *);
+void splitTimeDigits(RaceTimer *timer)
 {
-  s64 unk0;
-  u64 unk8;
-  s64 unk10;
-  u8 out[8];
-} S;
-void captureTimerValue(S *);
-void splitTimeDigits(S *arg)
-{
-  S *s = arg;
-  u64 n;
-  u64 q1;
-  u64 q2;
-  u64 q3;
-  u32 q4;
-  u16 a1;
-  u16 a0;
-  u16 d0;
+  RaceTimer *s = timer;
+  u64 ticks;
+  u64 hundredthsTotal;
+  u64 tensTotal;
+  u64 hundredsTotal;
+  u32 minutesTotal;
+  u16 hoursMod;
+  u16 minutesMod;
+  u16 tensOfHours;
 
-  n = s->unk8;
-  q1 = n / 10;
-  n -= q1 * 10;
-  q2 = q1 / 10;
-  q1 -= q2 * 10;
-  q3 = q2 / 10;
-  q2 -= q3 * 10;
-  q4 = q3 / 6;
-  q3 -= q4 * 6;
-  a1 = q4 / 10;
-  q4 -= a1 * 10;
-  a0 = a1 / 6;
-  a1 -= a0 * 6;
-  d0 = a0 / 10;
-  a0 -= d0 * 10;
-  if (d0 >= 100)
+  ticks = s->unk8;
+  hundredthsTotal = ticks / 10;
+  ticks -= hundredthsTotal * 10;
+  tensTotal = hundredthsTotal / 10;
+  hundredthsTotal -= tensTotal * 10;
+  hundredsTotal = tensTotal / 10;
+  tensTotal -= hundredsTotal * 10;
+  minutesTotal = hundredsTotal / 6;
+  hundredsTotal -= minutesTotal * 6;
+  hoursMod = minutesTotal / 10;
+  minutesTotal -= hoursMod * 10;
+  tensOfHours = hoursMod / 6;
+  hoursMod -= tensOfHours * 6;
+  minutesMod = tensOfHours / 10;
+  tensOfHours -= minutesMod * 10;
+  if (minutesMod >= 100)
   {
     captureTimerValue(s);
   }
-  s->out[0] = d0;
-  s->out[1] = a0;
-  s->out[2] = a1;
-  s->out[3] = q4;
-  s->out[4] = q3;
-  s->out[5] = q2;
-  s->out[6] = q1;
-  s->out[7] = n;
+  s->out[0] = minutesMod;
+  s->out[1] = tensOfHours;
+  s->out[2] = hoursMod;
+  s->out[3] = minutesTotal;
+  s->out[4] = hundredsTotal;
+  s->out[5] = tensTotal;
+  s->out[6] = hundredthsTotal;
+  s->out[7] = ticks;
 }

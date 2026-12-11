@@ -20,7 +20,7 @@ extern s32 D_800BBD58;
 extern s32 D_800BBD90;
 extern u8 D_800BBDC8;
 extern u8 D_800BBE00;
-extern s32 D_800BBF05;
+extern s32 pakMenuState;
 typedef struct 
 {
   u8 unk0;
@@ -40,7 +40,7 @@ extern s32 D_8022E6D0;
 extern s32 D_8022E6DC;
 extern s32 D_8022E6EC;
 extern s32 D_80247AC8;
-extern s32 D_8025A7B4;
+extern s32 pakChannel;
 typedef struct { u8 pad[0xa8]; struct { u8 b[0x510]; } r[1]; } func_80238C30_code_8022EED0_view1;
 /* Draws the HUD menu page for the current page id: text labels, pulsing highlights and cursors for each menu option. */ void drawHudMenuPage(void)
 {
@@ -66,14 +66,14 @@ typedef struct { u8 pad[0xa8]; struct { u8 b[0x510]; } r[1]; } func_80238C30_cod
     var_v0 = pageId < 0x11U;
   }
   else
-    if ((*((u8 *) (((s8 *) (&D_800BBF05)) + 0)) == 7))
+    if ((*((u8 *) (((s8 *) (&pakMenuState)) + 0)) == 7))
   {
-    pageId = *((u8 *) (((s8 *) (&D_800BBF05)) + 1));
+    pageId = *((u8 *) (((s8 *) (&pakMenuState)) + 1));
     var_v0 = pageId < 0x11U;
   }
   else
   {
-    pageId = *((u8 *) (((s8 *) (&D_800BBF05)) + 0));
+    pageId = *((u8 *) (((s8 *) (&pakMenuState)) + 0));
     var_v0 = pageId < 0x11U;
   }
   switch (pageId)
@@ -97,7 +97,7 @@ typedef struct { u8 pad[0xa8]; struct { u8 b[0x510]; } r[1]; } func_80238C30_cod
       case 9:
         setHudElementPos(&slotTable, hudSlotValue, 0);
         *((s8 *) (((s8 *) D_800BBB6F) + 0)) = 0;
-        sprintf(textBuf, &D_8022E5E0, D_8025A7B4 + 1);
+        sprintf(textBuf, &D_8022E5E0, pakChannel + 1);
         drawHudText(textBuf, D_800BBB6F - 0x1F, 0x7FD);
         *((s8 *) (((s8 *) D_800BBB6F) + 0)) = 1;
         setMenuHudPos(D_800BBB6F + 0x141, hudSlotValue, 0);

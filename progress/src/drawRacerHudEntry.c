@@ -35,11 +35,11 @@ M2C_UNK drawHudText(M2C_UNK *, s32, M2C_UNK);
 s32 getRacerPlace(s32);
 M2C_UNK appendDefaultRdpState();
 M2C_UNK drawIconSprite(void *);
-s32 func_800EABB0(s16, s16, s16, s16);
+s32 emitScissorDl(s16, s16, s16, s16);
 M2C_UNK drawFillRect(M2C_UNK *, M2C_UNK, s16, s16);
 M2C_UNK drawCenteredGrid(u32);
 M2C_UNK drawHudSpriteById(M2C_UNK, s16, s16);
-M2C_UNK func_80227A24_code_80222D60(s16, s16, M2C_UNK, f32, f32, f32, s32, s32);
+M2C_UNK drawHudSlotEntry(s16, s16, M2C_UNK, f32, f32, f32, s32, s32);
 M2C_UNK sprintf(s32, M2C_UNK, s32);
 extern s32 racersFinished;
 extern void *gameState;
@@ -127,7 +127,7 @@ extern M2C_UNK transformSlots;
     sp9E = temp_a0 - 0xA0;
     spA6 = temp_v1 - 0x78;
     if (((u32) (M2C_FIELD(arg0, u8 *, 0x1C) - 1) < 2U) || (M2C_FIELD(arg0, volatile u8 *, 0x1C) == 0)) {
-        temp_s0 = func_800EABB0((s16) sp9E, (s16) (s32) ((temp_ft0 = (f64) (s16) spA6) - D_800CE148), (s16) (s32) ((f64) (s16) sp9E + D_800CE150), (s16) (s32) (temp_ft0 + D_800CE158));
+        temp_s0 = emitScissorDl((s16) sp9E, (s16) (s32) ((temp_ft0 = (f64) (s16) spA6) - D_800CE148), (s16) (s32) ((f64) (s16) sp9E + D_800CE150), (s16) (s32) (temp_ft0 + D_800CE158));
         emitTransformMatrix((s16) sp8E - 0xA, (s16) sp96 - 0xF, 0, 1.0f);
         if (!(temp_s0 & 0xFF)) {
             drawCenteredGrid(arg0);
@@ -136,7 +136,7 @@ extern M2C_UNK transformSlots;
         M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_s0_2 + 8);
         M2C_FIELD(temp_s0_2, s32 *, 0) = 0x01020040;
         M2C_FIELD(temp_s0_2, s32 *, 4) = osVirtualToPhysical((s32) &D_801005E8);
-        func_800EABB0(0, 0, 0x140, 0xF0);
+        emitScissorDl(0, 0, 0x140, 0xF0);
     }
     temp_v1_2 = M2C_FIELD(arg0, u8 *, 0x1C);
     switch ((s32) temp_v1_2) {
@@ -257,7 +257,7 @@ extern M2C_UNK transformSlots;
         }
     }
     if (M2C_FIELD(gameState, u8 *, 0x70) != 9) {
-        temp_s0 = func_800EABB0((s16) (sp9E + 4), (s16) (s32) ((temp_ft0_3 = (f64) (s16) spA6) - D_800CE168), (s16) (s32) ((f64) (s16) sp9E + D_800CE170), (s16) (s32) (temp_ft0_3 + D_800CE178));
+        temp_s0 = emitScissorDl((s16) (sp9E + 4), (s16) (s32) ((temp_ft0_3 = (f64) (s16) spA6) - D_800CE168), (s16) (s32) ((f64) (s16) sp9E + D_800CE170), (s16) (s32) (temp_ft0_3 + D_800CE178));
         setTextDrawParams(3, 0, 0, 0, 0U, 1U, 0U);
         setPrimColor(-1, -1, -1, -1);
         if (!(temp_s0 & 0xFF)) {
@@ -265,10 +265,10 @@ extern M2C_UNK transformSlots;
             labelRow = (s16)(sp96 - 0x19);
             if (labelRow) {}
             temp_fs0_2 = (f32) ((f64) temp_fs0 * D_800CE180);
-            func_80227A24_code_80222D60(x, labelRow, 0, temp_fs0_2, temp_fs0_2, temp_fs0_2, (s32) M2C_FIELD(arg0, s16 *, 0x1E), 0);
+            drawHudSlotEntry(x, labelRow, 0, temp_fs0_2, temp_fs0_2, temp_fs0_2, (s32) M2C_FIELD(arg0, s16 *, 0x1E), 0);
             placeType = (u16) M2C_FIELD(arg0, s16 *, 0x1E);
             if (((u32) (placeType - 0xC) >= 2U) && ((u32) (placeType - 0xE) >= 2U)) {
-                func_80227A24_code_80222D60((s16) sp8E, labelRow, 0, temp_fs0_2, temp_fs0_2, temp_fs0_2, 0xB, getRacerPlace(sp74) & 0xFF);
+                drawHudSlotEntry((s16) sp8E, labelRow, 0, temp_fs0_2, temp_fs0_2, temp_fs0_2, 0xB, getRacerPlace(sp74) & 0xFF);
             }
             M2C_FIELD(&D_80108160, s16 *, 0) = 0x50;
             M2C_FIELD(&D_80108160, s16 *, 2) = 0x10;
@@ -278,7 +278,7 @@ extern M2C_UNK transformSlots;
             M2C_FIELD(&D_80108160, s8 *, 7) = 1;
             drawFillRect(&D_80108160, 0, (s16) sp9E, (s16) (spA6 - 0xA));
         }
-        func_800EABB0(0, 0, 0x140, 0xF0);
+        emitScissorDl(0, 0, 0x140, 0xF0);
         if (M2C_FIELD(gameState, u8 *, 0x71) == 2) {
             u32 obj;
             sprintf(raceHudBase + 6, getHudString(0x11), (((s32) ((obj = arg0 - 0x320) - (u32)raceHudBase) >> 7) & 1) + 1);
@@ -296,7 +296,7 @@ extern M2C_UNK transformSlots;
             }
         }
     }
-    func_80227A24_code_80222D60((s16) sp8E, (s16) (sp96 - 0x19), -0xFA, D_800CE188, D_800CE188, D_800CE188, 0xA, 0);
+    drawHudSlotEntry((s16) sp8E, (s16) (sp96 - 0x19), -0xFA, D_800CE188, D_800CE188, D_800CE188, 0xA, 0);
     setTextDrawParams(3, 1, 0, 0, 0U, 1U, 0U);
     return sp87;
 }

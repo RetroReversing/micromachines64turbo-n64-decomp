@@ -15,7 +15,7 @@ void *findCameraFocusRacer(void);
 void setCameraTarget(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void updateRacerTrackProbes(void *arg0, u16 arg1);
 void stepCameraSway(void *arg0, s32 arg1, s32 arg2);
-void func_8003F7CC(void *arg0);
+void updateCameraFraming(void *arg0);
 
 /* Updates the camera focus: with no focus racer selected it frames the centre
  * of all live racers, otherwise it follows the focus racer's slot data, then
@@ -124,5 +124,5 @@ s32 __repair_phase_sel;
         updateRacerTrackProbes(camera, viewParam);
     }
 ret_f7cc:
-    func_8003F7CC(camera);
+    updateCameraFraming(camera);
 }

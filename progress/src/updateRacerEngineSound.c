@@ -1,7 +1,7 @@
 s16 startPositionalSound(s16, s32, s32, s32, s32);
 s32 updateSoundChannelVolume(s16, void *, s32);
 s32 releaseRacerFade();
-s32 func_800603A8(s16, s16, s16, s32);
+s32 spawnDustPuff(s16, s16, s16, s32);
 s32 spawnRacerDustIfFast(void *);
 extern u8 altSoundMode;
 extern s16 D_800936DA;
@@ -100,9 +100,9 @@ return;
     case 10:
         if (((*(s16 *)((s8 *)racer + 0xB0)) == 0) && ((*(s32 *)((s8 *)racer + 0x88)) >= 0x3E9) && ((*(u8 *)((s8 *)racer + 0x99)) != 0) && ((altSoundMode == 0) || ((*(s16 *)((s8 *)racer + 0x216)) <= 0)) && ((*(u8 *)((s8 *)racer + 0x9B)) != 0)) {
             if ((*(s32 *)((s8 *)racer + 0x88)) / 33) {
-                func_800603A8(*(s16 *)((s8 *)racer + 0xD6), *(s16 *)((s8 *)racer + 0xDA), *(s16 *)((s8 *)racer + 0xDE), 0);
+                spawnDustPuff(*(s16 *)((s8 *)racer + 0xD6), *(s16 *)((s8 *)racer + 0xDA), *(s16 *)((s8 *)racer + 0xDE), 0);
             } else {
-                func_800603A8(*(s16 *)((s8 *)racer + 0xD6), *(s16 *)((s8 *)racer + 0xDA), *(s16 *)((s8 *)racer + 0xDE), 0);
+                spawnDustPuff(*(s16 *)((s8 *)racer + 0xD6), *(s16 *)((s8 *)racer + 0xDA), *(s16 *)((s8 *)racer + 0xDE), 0);
             }
             (*(u16 *)((s8 *)racer + 0xB2)) = (u16) ((*(u16 *)((s8 *)racer + 0xB2)) + 0x2BC);
             {

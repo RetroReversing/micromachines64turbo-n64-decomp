@@ -1,4 +1,4 @@
-extern s32 func_8006077C(s32);
+extern s32 setTrackMapVisibleFlag(s32);
 extern u8 altSoundMode;
 extern s32 raceObjectCount;
 extern s32 rankedRacerCount;
@@ -47,7 +47,7 @@ loop_5:
     }
     if (altSoundMode == 0) {
         *(s8 *)((s8 *)racer + 0xF0) = 1;
-        func_8006077C(1);
+        setTrackMapVisibleFlag(1);
     }
     return rankedRacerCount;
 }

@@ -16,7 +16,7 @@ extern s32 raceObjectCount;
 extern u8 D_80093284;
 extern s32 D_80094010;
 extern s32 D_80094024;
-extern s32 D_80094028;
+extern s32 framingRetryCount;
 extern s32 D_8009402C;
 extern s32 secondarySlotIds;
 extern s32 primarySlotIds;
@@ -78,7 +78,7 @@ struct __rows_D_80096A0C_10
   s32 frameLocals[2];
   D_800B285C = *((s32 *) (((s8 *) (&D_80094010)) + ((*((s16 *) (((char *) gameState) + 0x34C0))) * 4)));
   D_80094024 = 0;
-  D_80094028 = 0;
+  framingRetryCount = 0;
   D_8009402C = 2;
   {
     s32 initialCount = raceObjectCount;

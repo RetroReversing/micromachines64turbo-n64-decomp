@@ -7,13 +7,13 @@ s32 getRacerName();
 s32 copyString();
 s32 startMenuTransition();
 s32 getHudString();
-s32 func_800EABB0();
+s32 emitScissorDl();
 s32 updateBlinkPhase();
 s32 setRaceHudPage();
 s32 setRaceHudScreen();
 s32 playHudTransitionSfx();
 s32 getHudSlotReady();
-s32 func_80227A24_code_80222D60(s16, s32, s32, f32, f32, f32, s32, s32);
+s32 drawHudSlotEntry(s16, s32, s32, f32, f32, f32, s32, s32);
 s32 func_802290D8();
 s32 func_8022916C();
 s32 sprintf();
@@ -80,13 +80,13 @@ inline static s32 inline_fn(u8 arg0) { return (s32)arg0; }
   setHudElementPos(raceHudBase + 0x56C, 0, (s16)(frameOffset - 0xA));
   textPosX = screenY - 4;
   boxCenter = (f64)((s16)(screenY + 0x9C));
-  func_800EABB0((s16)((s32)(boxCenter - D_800CE440)), 0x44, (s16)((s32)((boxCenter + D_800CE440) + D_800CE448)), 0xB6);
-  func_80227A24_code_80222D60(textPosX, -0x3E, 0, textScale = D_800CE450, textScale, textScale, gLocalRacerPlace, 0);
+  emitScissorDl((s16)((s32)(boxCenter - D_800CE440)), 0x44, (s16)((s32)((boxCenter + D_800CE440) + D_800CE448)), 0xB6);
+  drawHudSlotEntry(textPosX, -0x3E, 0, textScale = D_800CE450, textScale, textScale, gLocalRacerPlace, 0);
   emitTextureLoadDl(0);
-  func_80227A24_code_80222D60(textPosX, -0x3E, 0, textScale, textScale, textScale, 0x10, gLocalRacerPlace);
-  func_80227A24_code_80222D60(textPosX, -0x3E, 0, 1.2f, textScale, textScale, 0xB, gLocalRacerPlace);
-  func_800EABB0(0, 0, 0x140, 0xF0);
-  func_80227A24_code_80222D60(textPosX, -0x3E, 0, 1.2f, textScale, textScale, 0xA, 0);
+  drawHudSlotEntry(textPosX, -0x3E, 0, textScale, textScale, textScale, 0x10, gLocalRacerPlace);
+  drawHudSlotEntry(textPosX, -0x3E, 0, 1.2f, textScale, textScale, 0xB, gLocalRacerPlace);
+  emitScissorDl(0, 0, 0x140, 0xF0);
+  drawHudSlotEntry(textPosX, -0x3E, 0, 1.2f, textScale, textScale, 0xA, 0);
   gameOverState = *((u8 *) (((char *) raceHudBase) + 0x58E));
   if ((inline_fn(gameOverState) < 3) && (inline_fn(gameOverState) >= 0))
   {

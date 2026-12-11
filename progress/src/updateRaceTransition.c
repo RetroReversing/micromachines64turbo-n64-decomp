@@ -27,9 +27,9 @@ s32 resetRaceTransitionState();                            /* extern */
 s32 sortRaceEntriesByByte9();                            /* extern */
 s32 getPadPressedBits();                                /* extern */
 s32 startMenuTransition(s32, s32);            /* extern */
-s32 func_800EA940(s32);                     /* extern */
+s32 buildCameraMatrixDl(s32);                     /* extern */
 s32 refreshRaceHudState(s32);                     /* extern */
-s32 func_800EE494();                                /* extern */
+s32 drawRaceHudInfo();                                /* extern */
 s32 refreshRaceDisplayIfVisible();                            /* extern */
 s32 initRaceHudPanels();                            /* extern */
 s32 updateRaceObjectCounts();                            /* extern */
@@ -71,7 +71,7 @@ extern u16 transitionTimer;
     changedButtons = pressedButtons ^ D_80107EB4;
     D_80107EB4 = pressedButtons & 0xFFFF;
     pressedButtons = changedButtons & D_80107EB4;
-    func_800EA940(0);
+    buildCameraMatrixDl(0);
     emitRdpInitCommands(&gfxCursor);
     if (transitionNeedsInit != 0) {
         u8 *p, *q;
@@ -125,7 +125,7 @@ extern u16 transitionTimer;
         transitionNeedsInit = 0;
     }
     buildScreenTextureDisplayList();
-    transitionActive = func_800EE494();
+    transitionActive = drawRaceHudInfo();
     func_8004DD60();
     if (pressedButtons & 0x9000) {
         transitionRequested = 1;

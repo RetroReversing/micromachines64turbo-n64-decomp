@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 releaseDrawListSlot();
-s32 func_800DBB9C();
-extern s8 D_800BD100;
+s32 removePolyFromDrawList();
+extern s8 polyFlushPending;
 extern u8 D_80117437;
 extern char polyRows[];
 extern char polyVertRows[];
@@ -36,7 +36,7 @@ extern char drawListPolyCount[];
   temp_v0 = *(u16 *)(polySlotStarts + ((arg0_in & 0xFF) * 8));
   rowCursor = temp_v0 << 0x10;
   arg0_in = 0;
-    if (((s16) temp_v0 != -4) && (D_800BD100 = 1, slotIndex = arg0 & 0xFF, ((s16) temp_v0 != -2))) {
+    if (((s16) temp_v0 != -4) && (polyFlushPending = 1, slotIndex = arg0 & 0xFF, ((s16) temp_v0 != -2))) {
 for (;;)
 {
         arg0_in = (s16) (rowCursor >> 0x10);
@@ -47,7 +47,7 @@ for (;;)
             rowCursor = rowNext << 0x10;
             M2C_FIELD(vertRow, u8 *, 9) -= D_80117437;
         } else {
-            func_800DBB9C((s32) arg0_in, slotIndex);
+            removePolyFromDrawList((s32) arg0_in, slotIndex);
             rowCursor = rowNext << 0x10;
             if (*(s16 *)(drawListPolyCount + ((slotIndex << 3))) == 0) {
                 releaseDrawListSlot(slotIndex);
