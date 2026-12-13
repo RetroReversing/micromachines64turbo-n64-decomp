@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8005C894();
-s32 func_8005D6A0();
+s32 emitPolyRowDl();
 s32 emitDepthBandPolyDl();
 s32 func_8005F73C();
 s32 drawSpriteBand();
@@ -74,7 +74,7 @@ extern char drawListEntries[];
             {
 switch (__repair_temp_v0_6_wide) {
                 case 0: func_8005C894((s16)(u16)arg0, (s16)(u16)arg1); break;
-                case 1: if (arg2 == 0) func_8005D6A0(entryIndex & 0xFF, (s16)(u16)arg0, (s16)(u16)arg1); break;
+                case 1: if (arg2 == 0) emitPolyRowDl(entryIndex & 0xFF, (s16)(u16)arg0, (s16)(u16)arg1); break;
                 case 2: if (arg2 == 0) drawPositionMarkers((s16)(u16)arg0, (s16)(u16)arg1); break;
                 }
                 drawnCount++;
