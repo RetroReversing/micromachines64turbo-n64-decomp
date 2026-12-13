@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK drawRacerHudRow(s32, s32, M2C_UNK, s16); /* extern */
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern u8 D_8009328E;
 extern void *gameState;
 
@@ -30,7 +30,7 @@ extern void *gameState;
     if (D_8009328E != 0) {
         racerCount = (u8) M2C_FIELD(gameState, u8 *, 0x6E) >> 1;
     } else if (M2C_FIELD(gameState, u8 *, 0x70) == 0) {
-        racerCount = (u32) raceObjectCount;
+        racerCount = (u32) gRaceObjectCount;
     } else {
         racerCount = (u32) M2C_FIELD(gameState, u8 *, 0x6E);
     }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -25,23 +25,23 @@ s32 appendLightSetupCommands();
 s32 buildRotationMatrix();
 s32 copyVec3ToObject();
 s32 func_8004DD60();
-s32 func_8005E3C8();
-s32 func_80060FEC();
-s32 func_8006134C();
+s32 flushPolyDrawList();
+s32 emitSceneInitDl();
+s32 drawScreenFrameDl();
 s32 drawRaceHudPanels();
-s32 func_80067540();
+s32 drawTrackObjectSprites();
 s32 updateAllObjectPoses();
 s32 drawMinimapOverlay();
 s32 updateEnvVectors();
 s32 queueMarkedSlotsForSort();
 s32 resetSortQueue();
 s32 sortDrawQueueByDepth();
-s32 func_800E26F8();
+s32 drawSortQueue();
 s32 setDefaultViewport();
 s32 setupSceneCamera();
 s32 func_8012DFA0();
 s32 func_80130EA8();
-extern s32 raceHudPage;
+extern s32 gRaceHudPage;
 extern u8 cameraAssistSuppressed;
 extern s32 D_800AD1B8;
 extern s32 D_800AD1C0;
@@ -73,34 +73,34 @@ void func_8002DA88(void) {
     updateRaceHudMarkers(origin.rotMatrix);
     queueActiveSlotsForSort();
     sortDrawQueueByDepth();
-    func_800E26F8();
+    drawSortQueue();
     func_80130EA8();
     drawMinimapOverlay();
     if (D_800B8640 != 0) {
-        func_8006134C();
+        drawScreenFrameDl();
     }
     if (cameraAssistSuppressed == 0) {
-        if ((u32) (raceHudPage - 0x14) >= 0xAU) {
+        if ((u32) (gRaceHudPage - 0x14) >= 0xAU) {
             drawRaceHudPanels();
         }
-        if ((cameraAssistSuppressed != 0) || ((u32) (raceHudPage - 0x15) < 9U)) {
+        if ((cameraAssistSuppressed != 0) || ((u32) (gRaceHudPage - 0x15) < 9U)) {
             goto block_7;
         }
         goto repair_exit;
     }
 block_7:
     if ((isTimedFadeIdle() & 0xFF) == 1) {
-        func_8005E3C8();
+        flushPolyDrawList();
     }
-    func_80060FEC();
-    func_80067540(origin.rotMatrix, &cameraState);
+    emitSceneInitDl();
+    drawTrackObjectSprites(origin.rotMatrix, &cameraState);
     drawRaceHudPanels();
     func_8004DD60();
     return;
 repair_exit:
     func_8004DD60();
         if ((isTimedFadeIdle() & 0xFF) == 1) {
-            func_8005E3C8();
+            flushPolyDrawList();
         }
         return;
 }

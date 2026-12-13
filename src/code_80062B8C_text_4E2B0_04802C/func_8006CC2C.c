@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 void clearRacerSoundState(void *); /* matched callee */
-extern s32 raceHudPage;
+extern s32 gRaceHudPage;
 extern void *gameState;
 extern s32 gLastInputButtons;
 extern s32 gLastInputStickX;
@@ -49,7 +49,7 @@ extern s32 D_80208418;
     s32 entryOffset;
     s32 entryCount;
 
-    if (((*(s32 *)((s8 *)&D_801E13F0 + 0)) == raceHudPage) && (((*(u8 *)((s8 *)gameState + 0x296C)) != 0) || ((*(u8 *)((s8 *)gameState + 0x71)) != 1))) {
+    if (((*(s32 *)((s8 *)&D_801E13F0 + 0)) == gRaceHudPage) && (((*(u8 *)((s8 *)gameState + 0x296C)) != 0) || ((*(u8 *)((s8 *)gameState + 0x71)) != 1))) {
         if (((*(s32 *)((s8 *)&gAltSoundRecord + 0)) != -1) && (((*(s32 *)((s8 *)&gAltSoundRecord + 0x1F4C)) == -1) || ((*(s32 *)((s8 *)&gAltSoundRecord + 0)) < (*(s32 *)((s8 *)&gAltSoundRecord + 0x1F4C))))) {
             for (entryIndex = 0; entryIndex < inputRecordCount[0]; entryIndex++) {
                 entryOffset = entryIndex * 8;
@@ -73,7 +73,7 @@ extern s32 D_80208418;
         clearRacerSoundState(&D_80208418);
         D_800974EA = 0;
     }
-    (*(s32 *)((s8 *)&D_801E13F0 + 0)) = (s32) raceHudPage;
+    (*(s32 *)((s8 *)&D_801E13F0 + 0)) = (s32) gRaceHudPage;
     (*(s32 *)((s8 *)&D_801E13F0 + (-4))) = 0;
     (*(s32 *)((s8 *)&D_801E13F0 + (-8))) = 0;
     (*(s32 *)((s8 *)&D_801E13F0 + 0x1F48)) = 0;

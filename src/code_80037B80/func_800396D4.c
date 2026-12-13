@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 u32 lcgRandomMod(u32);
 void queueRumbleEffect(s32, s32, s32, s32, u8);
 void approachHeadingSpeed(void *, void *, s32, s32);
-extern u8 altSoundMode;
+extern u8 gAltSoundMode;
 extern u8 racePhysicsActive;
 extern s32 engineSfxTable[];
 int abs(int);
@@ -42,7 +42,7 @@ s32 __repair_phase_v0;
                 }
             } else {
 block_15:
-                if (altSoundMode == 0) {
+                if (gAltSoundMode == 0) {
                     if (*(s16 *)((char *)racer + 0x120) == 0) {
                         goto block_19;
                     }

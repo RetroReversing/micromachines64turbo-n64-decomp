@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_22bb2a4bce11f42f3f7e.h"
+#include "decompdecomp_sync_e612b2487cc6dc254902.h"
 #line 1 "func.c"
 extern u8 codeBuffer[];
 extern u8 codeScratch[];

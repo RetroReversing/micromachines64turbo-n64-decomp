@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 extern u8 gVehicleQuadRecords[];
 extern u8 D_800B3882[];
 extern u8 D_800B3884[];
 s32 transformPointByMatrix();
 s32 clipPolygonToFrustum();
-extern f32 D_80026C38;
+extern f32 gVehicleProjFocal;
 extern const s32 D_800B3810;
 extern u8 D_800B3888[];
 extern char D_800B388A[];

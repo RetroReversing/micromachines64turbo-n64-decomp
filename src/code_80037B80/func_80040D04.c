@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -79,12 +79,12 @@ block_4:
         goto loop_goto_1;
     }
     if ((*(s16 *)((s8 *)car + 0x21C)) >= 0) {
-        func_80030AC0((*(s16 *)((s8 *)car + 0x21E)), (s32) (s16) temp_lo);
+        updateSlotFadeOffset((*(s16 *)((s8 *)car + 0x21E)), (s32) (s16) temp_lo);
         updateSoundChannelVolume((*(s16 *)((s8 *)car + 0x21E)), car + 0xD4, (s16) var_s1);
     }
     temp_a0_3 = (*(s16 *)((s8 *)car + 0x234));
     if (temp_a0_3 >= 0) {
-        func_80030AC0(temp_a0_3, (s32) (s16) temp_lo);
+        updateSlotFadeOffset(temp_a0_3, (s32) (s16) temp_lo);
         do { do { updateSoundChannelVolume((*(s16 *)((s8 *)car + 0x234)), car + 0xD4, (s16) var_s1); } while (0); } while (0);
     }
 }

@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 typedef struct { s32 w[4]; } Vec4;
 
-extern Vec4 D_8002674C;
+extern Vec4 gCameraFocusBoundsDefault;
 extern s32 currentRacerIndex;
 extern s32 racerSlotCount;
 extern s32 sequenceState;
-extern char raceObjects[];
+extern char gRaceObjects[];
 extern char racerPosX[];
 extern char racerPosZ[];
 extern char racerPosY[];
@@ -17,7 +17,7 @@ void *findCameraFocusRacer(void);
 void setCameraTarget(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void updateRacerTrackProbes(void *arg0, u16 arg1);
 void stepCameraSway(void *arg0, s32 arg1, s32 arg2);
-void func_8003F7CC(void *arg0);
+void updateCameraFraming(void *arg0);
 
 /* Updates the camera focus: with no focus racer selected it frames the centre
  * of all live racers, otherwise it follows the focus racer's slot data, then
@@ -40,7 +40,7 @@ s32 __repair_phase_sel;
     s32 viewType;
     u16 viewParam;
 
-    focusBounds = D_8002674C;
+    focusBounds = gCameraFocusBoundsDefault;
     minX = 0xF4240;
     minZ = 0xF4240;
     maxX = -0xF4240;
@@ -55,7 +55,7 @@ s32 __repair_phase_sel;
             slot = 0;
             if (racerSlotCount > 0) {
                 do {
-                    __repair_phase_sel = (u32) ((s8 *)raceObjects + slot * 0x270);
+                    __repair_phase_sel = (u32) ((s8 *)gRaceObjects + slot * 0x270);
                     if (*(u8 *)(((s8 *) __repair_phase_sel) + 0x12E) == 0) {
                         s32 v;
                         anyRacer = 1;
@@ -126,5 +126,5 @@ s32 __repair_phase_sel;
         updateRacerTrackProbes(camera, viewParam);
     }
 ret_f7cc:
-    func_8003F7CC(camera);
+    updateCameraFraming(camera);
 }

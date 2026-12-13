@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 extern s32 D_8009326C;
 extern u8 D_8009328E;
@@ -10,7 +10,7 @@ extern s8 countdownBeepReady;
 extern u8 startGridPositions[];
 extern s16 startGridFallbackPos;
 extern s8 cameraLeashEnabled;
-extern u8 raceObjects[];
+extern u8 gRaceObjects[];
 extern u8 racerSlotEntries[];
 extern u8 D_802082D7[];
 extern u8 D_802082D8;
@@ -77,7 +77,7 @@ void func_80040848(void *playerObj)
                         {
                             currentRacerIndex = racerIdx;
                             {
-                                u8 *racerBase = raceObjects;
+                                u8 *racerBase = gRaceObjects;
                                 candidateObj = inline_fn(racerBase, racerIdx * 0x270);
                             }
                             *((s8 *) inline_fn((s8 *) candidateObj, 0x98)) = 1;
@@ -85,7 +85,7 @@ void func_80040848(void *playerObj)
                             *((s8 *) inline_fn((s8 *) candidateObj, 0x12C)) = 0;
                             goto block_20;
                         } } while (0);
-                        candidateObj = (u8 *) (raceObjects + racerIdx * 0x270);
+                        candidateObj = (u8 *) (gRaceObjects + racerIdx * 0x270);
                         if ((*((u16 *) inline_fn((s8 *) candidateObj, 0x12E))) == 0)
                         {
                             resetRacerRespawn(racerIdx);

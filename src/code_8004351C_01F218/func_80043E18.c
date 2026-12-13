@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 heapAlloc(s32, M2C_UNK);                    /* extern */
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern s32 racerAssetHeapCursor;
 
 /* Allocates a 32-byte asset block per race object from the heap and stores the cursor in racerAssetHeapCursor. */ void func_80043E18(void) {
-    racerAssetHeapCursor = heapAlloc(raceObjectCount << 5, 0);
+    racerAssetHeapCursor = heapAlloc(gRaceObjectCount << 5, 0);
 }
 

@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 playSfxAtPosition();
 void flushRaceObjectQueue();
 void advanceRaceObjectFrame();
 extern u8 cheatToggle0;
 extern u8 cheatToggle2;
-extern u8 cheatToggle3;
+extern u8 gCheatToggle3;
 extern u8 cheatToggle4;
 extern u8 cheatToggle5;
 extern u8 cheatToggle6;
@@ -15,10 +15,10 @@ extern s8 cheatPending2;
 extern s8 cheatPending3;
 extern s8 cheatPending4;
 extern s8 cheatPending5;
-extern s8 cheatPending6;
-extern s8 cheatPending7;
-extern s32 cheatProgress;
-extern u32 cheatIndex;
+extern s8 gCheatPending6;
+extern s8 gCheatPending7;
+extern s32 gCheatProgress;
+extern u32 gCheatIndex;
 extern char cheatSequences[];
 extern s8 cameraAssistEnabled;
 extern s32 prevPadButtons;
@@ -37,28 +37,28 @@ void func_8002F16C(s32 buttons)
   prevPadButtons = buttons;
   if (pressed != 0)
   {
-    if (cheatIndex == (-1U))
+    if (gCheatIndex == (-1U))
     {
       for (i = 0; (s32) i < 8; i += 1)
       {
         if (*(s32 *)(cheatSequences + (i << 5)) == pressed)
         {
-          cheatProgress = 1;
-          cheatIndex = i;
+          gCheatProgress = 1;
+          gCheatIndex = i;
         }
       }
       return;
     }
-    seq = (s32 *)(cheatSequences + (cheatIndex << 5));
-    progress = cheatProgress;
+    seq = (s32 *)(cheatSequences + (gCheatIndex << 5));
+    progress = gCheatProgress;
     if (seq[progress] == pressed)
     {
       nextProgress = progress + 1;
-      cheatProgress = nextProgress;
+      gCheatProgress = nextProgress;
       if (nextProgress == 8)
       {
         playSfxAtPosition(1, 0, 0x80, 0);
-        switch (cheatIndex)
+        switch (gCheatIndex)
         {
           case 0:
             cheatToggle0 = cheatToggle0 == 0;
@@ -74,7 +74,7 @@ void func_8002F16C(s32 buttons)
             cameraSwayVelocity = -0x1F40;
             break;
           case 3:
-            cheatToggle3 = cheatToggle3 == 0;
+            gCheatToggle3 = gCheatToggle3 == 0;
             cheatPending3 = 1;
             break;
           case 4:
@@ -88,27 +88,27 @@ void func_8002F16C(s32 buttons)
             break;
           case 6:
             cheatToggle6 = cheatToggle6 == 0;
-            cheatPending6 = 1;
+            gCheatPending6 = 1;
             break;
           case 7:
             cheatToggle7 = cheatToggle7 == 0;
-            cheatPending7 = 1;
+            gCheatPending7 = 1;
             break;
         }
-        cheatProgress = 0;
-        cheatIndex = -1U;
+        gCheatProgress = 0;
+        gCheatIndex = -1U;
       }
     }
     else
     {
-      cheatProgress = 0;
-      cheatIndex = -1U;
+      gCheatProgress = 0;
+      gCheatIndex = -1U;
       for (i = 0; (s32) i < 8; i += 1)
       {
         if (*(s32 *)(cheatSequences + (i << 5)) == pressed)
         {
-          cheatProgress = 1;
-          cheatIndex = i;
+          gCheatProgress = 1;
+          gCheatIndex = i;
         }
       }
     }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -24,7 +24,7 @@ extern s16 dampScale;
 extern u16 racerHeading;
 extern s16 lastSegmentIndex;
 extern M2C_UNK vehicleMoveDelta;
-extern void *bestSegment;
+extern void *nearestTrackSegment;
 extern u16 gDampLevel;
 extern u16 movingAgainstSegment;
 extern s16 moveHeading;
@@ -41,10 +41,10 @@ extern s16 gDampDirection;
     u16 headingDelta;
     u16 signedSpeed;
 
-    segIndex = M2C_FIELD(bestSegment, u8 *, 4) & 0x1F & 0xFF;
+    segIndex = M2C_FIELD(nearestTrackSegment, u8 *, 4) & 0x1F & 0xFF;
     segmentIndex = segIndex;
     gDampLevel = D_80095CC8[segIndex];
-    segmentHeading = M2C_FIELD(bestSegment, u16 *, 8) & 0x7FF;
+    segmentHeading = M2C_FIELD(nearestTrackSegment, u16 *, 8) & 0x7FF;
     moveHeading = atan2Angle(M2C_FIELD(&vehicleMoveDelta, s16 *, 0), M2C_FIELD(&vehicleMoveDelta, s16 *, 2));
     if (segmentIndex != 0) {
         lastSegmentIndex = segmentIndex;

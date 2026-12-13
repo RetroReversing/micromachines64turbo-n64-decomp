@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_c4f6524442afd6f65d9a.h"
+#include "decompdecomp_sync_f80712f42119cd8492c9.h"
 #line 1 "func.c"
 typedef struct { u16 f0; u8 pad[622]; } Slot_802083F2;
 extern Slot_802083F2 D_802083F2[];

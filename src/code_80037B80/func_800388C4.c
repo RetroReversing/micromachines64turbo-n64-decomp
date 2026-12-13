@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -21,9 +21,9 @@ s32 setTransformSlotPose();
 s32 multiplyMatrix3x3Fixed();
 s32 updateObjectEffectMode();
 s32 applyAudioObjectMode();
-extern u8 altSoundMode;
-extern s32 raceObjectCount;
-extern char secondarySlotIds[];
+extern u8 gAltSoundMode;
+extern s32 gRaceObjectCount;
+extern char secondaryRacerObjectIds[];
 extern s32 D_80094190;
 extern char D_800941A8[];
 extern s32 activeRacerCount;
@@ -43,10 +43,10 @@ extern char D_802028DC[];
     void *slotEntry;
     s32 slotScaled;
 
-    if (raceObjectCount >= 2) {
-        if ((activeRacerCount == 1) || ((altSoundMode != 0) && (M2C_FIELD(audioObj, s16 *, 0x216) == 0))) {
+    if (gRaceObjectCount >= 2) {
+        if ((activeRacerCount == 1) || ((gAltSoundMode != 0) && (M2C_FIELD(audioObj, s16 *, 0x216) == 0))) {
             if (M2C_FIELD(audioObj, s16 *, 0x92) == -1) {
-                M2C_FIELD(audioObj, s16 *, 0x92) = spawnSceneObject(*(u16 *)(secondarySlotIds + (M2C_FIELD(audioObj, s16 *, 0x11E) * 2)), D_800941A8, D_800941A8, M2C_FIELD(audioObj, u16 *, 0x136), 0, 1);
+                M2C_FIELD(audioObj, s16 *, 0x92) = spawnSceneObject(*(u16 *)(secondaryRacerObjectIds + (M2C_FIELD(audioObj, s16 *, 0x11E) * 2)), D_800941A8, D_800941A8, M2C_FIELD(audioObj, u16 *, 0x136), 0, 1);
             }
         } else {
             currentSlot = M2C_FIELD(audioObj, s16 *, 0x92);

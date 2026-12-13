@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 typedef struct { s32 w[4]; } G4;
 extern G4 D_800CDF3C;
@@ -16,7 +16,7 @@ extern void *gameState;
 extern s16 D_80108124;
 extern s16 D_8010812A;
 extern void *raceHudBase;
-extern char raceObjects[];
+extern char gRaceObjects[];
 
 /* Per-frame driving update for one kart: applies the button input (speed, steering, start
    countdown and item use), moves the kart, and refreshes its screen position and facing. */
@@ -178,6 +178,6 @@ block_21:
     }
     (*(s16 *)((s8 *)kart + 0x1A)) = (s16) (posCell - ((posCellAdj >> 5) << 5));
     __repair_temp_v1_2_2 = (s32) ((s8 *)kart - 0x320);
-    objPtr = (void *)((s32)raceObjects + (((__repair_temp_v1_2_2 - (s32)raceHudBase) >> 7) * 0x270));
+    objPtr = (void *)((s32)gRaceObjects + (((__repair_temp_v1_2_2 - (s32)raceHudBase) >> 7) * 0x270));
     (*(u16 *)((s8 *)objPtr + 0xBC)) = (u16) (((*(u16 *)((s8 *)objPtr + 0xBC)) + ((((s16) (*(u16 *)((s8 *)kart + 0x4E)) * 0xBB8) / 2560) >> 3)) & 0x3FF);
 }

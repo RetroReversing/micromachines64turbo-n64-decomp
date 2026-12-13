@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 resetRacerTargetPoint(void);
 
@@ -8,7 +8,7 @@ extern s16 racerLineSlope;
 extern s16 racerLineSlopeB;
 extern s32 racerX;
 extern s32 racerZ;
-extern s32 racerBoundaryX;
+extern s32 racerBoundaryX0;
 extern s32 racerBoundaryZ;
 extern s16 racerLineSlopeAbs;
 extern s16 racerAbsLineSlopeB;
@@ -20,7 +20,7 @@ void func_8005021C(void) {
     s32 t2;
 
     if (racerLineSlopeAbs > racerAbsLineSlopeB) {
-        a1 = racerLineSlopeB * (racerX - racerBoundaryX);
+        a1 = racerLineSlopeB * (racerX - racerBoundaryX0);
         a0 = a1 & 0xFF800000;
         if ((a0 != 0) && (a0 != 0xFF800000)) {
             resetRacerTargetPoint();
@@ -34,7 +34,7 @@ void func_8005021C(void) {
             return;
         }
         racerTargetX = ((a1 << 8) / t) + racerX;
-        a1 = racerLineSlopeB * (racerTargetX - racerBoundaryX);
+        a1 = racerLineSlopeB * (racerTargetX - racerBoundaryX0);
         a0 = a1 & 0xFF800000;
         if ((a0 != 0) && (a0 != 0xFF800000)) {
             resetRacerTargetPoint();
@@ -42,7 +42,7 @@ void func_8005021C(void) {
         }
         racerTargetZ = (a1 >> 8) + racerBoundaryZ;
     } else {
-        a1 = racerLineSlope * (racerBoundaryX - racerX);
+        a1 = racerLineSlope * (racerBoundaryX0 - racerX);
         a0 = a1 & 0xFF800000;
         if ((a0 != 0) && (a0 != 0xFF800000)) {
             resetRacerTargetPoint();
@@ -55,7 +55,7 @@ void func_8005021C(void) {
             resetRacerTargetPoint();
             return;
         }
-        racerTargetX = ((a1 << 8) / t) + racerBoundaryX;
+        racerTargetX = ((a1 << 8) / t) + racerBoundaryX0;
         a1 = racerLineSlope * (racerTargetX - racerX);
         a0 = a1 & 0xFF800000;
         if ((a0 != 0) && (a0 != 0xFF800000)) {

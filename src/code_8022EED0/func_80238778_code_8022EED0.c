@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 playSfx(s32);
 s32 isMenuAnimRunning(u8);
@@ -9,7 +9,7 @@ s32 startMenuTransition(s32, s32);
 s32 updateRaceEndMenuFrame(void);
 extern u8 raceEndPanelRight;
 extern u8 raceEndMenuState;
-extern s32 raceEndChoice;
+extern s32 raceEndPrevPadBits;
 /* Race end menu state machine: waits for the panel to slide in, lets A/Start pick an option, slides out, and returns 1 when the menu is finished. */ s32 func_80238778_code_8022EED0(void) {
     s32 changedBits;
     s32 heldBits;
@@ -19,9 +19,9 @@ extern s32 raceEndChoice;
     u8 *statePtr;
 
     pressedBits = getPadPressedBits();
-    changedBits = pressedBits ^ raceEndChoice;
+    changedBits = pressedBits ^ raceEndPrevPadBits;
     heldBits = pressedBits & 0xFFFF;
-    raceEndChoice = heldBits;
+    raceEndPrevPadBits = heldBits;
     pressedBits = changedBits & heldBits;
     getPadHeldButtons();
     menuDone = updateRaceEndMenuFrame();

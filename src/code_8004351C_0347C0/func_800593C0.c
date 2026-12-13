@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 stringLength();
 /* Returns 1 when the two strings have the same length and the same bytes, otherwise 0. */ s32 func_800593C0(u8 *left, u8 *right)

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_c4f6524442afd6f65d9a.h"
+#include "decompdecomp_sync_f80712f42119cd8492c9.h"
 #line 1 "func.c"
 s32 func_800750F0(u64, u64);
 s64 doubleToFixed64(f64);

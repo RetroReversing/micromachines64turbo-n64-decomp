@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
-extern f32 D_80026C18;
+extern f32 gProjDepthDivisorB;
 extern s32 projFocalScale;
 extern s32 screenCenterX;
 extern u16 D_800958F6;
@@ -30,7 +30,7 @@ extern s32 viewTransform;
         M2C_FIELD(out, s16 *, 0) = (s16) (((u16 *) sp0)[1] + D_800958F6);
         M2C_FIELD(out, s16 *, 2) = (s16) (((u16 *) sp0)[3] + D_800958FA);
     }
-    return (s32) ((f32) sp0[2] / D_80026C18);
+    return (s32) ((f32) sp0[2] / gProjDepthDivisorB);
 }
 
 

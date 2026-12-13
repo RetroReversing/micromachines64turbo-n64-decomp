@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #endif
 void *createTrackMarkerObject();
 void *allocObjectNode();
-extern s32 raceHudPage;
-extern s32 trackMarkerOrigin;
+extern s32 gRaceHudPage;
+extern s32 sTrackMarkerOrigin;
 extern s32 trackMarkerTypes;
 /* Takes an object node from the free list and sets it up as a track marker at racerPos, using the marker type picked by markerIndex and the race-HUD page. */ void *func_800D6824(void *racerPos, s32 markerIndex, s32 markerArg, s16 markerParam)
 {
@@ -23,9 +23,9 @@ extern s32 trackMarkerTypes;
   s32 var_a0;
   void *node;
   void *temp_v0_copy;
-  *((s16 *) (((char *) (&trackMarkerOrigin)) + 0)) = 0;
-  *((s16 *) (((char *) (&trackMarkerOrigin)) + 2)) = 0;
-  *((s16 *) (((char *) (&trackMarkerOrigin)) + 4)) = 0;
+  *((s16 *) (((char *) (&sTrackMarkerOrigin)) + 0)) = 0;
+  *((s16 *) (((char *) (&sTrackMarkerOrigin)) + 2)) = 0;
+  *((s16 *) (((char *) (&sTrackMarkerOrigin)) + 4)) = 0;
   node = allocObjectNode();
   if (node != NULL)
   {
@@ -33,9 +33,9 @@ extern s32 trackMarkerTypes;
     markerPos[1] = *((u16 *) (((char *) racerPos) + 6));
     markerPos[2] = *((u16 *) (((char *) racerPos) + 0xA));
     if (markerIndex >= 12) {
-    *((s32 **) (((char *) node) + 0x58)) = createTrackMarkerObject(*((u8 *) (((s8 *) (&trackMarkerTypes)) + (raceHudPage / 10))), &trackMarkerOrigin, markerPos, markerArg);
+    *((s32 **) (((char *) node) + 0x58)) = createTrackMarkerObject(*((u8 *) (((s8 *) (&trackMarkerTypes)) + (gRaceHudPage / 10))), &sTrackMarkerOrigin, markerPos, markerArg);
     } else {
-    *((s32 **) (((char *) node) + 0x58)) = createTrackMarkerObject(1, &trackMarkerOrigin, markerPos, markerArg);
+    *((s32 **) (((char *) node) + 0x58)) = createTrackMarkerObject(1, &sTrackMarkerOrigin, markerPos, markerArg);
     }
     *((s32 *) (((char *) (*((s32 **) (((char *) node) + 0x58)))) + 0x18)) = 0;
     *((s16 *) (((char *) node) + 0x6A)) = markerParam;

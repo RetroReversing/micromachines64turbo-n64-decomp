@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 playSfxAtPosition(s32, s32, s32, void *);
 s32 buildRotationMatrix(u16 *, s32 *);

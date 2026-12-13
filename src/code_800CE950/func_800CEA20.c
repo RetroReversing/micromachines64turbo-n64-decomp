@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 typedef struct Node {
   char pad[8];
@@ -6,7 +6,7 @@ typedef struct Node {
 } Node;
 extern Node *freeObjectNodeList;
 extern Node *activeObjectList;
-extern s32 raceStageCounter;
+extern s32 freeObjectNodeCount;
 
 /* Unlinks a node from the active object list and pushes it onto the free list. */
 void func_800CEA20(Node *node)
@@ -30,5 +30,5 @@ void func_800CEA20(Node *node)
   }
   node->next = freeObjectNodeList;
   freeObjectNodeList = node;
-  raceStageCounter += 1;
+  freeObjectNodeCount += 1;
 }

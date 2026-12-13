@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0d70065572118eecd75d.h"
+#include "decompdecomp_sync_78466f95b8b8f84cf53c.h"
 #line 1 "func.c"
 s32 func_8004DD60();
 s32 drawRaceHudPanel(s32, u32);

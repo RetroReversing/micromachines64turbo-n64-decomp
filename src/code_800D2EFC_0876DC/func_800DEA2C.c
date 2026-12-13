@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 /* Classifies an 8x32-word track cell: returns 0 if every word is zero, 2 if no word is zero, otherwise 1 (partial). */ s32 func_800DEA2C(s32 trackBuffer, s32 cellX, s32 cellZ) {

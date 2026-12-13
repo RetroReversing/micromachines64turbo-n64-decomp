@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u8 gSoundTableMode;
+extern u8 gGameMode;
 extern f32 D_800CDB04;
 extern f32 D_800CDB08;
 extern f32 D_800CDB0C;
@@ -23,7 +23,7 @@ extern f32 D_800CDB14;
 /* Returns a per-object depth bias for sorting, chosen by the current mode and the object's type field at +0x30. */ f32 func_800E3368(void *obj) {
     f32 bias;
 
-    switch (gSoundTableMode) {
+    switch (gGameMode) {
     case 1: {
         s32 objType = *(s32 *)((s8 *)obj + 0x30);
         s32 isTypeA = ((objType == 3) | (objType == 5));

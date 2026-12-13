@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_c4f6524442afd6f65d9a.h"
+#include "decompdecomp_sync_f80712f42119cd8492c9.h"
 #line 1 "func.c"
 s32 buildTransformMatrix(s32 *, s16 *, s16 *, s32);
 s16 getHudSlotValue(u8);
 s32 setHudElementPos(s32 *, s16, s32);
 s32 drawHudText(s32 *, s32 *, s32);
 s32 updateMenuTransition();
-s32 func_800EA940(s32);
+s32 buildCameraMatrixDl(s32);
 s32 emitRacerDisplayList(void *, s32, s32);
 s32 drawHudSpriteById(s32, s16, s32);
 s32 osVirtualToPhysical(s32);
@@ -49,7 +49,7 @@ s32 func_80237CB0_code_8022EED0(void) {
     void *temp_v1_2;
 
     rowY = getHudSlotValue((*(u8 *)((s8 *)&D_800BBC4D + 0)));
-    func_800EA940(1);
+    buildCameraMatrixDl(1);
     if ((*(u8 *)((s8 *)&D_800BBC4D + (-1))) == 2)
     {
         D_80247A28 = -getHudSlotValue((*(u8 *)((s8 *)&D_800BBC4D + 1)));

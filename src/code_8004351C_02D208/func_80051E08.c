@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 loadTransformMatrix();
 s32 setTransformOrigin(s32 *, s32, s32);
@@ -6,7 +6,7 @@ s32 transformPointByMatrix(s32 *, s32 *);
 s32 updateVehicleTrackPosition(s32, s32 *, s32 *);
 s32 updateScratchTarget();
 s32 playImpactSound(void *, s32);
-extern s32 viewCamera;
+extern s32 gViewCamera;
 extern void *collisionNodeList;
 extern s32 D_800B8400;
 extern s16 D_800B8402;
@@ -81,7 +81,7 @@ void func_80051E08(void *vehicle)
           {
             *((s16 *) (((s8 *) (&D_800B8400)) + 0)) = (s16) inline_fn(temp_a2);
             *((s16 *) (((s8 *) (&D_800B8400)) + 2)) = (s16) inline_fn(temp_a1);
-            setTransformOrigin(&viewCamera, temp_a1, temp_a2);
+            setTransformOrigin(&gViewCamera, temp_a1, temp_a2);
             loadTransformMatrix(node + 0x24);
             transformPointByMatrix(&D_800B8400, &D_800B8410);
             scratchPosX = (((*((s16 *) (((s8 *) segmentGrid) + 4))) * 8) + (*((s32 *) (((s8 *) (&D_800B8410)) + 0)))) * 0x10;

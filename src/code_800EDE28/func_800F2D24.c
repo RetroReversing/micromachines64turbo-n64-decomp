@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 typedef struct { u32 f0; u8 pad[16]; } Slot_801083E0;
 s32 startMenuAnim();
@@ -8,12 +8,12 @@ s32 findHudEntry();
 s32 initCenteredHudPanel();
 extern void *gameState;
 extern char raceEndPanelImage[];
-extern s8 hudFoundGroup;
+extern s8 hudFoundGroupIndex;
 extern u8 hudFoundEntry[];
 extern void *raceHudBase;
 extern Slot_801083E0 D_801083E0[];
 extern u8 hudGroupCounts[];
-extern u8 hudGroupEntryIds[];
+extern u8 gHudGroupEntryIds[];
 
 /* Sets up the race HUD panels and status text, then records which HUD group and entry match the current race position. */ void func_800F2D24(void) {
     char unused[8];
@@ -36,8 +36,8 @@ extern u8 hudGroupEntryIds[];
         groupCount = hudGroupCounts[groupIndex];
         if (groupCount > 0) {
             do {
-                if (findHudEntry(hudGroupEntryIds[groupEntryId]) == *((u8 *)gameState + 0x72)) {
-                    hudFoundGroup = groupIndex;
+                if (findHudEntry(gHudGroupEntryIds[groupEntryId]) == *((u8 *)gameState + 0x72)) {
+                    hudFoundGroupIndex = groupIndex;
                     hudFoundEntry[groupIndex] = entryIndex;
                     return;
                 }

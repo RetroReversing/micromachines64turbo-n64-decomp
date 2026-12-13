@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -22,7 +22,7 @@ s32 transformPointByMatrix(s16 *, s32 *);            /* extern */
 s32 updateObjectEffectMode(void *);                      /* extern */
 extern s32 D_80094190;
 extern s32 D_800941E8;
-extern s32 viewCamera;
+extern s32 gViewCamera;
 extern s32 D_800B2750;
 extern s32 D_800B2770;
 extern u16 D_800B2772;
@@ -102,7 +102,7 @@ extern s32 surfaceCellMap;
     sp10[1] = 0;
     sp10[2] = heightIndex << 8;
     buildRotationMatrix(sp10, &D_800B2750);
-    setTransformOrigin(&viewCamera);
+    setTransformOrigin(&gViewCamera);
     loadTransformMatrix(&D_800B2750);
     transformPointByMatrix(&sp10[4], &D_800B2770);
     (*(s16 *)((s8 *)&D_800B2780 + 0)) = ((*(s16 *)((s8 *)placement + 4)) * (*(u32 *)((s8 *)modelData + 0x80))) + halfWidthX + D_800B2772;

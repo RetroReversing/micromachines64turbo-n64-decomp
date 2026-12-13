@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
+#include "decompdecomp_sync_dcaf447a13bb8b4f0579.h"
 #line 1 "func.c"
-extern f64 inputScale;
+extern f64 gSignedInputScale;
 
 typedef struct {
     char pad_0[0x30];
@@ -17,7 +17,7 @@ typedef struct {
     if (rawValue & 0x80) {
         rawValue |= ~0xFF;
     }
-    normalizedValue = (f32)((f64)(f32)rawValue / inputScale);
+    normalizedValue = (f32)((f64)(f32)rawValue / gSignedInputScale);
     ((Rec *)racer)->field_30 = ((Rec *)racer)->field_30 - ((Rec *)racer)->field_90;
     ((Rec *)racer)->field_30 = ((Rec *)racer)->field_30 + normalizedValue;
     ((Rec *)racer)->field_90 = normalizedValue;

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 scaleRacerPhysicsValues();
-extern s32 raceObjectCount;
-extern char raceObjects[];
+extern s32 gRaceObjectCount;
+extern char gRaceObjects[];
 
 /* Walks every race object (0x270 bytes each) and applies its pending physics scale, taken from the s16 at +0x122, when the flag at +0x120 is set. */
 void func_80038D1C(void) {
@@ -25,13 +25,13 @@ void func_80038D1C(void) {
 char __repair_stack_padding[8];
 
     index = 0;
-    if (raceObjectCount > 0) {
+    if (gRaceObjectCount > 0) {
         do {
-            obj = (((((index * 4) + index) * 8) - index) * 0x10) + raceObjects;
+            obj = (((((index * 4) + index) * 8) - index) * 0x10) + gRaceObjects;
             if (M2C_FIELD(obj, s16 *, 0x120) != 0) {
                 scaleRacerPhysicsValues(obj, M2C_FIELD(obj, s16 *, 0x122));
             }
             index += 1;
-        } while (index < raceObjectCount);
+        } while (index < gRaceObjectCount);
     }
 }

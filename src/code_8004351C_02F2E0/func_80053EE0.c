@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
-extern s32 D_800B8570;
+extern s32 scriptTimerStep;
 typedef struct 
 {
   s32 p;
@@ -9,65 +9,66 @@ typedef struct
 extern Rec24 scriptSlotTimers[];
 extern char D_800B8582[];
 extern char scriptSlotActive[];
-extern char scriptSlotId[];
-inline static int inline_fn(s32 arg0, s32 arg1)
+extern char scriptSlotSourceId[];
+inline static int isBelow(s32 a, s32 b)
 {
-  return arg0 < arg1;
+  return a < b;
 }
 
-void func_80053EE0(s32 arg0)
+/* Re-spaces the start timers of the active script slots whose id matches scriptId: sorts them by their key with a bubble sort, then writes evenly stepped times. */
+void func_80053EE0(s32 scriptId)
 {
-  u8 sp[0x30];
-  s16 *swap;
-  s16 temp_v1_2;
-  s32 base_val;
-  s32 var_t2;
-  s32 temp_a1;
-  s32 var_a0;
-  s32 var_a2;
-  s32 var_t1;
-  s32 step;
-  s32 limit;
-  u16 *temp_v1_3;
-  u16 temp_a0;
-  void *temp_v1;
-  s32 temp;
-  temp = scriptSlotTimers[0].p;
-  base_val = temp;
-  var_t2 = 0;
-  for (var_a2 = 0; var_a2 < 8; var_a2++)
+  u8 sortBuf[0x30];
+  s16 *swapSlot;
+  s16 keyA;
+  s32 baseTime;
+  s32 matchCount;
+  s32 recOff;
+  s32 curTime;
+  s32 i;
+  s32 swapped;
+  s32 timeStep;
+  s32 lastPair;
+  u16 *swapDst;
+  u16 swapTmp;
+  void *scratch;
+  s32 firstTime;
+  firstTime = scriptSlotTimers[0].p;
+  baseTime = firstTime;
+  matchCount = 0;
+  for (i = 0; i < 8; i++)
   {
-    temp_a1 = var_a2 * 24;
-    if ((scriptSlotActive[temp_a1] != 0) && (*(s16 *)(scriptSlotId + temp_a1) == arg0))
+    recOff = i * 24;
+    if ((scriptSlotActive[recOff] != 0) && (*(s16 *)(scriptSlotSourceId + recOff) == scriptId))
     {
-      *(u16 *)(sp + var_t2 * 2) = *(u16 *)(D_800B8582 + temp_a1);
-      *(s16 *)(sp + var_t2 * 2 + 0x10) = var_t2;
-      var_t2 += 1;
+      *(u16 *)(sortBuf + matchCount * 2) = *(u16 *)(D_800B8582 + recOff);
+      *(s16 *)(sortBuf + matchCount * 2 + 0x10) = matchCount;
+      matchCount += 1;
     }
   }
-  limit = var_t2 - 1;
-  swap = (s16 *) (sp + 0x12);
+  lastPair = matchCount - 1;
+  swapSlot = (s16 *) (sortBuf + 0x12);
   do
   {
-    var_t1 = 1;
+    swapped = 1;
     do
     {
-      var_a2 = 0;
+      i = 0;
     }
     while (0);
-    if (limit > 0)
+    if (lastPair > 0)
     {
       do
       {
-        temp_v1_2 = *((s16 *) (((char *) ((var_a2 * 2) + sp)) + 0));
-        if (temp_v1_2 > (*((s16 *) (((char *) ((var_a2 * 2) + sp)) + 2))))
+        keyA = *((s16 *) (((char *) ((i * 2) + sortBuf)) + 0));
+        if (keyA > (*((s16 *) (((char *) ((i * 2) + sortBuf)) + 2))))
         {
-          *((s16 *) (((char *) ((var_a2 * 2) + sp)) + 0)) = *((s16 *) (((char *) ((var_a2 * 2) + sp)) + 2));
+          *((s16 *) (((char *) ((i * 2) + sortBuf)) + 0)) = *((s16 *) (((char *) ((i * 2) + sortBuf)) + 2));
           do
           {
-            *((s16 *) (((char *) ((var_a2 * 2) + sp)) + 2)) = temp_v1_2; temp_a0 = *((u16 *) (((char *) ((var_a2 * 2) + sp)) + 0x10)); temp_v1_3 = (u16 *) (swap + var_a2);
-            *((u16 *) (((char *) ((var_a2 * 2) + sp)) + 0x10)) = (u16) (*temp_v1_3);
-            *temp_v1_3 = temp_a0; var_t1 = 0;
+            *((s16 *) (((char *) ((i * 2) + sortBuf)) + 2)) = keyA; swapTmp = *((u16 *) (((char *) ((i * 2) + sortBuf)) + 0x10)); swapDst = (u16 *) (swapSlot + i);
+            *((u16 *) (((char *) ((i * 2) + sortBuf)) + 0x10)) = (u16) (*swapDst);
+            *swapDst = swapTmp; swapped = 0;
           }
           while (0);
         }
@@ -75,29 +76,28 @@ void func_80053EE0(s32 arg0)
         {
           do
           {
-            var_a2 += 1;
+            i += 1;
           }
           while (0);
         }
         while (0);
       }
-      while (inline_fn(var_a2, var_t2 - 1));
+      while (isBelow(i, matchCount - 1));
     }
   }
-  while (!(var_t1 & 0xFF));
-  var_a0 = base_val;
-  var_a2 = 0;
-  if (var_t2 > 0)
+  while (!(swapped & 0xFF));
+  curTime = baseTime;
+  i = 0;
+  if (matchCount > 0)
   {
-    step = D_800B8570;
+    timeStep = scriptTimerStep;
     do
     {
-      scriptSlotTimers[*((s16 *) (((char *) ((var_a2 * 2) + sp)) + 0x10))].p = var_a0;
-      var_a2 += 1;
-      var_a0 += step;
+      scriptSlotTimers[*((s16 *) (((char *) ((i * 2) + sortBuf)) + 0x10))].p = curTime;
+      i += 1;
+      curTime += timeStep;
     }
-    while (inline_fn(var_a2, var_t2));
+    while (isBelow(i, matchCount));
   }
 }
-
 

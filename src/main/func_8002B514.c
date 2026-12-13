@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern f32 D_80025CD0;
-extern f32 D_80025CD4;
-extern f32 D_80025CD8;
-extern f32 D_80025CDC;
+extern f32 gFadeFrameStep;
+extern f32 gFadeFullLevel;
+extern f32 gFadeInProgressScale;
+extern f32 gFadeOutProgressScale;
 extern s8 D_800931F8;
 extern f32 fadeElapsed;
 extern s16 D_8009B5F0;
@@ -25,12 +25,12 @@ void func_8002B514(void) {
         return;
     }
     D_800931F8 = 1;
-    temp = fadeElapsed + D_80025CD0;
+    temp = fadeElapsed + gFadeFrameStep;
     temp_fv0 = temp;
     fadeElapsed = temp_fv0;
     if (fadeDuration < temp_fv0) {
         if (fadeReverse == 0) {
-            D_8009B5F0 = (s16) (s32) (fadeScale * D_80025CD4);
+            D_8009B5F0 = (s16) (s32) (fadeScale * gFadeFullLevel);
         } else {
             D_8009B5F0 = 0;
         }
@@ -42,13 +42,13 @@ void func_8002B514(void) {
     }
     if (fadeReverse == 0) {
       s32 var_v0_1;
-        temp_fv1 = (s32) ((fadeElapsed / fadeDuration) * D_80025CD8);
+        temp_fv1 = (s32) ((fadeElapsed / fadeDuration) * gFadeInProgressScale);
         D_8009B5F0 = (s16) temp_fv1;
         var_v0_1 = (s32) ((f32) (s16) temp_fv1 * fadeScale);
       D_8009B5F0 = (s16) var_v0_1;
     } else {
       s32 var_v0_2;
-        var_v0_2 = 0xFF - (s32) ((fadeElapsed / fadeDuration) * D_80025CDC);
+        var_v0_2 = 0xFF - (s32) ((fadeElapsed / fadeDuration) * gFadeOutProgressScale);
       D_8009B5F0 = (s16) var_v0_2;
     }
 }

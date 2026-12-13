@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 #define GFX(g, a, b) do {     Gfx *_g = *g;     *g = _g + 1;     _g->words.w0 = (unsigned int)(a);     _g->words.w1 = (unsigned int)(b); } while (0)
 typedef union 
@@ -15,7 +15,7 @@ extern u8 gBlinkPhase;
 extern s32 spriteAxisU;
 extern s32 spriteAxisV;
 extern void *gObjectListHead;
-s32 func_800607FC(s32 *, s32 *);
+s32 loadEnvVectorPair(s32 *, s32 *);
 s32 drawEffectSprite(void *, u8);
 s32 drawTexturedObject(void *);
 s32 emitSpriteTextureState(void *);
@@ -33,7 +33,7 @@ void func_800DABD4(s16 arg0, s16 arg1)
   s32 depth;
   s32 depthMax, depthMin;
   u8 subType;
-  func_800607FC(&spriteAxisU, &spriteAxisV);
+  loadEnvVectorPair(&spriteAxisU, &spriteAxisV);
   {
     Gfx **gfxp = &gfxCursor;
     s32 cmdE700;

@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_c4f6524442afd6f65d9a.h"
+#include "decompdecomp_sync_f80712f42119cd8492c9.h"
 #line 1 "func.c"
 s32 atanTableAngle(f32);
 f32 cosRadians(f32);
 f32 sinRadians(f32);
-extern f32 D_80026C20;
-extern f32 D_80026C24;
-extern f64 D_80026C28;
-extern f64 D_80026C30;
+extern f32 gMapProjDefaultScale;
+extern f32 gMapProjDefaultNegScale;
+extern f64 gMapProjPi;
+extern f64 gMapProjAngleUnits;
 extern s32 mapHeight;
 extern char mapProjection[];
 extern s32 mapWidth;
@@ -28,16 +28,16 @@ void func_8004BF20(s32 width, s32 height, s32 scale, s32 offset) {
     mapHeight = height;
     *(s32 *)(mapProjection + 0x00) = 0;
     *(s32 *)(mapProjection + 0x04) = 0;
-    *(f32 *)(mapProjection + 0x08) = D_80026C20;
+    *(f32 *)(mapProjection + 0x08) = gMapProjDefaultScale;
     viewScale = (f32) scale;
     *(f32 *)(mapProjection + 0x0C) = viewScale;
     *(s32 *)(mapProjection + 0x10) = 0;
     *(s32 *)(mapProjection + 0x14) = 0;
-    *(f32 *)(mapProjection + 0x18) = D_80026C24;
+    *(f32 *)(mapProjection + 0x18) = gMapProjDefaultNegScale;
     negOffset = -offset;
     *(f32 *)(mapProjection + 0x1C) = (f32) negOffset;
     halfHeight = height >> 1;
-    angleA = (f32) (((f64) (f32) (atanTableAngle((f32) halfHeight / viewScale) + 0x400) * (multiplier = D_80026C28)) / (divisor = D_80026C30));
+    angleA = (f32) (((f64) (f32) (atanTableAngle((f32) halfHeight / viewScale) + 0x400) * (multiplier = gMapProjPi)) / (divisor = gMapProjAngleUnits));
     sinValue = sinRadians(angleA);
     cosValue = cosRadians(angleA);
     *(s32 *)(mapProjection + 0x20) = 0;

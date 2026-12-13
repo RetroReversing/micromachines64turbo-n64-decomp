@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -23,7 +23,7 @@ s32 playHudTransitionSfx();              /* extern */
 s32 updateRaceHudSlotQueue(void);        /* extern */
 s32 initCenteredHudPanel(void *, void *, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
 extern s32 racersFinished;
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern void *gameState;
 extern void *raceHudBase;
 
@@ -183,7 +183,7 @@ do {
         (*(s32 **)((s8 *)raceHudBase + 0x488)) = temp_v1_3;
         (*(s32 **)((s8 *)raceHudBase + 0x48C)) = temp_v1_3;
     }
-    raceObjectCount = 2;
+    gRaceObjectCount = 2;
     racersFinished = 2;
     if (*(u8 *)((s8 *)gameState + 0x6E) < 5U) {
         if ((*(s32 *)((s8 *)gameState + 0x297C) & 0xFFFF00) == 0x10000) goto block_61;

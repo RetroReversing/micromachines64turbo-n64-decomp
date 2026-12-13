@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 playSfx(s32);
 s32 stringsEqual(s32 *, s32);
 extern s32 gameState;
-extern s32 selectMenuState;
+extern s32 nameEntryBuffer;
 extern u8 D_800BC427;
 extern s32 D_80247B0C;
 extern s32 D_80247B10;
@@ -23,7 +23,7 @@ extern s32 D_80247B14;
     for (; entryIndex < 4; entryIndex++) {
         pairStep = entryIndex * 2;
         tableOffset = (pairStep + entryIndex) * 4;
-        if (stringsEqual(&selectMenuState, *(s32 *)((u8 *)&D_80247B10 + tableOffset))) {
+        if (stringsEqual(&nameEntryBuffer, *(s32 *)((u8 *)&D_80247B10 + tableOffset))) {
             stateBase = gameState;
             stateOffset = *(u8 *)((u8 *)&D_80247B0C + tableOffset);
             stateBase += stateOffset;
@@ -32,7 +32,7 @@ extern s32 D_80247B14;
         } else {
             pairStep = entryIndex * 2;
             tableOffset = (pairStep + entryIndex) * 4;
-            if (stringsEqual(&selectMenuState, *(s32 *)((u8 *)&D_80247B14 + tableOffset))) {
+            if (stringsEqual(&nameEntryBuffer, *(s32 *)((u8 *)&D_80247B14 + tableOffset))) {
                 stateBase = gameState;
                 stateOffset = *(u8 *)((u8 *)&D_80247B0C + tableOffset);
                 stateBase += stateOffset;

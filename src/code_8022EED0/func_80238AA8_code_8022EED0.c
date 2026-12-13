@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* Converts a Shift-JIS full-width text run (after the 0x8169 start marker, up to 0x816A) to single-byte ASCII in dstBuf and returns dstBuf. */ s8 *func_80238AA8_code_8022EED0(u8 *srcText, s8 *dstBuf) {
     u8 *src;

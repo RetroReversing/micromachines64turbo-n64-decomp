@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -24,11 +24,11 @@ extern void *gameState;
 /* Stores the current race result in currentTime and the stored time for this player in
  * bestTime (picked by the player flag at 0x6F). Returns 1 if the stored time is lower. */
 s32 func_800F5750_code_800F4F08(s32 *bestTime, s32 *currentTime) {
-    u8 raceMode;
+    u8 gRaceMode;
 
     *currentTime = getRaceResultValue();
-    raceMode = (*(u8 *)((s8 *)gameState + 0x70));
-    switch (raceMode) {
+    gRaceMode = (*(u8 *)((s8 *)gameState + 0x70));
+    switch (gRaceMode) {
         case 0xb:
             if ((*(u8 *)((s8 *)gameState + 0x6F)) == 1) {
                 *bestTime = (*(s32 *)((s8 *)gameState + 0x2980));

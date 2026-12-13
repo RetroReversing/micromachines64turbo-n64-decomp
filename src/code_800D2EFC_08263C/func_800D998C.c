@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 fixedSin12(s16);
 s32 fixedCos12(s16);
@@ -7,7 +7,7 @@ s32 setTransformOrigin(s32 *);
 s32 transformPointByMatrix(s16 *, s32 *);
 s32 setSpriteAngle(void *, u16);
 s32 advanceMarkerWaypoint(void *);
-extern s32 viewCamera;
+extern s32 gViewCamera;
 extern u16 D_80100460;
 /* Advances a marker's rotation angle, wraps it to one turn, places its screen position from the camera transform and blinks it on a timer. */ void func_800D998C(void *marker)
 {
@@ -24,7 +24,7 @@ extern u16 D_80100460;
   offsetVec[1] = fixedCos12(*((s16 *) (((s8 *) marker) + 0x80))) * 2;
   offsetVec[2] = 0;
   loadTransformMatrix(marker + 0x60);
-  setTransformOrigin(&viewCamera);
+  setTransformOrigin(&gViewCamera);
   transformPointByMatrix(offsetVec, transformedVec);
   angle = ((u16) (*((s16 *) (((s8 *) marker) + 0x80)))) + 0x40;
   *((s16 *) (((s8 *) marker) + 0x80)) = angle;

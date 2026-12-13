@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 /* Reads bitCount bits from the LZ input stream, least significant bit first, and returns them packed into one value. */ s32 func_800D449C(s32 bitStream, s32 bitCount) {

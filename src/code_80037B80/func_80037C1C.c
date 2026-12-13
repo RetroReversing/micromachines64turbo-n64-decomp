@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_c4f6524442afd6f65d9a.h"
+#include "decompdecomp_sync_f80712f42119cd8492c9.h"
 #line 1 "func.c"
 s32 __osMotorAccess();
 s32 waitForRumbleMessage();
@@ -10,7 +10,7 @@ s32 osSendMesg();
 extern char siEventMesgQueue[];
 extern char gRumbleRequestQueue[];
 extern char gRumbleReplyQueue[];
-extern char gRumblePaks[];
+extern char rumblePakHandles[];
 extern u8 rumbleMotorMask;
 extern u8 rumbleEffectMask;
 extern s8 gRumbleDirty;
@@ -58,7 +58,7 @@ void func_80037C1C(void)
       effectMask = keptEffect;
       motorMask &= clearMask;
       pakOffset = padIdx * 0x68;
-      pakPtr = gRumblePaks + pakOffset;
+      pakPtr = rumblePakHandles + pakOffset;
       if (osMotorInit(siEventMesgQueue, pakPtr, padIdx) == 0)
       {
         effectMask = keptEffect | motorBit;
@@ -66,7 +66,7 @@ void func_80037C1C(void)
       }
       break;
     case 1:
-      if (((((s32) (effectMask & 0xFF)) >> padIdx) & 1) && (__osMotorAccess((padIdx * 0x68) + gRumblePaks, 1) == 0))
+      if (((((s32) (effectMask & 0xFF)) >> padIdx) & 1) && (__osMotorAccess((padIdx * 0x68) + rumblePakHandles, 1) == 0))
       {
         motorMask |= 1 << padIdx;
       }
@@ -80,7 +80,7 @@ void func_80037C1C(void)
         effectMask = keptEffect;
         motorMask &= clearMask;
         pakOffset = padIdx * 0x68;
-        pakPtr = gRumblePaks + pakOffset;
+        pakPtr = rumblePakHandles + pakOffset;
         if (osMotorInit(siEventMesgQueue, pakPtr, padIdx) == 0)
         {
           effectMask = keptEffect | motorBitStop;

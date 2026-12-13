@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -17,14 +17,14 @@ typedef s32 M2C_UNK32;
 M2C_UNK initializeAudioVoices(s32 *);                       /* extern */
 extern M2C_UNK D_800A7CE0;
 
-/* Fills an audio config block with the heap base and size, then starts audio voice setup through initializeAudioVoices. */ void func_8002F944(s32 heapBase, s32 heapSize) {
+/* Fills an audio config block with the heap base and size, then starts audio voice setup through initializeAudioVoices. */ void func_8002F944(s32 assetHeapBase, s32 heapSize) {
     s32 config[16];
 
     config[0] = 0;
     config[1] = 0x18;
     config[2] = (s32) &D_800A7CE0;
     config[3] = 0xC;
-    config[4] = heapBase;
+    config[4] = assetHeapBase;
     config[5] = heapSize;
     config[9] = 0x40;
     config[6] = 0;

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,7 +20,7 @@ s32 updateCameraOrbitOffset(void *);                      /* extern */
 extern u8 cameraAssistSuppressed;
 extern u8 cameraAssistEnabled;
 extern u8 cameraAssistLevel;
-extern u32 cameraDistanceOffset;
+extern u32 gCameraDistanceOffset;
 extern u8 cameraSmoothingEnabled;
 extern s32 cameraAngleDelta;
 extern s32 cameraNearDistance;
@@ -37,12 +37,12 @@ int abs(int);
     {
         if ((((cameraAngleDelta + 0x400) & 0xFFF) < 0x800))
         {
-            cameraDistanceOffset = (s32) (abs(cameraAngleDelta) * (((*(s32 *)((s8 *)camera + 0x18)) - cameraNearDistance) + (((*(s32 *)((s8 *)camera + 0x18)) - cameraNearDistance) * 1))) / (s32) (cameraFarDistance - cameraNearDistance);
+            gCameraDistanceOffset = (s32) (abs(cameraAngleDelta) * (((*(s32 *)((s8 *)camera + 0x18)) - cameraNearDistance) + (((*(s32 *)((s8 *)camera + 0x18)) - cameraNearDistance) * 1))) / (s32) (cameraFarDistance - cameraNearDistance);
         }
         else
         {
             clampedAngle = abs(cameraAngleDelta);
-            cameraDistanceOffset = ((s32) ((0x800 - clampedAngle) * ((cameraFarDistance - (*(s32 *)((s8 *)camera + 0x18))) + ((cameraFarDistance - (*(s32 *)((s8 *)camera + 0x18))) * 1))) / (s32) (cameraFarDistance - cameraNearDistance));
+            gCameraDistanceOffset = ((s32) ((0x800 - clampedAngle) * ((cameraFarDistance - (*(s32 *)((s8 *)camera + 0x18))) + ((cameraFarDistance - (*(s32 *)((s8 *)camera + 0x18))) * 1))) / (s32) (cameraFarDistance - cameraNearDistance));
         }
     }
     updateCameraOrbitOffset(camera);
@@ -50,7 +50,7 @@ int abs(int);
     pitchBase = (*(s32 *)((s8 *)camera + 0x6C));
     if (cameraSmoothingEnabled != 0)
     {
-        pitchBase = cameraDistanceOffset - pitchBase;
+        pitchBase = gCameraDistanceOffset - pitchBase;
     }
     pitch = -pitchBase;
     (*(u16 *)((s8 *)camera + 4)) = (u16) pitch;

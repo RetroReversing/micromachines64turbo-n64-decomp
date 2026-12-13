@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_22bb2a4bce11f42f3f7e.h"
+#include "decompdecomp_sync_e612b2487cc6dc254902.h"
 #line 1 "func.c"
 #ifndef _SHIFTL
 #define _SHIFTL(v, s, w) ((unsigned int)(((unsigned int)(v) & ((0x01 << (w)) - 1)) << (s)))
@@ -36,15 +36,15 @@
 #ifndef gRawWords
 #define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
 #endif
-extern u32 textureAddrTable[];
+extern u32 gTextureAddrTable[];
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 extern Gfx *gfxCursor[];
 
-/* Emits the display list that sets up the RDP and loads the texture texId from textureAddrTable into TMEM. */ void func_8002C12C(s32 texId)
+/* Emits the display list that sets up the RDP and loads the texture texId from gTextureAddrTable into TMEM. */ void func_8002C12C(s32 texId)
 {
     u32 texAddr;
     texId &= 0xFF;
-    texAddr = textureAddrTable[texId];
+    texAddr = gTextureAddrTable[texId];
     gRawWords(gfxCursor[0]++, 0xE7000000, 0);
     gRawWords(gfxCursor[0]++, 0xBA001402, 0);
     gRawWords(gfxCursor[0]++, 0xB6000000, 0x3000);

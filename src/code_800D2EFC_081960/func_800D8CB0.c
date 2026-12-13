@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 lcgRandomMod();
 s32 playSfxAtPosition();
@@ -15,7 +15,7 @@ s32 setRacerSlotData();
 s32 updateRacerSlotTransitions();
 extern char D_20640A0[];
 extern s16 D_800936DA;
-extern char viewCamera[];
+extern char gViewCamera[];
 extern char racerSlots[];
 extern u8 D_800FFCD0;
 extern s16 D_80100458;
@@ -103,7 +103,7 @@ extern char D_E0B3C90[];
         sp18[1] = fixedCos12(D_8010FB98);
         sp18[2] = 0;
         loadTransformMatrix(arg0 + 0x54);
-        setTransformOrigin(viewCamera);
+        setTransformOrigin(gViewCamera);
         transformPointByMatrix(sp18, sp28);
         if (D_8010FB98 < (-0x7D00))
         {
@@ -131,7 +131,7 @@ extern char D_E0B3C90[];
         sp18[1] = 0xF;
         sp18[2] = -0x1CC;
         loadTransformMatrix(arg0 + 0x54);
-        setTransformOrigin(viewCamera);
+        setTransformOrigin(gViewCamera);
         transformPointByMatrix(sp18, sp28);
         sp28[0] += *((s16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x4C)))) + 8));
         sp28[1] += *((s16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x4C)))) + 0xA));
@@ -155,7 +155,7 @@ extern char D_E0B3C90[];
         sp18[1] = 0xF;
         sp18[2] = -0x1CC;
         loadTransformMatrix(arg0 + 0x54);
-        setTransformOrigin(viewCamera);
+        setTransformOrigin(gViewCamera);
         transformPointByMatrix(sp18, sp28);
         sp28[0] += *((s16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x50)))) + 8));
         sp28[1] += *((s16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x50)))) + 0xA));

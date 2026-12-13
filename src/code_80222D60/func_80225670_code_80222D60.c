@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 getPadInput();
 s32 playSfx(s32);
@@ -7,7 +7,7 @@ u16 getPadHeldButtons();
 extern u8 menuInputLatched;
 extern u8 menuPadIndex;
 extern u8 menuReadAllPads;
-extern u8 menuToggleFlag;
+extern u8 menuSelectionIndex;
 
 typedef struct {
     u8 pad[6];
@@ -43,7 +43,7 @@ s32 func_80225670_code_80222D60(void)
         masked = pressedBits & 0x800;
     }
     if (masked != 0 || (heldButtons & 1)) {
-        toggleFlagPtr = &menuToggleFlag;
+        toggleFlagPtr = &menuSelectionIndex;
         if (*toggleFlagPtr != 0) {
             playSfx(0);
             *toggleFlagPtr = 0;
@@ -52,7 +52,7 @@ s32 func_80225670_code_80222D60(void)
     }
     masked = pressedBits & 0x400;
     if (masked != 0 || (heldButtons & 2)) {
-        toggleFlagPtr = &menuToggleFlag;
+        toggleFlagPtr = &menuSelectionIndex;
         if (*toggleFlagPtr == 0) {
             playSfx(0);
             *toggleFlagPtr = 1;

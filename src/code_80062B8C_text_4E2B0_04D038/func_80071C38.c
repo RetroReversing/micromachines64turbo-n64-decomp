@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_984fafd21058bd18a3cc.h"
+#include "decompdecomp_sync_4a7948ecc564d9c0d212.h"
 #line 1 "func.c"
 s32 releaseActiveTrigger(void *);
 extern void *freeEventList;

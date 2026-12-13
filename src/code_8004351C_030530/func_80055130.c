@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,7 +22,7 @@ void scaleThreeVec3ByAxis();
 void updateRacerModeHandler();
 void setSpriteAlpha();
 void setObjectSize();
-extern u16 viewCamera[];
+extern u16 gViewCamera[];
 
 /* Per-frame update for a race object: advances its animation frame and timers, copies the view camera into its transform, and resets its frame count when it runs out. */
 void func_80055130(void *arg0) {
@@ -65,15 +65,15 @@ void func_80055130(void *arg0) {
     rotVec[0] = (s32) (s16) spin;
     rotVec[1] = (*(s32 *)((s8 *)arg0 + 0x1F4));
     rotVec[2] = (*(s32 *)((s8 *)arg0 + 0x1F4));
-    (*(u16 *)((s8 *)arg0 + 0x5C)) = (u16) (*(u16 *)((s8 *)viewCamera + 0));
-    (*(u16 *)((s8 *)arg0 + 0x5E)) = (u16) (*(u16 *)((s8 *)viewCamera + 2));
-    (*(u16 *)((s8 *)arg0 + 0x60)) = (u16) (*(u16 *)((s8 *)viewCamera + 4));
-    (*(u16 *)((s8 *)arg0 + 0x62)) = (u16) (*(u16 *)((s8 *)viewCamera + 6));
-    (*(u16 *)((s8 *)arg0 + 0x64)) = (u16) (*(u16 *)((s8 *)viewCamera + 8));
-    (*(u16 *)((s8 *)arg0 + 0x66)) = (u16) (*(u16 *)((s8 *)viewCamera + 0xA));
-    (*(u16 *)((s8 *)arg0 + 0x68)) = (u16) (*(u16 *)((s8 *)viewCamera + 0xC));
-    (*(u16 *)((s8 *)arg0 + 0x6A)) = (u16) (*(u16 *)((s8 *)viewCamera + 0xE));
-    (*(u16 *)((s8 *)arg0 + 0x6C)) = (u16) (*(u16 *)((s8 *)viewCamera + 0x10));
+    (*(u16 *)((s8 *)arg0 + 0x5C)) = (u16) (*(u16 *)((s8 *)gViewCamera + 0));
+    (*(u16 *)((s8 *)arg0 + 0x5E)) = (u16) (*(u16 *)((s8 *)gViewCamera + 2));
+    (*(u16 *)((s8 *)arg0 + 0x60)) = (u16) (*(u16 *)((s8 *)gViewCamera + 4));
+    (*(u16 *)((s8 *)arg0 + 0x62)) = (u16) (*(u16 *)((s8 *)gViewCamera + 6));
+    (*(u16 *)((s8 *)arg0 + 0x64)) = (u16) (*(u16 *)((s8 *)gViewCamera + 8));
+    (*(u16 *)((s8 *)arg0 + 0x66)) = (u16) (*(u16 *)((s8 *)gViewCamera + 0xA));
+    (*(u16 *)((s8 *)arg0 + 0x68)) = (u16) (*(u16 *)((s8 *)gViewCamera + 0xC));
+    (*(u16 *)((s8 *)arg0 + 0x6A)) = (u16) (*(u16 *)((s8 *)gViewCamera + 0xE));
+    (*(u16 *)((s8 *)arg0 + 0x6C)) = (u16) (*(u16 *)((s8 *)gViewCamera + 0x10));
     scaleThreeVec3ByAxis(arg0 + 0x5C, rotVec);
     { u32 rawAngle = *(volatile u32 *)((s8 *)arg0 + 0x1F4);
       u32 shifted = rawAngle << 2;

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -25,7 +25,7 @@ extern M2C_UNK sRacerSlot0;
 extern M2C_UNK sRacerSlot1;
 extern M2C_UNK sRacerSlot2;
 extern M2C_UNK sRacerSlot3;
-extern M2C_UNK sRacerSlot4;
+extern M2C_UNK sRaceStartRacerSlot4;
 extern M2C_UNK D_E0B4E58;
 extern M2C_UNK D_E0B4F08;
 extern M2C_UNK D_E0B5748;
@@ -41,7 +41,7 @@ extern M2C_UNK D_E0B5F88;
     setPlayerSlotData(&sRacerSlot2, &D_E0B5748, 0);
     initPlayerSlotEntries(&sRacerSlot3, &D_203B4A8, &D_E0B5EB0, 3);
     setPlayerSlotData(&sRacerSlot3, &D_E0B5EB0, 0);
-    initPlayerSlotEntries(&sRacerSlot4, &D_203C000, &D_E0B5F88, 1);
-    setPlayerSlotData(&sRacerSlot4, &D_E0B5F88, 0);
+    initPlayerSlotEntries(&sRaceStartRacerSlot4, &D_203C000, &D_E0B5F88, 1);
+    setPlayerSlotData(&sRaceStartRacerSlot4, &D_E0B5F88, 0);
 }
 

@@ -1,20 +1,20 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern s32 raceHudPage;
-extern s8 hudFoundGroup;
+extern s32 gRaceHudPage;
+extern s8 hudFoundGroupIndex;
 extern u8 hudGroupIndex;
-extern u8 hudGroupFrameA;
-extern u8 hudGroupFrameB;
-extern char hudGroupTableA[];
-extern char hudGroupTableB[];
+extern u8 hudGroupPosA;
+extern u8 hudGroupPosB;
+extern char hudGroupPosATable[];
+extern char hudGroupPosBTable[];
 
-/* Sets the HUD group from raceHudPage (hudFoundGroup = page / 10) and loads the two frame bytes for the current group from the group tables. */ void func_800ECDAC(void) {
+/* Sets the HUD group from gRaceHudPage (hudFoundGroupIndex = page / 10) and loads the two frame bytes for the current group from the group tables. */ void func_800ECDAC(void) {
     s32 tableOffset;
 
     tableOffset = hudGroupIndex * 2;
-    hudGroupFrameA = *(hudGroupTableA + tableOffset);
-    hudGroupFrameB = *(hudGroupTableB + tableOffset);
-    hudFoundGroup = raceHudPage / 10;
+    hudGroupPosA = *(hudGroupPosATable + tableOffset);
+    hudGroupPosB = *(hudGroupPosBTable + tableOffset);
+    hudFoundGroupIndex = gRaceHudPage / 10;
 }
 

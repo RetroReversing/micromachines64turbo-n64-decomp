@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 s32 bzero();
@@ -8,7 +8,7 @@ s32 osInvalICache();
 extern char gRaceOverlayRam[];
 extern char gBannerPhase[];
 extern char D_801086C1[];
-extern char gRaceOverlayBssStart[];
+extern char gRaceStartGateClear[];
 extern char gRaceOverlayBssEnd[];
 extern char gRaceOverlayRom[];
 extern char gRaceOverlayRomEnd[];
@@ -25,7 +25,7 @@ extern s32 updateRaceRecords;
     __base_D_801086C1 = D_801086C1;
     osInvalDCache(gBannerPhase, (s32) __base_D_801086C1 - (s32) &gBannerPhase);
     dmaRomToRam(gRaceOverlayRom, gRaceOverlayRam, (s32) gRaceOverlayRomEnd - (s32) &gRaceOverlayRom);
-    bzero(gRaceOverlayBssStart, (s32) gRaceOverlayBssEnd - (s32) &gRaceOverlayBssStart);
+    bzero(gRaceStartGateClear, (s32) gRaceOverlayBssEnd - (s32) &gRaceStartGateClear);
 }
 
 

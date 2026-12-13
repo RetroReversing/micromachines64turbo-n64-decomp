@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s8 orHudSlotFlags();
 u8 allocMenuAnimSlot();
-extern char gHudSlots[];
+extern char hudSlotRecords[];
 extern const char D_80096588[];
 extern char D_80096590[];
 
@@ -28,12 +28,12 @@ void func_800572EC(u8 *slotIdPtr, s32 animMode, s32 frames, s16 holdFrames, u16 
       entryOffset = (*slotIdPtr) * 0x24;
       if ((*((s32 *) (D_80096590 + entryOffset))) == slotIdPtr)
       {
-        *(gHudSlots + entryOffset) = 5;
+        *(hudSlotRecords + entryOffset) = 5;
       }
     }
   }
   *slotIdPtr = allocMenuAnimSlot();
-  entry = ((*slotIdPtr) * 0x24) + gHudSlots;
+  entry = ((*slotIdPtr) * 0x24) + hudSlotRecords;
   switch (animMode)
   {
     case 0:

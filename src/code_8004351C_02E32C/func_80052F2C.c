@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 playSfxAtPosition(s32, s32, s32, void *);
 s32 setRacerEngineSound(void *, s32);
@@ -9,8 +9,8 @@ s32 startActorEventSequence(void *);
 s32 queueRacerEvent(void *);
 s32 spawnTimeoutNode(void *);
 s32 updateRacerTrackProbes(s32 *, s32);
-extern s32 raceMode;
-extern u8 altSoundMode;
+extern s32 gRaceMode;
+extern u8 gAltSoundMode;
 extern s32 D_80094190;
 extern s8 cameraHoldFlag;
 extern s32 cameraState;
@@ -46,7 +46,7 @@ extern s32 cameraState;
       return;
 
     case 4:
-      if ((altSoundMode == 0) || ((*((s16 *) (((u8 *) racer) + 0x216))) <= 0))
+      if ((gAltSoundMode == 0) || ((*((s16 *) (((u8 *) racer) + 0x216))) <= 0))
     {
       queueRacerEvent(racer);
       dispatchRacerEffectState(racer);
@@ -62,7 +62,7 @@ extern s32 cameraState;
     case 5:
 
     case 15:
-      if ((altSoundMode == 0) || ((*((s16 *) (((u8 *) racer) + 0x216))) <= 0))
+      if ((gAltSoundMode == 0) || ((*((s16 *) (((u8 *) racer) + 0x216))) <= 0))
     {
       queueRacerEvent(racer);
       dispatchRacerEffectState(racer);
@@ -88,7 +88,7 @@ extern s32 cameraState;
       *((s8 *) (((u8 *) racer) + 0x22A)) = 1;
       *((s8 *) (((u8 *) racer) + 0x254)) = 1;
       setRacerEngineSound(racer, -1);
-      if (altSoundMode == 0)
+      if (gAltSoundMode == 0)
     {
       soundTimer = *((u16 *) (((u8 *) racer) + 0x216));
       fracBits = soundTimer & 3;
@@ -105,7 +105,7 @@ extern s32 cameraState;
     }
       *((s32 *) (((u8 *) racer) + 0xD4)) = (*((s32 *) (((u8 *) racer) + 0))) >> 8;
       *((s32 *) (((u8 *) racer) + 0xD8)) = (*((s32 *) (((u8 *) racer) + 4))) >> 8;
-      if ((raceMode == 1) || ((*((s16 *) (((u8 *) racer) + 0x216))) == 0))
+      if ((gRaceMode == 1) || ((*((s16 *) (((u8 *) racer) + 0x216))) == 0))
     {
       cameraHoldFlag = 1;
       updateRacerTrackProbes(&cameraState, 0);
@@ -123,7 +123,7 @@ extern s32 cameraState;
       *((s8 *) (((u8 *) racer) + 0x22A)) = 0;
       setRacerEngineSound(racer, 0);
       spawnTimeoutNode(racer);
-      if ((raceMode == 1) || ((*((s16 *) (((u8 *) racer) + 0x216))) == 0))
+      if ((gRaceMode == 1) || ((*((s16 *) (((u8 *) racer) + 0x216))) == 0))
     {
       cameraHoldFlag = 0;
       updateRacerTrackProbes(&cameraState, 0);

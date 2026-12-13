@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -17,17 +17,17 @@ typedef s32 M2C_UNK32;
 s32 func_80028B4C(M2C_UNK *, M2C_UNK, M2C_UNK);     /* extern */
 M2C_UNK func_80028BDC(s32);                         /* extern */
 s32 readRomTextParam(M2C_UNK);                         /* extern */
-extern M2C_UNK D_80026708;
+extern M2C_UNK gTurboSettingsFileName;
 extern M2C_UNK gTurboSettings;
-extern s32 romReadPos;
+extern s32 romParamReadPos;
 
 void func_8003A008(void) {
-    romReadPos = func_80028B4C(&D_80026708, 0, 0);
+    romParamReadPos = func_80028B4C(&gTurboSettingsFileName, 0, 0);
     M2C_FIELD(&gTurboSettings, s32 *, 0) = readRomTextParam(0x3B);
     M2C_FIELD(&gTurboSettings, s32 *, 4) = readRomTextParam(0x3B);
     M2C_FIELD(&gTurboSettings, s32 *, 8) = readRomTextParam(0x3B);
     M2C_FIELD(&gTurboSettings, s32 *, 0xC) = readRomTextParam(0x3B);
     M2C_FIELD(&gTurboSettings, s32 *, 0x10) = readRomTextParam(0x3B);
-    func_80028BDC(romReadPos);
+    func_80028BDC(romParamReadPos);
 }
 

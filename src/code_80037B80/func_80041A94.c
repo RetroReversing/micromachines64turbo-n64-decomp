@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 getOverlayDataAddress();
 s32 dmaRomToRamShim();
@@ -23,7 +23,7 @@ extern s32 D_800B2D7C;
 extern s32 sHudBufferBase;
 extern u32 D_800B2D84;
 extern s32 gTrackDataEnd;
-extern u8 gSoundTableMode;
+extern u8 gGameMode;
 extern s32 gRecordTable;
 extern u32 *hudSlotTable;
 extern s32 gTrackDataBase;
@@ -53,13 +53,13 @@ extern s32 gTrackDataBase;
     func_80043928(hudSlotTable, heapCursor, blockSize);
     heapCursor = (heapCursor + blockSize + 0xF) & ~0xF;
     loadRomBlockToHeap(&heapCursor, &sHudBufferBase);
-    if (gSoundTableMode == 5) {
+    if (gGameMode == 5) {
         blockPtr = loadRaceHudPage();
         popDmaHeapBlock(getDmaHeapCursor(1) - (blockPtr += sHudBufferBase));
     }
     heapCursor = (heapCursor + 0xF) & ~0xF;
     loadRomBlockToHeap(&heapCursor, &gRecordTable);
-    if (gSoundTableMode == 5) {
+    if (gGameMode == 5) {
         blockPtr = loadRaceHudPageAlt();
         popDmaHeapBlock(getDmaHeapCursor(1) - (blockPtr += gRecordTable));
     }

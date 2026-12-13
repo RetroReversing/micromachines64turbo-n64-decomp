@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8a6782178c41220636f6.h"
+#include "decompdecomp_sync_7b3c818f86a9cffad4a2.h"
 #line 1 "func.c"
 s32 initDynamicSlot(void *, s32, s32, s32, s32, s32);
 extern s32 gObjectSlotCount;

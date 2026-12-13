@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern void *freeObjectNodeList;
 extern void *activeObjectList;
-extern s32 raceStageCounter;
+extern s32 freeObjectNodeCount;
 
 /* Moves the first node off the free list onto the active object list, clears its 16-bit field at offset 0, and returns it (NULL if the free list is empty). */ void *func_800CE9D0(void) {
     void *node;
@@ -27,7 +27,7 @@ extern s32 raceStageCounter;
         M2C_FIELD(node, M2C_UNK **, 8) = (void *) activeObjectList;
         activeObjectList = node;
         M2C_FIELD(node, s16 *, 0) = 0;
-        raceStageCounter -= 1;
+        freeObjectNodeCount -= 1;
     }
     return node;
 }

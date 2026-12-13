@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* Returns 1 if any slot in the owner's 0x30-byte slot table (count at 0x87C, slots from 0x880) has key 0x0100 in bits 8-23, otherwise 0. */ s32 func_800E803C(void *owner) {
     s16 nextIndex;

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 s32 fixedSin12(s32);                             /* extern */
 s32 fixedCos12(s32);                             /* extern */
-extern s32 cameraDistanceOffset;
+extern s32 gCameraDistanceOffset;
 extern u8 cameraSmoothingEnabled;
 
 /* Recomputes the camera's x and z orbit offsets from its yaw (+0x6C) and radius (+0x70), with the smoothing correction applied when enabled. */ void func_800E3F14(void *camera) {
@@ -25,7 +25,7 @@ extern u8 cameraSmoothingEnabled;
 
     orbitAngle = M2C_FIELD(camera, s32 *, 0x6C);
     if (cameraSmoothingEnabled != 0) {
-        orbitAngle = cameraDistanceOffset - orbitAngle;
+        orbitAngle = gCameraDistanceOffset - orbitAngle;
     }
     orbitAngle = (0x1800 - orbitAngle) & 0xFFF;
     M2C_FIELD(camera, s32 *, 8) = (s32) ((s32) (fixedSin12(orbitAngle) * M2C_FIELD(camera, s32 *, 0x70)) / 4096);

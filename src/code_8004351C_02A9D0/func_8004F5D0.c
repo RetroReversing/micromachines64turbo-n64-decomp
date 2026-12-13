@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,13 +19,13 @@ M2C_UNK updateRacerTrackSegment();                            /* extern */
 extern u16 gSegmentStepCount;
 extern s32 gRacerSegmentIndex;
 extern u16 D_800B84B8;
-extern s32 bestSegment;
+extern s32 nearestTrackSegment;
 
 /* Advances the racer to its best track segment; every fifth step calls advanceRacerShadowSamples and restarts the step count. */ void func_8004F5D0(void) {
     u16 newStepCount;
 
     updateRacerTrackSegment();
-    gRacerSegmentIndex = bestSegment;
+    gRacerSegmentIndex = nearestTrackSegment;
     newStepCount = gSegmentStepCount + 1;
     gSegmentStepCount = newStepCount;
     if ((s16) newStepCount == 5) {

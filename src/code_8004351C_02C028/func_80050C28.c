@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 typedef struct { s32 v0; s32 v1; } Pair;
 extern Pair racerX;
@@ -8,7 +8,7 @@ extern s32 racerTargetZ;
 extern s16 racerLineSlope;
 extern s16 racerLineSlopeB;
 extern s16 D_800B84E4;
-extern s32 racerBoundaryX;
+extern s32 racerBoundaryX0;
 extern s32 racerBoundaryZ;
 extern s16 D_800B8530;
 extern s16 D_800B8534;
@@ -39,7 +39,7 @@ int abs(int);
         return isRacerTargetWithinBounds() & 0xFF;
     }
     racerAbsLineSlopeB = abs(racerLineSlopeB);
-    scaledDelta = racerLineSlopeB * (racerX.v0 - racerBoundaryX);
+    scaledDelta = racerLineSlopeB * (racerX.v0 - racerBoundaryX0);
     overflowBits = scaledDelta & 0xFF800000u;
     if (overflowBits == 0) goto cont0;
     if (overflowBits == 0xFF800000u) goto cont0;
@@ -54,7 +54,7 @@ cont0:
     if (racerLineSlope == racerLineSlopeB) return resetRacerTargetAndCheckBounds() & 0xFF;
     racerTargetX = racerX.v0 + (((scaledDelta - racerX.v1) << 8) / (racerLineSlope - racerLineSlopeB));
     if (racerLineSlopeB < racerLineSlope) {
-        scaledDelta = racerLineSlopeB * (racerTargetX - racerBoundaryX);
+        scaledDelta = racerLineSlopeB * (racerTargetX - racerBoundaryX0);
         overflowBits = scaledDelta & 0xFF800000u;
         if (overflowBits == 0) goto cont1;
         if (overflowBits == 0xFF800000u) goto cont1;

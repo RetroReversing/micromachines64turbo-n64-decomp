@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 typedef s32 M2C_UNK;
 extern M2C_UNK updateRacerLabel(s32, s32);
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern s32 activeRacerCount;
 typedef struct { u8 f0; u8 pad[15]; } Slot_80208240;
 extern Slot_80208240 racerLabelSlots[];
@@ -11,12 +11,12 @@ extern Slot_80208240 racerLabelSlots[];
     s32 index;
 
     activeRacerCount = 0;
-    for (index = 0; index < raceObjectCount; index++) {
+    for (index = 0; index < gRaceObjectCount; index++) {
         if (racerLabelSlots[((index * 4 + index) * 8 - index)].f0 != 0) {
             activeRacerCount += 1;
         }
     }
-    for (index = 0; index < raceObjectCount; index++) {
+    for (index = 0; index < gRaceObjectCount; index++) {
         updateRacerLabel(index, flags);
     }
 }

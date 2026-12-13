@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,8 +16,8 @@ typedef s32 M2C_UNK32;
 
 s32 playSfxAtPosition();
 s32 initEventObject();
-extern s32 raceObjectCount;
-extern char raceObjects[];
+extern s32 gRaceObjectCount;
+extern char gRaceObjects[];
 
 void func_8006F4DC(void) {
     s32 var_s1;
@@ -27,16 +27,16 @@ void func_8006F4DC(void) {
 char __repair_stack_padding[8];
 
     var_s1 = 0;
-    if (raceObjectCount > 0) {
+    if (gRaceObjectCount > 0) {
         do {
-            temp_s0 = (((((var_s1 * 4) + var_s1) * 8) - var_s1) * 0x10) + raceObjects;
+            temp_s0 = (((((var_s1 * 4) + var_s1) * 8) - var_s1) * 0x10) + gRaceObjects;
             if ((M2C_FIELD(temp_s0, u8 *, 0x12E) == 0) && (M2C_FIELD(temp_s0, u8 *, 0x130) == 0)) {
                 playSfxAtPosition(0x31, 0, 0x80, temp_s0 + 0xD4);
                 initEventObject(temp_s0);
             }
             var_s1 += 1;
             
-        } while (var_s1 < raceObjectCount);
+        } while (var_s1 < gRaceObjectCount);
     }
 }
 

@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 formatIntDigits(s32, s8 *, s32, s32, s32, s32);
-extern f32 D_80026C40;
-extern f64 D_80026C48;
-extern f64 D_80026C50;
-extern f64 D_80026C58;
-extern char powersOf10[];
+extern f32 gFormatFixedScale;
+extern f64 gFormatFixedFracDiv;
+extern f64 gU32ToF64Magic;
+extern f64 gF64ToU32Bias;
+extern char decimalPowersOf10[];
 extern char D_80095C68[];
 /* Writes a float into buf as decimal digits, with an optional decimal point and decimalPlaces fraction digits; returns the number of characters written. */
 s32 func_8004CE80(f32 value, s8 *buf, s32 padWidth, s32 decimalPlaces)
@@ -42,13 +42,13 @@ s32 func_8004CE80(f32 value, s8 *buf, s32 padWidth, s32 decimalPlaces)
     do { written += 1; } while (0);
     var_s1 = remainingWidth - 1;
   }
-  var_v1 = (s32) (value * D_80026C40);
+  var_v1 = (s32) (value * gFormatFixedScale);
   if (var_v1 < 0) {
     var_v1 = -var_v1;
   }
-  fracValue = (f64)(var_v1 & 0xffff) / D_80026C48;
+  fracValue = (f64)(var_v1 & 0xffff) / gFormatFixedFracDiv;
   roundedFrac = fracValue + *(f64 *)(D_80095C68 + 8 * (var_s3 & 0xff));
-  scaleTableBase = powersOf10;
+  scaleTableBase = decimalPowersOf10;
   scalePtr = ((var_s3 & 0xff) * 4) + scaleTableBase;
   {
     f64 product;

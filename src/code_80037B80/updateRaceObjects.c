@@ -41,10 +41,10 @@ s32 updateBobbingAnimation();
 s32 updateRacerDynamics();
 s32 scanTriggersNearObject();
 s32 dispatchRacerState();
-extern u8 altSoundMode;
-extern s32 raceObjectCount;
+extern u8 gAltSoundMode;
+extern s32 gRaceObjectCount;
 extern s32 engineSfxTable[];
-extern char raceObjects[];
+extern char gRaceObjects[];
 extern char D_802081AC[];
 extern char D_802081B0[];
 extern char D_802081E4[];
@@ -75,12 +75,12 @@ extern u32 racerPairDistance[][8];
     void *raceObject;
 
     objectIndex = 0;
-    objectCount = raceObjectCount;
+    objectCount = gRaceObjectCount;
     if (objectCount > 0) {
         for (;;)
         {
         {
-            raceObject = (((((objectIndex * 4) + objectIndex) * 8) - objectIndex) * 0x10) + raceObjects;
+            raceObject = (((((objectIndex * 4) + objectIndex) * 8) - objectIndex) * 0x10) + gRaceObjects;
             objectType = (*(u16 *)((s8 *)raceObject + 0x160));
             if (objectType == 0) {
                 if ((*(u8 *)((s8 *)raceObject + 0x12C)) == 0) {
@@ -130,7 +130,7 @@ extern u32 racerPairDistance[][8];
             updateRacerSkidSound(raceObject);
             objectIndex += 1;
         }
-        if (objectIndex < raceObjectCount)
+        if (objectIndex < gRaceObjectCount)
         {
             continue;
         }
@@ -138,47 +138,47 @@ extern u32 racerPairDistance[][8];
         }
     }
     
-    for (objectIndex = 0; objectIndex < raceObjectCount; objectIndex += 1) {
+    for (objectIndex = 0; objectIndex < gRaceObjectCount; objectIndex += 1) {
 
             saveOffset = ((((objectIndex * 4) + objectIndex) * 8) - objectIndex) * 0x10;
             *(u16 *)(D_802081EC + saveOffset) = *(u16 *)(D_802081E4 + saveOffset);
             *(u16 *)(D_802081EC + 2 + saveOffset) = *(u16 *)(D_802081E6 + saveOffset);
             *(u16 *)(D_802081F0 + saveOffset) = *(u16 *)(D_802081E8 + saveOffset);
-            *(s32 *)(D_802081F4 + saveOffset) = *(s32 *)(raceObjects + saveOffset);
+            *(s32 *)(D_802081F4 + saveOffset) = *(s32 *)(gRaceObjects + saveOffset);
             *(s32 *)(D_802081F8 + saveOffset) = *(s32 *)(D_802081AC + saveOffset);
             *(s32 *)(D_802081FC + saveOffset) = *(s32 *)(D_802081B0 + saveOffset);
             *(D_8020824A + saveOffset) = 0;
 }
     objectIndex = 0;
-    objectCountCheck = raceObjectCount;
+    objectCountCheck = gRaceObjectCount;
     if (objectCountCheck > 0) {
         do {
-            scanTriggersNearObject((((((objectIndex * 4) + objectIndex) * 8) - objectIndex) * 0x10) + raceObjects);
-            if (altSoundMode == 0) {
+            scanTriggersNearObject((((((objectIndex * 4) + objectIndex) * 8) - objectIndex) * 0x10) + gRaceObjects);
+            if (gAltSoundMode == 0) {
                 otherIndex = objectIndex;
-                if (objectIndex < raceObjectCount) {
+                if (objectIndex < gRaceObjectCount) {
                     do {
                         if (objectIndex != otherIndex) {
-                            racerPairDistance[objectIndex][otherIndex] = checkRacerCollision((objectIndex * 0x270) + raceObjects, (otherIndex * 0x270) + raceObjects);
+                            racerPairDistance[objectIndex][otherIndex] = checkRacerCollision((objectIndex * 0x270) + gRaceObjects, (otherIndex * 0x270) + gRaceObjects);
                         }
                         otherIndex += 1;
-                    } while (otherIndex < raceObjectCount);
+                    } while (otherIndex < gRaceObjectCount);
                 }
             }
             objectIndex += 1;
-        } while (objectIndex < raceObjectCount);
+        } while (objectIndex < gRaceObjectCount);
     }
     objectIndex = 0;
-    if (raceObjectCount > 0) {
+    if (gRaceObjectCount > 0) {
         do {
             restoreOffset = ((((objectIndex * 4) + objectIndex) * 8) - objectIndex) * 0x10;
             *(u16 *)(D_802081E4 + restoreOffset) = *(u16 *)(D_802081EC + restoreOffset);
             *(u16 *)(D_802081E6 + restoreOffset) = *(u16 *)(D_802081EC + 2 + restoreOffset);
             *(u16 *)(D_802081E8 + restoreOffset) = *(u16 *)(D_802081F0 + restoreOffset);
-            *(s32 *)(raceObjects + restoreOffset) = *(s32 *)(D_802081F4 + restoreOffset);
+            *(s32 *)(gRaceObjects + restoreOffset) = *(s32 *)(D_802081F4 + restoreOffset);
             *(s32 *)(D_802081AC + restoreOffset) = *(s32 *)(D_802081F8 + restoreOffset);
             *(s32 *)(D_802081B0 + restoreOffset) = *(s32 *)(D_802081FC + restoreOffset);
-            raceObject = restoreOffset + raceObjects;
+            raceObject = restoreOffset + gRaceObjects;
             (*(u16 *)((s8 *)raceObject + 0xC0)) += 1;
             if ((*(u8 *)((s8 *)raceObject + 0xA2)) != 0) {
                 (*(s32 *)((s8 *)raceObject + 0xD4)) = (s32) ((s32) (*(s32 *)((s8 *)raceObject + 0)) >> 8);
@@ -188,7 +188,7 @@ extern u32 racerPairDistance[][8];
                 if ((*(u16 *)((s8 *)raceObject + 0x11A)) == 1) {
                     updateCarTrackCollision(raceObject);
                 }
-                if (altSoundMode == 0) {
+                if (gAltSoundMode == 0) {
                     if ((*(s16 *)((s8 *)raceObject + 0x120)) != 0) {
                         objectIndex += 1;
                     } else {
@@ -209,7 +209,7 @@ block_45:
                 objectIndex += 1;
             }
             
-        } while (objectIndex < raceObjectCount);
+        } while (objectIndex < gRaceObjectCount);
     }
 }
 

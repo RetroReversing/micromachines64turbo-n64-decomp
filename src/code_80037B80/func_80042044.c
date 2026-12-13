@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,7 +19,7 @@ s32 getOverlayDataAddress();
 extern char D_207B340[];
 extern s32 dmaRamBase;
 extern s32 D_8009426C;
-extern s32 heapBase;
+extern s32 assetHeapBase;
 extern s32 dmaHeapFree;
 extern char D_8025C16F[];
 extern char ramHeapEnd[];
@@ -40,18 +40,18 @@ extern char D_E09DEE0[];
     D_8009426C = ramBufferStart;
     blockSize = (s32) &D_E09DEE0 & 0xFFFFFF;
     dmaRomToRam(playerDataRomBase, ramBufferStart, blockSize);
-    heapBase = blockSize + D_8009426C;
+    assetHeapBase = blockSize + D_8009426C;
     romOffsetA = (s32) &D_207B340 & 0xFFFFFF;
     romSrcB = romOffsetA + romOverlayDataEnd;
     romEndB = getOverlayDataAddress(1);
-    ramBufferB = (heapBase + 0xF) & ~0xF;
+    ramBufferB = (assetHeapBase + 0xF) & ~0xF;
     dmaRamBase = ramBufferB;
     blockSize = (s32)romEndB - (s32)romSrcB;
     dmaRomToRam(romSrcB, ramBufferB, blockSize);
     dmaRamBase -= romOffsetA;
     paddedSize = blockSize + 0x40;
-    romEndB = paddedSize + heapBase;
-    heapBase = romEndB;
+    romEndB = paddedSize + assetHeapBase;
+    assetHeapBase = romEndB;
     dmaHeapFree = ramHeapEnd - romEndB;
 }
 

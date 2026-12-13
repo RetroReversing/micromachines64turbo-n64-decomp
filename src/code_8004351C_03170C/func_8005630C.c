@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 getHudSlotValue(u8);
 void setHudElementPos(void *, s16, s16);
@@ -12,14 +12,14 @@ void setMenuHudPos(void *, s16, s16);
 s32 drawMenuCursor(u8 *, u8 *, s32);
 s32 drawPulsingHighlight(void *, s32, s32);
 s32 sprintf();
-extern f32 D_80026E00;
-extern f64 D_80026E08;
-extern f64 D_80026E10;
-extern f64 D_80026E18;
-extern f64 D_80026E20;
-extern f32 D_80026E28;
-extern f32 D_80026E2C;
-extern f32 D_80026E30;
+extern f32 gSliderFullScale;
+extern f64 gAngleScaleTwoPi;
+extern f64 gDegreesPerTurn;
+extern f64 gHalfCircleAngleUnits;
+extern f64 gPiApprox;
+extern f32 gSecondaryBarDivisorA;
+extern f32 gSecondaryBarDivisorB;
+extern f32 gSecondaryBarDivisorC;
 extern s16 D_80096524;
 extern s32 D_8009654C;
 extern u16 D_8009654E;
@@ -34,7 +34,7 @@ typedef struct
   u8 unk5;
 } Record_D_800BBC78;
 extern Record_D_800BBC78 secondaryMenuState;
-extern s16 racerNameBank;
+extern s16 gRacerNameBank;
 inline static s32 inline_fn(u8 arg0)
 {
   return (s32) arg0;
@@ -64,12 +64,12 @@ inline static s32 inline_fn(u8 arg0)
   setMenuHudPos((&secondaryMenuState.unk5) - 0x10D, 0, getHudSlotValue(*((u8 *) (((char *) (&secondaryMenuState.unk5)) + (-1)))));
   if (((*((u8 *) (((char *) (&secondaryMenuState.unk5)) + (-5)))) != 4) & ((*((u8 *) (((char *) (&secondaryMenuState.unk5)) + (-5)))) != 0))
   {
-    barFraction = ((f32) sliderValue) / D_80026E00;
+    barFraction = ((f32) sliderValue) / gSliderFullScale;
     barArgs[0] = (s32) (-(s16)speedValue);
     barArgs[1] = -0x3C;
     barArgs[2] = 0;
     *((u16 *) (((char *) (&D_8009654E)) + 0)) = (u16) ((*((u16 *) (((char *) (&D_8009654E)) + 0))) + 0x44);
-    *((s16 *) (((char *) (&D_8009654E)) + (-2))) = (s16) ((s32) ((((((f64) ((f32) (*((s16 *) (((s8 *) (&D_80096524)) + (D_80096554 * 2)))))) * D_80026E08) / D_80026E10) * D_80026E18) / D_80026E20));
+    *((s16 *) (((char *) (&D_8009654E)) + (-2))) = (s16) ((s32) ((((((f64) ((f32) (*((s16 *) (((s8 *) (&D_80096524)) + (D_80096554 * 2)))))) * gAngleScaleTwoPi) / gDegreesPerTurn) * gHalfCircleAngleUnits) / gPiApprox));
     sampleIndex = D_80096554 + 1;
     D_80096554 = sampleIndex;
     selectedRow = 0x14;
@@ -80,7 +80,7 @@ inline static s32 inline_fn(u8 arg0)
     if (secondaryMenuState.unk0 == 3)
     {
       {
-        drawPreviewCar(barArgs, &D_8009654C, barFraction / D_80026E28, 0, 2);
+        drawPreviewCar(barArgs, &D_8009654C, barFraction / gSecondaryBarDivisorA, 0, 2);
       }
     }
     speedShifted = (u32)speedValue << 16;
@@ -88,15 +88,15 @@ inline static s32 inline_fn(u8 arg0)
     barArgs[1] = -0x3C;
     barArgs[2] = 0;
     selectedRow = secondaryMenuState.unk0;
-    if ((selectedRow != 3) || ((drawPreviewCar(barArgs, &D_8009654C, barFraction / D_80026E2C, 1, 2), secondaryMenuState.unk0 != selectedRow)))
+    if ((selectedRow != 3) || ((drawPreviewCar(barArgs, &D_8009654C, barFraction / gSecondaryBarDivisorB, 1, 2), secondaryMenuState.unk0 != selectedRow)))
     {
       barArgs[0] = 0;
-      drawPreviewCar(barArgs, &D_8009654C, barFraction / D_80026E30, 2, 2);
+      drawPreviewCar(barArgs, &D_8009654C, barFraction / gSecondaryBarDivisorC, 2, 2);
     }
   }
   if ((*((u8 *) (((char *) gameState) + 0x71))) == 2)
   {
-    if (((racerNameBank == 3) | (racerNameBank == 1)) != 0)
+    if (((gRacerNameBank == 3) | (gRacerNameBank == 1)) != 0)
     {
       stringBuf = getHudString(0x58);
       {

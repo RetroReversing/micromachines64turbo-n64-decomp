@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 typedef struct { u16 f[4]; } Copy8;
 typedef struct {
@@ -6,8 +6,8 @@ typedef struct {
     struct { char p0[0xa]; u8 f0; u8 f1; u8 f2; char pb[3]; } e[1];
 } Table10;
 s32 getRacerPlace(s32);
-extern u8 D_80026FB4[];
-extern s32 raceObjectCount;
+extern u8 gSlotIdentityAndCarNames[];
+extern s32 gRaceObjectCount;
 extern u8 *gameState;
 extern u8 D_80096A10[];
 
@@ -19,10 +19,10 @@ extern u8 D_80096A10[];
     s32 k;
     s32 v;
 
-    slotTaken = *(Copy8 *)D_80026FB4;
+    slotTaken = *(Copy8 *)gSlotIdentityAndCarNames;
     if (gameState[0x70] == 9 || gameState[0x71] == 2)
     {
-        for (i = 0; i < raceObjectCount; i++)
+        for (i = 0; i < gRaceObjectCount; i++)
         {
             ((Table10 *)gameState)->e[i].f0 = i;
             ((Table10 *)gameState)->e[i].f1 = D_80096A10[i / 2];
@@ -31,14 +31,14 @@ extern u8 D_80096A10[];
     }
     else
     {
-        for (i = 0; i < raceObjectCount; i++)
+        for (i = 0; i < gRaceObjectCount; i++)
         {
             v = (getRacerPlace(i)) & 0xFF;
             ((Table10 *)gameState)->e[i].f1 = v;
             ((Table10 *)gameState)->e[i].f2 = (gameState[0x70] == 7) ? i : 0;
             ((s8 *)&slotTaken)[v] = -1;
         }
-        for (i = 0; i < raceObjectCount; i++)
+        for (i = 0; i < gRaceObjectCount; i++)
         {
             for (j = 0; j < i; j++)
             {

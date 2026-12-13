@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_c4f6524442afd6f65d9a.h"
+#include "decompdecomp_sync_f80712f42119cd8492c9.h"
 #line 1 "func.c"
 s32 playSfx();
 s32 getPadPressedBits();
 s32 findRawPadSlotWithButtons();
 s32 clearMenuPickSlots();
-extern s32 prevPadPressedBits;
+extern s32 prevMenuPadPressedBits;
 extern void *gameState;
 extern s8 menuPickedIds[];
 extern u8 menuPickCount;
@@ -31,10 +31,10 @@ typedef struct {
   s32 pickCount;
   s32 pad[6];
   padPressed = getPadPressedBits();
-  changedBits = (padPressed & 0xFFFF) ^ prevPadPressedBits;
+  changedBits = (padPressed & 0xFFFF) ^ prevMenuPadPressedBits;
   padPressedMasked = padPressed & 0xFFFF;
   newPresses = changedBits & padPressedMasked;
-  prevPadPressedBits = padPressedMasked;
+  prevMenuPadPressedBits = padPressedMasked;
   if (newPresses & 0x1000)
   {
     playSfx(6);

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 #define PUSH(pp, a, b) do { Gfx2 *g_ = (*(pp))++; g_->w0 = (a); g_->w1 = (b); } while (0)
 extern void *gfxCursor;

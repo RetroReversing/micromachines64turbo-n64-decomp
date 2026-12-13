@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -13,17 +13,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005C894();
-s32 func_8005D6A0();
-s32 func_8005DE68();
-s32 func_8005F73C();
+s32 emitPolyDrawLists();
+s32 emitPolyRowDl();
+s32 emitDepthBandPolyDl();
+s32 emitRacerModelsDl();
 s32 drawSpriteBand();
 s32 drawObjectsInDepthRange();
 s32 drawPositionMarkers();
 s32 drawRaceTrackTilemap();
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 extern Gfx *volatile gfxCursor;
-extern u8 showTrackMapFlag;
+extern u8 gShowTrackMapFlag;
 extern u8 drawListCount;
 extern char drawListEntries[];
 
@@ -51,7 +51,7 @@ extern char drawListEntries[];
     DL(0xBB000001, 0x80008000);
     DL(0xB6000000, -1);
     DL(0xB7000000, 0x205);
-    func_8005DE68(arg0, arg1);
+    emitDepthBandPolyDl(arg0, arg1);
     DL(0xE7000000, 0);
     DL(0xB900031D, 0x504A50);
     DL(0xBA001301, 0x80000);
@@ -60,9 +60,9 @@ extern char drawListEntries[];
     DL(0xBB000001, 0x80008000);
     if (!(arg2))
     {
-        func_8005F73C(arg0, arg1);
+        emitRacerModelsDl(arg0, arg1);
     }
-    if ((showTrackMapFlag == 1) & !(arg2))
+    if ((gShowTrackMapFlag == 1) & !(arg2))
     {
         drawRaceTrackTilemap((s16) (u16) arg0, (s16) (u16) arg1);
     }
@@ -75,8 +75,8 @@ extern char drawListEntries[];
             if (__repair_temp_v0_6_wide != 0xFE)
             {
 switch (__repair_temp_v0_6_wide) {
-                case 0: func_8005C894((s16)(u16)arg0, (s16)(u16)arg1); break;
-                case 1: if (arg2 == 0) func_8005D6A0(entryIndex & 0xFF, (s16)(u16)arg0, (s16)(u16)arg1); break;
+                case 0: emitPolyDrawLists((s16)(u16)arg0, (s16)(u16)arg1); break;
+                case 1: if (arg2 == 0) emitPolyRowDl(entryIndex & 0xFF, (s16)(u16)arg0, (s16)(u16)arg1); break;
                 case 2: if (arg2 == 0) drawPositionMarkers((s16)(u16)arg0, (s16)(u16)arg1); break;
                 }
                 drawnCount++;

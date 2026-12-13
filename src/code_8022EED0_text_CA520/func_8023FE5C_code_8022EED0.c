@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 copyString();
 s32 stringsEqual();
@@ -15,7 +15,7 @@ extern char D_800BCFB4[];
 extern char pakTempBuf[];
 extern u8 data_800BD099;
 extern u8 D_800BD099;
-extern char pakEntryTag[];
+extern char pakEntryNamePrefix[];
 extern char D_8022E958[];
 extern char D_8022E960[];
 extern char D_8022E974[];
@@ -42,8 +42,8 @@ u8 *__repair_phase_p;
     slotHeader = (u8 *)(gameState + 0x2928 + slotIndex * 5);
     blockSize = 0x510;
     fileId = slotHeader[0];
-    sprintf(entryName, D_8022E960, pakEntryTag, slotHeader[1], slotHeader[2], slotHeader[3], slotHeader[4]);
-    sprintf(pakTempBuf, D_8022E958, pakEntryTag, racerSave + 1);
+    sprintf(entryName, D_8022E960, pakEntryNamePrefix, slotHeader[1], slotHeader[2], slotHeader[3], slotHeader[4]);
+    sprintf(pakTempBuf, D_8022E958, pakEntryNamePrefix, racerSave + 1);
     copyString(&D_800BD099, D_8022E974);
     pakIndexPtr = &data_800BD099;
     found = 0;
@@ -71,7 +71,7 @@ u8 *__repair_phase_p;
     }
     checkPakAndReportResult(pakTempBuf, pakTempBuf + 0x1A, fileId);
     computeSaveSlotChecksum((s8) slotIndex, slotHeader + 1, slotHeader[4]);
-    sprintf(D_80247C08, D_8022E960, pakEntryTag, slotHeader[1], slotHeader[2], slotHeader[3], slotHeader[4]);
+    sprintf(D_80247C08, D_8022E960, pakEntryNamePrefix, slotHeader[1], slotHeader[2], slotHeader[3], slotHeader[4]);
     encodeSlotLabelField(0, racerSave, (u16) blockSize, D_8025A7F0);
     sprintf(D_800BCFB4 + 3, D_8022E978, 3, racerSave[0xA], racerSave + 1);
     while (isPakSlotSelected(fileId) & 0xFF) {

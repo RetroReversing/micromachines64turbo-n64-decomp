@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern char racerBufferPtrs[];
 extern char racerBufferParamA[];
 extern char racerBufferParamB[];
@@ -15,7 +15,7 @@ extern char racerBufferDirty[];
     s32 slotTriple;
 
     slot = 0;
-    if (raceObjectCount > 0) {
+    if (gRaceObjectCount > 0) {
         do {
             slotTriple = slot * 3;
             entryOffset = slotTriple * 4;
@@ -27,7 +27,7 @@ extern char racerBufferDirty[];
                 return *(s32 *)(__base_D_800B2DA8 + entryOffset +
                                 *(racerBufferDirty + entryOffset) * 4);
             }
-        } while (slot < raceObjectCount);
+        } while (slot < gRaceObjectCount);
     }
     return 0;
 }

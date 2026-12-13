@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* identical to osAiSetFrequency in Re-Volt (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009BF60 in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
@@ -4015,7 +4015,7 @@ extern u32		osGetCount(void);
 
 extern s32 	osRomType;	 
 extern void 	*osRomBase;	 
-extern s32 	D_80000300;	 
+extern s32 	osTvType;	 
 extern s32 	osResetType;	 
 extern s32 	osCicId;
 extern s32 	osVersion;

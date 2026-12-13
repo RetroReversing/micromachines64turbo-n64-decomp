@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 playSfx(s32);
 s32 hasMissingSlotId(void);
 extern u8 slotEntryPresent[];
 extern u8 slotEntryCount[];
 extern s8 slotMenuIndex;
-extern u8 slotMenuCursor;
+extern u8 slotMenuEntryCursor;
 extern s8 gSlotMenuState;
 
 /* Searches the current menu for a free slot, probing with stride 2 from the cursor's parity; on success it plays a sound, sets menu state 9 and moves the cursor there. If none is free and a slot id is missing, it sets menu state 10. */ void func_8023E92C_code_8022EED0(s32 slotIndex, s8 probe) {
@@ -18,9 +18,9 @@ extern s8 gSlotMenuState;
     int entryOffset;
 
     probe = 0;
-    if ((slotMenuCursor & 1) == 0) {
+    if ((slotMenuEntryCursor & 1) == 0) {
         for (;;) {
-            cursorOdd = slotMenuCursor | 1;
+            cursorOdd = slotMenuEntryCursor | 1;
             candidate = cursorOdd + probe;
             wrapped = candidate;
             if (candidate < 0) {

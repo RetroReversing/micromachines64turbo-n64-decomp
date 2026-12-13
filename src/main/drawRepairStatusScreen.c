@@ -21,20 +21,20 @@ extern f32 m2c_fbits;
 s32 setTextDrawParams();
 s32 setPrimColor();
 s32 addFormattedTextEntry();
-extern char D_80025FF8[];
-extern char D_8002602C[];
-extern char D_800265B0[];
-extern char D_800265CC[];
-extern char D_800265FC[];
-extern char D_80026610[];
-extern char D_80026654[];
-extern char D_80026668[];
-extern char D_80026688[];
-extern char D_80026698[];
+extern char gTextContinueWithoutSaving[];
+extern char gTextPressStartToContinue[];
+extern char gTextAttemptRepairMayCause[];
+extern char gTextSavedFilesToBeErased[];
+extern char gTextRepairSuccessful[];
+extern char gRepairFailedText[];
+extern char gTextRepairFailedOn[];
+extern char gTextPakInControllerFormat[];
+extern char gTextRetryRepair[];
+extern char gTextGameDataNotSavedWarning[];
 extern u8 D_80093B68;
 extern u8 D_80093B6A;
 extern s32 D_80093B6C;
-extern s32 controllerSlot;
+extern s32 controllerPakPort;
 extern u16 D_80093B88;
 extern u8 D_80093B89;
 extern s8 D_80093B8A;
@@ -51,42 +51,42 @@ extern s8 D_80093B8A;
         D_80093B8A = 0xA;
     }
     setPrimColor(0xFFU, 0xFFU, 0x5AU, 0xFF);
-    addFormattedTextEntry(D_80026654, 0x5A, 0xF, 0, 0, 0, 0, 0, 0, 0);
-    addFormattedTextEntry(D_80026668, 0x25, 0x1E, 0, 0, 0, controllerSlot + 1, 0, 0, 0);
-    addFormattedTextEntry(D_800265B0, 0x32, 0x4B, 0, 0, 0, 0, 0, 0, 0);
-    addFormattedTextEntry(D_800265CC, 0x3D, 0x5A, 0, 0, 0, 0, 0, 0, 0);
+    addFormattedTextEntry(gTextRepairFailedOn, 0x5A, 0xF, 0, 0, 0, 0, 0, 0, 0);
+    addFormattedTextEntry(gTextPakInControllerFormat, 0x25, 0x1E, 0, 0, 0, controllerPakPort + 1, 0, 0, 0);
+    addFormattedTextEntry(gTextAttemptRepairMayCause, 0x32, 0x4B, 0, 0, 0, 0, 0, 0, 0);
+    addFormattedTextEntry(gTextSavedFilesToBeErased, 0x3D, 0x5A, 0, 0, 0, 0, 0, 0, 0);
     if (D_80093B68 != 0) {
         setPrimColor(0x40U, 0xAAU, 0x19U, 0xFF);
         switch (D_80093B6A) {
             case 0:
                 setPrimColor(D_80093B89, D_80093B89, D_80093B89, 0xFF);
-                addFormattedTextEntry(D_80025FF8, 0x3D, 0x7D, 0, 0, 0, 0, 0, 0, 0);
+                addFormattedTextEntry(gTextContinueWithoutSaving, 0x3D, 0x7D, 0, 0, 0, 0, 0, 0, 0);
                 setPrimColor(0x78U, 0x32U, 0x78U, 0xFF);
-                addFormattedTextEntry(D_80026688, 0x68, 0x96, 0, 0, 0, 0, 0, 0, 0);
+                addFormattedTextEntry(gTextRetryRepair, 0x68, 0x96, 0, 0, 0, 0, 0, 0, 0);
                 break;
             case 1:
                 setPrimColor(0x78U, 0x32U, 0x78U, 0xFF);
-                addFormattedTextEntry(D_80025FF8, 0x3D, 0x7D, 0, 0, 0, 0, 0, 0, 0);
+                addFormattedTextEntry(gTextContinueWithoutSaving, 0x3D, 0x7D, 0, 0, 0, 0, 0, 0, 0);
                 setPrimColor(D_80093B89, D_80093B89, D_80093B89, 0xFF);
-                addFormattedTextEntry(D_80026688, 0x68, 0x96, 0, 0, 0, 0, 0, 0, 0);
+                addFormattedTextEntry(gTextRetryRepair, 0x68, 0x96, 0, 0, 0, 0, 0, 0, 0);
                 break;
         }
         return;
     }
     if (D_80093B6A == 0) {
         setPrimColor(0U, 0xA0U, 0xDDU, 0xFF);
-        addFormattedTextEntry(D_80026698, 0x2D, 0x91, 0, 0, 0, 0, 0, 0, 0);
+        addFormattedTextEntry(gTextGameDataNotSavedWarning, 0x2D, 0x91, 0, 0, 0, 0, 0, 0, 0);
         setPrimColor(0x40U, 0xAAU, 0x19U, 0xFF);
-        addFormattedTextEntry(((s32 *) D_8002602C), 0x3D, 0xB4, 0, 0, 0, 0, 0, 0, 0);
+        addFormattedTextEntry(((s32 *) gTextPressStartToContinue), 0x3D, 0xB4, 0, 0, 0, 0, 0, 0, 0);
     } else {
         setPrimColor(0U, 0xA0U, 0xDDU, 0xFF);
         if (D_80093B6C == 0) {
-            addFormattedTextEntry(D_800265FC, 0x55, 0x7D, 0, 0, 0, 0, 0, 0, 0);
+            addFormattedTextEntry(gTextRepairSuccessful, 0x55, 0x7D, 0, 0, 0, 0, 0, 0, 0);
         } else {
-            addFormattedTextEntry(D_80026610, 0x69, 0x7D, 0, 0, 0, 0, 0, 0, 0);
+            addFormattedTextEntry(gRepairFailedText, 0x69, 0x7D, 0, 0, 0, 0, 0, 0, 0);
         }
         setPrimColor(0x40U, 0xAAU, 0x19U, 0xFF);
-        addFormattedTextEntry(((s32 *) D_8002602C), 0x3D, 0xAA, 0, 0, 0, 0, 0, 0, 0);
+        addFormattedTextEntry(((s32 *) gTextPressStartToContinue), 0x3D, 0xAA, 0, 0, 0, 0, 0, 0, 0);
     }
 }
 

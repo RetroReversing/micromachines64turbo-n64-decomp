@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,7 +22,7 @@ s32 func_80028C44();
 s32 skipRomComment();
 s32 parseRomDecimal();
 s32 isNumberChar();
-extern s32 romReadPos;
+extern s32 romParamReadPos;
 extern s8 gTurboParamEndFlag;
 
 /* Reads ROM text one character at a time, skipping comments, until the terminator or a number is found, and returns the parsed number (0 if none). */ s32 func_80039D4C(s32 terminator) {
@@ -34,7 +34,7 @@ extern s8 gTurboParamEndFlag;
     gTurboParamEndFlag = 0;
 for (;;)
 {
-    func_80028C44(romReadPos, &ch, 1);
+    func_80028C44(romParamReadPos, &ch, 1);
     if (ch == (terminator & 0xFF)) {
         gTurboParamEndFlag = 1;
         goto done;

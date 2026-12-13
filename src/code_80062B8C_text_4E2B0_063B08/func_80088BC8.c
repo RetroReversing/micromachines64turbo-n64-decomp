@@ -20,18 +20,18 @@ extern f32 m2c_fbits;
 
 M2C_UNK memmoveBytes(s32, s32, M2C_UNK);           /* extern */
 extern s32 gEventQueueRead;
-extern s32 gEventQueueWrite;
+extern s32 gEventQueueWriteIndex;
 extern s32 gEventQueueCapacity;
 extern s32 gEventQueueBuffer;
 
 /* Copies one 8-byte event record into the ring buffer; returns 0 if the queue is full, otherwise 1. */ s32 func_80088BC8(s32 record) {
     s32 nextWrite;
 
-    nextWrite = (s32) (gEventQueueWrite + 1) % (s32) gEventQueueCapacity;
+    nextWrite = (s32) (gEventQueueWriteIndex + 1) % (s32) gEventQueueCapacity;
     if (nextWrite == gEventQueueRead) {
         return 0;
     }
-    memmoveBytes((gEventQueueWrite * 8) + gEventQueueBuffer, record, 8);
-    gEventQueueWrite = nextWrite;
+    memmoveBytes((gEventQueueWriteIndex * 8) + gEventQueueBuffer, record, 8);
+    gEventQueueWriteIndex = nextWrite;
     return 1;
 }

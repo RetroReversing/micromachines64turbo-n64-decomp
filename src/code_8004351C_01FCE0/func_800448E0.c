@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 dmaRomToRam();
 s32 loadAssetSegmentPair();
@@ -11,7 +11,7 @@ extern void *segmentDRamBase;
 extern s32 *segmentCRamBase;
 extern void *groupSlotTable;
 extern void *groupTable;
-extern s32 gHeapEnd;
+extern s32 gAssetHeapEnd;
 extern char overlayHeapBase[];
 extern char romOverlayDataEnd[];
 inline static s32 inline_fn()
@@ -43,7 +43,7 @@ inline static s32 inline_fn()
   dmaRamBase = (s32) heapPtr;
   dmaSize = dmaSize - ((s32) romOverlayDataEnd);
   dmaRomToRam(romOverlayDataEnd, heapPtr, dmaSize);
-  gHeapEnd = ((dmaSize + dmaRamBase) + 7) & alignMask;
+  gAssetHeapEnd = ((dmaSize + dmaRamBase) + 7) & alignMask;
 }
 
 

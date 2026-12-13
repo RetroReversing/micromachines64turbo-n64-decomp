@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 s32 fixedSin12();
 s32 fixedCos12();
-extern char raceObjects[];
+extern char gRaceObjects[];
 extern char D_802081AC[];
 extern char D_802081B0[];
 extern char D_802081E4[];
@@ -40,7 +40,7 @@ void func_8006F8A4(void *racer) {
     racerIndex = temp_v0;
     recordOffset = ((((racerIndex << 2) + racerIndex) << 3) - racerIndex) << 4;
     xFixed = (*(s16 *)((s8 *)racer + 0x268)) << 8;
-    *(s32 *)(raceObjects + recordOffset) = xFixed;
+    *(s32 *)(gRaceObjects + recordOffset) = xFixed;
     yFixed = (*(s16 *)((s8 *)racer + 0x26A)) << 8;
     *(s32 *)(D_802081AC + recordOffset) = yFixed;
     racerSub = racer + 0x258;

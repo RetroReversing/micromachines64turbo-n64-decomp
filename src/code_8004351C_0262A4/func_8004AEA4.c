@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 typedef struct {
     s16 m[3][3];
@@ -6,7 +6,7 @@ typedef struct {
     s32 t[3];
 } Mat;
 extern Mat viewTransform;
-extern f32 D_80026C10;
+extern f32 gProjDepthDivisor;
 extern s32 projFocalScale;
 extern s32 screenCenterX;
 extern u16 D_800958F6;
@@ -30,6 +30,6 @@ extern u16 D_800958FA;
         screenXY[0] = (s16) (((u16 *) viewPos)[1] + D_800958F6);
         screenXY[1] = (s16) (((u16 *) viewPos)[3] + D_800958FA);
     }
-    return (s32) ((f32) viewPos[2] / D_80026C10);
+    return (s32) ((f32) viewPos[2] / gProjDepthDivisor);
 }
 

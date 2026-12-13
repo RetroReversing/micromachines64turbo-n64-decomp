@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_c4f6524442afd6f65d9a.h"
+#include "decompdecomp_sync_f80712f42119cd8492c9.h"
 #line 1 "func.c"
 s32 osVirtualToPhysical();
 extern struct
@@ -13,7 +13,7 @@ typedef struct
   u8 pad[6];
 } PolySlotStart;
 extern PolySlotStart polySlotStarts[];
-extern char polySlotCounts[];
+extern char gPolySlotVertCount[];
 typedef struct
 {
   u16 m0;
@@ -49,7 +49,7 @@ void func_800DD9A8(s32 slot)
   void *dstVert;
   s32 vertBufPhys;
 
-  vertCount = *(polySlotCounts + ((slot & 0xFF) * 8));
+  vertCount = *(gPolySlotVertCount + ((slot & 0xFF) * 8));
   vertCountU = vertCount & 0xFF;
   if (vertCountU >= 2U)
   {

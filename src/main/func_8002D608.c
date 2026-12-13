@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -25,7 +25,7 @@ M2C_UNK initSegmentBuffers();                            /* extern */
 M2C_UNK resetKeypadState();                            /* extern */
 M2C_UNK setSoundBanksReady(M2C_UNK);                     /* extern */
 M2C_UNK setRumbleActive(s32);                         /* extern */
-M2C_UNK func_8003A25C();                            /* extern */
+M2C_UNK initRaceRacers();                            /* extern */
 M2C_UNK splitRaceHudPage(u8 *, u8 *);                  /* extern */
 M2C_UNK enterGameMode(u8, u8);                      /* extern */
 M2C_UNK loadRacerAssetBuffers();                            /* extern */
@@ -39,7 +39,7 @@ M2C_UNK scanObjectGrids();                            /* extern */
 M2C_UNK initResourceSlotTable();                            /* extern */
 M2C_UNK initTrackScale();                            /* extern */
 M2C_UNK resetScriptSequence();                            /* extern */
-M2C_UNK func_8005E910();                            /* extern */
+M2C_UNK resetRaceHudRecords();                            /* extern */
 M2C_UNK resetRaceCountdownState();                            /* extern */
 M2C_UNK initTrackObjectSlots();                            /* extern */
 M2C_UNK updateTrackObjects();                            /* extern */
@@ -64,9 +64,9 @@ M2C_UNK resetDmaHeap();                            /* extern */
 M2C_UNK func_8012C910();                            /* extern */
 M2C_UNK func_8012CA88();                            /* extern */
 M2C_UNK func_8012D944();                            /* extern */
-extern u8 altSoundMode;
-extern s32 raceObjectCount;
-extern s32 raceHudPage;
+extern u8 gAltSoundMode;
+extern s32 gRaceObjectCount;
+extern s32 gRaceHudPage;
 extern s8 raceBannerDone;
 extern s8 D_80093286;
 extern s8 D_80093287;
@@ -77,7 +77,7 @@ extern s8 cameraAssistLatched;
 extern s8 D_8009328C;
 extern s8 cheatToggle0;
 extern s8 cheatToggle2;
-extern s8 cheatToggle3;
+extern s8 gCheatToggle3;
 extern s8 cheatToggle4;
 extern s8 cheatToggle5;
 extern s8 cheatToggle6;
@@ -87,11 +87,11 @@ extern s8 cheatPending2;
 extern s8 cheatPending3;
 extern s8 cheatPending4;
 extern s8 cheatPending5;
-extern s8 cheatPending6;
-extern s8 cheatPending7;
+extern s8 gCheatPending6;
+extern s8 gCheatPending7;
 extern s32 D_800932A4;
-extern s32 cheatProgress;
-extern s32 cheatIndex;
+extern s32 gCheatProgress;
+extern s32 gCheatIndex;
 extern s32 D_800932B0;
 extern void *gameState;
 extern s32 D_800AD190;
@@ -127,7 +127,7 @@ void func_8002D608(void) {
     func_8012C910();
     initTrackObjectSlots();
     splitRaceHudPage(&nextMode, &nextSub);
-    setCourseEnvironment(raceHudPage);
+    setCourseEnvironment(gRaceHudPage);
     setClearColor(0, 0, 0);
     enterGameMode(nextMode, nextSub);
     func_8012CA88();
@@ -142,7 +142,7 @@ void func_8002D608(void) {
     updateLightDirections();
     initNodeFreeList();
     initCameraState(&cameraState);
-    func_8005E910();
+    resetRaceHudRecords();
     initEffectSlotPool();
     resetDrawLists();
     raceBannerDone = 0;
@@ -150,21 +150,21 @@ void func_8002D608(void) {
     D_80093287 = 0;
     updateRacerSlotCount();
     initTrackScale();
-    if (altSoundMode != 0) {
-        raceObjectCount = 2;
+    if (gAltSoundMode != 0) {
+        gRaceObjectCount = 2;
     }
-    func_8003A25C();
+    initRaceRacers();
     loadRacerAssetBuffers();
     resetRaceCountdownState();
     resetSoundTriggers();
     clearSideMarkerTable();
-    setSessionTimers(raceHudPage);
+    setSessionTimers(gRaceHudPage);
     spawnRaceStartTimer();
-    startRaceHudPageSound(raceHudPage);
+    startRaceHudPageSound(gRaceHudPage);
     setDefaultViewport();
     resetCameraView(&cameraState);
-    initRaceStage(raceHudPage);
-    if (altSoundMode != 0) {
+    initRaceStage(gRaceHudPage);
+    if (gAltSoundMode != 0) {
         snapshotRaceHudEntries();
     }
     cameraAssistSuppressed = 0;
@@ -176,7 +176,7 @@ void func_8002D608(void) {
     D_8009328C = 0;
     cheatToggle0 = 0;
     cheatToggle2 = 0;
-    cheatToggle3 = 0;
+    gCheatToggle3 = 0;
     cheatToggle4 = 0;
     cheatToggle5 = 0;
     cheatToggle6 = 0;
@@ -186,8 +186,8 @@ void func_8002D608(void) {
     cheatPending3 = 0;
     cheatPending4 = 0;
     cheatPending5 = 0;
-    cheatPending6 = 0;
-    cheatPending7 = 0;
+    gCheatPending6 = 0;
+    gCheatPending7 = 0;
     D_800AD1A0 = 0;
     D_800AD20E = 0;
     D_800932A4 = 0;
@@ -195,8 +195,8 @@ void func_8002D608(void) {
     prevPadButtons = 0;
     D_800AD198 = 0;
     D_800AD1B0 = 0;
-    cheatProgress = 0;
-    cheatIndex = -1;
+    gCheatProgress = 0;
+    gCheatIndex = -1;
     initEngineSfxTable();
     setRumbleActive(M2C_FIELD(gameState, u8 *, 0x70) != 9);
     D_80132840 = 0;

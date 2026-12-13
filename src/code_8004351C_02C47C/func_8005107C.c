@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 scanSegmentCell();
 s32 locateSegmentByGrid();
@@ -9,14 +9,14 @@ extern u16 racerHeading;
 extern s32 cellIndex;
 extern s16 bestDistance;
 extern s16 bestSegmentDir;
-extern void *bestSegment;
+extern void *nearestTrackSegment;
 extern s32 racerX;
 extern s32 racerZ;
 extern s16 *segmentGrid;
 extern u16 racerGridX;
 extern u16 racerGridZ;
-extern u16 cellOffsetX;
-extern u16 cellOffsetZ;
+extern u16 racerCellOffsetX;
+extern u16 racerCellOffsetZ;
 extern s16 D_800B8530;
 extern s16 D_800B8532;
 extern u16 D_800B853E;
@@ -42,7 +42,7 @@ s32 func_8005107C(void)
   if (segKind != 0)
   {
     s32 headingWord;
-    bestSegment = currentSegment;
+    nearestTrackSegment = currentSegment;
     headingWord = (u16) (((*((u16 *) (((char *) currentSegment) + 8))) & 0x7FF) ^ 0x400);
     racerHeading = headingWord;
     if (segKind != 0x40) {
@@ -103,12 +103,12 @@ s32 func_8005107C(void)
   racerGridX += bumpX;
   racerGridZ += bumpZ;
   bestDistance = 0xFF;
-  cellOffsetZ = 0;
+  racerCellOffsetZ = 0;
   if ((cellsZ << 0x10) != 0)
   {
     do
     {
-      cellOffsetX = 0;
+      racerCellOffsetX = 0;
       colsLeft = cellsX;
       if (cellsX != 0)
       {
@@ -116,14 +116,14 @@ s32 func_8005107C(void)
         {
           scanSegmentCell();
           cellIndex += 1;
-          cellOffsetX += 0x40;
+          racerCellOffsetX += 0x40;
           colsLeftNext = colsLeft - 1;
           colsLeft = colsLeftNext;
         }
         while ((colsLeftNext << 0x10) != 0);
       }
       cellIndex += (*segmentGrid) - cellsX;
-      cellOffsetZ += 0x40;
+      racerCellOffsetZ += 0x40;
       cellsZ -= 1;
     }
     while (cellsZ != 0);
@@ -132,7 +132,7 @@ s32 func_8005107C(void)
   {
     return locateSegmentByGrid() & 0xFF;
   }
-  if (((*((u8 *) (((char *) bestSegment) + 0))) == (*((u8 *) (((char *) bestSegment) + 2)))) || ((*((u8 *) (((char *) bestSegment) + 1))) == (*((u8 *) (((char *) bestSegment) + 3)))))
+  if (((*((u8 *) (((char *) nearestTrackSegment) + 0))) == (*((u8 *) (((char *) nearestTrackSegment) + 2)))) || ((*((u8 *) (((char *) nearestTrackSegment) + 1))) == (*((u8 *) (((char *) nearestTrackSegment) + 3)))))
   {
     headingValue = *((u16 *) (D_80095D38 + (bestSegmentDir * 2)));
     block_23:
@@ -142,7 +142,7 @@ s32 func_8005107C(void)
     return 1;
 
   }
-  currentSegment = bestSegment;
+  currentSegment = nearestTrackSegment;
   return func_8005107C() & 0xFF;
 }
 

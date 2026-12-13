@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 raceHudPage;
+extern s32 gRaceHudPage;
 extern char D_80093EAC[];
 extern char D_80093F00[];
 
@@ -25,7 +25,7 @@ int __repair_literal;
     void *pageEntry;
     s32 scaledTemp;
 
-    pageEntry = (*(D_80093EAC + raceHudPage) * 6) + D_80093F00;
+    pageEntry = (*(D_80093EAC + gRaceHudPage) * 6) + D_80093F00;
     firstByte = (*(u8 *)((s8 *)pageEntry + 0));
     if (firstByte == 0) {
         return 0;

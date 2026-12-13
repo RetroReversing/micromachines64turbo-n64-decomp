@@ -1,8 +1,8 @@
 #include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
 #line 1 "func.c"
 typedef struct { u8 state; u8 pad[35]; } MenuAnimSlot;
-extern MenuAnimSlot gHudSlots[];
-extern u8 gMenuAnimCursor;
+extern MenuAnimSlot hudSlotRecords[];
+extern u8 menuAnimCursor;
 
 /* Moves the menu animation cursor past busy slots (state 5 is free), trying at most 32 slots, and returns the cursor. */
 u8 func_8005704C(void) {
@@ -14,14 +14,14 @@ u8 func_8005704C(void) {
     probes = 0;
 for (;;)
 {
-    if (gHudSlots[gMenuAnimCursor].state != 5) {
-        nextCursor = gMenuAnimCursor + 1;
+    if (hudSlotRecords[menuAnimCursor].state != 5) {
+        nextCursor = menuAnimCursor + 1;
         wrappedCursor = nextCursor;
         if (nextCursor < 0) {
-            do { wrappedCursor = gMenuAnimCursor + 0x20; } while (0);
+            do { wrappedCursor = menuAnimCursor + 0x20; } while (0);
         }
         temp = nextCursor - (wrappedCursor & 0x1E0);
-        gMenuAnimCursor = temp;
+        menuAnimCursor = temp;
         probes += 1;
         if (probes < 0x20) {
             continue;
@@ -29,5 +29,5 @@ for (;;)
     }
 break;
 }
-    return gMenuAnimCursor;
+    return menuAnimCursor;
 }

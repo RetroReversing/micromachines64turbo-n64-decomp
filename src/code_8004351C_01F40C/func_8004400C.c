@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* Copies one 0x20-byte block of an asset from ROM into dest. The asset's ROM offset comes from its assetInfoTable entry, rounded down to 16 bytes. */
 s32 readRom();

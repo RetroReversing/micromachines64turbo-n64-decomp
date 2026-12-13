@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 extern u8 drawListFreeHint;
 extern u8 drawListCount;
@@ -10,7 +10,7 @@ typedef struct
 extern DrawListEntry drawListEntries[];
 extern char drawListSlotFlags[];
 extern char polySlotStarts[];
-extern char polySlotEnds[];
+extern char drawListPolyTailSlots[];
 extern char drawListPolyCount[];
 inline static int inline_fn(int arg0)
 {
@@ -40,7 +40,7 @@ void func_800DB8C4(u8 slotIndex)
     {
       drawListEntries[slotNum].state = 0xFE;
       *((s16 *) (polySlotStarts + slotOffset)) = inline_fn(4);
-      *((s16 *) (polySlotEnds + slotOffset)) = inline_fn(4);
+      *((s16 *) (drawListPolyTailSlots + slotOffset)) = inline_fn(4);
       *((s16 *) (drawListPolyCount + slotOffset)) = 0;
       *((u8 *) (drawListSlotFlags + slotOffset)) = 0;
       drawListCount -= 1;

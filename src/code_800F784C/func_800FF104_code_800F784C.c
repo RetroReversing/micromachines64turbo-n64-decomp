@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 initResourceSlotTable();
 s32 startMenuAnim();
@@ -16,7 +16,7 @@ s32 updateRaceHudSlotQueue();
 s32 resetHudSlots();
 s32 func_8022B2C4();
 extern s8 raceTransitionPending;
-extern u8 altSoundMode;
+extern u8 gAltSoundMode;
 extern u8 D_8009328D;
 extern u8 cheatPending0;
 extern u8 cheatPending2;
@@ -86,7 +86,7 @@ s32 slotIndex;
     {
       if ((double) (raceState != 7))
       {
-        if (((altSoundMode != 0) && ((*((u8 *) (((s8 *) __repair_operand) + 0x71))) == 1)) && ((*((u8 *) (((s8 *) __repair_operand) + 0x296C))) != 0))
+        if (((gAltSoundMode != 0) && ((*((u8 *) (((s8 *) __repair_operand) + 0x71))) == 1)) && ((*((u8 *) (((s8 *) __repair_operand) + 0x296C))) != 0))
         {
           *((s32 *) (((s8 *) __repair_operand) + 0x2984)) = 0x7FFFFFFF;
           *((s32 *) (((s8 *) __repair_operand) + 0x2980)) = 0x7FFFFFFF;

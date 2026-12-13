@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 setSlotLevelByObjectId(s32, s32);
-extern f32 D_80025E4C;
-extern f32 D_80025E50;
-extern f32 D_80025E54;
-extern f32 D_80025E58;
-extern f32 D_80025E5C;
+extern f32 groupLevelRampDownSnap;
+extern f32 groupLevelRampDownStep;
+extern f32 groupLevelRampUpSnap;
+extern f32 groupLevelRampUpStep;
+extern f32 groupLevelToSlotScale;
 extern s32 currentGroupSlot;
 extern u8 D_8009399D;
 extern u8 D_8009399E;
@@ -24,10 +24,10 @@ extern volatile f32 groupLevelScale;
         }
         if (D_8009399F != 0) {
             targetValue = (f32) D_800AD3F0;
-            if ((groupLevelScale - D_80025E4C) < targetValue) {
+            if ((groupLevelScale - groupLevelRampDownSnap) < targetValue) {
                 nextValue = targetValue;
             } else {
-                nextValue = groupLevelScale - D_80025E50;
+                nextValue = groupLevelScale - groupLevelRampDownStep;
             }
             groupLevelScale = nextValue;
             clampedTarget = (f32) D_800AD3F0;
@@ -37,10 +37,10 @@ extern volatile f32 groupLevelScale;
             }
         } else {
             targetValue = (f32) D_800AD3F0;
-            if (targetValue < (groupLevelScale + D_80025E54)) {
+            if (targetValue < (groupLevelScale + groupLevelRampUpSnap)) {
                 nextValue = targetValue;
             } else {
-                nextValue = groupLevelScale + D_80025E58;
+                nextValue = groupLevelScale + groupLevelRampUpStep;
             }
             groupLevelScale = nextValue;
             clampedTarget = (f32) D_800AD3F0;
@@ -49,7 +49,7 @@ extern volatile f32 groupLevelScale;
                 D_8009399D = 0;
             }
         }
-        setSlotLevelByObjectId(currentGroupSlot, (s32) (groupLevelScale * D_80025E5C));
+        setSlotLevelByObjectId(currentGroupSlot, (s32) (groupLevelScale * groupLevelToSlotScale));
     }
 }
 

@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 #define U8(p) (*(u8 *)(p))
 #define S32(p) (*(s32 *)(p))
 #define UPDATE_BEST_TIME(timeOffset, bestOffset) do {     char *timeSource = (char *)((u32)(courseSlot * 4) + (u32)recordPtr);     char *stateBase = gameState;     char *bestEntry = stateBase + courseSlot * 64;     s32 newTime = S32(timeSource + (timeOffset));     s32 bestTime = S32(bestEntry + (bestOffset));     if (!(newTime < bestTime)) { if (bestTime != 0x7FFFFFFF) break; }     {       char *state = gameState;       s32 entryOff = courseSlot * 64;       S32(state + entryOff + (bestOffset)) = S32(recordPtr + courseSlot * 4 + (timeOffset));       copyString((void *)(((u32)entryOff - (0U - (u32)state)) + ((bestOffset) + 4U)), recordPtr + 1);     }   } while (0)
-extern u8 slotMenuCursor;
+extern u8 slotMenuEntryCursor;
 extern s32 copyString();
 extern s32 decodeSlotLabelField();
 extern s32 findPakEntry();
@@ -17,7 +17,7 @@ extern char slotEntryId1[];
 extern char slotEntryId2[];
 extern char slotMenuIndex[];
 extern char pakTempBuf[];
-extern char pakEntryTag[];
+extern char pakEntryNamePrefix[];
 extern char D_8022E958[];
 extern u16 D_80247DC8;
 extern char D_8025A7F0[];
@@ -28,7 +28,7 @@ inline static u8 *courseTableEntry()
   s32 size;
   do
   {
-    p = (u32) (&slotMenuCursor);
+    p = (u32) (&slotMenuEntryCursor);
   }
   while (0);
 a=({u8 x=*(u8 *)p; u32 y=(u32)x<<4; y-(u32)x;});
@@ -67,7 +67,7 @@ s32 func_8023F988_code_8022EED0(s8 courseIndex)
   *((u8 *) fieldAt(nameEntryPtr, 2)) = (u8) (*(slotEntryId1 - (-((courseIndex * 0xF) + ((*((u8 *) (((char *) slotMenuIndex) + 0))) * 0x134)))));
   *((u8 *) fieldAt(nameEntryPtr, 3)) = (u8) (*(slotEntryId2 - (-((courseIndex * 0xF) + ((*((u8 *) fieldAt(slotMenuIndex, 0))) * 0x134)))));
   *((u8 *) fieldAt(nameEntryPtr, 4)) = (u8) (*(slotEntryId3 + (((*((u8 *) (((char *) slotMenuIndex) + 0))) * 0x134) + (courseIndex * 0xF))));
-  sprintf(slotMenuIndex + 0xD6, D_8022E958, pakEntryTag, ((((*((u8 *) fieldAt(slotMenuIndex, 0))) * 0x134) + (slotMenuIndex - 0x8D5)) + (courseIndex * 0xF)) + 6);
+  sprintf(slotMenuIndex + 0xD6, D_8022E958, pakEntryNamePrefix, ((((*((u8 *) fieldAt(slotMenuIndex, 0))) * 0x134) + (slotMenuIndex - 0x8D5)) + (courseIndex * 0xF)) + 6);
 {s32 z=*((u8 *) fieldAt(slotMenuIndex,0))*0x134; char *p=slotMenuIndex-0x7E5; copyString(slotMenuIndex+0xF0,(z+p)+(2*(courseIndex*2)));}
   {
     do

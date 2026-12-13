@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 playSfx(s32);
 extern u8 slotEntryPresent[];
 extern u8 slotEntryCount[];
 extern s8 slotMenuIndex;
-extern u8 slotMenuCursor;
+extern u8 slotMenuEntryCursor;
 
 /* Moves the slot menu cursor to the nearest free entry in the current menu, probing alternate slots around the cursor, and plays a sound when it finds one. */ void func_8023E81C_code_8022EED0(void) {
     s32 menuBase;
@@ -18,9 +18,9 @@ extern u8 slotMenuCursor;
     int entryIndex;
 
     offset = 0;
-    if (slotMenuCursor & 1) {
+    if (slotMenuEntryCursor & 1) {
         for (;;) {
-            baseSlot = slotMenuCursor & 0xFE;
+            baseSlot = slotMenuEntryCursor & 0xFE;
             candidate = baseSlot + offset;
             wrapped = candidate;
             if (candidate < 0) {

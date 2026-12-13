@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -22,7 +22,7 @@ s32 setRacerTrackProbes();
 s32 updateCameraChannels();
 s32 initCameraChannel();
 extern s32 racersFinished;
-extern s32 raceHudPage;
+extern s32 gRaceHudPage;
 extern u8 D_80093284;
 extern s8 racePhysicsActive;
 extern s8 D_8009418D;
@@ -34,7 +34,7 @@ extern s16 racerModeTimer;
 extern char D_80125300[];
 extern char D_80125314[];
 extern char D_80125328[];
-extern char raceObjects[];
+extern char gRaceObjects[];
 static inline short __repair_store_halfword(int x){x=(unsigned int)x<<16;x=(int)x>>16;return x;}
 
 
@@ -69,7 +69,7 @@ static inline short __repair_store_halfword(int x){x=(unsigned int)x<<16;x=(int)
     }
     if ((frameTimerS16 < 3) != 0) {
         initCameraChannel(D_80125300, 0x1F4);
-        if (raceHudPage == 2) {
+        if (gRaceHudPage == 2) {
             messageDuration = 0x1F4;
         
         initCameraChannel(D_80125314, messageDuration);} else {
@@ -80,7 +80,7 @@ static inline short __repair_store_halfword(int x){x=(unsigned int)x<<16;x=(int)
         updateCameraChannels(cameraState);
     }
     if (frameTimerS16 == 3) {
-        if ((raceHudPage / 10) == 2) {
+        if ((gRaceHudPage / 10) == 2) {
             unusedA2 = 0x12C;
           setRacerTrackProbes(cameraState, 0x12C, unusedA2, 0x578, 0x46);
         } else {
@@ -96,7 +96,7 @@ static inline short __repair_store_halfword(int x){x=(unsigned int)x<<16;x=(int)
         objectIndex = 0;
         if (racersFinished > (0)) {
             do {
-                objectPtr = (((((objectIndex * 4) + objectIndex) * 8) - objectIndex) * 0x10) + raceObjects;
+                objectPtr = (((((objectIndex * 4) + objectIndex) * 8) - objectIndex) * 0x10) + gRaceObjects;
                 if (frameTimerS16 & 8) {
                     (*(u8 *)((s8 *)objectPtr + 0x24C)) = 0;
                 } else {

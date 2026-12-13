@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern s32 racerPairDistance[][8];
 extern s32 racerPosX[];
 extern s32 racerPosZ[];
@@ -20,7 +20,7 @@ void updateRacerSparkEffect(void *);
     if (cooldown != 0) {
         *(s16 *)((u8 *)racer + 0x25A) = cooldown - 1;
     }
-    for (otherIndex = 0; otherIndex < raceObjectCount; otherIndex++) {
+    for (otherIndex = 0; otherIndex < gRaceObjectCount; otherIndex++) {
         if (otherIndex != racerIndex) {
             s32 pairDistance;
             if (otherIndex < racerIndex) {

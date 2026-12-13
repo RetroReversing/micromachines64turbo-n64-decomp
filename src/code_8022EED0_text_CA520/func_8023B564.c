@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -42,7 +42,7 @@ extern u8 D_800BBC28;
 extern s32 D_800BBC29;
 extern s8 D_800BBC2A;
 extern s32 raceEndPanelImage;
-extern s32 D_80247B50;
+extern s32 lastFramePadButtons;
 
 typedef struct {
     s8 m0;
@@ -72,7 +72,7 @@ extern OffsetRowTable D_800BBC24;
     u8 unusedU8V1;
 
     do { do { do { clampValue = countReadyPads(0); } while (0); } while (0); } while (0);
-    D_80247B50 = 0xFFFF;
+    lastFramePadButtons = 0xFFFF;
     startMenuTransition(5, 3);
     playSfx(9);
     initHudPanel(&slotTable, 3, 2, 1, -0xA0, -0x46, 0x130U, 0xCU);

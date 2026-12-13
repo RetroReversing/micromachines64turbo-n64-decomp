@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 findHudEntry();
 extern char hudGroupCounts[];
-extern char hudGroupEntryIds[];
+extern char gHudGroupEntryIds[];
 
 /* Sums the entry counts of the groups before `group`, adds `entry`, and looks up the HUD entry id at that index. */ void func_800EB0A8(s32 group, s32 entry) {
     s32 temp_a2;
@@ -16,6 +16,6 @@ extern char hudGroupEntryIds[];
       entryIndex += *(hudGroupCounts + g);
     }
     entryIndex = (entry) + (entryIndex);
-    findHudEntry(*(hudGroupEntryIds + entryIndex));
+    findHudEntry(*(gHudGroupEntryIds + entryIndex));
 }
 

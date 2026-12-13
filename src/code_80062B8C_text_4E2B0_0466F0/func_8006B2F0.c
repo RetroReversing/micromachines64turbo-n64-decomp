@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* identical to initRaceMarkers (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -19,7 +19,7 @@ s32 initRacerSlotEntries();
 s32 setRacerSlotData();
 extern void *nodeDataTable;
 extern void *collisionNodeList;
-extern char markerActive[];
+extern char raceMarkerActive[];
 extern char markerState[];
 extern char markerTimer[];
 extern char markerNodes[];
@@ -46,7 +46,7 @@ extern char D_E0B4460[];
                 (*(s8 *)((s8 *)node + 0x74)) = (s8) nodeTag;
                 *(markerState + slot) = 0;
                 *(s16 *)((slot * 2) + markerTimer) = 0x19;
-                *(markerActive + slot) = 1;
+                *(raceMarkerActive + slot) = 1;
                 *(s32 *)((slot * 4) + markerNodes) = node;
                 markerCount += 1;
             }

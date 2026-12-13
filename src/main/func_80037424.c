@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_0d70065572118eecd75d.h"
+#include "decompdecomp_sync_78466f95b8b8f84cf53c.h"
 #line 1 "func.c"
 typedef struct { s32 unk0; s32 unk4; } UnkStruct;
 extern UnkStruct *gfxCursor;

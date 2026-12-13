@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,7 +18,7 @@ typedef s32 M2C_UNK32;
 s32 savePrevPadState();
 s32 clearPadErrorBits();
 s32 osContGetReadData();
-extern char contPadData[];
+extern char contPadRawData[];
 extern char contStickState[];
 extern char contButtonState[];
 extern struct { s32 value; } contPollCount;
@@ -35,12 +35,12 @@ extern struct { u8 value; } contConnectedMask;
     void *buttonEntry;
     void *stickEntry;
 
-    osContGetReadData(contPadData);
+    osContGetReadData(contPadRawData);
     clearPadErrorBits();
     { port = 0; }
     do {
         if (((s32) contConnectedMask.value >> port) & 1) {
-            { { padEntry = (port * 6) + contPadData; } }
+            { { padEntry = (port * 6) + contPadRawData; } }
             { stickEntry = (port * 8) + contStickState; }
             buttonEntry = (port * 0x10) + contButtonState;
             if ((M2C_FIELD(padEntry, s8 *, 2)) >= 0xB) {

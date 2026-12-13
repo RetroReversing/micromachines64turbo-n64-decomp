@@ -1,14 +1,14 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
-extern volatile u8 gHudCurveTable[];
-extern char gHudSlots[];
+extern volatile u8 hudCurveTable[];
+extern char hudSlotRecords[];
 #define H(o) (*(u16 *)(slot+(o)))
 #define B(o) (*(u8 *)(slot+(o)))
 #define W(o) (*(s32 *)(slot+(o)))
 static inline int linear(char *slot, int k, u8 a) { return (H(2)-k)-a; }
-static inline int lookup(s32 x,s32 n,int k,char *slot) { u8 b=*(volatile u8 *)(slot+1); return (s8)b * (s8)gHudCurveTable[x-(n-k)]; }
-static inline int lk2(s32 x,s32 n,int k,s32 b) { return b * (s8)gHudCurveTable[x-(n-k)]; }
-static inline int lk3(s32 x,s32 n,int k,s32 b) { return (s8)gHudCurveTable[x-(n-k)] * b; }
+static inline int lookup(s32 x,s32 n,int k,char *slot) { u8 b=*(volatile u8 *)(slot+1); return (s8)b * (s8)hudCurveTable[x-(n-k)]; }
+static inline int lk2(s32 x,s32 n,int k,s32 b) { return b * (s8)hudCurveTable[x-(n-k)]; }
+static inline int lk3(s32 x,s32 n,int k,s32 b) { return (s8)hudCurveTable[x-(n-k)] * b; }
 static inline int ix(s32 x,s32 n,int k) { return x-(n-k); }
 /* Computes the displayed HUD value for one slot from its curve mode, applying a countdown and the slot's scale and offset. */
 s16 func_80057108(s32 slotId)
@@ -19,7 +19,7 @@ s16 func_80057108(s32 slotId)
  s32 length;
  u32 triangle;
  u8 curveMode, rawByte;
- char *slot = gHudSlots + (slotId&255)*36;
+ char *slot = hudSlotRecords + (slotId&255)*36;
  if ((u32)H(0x22)<(u32)H(2)) rawByte=B(0x23); else rawByte=B(3);
  if(H(0x20)!=0) { H(0x20)--; return *(s16 *)(slot+0xe); }
  curveMode=B(0);

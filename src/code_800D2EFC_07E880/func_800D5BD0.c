@@ -1,15 +1,15 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 playSfxAtPosition();
 s32 steerRaceObjectsToward();
 s32 respawnCarOnTrack();
-s32 func_8005FE90();
+s32 spawnImpactEffect();
 s32 stepProjectile();
 s32 freeObject();
 s32 spawnProjectileSpark();
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern s32 sideMarkerCount;
-extern char raceObjects[];
+extern char gRaceObjects[];
 int abs(int);
 
 /* Checks a projectile against nearby racers; on a hit it plays the hit effect,
@@ -27,9 +27,9 @@ void func_800D5BD0(void *projectile) {
     stepProjectile(projectile, hitInfo, 1, 1);
     hit = 0;
     racerIndex = 0;
-    if (raceObjectCount > 0) {
+    if (gRaceObjectCount > 0) {
         do {
-            racer = (racerIndex * 0x270) + raceObjects;
+            racer = (racerIndex * 0x270) + gRaceObjects;
             if (*(u16 *)((s8 *)racer + 0x12E) == 0) {
                 hit = 0;
                 if (*(u16 *)((s8 *)racer + 0x160) == 0) {
@@ -55,14 +55,14 @@ void func_800D5BD0(void *projectile) {
             }
             if ((hit & 0xFF) != 0) {
                 playSfxAtPosition(0x13, 0, 0x80, (projectile + 0x10));
-                func_8005FE90(*(s32 *)((s8 *)projectile + 0x10), *(s32 *)((s8 *)projectile + 0x10), *(s32 *)((s8 *)projectile + 0x10), 0xC8, 6);
+                spawnImpactEffect(*(s32 *)((s8 *)projectile + 0x10), *(s32 *)((s8 *)projectile + 0x10), *(s32 *)((s8 *)projectile + 0x10), 0xC8, 6);
                 spawnProjectileSpark((projectile + 0x10));
-                respawnCarOnTrack((hitIndex * 0x270) + raceObjects, 1);
+                respawnCarOnTrack((hitIndex * 0x270) + gRaceObjects, 1);
                 steerRaceObjectsToward((projectile + 0x10));
                 freeObject(projectile);
                 sideMarkerCount -= 1;
             }
             racerIndex += 1;
-        } while ((racerIndex < raceObjectCount) & !(hit & 0xFF));
+        } while ((racerIndex < gRaceObjectCount) & !(hit & 0xFF));
     }
 }

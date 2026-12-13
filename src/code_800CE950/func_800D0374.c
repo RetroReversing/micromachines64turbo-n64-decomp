@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 playSfxAtPosition();
@@ -6,7 +6,7 @@ s32 releaseRacerFade();
 s32 respawnCarOnTrack();
 s32 drainRacerEffectState();
 s32 clearSecondaryFadeSlot();
-extern char raceObjects[];
+extern char gRaceObjects[];
 extern char D_802082D5[];
 extern char racerSlotEntries[];
 extern char D_802083CA[];
@@ -16,7 +16,7 @@ extern char D_802083CA[];
     void *racer;
 
     racerOffset = racerIndex * 0x270;
-    racer = racerOffset + raceObjects;
+    racer = racerOffset + gRaceObjects;
     respawnCarOnTrack(racer, 2);
     *(D_802082D5 + racerOffset) = 1;
     *(racerSlotEntries + racerOffset) = 1;

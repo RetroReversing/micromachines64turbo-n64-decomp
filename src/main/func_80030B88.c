@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,9 +16,9 @@ typedef s32 M2C_UNK32;
 
 s32 squaredLengthS32Vec3(s32, s32, s32, void *);           /* extern */
 M2C_UNK setSlotLevelByObjectId(s32, s32);                    /* extern */
-extern f32 D_80025E24;
+extern f32 soundChannelVolumeDivisor;
 extern M2C_UNK slotFadeEnabled;
-extern M2C_UNK slotFadeTargets;
+extern M2C_UNK gSoundSlotFadeTargetVolume;
 extern s32 slotFadeObjectIds[];
 extern M2C_UNK D_80125340;
 
@@ -40,7 +40,7 @@ extern M2C_UNK D_80125340;
         if (maxVolume < targetVolume) {
             targetVolume = maxVolume;
         }
-        curVolume = *((s16 *)((s8 *)&slotFadeTargets + ((s32) (channel << 0x10) >> 0xF)));
+        curVolume = *((s16 *)((s8 *)&gSoundSlotFadeTargetVolume + ((s32) (channel << 0x10) >> 0xF)));
         if (curVolume < targetVolume) {
             if ((targetVolume - curVolume) >= 0x200) {
                 curVolume = curVolume + 0x200;
@@ -55,9 +55,9 @@ extern M2C_UNK D_80125340;
             }
         }
         volF = (f32) curVolume;
-        volF = volF / D_80025E24;
+        volF = volF / soundChannelVolumeDivisor;
         setSlotLevelByObjectId(slotFadeObjectIds[channel], (s32) volF);
-        *((s16 *)((s8 *)&slotFadeTargets + (channel * 2))) = (s16) curVolume;
+        *((s16 *)((s8 *)&gSoundSlotFadeTargetVolume + (channel * 2))) = (s16) curVolume;
     }
 }
 

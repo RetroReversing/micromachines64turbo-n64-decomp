@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
+#include "decompdecomp_sync_dcaf447a13bb8b4f0579.h"
 #line 1 "func.c"
 s32 getScDmaQueue(s32);
 s32 osRecvMesg(s32, s32, s32);
 s32 osSendMesg(s32, s32 *, s32);
-extern s32 D_80071DE0;
+extern s32 gDmaRequestBuffer;
 extern s32 D_80071EB0;
 extern s32 scSchedulerHandle;
 extern s32 scClient;
@@ -51,8 +51,8 @@ typedef struct {
     sp50 = ((Rec80090B7C *)request)->f0;
     sp54 = ((Rec80090B7C *)request)->f4;
     sp20 = 2;
-    sp28 = &D_80071DE0;
-    sp2C = (s32)&D_80071EB0 - (s32)&D_80071DE0;
+    sp28 = &gDmaRequestBuffer;
+    sp2C = (s32)&D_80071EB0 - (s32)&gDmaRequestBuffer;
     sp24 = 0;
     sp30 = ((Rec80090B7C *)request)->f8;
     sp38 = ((Rec80090B7C *)request)->fc;

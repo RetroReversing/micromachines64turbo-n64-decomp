@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
-extern s32 raceHudPage;
+extern s32 gRaceHudPage;
 
-/* Maps a race HUD state code to its page value, then adds the byte offset to raceHudPage. */ void func_80041348(s32 hudState, s32 pageOffset) {
+/* Maps a race HUD state code to its page value, then adds the byte offset to gRaceHudPage. */ void func_80041348(s32 hudState, s32 pageOffset) {
     s32 pageValue;
     switch (hudState & 0xFF) {
     default:
@@ -15,8 +15,8 @@ extern s32 raceHudPage;
     case 5: pageValue = 0x1F; break;
     case 6: pageValue = 0xB;
     }
-    raceHudPage = pageValue;
+    gRaceHudPage = pageValue;
 skip:
-    raceHudPage += pageOffset & 0xFF;
+    gRaceHudPage += pageOffset & 0xFF;
 }
 

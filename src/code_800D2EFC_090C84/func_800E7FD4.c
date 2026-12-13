@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_c4f6524442afd6f65d9a.h"
+#include "decompdecomp_sync_f80712f42119cd8492c9.h"
 #line 1 "func.c"
 /* Stores value and the slot count in player, then resets each of its 0x30-byte slots to default values (the last three fields to 0x100). */ void func_800E7FD4(u8 *player, s32 value, s32 arg2, s32 slotCount) {
     u8 slot;

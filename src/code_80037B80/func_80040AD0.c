@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 storeRacerBufferVec3();
 s32 toggleRacerBufferDirty();
-extern u8 altSoundMode;
-extern s32 raceObjectCount;
-extern char raceObjects[];
+extern u8 gAltSoundMode;
+extern s32 gRaceObjectCount;
+extern char gRaceObjects[];
 extern s16 soundSlotTable[][4];
 inline static s16 *inline_fn(s32 arg0)
 {
@@ -24,16 +24,16 @@ void func_80040AD0(void)
   s32 tableRow;
   void *obj;
   objLimit = 1;
-  if (altSoundMode == 0)
+  if (gAltSoundMode == 0)
   {
-    objLimit = raceObjectCount;
+    objLimit = gRaceObjectCount;
   }
   objIndex = 0;
   if ((objIndex + 1) <= objLimit)
   {
     do
     {
-      obj = (((((objIndex * 4) + objIndex) * 8) - objIndex) * 0x10) + raceObjects;
+      obj = (((((objIndex * 4) + objIndex) * 8) - objIndex) * 0x10) + gRaceObjects;
       level = *((const s16 *) (((s8 *) obj) + 0xBC));
       soundType = (*((const u16 *) (((s8 *) obj) + 0x11C))) - 4;
       switch (soundType)

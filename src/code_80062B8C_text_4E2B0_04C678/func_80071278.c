@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006074C(s8);                          /* extern */
+M2C_UNK deactivateSoundSlot(s8);                          /* extern */
 M2C_UNK clearObjectFadeSlot(void *);                      /* extern */
 
 /* Same as resetObjectEffectState, but passes the byte at 0x217 as a signed effect index. */ void func_80071278(void *object) {
-    func_8006074C(M2C_FIELD(object, s8 *, 0x217));
+    deactivateSoundSlot(M2C_FIELD(object, s8 *, 0x217));
     M2C_FIELD(object, s16 *, 0x24A) = 0;
     clearObjectFadeSlot(object);
 }

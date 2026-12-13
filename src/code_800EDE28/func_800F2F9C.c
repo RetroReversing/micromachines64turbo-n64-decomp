@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -13,17 +13,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u8 altSoundMode;
+extern u8 gAltSoundMode;
 extern s32 racersFinished;
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern void *volatile gameState;
 
-/* Sets racersFinished and raceObjectCount from the race phase and type, or from altSoundMode when it is enabled. */ void func_800F2F9C(void) {
+/* Sets racersFinished and gRaceObjectCount from the race phase and type, or from gAltSoundMode when it is enabled. */ void func_800F2F9C(void) {
     u8 raceType;
     u8 racePhase;
     s32 count;
 
-    if (altSoundMode != 0) {
+    if (gAltSoundMode != 0) {
         count = 1;
     } else {
         racePhase = *(u8 *)((s8 *)gameState + 0x71);
@@ -33,20 +33,20 @@ extern void *volatile gameState;
             raceType = *(u8 *)((s8 *)gameState + 0x70);
             switch ((s32)raceType) {
             case 0:
-                raceObjectCount = 5;
+                gRaceObjectCount = 5;
                 return;
             case 1:
-                raceObjectCount = 2;
+                gRaceObjectCount = 2;
                 return;
             default:
-                raceObjectCount = 1;
+                gRaceObjectCount = 1;
                 return;
             }
         case 1:
         case 2:
             count = *(u8 *)((s8 *)gameState + 0x6E);
             racersFinished = count;
-            raceObjectCount = count;
+            gRaceObjectCount = count;
             return;
         case 3:
             if (*(u8 *)((s8 *)gameState + 0x70) == 8) {
@@ -59,7 +59,7 @@ extern void *volatile gameState;
             return;
         }
     }
-    raceObjectCount = count;
+    gRaceObjectCount = count;
     racersFinished = count;
 }
 

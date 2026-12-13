@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 drawHudText(void *, void *, s32);
 s32 formatRaceTime(s32, void *);
@@ -24,7 +24,7 @@ extern u8 cheatHudActive;
   s32 elapsedTime;
   s32 playerRank;
   s32 msgId;
-  s32 raceMode;
+  s32 gRaceMode;
   u8 cheatActive;
   cheatActive = 0;
   if (((cheatPending2 != 0) || (cheatPending0 != 0)) || (cheatPending5 != 0))
@@ -70,8 +70,8 @@ extern u8 cheatHudActive;
   }
   if (updateRaceMenuChoice(0) & 0xFF)
   {
-    raceMode = *((u8 *) (((s8 *) gameState) + 0x70));
-    switch (raceMode) {
+    gRaceMode = *((u8 *) (((s8 *) gameState) + 0x70));
+    switch (gRaceMode) {
     case 3:
     case 0xB:
       setRaceHudScreen(0xB, 1, 1);

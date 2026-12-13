@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* Copies size bytes from srcBase to dstBase, moving aligned halfwords first and any odd tail byte last. */ void func_80044330(u16 *srcBase, u16 *dstBase, u32 size) {
     u16 *srcPtr = srcBase;

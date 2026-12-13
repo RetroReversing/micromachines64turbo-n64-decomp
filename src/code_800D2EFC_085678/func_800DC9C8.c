@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
-s32 func_8005B7DC();
+s32 updatePolySlot();
 s32 func_8005CED0();
 s32 tickPolyRow();
 s32 processPolySlot();
@@ -56,7 +56,7 @@ if (drawListCount != 0)
           do {
             objIndex = listLink >> 0x10;
             nextLink = *((u16 *) inline_fn((objIndex * 0x24) + base));
-            func_8005B7DC(objIndex);
+            updatePolySlot(objIndex);
             listLink = nextLink << 0x10;
           } while (((s16) nextLink) != listEnd);
         }

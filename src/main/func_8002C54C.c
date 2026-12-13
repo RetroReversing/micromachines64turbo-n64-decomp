@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 extern int contPollCount;
 extern int D_8009B744;
 s32 savePrevPadState();
 s32 osContInit();
-extern char padCurButtons[];
+extern char padCurState[];
 extern char padCurStickX[];
 extern char padCurStickY[];
 extern char D_8009B658[];
@@ -37,7 +37,7 @@ extern char siEventMesgQueue[];
         *(s16 *)(D_8009B688 + slotOffset) = 0;
         slotOffset4 = slot * 4;
         *(u8 *)(D_8009B65B + slotOffset4) = *(u8 *)(padCurStickY + slotOffset4);
-        *(s16 *)(D_8009B658 + slotOffset4) = *(u16 *)(padCurButtons + slotOffset4);
+        *(s16 *)(D_8009B658 + slotOffset4) = *(u16 *)(padCurState + slotOffset4);
         *(u8 *)(D_8009B65A + slotOffset4) = *(u8 *)(padCurStickX + slotOffset4);
         slot += 1;
         

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 inline static u16 __repair_inline(u16 a) { return a; }
 inline static u16 inline_fn(u16 *arg0) { return *arg0; }
@@ -6,7 +6,7 @@ inline static u16 inline_fn(u16 *arg0) { return *arg0; }
 extern u16 paletteA;
 extern u16 paletteB;
 extern u16 paletteAOut;
-extern u16 paletteBOut;
+extern u16 swappedPaletteBOdd;
 
 /* Swaps red and blue in the first eight RGBA5551 palette entries, writing the results to the output palettes; the first palette is nudged by 0x22 and the second is set to 0x8000 before the swap. */ void func_80040C44(void) {
     s32 index;
@@ -41,7 +41,7 @@ extern u16 paletteBOut;
         colorB = __repair_inline(*srcB);
         highB = (colorB) >> 9;
         alphaB = (colorB) >> 0xF;
-        dstB = index + &paletteBOut;
+        dstB = index + &swappedPaletteBOdd;
         *dstB = alphaB | (((lowB << 0xB) | ((colorB) & 0x3E0)) | (highB & 0x3E));
         offset += 2;
     } while (offset < 0x10);

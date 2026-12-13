@@ -25,7 +25,7 @@ s32 initHudPanel(s32 *, s32, s32, s32, s32, s32, s32, s32); /* extern */
 extern s32 selectGridPanels;
 extern s32 selectHeaderPanel;
 extern s32 selectFooterPanel;
-extern u8 selectMenuState[];
+extern u8 nameEntryBuffer[];
 extern s32 D_80247AE0;
 
 /* Resets the select screen: clears the selection and state, starts the entry animation, plays the cue, and lays out the forty grid panels plus the header and footer panels. */ void func_8023A88C(void) {
@@ -34,12 +34,12 @@ extern s32 D_80247AE0;
     s32 index;
 
     D_80247AE0 = 0xFFFF;
-    (*(s8 *)((s8 *)selectMenuState + 0)) = 0;
-    (*(s8 *)((s8 *)selectMenuState + 0xF)) = 0;
-    (*(s8 *)((s8 *)selectMenuState + 0x10)) = 3;
-    (*(s8 *)((s8 *)selectMenuState + 0x11)) = 9;
-    (*(s8 *)((s8 *)selectMenuState + 0x12)) = 0;
-    startMenuAnim(selectMenuState + 0x13, 2, 0xF, 0, -0xA0, 0, 1);
+    (*(s8 *)((s8 *)nameEntryBuffer + 0)) = 0;
+    (*(s8 *)((s8 *)nameEntryBuffer + 0xF)) = 0;
+    (*(s8 *)((s8 *)nameEntryBuffer + 0x10)) = 3;
+    (*(s8 *)((s8 *)nameEntryBuffer + 0x11)) = 9;
+    (*(s8 *)((s8 *)nameEntryBuffer + 0x12)) = 0;
+    startMenuAnim(nameEntryBuffer + 0x13, 2, 0xF, 0, -0xA0, 0, 1);
     playSfx(9);
     index = 0;
     do {

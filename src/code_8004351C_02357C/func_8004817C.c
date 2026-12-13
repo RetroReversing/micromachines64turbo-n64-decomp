@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -34,8 +34,8 @@ s32 startActorEventSequence(void *);                      /* extern */
 s32 startRacerEffect(void *);                      /* extern */
 s32 queueRacerEvent(void *, s32);                 /* extern */
 s32 spawnRacerTrailEffect(void *);                      /* extern */
-extern u8 altSoundMode;
-extern s32 raceHudPage;
+extern u8 gAltSoundMode;
+extern s32 gRaceHudPage;
 extern s16 D_800936DA;
 extern u8 racePhysicsActive;
 
@@ -170,7 +170,7 @@ block_95:
     case 14:
         if (((*(u8 *)((s8 *)arg0 + 0x99)) != 0) && ((*(u8 *)((s8 *)arg0 + 0x12F)) == 0) && ((*(u16 *)((s8 *)arg0 + 0x160)) == 0)) {
             respawnCarOnTrack(arg0, 0x63);
-            if ((raceHudPage / 10) == 2) {
+            if ((gRaceHudPage / 10) == 2) {
                 playSfxAtPosition(0x32, 0, 0x80, arg0 + 0xD4);
             }
         }
@@ -213,7 +213,7 @@ block_95:
         }
         break;
     case 19:
-        if (((*(u8 *)((s8 *)arg0 + 0x99)) != 0) && ((altSoundMode == 0) || ((*(s16 *)((s8 *)arg0 + 0x216)) <= 0))) {
+        if (((*(u8 *)((s8 *)arg0 + 0x99)) != 0) && ((gAltSoundMode == 0) || ((*(s16 *)((s8 *)arg0 + 0x216)) <= 0))) {
             if ((*(u16 *)((s8 *)arg0 + 0x24A)) != 5) {
                 queueRacerEvent(arg0, racerStateCmd);
                 dispatchRacerEffectState(arg0);
@@ -225,7 +225,7 @@ block_95:
         }
         break;
     case 20:
-        if (((*(u8 *)((s8 *)arg0 + 0x99)) != 0) && ((altSoundMode == 0) || ((*(s16 *)((s8 *)arg0 + 0x216)) <= 0))) {
+        if (((*(u8 *)((s8 *)arg0 + 0x99)) != 0) && ((gAltSoundMode == 0) || ((*(s16 *)((s8 *)arg0 + 0x216)) <= 0))) {
             if ((*(u16 *)((s8 *)arg0 + 0x24A)) != 6) {
                 queueRacerEvent(arg0, racerStateCmd);
                 dispatchRacerEffectState(arg0);

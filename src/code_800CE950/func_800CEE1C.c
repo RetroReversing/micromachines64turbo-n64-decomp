@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 #define FIELD(p,T,n) (*(T *)((char *)(p)+(n)))
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern void *objectListHead;
 typedef struct { s32 f0; u8 pad[12]; } Slot_802082B8;
 extern Slot_802082B8 D_802082B8[];
@@ -15,7 +15,7 @@ void func_800CEE1C(void *outCell, s16 cellId) {
  obj=objectListHead;
  out=outCell;
  if(obj){
- skipType=8; id=cellId; objectCount=raceObjectCount;
+ skipType=8; id=cellId; objectCount=gRaceObjectCount;
  do {
  if(FIELD(obj,u16,0xA4)){
  row=0;

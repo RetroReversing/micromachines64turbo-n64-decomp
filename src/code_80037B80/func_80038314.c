@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,7 +20,7 @@ s32 rumbleResetChannel();
 s32 rumbleMotorOn();
 s32 rumbleMotorOff();
 s32 rumbleStopAllChannels();
-extern s32 rumblePulseTick;
+extern s32 gRumblePulseTick;
 extern u8 rumbleMotorMask;
 extern u8 rumbleEffectMask;
 extern char rumbleChannels[];
@@ -54,11 +54,11 @@ extern u8 rumbleStopped;
         rumbleStopped = 1;
         return;
     }
-    tickCount = rumblePulseTick;
-    rumblePulseTick = tickCount + 1;
+    tickCount = gRumblePulseTick;
+    gRumblePulseTick = tickCount + 1;
     tickDue = 0;
     if (tickCount >= 0x14) {
-        rumblePulseTick = 0;
+        gRumblePulseTick = 0;
         tickDue = 1;
     }
     do { channel = 0; } while (0);

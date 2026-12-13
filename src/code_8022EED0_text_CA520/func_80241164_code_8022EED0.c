@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 lookupMenuSlot();
 s32 getHudSlotValue();
@@ -32,7 +32,7 @@ extern u8 D_800BC807;
 extern u8 slotMenuIndex;
 extern u8 D_800BCFB4;
 extern char gSlotMenuState;
-extern s16 racerNameBank;
+extern s16 gRacerNameBank;
 extern s32 D_8022EA14;
 extern s32 D_8022EA18;
 extern s32 D_8022EA1C;
@@ -50,7 +50,7 @@ inline static int inline_fn2(s32 arg0)
   return arg0 * 5;
 }
 
-void func_80241164_code_8022EED0(s32 arg0)
+/* Draws the slot-select menu HUD: the page counter, the slot rows with their values and highlights, and the confirm, back and empty-slot labels. */ void func_80241164_code_8022EED0(s32 arg0)
 {
   s32 *temp_a0;
   u32 arg0_s3;
@@ -96,7 +96,7 @@ void func_80241164_code_8022EED0(s32 arg0)
     fmt = getHudString(0xA5);
     sprintf((u8 *) var_s2 + 0xE, fmt, count + 1);
   }
-  if (racerNameBank == 1)
+  if (gRacerNameBank == 1)
   {
     setHudElementPos(&D_800BBE50, (s16) (arg0 + 8), 0);
   }

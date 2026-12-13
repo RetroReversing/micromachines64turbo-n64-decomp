@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 typedef struct { s16 f[10]; } MotionTable10;
-extern MotionTable10 bobMotionTableA;
-extern MotionTable10 bobMotionTableB;
+extern MotionTable10 gBobMotionTableA;
+extern MotionTable10 gBobMotionTableB;
 extern u16 D_80096518;
 extern u16 bobBaseOffset;
 extern s32 D_801252A0;
@@ -27,8 +27,8 @@ void updateRacerModeHandler(void *);
     void *animBlock;
     s8 *animState;
 
-    sp.a = bobMotionTableA;
-    sp.b = bobMotionTableB;
+    sp.a = gBobMotionTableA;
+    sp.b = gBobMotionTableB;
     animBlock = *(void **)((s8 *)object + 0x168);
     frameCounter = *(s16 *)((s8 *)object + 0x16C) + *(s32 *)((s8 *)animBlock + 0x10);
     *(s32 *)((s8 *)animBlock + 0x10) = frameCounter;

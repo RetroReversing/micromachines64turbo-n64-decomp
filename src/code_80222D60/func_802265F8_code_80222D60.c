@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 void copyString(void *, void *);
 void startMenuAnim(void *, s32, s32, s32, s32, s32, s32);
@@ -13,7 +13,7 @@ void playSfx(s32);
 void startMenuTransition(s32, s32);
 extern void *gameState;
 extern s32 selectMode;
-extern u8 messageBuf[];
+extern u8 messageScratchBuf[];
 extern u8 playerCarIndex[];
 extern u8 selectCursor[];
 extern u8 D_800BBE00[];
@@ -41,7 +41,7 @@ void func_802265F8_code_80222D60(void) {
     if ((menuPadIndex[2] != 0) || !((slotMask = 1u << menuPadIndex[0]) & (u32)*(s32 *)(menuPadIndex - 0xB))) {
         if (action == 1) {
             if (((u8 *)gameState)[0x84] == 8) {
-                copyString(messageBuf, (void *)getHudString(0xDB));
+                copyString(messageScratchBuf, (void *)getHudString(0xDB));
                 return;
             }
             { u8 *base = gameState; u32 pos = base[0x86] * 16; *(base + pos + 0x298a) = base[0x84]; }

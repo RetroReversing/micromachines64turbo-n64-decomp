@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
+#include "decompdecomp_sync_dcaf447a13bb8b4f0579.h"
 #line 1 "func.c"
 s32 setTransformSlotPose(s32, void *, void *);
 s32 updateTransformSlot(s16, s32 *);

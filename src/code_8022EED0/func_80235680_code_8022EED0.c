@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -35,10 +35,10 @@ extern char aiPathIndex[];
 extern char aiFramePtr[];
 extern char aiTimer[];
 extern char D_80257B1E[];
-extern char D_80257B20[];
-extern char D_80257B21[];
+extern char aiSeqModeTable[];
+extern char aiSeqCountTable[];
 extern char aiMode[];
-extern char aiActive[];
+extern char aiActiveState[];
 extern char D_80257F68[];
 extern char D_E0B3618[];
 
@@ -73,9 +73,9 @@ void func_80235680_code_8022EED0(s32 racerIndex) {
     *((s32 *)((s8 *)aiFramePtr + recordOffset)) = 0;
     *((s16 *)((s8 *)aiTimer + recordOffset)) = 0;
     *((s16 *)((s8 *)D_80257B1E + recordOffset)) = 0;
-    *((u8 *)((s8 *)D_80257B20 + recordOffset)) = 0;
-    *((u8 *)((s8 *)D_80257B21 + recordOffset)) = 0;
-    *((u8 *)((s8 *)aiActive + recordOffset)) = 0;
+    *((u8 *)((s8 *)aiSeqModeTable + recordOffset)) = 0;
+    *((u8 *)((s8 *)aiSeqCountTable + recordOffset)) = 0;
+    *((u8 *)((s8 *)aiActiveState + recordOffset)) = 0;
     slotData = (void *)((racerSlot * 0x4D0)); slotData = (void *)((char *)slotData + (s32)(D_80257F68));
     initRacerSlotEntries(slotData, D_30336E8, 0, 1);
     setRacerSlotData(slotData, D_E0B3618, 0);

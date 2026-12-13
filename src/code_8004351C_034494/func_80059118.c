@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* identical to sortRaceObjectsAlt (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -16,12 +16,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK sortElementsByCompare(s32, s32, M2C_UNK, M2C_UNK *); /* extern */
-extern u32 raceObjectCount;
+extern u32 gRaceObjectCount;
 extern s32 gameState;
 extern M2C_UNK compareRaceObjectOrder;
 
 /* Alternate-mode sort of the race object records by compareRaceObjectOrder, using half the object count. */ void func_80059118(void) {
-    sortElementsByCompare(gameState + 0x2980, (s32) raceObjectCount / 2, 0x20, &compareRaceObjectOrder);
+    sortElementsByCompare(gameState + 0x2980, (s32) gRaceObjectCount / 2, 0x20, &compareRaceObjectOrder);
 }
 
 

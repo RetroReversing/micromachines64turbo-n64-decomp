@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
-extern s32 raceObjectCount;
-extern char raceObjects[];
+extern s32 gRaceObjectCount;
+extern char gRaceObjects[];
 extern char D_802081E4[];
 extern char D_802081E6[];
 extern char racerPosX[];
@@ -26,9 +26,9 @@ void func_8006FEBC(void *racer) {
     s32 pad[2];
 
     objIndex = 0;
-    if (raceObjectCount > 0) {
+    if (gRaceObjectCount > 0) {
         do {
-            if ((raceObjects + ((objIndex * 5) * 8 - objIndex) * 16) != racer) {
+            if ((gRaceObjects + ((objIndex * 5) * 8 - objIndex) * 16) != racer) {
                 deltaX = *(s32 *)((char *) racer + 0xD4) - *(s32 *)(racerPosX + ((objIndex * 5) * 8 - objIndex) * 16);
                 deltaZ = *(s32 *)((char *) racer + 0xD8) - *(s32 *)(racerPosZ + ((objIndex * 5) * 8 - objIndex) * 16);
                 speed = vec2LengthSquared(deltaX, deltaZ) / 600;
@@ -52,7 +52,7 @@ void func_8006FEBC(void *racer) {
                 *(u16 *)(D_802081E6 + destOffset) = *(u16 *)(D_802081E6 + srcOffset) - ((speed * (trigValue << 3)) / 0x1000);
             }
             objIndex++;
-        } while (objIndex < raceObjectCount);
+        } while (objIndex < gRaceObjectCount);
     }
     *(u16 *)((char *) racer + 0x260) = (*(s16 *)((char *) racer + 0x258) * 4) / 10;
     *(u16 *)((char *) racer + 0x25E) = *(s16 *)((char *) racer + 0x258) * 2;

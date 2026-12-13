@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
 #line 1 "func.c"
 s32 piReadChunked(s32, u8 *, s32);
-extern s32 romReadPos;
+extern s32 romParamReadPos;
 inline static int inline_fn(u8 arg0)
 {
   return arg0 == 0x2F;
@@ -18,7 +18,7 @@ void func_80039B90(void)
   }
   while (0);
   loop_1:
-  piReadChunked(romReadPos, &byte, 1);
+  piReadChunked(romParamReadPos, &byte, 1);
 
   if (!(inline_fn(byte) & prevWasStar))
   {

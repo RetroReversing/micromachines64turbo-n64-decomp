@@ -1,13 +1,13 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
-s32 func_8005B220(void);
+s32 clearRaceScratchTables(void);
 void setDrawListEntry(s32, s32);
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern u8 D_80093277;
 extern s8 drawListFreeHint;
 extern s16 firstFreePolyIndex;
 extern s16 activePolyCount;
-extern s8 showTrackMapFlag;
+extern s8 gShowTrackMapFlag;
 extern u8 D_80117437;
 extern s8 D_80117438;
 extern s8 drawListCount;
@@ -15,7 +15,7 @@ extern char polyRecords[];
 extern u8 drawListEntries[];
 extern char drawListSlotFlags[];
 extern char polySlotStarts[];
-extern char polySlotEnds[];
+extern char drawListPolyTailSlots[];
 extern char drawListPolyCount[];
 
 /* Clears the draw-list tables and track-map flags, then sets the list counts and the road/object limits for a new race. */ void func_800DC86C(void) {
@@ -24,7 +24,7 @@ extern char drawListPolyCount[];
     s32 emptyMarker;
     s32 entryOffset;
 
-    showTrackMapFlag = 0;
+    gShowTrackMapFlag = 0;
     drawListCount = 0;
     drawListFreeHint = 0;
     activePolyCount = 0;
@@ -35,7 +35,7 @@ extern char drawListPolyCount[];
         slotOffset = (slotIndex << 16) >> 13;
         *(drawListEntries + slotOffset) = 0xFE;
         *(s16 *)(polySlotStarts + slotOffset) = -4;
-        *(s16 *)(polySlotEnds + slotOffset) = -4;
+        *(s16 *)(drawListPolyTailSlots + slotOffset) = -4;
         *(s16 *)(drawListPolyCount + slotOffset) = 0;
         *(drawListSlotFlags + slotOffset) = 0;
         slotIndex++;
@@ -49,11 +49,11 @@ extern char drawListPolyCount[];
 
     setDrawListEntry(0, 0);
     setDrawListEntry(2, 1);
-    func_8005B220();
+    clearRaceScratchTables();
     D_80117437 = D_80093277;
     if (D_80117437 < 2) {
         D_80117437 = 2;
     }
-    D_80117438 = 0x23 - raceObjectCount * 3;
+    D_80117438 = 0x23 - gRaceObjectCount * 3;
 }
 

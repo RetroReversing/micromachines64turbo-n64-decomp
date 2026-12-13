@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 updateRaceSlotsForState();
 s32 resetRaceState(void *);
@@ -6,7 +6,7 @@ s32 copyString(void *, s32 *);
 s32 stringsEqual(void *, s32 *);
 extern s32 gameStateSignature;
 extern void *gameState;
-extern s32 defaultRacerNames[];
+extern s32 defaultRacerNamePtrs[];
 inline static s8 *inline_fn(s32 arg0)
 {
   return (s8 *) (gameState + arg0);
@@ -108,7 +108,7 @@ skipPlayers:
     {
       recordOffset = ((((index * 4) + index) * 0x10) + index) * 0x10;
       recordStateOffset = recordOffset + 0xA8;
-      copyString(inline_fn2(recordStateOffset + gameState, 1), *((s32 *) (&defaultRacerNames[index])));
+      copyString(inline_fn2(recordStateOffset + gameState, 1), *((s32 *) (&defaultRacerNamePtrs[index])));
       ((s8 *) (((u32) gameState) + recordOffset))[0xA8] = 3;
       *((s8 *) inline_fn2((s8 *) inline_fn2(gameState, recordOffset), 0xB2)) = index;
       resetRaceState(recordStateOffset + gameState);

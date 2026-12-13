@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* adapted from similar verified C in maxChildField4 (matched), with its names changed by decompdecomp */
 /* Returns the larger of the node's field at +0 and the s16 field at +2 of each sub-entry under child `index`. */ s16 func_80049DF0(void *node, s16 index) {

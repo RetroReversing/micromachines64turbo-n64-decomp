@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -29,7 +29,7 @@ extern u8 menuItems[];
 extern M2C_UNK D_800BBCE0;
 extern u8 mainMenuState[];
 extern M2C_UNK raceEndPanelImage;
-extern s32 prevPadPressed;
+extern s32 mainMenuPrevPadPressed;
 extern M2C_UNK menuItemCursors;
 extern M2C_UNK D_801254C8;
 extern M2C_UNK D_801254F0;
@@ -40,7 +40,7 @@ extern M2C_UNK D_80125568;
 /* Sets up the main menu: resets input state, loads localized labels, initializes HUD panels and six menu entries, and starts the slide-in animations. */ void func_800E706C(void) {
     s32 entryIndex;
 
-    prevPadPressed = 0xFFFF;
+    mainMenuPrevPadPressed = 0xFFFF;
     entryIndex = 0;
     clearMenuConfirmFlag();
     localPlayerSlot = 0;

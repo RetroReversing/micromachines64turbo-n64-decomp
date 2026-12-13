@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
-extern s16 gHuffChild0[];
-extern s16 gHuffChild1[];
+extern s16 huffLeftChild[];
+extern s16 huffRightChild[];
 extern s16 gHuffParent[];
 extern s16 gHuffWeight[];
 
@@ -20,30 +20,30 @@ void func_800D470C(s32 symbol)
     gHuffWeight[node]++;
     if (gHuffParent[node] != 1) {
         parentNode = gHuffParent[node];
-        if (gHuffChild0[parentNode] == node) {
-            updateHuffmanWeights(node, gHuffChild1[parentNode]);
+        if (huffLeftChild[parentNode] == node) {
+            updateHuffmanWeights(node, huffRightChild[parentNode]);
         } else {
-            updateHuffmanWeights(node, gHuffChild0[parentNode]);
+            updateHuffmanWeights(node, huffLeftChild[parentNode]);
         }
         while (1) {
             grandParent = gHuffParent[parentNode];
-            if (gHuffChild0[grandParent] == parentNode) {
-                sibling = gHuffChild1[grandParent];
+            if (huffLeftChild[grandParent] == parentNode) {
+                sibling = huffRightChild[grandParent];
             } else {
-                sibling = gHuffChild0[grandParent];
+                sibling = huffLeftChild[grandParent];
             }
             if (gHuffWeight[node] > gHuffWeight[sibling]) {
-                if (gHuffChild0[grandParent] == parentNode) {
-                    gHuffChild1[grandParent] = node;
+                if (huffLeftChild[grandParent] == parentNode) {
+                    huffRightChild[grandParent] = node;
                 } else {
-                    gHuffChild0[grandParent] = node;
+                    huffLeftChild[grandParent] = node;
                 }
-                if (gHuffChild0[parentNode] == node) {
-                    gHuffChild0[parentNode] = sibling;
-                    otherChild = gHuffChild1[parentNode];
+                if (huffLeftChild[parentNode] == node) {
+                    huffLeftChild[parentNode] = sibling;
+                    otherChild = huffRightChild[parentNode];
                 } else {
-                    gHuffChild1[parentNode] = sibling;
-                    otherChild = gHuffChild0[parentNode];
+                    huffRightChild[parentNode] = sibling;
+                    otherChild = huffLeftChild[parentNode];
                 }
                 gHuffParent[sibling] = parentNode;
                 gHuffParent[node] = grandParent;

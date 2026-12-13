@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,12 +19,12 @@ M2C_UNK setHudElementPos(void *, s16, M2C_UNK);        /* extern */
 M2C_UNK drawHudText(s32, void *, M2C_UNK);        /* extern */
 s32 updateMenuTransition();                                /* extern */
 s32 getHudString(M2C_UNK);                         /* extern */
-M2C_UNK func_800EA940(M2C_UNK);                     /* extern */
+M2C_UNK buildCameraMatrixDl(M2C_UNK);                     /* extern */
 M2C_UNK setMenuHudPos(void *, M2C_UNK, s16); /* extern */
 M2C_UNK drawMenuCursor(M2C_UNK *, void *, M2C_UNK); /* extern */
 M2C_UNK drawPulsingHighlight(void *, M2C_UNK, M2C_UNK); /* extern */
 extern u8 raceEndMenuState[];
-extern M2C_UNK raceEndMenuCursor;
+extern M2C_UNK sRaceEndMenuCursorText;
 
 /* Runs one frame of the race end menu: draws the cursor and highlight, redraws the menu
  * text, and returns the menu transition result. */
@@ -33,11 +33,11 @@ s32 func_80238510_code_8022EED0(void) {
     u8 *menu;
 
     slotValue = getHudSlotValue(M2C_FIELD(raceEndMenuState, u8 *, 0));
-    func_800EA940(1);
+    buildCameraMatrixDl(1);
     setMenuHudPos(raceEndMenuState - 0x39, 0, slotValue);
     setHudElementPos(raceEndMenuState - 0x59, slotValue, 0);
     drawPulsingHighlight(raceEndMenuState - 0x39, 1, 0x1800);
-    drawMenuCursor(&raceEndMenuCursor, raceEndMenuState - 0x39, 1);
+    drawMenuCursor(&sRaceEndMenuCursorText, raceEndMenuState - 0x39, 1);
     do { menu = raceEndMenuState; } while (0);
     *(volatile s8 *)(menu - 0x3A) = 0;
     drawHudText(getHudString(0xF4), menu - 0x59, 1);

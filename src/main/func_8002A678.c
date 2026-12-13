@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* Multiplies two 3x3 float matrices: result = lhs * rhs. */
 void func_8002A678(f32 (*lhs)[3], f32 (*rhs)[3], f32 (*result)[3])

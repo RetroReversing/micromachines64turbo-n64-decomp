@@ -7,7 +7,7 @@ s32 stringLength(s32);
 s32 getHudString(s16);
 s32 emitTextureStripDisplayList(s32, s32, u32);
 extern s32 D_8022E3D8;
-extern u8 cameraOffsetIndex;
+extern u8 cameraViewSlot;
 typedef struct 
 {
   u16 f0;
@@ -29,7 +29,7 @@ inline static int inline_fn(unsigned short arg0)
   u32 titleWidthU;
   u16 stripX;
   titleWidth = 0;
-  titleText = getHudString(D_802468CC[cameraOffsetIndex].f0);
+  titleText = getHudString(D_802468CC[cameraViewSlot].f0);
   titleLength = stringLength(titleText);
   charIndex = 0;
   if ((titleLength & 0xFF))

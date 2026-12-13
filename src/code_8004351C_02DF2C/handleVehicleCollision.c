@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_c4f6524442afd6f65d9a.h"
+#include "decompdecomp_sync_f80712f42119cd8492c9.h"
 #line 1 "func.c"
 extern s32 clearSecondaryFadeSlot(void);
 extern void playSfxAtPosition(s32, s32, s32, void *);
@@ -10,11 +10,11 @@ extern void setRacerRecoveryTarget(void *);
 extern void setRacerRecoveryTargetAtCurrentXY(void *);
 extern void serviceSoundObjectState(void *);
 extern void spawnRacerEffectObject(void *);
-extern s32 raceMode;
+extern s32 gRaceMode;
 extern s32 currentRacerIndex;
 extern s32 sequenceState;
 extern s32 sequenceTick;
-extern s32 D_800B8570;
+extern s32 scriptTimerStep;
 extern u32 raceStage;
 extern s32 activeScriptCount;
 extern s32 D_800B8644;
@@ -40,8 +40,8 @@ extern IndexedRow scriptSlotTimers[];
     playerIndex = *(s16 *)((s8 *)vehicle + 0x216);
     clearSecondaryFadeSlot();
     collisionKind = collisionType;
-    if (raceMode == 1) {
-        if ((sequenceState >= 2) || ((sequenceState == raceMode) && (collisionKind != raceStage))) {
+    if (gRaceMode == 1) {
+        if ((sequenceState >= 2) || ((sequenceState == gRaceMode) && (collisionKind != raceStage))) {
             respawnCarOnTrack(vehicle, 1);
             return;
         }
@@ -57,7 +57,7 @@ extern IndexedRow scriptSlotTimers[];
         scriptSlotTimers[playerIndex].m0 = sequenceTick;
         scriptSlotTimers[playerIndex].m6 = (s16) collisionKind;
         scriptSlotTimers[playerIndex].m14 = D_800B8644;
-        sequenceTick += D_800B8570;
+        sequenceTick += scriptTimerStep;
     } else {
         if ((u32)(collisionKind - 9) < 2U) {
             collisionKind += 2;
@@ -142,7 +142,7 @@ extern IndexedRow scriptSlotTimers[];
     }
     releaseObjectFade(vehicle);
     releaseObjectSecondaryFade(vehicle);
-    if ((raceMode == 1) || (currentRacerIndex == *(s16 *)((s8 *)vehicle + 0x216))) {
+    if ((gRaceMode == 1) || (currentRacerIndex == *(s16 *)((s8 *)vehicle + 0x216))) {
         cameraLeashEnabled = 1;
     }
 }

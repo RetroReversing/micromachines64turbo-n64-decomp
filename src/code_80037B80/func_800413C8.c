@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -22,10 +22,10 @@ s32 func_8012FE58();
 extern char D_5076EE0[];
 extern char D_6043100[];
 extern char D_709B380[];
-extern s32 raceHudPage;
+extern s32 gRaceHudPage;
 extern u8 D_80094280;
 extern s32 D_80094284;
-extern s32 fillStartRow;
+extern s32 tableFillStartRow;
 extern s32 D_8009428C;
 extern char D_80094290[];
 extern char D_80094294[];
@@ -33,7 +33,7 @@ extern char D_80094298[];
 extern char D_800942E4[];
 extern s32 gRecordCount;
 extern s32 D_800B2D7C;
-extern s8 gSoundTableMode;
+extern s8 gGameMode;
 extern s32 D_800B2DA0;
 extern s32 gTrackDataBase;
 extern struct { u16 value; } D_801DD940;
@@ -54,7 +54,7 @@ extern char D_D078780[];
 
 /* Switches to a new game mode and sub-mode: loads its asset table, resets mode counters, and clears per-mode state. */
 void func_800413C8(s32 modeId, s32 subModeId) {
-    __typeof__(raceHudPage) screenMode;
+    __typeof__(gRaceHudPage) screenMode;
     s32 modeIdx;
     s32 modeOffset;
     u8 temp_v0_2;
@@ -80,7 +80,7 @@ void func_800413C8(s32 modeId, s32 subModeId) {
     D_800B2D7C = *(s32 *)(D_80094294 + modeOffset);
     D_800B2DA0 = *(s32 *)(D_80094298 + modeOffset);
     D_80094280 = *(D_800942E4 + modeIdx);
-    gSoundTableMode = modeId;
+    gGameMode = modeId;
     loadTrackDataTables(0xFFFFFF, D_80094298);
     loadAssetBank(subModeId & 0xFF);
     loadGameDataBlocks();
@@ -128,10 +128,10 @@ void func_800413C8(s32 modeId, s32 subModeId) {
     {
         D_801DD940.value -= 1;
     }
-    screenMode = raceHudPage;
-    fillStartRow = (screenMode == 0x21) ? 0xAC : -1;
+    screenMode = gRaceHudPage;
+    tableFillStartRow = (screenMode == 0x21) ? 0xAC : -1;
     
-    if (raceHudPage == 0x37)
+    if (gRaceHudPage == 0x37)
     {
         D_801DDF7C = 0;
     }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 M2C_UNK addFormattedTextEntry(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
-extern M2C_UNK D_80025CF0;
+extern M2C_UNK gTextEntryResetLabel;
 extern s32 textEntryPending;
 
-/* If a text entry is pending, adds the string at D_80025CF0 at (40, 80) and clears the pending flag. */
+/* If a text entry is pending, adds the string at gTextEntryResetLabel at (40, 80) and clears the pending flag. */
 void func_8002C63C(void) {
     if (textEntryPending != 0) {
-        addFormattedTextEntry(&D_80025CF0, 0x28, 0x50, 0, 0, 0, 0, 0, 0, 0);
+        addFormattedTextEntry(&gTextEntryResetLabel, 0x28, 0x50, 0, 0, 0, 0, 0, 0, 0);
         textEntryPending = 0;
     }
 }

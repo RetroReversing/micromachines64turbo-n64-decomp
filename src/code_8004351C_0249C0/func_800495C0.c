@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
+#include "decompdecomp_sync_dcaf447a13bb8b4f0579.h"
 #line 1 "func.c"
 extern char D_80093CC4[];
-extern char atan2Table[];
+extern char trigLookupTable[];
 
 /* Looks up sine of a 12-bit angle (0x1000 = full turn) from the quarter-wave table, mirroring across the half and quarter turns. */ int func_800495C0(s32 angle) {
     char *__base_D_80093CC4;
@@ -13,7 +13,7 @@ extern char atan2Table[];
     angle12 = angle & 0xFFF;
     index = angle12;
     if (index < 0x400) {
-        return *(u16 *)(atan2Table + (index * 2));
+        return *(u16 *)(trigLookupTable + (index * 2));
     }
     if (index >= 0x800) {
         if (index < 0xC00) {
@@ -24,7 +24,7 @@ extern char atan2Table[];
     }
 mirrorPoint = 0x800;
 block_7:
-    negated = -(s32) *(u16 *)(atan2Table + ((mirrorPoint - index) * 2));
+    negated = -(s32) *(u16 *)(trigLookupTable + ((mirrorPoint - index) * 2));
     return negated;
 repair_exit:
     __base_D_80093CC4 = D_80093CC4;

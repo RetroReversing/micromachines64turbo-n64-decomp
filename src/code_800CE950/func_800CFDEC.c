@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -36,8 +36,8 @@ extern s32 gRacerCount;
 extern s32 currentRacerIndex;
 extern s32 gActiveRacerCount;
 extern s32 racerSlotCount;
-extern s16 gGridSpacing;
-extern char raceObjects[];
+extern s16 gStartGridSpacing;
+extern char gRaceObjects[];
 extern s32 updateRacerRespawnSequence;
 
 /* Once the race is decided, sends the finish event and resets racer state; repeats for the next racer slot. */
@@ -65,11 +65,11 @@ void func_800CFDEC(void) {
             }
             racePhysicsActive = 0;
             currentRacerIndex = (s32) placings[0];
-            if ((assignStartGridSlot(placings[0]) < gGridSpacing) && (D_8009418D == 0)) {
+            if ((assignStartGridSlot(placings[0]) < gStartGridSpacing) && (D_8009418D == 0)) {
                 event = popFreeObjectNode();
                 M2C_FIELD(event, s16 *, 0) = 2;
                 M2C_FIELD(event, s32 **, 4) = &updateRacerRespawnSequence;
-                M2C_FIELD(event, s32 **, 0x10) = (void *) ((placings[0] * 0x270) + raceObjects);
+                M2C_FIELD(event, s32 **, 0x10) = (void *) ((placings[0] * 0x270) + gRaceObjects);
                 M2C_FIELD(event, s16 *, 0xC) = 0xFA;
                 if (cheatToggle7 != 0) {
                     M2C_FIELD(event, s16 *, 0xC) = 0x65;
@@ -85,7 +85,7 @@ void func_800CFDEC(void) {
             }
             if (racerSlotCount > 0) {
                 do {
-                    racer = (racerIndex * 0x270) + raceObjects;
+                    racer = (racerIndex * 0x270) + gRaceObjects;
                     if (M2C_FIELD(racer, u16 *, 0x12E) == 0) {
                         M2C_FIELD(racer, s16 *, 0x7C) = 0;
                         M2C_FIELD(racer, s16 *, 0x7E) = 0;
@@ -118,7 +118,7 @@ void func_800CFDEC(void) {
                 racerIndex = 0;
                 if (racerSlotCount > 0) {
                     do {
-                        racer = (racerIndex * 0x270) + raceObjects;
+                        racer = (racerIndex * 0x270) + gRaceObjects;
                         if (M2C_FIELD(racer, u16 *, 0x12E) == 0) {
                             if (halfIndex < 0) {
                                 halfIndex = racerIndex >> 1;

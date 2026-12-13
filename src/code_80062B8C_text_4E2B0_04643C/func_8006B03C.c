@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 initTrackMarkerData();
 s32 createRacerObject();
@@ -11,7 +11,7 @@ extern void *collisionNodeList;
 extern s8 playerNodeFound;
 extern s16 playerNodeType;
 extern void *playerNode;
-extern char markerActive[];
+extern char raceMarkerActive[];
 extern char markerState[];
 extern char markerTimer[];
 extern char markerNodes[];
@@ -102,7 +102,7 @@ void func_8006B03C(void)
       *((u8 *) (((s8 *) node) + 0x74)) = (u8) markerObjectId;
       *(markerState + markerIndex) = 0;
       *((s16 *) (markerTimer + (markerIndex * 2))) = 0x19;
-      *(markerActive + markerIndex) = 1;
+      *(raceMarkerActive + markerIndex) = 1;
       *((s32 *) (markerNodes + (markerIndex * 4))) = node;
       markerCount += 1;
     }

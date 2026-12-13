@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 playSfx();
 s32 updateSelectMenuEntries();
-extern char selectMenuState[];
+extern char nameEntryBuffer[];
 extern struct { u8 value; } D_800BC427;
 extern char D_80247AE4[];
 
@@ -26,7 +26,7 @@ case_26:
         sfxId = 7;
     } else {
         D_800BC427.value -= 1;
-        *(selectMenuState + D_800BC427.value) = 0;
+        *(nameEntryBuffer + D_800BC427.value) = 0;
         sfxId = 6;
     }
     goto call_action;
@@ -37,8 +37,8 @@ default_case:
     } else {
         u8 charPos = D_800BC427.value;
         D_800BC427.value = charPos + 1;
-        *(selectMenuState + charPos) = *(D_80247AE4 + key);
-        *(selectMenuState + D_800BC427.value) = 0;
+        *(nameEntryBuffer + charPos) = *(D_80247AE4 + key);
+        *(nameEntryBuffer + D_800BC427.value) = 0;
         sfxId = 6;
     }
 

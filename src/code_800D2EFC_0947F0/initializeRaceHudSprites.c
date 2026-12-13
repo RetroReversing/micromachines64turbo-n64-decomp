@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 startMenuAnim();
 s32 startMenuTransition(s32, s32);
 s32 isRaceEndState();
 s32 playHudTransitionSfx();
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern u8 *gameState;
 extern u8 *raceHudBase;
 
@@ -49,7 +49,7 @@ extern u8 *raceHudBase;
     playHudTransitionSfx();
     playerIndex = 0;
     firstPlayerIndex = 0;
-    if (raceObjectCount > firstPlayerIndex)
+    if (gRaceObjectCount > firstPlayerIndex)
     {
         do
         {
@@ -58,7 +58,7 @@ extern u8 *raceHudBase;
             else
                 startMenuAnim(raceHudBase + (playerIndex << 7) + 0x38A, 3, 0xF, playerIndex * 3, 0, -0x140, 1);
             playerIndex++;
-        } while (playerIndex < raceObjectCount);
+        } while (playerIndex < gRaceObjectCount);
     }
     if (gameState[0x70] != 9 || (raceHudBase[0x31E] + 1) == ((u8)(raceHudBase[0x891]) >> 1))
     {

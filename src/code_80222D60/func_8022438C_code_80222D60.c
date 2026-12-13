@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 void playSfx(s32 a0);
 s32 isMenuAnimRunning(s32 a0);
@@ -15,7 +15,7 @@ s32 updateRaceHudSlots(void);
 extern void *gameState;
 extern u8 D_800BBE0C;
 extern u8 D_800BBE0E;
-extern u8 menuToggleFlag;
+extern u8 menuSelectionIndex;
 extern u8 selectGridPanels;
 extern u8 D_800BBE12;
 extern s32 menuTransitionIndex;
@@ -101,7 +101,7 @@ case1:
     leftPressed = pressedButtons & 0x800;
     if ((leftPressed | (stickDir & 1)) != 0) {
         u8 *cursorPtr;
-        cursorPtr = &menuToggleFlag;
+        cursorPtr = &menuSelectionIndex;
         if (cursorPtr[0] != 0) {
             playSfx(0);
             cursorPtr[0] = cursorPtr[0] - 1;
@@ -110,7 +110,7 @@ case1:
     rightPressed = pressedButtons & 0x400;
     if ((rightPressed | (stickDir & 2)) != 0) {
         u8 *cursorPtr2;
-        cursorPtr2 = &menuToggleFlag;
+        cursorPtr2 = &menuSelectionIndex;
         if (cursorPtr2[0] < 6) {
             playSfx(0);
             cursorPtr2[0] = cursorPtr2[0] + 1;
@@ -120,7 +120,7 @@ case1:
     if (confirmPressed != 0) {
         u8 *confirmPtr;
         u8 *state = gameState;
-        confirmPtr = &menuToggleFlag;
+        confirmPtr = &menuSelectionIndex;
         state[0x2950] = confirmPtr[0];
         { u8 *__fence_p_a3; do { __fence_p_a3 = confirmPtr; } while (0); __fence_p_a3[-1] = 2; }
         startMenuAnim(confirmPtr + 3, 3, 0xF, 0, 0x1666, 0, 1);

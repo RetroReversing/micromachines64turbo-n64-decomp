@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
-extern M2C_UNK gfxDoneMsg;
+extern M2C_UNK gfxDoneMessage;
 extern M2C_UNK gfxMsgQueue;
 extern void *gfxCursor;
 
@@ -37,15 +37,15 @@ typedef struct { s32 f0; s32 f4; } PtrRec_temp_v1;
     M2C_FIELD(cmd, s32 *, 4) = 0;
     /*__repair_pointer_balance*/if ((unsigned long)cursorPtr & 0x10000) {
 if ((unsigned long)cursorPtr & 0x100) {
-osSendMesg(&gfxMsgQueue, &gfxDoneMsg, 1);
+osSendMesg(&gfxMsgQueue, &gfxDoneMessage, 1);
 } else {
-osSendMesg(&gfxMsgQueue, &gfxDoneMsg, 1);
+osSendMesg(&gfxMsgQueue, &gfxDoneMessage, 1);
 }
 } else {
 if ((unsigned long)cursorPtr & 0x100) {
-osSendMesg(&gfxMsgQueue, &gfxDoneMsg, 1);
+osSendMesg(&gfxMsgQueue, &gfxDoneMessage, 1);
 } else {
-osSendMesg(&gfxMsgQueue, &gfxDoneMsg, 1);
+osSendMesg(&gfxMsgQueue, &gfxDoneMessage, 1);
 }
 }
 }

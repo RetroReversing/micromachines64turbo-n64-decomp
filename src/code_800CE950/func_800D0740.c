@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -17,13 +17,13 @@ typedef s32 M2C_UNK32;
 M2C_UNK updateRaceSplitTime();                            /* extern */
 void *popFreeObjectNode();                              /* extern */
 void *findActiveObjectByKey(M2C_UNK);                       /* extern */
-extern s32 raceMode;
+extern s32 gRaceMode;
 extern M2C_UNK tickObjectTimer;
 
 /* Records a split and arms the 180-frame split-display timer node (key 4) outside of race mode 1. */ void func_800D0740(void) {
     void *timerNode;
 
-    if (raceMode != 1) {
+    if (gRaceMode != 1) {
         timerNode = findActiveObjectByKey(4);
         if (timerNode == NULL) {
             timerNode = popFreeObjectNode();

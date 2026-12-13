@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* Maps a keypad row and key code to an index in the character table: row 0 gives the symbol keys ('+' or '*', or -1 for other codes), rows 1 to 7 select the base index of their character block and key codes 4 to 10 add the column offset. Returns -1 for codes outside the grid. */
 s8 func_800319D8(s8 row, s32 key, s32 fallbackBase)

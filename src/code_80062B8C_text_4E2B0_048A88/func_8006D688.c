@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_29a93b9ad9e4453d4a28.h"
+#include "decompdecomp_sync_e9fff05518a1ab3491d9.h"
 #line 1 "func.c"
 extern s32 effectFreeCount;
 extern u16 effectFirstFreeIndex;

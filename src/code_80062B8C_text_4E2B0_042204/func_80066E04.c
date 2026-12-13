@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
-extern f64 D_80027188;
+extern f64 gElapsedSecsScale;
 extern u64 gAccumulatedTime[1];
 extern u64 gTimeBaseHi;
 extern s8 gTimeBaseCaptured;
@@ -37,7 +37,7 @@ void func_80066E04(void) {
         elapsedSecs += elapsedSecs;
     }
 
-    scaledNow = elapsedSecs * D_80027188;
+    scaledNow = elapsedSecs * gElapsedSecsScale;
 
     if (func_800750F0(gTimeBaseHi, 0) > 0) {
         elapsedSecs = scaledNow - int64ToDouble(gTimeBaseHi);

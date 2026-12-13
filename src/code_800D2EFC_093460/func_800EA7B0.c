@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* Scans a record from offset 2 up to the 0x2A terminator and writes the offset of each field start into the index array. */ void func_800EA7B0(u8 *record, s16 *fieldIndex) {
     s16 pos;

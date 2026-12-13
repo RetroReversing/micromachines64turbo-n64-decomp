@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 resetRaceStartGate();
 extern u8 racePhysicsActive;
 extern s32 racerSlotCount;
-extern s8 gRaceOverlayBssStart;
-extern u8 gRaceResetPending;
+extern s8 gRaceStartGateClear;
+extern u8 raceStartGateResetPending;
 extern char transformSlots[];
-extern char raceObjects[];
+extern char gRaceObjects[];
 extern char racerSlotEntries[];
 
 /* Per-frame race start gate: resets the racer's input when the gate is closed, and advances the start counter while racing. */ void func_800CEF58(void *racerState, s16 unusedArg)
@@ -35,7 +35,7 @@ extern char racerSlotEntries[];
       slotOffset = ((((slotIdx + (slotIdx * 3)) + slotIdx) * 8) - slotIdx) * 0x10;
       if (*(racerSlotEntries + slotOffset) == 0)
       {
-        raceObject = slotOffset + raceObjects;
+        raceObject = slotOffset + gRaceObjects;
         objectMode = *(const s16 *) ((s8 *) raceObject + 0x146);
         if (*(const s32 *) ((s8 *) raceObject + 0x138) == *(s32 **) ((s8 *) racerState + 0xC))
           foundSelf = 1;
@@ -49,10 +49,10 @@ extern char racerSlotEntries[];
     while (slotIdx < racerSlotCount);
   }
   if (((anyNearby > 0 & (*(const u8 *) ((s8 *) racerState + 0x34) == 0)) && !(foundSelf & 0xFF)) ||
-      gRaceResetPending != 0)
+      raceStartGateResetPending != 0)
   {
     resetRaceStartGate(racerState);
-    gRaceResetPending = 0;
+    raceStartGateResetPending = 0;
   }
   if ((foundOther & 0xFF) == 0 && *(const s32 *) ((s8 *) racerState + 0x2C) < *(const s32 *) ((s8 *) racerState + 0x28))
   {
@@ -88,6 +88,6 @@ block_25:
     *(s16 *) ((s8 *) racerInput + 0x12) = 0;
     *(s16 *) ((s8 *) racerInput + 0x14) = 0;
   }
-  gRaceOverlayBssStart = (*(const s32 *) ((s8 *) racerState + 0x34) & 0xFFFF0000) == 0;
+  gRaceStartGateClear = (*(const s32 *) ((s8 *) racerState + 0x34) & 0xFFFF0000) == 0;
 }
 

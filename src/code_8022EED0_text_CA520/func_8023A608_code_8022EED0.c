@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 extern s16 getHudSlotValue(u8);
 extern void setHudElementPos(void *, s16, s16);
@@ -11,11 +11,11 @@ extern u8 selectGridPanels[];
 extern u8 selectHeaderPanel;
 extern u8 selectFooterPanel;
 extern u8 D_800BC350;
-extern u8 selectMenuState;
+extern u8 nameEntryBuffer;
 extern u8 D_800BC427;
 extern u8 D_800BC42A;
 extern u8 D_800BC42B[];
-extern s16 racerNameBank;
+extern s16 gRacerNameBank;
 extern s32 D_8022E7EC;
 extern s32 D_8022E7F4;
 extern s32 D_8022E7F8;
@@ -54,11 +54,11 @@ inline static int inline_fn()
   D_80247B48 = (D_80247B48 + 1) % 15;
   if (D_80247B48 < 10)
   {
-    {u8 *start = &selectMenuState; u8 *q; c427 = &selectMenuState + 0xF; q = c427 - 0xD7; if (*c427 != 0) { sprintf(q,&D_8022E7EC,&selectMenuState); } else { sprintf(&D_800BC350,&D_8022E7F4); } }
+    {u8 *start = &nameEntryBuffer; u8 *q; c427 = &nameEntryBuffer + 0xF; q = c427 - 0xD7; if (*c427 != 0) { sprintf(q,&D_8022E7EC,&nameEntryBuffer); } else { sprintf(&D_800BC350,&D_8022E7F4); } }
   }
   else
   {
-    sprintf(&D_800BC350, &D_8022E7F8, &selectMenuState);
+    sprintf(&D_800BC350, &D_8022E7F8, &nameEntryBuffer);
   }
   c42a = &D_800BC42A;
   if ((*c42a) == 2)
@@ -66,7 +66,7 @@ inline static int inline_fn()
     setHudElementPos(c42a - 0x826, temp_s4, 0);
   }
   n = 8;
-  if (racerNameBank == 1)
+  if (gRacerNameBank == 1)
   {
     n = 0x10;
   }

@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_c4f6524442afd6f65d9a.h"
+#include "decompdecomp_sync_f80712f42119cd8492c9.h"
 #line 1 "func.c"
-extern u8 altSoundMode;
-extern s32 raceObjectCount;
+extern u8 gAltSoundMode;
+extern s32 gRaceObjectCount;
 extern void *gameState;
 extern char slotAssetIds[];
-extern char raceObjects[];
+extern char gRaceObjects[];
 typedef struct {
     u8 pad_0[0x11C];
     u16 field_11C;
@@ -25,9 +25,9 @@ typedef struct {
     char *state;
     s32 sharedSlot;
     recordIdx = 0;
-    if (raceObjectCount > 0) {
-        records = raceObjects;
-        sharedSlot = altSoundMode;
+    if (gRaceObjectCount > 0) {
+        records = gRaceObjects;
+        sharedSlot = gAltSoundMode;
         state = gameState;
         assetIds = slotAssetIds;
         do {
@@ -49,7 +49,7 @@ typedef struct {
             }
             ((Rec *)rec)->field_136 = (s16)field136Value;
             recordIdx += 1;
-        } while (recordIdx < raceObjectCount);
+        } while (recordIdx < gRaceObjectCount);
     }
 }
 

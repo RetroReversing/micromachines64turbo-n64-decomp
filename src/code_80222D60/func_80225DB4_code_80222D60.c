@@ -1,17 +1,17 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s16 getHudSlotValue(u8);
 void drawHudText(s8 *, s8 *, s32);
 s32 updateMenuTransition();
 s8 *getHudString(s32);
-s32 func_800EABB0(s32, s32, s32, s32);
+s32 emitScissorDl(s32, s32, s32, s32);
 s32 drawMenuCursor(s8 *, void *, s32);
 s32 drawPulsingHighlight(void *, u8, s32);
 s32 getRacerInputMode(u16);
 s32 getRacerSetupIndex(s32);
-s32 func_80225A84_code_80222D60(void);
+s32 layoutRaceHudElements(void);
 s32 drawRaceStandingsEntry(s32, s16, s32, f32, f32, f32, s32);
-s32 func_80227A24_code_80222D60(s32, s16, s32, f32, f32, f32, s32, s32);
+s32 drawHudSlotEntry(s32, s16, s32, f32, f32, f32, s32, s32);
 s32 sprintf();
 extern void *gameState;
 extern s32 selectMode;
@@ -30,7 +30,7 @@ extern s32 racerNameTable;
 s32 func_80225DB4_code_80222D60(void) {
     f32 rowScale;
     s32 slotIdx;
-    s32 raceMode;
+    s32 gRaceMode;
     s32 racerCount;
     s32 hasRows;
     s32 rowY;
@@ -52,7 +52,7 @@ s32 func_80225DB4_code_80222D60(void) {
     s32 caseKind;
 
     racerCountU16 = *((u8 *)gameState + 0x85);
-    raceMode = func_80225A84_code_80222D60();
+    gRaceMode = layoutRaceHudElements();
     rowIndex = *((u16 *)((s8 *)&selectCursor));
     rowY = getHudSlotValue(*((u8 *)((s8 *)&selectCursor + 7))) - 0x44;
     if (rowY >= -0x77)
@@ -82,9 +82,9 @@ s32 func_80225DB4_code_80222D60(void) {
             if (rowHeight >= 0xF1)
                 rowHeight = 0xF0;
             { s32 clipped = (~rowHeight >> 31) & rowHeight; rowHeight = clipped; }
-            func_800EABB0(baseY - 2, 0, baseY + 0x52, rowHeight + 2);
+            emitScissorDl(baseY - 2, 0, baseY + 0x52, rowHeight + 2);
             drawRaceStandingsEntry(spriteSlot, rowX, 0, rowScale, rowScale, rowScale, (s32) rowIndex);
-            func_80227A24_code_80222D60(spriteSlot, rowX, 0, rowScale, rowScale, rowScale, 0xB, getRacerSetupIndex((s32) rowIndex));
+            drawHudSlotEntry(spriteSlot, rowX, 0, rowScale, rowScale, rowScale, 0xB, getRacerSetupIndex((s32) rowIndex));
             dlCmd = *gfxCursorPtr;
             *gfxCursorPtr = (u8 *)dlCmd + 8;
             *(s32 *)dlCmd = 0xE7000000;
@@ -93,7 +93,7 @@ s32 func_80225DB4_code_80222D60(void) {
             *gfxCursorPtr = (u8 *)dlCmd2 + 8;
             *(s32 *)dlCmd2 = 0xED000000;
             *((s32 *)dlCmd2 + 1) = 0x5003C0;
-            do { do { func_80227A24_code_80222D60(spriteSlot, rowX, 0, rowScale, rowScale, rowScale, 9, 0); } while (0); } while (0);
+            do { do { drawHudSlotEntry(spriteSlot, rowX, 0, rowScale, rowScale, rowScale, 9, 0); } while (0); } while (0);
             rowY += 0x88;
             nextIndex = 0;
             if (rowIndex != racerCountMasked)
@@ -104,7 +104,7 @@ s32 func_80225DB4_code_80222D60(void) {
         } while (rowY < 0x78);
     }
     tableIdx = getRacerSetupIndex((s32) *((u16 *)((s8 *)&selectCursor)));
-    if (raceMode == 5)
+    if (gRaceMode == 5)
     {
         drawPulsingHighlight((s8 *)&selectCursor - 0x272, *((u8 *)((s8 *)&selectCursor + 0x11)) == 0, 0x1800);
         drawPulsingHighlight((s8 *)&selectCursor - 0x2AA, *((u8 *)((s8 *)&selectCursor + 0x11)), 0x1800);

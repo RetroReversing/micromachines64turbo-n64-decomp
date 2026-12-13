@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,15 +16,15 @@ typedef s32 M2C_UNK32;
 
 s16 atan2Angle12(f32, f32);                        /* extern */
 s16 startPositionalSound();
-s32 func_8005FE90();
-s32 func_80060B9C();
+s32 spawnImpactEffect();
+s32 emitProximityEdge();
 s32 stepProjectile();
 s32 freeObject();
 s32 spawnProjectileSpark();
 s32 updateRacerScreenMarker();
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern s16 D_800936DA;
-extern char raceObjects[];
+extern char gRaceObjects[];
 extern char D_80208260[];
 extern char D_802083E0[];
 
@@ -52,9 +52,9 @@ int abs(int);
     M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x4C), u16 *, 8) = (u16) M2C_FIELD(arg0, u16 *, 0x1A);
     updateRacerScreenMarker(arg0, sp18);
     var_a1 = 0;
-    if (raceObjectCount > 0) {
+    if (gRaceObjectCount > 0) {
         do {
-            temp_a0 = (((((var_a1 * 4) + var_a1) * 8) - var_a1) * 0x10) + raceObjects;
+            temp_a0 = (((((var_a1 * 4) + var_a1) * 8) - var_a1) * 0x10) + gRaceObjects;
             if (M2C_FIELD(temp_a0, u16 *, 0x12E) == 0) {
                 var_v0_2 = abs(M2C_FIELD(temp_a0, s32 *, 0) - M2C_FIELD(arg0, s32 *, 0));
                 var_s1 = 0;
@@ -79,7 +79,7 @@ int abs(int);
             }
             var_a1 += 1;
             
-        } while ((var_a1 < raceObjectCount) & !(var_s1 & 0xFF));
+        } while ((var_a1 < gRaceObjectCount) & !(var_s1 & 0xFF));
     }
     temp_v0 = M2C_FIELD(arg0, u16 *, 0x52) - 1;
     M2C_FIELD(arg0, u16 *, 0x52) = temp_v0;
@@ -87,7 +87,7 @@ int abs(int);
         temp_s3 = arg0 + 0x10;
         spawnProjectileSpark(temp_s3, var_a1);
         if (var_s1 & 0xFF) {
-            func_8005FE90(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, s32 *, 0x18), 0xC8, 0);
+            spawnImpactEffect(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, s32 *, 0x18), 0xC8, 0);
             temp_s1 = var_s2 * 0x270;
             if (*(s16 *)(D_80208260 + temp_s1) == 0) {
                 *(s16 *)(D_802083E0 + temp_s1) = startPositionalSound(D_800936DA, 0x2E, 0, 0x7F, temp_s3);
@@ -97,6 +97,6 @@ int abs(int);
         freeObject(arg0);
         return;
     }
-    func_80060B9C((s16) M2C_FIELD(arg0, u16 *, 0x12), (s16) M2C_FIELD(arg0, u16 *, 0x16), (s16) M2C_FIELD(arg0, u16 *, 0x1A));
+    emitProximityEdge((s16) M2C_FIELD(arg0, u16 *, 0x12), (s16) M2C_FIELD(arg0, u16 *, 0x16), (s16) M2C_FIELD(arg0, u16 *, 0x1A));
 }
 

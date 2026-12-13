@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 playSfxAtPosition(s16, s32, s32, s32);
 s32 fixedSin12(s16);
@@ -14,9 +14,9 @@ s32 releaseKey17Object();
 s32 setRacerTrackProbes(s32 *, s16, s16, s16, s32);
 s32 initCameraChannels(s32 *, s16, s16, s16);
 s32 startSequenceTween();
-extern s32 raceMode[];
-extern u8 altSoundMode;
-extern s32 raceHudPage;
+extern s32 gRaceMode[];
+extern u8 gAltSoundMode;
+extern s32 gRaceHudPage;
 extern s32 D_80095ED0;
 extern s32 sequenceState;
 extern s32 sequenceCursor;
@@ -34,7 +34,7 @@ extern s8 cameraLeashEnabled;
 extern s32 cameraState;
 extern s32 D_80125298;
 extern u8 D_801252E6;
-extern s32 raceObjects;
+extern s32 gRaceObjects;
 /* Runs the next step of the race intro/outro camera script: camera moves, racer placement and tweens, sound and HUD cues, then waits for the step's delay. */ void func_80053270(void)
 {
   u16 sp18[3];
@@ -94,9 +94,9 @@ extern s32 raceObjects;
         var_s2 = 0;
         for (; var_s2 < 8; var_s2++)
       {
-        if ((scriptSlotActive[(var_s2 * 2) + var_s2].f0 != 0) && (raceMode[0] == 1))
+        if ((scriptSlotActive[(var_s2 * 2) + var_s2].f0 != 0) && (gRaceMode[0] == 1))
         {
-          var_s4_2 = (u32) ((var_s2 * 0x270) + ((u8 *) (&raceObjects)));
+          var_s4_2 = (u32) ((var_s2 * 0x270) + ((u8 *) (&gRaceObjects)));
           *((u16 *) (((char *) ((void *) var_s4_2)) + 0xCE)) = (u16) (*((s16 *) (((char *) temp_s3) + 8)));
           *((s32 *) (((char *) ((void *) var_s4_2)) + 0)) = (s32) ((*((s16 *) (((char *) temp_s3) + 2))) << 8);
           *((s32 *) (((char *) ((void *) var_s4_2)) + 4)) = (s32) ((*((s16 *) (((char *) temp_s3) + 4))) << 8);
@@ -104,7 +104,7 @@ extern s32 raceObjects;
           if (activeScriptCount >= 5)
           {
             var_s1 = 0xC00;
-            if (raceHudPage != 0x22)
+            if (gRaceHudPage != 0x22)
             {
               var_s1 = (s16) (*((u16 *) (((char *) ((void *) var_s4_2)) + 0xCE)));
             }
@@ -135,7 +135,7 @@ extern s32 raceObjects;
       {
         s32 guard3;
         var_s2 = 0;
-        guard3 = raceMode[0];
+        guard3 = gRaceMode[0];
         for (; var_s2 < 8; var_s2++)
       {
         if (!scriptSlotActive[(var_s2 * 2) + var_s2].f0)
@@ -144,7 +144,7 @@ extern s32 raceObjects;
         }
         if (guard3 == 1)
         {
-          temp_s0_4 = (var_s2 * 0x270) + ((u8 *) (&raceObjects));
+          temp_s0_4 = (var_s2 * 0x270) + ((u8 *) (&gRaceObjects));
           ((u16 *) temp_s0_4)[0x1E] = ((u16 *) temp_s3)[1];
           ((u16 *) temp_s0_4)[0x1F] = ((u16 *) temp_s3)[2];
           ((u16 *) temp_s0_4)[0x20] = ((u16 *) temp_s3)[3];
@@ -169,12 +169,12 @@ extern s32 raceObjects;
           temp_a1 = ((var_s2_3 * 2) + var_s2_3) * 8;
           if (scriptSlotActive[(var_s2_3 * 2) + var_s2_3].f0 != 0)
           {
-            temp_s0_4 = (var_s2_3 * 0x270) + ((u8 *) (&raceObjects));
+            temp_s0_4 = (var_s2_3 * 0x270) + ((u8 *) (&gRaceObjects));
             sp18[0] = (u16) (*((s16 *) (((char *) temp_s3) + 2)));
             sp18[1] = (u16) (*((s16 *) (((char *) temp_s3) + 4)));
             sp18[2] = (u16) (*((s16 *) (((char *) temp_s3) + 6)));
             transformPointByPose(temp_s0_4, *((s32 *) (((s8 *) (&D_800B8594)) + temp_a1)), sp18, sp20);
-            if (raceMode[0] == 1)
+            if (gRaceMode[0] == 1)
             {
               *((s32 *) (((char *) temp_s0_4) + 0)) = (s32) (sp20[0] << 8);
               *((s32 *) (((char *) temp_s0_4) + 4)) = (s32) (sp20[1] << 8);
@@ -215,7 +215,7 @@ extern s32 raceObjects;
 
       case 6:
         var_s2 = 0;
-        temp = raceMode[0];
+        temp = gRaceMode[0];
         for (; var_s2 < 8; var_s2++)
       {
         if (!scriptSlotActive[(var_s2 * 2) + var_s2].f0)
@@ -224,7 +224,7 @@ extern s32 raceObjects;
         }
         if (temp == 1)
         {
-          temp_s0_4 = (var_s2 * 0x270) + ((u8 *) (&raceObjects));
+          temp_s0_4 = (var_s2 * 0x270) + ((u8 *) (&gRaceObjects));
           *((s16 *) (((char *) temp_s0_4) + 0x3C)) = (s16) (((s32) (((*((s16 *) (((char *) temp_s3) + 2))) - (*((s32 *) (((char *) temp_s0_4) + 0xD4)))) << 8)) / ((s16) (*((s16 *) (((char *) temp_s3) + 8)))));
           *((s16 *) (((char *) temp_s0_4) + 0x3E)) = (s16) (((s32) (((*((s16 *) (((char *) temp_s3) + 4))) - (*((s32 *) (((char *) temp_s0_4) + 0xD8)))) << 8)) / ((s16) (*((s16 *) (((char *) temp_s3) + 8)))));
           temp_a0 = *((s16 *) (((char *) temp_s3) + 8));
@@ -273,7 +273,7 @@ extern s32 raceObjects;
         return;
 
       case 15:
-        if (altSoundMode == 0)
+        if (gAltSoundMode == 0)
       {
         if ((*((s16 *) (((char *) temp_s3) + 8))) != 0)
         {

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f64 D_80027D30;
-extern f64 D_80027D38;
+extern f64 gF64_MicrosPerSecond_Dup;
+extern f64 gF64_Half_Dup;
 
 /* Converts a time in microseconds to a sample count at the synth's output rate (+0x44), rounded and aligned down to a multiple of 16. */ s32 _timeToSamples(void *synth, s32 timeUs) {
-    return (s32) (f32) (((f64) ((f32) timeUs * (f32) M2C_FIELD(synth, s32 *, 0x44)) / D_80027D30) + D_80027D38) & ~0xF;
+    return (s32) (f32) (((f64) ((f32) timeUs * (f32) M2C_FIELD(synth, s32 *, 0x44)) / gF64_MicrosPerSecond_Dup) + gF64_Half_Dup) & ~0xF;
 }
 

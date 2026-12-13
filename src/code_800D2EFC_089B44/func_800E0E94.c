@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -28,10 +28,10 @@ extern M2C_UNK D_20557B0;
 extern M2C_UNK slotAltIds;
 extern M2C_UNK slotAssetIdCopies;
 extern s32 groupSlotTable;
-extern s8 gSoundTableMode;
+extern s8 gGameMode;
 extern s32 D_8011EB60;
 extern s8 raceStartPhase;
-extern s16 countdownStep;
+extern s16 gCountdownStep;
 extern s8 countdownStepStarted;
 extern s8 D_8011EB6D;
 extern s8 D_8011EB6E;
@@ -51,10 +51,10 @@ extern s32 D_8011EB90;
 extern s32 D_8011EB94;
 extern s32 D_8011EB98;
 extern M2C_UNK sRacerSlot0;
-extern M2C_UNK sRacerSlot4;
+extern M2C_UNK sRaceStartRacerSlot4;
 extern s8 D_80122520;
 extern s8 D_80122521;
-extern s16 countdownFinalStep;
+extern s16 gCountdownFinalStep;
 extern s8 D_80122524;
 extern s8 D_80122525;
 extern s8 D_80122526;
@@ -71,7 +71,7 @@ void func_800E0E94(s8 startMode) {
     D_80122526 = startMode;
     D_8011EB8A = 0;
     D_80122521 = 0;
-    countdownFinalStep = 0x50;
+    gCountdownFinalStep = 0x50;
     D_8011EB8C = 0x127;
     modeIndex = startMode & 0xFF;
     switch (modeIndex) {
@@ -87,7 +87,7 @@ void func_800E0E94(s8 startMode) {
         countdownFrames = 0;
         D_8011EB72 = 1;
 block_10:
-        gSoundTableMode = 5;
+        gGameMode = 5;
         setSoundBanksReady(1);
         D_8011EB60 = 0;
         M2C_FIELD(&slotAltIds, s16 *, 0) = registerAssetSlot(groupSlotTable);
@@ -97,8 +97,8 @@ block_10:
         goto block_11;
     case 2:
         raceStartPhase = 4;
-        initPlayerSlotEntries(&sRacerSlot4, &D_2049DC0, &D_E0B6058, 2);
-        setPlayerSlotData(&sRacerSlot4, &D_E0B6058, 0);
+        initPlayerSlotEntries(&sRaceStartRacerSlot4, &D_2049DC0, &D_E0B6058, 2);
+        setPlayerSlotData(&sRaceStartRacerSlot4, &D_E0B6058, 0);
         D_8011EB72 = 3;
         countdownFrames = 0xCB;
         break;
@@ -106,7 +106,7 @@ block_10:
         break;
     }
 block_11:
-    countdownStep = 0;
+    gCountdownStep = 0;
     D_8011EB7C = 0;
     D_8011EB7E = 0x64;
     D_8011EB82 = 0x8C;

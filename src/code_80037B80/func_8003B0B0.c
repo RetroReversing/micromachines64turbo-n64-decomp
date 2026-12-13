@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -30,12 +30,12 @@ M2C_UNK updateRacerStateMachine(void *);                      /* extern */
 M2C_UNK decrementObjectTimer(void *);                      /* extern */
 M2C_UNK updateVehicleCollisionState(void *);                      /* extern */
 M2C_UNK respawnCarOnTrack(void *, M2C_UNK);             /* extern */
-M2C_UNK func_800603A8(s16, s16, s16, M2C_UNK);      /* extern */
-M2C_UNK func_80060BE8(void *, s16, M2C_UNK);        /* extern */
+M2C_UNK spawnDustPuff(s16, s16, s16, M2C_UNK);      /* extern */
+M2C_UNK emitRacerMarkEdge(void *, s16, M2C_UNK);        /* extern */
 M2C_UNK updateHudPagePursuits(void *);                      /* extern */
 s32 func_8012DDF0(void *, s32);                     /* extern */
-extern u8 altSoundMode;
-extern s32 raceObjectCount;
+extern u8 gAltSoundMode;
+extern s32 gRaceObjectCount;
 extern u8 cheatToggle2;
 extern u8 racePhysicsActive;
 extern s32 D_80094194;
@@ -76,7 +76,7 @@ int abs(int);
         temp_hi = temp_ret / 32767;
         if ((u32) (temp_v0 - (temp_hi * 0x7FFF)) < 0x6DU) {
             M2C_FIELD(racer, s32 *, 0x84) = (s32) (M2C_FIELD(racer, s32 *, 0x84) + 0x3E8);
-            func_800603A8(M2C_FIELD(racer, s16 *, 0xD6), M2C_FIELD(racer, s16 *, 0xDA), M2C_FIELD(racer, s16 *, 0xDE), 2);
+            spawnDustPuff(M2C_FIELD(racer, s16 *, 0xD6), M2C_FIELD(racer, s16 *, 0xDA), M2C_FIELD(racer, s16 *, 0xDE), 2);
             playSfxAtPosition(0x13, 0, 0x80, racer + 0xD4);
         }
     }
@@ -143,7 +143,7 @@ int abs(int);
         }
         M2C_FIELD(racer, s16 *, 0x96) = 0;
         if (M2C_FIELD(racer, u8 *, 0x99) == 0) {
-            if (altSoundMode == 0) {
+            if (gAltSoundMode == 0) {
                 if (M2C_FIELD(racer, s16 *, 0x120) != 0) {
 
                 } else {
@@ -164,14 +164,14 @@ block_34:
         var_v0 = (M2C_FIELD(racer, u8 *, 0xA0) != 0) || ((u8)projectObjectToScreen(racer + 0x3C, racer + 0xC2, racer + 0x99, sensorState, racer + 0xD4) != 0);
         if (var_v0 != 0) {
             if (M2C_FIELD(racer, s32 *, 0x1CC) == 6) {
-                if ((M2C_FIELD(racer, u8 *, 0x9B) != 0) && (M2C_FIELD(racer, u8 *, 0x99) != 0) && ((altSoundMode == 0) || (M2C_FIELD(racer, s16 *, 0x216) <= 0)) && ((temp_v1_2 = (u16) M2C_FIELD(racer, s16 *, 0x11C), temp_s1_2 = racer + 0xD4, (((u32) (temp_v1_2 - 5) < 2U) != 0)) || ((((s16) temp_v1_2 == 0x11) | ((s16) temp_v1_2 == 10)) != 0))) {
+                if ((M2C_FIELD(racer, u8 *, 0x9B) != 0) && (M2C_FIELD(racer, u8 *, 0x99) != 0) && ((gAltSoundMode == 0) || (M2C_FIELD(racer, s16 *, 0x216) <= 0)) && ((temp_v1_2 = (u16) M2C_FIELD(racer, s16 *, 0x11C), temp_s1_2 = racer + 0xD4, (((u32) (temp_v1_2 - 5) < 2U) != 0)) || ((((s16) temp_v1_2 == 0x11) | ((s16) temp_v1_2 == 10)) != 0))) {
                     playSfxAtPosition(0x37, 0, 0x80, temp_s1_2);
                     var_a1 = 0x1F4;
-                    if (raceObjectCount >= 3) {
-                        func_80060BE8(temp_s1_2, var_a1, 0);
+                    if (gRaceObjectCount >= 3) {
+                        emitRacerMarkEdge(temp_s1_2, var_a1, 0);
                     } else {
-                        var_a1 = 0x1F4 - (raceObjectCount * 0x32);
-                        func_80060BE8((racer + 0xD4), var_a1, 0);
+                        var_a1 = 0x1F4 - (gRaceObjectCount * 0x32);
+                        emitRacerMarkEdge((racer + 0xD4), var_a1, 0);
                     }
                 }
             } else {

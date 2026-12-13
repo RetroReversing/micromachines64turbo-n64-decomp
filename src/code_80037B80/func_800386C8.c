@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
+#include "decompdecomp_sync_dcaf447a13bb8b4f0579.h"
 #line 1 "func.c"
 void updateAudioObjectSlots(void *, s32, s32);
 void releaseRacerSounds(void *);
@@ -6,9 +6,9 @@ void loadTransformMatrix(void *);
 void setTransformOrigin(void *);
 void transformPointByMatrix(void *, void *);
 s32 projectPointToScreen(u16 *, u16 *);
-extern char viewCamera[];
+extern char gViewCamera[];
 extern s32 D_80132834;
-extern char raceObjects[];
+extern char gRaceObjects[];
 #define F(e,t,o) (*(t)((s8 *)(e) + (o)))
 typedef struct { char origin[0x14]; char transformOut[0xC]; u16 transformPoint[3]; u16 gap; u16 racerPoint[3]; u16 gap2; u16 labelX; u16 labelY; } LabelState;
 
@@ -16,9 +16,9 @@ typedef struct { char origin[0x14]; char transformOut[0xC]; u16 transformPoint[3
  * when the racer is too close, too far or outside the 320x240 screen. */
 void func_800386C8(s32 racerIndex, void *transform) {
     LabelState s; s32 boundX=0x32, boundY=0x32, limitX, limitY, dist; void *racer; s32 pad;
-    racer = (racerIndex * 0x270) + raceObjects;
+    racer = (racerIndex * 0x270) + gRaceObjects;
     s.transformPoint[0]=F(transform,u16*,0x16); s.transformPoint[1]=F(transform,u16*,0x1A); s.transformPoint[2]=F(transform,u16*,0x1E);
-    setTransformOrigin(viewCamera); loadTransformMatrix(transform); transformPointByMatrix(s.transformPoint,s.transformOut); setTransformOrigin(s.origin);
+    setTransformOrigin(gViewCamera); loadTransformMatrix(transform); transformPointByMatrix(s.transformPoint,s.transformOut); setTransformOrigin(s.origin);
     s.racerPoint[0]=F(racer,u16*,0xD6); s.racerPoint[1]=F(racer,u16*,0xDA);
     s.racerPoint[2]=F(racer,u16*,0xDE) - F(racer,s32*,0x28)/256;
     dist = projectPointToScreen(s.racerPoint, s.transformPoint);

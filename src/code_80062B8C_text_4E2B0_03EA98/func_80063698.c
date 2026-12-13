@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK setTextDrawParams(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
 M2C_UNK addFormattedTextEntry(M2C_UNK *, s16, s16, M2C_UNK, s32, s32, s32, s32, s32, M2C_UNK *); /* extern */
 M2C_UNK drawTextureVariant(M2C_UNK, s16, M2C_UNK);       /* extern */
-extern M2C_UNK fmtPercentS;
+extern M2C_UNK gFormatStrPercentS;
 extern void *gfxCursor;
 extern M2C_UNK fadeMessageBuf;
 
@@ -39,7 +39,7 @@ void func_80063698(s16 x, s16 y) {
     drawTextureVariant(0x64, clampedY, 2);
     if (clampedY == 0x8C) {
         setTextDrawParams(2, 1, 0, 0, 0, 0, 0);
-        addFormattedTextEntry(&fmtPercentS, x, (s16) (clampedY + 0x2D), 0, 0, 0, 0, 0, 0, &fadeMessageBuf);
+        addFormattedTextEntry(&gFormatStrPercentS, x, (s16) (clampedY + 0x2D), 0, 0, 0, 0, 0, 0, &fadeMessageBuf);
     }
     {
         void **b = &gfxCursor;

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* Maps four special 16-bit codes (0x21, 0x22, 0x34, 0x35) to their replacements and passes all other codes through unchanged. */ s32 func_80043950(s32 code)
 {

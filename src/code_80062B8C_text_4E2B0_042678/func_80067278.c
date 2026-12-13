@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern int renderState;
-s32 func_800608D0();
+s32 buildCircleSegmentVerts();
 s32 osVirtualToPhysical();
 extern char D_20713E0[];
 extern char D_80097450[];
@@ -72,7 +72,7 @@ void func_80067278(void *object, s32 iconIndex) {
     (*(s32 *)((s8 *)renderState + 0x1130C)) = (s32) (dlStart + 0x40);
     physStart = osVirtualToPhysical(dlStart, texAddr, cmd0);
     physEnd = (physStart - osVirtualToPhysical(*(s32 *)((s8 *)gfxCursor + 0x1C))) + 0x01000000;
-    func_800608D0(dlStart, object, 0x64, 0x8000, 0x40, 0x40);
+    buildCircleSegmentVerts(dlStart, object, 0x64, 0x8000, 0x40, 0x40);
     cmd7 = (*(s32 **)((s8 *)gfxCursor + 0));
     (*(s32 **)((s8 *)gfxCursor + 0)) = (void *) (cmd7 + 8);
     (*(s32 *)((s8 *)cmd7 + 0)) = 0x0400103F;

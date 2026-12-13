@@ -1,8 +1,8 @@
 #include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern char dampStiffnessTable[];
-extern char dampShiftTable[];
+extern char dampStiffnessPerLevel[];
+extern char dampShiftPerLevel[];
 extern s16 gDampedValue;
 extern s16 gDampLevel;
 extern u16 gDampVelocity;
@@ -17,9 +17,9 @@ extern s16 gDampDirection;
 
      __repair_rows: { do { do { do { levelOffset = gDampLevel * 2; } while (0); } while (0); } while (0); }
 if (0) goto __repair_rows; 
-    do { springForce = (s32) (*(s16 *)(dampStiffnessTable + levelOffset) * (gDampTarget - gDampedValue)) >> 8;
+    do { springForce = (s32) (*(s16 *)(dampStiffnessPerLevel + levelOffset) * (gDampTarget - gDampedValue)) >> 8;
     gDampedValue += springForce; } while (0);
-    velocityDelta = springForce >> *(s16 *)(dampShiftTable + levelOffset);
+    velocityDelta = springForce >> *(s16 *)(dampShiftPerLevel + levelOffset);
     do { if (gDampDirection != 0) {
         gDampVelocity = gDampVelocity - velocityDelta;
     } else {

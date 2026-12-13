@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_c4f6524442afd6f65d9a.h"
+#include "decompdecomp_sync_f80712f42119cd8492c9.h"
 #line 1 "func.c"
 typedef struct Voice{s32 f0,f4,f8;u32 fC;s32 f10;u32 f14,f18;u8 a[0x14];f32 f30;s32 f34,f38;u32 f3C;s32 f40;u8 b[0x50];u32 f94;u8 c[2];u16 f9A,f9C;u8 d[0xC];s16 fAA;u8 e[0x17];u8 fC3;u8 gC4[5];u8 fC9;u8 gCA[4];u8 fCE;u8 gCF[5];u8 fD4,fD5;u8 gD6[0x5A];}Voice;
 void alSynStopVoice(void*,void*);void keyOnVoice(void*,s32);s32 clearActiveVoice(void*,s32);void drainEventQueue(void);s32 playSeqVoiceNote(void*,s32);s32 updateVoiceVolumeAndPan(void*,s32);void updateVoicePitchSlide(void*,s32,f32);s32 updateVoiceEnvelope(void*);s32 stepVoiceTremolo(void*);f32 stepPulseTimer(void*);f32 computeSineOutput(void*);s32 advanceVoiceStream(void*);s32 stepVoiceEnvelope(void*);

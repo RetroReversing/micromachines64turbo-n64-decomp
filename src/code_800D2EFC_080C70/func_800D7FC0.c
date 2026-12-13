@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 fixedSin12(s16, s32);
 s32 fixedCos12(s16);
@@ -7,7 +7,7 @@ s32 setTransformOrigin(s32 *);
 s32 transformPointByMatrix(s16 *, s32 *, s32 *);
 s32 advanceTrackMarker(void *);
 s32 updateRacerSlotTransitions(void *);
-extern s32 viewCamera;
+extern s32 gViewCamera;
 extern s16 trackMarkers[][4];
 extern s32 racerSlots;
 extern u16 D_80100454;
@@ -67,7 +67,7 @@ extern u16 D_80100454;
         sp10[1] = fixedCos12((s16)D_80100454) * 3;
         sp10[2] = 0;
         loadTransformMatrix(obj + 0x58);
-        setTransformOrigin(&viewCamera);
+        setTransformOrigin(&gViewCamera);
         transformPointByMatrix(sp10, sp18, &sp18[4]);
         *(u16 *)((s8 *)obj + 0x50) = (sp18[0] + 0x96) >> 7;
         *(u16 *)((s8 *)obj + 0x52) = sp18[1] >> 6;

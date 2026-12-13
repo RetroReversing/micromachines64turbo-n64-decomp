@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 typedef struct { s32 f0; u8 pad[56]; } Slot_80257B10;
 extern Slot_80257B10 aiPathPtr[];

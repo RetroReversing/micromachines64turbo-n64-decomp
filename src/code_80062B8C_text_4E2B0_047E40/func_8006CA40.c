@@ -8,7 +8,7 @@ extern s32 wobblePhaseSide;
 extern s32 wobbleScale;
 extern u32 wobbleAmplitude;
 extern s32 wobbleOffsetX;
-extern s32 wobbleStep;
+extern s32 wobblePhaseStep;
 extern s32 wobbleOffsetY;
 extern s32 wobbleTimer;
 
@@ -21,12 +21,12 @@ void func_8006CA40(void) {
     {
       wobbleTimer = ((lcgRandomMod(0x7FFFU) * 0x3C) / 32000) + 1;
       wobbleAmplitude = (u32) (((lcgRandomMod(0x7FFFU) * 0x96) / 32000) + 0x32) >> 1;
-      wobbleStep = 0x9C40 / (s32) wobbleAmplitude;
+      wobblePhaseStep = 0x9C40 / (s32) wobbleAmplitude;
     }
     while (0);
   }
   wobbleTimer = (wobbleTimer - 1);
-  phase = wobblePhase + wobbleStep;
+  phase = wobblePhase + wobblePhaseStep;
   wobblePhase = phase;
   wobblePhaseSide += 0x78;
   wobbleScale = ((s32) (fixedSin12(phase) * wobbleAmplitude) / 4096) + 0x1000;

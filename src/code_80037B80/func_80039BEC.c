@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
-extern s32 romReadPos;
+extern s32 romParamReadPos;
 s32 piReadChunked(s32 arg0, u8 *arg1, s32 arg2);
 s32 isNumberChar(u8);
 
-/* Parses a signed decimal integer from ROM data, starting with the first character already read (firstChar). Reads the rest of the digits from romReadPos one byte at a time. */
+/* Parses a signed decimal integer from ROM data, starting with the first character already read (firstChar). Reads the rest of the digits from romParamReadPos one byte at a time. */
 s32 func_80039BEC(u8 firstChar) {
     char digits[16];
     u8 ch;
@@ -20,13 +20,13 @@ s32 func_80039BEC(u8 firstChar) {
     digitCount = 0;
     isNegative = 0;
     if (ch == 0x2D) {
-        piReadChunked(romReadPos, &ch, 1);
+        piReadChunked(romParamReadPos, &ch, 1);
         isNegative = 1;
     }
     do {
         digits[digitCount] = ch - 0x30;
         digitCount++;
-        piReadChunked(romReadPos, &ch, 1);
+        piReadChunked(romParamReadPos, &ch, 1);
         scale *= 10;
     } while (isNumberChar(ch) & 0xFF);
     scale = scale / 10;

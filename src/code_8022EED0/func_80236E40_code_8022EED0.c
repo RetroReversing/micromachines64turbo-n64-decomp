@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 playSfx();
 f32 cosRadians(f32);
@@ -34,7 +34,7 @@ extern char D_80257B00[];
 extern char D_80257B04[];
 extern char aiFramePtr[];
 extern char D_80257B24[];
-extern u8 aiActive[];
+extern u8 aiActiveState[];
 extern char D_80257F68[];
 extern char D_80258318[];
 extern char D_E0B34D8[];
@@ -70,7 +70,7 @@ inline static char *inline_fn(s32 arg0)
   {
     temp_v1 = var_a0 * 0x3C;
   
-    if ((*(aiActive + temp_v1)) != 0)
+    if ((*(aiActiveState + temp_v1)) != 0)
     {
       *((f32 *) (D_80257B04 + temp_v1)) = (*((f32 *) (D_80257B04 + temp_v1))) + D_8022E4F4;
     }
@@ -80,7 +80,7 @@ inline static char *inline_fn(s32 arg0)
   if ((*((s32 *) (D_80258318 + (((((((var_a0 << 2) + var_a0) * 4) - var_a0) * 4) + var_a0) * 0x10)))) == D_E0B3838)
   {
     temp_v1_2 = var_a0 * 0x3C;
-    if ((*(aiActive + temp_v1_2)) != 0)
+    if ((*(aiActiveState + temp_v1_2)) != 0)
     {
       *((f32 *) (D_80257B04 + temp_v1_2)) = (*((f32 *) (D_80257B04 + temp_v1_2))) - D_8022E4F8;
     }
@@ -195,7 +195,7 @@ inline static char *inline_fn(s32 arg0)
   {
     s8 activity = updateRacerSlotTransitions((var_s0 * 0x4D0) + D_80257F68);
     temp_a0 = var_s0 * 0x3C;
-    aiActive[temp_a0] = activity;
+    aiActiveState[temp_a0] = activity;
   }
   if ((arg0 & 0xFF) == 0xF)
   {

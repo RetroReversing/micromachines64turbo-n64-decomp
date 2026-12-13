@@ -1,14 +1,14 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 setTextDrawParams();
 s32 addFormattedTextEntry(s32 *, s16, s16, f32, f32, f32, s32, s32, s32, u8 *);
 s32 getGlyphWidth();
 s32 measureTextLineWidth();
 extern s32 D_800CDC28;
-extern u16 menuWobbleTable[];
+extern u16 gMenuWobbleTable[];
 extern s16 textCenterX;
 extern u8 D_80125430;
-/* Draws one line of text centred on textCenterX, wobbling each glyph by menuWobbleTable and advancing textCenterX; glyphs are only emitted when doDraw is set. */ void func_800E6438(u8 *text, s16 charCount, u16 targetWidth, u8 wobbleOffset, u8 doDraw)
+/* Draws one line of text centred on textCenterX, wobbling each glyph by gMenuWobbleTable and advancing textCenterX; glyphs are only emitted when doDraw is set. */ void func_800E6438(u8 *text, s16 charCount, u16 targetWidth, u8 wobbleOffset, u8 doDraw)
 {
   u8 chr[2];
   s32 remWidth;
@@ -68,7 +68,7 @@ extern u8 D_80125430;
         s32 baseX;
         remWidth = nextRem;
         baseX = glyphXBase + nextRem;
-        wobble = menuWobbleTable[(s8) wobbleIndex];
+        wobble = gMenuWobbleTable[(s8) wobbleIndex];
         glyphX = baseX - wobble;
         rowY = glyphYBase - (((s16) nextRem) / 2);
         halfGlyphH = (((s16) wobble) / 2) - 32;

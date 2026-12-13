@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 int abs(int);
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -19,9 +19,9 @@ M2C_UNK releaseSlotFade(s16);                         /* extern */
 M2C_UNK updateSoundChannelVolume(s16, void *, M2C_UNK);        /* extern */
 s32 fixedSin12(s32);                             /* extern */
 M2C_UNK updateRacerProximityCheck(void *);                      /* extern */
-extern s32 raceHudPage;
+extern s32 gRaceHudPage;
 extern u8 racePhysicsActive;
-extern u8 gRaceOverlayBssStart;
+extern u8 gRaceStartGateClear;
 
 /* Per-frame update of a racer's forward speed, steering angle and spin/recovery timer; calls the surface effect update at the end. */ void func_80047AF4(void *racer) {
     s32 angleDelta;
@@ -51,8 +51,8 @@ extern u8 gRaceOverlayBssStart;
         angleDelta = M2C_FIELD(racer, u16 *, 0x166);
         temp_lo = (u32) ((s8 *)((char *)racer + 0xF4));
         if (M2C_FIELD(racer, u16 *, 0x162) == 0x1A) {
-            if (gRaceOverlayBssStart != 0) {
-                if (raceHudPage == 0xD) {
+            if (gRaceStartGateClear != 0) {
+                if (gRaceHudPage == 0xD) {
                     angleDelta = 8;
                 }
             } else {

@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern char racerRankOrder[];
 extern char D_800BD391[];
 extern char D_802082D8[];
@@ -24,7 +24,7 @@ void func_80065FCC(void) {
     do {
         swapped = 0;
         i = 0;
-        if (pass < (raceObjectCount - 1)) {
+        if (pass < (gRaceObjectCount - 1)) {
             do {
                 slot = i & 0xFF;
                 idA = *(racerRankOrder + slot);
@@ -57,7 +57,7 @@ void func_80065FCC(void) {
                 }
                 i += 1;
                 do { slot = i & 0xFF; } while (0);
-            } while ((i & 0xFF) < (raceObjectCount - 1));
+            } while ((i & 0xFF) < (gRaceObjectCount - 1));
         }
     } while (swapped & 0xFF);
 }

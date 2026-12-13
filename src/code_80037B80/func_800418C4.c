@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -24,7 +24,7 @@ s32 getDmaHeapCursor(s32);                         /* extern */
 extern s32 gTrackGridStream;
 extern s32 *gTrackGridSelect;
 extern s32 gTrackGridCursor;
-extern s32 gTrackGridCount;
+extern s32 gTrackGridRecordCount;
 extern s32 gNodeTableCount;
 extern s32 gTrackDataEnd;
 extern s32 *nodeDataTable;
@@ -52,10 +52,10 @@ extern s32 *D_800B2F50;
     dataCursor = (dataCursor + byteCount + 0xF) & ~0xF;
     headerPtr = heapAlloc(4, 0);
     dmaRomToRamShim(dataCursor, headerPtr, 4);
-    gTrackGridCount = *headerPtr;
+    gTrackGridRecordCount = *headerPtr;
     popDmaHeapBlock(4);
     dataCursor += 4;
-    byteCount = gTrackGridCount;
+    byteCount = gTrackGridRecordCount;
     gTrackGridSelect = heapAlloc(byteCount, 0);
     func_80043928(gTrackGridSelect, dataCursor, byteCount);
     dataCursor = (dataCursor + byteCount + 0xF) & ~0xF;

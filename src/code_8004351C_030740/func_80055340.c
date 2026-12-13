@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* Sets up a racer's recovery target: stores a fixed track point and the offset from the racer's current position to it. */ void func_80055340(void *racer) {
     volatile u16 targetX;

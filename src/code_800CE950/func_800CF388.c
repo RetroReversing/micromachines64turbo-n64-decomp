@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 playSfxAtPosition(s32, s32, s32, void *);
 s32 enableAudioObjectMode(void *);
@@ -17,15 +17,15 @@ s32 findTrackCellById(s32 *, s32);
 s32 initCameraChannels(void *, s16, s16, s16);
 s32 setCameraTarget(s32 *, s32, s32, s32);
 s32 setTweenDefaults(s32, s32);
-extern s32 raceObjectCount;
-extern s32 raceHudPage;
+extern s32 gRaceObjectCount;
+extern s32 gRaceHudPage;
 extern u8 D_8009328E;
 extern s32 gridOffsetX;
 extern s32 gridOffsetZ;
 extern s8 racePhysicsActive;
 extern s8 D_8009418D;
 extern s32 D_80094190;
-extern s32 viewCamera;
+extern s32 gViewCamera;
 extern s32 D_800AD1A4;
 extern s32 currentRacerIndex;
 extern s32 gActiveRacerCount;
@@ -33,14 +33,14 @@ extern s32 racerSlotCount;
 extern s32 gridRotation;
 extern s16 D_800BD398;
 extern s8 cameraLeashEnabled;
-extern u8 gRaceOverlayBssStart;
+extern u8 gRaceStartGateClear;
 extern s32 raceStartGateSlot;
 extern s32 D_8012509C;
 extern s32 cameraState;
 extern s32 D_80125298;
 extern s32 racerModeTimer;
 extern s32 D_802028C2;
-extern s32 raceObjects;
+extern s32 gRaceObjects;
 extern s32 racerPosX;
 extern s32 racerPosZ;
 extern s32 racerPosY;
@@ -66,7 +66,7 @@ extern s32 D_80208308;
     void *checkRacer;
     void *respawnEvent;
 
-    racer = (currentRacerIndex * 0x270) + (u8 *)&raceObjects;
+    racer = (currentRacerIndex * 0x270) + (u8 *)&gRaceObjects;
     respawnEvent = eventNode;
     if (((*(u16 *)((s8 *)racer + 0x160)) == 0) && ((*(u8 *)((s8 *)respawnEvent + 0x14)) == 0)) {
         setTweenDefaults(0, 0x3C);
@@ -85,34 +85,34 @@ extern s32 D_80208308;
         if (*((u16 *)((s8 *)&D_80208308 + (currentRacerIndex * 0x270))) != 0) {
             (*(u16 *)((s8 *)respawnEvent + 0xC)) = 0xBFU;
         } else {
-            initRacerRaceState((currentRacerIndex * 0x270) + (u8 *)&raceObjects);
+            initRacerRaceState((currentRacerIndex * 0x270) + (u8 *)&gRaceObjects);
         }
     }
     if ((s16) (*(u16 *)((s8 *)respawnEvent + 0xC)) == 0x64) {
         anyRacerBusy = 0;
         racerIndex = 0;
-        if (racerIndex < raceObjectCount) {
+        if (racerIndex < gRaceObjectCount) {
             do {
-                racer = (((((racerIndex * 4) + racerIndex) * 8) - racerIndex) * 0x10) + (u8 *)&raceObjects;
+                racer = (((((racerIndex * 4) + racerIndex) * 8) - racerIndex) * 0x10) + (u8 *)&gRaceObjects;
                 if (((*(u8 *)((s8 *)racer + 0x12F)) == 0) && (((*(u16 *)((s8 *)racer + 0x160)) != 0) || ((*(u8 *)((s8 *)racer + 0x9D)) != 0))) {
                     anyRacerBusy = 1;
                 }
                 racerIndex += 1;
-            } while (racerIndex < raceObjectCount);
+            } while (racerIndex < gRaceObjectCount);
         }
         if (anyRacerBusy & 0xFF) {
             (*(u16 *)((s8 *)respawnEvent + 0xC)) = 0x65U;
         } else {
             racerIndex = 0;
-            if (racerIndex < raceObjectCount) {
+            if (racerIndex < gRaceObjectCount) {
                 do {
-                    checkRacer = (((((racerIndex * 4) + racerIndex) * 8) - racerIndex) * 0x10) + (u8 *)&raceObjects;
+                    checkRacer = (((((racerIndex * 4) + racerIndex) * 8) - racerIndex) * 0x10) + (u8 *)&gRaceObjects;
                     if ((*(u8 *)((s8 *)checkRacer + 0x12F)) == 0) {
                         startRacerDustEffect(checkRacer);
                         playSfxAtPosition(0x28, 0, 0x80, checkRacer + 0xD4);
                     }
                     racerIndex += 1;
-                } while (racerIndex < raceObjectCount);
+                } while (racerIndex < gRaceObjectCount);
             }
         }
     }
@@ -120,16 +120,16 @@ extern s32 D_80208308;
     if ((s16) (*(u16 *)((s8 *)respawnEvent + 0xC)) == 0x1E) {
         gridRotation += 1;
         racerIndex = 0;
-        if (raceObjectCount > 0) {
+        if (gRaceObjectCount > 0) {
             s32 slotLimit = racerSlotCount;
             do {
                 if (D_802082D7[racerIndex].flag == 0) {
                     gridSlotCount += racerIndex < slotLimit;
                 }
                 racerIndex += 1;
-            } while (racerIndex < raceObjectCount);
+            } while (racerIndex < gRaceObjectCount);
         }
-        if ((raceHudPage == 0xD) && (*((s16 *)((s8 *)&D_802028C2 + (raceStartGateSlot * 0x54))) >= 0xABC) && (gRaceOverlayBssStart == 0)) {
+        if ((gRaceHudPage == 0xD) && (*((s16 *)((s8 *)&D_802028C2 + (raceStartGateSlot * 0x54))) >= 0xABC) && (gRaceStartGateClear == 0)) {
             findTrackCellById(gridPoint, 0x75);
             startCellId = 0x75;
             lapNumber = (*(u16 *)((s8 *)(*(s32 **)((s8 *)respawnEvent + 0x10)) + 0x13E));
@@ -141,9 +141,9 @@ extern s32 D_80208308;
             lapNumber = (*(u16 *)((s8 *)(*(s32 **)((s8 *)respawnEvent + 0x10)) + 0x140));
         }
         racerIndex = 0;
-        if (raceObjectCount > 0) {
+        if (gRaceObjectCount > 0) {
             do {
-                gridRacer = (((((racerIndex * 4) + racerIndex) * 8) - racerIndex) * 0x10) + (u8 *)&raceObjects;
+                gridRacer = (((((racerIndex * 4) + racerIndex) * 8) - racerIndex) * 0x10) + (u8 *)&gRaceObjects;
                 if ((*(u8 *)((s8 *)gridRacer + 0x12F)) == 0) {
                     placeObjectNearTrackPoint(gridRacer, gridPoint, *(s16 *)(((((s32) (racerIndex + gridRotation) % gridSlotCount) & 7) * 2) + (u8 *)&gridOffsetX), *((s16 *)((s8 *)&gridOffsetZ + ((((s32) (racerIndex + gridRotation) % gridSlotCount) & 7) * 2))));
                     updateRacerStateMachine(gridRacer);
@@ -153,15 +153,15 @@ extern s32 D_80208308;
                     scaleVec[0] = D_80094190;
                     scaleVec[1] = (*(s32 *)((s8 *)gridRacer + 0x1F4));
                     scaleVec[2] = (*(s32 *)((s8 *)gridRacer + 0x1F4));
-                    (*(u16 *)((s8 *)gridRacer + 0x5C)) = (u16) (*(u16 *)((s8 *)&viewCamera + 0));
-                    (*(u16 *)((s8 *)gridRacer + 0x5E)) = (u16) (*(u16 *)((s8 *)&viewCamera + 2));
-                    (*(u16 *)((s8 *)gridRacer + 0x60)) = (u16) (*(u16 *)((s8 *)&viewCamera + 4));
-                    (*(u16 *)((s8 *)gridRacer + 0x62)) = (u16) (*(u16 *)((s8 *)&viewCamera + 6));
-                    (*(u16 *)((s8 *)gridRacer + 0x64)) = (u16) (*(u16 *)((s8 *)&viewCamera + 8));
-                    (*(u16 *)((s8 *)gridRacer + 0x66)) = (u16) (*(u16 *)((s8 *)&viewCamera + 0xA));
-                    (*(u16 *)((s8 *)gridRacer + 0x68)) = (u16) (*(u16 *)((s8 *)&viewCamera + 0xC));
-                    (*(u16 *)((s8 *)gridRacer + 0x6A)) = (u16) (*(u16 *)((s8 *)&viewCamera + 0xE));
-                    (*(u16 *)((s8 *)gridRacer + 0x6C)) = (u16) (*(u16 *)((s8 *)&viewCamera + 0x10));
+                    (*(u16 *)((s8 *)gridRacer + 0x5C)) = (u16) (*(u16 *)((s8 *)&gViewCamera + 0));
+                    (*(u16 *)((s8 *)gridRacer + 0x5E)) = (u16) (*(u16 *)((s8 *)&gViewCamera + 2));
+                    (*(u16 *)((s8 *)gridRacer + 0x60)) = (u16) (*(u16 *)((s8 *)&gViewCamera + 4));
+                    (*(u16 *)((s8 *)gridRacer + 0x62)) = (u16) (*(u16 *)((s8 *)&gViewCamera + 6));
+                    (*(u16 *)((s8 *)gridRacer + 0x64)) = (u16) (*(u16 *)((s8 *)&gViewCamera + 8));
+                    (*(u16 *)((s8 *)gridRacer + 0x66)) = (u16) (*(u16 *)((s8 *)&gViewCamera + 0xA));
+                    (*(u16 *)((s8 *)gridRacer + 0x68)) = (u16) (*(u16 *)((s8 *)&gViewCamera + 0xC));
+                    (*(u16 *)((s8 *)gridRacer + 0x6A)) = (u16) (*(u16 *)((s8 *)&gViewCamera + 0xE));
+                    (*(u16 *)((s8 *)gridRacer + 0x6C)) = (u16) (*(u16 *)((s8 *)&gViewCamera + 0x10));
                     scaleThreeVec3ByAxis(gridRacer + 0x5C, scaleVec);
                     (*(s16 *)((s8 *)gridRacer + 0x96)) = 0;
                     (*(s8 *)((s8 *)gridRacer + 0x12D)) = 0;
@@ -178,7 +178,7 @@ extern s32 D_80208308;
                     (*(s16 *)((s8 *)gridRacer + 0x13C)) = -1;
                 }
                 racerIndex += 1;
-            } while (racerIndex < raceObjectCount);
+            } while (racerIndex < gRaceObjectCount);
         }
         updateLapDigit((s16) lapNumber);
         if (vec3Length((*(s32 *)((s8 *)&D_80125298 + 0)) - racerPosX, (*(s32 *)((s8 *)&D_80125298 + 4)) - racerPosZ, (*(s32 *)((s8 *)&D_80125298 + 8)) - racerPosY, (*(s32 *)((s8 *)&D_80125298 + 0))) <= 0x1869F) {
@@ -203,7 +203,7 @@ extern s32 D_80208308;
         freeObjectNode(respawnEvent);
         racerIndex = 0;
         if (racerSlotCount > 0) {
-            u8 *raceObjectsBase = (u8 *)&raceObjects;
+            u8 *raceObjectsBase = (u8 *)&gRaceObjects;
             s32 slotLimit2 = *(s32 *)((u8 *)&gActiveRacerCount + 0x5C);
             do {
                 checkRacer = (void *)( (u32)(((((racerIndex * 4) + racerIndex) * 8) - racerIndex) * 0x10) + (u32)raceObjectsBase );

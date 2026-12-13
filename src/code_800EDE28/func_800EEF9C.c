@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 typedef struct { s16 x, y, z, flag; s16 s, t; u8 r, g, b, a; } Vtx;
 s32 osVirtualToPhysical(s32 arg0);

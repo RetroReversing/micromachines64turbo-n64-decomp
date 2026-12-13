@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_c4f6524442afd6f65d9a.h"
+#include "decompdecomp_sync_f80712f42119cd8492c9.h"
 #line 1 "func.c"
 extern s32 setSlotLevelByObjectId(s32, s32);
-extern f32 D_80025E0C;
-extern f64 D_80025E10;
+extern f32 slotFadeDurationFrames;
+extern f64 slotFadeLevelDivisor;
 extern u8 slotFadeActive;
 extern u8 slotFadeReverse;
 extern u8 slotFadeEnabled[];
-extern s16 slotFadeTargets[];
+extern s16 gSoundSlotFadeTargetVolume[];
 extern s32 slotFadeObjectIds[];
 extern u16 slotFadeLastLevel;
 extern s32 slotFadeFrame;
@@ -23,10 +23,10 @@ extern s32 slotFadeFrame;
     slot = 0;
     if (slotFadeActive != 0) {
         slotFadeFrame += 1;
-        progress = (f32) slotFadeFrame / D_80025E0C;
-        targets = slotFadeTargets;
+        progress = (f32) slotFadeFrame / slotFadeDurationFrames;
+        targets = gSoundSlotFadeTargetVolume;
         objectIds = slotFadeObjectIds;
-        levelScale = D_80025E10;
+        levelScale = slotFadeLevelDivisor;
         do {
             if (*(slotFadeEnabled + slot) == 0) {
                 slot += 1;

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* Returns the address of a slot table entry in the player's slot data. kind selects one
  * of three byte tables in the object at +0x808, +0x828 or +0x848; the entry is picked by

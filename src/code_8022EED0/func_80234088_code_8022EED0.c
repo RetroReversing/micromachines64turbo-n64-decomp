@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -24,7 +24,7 @@ M2C_UNK emitTiledRectGrid(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *, s32); /
 M2C_UNK func_8004DD60();                            /* extern */
 M2C_UNK updateCameraFrame();              /* extern */
 M2C_UNK computeViewProjMatrix();              /* extern */
-M2C_UNK func_80231A00_code_8022EED0();              /* extern */
+M2C_UNK drawVisibleGridSurfaces();              /* extern */
 M2C_UNK func_802321FC_code_8022EED0();              /* extern */
 M2C_UNK emitHudPanelDisplayList();              /* extern */
 M2C_UNK drawTransformedObjectList();              /* extern */
@@ -35,7 +35,7 @@ extern M2C_UNK D_30750D0;
 extern void *gameState;
 extern void *gfxCursor;
 extern s32 D_80100AC4;
-extern u8 cameraOffsetIndex;
+extern u8 cameraViewSlot;
 extern s16 D_8024C2DC;
 
 /* Draws the race-end screen frame: optionally plays the end cue, emits the frame's display-list commands into gfxCursor, and draws the scene and HUD layers. */ void func_80234088_code_8022EED0(void) {
@@ -71,12 +71,12 @@ block_4:
     M2C_FIELD(setCmd, s32 *, 4) = 0x2204;
     emitRdpInitCommands();
     getAiRacerSlotsPtr();
-    func_80231A00_code_8022EED0();
+    drawVisibleGridSurfaces();
     drawAiRacerModels();
     drawTransformedObjectList();
     func_802321FC_code_8022EED0();
     emitHudPanelDisplayList();
-    if ((M2C_FIELD(gameState, u8 *, 0x73) == 0) || (cameraOffsetIndex != 0)) {
+    if ((M2C_FIELD(gameState, u8 *, 0x73) == 0) || (cameraViewSlot != 0)) {
         drawRaceEndTitle();
     }
     emitTiledRectGrid(0x60, 0x20, 0xD0, 0xF, &D_30750D0, 1);

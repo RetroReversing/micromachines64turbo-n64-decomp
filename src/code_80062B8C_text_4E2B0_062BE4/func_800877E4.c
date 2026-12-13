@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_eb1c596e2821684d4f0a.h"
+#include "decompdecomp_sync_0c029df6914310ec4a44.h"
 #line 1 "func.c"
 extern s32 gObjectSlotCount;
 extern SlotRecord *gObjectSlotPool;

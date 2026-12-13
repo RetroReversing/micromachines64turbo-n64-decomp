@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -29,9 +29,9 @@ s32 resetRaceTransitionState();                            /* extern */
 s32 sortRaceEntriesByByte9();                            /* extern */
 s32 getPadPressedBits();                                /* extern */
 s32 startMenuTransition(s32, s32);            /* extern */
-s32 func_800EA940(s32);                     /* extern */
+s32 buildCameraMatrixDl(s32);                     /* extern */
 s32 refreshRaceHudState(s32);                     /* extern */
-s32 func_800EE494();                                /* extern */
+s32 drawRaceHudInfo();                                /* extern */
 s32 refreshRaceDisplayIfVisible();                            /* extern */
 s32 initRaceHudPanels();                            /* extern */
 s32 updateRaceObjectCounts();                            /* extern */
@@ -39,7 +39,7 @@ s32 buildScreenTextureDisplayList();              /* extern */
 s32 setRaceStatusText(s32, s32);      /* extern */
 s32 playMenuAltSfx();              /* extern */
 s32 playMenuSfxAlt2();              /* extern */
-extern s32 raceHudPage;
+extern s32 gRaceHudPage;
 extern u8 D_8009328D;
 extern s32 D_800939B4;
 extern s32 D_800939BC;
@@ -50,7 +50,7 @@ extern s32 D_80107EB4;
 extern s16 D_80107ED2;
 extern s16 D_801080C6;
 extern s16 D_801080C8;
-extern u8 transitionNeedsInit;
+extern u8 raceTransitionNeedsInit;
 extern void *raceHudBase;
 extern u8 hudEntryKeys[];
 extern s32 D_801083DC;
@@ -73,9 +73,9 @@ extern u16 transitionTimer;
     changedButtons = pressedButtons ^ D_80107EB4;
     D_80107EB4 = pressedButtons & 0xFFFF;
     pressedButtons = changedButtons & D_80107EB4;
-    func_800EA940(0);
+    buildCameraMatrixDl(0);
     emitRdpInitCommands(&gfxCursor);
-    if (transitionNeedsInit != 0) {
+    if (raceTransitionNeedsInit != 0) {
         u8 *p, *q;
         D_80107EB0 = 0xFFFF;
         refreshRaceHudState(1);
@@ -124,10 +124,10 @@ extern u16 transitionTimer;
             transitionTimer = 0x3C;
         }
         playMenuSfxAlt2();
-        transitionNeedsInit = 0;
+        raceTransitionNeedsInit = 0;
     }
     buildScreenTextureDisplayList();
-    transitionActive = func_800EE494();
+    transitionActive = drawRaceHudInfo();
     func_8004DD60();
     if (pressedButtons & 0x9000) {
         transitionRequested = 1;
@@ -143,11 +143,11 @@ extern u16 transitionTimer;
         }
     }
     if (transitionRequested > 0 & ((transitionActive & 0xFF) != 0)) {
-        transitionNeedsInit = 1;
+        raceTransitionNeedsInit = 1;
         if ((*(u8 *)((s8 *)gameState + 0x70)) == 0xA) {
             goto __shared_return_1;
         }
-        raceHudPage = (s32) *(hudEntryKeys + (*(u8 *)((s8 *)gameState + 0x72)));
+        gRaceHudPage = (s32) *(hudEntryKeys + (*(u8 *)((s8 *)gameState + 0x72)));
         __shared_return_1:
     return 1;
     }

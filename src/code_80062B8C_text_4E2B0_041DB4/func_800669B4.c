@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 playSfxAtPosition(s32, s32, s32, s32);
 s32 updateRaceStopwatch(s32 *);
 s32 sortRacerPositions();
 s32 tickSfxCooldowns();
-extern s32 raceMode;
-extern u8 altSoundMode;
+extern s32 gRaceMode;
+extern u8 gAltSoundMode;
 extern s32 raceStopwatch;
 extern s32 raceStopwatchHi;
 extern u32 raceStopwatchLo;
@@ -73,7 +73,7 @@ inline static int inline_fn(int arg0)
     }
   }
   tickSfxCooldowns();
-  if (raceMode != 1)
+  if (gRaceMode != 1)
   {
     if (inline_fn(0) || ((raceStopwatchHi == 0) && (((u32) raceStopwatchLo) > 0x0225509BU)))
     {
@@ -86,7 +86,7 @@ inline static int inline_fn(int arg0)
         updateRaceStopwatch(&raceStopwatch);
         raceStopwatchSnapshot = raceStopwatchLo;
       }
-      if ((((countdownBeepEnabled != 0) && (countdownBeepReady != 0)) && (altSoundMode != 0)) && ((countdownSfxArmed != 0) || (countdownTargetTime != 0x7FFFFFFF)))
+      if ((((countdownBeepEnabled != 0) && (countdownBeepReady != 0)) && (gAltSoundMode != 0)) && ((countdownSfxArmed != 0) || (countdownTargetTime != 0x7FFFFFFF)))
       {
         remainingTime = countdownTargetTime;
         remainingTime -= raceStopwatchLo;

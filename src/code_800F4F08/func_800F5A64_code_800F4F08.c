@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 s32 getRaceResultValue(s32, s32, void *);                /* extern */
 s32 getCupRaceCount(u8, s32, void *);                 /* extern */
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern void *gameState;
 
 /* Checks whether the player has won the current race: finds the first racer still running, stores its place in *currentPlace, then applies the rule for the current race mode. */ s32 func_800F5A64_code_800F4F08(s32 *currentPlace, s32 fallbackCount, void *fallbackBase) {
@@ -29,16 +29,16 @@ extern void *gameState;
     s32 racerTotal;
     s32 threshold;
     u8 playerSlot;
-    u8 raceMode;
+    u8 gRaceMode;
     void *racerRecord;
     void *racerBase;
 
     racerTotal = fallbackCount;
     racerBase = fallbackBase;
     racerIndex = 0;
-    if (raceObjectCount > 0) {
+    if (gRaceObjectCount > 0) {
         do { racerBase = gameState; } while (0);
-        racerTotal = raceObjectCount;
+        racerTotal = gRaceObjectCount;
         racerIndex = 0;
         while (1) {
             racerRecord = racerBase + racerIndex * 0x10;
@@ -50,8 +50,8 @@ extern void *gameState;
             if (racerIndex >= racerTotal) break;
         }
     }
-    raceMode = M2C_FIELD(gameState, u8 *, 0x70);
-    switch (raceMode) {
+    gRaceMode = M2C_FIELD(gameState, u8 *, 0x70);
+    switch (gRaceMode) {
     case 1:
         return *currentPlace == 0;
     case 2:

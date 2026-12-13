@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 fixedSin12();
 s32 fixedCos12();
 s32 atan2Angle();
 s32 vec2LengthSquared();
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern char D_802081E4[];
 extern char D_802081E6[];
 extern char racerPosX[];
@@ -34,7 +34,7 @@ void func_80040194(void *targetPos)
   s32 cosStep;
   s32 sinStep;
   objIndex = 0;
-  if (objIndex < raceObjectCount)
+  if (objIndex < gRaceObjectCount)
   {
     do
     {
@@ -81,7 +81,7 @@ void func_80040194(void *targetPos)
         objIndex += 1;
       }
     }
-    while (objIndex < raceObjectCount);
+    while (objIndex < gRaceObjectCount);
   }
 }
 

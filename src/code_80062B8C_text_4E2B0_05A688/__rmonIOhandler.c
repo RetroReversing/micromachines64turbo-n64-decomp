@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -22,7 +22,7 @@ M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
 extern M2C_UNK __rmonMesgQueue;
 extern M2C_UNK __rmonMesgBuf;
 extern M2C_UNK *__rmonCmdPtr;
-extern M2C_UNK __rmonCmdBuf;
+extern M2C_UNK rmonCmdBuf;
 
 /* Message-loop thread for the rmon debugger: waits for an event, runs the received command, then sends the reply over the debug link until it is accepted. */ void __rmonIOhandler(void) {
     M2C_UNK rdbHeader;
@@ -30,12 +30,12 @@ extern M2C_UNK __rmonCmdBuf;
 
     osCreateMesgQueue(&__rmonMesgQueue, &__rmonMesgBuf, 1);
     osSetEventMesg(0x14, &__rmonMesgQueue, 0);
-    __rmonCmdPtr = &__rmonCmdBuf;
+    __rmonCmdPtr = &rmonCmdBuf;
 for (;;)
 {
     osRecvMesg(&__rmonMesgQueue, 0, 1);
-    __rmonExecute(&__rmonCmdBuf);
-    __rmonCmdPtr = &__rmonCmdBuf;
+    __rmonExecute(&rmonCmdBuf);
+    __rmonCmdPtr = &rmonCmdBuf;
     sent = 0;
     do {
         sent += __osRdbSend(&rdbHeader, 1, 0xB);

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 initHudPanel(s32 *, s32, s32, s32, s32, s32, s32, s32);
 s32 drawHudText(s32 *, s32 *, s32);
@@ -6,7 +6,7 @@ s32 copyString(s32 *, s32 *);
 s32 countReadyPads(s32);
 s32 *getHudString(s32);
 s32 sprintf(s32 *, s32 *, s32);
-extern s32 D_800271D0;
+extern s32 gHudNoControllerString;
 extern void *gameState;
 extern void *gfxCursor;
 extern s32 D_800BD930;
@@ -94,7 +94,7 @@ extern s32 D_800BD970;
     initHudPanel(&D_800BD950, 3, 1, 2, -0xA0, -0x84, 0x140, 0x90);
     if ((hudCount & 0xFF) == 1)
     {
-      copyString(&D_800BD970, &D_800271D0);
+      copyString(&D_800BD970, &gHudNoControllerString);
     }
     else
     {

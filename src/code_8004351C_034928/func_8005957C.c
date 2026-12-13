@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* Copies at most maxLen bytes from src to dest, stopping at the source NUL and terminating dest when there is room. */ void func_8005957C(u8 *dest, u8 *src, s32 maxLen) {
     s32 index;

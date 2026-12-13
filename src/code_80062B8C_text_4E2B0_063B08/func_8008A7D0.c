@@ -1,32 +1,32 @@
-#include "decompdecomp_sync_c4f6524442afd6f65d9a.h"
+#include "decompdecomp_sync_f80712f42119cd8492c9.h"
 #line 1 "func.c"
-extern f32 D_80027718;
-extern f64 D_80027720;
-extern f64 D_80027728;
-extern f64 D_80027730;
-extern f64 D_80027738;
-extern f64 D_80027740;
-extern f64 D_80027748;
-extern f64 D_80027750;
-extern f64 D_80027758;
-extern f64 D_80027760;
-extern f64 D_80027768;
-extern f64 D_80027770;
-extern f64 D_80027778;
-extern f64 D_80027780;
-extern f64 D_80027788;
-extern f64 D_80027790;
+extern f32 gApproxExpOne;
+extern f64 gApproxExpCoefA;
+extern f64 gApproxExpCoefOne;
+extern f64 gApproxExpCoefSq;
+extern f64 gApproxExpCoefCube;
+extern f64 gApproxExpCoefQuart;
+extern f64 gApproxExpCoefQuint;
+extern f64 gApproxExpCoefSext;
+extern f64 gApproxExpNegDenomCoefX;
+extern f64 gApproxExpNegDenomCoefOne;
+extern f64 gApproxExpNegDenomCoefSq;
+extern f64 gApproxExpNegDenomCoefCube;
+extern f64 gApproxExpNegDenomCoefQuart;
+extern f64 gApproxExpNegDenomCoefQuint;
+extern f64 gApproxExpNegDenomCoefSext;
+extern f64 gApproxExpNegNumer;
 
 /* Approximates exp(x) with a polynomial for x >= 0 and with the reciprocal of a polynomial for x < 0. */ f32 func_8008A7D0(f32 x) {
     f32 xSquared;
-    if (x == 0.0f) { return D_80027718; }
+    if (x == 0.0f) { return gApproxExpOne; }
     if (x > 0.0f) {
         xSquared = x * x;
-        return (f32) (((f64) x * D_80027720) + D_80027728 + ((f64) xSquared * D_80027730) + ((f64) (xSquared * x) * D_80027738) + ((f64) (xSquared * xSquared) * D_80027740) + ((f64) (xSquared * xSquared * x) * D_80027748) + ((f64) (xSquared * xSquared * xSquared) * D_80027750));
+        return (f32) (((f64) x * gApproxExpCoefA) + gApproxExpCoefOne + ((f64) xSquared * gApproxExpCoefSq) + ((f64) (xSquared * x) * gApproxExpCoefCube) + ((f64) (xSquared * xSquared) * gApproxExpCoefQuart) + ((f64) (xSquared * xSquared * x) * gApproxExpCoefQuint) + ((f64) (xSquared * xSquared * xSquared) * gApproxExpCoefSext));
     } else {
         x = -x;
         xSquared = x * x;
-        return (f32) (D_80027790 / (((f64) x * D_80027758) + D_80027760 + ((f64) xSquared * D_80027768) + ((f64) (xSquared * x) * D_80027770) + ((f64) (xSquared * xSquared) * D_80027778) + ((f64) (xSquared * xSquared * x) * D_80027780) + ((f64) (xSquared * xSquared * xSquared) * D_80027788)));
+        return (f32) (gApproxExpNegNumer / (((f64) x * gApproxExpNegDenomCoefX) + gApproxExpNegDenomCoefOne + ((f64) xSquared * gApproxExpNegDenomCoefSq) + ((f64) (xSquared * x) * gApproxExpNegDenomCoefCube) + ((f64) (xSquared * xSquared) * gApproxExpNegDenomCoefQuart) + ((f64) (xSquared * xSquared * x) * gApproxExpNegDenomCoefQuint) + ((f64) (xSquared * xSquared * xSquared) * gApproxExpNegDenomCoefSext)));
     }
 }
 

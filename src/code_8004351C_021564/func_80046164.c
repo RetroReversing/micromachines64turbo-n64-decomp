@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 extern s32 D_80094430;
 extern s32 *freeSlotList;
 extern s32 collisionNodeList;
-extern char slotPoolHeader[];
+extern char collisionNodePool[];
 extern char slotDataPool[];
 extern char D_801D9238[];
 extern char D_801D9240[];
@@ -31,7 +31,7 @@ void func_80046164(void) {
         j = (i - 1) * 0x78;
         *(s32 *)(D_801D9240 + j) = 0;
     }
-    freeSlotList = (s32 *)slotPoolHeader;
+    freeSlotList = (s32 *)collisionNodePool;
     collisionNodeList = 0;
     D_80094430 = 0;
 }

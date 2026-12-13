@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -22,9 +22,9 @@ void updateRecoveryTimer(void *);                      /* extern */
 s32 fixedSin12(s32);                             /* extern */
 s32 fixedCos12(s32);                             /* extern */
 void respawnCarOnTrack(void *, s16);             /* extern */
-extern u8 altSoundMode;
+extern u8 gAltSoundMode;
 extern u8 racePhysicsActive;
-extern s32 engineSoundPitch;
+extern s32 gEngineSoundPitch;
 extern s32 engineSfxTable[];
 int abs(int);
 
@@ -47,8 +47,8 @@ int abs(int);
 
     if (racePhysicsActive != 0) {
         speedMagnitude = abs(*(s32 *)((s8 *)car + 0x1DC));
-        engineSoundPitch = (s32) (*(s32 *)((s8 *)car + 0x88)) / (s32) (speedMagnitude / 5);
-        if (altSoundMode == 0) {
+        gEngineSoundPitch = (s32) (*(s32 *)((s8 *)car + 0x88)) / (s32) (speedMagnitude / 5);
+        if (gAltSoundMode == 0) {
             if ((*(s16 *)((s8 *)car + 0x120)) != 0) {
 
             } else {
@@ -57,7 +57,7 @@ int abs(int);
         } else {
             if ((*(s16 *)((s8 *)car + 0x216)) == 0) {
 block_7:
-                queueRumbleEffect(engineSoundPitch, 0, 1, *((s32 *)((s8 *)&engineSfxTable + ((*(s16 *)((s8 *)car + 0x216)) * 4))), 0xA);
+                queueRumbleEffect(gEngineSoundPitch, 0, 1, *((s32 *)((s8 *)&engineSfxTable + ((*(s16 *)((s8 *)car + 0x216)) * 4))), 0xA);
             }
         }
         angle = 0xC00;

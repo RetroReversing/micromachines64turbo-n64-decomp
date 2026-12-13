@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 copyHudSlotHeader(s16, s16, s32);                   /* extern */
-extern s32 raceHudPage;
+extern s32 gRaceHudPage;
 extern void *hudSlotTable;
 
 s32 func_80043BFC(void) {
@@ -28,7 +28,7 @@ s32 func_80043BFC(void) {
     s32 var_s0_2;
     s32 var_s0_3;
 
-    if (raceHudPage == 0x21) {
+    if (gRaceHudPage == 0x21) {
         copyHudSlotHeader(0x120, 0xA, 0);
         copyHudSlotHeader(0x121, 0xB, 0);
         copyHudSlotHeader(0x122, 0x82, 0);
@@ -47,7 +47,7 @@ s32 func_80043BFC(void) {
         } while (var_s0_2 < 3);
         return var_a2_2;
     }
-    if (raceHudPage == 0x24) {
+    if (gRaceHudPage == 0x24) {
         copyHudSlotHeader(0x183, 0x99, 0);
         var_a2 = M2C_FIELD(hudSlotTable, s32 *, 0x760);
         var_s0_3 = 0;

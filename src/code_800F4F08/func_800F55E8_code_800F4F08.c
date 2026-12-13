@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 typedef struct { u8 b[8]; } Blk8;
 
@@ -9,7 +9,7 @@ void resetSlotsAndForward(void);
 s32 spawnSceneObject(s32, void *, void *, s16, u16, u8);
 
 extern Blk8 D_800CE270;
-extern s32 raceHudPage;
+extern s32 gRaceHudPage;
 extern u8 D_80096A10[];
 extern u8 *raceHudBase;
 extern u8 D_802082DE[];
@@ -30,7 +30,7 @@ struct __rows_D_80108220_8 { char pad[0x510]; struct { s32 m0; char p4[0x4]; } e
     *(s16 *)(D_802082DE + 0x270) = (s16)D_80096A10[playerIndex];
     *(s16 *)(D_802082DE - 0x18) = 0;
     *(s16 *)(D_802082DE + 0x258) = 1;
-    if (raceHudPage == 0xF) {
+    if (gRaceHudPage == 0xF) {
         *(s16 *)(D_802082DE - 0x1A) = 6;
         *(s16 *)(D_802082DE + 0x256) = 0x15;
     }

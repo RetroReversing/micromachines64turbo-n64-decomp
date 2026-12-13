@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* adapted from similar verified C in checkNearbyRacerBearing in MICROMACHINES64TURBO (matched), with its names changed by decompdecomp */
 s32 atan2Angle();
 s32 playRacerProximityWarning();
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern char racerPairDistance[];
 extern char racerPosX[];
 extern char racerPosZ[];
@@ -24,7 +24,7 @@ inline static int inline_fn(void *arg0)
   void *temp_s4;
   selfIndex = *((s16 *) (((char *) arg0) + 0x216));
   otherIndex = 0;
-  if (otherIndex < raceObjectCount)
+  if (otherIndex < gRaceObjectCount)
   {
     base = racerPairDistance;
     temp_s5 = selfIndex * 4;
@@ -53,7 +53,7 @@ inline static int inline_fn(void *arg0)
       }
       otherIndex += 1;
     }
-    while (otherIndex < raceObjectCount);
+    while (otherIndex < gRaceObjectCount);
   }
 }
 

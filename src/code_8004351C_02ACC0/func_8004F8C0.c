@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK projectSegmentZAtTargetX(M2C_UNK *);                   /* extern */
 extern M2C_UNK racerTargetX;
-extern M2C_UNK racerBoundaryX;
+extern M2C_UNK racerBoundaryX0;
 extern s16 D_800B8532;
 extern s16 D_800B853E;
 extern s16 D_800B8540;
@@ -25,7 +25,7 @@ extern s16 D_800B8540;
     s32 inRange;
 
     M2C_FIELD(&racerTargetX, s32 *, 0) = (s32) D_800B853E;
-    projectSegmentZAtTargetX(&racerBoundaryX);
+    projectSegmentZAtTargetX(&racerBoundaryX0);
     inRange = 0;
     if (M2C_FIELD(&racerTargetX, s32 *, 4) >= D_800B8540) {
         inRange = 0;

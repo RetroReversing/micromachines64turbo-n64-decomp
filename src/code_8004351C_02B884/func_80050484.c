@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,7 +20,7 @@ extern s32 selectedCellEntry;
 extern s32 cellIndex;
 extern M2C_UNK racerTargetX;
 extern s32 racerTargetZ;
-extern s32 bestSegment;
+extern s32 nearestTrackSegment;
 extern s32 bestCellIndex;
 extern s32 racerX;
 extern s32 racerZ;
@@ -55,7 +55,7 @@ int abs(int);
 block_14:
         M2C_FIELD(&bestTargetX, s32 *, 0) = (s32) M2C_FIELD(&racerTargetX, s32 *, 0);
         M2C_FIELD(&bestTargetX, s32 *, 4) = (s32) M2C_FIELD(&racerTargetX, s32 *, 4);
-        bestSegment = selectedCellEntry;
+        nearestTrackSegment = selectedCellEntry;
         bestCellIndex = cellIndex;
         tieCellEntry = 0;
     }

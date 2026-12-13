@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 setInterruptState(s32);
 /* Unlinks the given client from the scheduler's client list (at offset 0x260) while interrupts are masked. */ void osScRemoveClient(void *scheduler, s32 client)

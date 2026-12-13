@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 typedef s32 M2C_UNK;
 extern s16 startPositionalSound(s16, s32, s16, M2C_UNK, void *);
 extern s32 randomRoll32000(void);
-extern u8 altSoundMode;
+extern u8 gAltSoundMode;
 extern s16 D_800936DA;
 
 /* Racer state fields used by updateRacerSound (offsets in the racer object). */
@@ -39,7 +39,7 @@ void func_8003CD38(RacerSound *racer, s32 delta) {
         if ((racer->noSfx == 0) &&
             (racer->state != 5) &&
             (racer->enabled != 0) &&
-            ((altSoundMode == 0) || (racer->sfxDelay <= 0)) &&
+            ((gAltSoundMode == 0) || (racer->sfxDelay <= 0)) &&
             (racer->cooldown == 0) &&
             ((racer->surface != 5) & (delta > 0x4C4B40))) {
             racer->timer = racer->timer + 0x2BC;
@@ -52,7 +52,7 @@ void func_8003CD38(RacerSound *racer, s32 delta) {
         if (!((racer->noSfx == 0) &&
               (racer->state != 5) &&
               (racer->enabled != 0) &&
-              ((altSoundMode == 0) || (racer->sfxDelay <= 0)))) {
+              ((gAltSoundMode == 0) || (racer->sfxDelay <= 0)))) {
             return;
         }
         break;

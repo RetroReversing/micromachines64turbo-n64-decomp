@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -54,7 +54,7 @@ s32 resetKeypadState();
 s32 loadOverlaySegments();
 s32 resetAssetSlots();
 s32 setSoundBanksReady();
-s32 func_80032020();
+s32 updateControllerPakScreen();
 s32 resetPadState();
 s32 setSaveKeys();
 s32 rumbleStopAllChannels();
@@ -68,7 +68,7 @@ s32 func_8004DD60();
 s32 resetInputRecordState();
 s32 resetAltSoundRecord();
 s32 osVirtualToPhysical();
-s32 func_800DF074();
+s32 buildTrackSceneFrame();
 s32 setupRaceStart();
 u8 updateControllerPakStatus();
 s32 showControllerPakMessage();
@@ -83,12 +83,12 @@ s32 osGetTime();
 s32 osRecvMesg();
 s32 osSendMesg();
 s32 osViBlack();
-extern char frameBufferTable[];
+extern char frameBufferPtrs[];
 extern u8 D_80093218;
 extern s32 frameBufferIndex;
-extern char gfxDoneMsg[];
+extern char gfxDoneMessage[];
 extern u8 raceTransitionPending;
-extern u8 altSoundMode;
+extern u8 gAltSoundMode;
 extern u8 raceBannerDone;
 extern u8 D_80093286;
 extern u8 D_80093287;
@@ -249,7 +249,7 @@ for (;;)
           *(s32 **)((s8 *)out + 0x1130C) = (void *) ((s8 *)in + 0x1908); }
     }
     temp = (u8) var_s1;
-    gfxEmitClearFrame(d1e4, *(s32 *)(frameBufferTable + (frameBufferIndex * 4)), temp); }
+    gfxEmitClearFrame(d1e4, *(s32 *)(frameBufferPtrs + (frameBufferIndex * 4)), temp); }
     updateTimedFadeLevel();
     if ((u32) (var_s1 - 0x10) >= 2U)
     {
@@ -285,7 +285,7 @@ for (;;)
             {
                 u8 result;
                 if (((s32) D_800AD20F >> D_800AD1D2) & 1)
-                    result = func_80032020(D_800AD1D2);
+                    result = updateControllerPakScreen(D_800AD1D2);
                 else
                     result = 1;
                 if (result != 0)
@@ -394,7 +394,7 @@ else
                 resetGameSession();
                 finishGfxDisplayList();
                 osViBlack(1);
-                func_800DF074();
+                buildTrackSceneFrame();
                 buildRdpSetupDisplayList();
                 osViBlack(0);
                 updateRaceFrame();
@@ -458,7 +458,7 @@ else
             else
             {
                 resetSlotSystem();
-                if ((altSoundMode != 0) && (D_80093286 != 0))
+                if ((gAltSoundMode != 0) && (D_80093286 != 0))
                 {
                     resetAltSoundRecord();
                 }
@@ -481,7 +481,7 @@ else
     *d1e4 = cursor_next;
     ((__repair_field_0 *)temp_v1_3)->value = 0xB8000000;
     M2C_FIELD(temp_v1_3, s32 *, 4) = 0;
-    osSendMesg(gfxMsgQueue, gfxDoneMsg, 1);
+    osSendMesg(gfxMsgQueue, gfxDoneMessage, 1);
     continue;
 break;
 }

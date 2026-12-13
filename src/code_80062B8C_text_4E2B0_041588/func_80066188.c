@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,10 +18,10 @@ extern u8 D_8009328E;
 extern s32 gRacerCount;
 extern s16 D_800BD342;
 extern char D_800BD348[];
-extern char sfxFrameTimers[];
-extern char sfxRepeatsLeft[];
+extern char sfxChannelFrameTimers[];
+extern char sfxChannelRepeatsLeft[];
 extern char D_800BD378[];
-extern s16 gGridSpacing;
+extern s16 gStartGridSpacing;
 extern char startGridPositions[];
 extern char D_800BD3A1[];
 
@@ -66,15 +66,15 @@ s16 func_80066188(u32 rawSlot, s32 offset) {
   else
   {
     *(D_800BD378 + (slot & 0xFF)) = *(D_800BD3A1 + ((slot & 0xFF) * 2));
-    *(sfxFrameTimers + (slot & 0xFF)) = 0xA;
-    *(sfxRepeatsLeft + (slot & 0xFF)) = 6;
+    *(sfxChannelFrameTimers + (slot & 0xFF)) = 0xA;
+    *(sfxChannelRepeatsLeft + (slot & 0xFF)) = 6;
     if ((s16)offset == ((s32) gRacerCount / 2))
     {
-      laneLimit = gGridSpacing;
+      laneLimit = gStartGridSpacing;
     }
     else
     {
-      laneLimit = gGridSpacing - 1;
+      laneLimit = gStartGridSpacing - 1;
     }
     shifted=(s32)((u32)offset << 16); signedOffset=shifted; offsetValue = shifted >> 16; stepCount=abs(offsetValue);
     stepsDone = 0;

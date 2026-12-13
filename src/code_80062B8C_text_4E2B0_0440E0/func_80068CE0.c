@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 startSoundTrigger();
-extern s32 raceMode;
-extern u8 altSoundMode;
+extern s32 gRaceMode;
+extern u8 gAltSoundMode;
 extern void *gameState;
 typedef struct { u16 f0; u8 pad[14]; } Slot_800BDBA0;
 extern Slot_800BDBA0 gMissileTrackTable[];
@@ -35,7 +35,7 @@ void func_80068CE0(void) {
     D_800BDED4[index].f0 = 0;
     freeTriggerList = D_800BDEC8;
     activeTriggerList = 0;
-    if ((altSoundMode == 0) && (*((u8 *) ((s8 *) gameState + 0x74)) != 0)) {
+    if ((gAltSoundMode == 0) && (*((u8 *) ((s8 *) gameState + 0x74)) != 0)) {
         index = 0;
         if (missileTrackCount > 0) {
             do {
@@ -45,7 +45,7 @@ void func_80068CE0(void) {
                 triggerArgs.f1 = (s32) *((s16 *) ((s8 *) entry + 2));
                 triggerArgs.f2 = (s32) *((s16 *) ((s8 *) entry + 4));
                 soundId = (s32) gMissileTrackTable[index].f0;
-                if ((raceMode != 1) & (soundId >= 0xC)) {
+                if ((gRaceMode != 1) & (soundId >= 0xC)) {
                     switch (soundId) {
                     case 0xC:
                       soundId = 1;

@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
-extern s32 raceHudPage;
+extern s32 gRaceHudPage;
 extern s16 *D_801DDF6C;
 extern s16 *D_801DE368;
 
@@ -8,7 +8,7 @@ void func_800540C0(void)
 {
   s16 *var_v1_0x20;
   s16 *var_v1_0x23;
-  switch (raceHudPage)
+  switch (gRaceHudPage)
   {
     case 0x20:
       *D_801DE368 = 0x5B;

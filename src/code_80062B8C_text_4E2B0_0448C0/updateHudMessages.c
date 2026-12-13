@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_c4f6524442afd6f65d9a.h"
+#include "decompdecomp_sync_f80712f42119cd8492c9.h"
 #line 1 "func.c"
 s32 lcgRandomMod();
 s32 playHudSfxAtObjectPosition();
@@ -10,7 +10,7 @@ extern s32 lastCollidedNode;
 extern u8 playerNodeFound;
 extern s16 playerNodeType;
 extern s32 playerNode;
-extern char markerActive[];
+extern char raceMarkerActive[];
 extern s8 markerState[];
 extern char markerTimer[];
 extern char markerNodes[];
@@ -135,7 +135,7 @@ extern char D_E0B47B0[];
       markerSlot = markerIndex & 0xFF;
     }
     while (0);
-    if ((*(markerActive + markerSlot)) == 1)
+    if ((*(raceMarkerActive + markerSlot)) == 1)
     {
       markerOffset = markerSlot * 4;
       if ((*((s32 *) (markerNodes + markerOffset))) == lastCollidedNode)

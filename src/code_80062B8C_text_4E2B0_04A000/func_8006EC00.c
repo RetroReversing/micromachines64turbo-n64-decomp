@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
-extern u8 altSoundMode;
+extern u8 gAltSoundMode;
 extern s16 slotAltIds[];
 s16 startPositionalSound();
 void setActiveSoundBank();
@@ -47,7 +47,7 @@ void dropRacerSideMarker();
             dropRacerSideMarker(racer);
             return;
         default:
-            if (*(s16 *)(racer + 0x11C) == 0xE && altSoundMode == 0) {
+            if (*(s16 *)(racer + 0x11C) == 0xE && gAltSoundMode == 0) {
                 spawnExhaustEffect(racer);
                 return;
             }

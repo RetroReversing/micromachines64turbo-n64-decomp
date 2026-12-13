@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,7 +23,7 @@ typedef struct {
 extern State740 contPollCount;
 extern struct { signed char value; } contConnectedMask;
 s32 updateRacerSlotFlags();
-extern char padPrevButtons[];
+extern char padPrevState[];
 extern char padPrevStickX[];
 extern char padPrevStickY[];
 extern char D_8009B658[];
@@ -47,7 +47,7 @@ extern char padInputTable[];
         padOffsetRaw = padIndex * 4;
         padOffset = padOffsetRaw;
         *(D_8009B65B + padOffset) = *(padPrevStickY + padOffset);
-        *(s16 *)(D_8009B658 + padOffset) = *(u16 *)(padPrevButtons + padOffset);
+        *(s16 *)(D_8009B658 + padOffset) = *(u16 *)(padPrevState + padOffset);
         *(D_8009B65A + padOffset) = *(padPrevStickX + padOffset);
         if (*(padPrevStickY + padOffset) == 0) {
             contConnectedMask.value |= 1 << padIndex;

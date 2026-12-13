@@ -8,10 +8,10 @@ extern char D_800937EC[];
 extern char D_80093838[];
 extern char D_80093880[];
 extern char D_800938D0[];
-extern u8 gSoundTableMode;
+extern u8 gGameMode;
 
 /* Returns the s16 entry at index for the sound table chosen by the current sound mode, or -1 for unknown modes. */ s16 func_80030ED8(s32 index) {
-    switch (gSoundTableMode) {
+    switch (gGameMode) {
     case 0:
         return *(s16 *)(D_8009379C + ((s32) (index << 0x10) >> 0xF));
     case 1:

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* identical to func_80025150 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __rmonSetVRegs in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */

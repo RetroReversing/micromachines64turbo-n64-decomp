@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 fixedSin12();
 s32 fixedCos12();
 s32 atan2Angle();
 s32 respawnCarOnTrack();
 s32 vec2LengthSquared();
-extern s32 raceObjectCount;
-extern char raceObjects[];
+extern s32 gRaceObjectCount;
+extern char gRaceObjects[];
 extern char D_802081E4[];
 extern char D_802081E6[];
 extern char racerPosX[];
@@ -35,7 +35,7 @@ void func_8003FF48(void *targetPos, s32 distanceScale)
   s32 xOffset;
   s32 scaledSin;
   objIndex = 0;
-  if (objIndex < raceObjectCount)
+  if (objIndex < gRaceObjectCount)
   {
     do
     {
@@ -55,7 +55,7 @@ void func_8003FF48(void *targetPos, s32 distanceScale)
         }
         if (catchUpFactor >= 0x3E8)
         {
-          respawnCarOnTrack((objIndex * 0x270) + raceObjects, 1);
+          respawnCarOnTrack((objIndex * 0x270) + gRaceObjects, 1);
           objIndex += 1;
         }
         else
@@ -91,6 +91,6 @@ void func_8003FF48(void *targetPos, s32 distanceScale)
 
       }
     }
-    while (objIndex < raceObjectCount);
+    while (objIndex < gRaceObjectCount);
   }
 }

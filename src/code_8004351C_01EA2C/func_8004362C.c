@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 typedef struct { u8 f[32]; } CopyStruct8x32;
 typedef struct { u8 f[32]; u32 f20; } CopyStruct8x36;
 
-extern u8 D_8002686C[36];
+extern u8 gRecordTemplate[36];
 extern u8 *gRecordTable;
 extern s32 gRecordCount;
 
@@ -12,7 +12,7 @@ extern s32 gRecordCount;
     u8 *record;
     u32 i = 0;
 
-    *(CopyStruct8x32 *)&temp = *(CopyStruct8x32 *)D_8002686C;
+    *(CopyStruct8x32 *)&temp = *(CopyStruct8x32 *)gRecordTemplate;
     record = gRecordTable;
     if (gRecordCount != 0) {
         do {

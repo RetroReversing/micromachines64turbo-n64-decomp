@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -22,7 +22,7 @@ M2C_UNK osStartThread(M2C_UNK *);                   /* extern */
 M2C_UNK osCreateViManager(M2C_UNK);                 /* extern */
 M2C_UNK osViBlack(M2C_UNK);                         /* extern */
 M2C_UNK osViSetMode(M2C_UNK *);                     /* extern */
-extern s32 D_80000300;
+extern s32 osTvType;
 extern M2C_UNK D_8002C430;
 extern M2C_UNK D_800991D0;
 extern M2C_UNK D_80099A90;
@@ -41,7 +41,7 @@ extern M2C_UNK runGameStateLoop;
     M2C_UNK *var_a0;
 
     osCreateViManager(0xFE);
-    if (D_80000300 == 1)
+    if (osTvType == 1)
     {
       osViSetMode(&D_800991D0);
     }

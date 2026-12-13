@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* identical to initRacerEventObjects (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -17,8 +17,8 @@ typedef s32 M2C_UNK32;
 
 s32 playSfxAtPosition();
 s32 startRacerHudScene();
-extern s32 raceObjectCount;
-extern char raceObjects[];
+extern s32 gRaceObjectCount;
+extern char gRaceObjects[];
 
 /* For each race object that is not in a special state, plays a sound at it and starts its HUD scene. */ void func_80071A2C(void) {
     s32 i;
@@ -28,16 +28,16 @@ extern char raceObjects[];
 char __repair_stack_padding[8];
 
     i = 0;
-    if (raceObjectCount > 0) {
+    if (gRaceObjectCount > 0) {
         do {
-            racer = (((((i * 4) + i) * 8) - i) * 0x10) + raceObjects;
+            racer = (((((i * 4) + i) * 8) - i) * 0x10) + gRaceObjects;
             if ((M2C_FIELD(racer, u8 *, 0x12E) == 0) && (M2C_FIELD(racer, u8 *, 0x130) == 0)) {
                 playSfxAtPosition(0x31, 0, 0x80, racer + 0xD4);
                 startRacerHudScene(racer);
             }
             i += 1;
             
-        } while (i < raceObjectCount);
+        } while (i < gRaceObjectCount);
     }
 }
 

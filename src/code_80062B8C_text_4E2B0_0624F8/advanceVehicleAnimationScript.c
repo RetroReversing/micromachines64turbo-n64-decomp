@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_1db695c68d22ea720443.h"
+#include "decompdecomp_sync_7ecd2c3f2faaf53a7185.h"
 #line 1 "func.c"
 typedef struct {
     s32 f00;

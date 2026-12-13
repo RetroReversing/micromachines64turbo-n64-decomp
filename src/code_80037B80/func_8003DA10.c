@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 void updateAttachedObjectPos(void *, s32, s32, s32);
 void loadTransformMatrix(void *);
@@ -8,7 +8,7 @@ void func_8012DDF0(void *, s32);
 extern s32 D_80094198;
 extern u16 D_8009419A;
 extern u16 D_8009419E;
-extern s32 viewCamera;
+extern s32 gViewCamera;
 extern s32 D_800B2730;
 extern u16 D_800B2732;
 extern s16 D_800B2740;
@@ -46,7 +46,7 @@ s32 func_8003DA10(void *query, void *hit) {
                             *(s16 *)((s8 *)&D_800B2740 + 0) = *(u16 *)((s8 *)query + 2) - *(u16 *)((s8 *)object + 0);
                             *(s16 *)((s8 *)&D_800B2740 + 2) = (s16)(*(u16 *)((s8 *)query + 6) - *(u16 *)((s8 *)object + 2));
                             *(s16 *)((s8 *)&D_800B2740 + 4) = (s16)(*(u16 *)((s8 *)query + 0xA) - (u16)*(s16 *)((s8 *)object + 4));
-                            setTransformOrigin(&viewCamera);
+                            setTransformOrigin(&gViewCamera);
                             loadTransformMatrix((s8 *)object + 0x38);
                             transformPointByMatrix(&D_800B2740, &D_800B2730);
                             if ((*(s32 *)((s8 *)&D_800B2730 + 0) >= 0) && (*(s32 *)((s8 *)&D_800B2730 + 4) >= 0)) {
@@ -98,7 +98,7 @@ s32 func_8003DA10(void *query, void *hit) {
                     if ((*(s32 *)((s8 *)query + 8) - D_80094198) < dist) {
                         if (dist < bestDist) {
                             *(s16 *)((s8 *)&D_800B2744 + 0) = dist - (u16)*(s16 *)((s8 *)object + 4);
-                            setTransformOrigin(&viewCamera);
+                            setTransformOrigin(&gViewCamera);
                             loadTransformMatrix((s8 *)object + 0x38);
                             transformPointByMatrix((s16 *)((s8 *)&D_800B2744 - 4), &D_800B2730);
                             if ((*(s32 *)((s8 *)&D_800B2730 + 0) >= 0) && (*(s32 *)((s8 *)&D_800B2730 + 4) >= 0)) {

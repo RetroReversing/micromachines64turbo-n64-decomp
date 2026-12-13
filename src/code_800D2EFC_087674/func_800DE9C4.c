@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_504187d70e36a4da210d.h"
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 /* identical to finishGfxDisplayList (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
-extern M2C_UNK gfxDoneMsg;
+extern M2C_UNK gfxDoneMessage;
 extern M2C_UNK gfxMsgQueue;
 extern void *gfxCursor;
 
@@ -38,15 +38,15 @@ void func_800DE9C4(void) {
     M2C_FIELD(temp_v1, s32 *, 4) = 0;
     /*__repair_pointer_balance*/if ((unsigned long)__base_D_800AD1E4 & 0x10000) {
 if ((unsigned long)__base_D_800AD1E4 & 0x100) {
-osSendMesg(&gfxMsgQueue, &gfxDoneMsg, 1);
+osSendMesg(&gfxMsgQueue, &gfxDoneMessage, 1);
 } else {
-osSendMesg(&gfxMsgQueue, &gfxDoneMsg, 1);
+osSendMesg(&gfxMsgQueue, &gfxDoneMessage, 1);
 }
 } else {
 if ((unsigned long)__base_D_800AD1E4 & 0x100) {
-osSendMesg(&gfxMsgQueue, &gfxDoneMsg, 1);
+osSendMesg(&gfxMsgQueue, &gfxDoneMessage, 1);
 } else {
-osSendMesg(&gfxMsgQueue, &gfxDoneMsg, 1);
+osSendMesg(&gfxMsgQueue, &gfxDoneMessage, 1);
 }
 }
 }
