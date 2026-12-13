@@ -22,8 +22,8 @@ M2C_UNK resetRaceStopwatch();                            /* extern */
 M2C_UNK startFadeMessage(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK spawnRaceCountdownDisplay();                            /* extern */
 s32 getCupRaceCount(u8);                              /* extern */
-extern s32 raceMode;
-extern u8 altSoundMode;
+extern s32 gRaceMode;
+extern u8 gAltSoundMode;
 extern u16 D_8009326E;
 extern u8 D_80093284;
 extern u8 D_8009328E;
@@ -75,24 +75,24 @@ extern s64 D_800BD2F8_S64;
     gRacerCount = racerCount;
     resetRaceStopwatch();
     startFadeMessage(0, 0);
-    if (altSoundMode != 0) {
+    if (gAltSoundMode != 0) {
         sfxArmedFlag = getRaceResultValue();
         *(s64 *)&countdownSfxArmed = (s64)sfxArmedFlag;
         if ((*(s32 *)&countdownSfxArmed != 0) || (countdownTargetTime != 0x7FFFFFFF)) {
             splitTimeDigits(&countdownTimeDigits);
         }
     }
-    if (raceMode == 1) {
+    if (gRaceMode == 1) {
         initRaceStartGrid();
         if (gRacerCount != 2) {
             clearSfxChannelState();
         }
-        if (raceMode != 1) {
+        if (gRaceMode != 1) {
             goto block_11;
         }
     } else {
 block_11:
-        if ((altSoundMode == 0) && (D_80093284 == 0)) {
+        if ((gAltSoundMode == 0) && (D_80093284 == 0)) {
             initRacerRankOrder();
         }
     }

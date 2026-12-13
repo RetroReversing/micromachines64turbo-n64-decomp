@@ -16,8 +16,8 @@ M2C_UNK addFormattedTextEntry(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s3
 s32 getPadPressedBits();                                /* extern */
 s32 countSlotsByFilter(M2C_UNK);                         /* extern */
 extern M2C_UNK slotDebugFormat;
-extern s32 prevPadBits;
-extern u8 slotDebugVisible;
+extern s32 gPrevPadPressedBits;
+extern u8 gSlotDebugOverlayVisible;
 
 /* Toggles the slot debug overlay on each new A+B press (0xC000), then draws the linked/unlinked slot counts while it is visible. */ void updateSlotDebugOverlay(void) {
     s32 seqCount;
@@ -25,12 +25,12 @@ extern u8 slotDebugVisible;
     s32 newPresses;
 
     padBits = getPadPressedBits();
-    newPresses = (padBits ^ prevPadBits) & padBits;
-    prevPadBits = padBits;
+    newPresses = (padBits ^ gPrevPadPressedBits) & padBits;
+    gPrevPadPressedBits = padBits;
     if ((newPresses & 0xC000) == 0xC000) {
-        slotDebugVisible = 1 - slotDebugVisible;
+        gSlotDebugOverlayVisible = 1 - gSlotDebugOverlayVisible;
     }
-    if (slotDebugVisible != 0) {
+    if (gSlotDebugOverlayVisible != 0) {
         seqCount = countSlotsByFilter(2);
         addFormattedTextEntry(&slotDebugFormat, 0x28, 0x28, 0, 0, 0, seqCount, countSlotsByFilter(1), 0, 0);
     }

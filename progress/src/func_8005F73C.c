@@ -32,7 +32,7 @@ extern M2C_UNK D_80208204;
 extern M2C_UNK D_80208272;
 extern s16 D_80208404;
 extern void *gfxCursor;
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern s32 racerPosX;
 extern s32 racerPosY;
 extern s32 racerPosZ;
@@ -149,7 +149,7 @@ void func_8005F73C(u16 arg0, u16 arg1) {
     M2C_FIELD(temp_v0_2, s32 *, 0) = 0xE7000000;
     M2C_FIELD(temp_v0_2, s32 *, 4) = 0;
     var_s4 = 0;
-    if (raceObjectCount > 0) {
+    if (gRaceObjectCount > 0) {
         
         
         do {
@@ -237,7 +237,7 @@ void func_8005F73C(u16 arg0, u16 arg1) {
             }
             var_s4 += 1;
             
-        } while ((var_s4 & 0xFF) < raceObjectCount);
+        } while ((var_s4 & 0xFF) < gRaceObjectCount);
     }
     temp_v1_23 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
     M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = temp_v1_23 + 8;

@@ -5,7 +5,7 @@ s32 initRacerSlotEntries();
 s32 setRacerSlotData();
 extern void *nodeDataTable;
 extern void *collisionNodeList;
-extern char markerActive[];
+extern char raceMarkerActive[];
 extern char markerState[];
 extern char markerTimer[];
 extern char markerNodes[];
@@ -63,7 +63,7 @@ extern char D_E0B4460[];
                 ((u8 *)node)[0x74] = nodeFlag;
                 markerState[objectSlot] = 0;
                 ((u16 *)markerTimer)[objectSlot] = 0x19;
-                markerActive[objectSlot] = 1;
+                raceMarkerActive[objectSlot] = 1;
                 ((void **)markerNodes)[objectSlot] = node;
                 objectCount += 1;
             }

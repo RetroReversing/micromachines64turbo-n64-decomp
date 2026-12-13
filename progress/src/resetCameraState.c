@@ -12,16 +12,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK cameraOffsetVec;
+extern M2C_UNK cameraScreenOffset;
 extern M2C_UNK cameraSwayOffset;
 extern s8 cameraAssistEnabled;
 extern s32 cameraSwayVelocity;
 extern s32 cameraAssistLevel;
 
 void resetCameraState(s32 arg0) {
-    M2C_FIELD(&cameraOffsetVec, s16 *, 0) = 0;
-    M2C_FIELD(&cameraOffsetVec, s16 *, 2) = 0;
-    M2C_FIELD(&cameraOffsetVec, s16 *, 4) = 0;
+    M2C_FIELD(&cameraScreenOffset, s16 *, 0) = 0;
+    M2C_FIELD(&cameraScreenOffset, s16 *, 2) = 0;
+    M2C_FIELD(&cameraScreenOffset, s16 *, 4) = 0;
     cameraAssistEnabled = 1;
     M2C_FIELD(&cameraSwayOffset, s32 *, 0) = 0;
     M2C_FIELD(&cameraSwayOffset, s32 *, -8) = 0;

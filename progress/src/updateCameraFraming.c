@@ -23,14 +23,14 @@ s32 setProjFocalScale(s32);                     /* extern */
 s32 checkRaceFinish();                            /* extern */
 s32 noopRaceModeTwoHandler();                            /* extern */
 s32 copyStateWithDeltas(void *, u16 *);                       /* extern */
-extern f64 D_800267C8;
-extern f64 D_800267D0;
-extern f32 D_800267D8;
-extern f64 D_800267E0;
-extern s32 raceMode;
+extern f64 gFramingBlendStepPreview;
+extern f64 gFramingBlendLimit;
+extern f32 gFramingBlendMax;
+extern f64 gFramingBlendIncrement;
+extern s32 gRaceMode;
 extern s32 framingRetryCount;
 extern u8 raceStartInProgress;
-extern s32 viewCamera;
+extern s32 gViewCamera;
 extern s32 currentRacerIndex;
 extern s32 racerSlotCount;
 extern u8 D_800B27D4;
@@ -40,13 +40,13 @@ extern u8 D_800B2814;
 extern u16 D_800B2816;
 extern u16 D_800B281A;
 extern u16 D_800B281E;
-extern s32 framingStepLimit;
+extern s32 gCameraFramingStepLimit;
 extern s32 D_800B2864;
-extern f32 framingBlend;
+extern f32 gCameraFramingBlend;
 extern s16 D_80100670;
 extern u16 D_80100672;
-extern s32 viewportSize;
-extern s32 raceObjects;
+extern s32 gViewportSize;
+extern s32 gRaceObjects;
 
 int abs(int);
 typedef struct { s32 x, y, z, w; } Vec4;
@@ -94,15 +94,15 @@ typedef struct { s32 x, y, z, w; } Vec4;
     buildRotationMatrix((u16 *)ang, &D_800B2800);
     copyVec3ToObject(&D_800B2800, pos);
     if (raceStartInProgress != 0) {
-        framingBlend = 0.0f;
+        gCameraFramingBlend = 0.0f;
     } else {
-        if (D_800267D0 < framingBlend + D_800267C8) {
-            framingBlend = D_800267D8;
+        if (gFramingBlendLimit < gCameraFramingBlend + gFramingBlendStepPreview) {
+            gCameraFramingBlend = gFramingBlendMax;
         } else {
-            framingBlend = framingBlend + D_800267E0;
+            gCameraFramingBlend = gCameraFramingBlend + gFramingBlendIncrement;
         }
     }
-    framingStepLimit = framingBlend;
+    gCameraFramingStepLimit = gCameraFramingBlend;
     if (currentRacerIndex == -1 && *((u8 *)arg0 + 0x66) == 0 && raceStartInProgress == 0) {
         setScreenCenter(0x140, 0xF0);
         setProjFocalScale(0x200);
@@ -112,7 +112,7 @@ typedef struct { s32 x, y, z, w; } Vec4;
             rot[0] = D_800B2816 + (s16)acc[0];
             rot[1] = D_800B281A + (s16)acc[1];
             rot[2] = D_800B281E;
-            setTransformOrigin(&viewCamera);
+            setTransformOrigin(&gViewCamera);
             loadTransformMatrix((s32 *)(pivot - 0x14));
             transformPointByMatrix((u16 *)rot, (s32 *)origin);
             setTransformOrigin((s32 *)(origin - 0x14));
@@ -127,7 +127,7 @@ typedef struct { s32 x, y, z, w; } Vec4;
             found = 0;
             sum = 0;
             for (i = 0; (i < racerSlotCount) & (found == 0); i++) {
-                obj = (u8 *)&raceObjects + i * 0x270;
+                obj = (u8 *)&gRaceObjects + i * 0x270;
                 if (obj[0x12E] == 0) {
                     if (*(s32 *)(obj + 0xDC) < minZ) {
                         minZ = *(s32 *)(obj + 0xDC);
@@ -135,7 +135,7 @@ typedef struct { s32 x, y, z, w; } Vec4;
                 }
             }
             for (i = 0; i < racerSlotCount; i++) {
-                obj = (u8 *)&raceObjects + i * 0x270;
+                obj = (u8 *)&gRaceObjects + i * 0x270;
                 if (obj[0x12E] == 0) {
                     s32 r;
                     pt[0] = *(u16 *)(obj + 0xD6);
@@ -179,7 +179,7 @@ typedef struct { s32 x, y, z, w; } Vec4;
             center[1] -= 0xF0;
             ofs[1] -= (sum * center[1]) / 256;
             ofs[0] -= (sum * center[0]) / 256;
-            setTransformOrigin(&viewCamera);
+            setTransformOrigin(&gViewCamera);
             loadTransformMatrix(&D_800B27E0);
             transformPointByMatrix((u16 *)ofs, acc);
             loadTransformMatrix((s32 *)mtx);
@@ -187,7 +187,7 @@ typedef struct { s32 x, y, z, w; } Vec4;
             *(Vec4 *)acc = *(Vec4 *)tmp;
             adjustIterations++;
         } while ((abs(center[0]) >= 3 || abs(center[1]) >= 3) && adjustIterations < 8);
-        setScreenCenter((s16)((u16 *)&viewportSize)[0] / 2, (s16)((u16 *)&viewportSize)[1] / 2);
+        setScreenCenter((s16)((u16 *)&gViewportSize)[0] / 2, (s16)((u16 *)&gViewportSize)[1] / 2);
         setProjFocalScale(0x100);
         if (adjustIterations < 8) {
             framingRetryCount = 0;
@@ -196,10 +196,10 @@ typedef struct { s32 x, y, z, w; } Vec4;
         }
         if (((minY < 0x3C) | (maxY >= 0x1A5)) || ((minX < 0x3C) | (maxX >= 0x245)) || D_800B2864 < farZ - nearZ) {
             if (adjustIterations < 8 || framingRetryCount >= 3) {
-                if (raceMode == 1) {
+                if (gRaceMode == 1) {
                     checkRaceFinish();
                 }
-                if (raceMode == 2) {
+                if (gRaceMode == 2) {
                     noopRaceModeTwoHandler();
                 }
             }
@@ -211,7 +211,7 @@ typedef struct { s32 x, y, z, w; } Vec4;
     }
     stepLimit = 0xF;
     if (currentRacerIndex == -1) {
-        stepLimit = framingStepLimit;
+        stepLimit = gCameraFramingStepLimit;
     }
     dx = (*(s16 *)((s8 *)&D_80100670 + 0)) - acc[0];
     dy = (*(s16 *)((s8 *)&D_80100670 + 2)) - acc[1];

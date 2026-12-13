@@ -60,7 +60,7 @@ typedef struct {
     u16 h1[4]; u16 h2[4];
     u8 b1[4]; u8 b2[4]; u8 b3[4];
 } MmRecPush;
-extern f32 D_800276E0;
+extern f32 gF32UnsignedThreshold;
 
 /* Timer record filled by captureTimerValue / splitTimeDigits: raw tick count at unk8, split into 8 display digits in out[]. */
 typedef struct

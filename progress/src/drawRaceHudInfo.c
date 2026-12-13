@@ -26,7 +26,7 @@ extern s32 D_800CE028;
 extern s32 D_800CE034;
 extern s32 D_800CE044;
 extern s32 D_800CE04C;
-extern s16 racerNameBank;
+extern s16 gRacerNameBank;
 extern u8 playerHudAssetIndex;
 extern u16 D_80107ED2;
 extern s32 D_80107ED4;
@@ -35,10 +35,10 @@ extern s32 D_80107FCC;
 extern s32 D_80108048;
 extern u16 D_801080C6;
 extern u16 D_801080C8;
-extern u8 hudFoundGroup;
+extern u8 hudFoundGroupIndex;
 extern s32 hudFoundEntry;
-extern s8 hudGroupFrameA;
-extern u8 hudGroupFrameB;
+extern s8 hudGroupPosA;
+extern u8 hudGroupPosB;
 extern u8 D_801080D7;
 extern void *raceHudBase;
 extern s32 D_801083DC;
@@ -147,14 +147,14 @@ inline static int inline_fn(u8 arg0)
         case 19:
 
         case 21:
-          var_a3 = hudGroupFrameA; { s32 h = temp_v1_3; s32 w = h + 0x20; var_s1 = var_a3 = var_a3 - w; }
-          var_a2 = (s8) hudGroupFrameB;
+          var_a3 = hudGroupPosA; { s32 h = temp_v1_3; s32 w = h + 0x20; var_s1 = var_a3 = var_a3 - w; }
+          var_a2 = (s8) hudGroupPosB;
           { s32 temp_v1_2 = temp_v1_3 / 2;
         {
           s32 adjustment = temp_v1_2 - 0x10;
           var_a2 += adjustment;
         }
-          var_s0 = (s8) hudGroupFrameB;
+          var_s0 = (s8) hudGroupPosB;
           { s32 t = temp_s0 - 0x10; var_s0 += t; }
           var_s0 += temp_v1_2;
           } goto block_6;
@@ -166,14 +166,14 @@ inline static int inline_fn(u8 arg0)
         case 17:
 
         case 20:
-          var_a3 = hudGroupFrameA; { s32 h = temp_v1_3; s32 w = h + 0x20; var_s1 = var_a3 = var_a3 - w; }
-          var_a2 = (s8) hudGroupFrameB;
+          var_a3 = hudGroupPosA; { s32 h = temp_v1_3; s32 w = h + 0x20; var_s1 = var_a3 = var_a3 - w; }
+          var_a2 = (s8) hudGroupPosB;
           { s32 temp_v1_2 = temp_v1_3 / 2;
         {
           s32 adjustment = temp_v1_2 + 0x10;
           var_a2 -= adjustment;
         }
-          var_s0 = (s8) hudGroupFrameB;
+          var_s0 = (s8) hudGroupPosB;
           { s32 t = temp_s0 - 0x10; var_s0 += t; }
           var_s0 -= temp_v1_2;
           } goto block_6;
@@ -197,7 +197,7 @@ inline static int inline_fn(u8 arg0)
       switch_1_13:
       switch_1_14:
       switch_1_15:
-      var_s1 = var_a3 = hudGroupFrameA - 0x20;
+      var_s1 = var_a3 = hudGroupPosA - 0x20;
 
 
 
@@ -212,8 +212,8 @@ inline static int inline_fn(u8 arg0)
 
 
 
-      var_a2 = ((s8) hudGroupFrameB) - 0x10;
-      var_s0 = ((s8) hudGroupFrameB) - ((~(temp_s0 - 0x10)) + 1);
+      var_a2 = ((s8) hudGroupPosB) - 0x10;
+      var_s0 = ((s8) hudGroupPosB) - ((~(temp_s0 - 0x10)) + 1);
       block_6:
       if (temp_t0 == 0x1000)
       {
@@ -232,7 +232,7 @@ inline static int inline_fn(u8 arg0)
     {
       *((s8 *) (((char *) raceHudBase) + 0xD0)) = 0;
       {
-        s32 offset = lookupHudGroupEntry(hudFoundGroup, ((u8 *) (&hudFoundEntry))[hudFoundGroup]);
+        s32 offset = lookupHudGroupEntry(hudFoundGroupIndex, ((u8 *) (&hudFoundEntry))[hudFoundGroupIndex]);
         offset = offset * 5; offset <<= 2;
         copyStringReplacingControlChars(*((s32 *) (((u8 *) (&D_801083DC)) + offset)), raceHudBase + 6);
       }
@@ -249,7 +249,7 @@ inline static int inline_fn(u8 arg0)
       if ((D_8009328D == 0) && ((((*((u8 *) (((char *) gameState) + 0x70))) == 7) || ((temp_a0 = (*((s32 *) (((char *) gameState) + 0x70))) & 0xFFFF0000, ((((u32) temp_a0) ^ 0x04010000) < 1U) | ((((u32) temp_a0) ^ 0x06010000) < 1U)))) || ((temp_a0 == 0x06020000) || ((var_a0_2 = 0x5B, 0)))))
       {
         *((s8 *) (((char *) raceHudBase) + 0xE7)) = 0;
-        switch (racerNameBank)
+        switch (gRacerNameBank)
         {
           case 0:
             copyString((s32 *) sp20, &D_800CDFFC);

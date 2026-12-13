@@ -18,7 +18,7 @@ M2C_UNK updateRacerStateMachine(void *);                      /* extern */
 M2C_UNK updateRacerModeHandler(void *);                      /* extern */
 M2C_UNK emitRacerMarkEdge(void *, M2C_UNK, M2C_UNK);    /* extern */
 M2C_UNK spawnRacerJitterEffect(void *);                      /* extern */
-extern u8 altSoundMode;
+extern u8 gAltSoundMode;
 extern s32 D_801252A0;
 extern s8 D_801252E6;
 
@@ -50,7 +50,7 @@ void updateRacerDynamics(void *racer) {
         }
         M2C_FIELD(racer, u8 *, 0x99) = (u8) M2C_FIELD(racer, u8 *, 0x178);
         updateRacerStateMachine(racer);
-        if ((M2C_FIELD(racer, s32 *, 0x1CC) == 6) && (M2C_FIELD(racer, u8 *, 0x99) != 0) && ((altSoundMode == 0) || (M2C_FIELD(racer, s16 *, 0x216) <= 0))) {
+        if ((M2C_FIELD(racer, s32 *, 0x1CC) == 6) && (M2C_FIELD(racer, u8 *, 0x99) != 0) && ((gAltSoundMode == 0) || (M2C_FIELD(racer, s16 *, 0x216) <= 0))) {
             bankId = M2C_FIELD(racer, s16 *, 0x11C);
             sfxPosAlt = racer + 0xD4;
             if (((bankId == 6) | (bankId == 0xA)) != 0) {

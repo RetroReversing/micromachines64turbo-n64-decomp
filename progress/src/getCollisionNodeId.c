@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK slotPoolHeader;
+extern M2C_UNK collisionNodePool;
 /* Returns a collision node's index in the 120-byte node pool, as a signed 16-bit id. */ s32 getCollisionNodeId(s32 node) {
-    return (s32) (((node - (s32) &slotPoolHeader) * -0x11111111) << 13) >> 16;
+    return (s32) (((node - (s32) &collisionNodePool) * -0x11111111) << 13) >> 16;
 }

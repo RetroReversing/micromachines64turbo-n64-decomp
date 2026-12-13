@@ -30,7 +30,7 @@ extern u8 D_800BC807;
 extern u8 slotMenuIndex;
 extern u8 D_800BCFB4;
 extern char gSlotMenuState;
-extern s16 racerNameBank;
+extern s16 gRacerNameBank;
 extern s32 D_8022EA14;
 extern s32 D_8022EA18;
 extern s32 D_8022EA1C;
@@ -94,7 +94,7 @@ inline static int inline_fn2(s32 arg0)
     fmt = getHudString(0xA5);
     sprintf((u8 *) var_s2 + 0xE, fmt, count + 1);
   }
-  if (racerNameBank == 1)
+  if (gRacerNameBank == 1)
   {
     setHudElementPos(&D_800BBE50, (s16) (arg0 + 8), 0);
   }

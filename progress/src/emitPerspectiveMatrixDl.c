@@ -13,8 +13,8 @@ extern f32 D_800CD914;
 extern f32 D_800CD918;
 extern f32 D_800CD91C;
 extern u32 D_80100508;
-extern void *perspMatrixBuf;
-extern void *viewMatrix;
+extern void *gPerspMatrixBuf;
+extern void *gViewMatrixPtr;
 
 #define DLP (*(u8 **)gfxCursor)
 
@@ -28,18 +28,18 @@ extern void *viewMatrix;
     s32 projPhysAddr;
     s32 viewPhysAddr;
 
-    viewMatrix = *(void **)((u8 *)renderState[0] + 0x11308);
+    gViewMatrixPtr = *(void **)((u8 *)renderState[0] + 0x11308);
     *(u8 **)((u8 *)renderState[0] + 0x11308) = *(u8 **)((u8 *)renderState[0] + 0x11308) + 0x40;
-    perspMatrixBuf = *(void **)((u8 *)renderState[0] + 0x11308);
+    gPerspMatrixBuf = *(void **)((u8 *)renderState[0] + 0x11308);
     *(u8 **)((u8 *)renderState[0] + 0x11308) = *(u8 **)((u8 *)renderState[0] + 0x11308) + 0x40;
     atan2Angle12(D_800CD900, D_800CD904);
     nearPlane = D_800CD908;
-    guPerspective(perspMatrixBuf, &perspNormal, 68.0f, 1.27f, nearPlane, D_800CD90C, nearPlane);
+    guPerspective(gPerspMatrixBuf, &perspNormal, 68.0f, 1.27f, nearPlane, D_800CD90C, nearPlane);
     dlPtr = DLP;
     DLP = dlPtr + 8;
     *(u32 *)dlPtr = 0xBC00000E;
     *(u32 *)(dlPtr + 4) = perspNormal;
-    guLookAtReflect(viewMatrix, gfxCursor[3], -76.0f, 104.0f, D_800CD910, D_800CD914, D_800CD918, D_800CD91C, 0, nearPlane, 0);
+    guLookAtReflect(gViewMatrixPtr, gfxCursor[3], -76.0f, 104.0f, D_800CD910, D_800CD914, D_800CD918, D_800CD91C, 0, nearPlane, 0);
     dlPtr = DLP;
     DLP = dlPtr + 8;
     *(u32 *)dlPtr = 0x03840010;
@@ -51,12 +51,12 @@ extern void *viewMatrix;
     projMtxDl = DLP;
     DLP = projMtxDl + 8;
     *(u32 *)projMtxDl = 0x01030040;
-    projPhysAddr = osVirtualToPhysical(perspMatrixBuf);
+    projPhysAddr = osVirtualToPhysical(gPerspMatrixBuf);
     *(u32 *)(projMtxDl + 4) = (projPhysAddr - osVirtualToPhysical((void *)gfxCursor[7])) + 0x01000000;
     viewMtxDl = DLP;
     DLP = viewMtxDl + 8;
     *(u32 *)viewMtxDl = 0x01010040;
-    viewPhysAddr = osVirtualToPhysical(viewMatrix);
+    viewPhysAddr = osVirtualToPhysical(gViewMatrixPtr);
     *(u32 *)(viewMtxDl + 4) = (viewPhysAddr - osVirtualToPhysical((void *)gfxCursor[7])) + 0x01000000;
     segmentDl = DLP;
     DLP = segmentDl + 8;

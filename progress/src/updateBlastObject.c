@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 s32 playSfxAtPosition();
 s32 respawnCarOnTrack();
 s32 freeObject();
-extern s32 raceObjectCount;
-extern char raceObjects[];
+extern s32 gRaceObjectCount;
+extern char gRaceObjects[];
 
 int abs(int);
 
@@ -30,10 +30,10 @@ void updateBlastObject(void *blast)
     void *car;
 
     raceIndex = 0;
-    if (raceIndex < raceObjectCount) {
+    if (raceIndex < gRaceObjectCount) {
         do {
             if (M2C_FIELD(blast, u16 *, 0x52) != raceIndex) {
-                car = (raceIndex * 0x270) + raceObjects;
+                car = (raceIndex * 0x270) + gRaceObjects;
                 if ((M2C_FIELD(car, u16 *, 0x160) == 0) && (M2C_FIELD(car, u8 *, 0x12E) == 0)) {
                     dx = abs(M2C_FIELD(car, s32 *, 0) - M2C_FIELD(blast, s32 *, 0));
                     if (dx < 0x3200) {
@@ -49,7 +49,7 @@ void updateBlastObject(void *blast)
                 }
             }
             raceIndex += 1;
-        } while (raceIndex < raceObjectCount);
+        } while (raceIndex < gRaceObjectCount);
     }
     frameCount = M2C_FIELD(blast, u16 *, 0x4C) + 1;
     M2C_FIELD(blast, u16 *, 0x4C) = frameCount;

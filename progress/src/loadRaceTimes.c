@@ -22,11 +22,11 @@ extern void *gameState;
 /* Stores the current race result in currentTime and the stored time for this player in
  * bestTime (picked by the player flag at 0x6F). Returns 1 if the stored time is lower. */
 s32 loadRaceTimes(s32 *bestTime, s32 *currentTime) {
-    u8 raceMode;
+    u8 gRaceMode;
 
     *currentTime = getRaceResultValue();
-    raceMode = (*(u8 *)((s8 *)gameState + 0x70));
-    switch (raceMode) {
+    gRaceMode = (*(u8 *)((s8 *)gameState + 0x70));
+    switch (gRaceMode) {
         case 0xb:
             if ((*(u8 *)((s8 *)gameState + 0x6F)) == 1) {
                 *bestTime = (*(s32 *)((s8 *)gameState + 0x2980));

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 updateTrackProbeNearest(s16, void *, s32);        /* extern */
 s32 updateTrackProbe(s16, void *, s32);        /* extern */
-extern s32 raceMode;
+extern s32 gRaceMode;
 extern u8 cameraHoldFlag;
 extern s16 recordDestTable;
 extern s16 D_8012502A;
@@ -28,7 +28,7 @@ s32 __repair_phase_temp_s0;
   u16 wrappedIndex;
   void *probeTarget;
   wrappedIndex = trackIndex;
-  if (((u32) (wrappedIndex & 0xFFFF) >= 0x32U) && (raceMode == 0))
+  if (((u32) (wrappedIndex & 0xFFFF) >= 0x32U) && (gRaceMode == 0))
   {
     wrappedIndex = trackIndex - 0x32;
   }

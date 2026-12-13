@@ -2,10 +2,10 @@
 s32 func_80028B4C();
 s32 func_80028BDC();
 s16 readRomTextParam();
-extern char D_80026718[];
+extern char gRaceStandardsFileName[];
 extern s16 gRaceStandardsA;
 extern s16 gRaceStandardsB;
-extern s32 romReadPos;
+extern s32 romParamReadPos;
 extern u8 gTurboParamEndFlag;
 
 /* Reads race standards from RaceStandards.c in ROM: fills gRaceStandardsA with 16-bit values up to the end flag, then fills gRaceStandardsB the same way. */ /* Reads the race standards table from RaceStandards.c in ROM: a header value, then a list of 16-bit values into gRaceStandardsA, then a second list into gRaceStandardsB, each list ended by a terminator flag. */ void loadRaceStandards(void) {
@@ -16,7 +16,7 @@ u8 terminator = 59;
     u16 valueA;
     s16 valueB;
 
-    do { romReadPos = func_80028B4C(D_80026718, 0, 0);
+    do { romParamReadPos = func_80028B4C(gRaceStandardsFileName, 0, 0);
     dst = &gRaceStandardsA;
     valueA = readRomTextParam(0x3B);
     do {
@@ -32,5 +32,5 @@ u8 terminator = 59;
         valueB = readRomTextParam(terminator);
         dst += 2;
     } while (gTurboParamEndFlag == 0);
-    func_80028BDC(romReadPos);
+    func_80028BDC(romParamReadPos);
 }

@@ -24,11 +24,11 @@ s32 raceHudPlayerAnimsNoop();
 s32 updateRaceObjectCounts();
 s32 playHudTransitionSfx();
 s32 resetHudSlots();
-extern s32 raceMode;
-extern u8 altSoundMode;
+extern s32 gRaceMode;
+extern u8 gAltSoundMode;
 extern s32 racersFinished;
-extern s32 raceObjectCount;
-extern s32 raceHudPage;
+extern s32 gRaceObjectCount;
+extern s32 gRaceHudPage;
 extern u8 D_8009328D;
 extern s32 D_800939B4;
 extern s32 D_800939BC;
@@ -42,7 +42,7 @@ extern void *raceHudBase;
 extern u8 lastRaceHudPage;
 inline static int inline_fn(int arg0)
 {
-  return raceObjectCount > arg0;
+  return gRaceObjectCount > arg0;
 }
 
 /* Sets up the race HUD for the current page and game state: resets HUD slots, rebuilds the panels, starts menu animations and transitions, then reloads the racer asset buffers. */ void setupRaceHudPage(void)
@@ -85,7 +85,7 @@ char *__repair_phase___base_D_80108178;
     setPendingSegmentGroup(D_800939BC);
     updateSegmentGroup();
   }
-  if (((*((u8 *) (((char *) gameState) + 0x70))) == 8) || (lastRaceHudPage != raceHudPage))
+  if (((*((u8 *) (((char *) gameState) + 0x70))) == 8) || (lastRaceHudPage != gRaceHudPage))
   {
     refreshRaceDisplayIfVisible();
     initHudPanel(raceHudBase + 0xA8, 3, 2, 0, -0xA0, -0x46, 0x130, 0xC);
@@ -152,7 +152,7 @@ char *__repair_phase___base_D_80108178;
     else
     {
       updateRaceSoundStub();
-      if ((altSoundMode != 0) && ((*((u8 *) (((char *) gameState) + 0x296D))) != 0))
+      if ((gAltSoundMode != 0) && ((*((u8 *) (((char *) gameState) + 0x296D))) != 0))
       {
         startMenuAnim(raceHudBase + 0x88C, 2, 0xF, 0, 0x140, 0, 1);
         startMenuTransition(5, 3);
@@ -189,7 +189,7 @@ char *__repair_phase___base_D_80108178;
                 }
                 { char *__repair_store_address = (char *)gameState; __repair_store_address += (var_s1 * 0x10); *(u8 *)(__repair_store_address + 0x298A) = temp_s0; }
                 var_s1 += 1;
-                if (var_s1 < raceObjectCount)
+                if (var_s1 < gRaceObjectCount)
                 {
                   continue;
                 }
@@ -200,7 +200,7 @@ char *__repair_phase___base_D_80108178;
               break;
 
             case 1:
-              if (lastRaceHudPage != raceHudPage)
+              if (lastRaceHudPage != gRaceHudPage)
             {
               *((u8 *) (((char *) gameState) + 0x298A)) = (u8) (*((u8 *) (((char *) gameState) + 0x2953)));
               do
@@ -224,7 +224,7 @@ char *__repair_phase___base_D_80108178;
           case 3:
             if ((*((u8 *) (((char *) gameState) + 0x70))) == 9)
           {
-            raceObjectCount = 2;
+            gRaceObjectCount = 2;
             racersFinished = 2;
           }
             break;
@@ -234,13 +234,13 @@ char *__repair_phase___base_D_80108178;
         temp_a0_2 = *((u8 *) (((char *) gameState) + 0x70));
         if (temp_a0_2 != 0xA)
         {
-          if (lastRaceHudPage == raceHudPage)
+          if (lastRaceHudPage == gRaceHudPage)
           {
             if (temp_a0_2 != 0)
             {
               startMenuAnim(raceHudBase + 0x88C, 0, 1, 0, 0x140, 0x140, 1);
               startMenuAnim(raceHudBase + 0x88D, 0, 1, 0, 0x140, 0x140, 1);
-              if (((u8)(((u8)(*(volatile u8 *)(((char *) gameState) + 0x70)) - 1))) < 2U || (((*((u8 *) (((char *) gameState) + 0x70))) == 6) && (raceObjectCount < 5)))
+              if (((u8)(((u8)(*(volatile u8 *)(((char *) gameState) + 0x70)) - 1))) < 2U || (((*((u8 *) (((char *) gameState) + 0x70))) == 6) && (gRaceObjectCount < 5)))
               {
                 startMenuTransition(5, 3);
               }
@@ -269,9 +269,9 @@ char *__repair_phase___base_D_80108178;
     temp_s0_3 = randomRoll32000();
     startMenuTransition(6, 3);
     racersFinished = 0;
-    raceObjectCount = 4;
-    raceMode = 0;
-    altSoundMode = 0;
+    gRaceObjectCount = 4;
+    gRaceMode = 0;
+    gAltSoundMode = 0;
     *((s8 *) (((char *) gameState) + 0x6F)) = 1;
     loop_56:;
     { s8 *base = gameState; s32 ofs = var_s1 * 0x10; s8 *p = base + ofs; p[0x298A] = (temp_s0_3 + var_s1) % 8; }
@@ -281,7 +281,7 @@ char *__repair_phase___base_D_80108178;
     if (var_s1 >= 4) goto finish_setup;
     goto loop_56;
   }
-  if ((((!(isRaceEndState() & 0xFF)) || ((*((u8 *) (((char *) gameState) + 0x70))) == 0xA)) && (refreshRaceHudState(0) & 0xFF)) && (lastRaceHudPage != raceHudPage))
+  if ((((!(isRaceEndState() & 0xFF)) || ((*((u8 *) (((char *) gameState) + 0x70))) == 0xA)) && (refreshRaceHudState(0) & 0xFF)) && (lastRaceHudPage != gRaceHudPage))
   {
     startMenuTransition(6, 3);
   }

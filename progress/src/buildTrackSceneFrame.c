@@ -1,20 +1,20 @@
-extern signed char passWriteIndex;
-extern signed char passReadIndex;
+extern signed char sPassWriteIndex;
+extern signed char sPassReadIndex;
 typedef struct 
 {
   float unk0;
   float unk4;
   float unk8;
 } Record_D_8011AE70;
-extern Record_D_8011AE70 sceneOffsetVec;
+extern Record_D_8011AE70 sSceneOffsetVec;
 typedef struct 
 {
   float unk0;
   float unk4;
   float unk8;
 } Record_D_8011AE80;
-extern Record_D_8011AE80 sceneViewVec;
-extern void *frameBufferTable[];
+extern Record_D_8011AE80 sSceneViewVec;
+extern void *frameBufferPtrs[];
 extern int D_80093214;
 s32 gfxEmitClearFrame();
 s32 copyFilteredEntries();
@@ -24,20 +24,20 @@ s32 endGfxDisplayList();
 s32 buildTrackCellTable();
 s32 emitObjectMatrixCmd();
 extern char D_80000400[];
-extern s32 raceHudPage;
+extern s32 gRaceHudPage;
 extern s32 D_80094254;
 extern char gfxCursor[];
 extern s32 nodeDataTable;
 extern void *collisionNodeList;
 extern f64 D_800CD8D8;
-extern s32 *passTableBase;
+extern s32 *trackDataBase;
 extern char passDisplayBufTable[];
 extern char passDataBufTable[];
-extern char passPending[];
-extern s32 passDataBuf;
-extern s32 passDisplayBuf;
-extern s32 passNodeData;
-extern s32 readPassDataBuf;
+extern char sPassPending[];
+extern s32 sPassDataBuf;
+extern s32 sPassDisplayBuf;
+extern s32 sPassNodeData;
+extern s32 sReadPassDataBuf;
 extern s32 *gTrackDataCursor;
 extern s16 gTrackTileCount;
 extern u8 sceneSlotCount;
@@ -70,7 +70,7 @@ inline static u8 *inline_fn2(u8 *arg0, s32 arg1)
 
 /* Builds one frame of the track scene: walks the collision node list, queues each node's display list into a 3-pass ring, records visible nodes in sceneSlots, then emits the clear frames. */ void buildTrackSceneFrame(void)
 {
-  void **frameBuffers = frameBufferTable;
+  void **frameBuffers = frameBufferPtrs;
   s32 nodeSlots[3];
   s16 slotX;
   s32 nodeDataPtr;
@@ -87,7 +87,7 @@ inline static u8 *inline_fn2(u8 *arg0, s32 arg1)
   void *node;
   
   nodesExhausted = 0;
-  passTableBase = D_803DA800;
+  trackDataBase = D_803DA800;
   *((s32 **) (((s8 *) passDisplayBufTable) + 0)) = D_8011CCD0;
   *((s32 **) (((s8 *) passDisplayBufTable) + 4)) = D_8011D6D0;
   *((s32 **) (((s8 *) passDisplayBufTable) + 8)) = D_8011E0D0;
@@ -95,22 +95,22 @@ inline static u8 *inline_fn2(u8 *arg0, s32 arg1)
   *((s32 **) (((s8 *) passDataBufTable) + 4)) = D_803B5000;
   *((s32 **) (((s8 *) passDataBufTable) + 8)) = D_80000400;
   sceneSlotCount = 0;
-  *((u8 *) (((s8 *) passPending) + 0)) = 0U;
-  *((u8 *) (((s8 *) passPending) + 1)) = 0U;
-  *((u8 *) (((s8 *) passPending) + 2)) = 0U;
-  passWriteIndex = 0;
-  passReadIndex = 1;
+  *((u8 *) (((s8 *) sPassPending) + 0)) = 0U;
+  *((u8 *) (((s8 *) sPassPending) + 1)) = 0U;
+  *((u8 *) (((s8 *) sPassPending) + 2)) = 0U;
+  sPassWriteIndex = 0;
+  sPassReadIndex = 1;
   gTrackDataCursor = D_803DA800;
   gTrackTileCount = 0;
   sceneFull = 0;
-  updateViewVector(&sceneViewVec.unk0);
-  sceneOffsetVec.unk0 = (f32) ((0.0f - ((f64) sceneViewVec.unk0)) * D_800CD8D8);
-  sceneOffsetVec.unk4 = (f32) ((0.0f - ((f64) sceneViewVec.unk4)) * D_800CD8D8);
-  sceneOffsetVec.unk8 = (f32) ((0.0f - ((f64) sceneViewVec.unk8)) * D_800CD8D8);
+  updateViewVector(&sSceneViewVec.unk0);
+  sSceneOffsetVec.unk0 = (f32) ((0.0f - ((f64) sSceneViewVec.unk0)) * D_800CD8D8);
+  sSceneOffsetVec.unk4 = (f32) ((0.0f - ((f64) sSceneViewVec.unk4)) * D_800CD8D8);
+  sSceneOffsetVec.unk8 = (f32) ((0.0f - ((f64) sSceneViewVec.unk8)) * D_800CD8D8);
   node = collisionNodeList;
   do
   {
-    buildCameraDisplayList(&sceneOffsetVec.unk0);
+    buildCameraDisplayList(&sSceneOffsetVec.unk0);
     while (node != NULL && !*((u8 *)node + 0x72)) {
       node = inline_fn((s32 **)((u8 *)node + 0x20));
     }
@@ -120,31 +120,31 @@ inline static u8 *inline_fn2(u8 *arg0, s32 arg1)
     if (nodesExhaustedFlag == 0)
     {
       nodeDataPtr = ((*((s32 *) (((*((s32 *) (((s8 *) node) + 0x10))) * 4) + nodeDataTable))) & 0xFFFFFF) + D_80094254;
-      passNodeData = nodeDataPtr;
-      passOffset = passWriteIndex * 4;
+      sPassNodeData = nodeDataPtr;
+      passOffset = sPassWriteIndex * 4;
       displayBuf = *((s32 *) (((s8 *) passDisplayBufTable) + passOffset));
-      passDisplayBuf = displayBuf;
-      passDataBuf = *((s32 *) (((s8 *) passDataBufTable) + passOffset));
+      sPassDisplayBuf = displayBuf;
+      sPassDataBuf = *((s32 *) (((s8 *) passDataBufTable) + passOffset));
       if ((copyFilteredEntries(nodeDataPtr, displayBuf) & 0xFF) == 1)
       {
-        emitObjectMatrixCmd(node, passDisplayBuf, passDataBuf);
-        *((u8 *) (((s8 *) passPending) + passWriteIndex)) = 1;
-        (&nodeSlots[0])[passWriteIndex] = node;
+        emitObjectMatrixCmd(node, sPassDisplayBuf, sPassDataBuf);
+        *((u8 *) (((s8 *) sPassPending) + sPassWriteIndex)) = 1;
+        (&nodeSlots[0])[sPassWriteIndex] = node;
       }
       else
       {
-        *((u8 *) (((s8 *) passPending) + passWriteIndex)) = 0;
+        *((u8 *) (((s8 *) sPassPending) + sPassWriteIndex)) = 0;
       }
     }
-    if ((*((u8 *) (((s8 *) passPending) + passReadIndex))) == 1)
+    if ((*((u8 *) (((s8 *) sPassPending) + sPassReadIndex))) == 1)
     {
-      *((u8 *) (((s8 *) passPending) + passReadIndex)) = 0;
-      readOffset = passReadIndex * 4;
+      *((u8 *) (((s8 *) sPassPending) + sPassReadIndex)) = 0;
+      readOffset = sPassReadIndex * 4;
       slotNode = (void *) *(s32 *)((u8 *) nodeSlots + readOffset);
       readDataBuf = *((s32 *) (((s8 *) passDataBufTable) + readOffset));
-      readPassDataBuf = readDataBuf;
+      sReadPassDataBuf = readDataBuf;
       buildTrackCellTable(readDataBuf, sceneSlotCount);
-      if (raceHudPage == 0x25)
+      if (gRaceHudPage == 0x25)
       {
         if ((*((s32 *) (((s8 *) slotNode) + 0x10))) == 0x28)
         {
@@ -168,17 +168,17 @@ inline static u8 *inline_fn2(u8 *arg0, s32 arg1)
       else
       {
         block_18:
-        if ((raceHudPage == 0x22) && ((*((s32 *) (((s8 *) slotNode) + 0x10))) == 0x27))
+        if ((gRaceHudPage == 0x22) && ((*((s32 *) (((s8 *) slotNode) + 0x10))) == 0x27))
         {
           sceneSlots[sceneSlotCount].m4 = ((u16) (*((s16 *) (((s8 *) slotNode) + 8)))) - 0x32;
           sceneSlots[sceneSlotCount].m6 = (*((u16 *) (((s8 *) slotNode) + 0xA))) + 0x32;
         }
-        else if ((raceHudPage == 0x16) && ((*((s32 *) (((s8 *) slotNode) + 0x10))) == raceHudPage))
+        else if ((gRaceHudPage == 0x16) && ((*((s32 *) (((s8 *) slotNode) + 0x10))) == gRaceHudPage))
         {
           sceneSlots[sceneSlotCount].m4 = ((u16) (*((s16 *) (((s8 *) slotNode) + 8)))) - 0xA;
           sceneSlots[sceneSlotCount].m6 = (*((u16 *) (((s8 *) slotNode) + 0xA))) + 0x28;
         }
-        else if ((raceHudPage == 0x16) && ((*((s32 *) (((s8 *) slotNode) + 0x10))) == 0x19))
+        else if ((gRaceHudPage == 0x16) && ((*((s32 *) (((s8 *) slotNode) + 0x10))) == 0x19))
         {
           sceneSlots[sceneSlotCount].m4 = ((u16) (*((s16 *) (((s8 *) slotNode) + 8)))) - 0xA;
           sceneSlots[sceneSlotCount].m6 = (*((u16 *) (((s8 *) slotNode) + 0xA))) + 0x28;
@@ -194,17 +194,17 @@ inline static u8 *inline_fn2(u8 *arg0, s32 arg1)
       sceneSlots[sceneSlotCount].m0 = slotNode;
       sceneSlotCount += 1;
     }
-    nextWriteIndex = ((u8) passWriteIndex) + 1;
-    passWriteIndex = nextWriteIndex;
+    nextWriteIndex = ((u8) sPassWriteIndex) + 1;
+    sPassWriteIndex = nextWriteIndex;
     if (nextWriteIndex >= 3)
     {
-      passWriteIndex = 0;
+      sPassWriteIndex = 0;
     }
-    nextReadIndex = ((u8) passReadIndex) + 1;
-    passReadIndex = nextReadIndex;
+    nextReadIndex = ((u8) sPassReadIndex) + 1;
+    sPassReadIndex = nextReadIndex;
     if (nextReadIndex >= 3)
     {
-      passReadIndex = 0;
+      sPassReadIndex = 0;
     }
     endGfxDisplayList();
     if (!(((u8) sceneSlotCount) < 0x37U))
@@ -217,11 +217,11 @@ inline static u8 *inline_fn2(u8 *arg0, s32 arg1)
     else
       if ((nodesExhausted & 0xFF) == 1)
     {
-      if ((*((u8 *) (((s8 *) passPending) + 0))) == 0)
+      if ((*((u8 *) (((s8 *) sPassPending) + 0))) == 0)
       {
-        if ((*((u8 *) (((s8 *) passPending) + 1))) == 0)
+        if ((*((u8 *) (((s8 *) sPassPending) + 1))) == 0)
         {
-          if ((*((u8 *) (((s8 *) passPending) + 2))) == 0)
+          if ((*((u8 *) (((s8 *) sPassPending) + 2))) == 0)
           {
             sceneFull = 1;
             goto block_39;
@@ -236,12 +236,12 @@ inline static u8 *inline_fn2(u8 *arg0, s32 arg1)
     }
   }
   while ((sceneFull & 0xFF) == 0);
-  buildCameraDisplayList(&sceneOffsetVec.unk0);
-  gfxEmitClearFrame(gfxCursor, frameBufferTable[0], 6);
-  gfxEmitClearFrame(gfxCursor, frameBufferTable[1], 6);
+  buildCameraDisplayList(&sSceneOffsetVec.unk0);
+  gfxEmitClearFrame(gfxCursor, frameBufferPtrs[0], 6);
+  gfxEmitClearFrame(gfxCursor, frameBufferPtrs[1], 6);
   endGfxDisplayList();
-  buildCameraDisplayList(&sceneOffsetVec.unk0);
-  gfxEmitClearFrame(gfxCursor, frameBufferTable[0], 6);
-  gfxEmitClearFrame(gfxCursor, frameBufferTable[1], 6);
+  buildCameraDisplayList(&sSceneOffsetVec.unk0);
+  gfxEmitClearFrame(gfxCursor, frameBufferPtrs[0], 6);
+  gfxEmitClearFrame(gfxCursor, frameBufferPtrs[1], 6);
   endGfxDisplayList();
 }

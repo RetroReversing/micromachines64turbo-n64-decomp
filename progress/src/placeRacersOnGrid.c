@@ -15,14 +15,14 @@ s32 maybeSwapRacerBuffer();
 s32 placeObjectNearTrackPoint();
 s32 updateRacerStateMachine();
 s32 findLeaderAndLastPlace();
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern char gridOffsetX[];
 extern char gridOffsetZ[];
 extern s32 currentRacerIndex;
 extern s32 gridRotation;
 extern s8 cameraLeashEnabled;
 extern s8 D_8010066A;
-extern char raceObjects[];
+extern char gRaceObjects[];
 typedef struct { u16 f0; u8 pad[622]; } Slot_802082E6;
 extern Slot_802082E6 D_802082E6[];
 typedef struct { s16 leaderIdx; s16 lastIdx; u8 pad[12]; } RaceOrder;
@@ -50,17 +50,17 @@ void placeRacersOnGrid(void) {
     gridRotation += 1;
     initialState = -1;
     activeCount = 0;
-    for (slot = 0; slot < raceObjectCount; slot++) {
-        racer = (((((slot * 4) + slot) * 8) - slot) * 0x10) + raceObjects;
+    for (slot = 0; slot < gRaceObjectCount; slot++) {
+        racer = (((((slot * 4) + slot) * 8) - slot) * 0x10) + gRaceObjects;
         activeCount += (*(u8 *)((s8 *)racer + 0x12E)) == 0;
     }
     gridPos = 0;
     slot = 0;
-    if (raceObjectCount > 0) {
+    if (gRaceObjectCount > 0) {
         do {
-            racer = ((((slot * 4 + slot) * 8) - slot) * 0x10) + raceObjects;
+            racer = ((((slot * 4 + slot) * 8) - slot) * 0x10) + gRaceObjects;
             if ((*(u8 *)((s8 *)racer + 0x12E)) == 0) {
-                placeObjectNearTrackPoint(racer, (order.leaderIdx * 0x270) + (raceObjects + 0x148), *(s16 *)(((((s32)(gridPos + gridRotation) % activeCount) & 7) * 2) + gridOffsetX), *(s16 *)(gridOffsetZ + ((((s32)(gridPos + gridRotation) % activeCount) & 7) * 2)));
+                placeObjectNearTrackPoint(racer, (order.leaderIdx * 0x270) + (gRaceObjects + 0x148), *(s16 *)(((((s32)(gridPos + gridRotation) % activeCount) & 7) * 2) + gridOffsetX), *(s16 *)(gridOffsetZ + ((((s32)(gridPos + gridRotation) % activeCount) & 7) * 2)));
                 updateRacerStateMachine(racer);
                 if (initialState == -1) {
                     initialState = (*(s32 *)((s8 *)racer + 0x1CC));
@@ -72,7 +72,7 @@ void placeRacersOnGrid(void) {
                 } else {
                     (*(s16 *)((s8 *)racer + 0x16E)) = 1;
                 }
-                leaderPos = (order.leaderIdx * 0x270) + (raceObjects + 0x148);
+                leaderPos = (order.leaderIdx * 0x270) + (gRaceObjects + 0x148);
                 trackRef = (s32 *volatile *)((s8 *)racer + 0x150);
                 *(Vec3Copy *)((s8 *)racer + 0x148) = *(Vec3Copy *)leaderPos;
                 *(u16 *)((s8 *)racer + 0x142) = *(u16 *)((s8 *)*trackRef + 4);
@@ -82,7 +82,7 @@ void placeRacersOnGrid(void) {
                 gridPos += 1;
             }
             slot += 1;
-        } while (slot < raceObjectCount);
+        } while (slot < gRaceObjectCount);
     }
     cameraLeashEnabled = 1;
     D_8010066A = 1;

@@ -7,7 +7,7 @@ typedef struct
 extern Rec24 scriptSlotTimers[];
 extern char D_800B8582[];
 extern char scriptSlotActive[];
-extern char scriptSlotId[];
+extern char scriptSlotSourceId[];
 inline static int isBelow(s32 a, s32 b)
 {
   return a < b;
@@ -37,7 +37,7 @@ void spaceScriptSlotTimers(s32 scriptId)
   for (i = 0; i < 8; i++)
   {
     recOff = i * 24;
-    if ((scriptSlotActive[recOff] != 0) && (*(s16 *)(scriptSlotId + recOff) == scriptId))
+    if ((scriptSlotActive[recOff] != 0) && (*(s16 *)(scriptSlotSourceId + recOff) == scriptId))
     {
       *(u16 *)(sortBuf + matchCount * 2) = *(u16 *)(D_800B8582 + recOff);
       *(s16 *)(sortBuf + matchCount * 2 + 0x10) = matchCount;

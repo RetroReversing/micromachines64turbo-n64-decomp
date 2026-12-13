@@ -1,5 +1,5 @@
-extern f64 tuningDivisor;
-extern f64 tuningRatioNumerator;
+extern f64 tuningByteDivisor;
+extern f64 gTwoPi;
 
 typedef struct {
     unsigned char pad_0[0x20];
@@ -16,7 +16,7 @@ typedef struct {
 {
     ((Rec *)racer)->field_B6 = *src++;
     ((Rec *)racer)->field_D5 = *src++;
-    ((Rec *)racer)->field_20 = (f32)((f64)(-(f32)(*src++)) / tuningDivisor);
-    ((Rec *)racer)->field_DC = (f32)(tuningRatioNumerator / (f64)(f32)((Rec *)racer)->field_D5);
+    ((Rec *)racer)->field_20 = (f32)((f64)(-(f32)(*src++)) / tuningByteDivisor);
+    ((Rec *)racer)->field_DC = (f32)(gTwoPi / (f64)(f32)((Rec *)racer)->field_D5);
     return src;
 }

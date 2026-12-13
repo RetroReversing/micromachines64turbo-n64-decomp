@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK sortElementsByCompare(s32, s32, M2C_UNK, M2C_UNK *); /* extern */
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern s32 gameState;
 extern M2C_UNK compareRaceEntryWord418;
 
 /* Sorts the race entry table in gameState ascending by the word at offset 0x418 of each entry's racer. */ void sortRaceEntriesByWord418(void) {
-    sortElementsByCompare(gameState + 0x2980, raceObjectCount, 0x10, &compareRaceEntryWord418);
+    sortElementsByCompare(gameState + 0x2980, gRaceObjectCount, 0x10, &compareRaceEntryWord418);
 }

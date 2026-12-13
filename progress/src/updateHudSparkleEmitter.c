@@ -21,7 +21,7 @@ void * takeFreeListNode(void *); /* matched callee */
 void emitSparkleRenderModes(void); /* matched callee */
 M2C_UNK forEachListNode(void *, M2C_UNK *);           /* extern */
 M2C_UNK buildPaletteDisplayList();              /* extern */
-extern void *sparkleList;
+extern void *sparkleFreeList;
 extern M2C_UNK updateSparkleParticle;
 
 /* Updates the HUD sparkle emitter. When spawnRequested is set, it takes a free particle and gives it a random position inside a small box, a fixed upward speed and a random palette and frame. Then it refreshes the palette display list and runs the emitter, and returns whether the emitter is still active. */
@@ -33,7 +33,7 @@ s32 updateHudSparkleEmitter(s32 spawnRequested) {
     void *particle;
 
     if (spawnRequested != 0) {
-        particle = takeFreeListNode(sparkleList);
+        particle = takeFreeListNode(sparkleFreeList);
         if (particle != NULL) {
             M2C_FIELD(particle, s16 *, 4) = (s16) (randomRoll32000() % 20480);
             M2C_FIELD(particle, s16 *, 6) = -0x400;
@@ -55,12 +55,12 @@ s32 updateHudSparkleEmitter(s32 spawnRequested) {
         }
     }
     buildPaletteDisplayList();
-    if (sparkleList != NULL) {
-        forEachListNode(sparkleList, &updateSparkleParticle);
+    if (sparkleFreeList != NULL) {
+        forEachListNode(sparkleFreeList, &updateSparkleParticle);
     }
     emitSparkleRenderModes();
-    if (sparkleList == NULL) {
+    if (sparkleFreeList == NULL) {
         return 0;
     }
-    return M2C_FIELD(sparkleList, s32 *, 4) != 0;
+    return M2C_FIELD(sparkleFreeList, s32 *, 4) != 0;
 }

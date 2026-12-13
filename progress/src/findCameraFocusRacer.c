@@ -2,7 +2,7 @@ extern s32 racerSlotCount;
 extern s32 sequenceState;
 typedef struct { u8 f0; u8 pad[23]; } Slot_800B8584;
 extern Slot_800B8584 scriptSlotActive[];
-extern char raceObjects[];
+extern char gRaceObjects[];
 
 /* Finds the racer the camera should follow: the highest score wins, with ties going to the larger value at 0x142. Racers flagged at 0x12E are skipped. Returns NULL when even the best score is below -100. */
 void *findCameraFocusRacer(void)
@@ -19,7 +19,7 @@ void *findCameraFocusRacer(void)
     bestTie = -0x2710;
     do { bestIndex = -1; } while (0);
     for (i = 0; i < racerSlotCount; i++) {
-        racer = raceObjects + i * 0x270;
+        racer = gRaceObjects + i * 0x270;
         if (*(u16 *)(racer + 0x12E) != 0) {
             continue;
         }
@@ -44,5 +44,5 @@ void *findCameraFocusRacer(void)
     if (bestScore < -0x64) {
         return NULL;
     }
-    return raceObjects + bestIndex * 0x270;
+    return gRaceObjects + bestIndex * 0x270;
 }

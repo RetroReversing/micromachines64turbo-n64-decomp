@@ -1,12 +1,12 @@
-extern s32 recordPoolCount;
-extern char recordPool[];
+extern s32 recordPoolUsed;
+extern char gRecordPool[];
 
-/* Reserves cols*rows 10-byte records from recordPool, zeroes them, and returns the first one. */ /* Reserves cols*rows 10-byte records from recordPool, zeroes them, and returns the first one. */ void *allocRecordGrid(s32 cols, s32 rows) {
+/* Reserves cols*rows 10-byte records from gRecordPool, zeroes them, and returns the first one. */ /* Reserves cols*rows 10-byte records from gRecordPool, zeroes them, and returns the first one. */ void *allocRecordGrid(s32 cols, s32 rows) {
     s32 i, j;
-    u32 firstRec = recordPoolCount * 0xA + (u32)&recordPool;
+    u32 firstRec = recordPoolUsed * 0xA + (u32)&gRecordPool;
     u32 rec;
 
-    recordPoolCount += cols * rows;
+    recordPoolUsed += cols * rows;
     for (i = 0; i < rows; i++) {
         for (j = 0; j < cols; j++) {
             rec = (i + j * rows) * 0xA + firstRec;

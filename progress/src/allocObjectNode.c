@@ -12,21 +12,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *freeObjectList;
+extern void *gFreeObjectList;
 extern void *gObjectListHead;
 
 /* Takes the first node off the free object list, pushes it onto the active object list, and clears its flag fields. */ void *allocObjectNode(void) {
     void *node;
 
-    node = freeObjectList;
+    node = gFreeObjectList;
     if (node != NULL) {
         do {
             node = M2C_FIELD(node, M2C_UNK **, 0x48);
         } while (node != NULL);
     }
-    node = freeObjectList;
+    node = gFreeObjectList;
     if (node != NULL) {
-        freeObjectList = M2C_FIELD(node, M2C_UNK **, 0x48);
+        gFreeObjectList = M2C_FIELD(node, M2C_UNK **, 0x48);
         M2C_FIELD(node, M2C_UNK **, 0x48) = (void *) gObjectListHead;
         gObjectListHead = node;
         M2C_FIELD(node, s16 *, 0x46) = 0;

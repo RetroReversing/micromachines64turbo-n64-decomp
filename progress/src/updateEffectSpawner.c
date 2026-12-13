@@ -1,7 +1,7 @@
 s32 freeObjectNode();
 s32 spawnEffectAtPosition(void *arg0, s32 arg1);
-extern s32 raceMode;
-extern s32 raceObjectCount;
+extern s32 gRaceMode;
+extern s32 gRaceObjectCount;
 extern char scriptSlotActive[];
 extern char scriptSlotEffects[];
 
@@ -19,7 +19,7 @@ void updateEffectSpawner(void *spawner)
   effectPos = spawner + 0xC;
   if (*(scriptSlotActive + (slot * 0x18)) == 0)
   {
-    s32 objectCount = raceObjectCount;
+    s32 objectCount = gRaceObjectCount;
   loop_3:
     do
     {
@@ -40,9 +40,9 @@ void updateEffectSpawner(void *spawner)
 block_6:
   *(s32 *) (scriptSlotEffects + (slot * 0x18)) = spawnEffectAtPosition(effectPos, slot);
   slot += 1;
-  if (slot == raceObjectCount || raceMode != 1)
+  if (slot == gRaceObjectCount || gRaceMode != 1)
   {
-    for (; slot < raceObjectCount; slot++) {
+    for (; slot < gRaceObjectCount; slot++) {
       *(s32 *) ((u32)scriptSlotEffects + ((slot * 2 + slot) << 3)) = 0;
     }
 exhausted:

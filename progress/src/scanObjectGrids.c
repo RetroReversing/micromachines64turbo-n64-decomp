@@ -1,4 +1,4 @@
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern s32 D_800B3018;
 extern s32 maxGridCellValue;
 extern void *objectListHead;
@@ -35,7 +35,7 @@ void scanObjectGrids(void) {
     grid = objectListHead;
     if (grid != NULL) {
         found = &firstGridHit;
-        objCount = raceObjectCount;
+        objCount = gRaceObjectCount;
         srcValue = &D_800B3018;
         do {
             if (grid->enabled != 0) {

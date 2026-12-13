@@ -20,7 +20,7 @@ void alHeapInit(void *, s32, s32); /* matched callee */
 M2C_UNK memsetBytes(s32, M2C_UNK, s32);           /* extern */
 extern M2C_UNK audioHeapState;
 
-/* Zeroes the audio heap memory region and initializes the audio heap state over it. */ void clearAndInitAudioHeap(s32 heapBase, s32 heapSize) {
-    memsetBytes(heapBase, 0, heapSize);
-    alHeapInit(&audioHeapState, heapBase, heapSize);
+/* Zeroes the audio heap memory region and initializes the audio heap state over it. */ void clearAndInitAudioHeap(s32 assetHeapBase, s32 heapSize) {
+    memsetBytes(assetHeapBase, 0, heapSize);
+    alHeapInit(&audioHeapState, assetHeapBase, heapSize);
 }

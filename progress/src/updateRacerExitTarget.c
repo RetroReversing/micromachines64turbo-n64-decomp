@@ -8,7 +8,7 @@ extern s32 racerTargetZ;
 extern s8 stopOnFirstSelect;
 extern s16 D_800B84E4;
 extern s32 racerZ;
-extern s32 racerBoundaryX;
+extern s32 racerBoundaryX0;
 extern s16 D_800B8532;
 extern s16 D_800B853E;
 extern s16 D_800B8540;
@@ -17,7 +17,7 @@ extern s16 D_800B8540;
   s32 result;
   short isPastEdge;
   *((s32 *) (((char *) (&racerTargetX)) + 0)) = (s32) D_800B853E;
-  projectSegmentZAtTargetX(&racerBoundaryX);
+  projectSegmentZAtTargetX(&racerBoundaryX0);
   if (D_800B84E4 == 0x40)
   {
     isPastEdge = racerZ < (*((s32 *) (((char *) (&racerTargetX)) + 4)));

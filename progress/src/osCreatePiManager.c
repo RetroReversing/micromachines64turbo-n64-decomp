@@ -28,7 +28,7 @@ extern M2C_UNK *piDevMgrCmdQueue;
 extern M2C_UNK *piDevMgrEvtQueue;
 extern M2C_UNK *piDevMgrAccessQueue;
 extern M2C_UNK *piDevMgrDma;
-extern M2C_UNK *piDevMgrEdma;
+extern M2C_UNK *piDevMgrEpiStartDma;
 extern s32 piAccessQueueEnabled;
 extern M2C_UNK piThread;
 extern M2C_UNK piEventQueue;
@@ -70,7 +70,7 @@ void osCreatePiManager(s32 priority, M2C_UNK *cmdQueue, M2C_UNK *cmdBuf, M2C_UNK
         piDevMgrEvtQueue = eventQueue;
         piDevMgrThread = &piThread;
         piDevMgrCmdQueue = cmdQueue;
-        piDevMgrEdma = &osEPiRawStartDma;
+        piDevMgrEpiStartDma = &osEPiRawStartDma;
         osCreateThread(&piThread, 0, &__osDevMgrMain, devMgrActive, (M2C_UNK *)((char *)&piAccessQueueEnabled + 0x2C400), priority);
         do { osStartThread(&piThread);
         __osRestoreInt(savedInt); } while (0);

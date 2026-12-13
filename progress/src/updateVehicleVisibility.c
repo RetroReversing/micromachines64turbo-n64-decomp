@@ -28,8 +28,8 @@ s32 multiplyMatrix3x3Fixed(s32 *, s32, s32 *);   /* extern */
 s32 initMapProjection(s16, s16, s32, s32);      /* extern */
 s32 projectVehicleQuads(void *, void *, void *, void *, s32 *); /* extern */
 s32 pushSortQueueEntry(void *, s32 *, s32);      /* extern */
-extern s32 raceHudPage;
-extern s32 viewCamera;
+extern s32 gRaceHudPage;
+extern s32 gViewCamera;
 extern u8 D_800AD1D6;
 extern s32 vehicleScreenMatrix;
 extern s32 D_800B31D4;
@@ -44,7 +44,7 @@ extern void *pendingObjectList;
 extern u8 D_800B37D0;
 extern s32 visibleObjectCount;
 extern s32 viewportOffset;
-extern s32 viewportSize;
+extern s32 gViewportSize;
 extern s32 D_8013289C;
 
 /* Culls the vehicle against the viewport, clips nearby objects' projected bounds against it, and rebuilds the visible-object list; returns nonzero when no objects are visible. */ s32 updateVehicleVisibility(s32 *vehicleTransform, void *vehicle) {
@@ -56,21 +56,21 @@ extern s32 D_8013289C;
     void **clipPointPtr;
     void *nearbyObject;
 
-    if (raceHudPage == 0x36)
+    if (gRaceHudPage == 0x36)
     {
-        (*(u16 *)((s8 *)&viewportOffset + 0)) = (u16) (((*(s16 *)((s8 *)&viewportSize + 0)) * 0xB) / 10);
-        (*(u16 *)((s8 *)&viewportOffset + 2)) = (u16) (((*(s16 *)((s8 *)&viewportSize + 2)) * 0xB) / 10);
+        (*(u16 *)((s8 *)&viewportOffset + 0)) = (u16) (((*(s16 *)((s8 *)&gViewportSize + 0)) * 0xB) / 10);
+        (*(u16 *)((s8 *)&viewportOffset + 2)) = (u16) (((*(s16 *)((s8 *)&gViewportSize + 2)) * 0xB) / 10);
     }
     else
     {
-        (*(u16 *)((s8 *)&viewportOffset + 0)) = (u16) (*(s16 *)((s8 *)&viewportSize + 0));
-        (*(u16 *)((s8 *)&viewportOffset + 2)) = (u16) (*(s16 *)((s8 *)&viewportSize + 2));
+        (*(u16 *)((s8 *)&viewportOffset + 0)) = (u16) (*(s16 *)((s8 *)&gViewportSize + 0));
+        (*(u16 *)((s8 *)&viewportOffset + 2)) = (u16) (*(s16 *)((s8 *)&gViewportSize + 2));
     }
     multiplyMatrix3x3Fixed(vehicleTransform, vehicle + 0x58, &vehicleScreenMatrix);
     screenPoints[0] = (*(u16 *)((s8 *)vehicleTransform + 0x16)) + (*(u16 *)((s8 *)vehicle + 0));
     screenPoints[1] = (*(u16 *)((s8 *)vehicleTransform + 0x1A)) + (*(u16 *)((s8 *)vehicle + 2));
     screenPoints[2] = (*(u16 *)((s8 *)vehicleTransform + 0x1E)) + (*(u16 *)((s8 *)vehicle + 4));
-    setTransformOrigin(&viewCamera);
+    setTransformOrigin(&gViewCamera);
     loadTransformMatrix(vehicleTransform);
     transformPointByMatrix(screenPoints, &D_800B31D4);
     if ((isObjectOffScreen(&vehicleScreenMatrix, vehicle) & 0xFF) != 0)

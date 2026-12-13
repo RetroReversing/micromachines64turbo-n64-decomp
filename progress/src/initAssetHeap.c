@@ -9,7 +9,7 @@ extern void *segmentDRamBase;
 extern s32 *segmentCRamBase;
 extern void *groupSlotTable;
 extern void *groupTable;
-extern s32 gHeapEnd;
+extern s32 gAssetHeapEnd;
 extern char overlayHeapBase[];
 extern char romOverlayDataEnd[];
 inline static s32 inline_fn()
@@ -41,6 +41,6 @@ inline static s32 inline_fn()
   dmaRamBase = (s32) heapPtr;
   dmaSize = dmaSize - ((s32) romOverlayDataEnd);
   dmaRomToRam(romOverlayDataEnd, heapPtr, dmaSize);
-  gHeapEnd = ((dmaSize + dmaRamBase) + 7) & alignMask;
+  gAssetHeapEnd = ((dmaSize + dmaRamBase) + 7) & alignMask;
 }
 

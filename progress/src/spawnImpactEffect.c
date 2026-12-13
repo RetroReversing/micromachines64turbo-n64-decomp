@@ -2,7 +2,7 @@ u8 isPolyPoolNearlyFull(void);
 u32 lcgRandomMod(u32);
 void emitPolyEdge(s16 *, void *, s32, s32, s32, s32);
 void spawnParticleBurst(s16 *, s32, s32, s32, s32, u8, s16, s32, s32, s32, u8, s32);
-extern s32 raceHudPage;
+extern s32 gRaceHudPage;
 extern f32 cameraEyePos[3];
 extern u8 D_80097410[];
 
@@ -18,7 +18,7 @@ extern u8 D_80097410[];
     emitPolyEdge(spawnPos, D_80097410, 2, (s16)(effectSize - 0x28), 3, 3);
     if (effectKind != 7) {
         emitPolyEdge(spawnPos, D_80097410, 5, 0x1E, 6, 0);
-        if ((u32)(raceHudPage - 0x15) < 9) {
+        if ((u32)(gRaceHudPage - 0x15) < 9) {
             particleCount = effectSize / 28 + 9;
         } else {
             particleCount = effectSize / 16 + 0xF;
@@ -31,7 +31,7 @@ extern u8 D_80097410[];
             spawnParticleBurst(spawnPos, 0, 0, 0, -0x7F, effectSize / 16 + 0xF, (s16)(lcgRandomMod(3) + 2), 0x23, 5, 0x80, effectSize / 8, 1);
         }
         if (effectKind == 4) {
-            if ((u32)(raceHudPage - 0x15) < 9) {
+            if ((u32)(gRaceHudPage - 0x15) < 9) {
                 particleCount = effectSize / 32 + 10;
             } else {
                 particleCount = effectSize / 16 + 0x16;

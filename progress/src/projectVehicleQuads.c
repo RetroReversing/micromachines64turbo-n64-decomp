@@ -3,7 +3,7 @@ extern u8 D_800B3882[];
 extern u8 D_800B3884[];
 s32 transformPointByMatrix();
 s32 clipPolygonToFrustum();
-extern f32 D_80026C38;
+extern f32 gVehicleProjFocal;
 extern const s32 D_800B3810;
 extern u8 D_800B3888[];
 extern char D_800B388A[];

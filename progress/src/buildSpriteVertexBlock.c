@@ -2,7 +2,7 @@ s32 addVec3u16(s32 *, s32, u16 *);
 s32 subVec3u16(s32, s32 *, u16 *);
 s32 scaleVec3f(s16, s32 *, s32 *);
 extern s32 gEnvVecA;
-extern s32 gEnvVecB;
+extern s32 gEnvMapDirB;
 
 /* Builds a four-vertex N64 Vtx quad for a sprite from two scaled axis vectors, the origin offset, a colour and a texture-coordinate size. */ void buildSpriteVertexBlock(s32 origin, u8 *rgba, s16 scale, s32 uvWidth, s32 uvHeight, u8 *vtx)
 {
@@ -13,7 +13,7 @@ extern s32 gEnvVecB;
     s16 uvT;
 
     scaleVec3f(scale, &gEnvVecA, axisX);
-    scaleVec3f(scale, &gEnvVecB, axisY);
+    scaleVec3f(scale, &gEnvMapDirB, axisY);
     addVec3u16(axisX, origin, pos);
     *(u16 *) (vtx + 0x0) = pos[0];
     *(u16 *) (vtx + 0x2) = pos[1];

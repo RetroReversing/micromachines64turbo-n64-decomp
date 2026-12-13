@@ -7,7 +7,7 @@ s32 startMenuTransition(s32, s32);
 s32 *getHudString(s32);
 s32 initCenteredHudPanel(s32 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 cloneHudTemplate(u8);
-extern s32 prevPadPressedBits;
+extern s32 prevMenuPadPressedBits;
 extern void *gameState;
 extern s32 slotTable;
 extern s32 raceEndPanelLeft;
@@ -27,7 +27,7 @@ extern s32 raceEndPanelImage;
     s32 count;
     char unused[8];
 
-    prevPadPressedBits = 0xFFFF;
+    prevMenuPadPressedBits = 0xFFFF;
     initHudPanel(&slotTable, 3, 2, 1, -0xA0, -0x46, 0x130, 0xC);
     initCenteredHudPanel(&raceEndPanelLeft, &raceEndPanelImage, 3, 0, 0, 0xAA, 0, 0x58, 0xC0, 0x18);
     *((s8 *)(&secondaryMenuState) + 0) = 0;

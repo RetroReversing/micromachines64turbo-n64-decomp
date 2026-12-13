@@ -81,12 +81,12 @@ s32 osGetTime();
 s32 osRecvMesg();
 s32 osSendMesg();
 s32 osViBlack();
-extern char frameBufferTable[];
+extern char frameBufferPtrs[];
 extern u8 D_80093218;
 extern s32 frameBufferIndex;
-extern char gfxDoneMsg[];
+extern char gfxDoneMessage[];
 extern u8 raceTransitionPending;
-extern u8 altSoundMode;
+extern u8 gAltSoundMode;
 extern u8 raceBannerDone;
 extern u8 D_80093286;
 extern u8 D_80093287;
@@ -247,7 +247,7 @@ for (;;)
           *(s32 **)((s8 *)out + 0x1130C) = (void *) ((s8 *)in + 0x1908); }
     }
     temp = (u8) var_s1;
-    gfxEmitClearFrame(d1e4, *(s32 *)(frameBufferTable + (frameBufferIndex * 4)), temp); }
+    gfxEmitClearFrame(d1e4, *(s32 *)(frameBufferPtrs + (frameBufferIndex * 4)), temp); }
     updateTimedFadeLevel();
     if ((u32) (var_s1 - 0x10) >= 2U)
     {
@@ -456,7 +456,7 @@ else
             else
             {
                 resetSlotSystem();
-                if ((altSoundMode != 0) && (D_80093286 != 0))
+                if ((gAltSoundMode != 0) && (D_80093286 != 0))
                 {
                     resetAltSoundRecord();
                 }
@@ -479,7 +479,7 @@ else
     *d1e4 = cursor_next;
     ((__repair_field_0 *)temp_v1_3)->value = 0xB8000000;
     M2C_FIELD(temp_v1_3, s32 *, 4) = 0;
-    osSendMesg(gfxMsgQueue, gfxDoneMsg, 1);
+    osSendMesg(gfxMsgQueue, gfxDoneMessage, 1);
     continue;
 break;
 }

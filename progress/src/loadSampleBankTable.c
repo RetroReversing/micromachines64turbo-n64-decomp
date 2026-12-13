@@ -5,8 +5,8 @@ typedef struct { u8 pad[0x14]; s16 *a,*b; u32 n; Entry903 *entries; u8 count; } 
 typedef struct { u8 pad[0x34]; u8 *base; u8 pad2[0xc]; s32 rate; } Root903;
 extern Root903 *D_800CCFA0;
 extern s32 D_800CCFB0,D_800CCFB4,D_800CCFB8,D_800CCFBC,D_800CCFC0,D_800CCFC4;
-extern f32 D_800277C0,D_800277D8;
-extern f64 D_800277C8;
+extern f32 gSampleRateWordScale,gSampleEntryDefaultGain;
+extern f64 gSampleLoopWordScale;
 s32 alLowPassSetCutoff(u16 *);
 
 /* Reads a packed sample-bank command list into the bank header and its per-sample
@@ -32,9 +32,9 @@ void loadSampleBankTable(Input903 *cmdWords) {
   entry->b = cmdWords[wordPos++].h[1];
   entry->c = cmdWords[wordPos++].h[1];
   if(cmdWords[wordPos].w) {
-   entry->f = (2.0 * ((f32)cmdWords[wordPos++].w / D_800277C0)) / (f64)D_800CCFA0->rate;
-   entry->k = ((f64)(f32)cmdWords[wordPos++].w / D_800277C8) * (f64)(entry->end-entry->start);
-   entry->g = D_800277D8;
+   entry->f = (2.0 * ((f32)cmdWords[wordPos++].w / gSampleRateWordScale)) / (f64)D_800CCFA0->rate;
+   entry->k = ((f64)(f32)cmdWords[wordPos++].w / gSampleLoopWordScale) * (f64)(entry->end-entry->start);
+   entry->g = gSampleEntryDefaultGain;
    entry->h = 0;
    entry->q = (Aux903 *)D_800CCFB8;
    entry->q->a = D_800CCFBC;

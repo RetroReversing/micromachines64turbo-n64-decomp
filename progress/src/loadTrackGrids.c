@@ -3,7 +3,7 @@ s32 readTrackGrid();
 extern s32 gTrackGridStream;
 extern s32 gTrackGridSelect;
 extern s32 gTrackGridCursor;
-extern u32 gTrackGridCount;
+extern u32 gTrackGridRecordCount;
 extern s32 D_800B3000;
 extern s32 gTrackGridIndex;
 extern s32 D_800B3008;
@@ -22,7 +22,7 @@ extern char D_80209528[];
     streamPos = gTrackGridCursor;
     selectIndex = 0;
     loadedCount = 0;
-    if (selectIndex < gTrackGridCount) {
+    if (selectIndex < gTrackGridRecordCount) {
         do {
             gridSlot = (gTrackGridIndex * 0x18) + D_80209528;
             gTrackGridIndex += 1;
@@ -33,7 +33,7 @@ extern char D_80209528[];
             }
             selectIndex += 1;
             loadedCount += 1;
-        } while (selectIndex < (u32) gTrackGridCount);
+        } while (selectIndex < (u32) gTrackGridRecordCount);
     }
     return loadedCount;
 }

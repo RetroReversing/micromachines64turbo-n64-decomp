@@ -1,4 +1,4 @@
-extern void *freeObjectList;
+extern void *gFreeObjectList;
 extern void *gObjectListHead;
 void recycleListNode(void *node);
 void freeEffectSlot(void *slot);
@@ -42,7 +42,7 @@ void freeObject(void *obj) {
                 *(void **)((s8 *)prev + 0x48) = *(void **)((s8 *)obj + 0x48);
             }
         }
-        *(void **)((s8 *)obj + 0x48) = freeObjectList;
-        freeObjectList = obj;
+        *(void **)((s8 *)obj + 0x48) = gFreeObjectList;
+        gFreeObjectList = obj;
     }
 }

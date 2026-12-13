@@ -9,9 +9,9 @@ s32 getPadHeldButtons(void);
 s32 getPadPressedBits(void);
 void *getHudString(s16);
 
-extern s32 D_80025D8C;
-extern s32 D_80025D9C;
-extern s32 D_80025DA4;
+extern s32 gNoControllerText;
+extern s32 gRestartMenuRestartLabel;
+extern s32 gRestartMenuCursorGlyph;
 extern s8 raceBannerDone;
 extern u8 D_80093286;
 extern u8 D_80093287;
@@ -39,7 +39,7 @@ extern s8 D_800AD1B0;
 extern s16 cameraAssistArmed;
 extern s16 cameraAssistTimer;
 extern s8 D_800AD20E;
-extern s16 racerNameBank;
+extern s16 gRacerNameBank;
 
 void updateRestartMenu(void) {
     s32 buttons;
@@ -83,10 +83,10 @@ void updateRestartMenu(void) {
         }
         setTextDrawParams(2, 1, 0, 0, 0, 0, 0);
         if (cameraAssistLatched != 0) {
-            drawCenteredText(&D_80025D8C, (s16)(D_800AD18A[0] + 0x10));
+            drawCenteredText(&gNoControllerText, (s16)(D_800AD18A[0] + 0x10));
         } else {
             drawCenteredText(getHudString(0x5E), (s16)(D_800AD18A[0] + 4));
-            switch (racerNameBank) {
+            switch (gRacerNameBank) {
             case 0:
                 var_a0 = getHudString(0x5F);
                 var_a1 = 0x58;
@@ -113,7 +113,7 @@ void updateRestartMenu(void) {
             addFormattedTextEntry(getHudString(3), 0xB4, (s16)(D_800AD18A[0] + 0x31), 0, 0, 0, 0, 0, 0, 0);
             temp_s0 = ((u8 *)gameState)[0x70];
             if (temp_s0 == 3) {
-                addFormattedTextEntry(&D_80025D9C, 0xB4, (s16)(D_800AD18A[0] + 0x45), 0, 0, 0, 0, 0, 0, 0);
+                addFormattedTextEntry(&gRestartMenuRestartLabel, 0xB4, (s16)(D_800AD18A[0] + 0x45), 0, 0, 0, 0, 0, 0, 0);
                 D_800AD140 = temp_s0;
             } else {
                 D_800AD140 = 2;
@@ -132,7 +132,7 @@ void updateRestartMenu(void) {
             }
             D_800AD14C = (D_800AD188 + 0x1D) + (D_800AD144 * 0x14);
             if (D_800AD150 != 0) {
-                addFormattedTextEntry(&D_80025DA4, D_800AD14A, D_800AD14E, 0, 0, 0, 0, 0, 0, 0);
+                addFormattedTextEntry(&gRestartMenuCursorGlyph, D_800AD14A, D_800AD14E, 0, 0, 0, 0, 0, 0, 0);
             }
             temp_v0 = D_800932BC;
             D_800932BC = temp_v0 + 1;

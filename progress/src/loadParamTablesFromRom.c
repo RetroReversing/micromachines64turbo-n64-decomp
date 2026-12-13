@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 s32 func_80028B4C(s32 *, s32, s32);     /* extern */
 s32 func_80028BDC(s32);                         /* extern */
 s8 readRomTextParam(s32);                              /* extern */
-extern s32 D_800266FC;
+extern s32 gParamFileName;
 extern s8 D_80093EAC;
 extern s32 D_80093F00;
-extern s32 romReadPos;
+extern s32 romParamReadPos;
 extern u8 gTurboParamEndFlag;
 
 /* Loads the parameter tables from the ROM stream: a byte table at D_80093EAC, then 6-byte records at D_80093F00, each byte read through readRomTextParam. */ void loadParamTablesFromRom(void) {
@@ -28,7 +28,7 @@ extern u8 gTurboParamEndFlag;
     s8 nextByte;
     s8 nextRecordByte;
 
-    romReadPos = func_80028B4C(&D_800266FC, 0, 0);
+    romParamReadPos = func_80028B4C(&gParamFileName, 0, 0);
     bytePtr = &D_80093EAC;
     nextByte = readRomTextParam(0x3B);
     do {
@@ -48,5 +48,5 @@ extern u8 gTurboParamEndFlag;
         nextRecordByte = readRomTextParam(readArg);
         recordPtr += 6;
     } while (gTurboParamEndFlag == 0);
-    func_80028BDC(romReadPos);
+    func_80028BDC(romParamReadPos);
 }

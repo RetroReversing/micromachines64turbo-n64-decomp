@@ -6,12 +6,12 @@ s32 findHudEntry();
 s32 initCenteredHudPanel();
 extern void *gameState;
 extern char raceEndPanelImage[];
-extern s8 hudFoundGroup;
+extern s8 hudFoundGroupIndex;
 extern u8 hudFoundEntry[];
 extern void *raceHudBase;
 extern Slot_801083E0 D_801083E0[];
 extern u8 hudGroupCounts[];
-extern u8 hudGroupEntryIds[];
+extern u8 gHudGroupEntryIds[];
 
 /* Sets up the race HUD panels and status text, then records which HUD group and entry match the current race position. */ void initRaceHudPanels(void) {
     char unused[8];
@@ -34,8 +34,8 @@ extern u8 hudGroupEntryIds[];
         groupCount = hudGroupCounts[groupIndex];
         if (groupCount > 0) {
             do {
-                if (findHudEntry(hudGroupEntryIds[groupEntryId]) == *((u8 *)gameState + 0x72)) {
-                    hudFoundGroup = groupIndex;
+                if (findHudEntry(gHudGroupEntryIds[groupEntryId]) == *((u8 *)gameState + 0x72)) {
+                    hudFoundGroupIndex = groupIndex;
                     hudFoundEntry[groupIndex] = entryIndex;
                     return;
                 }

@@ -27,14 +27,14 @@ M2C_UNK drawControllerPakPrompt(void);
 M2C_UNK drawControllerPakMenu(void);
 M2C_UNK addFormattedTextEntry(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32);
 M2C_UNK func_8004DD60();
-extern M2C_UNK D_80025F90;
-extern M2C_UNK D_80025FAC;
-extern M2C_UNK D_80025FC0;
-extern M2C_UNK D_80025FE4;
-extern M2C_UNK D_80025FE8;
-extern M2C_UNK D_80025FF8;
-extern M2C_UNK D_80026010;
-extern M2C_UNK D_8002602C;
+extern M2C_UNK textControllerPakNotPresent;
+extern M2C_UNK gControllerSlotLabelFormat;
+extern M2C_UNK textPleaseInsertValidControllerPak;
+extern M2C_UNK textOrSeparator;
+extern M2C_UNK textPressStartTo;
+extern M2C_UNK gTextContinueWithoutSaving;
+extern M2C_UNK gTextNewControllerPakPresent;
+extern M2C_UNK gTextPressStartToContinue;
 extern M2C_UNK jtbl_80026048;
 extern M2C_UNK jtbl_80026068;
 extern u8 D_80093A90;
@@ -55,7 +55,7 @@ extern u8 D_80093B70;
 extern u8 D_80093B71;
 extern u8 D_80093B72;
 extern u8 D_80093B73;
-extern s32 controllerSlot;
+extern s32 controllerPakPort;
 typedef struct { u16 f0; u16 f2; u16 f4; u16 held; u16 f8; u16 pressed; u8 padC[0xC]; } PadEntry;
 extern s16 D_80093B78;
 extern u8 D_80093B7A;
@@ -78,9 +78,9 @@ extern s32 padPakStatus[];
     s32 sp38;
     s32 unk3C;
 
-    controllerSlot = arg0;
+    controllerPakPort = arg0;
     pad = getPadInput();
-    for (i = 0; i < controllerSlot; i++) {
+    for (i = 0; i < controllerPakPort; i++) {
         pad++;
     }
     textBufferCursor = &D_80093A94;
@@ -99,10 +99,10 @@ extern s32 padPakStatus[];
         D_800AF8A6 = 0;
         D_80093B72 = 1;
         clearPadBlockedMask();
-        sp38 = checkPadState(controllerSlot);
+        sp38 = checkPadState(controllerPakPort);
         if (sp38 == 0 || sp38 == 2) {
-            refreshPadPak(controllerSlot);
-            if (padPakStatus[controllerSlot] == 0) {
+            refreshPadPak(controllerPakPort);
+            if (padPakStatus[controllerPakPort] == 0) {
                 D_800AF8A4 = 4;
             } else {
                 D_80093A90 = 0;
@@ -131,7 +131,7 @@ extern s32 padPakStatus[];
             D_800AF8A6 = 0;
             D_80093B72 = 1;
             clearPadBlockedMask();
-            sp38 = checkPadState(controllerSlot);
+            sp38 = checkPadState(controllerPakPort);
             switch (sp38) {
             case 0:
             case 2:
@@ -182,11 +182,11 @@ extern s32 padPakStatus[];
                 }
             } else if (D_80093B66 != 0) {
                 D_80093B66 = 0;
-                D_80093B6C = getPadPakStatusForChannel(controllerSlot);
+                D_80093B6C = getPadPakStatusForChannel(controllerPakPort);
             } else if (promptChoice == 2) {
                 D_800AF8A4 = 0;
             } else {
-                sp38 = checkPadState(controllerSlot);
+                sp38 = checkPadState(controllerPakPort);
                 switch (sp38) {
                 case 1:
                     D_80093B71 = 1;
@@ -261,7 +261,7 @@ extern s32 padPakStatus[];
                 }
             } else if (D_80093B69 != 0) {
                 D_80093B69 = 0U;
-                D_80093B6C = getPadPakStatusForChannel(controllerSlot);
+                D_80093B6C = getPadPakStatusForChannel(controllerPakPort);
             } else if (pad->held & 0x1000) {
                 if (D_80093B6A == 0) {
                     D_800AF8A4 = 7;
@@ -301,7 +301,7 @@ extern s32 padPakStatus[];
                 } else if (pad->held & 0x1000) {
                     D_800AF8A4 = 7;
                 }
-            } else if (padPrimaryIndex[controllerSlot] >= 0x10 || lookupMenuSlot(controllerSlot) < 8) {
+            } else if (padPrimaryIndex[controllerPakPort] >= 0x10 || lookupMenuSlot(controllerPakPort) < 8) {
                 if ((pad->f2 & 0x1000) && (D_80093B73 == 0)) {
                     D_80093B72 = 0;
                     D_800AF8A4 = 2;
@@ -318,8 +318,8 @@ extern s32 padPakStatus[];
             break;
         case 1:
             D_80093B72 = 1;
-            refreshPadPak(controllerSlot);
-            if (padPakStatus[controllerSlot] == 0) {
+            refreshPadPak(controllerPakPort);
+            if (padPakStatus[controllerPakPort] == 0) {
                 D_80093B62 = 0;
                 D_800AF8A4 = 4;
             }
@@ -327,7 +327,7 @@ extern s32 padPakStatus[];
         case 2:
             D_80093B72 = 1;
             D_80093B73 = 1;
-            sp38 = checkPadState(controllerSlot);
+            sp38 = checkPadState(controllerPakPort);
             switch (sp38) {
             case 1:
                 D_80093B71 = 1;
@@ -355,7 +355,7 @@ extern s32 padPakStatus[];
                         D_80093B71 = 0;
                         D_800AF8A4 = 0;
                     }
-                } else if (padPrimaryIndex[controllerSlot] >= 0x10 || lookupMenuSlot(controllerSlot) < 8) {
+                } else if (padPrimaryIndex[controllerPakPort] >= 0x10 || lookupMenuSlot(controllerPakPort) < 8) {
                     D_80093B71 = 0;
                     D_800AF8A4 = 0;
                     D_80093B7B = 1U;
@@ -389,7 +389,7 @@ extern s32 padPakStatus[];
                             D_80093B71 = 0;
                             D_800AF8A4 = 0;
                         }
-                    } else if (padPrimaryIndex[controllerSlot] >= 0x10 || lookupMenuSlot(controllerSlot) < 8) {
+                    } else if (padPrimaryIndex[controllerPakPort] >= 0x10 || lookupMenuSlot(controllerPakPort) < 8) {
                         D_80093B71 = 0;
                         D_800AF8A4 = 0;
                         D_80093B7B = 1U;
@@ -405,9 +405,9 @@ extern s32 padPakStatus[];
         case 3:
             D_80093B72 = 1;
             D_800AF8A8 = updateMenuSelection();
-            func_80034CAC(controllerSlot, D_800AF8A8);
-            if (padPakStatus[controllerSlot] == 0) {
-                refreshPadPak(controllerSlot);
+            func_80034CAC(controllerPakPort, D_800AF8A8);
+            if (padPakStatus[controllerPakPort] == 0) {
+                refreshPadPak(controllerPakPort);
                 menuInputLocked = 0;
                 D_800AF8A4 = 2;
             }
@@ -451,24 +451,24 @@ extern s32 padPakStatus[];
             if (D_80093B70 == 1) {
                 setPrimColor(-1, -1, 0x5A, -1);
                 setTextDrawParams(1, 0, 0, 0, 0U, 1U, 0U);
-                addFormattedTextEntry(&D_80025F90, 0x34, 0x1E, 0, 0, 0, 0, 0, 0, 0);
-                addFormattedTextEntry(&D_80025FAC, 0x5E, 0x2D, 0, 0, 0, controllerSlot + 1, 0, 0, 0);
+                addFormattedTextEntry(&textControllerPakNotPresent, 0x34, 0x1E, 0, 0, 0, 0, 0, 0, 0);
+                addFormattedTextEntry(&gControllerSlotLabelFormat, 0x5E, 0x2D, 0, 0, 0, controllerPakPort + 1, 0, 0, 0);
                 setPrimColor(0x40, 0xAA, 0x19, -1);
-                addFormattedTextEntry(&D_80025FC0, 0x19, 0x5A, 0, 0, 0, 0, 0, 0, 0);
-                addFormattedTextEntry(&D_80025FE4, 0x8F, 0x78, 0, 0, 0, 0, 0, 0, 0);
-                addFormattedTextEntry(&D_80025FE8, 0x5D, 0x96, 0, 0, 0, 0, 0, 0, 0);
-                addFormattedTextEntry(&D_80025FF8, 0x39, 0xA5, 0, 0, 0, 0, 0, 0, 0);
+                addFormattedTextEntry(&textPleaseInsertValidControllerPak, 0x19, 0x5A, 0, 0, 0, 0, 0, 0, 0);
+                addFormattedTextEntry(&textOrSeparator, 0x8F, 0x78, 0, 0, 0, 0, 0, 0, 0);
+                addFormattedTextEntry(&textPressStartTo, 0x5D, 0x96, 0, 0, 0, 0, 0, 0, 0);
+                addFormattedTextEntry(&gTextContinueWithoutSaving, 0x39, 0xA5, 0, 0, 0, 0, 0, 0, 0);
             } else if (D_80093B70 == 2) {
                 setPrimColor(-1, -1, 0x5A, -1);
                 setTextDrawParams(1, 0, 0, 0, 0U, 1U, 0U);
-                addFormattedTextEntry(&D_80026010, 0x36, 0x37, 0, 0, 0, 0, 0, 0, 0);
-                addFormattedTextEntry(&D_80025FAC, 0x5E, 0x46, 0, 0, 0, controllerSlot + 1, 0, 0, 0);
+                addFormattedTextEntry(&gTextNewControllerPakPresent, 0x36, 0x37, 0, 0, 0, 0, 0, 0, 0);
+                addFormattedTextEntry(&gControllerSlotLabelFormat, 0x5E, 0x46, 0, 0, 0, controllerPakPort + 1, 0, 0, 0);
                 setPrimColor(0x40, 0xAA, 0x19, -1);
-                addFormattedTextEntry(&D_8002602C, 0x41, 0x8C, 0, 0, 0, 0, 0, 0, 0);
+                addFormattedTextEntry(&gTextPressStartToContinue, 0x41, 0x8C, 0, 0, 0, 0, 0, 0, 0);
             }
         }
         func_8004DD60();
-    } else if (controllerSlot == 0 && (pad->f2 & 0x1000)) {
+    } else if (controllerPakPort == 0 && (pad->f2 & 0x1000)) {
         D_80093A90 = 1;
     }
     if (D_80093B7A != 0) {

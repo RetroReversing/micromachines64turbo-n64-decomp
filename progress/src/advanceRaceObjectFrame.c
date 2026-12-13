@@ -1,9 +1,9 @@
 s32 refreshRaceObjectSlots();
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern u32 raceObjectFrameIndex;
 extern u32 gNodeTableCount;
 extern char D_80202840[];
-extern char raceObjects[];
+extern char gRaceObjects[];
 inline static int inline_fn(u32 arg0)
 {
   return (*(D_80202840 + arg0)) != 0;
@@ -17,14 +17,14 @@ void advanceRaceObjectFrame(void)
   s32 objectIndex;
   u32 temp_v0;
   objectIndex = 0;
-  if (raceObjectCount > 0)
+  if (gRaceObjectCount > 0)
   {
     do
     {
-      refreshRaceObjectSlots((((((objectIndex * 4) + objectIndex) * 8) - objectIndex) * 0x10) + raceObjects, raceObjectFrameIndex);
+      refreshRaceObjectSlots((((((objectIndex * 4) + objectIndex) * 8) - objectIndex) * 0x10) + gRaceObjects, raceObjectFrameIndex);
       objectIndex += 1;
     }
-    while (objectIndex < raceObjectCount);
+    while (objectIndex < gRaceObjectCount);
   }
   do
   {

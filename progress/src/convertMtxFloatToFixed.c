@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f32 D_80025CCC;
+extern f32 gMtxFixedPointScale;
 
 /* Converts a float 3x3 rotation and a translation vector into the N64 fixed-point Mtx layout (guMtxF2L-style). */ void convertMtxFloatToFixed(void *rotation, void *translation, void *mtxOut) {
     loop_goto_1:

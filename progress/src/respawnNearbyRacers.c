@@ -16,8 +16,8 @@ s32 playSfxAtPosition();
 s32 respawnCarOnTrack();
 s32 vec2LengthSquared();
 s32 updateRacerAnchorPoint();
-extern s32 raceObjectCount;
-extern char raceObjects[];
+extern s32 gRaceObjectCount;
+extern char gRaceObjects[];
 extern char racerPosX[];
 extern char racerPosZ[];
 extern char racerPosY[];
@@ -38,10 +38,10 @@ extern char D_80208308[];
     carZ = M2C_FIELD(car, s16 *, 0x262);
     carY = M2C_FIELD(car, s16 *, 0x264);
     i = 0;
-    if (i < raceObjectCount) {
+    if (i < gRaceObjectCount) {
         do {
             do { objOffset = ((((i * 4) + i) * 8) - i) * 0x10; } while (0);
-            other = objOffset + raceObjects;
+            other = objOffset + gRaceObjects;
             if (other != car) {
                 do { do { do { dy = carY - *(s32 *)(racerPosY + objOffset); } while (0); } while (0); } while (0);
                 if (dy < 0) {
@@ -54,6 +54,6 @@ extern char D_80208308[];
             }
             i += 1;
             
-        } while (i < raceObjectCount);
+        } while (i < gRaceObjectCount);
     }
 }

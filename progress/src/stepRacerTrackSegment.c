@@ -17,13 +17,13 @@ M2C_UNK updateRacerTrackSegment();                            /* extern */
 extern u16 gSegmentStepCount;
 extern s32 gRacerSegmentIndex;
 extern u16 D_800B84B8;
-extern s32 bestSegment;
+extern s32 nearestTrackSegment;
 
 /* Advances the racer to its best track segment; every fifth step calls advanceRacerShadowSamples and restarts the step count. */ void stepRacerTrackSegment(void) {
     u16 newStepCount;
 
     updateRacerTrackSegment();
-    gRacerSegmentIndex = bestSegment;
+    gRacerSegmentIndex = nearestTrackSegment;
     newStepCount = gSegmentStepCount + 1;
     gSegmentStepCount = newStepCount;
     if ((s16) newStepCount == 5) {

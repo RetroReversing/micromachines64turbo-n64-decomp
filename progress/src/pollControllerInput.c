@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 s32 savePrevPadState();
 s32 clearPadErrorBits();
 s32 osContGetReadData();
-extern char contPadData[];
+extern char contPadRawData[];
 extern char contStickState[];
 extern char contButtonState[];
 extern struct { s32 value; } contPollCount;
@@ -33,12 +33,12 @@ extern struct { u8 value; } contConnectedMask;
     void *buttonEntry;
     void *stickEntry;
 
-    osContGetReadData(contPadData);
+    osContGetReadData(contPadRawData);
     clearPadErrorBits();
     { port = 0; }
     do {
         if (((s32) contConnectedMask.value >> port) & 1) {
-            { { padEntry = (port * 6) + contPadData; } }
+            { { padEntry = (port * 6) + contPadRawData; } }
             { stickEntry = (port * 8) + contStickState; }
             buttonEntry = (port * 0x10) + contButtonState;
             if ((M2C_FIELD(padEntry, s8 *, 2)) >= 0xB) {

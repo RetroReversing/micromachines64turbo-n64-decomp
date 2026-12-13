@@ -15,10 +15,10 @@ s32 drawRaceRankList();
 s32 appendTextureStripCommands();
 extern char D_205C828[];
 extern char D_205C900[];
-extern char D_80027154[];
-extern char D_80027160[];
-extern s32 raceMode;
-extern u8 altSoundMode;
+extern char gDemoModeText[];
+extern char gPressStartText[];
+extern s32 gRaceMode;
+extern u8 gAltSoundMode;
 extern u8 D_80093277[];
 extern u8 D_80093284;
 extern u8 D_8009328D;
@@ -45,8 +45,8 @@ extern s16 D_800BD35E;
 extern s16 bannerSlotPosB;
 extern s16 D_800BD362;
 extern s16 D_800BD366;
-extern char sfxFrameTimers[];
-extern char sfxRepeatsLeft[];
+extern char sfxChannelFrameTimers[];
+extern char sfxChannelRepeatsLeft[];
 extern char D_800BD378[];
 extern char racerRankOrder[];
 extern u8 D_800BD39D;
@@ -145,7 +145,7 @@ typedef struct
   {
     drawHudBannerLabel(fadeMessageX, (s16) (fadeLevel * 0xE));
   }
-  if (raceMode != 1)
+  if (gRaceMode != 1)
   {
     drawRaceTimeHud(raceStopwatch, 0xAF, 0x14);
     var_s1 = 0x2D;
@@ -153,7 +153,7 @@ typedef struct
     {
       drawRacerHudBadge(D_800BD2D0);
     }
-    if (raceMode == 1)
+    if (gRaceMode == 1)
     {
       goto block_6;
     }
@@ -167,7 +167,7 @@ typedef struct
 
   }
 
-  if ((altSoundMode != 0) && ((countdownSfxArmed != 0) || (countdownTargetTime != 0x7FFFFFFF)))
+  if ((gAltSoundMode != 0) && ((countdownSfxArmed != 0) || (countdownTargetTime != 0x7FFFFFFF)))
   {
     temp_v1_10 = (*((M2CCommandPair **) (&gfxCursor)))++;
     *((s32 *) (((s8 *) temp_v1_10) + 0)) = 0xFD100000;
@@ -199,7 +199,7 @@ typedef struct
   temp_v0_3 = (*((M2CCommandPair **) (&gfxCursor)))++;
   *((s32 *) (((s8 *) temp_v0_3) + 0)) = 0xE7000000;
   *((s32 *) (((s8 *) temp_v0_3) + 4)) = 0;
-  if (raceMode == 1)
+  if (gRaceMode == 1)
   {
     if (gRacerCount == 2)
     {
@@ -238,9 +238,9 @@ typedef struct
       loop_0:
       {
         var_s3 = 0;
-        if ((*(sfxRepeatsLeft + (var_s1_2 & 0xFF))) != 0)
+        if ((*(sfxChannelRepeatsLeft + (var_s1_2 & 0xFF))) != 0)
         {
-          if (((u8) (*(sfxFrameTimers + (var_s1_2 & 0xFF)))) < 5U)
+          if (((u8) (*(sfxChannelFrameTimers + (var_s1_2 & 0xFF)))) < 5U)
           {
             var_s2 = *(D_800BD378 + (var_s1_2 & 0xFF));
           }
@@ -291,7 +291,7 @@ typedef struct
       }
     }
     reload_mode:
-    if (raceMode != 1)
+    if (gRaceMode != 1)
     {
       goto block_46;
     }
@@ -299,7 +299,7 @@ typedef struct
   else
   {
     block_46:
-    if ((altSoundMode == 0) && (D_80093284 == 0))
+    if ((gAltSoundMode == 0) && (D_80093284 == 0))
     {
       D_800BD319 = 0;
       var_a0_3 = D_80093277[0];
@@ -323,8 +323,8 @@ typedef struct
   if (D_8009328D != 0)
   {
     setTextDrawParams(2, 1, 0, 0, 0U, 0U, 0U);
-    addFormattedTextEntry(D_80027154, 0x6E, 0xA0, 0, 0, 0, 0, 0, 0, 0);
-    addFormattedTextEntry(D_80027160, 0x69, 0xB9, 0, 0, 0, 0, 0, 0, 0);
+    addFormattedTextEntry(gDemoModeText, 0x6E, 0xA0, 0, 0, 0, 0, 0, 0, 0);
+    addFormattedTextEntry(gPressStartText, 0x69, 0xB9, 0, 0, 0, 0, 0, 0, 0);
   }
   temp_v1_19 = (*((M2CCommandPair **) (&gfxCursor)))++;
   *((s32 *) (((s8 *) temp_v1_19) + 0)) = 0xE7000000;

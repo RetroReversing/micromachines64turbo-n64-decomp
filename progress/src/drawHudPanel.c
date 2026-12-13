@@ -11,7 +11,7 @@ typedef union
 } Gfx;
 extern Gfx *gfxCursor[];
 extern char *gameState;
-extern u8 hudFoundGroup;
+extern u8 hudFoundGroupIndex;
 extern s32 *D_80108140;
 extern s32 *D_80108144;
 extern char *raceHudBase;
@@ -55,7 +55,7 @@ extern s32 D_E07F8A0;
     }
     else
     {
-      switch (hudFoundGroup)
+      switch (hudFoundGroupIndex)
       {
         case 0: D_80108144 = &D_E04A4A0; D_80108140 = &D_E0418A0; break;
         case 1: D_80108144 = &D_E0532A0; D_80108140 = &D_E04A6A0; break;

@@ -1,18 +1,18 @@
 s32 spaceScriptSlotTimers();
 s32 transformPointByPose();
-extern u8 altSoundMode;
+extern u8 gAltSoundMode;
 extern char D_80095ED0[];
 extern char D_800964E8[];
 extern s32 scriptTimerStep;
 extern char scriptSlotTimers[];
 extern char scriptSlotActive[];
-extern char scriptSlotId[];
+extern char scriptSlotSourceId[];
 extern char scriptSlotParamX[];
 extern char scriptSlotParamY[];
 extern char scriptSlotParamZ[];
 extern char D_800B8594[];
 extern char data_802081A8[];
-extern char raceObjects[];
+extern char gRaceObjects[];
 inline static s8 *inline_fn(s16 *arg0)
 {
   return (s8 *) arg0;
@@ -66,7 +66,7 @@ void runObjectScript(s16 objIndex, s32 scriptId)
     switch (temp_v1)
     {
       case 2:
-        { u8 *bp = raceObjects; temp_s0 = bp + key * 0x270; }
+        { u8 *bp = gRaceObjects; temp_s0 = bp + key * 0x270; }
         *((s32 *) (inline_fn(temp_s0) + 0)) = (s32) ((*((s16 *) (inline_fn(temp_s1) + 2))) << 8);
         *((s32 *) (inline_fn(temp_s0) + 4)) = (s32) ((*((s16 *) (inline_fn(temp_s1) + 4))) << 8);
         *((s32 *) (inline_fn(temp_s0) + 8)) = (s32) ((*((s16 *) (inline_fn(temp_s1) + 6))) << 8);
@@ -111,7 +111,7 @@ void runObjectScript(s16 objIndex, s32 scriptId)
         break;
 
       case 6:
-        temp_s0 = (key * 0x270) + raceObjects;
+        temp_s0 = (key * 0x270) + gRaceObjects;
         temp2 = key * 0x18;
         *((s16 *) (scriptSlotParamX + temp2)) = (s16) (((temp_s1[1] - *(s32 *)(inline_fn(temp_s0) + 0xD4)) << 8) / temp_s1[4]);
         *((s16 *) (scriptSlotParamY + temp2)) = (s16) (((temp_s1[2] - *(s32 *)(inline_fn(temp_s0) + 0xD8)) << 8) / temp_s1[4]);
@@ -154,7 +154,7 @@ void runObjectScript(s16 objIndex, s32 scriptId)
 scan_repeat:
   {
     temp_v1_2 = ((var_s4 * 2) + var_s4) * 8;
-    if (((*(scriptSlotActive + temp_v1_2)) != 0) && ((*((s16 *) (scriptSlotId + temp_v1_2))) == source_id))
+    if (((*(scriptSlotActive + temp_v1_2)) != 0) && ((*((s16 *) (scriptSlotSourceId + temp_v1_2))) == source_id))
     {
       if ((var_s2 - video_base) < (*((s32 *) (scriptSlotTimers + temp_v1_2))))
       {
@@ -167,7 +167,7 @@ scan_repeat:
   }
 
   *((s32 *) (scriptSlotTimers + (((s16) ((u16) sp2E)) * 0x18))) = var_s2;
-  if (((((u32) ((sp36 - 0xB) & 0xFFFF)) < 2U) & (((s16) ((u16) sp2E)) == 0)) && (altSoundMode == 0))
+  if (((((u32) ((sp36 - 0xB) & 0xFFFF)) < 2U) & (((s16) ((u16) sp2E)) == 0)) && (gAltSoundMode == 0))
   {
     spaceScriptSlotTimers((s16) sp36);
   }

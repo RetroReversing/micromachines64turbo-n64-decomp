@@ -8,7 +8,7 @@ extern void setRacerRecoveryTarget(void *);
 extern void setRacerRecoveryTargetAtCurrentXY(void *);
 extern void serviceSoundObjectState(void *);
 extern void spawnRacerEffectObject(void *);
-extern s32 raceMode;
+extern s32 gRaceMode;
 extern s32 currentRacerIndex;
 extern s32 sequenceState;
 extern s32 sequenceTick;
@@ -38,8 +38,8 @@ extern IndexedRow scriptSlotTimers[];
     playerIndex = *(s16 *)((s8 *)vehicle + 0x216);
     clearSecondaryFadeSlot();
     collisionKind = collisionType;
-    if (raceMode == 1) {
-        if ((sequenceState >= 2) || ((sequenceState == raceMode) && (collisionKind != raceStage))) {
+    if (gRaceMode == 1) {
+        if ((sequenceState >= 2) || ((sequenceState == gRaceMode) && (collisionKind != raceStage))) {
             respawnCarOnTrack(vehicle, 1);
             return;
         }
@@ -140,7 +140,7 @@ extern IndexedRow scriptSlotTimers[];
     }
     releaseObjectFade(vehicle);
     releaseObjectSecondaryFade(vehicle);
-    if ((raceMode == 1) || (currentRacerIndex == *(s16 *)((s8 *)vehicle + 0x216))) {
+    if ((gRaceMode == 1) || (currentRacerIndex == *(s16 *)((s8 *)vehicle + 0x216))) {
         cameraLeashEnabled = 1;
     }
 }

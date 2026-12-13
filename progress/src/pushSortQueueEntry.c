@@ -19,11 +19,11 @@ extern f64 D_800CD9F8 __attribute__((aligned(8)));
 extern s32 sortQueueCount;
 extern u8 D_801005D3;
 extern char objectDepthTable[];
-extern char sortQueueObjects[];
+extern char sSortQueueItems[];
 typedef struct { u16 f0; u8 pad[46]; } Slot_801225EC;
 extern Slot_801225EC sortQueueFlags[];
 extern char sortQueueDepths[];
-extern char sortQueueKinds[];
+extern char sSortQueueKinds[];
 typedef struct { s32 w[4]; } Vec4;
 
 /* Appends an object to the sort queue with its depth key and kind, then copies its vertex vectors into a table slot. */ void pushSortQueueEntry(s32 objectId, s32 srcVecs, s32 vecCount) {
@@ -42,10 +42,10 @@ typedef struct { s32 w[4]; } Vec4;
     depthKey = (s32) adjustSortKey(objectId, (f32) depthKey);
     entryOffset = sortQueueCount * 0x30;
     sortQueueFlags[sortQueueCount].f0 = 0;
-    entry = entryOffset + sortQueueObjects;
+    entry = entryOffset + sSortQueueItems;
     queueOffset = sortQueueCount * 8;
     *(f32 *)(sortQueueDepths + queueOffset) = (f32) ((f64) (f32) depthKey + D_800CD9F8);
-    *(sortQueueKinds + queueOffset) = D_801005D3;
+    *(sSortQueueKinds + queueOffset) = D_801005D3;
     (*(s32 *)((s8 *)entry + 0x20)) = objectId;
     (*(s32 *)((s8 *)entry + 0x28)) = vecCount;
     getViewTransform(entry, depthKey);

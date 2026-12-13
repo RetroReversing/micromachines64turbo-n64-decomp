@@ -2,7 +2,7 @@ s32 fixedSin12();
 s32 fixedCos12();
 s32 atan2Angle();
 s32 vec2LengthSquared();
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern char D_802081E4[];
 extern char D_802081E6[];
 extern char racerPosX[];
@@ -32,7 +32,7 @@ void steerRaceObjectsToward(void *targetPos)
   s32 cosStep;
   s32 sinStep;
   objIndex = 0;
-  if (objIndex < raceObjectCount)
+  if (objIndex < gRaceObjectCount)
   {
     do
     {
@@ -79,6 +79,6 @@ void steerRaceObjectsToward(void *targetPos)
         objIndex += 1;
       }
     }
-    while (objIndex < raceObjectCount);
+    while (objIndex < gRaceObjectCount);
   }
 }

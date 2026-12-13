@@ -1,8 +1,8 @@
-extern f32 D_800277A8;
-extern f32 D_800277AC;
-extern f32 D_800277B0;
-extern f32 D_800277B4;
-extern f32 D_800277B8;
+extern f32 gSynVoiceDefaultLevel;
+extern f32 gSynVoiceDefaultFraction;
+extern f32 gSynVoiceDefaultUnity;
+extern f32 gSynVoiceDefaultInv255;
+extern f32 gSynVoiceDefaultRecip15;
 extern s32 D_800CCF44;
 extern s32 gPrimaryRecord;
 extern s32 assetSegmentBase;
@@ -72,12 +72,12 @@ void initSynVoice(s8 *voice) {
     R->fA0 = 0xFFFF;
     R->fCC = 0xFF;
     R->fBE = 0xFF;
-    R->f28 = D_800277A8;
+    R->f28 = gSynVoiceDefaultLevel;
     R->f9C = R->fA8 = (s16)(0x6000 / (s32)D_800CCF44);
     R->f9A = 1;
     R->fD3 = 0x7F;
     R->fBC = 0x7F;
-    R->f6C = D_800277AC;
+    R->f6C = gSynVoiceDefaultFraction;
     R->fBD = 0x40;
     R->fA2 = 1;
     R->fA4 = 1;
@@ -87,13 +87,13 @@ void initSynVoice(s8 *voice) {
     R->f98 = 0x80;
     R->fBF = 1;
     R->fC6 = 1;
-    R->f58 = D_800277B0;
+    R->f58 = gSynVoiceDefaultUnity;
     R->fC1 = 0x7F;
     R->fC7 = 0xFF;
-    R->f5C = D_800277B4;
+    R->f5C = gSynVoiceDefaultInv255;
     R->fC2 = 0x7F;
     R->fC8 = 0xF;
-    R->f60 = D_800277B8;
+    R->f60 = gSynVoiceDefaultRecip15;
     R->f7C = gPrimaryRecord ? gPrimaryRecord : assetSegmentBase;
     R->fC9 = savedFlagC9;
 }

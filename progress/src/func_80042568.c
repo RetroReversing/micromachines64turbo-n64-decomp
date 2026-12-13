@@ -25,7 +25,7 @@ M2C_UNK initTrackObject(M2C_UNK, u16 *, s16 *);       /* extern */
 M2C_UNK addMissileTrackEntry(u16, s16 *, s16 *);           /* extern */
 s32 func_8012C9E0(s32, s32);                        /* extern */
 s16 *func_8012D90C();                               /* extern */
-extern s32 raceHudPage;
+extern s32 gRaceHudPage;
 extern s32 gHeadingAngle;
 extern s32 gElevationAngle;
 extern s8 D_800AD1D6;
@@ -403,13 +403,13 @@ room_byte:
                     copyStreamBytes(&unksp1E, temp_s2_21, 2);
                     unksp1E = readLittleEndianBytes(&unksp1E, 2);
                     temp_s2_22 = temp_s2_21 + 2;
-                    if (raceHudPage == 0xD) {
+                    if (gRaceHudPage == 0xD) {
                         if ((u16) unksp1E == 0x24) {
                             D_800B2D08 = 0;
                             D_800B2D0A = 0;
                         }
                     }
-                    if (raceHudPage == 0x21) {
+                    if (gRaceHudPage == 0x21) {
                         unksp1E = remapCharCode((u16) unksp1E);
                     }
                     if (unksp1E == 0x24) {
@@ -438,7 +438,7 @@ block_45:
                         M2C_FIELD(temp_v0_3, s16 *, 0x6C) = readLittleEndianBytes(temp_s0_15, 2);
                         var_s2_7 = temp_s2_24 + 2;
                         if (((unksp1E == 0x34) | (unksp1E == 0x2C)) != 0) {
-                            if ((raceHudPage / 10) == 3) {
+                            if ((gRaceHudPage / 10) == 3) {
                                 M2C_FIELD(temp_v0_3, s8 *, 0x6F) = 0;
                             } else {
                                 goto block_49;
@@ -447,10 +447,10 @@ block_45:
 block_49:
                             M2C_FIELD(temp_v0_3, s8 *, 0x6F) = 1;
                         }
-                        if (raceHudPage == 0x4B && unksp1E == 5) var_v0 = 500;
-                        else if (raceHudPage / 10 == 7 && unksp1E == 0x24) var_v0 = 250;
-                        else if (raceHudPage == 0x22 && unksp1E == 0x25) var_v0 = 340;
-                        else if (raceHudPage / 10 != 3 || unksp1E != 0x13) var_v0 = 100;
+                        if (gRaceHudPage == 0x4B && unksp1E == 5) var_v0 = 500;
+                        else if (gRaceHudPage / 10 == 7 && unksp1E == 0x24) var_v0 = 250;
+                        else if (gRaceHudPage == 0x22 && unksp1E == 0x25) var_v0 = 340;
+                        else if (gRaceHudPage / 10 != 3 || unksp1E != 0x13) var_v0 = 100;
                         else var_v0 = 500;
 object_value:
                         M2C_FIELD(temp_v0_3, s16 *, 0x70) = var_v0;

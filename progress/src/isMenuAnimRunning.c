@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char gHudSlots[];
+extern char hudSlotRecords[];
 
 /* Returns TRUE while a HUD slot's counter (offset 0x22) is still below its target (offset 0x02); a flagged slot (offset 0x10) gets a 3-step grace window. */ s32 isMenuAnimRunning(s32 slotIndex) {
     void *slot;
 
-    slot = ((slotIndex & 0xFF) * 0x24) + gHudSlots;
+    slot = ((slotIndex & 0xFF) * 0x24) + hudSlotRecords;
     if (M2C_FIELD(slot, u8 *, 0x10) != 0) {
         return (s32) M2C_FIELD(slot, u16 *, 0x22) < (M2C_FIELD(slot, u16 *, 2) + 3);
     }

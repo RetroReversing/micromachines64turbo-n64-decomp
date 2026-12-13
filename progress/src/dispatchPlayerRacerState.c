@@ -1,4 +1,4 @@
-extern u8 altSoundMode;
+extern u8 gAltSoundMode;
 extern s16 slotAltIds[];
 s16 startPositionalSound();
 void setActiveSoundBank();
@@ -45,7 +45,7 @@ void dropRacerSideMarker();
             dropRacerSideMarker(racer);
             return;
         default:
-            if (*(s16 *)(racer + 0x11C) == 0xE && altSoundMode == 0) {
+            if (*(s16 *)(racer + 0x11C) == 0xE && gAltSoundMode == 0) {
                 spawnExhaustEffect(racer);
                 return;
             }

@@ -24,7 +24,7 @@ extern M2C_UNK D_20CC580;
 extern M2C_UNK D_20CCC40;
 extern u8 *gfxCursor;
 extern void *renderState;
-extern u8 hudSlots;
+extern u8 gHudSlots;
 extern M2C_UNK D_8012BCF8;
 extern f32 D_80222D20;
 extern f64 D_80222D28;
@@ -136,7 +136,7 @@ typedef struct { s32 v[12]; } RacerSetupX;
         s16 *key;
         RacerSetupX *rbase;
         s16 *kbase;
-        slot = &((HudSlotX *)&hudSlots)[arg6];
+        slot = &((HudSlotX *)&gHudSlots)[arg6];
         rbase = (RacerSetupX *)&D_80228734_code_80222D60;
         rs = rbase + arg6;
         kbase = (s16 *)&D_802286A8_code_80222D60;
@@ -151,7 +151,7 @@ typedef struct { s32 v[12]; } RacerSetupX;
                 D_802286B8[arg6] = 0;
             }
         }
-        updateHudAnimation(&hudSlots + (((((arg6 << 1) + arg6) << 3) - arg6) << 7));
+        updateHudAnimation(&gHudSlots + (((((arg6 << 1) + arg6) << 3) - arg6) << 7));
     }
     temp_s0 = M2C_FIELD(renderState, s32 *, 0x11308);
     M2C_FIELD(renderState, s32 *, 0x11308) = (s32) (temp_s0 + 0x40);
@@ -470,7 +470,7 @@ block_24:
         M2C_FIELD(temp_v1_26, M2C_UNK **, 4) = &D_2091DD0; }
         break;
     default:
-        var_a0_2 = (arg6 * 0xB80) + &hudSlots;
+        var_a0_2 = (arg6 * 0xB80) + &gHudSlots;
         {
         drawObjectPartsWide(var_a0_2);break;}
     }

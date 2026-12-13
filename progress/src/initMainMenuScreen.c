@@ -27,7 +27,7 @@ extern u8 menuItems[];
 extern M2C_UNK D_800BBCE0;
 extern u8 mainMenuState[];
 extern M2C_UNK raceEndPanelImage;
-extern s32 prevPadPressed;
+extern s32 mainMenuPrevPadPressed;
 extern M2C_UNK menuItemCursors;
 extern M2C_UNK D_801254C8;
 extern M2C_UNK D_801254F0;
@@ -38,7 +38,7 @@ extern M2C_UNK D_80125568;
 /* Sets up the main menu: resets input state, loads localized labels, initializes HUD panels and six menu entries, and starts the slide-in animations. */ void initMainMenuScreen(void) {
     s32 entryIndex;
 
-    prevPadPressed = 0xFFFF;
+    mainMenuPrevPadPressed = 0xFFFF;
     entryIndex = 0;
     clearMenuConfirmFlag();
     localPlayerSlot = 0;

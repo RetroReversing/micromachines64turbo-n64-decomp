@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 resetGameStateIfNeeded();
-extern s32 raceMode;
-extern s8 altSoundMode;
+extern s32 gRaceMode;
+extern s8 gAltSoundMode;
 extern s32 D_8009326C;
 extern s32 racersFinished;
-extern s32 raceHudPage;
+extern s32 gRaceHudPage;
 extern s8 D_8009328D;
 extern s8 D_8009328E;
 extern void *gameState;
@@ -30,7 +30,7 @@ extern char hudEntryKeys[];
     resetGameStateIfNeeded(0);
     racersFinished = (s32) M2C_FIELD(gameState, u8 *, 0x6E);
     D_8009326C = (s32) M2C_FIELD(gameState, u8 *, 0x6F);
-    raceHudPage = (s32) *(hudEntryKeys + M2C_FIELD(gameState, u8 *, 0x72));
+    gRaceHudPage = (s32) *(hudEntryKeys + M2C_FIELD(gameState, u8 *, 0x72));
     D_8009328D = M2C_FIELD(gameState, s8 *, 0x68) > 0;
     raceType = M2C_FIELD(gameState, u8 *, 0x70);
     switch (raceType) {
@@ -38,13 +38,13 @@ extern char hudEntryKeys[];
     case 3:
     case 4:
     case 11:
-        altSoundMode = 1;
-        raceMode = 0;
+        gAltSoundMode = 1;
+        gRaceMode = 0;
         break;
     case 0:
     case 10:
-        altSoundMode = 0;
-        raceMode = 0;
+        gAltSoundMode = 0;
+        gRaceMode = 0;
         break;
     case 1:
     case 5:
@@ -52,8 +52,8 @@ extern char hudEntryKeys[];
     case 7:
     case 8:
     case 9:
-        altSoundMode = 0;
-        raceMode = 1;
+        gAltSoundMode = 0;
+        gRaceMode = 1;
         break;
     }
     flag = 0;

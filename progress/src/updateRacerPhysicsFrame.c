@@ -32,8 +32,8 @@ M2C_UNK spawnDustPuff(s16, s16, s16, M2C_UNK);      /* extern */
 M2C_UNK emitRacerMarkEdge(void *, s16, M2C_UNK);        /* extern */
 M2C_UNK updateHudPagePursuits(void *);                      /* extern */
 s32 func_8012DDF0(void *, s32);                     /* extern */
-extern u8 altSoundMode;
-extern s32 raceObjectCount;
+extern u8 gAltSoundMode;
+extern s32 gRaceObjectCount;
 extern u8 cheatToggle2;
 extern u8 racePhysicsActive;
 extern s32 D_80094194;
@@ -141,7 +141,7 @@ int abs(int);
         }
         M2C_FIELD(racer, s16 *, 0x96) = 0;
         if (M2C_FIELD(racer, u8 *, 0x99) == 0) {
-            if (altSoundMode == 0) {
+            if (gAltSoundMode == 0) {
                 if (M2C_FIELD(racer, s16 *, 0x120) != 0) {
 
                 } else {
@@ -162,13 +162,13 @@ block_34:
         var_v0 = (M2C_FIELD(racer, u8 *, 0xA0) != 0) || ((u8)projectObjectToScreen(racer + 0x3C, racer + 0xC2, racer + 0x99, sensorState, racer + 0xD4) != 0);
         if (var_v0 != 0) {
             if (M2C_FIELD(racer, s32 *, 0x1CC) == 6) {
-                if ((M2C_FIELD(racer, u8 *, 0x9B) != 0) && (M2C_FIELD(racer, u8 *, 0x99) != 0) && ((altSoundMode == 0) || (M2C_FIELD(racer, s16 *, 0x216) <= 0)) && ((temp_v1_2 = (u16) M2C_FIELD(racer, s16 *, 0x11C), temp_s1_2 = racer + 0xD4, (((u32) (temp_v1_2 - 5) < 2U) != 0)) || ((((s16) temp_v1_2 == 0x11) | ((s16) temp_v1_2 == 10)) != 0))) {
+                if ((M2C_FIELD(racer, u8 *, 0x9B) != 0) && (M2C_FIELD(racer, u8 *, 0x99) != 0) && ((gAltSoundMode == 0) || (M2C_FIELD(racer, s16 *, 0x216) <= 0)) && ((temp_v1_2 = (u16) M2C_FIELD(racer, s16 *, 0x11C), temp_s1_2 = racer + 0xD4, (((u32) (temp_v1_2 - 5) < 2U) != 0)) || ((((s16) temp_v1_2 == 0x11) | ((s16) temp_v1_2 == 10)) != 0))) {
                     playSfxAtPosition(0x37, 0, 0x80, temp_s1_2);
                     var_a1 = 0x1F4;
-                    if (raceObjectCount >= 3) {
+                    if (gRaceObjectCount >= 3) {
                         emitRacerMarkEdge(temp_s1_2, var_a1, 0);
                     } else {
-                        var_a1 = 0x1F4 - (raceObjectCount * 0x32);
+                        var_a1 = 0x1F4 - (gRaceObjectCount * 0x32);
                         emitRacerMarkEdge((racer + 0xD4), var_a1, 0);
                     }
                 }

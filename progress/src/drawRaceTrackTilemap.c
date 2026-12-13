@@ -16,16 +16,16 @@ s32 osVirtualToPhysical(s32);
 void buildSpriteVertexBlock(s32, u8 *, s16, s32, s32, u8 *);
 extern M2C_UNK trackTileTextures;
 extern M2C_UNK D_2072380;
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern void *gfxCursor;
 extern void *renderState;
-extern u8 racerMarkerColor;
+extern u8 racerMarkerRgba;
 typedef struct { u16 f0; u8 pad[622]; } Slot_8020827E;
 extern Slot_8020827E racerRecords[];
 extern u16 racerTrackX[];
 extern u16 racerTrackY[];
-extern u8 racerActiveFlags[];
-extern u8 racerTileCounts[];
+extern u8 gRacerActiveFlags[];
+extern u8 gRacerTileCounts[];
 
 /* Appends the track-tile display-list commands for each active racer whose track position falls inside the clip band. */ /* Draws track tiles for visible players and sets up their render data. */ void drawRaceTrackTilemap(s16 clipTop, s16 clipBottom) {
     struct {
@@ -112,11 +112,11 @@ extern u8 racerTileCounts[];
     M2C_FIELD(cmdB, s32 *, 0) = 0xE7000000;
     M2C_FIELD(cmdB, s32 *, 4) = 0;
     playerIndex = 0;
-    if (raceObjectCount > 0) {
+    if (gRaceObjectCount > 0) {
         do {
             playerDataOffset = (playerIndex & 0xFF) * 0x270;
-            if (racerActiveFlags[playerDataOffset] == 1) {
-                tileIndex = racerTileCounts[playerDataOffset];
+            if (gRacerActiveFlags[playerDataOffset] == 1) {
+                tileIndex = gRacerTileCounts[playerDataOffset];
                 rawTileCount = tileIndex & 0xFF;
                 if (((rawTileCount == 0) | (rawTileCount >= 9U)) != 0) {
                     tileIndex = 8;
@@ -161,7 +161,7 @@ extern u8 racerTileCounts[];
                         M2C_FIELD(renderState, s32 *, 0x1130C) = (s32) (framebufferAddress + 0x40);
                         physFramebufferAddress = osVirtualToPhysical(framebufferAddress);
                         displayListFramebufferAddress = (physFramebufferAddress - osVirtualToPhysical(M2C_FIELD(&gfxCursor, s32 *, 0x1C))) + 0x01000000;
-                        buildSpriteVertexBlock((s32)&__repair_frame, &racerMarkerColor, 0x46, 0x20, 0x18, framebufferAddress);
+                        buildSpriteVertexBlock((s32)&__repair_frame, &racerMarkerRgba, 0x46, 0x20, 0x18, framebufferAddress);
                         cmd15 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
                         M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = cmd15 + 8;
                         M2C_FIELD(cmd15, s32 *, 0) = 0x0400103F;
@@ -174,7 +174,7 @@ extern u8 racerTileCounts[];
                 }
             }
             playerIndex += 1;
-        } while ((playerIndex & 0xFF) < raceObjectCount);
+        } while ((playerIndex & 0xFF) < gRaceObjectCount);
     }
     cmd17 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
     M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = cmd17 + 8;

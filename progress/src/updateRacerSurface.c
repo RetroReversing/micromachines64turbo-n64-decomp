@@ -1,4 +1,4 @@
-extern u8 surfaceTypeTable[][16];
+extern u8 gSurfaceTypeTable[][16];
 extern u8 surfaceCellMap[][64];
 
 /* Looks up the surface type under the racer's position in the track cell map and stores it in the racer's surface field. */ void updateRacerSurface(void *racer) {
@@ -11,6 +11,6 @@ extern u8 surfaceCellMap[][64];
     s32 scaledZ = *(s16 *)((char *)racer + 0x102) * 8;
     s32 cellZ = scaledZ / *(s32 *)((char *)trackData + 0x84);
     u32 surfaceType = surfaceCellMap[mapId][(cellX << 3) + cellZ];
-    surfaceType = surfaceTypeTable[tableId][surfaceType];
+    surfaceType = gSurfaceTypeTable[tableId][surfaceType];
     *(s16 *)((char *)racer + 0x166) = surfaceType;
 }

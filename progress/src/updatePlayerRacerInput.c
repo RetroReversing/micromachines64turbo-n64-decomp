@@ -11,7 +11,7 @@ void dispatchPlayerRacerState(void *);
 void releaseSecondaryFadeIfInactive(void *);
 void dispatchRacerEffectState(void *);
 void drainRacerEffectState(void *);
-extern u8 altSoundMode;
+extern u8 gAltSoundMode;
 extern s8 cameraAssistSuppressed;
 extern u8 D_8009400E;
 extern u8 racePhysicsActive;
@@ -98,7 +98,7 @@ inline static s32 inline_fn23(s32 arg0)
     sp10[1] = *((u16 *) (((char *) temp_v0) + 0x16));
   }
   buttons = (-(inputLocked == 0)) & getMappedPadButtons(*((s16 *) (((char *) arg0) + 0x216)));
-  if (altSoundMode != 0)
+  if (gAltSoundMode != 0)
   {
     if ((*((s16 *) (((char *) arg0) + 0x216))) == 0)
     {

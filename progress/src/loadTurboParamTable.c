@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 s32 func_80028B4C(s32 *, s32, s32);     /* extern */
 s32 func_80028BDC(s32);                         /* extern */
 s16 readRomTextParam(s32);                         /* extern */
-extern s32 D_800266F0;
+extern s32 gTurboParamFileName;
 extern s32 gTurboParamTable;
-extern s32 romReadPos;
+extern s32 romParamReadPos;
 extern u8 gTurboParamEndFlag;
 
 /* Opens the turbo parameter file and reads 5-halfword records into gTurboParamTable until the end flag is set, then closes it. */ void loadTurboParamTable(void) {
@@ -26,7 +26,7 @@ extern u8 gTurboParamEndFlag;
     s16 firstValue;
 
     dest = &gTurboParamTable;
-    romReadPos = func_80028B4C(&D_800266F0, 0, 0);
+    romParamReadPos = func_80028B4C(&gTurboParamFileName, 0, 0);
     firstValue = readRomTextParam(0x3B);
     do {
         M2C_FIELD(dest, s16 *, 0) = firstValue;
@@ -42,5 +42,5 @@ extern u8 gTurboParamEndFlag;
         firstValue = readRomTextParam(paramKind);
         dest += 5;
     } while (gTurboParamEndFlag == 0);
-    func_80028BDC(romReadPos);
+    func_80028BDC(romParamReadPos);
 }

@@ -1,4 +1,4 @@
-extern s32 raceHudPage;
+extern s32 gRaceHudPage;
 extern s16 hudSortBias;
 extern s16 D_801DDC70;
 extern s16 D_801DDD3C;
@@ -12,7 +12,7 @@ extern s16 D_801DE06C;
     s32 pageLimitInt;
     s16 belowLimit;
 
-    switch (raceHudPage) {
+    switch (gRaceHudPage) {
     case 11:
         pageLimit = D_801DDE08;
         belowLimit = (*(s16 *)((s8 *)racer + 0x2C)) < pageLimit;

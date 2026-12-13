@@ -17,7 +17,7 @@ s32 osVirtualToPhysical(s32);                             /* extern */
 s32 gfxEmitFrameSetup(s32, s32);            /* extern */
 extern s32 gfxCursor;
 extern void *renderState;
-extern s32 currentMatrix;
+extern s32 sCurrentMatrix;
 
 /* Builds the transform matrix for an object and appends the matrix display-list commands to the graphics cursor. */ void emitObjectMatrixCmd(void *obj, s32 arg1, s32 arg2) {
     s16 sp10[3];
@@ -38,13 +38,13 @@ extern s32 currentMatrix;
     sp10[1] = 0x100;
     sp10[2] = 0x100;
     matrixSlot = (*(s32 *)((s8 *)renderState + 0x11308));
-    currentMatrix = matrixSlot;
+    sCurrentMatrix = matrixSlot;
     (*(s32 *)((s8 *)renderState + 0x11308)) = (s32) ((*(s32 *)((s8 *)renderState + 0x11308)) + 0x40);
     buildTransformMatrix(sp20, sp18, sp10, matrixSlot);
     dlPtr = (*(s32 **)((s8 *)&gfxCursor + 0));
     (*(s32 **)((s8 *)&gfxCursor + 0)) = (void *) (dlPtr + 8);
     (*(s32 *)((s8 *)dlPtr + 0)) = 0x01060040;
-    physAddr = osVirtualToPhysical(currentMatrix);
+    physAddr = osVirtualToPhysical(sCurrentMatrix);
     (*(s32 *)((s8 *)dlPtr + 4)) = (s32) ((physAddr - osVirtualToPhysical((*(s32 *)((s8 *)&gfxCursor + 0x1C)))) + 0x01000000);
     gfxEmitFrameSetup(arg1, arg2);
     dlEnd = (*(s32 **)((s8 *)&gfxCursor + 0));

@@ -3,7 +3,7 @@ void loadTransformMatrix(void *);
 void setTransformOrigin(void *);
 void transformPointByMatrix(void *, void *);
 void *multiplyViewTransform(void *, void *);
-extern s32 viewCamera;
+extern s32 gViewCamera;
 extern s32 D_800B2690;
 extern s32 D_800B26B0;
 extern s32 D_800B26D0;
@@ -38,7 +38,7 @@ s32 projectObjectToScreen(u16 *screenPos, u16 *screenOffset, s8 *visibleFlag, u8
     buildRotationMatrix(localPos, &D_800B26D0);
     screenOffset[1] = *((u16 *) (objRec + 0x24));
     screenOffset[0] = *((u16 *) (objRec + 0x22));
-    setTransformOrigin(&viewCamera);
+    setTransformOrigin(&gViewCamera);
     loadTransformMatrix(&D_800B26B0);
     transformPointByMatrix(screenPos, &projResult);
     depth = projResult.w;
@@ -68,7 +68,7 @@ s32 projectObjectToScreen(u16 *screenPos, u16 *screenOffset, s8 *visibleFlag, u8
   else
   {
     s32 depth;
-    do { setTransformOrigin(&viewCamera); loadTransformMatrix((s32 *) ((*((u8 **) (objRec + 0x14))) + 0x38)); transformPointByMatrix(screenPos, &projResult); depth = projResult.w; if (depth < 0) { depth = -depth; } if (depth < 0x258) { *visibleFlag = 1; depth = 3; } else { *visibleFlag = 1; behindFlag = 1; depth = (-projResult.w) / 3; } projResult.w = depth; objData = *((u8 **) (objRec + 0x14)); } while (0);
+    do { setTransformOrigin(&gViewCamera); loadTransformMatrix((s32 *) ((*((u8 **) (objRec + 0x14))) + 0x38)); transformPointByMatrix(screenPos, &projResult); depth = projResult.w; if (depth < 0) { depth = -depth; } if (depth < 0x258) { *visibleFlag = 1; depth = 3; } else { *visibleFlag = 1; behindFlag = 1; depth = (-projResult.w) / 3; } projResult.w = depth; objData = *((u8 **) (objRec + 0x14)); } while (0);
     screenOffset[1] = -(*((u16 *) (objData + 0xA)));
     screenOffset[0] = -(*((u16 *) (objData + 0x8)));
     loadTransformMatrix((*((u8 **) (objRec + 0x14))) + 0x58);

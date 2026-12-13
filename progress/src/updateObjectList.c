@@ -32,7 +32,7 @@ M2C_UNK updateRaceIntroCamera(void *);                      /* extern */
 M2C_UNK updateTimedObject(void *);                      /* extern */
 M2C_UNK updateRotatingMarker(void *);                      /* extern */
 extern u8 gBlinkPhase;
-extern u8 gBlinkCounter;
+extern u8 objectBlinkCounter;
 extern void *gObjectListHead;
 
 /* Runs one frame of the object list: advances the blink phase every few frames, then calls each object's type-specific update, following each object's next pointer. */
@@ -43,16 +43,16 @@ void updateObjectList(void) {
     void *obj;
     int phaseToggle;
 
-    if (gBlinkCounter == 0) {
+    if (objectBlinkCounter == 0) {
       u8 newCounter;
         phaseToggle = 1 - gBlinkPhase;
         gBlinkPhase = phaseToggle;
         newCounter = 3;
-      gBlinkCounter = newCounter;
+      objectBlinkCounter = newCounter;
     } else {
       u8 decrCounter;
-        decrCounter = gBlinkCounter - 1;
-      gBlinkCounter = decrCounter;
+        decrCounter = objectBlinkCounter - 1;
+      objectBlinkCounter = decrCounter;
     }
     
     obj = gObjectListHead;

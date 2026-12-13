@@ -1,6 +1,6 @@
 s32 releaseSlot(), spawnSceneObject(), getCollisionNodeId(), isRaceHudEntryVisible(), loadTransformMatrix(), setTransformOrigin(), transformPointByMatrix(), projectPointToScreen();
-extern s32 raceHudPage, D_80094430, D_80094450, D_80094454, D_80094458, D_80132834;
-extern char viewCamera[];
+extern s32 gRaceHudPage, D_80094430, D_80094450, D_80094454, D_80094458, D_80132834;
+extern char gViewCamera[];
 extern void *collisionNodeList;
 extern char D_802028C4[], slotCounts[], D_802028D0[], D_802028D9[], D_802028DC[], D_802028E8[];
 #define W(p,o) (*(s32 *)((s8 *)(p)+(o)))
@@ -21,7 +21,7 @@ void updateRaceHudMarkers(void *arg0) {
   sp38[0] = *((u16 *) (((s8 *) arg0) + 0x16));
   sp38[1] = *((volatile u16 *) (((s8 *) arg0) + 0x1A));
   sp38[2] = *((volatile u16 *) (((s8 *) arg0) + 0x1E));
-  setTransformOrigin(viewCamera);
+  setTransformOrigin(gViewCamera);
   loadTransformMatrix(arg0);
   transformPointByMatrix(sp38, scratch.b);
   setTransformOrigin(scratch.a);
@@ -57,37 +57,37 @@ try_create:
               ENTRY(slotCounts,s32,INDEX*0x54) = H(obj,0x6c);
               ENTRY(D_802028D9,u8,INDEX*0x54) = B(obj,0x6f);
               ENTRY(D_802028E8,u8,INDEX*0x54) = B(obj,0x74);
-              if (raceHudPage == 0x20) {
+              if (gRaceHudPage == 0x20) {
                 if (KIND == 0x28) { ADJUST(0x14); }
                 else if (KIND == 0x33) { ADJUST(0x14); }
-              } else if (raceHudPage == 0x3e) {
+              } else if (gRaceHudPage == 0x3e) {
                 if (KIND == 2) ADJUST(9);
-              } else if (raceHudPage == 0x36) {
+              } else if (gRaceHudPage == 0x36) {
                 if (KIND == 0x30) ADJUST(0xf);
-              } else if (raceHudPage == 0x23) {
+              } else if (gRaceHudPage == 0x23) {
                 if (KIND == 0x1b) ADJUST(0x14);
                 if (KIND == 0x28) ADJUST(0x14);
-              } else if (raceHudPage == 0x21) {
+              } else if (gRaceHudPage == 0x21) {
                 if (KIND == 0x28) ADJUST(0x14);
-              } else if (raceHudPage == 7) {
+              } else if (gRaceHudPage == 7) {
                 if ((u32)(KIND - 5) < 3U) ADJUST(0xf);
-              } else if (raceHudPage == 0x4b) {
+              } else if (gRaceHudPage == 0x4b) {
                 if (KIND == 0x3c) ADJUST(0x19);
-              } else if (raceHudPage == 0xe) {
+              } else if (gRaceHudPage == 0xe) {
                 if (KIND == 0x15) ADJUST(0x23);
                 if (KIND == 0x29) ADJUST(0x19);
-              } else if (raceHudPage == 0x22) {
+              } else if (gRaceHudPage == 0x22) {
                 s32 kind = KIND;
                 if (kind == 0x28) { ADJUST(0x19); }
                 else if ((u32)(kind - 0xe) < 2U) { ADJUST(0x19); }
-              } else if (raceHudPage == 0x34) {
+              } else if (gRaceHudPage == 0x34) {
                 if (KIND == 0xa) ADJUST(0x14);
-              } else if (raceHudPage == 0x49) {
+              } else if (gRaceHudPage == 0x49) {
                 if (KIND == 0x13) ADJUST(-0x14);
               }
-              if (raceHudPage == 0x1f && KIND == 0x28) ADJUST(0x19);
-              if (raceHudPage == 0x25 && KIND == 0x28 && H(obj,8) >= 0x1771) ADJUST(-3);
-              if (raceHudPage == 0x17 && KIND == 0x16 && (u32)((u16)H(obj,8)-1) < 0x3e7 && (u32)((u16)H(obj,10)-1) < 0x7cf) {
+              if (gRaceHudPage == 0x1f && KIND == 0x28) ADJUST(0x19);
+              if (gRaceHudPage == 0x25 && KIND == 0x28 && H(obj,8) >= 0x1771) ADJUST(-3);
+              if (gRaceHudPage == 0x17 && KIND == 0x16 && (u32)((u16)H(obj,8)-1) < 0x3e7 && (u32)((u16)H(obj,10)-1) < 0x7cf) {
                 ADJUST(-5);
                 goto finish;
               }

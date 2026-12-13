@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK projectSegmentZAtTargetX(M2C_UNK *);                   /* extern */
 extern M2C_UNK racerTargetX;
-extern M2C_UNK racerBoundaryX;
+extern M2C_UNK racerBoundaryX0;
 extern s16 D_800B8532;
 extern s16 D_800B853E;
 extern s16 D_800B8540;
@@ -23,7 +23,7 @@ extern s16 D_800B8540;
     s32 inRange;
 
     M2C_FIELD(&racerTargetX, s32 *, 0) = (s32) D_800B853E;
-    projectSegmentZAtTargetX(&racerBoundaryX);
+    projectSegmentZAtTargetX(&racerBoundaryX0);
     inRange = 0;
     if (M2C_FIELD(&racerTargetX, s32 *, 4) >= D_800B8540) {
         inRange = 0;

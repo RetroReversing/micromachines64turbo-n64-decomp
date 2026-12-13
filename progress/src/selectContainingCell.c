@@ -7,8 +7,8 @@ extern s32 gRacerSegmentIndex;
 extern u8 stopOnFirstSelect;
 extern s16 D_800B84E4;
 extern void *segmentGrid;
-extern s16 cellOffsetX;
-extern s16 cellOffsetZ;
+extern s16 racerCellOffsetX;
+extern s16 racerCellOffsetZ;
 extern s16 D_800B8530;
 extern s16 D_800B8532;
 extern s16 D_800B853E;
@@ -22,10 +22,10 @@ extern s16 D_800B8540;
     s32 cellsLeft;
     void *cellEntry;
 
-    maxX = (D_800B853E - cellOffsetX) >> 7;
-    minX = (D_800B8530 - cellOffsetX) >> 7;
-    maxZ = (D_800B8540 - cellOffsetZ) >> 7;
-    minZ = (D_800B8532 - cellOffsetZ) >> 7;
+    maxX = (D_800B853E - racerCellOffsetX) >> 7;
+    minX = (D_800B8530 - racerCellOffsetX) >> 7;
+    maxZ = (D_800B8540 - racerCellOffsetZ) >> 7;
+    minZ = (D_800B8532 - racerCellOffsetZ) >> 7;
     cellEntry = (void *) ((s32 *) *(s32 *)((s8 *)segmentGrid + 8))[cellIndex];
     cellsLeft = *(u8 *)((s8 *)*(s32 *)((s8 *)segmentGrid + 0x14) + cellIndex);
     if (cellsLeft > 0) {

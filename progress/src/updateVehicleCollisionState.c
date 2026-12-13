@@ -7,8 +7,8 @@ s32 playImpactSound(void *, s32);
 s32 handleVehicleCollision(void *, s32);
 s32 respawnCarOnTrack(void *, s32);
 s32 spawnCollisionSparks(s16, s16, s16, s16);
-extern u8 altSoundMode;
-extern s32 raceHudPage;
+extern u8 gAltSoundMode;
+extern s32 gRaceHudPage;
 extern s32 D_80095CC4;
 extern s32 racerSlotCount;
 extern void *collisionNodeList;
@@ -101,7 +101,7 @@ extern s32 engineSfxTable[];
     {
       playImpactSound(vehicle + 0xD4, 0x1000);
       (*(s16 *)((s8 *)vehicle + 0xA8)) = 0x14;
-      if (altSoundMode == 0)
+      if (gAltSoundMode == 0)
       {
         if ((*(s16 *)((s8 *)vehicle + 0x120)) != 0)
         {
@@ -125,7 +125,7 @@ extern s32 engineSfxTable[];
       }
     }
     spawnCollisionSparks((*(s16 *)((s8 *)vehicle + 0xD6)), (*(s16 *)((s8 *)vehicle + 0xDA)), (*(s16 *)((s8 *)vehicle + 0xDE)), (*(s16 *)((s8 *)vehicle + 0x8A)));
-    if ((lastSegmentIndex == 0x1F) && ((raceHudPage == 5) || ((racerSlotCount == 1) && (raceHudPage != 7))))
+    if ((lastSegmentIndex == 0x1F) && ((gRaceHudPage == 5) || ((racerSlotCount == 1) && (gRaceHudPage != 7))))
     {
       D_800B8644 = lastCollidedNode;
       handleVehicleCollision(vehicle, 4);

@@ -29,14 +29,14 @@ M2C_UNK buildSpriteVertexBlock(u16 *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /*
 extern M2C_UNK D_2070B60;
 extern M2C_UNK D_2070BE0;
 extern M2C_UNK D_2071560;
-extern M2C_UNK D_800271A8;
-extern f32 D_800271AC;
-extern f32 D_800271B0;
-extern f32 D_800271B4;
-extern f32 D_800271B8;
-extern f32 D_800271BC;
-extern f32 D_800271C0;
-extern M2C_UNK viewCamera;
+extern M2C_UNK gSpriteTintRGBA;
+extern f32 gSpriteLodDistanceUnit;
+extern f32 gSpriteOffsetScale;
+extern f32 gSpriteOffsetScaleAlt;
+extern f32 gSpriteShadowOffsetScale;
+extern f32 gSpriteXOffset;
+extern f32 gSpriteYOffset;
+extern M2C_UNK gViewCamera;
 extern u8 cameraLodLevel;
 extern s32 gHeadingAngle;
 extern u16 D_800974B2;
@@ -54,7 +54,7 @@ extern M2C_UNK cameraEyePos;
 extern s32 D_80132834;
 
 typedef struct { u8 f[4]; } Copy4;
-#define D_800271A8 (*(Copy4 *)&D_800271A8)
+#define gSpriteTintRGBA (*(Copy4 *)&gSpriteTintRGBA)
 #define gfxCursor (*(void **)((char *)&renderState - 0x1C))
 
 void drawTrackObjectSprites(void *arg0) {
@@ -150,7 +150,7 @@ void drawTrackObjectSprites(void *arg0) {
 #define temp_s0_6 temp_s0
 
     {
-        const Copy4 *initial = &D_800271A8;
+        const Copy4 *initial = &gSpriteTintRGBA;
         sp18 = *initial;
     }
     var_s1 = trackObjectList;
@@ -158,7 +158,7 @@ void drawTrackObjectSprites(void *arg0) {
         M2C_FIELD(&D_800BD400, u16 *, 0) = (u16) M2C_FIELD(arg0, u16 *, 0x16);
         M2C_FIELD(&D_800BD400, u16 *, 2) = (u16) M2C_FIELD(arg0, u16 *, 0x1A);
         M2C_FIELD(&D_800BD400, u16 *, 4) = (u16) M2C_FIELD(arg0, u16 *, 0x1E);
-        setTransformOrigin(&viewCamera);
+        setTransformOrigin(&gViewCamera);
         loadTransformMatrix(arg0);
         transformPointByMatrix(&D_800BD400, &D_800BD3F4);
         setTransformOrigin(&D_800BD3E0);
@@ -333,7 +333,7 @@ void drawTrackObjectSprites(void *arg0) {
                         var_a0 = ((0xFFF - var_a0) > 0) ? 0xFFF - var_a0 : var_a0 - 0xFFF;
                     }
                     {
-                        s32 base = (s32)(temp_fs2 / D_800271AC);
+                        s32 base = (s32)(temp_fs2 / gSpriteLodDistanceUnit);
                         var_v0_2 = (s16)(var_a0 / 1000);
                         var_v0_2 = __builtin_abs(var_v0_2);
                         temp_v1_24 = base + var_v0_2 + cameraLodLevel;
@@ -464,9 +464,9 @@ void drawTrackObjectSprites(void *arg0) {
                     temp_s0_5 = osVirtualToPhysical(temp_s2_3);
                     temp_s0_6 = temp_s0_5 - osVirtualToPhysical((s32) M2C_FIELD(&renderState, M2C_UNK **, 0));
                     temp_s0_6 += 0x01000000;
-                    temp_fv0_3 = (s32) ((f32) (s16) sp20[0] + ((M2C_FIELD(var_s1_4, f32 *, 0x10) * temp_fs1_2) + D_800271BC));
+                    temp_fv0_3 = (s32) ((f32) (s16) sp20[0] + ((M2C_FIELD(var_s1_4, f32 *, 0x10) * temp_fs1_2) + gSpriteXOffset));
                     sp20[0] = (u16) temp_fv0_3;
-                    temp_fv0_4 = (s32) ((f32) (s16) sp20[1] + ((M2C_FIELD(var_s1_4, f32 *, 0x14) * temp_fs1_2) - D_800271C0));
+                    temp_fv0_4 = (s32) ((f32) (s16) sp20[1] + ((M2C_FIELD(var_s1_4, f32 *, 0x14) * temp_fs1_2) - gSpriteYOffset));
                     sp20[1] = (u16) temp_fv0_4;
                     sp20[0] = (u16) (s32) ((f32) (s16) temp_fv0_3 - (D_800BD408 * temp_fs0_3));
                     sp20[1] = (u16) (s32) ((f32) (s16) temp_fv0_4 - (D_800BD40C * temp_fs0_3));

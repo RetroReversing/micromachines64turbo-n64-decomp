@@ -8,7 +8,7 @@ typedef struct
 extern DrawListEntry drawListEntries[];
 extern char drawListSlotFlags[];
 extern char polySlotStarts[];
-extern char polySlotEnds[];
+extern char drawListPolyTailSlots[];
 extern char drawListPolyCount[];
 inline static int inline_fn(int arg0)
 {
@@ -38,7 +38,7 @@ void releaseDrawListSlot(u8 slotIndex)
     {
       drawListEntries[slotNum].state = 0xFE;
       *((s16 *) (polySlotStarts + slotOffset)) = inline_fn(4);
-      *((s16 *) (polySlotEnds + slotOffset)) = inline_fn(4);
+      *((s16 *) (drawListPolyTailSlots + slotOffset)) = inline_fn(4);
       *((s16 *) (drawListPolyCount + slotOffset)) = 0;
       *((u8 *) (drawListSlotFlags + slotOffset)) = 0;
       drawListCount -= 1;

@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 M2C_UNK updateRaceSplitTime();                            /* extern */
 void *popFreeObjectNode();                              /* extern */
 void *findActiveObjectByKey(M2C_UNK);                       /* extern */
-extern s32 raceMode;
+extern s32 gRaceMode;
 extern M2C_UNK tickObjectTimer;
 
 /* Records a split and arms the 180-frame split-display timer node (key 4) outside of race mode 1. */ void startRaceSplitDisplay(void) {
     void *timerNode;
 
-    if (raceMode != 1) {
+    if (gRaceMode != 1) {
         timerNode = findActiveObjectByKey(4);
         if (timerNode == NULL) {
             timerNode = popFreeObjectNode();

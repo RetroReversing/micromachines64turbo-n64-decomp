@@ -14,8 +14,8 @@ typedef struct {
     u16 ticksLeft;
 } VoiceEnvelope;
 
-extern f64 D_80027708;
-extern f64 D_80027710;
+extern f64 gEnvelopeSampleBias;
+extern f64 gEnvelopeLowBias;
 
 /* Advances a voice's data-driven envelope by one tick: when the tick countdown expires it reads the next control bytes and updates the sample value and output level. */
 void stepVoiceEnvelope(void *voice)
@@ -28,7 +28,7 @@ void stepVoiceEnvelope(void *voice)
         if (((VoiceEnvelope *)voice)->ticksLeft == 0) {
             byte = *((VoiceEnvelope *)voice)->dataPtr++;
             if (byte >= 0x80) {
-                ((VoiceEnvelope *)voice)->sampleValue = (f32)((f64)(f32)(byte & 0x7F) - D_80027708);
+                ((VoiceEnvelope *)voice)->sampleValue = (f32)((f64)(f32)(byte & 0x7F) - gEnvelopeSampleBias);
                 ((VoiceEnvelope *)voice)->outValue = ((VoiceEnvelope *)voice)->sampleValue * ((VoiceEnvelope *)voice)->scale;
                 byte = *((VoiceEnvelope *)voice)->dataPtr++;
                 if (byte >= 0x80) {
@@ -38,7 +38,7 @@ void stepVoiceEnvelope(void *voice)
                     ((VoiceEnvelope *)voice)->ticksLeft = byte + 2;
                 }
             } else {
-                ((VoiceEnvelope *)voice)->sampleValue = (f32)((f64)(f32)byte - D_80027710);
+                ((VoiceEnvelope *)voice)->sampleValue = (f32)((f64)(f32)byte - gEnvelopeLowBias);
                 ((VoiceEnvelope *)voice)->outValue = ((VoiceEnvelope *)voice)->sampleValue * ((VoiceEnvelope *)voice)->scale;
                 ((VoiceEnvelope *)voice)->ticksLeft = 1;
             }

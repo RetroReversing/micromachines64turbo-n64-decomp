@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK sortElementsByCompare(s32, s32, M2C_UNK, M2C_UNK *); /* extern */
-extern u32 raceObjectCount;
+extern u32 gRaceObjectCount;
 extern s32 gameState;
 extern M2C_UNK compareRaceObjectOrder;
 
 /* Alternate-mode sort of the race object records by compareRaceObjectOrder, using half the object count. */ void sortRaceObjectsByOrder(void) {
-    sortElementsByCompare(gameState + 0x2980, (s32) raceObjectCount / 2, 0x20, &compareRaceObjectOrder);
+    sortElementsByCompare(gameState + 0x2980, (s32) gRaceObjectCount / 2, 0x20, &compareRaceObjectOrder);
 }
 

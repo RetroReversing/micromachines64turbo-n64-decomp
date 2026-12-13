@@ -4,14 +4,14 @@ s32 getSortDepthBias(void *, s16);
 f32 getSortDepthBiasByType(void *);
 f32 limitRaceHudValue(void *, f32);
 extern u32 gNodeTableCount;
-extern u8 gSoundTableMode;
+extern u8 gGameMode;
 extern f64 D_800CDA00;
 extern s32 sortQueueCount;
 extern u8 D_801005D3;
-extern s32 sortQueueObjects;
+extern s32 sSortQueueItems;
 extern s32 sortQueueFlags;
 extern s32 sortQueueDepths;
-extern s32 sortQueueKinds;
+extern s32 sSortQueueKinds;
 inline static u32 inline_fn(u32 *arg0)
 {
   return (u32) (*arg0);
@@ -26,11 +26,11 @@ void queueObjectForSort(void *object)
   sortKey = (s32) *((void **) ((char *) object + 0x44));
   entryOffset = sortQueueCount * 0x30;
   *((s16 *) (((s8 *) (&sortQueueFlags)) + entryOffset)) = 1;
-  *((s32 *) (((s8 *) (&sortQueueObjects)) + entryOffset)) = object;
+  *((s32 *) (((s8 *) (&sSortQueueItems)) + entryOffset)) = object;
   if (((u32) gNodeTableCount) < inline_fn((u32 *) (((char *) object) + 0x30)))
   {
     sortKey = findSortDepthMidpoint((void *) sortKey, adjustSortDepthForRaceHud(object, (s32) (*((s16 *) (((char *) object) + 0x2C)))));
-    if (gSoundTableMode == 6)
+    if (gGameMode == 6)
     {
       sortKey = (s32) limitRaceHudValue(object, (f32) sortKey);
     }
@@ -41,6 +41,6 @@ void queueObjectForSort(void *object)
     depth = findSortDepthMidpoint((void *) sortKey, getSortDepthBias(object, *((s16 *) (((char *) object) + 0x2C))));
     *((f32 *) (((s8 *) (&sortQueueDepths)) + (sortQueueCount * 8))) = ((f32) depth) + getSortDepthBiasByType(object);
   }
-  *((s8 *) (((s8 *) (&sortQueueKinds)) + (sortQueueCount * 8))) = D_801005D3;
+  *((s8 *) (((s8 *) (&sSortQueueKinds)) + (sortQueueCount * 8))) = D_801005D3;
   sortQueueCount += 1;
 }

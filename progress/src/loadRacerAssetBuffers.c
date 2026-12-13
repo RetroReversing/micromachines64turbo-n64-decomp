@@ -1,7 +1,7 @@
 s32 loadAssetRecordBlock();
 s32 setSoundSlotParams();
-extern u8 altSoundMode;
-extern s32 raceObjectCount;
+extern u8 gAltSoundMode;
+extern s32 gRaceObjectCount;
 extern s32 racerAssetHeapCursor;
 extern char racerBufferPtrs[];
 extern char racerBufferAddrB[];
@@ -28,7 +28,7 @@ void loadRacerAssetBuffers(void) {
     s32 pad[4];
 
     racerIndex = 0;
-    if (raceObjectCount > 0)
+    if (gRaceObjectCount > 0)
     {
         do
         {
@@ -46,15 +46,15 @@ void loadRacerAssetBuffers(void) {
             *(s32 *)(racerBufferAddrB + bufferOffset) = racerAssetHeapCursor;
             racerAssetHeapCursor += 0x20;
             *(racerBufferDirty + bufferOffset) = 0;
-        } while (racerIndex < raceObjectCount);
+        } while (racerIndex < gRaceObjectCount);
     }
-    if (altSoundMode != 0)
+    if (gAltSoundMode != 0)
     {
       loopCount = 1;
     }
     else
     {
-        loopCount = raceObjectCount;
+        loopCount = gRaceObjectCount;
     }
     soundIndex = 0;
     if (loopCount > 0)

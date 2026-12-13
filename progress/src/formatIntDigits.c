@@ -1,4 +1,4 @@
-extern char powersOf10[];
+extern char decimalPowersOf10[];
 
 /* Writes an integer as decimal digits into outBuf, with an optional sign and minimum digit count, and returns the number of characters written. */ s32 formatIntDigits(u32 value, s8 *outBuf, u8 minDigits, s32 fieldWidth, u8 forceDigits, u8 showSign) {
     u8 *__base_D_80095C3C;
@@ -59,7 +59,7 @@ block_6:
         if (temp2) {
             do {
                 __index_D_80095C3C = (s32) (digitIdx << 0x18) >> 0x16;
-                __base_D_80095C3C = powersOf10;
+                __base_D_80095C3C = decimalPowersOf10;
                 temp_t2 = __base_D_80095C3C + __index_D_80095C3C;
                 quotient = remaining / (u32) *temp_t2;
                 digit = quotient & 0xFF;

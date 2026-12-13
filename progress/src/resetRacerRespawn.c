@@ -4,7 +4,7 @@ s32 releaseRacerFade();
 s32 respawnCarOnTrack();
 s32 drainRacerEffectState();
 s32 clearSecondaryFadeSlot();
-extern char raceObjects[];
+extern char gRaceObjects[];
 extern char D_802082D5[];
 extern char racerSlotEntries[];
 extern char D_802083CA[];
@@ -14,7 +14,7 @@ extern char D_802083CA[];
     void *racer;
 
     racerOffset = racerIndex * 0x270;
-    racer = racerOffset + raceObjects;
+    racer = racerOffset + gRaceObjects;
     respawnCarOnTrack(racer, 2);
     *(D_802082D5 + racerOffset) = 1;
     *(racerSlotEntries + racerOffset) = 1;

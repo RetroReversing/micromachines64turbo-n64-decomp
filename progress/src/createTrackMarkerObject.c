@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 void *takeFreeSlot();                              /* extern */
 s32 buildRotationMatrix(s16 *, void *);               /* extern */
 s32 scaleThreeVec3ByAxis(void *, s32 *);               /* extern */
-extern f32 D_80026AD0;
-extern f32 D_80026AD4;
-extern f32 D_80026AD8;
+extern f32 gTrackMarkerFixedScale;
+extern f32 gTrackMarkerDistanceLimit;
+extern f32 gTrackMarkerLengthScale;
 extern s32 D_800B2F50;
 extern s32 trackScaleSetting;
 typedef struct { u32 f0; u8 pad[20]; } Slot_80209538;
@@ -45,8 +45,8 @@ extern s32 D_8020953C;
     (*(u16 *)((s8 *)marker + 0xC)) = (u16) (*(u16 *)((s8 *)endPos + 4));
     (*(s32 *)((s8 *)marker + 0x10)) = trackIndex;
     trackLength = (*(f32 *)((s8 *)((trackIndex * 8) + D_800B2F50) + 0));
-    if ((((*(f32 *)((s8 *)((trackIndex * 8) + D_800B2F50) + 4)) * D_80026AD0) / trackLength) < D_80026AD4) {
-        (*(s32 *)((s8 *)marker + 0x18)) = (s32) ((trackLength * D_80026AD8) / D_80026AD0);
+    if ((((*(f32 *)((s8 *)((trackIndex * 8) + D_800B2F50) + 4)) * gTrackMarkerFixedScale) / trackLength) < gTrackMarkerDistanceLimit) {
+        (*(s32 *)((s8 *)marker + 0x18)) = (s32) ((trackLength * gTrackMarkerLengthScale) / gTrackMarkerFixedScale);
         doubledIndex = trackIndex * 2;
     } else {
         (*(s32 *)((s8 *)marker + 0x18)) = (s32) trackLength;

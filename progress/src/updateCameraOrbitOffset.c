@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 fixedSin12(s32);                             /* extern */
 s32 fixedCos12(s32);                             /* extern */
-extern s32 cameraDistanceOffset;
+extern s32 gCameraDistanceOffset;
 extern u8 cameraSmoothingEnabled;
 
 /* Recomputes the camera's x and z orbit offsets from its yaw (+0x6C) and radius (+0x70), with the smoothing correction applied when enabled. */ void updateCameraOrbitOffset(void *camera) {
@@ -23,7 +23,7 @@ extern u8 cameraSmoothingEnabled;
 
     orbitAngle = M2C_FIELD(camera, s32 *, 0x6C);
     if (cameraSmoothingEnabled != 0) {
-        orbitAngle = cameraDistanceOffset - orbitAngle;
+        orbitAngle = gCameraDistanceOffset - orbitAngle;
     }
     orbitAngle = (0x1800 - orbitAngle) & 0xFFF;
     M2C_FIELD(camera, s32 *, 8) = (s32) ((s32) (fixedSin12(orbitAngle) * M2C_FIELD(camera, s32 *, 0x70)) / 4096);

@@ -24,8 +24,8 @@ void *allocPoolNode();                              /* extern */
 M2C_UNK releaseSecondaryFadeIfInactive(void *);                      /* extern */
 M2C_UNK resetCarEventState(void *);                      /* extern */
 M2C_UNK spawnDebrisBurst(void *, s32);                 /* extern */
-extern u8 altSoundMode;
-extern s32 raceHudPage;
+extern u8 gAltSoundMode;
+extern s32 gRaceHudPage;
 extern u8 racePhysicsActive;
 extern s32 engineSfxTable[];
 
@@ -61,7 +61,7 @@ int abs(int);
             emitRacerMarkEdge(posPtr, 0x1F4, 4);
             emitRacerMarkEdge(posPtr, 0x1F4, 8);
             spawnDustPuff(M2C_FIELD(car, s16 *, 0xD6), M2C_FIELD(car, s16 *, 0xDA), M2C_FIELD(car, s16 *, 0xDE), 1);
-            if ((raceHudPage / 10) == 3) {
+            if ((gRaceHudPage / 10) == 3) {
                 playSfxAtPosition(0x34, 0, 0x80, posPtr);
             } else {
                 absSpeed = abs((s16) M2C_FIELD(car, u16 *, 0x40));
@@ -83,7 +83,7 @@ int abs(int);
             spawnImpactEffect(M2C_FIELD(car, s32 *, 0xD4), M2C_FIELD(car, s32 *, 0xD8), M2C_FIELD(car, s32 *, 0xDC), 0xF0, soundPriority);
         }
         clearRacerSoundState(car);
-        if (altSoundMode == 0) {
+        if (gAltSoundMode == 0) {
             if (M2C_FIELD(car, s16 *, 0x120) != 0) {
 
             } else {

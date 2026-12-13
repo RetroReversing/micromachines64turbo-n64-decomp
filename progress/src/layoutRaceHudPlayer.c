@@ -1,4 +1,4 @@
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern u8 *gameState;
 extern s32 raceHudBase;
 extern u16 D_8010816C[];
@@ -54,17 +54,17 @@ L1E3C:
     goto L2024;
 
 L1E58:
-    if (raceObjectCount < 5) {
-        xPos = hudSlotOffset(playerIndex, raceObjectCount, 0x40, 0xA);
+    if (gRaceObjectCount < 5) {
+        xPos = hudSlotOffset(playerIndex, gRaceObjectCount, 0x40, 0xA);
         yPos = hudSlotOffset(0, 1, 0x58, 0x10) + 0x10;
         goto L2024;
     }
-    yPos = raceObjectCount / 2;
+    yPos = gRaceObjectCount / 2;
     if (playerIndex < yPos) {
         xPos = hudSlotOffset(playerIndex, yPos, 0x40, 0xA);
         playerIndex = 0;
     } else {
-        yPos = raceObjectCount;
+        yPos = gRaceObjectCount;
         x = yPos / 2;
         playerIndex -= x;
         yPos -= x;
@@ -75,12 +75,12 @@ L1E58:
     goto L2024;
 
 L1F0C:
-    if (raceObjectCount == 6) goto L1F78;
-    if (raceObjectCount < 7) {
-        if (raceObjectCount == 4) goto L1F4C;
+    if (gRaceObjectCount == 6) goto L1F78;
+    if (gRaceObjectCount < 7) {
+        if (gRaceObjectCount == 4) goto L1F4C;
         goto L2024;
     }
-    if (raceObjectCount == 8) goto L1FE8;
+    if (gRaceObjectCount == 8) goto L1FE8;
     goto L2024;
 
 L1F4C:

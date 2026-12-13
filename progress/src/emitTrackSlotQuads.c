@@ -1,4 +1,4 @@
-extern s16 cameraOffsetVec[2];
+extern s16 cameraScreenOffset[2];
 s32 loadTexturePiece();
 void emitQuadBatch(s32, s32);
 extern char D_20899F0[];
@@ -62,12 +62,12 @@ extern f32 D_80125010;
     if (D_800C2EB4 != 0) {
         cellSize = ((wobbleScale - 0x1000) / 32) * 2 + 0x14C;
         x = wobbleOffsetX / 2;
-        x += cameraOffsetVec[0];
+        x += cameraScreenOffset[0];
         y = wobbleOffsetY / 2;
-        y += cameraOffsetVec[1];
+        y += cameraScreenOffset[1];
     } else {
-        x = cameraOffsetVec[0];
-        y = cameraOffsetVec[1];
+        x = cameraScreenOffset[0];
+        y = cameraScreenOffset[1];
     }
     halfSize = cellSize / 2;
     row = 0;

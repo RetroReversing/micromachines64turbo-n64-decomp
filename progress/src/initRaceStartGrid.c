@@ -17,7 +17,7 @@ extern s32 gRacerCount;
 extern s32 racerSlotCount;
 extern char D_800BD378[];
 extern s16 D_800BD398;
-extern u16 gGridSpacing;
+extern u16 gStartGridSpacing;
 extern char startGridPositions[];
 
 /* Sets the start grid spacing from the racer count, then fills each racer's grid position and sets the grid start offset. */ void initRaceStartGrid(void) {
@@ -33,12 +33,12 @@ extern char startGridPositions[];
     } else {
         spacing = 8;
     }
-    gGridSpacing = spacing;
+    gStartGridSpacing = spacing;
     racerIndex = 0;
     if (racerIndex < gRacerCount) {
         do {
             gridEntry = (racerIndex * 2) + startGridPositions;
-            M2C_FIELD(gridEntry, s16 *, 0) = (s16) ((s16) gGridSpacing / 2);
+            M2C_FIELD(gridEntry, s16 *, 0) = (s16) ((s16) gStartGridSpacing / 2);
             *(D_800BD378 + racerIndex) = M2C_FIELD(gridEntry, u8 *, 1);
             racerIndex += 1;
             

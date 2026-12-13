@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 
 void *getRacerNameBankEntry();
 extern void *gameState;
-extern char defaultRacerNames[];
+extern char defaultRacerNamePtrs[];
 
 // Returns the display name for a racer slot: from the name bank in special modes, from the racer's name block when it is in range, otherwise from the default name table.
 void *getRacerName(s32 racerIndex) {
@@ -36,5 +36,5 @@ void * __repair_operand;
         temp3 = racerIndex * 0x10;
         return ((*(u8 *)((s8 *)(gameState + temp3) + 0x298A)) * 0x510) + gameState + 0xA9;
     }
-    return *(s32 *)(defaultRacerNames + ((*(u8 *)((s8 *)temp_a0 + 0x298A)) * 4));
+    return *(s32 *)(defaultRacerNamePtrs + ((*(u8 *)((s8 *)temp_a0 + 0x298A)) * 4));
 }

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern void *freeObjectNodeList;
 extern void *activeObjectList;
-extern s32 raceStageCounter;
+extern s32 freeObjectNodeCount;
 
 /* Moves the first node off the free list onto the active object list, clears its 16-bit field at offset 0, and returns it (NULL if the free list is empty). */ void *popFreeObjectNode(void) {
     void *node;
@@ -25,7 +25,7 @@ extern s32 raceStageCounter;
         M2C_FIELD(node, M2C_UNK **, 8) = (void *) activeObjectList;
         activeObjectList = node;
         M2C_FIELD(node, s16 *, 0) = 0;
-        raceStageCounter -= 1;
+        freeObjectNodeCount -= 1;
     }
     return node;
 }

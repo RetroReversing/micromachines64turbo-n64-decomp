@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
-extern M2C_UNK gfxDoneMsg;
+extern M2C_UNK gfxDoneMessage;
 extern M2C_UNK gfxMsgQueue;
 extern void *gfxCursor;
 
@@ -35,15 +35,15 @@ typedef struct { s32 f0; s32 f4; } PtrRec_temp_v1;
     M2C_FIELD(cmd, s32 *, 4) = 0;
     /*__repair_pointer_balance*/if ((unsigned long)cursorPtr & 0x10000) {
 if ((unsigned long)cursorPtr & 0x100) {
-osSendMesg(&gfxMsgQueue, &gfxDoneMsg, 1);
+osSendMesg(&gfxMsgQueue, &gfxDoneMessage, 1);
 } else {
-osSendMesg(&gfxMsgQueue, &gfxDoneMsg, 1);
+osSendMesg(&gfxMsgQueue, &gfxDoneMessage, 1);
 }
 } else {
 if ((unsigned long)cursorPtr & 0x100) {
-osSendMesg(&gfxMsgQueue, &gfxDoneMsg, 1);
+osSendMesg(&gfxMsgQueue, &gfxDoneMessage, 1);
 } else {
-osSendMesg(&gfxMsgQueue, &gfxDoneMsg, 1);
+osSendMesg(&gfxMsgQueue, &gfxDoneMessage, 1);
 }
 }
 }

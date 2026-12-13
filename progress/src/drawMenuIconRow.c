@@ -19,8 +19,8 @@ extern M2C_UNK D_80100874;
 extern M2C_UNK D_80100880;
 extern u16 D_80125420;
 extern u8 menuMainAnimSlot;
-extern u8 menuTransitionParam;
-extern s32 menuTransitionState;
+extern u8 gMenuTransitionFlags;
+extern s32 gMenuTransitionState;
 
 /* Draws the menu icon row: nine slot icons plus the highlighted icon, positioned from the HUD slot value. */ void drawMenuIconRow(s32 highlightIndex) {
   void *iconTable;
@@ -31,7 +31,7 @@ extern s32 menuTransitionState;
 
     if (highlightIndex != -1) {
         slotIndex = 0;
-        if ((menuTransitionState != 4) && (menuTransitionParam & 2)) {
+        if ((gMenuTransitionState != 4) && (gMenuTransitionFlags & 2)) {
             D_80125420 = getHudSlotValue(menuMainAnimSlot);
         }
         iconTable = &D_80100870;

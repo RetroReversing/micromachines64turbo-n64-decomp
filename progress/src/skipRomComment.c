@@ -1,5 +1,5 @@
 s32 piReadChunked(s32, u8 *, s32);
-extern s32 romReadPos;
+extern s32 romParamReadPos;
 inline static int inline_fn(u8 arg0)
 {
   return arg0 == 0x2F;
@@ -16,7 +16,7 @@ void skipRomComment(void)
   }
   while (0);
   loop_1:
-  piReadChunked(romReadPos, &byte, 1);
+  piReadChunked(romParamReadPos, &byte, 1);
 
   if (!(inline_fn(byte) & prevWasStar))
   {

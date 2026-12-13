@@ -43,5 +43,5 @@ typedef struct {
     u16 field_A4;
 } Rec8008A5ECLayout;
 
-extern f64 D_80027708;
-extern f64 D_80027710;
+extern f64 gEnvelopeSampleBias;
+extern f64 gEnvelopeLowBias;

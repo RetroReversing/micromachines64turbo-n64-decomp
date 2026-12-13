@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 raceHudPage;
+extern s32 gRaceHudPage;
 extern char D_80093EAC[];
 extern char D_80093F00[];
 
@@ -23,7 +23,7 @@ int __repair_literal;
     void *pageEntry;
     s32 scaledTemp;
 
-    pageEntry = (*(D_80093EAC + raceHudPage) * 6) + D_80093F00;
+    pageEntry = (*(D_80093EAC + gRaceHudPage) * 6) + D_80093F00;
     firstByte = (*(u8 *)((s8 *)pageEntry + 0));
     if (firstByte == 0) {
         return 0;

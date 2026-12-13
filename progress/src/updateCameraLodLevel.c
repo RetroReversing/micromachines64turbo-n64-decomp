@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK normalizeVec3(M2C_UNK *, M2C_UNK *);        /* extern */
-extern f32 D_800271A0;
-extern f32 D_800271A4;
+extern f32 gCameraLodDistanceScale;
+extern f32 gCameraLodBackScale;
 extern s8 cameraLodLevel;
 extern M2C_UNK gCameraDirection;
 extern f32 D_800BD3D8;
@@ -29,11 +29,11 @@ void updateCameraLodLevel(void *fromPos, void *toPos) {
     normalizeVec3(&gCameraDirection, &gCameraDirection);
     if (M2C_FIELD(&gCameraDirection, f32 *, 8) > 0.0f) {
       f32 var_fv0_1;
-        var_fv0_1 = D_800271A0 * M2C_FIELD(&gCameraDirection, f32 *, 8);
+        var_fv0_1 = gCameraLodDistanceScale * M2C_FIELD(&gCameraDirection, f32 *, 8);
       cameraLodLevel = 5 - (s32) var_fv0_1;
     } else {
       f32 var_fv0_2;
-        temp = -D_800BD3D8 * D_800271A4;
+        temp = -D_800BD3D8 * gCameraLodBackScale;
         var_fv0_2 = temp;
       cameraLodLevel = 5 - (s32) var_fv0_2;
     }

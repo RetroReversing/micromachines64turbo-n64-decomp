@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 vec2LengthSquared();
-extern s32 raceObjectCount;
-extern char raceObjects[];
+extern s32 gRaceObjectCount;
+extern char gRaceObjects[];
 extern char racerPosX[];
 extern char racerPosZ[];
 extern char racerPosY[];
@@ -32,10 +32,10 @@ extern char racerPosY[];
     posZ = M2C_FIELD(arg0, s16 *, 0x26A);
     do { heightY = M2C_FIELD(arg0, s16 *, 0x26C); } while (0);
     do { objIndex = 0; } while (0);
-    if (objIndex < raceObjectCount) {
+    if (objIndex < gRaceObjectCount) {
         do {
             objOffset = ((((objIndex * 4) + objIndex) * 8) - objIndex) * 0x10;
-            if ((objOffset + raceObjects) != arg0) {
+            if ((objOffset + gRaceObjects) != arg0) {
                 heightDelta = heightY - *(s32 *)(racerPosY + objOffset);
                 if (heightDelta < 0) {
                     heightDelta = -heightDelta;
@@ -46,6 +46,6 @@ extern char racerPosY[];
             }
             do { objIndex += 1; } while (0);
             
-        } while (objIndex < raceObjectCount);
+        } while (objIndex < gRaceObjectCount);
     }
 }

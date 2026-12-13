@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 s32 playSfxAtPosition();
 s32 scheduleObjectCallback();
 s32 spawnObjectTimer();
-extern s32 raceMode;
-extern u8 altSoundMode;
-extern s32 raceObjectCount;
-extern s32 raceHudPage;
-extern char raceObjects[];
+extern s32 gRaceMode;
+extern u8 gAltSoundMode;
+extern s32 gRaceObjectCount;
+extern s32 gRaceHudPage;
+extern char gRaceObjects[];
 extern s32 loadRacerPhysicsForIndex;
 
 /* Keeps each racer's speed inside its start band (42x to 48x its base value);
@@ -34,9 +34,9 @@ void updateRacerStartSpeeds(void) {
   void *racer;
 
   index = 0;
-  if (index < raceObjectCount) {
+  if (index < gRaceObjectCount) {
     do {
-      racer = (((((index * 4) + index) * 8) - index) * 0x10) + raceObjects;
+      racer = (((((index * 4) + index) * 8) - index) * 0x10) + gRaceObjects;
       if ((*(s16 *)((s8 *)racer + 0x120)) == 0) {
         speedBase = (*(s32 *)((s8 *)racer + 0x1EC));
         {
@@ -52,10 +52,10 @@ void updateRacerStartSpeeds(void) {
         }
         if (((*(s32 *)((s8 *)racer + 0x84))) >= minSpeed) {
           if (maxSpeed >= (*(s32 *)((s8 *)racer + 0x84))) {
-            if (raceHudPage == 7) goto double_it;
-            if (raceHudPage < 7) goto div_it;
-            if (raceHudPage >= 0x10) goto div_it;
-            if (raceHudPage < 0xE) goto div_it;
+            if (gRaceHudPage == 7) goto double_it;
+            if (gRaceHudPage < 7) goto div_it;
+            if (gRaceHudPage >= 0x10) goto div_it;
+            if (gRaceHudPage < 0xE) goto div_it;
           double_it:
             newSpeed = (*(s32 *)((s8 *)racer + 0x1DC)) * 2;
             goto store_it;
@@ -67,7 +67,7 @@ void updateRacerStartSpeeds(void) {
             playSfxAtPosition(4, -3, 0x80, racerPos);
             playSfxAtPosition(4, 0, 0x80, racerPos);
             playSfxAtPosition(4, 3, 0x80, racerPos);
-            if ((raceMode == 0) && ((altSoundMode == 0) || ((*(s16 *)((s8 *)racer + 0x216)) == 0))) {
+            if ((gRaceMode == 0) && ((gAltSoundMode == 0) || ((*(s16 *)((s8 *)racer + 0x216)) == 0))) {
               spawnObjectTimer(racer);
               index += 1;
             } else {
@@ -98,6 +98,6 @@ void updateRacerStartSpeeds(void) {
         block_20:
         index += 1;
       }
-    } while (index < raceObjectCount);
+    } while (index < gRaceObjectCount);
   }
 }

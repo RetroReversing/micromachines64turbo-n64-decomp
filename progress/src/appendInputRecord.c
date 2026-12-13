@@ -20,7 +20,7 @@ extern char inputRecordStickX[];
 extern char inputRecordStickY[];
 extern char inputRecordButtons[];
 extern char inputRecordRunLength[];
-extern s8 inputRecordsFull;
+extern s8 gInputRecordsFull;
 
 /* Appends one input sample to the record buffer (flagging it full at 999 records) and stores it as the last input. */
 void appendInputRecord(s32 buttons, s8 runLength, s16 stickX, s16 stickY) {
@@ -28,7 +28,7 @@ void appendInputRecord(s32 buttons, s8 runLength, s16 stickX, s16 stickY) {
 
     buttons &= 0xEF3F;
     if ((*(&inputRecordCount)) == 0x3E7) {
-        *(u8 *)&inputRecordsFull = 0xFF; } else {
+        *(u8 *)&gInputRecordsFull = 0xFF; } else {
         countPtr = &inputRecordCount;
         *(s16 *)(inputRecordButtons + ((*countPtr) * 8)) = buttons;
         *(s16 *)(inputRecordStickX + ((*countPtr) * 8)) = stickX;

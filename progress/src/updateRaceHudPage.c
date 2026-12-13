@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 s8 getRacerAssetIndex();
-extern s32 raceHudPage;
+extern s32 gRaceHudPage;
 extern void *gameState;
 extern s8 playerHudAssetIndex;
 extern void *raceHudBase;
 extern char hudEntryKeys[];
 
 /* Sets the race HUD page from the game state's page code, refreshes the player's HUD asset index, and clears the flag at offset 0x893 of the HUD base. */ void updateRaceHudPage(void) {
-    raceHudPage = (s32) *(hudEntryKeys + M2C_FIELD(gameState, u8 *, 0x72));
+    gRaceHudPage = (s32) *(hudEntryKeys + M2C_FIELD(gameState, u8 *, 0x72));
     playerHudAssetIndex = getRacerAssetIndex(0);
     M2C_FIELD(raceHudBase, s8 *, 0x893) = 0;
 }

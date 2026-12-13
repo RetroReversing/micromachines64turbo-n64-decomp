@@ -6,9 +6,9 @@ typedef struct {
 } Rec80089B4C;
 f32 approxExp(f32);
 s32 alSynSetPitch(s32 *, s32, f32);
-extern f64 D_800276F0;
-extern f64 D_800276F8;
-extern f32 D_80027700;
+extern f64 gPitchSlideScale;
+extern f64 gPitchRatioLimit;
+extern f32 gPitchRatioClamp;
 extern s32 sndHwVoiceTable;
 extern s32 sndSynthState;
 
@@ -27,9 +27,9 @@ extern s32 sndSynthState;
     pitch = pitch + (pitchDelta + ((Rec80089B4C *)voice)->field_24);
     if (pitch == ((Rec80089B4C *)voice)->field_28) return;
     ((Rec80089B4C *)voice)->field_28 = pitch;
-    pitch = approxExp((f32)((f64)pitch * D_800276F0));
-    if (D_800276F8 < (f64)pitch) {
-        pitch = D_80027700;
+    pitch = approxExp((f32)((f64)pitch * gPitchSlideScale));
+    if (gPitchRatioLimit < (f64)pitch) {
+        pitch = gPitchRatioClamp;
         ((Rec80089B4C *)voice)->field_BB = 0;
     }
     alSynSetPitch(&sndSynthState, (voiceIndex * 0x1C) + sndHwVoiceTable, pitch);

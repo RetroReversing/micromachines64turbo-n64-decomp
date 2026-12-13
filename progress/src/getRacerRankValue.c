@@ -1,7 +1,7 @@
 extern s32 getRacerPlace(s32);
-extern s32 raceMode;
+extern s32 gRaceMode;
 extern s32 racersFinished;
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern u8 D_8009328D;
 extern s16 D_800941B0[];
 extern s16 gRaceStandardsB[];
@@ -21,11 +21,11 @@ extern void *gameState;
     racerKey = getRacerPlace(*(s16 *)((u8 *)racer + 0x216)) & 0xFF;
     racerKey = D_800941B0[racerKey];
     otherIdx = racersFinished;
-    if (otherIdx < raceObjectCount) {
+    if (otherIdx < gRaceObjectCount) {
         do {
             rank += (racerKey >= D_800941B0[getRacerPlace(otherIdx) & 0xFF]);
             otherIdx++;
-        } while (otherIdx < raceObjectCount);
+        } while (otherIdx < gRaceObjectCount);
     }
     rank = rank - 1;
     if (D_80094250 != 0) {
@@ -34,7 +34,7 @@ extern void *gameState;
     if (D_8009328D == 0) {
         cupIndex = ((u8 *)gameState)[0x2950];
         courseIndex = ((u8 *)gameState)[0x2951];
-        if (raceMode == 1) {
+        if (gRaceMode == 1) {
             value = gRaceStandardsB[cupIndex * 5 + courseIndex];
         } else {
             value = gRaceStandardsA[((rank * 16 - rank) * 2) + (cupIndex * 5 + courseIndex)];

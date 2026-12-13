@@ -1,5 +1,5 @@
-extern f64 D_80026C60;
-extern f64 D_80026C68;
+extern f64 gGlyphAdvanceDivisor;
+extern f64 gGlyphAdvanceDivisorAlt;
 extern u8 D_80095940[];
 extern char D_80095980[];
 extern char D_800959A8[];
@@ -38,13 +38,13 @@ extern char gFontMaps[];
     {
       do
       {
-        advance = ((s32) (((f64) (((s32) (((*((u8 *) (((char *) glyphInfo) + 2))) + 0xC) << 0x18)) >> 0x17)) / D_80026C60)) << 0x18;
+        advance = ((s32) (((f64) (((s32) (((*((u8 *) (((char *) glyphInfo) + 2))) + 0xC) << 0x18)) >> 0x17)) / gGlyphAdvanceDivisor)) << 0x18;
       }
       while (0);
     }
     else
     {
-      { s32 t = ((s32) (((f64) (((s32) (((*(D_80095940 + (entry0 & 0xFF))) + (*((u8 *) (((char *) glyphInfo) + 2)))) << 0x18)) >> 0x17)) / D_80026C68));
+      { s32 t = ((s32) (((f64) (((s32) (((*(D_80095940 + (entry0 & 0xFF))) + (*((u8 *) (((char *) glyphInfo) + 2)))) << 0x18)) >> 0x17)) / gGlyphAdvanceDivisorAlt));
       advance = t << 0x18; }
     }
     goto block_26;

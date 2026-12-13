@@ -33,10 +33,10 @@ M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
 s16 insertRacerRank(void *);                          /* extern */
 M2C_UNK assignNextRacerToPlace(void *);                      /* extern */
 M2C_UNK setRacerTrackProbes(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
-extern s32 raceMode;
-extern u8 altSoundMode;
+extern s32 gRaceMode;
+extern u8 gAltSoundMode;
 extern s32 D_8009326C;
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern u8 racePhysicsActive;
 extern s32 racerSlotCount;
 extern u8 racerSegmentRanges[];
@@ -103,7 +103,7 @@ extern M2C_UNK startRaceEndFade;
                         if (M2C_FIELD(arg0, s16 *, 0x216) < racerSlotCount) {
                             recordCheckpointSplit(arg0);
                             if ((s16) M2C_FIELD(arg0, u16 *, 0x13E) >= D_8009326C) {
-                                if (raceMode == 1) {
+                                if (gRaceMode == 1) {
                                     assignNextRacerToPlace(arg0);
                                 } else if (M2C_FIELD(arg0, u8 *, 0x130) == 0) {
                                     updateLapDigit((s32) (s16) M2C_FIELD(arg0, u16 *, 0x13E));
@@ -115,7 +115,7 @@ extern M2C_UNK startRaceEndFade;
                                     positionRank = insertRacerRank(arg0);
                                     M2C_FIELD(arg0, s16 *, 0x248) = positionRank;
                                     if (positionRank == 1) {
-                                        if (altSoundMode == 0) {
+                                        if (gAltSoundMode == 0) {
                                             showRacerNameBanner((s32) M2C_FIELD(arg0, s16 *, 0x216));
                                         }
                                         if (M2C_FIELD(arg0, u8 *, 0x99) == 0) {
@@ -140,8 +140,8 @@ extern M2C_UNK startRaceEndFade;
                                 releaseSecondaryFadeIfInactive(arg0);
                                 saveRaceStopwatchToRacer(arg0);
                                 placeNum = 2;
-                                if (raceObjectCount < 2) {
-                                    placeNum = raceObjectCount;
+                                if (gRaceObjectCount < 2) {
+                                    placeNum = gRaceObjectCount;
                                 }
                                 finishPos = insertRacerRank(arg0);
                                 M2C_FIELD(arg0, s16 *, 0x248) = finishPos;

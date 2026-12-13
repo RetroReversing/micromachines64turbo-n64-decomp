@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s32 D_400;
-extern u8 clearColorR;
-extern u8 clearColorG;
-extern u8 clearColorB;
+extern u8 gClearColorR;
+extern u8 gClearColorG;
+extern u8 gClearColorB;
 
 /* Appends RDP commands to the display list at *cursor that clear the framebuffer at framebufferAddr to the packed clearColor, then restores the default modes. */ void gfxEmitClearFrame(void **cursor, s32 framebufferAddr) {
     s32 packedColor;
@@ -67,7 +67,7 @@ extern u8 clearColorB;
     temp_a1 = *cursor;
     *cursor = temp_a1 + 8;
     (*(s32 *)((s8 *)temp_a1 + 0)) = 0xF7000000;
-    packedColor = ((clearColorR << 8) & 0xF800) | ((clearColorG * 8) & 0x7C0) | (((u8) clearColorB >> 2) & 0x3E);
+    packedColor = ((gClearColorR << 8) & 0xF800) | ((gClearColorG * 8) & 0x7C0) | (((u8) gClearColorB >> 2) & 0x3E);
     (*(s32 **)((s8 *)temp_a1 + 4)) = (s32 *) ((packedColor | 1) << 0x10 | (1 | packedColor));
     temp_v0_2 = *cursor;
     *cursor = temp_v0_2 + 8;

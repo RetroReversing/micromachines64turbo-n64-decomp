@@ -39,7 +39,7 @@ s32 setDefaultViewport();
 s32 setupSceneCamera();
 s32 func_8012DFA0();
 s32 func_80130EA8();
-extern s32 raceHudPage;
+extern s32 gRaceHudPage;
 extern u8 cameraAssistSuppressed;
 extern s32 D_800AD1B8;
 extern s32 D_800AD1C0;
@@ -78,10 +78,10 @@ void drawSceneFrame(void) {
         drawScreenFrameDl();
     }
     if (cameraAssistSuppressed == 0) {
-        if ((u32) (raceHudPage - 0x14) >= 0xAU) {
+        if ((u32) (gRaceHudPage - 0x14) >= 0xAU) {
             drawRaceHudPanels();
         }
-        if ((cameraAssistSuppressed != 0) || ((u32) (raceHudPage - 0x15) < 9U)) {
+        if ((cameraAssistSuppressed != 0) || ((u32) (gRaceHudPage - 0x15) < 9U)) {
             goto block_7;
         }
         goto repair_exit;

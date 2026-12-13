@@ -13,7 +13,7 @@ s32 collectRacerNodes();
 s32 initAiRacerSlotsB();
 s32 initRacerSlotsForType3D();
 extern s8 playerNodeFound;
-extern char markerActive[];
+extern char raceMarkerActive[];
 extern char aiRacerSlotUsed[];
 extern s8 playerRacerFound;
 extern s8 D_800BE258;
@@ -26,7 +26,7 @@ extern char leftRacerNode[];
     playerNodeFound = 0;
     i = 0;
     do {
-        markerActive[(u8) i] = 0;
+        raceMarkerActive[(u8) i] = 0;
         i++;
     } while ((u8) i < 4);
     i = 0;

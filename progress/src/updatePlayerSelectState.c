@@ -46,7 +46,7 @@ extern s32 selectMode;
 extern M2C_UNK raceHudState;
 extern M2C_UNK D_800BBB8C;
 extern M2C_UNK D_800BBBC4;
-extern M2C_UNK messageBuf;
+extern M2C_UNK messageScratchBuf;
 extern s8 playerCarIndex;
 extern u16 selectCursor;
 extern M2C_UNK D_800BBE04;
@@ -54,7 +54,7 @@ extern M2C_UNK gMenuHistory;
 extern u8 D_800BBE09;
 extern u8 menuPadIndex;
 extern u8 menuReadAllPads;
-extern M2C_UNK menuToggleFlag;
+extern M2C_UNK menuSelectionIndex;
 extern M2C_UNK raceEndPanelImage;
 extern s32 menuTransitionIndex;
 extern u8 menuRefreshFlag;
@@ -148,18 +148,18 @@ extern u8 raceEntryOrder[];
             confirmPlayerSelect();
         } else if ((temp_s0 & 0x400) || (var_s1 & 2)) {
             playSfx(0);
-            var_s0 = (s32)&messageBuf;
+            var_s0 = (s32)&messageScratchBuf;
             M2C_FIELD(var_s0, s8 *, 0) = 0;
-            M2C_FIELD(&messageBuf, s8 *, 0x1A6) = 9;
-            M2C_FIELD(&messageBuf, s8 *, 0x1A5) = 0;
+            M2C_FIELD(&messageScratchBuf, s8 *, 0x1A6) = 9;
+            M2C_FIELD(&messageScratchBuf, s8 *, 0x1A5) = 0;
             startMenuAnim((s32 *)(var_s0 + 0x1A1), 0, 7, 0, 0, -0x44, 0);
             goto case11_setup;
         } else if ((temp_s0 & 0x800) || (var_s1 & 1)) {
             playSfx(0);
-            var_s0 = (s32)&messageBuf;
+            var_s0 = (s32)&messageScratchBuf;
             M2C_FIELD(var_s0, s8 *, 0) = 0;
-            M2C_FIELD(&messageBuf, s8 *, 0x1A6) = 0xA;
-            M2C_FIELD(&messageBuf, s8 *, 0x1A5) = 0;
+            M2C_FIELD(&messageScratchBuf, s8 *, 0x1A6) = 0xA;
+            M2C_FIELD(&messageScratchBuf, s8 *, 0x1A5) = 0;
             startMenuAnim((s32 *)(var_s0 + 0x1A1), 0, 7, 0, 0, 0x44, 0);
 case11_setup:
             startMenuAnim((s32 *)(var_s0 + 0x1A0), 3, 7, 0, 0, -0xA0, 0);
@@ -194,7 +194,7 @@ block_52:
         initHudPanel(&D_800BBBC4, 3, 1, 1, var_v0_3, 8, 0x9CU, 0x20U);
         initCenteredHudPanel(&D_800BBB8C, (s32) &raceEndPanelImage, 3, 0, 0U, 0xAAU, -0x52, 0x3C, 0x40, 0x14);
         initCenteredHudPanel(&raceHudState, (s32) &raceEndPanelImage, 3, 0, 0U, 0xAAU, -0x52, 0x5C, 0x40, 0x14);
-        do { var_a0 = (s32)&menuToggleFlag; } while (0); M2C_FIELD(var_a0, u8 *, 0) = 0; M2C_FIELD(var_a0, u8 *, -5) = 5; M2C_FIELD(var_a0, u8 *, -6) = 0;
+        do { var_a0 = (s32)&menuSelectionIndex; } while (0); M2C_FIELD(var_a0, u8 *, 0) = 0; M2C_FIELD(var_a0, u8 *, -5) = 5; M2C_FIELD(var_a0, u8 *, -6) = 0;
 block_45:
         do { startMenuAnim(&D_800BBE04, 2, 0xF, 0, var_v0_3, 0, 1); } while (0);
         playSfx(9);
@@ -204,7 +204,7 @@ block_45:
             if (getMenuConfirmFlag() & 0xFF) {
                 var_a0 = 3;
             } else {
-                if (M2C_FIELD(&menuToggleFlag, u8 *, 0) != 0) {
+                if (M2C_FIELD(&menuSelectionIndex, u8 *, 0) != 0) {
                     startMenuTransition(6, 3);
                     var_a0 = 7;
                 } else {

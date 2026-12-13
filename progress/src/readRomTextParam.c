@@ -20,7 +20,7 @@ s32 func_80028C44();
 s32 skipRomComment();
 s32 parseRomDecimal();
 s32 isNumberChar();
-extern s32 romReadPos;
+extern s32 romParamReadPos;
 extern s8 gTurboParamEndFlag;
 
 /* Reads ROM text one character at a time, skipping comments, until the terminator or a number is found, and returns the parsed number (0 if none). */ s32 readRomTextParam(s32 terminator) {
@@ -32,7 +32,7 @@ extern s8 gTurboParamEndFlag;
     gTurboParamEndFlag = 0;
 for (;;)
 {
-    func_80028C44(romReadPos, &ch, 1);
+    func_80028C44(romParamReadPos, &ch, 1);
     if (ch == (terminator & 0xFF)) {
         gTurboParamEndFlag = 1;
         goto done;

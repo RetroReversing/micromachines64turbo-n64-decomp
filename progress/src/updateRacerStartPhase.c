@@ -19,7 +19,7 @@ s32 pollRaceStartGate(void *);                          /* extern */
 s32 recycleListNode(void *);                      /* extern */
 s32 scheduleObjectCallback(s32, s32 *, s16);     /* extern */
 s32 setCameraTarget(s32 *, s32, s32, s32);    /* extern */
-extern s32 raceMode;
+extern s32 gRaceMode;
 extern s32 currentRacerIndex;
 extern s32 racerSlotCount;
 extern u8 gridPlacementPending;
@@ -58,7 +58,7 @@ extern s32 initRaceObjectByIndex;
                 (*(s16 *)((s8 *)racer + 0x132)) = 0;
                 goto block_15;
             }
-            if (raceMode == 1) {
+            if (gRaceMode == 1) {
                 (*(u16 *)((s8 *)racer + 0x16E)) = 2U;
                 gridPlacementPending = 1;
             } else {

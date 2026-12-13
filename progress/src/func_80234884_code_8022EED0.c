@@ -37,7 +37,7 @@ void *getAiRacerSlotsPtr();
 s32 allAiPathsIdle();
 s32 updateAiRacers();
 s32 setAiRacerSlot();
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern void *gameState;
 extern s32 selectMode;
 extern s8 menuConfirmFlag;
@@ -369,7 +369,7 @@ u8 *slot = state + idx * 16; D_80248150[idx] = slot[0x298B];
         }
         else
         {
-          raceObjectCount = (s32) (*((u8 *) (((char *) gameState) + 0x6E)));
+          gRaceObjectCount = (s32) (*((u8 *) (((char *) gameState) + 0x6E)));
 temp_v1_3 = D_80248124;
 if (((u32)(temp_v1_3 - 0x10) >= 2U) && (D_80248124 != 0x12)) { do { var_s2_4 = 0; } while (0);
             assignRacerSlots();

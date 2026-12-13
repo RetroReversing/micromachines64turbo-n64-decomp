@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 loadHudSlot(s16, s16, s32);                   /* extern */
-extern s32 raceHudPage;
+extern s32 gRaceHudPage;
 extern void *hudSlotTable;
 
 /* Loads the HUD slots for the current race HUD page and returns the next free data offset. */
@@ -24,7 +24,7 @@ s32 loadRaceHudPage(void) {
     s32 j;
     s32 k;
 
-    if (raceHudPage == 0x21) {
+    if (gRaceHudPage == 0x21) {
         loadHudSlot(0x120, 0xA, 0);
         loadHudSlot(0x121, 0xB, 0);
         loadHudSlot(0x122, 0x82, 0);
@@ -41,7 +41,7 @@ s32 loadRaceHudPage(void) {
         } while (j < 3);
         return dataOffset;
     }
-    if (raceHudPage == 0x24) {
+    if (gRaceHudPage == 0x24) {
         loadHudSlot(0x183, 0x99, 0);
         dataOffset2 = M2C_FIELD(hudSlotTable, s32 *, 0x75C);
         k = 0;

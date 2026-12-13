@@ -1,7 +1,7 @@
-extern u8 padCurButtons[];
+extern u8 padCurState[];
 extern u8 padCurStickX[];
 extern u8 padCurStickY[];
-extern u8 padPrevButtons[];
+extern u8 padPrevState[];
 extern u8 padPrevStickX[];
 extern u8 padPrevStickY[];
 /* Copies each port's current pad sample (buttons and stick X/Y, 4 bytes per port) into the previous-sample table. */ void savePrevPadState(void) {
@@ -12,7 +12,7 @@ extern u8 padPrevStickY[];
     do {
         offset = port << 2;
         padPrevStickY[offset] = padCurStickY[offset];
-        *(u16 *)(padPrevButtons + offset) = *(u16 *)(padCurButtons + offset);
+        *(u16 *)(padPrevState + offset) = *(u16 *)(padCurState + offset);
         padPrevStickX[offset] = padCurStickX[offset];
         port += 1;
     } while (port != 4);

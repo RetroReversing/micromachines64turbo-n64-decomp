@@ -21,7 +21,7 @@ s32 drawPositionMarkers();
 s32 drawRaceTrackTilemap();
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 extern Gfx *volatile gfxCursor;
-extern u8 showTrackMapFlag;
+extern u8 gShowTrackMapFlag;
 extern u8 drawListCount;
 extern char drawListEntries[];
 
@@ -60,7 +60,7 @@ extern char drawListEntries[];
     {
         func_8005F73C(arg0, arg1);
     }
-    if ((showTrackMapFlag == 1) & !(arg2))
+    if ((gShowTrackMapFlag == 1) & !(arg2))
     {
         drawRaceTrackTilemap((s16) (u16) arg0, (s16) (u16) arg1);
     }

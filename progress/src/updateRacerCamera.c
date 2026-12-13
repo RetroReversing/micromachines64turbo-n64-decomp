@@ -22,7 +22,7 @@ s32 loadTransformMatrix(void *);                      /* extern */
 s32 setTransformOrigin(s32 *);                   /* extern */
 s32 transformPointByMatrix(s32 *, s32 *);        /* extern */
 extern u8 racePhysicsActive;
-extern s32 viewCamera;
+extern s32 gViewCamera;
 extern s32 D_800B2710;
 extern u16 D_800B2712;
 extern s32 D_800B2714[];
@@ -67,7 +67,7 @@ void updateRacerCamera(void *racer) {
         targetX = (*(u16 *)((s8 *)track + 0x10)) << 8;
         targetZ = (*(u16 *)((s8 *)track + 0x12)) << 8;
     }
-    setTransformOrigin(&viewCamera);
+    setTransformOrigin(&gViewCamera);
     loadTransformMatrix((s8 *)(*(s32 **)((s8 *)racer + 0x138)) + 0x38);
     transformPointByMatrix(racer + 0x3C, &D_800B2710);
     dx = targetX - D_800B2712;

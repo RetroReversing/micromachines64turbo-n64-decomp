@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 freeObjectNode();
-extern s32 raceMode;
-extern s32 raceObjectCount;
+extern s32 gRaceMode;
+extern s32 gRaceObjectCount;
 extern u8 scriptSlotActive[];
 extern char scriptSlotEffects[];
 
@@ -31,7 +31,7 @@ extern char scriptSlotEffects[];
         slotIndex = M2C_FIELD(node, s16 *, 0x1E);
         while (*(scriptSlotActive + slotIndex * 0x18) == 0) {
             slotIndex += 1;
-            if (slotIndex == raceObjectCount) {
+            if (slotIndex == gRaceObjectCount) {
                 goto exhausted;
             }
         }
@@ -49,7 +49,7 @@ scan_done:
             M2C_FIELD(M2C_FIELD(*(s32 *)(scriptSlotEffects + slotOffset), s32 **, 0x4C), s8 *, 0x19) = 1;
             do { slotIndex += 1; } while (0);
         }
-        if ((slotIndex == raceObjectCount) || (raceMode != 1)) {
+        if ((slotIndex == gRaceObjectCount) || (gRaceMode != 1)) {
             freeObjectNode(node);
         }
         M2C_FIELD(node, s16 *, 0x1C) = 0;

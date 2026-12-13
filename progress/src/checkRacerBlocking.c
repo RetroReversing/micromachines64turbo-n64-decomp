@@ -1,4 +1,4 @@
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern s32 racerPairDistance[][8];
 typedef struct {
     char pad0[0x2];
@@ -24,7 +24,7 @@ void dropRacerSideMarker(void *);
     if (penaltyTimer != 0) {
         *(s16 *)((u8 *)racer + 0x25C) = penaltyTimer - 1;
     }
-    for (otherIdx = 0; otherIdx < raceObjectCount; otherIdx++) {
+    for (otherIdx = 0; otherIdx < gRaceObjectCount; otherIdx++) {
         if (otherIdx != rankIdx) {
             if (otherIdx < rankIdx) {
                 pairDist = racerPairDistance[otherIdx][rankIdx];

@@ -11,7 +11,7 @@ void playSfx(s32);
 void startMenuTransition(s32, s32);
 extern void *gameState;
 extern s32 selectMode;
-extern u8 messageBuf[];
+extern u8 messageScratchBuf[];
 extern u8 playerCarIndex[];
 extern u8 selectCursor[];
 extern u8 D_800BBE00[];
@@ -39,7 +39,7 @@ void confirmPlayerSelect(void) {
     if ((menuPadIndex[2] != 0) || !((slotMask = 1u << menuPadIndex[0]) & (u32)*(s32 *)(menuPadIndex - 0xB))) {
         if (action == 1) {
             if (((u8 *)gameState)[0x84] == 8) {
-                copyString(messageBuf, (void *)getHudString(0xDB));
+                copyString(messageScratchBuf, (void *)getHudString(0xDB));
                 return;
             }
             { u8 *base = gameState; u32 pos = base[0x86] * 16; *(base + pos + 0x298a) = base[0x84]; }

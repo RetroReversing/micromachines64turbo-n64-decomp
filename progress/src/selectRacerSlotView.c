@@ -1,6 +1,6 @@
 s32 setRacerSlotData();
 extern char D_3028070[];
-extern s8 cameraOffsetIndex;
+extern s8 cameraViewSlot;
 extern u8 D_802468BC[];
 extern u8 D_802458BD[];
 extern u8 D_802468BD[];
@@ -51,7 +51,7 @@ void selectRacerSlotView(s32 slotIndex)
   void *racer;
   s32 racerType;
   u8 slot;
-  cameraOffsetIndex = slotIndex;
+  cameraViewSlot = slotIndex;
   slot = 0;
   do
   {

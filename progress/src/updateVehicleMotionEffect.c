@@ -20,7 +20,7 @@ s32 setTransformOrigin();
 s32 transformPointByMatrix();
 s32 steerToTrackMarker();
 s32 updateRacerSlotTransitions();
-extern char viewCamera[];
+extern char gViewCamera[];
 extern char racerSlots[];
 
 /* Advances an object's motion and updates its linked render/effect state. */
@@ -43,7 +43,7 @@ extern char racerSlots[];
     velocity[1] = ((s16) ((s32) ((temp_v0 >> 0x1F) + temp_v0) >> 1));
     velocity[2] = 0;
     loadTransformMatrix(object + 0x58);
-    setTransformOrigin(viewCamera);
+    setTransformOrigin(gViewCamera);
     transformPointByMatrix(velocity, motionDelta, &motionDelta[4]);
     do { headingNew = (u16) (*(s16 *)((s8 *)object + 0x78)) + 0x40; } while (0);
     (*(volatile s16 *)((s8 *)object + 0x78)) = headingNew;

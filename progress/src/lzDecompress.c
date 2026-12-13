@@ -4,8 +4,8 @@ s32 decodeHuffmanSymbol();
 extern s16 gHuffClassBits[];
 extern s32 lzBytesWritten;
 extern s32 lzWritePos;
-extern char gHuffClassFirst[];
-extern s32 gHuffTableEnd;
+extern char huffClassFirstCode[];
+extern s32 huffTableEndCode;
 extern u8 D_80109540[];
 extern char D_8010A540[];
 inline static int inline_fn(s32 arg0, s32 arg1)
@@ -45,17 +45,17 @@ inline static int inline_fn(s32 arg0, s32 arg1)
         lzBytesWritten += 1;
         *((u8 *) ((char *)(ringPos + (int) __base_D_8010A540))) = symbol;
         ringPos = inline_fn(ringPos, 1);
-        ringPos = (-(ringPos != gHuffTableEnd)) & ringPos;
+        ringPos = (-(ringPos != huffTableEndCode)) & ringPos;
       }
       else
       {
         temp_s0 = (((s32) symbol) - ((s32) 0x101)) / 62;
         temp_s2 = symbol - inline_fn(temp_s0 * 0x3E, 0xFE);
-        var_a0 = ringPos - inline_fn(inline_fn(lzReadBits(arg0, *((s16 *) ((temp_s0 * 2) + __base_D_800FFCA0))), temp_s2), *((s32 *) ((temp_s0 * 4) + gHuffClassFirst)));
+        var_a0 = ringPos - inline_fn(inline_fn(lzReadBits(arg0, *((s16 *) ((temp_s0 * 2) + __base_D_800FFCA0))), temp_s2), *((s32 *) ((temp_s0 * 4) + huffClassFirstCode)));
         var_a1 = ringPos;
         if (var_a0 < 0)
         {
-          var_a0 += gHuffTableEnd;
+          var_a0 += huffTableEndCode;
         }
         var_a2 = 0;
         if (var_a2 < temp_s2)
@@ -70,8 +70,8 @@ inline static int inline_fn(s32 arg0, s32 arg1)
             *((u8 *) ((char *)(var_a1 + (int) __base_D_8010A540))) = *((u8 *) ((char *)(var_a0 + (int) __base_D_8010A540)));
             temp_a0 = inline_fn(var_a0, 1);
             var_a1 = inline_fn(var_a1, 1);
-            var_a1 = (-(var_a1 != gHuffTableEnd)) & var_a1;
-            var_a0 = (-(temp_a0 != gHuffTableEnd)) & temp_a0;
+            var_a1 = (-(var_a1 != huffTableEndCode)) & var_a1;
+            var_a0 = (-(temp_a0 != huffTableEndCode)) & temp_a0;
             var_a2 += 1;
           }
 
@@ -83,9 +83,9 @@ inline static int inline_fn(s32 arg0, s32 arg1)
           }
         }
         ringPos += temp_s2;
-        if (ringPos >= gHuffTableEnd)
+        if (ringPos >= huffTableEndCode)
         {
-          ringPos -= gHuffTableEnd;
+          ringPos -= huffTableEndCode;
         }
       }
       continue;

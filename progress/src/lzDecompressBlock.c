@@ -19,7 +19,7 @@ extern s32 gBytesFetched;
 extern s32 lzBytesWritten;
 extern s32 gInputPos;
 extern s32 lzWritePos;
-extern s32 gInputSize;
+extern s32 lzInputSize;
 
 /* Resets the LZ decoder state, decompresses src (srcSize bytes) into dst, and returns the number of bytes written. */ s32 lzDecompressBlock(s32 src, M2C_UNK dst, s32 srcSize) {
     gBitsRemaining = 0;
@@ -28,7 +28,7 @@ extern s32 gInputSize;
     lzBytesWritten = 0;
     gInputPos = 0;
     lzWritePos = 0;
-    gInputSize = srcSize;
+    lzInputSize = srcSize;
     lzDecompress(dst, src);
     return lzBytesWritten;
 }

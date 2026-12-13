@@ -11,13 +11,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 M2C_UNK addFormattedTextEntry(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
-extern M2C_UNK D_80025CF0;
+extern M2C_UNK gTextEntryResetLabel;
 extern s32 textEntryPending;
 
-/* If a text entry is pending, adds the string at D_80025CF0 at (40, 80) and clears the pending flag. */
+/* If a text entry is pending, adds the string at gTextEntryResetLabel at (40, 80) and clears the pending flag. */
 void flushPendingTextEntry(void) {
     if (textEntryPending != 0) {
-        addFormattedTextEntry(&D_80025CF0, 0x28, 0x50, 0, 0, 0, 0, 0, 0, 0);
+        addFormattedTextEntry(&gTextEntryResetLabel, 0x28, 0x50, 0, 0, 0, 0, 0, 0, 0);
         textEntryPending = 0;
     }
 }

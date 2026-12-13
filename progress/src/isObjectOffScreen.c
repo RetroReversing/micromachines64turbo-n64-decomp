@@ -3,8 +3,8 @@ typedef struct { s16 x; s16 y; s16 z; s16 w; } P4;
 void loadTransformMatrix(void *);
 void setTransformOrigin(void *);
 s16 projectPointToScreen(s32, P4 *);
-extern P4 D_80026C00;
-extern P4 D_80026C08;
+extern P4 gScreenMinInitVec;
+extern P4 gScreenMaxInitVec;
 extern s32 D_80132834;
 
 /* Projects an object's four bounding corners to screen space and returns 1 when their box lies entirely outside the view or depth range, otherwise 0. */ /* Projects an object's four bounding corners to screen space and returns 1 when their box lies entirely outside the view or depth range, otherwise 0. */ s32 isObjectOffScreen(void *object, s32 objectBounds) {
@@ -13,8 +13,8 @@ extern s32 D_80132834;
     P4 screenMax;
     s32 corner;
 
-    screenMin = D_80026C00;
-    screenMax = D_80026C08;
+    screenMin = gScreenMinInitVec;
+    screenMax = gScreenMaxInitVec;
     setTransformOrigin(object);
     loadTransformMatrix(object);
     cornerScreenPts[0].z = projectPointToScreen(objectBounds + 0x18, &cornerScreenPts[0]);

@@ -2,14 +2,14 @@
 s32 copyString();
 s32 stringLength();
 extern char hudTextBuffer[];
-extern s32 hudTextLength;
+extern s32 gHudTextLength;
 extern s32 D_80125494;
 extern s32 D_80125498;
 
 /* Copies a HUD string into the shared HUD text buffer and records its length and two display parameters. */ void setHudText(s32 text, s32 textY, s32 textFlag) {
-    hudTextLength = stringLength();
+    gHudTextLength = stringLength();
     D_80125498 = textY;
     D_80125494 = textFlag;
     copyString(hudTextBuffer, text);
-    *(hudTextBuffer + hudTextLength) = 0;
+    *(hudTextBuffer + gHudTextLength) = 0;
 }

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK drawRacerHudRow(s32, s32, M2C_UNK, s16); /* extern */
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern u8 D_8009328E;
 extern void *gameState;
 
@@ -28,7 +28,7 @@ extern void *gameState;
     if (D_8009328E != 0) {
         racerCount = (u8) M2C_FIELD(gameState, u8 *, 0x6E) >> 1;
     } else if (M2C_FIELD(gameState, u8 *, 0x70) == 0) {
-        racerCount = (u32) raceObjectCount;
+        racerCount = (u32) gRaceObjectCount;
     } else {
         racerCount = (u32) M2C_FIELD(gameState, u8 *, 0x6E);
     }

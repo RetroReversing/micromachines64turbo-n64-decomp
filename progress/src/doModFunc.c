@@ -64,9 +64,9 @@
 /* identical to doModFunc in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800482EC in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to doModFunc in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-extern f64 D_80027ED8;
-extern f64 D_80027EE0;
-extern f64 D_80027EE8;
+extern f64 gModFuncScale;
+extern f64 gModFuncOffset;
+extern f64 gModFuncOne;
 f32 doModFunc(void *arg0, s32 arg1)
 {
   f32 var_ft0;
@@ -75,11 +75,11 @@ f32 doModFunc(void *arg0, s32 arg1)
   f64 temp_ft0;
   var_fv1 = (*((f32 *) (((char *) arg0) + 0x14))) + ((*((f32 *) (((char *) arg0) + 0x10))) * ((f32) arg1));
   temp_ft0 = (f64) var_fv1;
-  new_var = D_80027ED8;
+  new_var = gModFuncScale;
   *((f32 *) (((char *) arg0) + 0x14)) = var_fv1;
   if (new_var < temp_ft0)
   {
-    var_fv1 = (f32) (temp_ft0 - D_80027EE0);
+    var_fv1 = (f32) (temp_ft0 - gModFuncOffset);
   }
   var_ft0 = var_fv1;
   *((f32 *) (((char *) arg0) + 0x14)) = var_fv1;
@@ -87,6 +87,6 @@ f32 doModFunc(void *arg0, s32 arg1)
   {
     var_ft0 = -var_fv1;
   }
-  var_fv1 = ((f64) var_ft0) - D_80027EE8;
+  var_fv1 = ((f64) var_ft0) - gModFuncOne;
   return (*((f32 *) (((char *) arg0) + 0x1C))) * ((f32) var_fv1);
 }

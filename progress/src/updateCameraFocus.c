@@ -1,10 +1,10 @@
 typedef struct { s32 w[4]; } Vec4;
 
-extern Vec4 D_8002674C;
+extern Vec4 gCameraFocusBoundsDefault;
 extern s32 currentRacerIndex;
 extern s32 racerSlotCount;
 extern s32 sequenceState;
-extern char raceObjects[];
+extern char gRaceObjects[];
 extern char racerPosX[];
 extern char racerPosZ[];
 extern char racerPosY[];
@@ -38,7 +38,7 @@ s32 __repair_phase_sel;
     s32 viewType;
     u16 viewParam;
 
-    focusBounds = D_8002674C;
+    focusBounds = gCameraFocusBoundsDefault;
     minX = 0xF4240;
     minZ = 0xF4240;
     maxX = -0xF4240;
@@ -53,7 +53,7 @@ s32 __repair_phase_sel;
             slot = 0;
             if (racerSlotCount > 0) {
                 do {
-                    __repair_phase_sel = (u32) ((s8 *)raceObjects + slot * 0x270);
+                    __repair_phase_sel = (u32) ((s8 *)gRaceObjects + slot * 0x270);
                     if (*(u8 *)(((s8 *) __repair_phase_sel) + 0x12E) == 0) {
                         s32 v;
                         anyRacer = 1;

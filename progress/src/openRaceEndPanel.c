@@ -27,7 +27,7 @@ extern char raceEndPanelLeft[];
 extern s8 raceEndPanelRight;
 extern char raceEndPanelImage[];
 extern char raceEndTextTable[];
-extern s32 raceEndChoice;
+extern s32 raceEndPrevPadBits;
 
 /* Opens the race end panel: clears the choice, shows the HUD panel and result image, plays the jingle, and sets the text line for the finishing state. */
 void openRaceEndPanel(void) {
@@ -36,7 +36,7 @@ void openRaceEndPanel(void) {
     u8 subMode;
     s8 *panelRight;
 
-    raceEndChoice = 0xFFFF;
+    raceEndPrevPadBits = 0xFFFF;
     startMenuTransition(5, 3);
     initHudPanel(slotTable, 1, 1, 1, -0xA0, -0x24, 0x140, 0x40);
     initCenteredHudPanel(raceEndPanelLeft, raceEndPanelImage, 3, 0, 0, 0xAA, 0, 0x50, 0x1A, 0x18);

@@ -4,7 +4,7 @@ extern u8 *renderState;
 extern u8 gfxCursor[];
 #define DL (*(u32 **)gfxCursor)
 extern u8 *gameState, *raceHudBase;
-extern u8 altSoundMode, D_8009328E;
+extern u8 gAltSoundMode, D_8009328E;
 extern u8 D_80108210[], D_8010838C[], transformSlots[];
 extern f32 D_800CE3D8, D_800CE3DC, D_800CE3E0;
 extern s32 gLocalRacerPlace, gLocalRacerName;
@@ -90,7 +90,7 @@ void drawRaceRankPanel(s32 panelMode, s16 panelX) {
         emitScissorDl(0,0,320,240);
         drawHudSlotEntry((s16)x,height,0,D_800CE3E0,D_800CE3E0,D_800CE3E0,10,0);
         if (panelMode == 8) { msg = 57; goto show; }
-        if ((panelMode == 3 || (panelMode == 5 && gameState[0x71] == 1 && *(u16 *)((u32)gameState - (0u - gameState[0x298a]*0x510u) + 0x416) >= getMenuSelectionLimit(gameState[0x2950]))) && (altSoundMode == 0 || (gameState[0x71] == 1 && *(u16 *)((u32)gameState - (0u - gameState[0x298a]*0x510u) + 0x416) >= getMenuSelectionLimit(gameState[0x2950])))) {
+        if ((panelMode == 3 || (panelMode == 5 && gameState[0x71] == 1 && *(u16 *)((u32)gameState - (0u - gameState[0x298a]*0x510u) + 0x416) >= getMenuSelectionLimit(gameState[0x2950]))) && (gAltSoundMode == 0 || (gameState[0x71] == 1 && *(u16 *)((u32)gameState - (0u - gameState[0x298a]*0x510u) + 0x416) >= getMenuSelectionLimit(gameState[0x2950])))) {
             if (updateBlinkPhase()) { msg = 62; goto show; }
         }
     }

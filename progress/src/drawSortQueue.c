@@ -5,7 +5,7 @@ extern u8 D_80132850[], D_80132898;
 typedef struct { f32 depth; u8 index; u8 pad[3]; } DrawOrder;
 typedef struct { u8 transform[0x20]; u8 *color; s32 a,b; u16 type; u16 pad; } DrawItem;
 extern DrawOrder sortQueueDepths[];
-extern DrawItem sortQueueObjects[];
+extern DrawItem sSortQueueItems[];
 s32 func_8013095C(void *);
 void drawDepthBand(s16,s16);
 void loadTransformMatrix(void *);
@@ -32,7 +32,7 @@ void drawSortQueue(void) {
 
   colorOffset=0;
   do {
-   queueItem=&sortQueueObjects[sortQueueDepths[queueIndex].index];
+   queueItem=&sSortQueueItems[sortQueueDepths[queueIndex].index];
    switch (queueItem->type) {
    case 0:
     drawDepthBand(lastDepth,(s16)(s32)(sortQueueDepths[queueIndex].depth+40.0f));

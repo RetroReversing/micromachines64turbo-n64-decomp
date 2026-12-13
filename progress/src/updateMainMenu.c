@@ -9,7 +9,7 @@ extern u8 mainMenuState,menuAnimIds[];
 extern u8 *gameState;
 extern s16 localPlayerSlot;
 extern u32 menuCursor;
-extern s32 menuTransitionIndex,prevPadPressed;
+extern s32 menuTransitionIndex,mainMenuPrevPadPressed;
 extern s8 menuRefreshFlag,menuEntryMode,menuPlayMode;
 
 /* One frame of the main menu: moves the cursor, plays the open and close
@@ -18,8 +18,8 @@ extern s8 menuRefreshFlag,menuEntryMode,menuPlayMode;
 s32 updateMainMenu(void) {
  s32 changed,pressed,axis; u8 ready;
  pressed=getPadPressedBits();
- changed=prevPadPressed ^ pressed;
- prevPadPressed=pressed;
+ changed=mainMenuPrevPadPressed ^ pressed;
+ mainMenuPrevPadPressed=pressed;
  changed &= pressed;
  pressed=changed;
  axis=getPadHeldButtons();

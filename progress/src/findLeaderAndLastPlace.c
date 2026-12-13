@@ -2,7 +2,7 @@ s32 isOtherRacerNearerGridCell();
 extern s32 racerSlotCount;
 extern s32 sequenceState;
 extern u8 scriptSlotActive[];
-extern char raceObjects[];
+extern char gRaceObjects[];
 inline static int inline_fn(int arg0)
 {
   return arg0 != 0;
@@ -28,7 +28,7 @@ s32 findLeaderAndLastPlace(s16 *leaderIdx, s16 *lastIdx, s32 usePenalty)
   minX = 0xF4240; minZ = 0xF4240; maxX = 0xFFF0BDC0; maxZ = 0xFFF0BDC0;
   for (slot = 0; slot < racerSlotCount; slot++)
   {
-    racer = raceObjects + (slot * 0x270);
+    racer = gRaceObjects + (slot * 0x270);
     if ((*((u8 *) (racer + 0x12E))) == 0)
     {
       if ((*((s16 *) (racer + 0xE4))) < minX)
@@ -52,7 +52,7 @@ s32 findLeaderAndLastPlace(s16 *leaderIdx, s16 *lastIdx, s32 usePenalty)
 
   for (slot = 0; slot < racerSlotCount; slot++)
   {
-    racer = raceObjects + (slot * 0x270);
+    racer = gRaceObjects + (slot * 0x270);
     if ((*((u8 *) (racer + 0x12E))) == 0)
     {
       if (((((*((s16 *) (racer + 0xE4))) == minX) || ((*((s16 *) (racer + 0xE4))) == maxX)) || ((*((s16 *) (racer + 0xE6))) == minZ)) || ((*((s16 *) (racer + 0xE6))) == maxZ))
@@ -78,7 +78,7 @@ s32 findLeaderAndLastPlace(s16 *leaderIdx, s16 *lastIdx, s32 usePenalty)
   while (0);
   for (slot = 0; slot < racerSlotCount; slot++)
   {
-      racer = raceObjects + (slot * 0x270);
+      racer = gRaceObjects + (slot * 0x270);
       if (((*((u16 *) (racer + 0x12E))) == 0) && ((*((u8 *) (racer + 0xA3))) != 0))
       {
         if (inline_fn((*((u32 *) (racer + 0x9C))) & 0xFFFF0000U) & inline_fn(usePenalty & 0xFF))
@@ -102,12 +102,12 @@ s32 findLeaderAndLastPlace(s16 *leaderIdx, s16 *lastIdx, s32 usePenalty)
         {
           progress = *((s16 *) (racer + 0x13E));
         }
-        if ((progress < minProgress) || ((progress == minProgress) && (((*((s16 *) (racer + 0x142))) < minTie) || (((*((s16 *) (racer + 0x142))) == minTie) && ((isOtherRacerNearerGridCell(racer, raceObjects + ((*lastIdx) * 0x270)) & 0xFF) == 0)))))
+        if ((progress < minProgress) || ((progress == minProgress) && (((*((s16 *) (racer + 0x142))) < minTie) || (((*((s16 *) (racer + 0x142))) == minTie) && ((isOtherRacerNearerGridCell(racer, gRaceObjects + ((*lastIdx) * 0x270)) & 0xFF) == 0)))))
         {
           minProgress = progress; minTie = *((s16 *) (racer + 0x142));
           *lastIdx = slot;
         }
-        if ((maxProgress < progress) || ((progress == maxProgress) && ((maxTie < (*((s16 *) (racer + 0x142)))) || (((*((s16 *) (racer + 0x142))) == maxTie) && (isOtherRacerNearerGridCell(racer, raceObjects + ((*leaderIdx) * 0x270)) & 0xFF)))))
+        if ((maxProgress < progress) || ((progress == maxProgress) && ((maxTie < (*((s16 *) (racer + 0x142)))) || (((*((s16 *) (racer + 0x142))) == maxTie) && (isOtherRacerNearerGridCell(racer, gRaceObjects + ((*leaderIdx) * 0x270)) & 0xFF)))))
         {
           maxProgress = progress; maxTie = *((s16 *) (racer + 0x142));
           *leaderIdx = slot;

@@ -1,4 +1,4 @@
-extern u8 cameraOffsetIndex;
+extern u8 cameraViewSlot;
 extern char D_802468C0[];
 extern char D_802468C2[];
 extern char D_802468C4[];
@@ -7,7 +7,7 @@ extern char D_802468C4[];
 void loadCameraOffsetVector(f32 *out) {
     s32 recordOffset;
 
-    recordOffset = cameraOffsetIndex * 0x14;
+    recordOffset = cameraViewSlot * 0x14;
     out[0] = *(s16 *)(D_802468C0 + recordOffset);
     out[1] = *(s16 *)(D_802468C2 + recordOffset);
     out[2] = *(s16 *)(D_802468C4 + recordOffset);

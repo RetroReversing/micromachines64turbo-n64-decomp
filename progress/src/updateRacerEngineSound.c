@@ -3,7 +3,7 @@ s32 updateSoundChannelVolume(s16, void *, s32);
 s32 releaseRacerFade();
 s32 spawnDustPuff(s16, s16, s16, s32);
 s32 spawnRacerDustIfFast(void *);
-extern u8 altSoundMode;
+extern u8 gAltSoundMode;
 extern s16 D_800936DA;
 
 /* Chooses the engine, skid or rev sound for a racer from its current sound state and speed, and starts or updates the matching sound handle. */
@@ -23,7 +23,7 @@ void updateRacerEngineSound(void *racer) {
     case 1:
         speedLevel = (*(s32 *)((s8 *)racer + 0x88)) / 187;
         if ((*(s16 *)((s8 *)racer + 0xB0)) == 0) {
-            if (((*(u8 *)((s8 *)racer + 0x99)) != 0) && ((altSoundMode == 0) || ((*(s16 *)((s8 *)racer + 0x216)) <= 0))) {
+            if (((*(u8 *)((s8 *)racer + 0x99)) != 0) && ((gAltSoundMode == 0) || ((*(s16 *)((s8 *)racer + 0x216)) <= 0))) {
                 (*(s16 *)((s8 *)racer + 0xB0)) = 4;
             }
             if ((*(s16 *)((s8 *)racer + 0x22E)) != 1) {
@@ -46,7 +46,7 @@ void updateRacerEngineSound(void *racer) {
         return;
     case 6:
         surfaceType = (*(u16 *)((s8 *)racer + 0x11C));
-        if ((((u32) (surfaceType - 5) < 2U) || ((((s16) surfaceType == 0x11) | ((s16) surfaceType == 0xA)) != 0)) && ((*(u8 *)((s8 *)racer + 0x99)) != 0) && ((altSoundMode == 0) || ((*(s16 *)((s8 *)racer + 0x216)) <= 0)) && ((*(s16 *)((s8 *)racer + 0xB0)) == 0)) {
+        if ((((u32) (surfaceType - 5) < 2U) || ((((s16) surfaceType == 0x11) | ((s16) surfaceType == 0xA)) != 0)) && ((*(u8 *)((s8 *)racer + 0x99)) != 0) && ((gAltSoundMode == 0) || ((*(s16 *)((s8 *)racer + 0x216)) <= 0)) && ((*(s16 *)((s8 *)racer + 0xB0)) == 0)) {
             spawnRacerDustIfFast(racer);
 
             (*(s16 *)((s8 *)racer + 0xB0)) = 4;
@@ -54,7 +54,7 @@ void updateRacerEngineSound(void *racer) {
         }
         break;
     case 3:
-        if (((*(s16 *)((s8 *)racer + 0xB0)) == 0) && ((*(u8 *)((s8 *)racer + 0x99)) != 0) && ((altSoundMode == 0) || ((*(s16 *)((s8 *)racer + 0x216)) <= 0))) {
+        if (((*(s16 *)((s8 *)racer + 0xB0)) == 0) && ((*(u8 *)((s8 *)racer + 0x99)) != 0) && ((gAltSoundMode == 0) || ((*(s16 *)((s8 *)racer + 0x216)) <= 0))) {
             (*(s16 *)((s8 *)racer + 0xB0)) = 4;
         }
         speedUnits = (*(s32 *)((s8 *)racer + 0x88)) / 27;
@@ -98,7 +98,7 @@ do { do { updateSoundChannelVolume((*(s16 *)((s8 *)racer + 0x230)), racer + 0xD4
 return;
 }
     case 10:
-        if (((*(s16 *)((s8 *)racer + 0xB0)) == 0) && ((*(s32 *)((s8 *)racer + 0x88)) >= 0x3E9) && ((*(u8 *)((s8 *)racer + 0x99)) != 0) && ((altSoundMode == 0) || ((*(s16 *)((s8 *)racer + 0x216)) <= 0)) && ((*(u8 *)((s8 *)racer + 0x9B)) != 0)) {
+        if (((*(s16 *)((s8 *)racer + 0xB0)) == 0) && ((*(s32 *)((s8 *)racer + 0x88)) >= 0x3E9) && ((*(u8 *)((s8 *)racer + 0x99)) != 0) && ((gAltSoundMode == 0) || ((*(s16 *)((s8 *)racer + 0x216)) <= 0)) && ((*(u8 *)((s8 *)racer + 0x9B)) != 0)) {
             if ((*(s32 *)((s8 *)racer + 0x88)) / 33) {
                 spawnDustPuff(*(s16 *)((s8 *)racer + 0xD6), *(s16 *)((s8 *)racer + 0xDA), *(s16 *)((s8 *)racer + 0xDE), 0);
             } else {

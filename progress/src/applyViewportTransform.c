@@ -18,7 +18,7 @@ s32 loadTransformMatrix(s32 *);                   /* extern */
 s32 setTransformOrigin(s32 *);                   /* extern */
 s32 transformPointByMatrix(u16 *, s32);                  /* extern */
 s32 multiplyMatrix3x3Fixed(s32 *, void *, s32);      /* extern */
-extern s32 viewCamera;
+extern s32 gViewCamera;
 extern s32 viewportOffset;
 
 /* Builds a view rotation from the viewport's half-extents, applies it to the camera, and transforms the object's point through it. */ void applyViewportTransform(void *arg0, s32 arg1, void *arg2) {
@@ -41,7 +41,7 @@ extern s32 viewportOffset;
     point[0] = M2C_FIELD(arg0, u16 *, 0x16);
     point[1] = M2C_FIELD(arg0, u16 *, 0x1A);
     point[2] = (*(u16 *)((s8 *)arg0 + 0x1E));
-    setTransformOrigin(&viewCamera);
+    setTransformOrigin(&gViewCamera);
     loadTransformMatrix(matrix);
     transformPointByMatrix(point, arg1 + 0x14);
 }

@@ -3,7 +3,7 @@ extern s32 gBitsRemaining;
 extern u32 gBitShiftReg;
 extern s32 gBytesFetched;
 extern u32 gInputPos;
-extern u32 gInputSize;
+extern u32 lzInputSize;
 
 /* Reads the next input bit, MSB first, from an 8-bit shift register refilled one byte at a time from input; past the end of input it shifts in zeros. */ s32 readInputBit(s32 input) {
     s32 bitsLeft;
@@ -14,7 +14,7 @@ extern u32 gInputSize;
     gBitsRemaining = bitsLeft - 1;
     if (bitsLeft == 0) {
         pos = gInputPos;
-        if (pos < (u32) gInputSize) {
+        if (pos < (u32) lzInputSize) {
             gInputPos = pos + 1;
             gBitShiftReg = (u32) (*(u8 *)(input + pos));
         } else {

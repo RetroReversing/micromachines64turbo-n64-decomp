@@ -14,7 +14,7 @@ extern short D_802082DC;
 s16 getRacerRankValue();
 s32 applyPhysicsTuning();
 s32 scaleRacerPhysicsValues();
-extern u8 altSoundMode;
+extern u8 gAltSoundMode;
 extern char gTurboParamTable[];
 extern void *gameState;
 extern s8 D_800B2820;
@@ -35,7 +35,7 @@ extern s32 D_800B285C;
     temp_v0 = (*(u8 *)((s8 *)p80096A0C + 0x70));
     if (((temp_v0 == 0xB) | (temp_v0 == 7)) != 0) {
         D_800B2820 = 1;
-        if ((altSoundMode != 0) && ((*(s16 *)((s8 *)arg0 + 0x216)) == 1)) {
+        if ((gAltSoundMode != 0) && ((*(s16 *)((s8 *)arg0 + 0x216)) == 1)) {
             { u32 idx=(u32)(*(s16 *)((s8 *)&D_802082DC + 0)); var_a1=(void *)(({u32 off=((((((idx<<2)+idx)<<4)+idx)<<4) + 0xA8U); off;}) + (u32)p80096A0C); }
             var_v1 = (*(s16 *)((s8 *)&D_802082DC + (-0x18)));
         } else {

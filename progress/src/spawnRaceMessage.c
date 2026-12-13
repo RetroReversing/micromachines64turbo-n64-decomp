@@ -21,7 +21,7 @@ extern s32 D_80094458;
 extern s32 currentRacerIndex;
 extern char cameraState[];
 extern s8 D_801252E9;
-extern char raceObjects[];
+extern char gRaceObjects[];
 extern s32 updateRaceMessage;
 
 /* Allocates a race message with a 250-frame timer, shows its banner, and clears the current racer's counter. */ void spawnRaceMessage(s16 mode) {
@@ -37,7 +37,7 @@ extern s32 updateRaceMessage;
     setRacerTrackProbes(cameraState, 0x190, 0x190, 0x200, 0x46);
     D_801252E9 = 1;
     D_80094458 = -0x100;
-    racer = (currentRacerIndex * 0x270) + raceObjects;
+    racer = (currentRacerIndex * 0x270) + gRaceObjects;
     M2C_FIELD(racer, s32 *, 0x28) = 0;
     drainRacerEffectState(racer);
     enableAudioObjectMode(racer);

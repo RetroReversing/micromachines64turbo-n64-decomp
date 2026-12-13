@@ -1,18 +1,18 @@
 s32 spawnEffect(s32 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 drainRacerEffectState(void *, s32 *);
-extern s32 D_80027518;
+extern s32 gEventObjectTemplate;
 extern s32 D_800975C0;
 
 typedef struct { s32 f[3]; } Copy12;
 
-/* Initializes an event object from the default template at D_80027518, sets its timers and flags, and creates its two sub-entries. */ void initEventObject(void *arg0) {
+/* Initializes an event object from the default template at gEventObjectTemplate, sets its timers and flags, and creates its two sub-entries. */ void initEventObject(void *arg0) {
     s32 sp30[4];
     s32 *p;
 
     p = sp30;
-    *(Copy12 *)sp30 = *(Copy12 *)&D_80027518;
-    sp30[3] = (*(s32 *)((s8 *)&D_80027518 + 0xC));
-    drainRacerEffectState(arg0, &D_80027518);
+    *(Copy12 *)sp30 = *(Copy12 *)&gEventObjectTemplate;
+    sp30[3] = (*(s32 *)((s8 *)&gEventObjectTemplate + 0xC));
+    drainRacerEffectState(arg0, &gEventObjectTemplate);
     (*(s16 *)((s8 *)arg0 + 0x24A)) = 1;
     (*(s8 *)((s8 *)arg0 + 0x254)) = 1;
     (*(s16 *)((s8 *)arg0 + 0x25A)) = 0x32;

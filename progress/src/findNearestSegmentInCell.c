@@ -1,13 +1,13 @@
 extern s32 cellIndex;
 extern s16 bestDistance;
 extern s16 bestSegmentDir;
-extern void *bestSegment;
+extern void *nearestTrackSegment;
 extern void *segmentGrid;
 extern s16 racerGridX;
 extern s16 racerGridZ;
-extern s16 cellOffsetX;
-extern s16 cellOffsetZ;
-/* Tests the segments listed for the current grid cell against the racer's grid position and keeps the nearest one in bestSegment/bestDistance, with its direction code in bestSegmentDir. */
+extern s16 racerCellOffsetX;
+extern s16 racerCellOffsetZ;
+/* Tests the segments listed for the current grid cell against the racer's grid position and keeps the nearest one in nearestTrackSegment/bestDistance, with its direction code in bestSegmentDir. */
 void findNearestSegmentInCell(void) {
   void *grid;
   void *seg;
@@ -28,8 +28,8 @@ void findNearestSegmentInCell(void) {
   remaining = *(u8 *)((*(s32 *)((s8 *)grid + 0x14)) + cellIndex);
   if (remaining != 0)
   {
-    cenX = cellOffsetX;
-    cenY = cellOffsetZ;
+    cenX = racerCellOffsetX;
+    cenY = racerCellOffsetZ;
     offX = racerGridX;
     offY = racerGridZ;
     do
@@ -59,7 +59,7 @@ void findNearestSegmentInCell(void) {
         {
           newBest = dist;
           bestDistance = newBest;
-          bestSegment = seg;
+          nearestTrackSegment = seg;
           bestSegmentDir = dir;
         }
       }

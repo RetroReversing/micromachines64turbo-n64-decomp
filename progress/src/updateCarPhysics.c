@@ -6,9 +6,9 @@ s32 updateRecoveryTimer(void *);
 s32 fixedSin12(s32);
 s32 fixedCos12(s32);
 s32 respawnCarOnTrack(void *, s32);
-extern u8 altSoundMode;
+extern u8 gAltSoundMode;
 extern u8 racePhysicsActive;
-extern s32 engineSoundRate;
+extern s32 gEngineSoundRate;
 extern s32 engineSfxTable[];
 
 int abs(int);
@@ -27,15 +27,15 @@ void updateCarPhysics(void *car) {
 
     if (racePhysicsActive != 0) {
         absSpeed = abs(*(s32 *)((s8 *)car + 0x1DC));
-        engineSoundRate = *(s32 *)((s8 *)car + 0x88) / (s32) (absSpeed / 5);
-        if (altSoundMode == 0) {
+        gEngineSoundRate = *(s32 *)((s8 *)car + 0x88) / (s32) (absSpeed / 5);
+        if (gAltSoundMode == 0) {
             if (*(s16 *)((s8 *)car + 0x120) != 0) {
             } else {
                 goto block_7;
             }
         } else if (*(s16 *)((s8 *)car + 0x216) == 0) {
 block_7:
-            queueRumbleEffect(engineSoundRate, 0, 1, engineSfxTable[*(s16 *)((s8 *)car + 0x216)], 0xA);
+            queueRumbleEffect(gEngineSoundRate, 0, 1, engineSfxTable[*(s16 *)((s8 *)car + 0x216)], 0xA);
         }
         updateRacerSurface(car);
         heading = ((*(u16 *)((s8 *)car + 0x166) << 8) - *(s16 *)((s8 *)(*(void **)((s8 *)car + 0x138)) + 0xC)) - 0x400;

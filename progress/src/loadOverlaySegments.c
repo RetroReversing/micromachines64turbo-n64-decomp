@@ -5,7 +5,7 @@ s32 setSoundBanksReady();
 s32 relocateAssetSegment();
 s32 relocateVoiceRecord();
 s32 setSegmentRecordLink();
-extern char overlayCodeRam[];
+extern char gOverlayCodeRam[];
 extern char overlayDataRam[];
 extern char D_B03D1330[];
 extern char romOverlayCodeStart[];
@@ -15,16 +15,16 @@ extern char romOverlayDataEnd[];
 /* DMAs the overlay code and data segments from ROM into RAM, then runs the post-load setup: relocation, table fixups and asset loading. */ void loadOverlaySegments(void) {
     loop_goto_1:
     {
- dmaRomToRam(romOverlayCodeStart, overlayCodeRam, romOverlayDataStart - (s32) &romOverlayCodeStart);
+ dmaRomToRam(romOverlayCodeStart, gOverlayCodeRam, romOverlayDataStart - (s32) &romOverlayCodeStart);
     }
     if (0)
     {
         do { goto loop_goto_1; } while (0);
     }
     dmaRomToRam(romOverlayDataStart, overlayDataRam, romOverlayDataEnd - (s32) &romOverlayDataStart);
-    relocateAssetSegment(overlayCodeRam, D_B03D1330);
+    relocateAssetSegment(gOverlayCodeRam, D_B03D1330);
     relocateVoiceRecord(overlayDataRam);
-    setSegmentRecordLink(overlayDataRam, overlayCodeRam);
+    setSegmentRecordLink(overlayDataRam, gOverlayCodeRam);
     loadAssetSegments();
     setSoundBanksReady(0);
 }

@@ -21,13 +21,13 @@ s32 freeObjectNode();
 s32 setCameraTarget();
 s32 setTweenDefaults();
 s32 resetSegmentGroupToDefault();
-extern s32 raceMode;
-extern u8 altSoundMode;
+extern s32 gRaceMode;
+extern u8 gAltSoundMode;
 extern s32 D_80094190;
 extern s32 currentRacerIndex;
 extern char cameraState[];
 extern struct { s32 value; } D_801252EC;
-extern char raceObjects[];
+extern char gRaceObjects[];
 extern char D_80208308[];
 extern s32 D_802083EC;
 extern char D_802083F0[];
@@ -38,7 +38,7 @@ extern char D_802083F0[];
     u16 timer;
     void *racer;
 
-    racer = (currentRacerIndex * 0x270) + raceObjects;
+    racer = (currentRacerIndex * 0x270) + gRaceObjects;
     if (((*(u16 *)((s8 *)racer + 0x160)) == 0) && ((*(u8 *)((s8 *)message + 0xE)) == 0) && ((*(s16 *)((s8 *)message + 0x10)) == 1)) {
         setTweenDefaults(0, 0x3C);
         posX = (*(s32 *)((s8 *)racer + 0));
@@ -57,8 +57,8 @@ extern char D_802083F0[];
     if ((s16) timer == 0xBE) {
         if (*(u16 *)(D_80208308 + (currentRacerIndex * 0x270)) != 0) {
             (*(u16 *)((s8 *)message + 0xC)) = 0xBFU;
-        } else if ((((*(s16 *)(D_802083F0 + (currentRacerIndex * 0x270)) == 1) || (raceMode == 1)) && (altSoundMode == 0)) || ((altSoundMode != 0) && (D_802083EC < getRaceResultValue()))) {
-            beginRacerStartSequence((currentRacerIndex * 0x270) + raceObjects);
+        } else if ((((*(s16 *)(D_802083F0 + (currentRacerIndex * 0x270)) == 1) || (gRaceMode == 1)) && (gAltSoundMode == 0)) || ((gAltSoundMode != 0) && (D_802083EC < getRaceResultValue()))) {
+            beginRacerStartSequence((currentRacerIndex * 0x270) + gRaceObjects);
             resetSegmentGroupToDefault((getRacerPlace(currentRacerIndex) & 0xFF) + 8);
         }
     }

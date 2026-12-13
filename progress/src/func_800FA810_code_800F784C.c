@@ -34,7 +34,7 @@ s32 advanceRaceHudPage();
 s32 playHudTransitionSfx();
 s32 osVirtualToPhysical(s32);
 s32 sprintf(s32 *, s32, s32 *);
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern void *gameState;
 extern s8 D_800AD1B0;
 extern s32 gfxCursor;
@@ -138,7 +138,7 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
     unsigned char *last;
     unsigned int mode;
     { s32 i = (*((u8 *) (((char *) base) + 0x298A))); u32 offset = ((i * 5) << 4) + i; offset = (offset << 4) + 0xA8; temp_s3 = (void *)((u32)offset + (u32)base); }
-    last = base + ((raceObjectCount - 1) * 0x10);
+    last = base + ((gRaceObjectCount - 1) * 0x10);
     { s32 i = (*((u8 *) (((char *) last) + 0x298A))); u32 offset = ((i * 5) << 4) + i; offset = (offset << 4) + 0xA8; temp_s4 = (void *)((u32)offset + (u32)base); }
     mode = last[0x2989];
     temp_s2 = slotAssetIds[mode];
@@ -194,7 +194,7 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
       D_80125FEC = 0;
       if (!(isMenuAnimRunning(*((u8 *) (((char *) raceHudBase) + 0x5CF))) & 0xFF))
     {
-      if ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) == (raceObjectCount - 1))
+      if ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) == (gRaceObjectCount - 1))
       {
         temp_v0 = temp_s2 * 0xC;
         if (((u8) (*((u8 *) (((char *) (temp_s3 + temp_v0)) + 0x39A)))) >= ((u8) (*((u8 *) (((char *) (temp_s4 + temp_v0)) + 0x39A)))))
@@ -207,7 +207,7 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
         }
         else
         {
-          if ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) == (raceObjectCount - 1))
+          if ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) == (gRaceObjectCount - 1))
           {
             temp_v0_2 = temp_s2 * 0xC;
             var_s0 = *((u8 *) (((char *) (temp_s3 + temp_v0_2)) + 0x39A));
@@ -238,7 +238,7 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
         startMenuAnim(raceHudBase + 0x5D0, 2, 0xF, 7, 0x4B0, 0xBB8, 1);
         playHudTransitionSfx();
       }
-      if ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) == (raceObjectCount - 1))
+      if ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) == (gRaceObjectCount - 1))
       {
         temp_v0_3 = temp_s4 + (temp_s2 * 0xC);
         *((s8 *) (((char *) temp_v0_3) + 0x39A)) = 0;

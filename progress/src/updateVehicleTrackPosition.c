@@ -2,7 +2,7 @@ s32 loadTransformMatrix();
 s32 setTransformOrigin(s32 *);
 s32 transformPointByMatrix(s32 *, s32 *);
 s32 updateScratchTarget();
-extern s32 viewCamera;
+extern s32 gViewCamera;
 extern s32 D_800B83E0;
 extern s32 D_800B83F0;
 extern u16 D_800B83F2;
@@ -26,7 +26,7 @@ extern s32 D_80209528;
     if ((*(s32 *)((s8 *)record + 0x14)) != 0) {
         (*(s16 *)((s8 *)&D_800B83E0 + 0)) = (s16) ((s32) scratchPosX >> 4);
         (*(s16 *)((s8 *)&D_800B83E0 + 2)) = (s16) ((s32) scratchPosZ >> 4);
-        setTransformOrigin(&viewCamera);
+        setTransformOrigin(&gViewCamera);
         loadTransformMatrix(matrixIndex);
         transformPointByMatrix(&D_800B83E0, &D_800B83F0);
         scratchPosX = (((*(s16 *)((s8 *)segmentGrid + 4)) * 8) + (*(s32 *)((s8 *)&D_800B83F0 + 0))) * 0x10;

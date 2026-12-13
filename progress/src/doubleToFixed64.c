@@ -1,7 +1,7 @@
-extern f64 D_80027560;
-extern f64 D_80027568;
-extern f64 D_80027570;
-extern f64 D_80027578;
+extern f64 gFixed64UnitScale;
+extern f64 gFixed64HighLimit;
+extern f64 gFixed64NegLimit;
+extern f64 gFixed64FracPosLimit;
 s32 func_800750F0(u64, u64);
 f64 int64ToDouble(s64);
 
@@ -12,12 +12,12 @@ f64 int64ToDouble(s64);
     f64 scaled;
 
     if (arg0 < 0.0) return 0;
-    scaled = arg0 / D_80027560;
-    if (D_80027568 <= scaled) goto hi_big;
+    scaled = arg0 / gFixed64UnitScale;
+    if (gFixed64HighLimit <= scaled) goto hi_big;
     wholePart = (s32)scaled;
     goto hi_done;
 hi_big:
-    wholePart = ((s32)(scaled - D_80027568)) | 0x80000000;
+    wholePart = ((s32)(scaled - gFixed64HighLimit)) | 0x80000000;
 hi_done:
     fixedValue = (u64)(u32)wholePart;
     fixedValue <<= 32;
@@ -28,20 +28,20 @@ hi_done:
     }
     if (arg0 < 0.0) {
         f64 absValue = -arg0;
-        if (D_80027570 <= absValue) goto w_big_neg;
+        if (gFixed64NegLimit <= absValue) goto w_big_neg;
         fracPart = (s32)absValue;
         goto w_done;
 w_big_neg:
-        fracPart = (s32)(absValue - D_80027570);
+        fracPart = (s32)(absValue - gFixed64NegLimit);
         fracPart |= 0x80000000;
 w_done:
         fixedValue -= fracPart;
     } else {
-        if (D_80027578 <= arg0) goto w_big_pos;
+        if (gFixed64FracPosLimit <= arg0) goto w_big_pos;
         fracPart = (s32)arg0;
         goto w_done2;
 w_big_pos:
-        fracPart = (s32)(arg0 - D_80027578);
+        fracPart = (s32)(arg0 - gFixed64FracPosLimit);
         fracPart |= 0x80000000;
 w_done2:
         fixedValue += fracPart;

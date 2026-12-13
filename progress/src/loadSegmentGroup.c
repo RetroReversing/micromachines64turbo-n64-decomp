@@ -8,7 +8,7 @@ s32 countGroupSlots();
 s32 setSlotLevelByObjectId();
 s32 setOwnedSlotOffset(s32, f32);
 s32 setPrimaryRecord();
-extern f32 D_80025E44;
+extern f32 groupLevelScaleDefault;
 extern s32 currentGroupSlot;
 extern s8 groupRespawnEnabled;
 extern s8 D_8009399D;
@@ -37,7 +37,7 @@ extern s32 segmentLoadBase;
         }
         newGroupSlot = spawnGroupAndQueueEvent(groupOwnerId);
         currentGroupSlot = newGroupSlot;
-        groupLevelScale = D_80025E44;
+        groupLevelScale = groupLevelScaleDefault;
         setSlotLevelByObjectId(newGroupSlot, 0x66);
         setOwnedSlotOffset(currentGroupSlot, -6.45f);
     }

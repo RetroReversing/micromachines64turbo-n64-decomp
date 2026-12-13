@@ -27,7 +27,7 @@ void normalizeVec3(void *, void *); /* matched callee */
 void releaseDrawListSlot(u8); /* matched callee */
 void scaleVec3(f32, void *, void *); /* matched callee */
 s16 emitPolyEdge(u16 *, u16 *, u8, s16, u8, u8); /* extern */
-extern f32 D_80027100;
+extern f32 gEdgeInvalidValue;
 extern u16 D_80096EE0[];
 extern u8 polyStyleTable[];
 extern u8 D_80097370[];
@@ -127,7 +127,7 @@ alloc_body:
                         temp_f2 = (f32) ((s16)lcgRandomMod(0xFEU) - 0x7F);
                         sp18[2] = temp_f2;
                         if (temp_f2 == 0.0f) {
-                            sp18[0] = D_80027100;
+                            sp18[0] = gEdgeInvalidValue;
                         }
                     } else {
                         { u32 roll = lcgRandomMod(M2C_FIELD((void *)temp_s1, u8 *, 0xA) * 2); u32 delta = roll - M2C_FIELD((void *)temp_s1, u8 *, 0xA); s32 axis = M2C_FIELD((void *)temp_s1, s8 *, 6); sp18[0] = (f32)(axis + (s16)delta); }

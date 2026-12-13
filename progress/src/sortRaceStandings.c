@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK sortElementsByCompare(void *, s32, M2C_UNK, M2C_UNK *); /* extern */
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern void *gameState;
 extern M2C_UNK compareRaceEntryWord0;
 extern M2C_UNK compareRaceEntryWord4;
@@ -23,9 +23,9 @@ extern M2C_UNK compareRaceEntryWord4;
 
     if (M2C_FIELD(gameState, u8 *, 0x6F) == 1) {
         compare = &compareRaceEntryWord0;
-      sortElementsByCompare(gameState + 0x2980, raceObjectCount, 0x10, compare);
+      sortElementsByCompare(gameState + 0x2980, gRaceObjectCount, 0x10, compare);
     } else {
         compare = &compareRaceEntryWord4;
-      sortElementsByCompare(gameState + 0x2980, raceObjectCount, 0x10, compare);
+      sortElementsByCompare(gameState + 0x2980, gRaceObjectCount, 0x10, compare);
     }
 }

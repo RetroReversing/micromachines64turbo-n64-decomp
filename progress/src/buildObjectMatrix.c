@@ -1,4 +1,4 @@
-extern f32 mtxFixedScale;
+extern f32 gMtxFixedScale65536;
 inline static s16 inline_fn(char *arg0)
 {
   return *((s16 *) arg0);
@@ -34,14 +34,14 @@ inline static s16 inline_fn(char *arg0)
         o[4] = hi + (((inline_fn((char *)arg0 + 0xA) >> 0xC)) & 0xFFFF);
     }
     o[5] = ((s16)h[8] * 0x10) & 0xFFFF0000;
-    o[6] = (((s32)((f32)w[5] * mtxFixedScale)) & 0xFFFF0000) + (((u32)(s32)((f32)w[6] * mtxFixedScale)) >> 0x10);
-    o[7] = (((s32)((f32)w[7] * mtxFixedScale)) & 0xFFFF0000) + 1;
+    o[6] = (((s32)((f32)w[5] * gMtxFixedScale65536)) & 0xFFFF0000) + (((u32)(s32)((f32)w[6] * gMtxFixedScale65536)) >> 0x10);
+    o[7] = (((s32)((f32)w[7] * gMtxFixedScale65536)) & 0xFFFF0000) + 1;
     o[8] = (((s16)h[0] << 0x14) & 0xFFFF0000) + (((s16)h[3] * 0x10) & 0xFFFF);
     o[9] = ((s16)h[6] << 0x14) & 0xFFFF0000;
     o[10] = (((s16)h[1] << 0x14) & 0xFFFF0000) + (((s16)h[4] * 0x10) & 0xFFFF);
     o[11] = ((s16)h[7] << 0x14) & 0xFFFF0000;
     o[12] = (((s16)h[2] << 0x14) & 0xFFFF0000) + (((s16)h[5] * 0x10) & 0xFFFF);
     o[13] = ((s16)h[8] << 0x14) & 0xFFFF0000;
-    o[14] = (((s32)((f32)w[5] * mtxFixedScale) << 0x10) & 0xFFFF0000) + (((s32)((f32)w[6] * mtxFixedScale)) & 0xFFFF);
-    o[15] = ((s32)((f32)w[7] * mtxFixedScale) << 0x10) & 0xFFFF0000;
+    o[14] = (((s32)((f32)w[5] * gMtxFixedScale65536) << 0x10) & 0xFFFF0000) + (((s32)((f32)w[6] * gMtxFixedScale65536)) & 0xFFFF);
+    o[15] = ((s32)((f32)w[7] * gMtxFixedScale65536) << 0x10) & 0xFFFF0000;
 }

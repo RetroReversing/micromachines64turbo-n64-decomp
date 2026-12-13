@@ -39,8 +39,8 @@ typedef struct AlFxBank {
 } AlFxBank;
 
 extern u8 *sndSynthPtr;
-extern f64 D_80027EC0;
-extern f64 D_80027EC8;
+extern f64 alFxDecayDivisor;
+extern f64 alAddrWrapSpan;
 
 void alLowPassSetCutoff(void *);
 
@@ -73,11 +73,11 @@ void alLowPassSetCutoff(void *);
         bank->params[slotId].rate = (f32)((f64)((f32)value / 1000.0f) * 2.0 / (f64)*(s32 *)(sndSynthPtr + 0x44));
         break;
     case 6: {
-        f64 scaled = (f64)(f32)value / D_80027EC0;
+        f64 scaled = (f64)(f32)value / alFxDecayDivisor;
         s32 loopSpan = bank->params[slotId].end - bank->params[slotId].start;
         f64 loopSpanF = (f64)loopSpan;
         if (loopSpan < 0) {
-            loopSpanF += D_80027EC8;
+            loopSpanF += alAddrWrapSpan;
         }
         bank->params[slotId].decay = (f32)(scaled * loopSpanF);
         break;

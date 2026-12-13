@@ -4,7 +4,7 @@ typedef struct Node {
 } Node;
 extern Node *freeObjectNodeList;
 extern Node *activeObjectList;
-extern s32 raceStageCounter;
+extern s32 freeObjectNodeCount;
 
 /* Unlinks a node from the active object list and pushes it onto the free list. */
 void freeObjectNode(Node *node)
@@ -28,5 +28,5 @@ void freeObjectNode(Node *node)
   }
   node->next = freeObjectNodeList;
   freeObjectNodeList = node;
-  raceStageCounter += 1;
+  freeObjectNodeCount += 1;
 }

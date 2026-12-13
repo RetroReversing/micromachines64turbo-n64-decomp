@@ -5,7 +5,7 @@ extern s16 polyRows[][0x12];
 extern s16 D_8011745C[][0x12];
 extern u8 drawListEntries[][8];
 extern s16 polySlotStarts[][4];
-extern s16 polySlotEnds[][4];
+extern s16 drawListPolyTailSlots[][4];
 extern s16 drawListPolyCount[][4];
 
 /* Unlinks polyIndex from the poly list of drawList and returns its slot to the free pool, updating the list's head/tail and count. */ void removePolyFromDrawList(s32 polyIndex, u8 listIndex)
@@ -24,12 +24,12 @@ extern s16 drawListPolyCount[][4];
         if ((s16)curPoly == targetPoly) {
             if (drawListPolyCount[listIndex][0] == 1) {
                 polySlotStarts[listIndex][0] = -4;
-                polySlotEnds[listIndex][0] = -4;
+                drawListPolyTailSlots[listIndex][0] = -4;
             } else if (polySlotStarts[listIndex][0] == (s16)curPoly) {
                 polySlotStarts[listIndex][0] = polyRows[(s16)curPoly][0];
                 D_8011745C[polyRows[(s16)curPoly][0]][0] = -2;
-            } else if (polySlotEnds[listIndex][0] == (s16)curPoly) {
-                polySlotEnds[listIndex][0] = D_8011745C[(s16)curPoly][0];
+            } else if (drawListPolyTailSlots[listIndex][0] == (s16)curPoly) {
+                drawListPolyTailSlots[listIndex][0] = D_8011745C[(s16)curPoly][0];
                 polyRows[D_8011745C[(s16)curPoly][0]][0] = -2;
             } else {
                 polyRows[D_8011745C[(s16)curPoly][0]][0] = polyRows[(s16)curPoly][0];

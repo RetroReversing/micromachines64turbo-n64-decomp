@@ -18,7 +18,7 @@ extern char D_2049DC0[];
 extern char D_80100598[];
 extern s32 D_801005CC;
 extern u8 raceStartPhase;
-extern s16 countdownStep;
+extern s16 gCountdownStep;
 extern u8 D_8011EB6D;
 extern s8 D_8011EB6E;
 extern u16 countdownFrames;
@@ -26,8 +26,8 @@ extern s8 D_8011EB72;
 extern s16 D_8011EB74;
 extern s8 D_8011EB88;
 extern char sRacerSlot0[];
-extern char sRacerSlot4[];
-extern s16 countdownFinalStep;
+extern char sRaceStartRacerSlot4[];
+extern s16 gCountdownFinalStep;
 extern u8 D_80122525;
 extern u8 D_80122526;
 extern char D_E0B6058[];
@@ -92,12 +92,12 @@ extern char D_E0B6058[];
     case 1:
         updateRaceCountdownStep();
         if (raceStartPhase == 2) {
-            countdownFinalStep = 0xFA;
+            gCountdownFinalStep = 0xFA;
         }
         break;
     case 2:
         if (pressedButtons & 0x9000) {
-            countdownStep = 0xFA;
+            gCountdownStep = 0xFA;
         }
         updateRaceCountdownStep();
         break;
@@ -118,7 +118,7 @@ extern char D_E0B6058[];
         break;
     case 4:
         if (D_80122526 == 2) {
-            updateHudAnimation(sRacerSlot4);
+            updateHudAnimation(sRaceStartRacerSlot4);
         } else {
             {
                 u8 __repair_i;
@@ -147,8 +147,8 @@ extern char D_E0B6058[];
             if ((s16) newCountdown == 0x7E) {
                 emitCountdownMarkerEdge(0, 0xA, 0);
             } else if ((s16) countdownFrames == 0xCA) {
-                initPlayerSlotEntries(sRacerSlot4, D_2049DC0, D_E0B6058, 2);
-                setPlayerSlotData(sRacerSlot4, D_E0B6058, 0);
+                initPlayerSlotEntries(sRaceStartRacerSlot4, D_2049DC0, D_E0B6058, 2);
+                setPlayerSlotData(sRaceStartRacerSlot4, D_E0B6058, 0);
             }
             if ((s16) countdownFrames >= 0xC6) {
                 D_8011EB72 = 2;

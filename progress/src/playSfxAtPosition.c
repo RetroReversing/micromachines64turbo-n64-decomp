@@ -20,15 +20,15 @@ s8 mapSfxIdToSlot();
 s32 countSlotsByFilter();
 s32 setSlotLevelByObjectId();
 s32 setOwnedSlotOffset(s32, f32);                    /* extern */
-extern f32 D_80025DE0;
-extern f32 D_80025DE4;
-extern f64 D_80025DE8;
-extern f32 D_80025DF0;
-extern f64 D_80025DF8;
-extern f32 D_80025E00;
-extern f32 D_80025E04;
+extern f32 gSfxBaseOffset;
+extern f32 gSfxVolumeScaleSpecialA;
+extern f64 gSfxLevelMulSpecialA;
+extern f32 gSfxVolumeScaleSpecialB;
+extern f64 gSfxLevelMulSpecialB;
+extern f32 gSfxFallbackVolumeScale;
+extern f32 gSfxDefaultVolumeScale;
 extern char gAssetSlots[];
-extern u8 soundBanksReady;
+extern u8 gSoundBanksReady;
 extern char D_80093446[];
 extern char D_80093448[];
 extern s16 D_800936D8;
@@ -41,7 +41,7 @@ extern char slotFadeEnabled[];
 extern char D_800AD240[];
 extern char D_800AD2A0[];
 extern char D_800AD2D0[];
-extern u8 gSoundTableMode;
+extern u8 gGameMode;
 extern char overlayDataRam[];
 
 /* Plays a sound effect at a world position: picks a sound bank and voice slot, attenuates volume by distance from sourcePos, and records the slot's fade/offset state. */ void playSfxAtPosition(s16 sfxId, s16 arg1, s16 volumeIn, void *sourcePos) {
@@ -73,10 +73,10 @@ extern char overlayDataRam[];
     volume = volumeIn;
     var_fs0 = 0.0f;
     if (countSlotsByFilter(3) < 0x18) {
-        if (soundBanksReady != 0) {
-            var_fs0 = D_80025DE0;
+        if (gSoundBanksReady != 0) {
+            var_fs0 = gSfxBaseOffset;
             if (sfxId < 0x32) {
-                if ((gSoundTableMode == 2) && ((u32) ((unsigned short)(sfxId - 0x18)) < 6U)) {
+                if ((gGameMode == 2) && ((u32) ((unsigned short)(sfxId - 0x18)) < 6U)) {
                     var_s3 = segmentDTableIndex;
                     setActiveSoundBank(2);
                     var_s2 = *(u16 *)(D_80093958 + (sfxId * 2));
@@ -134,16 +134,16 @@ block_14:
                 }
                 {
                     D_800936D8 = var_a0_2;
-                    if (soundBanksReady != 0) {
+                    if (gSoundBanksReady != 0) {
                         var_s2_2 = tryAllocVoiceSlot(*(s32 *)(gAssetSlots + ((s16) var_s3 * 4)), (s16) var_s2);
                           if ((s16) var_s3 == (s16) segmentBTableIndex) {
                               if (sfxId == 0x27) {
-                                  var_a1 = (s32) ((f64) ((f32) attenuatedVol * D_80025DE4) * D_80025DE8);
+                                  var_a1 = (s32) ((f64) ((f32) attenuatedVol * gSfxVolumeScaleSpecialA) * gSfxLevelMulSpecialA);
                                   var_a0_3 = var_s2_2;
                               } else {
                                   var_a0_3 = var_s2_2;
                                   if (sfxId == 0x31) {
-                                      var_a1 = (s32) ((f64) ((f32) attenuatedVol * D_80025DF0) * D_80025DF8);
+                                      var_a1 = (s32) ((f64) ((f32) attenuatedVol * gSfxVolumeScaleSpecialB) * gSfxLevelMulSpecialB);
                                   } else {
                                       goto block_37;
                                   }
@@ -159,12 +159,12 @@ block_14:
                             setActiveSoundBank(1);
                             var_s2 = D_80093756;
                             var_s2_2 = tryAllocVoiceSlot(*(s32 *)(gAssetSlots + ((s32) (var_s3 << 0x10) >> 0xE)), (s16) var_s2);
-                            setSlotLevelByObjectId(var_s2_2, (s32) ((f32) attenuatedVol * D_80025E00));
+                            setSlotLevelByObjectId(var_s2_2, (s32) ((f32) attenuatedVol * gSfxFallbackVolumeScale));
                             setOwnedSlotOffset(var_s2_2, 5.0f);
                         } else {
                             var_s2_2 = tryAllocVoiceSlot(overlayDataRam, (s16) mapSfxIdToSlot(sfxId & 0xFF));
 block_37:
-                            var_a1 = (s32) ((f32) attenuatedVol * D_80025E04);
+                            var_a1 = (s32) ((f32) attenuatedVol * gSfxDefaultVolumeScale);
                             var_a0_3 = var_s2_2;
                             setSlotLevelByObjectId(var_a0_3, var_a1);
 tail:

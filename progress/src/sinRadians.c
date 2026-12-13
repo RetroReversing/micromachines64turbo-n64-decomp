@@ -3461,7 +3461,7 @@ typedef	float	Matrix[4][4];
 
 
 
-extern float	D_80027AF0;
+extern float	gNaNFloat;
 
 
 
@@ -3578,7 +3578,7 @@ int	bits, exponent;
 
 
 
-		return ( D_80027AF0 );
+		return ( gNaNFloat );
 	}
 
 	 

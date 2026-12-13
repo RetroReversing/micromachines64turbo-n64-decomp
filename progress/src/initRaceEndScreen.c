@@ -18,7 +18,7 @@ extern s32 menuPrevPadButtons;
 /* Sets up the race-end screen: resets the selection, builds the panels and rows, starts the menu animation, and shows the message for the current race mode. */ void initRaceEndScreen(void) {
     s32 row;
     s32 text;
-    u8 raceMode;
+    u8 gRaceMode;
 
     menuPrevPadButtons = 0xFFFF;
     startMenuTransition(5, 3);
@@ -33,8 +33,8 @@ extern s32 menuPrevPadButtons;
     menuAnimMode[0] = 0;
     menuAnimMode[1] = 0;
     startMenuAnim(menuAnimMode + 3, 2, 0x1E, 0, 0x140, 0, 1);
-    raceMode = *(u8 *)((s8 *)gameState + 0x70);
-    switch (raceMode) {
+    gRaceMode = *(u8 *)((s8 *)gameState + 0x70);
+    switch (gRaceMode) {
     case 1:
         text = getHudString(0x77);
         setHudText(text, 0x12, 0);

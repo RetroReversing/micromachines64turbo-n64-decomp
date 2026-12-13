@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 raceHudPage;
+extern s32 gRaceHudPage;
 extern s32 D_801DD93C;
 extern s16 D_801DE204;
 
@@ -26,7 +26,7 @@ extern s16 D_801DE204;
     void *linkedPtr;
     int isSpecialType;
 
-    switch (raceHudPage - 2) {
+    switch (gRaceHudPage - 2) {
     case 0:
         bias = 0;
         if ((*(s32 *)((s8 *)object + 0x30)) != 0x18) {

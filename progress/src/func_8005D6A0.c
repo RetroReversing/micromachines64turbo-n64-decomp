@@ -25,7 +25,7 @@ extern u8 D_80096EE9[];
 extern u8 D_80097370[];
 extern void *gfxCursor;
 extern u8 polyRows[];
-extern u8 polySlotCounts[];
+extern u8 gPolySlotVertCount[];
 extern u8 polySlotStarts[];
 extern u8 polyVertRows[];
 extern void *renderState;
@@ -111,7 +111,7 @@ void func_8005D6A0(s32 arg0, s16 arg1, s16 arg2) {
                 sp37 = 1;
 block_11:
                 var_v1 = (s32)((u32)var_s7 << 16); var_v1 = (s32)var_v1 >> 16; var_s7 = *(u16 *)(polyRows + ((s32)var_v1 * 0x24));
-                var_fp = polySlotCounts[(arg0 & 0xFF) * 8] - 1;
+                var_fp = gPolySlotVertCount[(arg0 & 0xFF) * 8] - 1;
                 goto test_batch;
 loop_41: {
                 do { do { do { temp_s2 = var_s3 & 0xFF; } while (0); } while (0); } while (0);

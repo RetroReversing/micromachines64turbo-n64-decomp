@@ -19,7 +19,7 @@ extern char polyRecords[];
 extern char polyRows[];
 extern char drawListEntries[];
 extern char polySlotStarts[];
-extern char polySlotEnds[];
+extern char drawListPolyTailSlots[];
 extern char drawListPolyCount[];
 
 /* Frees every polygon in one draw list slot: marks each linked polygon free, updates the free-index and count bookkeeping, then resets the slot's list head. */ void freeDrawListPolys(s32 drawListIndex) {
@@ -59,7 +59,7 @@ do { } while (0);
             }
         do { do { do { slotOffsetAll = (drawListIndex & 0xFF) * 8; } while (0); } while (0); } while (0);
         *(s16 *)(polySlotStarts + slotOffsetAll) = -4;
-        *(s16 *)(polySlotEnds + slotOffsetAll) = -4;
+        *(s16 *)(drawListPolyTailSlots + slotOffsetAll) = -4;
       }
     }
 }

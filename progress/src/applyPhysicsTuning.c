@@ -1,5 +1,5 @@
 s32 applyPageTuning(void *, s32);
-extern s32 raceHudPage;
+extern s32 gRaceHudPage;
 extern u8 D_80093284;
 extern u8 D_8009328E;
 extern s32 D_80093AD8;
@@ -17,7 +17,7 @@ extern s16 D_802082C4;
         tableOffset = (hudIndex * 4 + hudIndex) * 4;
         tuning = (void *)(tableOffset + (s32)gTurboParamTable);
     } else if (D_80093284 != 0) {
-        tuning = (void *)((raceHudPage * 0x14) + (s32)&D_80093AD8);
+        tuning = (void *)((gRaceHudPage * 0x14) + (s32)&D_80093AD8);
     } else {
         s32 tuningIndex = *(s16 *)((s8 *)racer + 0x11C);
         tableOffset = (tuningIndex * 5) * 4;

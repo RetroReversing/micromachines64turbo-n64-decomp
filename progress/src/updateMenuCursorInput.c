@@ -4,7 +4,7 @@ s32 respawnAllRaceObjects();
 s32 updatePadInput(s32);
 s32 getPadPressedBits();
 s16 countReadyPads(s32);
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern s8 raceBannerDone;
 extern u8 D_8009328D;
 extern u8 cheatToggle0;
@@ -62,7 +62,7 @@ extern Slot_802083F0 D_802083F0[];
             if ((padButtons & 0x2000) != 0) {
                 if (padButtons & 4) {
                     slotIndex = 0;
-                    while (slotIndex < raceObjectCount) {
+                    while (slotIndex < gRaceObjectCount) {
                         slotOffset = (((slotIndex * 4 + slotIndex) * 8) - slotIndex) * 16;
                         slotIndex += 1;
                         *(s16 *)((char *)D_802083F0 + slotOffset) = slotIndex;

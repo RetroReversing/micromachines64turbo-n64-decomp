@@ -26,8 +26,8 @@ extern void *gfxCursor;
 extern s32 D_800AD1F0;
 extern struct { void *block; } renderState;
 extern s32 D_801005E8;
-extern s32 cameraDebugLine1;
-extern s32 cameraDebugLine2;
+extern s32 sCameraDebugFormatLine1;
+extern s32 sCameraDebugFormatLine2;
 extern f32 D_8022E260;
 extern f32 D_8022E264;
 extern f32 D_8022E268;
@@ -74,8 +74,8 @@ void buildCameraViewDisplayList(Camera *camera) {
     void *mtxCmd2;
 
     if (cameraDebugEnabled != 0) {
-        addFormattedTextEntry(&cameraDebugLine1, 0xA, 0x14, 0, 0, 0, camera->yaw, camera->distance, camera->height, 0);
-        addFormattedTextEntry(&cameraDebugLine2, 0xA, 0x28, 0, 0, 0, camera->targetX, camera->targetY, camera->targetZ, 0);
+        addFormattedTextEntry(&sCameraDebugFormatLine1, 0xA, 0x14, 0, 0, 0, camera->yaw, camera->distance, camera->height, 0);
+        addFormattedTextEntry(&sCameraDebugFormatLine2, 0xA, 0x28, 0, 0, 0, camera->targetX, camera->targetY, camera->targetZ, 0);
     }
     viewMatrixAddr = (*(s32 *)((s8 *)renderState.block + 0x11308));
     (*(s32 *)((s8 *)renderState.block + 0x11308)) = (s32) ((*(s32 *)((s8 *)renderState.block + 0x11308)) + 0x40);

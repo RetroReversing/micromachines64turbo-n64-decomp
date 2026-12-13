@@ -8,7 +8,7 @@ extern s32 lastCollidedNode;
 extern u8 playerNodeFound;
 extern s16 playerNodeType;
 extern s32 playerNode;
-extern char markerActive[];
+extern char raceMarkerActive[];
 extern s8 markerState[];
 extern char markerTimer[];
 extern char markerNodes[];
@@ -133,7 +133,7 @@ extern char D_E0B47B0[];
       markerSlot = markerIndex & 0xFF;
     }
     while (0);
-    if ((*(markerActive + markerSlot)) == 1)
+    if ((*(raceMarkerActive + markerSlot)) == 1)
     {
       markerOffset = markerSlot * 4;
       if ((*((s32 *) (markerNodes + markerOffset))) == lastCollidedNode)

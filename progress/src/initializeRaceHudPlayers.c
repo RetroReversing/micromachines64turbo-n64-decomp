@@ -10,7 +10,7 @@ s32 initEffectSlotPool();
 s32 initRacerHudEntry(void *, u8, u8);
 s32 initRaceLocalPlayer(void);
 s32 layoutRaceHudPlayer(s32);
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern void *gameState;
 extern void *raceHudBase;
 struct __rows_D_80096A0C_10
@@ -48,7 +48,7 @@ inline static void *inline_fn_r(s32 off, s32 base)
   resetSlotsAndForward();
   initEffectSlotPool();
   __repair_literal = 0;
-  if (raceObjectCount > __repair_literal)
+  if (gRaceObjectCount > __repair_literal)
   {
     do
     {
@@ -117,7 +117,7 @@ inline static void *inline_fn_r(s32 off, s32 base)
       setHudPanelTint(hudPanel, 0x80, 0x80, 0x80, 0, 0x1000);
       playerIndex += 1;
     }
-    while (playerIndex < raceObjectCount);
+    while (playerIndex < gRaceObjectCount);
   }
   if ((*((u8 *) (((s8 *) gameState) + 0x70))) != 9)
   {

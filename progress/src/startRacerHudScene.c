@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK applyPhysicsTuning(void *);                      /* extern */
 M2C_UNK drainRacerEffectState();                            /* extern */
-extern s32 raceHudPage;
+extern s32 gRaceHudPage;
 extern s8 cameraLeashEnabled;
 
 /* Starts the racer HUD scene: drains pending effects, sets the scene state and HUD timers, picks the tuning index for the HUD page, applies physics tuning, and enables the camera leash. */ void startRacerHudScene(void *racer) {
@@ -23,7 +23,7 @@ extern s8 cameraLeashEnabled;
     M2C_FIELD(racer, s16 *, 0x24A) = 0xC;
     M2C_FIELD(racer, s8 *, 0x254) = 1;
     M2C_FIELD(racer, s16 *, 0x258) = 0x1E;
-    if (raceHudPage == 3) {
+    if (gRaceHudPage == 3) {
         M2C_FIELD(racer, s16 *, 0x11C) = 0x25;
     } else {
         M2C_FIELD(racer, s16 *, 0x11C) = 0x24;

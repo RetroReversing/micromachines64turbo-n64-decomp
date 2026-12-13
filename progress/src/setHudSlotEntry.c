@@ -1,6 +1,6 @@
 s32 setPlayerSlotData();
 extern char racerSlotBase[];
-extern char hudSlots[];
+extern char gHudSlots[];
 extern char D_8012BCF8[];
 typedef struct { s32 v[6]; s32 a; s32 pad[4]; s32 b; } SetupEntry;
 extern SetupEntry racerSetupEntries[];
@@ -28,7 +28,7 @@ void setHudSlotEntry(s32 slotIn, s32 valueIn, s32 racerFlagIn, s32 racerIndexIn)
             entries = (s32 *) racerSetupEntries;
             entryBase = (char *) entries + slotWord * 48;
             setupValue = *(s32 *) (entryBase + value * 4);
-            slotPtr = hudSlots + slotWord * 0xB80;
+            slotPtr = gHudSlots + slotWord * 0xB80;
         }
         if (*(s32 *) (slotPtr + 0x870) != setupValue || *(u8 *) (slotPtr + 0x87A) != 0) {
             setPlayerSlotData(slotPtr, setupValue, 0);

@@ -21,7 +21,7 @@ s16 lookupSoundTableValue();
 s32 countSlotsByFilter();
 s32 setGroupSlotState();
 s32 setSlotLevelByObjectId();
-extern f32 D_80025E08;
+extern f32 gSfxPositionalVolumeScale;
 extern char gAssetSlots[];
 extern char D_80093446[];
 extern char D_80093448[];
@@ -35,7 +35,7 @@ extern char D_80093710[];
 extern char D_80093958[];
 extern char slotFadeEnabled[];
 extern char D_800AD240[];
-extern char slotFadeTargets[];
+extern char gSoundSlotFadeTargetVolume[];
 extern char D_800AD2A0[];
 extern char D_800AD2D0[];
 extern char slotFadeObjectIds[];
@@ -43,7 +43,7 @@ extern char slotFadeOffsets[];
 extern char slotFadeBase[];
 extern s16 activeSoundSlot;
 extern s16 activeSoundBank;
-extern u8 gSoundTableMode;
+extern u8 gGameMode;
 
 /* Starts a sound effect on a free voice slot from a 24-slot ring, optionally attenuated by distance from soundPos; returns the slot index or -1 if no slot is free. */
 s16 startPositionalSound(s16 assetGroup, s16 soundIndex, s32 pitchOffset, s16 volume, void *soundPosIn) {
@@ -93,7 +93,7 @@ s16 startPositionalSound(s16 assetGroup, s16 soundIndex, s32 pitchOffset, s16 vo
                 var_s1 += soundIndex;
                 break;
             case 1:
-                if ((gSoundTableMode == 2) && (((u32) ((u16)((u16)soundIndex - 0x18)) < 6U) != 0)) {
+                if ((gGameMode == 2) && (((u32) ((u16)((u16)soundIndex - 0x18)) < 6U) != 0)) {
                     assetGroup = (s16) segmentDTableIndex;
                     setActiveSoundBank(2);
                     var_s1 = (s16) *(u16 *)(D_80093958 + ((s32)((u32)(u16)soundIndex << 16) >> 15));
@@ -166,7 +166,7 @@ have_pos:
             }
             temp_v0 = tryAllocVoiceSlot(*(s32 *)(gAssetSlots + (((s32)(assetGroup << 0x10)) >> 0xE)), var_s1);
             *(s32 *)(slotFadeObjectIds + ((s16) D_800936D8 * 4)) = temp_v0;
-            setSlotLevelByObjectId(temp_v0, (s32) ((f32) var_s0_2 * D_80025E08));
+            setSlotLevelByObjectId(temp_v0, (s32) ((f32) var_s0_2 * gSfxPositionalVolumeScale));
             {
                 s32 slot = (s16) D_800936D8;
                 *(s32 *)(slotFadeOffsets + (slot * 4)) = 0;
@@ -180,7 +180,7 @@ have_pos:
             *(s16 *)(D_800AD240 + slotOffset) = saved_reg_s6;
             *(s16 *)(D_800AD2A0 + slotOffset) = pitch;
             *(s16 *)(D_800AD2D0 + slotOffset) = 0;
-            *(s16 *)(slotFadeTargets + slotOffset) = (s16) var_s0_2;
+            *(s16 *)(gSoundSlotFadeTargetVolume + slotOffset) = (s16) var_s0_2;
             return var_v0;
         }
         return -1;

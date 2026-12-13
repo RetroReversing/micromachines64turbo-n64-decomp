@@ -49,8 +49,8 @@ extern u16 D_80208308;
 extern M2C_UNK D_80208374;
 extern u8 D_802083D3;
 extern u8 hudRecords;
-extern s32 raceHudPage;
-extern s32 raceObjectCount;
+extern s32 gRaceHudPage;
+extern s32 gRaceObjectCount;
 extern u8 racerLabelSlots;
 extern s16 racerPolyState;
 extern s16 racerRecords;
@@ -143,7 +143,7 @@ void func_8005EA88(void) {
     u32 has_pending_circle;
 
     var_s3 = 0;
-    if (raceObjectCount > 0) {
+    if (gRaceObjectCount > 0) {
         hud_base = &hudRecords;
         coordinate_base = &D_800BD128;
         active = 1;
@@ -156,7 +156,7 @@ loop_body:
                 var_s2 = 1;
             } else {
                 var_s2 = 1;
-                if ((u32) (raceHudPage - 0x10) >= 2U) {
+                if ((u32) (gRaceHudPage - 0x10) >= 2U) {
                     temp_v0 = *((s16 *)((s8 *)&D_802082C4 + ((var_s3 & 0xFF) * 0x270)));
                     if (((temp_v0 == 6) | (temp_v0 == 0xA)) == 0)
                         goto clear_mode_eligibility;
@@ -396,7 +396,7 @@ block_74:
                 }
             }
             var_s3 += 1;
-            if (raceObjectCount > (var_s3 & 0xFF)) {
+            if (gRaceObjectCount > (var_s3 & 0xFF)) {
                 goto loop_body;
             }
     }

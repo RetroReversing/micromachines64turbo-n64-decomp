@@ -6,10 +6,10 @@ extern s32 viewMatrixAddr;
 extern char gViewProjMatrix[];
 
 /* Converts the view and projection matrices to float form and multiplies them into gViewProjMatrix. */ void computeViewProjMatrix(void) {
-    u8 viewMatrix[0x40];
-    u8 projMatrix[0x40];
+    u8 gViewMatrixPtr[0x40];
+    u8 gProjMatrix[0x40];
 
-    guMtxL2F(viewMatrix, viewMatrixAddr);
-    guMtxL2F(projMatrix, projMatrixAddr);
-    guMtxCatF(viewMatrix, projMatrix, gViewProjMatrix);
+    guMtxL2F(gViewMatrixPtr, viewMatrixAddr);
+    guMtxL2F(gProjMatrix, projMatrixAddr);
+    guMtxCatF(gViewMatrixPtr, gProjMatrix, gViewProjMatrix);
 }

@@ -11,7 +11,7 @@ extern char D_20B7D00[];
 extern char D_20BE5B8[];
 extern char D_20C4378[];
 extern char D_20CA7C0[];
-extern char hudSlots[];
+extern char gHudSlots[];
 extern char D_80126C78[];
 extern char D_801277F8[];
 extern char D_80128378[];
@@ -44,8 +44,8 @@ extern char D_E0B0558[];
   }
   else
   {
-    initPlayerSlotEntries(hudSlots, D_20C4378, 0, 9);
-    setPlayerSlotData(hudSlots, D_E0AF2B8, 1);
+    initPlayerSlotEntries(gHudSlots, D_20C4378, 0, 9);
+    setPlayerSlotData(gHudSlots, D_E0AF2B8, 1);
     initPlayerSlotEntries(D_80126C78, D_20BE5B8, 0, 0xD);
     setPlayerSlotData(D_80126C78, D_E0AD2C8, 1);
     initPlayerSlotEntries(D_801277F8, D_20CA7C0, 0, 0xD);
@@ -65,7 +65,7 @@ extern char D_E0B0558[];
     slot = 0;
     do
     {
-      updateHudAnimation((((((slot & 0xFF) * 2) + (slot & 0xFF)) * 8) - (slot & 0xFF)) * 128 + hudSlots);
+      updateHudAnimation((((((slot & 0xFF) * 2) + (slot & 0xFF)) * 8) - (slot & 0xFF)) * 128 + gHudSlots);
       slot++;
       updateHudAnimation(D_8012BCF8);
     } while ((slot & 0xFF) != 8);

@@ -22,7 +22,7 @@ void resetSlotsAndForward();
 s32 spawnSceneObject();
 s32 loadRacerAssetBuffers();
 
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern u8 *gameState;
 extern s16 localPlayerSlot;
 extern s32 gNodeTableCount;
@@ -43,7 +43,7 @@ extern s16 D_8025A7D0;
     spawnPos = D_8022E88C;
     spawnRot = D_8022E894;
     resetSlotsAndForward();
-    raceObjectCount = 1;
+    gRaceObjectCount = 1;
     courseId = (s16)courseId;
     resetSceneHeapAndLoadAssets(courseId, 3);
     {

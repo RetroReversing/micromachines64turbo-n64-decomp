@@ -2,9 +2,9 @@ s32 emitTexturedSpriteDl(s16, s16, s32, s32, void *, void *, s32);
 extern u8 D_208E210[], D_208E410[], D_208E430[], D_208E630[], D_208E650[], D_208E850[], D_208E870[], D_208EA70[];
 extern u8 D_208ECB0[], D_208EEB0[], D_208EED0[], D_208F0D0[], D_208F0F0[], D_208F2F0[], D_208F310[], D_208F510[];
 extern u8 arrowShadeTable[];
-extern u8 arrowShadeIndexA;
-extern u8 arrowShadeIndexB;
-extern u8 arrowTickCount;
+extern u8 arrowShadeIndexPrimary;
+extern u8 arrowShadeIndexSecondary;
+extern u8 arrowAnimTickCount;
 
 /* Draws a direction arrow (chosen by its character code) as two textured sprites; when animated, the shades cycle through arrowShadeTable. */ void drawAnimatedArrow(u8 *arrowCharPtr, s16 posX, s32 posY, s32 animated) {
     u8 primaryShade;
@@ -12,8 +12,8 @@ extern u8 arrowTickCount;
     s16 spriteX;
 
     if (animated & 0xFF) {
-        primaryShade = arrowShadeTable[arrowShadeIndexA];
-        secondaryShade = arrowShadeTable[arrowShadeIndexB];
+        primaryShade = arrowShadeTable[arrowShadeIndexPrimary];
+        secondaryShade = arrowShadeTable[arrowShadeIndexSecondary];
     } else {
         primaryShade = 0xC8;
         secondaryShade = 0xC8;
@@ -42,16 +42,16 @@ extern u8 arrowTickCount;
     default:
         break;
     }
-    if (arrowTickCount == 3) {
-        arrowTickCount = 0;
-        arrowShadeIndexA += 1;
-        arrowShadeIndexB += 1;
-        if (arrowShadeIndexA >= 0x17) {
-            arrowShadeIndexA = 0;
+    if (arrowAnimTickCount == 3) {
+        arrowAnimTickCount = 0;
+        arrowShadeIndexPrimary += 1;
+        arrowShadeIndexSecondary += 1;
+        if (arrowShadeIndexPrimary >= 0x17) {
+            arrowShadeIndexPrimary = 0;
         }
-        if (arrowShadeIndexB >= 0x17) {
-            arrowShadeIndexB = 0;
+        if (arrowShadeIndexSecondary >= 0x17) {
+            arrowShadeIndexSecondary = 0;
         }
     }
-    arrowTickCount += 1;
+    arrowAnimTickCount += 1;
 }

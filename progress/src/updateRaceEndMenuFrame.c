@@ -22,7 +22,7 @@ M2C_UNK setMenuHudPos(void *, M2C_UNK, s16); /* extern */
 M2C_UNK drawMenuCursor(M2C_UNK *, void *, M2C_UNK); /* extern */
 M2C_UNK drawPulsingHighlight(void *, M2C_UNK, M2C_UNK); /* extern */
 extern u8 raceEndMenuState[];
-extern M2C_UNK raceEndMenuCursor;
+extern M2C_UNK sRaceEndMenuCursorText;
 
 /* Runs one frame of the race end menu: draws the cursor and highlight, redraws the menu
  * text, and returns the menu transition result. */
@@ -35,7 +35,7 @@ s32 updateRaceEndMenuFrame(void) {
     setMenuHudPos(raceEndMenuState - 0x39, 0, slotValue);
     setHudElementPos(raceEndMenuState - 0x59, slotValue, 0);
     drawPulsingHighlight(raceEndMenuState - 0x39, 1, 0x1800);
-    drawMenuCursor(&raceEndMenuCursor, raceEndMenuState - 0x39, 1);
+    drawMenuCursor(&sRaceEndMenuCursorText, raceEndMenuState - 0x39, 1);
     do { menu = raceEndMenuState; } while (0);
     *(volatile s8 *)(menu - 0x3A) = 0;
     drawHudText(getHudString(0xF4), menu - 0x59, 1);

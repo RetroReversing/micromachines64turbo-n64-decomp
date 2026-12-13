@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 M2C_UNK initializeAudioVoices(s32 *);                       /* extern */
 extern M2C_UNK D_800A7CE0;
 
-/* Fills an audio config block with the heap base and size, then starts audio voice setup through initializeAudioVoices. */ void initAudioHeap(s32 heapBase, s32 heapSize) {
+/* Fills an audio config block with the heap base and size, then starts audio voice setup through initializeAudioVoices. */ void initAudioHeap(s32 assetHeapBase, s32 heapSize) {
     s32 config[16];
 
     config[0] = 0;
     config[1] = 0x18;
     config[2] = (s32) &D_800A7CE0;
     config[3] = 0xC;
-    config[4] = heapBase;
+    config[4] = assetHeapBase;
     config[5] = heapSize;
     config[9] = 0x40;
     config[6] = 0;

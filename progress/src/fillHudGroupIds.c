@@ -1,9 +1,9 @@
 s32 randomRoll32000(void);
 extern s32 gameState;
-extern char hudGroupEntryIds[];
+extern char gHudGroupEntryIds[];
 
 /* Fills the five HUD group slots in gameState (at 0x2954) with random entries from
- * hudGroupEntryIds, rerolling each slot until it differs from the slots before it. */
+ * gHudGroupEntryIds, rerolling each slot until it differs from the slots before it. */
 void fillHudGroupIds(s32 entryCount) {
     u8 isDuplicate;
     s32 slot;
@@ -23,7 +23,7 @@ void fillHudGroupIds(s32 entryCount) {
             roll = randomRoll32000();
             state = gameState;
             for (prevIdx = index; 0; ) {}
-            *(u8 *)((s8 *)(state + index) + 0x2954) = (u8) hudGroupEntryIds[roll % entryCount];
+            *(u8 *)((s8 *)(state + index) + 0x2954) = (u8) gHudGroupEntryIds[roll % entryCount];
             k = 0;
             if (hasPrev) {
                 do {

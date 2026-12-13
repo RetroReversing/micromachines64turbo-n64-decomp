@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 fixedSin12();
 s32 fixedCos12();
-extern char raceObjects[];
+extern char gRaceObjects[];
 extern char D_802081AC[];
 extern char D_802081B0[];
 extern char D_802081E4[];
@@ -38,7 +38,7 @@ void updateRacerPositionRecord(void *racer) {
     racerIndex = temp_v0;
     recordOffset = ((((racerIndex << 2) + racerIndex) << 3) - racerIndex) << 4;
     xFixed = (*(s16 *)((s8 *)racer + 0x268)) << 8;
-    *(s32 *)(raceObjects + recordOffset) = xFixed;
+    *(s32 *)(gRaceObjects + recordOffset) = xFixed;
     yFixed = (*(s16 *)((s8 *)racer + 0x26A)) << 8;
     *(s32 *)(D_802081AC + recordOffset) = yFixed;
     racerSub = racer + 0x258;

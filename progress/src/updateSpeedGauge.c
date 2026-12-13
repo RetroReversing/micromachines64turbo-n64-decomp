@@ -21,9 +21,9 @@ void setTransformOrigin();
 void transformPointByMatrix();
 void setSpriteAngle();
 void setObjectSize();
-extern f64 D_80027500;
-extern f64 D_80027508;
-extern f64 D_80027510;
+extern f64 gSpeedGaugeSpeedRange;
+extern f64 gSpeedGaugeFrameBase;
+extern f64 gSpeedGaugeSaturateLimit;
 
 /* Positions the speed gauge sprite from the racer's speed and transform. */ void updateSpeedGauge(void *racer) {
     u8 transformBlock[0x20];
@@ -68,12 +68,12 @@ extern f64 D_80027510;
     (*(u16 *)((s8 *)gaugeSprite + 0xA)) = (u16) (*(u16 *)((s8 *)racer + 0xCC));
     (*(u16 *)((s8 *)gaugeSprite + 8)) = (u16) (*(u16 *)((s8 *)racer + 0xCA));
     gaugeSprite = (*(s32 **)((s8 *)racer + 0x260));
-    ratio = D_80027508 + ((f64) (*(s16 *)((s8 *)racer + 0x25A)) / D_80027500);
-    if (D_80027510 <= ratio) goto fsat;
+    ratio = gSpeedGaugeFrameBase + ((f64) (*(s16 *)((s8 *)racer + 0x25A)) / gSpeedGaugeSpeedRange);
+    if (gSpeedGaugeSaturateLimit <= ratio) goto fsat;
     angleIndex = (s32)ratio;
     goto fdone;
 fsat:
-    { f64 t = ratio - D_80027510; s32 sign = 0x80000000; angleIndex = (s32)t | sign; }
+    { f64 t = ratio - gSpeedGaugeSaturateLimit; s32 sign = 0x80000000; angleIndex = (s32)t | sign; }
 fdone:
     setSpriteAngle(gaugeSprite, angleIndex & 0xFFFF);
     (*(u16 *)((s8 *)gaugeSprite + 0)) = (u16) (*(u16 *)((s8 *)gaugeRecord + 0x10));

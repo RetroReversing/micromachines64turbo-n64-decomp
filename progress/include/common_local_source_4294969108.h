@@ -44,4 +44,4 @@ typedef struct {
     u8 unk1C;
     s8 pad1B[3];
 } InitEntry32;
-extern u8 D_800275A0[];
+extern u8 gLog2Table[];

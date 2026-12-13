@@ -22,14 +22,14 @@ extern u16 racerHeading;
 extern s32 cellIndex;
 extern s16 bestDistance;
 extern u16 bestSegmentDir;
-extern void *bestSegment;
+extern void *nearestTrackSegment;
 extern s32 racerX;
 extern s32 racerZ;
 extern void *segmentGrid;
 extern u16 racerGridX;
 extern s16 racerGridZ;
-extern u16 cellOffsetX;
-extern u16 cellOffsetZ;
+extern u16 racerCellOffsetX;
+extern u16 racerCellOffsetZ;
 
 /* Finds the track segment nearest the racer by scanning the 3x3 grid cells around its position, stores the best one, and sets the racer heading. Returns 1 when a segment was found. */ s32 locateSegmentByGrid(void) {
     s16 prevRow;
@@ -90,35 +90,35 @@ extern u16 cellOffsetZ;
     }
     cellIndex = (cellRow * M2C_FIELD(segmentGrid, s16 *, 0)) + cellCol;
     bestDistance = 0xFF;
-    cellOffsetZ = 0;
+    racerCellOffsetZ = 0;
     if ((rowsToScan << 0x10) != 0) {
         s32 temp_v0_4_a1;
         do {
-            cellOffsetX = 0;
+            racerCellOffsetX = 0;
             colsLeft = colsToScan;
             if (colsToScan != 0) {
                 do {
                     findNearestSegmentInCell();
                     cellIndex += 1;
-                    cellOffsetX += 0x40;
+                    racerCellOffsetX += 0x40;
                     temp_v0_5 = colsLeft - 1;
                     colsLeft = temp_v0_5;
                 } while ((temp_v0_5 << 0x10) != 0);
             }
             cellIndex += M2C_FIELD(segmentGrid, s16 *, 0) - colsToScan;
-            cellOffsetZ += 0x40;
+            racerCellOffsetZ += 0x40;
             rowsToScan = rowsToScan - 1;
         } while ((rowsToScan << 0x10) != 0);
     }
     found = 0;
     if (bestDistance != 0xFF) {
-        if (M2C_FIELD(bestSegment, u8 *, 0) == M2C_FIELD(bestSegment, u8 *, 2)) {
+        if (M2C_FIELD(nearestTrackSegment, u8 *, 0) == M2C_FIELD(nearestTrackSegment, u8 *, 2)) {
             headingValue = *(u16 *)(D_80095D44 + ((bestSegmentDir & 1) * 2));
             goto block_19;
         }
-        if (M2C_FIELD(bestSegment, u8 *, 1) == M2C_FIELD(bestSegment, u8 *, 3)) {
-            currentSegment = bestSegment;
-            return updateRacerSegment(bestSegment) & 0xFF;
+        if (M2C_FIELD(nearestTrackSegment, u8 *, 1) == M2C_FIELD(nearestTrackSegment, u8 *, 3)) {
+            currentSegment = nearestTrackSegment;
+            return updateRacerSegment(nearestTrackSegment) & 0xFF;
         }
         headingValue = *(u16 *)(D_80095D40 + (((s32) (bestSegmentDir << 0x10) >> 0x11) * 2));
 block_19:

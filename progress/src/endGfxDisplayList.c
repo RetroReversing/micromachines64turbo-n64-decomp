@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
-extern M2C_UNK gfxDoneMsg;
+extern M2C_UNK gfxDoneMessage;
 extern M2C_UNK gfxMsgQueue;
 extern void *gfxCursor;
 
@@ -36,15 +36,15 @@ void endGfxDisplayList(void) {
     M2C_FIELD(temp_v1, s32 *, 4) = 0;
     /*__repair_pointer_balance*/if ((unsigned long)__base_D_800AD1E4 & 0x10000) {
 if ((unsigned long)__base_D_800AD1E4 & 0x100) {
-osSendMesg(&gfxMsgQueue, &gfxDoneMsg, 1);
+osSendMesg(&gfxMsgQueue, &gfxDoneMessage, 1);
 } else {
-osSendMesg(&gfxMsgQueue, &gfxDoneMsg, 1);
+osSendMesg(&gfxMsgQueue, &gfxDoneMessage, 1);
 }
 } else {
 if ((unsigned long)__base_D_800AD1E4 & 0x100) {
-osSendMesg(&gfxMsgQueue, &gfxDoneMsg, 1);
+osSendMesg(&gfxMsgQueue, &gfxDoneMessage, 1);
 } else {
-osSendMesg(&gfxMsgQueue, &gfxDoneMsg, 1);
+osSendMesg(&gfxMsgQueue, &gfxDoneMessage, 1);
 }
 }
 }

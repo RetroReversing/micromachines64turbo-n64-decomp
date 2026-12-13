@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 heapAlloc(s32, M2C_UNK);                    /* extern */
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern s32 racerAssetHeapCursor;
 
 /* Allocates a 32-byte asset block per race object from the heap and stores the cursor in racerAssetHeapCursor. */ void allocRacerAssetHeap(void) {
-    racerAssetHeapCursor = heapAlloc(raceObjectCount << 5, 0);
+    racerAssetHeapCursor = heapAlloc(gRaceObjectCount << 5, 0);
 }

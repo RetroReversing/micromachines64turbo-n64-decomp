@@ -2,7 +2,7 @@ s32 playSfx();
 s32 getPadPressedBits();
 s32 findRawPadSlotWithButtons();
 s32 clearMenuPickSlots();
-extern s32 prevPadPressedBits;
+extern s32 prevMenuPadPressedBits;
 extern void *gameState;
 extern s8 menuPickedIds[];
 extern u8 menuPickCount;
@@ -29,10 +29,10 @@ typedef struct {
   s32 pickCount;
   s32 pad[6];
   padPressed = getPadPressedBits();
-  changedBits = (padPressed & 0xFFFF) ^ prevPadPressedBits;
+  changedBits = (padPressed & 0xFFFF) ^ prevMenuPadPressedBits;
   padPressedMasked = padPressed & 0xFFFF;
   newPresses = changedBits & padPressedMasked;
-  prevPadPressedBits = padPressedMasked;
+  prevMenuPadPressedBits = padPressedMasked;
   if (newPresses & 0x1000)
   {
     playSfx(6);

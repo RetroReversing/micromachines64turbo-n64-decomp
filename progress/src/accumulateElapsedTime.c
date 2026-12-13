@@ -1,4 +1,4 @@
-extern f64 D_80027188;
+extern f64 gElapsedSecsScale;
 extern u64 gAccumulatedTime[1];
 extern u64 gTimeBaseHi;
 extern s8 gTimeBaseCaptured;
@@ -35,7 +35,7 @@ void accumulateElapsedTime(void) {
         elapsedSecs += elapsedSecs;
     }
 
-    scaledNow = elapsedSecs * D_80027188;
+    scaledNow = elapsedSecs * gElapsedSecsScale;
 
     if (func_800750F0(gTimeBaseHi, 0) > 0) {
         elapsedSecs = scaledNow - int64ToDouble(gTimeBaseHi);

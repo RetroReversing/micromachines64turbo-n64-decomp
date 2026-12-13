@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 
 s32 playSfxAtPosition();
 s32 startRacerSceneEvent();
-extern s32 raceObjectCount;
-extern char raceObjects[];
+extern s32 gRaceObjectCount;
+extern char gRaceObjects[];
 
 /* For each race object that is not in a special state, plays a sound at it and starts its scene event. */ void startRacerSceneEvents(void) {
     s32 i;
@@ -26,15 +26,15 @@ extern char raceObjects[];
 char __repair_stack_padding[8];
 
     i = 0;
-    if (raceObjectCount > 0) {
+    if (gRaceObjectCount > 0) {
         do {
-            racer = (((((i * 4) + i) * 8) - i) * 0x10) + raceObjects;
+            racer = (((((i * 4) + i) * 8) - i) * 0x10) + gRaceObjects;
             if ((M2C_FIELD(racer, u8 *, 0x12E) == 0) && (M2C_FIELD(racer, u8 *, 0x130) == 0)) {
                 playSfxAtPosition(0x31, 0, 0x80, racer + 0xD4);
                 startRacerSceneEvent(racer);
             }
             i += 1;
             
-        } while (i < raceObjectCount);
+        } while (i < gRaceObjectCount);
     }
 }

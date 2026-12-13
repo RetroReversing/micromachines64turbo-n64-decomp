@@ -9,7 +9,7 @@ extern void *collisionNodeList;
 extern s8 playerNodeFound;
 extern s16 playerNodeType;
 extern void *playerNode;
-extern char markerActive[];
+extern char raceMarkerActive[];
 extern char markerState[];
 extern char markerTimer[];
 extern char markerNodes[];
@@ -100,7 +100,7 @@ void initRaceNodes(void)
       *((u8 *) (((s8 *) node) + 0x74)) = (u8) markerObjectId;
       *(markerState + markerIndex) = 0;
       *((s16 *) (markerTimer + (markerIndex * 2))) = 0x19;
-      *(markerActive + markerIndex) = 1;
+      *(raceMarkerActive + markerIndex) = 1;
       *((s32 *) (markerNodes + (markerIndex * 4))) = node;
       markerCount += 1;
     }

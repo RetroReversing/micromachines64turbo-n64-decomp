@@ -20,7 +20,7 @@ M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
 extern M2C_UNK __rmonMesgQueue;
 extern M2C_UNK __rmonMesgBuf;
 extern M2C_UNK *__rmonCmdPtr;
-extern M2C_UNK __rmonCmdBuf;
+extern M2C_UNK rmonCmdBuf;
 
 /* Message-loop thread for the rmon debugger: waits for an event, runs the received command, then sends the reply over the debug link until it is accepted. */ void __rmonIOhandler(void) {
     M2C_UNK rdbHeader;
@@ -28,12 +28,12 @@ extern M2C_UNK __rmonCmdBuf;
 
     osCreateMesgQueue(&__rmonMesgQueue, &__rmonMesgBuf, 1);
     osSetEventMesg(0x14, &__rmonMesgQueue, 0);
-    __rmonCmdPtr = &__rmonCmdBuf;
+    __rmonCmdPtr = &rmonCmdBuf;
 for (;;)
 {
     osRecvMesg(&__rmonMesgQueue, 0, 1);
-    __rmonExecute(&__rmonCmdBuf);
-    __rmonCmdPtr = &__rmonCmdBuf;
+    __rmonExecute(&rmonCmdBuf);
+    __rmonCmdPtr = &rmonCmdBuf;
     sent = 0;
     do {
         sent += __osRdbSend(&rdbHeader, 1, 0xB);

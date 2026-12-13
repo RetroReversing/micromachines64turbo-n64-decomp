@@ -1,11 +1,11 @@
 s32 clearRaceScratchTables(void);
 void setDrawListEntry(s32, s32);
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern u8 D_80093277;
 extern s8 drawListFreeHint;
 extern s16 firstFreePolyIndex;
 extern s16 activePolyCount;
-extern s8 showTrackMapFlag;
+extern s8 gShowTrackMapFlag;
 extern u8 D_80117437;
 extern s8 D_80117438;
 extern s8 drawListCount;
@@ -13,7 +13,7 @@ extern char polyRecords[];
 extern u8 drawListEntries[];
 extern char drawListSlotFlags[];
 extern char polySlotStarts[];
-extern char polySlotEnds[];
+extern char drawListPolyTailSlots[];
 extern char drawListPolyCount[];
 
 /* Clears the draw-list tables and track-map flags, then sets the list counts and the road/object limits for a new race. */ void resetDrawLists(void) {
@@ -22,7 +22,7 @@ extern char drawListPolyCount[];
     s32 emptyMarker;
     s32 entryOffset;
 
-    showTrackMapFlag = 0;
+    gShowTrackMapFlag = 0;
     drawListCount = 0;
     drawListFreeHint = 0;
     activePolyCount = 0;
@@ -33,7 +33,7 @@ extern char drawListPolyCount[];
         slotOffset = (slotIndex << 16) >> 13;
         *(drawListEntries + slotOffset) = 0xFE;
         *(s16 *)(polySlotStarts + slotOffset) = -4;
-        *(s16 *)(polySlotEnds + slotOffset) = -4;
+        *(s16 *)(drawListPolyTailSlots + slotOffset) = -4;
         *(s16 *)(drawListPolyCount + slotOffset) = 0;
         *(drawListSlotFlags + slotOffset) = 0;
         slotIndex++;
@@ -52,5 +52,5 @@ extern char drawListPolyCount[];
     if (D_80117437 < 2) {
         D_80117437 = 2;
     }
-    D_80117438 = 0x23 - raceObjectCount * 3;
+    D_80117438 = 0x23 - gRaceObjectCount * 3;
 }

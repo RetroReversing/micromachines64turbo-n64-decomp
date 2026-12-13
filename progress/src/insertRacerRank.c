@@ -1,6 +1,6 @@
 extern s32 setTrackMapVisibleFlag(s32);
-extern u8 altSoundMode;
-extern s32 raceObjectCount;
+extern u8 gAltSoundMode;
+extern s32 gRaceObjectCount;
 extern s32 rankedRacerCount;
 extern u8 racerRankOrder;
 
@@ -25,27 +25,27 @@ extern u8 racerRankOrder;
             rankIdx += 1;
         } while ((&racerRankOrder)[rankIdx] != (s16) rawPosCopy);
     }
-    shiftCount = raceObjectCount - rankIdx;
+    shiftCount = gRaceObjectCount - rankIdx;
     newCount = rankedRacerCount + 1;
     rankedRacerCount = newCount;
     if (shiftCount != newCount) {
         rankIdx = shiftCount;
         if (shiftCount < newCount) {
 loop_5:
-            (&racerRankOrder)[raceObjectCount - rankIdx] = (&racerRankOrder)[(prevIdx = raceObjectCount - 1) - rankIdx];
+            (&racerRankOrder)[gRaceObjectCount - rankIdx] = (&racerRankOrder)[(prevIdx = gRaceObjectCount - 1) - rankIdx];
             rankIdx += 1;
             if (rankIdx < rankedRacerCount) {
                 goto loop_5;
             }
         } else {
             while (rankedRacerCount < rankIdx) {
-                (&racerRankOrder)[raceObjectCount - rankIdx] = (&racerRankOrder)[(nextIdx = raceObjectCount + 1) - rankIdx];
+                (&racerRankOrder)[gRaceObjectCount - rankIdx] = (&racerRankOrder)[(nextIdx = gRaceObjectCount + 1) - rankIdx];
                 rankIdx -= 1;
             }
         }
-        (&racerRankOrder)[raceObjectCount - rankedRacerCount] = *(u8 *)((s8 *)racer + 0x217);
+        (&racerRankOrder)[gRaceObjectCount - rankedRacerCount] = *(u8 *)((s8 *)racer + 0x217);
     }
-    if (altSoundMode == 0) {
+    if (gAltSoundMode == 0) {
         *(s8 *)((s8 *)racer + 0xF0) = 1;
         setTrackMapVisibleFlag(1);
     }

@@ -57,9 +57,9 @@ s32 playMenuSfxAlt2();
 s32 playHudTransitionSfx();
 s32 setHudSlotEntry();
 s32 getHudSlotReady();
-extern u8 altSoundMode;
+extern u8 gAltSoundMode;
 extern s32 racersFinished;
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern u8 D_8009328D;
 extern u8 D_8009328E;
 extern void *gameState;
@@ -150,7 +150,7 @@ s32 func_800F3998(void) {
         if (M2C_FIELD(raceHudBase, u16 *, 0x898) != 0) {
             temp_a0 = (M2C_FIELD(raceHudBase, u16 *, 0x720) + 1) % 15;
             M2C_FIELD(raceHudBase, u16 *, 0x720) = temp_a0;
-            if (M2C_FIELD(gameState, u8 *, 0x71) == 1 && raceObjectCount >= 5) {
+            if (M2C_FIELD(gameState, u8 *, 0x71) == 1 && gRaceObjectCount >= 5) {
                 var_v0 = 1;
             } else {
                 var_v0 = updateMenuTransition();
@@ -163,8 +163,8 @@ s32 func_800F3998(void) {
             if ((u32) (M2C_FIELD(raceHudBase, u16 *, 0x898) - 2) >= 2U) {
                 s32 frameRacerCount;
                 var_s0 = 0;
-                frameRacerCount = raceObjectCount;
-                for (; var_s0 < frameRacerCount; frameRacerCount = raceObjectCount) {
+                frameRacerCount = gRaceObjectCount;
+                for (; var_s0 < frameRacerCount; frameRacerCount = gRaceObjectCount) {
                     u8 expectedMode = 9;
                                             var_a0 = var_s0 << 7;
                                             temp_s2 = var_a0 + 0x320 + raceHudBase;
@@ -187,7 +187,7 @@ s32 func_800F3998(void) {
                                                             M2C_FIELD((raceHudBase + (var_a0_2 << 7)), s8 *, 0x39F) = 1;
                                                             ++var_a0_2;
                     check_racers:;
-                                                        } while (var_a0_2 < raceObjectCount);
+                                                        } while (var_a0_2 < gRaceObjectCount);
                                                     }
                                                     if (M2C_FIELD(gameState, u8 *, 0x70) == 8) {
                                                         if (var_s0 == 0) {
@@ -319,10 +319,10 @@ switch_1_12:
                         wordScratch = (u32)raceHudBase;
                         statusBits = 1;
                         M2C_FIELD((u8 *)wordScratch, u16 *, 0x898) = statusBits;
-                        wordScratch = (u32)raceObjectCount;
+                        wordScratch = (u32)gRaceObjectCount;
                         temp_a3 = (s32)wordScratch;
                         var_s0 = 0;
-                        for (; var_s0 < temp_a3; var_s0 += 1, temp_a3 = raceObjectCount) {
+                        for (; var_s0 < temp_a3; var_s0 += 1, temp_a3 = gRaceObjectCount) {
                             u32 scaledHalf;
                             temp_a0_2 = var_s0 << 7;
                             if (M2C_FIELD(gameState, u8 *, 0x71) == 2) {
@@ -332,7 +332,7 @@ switch_1_12:
                                 scaledHalf = (u32)var_a3 + (u32)var_a3;
                             } else {
                                 var_a0_4 = temp_a0_2 + raceHudBase;
-                                temp_a3 = raceObjectCount;
+                                temp_a3 = gRaceObjectCount;
                                 temp_a3 -= 1;
                                 var_a3 = temp_a3 - var_s0;
                                 scaledHalf = (u32)var_a3 + (u32)var_a3;
@@ -343,7 +343,7 @@ switch_1_12:
                     }
                     if (M2C_FIELD(gameState, u8 *, 0x70) != 0xA) {
                         startMenuAnim(raceHudBase + 0x88C, 2, 0xF, 0, 0x140, 0, 1);
-                        if (altSoundMode == 0) {
+                        if (gAltSoundMode == 0) {
                             playMenuSfxAlt2();
                         }
                         M2C_FIELD(raceHudBase, s32 *, 0) = 0;
@@ -374,10 +374,10 @@ switch_1_15:
                 if (!(isMenuAnimRunning(M2C_FIELD(raceHudBase, u8 *, 0x310)) & 0xFF)) {
                     M2C_FIELD(raceHudBase, u16 *, 0x898) = 1U;
                     startMenuAnim(raceHudBase + 0x31C, 2, 0xF, 0, 0x140, 0, 1);
-                    wordScratch = (u32)raceObjectCount;
+                    wordScratch = (u32)gRaceObjectCount;
                     temp_a3 = (s32)wordScratch;
                     var_s0 = 0;
-                    for (; var_s0 < temp_a3; var_s0 += 1, temp_a3 = raceObjectCount) {
+                    for (; var_s0 < temp_a3; var_s0 += 1, temp_a3 = gRaceObjectCount) {
                         u8 *row = (u8 *)raceHudBase + (var_s0 << 7);
                         temp_a3 -= 1;
                         startMenuAnim(row + 0x38A, 2, 0xF, (temp_a3 - var_s0) * 3, -0x140, 0, 1);
@@ -421,9 +421,9 @@ switch_1_17:
                     startMenuAnim(raceHudBase + 0x88C, 2, 0xF, 0, 0x140, 0, 1);
                     var_s0 = 0;
                     playMenuSfxAlt2();
-                    wordScratch = (u32)raceObjectCount;
+                    wordScratch = (u32)gRaceObjectCount;
                     temp_a3_3 = (s32)wordScratch;
-                    for (; var_s0 < temp_a3_3; var_s0 += 1, temp_a3_3 = raceObjectCount) {
+                    for (; var_s0 < temp_a3_3; var_s0 += 1, temp_a3_3 = gRaceObjectCount) {
                         u8 *row = (u8 *)raceHudBase + (var_s0 << 7);
                         temp_a3_3 -= 1;
                         startMenuAnim(row + 0x38A, 2, 0xF, (temp_a3_3 - var_s0) * 3, -0x140, 0, 1);
@@ -500,9 +500,9 @@ switch_1_20:
                         M2C_FIELD(raceHudBase, s16 *, 0x896) = 0x3C;
                     } else {
                         M2C_FIELD(raceHudBase, u16 *, 0x898) = 9U;
-                        if (raceObjectCount >= 2) {
+                        if (gRaceObjectCount >= 2) {
                             var_s1 = 0;
-                            if (raceObjectCount != 0) {
+                            if (gRaceObjectCount != 0) {
                                 loop_goto_1:
                                 {
                                     M2C_FIELD(raceHudBase, u8 *, 0x892) = var_s1;
@@ -510,12 +510,12 @@ switch_1_20:
                                     temp_s0 = getRacerPlace(M2C_FIELD(raceHudBase, u8 *, 0x892)) & 0xFF;
                                     setHudSlotEntry((s8)temp_s0, (lcgRandomMod(2) + 1) & 0xFF, 0, 0);
                                 }
-                                if (var_s1 != raceObjectCount)
+                                if (var_s1 != gRaceObjectCount)
                                 {
                                     goto loop_goto_1;
                                 }
                             }
-                            M2C_FIELD(raceHudBase, u8 *, 0x892) = lcgRandomMod(raceObjectCount - 1);
+                            M2C_FIELD(raceHudBase, u8 *, 0x892) = lcgRandomMod(gRaceObjectCount - 1);
                         } else {
                             M2C_FIELD(raceHudBase, u8 *, 0x892) = 0U;
                         }
@@ -528,14 +528,14 @@ switch_1_21:
                 var_s0 = 1;
                 if (D_8009328E == 0) {
                     var_s1_2 = 0;
-                    if (raceObjectCount != 0) {
+                    if (gRaceObjectCount != 0) {
                         do {
                             s32 readyMask;
                             M2C_FIELD(raceHudBase, u8 *, 0x892) = var_s1_2;
                             var_s1_2 += 1;
                             do { readyMask = -((getHudSlotReady(getRacerPlace(M2C_FIELD(raceHudBase, u8 *, 0x892))) & 0xFF) != 0); } while (0);
                             var_s0 &= readyMask;
-                        } while (var_s1_2 != raceObjectCount);
+                        } while (var_s1_2 != gRaceObjectCount);
                     }
                 }
                 if (var_s0 & 0xFF) {
@@ -548,7 +548,7 @@ switch_1_21:
                 s32 lastIndex;
 switch_1_22:
                 lastHud = raceHudBase;
-                lastIndex = raceObjectCount - 1;
+                lastIndex = gRaceObjectCount - 1;
                 lastHud += lastIndex << 7;
                 if (!(isMenuAnimRunning(lastHud[0x38A]) & 0xFF)) {
 block_144:
@@ -594,7 +594,7 @@ block_153:
         if (completion) {
             if ((D_8009328D == 0) && (M2C_FIELD(gameState, u8 *, 0x70) != 0xA)) {
                 var_s0 = 0;
-                for (; var_s0 < raceObjectCount; ) {
+                for (; var_s0 < gRaceObjectCount; ) {
                     u8 *effectBase;
                     s32 effectStride;
                     do {
@@ -608,12 +608,12 @@ block_153:
             }
             if (M2C_FIELD(gameState, u8 *, 0x70) == 9) {
                 temp_v0_5 = M2C_FIELD(gameState, u8 *, 0x6E);
-                raceObjectCount = (s32) temp_v0_5;
+                gRaceObjectCount = (s32) temp_v0_5;
                 racersFinished = (s32) temp_v0_5;
                 assignRacerSlots(gameState);
             }
             var_s0 = 0;
-            for (; var_s0 < raceObjectCount; var_s0 += 1) {
+            for (; var_s0 < gRaceObjectCount; var_s0 += 1) {
                 u8 *hudRow = (u8 *)raceHudBase + (var_s0 << 7);
                 u8 *resultBase = gameState;
                 temp_a1_2 = var_s0 * 0x10;

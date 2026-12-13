@@ -11,7 +11,7 @@ typedef struct
   u8 pad[6];
 } PolySlotStart;
 extern PolySlotStart polySlotStarts[];
-extern char polySlotCounts[];
+extern char gPolySlotVertCount[];
 typedef struct
 {
   u16 m0;
@@ -47,7 +47,7 @@ void buildPolyStripDisplayList(s32 slot)
   void *dstVert;
   s32 vertBufPhys;
 
-  vertCount = *(polySlotCounts + ((slot & 0xFF) * 8));
+  vertCount = *(gPolySlotVertCount + ((slot & 0xFF) * 8));
   vertCountU = vertCount & 0xFF;
   if (vertCountU >= 2U)
   {

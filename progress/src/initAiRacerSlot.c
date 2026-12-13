@@ -36,7 +36,7 @@ extern char D_80257B1E[];
 extern char aiSeqModeTable[];
 extern char aiSeqCountTable[];
 extern char aiMode[];
-extern char aiActive[];
+extern char aiActiveState[];
 extern char D_80257F68[];
 extern char D_E0B3618[];
 
@@ -73,7 +73,7 @@ void initAiRacerSlot(s32 racerIndex) {
     *((s16 *)((s8 *)D_80257B1E + recordOffset)) = 0;
     *((u8 *)((s8 *)aiSeqModeTable + recordOffset)) = 0;
     *((u8 *)((s8 *)aiSeqCountTable + recordOffset)) = 0;
-    *((u8 *)((s8 *)aiActive + recordOffset)) = 0;
+    *((u8 *)((s8 *)aiActiveState + recordOffset)) = 0;
     slotData = (void *)((racerSlot * 0x4D0)); slotData = (void *)((char *)slotData + (s32)(D_80257F68));
     initRacerSlotEntries(slotData, D_30336E8, 0, 1);
     setRacerSlotData(slotData, D_E0B3618, 0);

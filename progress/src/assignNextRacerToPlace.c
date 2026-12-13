@@ -8,7 +8,7 @@ extern s8 countdownBeepReady;
 extern u8 startGridPositions[];
 extern s16 startGridFallbackPos;
 extern s8 cameraLeashEnabled;
-extern u8 raceObjects[];
+extern u8 gRaceObjects[];
 extern u8 racerSlotEntries[];
 extern u8 D_802082D7[];
 extern u8 D_802082D8;
@@ -75,7 +75,7 @@ void assignNextRacerToPlace(void *playerObj)
                         {
                             currentRacerIndex = racerIdx;
                             {
-                                u8 *racerBase = raceObjects;
+                                u8 *racerBase = gRaceObjects;
                                 candidateObj = inline_fn(racerBase, racerIdx * 0x270);
                             }
                             *((s8 *) inline_fn((s8 *) candidateObj, 0x98)) = 1;
@@ -83,7 +83,7 @@ void assignNextRacerToPlace(void *playerObj)
                             *((s8 *) inline_fn((s8 *) candidateObj, 0x12C)) = 0;
                             goto block_20;
                         } } while (0);
-                        candidateObj = (u8 *) (raceObjects + racerIdx * 0x270);
+                        candidateObj = (u8 *) (gRaceObjects + racerIdx * 0x270);
                         if ((*((u16 *) inline_fn((s8 *) candidateObj, 0x12E))) == 0)
                         {
                             resetRacerRespawn(racerIdx);

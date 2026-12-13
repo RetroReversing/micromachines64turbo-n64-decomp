@@ -22,10 +22,10 @@ s32 getCurrentHudEntry();
 s32 lookupHudGroupEntry();
 s32 findHudEntry();
 void updateStatusFlags();
-extern s32 raceHudPage;
+extern s32 gRaceHudPage;
 extern u8 D_8009328D;
 extern void *gameState;
-extern u8 hudFoundGroup;
+extern u8 hudFoundGroupIndex;
 extern char hudFoundEntry[];
 extern char D_80108118[];
 extern u8 lastRaceHudPage;
@@ -34,10 +34,10 @@ extern char hudEntryKeys[];
 /* Chooses the race HUD page for the current race mode, stores it, and returns whether the HUD needs a redraw. */ s32 refreshRaceHudState(s32 forceRefresh) {
     s32 needRedraw;
     s32 needRedrawFlag;
-    u8 raceMode;
+    u8 gRaceMode;
 
     needRedraw = 0;
-    if ((D_8009328D == 0) && ((((u32) (M2C_FIELD(gameState, u8 *, 0x70) - 3) < 2U) && !(M2C_FIELD(gameState, s32 *, 0x296C) & 0xFFFF0000)) || (raceMode = M2C_FIELD(gameState, u8 *, 0x70), (((raceMode == 0xB) | (raceMode == 5)) != 0)) || (((raceMode == 9) | (raceMode == 7)) != 0) || ((M2C_FIELD(gameState, u8 *, 0x70) == 8) && ((((u8) M2C_FIELD(gameState, u8 *, 0x6E) < 5U) && ((M2C_FIELD(gameState, s32 *, 0x297C) & 0xFFFF00) == 0x10000)) || ((M2C_FIELD(gameState, u8 *, 0x70) == 8) && ((u8) M2C_FIELD(gameState, u8 *, 0x6E) >= 5U) && !(M2C_FIELD(gameState, s32 *, 0x297C) & 0xFFFF00)))))) {
+    if ((D_8009328D == 0) && ((((u32) (M2C_FIELD(gameState, u8 *, 0x70) - 3) < 2U) && !(M2C_FIELD(gameState, s32 *, 0x296C) & 0xFFFF0000)) || (gRaceMode = M2C_FIELD(gameState, u8 *, 0x70), (((gRaceMode == 0xB) | (gRaceMode == 5)) != 0)) || (((gRaceMode == 9) | (gRaceMode == 7)) != 0) || ((M2C_FIELD(gameState, u8 *, 0x70) == 8) && ((((u8) M2C_FIELD(gameState, u8 *, 0x6E) < 5U) && ((M2C_FIELD(gameState, s32 *, 0x297C) & 0xFFFF00) == 0x10000)) || ((M2C_FIELD(gameState, u8 *, 0x70) == 8) && ((u8) M2C_FIELD(gameState, u8 *, 0x6E) >= 5U) && !(M2C_FIELD(gameState, s32 *, 0x297C) & 0xFFFF00)))))) {
         needRedraw = 1;
     }
     initResourceSlotTable();
@@ -49,11 +49,11 @@ extern char hudEntryKeys[];
     } else if (((((M2C_FIELD(gameState, u8 *, 0x70)) == 0) | ((M2C_FIELD(gameState, u8 *, 0x70)) == 2)) != 0) || ((((M2C_FIELD(gameState, u8 *, 0x70)) == 1) | ((M2C_FIELD(gameState, u8 *, 0x70)) == 6)) != 0) || (M2C_FIELD(gameState, u8 *, 0x70) == 4)) {
         M2C_FIELD(gameState, u8 *, 0x72) = (u8) getCurrentHudEntry();
     } else {
-        M2C_FIELD(gameState, u8 *, 0x72) = (u8) lookupHudGroupEntry((s32) hudFoundGroup, (s32) *(hudFoundEntry + hudFoundGroup));
+        M2C_FIELD(gameState, u8 *, 0x72) = (u8) lookupHudGroupEntry((s32) hudFoundGroupIndex, (s32) *(hudFoundEntry + hudFoundGroupIndex));
     }
     if (M2C_FIELD(gameState, u8 *, 0x70) != 0xA) {
-        raceHudPage = (s32) *(hudEntryKeys + M2C_FIELD(gameState, u8 *, 0x72));
+        gRaceHudPage = (s32) *(hudEntryKeys + M2C_FIELD(gameState, u8 *, 0x72));
     }
     needRedrawFlag = needRedraw & 0xFF;
-    return (needRedrawFlag != 0) || (lastRaceHudPage != raceHudPage) || (M2C_FIELD(gameState, u8 *, 0x70) == 0xA);
+    return (needRedrawFlag != 0) || (lastRaceHudPage != gRaceHudPage) || (M2C_FIELD(gameState, u8 *, 0x70) == 0xA);
 }

@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, void *, M2C_UNK, M2C_UNK *, s32); /* extern */
 M2C_UNK initBootHardware();                            /* extern */
 M2C_UNK osStartThread(M2C_UNK *);                   /* extern */
-extern M2C_UNK bootThreadStackTop;
+extern M2C_UNK bootThreadStack;
 extern M2C_UNK bootThread;
 extern M2C_UNK initEventMesgQueues;
 
@@ -23,6 +23,6 @@ extern M2C_UNK initEventMesgQueues;
     initBootHardware();
     M2C_FIELD(&bootThread, s32 *, 0) = 0;
     M2C_FIELD(&bootThread, s32 *, 8) = 0;
-    osCreateThread(&bootThread, 1, (char *)&initEventMesgQueues + 0x14C, 0, &bootThreadStackTop, 8);
+    osCreateThread(&bootThread, 1, (char *)&initEventMesgQueues + 0x14C, 0, &bootThreadStack, 8);
     osStartThread(&bootThread);
 }

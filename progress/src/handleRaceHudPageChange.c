@@ -12,7 +12,7 @@ void dispatchRaceObjectSort(void);
 s32 loadRaceTimes(s32 *, s32 *);
 void updateRaceHudStandings(s32, s32, s32, s32);
 void setRacePlaceHudEntry(s32);
-extern u8 altSoundMode;
+extern u8 gAltSoundMode;
 extern u8 D_8009328E;
 extern s8 *gameState;
 extern s8 *raceHudBase;
@@ -65,7 +65,7 @@ inline static int inline_fn(s32 arg0, int arg1)
           setRacePlaceHudEntry(1);
         }
         else
-          if ((altSoundMode == 0) || ((loadRaceTimes(&timeA, &timeB) & 0xFF) != 0))
+          if ((gAltSoundMode == 0) || ((loadRaceTimes(&timeA, &timeB) & 0xFF) != 0))
         {
           setRacePlaceHudEntry(1);
         }

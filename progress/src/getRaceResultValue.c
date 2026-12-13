@@ -15,11 +15,11 @@ s32 getHudEntryValue(u8, u8);
 extern void *gameState;
 
 /* Returns the race result value for the current racer, picking the stored slot by race mode and lap state. */ s32 getRaceResultValue(void) {
-    u8 raceMode;
+    u8 gRaceMode;
 
     if (M2C_FIELD(gameState, u8 *, 0x71) == 0) {
-        raceMode = M2C_FIELD(gameState, u8 *, 0x70);
-        switch (raceMode) {
+        gRaceMode = M2C_FIELD(gameState, u8 *, 0x70);
+        switch (gRaceMode) {
         case 0xB:
             if (M2C_FIELD(gameState, u8 *, 0x6F) == 1) {
                 return M2C_FIELD((gameState + (M2C_FIELD(gameState, u8 *, 0x72) << 6)), s32 *, 0x2A20);

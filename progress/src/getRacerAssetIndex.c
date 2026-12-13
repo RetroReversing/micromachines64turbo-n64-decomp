@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u8 altSoundMode;
-extern s32 raceHudPage;
+extern u8 gAltSoundMode;
+extern s32 gRaceHudPage;
 extern char D_800942EC[];
 extern void *gameState;
 
@@ -25,14 +25,14 @@ char *__repair_addr;
     u8 raceState;
     u8 assetIndex;
 
-    if (!(((*(u8 *)((s8 *)gameState + 0x6A)) == 0) || (altSoundMode != 0) || ((*(u8 *)((s8 *)gameState + 0x71)) == 0) || (assetIndex = 0xE, ((*(u8 *)((s8 *)gameState + 0x70)) == 7)))) {
+    if (!(((*(u8 *)((s8 *)gameState + 0x6A)) == 0) || (gAltSoundMode != 0) || ((*(u8 *)((s8 *)gameState + 0x71)) == 0) || (assetIndex = 0xE, ((*(u8 *)((s8 *)gameState + 0x70)) == 7)))) {
         return assetIndex;
     }
     if (((raceState = (*(u8 *)((s8 *)gameState + 0x70))) == 7) || (raceState == 0xB)) {
         return (*(u8 *)((s8 *)(gameState + racerIndex) + 0x75));
     }
     __base_D_8009438C = D_800942EC;
-__repair_addr = (char *)((((racerIndex << 2) + racerIndex) << 4) + __base_D_8009438C + raceHudPage);
+__repair_addr = (char *)((((racerIndex << 2) + racerIndex) << 4) + __base_D_8009438C + gRaceHudPage);
 
     assetIndex = *(u8 *)(__repair_addr);
     /* Duplicate return node #8. Try simplifying control flow for better match */

@@ -8,7 +8,7 @@ s32 dispatchRaceObjectSort();
 s32 func_800F6910();
 s32 setRaceHudScreen();
 s32 drawRacerHudRows();
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern void *gameState;
 extern void *raceHudBase;
 inline static u32 inline_fn(s8 *arg0)
@@ -112,7 +112,7 @@ inline static u32 inline_fn(s8 *arg0)
     baseY += 0x10;
   }
 
-  for (objectIndex = 0; objectIndex < raceObjectCount; ++objectIndex)
+  for (objectIndex = 0; objectIndex < gRaceObjectCount; ++objectIndex)
   {
     selectedPlayer = (s8) (*((s8 *) (((s8 *) raceHudBase) + 0x84E)));
     highlightAmount = 0xC8;

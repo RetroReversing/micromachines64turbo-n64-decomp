@@ -7,11 +7,11 @@ extern u8 trackMarkerTypes[];
 extern u8 D_800FFCD0;
 extern u16 D_8010FB6A;
 extern u8 gBlinkPhase;
-extern u8 gBlinkCounter;
+extern u8 objectBlinkCounter;
 extern void *D_8010FB50;
 extern void *D_8010FB54;
 extern void *D_8010FB58;
-extern void *freeObjectList;
+extern void *gFreeObjectList;
 extern s32 gObjectListHead;
 
 void initObjectPoolsAndMarkers(void)
@@ -23,9 +23,9 @@ void initObjectPoolsAndMarkers(void)
     D_800FFCD0 = 0;
     D_8010FB6A = 0;
     D_8010FC18[i].a = 0;
-    freeObjectList = D_8010FBD0;
+    gFreeObjectList = D_8010FBD0;
     gObjectListHead = 0;
-    gBlinkCounter = 3;
+    objectBlinkCounter = 3;
     gBlinkPhase = 0;
     D_8010FB50 = D_20640A0;
     D_8010FB54 = D_20640A0 + 0x400;

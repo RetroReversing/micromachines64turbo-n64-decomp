@@ -3,7 +3,7 @@ s32 func_800750F0(u64, u64);
 s64 doubleToFixed64(f64);
 f64 int64ToDouble(u64);
 u64 osGetTime(void);
-extern f64 D_80027178;
+extern f64 gStopwatchTickScale;
 extern u8 placementSettled;
 
 /* Updates a race stopwatch's elapsed time: the current time scaled from osGetTime, minus its start and offset values, stored as a fixed-point s64 in +8. */
@@ -14,7 +14,7 @@ void updateRaceStopwatch(void *stopwatch) {
 
   now = osGetTime();
   nowF = (f64)now;
-  elapsed = nowF * D_80027178;
+  elapsed = nowF * gStopwatchTickScale;
 
   elapsed -= (f64)*(u64 *)stopwatch;
   elapsed -= (f64)*(u64 *)((char *)stopwatch + 0x10);

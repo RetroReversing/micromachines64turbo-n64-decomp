@@ -46,7 +46,7 @@ void setMenuHudPos();
 s32 drawMenuCursor();
 s32 drawPulsingHighlight();
 s32 sprintf();
-extern s32 raceHudPage;
+extern s32 gRaceHudPage;
 extern void *gameState;
 extern char D_800CDFA0[];
 extern char D_800CDFA4[];
@@ -54,7 +54,7 @@ extern char D_800CDFA8[];
 extern char D_800CDFAC[];
 extern char D_800CDFB0[];
 extern s32 D_80107EB0;
-extern u8 hudFoundGroup;
+extern u8 hudFoundGroupIndex;
 extern char hudFoundEntry[];
 extern void *raceHudBase;
 extern u8 lastRaceHudPage;
@@ -135,7 +135,7 @@ extern char hudGroupCounts[];
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0xFU;
             }
             if (temp_s1_2 & 0x9000) {
-                temp_v0_4 = findPrevHudGroupWithCount((hudFoundGroup + 7) % 8);
+                temp_v0_4 = findPrevHudGroupWithCount((hudFoundGroupIndex + 7) % 8);
                 lookupHudGroupEntry(temp_v0_4, (s32) *(hudFoundEntry + temp_v0_4));
                 M2C_FIELD(gameState, u8 *, 0x72) = (u8) unset_v0;
                 playMenuAltSfx();
@@ -161,7 +161,7 @@ extern char hudGroupCounts[];
             }
             if (temp_s1_2 & 0x9000) {
                 {
-                    s32 index = hudFoundGroup;
+                    s32 index = hudFoundGroupIndex;
                     s32 prev = (u8)hudFoundEntry[index] - 1;
                     s32 count = (u8)hudGroupCounts[index];
                     lookupHudGroupEntry(index, (prev + count) % count);
@@ -196,16 +196,16 @@ extern char hudGroupCounts[];
                 playMenuAltSfx();
                 playHudTransitionSfx();
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0x15U;
-                lookupHudGroupEntry((s32) hudFoundGroup, (s32) *(hudFoundEntry + hudFoundGroup));
+                lookupHudGroupEntry((s32) hudFoundGroupIndex, (s32) *(hudFoundEntry + hudFoundGroupIndex));
                 M2C_FIELD(gameState, u8 *, 0x72) = (u8) unset_v0;
                 startMenuAnim(raceHudBase + 0x88D, 3, 0xF, 0, 0U, 0x140U, 1U);
                 startMenuAnim(raceHudBase + 0x281, 3, 0xF, 0, 0U, 0x140U, 1U);
-                if ((isRaceEndState() & 0xFF) || lastRaceHudPage != raceHudPage) {
+                if ((isRaceEndState() & 0xFF) || lastRaceHudPage != gRaceHudPage) {
                     startMenuTransition(6U, 1);
                 } else {
                     startMenuTransition(6U, 3);
                 }
-                if (lastRaceHudPage == raceHudPage) {
+                if (lastRaceHudPage == gRaceHudPage) {
                     startMenuAnim(raceHudBase + 0x88C, 3, 0xF, 0, 0U, 0x140U, 1U);
                 }
             }
@@ -225,7 +225,7 @@ extern char hudGroupCounts[];
             }
             if (temp_s1_2 & 0x9000) {
                 {
-                    s32 index = hudFoundGroup;
+                    s32 index = hudFoundGroupIndex;
                     s32 next = (u8)hudFoundEntry[index] + 1;
                     s32 count = (u8)hudGroupCounts[index];
                     lookupHudGroupEntry(index, (next + count) % count);
@@ -253,7 +253,7 @@ extern char hudGroupCounts[];
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0xFU;
             }
             if (temp_s1_2 & 0x9000) {
-                temp_v0_6 = findNextHudGroupWithCount((hudFoundGroup + 1) % 8);
+                temp_v0_6 = findNextHudGroupWithCount((hudFoundGroupIndex + 1) % 8);
                 lookupHudGroupEntry(temp_v0_6, (s32) *(hudFoundEntry + temp_v0_6));
                 M2C_FIELD(gameState, u8 *, 0x72) = (u8) unset_v0;
                 playMenuAltSfx();
@@ -271,7 +271,7 @@ extern char hudGroupCounts[];
                 startMenuAnim(raceHudBase + 0x88D, 2, 0xF, 0, 0x140U, 0U, 1U);
                 startMenuAnim(raceHudBase + 0x88C, 2, 0xF, 0, 0x140U, 0U, 1U);
                 playMenuSfxAlt2();
-                hudFoundGroup = findPrevHudGroupWithCount((hudFoundGroup + 7) % 8);
+                hudFoundGroupIndex = findPrevHudGroupWithCount((hudFoundGroupIndex + 7) % 8);
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0xCU;
                 goto block_82;
             }
@@ -284,10 +284,10 @@ extern char hudGroupCounts[];
                 startMenuAnim(raceHudBase + 0x88C, 2, 0xF, 0, 0x140U, 0U, 1U);
                 playMenuSfxAlt2();
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0xDU;
-                { s32 index = hudFoundGroup;
+                { s32 index = hudFoundGroupIndex;
                   s32 previous = (u8)hudFoundEntry[index] - 1;
                   s32 distinct = (u8)hudGroupCounts[index];
-                  *((char *)((u32)&hudFoundGroup + 2U + index)) = (s8)((previous + distinct) % distinct);
+                  *((char *)((u32)&hudFoundGroupIndex + 2U + index)) = (s8)((previous + distinct) % distinct);
                 }
                 goto block_82;
             }
@@ -300,7 +300,7 @@ extern char hudGroupCounts[];
                 startMenuAnim(raceHudBase + 0x88C, 2, 0xF, 0, -0x140U, 0U, 1U);
                 playMenuSfxAlt2();
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0xFU;
-                *(hudFoundEntry + hudFoundGroup) = (s8) ((s32) (*(hudFoundEntry + hudFoundGroup) + 1) % (s32) *(hudGroupCounts + hudFoundGroup));
+                *(hudFoundEntry + hudFoundGroupIndex) = (s8) ((s32) (*(hudFoundEntry + hudFoundGroupIndex) + 1) % (s32) *(hudGroupCounts + hudFoundGroupIndex));
                 goto block_82;
             }
             goto block_87;
@@ -311,15 +311,15 @@ extern char hudGroupCounts[];
             startMenuAnim(raceHudBase + 0x88C, 2, 0xF, 0, -0x140U, 0U, 1U);
             playMenuSfxAlt2();
             M2C_FIELD(raceHudBase, u16 *, 0x898) = 0x10U;
-            hudFoundGroup = findNextHudGroupWithCount((hudFoundGroup + 1) % 8);
+            hudFoundGroupIndex = findNextHudGroupWithCount((hudFoundGroupIndex + 1) % 8);
 block_82:
             getHudString(0x21);
-            lookupHudGroupEntry((s32) hudFoundGroup, (s32) *(hudFoundEntry + hudFoundGroup));
+            lookupHudGroupEntry((s32) hudFoundGroupIndex, (s32) *(hudFoundEntry + hudFoundGroupIndex));
             setRaceStatusText(msg, M2C_FIELD(D_801083E0 + unset_v0 * 20, s32 *, 0));
             goto block_87;
         case 21:
             if (!(isMenuAnimRunning((s32) M2C_FIELD(raceHudBase, u8 *, 0x281)) & 0xFF)) {
-                if (lastRaceHudPage != raceHudPage) {
+                if (lastRaceHudPage != gRaceHudPage) {
                     startMenuAnim(raceHudBase + 0x88D, 2, 0xF, 0, 0x140U, 0U, 1U);
                     startMenuTransition(5U, 1);
                     playMenuSfxAlt2();
@@ -350,10 +350,10 @@ block_87:
         temp_s0 = gameState;
         if (M2C_FIELD(temp_s0, u8 *, 0x70) == 3) {
             if (M2C_FIELD(temp_s0, u8 *, 0x6F) == 1) {
-                lookupHudGroupEntry((s32) hudFoundGroup, (s32) *(hudFoundEntry + hudFoundGroup));
+                lookupHudGroupEntry((s32) hudFoundGroupIndex, (s32) *(hudFoundEntry + hudFoundGroupIndex));
                 formatRaceTime(M2C_FIELD((void *)((u32)temp_s0 - (0U-(u32)unset_v0 * 64U)), s32 *, 0x2A00), raceHudBase + 0x6A);
             } else {
-                lookupHudGroupEntry((s32) hudFoundGroup, (s32) *(hudFoundEntry + hudFoundGroup));
+                lookupHudGroupEntry((s32) hudFoundGroupIndex, (s32) *(hudFoundEntry + hudFoundGroupIndex));
                 temp_s0 += unset_v0 * 64;
                 formatRaceTime(M2C_FIELD(temp_s0, s32 *, 0x2A10), raceHudBase + 0x6A);
             }

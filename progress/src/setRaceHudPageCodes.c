@@ -1,4 +1,4 @@
-extern s32 raceHudPage;
+extern s32 gRaceHudPage;
 extern s16 *D_801DDF6C;
 extern s16 *D_801DE368;
 inline static int inline_fn()
@@ -10,7 +10,7 @@ inline static int inline_fn()
 {
   s16 *pageCodesA;
   s16 *pageCodesB;
-  switch (raceHudPage)
+  switch (gRaceHudPage)
   {
     case 0x20:
       *D_801DE368 = 0x5A;

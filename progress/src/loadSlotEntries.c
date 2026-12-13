@@ -17,7 +17,7 @@ extern char pakPayloadBuf[];
 extern u16 pakEntryCount;
 extern char pakEntryNames[];
 extern char pakEntryIds[];
-extern char pakEntryTag[];
+extern char pakEntryNamePrefix[];
 extern u8 slotCapacity[][308];
 extern u8 slotEntryCount[][308];
 typedef struct { unsigned char head[0x40F]; unsigned char field; } __repair_view40F_u8;
@@ -58,7 +58,7 @@ void loadSlotEntries(s32 slot) {
             nameOffset = (entryIndex) * 0x16;
             slotIndex = slot & 0xFFFF;
             slots = slotTable;
-            if (stringsEqualUpTo(names + nameOffset, pakEntryTag, 7) & 0xFF) {
+            if (stringsEqualUpTo(names + nameOffset, pakEntryNamePrefix, 7) & 0xFF) {
                 do {
 
                 } while (!(findPakEntry((entryIndex * 0x16) + pakEntryNames, (entryIndex * 4) + pakEntryIds, slot & 0xFFFF, 0, 0x200, pakHeaderBuf) & 0xFF));

@@ -6,19 +6,19 @@ s32 releaseSlot();
 s16 spawnSceneObject();
 s32 freeEffectSlot();
 s32 spawnTableEffect();
-extern s32 raceObjectCount;
-extern char secondarySlotIds[];
+extern s32 gRaceObjectCount;
+extern char secondaryRacerObjectIds[];
 extern char primarySlotIds[];
 extern char D_80094238[];
-extern char oddBankBufferBase[];
-extern char evenBankBufferBase[];
+extern char gRacerOddBankBuffer[];
+extern char gRacerEvenBankBuffer[];
 extern char slotAssetIds[];
 extern char racerBufferPtrs[];
 extern char racerBufferAddrB[];
 extern char racerBufferParamA[];
 extern char racerBufferParamB[];
 extern char racerBufferDirty[];
-extern char raceObjects[];
+extern char gRaceObjects[];
 
 /* Flips the racer's double-buffered bank: releases the old slots, allocates the new bank's slots and rebuilds its buffer records. */ void swapRacerDoubleBuffer(void *racer)
 {
@@ -47,8 +47,8 @@ extern char raceObjects[];
     primarySlot = spawnSceneObject(*(u16 *)(primarySlotIds + bankOffset), D_80094238, D_80094238, (*(u16 *)((s8 *)racer + 0x136)), 0, 1);
     (*(s16 *)((s8 *)racer + 0x94)) = primarySlot;
     setAudioSlotWord0(primarySlot, 0);
-    if (raceObjectCount < 2) {
-        (*(s16 *)((s8 *)racer + 0x92)) = spawnSceneObject(*(u16 *)(secondarySlotIds + bankOffset), D_80094238, D_80094238, (*(u16 *)((s8 *)racer + 0x136)), 0, 1);
+    if (gRaceObjectCount < 2) {
+        (*(s16 *)((s8 *)racer + 0x92)) = spawnSceneObject(*(u16 *)(secondaryRacerObjectIds + bankOffset), D_80094238, D_80094238, (*(u16 *)((s8 *)racer + 0x136)), 0, 1);
     } else {
         (*(s16 *)((s8 *)racer + 0x92)) = -1;
     }
@@ -60,7 +60,7 @@ extern char raceObjects[];
     loadRacerPhysicsParams(racer);
     setRacerEngineSound(racer, 0);
     (*(s16 *)((s8 *)racer + 0xA6)) = 0;
-    racerIndex = (s32)(racer - (s32) &raceObjects);
+    racerIndex = (s32)(racer - (s32) &gRaceObjects);
     indexScaled = racerIndex * (s32)0x96F96F97;
     racerIndex = indexScaled >> 4;
     recordOffset = racerIndex * 0xC;
@@ -68,14 +68,14 @@ extern char raceObjects[];
     *(racerBufferParamB + recordOffset) = (*(u8 *)((s8 *)racer + 0x137));
     if (newBank & 1) {
         oddBufferOffset = racerIndex << 6;
-        *(s32 *)(racerBufferPtrs + recordOffset) = oddBufferOffset + oddBankBufferBase;
-        *(s32 *)(racerBufferAddrB + recordOffset) = oddBufferOffset + (oddBankBufferBase + 0x20);
+        *(s32 *)(racerBufferPtrs + recordOffset) = oddBufferOffset + gRacerOddBankBuffer;
+        *(s32 *)(racerBufferAddrB + recordOffset) = oddBufferOffset + (gRacerOddBankBuffer + 0x20);
         pairIndex = racerIndex * 2;
     } else {
         evenRecordOffset = racerIndex * 0xC;
         evenBufferOffset = racerIndex << 6;
-        *(s32 *)(racerBufferPtrs + evenRecordOffset) = evenBufferOffset + evenBankBufferBase;
-        *(s32 *)(racerBufferAddrB + evenRecordOffset) = evenBufferOffset + (evenBankBufferBase + 0x20);
+        *(s32 *)(racerBufferPtrs + evenRecordOffset) = evenBufferOffset + gRacerEvenBankBuffer;
+        *(s32 *)(racerBufferAddrB + evenRecordOffset) = evenBufferOffset + (gRacerEvenBankBuffer + 0x20);
         pairIndex = racerIndex * 2;
     }
     recordByteOffset = (pairIndex + racerIndex) * 4;

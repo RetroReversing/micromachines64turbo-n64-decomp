@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 s16 getTextEntryX();
 s32 getTextGlyphIndex();
 s32 getTextCharOffset();
-extern f32 D_80026C70;
-extern f32 D_80026C74;
-extern f32 D_80026C78;
-extern f32 D_80026C7C;
-extern f32 D_80026C80;
-extern f64 D_80026C88;
-extern f32 D_80026C90;
+extern f32 gF32ToU32Bias;
+extern f32 gTextSizeDivisor0;
+extern f32 gTextSizeDivisor1;
+extern f32 gTextSizeDivisor2;
+extern f32 gTextClipRightX;
+extern f64 gTextRoundHalf;
+extern f32 gTextStopRightX;
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 #ifndef _SHIFTL
 #define _SHIFTL(v, s, w) ((unsigned int)(((unsigned int)(v) & ((0x01 << (w)) - 1)) << (s)))
@@ -186,7 +186,7 @@ void func_8004DD60(void) {
     gRawWords(gfxCursor++, 0xBA000E02, 0);
     var_fp = 0;
     if (gTextEntryCount != 0) {
-        temp_fs2 = D_80026C70;
+        temp_fs2 = gF32ToU32Bias;
         do {
             var_s0 = var_fp & 0xFFFF;
             var_fs0 = (f32) getTextEntryX(var_s0);
@@ -220,16 +220,16 @@ void func_8004DD60(void) {
             temp_v1_9 = M2C_FIELD(temp_s2, u8 *, 0x29);
             switch (temp_v1_9) {                    /* switch 1; irregular */
             case 0:                                 /* switch 1 */
-                var_fs1 = D_80026C74;
+                var_fs1 = gTextSizeDivisor0;
                 sp26 = 0x4CC;
                 break;
             case 1:                                 /* switch 1 */
                 sp26 = 0x400;
-                var_fs1 = *(const f32 *)&D_80026C78;
+                var_fs1 = *(const f32 *)&gTextSizeDivisor1;
                 break;
             case 2:                                 /* switch 1 */
                 sp26 = 0x200;
-                var_fs1 = D_80026C7C;
+                var_fs1 = gTextSizeDivisor2;
                 break;
             }
             temp_fv1 = (f32)(M2C_FIELD(temp_s0, u8 *, 0) * 2);
@@ -277,7 +277,7 @@ loop_33:
                 do { if (temp_a3 == -1) {
                     var_fs0 += var_ft0;
                 } } while (0);
-                var_condition_bit = D_80026C80 <= var_fs0;
+                var_condition_bit = gTextClipRightX <= var_fs0;
                 var_v1_2 = var_fs0 < 0.0f;
                 if (((var_condition_bit | var_v1_2) == 0) && ((u32) (var_s5 & 0xFFFF) < 0xF0U)) {
                     temp_v1_17 = M2C_FIELD(temp_s0, u8 *, 4);
@@ -417,7 +417,7 @@ loop_33:
                     u32 right, top;
                     s32 bottom;
                     _cur1 = (s32 *)gfxCursor++;
-                    temp_fv1_3 = (s32)((f64)var_fs0 + D_80026C88);
+                    temp_fv1_3 = (s32)((f64)var_fs0 + gTextRoundHalf);
                     do { right = ((((temp_fv1_3 + sp17) * 4) & 0xFFF) << 12); } while (0);
                     bottom = (s16)var_s5;
                     do { top = (((bottom + sp1F) * 4) & 0xFFF) | 0xE4000000; } while (0);
@@ -438,7 +438,7 @@ loop_33:
                     }
                     if (temp_a3 == -1) {
                         if (var_fs0 + (f32) sp17 < 0.0f) goto finish_inner;
-                    } else if (temp_a3 == 1 && D_80026C90 <= var_fs0) {
+                    } else if (temp_a3 == 1 && gTextStopRightX <= var_fs0) {
                         goto finish_inner;
                     }
                     temp_v1_33 = (s16)var_s5;

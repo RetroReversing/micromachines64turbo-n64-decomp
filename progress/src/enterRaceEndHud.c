@@ -18,37 +18,37 @@ extern f32 m2c_fbits;
 
 M2C_UNK setRaceHudPage(M2C_UNK);       /* extern */
 extern void *gameState;
-extern s32 gRaceEndKind;
+extern s32 raceEndKind;
 extern void *raceHudBase;
 
-/* Entering the race-end screen: maps the current game mode to gRaceEndKind, clears the HUD's results-shown flag, and switches the HUD to its race-end page. */ void enterRaceEndHud(void) {
+/* Entering the race-end screen: maps the current game mode to raceEndKind, clears the HUD's results-shown flag, and switches the HUD to its race-end page. */ void enterRaceEndHud(void) {
     s32 unusedVar;
     u8 gameMode;
 
     gameMode = M2C_FIELD(gameState, u8 *, 0x70);
     switch (gameMode) {
     case 0:
-        gRaceEndKind = 0;
+        raceEndKind = 0;
         break;
 
     case 2:
-        gRaceEndKind = 1;
+        raceEndKind = 1;
         break;
 
     case 6:
-        gRaceEndKind = 2;
+        raceEndKind = 2;
         break;
 
     case 4:
-        gRaceEndKind = 3;
+        raceEndKind = 3;
         break;
 
     case 1:
-        gRaceEndKind = 4;
+        raceEndKind = 4;
         break;
 
     case 8:
-        gRaceEndKind = 5;
+        raceEndKind = 5;
         break;
 
 }

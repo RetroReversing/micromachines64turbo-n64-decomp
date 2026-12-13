@@ -13,7 +13,7 @@ extern u8 pakEntryIds[];
 extern u8 slotMenuIndex;
 extern u8 pakTempBuf;
 extern u8 D_800BD099;
-extern s32 pakEntryTag;
+extern s32 pakEntryNamePrefix;
 extern s32 D_8022E958;
 extern s32 D_8022E960;
 extern u8 D_8022E974;
@@ -51,7 +51,7 @@ inline static u8 *inline_fn(int arg0)
   do
   {
     (*(u8 *)((s8 *)&slotMenuIndex + 0xF0)) += 1;
-    sprintf(&pakTempBuf, &D_8022E958, &pakEntryTag, slotBase + 1);
+    sprintf(&pakTempBuf, &D_8022E958, &pakEntryNamePrefix, slotBase + 1);
   }
   while (!(isPakEntryUnique(&pakTempBuf, ((u8 *) ((u8 *) &slotMenuIndex + 0xF0))) & 0xFF));
   do
@@ -67,7 +67,7 @@ inline static u8 *inline_fn(int arg0)
       *((u8 *) (((char *) entryPtr) + 4)) = (u8) (randVal - (((randAbs >> 8) << 5) << 3));
       *((u8 *) (((char *) entryPtr) + 0)) = (u8) (*(u8 *)((s8 *)pakEntryIds + 0x43));
       do { do { computeSaveSlotChecksum(arg0, entryPtr + 1, *((u8 *) (((char *) entryPtr) + 4))); } while (0); } while (0);
-      do { sprintf(&D_80247C08, &D_8022E960, &pakEntryTag, *((u8 *) (((char *) entryPtr) + 1)), (void *) (*((u8 *) (((char *) entryPtr) + 2))), (s32) (*((u8 *) (((char *) entryPtr) + 3))), (s32) (*((u8 *) (((char *) entryPtr) + 4)))); } while (0);
+      do { sprintf(&D_80247C08, &D_8022E960, &pakEntryNamePrefix, *((u8 *) (((char *) entryPtr) + 1)), (void *) (*((u8 *) (((char *) entryPtr) + 2))), (s32) (*((u8 *) (((char *) entryPtr) + 3))), (s32) (*((u8 *) (((char *) entryPtr) + 4)))); } while (0);
       nameTaken = 0; nameIdx = 0;
       for (;;)
       {

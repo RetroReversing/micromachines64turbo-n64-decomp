@@ -20,7 +20,7 @@ s32 transformPointByMatrix(s16 *, s32 *);            /* extern */
 s32 updateObjectEffectMode(void *);                      /* extern */
 extern s32 D_80094190;
 extern s32 D_800941E8;
-extern s32 viewCamera;
+extern s32 gViewCamera;
 extern s32 D_800B2750;
 extern s32 D_800B2770;
 extern u16 D_800B2772;
@@ -100,7 +100,7 @@ extern s32 surfaceCellMap;
     sp10[1] = 0;
     sp10[2] = heightIndex << 8;
     buildRotationMatrix(sp10, &D_800B2750);
-    setTransformOrigin(&viewCamera);
+    setTransformOrigin(&gViewCamera);
     loadTransformMatrix(&D_800B2750);
     transformPointByMatrix(&sp10[4], &D_800B2770);
     (*(s16 *)((s8 *)&D_800B2780 + 0)) = ((*(s16 *)((s8 *)placement + 4)) * (*(u32 *)((s8 *)modelData + 0x80))) + halfWidthX + D_800B2772;

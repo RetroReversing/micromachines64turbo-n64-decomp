@@ -4,7 +4,7 @@ extern s32 menuScrollTop;
 extern s32 menuScrollEnd;
 extern s32 menuSelection;
 extern u8 menuInputLocked;
-extern s32 controllerSlot;
+extern s32 controllerPakPort;
 extern s32 padSecondaryIndex[];
 
 /* Moves the menu selection up or down from the pad input, scrolling the visible window at its edges; ignored while menu input is locked. */ s32 updateMenuSelection(void) {
@@ -12,12 +12,12 @@ extern s32 padSecondaryIndex[];
     s32 i;
 
     pad = getPadInput();
-    for (i = 0; i < controllerSlot; i++) {
+    for (i = 0; i < controllerPakPort; i++) {
         pad++;
     }
     if (menuInputLocked == 0) {
         if ((pad->held & 0x400) || (pad->pressed & 2)) {
-            if (menuSelection < padSecondaryIndex[controllerSlot] - 1) {
+            if (menuSelection < padSecondaryIndex[controllerPakPort] - 1) {
                 if (menuSelection == menuScrollEnd) {
                     menuScrollTop++;
                 }

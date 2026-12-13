@@ -28,7 +28,7 @@ extern s32 racerNameTable;
 s32 drawRaceStandings(void) {
     f32 rowScale;
     s32 slotIdx;
-    s32 raceMode;
+    s32 gRaceMode;
     s32 racerCount;
     s32 hasRows;
     s32 rowY;
@@ -50,7 +50,7 @@ s32 drawRaceStandings(void) {
     s32 caseKind;
 
     racerCountU16 = *((u8 *)gameState + 0x85);
-    raceMode = layoutRaceHudElements();
+    gRaceMode = layoutRaceHudElements();
     rowIndex = *((u16 *)((s8 *)&selectCursor));
     rowY = getHudSlotValue(*((u8 *)((s8 *)&selectCursor + 7))) - 0x44;
     if (rowY >= -0x77)
@@ -102,7 +102,7 @@ s32 drawRaceStandings(void) {
         } while (rowY < 0x78);
     }
     tableIdx = getRacerSetupIndex((s32) *((u16 *)((s8 *)&selectCursor)));
-    if (raceMode == 5)
+    if (gRaceMode == 5)
     {
         drawPulsingHighlight((s8 *)&selectCursor - 0x272, *((u8 *)((s8 *)&selectCursor + 0x11)) == 0, 0x1800);
         drawPulsingHighlight((s8 *)&selectCursor - 0x2AA, *((u8 *)((s8 *)&selectCursor + 0x11)), 0x1800);

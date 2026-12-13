@@ -1,9 +1,9 @@
-extern u16 *frameBufferTable[];
+extern u16 *frameBufferPtrs[];
 extern s32 frameBufferIndex;
 
 /* Copies one full 320x240 frame of 16-bit pixels from the selected frame buffer into dst. */
 void copyFrameBuffer(u16 *dst) {
-    u16 **table = frameBufferTable;
+    u16 **table = frameBufferPtrs;
     s32 index = frameBufferIndex;
     u16 *src = table[index];
     s32 i;

@@ -1,8 +1,8 @@
 extern s32 *freeObjectNodeList;
 extern s32 activeObjectList;
 extern s32 objectUpdateCount;
-extern s32 raceStageCounter;
-extern char objectNodePool[];
+extern s32 freeObjectNodeCount;
+extern char gObjectNodePool[];
 extern char D_801DF460[];
 extern char D_801DF490[];
 
@@ -23,8 +23,8 @@ extern char D_801DF490[];
     lastScaledIndex = (nodeIndex << 3) - nodeIndex;
     lastNodeOffset = lastScaledIndex << 3;
     *(s32 *)(D_801DF460 + lastNodeOffset) = 0;
-    freeObjectNodeList = (s32 *)objectNodePool;
+    freeObjectNodeList = (s32 *)gObjectNodePool;
     activeObjectList = 0;
-    raceStageCounter = 0x1E;
+    freeObjectNodeCount = 0x1E;
     objectUpdateCount = 0;
 }

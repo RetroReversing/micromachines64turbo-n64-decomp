@@ -2,7 +2,7 @@
 s32 flagDrawListFirstVertex();
 extern char polyRecords[];
 extern char polyRecordSlotId[];
-extern char polyRecordRetired[];
+extern char sPolyRecordRetired[];
 
 /* For a poly record of type 3 (0x24-byte records), marks it retired and, if it has a slot id other than 0xFD, passes that slot id to the release helper. recordIndex of -1 is ignored. */ void retirePolyRecord(s16 recordIndex) {
     s32 recordOffset;
@@ -11,7 +11,7 @@ extern char polyRecordRetired[];
     if (recordIndex != -1) {
         recordOffset = recordIndex * 0x24;
         if (*(polyRecords + recordOffset) == 3) {
-            *(polyRecordRetired + recordOffset) = 1;
+            *(sPolyRecordRetired + recordOffset) = 1;
             slotId = *(polyRecordSlotId + recordOffset);
             if (slotId != 0xFD) {
                 flagDrawListFirstVertex(slotId);

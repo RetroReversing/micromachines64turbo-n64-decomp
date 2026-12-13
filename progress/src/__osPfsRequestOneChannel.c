@@ -17,7 +17,7 @@
 /* identical to func_80073320 in NBA COURTSIDE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000A830 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in __osPfsRequestOneChannel in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-extern s32 D_800C6A3C;
+extern s32 gPifRamRequestWord;
 extern s8 __osContLastCmd;
 
 typedef struct {
@@ -40,7 +40,7 @@ void __osPfsRequestOneChannel(s32 zero_count) {
     u8 fill;
     s8 pad[8];
 
-    status_word = &D_800C6A3C;
+    status_word = &gPifRamRequestWord;
     pif = (Pack6 *)((s8 *)status_word - 0x3C);
     i = 0;
     *status_word = 1;

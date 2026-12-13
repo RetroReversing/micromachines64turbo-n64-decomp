@@ -17,8 +17,8 @@ extern u16 D_800B84F6;
 extern s32 tieCellEntry;
 extern Grid *segmentGrid;
 extern u8 bestTargetInitDone;
-extern s16 cellOffsetX;
-extern s16 cellOffsetZ;
+extern s16 racerCellOffsetX;
+extern s16 racerCellOffsetZ;
 extern s16 D_800B8530;
 extern s16 D_800B8532;
 extern s16 D_800B853E;
@@ -58,16 +58,16 @@ extern s16 D_800B8540;
         if (ze < 0) return 0;
         bestTargetInitDone = 0;
         stopOnFirstSelect = 0;
-        cellOffsetZ = (zs - (s16)racerWrapCountZ) * 0x2000;
+        racerCellOffsetZ = (zs - (s16)racerWrapCountZ) * 0x2000;
         for (z = zs; z <= ze; z++) {
-            { s32 t = xs - (s16)racerWrapCountX; cellOffsetX = t << 13; }
+            { s32 t = xs - (s16)racerWrapCountX; racerCellOffsetX = t << 13; }
             for (x = xs; x <= xe; x++) {
                 cellIndex = segmentGrid->w * z + x;
                 selectContainingCell();
                 if (stopOnFirstSelect) return 0;
-                cellOffsetX += 0x2000;
+                racerCellOffsetX += 0x2000;
             }
-            cellOffsetZ += 0x2000;
+            racerCellOffsetZ += 0x2000;
         }
         if (!bestTargetInitDone) break;
         if (tieCellEntry) advanceRacerTrackPoint();

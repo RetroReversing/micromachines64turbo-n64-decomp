@@ -1,7 +1,7 @@
 s32 atan2Angle(s32, s32);
 void updateRacerSkidEffect(void *);
 void spawnExhaustEffect(void *);
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern s32 racerPairDistance[][8];
 extern s32 racerPosX[];
 extern s32 racerPosZ[];
@@ -19,7 +19,7 @@ extern s32 racerPosZ[];
     if (*(s16 *)((u8 *)racer + 0x25C) != 0) {
         *(s16 *)((u8 *)racer + 0x25C) = *(s16 *)((u8 *)racer + 0x25C) - 1;
     }
-    for (otherIndex = 0; otherIndex < raceObjectCount; otherIndex++) {
+    for (otherIndex = 0; otherIndex < gRaceObjectCount; otherIndex++) {
         if (otherIndex != playerIndex) {
             if (otherIndex < playerIndex) {
                 pairDist = racerPairDistance[otherIndex][playerIndex];

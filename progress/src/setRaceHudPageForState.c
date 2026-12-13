@@ -1,6 +1,6 @@
-extern s32 raceHudPage;
+extern s32 gRaceHudPage;
 
-/* Maps a race HUD state code to its page value, then adds the byte offset to raceHudPage. */ void setRaceHudPageForState(s32 hudState, s32 pageOffset) {
+/* Maps a race HUD state code to its page value, then adds the byte offset to gRaceHudPage. */ void setRaceHudPageForState(s32 hudState, s32 pageOffset) {
     s32 pageValue;
     switch (hudState & 0xFF) {
     default:
@@ -13,7 +13,7 @@ extern s32 raceHudPage;
     case 5: pageValue = 0x1F; break;
     case 6: pageValue = 0xB;
     }
-    raceHudPage = pageValue;
+    gRaceHudPage = pageValue;
 skip:
-    raceHudPage += pageOffset & 0xFF;
+    gRaceHudPage += pageOffset & 0xFF;
 }

@@ -1,6 +1,6 @@
 s32 relocatePointerTable();
 s32 osWritebackDCacheAll();
-extern f64 D_80027798 __attribute__((aligned(8)));
+extern f64 gAssetFractionDivisor __attribute__((aligned(8)));
 typedef struct {
     u8 pad0[0x10];
     s32 field_10;
@@ -39,7 +39,7 @@ typedef struct {
         entryPtr = entryAddr;
         rawByte = *entryPtr;
         fraction = (rawByte & 0x80) ? (f32)(rawByte - 0x100) : (f32)rawByte;
-        *(f32 *)entryAddr = (f32)((f64)fraction / D_80027798);
+        *(f32 *)entryAddr = (f32)((f64)fraction / gAssetFractionDivisor);
         rawByte = *(u8 *)((u8 *)assetRec->field_24 + entryIdx) - 0x30;
         fraction = (rawByte & 0x80) ? (f32)(rawByte - 0x100) : (f32)rawByte;
         *(f32 *)entryAddr = *(f32 *)entryAddr + fraction;

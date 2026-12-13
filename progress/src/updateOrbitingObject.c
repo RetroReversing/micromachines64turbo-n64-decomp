@@ -1,10 +1,10 @@
-extern unsigned short gOrbitAngle;
+extern unsigned short orbitAngle;
 s32 fixedSin12();
 s32 fixedCos12();
 s32 loadTransformMatrix();
 s32 setTransformOrigin();
 s32 transformPointByMatrix();
-extern char viewCamera[];
+extern char gViewCamera[];
 
 /* Advances the shared orbit angle by the object's angular speed (0x74), then places the
  * object's screen position (0x78, 0x7A) and depth (0x18 and the linked record's 0xC)
@@ -19,16 +19,16 @@ void updateOrbitingObject(void *obj) {
     void *linked;
 
     if (*(s32 *)((s8 *)*(void **)((s8 *)obj + 0x4C) + 0x14) >= 0) {
-        angle = gOrbitAngle + *(u16 *)((s8 *)obj + 0x74);
-        gOrbitAngle = angle;
+        angle = orbitAngle + *(u16 *)((s8 *)obj + 0x74);
+        orbitAngle = angle;
         if ((s16) angle >= 0x1001) {
-            gOrbitAngle = (u16) (angle - 0x1000);
+            orbitAngle = (u16) (angle - 0x1000);
         }
-        orbitOffset[0] = fixedSin12((s16) gOrbitAngle) * 3;
-        orbitOffset[1] = fixedCos12((s16) gOrbitAngle) * 2;
+        orbitOffset[0] = fixedSin12((s16) orbitAngle) * 3;
+        orbitOffset[1] = fixedCos12((s16) orbitAngle) * 2;
         orbitOffset[2] = 0;
         loadTransformMatrix((s8 *)obj + 0x54);
-        setTransformOrigin(viewCamera);
+        setTransformOrigin(gViewCamera);
         transformPointByMatrix(orbitOffset, viewPos, &viewDepth);
         *(s16 *)((s8 *)obj + 0x78) = (s16) ((s32) (viewPos[0] + 0x96) >> 7);
         *(s16 *)((s8 *)obj + 0x7A) = (s16) (viewPos[1] >> 6);

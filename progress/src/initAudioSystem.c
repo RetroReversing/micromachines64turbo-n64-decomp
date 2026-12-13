@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 M2C_UNK initAudioHeap(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK setMasterVolumes(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK completePendingSlots(M2C_UNK, M2C_UNK);            /* extern */
-extern M2C_UNK audioHeap;
+extern M2C_UNK audioHeapBuffer;
 
 /* Sets up the audio heap (0x2CD40 bytes), then completes pending slots and sets master volumes to 3. */ void initAudioSystem(void) {
-    initAudioHeap(&audioHeap, 0x2CD40);
+    initAudioHeap(&audioHeapBuffer, 0x2CD40);
     completePendingSlots(3, 0);
     setMasterVolumes(3, 0);
 }

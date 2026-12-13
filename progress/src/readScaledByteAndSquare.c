@@ -6,12 +6,12 @@ typedef struct {
     f32 f70;
 } Rec_func_80086A30;
 
-extern f64 D_800276E8;
+extern f64 gCmdByteScale;
 
 /* Stores the next command byte scaled by 1/64 into f6C, then squares f70 into f24. Returns the advanced command pointer. */
 u8 *readScaledByteAndSquare(void *obj, u8 *cmd)
 {
-    ((Rec_func_80086A30 *)obj)->f6C = (f32)((f64)(f32)*cmd++ * D_800276E8);
+    ((Rec_func_80086A30 *)obj)->f6C = (f32)((f64)(f32)*cmd++ * gCmdByteScale);
     ((Rec_func_80086A30 *)obj)->f24 = ((Rec_func_80086A30 *)obj)->f70 * ((Rec_func_80086A30 *)obj)->f70;
     return cmd;
 }

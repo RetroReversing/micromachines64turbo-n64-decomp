@@ -9,16 +9,16 @@ s32 func_800495C0(s32);
 s32 spawnTableEffect(u16, s32, s32);
 s32 func_80071B70();
 s32 findTrackCellById(void *, s32);
-extern s32 raceMode;
-extern u8 altSoundMode;
+extern s32 gRaceMode;
+extern u8 gAltSoundMode;
 extern s32 racersFinished;
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern u8 D_80093284;
 extern s32 D_80094010;
 extern s32 D_80094024;
 extern s32 framingRetryCount;
 extern s32 D_8009402C;
-extern s32 secondarySlotIds;
+extern s32 secondaryRacerObjectIds;
 extern s32 primarySlotIds;
 extern s16 gridOffsetX;
 extern s16 gridOffsetZ;
@@ -27,7 +27,7 @@ extern s8 D_8009418D;
 extern s32 D_80094190;
 extern s32 D_800941D4;
 extern s32 D_800941DC;
-extern s32 viewCamera;
+extern s32 gViewCamera;
 extern void *gameState;
 extern s32 gHeadingAngle;
 extern s32 gElevationAngle;
@@ -42,7 +42,7 @@ extern s32 slotAssetIds;
 extern s32 rankedRacerCount;
 extern s32 firstGridHit;
 extern s8 gridPlacementPending;
-extern s32 raceObjects;
+extern s32 gRaceObjects;
 struct __rows_D_80096A0C_10
 {
   char pad[0x2980];
@@ -81,13 +81,13 @@ struct __rows_D_80096A0C_10
   framingRetryCount = 0;
   D_8009402C = 2;
   {
-    s32 initialCount = raceObjectCount;
+    s32 initialCount = gRaceObjectCount;
     var_s2 = 0;
     if (initialCount <= 0) goto afterRacers;
     if (0) { afterRacers: goto skipRacers; }
     do
     {
-      var_s1 = (s32) (((u8 *) (&raceObjects)) + (var_s2 * 0x270));
+      var_s1 = (s32) (((u8 *) (&gRaceObjects)) + (var_s2 * 0x270));
       var_a0 = (s8 *) var_s1;
       var_v1 = 0;
       loop_3:
@@ -100,7 +100,7 @@ struct __rows_D_80096A0C_10
         goto loop_3;
       }
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0x216)) = var_s2;
-      if (altSoundMode != 0)
+      if (gAltSoundMode != 0)
       {
         var_v0_2 = gameState;
       }
@@ -124,7 +124,7 @@ struct __rows_D_80096A0C_10
         *((s16 *) (((char *) ((s8 *) var_s1)) + 0x134)) = (s16) ((struct __rows_D_80096A0C_10 *) gameState)->e[var_s2].ma;
       }
       else
-        if (altSoundMode == 0)
+        if (gAltSoundMode == 0)
       {
         *((s16 *) (((char *) ((s8 *) var_s1)) + 0x120)) = 1;
       }
@@ -143,23 +143,23 @@ struct __rows_D_80096A0C_10
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0xC2)) = 0;
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0xC4)) = 0;
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0xC6)) = 0;
-      if (altSoundMode != 0)
+      if (gAltSoundMode != 0)
       {
         s32 var_a2_a1;
         var_a2_a1 = gridOffsetX;
         temp_v0_2 = gridOffsetZ;
-        var_a0_2 = (var_s2 * 0x270) + ((u8 *) (&raceObjects));
+        var_a0_2 = (var_s2 * 0x270) + ((u8 *) (&gRaceObjects));
         placeObjectNearTrackPoint(var_a0_2, &firstGridHit, var_a2_a1, temp_v0_2);
       }
       else
       {
-        if (raceMode == 1)
+        if (gRaceMode == 1)
         {
           var_a0_3 = (var_s2 << 2) + var_s2;
           var_a0_3 <<= 3;
           var_a0_3 -= var_s2;
           var_a0_3 <<= 4;
-          placeObjectNearTrackPoint(var_a0_3 + ((u8 *) (&raceObjects)), &firstGridHit, (&gridOffsetX)[var_s2 & 7], (&gridOffsetZ)[var_s2 & 7]);
+          placeObjectNearTrackPoint(var_a0_3 + ((u8 *) (&gRaceObjects)), &firstGridHit, (&gridOffsetX)[var_s2 & 7], (&gridOffsetZ)[var_s2 & 7]);
         }
         else
         {
@@ -168,14 +168,14 @@ struct __rows_D_80096A0C_10
           var_a0_3 -= var_s2;
           var_a0_3 <<= 4;
           var_v0_3 = *((u8 *) (((s8 *) (&D_800941DC)) + (var_s2 & 7)));
-          placeObjectNearTrackPoint(var_a0_3 + ((u8 *) (&raceObjects)), &firstGridHit, (&gridOffsetX)[var_v0_3], (&gridOffsetZ)[var_v0_3]);
+          placeObjectNearTrackPoint(var_a0_3 + ((u8 *) (&gRaceObjects)), &firstGridHit, (&gridOffsetX)[var_v0_3], (&gridOffsetZ)[var_v0_3]);
         }
       }
       *((s32 *) (((char *) ((s8 *) var_s1)) + 0x138)) = (s32) (*((s32 *) (((char *) ((s8 *) var_s1)) + 0x108)));
       *((s32 *) (((char *) ((s8 *) var_s1)) + 0xD4)) = (s32) (((s32) (*((s32 *) (((char *) ((s8 *) var_s1)) + 0)))) / 256);
       *((s32 *) (((char *) ((s8 *) var_s1)) + 0xD8)) = (s32) (((s32) (*((s32 *) (((char *) ((s8 *) var_s1)) + 4)))) / 256);
       *((s32 *) (((char *) ((s8 *) var_s1)) + 0xDC)) = (s32) (((s32) (*((s32 *) (((char *) ((s8 *) var_s1)) + 8)))) / 256);
-      if ((altSoundMode != 0) & (var_s2 > 0))
+      if ((gAltSoundMode != 0) & (var_s2 > 0))
       {
         var_s0 = 8;
       }
@@ -184,9 +184,9 @@ struct __rows_D_80096A0C_10
         var_s0 = ((struct __rows_D_80096A0C_10 *) gameState)->e[var_s2].mb;
       }
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0x136)) = (s16) var_s0;
-      if (raceObjectCount < 2)
+      if (gRaceObjectCount < 2)
       {
-        *((s16 *) (((char *) ((s8 *) var_s1)) + 0x92)) = spawnSceneObject(*((u16 *) ((temp_s3 * 2) + ((u8 *) (&secondarySlotIds)))), &D_800941D4, &D_800941D4, var_s0 & 0xFFFF, 0, 1);
+        *((s16 *) (((char *) ((s8 *) var_s1)) + 0x92)) = spawnSceneObject(*((u16 *) ((temp_s3 * 2) + ((u8 *) (&secondaryRacerObjectIds)))), &D_800941D4, &D_800941D4, var_s0 & 0xFFFF, 0, 1);
       }
       else
       {
@@ -194,7 +194,7 @@ struct __rows_D_80096A0C_10
       }
       if (D_80093284 != 0)
       {
-        var_a0_4 = *((u16 *) ((temp_s3 * 2) + ((u8 *) (&secondarySlotIds))));
+        var_a0_4 = *((u16 *) ((temp_s3 * 2) + ((u8 *) (&secondaryRacerObjectIds))));
       }
       else
       {
@@ -202,15 +202,15 @@ struct __rows_D_80096A0C_10
       }
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0x94)) = spawnSceneObject(var_a0_4, &D_800941D4, &D_800941D4, var_s0 & 0xFFFF, 0, 1);
       func_80044A68(*((s16 *) (((char *) ((s8 *) var_s1)) + 0x94)), 0);
-      *((u16 *) (((char *) ((s8 *) var_s1)) + 0x5C)) = (u16) (*((u16 *) (((char *) (&viewCamera)) + 0)));
-      *((u16 *) (((char *) ((s8 *) var_s1)) + 0x5E)) = (u16) (*((u16 *) (((char *) (&viewCamera)) + 2)));
-      *((u16 *) (((char *) ((s8 *) var_s1)) + 0x60)) = (u16) (*((u16 *) (((char *) (&viewCamera)) + 4)));
-      *((u16 *) (((char *) ((s8 *) var_s1)) + 0x62)) = (u16) (*((u16 *) (((char *) (&viewCamera)) + 6)));
-      *((u16 *) (((char *) ((s8 *) var_s1)) + 0x64)) = (u16) (*((u16 *) (((char *) (&viewCamera)) + 8)));
-      *((u16 *) (((char *) ((s8 *) var_s1)) + 0x66)) = (u16) (*((u16 *) (((char *) (&viewCamera)) + 0xA)));
-      *((u16 *) (((char *) ((s8 *) var_s1)) + 0x68)) = (u16) (*((u16 *) (((char *) (&viewCamera)) + 0xC)));
-      *((u16 *) (((char *) ((s8 *) var_s1)) + 0x6A)) = (u16) (*((u16 *) (((char *) (&viewCamera)) + 0xE)));
-      *((u16 *) (((char *) ((s8 *) var_s1)) + 0x6C)) = (u16) (*((u16 *) (((char *) (&viewCamera)) + 0x10)));
+      *((u16 *) (((char *) ((s8 *) var_s1)) + 0x5C)) = (u16) (*((u16 *) (((char *) (&gViewCamera)) + 0)));
+      *((u16 *) (((char *) ((s8 *) var_s1)) + 0x5E)) = (u16) (*((u16 *) (((char *) (&gViewCamera)) + 2)));
+      *((u16 *) (((char *) ((s8 *) var_s1)) + 0x60)) = (u16) (*((u16 *) (((char *) (&gViewCamera)) + 4)));
+      *((u16 *) (((char *) ((s8 *) var_s1)) + 0x62)) = (u16) (*((u16 *) (((char *) (&gViewCamera)) + 6)));
+      *((u16 *) (((char *) ((s8 *) var_s1)) + 0x64)) = (u16) (*((u16 *) (((char *) (&gViewCamera)) + 8)));
+      *((u16 *) (((char *) ((s8 *) var_s1)) + 0x66)) = (u16) (*((u16 *) (((char *) (&gViewCamera)) + 0xA)));
+      *((u16 *) (((char *) ((s8 *) var_s1)) + 0x68)) = (u16) (*((u16 *) (((char *) (&gViewCamera)) + 0xC)));
+      *((u16 *) (((char *) ((s8 *) var_s1)) + 0x6A)) = (u16) (*((u16 *) (((char *) (&gViewCamera)) + 0xE)));
+      *((u16 *) (((char *) ((s8 *) var_s1)) + 0x6C)) = (u16) (*((u16 *) (((char *) (&gViewCamera)) + 0x10)));
       *((s32 *) (((char *) ((s8 *) var_s1)) + 0x70)) = 0;
       *((s32 *) (((char *) ((s8 *) var_s1)) + 0x74)) = 0;
       *((s32 *) (((char *) ((s8 *) var_s1)) + 0x78)) = 0;
@@ -267,7 +267,7 @@ struct __rows_D_80096A0C_10
       *((s8 *) (((char *) ((s8 *) var_s1)) + 0x22A)) = 0;
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0x236)) = -1;
       *((s32 *) (((char *) ((s8 *) var_s1)) + 0x218)) = 0;
-      if (!((altSoundMode != 0) && ((*((s16 *) (((char *) ((s8 *) var_s1)) + 0x216))) > 0)))
+      if (!((gAltSoundMode != 0) && ((*((s16 *) (((char *) ((s8 *) var_s1)) + 0x216))) > 0)))
       {
         func_80040F2C((s8 *) var_s1, 0);
       }
@@ -280,14 +280,14 @@ struct __rows_D_80096A0C_10
       *((s32 *) (((char *) ((s8 *) var_s1)) + 0x240)) = 0x7FFFFFFF;
       *((s32 *) (((char *) ((s8 *) var_s1)) + 0x244)) = 0x7FFFFFFF;
     }
-    while (var_s2 < raceObjectCount);
+    while (var_s2 < gRaceObjectCount);
   }
 skipRacers:
   func_80071B70();
   gridPlacementPending = 0;
   racePhysicsActive = 1;
   D_8009418D = 0;
-  if (raceMode == 1)
+  if (gRaceMode == 1)
   {
     currentRacerIndex = -1;
   }

@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 spawnRacerJitterEffect();
-extern s32 raceObjectCount;
-extern s32 raceStageCounter;
-extern char raceObjects[];
+extern s32 gRaceObjectCount;
+extern s32 freeObjectNodeCount;
+extern char gRaceObjects[];
 
 /* Spawns a jitter effect on each racer whose flags at 0x12E and 0x130 are both clear, once the race stage counter reaches 11. */ void spawnJitterOnIdleRacers(void) {
     s32 racerIndex;
@@ -24,17 +24,17 @@ extern char raceObjects[];
 /* Inferred frame reservation; original purpose unknown. */
 char __repair_stack_padding[8];
 
-    if (raceStageCounter >= 0xB) {
+    if (freeObjectNodeCount >= 0xB) {
         racerIndex = 0;
-        if (raceObjectCount > 0) {
+        if (gRaceObjectCount > 0) {
             do {
-                racer = (((((racerIndex * 4) + racerIndex) * 8) - racerIndex) * 0x10) + raceObjects;
+                racer = (((((racerIndex * 4) + racerIndex) * 8) - racerIndex) * 0x10) + gRaceObjects;
                 racerIndex += 1;
                 if ((M2C_FIELD(racer, u8 *, 0x12E) == 0) && (M2C_FIELD(racer, u8 *, 0x130) == 0)) {
                     spawnRacerJitterEffect(racer);
                 }
                 
-            } while (racerIndex < raceObjectCount);
+            } while (racerIndex < gRaceObjectCount);
         }
     }
 }

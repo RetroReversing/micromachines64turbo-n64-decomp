@@ -1,4 +1,4 @@
-extern s32 raceHudPage;
+extern s32 gRaceHudPage;
 extern s16 *D_801DDF6C;
 extern s16 *D_801DE368;
 
@@ -6,7 +6,7 @@ void setRaceHudPageCodesAlt(void)
 {
   s16 *var_v1_0x20;
   s16 *var_v1_0x23;
-  switch (raceHudPage)
+  switch (gRaceHudPage)
   {
     case 0x20:
       *D_801DE368 = 0x5B;

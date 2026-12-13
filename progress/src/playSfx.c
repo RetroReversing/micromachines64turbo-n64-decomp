@@ -5,7 +5,7 @@ s32 countSlotsByFilter();
 s32 setGroupSlotState();
 s32 setSlotLevelByObjectId();
 s32 setOwnedSlotOffset(s32, f32);
-extern f32 D_80025E9C;
+extern f32 sfxVolumeToSlotScale;
 extern u8 D_80093A39[];
 extern u8 D_80093A3C[];
 extern char D_800AD408[];
@@ -33,7 +33,7 @@ extern char overlayDataRam[];
         newSlot = tryAllocVoiceSlot(overlayDataRam, mapSfxIdToSlot(*(D_80093A39 + entryOffset)));
         slotPtr = slotOffset4 + D_800AD408;
         *slotPtr = newSlot;
-        setSlotLevelByObjectId(newSlot, (s32) ((f32) *(u16 *)(D_80093A3C + entryOffset) * D_80025E9C));
+        setSlotLevelByObjectId(newSlot, (s32) ((f32) *(u16 *)(D_80093A3C + entryOffset) * sfxVolumeToSlotScale));
         setOwnedSlotOffset(*slotPtr, 5.0f);
     }
 }

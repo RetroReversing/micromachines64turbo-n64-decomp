@@ -46,22 +46,22 @@
 /* identical to computeStepRate in HERCULES (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in computeRampRate in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 /* identical to computeStepRate in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-extern double D_80027E20,D_80027E28,D_80027E30,D_80027E38,D_80027E40,D_80027E48,D_80027E50,D_80027E58,D_80027E60,D_80027E68;
-extern double D_80027DE0[8];
-#define FREXP(v, eptr) ({ double value = (v); double absvalue; *(eptr) = 0; if (value != 0.0) { absvalue = (value > 0.0) ? value : -value; for (; absvalue >= D_80027E30; absvalue *= D_80027E38) ++*(eptr); for (; absvalue < D_80027E40; absvalue += absvalue) --*(eptr); value = (value > 0.0) ? absvalue : -absvalue; } value; })
+extern double gF64_One_StepRate,gF64_Scale2Pow30,gF64_One_FrexpUpper,gF64_Half_FrexpStep,gF64_Half_FrexpLower,gF64_Sixteen_LogIndex,gF64_Ln2,gF64_Scale2Pow30_Inv,gF64_One_PowBase,gF64_FracScale16;
+extern double gLog2MantissaTable[8];
+#define FREXP(v, eptr) ({ double value = (v); double absvalue; *(eptr) = 0; if (value != 0.0) { absvalue = (value > 0.0) ? value : -value; for (; absvalue >= gF64_One_FrexpUpper; absvalue *= gF64_Half_FrexpStep) ++*(eptr); for (; absvalue < gF64_Half_FrexpLower; absvalue += absvalue) --*(eptr); value = (value > 0.0) ? absvalue : -absvalue; } value; })
 /* Turns a start/end pair spread over `steps` frames into a per-frame rate: the ratio
  * end/start is raised to 1/steps with a table-based log/exp approximation. The fractional
  * part of the result is written to *frac_out. With no steps, the rate is either the
  * maximum (start <= end) or zero. */
 s32 computeStepRate(double startVal,double endVal,s32 frames,u16 *fracOut){
 double tab[8],mant,y,z,rate_steps; s32 exp2; s32 power; s16 whole;
-rate_steps=D_80027E20/(double)frames;
+rate_steps=gF64_One_StepRate/(double)frames;
 if(!frames){if(startVal<=endVal){*fracOut=-1;return 32767;}*fracOut=0;return 0;}
-if(endVal<D_80027E20)endVal=D_80027E20;
-if(startVal<=0.0)startVal=D_80027E20;
-__builtin_memcpy(tab,D_80027DE0,64);
-power=(s32)(rate_steps*D_80027E28);mant=FREXP(endVal/startVal,&exp2);
-y=(tab[(s32)(mant*D_80027E48)-8]+(double)exp2)*D_80027E50/D_80027E58;z=D_80027E60;y+=z;
+if(endVal<gF64_One_StepRate)endVal=gF64_One_StepRate;
+if(startVal<=0.0)startVal=gF64_One_StepRate;
+__builtin_memcpy(tab,gLog2MantissaTable,64);
+power=(s32)(rate_steps*gF64_Scale2Pow30);mant=FREXP(endVal/startVal,&exp2);
+y=(tab[(s32)(mant*gF64_Sixteen_LogIndex)-8]+(double)exp2)*gF64_Ln2/gF64_Scale2Pow30_Inv;z=gF64_One_PowBase;y+=z;
 while(power){if(power&1)z*=y;power>>=1;y*=y;}
-z*=z;z*=z;z*=z;whole=(s16)(s32)z;*fracOut=(s16)(s32)((z-(double)(float)whole)*D_80027E68);return whole;
+z*=z;z*=z;z*=z;whole=(s16)(s32)z;*fracOut=(s16)(s32)((z-(double)(float)whole)*gF64_FracScale16);return whole;
 }

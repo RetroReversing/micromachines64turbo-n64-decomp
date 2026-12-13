@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK updateCameraChannels(void *);                      /* extern */
 M2C_UNK initCameraChannel(void *, M2C_UNK);             /* extern */
-extern s32 raceMode;
+extern s32 gRaceMode;
 extern s8 cameraLeashEnabled;
 extern s8 D_8010066A;
 extern s8 cameraHoldFlag;
 extern M2C_UNK D_80100670;
 extern s8 D_80125014;
-extern s32 cameraDistanceOffset;
+extern s32 gCameraDistanceOffset;
 extern s8 cameraSmoothingEnabled;
 
 /* Resets the camera state block: clears position and target fields, initialises the three smoothing channels, and clears the camera flags. */ void initCameraState(void *camera) {
@@ -45,13 +45,13 @@ extern s8 cameraSmoothingEnabled;
     initCameraChannel(camera + 0xA8, 0);
     cameraLeashEnabled = 0;
     D_8010066A = 0;
-    if (raceMode == 1) {
+    if (gRaceMode == 1) {
         D_80125014 = 1;
     } else {
         D_80125014 = 0;
     }
     cameraSmoothingEnabled = 0;
-    cameraDistanceOffset = 0;
+    gCameraDistanceOffset = 0;
     cameraHoldFlag = 0;
     M2C_FIELD(camera, s32 *, 0xC0) = (s32) (M2C_FIELD(camera, s32 *, 8) - M2C_FIELD(camera, s32 *, 0x18));
     M2C_FIELD(camera, s32 *, 0xC4) = (s32) (M2C_FIELD(camera, s32 *, 0xC) - M2C_FIELD(camera, s32 *, 0x1C));

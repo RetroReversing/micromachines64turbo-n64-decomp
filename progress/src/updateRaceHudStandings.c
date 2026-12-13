@@ -8,9 +8,9 @@ s32 setGroupSlotBits(void *, u8, u8, s32);         /* extern */
 s32 checkPlayerRaceResult(s32 *);             /* extern */
 s32 getRacerPlacePoints(s32);               /* extern */
 s32 getRacerPlacePointsAlt(s32);               /* extern */
-extern u8 altSoundMode;
+extern u8 gAltSoundMode;
 extern s32 racersFinished;
-extern s32 raceObjectCount;
+extern s32 gRaceObjectCount;
 extern u8 D_8009328E;
 extern void *gameState;
 extern void *raceHudBase;
@@ -45,15 +45,15 @@ void *__repair_phase_temp_a0;
     case 3:
     case 4:
     case 11:
-        raceObjectCount = (s32) (*(u8 *)((char *)(gameState) + 0x6E));
+        gRaceObjectCount = (s32) (*(u8 *)((char *)(gameState) + 0x6E));
         sortRaceStandings();
         if ((arg0 & 0xFF)) {
             __repair_phase_var_s0_3 = 0;
-            if (raceObjectCount > 0) {
+            if (gRaceObjectCount > 0) {
                 do {
                     { s32 base; s32 addend; base = (s32) gameState; addend = __repair_phase_var_s0_3 * 0x10; base += addend; *(s8 *)((char *)base + 0x2988) = __repair_phase_var_s0_3 + 1; }
                     __repair_phase_var_s0_3 = __repair_phase_var_s0_3 + 1;
-                } while (__repair_phase_var_s0_3 < raceObjectCount);
+                } while (__repair_phase_var_s0_3 < gRaceObjectCount);
             }
         }
         if ((*(u8 *)((char *)(gameState) + 0x70)) == 2) {
@@ -87,7 +87,7 @@ void *__repair_phase_temp_a0;
     if ((arg0 & 0xFF) != 0) {
         __repair_phase_var_s0_3 = 0;
         if (D_8009328E == 0) {
-            if (((*(u8 *)((char *)(gameState) + 0x71)) == 0) && (altSoundMode != 0)) {
+            if (((*(u8 *)((char *)(gameState) + 0x71)) == 0) && (gAltSoundMode != 0)) {
                 if ((*(u8 *)((char *)(gameState) + 0x6F)) == 1) {
                     __repair_phase_var_s0_3 = (*(s32 *)((char *)(gameState) + 0x2980));
                 } else {
@@ -103,7 +103,7 @@ void *__repair_phase_temp_a0;
                 (*(u16 *)((char *)(temp_v1_2) + 0x412)) = (u16) ((*(u16 *)((char *)(temp_v1_2) + 0x412)) + 1);
             }
             __repair_phase_var_s0_3 = 0;
-            if (raceObjectCount > 0) {
+            if (gRaceObjectCount > 0) {
                 do {
                     { void *base = gameState; s32 off = __repair_phase_var_s0_3 * 0x10; __repair_phase_temp_a0 = base; __repair_phase_temp_a0 += off; }
                     __repair_phase_var_s0_3 += 1;
@@ -111,7 +111,7 @@ void *__repair_phase_temp_a0;
                         temp_v1_3 = (void *)(gameState); temp_v1_3 = (void *)((char *)temp_v1_3 + (s32)(((*(u8 *)((char *)(__repair_phase_temp_a0) + 0x298A)) * 0x510)));
                         ((((Field_u16 *) ((char *)(temp_v1_3) + 0x410))->v)) = (u16) (((((Field_u16 *) ((char *)(temp_v1_3) + 0x410))->v)) + 1);
                     }
-                } while (__repair_phase_var_s0_3 < raceObjectCount);
+                } while (__repair_phase_var_s0_3 < gRaceObjectCount);
             }
         }
         __repair_phase_var_s0_3 = 0;
@@ -122,11 +122,11 @@ void *__repair_phase_temp_a0;
         if (D_8009328E != 0) {
             if ((*(u8 *)((char *)(gameState) + 0x70)) != 6) {
                 __repair_phase_var_s0_3 = 0;
-                if (((s32) raceObjectCount / 2) > 0) {
+                if (((s32) gRaceObjectCount / 2) > 0) {
 loop_35:
                     (*(s32 *)((char *)(((__repair_phase_var_s0_3 * 4) + raceHudBase)) + 0x52C)) = getRacerPlacePointsAlt(__repair_phase_var_s0_3);
                     __repair_phase_var_s0_3 += 1;
-                    if (__repair_phase_var_s0_3 < ((s32) raceObjectCount / 2)) {
+                    if (__repair_phase_var_s0_3 < ((s32) gRaceObjectCount / 2)) {
                         goto loop_35;
                     }
                 }

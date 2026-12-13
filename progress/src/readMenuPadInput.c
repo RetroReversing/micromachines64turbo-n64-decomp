@@ -5,7 +5,7 @@ u16 getPadHeldButtons();
 extern u8 menuInputLatched;
 extern u8 menuPadIndex;
 extern u8 menuReadAllPads;
-extern u8 menuToggleFlag;
+extern u8 menuSelectionIndex;
 
 typedef struct {
     u8 pad[6];
@@ -41,7 +41,7 @@ s32 readMenuPadInput(void)
         masked = pressedBits & 0x800;
     }
     if (masked != 0 || (heldButtons & 1)) {
-        toggleFlagPtr = &menuToggleFlag;
+        toggleFlagPtr = &menuSelectionIndex;
         if (*toggleFlagPtr != 0) {
             playSfx(0);
             *toggleFlagPtr = 0;
@@ -50,7 +50,7 @@ s32 readMenuPadInput(void)
     }
     masked = pressedBits & 0x400;
     if (masked != 0 || (heldButtons & 2)) {
-        toggleFlagPtr = &menuToggleFlag;
+        toggleFlagPtr = &menuSelectionIndex;
         if (*toggleFlagPtr == 0) {
             playSfx(0);
             *toggleFlagPtr = 1;
