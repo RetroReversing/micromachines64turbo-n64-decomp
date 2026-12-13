@@ -22,7 +22,7 @@ void stepTintTowardTargets();
 s32 isSlotExpired();
 void removePolyFromDrawList();
 u32 lcgRandomMod(u32); /* matched callee */
-s32 func_8005B2CC();
+s32 isTintAtTarget();
 extern char D_80096C70[];
 extern char D_80097370[];
 extern char D_800BD0B0[];
@@ -133,7 +133,7 @@ block_33:
     modeWork = (((*(u8 *)((s8 *)slot + 0x17))) >> 3) & 3;
     lodFlag = rotFlag & 0xFF;
     if (lodFlag == 1) {
-        if ((func_8005B2CC(typeEntry, slot + 0xC) & 0xFF) == lodFlag) {
+        if ((isTintAtTarget(typeEntry, slot + 0xC) & 0xFF) == lodFlag) {
             rotFlag = 0;
         } else {
             stepTintTowardTargets(typeEntry, slot + 0xC);
