@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004DD60();                            /* extern */
+M2C_UNK emitTextEntriesDl();                            /* extern */
 M2C_UNK drawHudText(s32, M2C_UNK *, M2C_UNK);     /* extern */
 M2C_UNK drawFillRect(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 extern u8 D_80247DCA;
@@ -28,7 +28,7 @@ extern M2C_UNK D_8025C140;
 /* Draws the HUD label panel and its text the first time it is called; later calls do nothing until the shown flag is cleared. */ void func_8023E0A0_code_8022EED0(s32 textId) {
     if (D_80247DCA == 0) {
         D_80247DCA = 1;
-        func_8004DD60();
+        emitTextEntriesDl();
         drawFillRect(&D_80247DCC, 0, 0x3C, 0x50);
         drawHudText(textId, &D_8025C140, 0);
     }

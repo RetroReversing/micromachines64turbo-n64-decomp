@@ -64,7 +64,7 @@ s32 loadAuxOverlay();
 s32 loadBaseOverlay();
 s32 loadMainOverlay();
 s32 initAssetHeap();
-s32 func_8004DD60();
+s32 emitTextEntriesDl();
 s32 resetInputRecordState();
 s32 resetAltSoundRecord();
 s32 osVirtualToPhysical();
@@ -76,7 +76,7 @@ s32 updateRaceStartSequence();
 s32 drawRaceStartOverlay();
 s32 initLevelAfterOverlay();
 s32 renderEnvironmentOverlay();
-s32 func_800F3998();
+s32 runRaceHudFrame();
 s32 updateRaceTransition();
 s32 updateRaceHudScreenState();
 s32 osGetTime();
@@ -386,7 +386,7 @@ else
             }
             else
             {
-                var_v0_4 = func_800F3998();
+                var_v0_4 = runRaceHudFrame();
             }
             if (var_v0_4 & 0xFF)
             {
@@ -443,7 +443,7 @@ else
                 {
                     emitClearScreenGfx();
                     updateRestartMenu();
-                    func_8004DD60();
+                    emitTextEntriesDl();
                 }
             }
             else if (D_800AD20E != 0)

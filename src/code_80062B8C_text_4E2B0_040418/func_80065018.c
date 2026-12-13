@@ -7,7 +7,7 @@ void drawTrimmedRaceTime();
 void drawHudBannerLabel();
 s32 addFormattedTextEntry();
 s32 drawSpriteRect();
-s32 func_80061AD4();
+s32 emitHudBarDl();
 s32 drawRaceTimeHud();
 s32 drawTextureVariant();
 s32 drawRacerPanelBackground();
@@ -269,19 +269,19 @@ typedef struct
         }
         if (D_8009328E == 0) {
           if (gRacerCount == 3) {
-            func_80061AD4(var_s1_2 & 0xFF, (u8)D_802082DF[(var_s1_2 & 0xFF) * 0x270], (u8)bd3a0[(var_s1_2 & 0xFF) * 2 + 1], D_800BD39D, (var_t0_3 >> 8) & 1, var_t0_3 & 0xFF, var_t1_3 & 0xFF, var_s5, var_s2 & 0xFF, var_s3 & 0xFF);
+            emitHudBarDl(var_s1_2 & 0xFF, (u8)D_802082DF[(var_s1_2 & 0xFF) * 0x270], (u8)bd3a0[(var_s1_2 & 0xFF) * 2 + 1], D_800BD39D, (var_t0_3 >> 8) & 1, var_t0_3 & 0xFF, var_t1_3 & 0xFF, var_s5, var_s2 & 0xFF, var_s3 & 0xFF);
           } else if (var_s1_2 & 1) {
-            func_80061AD4((var_s1_2 & 0xFF) >> 1, (u8)D_802082DF[(var_s1_2 & 0xFF) * 0x270], (u8)bd3a0[(var_s1_2 & 0xFF) * 2 + 1], D_800BD39D, (var_t0_3 >> 8) & 1, var_t0_3 & 0xFF, var_t1_3 & 0xFF, -1, var_s2 & 0xFF, var_s3 & 0xFF);
+            emitHudBarDl((var_s1_2 & 0xFF) >> 1, (u8)D_802082DF[(var_s1_2 & 0xFF) * 0x270], (u8)bd3a0[(var_s1_2 & 0xFF) * 2 + 1], D_800BD39D, (var_t0_3 >> 8) & 1, var_t0_3 & 0xFF, var_t1_3 & 0xFF, -1, var_s2 & 0xFF, var_s3 & 0xFF);
           } else {
-            func_80061AD4((var_s1_2 & 0xFF) >> 1, (u8)D_802082DF[(var_s1_2 & 0xFF) * 0x270], (u8)bd3a0[(var_s1_2 & 0xFF) * 2 + 1], D_800BD39D, (var_t0_3 >> 8) & 1, var_t0_3 & 0xFF, var_t1_3 & 0xFF, var_s5, var_s2 & 0xFF, var_s3 & 0xFF);
+            emitHudBarDl((var_s1_2 & 0xFF) >> 1, (u8)D_802082DF[(var_s1_2 & 0xFF) * 0x270], (u8)bd3a0[(var_s1_2 & 0xFF) * 2 + 1], D_800BD39D, (var_t0_3 >> 8) & 1, var_t0_3 & 0xFF, var_t1_3 & 0xFF, var_s5, var_s2 & 0xFF, var_s3 & 0xFF);
           }
         } else {
           if (gRacerCount == 3) {
-            func_80061AD4(var_s1_2 & 0xFF, (u8)D_80097448[var_s1_2 & 0xFF], (u8)bd3a0[(var_s1_2 & 0xFF) * 2 + 1], D_800BD39D, (var_t0_3 >> 8) & 1, var_t0_3 & 0xFF, var_t1_3 & 0xFF, var_s5, var_s2 & 0xFF, var_s3 & 0xFF);
+            emitHudBarDl(var_s1_2 & 0xFF, (u8)D_80097448[var_s1_2 & 0xFF], (u8)bd3a0[(var_s1_2 & 0xFF) * 2 + 1], D_800BD39D, (var_t0_3 >> 8) & 1, var_t0_3 & 0xFF, var_t1_3 & 0xFF, var_s5, var_s2 & 0xFF, var_s3 & 0xFF);
           } else if (var_s1_2 & 1) {
-            func_80061AD4((var_s1_2 & 0xFF) >> 1, (u8)D_80097448[var_s1_2 & 0xFF], (u8)bd3a0[(var_s1_2 & 0xFF) * 2 + 1], D_800BD39D, (var_t0_3 >> 8) & 1, var_t0_3 & 0xFF, var_t1_3 & 0xFF, -1, var_s2 & 0xFF, var_s3 & 0xFF);
+            emitHudBarDl((var_s1_2 & 0xFF) >> 1, (u8)D_80097448[var_s1_2 & 0xFF], (u8)bd3a0[(var_s1_2 & 0xFF) * 2 + 1], D_800BD39D, (var_t0_3 >> 8) & 1, var_t0_3 & 0xFF, var_t1_3 & 0xFF, -1, var_s2 & 0xFF, var_s3 & 0xFF);
           } else {
-            func_80061AD4((var_s1_2 & 0xFF) >> 1, (u8)D_80097448[var_s1_2 & 0xFF], (u8)bd3a0[(var_s1_2 & 0xFF) * 2 + 1], D_800BD39D, (var_t0_3 >> 8) & 1, var_t0_3 & 0xFF, var_t1_3 & 0xFF, var_s5, var_s2 & 0xFF, var_s3 & 0xFF);
+            emitHudBarDl((var_s1_2 & 0xFF) >> 1, (u8)D_80097448[var_s1_2 & 0xFF], (u8)bd3a0[(var_s1_2 & 0xFF) * 2 + 1], D_800BD39D, (var_t0_3 >> 8) & 1, var_t0_3 & 0xFF, var_t1_3 & 0xFF, var_s5, var_s2 & 0xFF, var_s3 & 0xFF);
           }
         }
         ++var_s1_2;

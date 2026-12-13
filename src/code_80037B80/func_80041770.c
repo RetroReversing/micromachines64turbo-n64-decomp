@@ -3,7 +3,7 @@
 void dmaRomToRamShim(s32, s32 *, s32);
 void popDmaHeapBlock(s32);
 s32 getDmaHeapCursor(s32);
-void func_80042568(s32 *);
+void loadTrackData(s32 *);
 void loadRomBlockToHeap(s32 *, s32 **);
 s32 *heapAlloc(s32, s32);
 extern s32 *D_8009425C;
@@ -37,7 +37,7 @@ extern s32 D_800B2DA0;
     *((s32 *) sp10) = (((bankCount * 4) + 0x13) & ~0xF) + D_800B2DA0 + paddedBytes;
     D_8009425C = heapAlloc((sizeTable[entryCount] + 1) & ~1, 0);
     loadRomBlockToHeap((s32 *) sp10, &D_8009425C);
-    func_80042568(D_8009425C);
+    loadTrackData(D_8009425C);
     popDmaHeapBlock((s32) getDmaHeapCursor(0) - (s32) D_8009425C);
 }
 

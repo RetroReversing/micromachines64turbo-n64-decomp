@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 s32 emitRdpInitCommands(s32 *);                   /* extern */
 s32 setPendingSegmentGroup(s32);                         /* extern */
 s32 updateSegmentGroup();                            /* extern */
-s32 func_8004DD60();                            /* extern */
+s32 emitTextEntriesDl();                            /* extern */
 s32 startMenuAnim(void *, s32, s32, s32, s32, s32, s32); /* extern */
 s32 resetHudSlotStates();                            /* extern */
 s32 initHudPanel(void *, s32, s32, s32, s32, s32, s32, s32); /* extern */
@@ -128,7 +128,7 @@ extern u16 transitionTimer;
     }
     buildScreenTextureDisplayList();
     transitionActive = drawRaceHudInfo();
-    func_8004DD60();
+    emitTextEntriesDl();
     if (pressedButtons & 0x9000) {
         transitionRequested = 1;
         if (transitionActive & 0xFF) {

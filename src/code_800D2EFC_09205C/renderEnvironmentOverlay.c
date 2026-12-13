@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_78466f95b8b8f84cf53c.h"
 #line 1 "func.c"
-s32 func_8004DD60();
+s32 emitTextEntriesDl();
 s32 drawRaceHudPanel(s32, u32);
 s32 handleMenuPadInput(s32);
 s32 drawRaceEndIfFinished();
@@ -123,7 +123,7 @@ typedef struct
     *((s32 *) (((char *) cmd5) + 0)) = 0xF65002D0;
     *((s32 *) (((char *) cmd5) + 4)) = 0;
   }
-  func_8004DD60();
+  emitTextEntriesDl();
   do
   {
   }

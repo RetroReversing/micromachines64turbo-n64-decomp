@@ -2,7 +2,7 @@
 #line 1 "func.c"
 extern unsigned char raceScreenDone;
 s32 tickSegmentLoadDelay();
-s32 func_8004DD60();
+s32 emitTextEntriesDl();
 s32 isMenuAnimRunning();
 s32 updatePadInput();
 s32 buildCameraMatrixDl();
@@ -82,7 +82,7 @@ block_5:
         D_801260F1 = func_8022B190(*((u8 *)raceHudBase + 0xFC4));
         updateRaceCallouts();
     }
-    func_8004DD60();
+    emitTextEntriesDl();
     if (running == 0) {
         raceScreenDone = 1;
         updateRaceRecords();

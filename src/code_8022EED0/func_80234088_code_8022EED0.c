@@ -21,11 +21,11 @@ extern f32 m2c_fbits;
 M2C_UNK emitRdpInitCommands(void);                     /* extern */
 M2C_UNK setClearColor(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK emitTiledRectGrid(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
-M2C_UNK func_8004DD60();                            /* extern */
+M2C_UNK emitTextEntriesDl();                            /* extern */
 M2C_UNK updateCameraFrame();              /* extern */
 M2C_UNK computeViewProjMatrix();              /* extern */
 M2C_UNK drawVisibleGridSurfaces();              /* extern */
-M2C_UNK func_802321FC_code_8022EED0();              /* extern */
+M2C_UNK emitSceneryObjectsDl();              /* extern */
 M2C_UNK emitHudPanelDisplayList();              /* extern */
 M2C_UNK drawTransformedObjectList();              /* extern */
 M2C_UNK drawRaceEndTitle();              /* extern */
@@ -47,7 +47,7 @@ extern s16 D_8024C2DC;
     if (D_80100AC4 == 5) {
         if (D_8024C2DC == 0) {
             setClearColor(0, 0, 0);
-            func_8004DD60();
+            emitTextEntriesDl();
             return;
         }
         goto block_4;
@@ -74,7 +74,7 @@ block_4:
     drawVisibleGridSurfaces();
     drawAiRacerModels();
     drawTransformedObjectList();
-    func_802321FC_code_8022EED0();
+    emitSceneryObjectsDl();
     emitHudPanelDisplayList();
     if ((M2C_FIELD(gameState, u8 *, 0x73) == 0) || (cameraViewSlot != 0)) {
         drawRaceEndTitle();

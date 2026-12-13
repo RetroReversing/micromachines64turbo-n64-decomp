@@ -24,7 +24,7 @@ s32 updateRaceHudMarkers();
 s32 appendLightSetupCommands();
 s32 buildRotationMatrix();
 s32 copyVec3ToObject();
-s32 func_8004DD60();
+s32 emitTextEntriesDl();
 s32 flushPolyDrawList();
 s32 emitSceneInitDl();
 s32 drawScreenFrameDl();
@@ -95,10 +95,10 @@ block_7:
     emitSceneInitDl();
     drawTrackObjectSprites(origin.rotMatrix, &cameraState);
     drawRaceHudPanels();
-    func_8004DD60();
+    emitTextEntriesDl();
     return;
 repair_exit:
-    func_8004DD60();
+    emitTextEntriesDl();
         if ((isTimedFadeIdle() & 0xFF) == 1) {
             flushPolyDrawList();
         }

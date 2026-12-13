@@ -43,7 +43,7 @@ extern s32 isPointOnScreen();
 #define OFFSET_TRANSFORM(offset, m, element) do { s32 modelWord; s32 *words; matrix = renderState->next; renderState->next = matrix + 1; { s32 yaw; rotation[2] = 0; rotation[0] = 0; yaw = YAW(offset); modelWord = (m)->yaw; rotation[1] = (s16)(s32)((f64)((f32)(yaw + modelWord) * angleScale) / angleDivisor); } { s32 x = X(offset); s32 d; { u32 stride = (u16)k * 12U; words = (s32 *)((u32)group.p + stride); } d = words[0]; pos[0] = (s32)((f32)(x + d) * posScale); } { s32 y = Y(offset); s32 disp = words[1] + 39; pos[1] = (s32)((f32)(y + disp) * posScale); } { s32 z; z = Z(offset); modelWord = words[2]; pos[2] = (s32)((f32)(z + modelWord) * posScale); } SCALE_MODEL(m); words = pos; buildTransformMatrix(words, rotation, scale, matrix); } while (0)
 
 #define TERMINATE_PACKET() do { RenderCmd *c = render->head; u32 tmp = (u32)(c + 1); render->head = (RenderCmd *)tmp; tmp = 0xBD000000U; c->w0 = tmp; c->w1 = 0; } while (0)
-void func_802321FC_code_8022EED0(void) {
+/* Emits transforms and display lists for the visible scenery objects: culls by screen point, then draws each object's parts, with special-case layouts for the paired and four-model entries. */ void func_802321FC_code_8022EED0(void) {
     s32 pos[3] __attribute__((aligned(8)));
     s16 rotation[3] __attribute__((aligned(8)));
     s16 scale[3] __attribute__((aligned(8)));

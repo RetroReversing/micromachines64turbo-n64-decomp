@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_1cdedb3760d19988827d.h"
 #line 1 "func.c"
 s32 updatePolySlot();
-s32 func_8005CED0();
+s32 updatePolyEmitterSlot();
 s32 tickPolyRow();
 s32 processPolySlot();
 extern u8 drawListCount;
@@ -63,7 +63,7 @@ if (drawListCount != 0)
         }
         break;
        case 1:
-        func_8005CED0(entryIndex & 0xFF);
+        updatePolyEmitterSlot(entryIndex & 0xFF);
         break;
        case 2:
         { s16 case2_test;
