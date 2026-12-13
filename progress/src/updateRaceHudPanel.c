@@ -66,7 +66,7 @@ inline static s16 inline_fn2(u8 arg0)
   return getHudSlotValue(arg0);
 }
 
-void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
+/* Advances the race HUD panel state machine (menu animations, rank and position text, and the object display lists for the HUD panel) for one frame. */ void updateRaceHudPanel(s32 arg0, s32 arg1, s32 arg2)
 {
   struct 
   {

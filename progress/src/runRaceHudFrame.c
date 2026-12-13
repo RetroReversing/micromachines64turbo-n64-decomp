@@ -20,7 +20,7 @@ s32 updateRaceObjectSounds();
 s32 initAssetHeaps();
 s32 initRacerAssetHeapCursor();
 s32 loadRacerAssetBuffers();
-s32 func_8004DD60();
+s32 emitTextEntriesDl();
 s32 isMenuAnimRunning();
 s16 getHudSlotValue();
 s32 startMenuAnim();
@@ -70,7 +70,7 @@ extern u8 D_801081AA;
 extern char D_801081AC[];
 extern void *raceHudBase;
 
-s32 func_800F3998(void) {
+/* Runs one frame of the race HUD: updates racer HUD rows and kart driving, drives the HUD page state machine (menu animations, transitions, race-end screens) and emits the display lists. Returns 0 when the HUD hands off to the next screen. */ s32 runRaceHudFrame(void) {
     struct { u16 x, y, w, h; } rect;
     volatile typeof(rect) *bounds = &rect;
     s32 sp28;
@@ -628,7 +628,7 @@ block_153:
                 }
             }
         }
-        func_8004DD60();
+        emitTextEntriesDl();
         if (sp37 != 0) {
             D_801081AA = 1;
             return 1;

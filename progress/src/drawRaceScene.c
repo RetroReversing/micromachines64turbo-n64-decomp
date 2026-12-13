@@ -11,10 +11,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005C894();
+s32 emitPolyDrawLists();
 s32 emitPolyRowDl();
 s32 emitDepthBandPolyDl();
-s32 func_8005F73C();
+s32 emitRacerModelsDl();
 s32 drawSpriteBand();
 s32 drawObjectsInDepthRange();
 s32 drawPositionMarkers();
@@ -58,7 +58,7 @@ extern char drawListEntries[];
     DL(0xBB000001, 0x80008000);
     if (!(arg2))
     {
-        func_8005F73C(arg0, arg1);
+        emitRacerModelsDl(arg0, arg1);
     }
     if ((gShowTrackMapFlag == 1) & !(arg2))
     {
@@ -73,7 +73,7 @@ extern char drawListEntries[];
             if (__repair_temp_v0_6_wide != 0xFE)
             {
 switch (__repair_temp_v0_6_wide) {
-                case 0: func_8005C894((s16)(u16)arg0, (s16)(u16)arg1); break;
+                case 0: emitPolyDrawLists((s16)(u16)arg0, (s16)(u16)arg1); break;
                 case 1: if (arg2 == 0) emitPolyRowDl(entryIndex & 0xFF, (s16)(u16)arg0, (s16)(u16)arg1); break;
                 case 2: if (arg2 == 0) drawPositionMarkers((s16)(u16)arg0, (s16)(u16)arg1); break;
                 }

@@ -1,4 +1,4 @@
-s32 func_8004DD60();
+s32 emitTextEntriesDl();
 s16 getHudSlotValue(u8);
 s32 setHudElementPos(void *, s16, s16);
 s32 updateRaceSlotsForState();
@@ -8,7 +8,7 @@ s32 updateGameOverHud();
 s32 updateRaceFinishHud(void *);
 s32 updateGameOverScreen(s32, s16, s16);
 s32 updateRaceEndHud(s32, s16, s16);
-s32 func_800FA810_code_800F784C(s32, s16, s16);
+s32 updateRaceHudPanel(s32, s16, s16);
 s32 updateRaceResultsHud(s32, s16, s16);
 s32 updateRaceCountdownHud(s32, s16, s16);
 s32 updateRaceResultMenu(s32, s16, s16);
@@ -115,7 +115,7 @@ extern u16 D_8010824A;
       break;
 
     case 7:
-      func_800FA810_code_800F784C(menuState, inputFade, otherInputFade);
+      updateRaceHudPanel(menuState, inputFade, otherInputFade);
       break;
 
     case 9:
@@ -235,7 +235,7 @@ extern u16 D_8010824A;
 
   }
   screenResult = updateMenuTransition();
-  func_8004DD60();
+  emitTextEntriesDl();
   if (menuState == 3)
   {
     postMenuState = *((u8 *) (((s8 *) raceHudBase) + 0x977));

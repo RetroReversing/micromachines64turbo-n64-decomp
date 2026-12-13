@@ -26,137 +26,137 @@ extern PolySlotStart polySlotStarts[];
 extern u8 polyVertRows[];
 extern void *renderState;
 
-void emitPolySlotDl(s32 arg0) {
-    s16 temp_s2;
+/* Emits one slot's vertex batches into the render display list, up to 16 polys at a time, writing their transformed vertices and the matching triangle commands, and advancing through the slot's row list. */ void emitPolySlotDl(s32 slotIndex) {
+    s16 headRow;
     s32 temp_a0;
-    s32 temp_a0_4;
-    s32 temp_a1;
-    s32 temp_a1_2;
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 temp_s1;
-    s32 temp_s5;
-    s32 var_a3;
-    s32 var_s3;
-    s32 var_s6;
-    u16 var_s4;
-    u32 temp_v0;
-    void *temp_a0_2;
-    void *temp_a0_3;
-    void *temp_a1_3;
-    void *temp_a2;
-    void *temp_s2_2;
-    void *temp_v1;
+    s32 batchN;
+    s32 rowOffset;
+    s32 rowOffsetAlt;
+    s32 physCursor;
+    s32 physAddr;
+    s32 batchSize;
+    s32 vertexBase;
+    s32 i;
+    s32 batchCount;
+    s32 remaining;
+    u16 rowIndex;
+    u32 rowCount;
+    void *vtx;
+    void *vtxAlt;
+    void *dlCursor;
+    void *polyRow;
+    void *slotDef;
+    void *dlWord;
 
-    temp_a0 = (arg0 & 0xFF) * 8;
-    temp_s2 = polySlotStarts[arg0 & 0xFF].first;
-    temp_s2_2 = (void *)((u32)(temp_s2 * 0x24) + (u32)polyVertRows);
-    var_s4 = polyRows[temp_s2].next;
-    var_s6 = polySlotStarts[arg0 & 0xFF].count - 1;
-    if ((u32) (var_s6 & 0xFF) >= 0x11U) {
-        var_s3 = 0x10;
+    temp_a0 = (slotIndex & 0xFF) * 8;
+    headRow = polySlotStarts[slotIndex & 0xFF].first;
+    slotDef = (void *)((u32)(headRow * 0x24) + (u32)polyVertRows);
+    rowIndex = polyRows[headRow].next;
+    remaining = polySlotStarts[slotIndex & 0xFF].count - 1;
+    if ((u32) (remaining & 0xFF) >= 0x11U) {
+        batchCount = 0x10;
     } else {
-        var_s3 = var_s6;
+        batchCount = remaining;
     }
-    if (var_s3 & 0xFF) {
+    if (batchCount & 0xFF) {
         do {
-            temp_s5 = M2C_FIELD(renderState, s32 *, 0x1130C);
-            temp_s1 = var_s3 & 0xFF;
-            do { M2C_FIELD(renderState, s32 *, 0x1130C) = (s32) ((temp_s1 << 5) + temp_s5); } while (0);
-            temp_s0 = osVirtualToPhysical(temp_s5);
-            temp_s0_2 = (temp_s0 - osVirtualToPhysical((s32) renderState)) + 0x01000000;
-            var_a3 = 0;
-            if (M2C_FIELD(temp_s2_2, u8 *, 0x19) == 1) {
-                if (temp_s1 != 0) {
+            vertexBase = M2C_FIELD(renderState, s32 *, 0x1130C);
+            batchSize = batchCount & 0xFF;
+            do { M2C_FIELD(renderState, s32 *, 0x1130C) = (s32) ((batchSize << 5) + vertexBase); } while (0);
+            physCursor = osVirtualToPhysical(vertexBase);
+            physAddr = (physCursor - osVirtualToPhysical((s32) renderState)) + 0x01000000;
+            i = 0;
+            if (M2C_FIELD(slotDef, u8 *, 0x19) == 1) {
+                if (batchSize != 0) {
                     do {
-                        temp_a1 = (s16)var_s4 * 0x24;
-                        temp_a2 = temp_a1 + polyVertRows;
-                        temp_a0_2 = ((var_a3 & 0xFF) << 5) + temp_s5;
-                        M2C_FIELD(temp_a0_2, s16 *, 0) = (s16) (M2C_FIELD(temp_a2, u16 *, 0) + M2C_FIELD(temp_s2_2, u16 *, 0));
-                        M2C_FIELD(temp_a0_2, s16 *, 2) = (s16) (M2C_FIELD(temp_a2, u16 *, 2) + M2C_FIELD(temp_s2_2, u16 *, 2));
-                        M2C_FIELD(temp_a0_2, s16 *, 4) = (s16) (M2C_FIELD(temp_a2, u16 *, 4) + M2C_FIELD(temp_s2_2, u16 *, 4));
-                        M2C_FIELD(temp_a0_2, s16 *, 6) = 0;
-                        M2C_FIELD(temp_a0_2, s16 *, 8) = 0;
-                        M2C_FIELD(temp_a0_2, s16 *, 0xA) = 0;
-                        M2C_FIELD(temp_a0_2, u8 *, 0xC) = (u8) M2C_FIELD(temp_a2, u8 *, 0x12);
-                        M2C_FIELD(temp_a0_2, u8 *, 0xD) = (u8) M2C_FIELD(temp_a2, u8 *, 0x13);
-                        M2C_FIELD(temp_a0_2, u8 *, 0xE) = (u8) M2C_FIELD(temp_a2, u8 *, 0x14);
-                        M2C_FIELD(temp_a0_2, u8 *, 0xF) = (u8) M2C_FIELD(temp_a2, u8 *, 0x15);
-                        M2C_FIELD(temp_a0_2, s16 *, 0x10) = (s16) (M2C_FIELD(temp_a2, u16 *, 6) + M2C_FIELD(temp_s2_2, u16 *, 0));
-                        M2C_FIELD(temp_a0_2, s16 *, 0x12) = (s16) (M2C_FIELD(temp_a2, u16 *, 8) + M2C_FIELD(temp_s2_2, u16 *, 2));
-                        M2C_FIELD(temp_a0_2, s16 *, 0x14) = (s16) (M2C_FIELD(temp_a2, u16 *, 0xA) + M2C_FIELD(temp_s2_2, u16 *, 4));
-                        M2C_FIELD(temp_a0_2, s16 *, 0x16) = 0;
-                        M2C_FIELD(temp_a0_2, s16 *, 0x18) = 0;
-                        M2C_FIELD(temp_a0_2, s16 *, 0x1A) = 0;
-                        M2C_FIELD(temp_a0_2, u8 *, 0x1C) = (u8) M2C_FIELD(temp_a2, u8 *, 0x12);
-                        M2C_FIELD(temp_a0_2, u8 *, 0x1D) = (u8) M2C_FIELD(temp_a2, u8 *, 0x13);
-                        M2C_FIELD(temp_a0_2, u8 *, 0x1E) = (u8) M2C_FIELD(temp_a2, u8 *, 0x14);
-                        M2C_FIELD(temp_a0_2, s8 *, 0x1F) = (s8) ((u8) M2C_FIELD(temp_a2, u8 *, 0x15) >> 1);
-                        var_s4 = *(u16 *)((u8 *)polyRows + temp_a1);
-                        var_a3 += 1;
-                    } while ((u32) (var_a3 & 0xFF) < (u32) (var_s3 & 0xFF));
+                        rowOffset = (s16)rowIndex * 0x24;
+                        polyRow = rowOffset + polyVertRows;
+                        vtx = ((i & 0xFF) << 5) + vertexBase;
+                        M2C_FIELD(vtx, s16 *, 0) = (s16) (M2C_FIELD(polyRow, u16 *, 0) + M2C_FIELD(slotDef, u16 *, 0));
+                        M2C_FIELD(vtx, s16 *, 2) = (s16) (M2C_FIELD(polyRow, u16 *, 2) + M2C_FIELD(slotDef, u16 *, 2));
+                        M2C_FIELD(vtx, s16 *, 4) = (s16) (M2C_FIELD(polyRow, u16 *, 4) + M2C_FIELD(slotDef, u16 *, 4));
+                        M2C_FIELD(vtx, s16 *, 6) = 0;
+                        M2C_FIELD(vtx, s16 *, 8) = 0;
+                        M2C_FIELD(vtx, s16 *, 0xA) = 0;
+                        M2C_FIELD(vtx, u8 *, 0xC) = (u8) M2C_FIELD(polyRow, u8 *, 0x12);
+                        M2C_FIELD(vtx, u8 *, 0xD) = (u8) M2C_FIELD(polyRow, u8 *, 0x13);
+                        M2C_FIELD(vtx, u8 *, 0xE) = (u8) M2C_FIELD(polyRow, u8 *, 0x14);
+                        M2C_FIELD(vtx, u8 *, 0xF) = (u8) M2C_FIELD(polyRow, u8 *, 0x15);
+                        M2C_FIELD(vtx, s16 *, 0x10) = (s16) (M2C_FIELD(polyRow, u16 *, 6) + M2C_FIELD(slotDef, u16 *, 0));
+                        M2C_FIELD(vtx, s16 *, 0x12) = (s16) (M2C_FIELD(polyRow, u16 *, 8) + M2C_FIELD(slotDef, u16 *, 2));
+                        M2C_FIELD(vtx, s16 *, 0x14) = (s16) (M2C_FIELD(polyRow, u16 *, 0xA) + M2C_FIELD(slotDef, u16 *, 4));
+                        M2C_FIELD(vtx, s16 *, 0x16) = 0;
+                        M2C_FIELD(vtx, s16 *, 0x18) = 0;
+                        M2C_FIELD(vtx, s16 *, 0x1A) = 0;
+                        M2C_FIELD(vtx, u8 *, 0x1C) = (u8) M2C_FIELD(polyRow, u8 *, 0x12);
+                        M2C_FIELD(vtx, u8 *, 0x1D) = (u8) M2C_FIELD(polyRow, u8 *, 0x13);
+                        M2C_FIELD(vtx, u8 *, 0x1E) = (u8) M2C_FIELD(polyRow, u8 *, 0x14);
+                        M2C_FIELD(vtx, s8 *, 0x1F) = (s8) ((u8) M2C_FIELD(polyRow, u8 *, 0x15) >> 1);
+                        rowIndex = *(u16 *)((u8 *)polyRows + rowOffset);
+                        i += 1;
+                    } while ((u32) (i & 0xFF) < (u32) (batchCount & 0xFF));
                 }
             } else {
-                u32 phase_limit;
-                temp_v0 = var_s3 & 0xFF; phase_limit = (s16)temp_v0;
-                if (temp_v0 != 0) {
+                u32 phaseLimit;
+                rowCount = batchCount & 0xFF; phaseLimit = (s16)rowCount;
+                if (rowCount != 0) {
                     do {
-                        temp_v0 = (s32)(s16)var_s4;
-                        temp_a1_2 = temp_v0 * 0x24;
-                        temp_a2 = temp_a1_2 + polyVertRows;
-                        temp_a0_3 = ((var_a3 & 0xFF) << 5) + temp_s5;
-                        M2C_FIELD(temp_a0_3, u16 *, 0) = (u16) M2C_FIELD(temp_a2, u16 *, 0);
-                        M2C_FIELD(temp_a0_3, u16 *, 2) = (u16) M2C_FIELD(temp_a2, u16 *, 2);
-                        M2C_FIELD(temp_a0_3, u16 *, 4) = (u16) M2C_FIELD(temp_a2, u16 *, 4);
-                        M2C_FIELD(temp_a0_3, s16 *, 6) = 0;
-                        M2C_FIELD(temp_a0_3, s16 *, 8) = 0;
-                        M2C_FIELD(temp_a0_3, s16 *, 0xA) = 0;
-                        M2C_FIELD(temp_a0_3, u8 *, 0xC) = (u8) M2C_FIELD(temp_a2, u8 *, 0x12);
-                        M2C_FIELD(temp_a0_3, u8 *, 0xD) = (u8) M2C_FIELD(temp_a2, u8 *, 0x13);
-                        M2C_FIELD(temp_a0_3, u8 *, 0xE) = (u8) M2C_FIELD(temp_a2, u8 *, 0x14);
-                        M2C_FIELD(temp_a0_3, u8 *, 0xF) = (u8) M2C_FIELD(temp_a2, u8 *, 0x15);
-                        M2C_FIELD(temp_a0_3, s16 *, 0x10) = (s16) (M2C_FIELD(temp_a2, u16 *, 0) - M2C_FIELD(temp_a2, u16 *, 6));
-                        M2C_FIELD(temp_a0_3, s16 *, 0x12) = (s16) (M2C_FIELD(temp_a2, u16 *, 2) - M2C_FIELD(temp_a2, u16 *, 8));
-                        M2C_FIELD(temp_a0_3, s16 *, 0x14) = (s16) (M2C_FIELD(temp_a2, u16 *, 4) - M2C_FIELD(temp_a2, u16 *, 0xA));
-                        M2C_FIELD(temp_a0_3, s16 *, 0x16) = 0;
-                        M2C_FIELD(temp_a0_3, s16 *, 0x18) = 0;
-                        M2C_FIELD(temp_a0_3, s16 *, 0x1A) = 0;
-                        M2C_FIELD(temp_a0_3, u8 *, 0x1C) = (u8) M2C_FIELD(temp_a2, u8 *, 0x12);
-                        M2C_FIELD(temp_a0_3, u8 *, 0x1D) = (u8) M2C_FIELD(temp_a2, u8 *, 0x13);
-                        M2C_FIELD(temp_a0_3, u8 *, 0x1E) = (u8) M2C_FIELD(temp_a2, u8 *, 0x14);
-                        M2C_FIELD(temp_a0_3, s8 *, 0x1F) = (s8) ((u8) M2C_FIELD(temp_a2, u8 *, 0x15) >> 2);
-                        var_s4 = *(u16 *)((u8 *)polyRows + temp_a1_2);
-                        var_a3 += 1;
-                    } while ((u32) (var_a3 & 0xFF) < (u32)phase_limit);
+                        rowCount = (s32)(s16)rowIndex;
+                        rowOffsetAlt = rowCount * 0x24;
+                        polyRow = rowOffsetAlt + polyVertRows;
+                        vtxAlt = ((i & 0xFF) << 5) + vertexBase;
+                        M2C_FIELD(vtxAlt, u16 *, 0) = (u16) M2C_FIELD(polyRow, u16 *, 0);
+                        M2C_FIELD(vtxAlt, u16 *, 2) = (u16) M2C_FIELD(polyRow, u16 *, 2);
+                        M2C_FIELD(vtxAlt, u16 *, 4) = (u16) M2C_FIELD(polyRow, u16 *, 4);
+                        M2C_FIELD(vtxAlt, s16 *, 6) = 0;
+                        M2C_FIELD(vtxAlt, s16 *, 8) = 0;
+                        M2C_FIELD(vtxAlt, s16 *, 0xA) = 0;
+                        M2C_FIELD(vtxAlt, u8 *, 0xC) = (u8) M2C_FIELD(polyRow, u8 *, 0x12);
+                        M2C_FIELD(vtxAlt, u8 *, 0xD) = (u8) M2C_FIELD(polyRow, u8 *, 0x13);
+                        M2C_FIELD(vtxAlt, u8 *, 0xE) = (u8) M2C_FIELD(polyRow, u8 *, 0x14);
+                        M2C_FIELD(vtxAlt, u8 *, 0xF) = (u8) M2C_FIELD(polyRow, u8 *, 0x15);
+                        M2C_FIELD(vtxAlt, s16 *, 0x10) = (s16) (M2C_FIELD(polyRow, u16 *, 0) - M2C_FIELD(polyRow, u16 *, 6));
+                        M2C_FIELD(vtxAlt, s16 *, 0x12) = (s16) (M2C_FIELD(polyRow, u16 *, 2) - M2C_FIELD(polyRow, u16 *, 8));
+                        M2C_FIELD(vtxAlt, s16 *, 0x14) = (s16) (M2C_FIELD(polyRow, u16 *, 4) - M2C_FIELD(polyRow, u16 *, 0xA));
+                        M2C_FIELD(vtxAlt, s16 *, 0x16) = 0;
+                        M2C_FIELD(vtxAlt, s16 *, 0x18) = 0;
+                        M2C_FIELD(vtxAlt, s16 *, 0x1A) = 0;
+                        M2C_FIELD(vtxAlt, u8 *, 0x1C) = (u8) M2C_FIELD(polyRow, u8 *, 0x12);
+                        M2C_FIELD(vtxAlt, u8 *, 0x1D) = (u8) M2C_FIELD(polyRow, u8 *, 0x13);
+                        M2C_FIELD(vtxAlt, u8 *, 0x1E) = (u8) M2C_FIELD(polyRow, u8 *, 0x14);
+                        M2C_FIELD(vtxAlt, s8 *, 0x1F) = (s8) ((u8) M2C_FIELD(polyRow, u8 *, 0x15) >> 2);
+                        rowIndex = *(u16 *)((u8 *)polyRows + rowOffsetAlt);
+                        i += 1;
+                    } while ((u32) (i & 0xFF) < (u32)phaseLimit);
                 }
             }
-            temp_a1_3 = (*(DrawCommand **)&gfxCursor)++;
-            temp_a0_4 = var_s3 & 0xFF;
-            M2C_FIELD(temp_a1_3, s32 *, 0) = (s32) ((((temp_a0_4 << 0xB) | ((temp_a0_4 << 5) - 1)) & 0xFFFF) | 0x04000000);
-            M2C_FIELD(temp_a1_3, s32 *, 4) = temp_s0_2;
-            var_a3 = 0;
-            if (temp_a0_4 != 0) {
+            dlCursor = (*(DrawCommand **)&gfxCursor)++;
+            batchN = batchCount & 0xFF;
+            M2C_FIELD(dlCursor, s32 *, 0) = (s32) ((((batchN << 0xB) | ((batchN << 5) - 1)) & 0xFFFF) | 0x04000000);
+            M2C_FIELD(dlCursor, s32 *, 4) = physAddr;
+            i = 0;
+            if (batchN != 0) {
                 do {
                     s32 index8;
-                    temp_v1 = (*(DrawCommand **)&gfxCursor)++;
-                    M2C_FIELD(temp_v1, s32 *, 0) = 0xB5000000;
-                    index8 = var_a3 & 0xFF;
+                    dlWord = (*(DrawCommand **)&gfxCursor)++;
+                    M2C_FIELD(dlWord, s32 *, 0) = 0xB5000000;
+                    index8 = i & 0xFF;
                     if (index8 == 0) {
                         u32 attribute;
-                        do { attribute = M2C_FIELD(temp_s2_2, u8 *, 0x17); } while (0);
-                        M2C_FIELD(temp_v1, s32 *, 4) = (s32) ((((index8 * 4) & 0xFF) << 0x10) | ((u8)attribute | 0x200));
+                        do { attribute = M2C_FIELD(slotDef, u8 *, 0x17); } while (0);
+                        M2C_FIELD(dlWord, s32 *, 4) = (s32) ((((index8 * 4) & 0xFF) << 0x10) | ((u8)attribute | 0x200));
                     } else {
-                        M2C_FIELD(temp_v1, s32 *, 4) = (s32) ((((((var_a3 & 0xFF) * 4) | 2) & 0xFF) << 0x10) | (((var_a3 & 0xFF) << 0xA) & 0xFC00) | M2C_FIELD(temp_s2_2, u8 *, 0x17));
+                        M2C_FIELD(dlWord, s32 *, 4) = (s32) ((((((i & 0xFF) * 4) | 2) & 0xFF) << 0x10) | (((i & 0xFF) << 0xA) & 0xFC00) | M2C_FIELD(slotDef, u8 *, 0x17));
                     }
-                    var_a3 += 1;
-                } while ((u32) (var_a3 & 0xFF) < (u32) (var_s3 & 0xFF));
+                    i += 1;
+                } while ((u32) (i & 0xFF) < (u32) (batchCount & 0xFF));
             }
-            var_s6 -= var_s3;
-            if ((u32) (var_s6 & 0xFF) >= 0x11U) {
-                var_s3 = 0x10;
+            remaining -= batchCount;
+            if ((u32) (remaining & 0xFF) >= 0x11U) {
+                batchCount = 0x10;
             } else {
-                var_s3 = var_s6;
+                batchCount = remaining;
             }
-        } while (var_s3 & 0xFF);
+        } while (batchCount & 0xFF);
     }
 }

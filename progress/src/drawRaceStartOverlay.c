@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 void setClearColor(s8 arg0, s8 arg1, s8 arg2);
 void drawTiledTextureRegion(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 void emitTextureLoadDl(s32 arg0);
-void func_8004DD60(void);
+void emitTextEntriesDl(void);
 void updateEnvVectors(void);
 void drawCountdownTileRow(void);
 void emitPerspectiveMatrixDl(void);
@@ -150,5 +150,5 @@ extern u8 D_80122520;
         drawCountdownTileRow();
         break;
     }
-    func_8004DD60();
+    emitTextEntriesDl();
 }

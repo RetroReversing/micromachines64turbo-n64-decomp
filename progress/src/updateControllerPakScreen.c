@@ -26,7 +26,7 @@ M2C_UNK drawControllerPakNoteList(void);
 M2C_UNK drawControllerPakPrompt(void);
 M2C_UNK drawControllerPakMenu(void);
 M2C_UNK addFormattedTextEntry(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32);
-M2C_UNK func_8004DD60();
+M2C_UNK emitTextEntriesDl();
 extern M2C_UNK textControllerPakNotPresent;
 extern M2C_UNK gControllerSlotLabelFormat;
 extern M2C_UNK textPleaseInsertValidControllerPak;
@@ -467,7 +467,7 @@ extern s32 padPakStatus[];
                 addFormattedTextEntry(&gTextPressStartToContinue, 0x41, 0x8C, 0, 0, 0, 0, 0, 0, 0);
             }
         }
-        func_8004DD60();
+        emitTextEntriesDl();
     } else if (controllerPakPort == 0 && (pad->f2 & 0x1000)) {
         D_80093A90 = 1;
     }

@@ -6,7 +6,7 @@ s32 updateRaceObjectSounds();
 s32 swapPaletteRedBlue();
 s32 updateCameraAssistSway();
 s32 updateRaceSequence();
-s32 func_8005EA88();
+s32 updateRacerHudRecords();
 s32 updateRaceCountdownSfx();
 s32 updateHudMessages();
 s32 updateWobble();
@@ -39,7 +39,7 @@ char __repair_stack_padding[8];
             updateRaceSequence();
             updateActiveObjects();
             updateObjectList();
-            func_8005EA88();
+            updateRacerHudRecords();
             if (cameraAssistEnabled != 0) {
                 updateCameraAssistSway();
             }

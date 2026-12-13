@@ -18,7 +18,7 @@ void releaseDrawListSlot(u8);
 extern Rgba polyColorTable[];
 extern PolyRow2 polyVertRows[];
 
-u8 spawnParticleBurst(s16 *arg0, u8 arg1, s8 arg2, s8 arg3, u8 arg4, u8 arg5, u16 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11) {
+/* Allocates a draw-list entry and a poly slot for one particle, copies its position and colour from the palette, and sets its velocity, lifetime and flags. Returns the draw entry, or 0xFD if none was free. */ u8 spawnParticleBurst(s16 *pos, u8 colorIndex, s8 vx, s8 vy, u8 arg4, u8 arg5, u16 lifetime, u8 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11) {
     s32 drawEntry;
     u8 drawSlot;
     s32 polySlot;
@@ -33,8 +33,8 @@ u8 spawnParticleBurst(s16 *arg0, u8 arg1, s8 arg2, s8 arg3, u8 arg4, u8 arg5, u1
             return 0xFD;
         }
         row = (PolyRow2 *)((s16)polySlot * 36 + (s32)polyVertRows);
-        copyVec3s(arg0, row);
-        if ((((u32)arg2 << 24) == 0) & (((u32)arg3 << 24) == 0)) {
+        copyVec3s(pos, row);
+        if ((((u32)vx << 24) == 0) & (((u32)vy << 24) == 0)) {
             if (arg4 != 0) {
                 row->x18 = 0;
             } else {
@@ -43,19 +43,19 @@ u8 spawnParticleBurst(s16 *arg0, u8 arg1, s8 arg2, s8 arg3, u8 arg4, u8 arg5, u1
         } else {
             row->x18 = 0;
         }
-        row->x6 = arg2;
-        row->x7 = arg3;
+        row->x6 = vx;
+        row->x7 = vy;
         row->x8 = arg4;
         row->x9 = arg5;
-        row->x10 = arg6;
+        row->x10 = lifetime;
         row->xA = arg9;
         row->x14 = arg8;
         row->x12 = 0;
         row->x15 = arg11;
-        row->col[0] = polyColorTable[arg1].c[0];
-        row->col[1] = polyColorTable[arg1].c[1];
-        row->col[2] = polyColorTable[arg1].c[2];
-        row->col[3] = polyColorTable[arg1].c[3];
+        row->col[0] = polyColorTable[colorIndex].c[0];
+        row->col[1] = polyColorTable[colorIndex].c[1];
+        row->col[2] = polyColorTable[colorIndex].c[2];
+        row->col[3] = polyColorTable[colorIndex].c[3];
         row->x17 = arg10;
         row->x16 = arg7;
         row->x19 = 0;

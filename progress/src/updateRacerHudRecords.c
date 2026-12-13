@@ -66,7 +66,7 @@ typedef union {
     } words;
 } ScoreProduct;
 
-void func_8005EA88(void) {
+/* Per-racer HUD pass over the race objects: refreshes each racer's HUD record, label and circle/edge polys, and retires finished ones. */ void updateRacerHudRecords(void) {
     u16 position[3];
     s16 temp_s0_2;
     s16 temp_s0_3;

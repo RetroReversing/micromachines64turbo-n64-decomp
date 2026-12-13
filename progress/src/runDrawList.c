@@ -1,5 +1,5 @@
-s32 func_8005B7DC();
-s32 func_8005CED0();
+s32 updatePolySlot();
+s32 updatePolyEmitterSlot();
 s32 tickPolyRow();
 s32 processPolySlot();
 extern u8 drawListCount;
@@ -54,14 +54,14 @@ if (drawListCount != 0)
           do {
             objIndex = listLink >> 0x10;
             nextLink = *((u16 *) inline_fn((objIndex * 0x24) + base));
-            func_8005B7DC(objIndex);
+            updatePolySlot(objIndex);
             listLink = nextLink << 0x10;
           } while (((s16) nextLink) != listEnd);
         }
         }
         break;
        case 1:
-        func_8005CED0(entryIndex & 0xFF);
+        updatePolyEmitterSlot(entryIndex & 0xFF);
         break;
        case 2:
         { s16 case2_test;

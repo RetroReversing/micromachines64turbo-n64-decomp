@@ -11,7 +11,7 @@ void setScreenFade(s8 arg0, s32 arg1, s8 arg2, s8 arg3, u8 arg4, u8 arg5);
 void *getPadInput(void);
 void updateRaceSlotsForState(void);
 void handleFlyCameraCommand(u8 arg0);
-void func_80234884_code_8022EED0(s32 arg0);
+void updateCourseSelectState(s32 arg0);
 
 /* Polls the controller once per frame and steps the menu state machine: a pending menu action updates the racer slot table, and the result says whether a pad press was handled. */ s32 handleMenuPadInput(s32 arg0) {
     s32 s0;
@@ -37,7 +37,7 @@ void func_80234884_code_8022EED0(s32 arg0);
         D_80100ACB = 2;
         break;
     case 2:
-        do { func_80234884_code_8022EED0(s0 & 0xFF); } while (0);
+        do { updateCourseSelectState(s0 & 0xFF); } while (0);
         break;
     }
     handleFlyCameraCommand(raceStatus);

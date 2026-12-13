@@ -54,7 +54,7 @@ extern u8 menuRefreshFlag;
 extern s32 menuTransitionIndex;
 extern f32 objectBobAmount;
 
-s32 func_8023CFC4(void) {
+/* Advances the HUD menu state machine (gHudState): handles bob animation, pad input, menu transitions and race-results navigation; returns 1 when the menu is finished. */ s32 updateHudMenuState(void) {
     f32 temp_f0;
     f32 temp_f0_2;
     f32 temp_f0_3;
@@ -62,17 +62,17 @@ s32 func_8023CFC4(void) {
     f32 temp_f0_5;
     f32 upper_bob;
     f32 upper_limit;
-    s32 temp_s2;
+    s32 hudOverlayResult;
     s32 temp_v0;
     s32 temp_v1;
-    s32 var_s1;
+    s32 pressedButtons;
     s32 var_v0_2;
     s32 var_v0_3;
     s32 var_v0_4;
     s32 var_v0_5;
     s32 var_v0_6;
     s32 var_v1;
-    u16 temp_s3;
+    u16 padEdgeButtons;
     u8 var_v0_7;
     u8 *state_ptr;
     u8 *case_state;
@@ -99,23 +99,23 @@ s32 func_8023CFC4(void) {
     if (upper_bob > upper_limit) {
         objectBobAmount = upper_limit;
     }
-    temp_s2 = drawRaceHudOverlay();
+    hudOverlayResult = drawRaceHudOverlay();
     updatePadInput(0);
     temp_s0 = getPadInput();
     if ((menuRefreshFlag != 0) || (M2C_FIELD(gameState, u8 *, 0x70) == 0xB)) {
-        var_s1 = getMappedPadButtons(0);
+        pressedButtons = getMappedPadButtons(0);
         var_v1 = engineSfxTable[0];
     } else {
-        var_s1 = getMappedPadButtons((s32) localPlayerSlot);
+        pressedButtons = getMappedPadButtons((s32) localPlayerSlot);
         var_v1 = engineSfxTable[localPlayerSlot];
     }
     temp_s0 += var_v1 * 0x18;
-    temp_s3 = M2C_FIELD(temp_s0, u16 *, 0xA);
-    temp_v0 = (var_s1 & 0xFFFF) ^ D_80247B90;
-    temp_v1 = var_s1 & 0xFFFF;
+    padEdgeButtons = M2C_FIELD(temp_s0, u16 *, 0xA);
+    temp_v0 = (pressedButtons & 0xFFFF) ^ D_80247B90;
+    temp_v1 = pressedButtons & 0xFFFF;
     temp_v0 &= temp_v1;
     D_80247B90 = temp_v1;
-    do { var_s1 = temp_v0; } while (0);
+    do { pressedButtons = temp_v0; } while (0);
     if (temp_v0 & 0x4000) {
         entry_state = &gHudState;
         if ((((*entry_state == 0) | (*entry_state == 2)) != 0) || (*entry_state == 1)) {
@@ -128,7 +128,7 @@ s32 func_8023CFC4(void) {
     switch (gHudState) {
     case 11:
 
-        if (temp_s2 & 0xFF) {
+        if (hudOverlayResult & 0xFF) {
 
             if (!(isMenuAnimRunning((s32) *(u8 *)(D_800BC126 + 0)) & 0xFF)) {
                 startMenuAnim(D_800BC126 + 3, 2, 0xF, 0, 0x500U, 0U, 1U);
@@ -163,7 +163,7 @@ s32 func_8023CFC4(void) {
         /* Duplicate return node #105. Try simplifying control flow for better match */
         return 0;
     case 12:
-        if (!(temp_s2 & 0xFF) || (isMenuAnimRunning(D_800BC126[0]) & 0xFF)) {
+        if (!(hudOverlayResult & 0xFF) || (isMenuAnimRunning(D_800BC126[0]) & 0xFF)) {
             return 0;
         }
         if (getMenuConfirmFlag() & 0xFF) {
@@ -195,28 +195,28 @@ s32 func_8023CFC4(void) {
         }
         return 1;
     case 0:
-        if (var_s1 & 0x9000) {
+        if (pressedButtons & 0x9000) {
             if (M2C_FIELD(D_800BC123, u8 *, 0) != 0) {
                 playSfx(6);
                 M2C_FIELD(D_800BC123, s8 *, -1) = 3;
                 startMenuAnim(D_800BC123 + 3, 0, 0x14, 0, 0U, 0x230U, 0U);
                 startMenuAnim(D_800BC123 + 5, 3, 0x14, 0, 0U, 0x140U, 0U);
             } else {
-                if (var_s1 & 0x9000) {
+                if (pressedButtons & 0x9000) {
                     if (M2C_FIELD(D_800BC123, u8 *, 0) == 0) {
                         playSfx(7);
                     }
                 }
             }
         }
-        var_v0_2 = var_s1 & 0x100;
+        var_v0_2 = pressedButtons & 0x100;
         if (var_v0_2 != 0) {
             goto block_75;
         }
-        var_v0_3 = temp_s3 & 8;
+        var_v0_3 = padEdgeButtons & 8;
         goto block_74;
     case 1:
-        if (var_s1 & 0x9000) {
+        if (pressedButtons & 0x9000) {
             playSfx(6);
             if (menuRefreshFlag == 0) {
                 if (M2C_FIELD(gameState, u8 *, 0x70) == 0xB) {
@@ -231,11 +231,11 @@ s32 func_8023CFC4(void) {
             startMenuAnim(&D_800BC128, 3, 0x14, 0, 0U, 0x140U, 0U);
             gHudState = 8;
         }
-        if ((var_s1 & 0x200) || (temp_s3 & 4)) {
+        if ((pressedButtons & 0x200) || (padEdgeButtons & 4)) {
             playSfx(0);
             gHudState = 0;
         }
-        if ((var_s1 & 0x100) || ((temp_s3 & 8) != 0)) {
+        if ((pressedButtons & 0x100) || ((padEdgeButtons & 8) != 0)) {
             playSfx(0);
             gHudState = 2;
             return 0;
@@ -243,7 +243,7 @@ s32 func_8023CFC4(void) {
         /* Duplicate return node #105. Try simplifying control flow for better match */
         return 0;
     case 2:
-        if (var_s1 & 0x9000) {
+        if (pressedButtons & 0x9000) {
             do { menu_choice = (u8 *)D_800BC123; } while (0);
             selected = menu_choice[0];
             do { temp_s0_2 = menu_choice - 0x5D3; } while (0);
@@ -257,17 +257,17 @@ s32 func_8023CFC4(void) {
                 startMenuAnim(temp_s0_2 + 0x5D8, 3, 0x14, 0, 0U, 0x140U, 0U);
             } else {
 case2_blocked:
-                if (var_s1 & 0x9000) {
+                if (pressedButtons & 0x9000) {
                     if (M2C_FIELD(D_800BC123, u8 *, 0) == (M2C_FIELD(D_800BC123, s32 *, -0x5D3) - 1)) {
                         playSfx(7);
                     }
                 }
             }
         }
-        if (var_s1 & 0x200) {
+        if (pressedButtons & 0x200) {
             goto block_75;
         }
-        var_v0_3 = temp_s3 & 4;
+        var_v0_3 = padEdgeButtons & 4;
 block_74:
         if (var_v0_3 == 0) {
             return 0;
@@ -344,7 +344,7 @@ block_91:
         do { temp_s0 = &D_800BC128; } while (0);
 
         if (!(isMenuAnimRunning(*temp_s0) & 0xFF)) {
-            if ((temp_s2 & 0xFF) && (var_s1 & 0x9000)) {
+            if ((hudOverlayResult & 0xFF) && (pressedButtons & 0x9000)) {
                 startMenuAnim(temp_s0, 3, 0x1E, 0, 0U, 0x140U, 1U);
                 startMenuTransition(6U, 3);
                 temp_s0[-6] = 0xA;
@@ -357,7 +357,7 @@ block_91:
         if (isMenuAnimRunning(D_800BC128) & 0xFF) {
             return 0;
         }
-        if (!(temp_s2 & 0xFF)) {
+        if (!(hudOverlayResult & 0xFF)) {
             return 0;
         }
         localPlayerSlot = 0;

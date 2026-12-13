@@ -69,7 +69,7 @@ extern u16 D_8024C2DC;
 extern s32 D_8024C2E0;
 extern s32 (*D_80257AE8)();
 extern s32 D_803DA800;
-void func_80234884_code_8022EED0(s32 arg0)
+/* Runs the course-select menu state machine (D_80100AC4): browses track cells and racer slots, starts transitions, and hands off to race setup when confirmed. */ void updateCourseSelectState(s32 arg0)
 {
   u8 sp18;
   s32 var_a1;

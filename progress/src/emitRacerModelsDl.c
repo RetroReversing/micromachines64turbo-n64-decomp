@@ -38,7 +38,7 @@ extern s32 racerPosY;
 extern s32 racerPosZ;
 extern void *renderState;
 
-void func_8005F73C(u16 arg0, u16 arg1) {
+/* Emits the display list for racers whose Y falls in [yMin, yMax): one matrix pair plus model draw per racer, then the sway debug triangle when requested. */ void emitRacerModelsDl(u16 yMax, u16 yMin) {
     struct { u8 sp10[0x14]; s32 sp24; s32 sp28; s32 sp2C; } objectData;
     u8 sp30[0x20];
     struct { s16 sp50; s16 sp52; s16 sp54; } scaleData;
@@ -46,21 +46,21 @@ void func_8005F73C(u16 arg0, u16 arg1) {
     struct { s32 sp60; s32 sp64; s32 sp68; } positionData;
     u16 sp76;
     u16 sp7E;
-    s32 temp_s0;
-    const u8 * matrixBase1;
-    const u8 * matrixBase2;
+    s32 racerOffset;
+    const u8 * rotationTable;
+    const u8 * transformTable;
     s16 temp_v0_3;
     s32 temp_s0_3;
     s32 temp_s0_4;
-    s32 temp_s1;
-    s32 temp_v1_12;
+    s32 objOffset;
+    s32 racerY;
     s32 var_a0;
-    s32 var_s4;
-    void *temp_a0;
-    void *temp_s0_2;
-    void *temp_s1_2;
-    void *temp_s1_3;
-    void *temp_s2;
+    s32 objIndex;
+    void *dl;
+    void *transformMtx;
+    void *dlMtxCmd;
+    void *dlMtxCmd2;
+    void *objMtx;
     void *temp_v0;
     void *temp_v0_2;
     void *temp_v0_4;
@@ -92,10 +92,10 @@ void func_8005F73C(u16 arg0, u16 arg1) {
     void *temp_v1_8;
     void *temp_v1_9;
 
-    matrixBase1 = (u8 *)&D_80208272;
-    matrixBase2 = (u8 *)&D_80208204;
-    sp76 = arg0;
-    sp7E = arg1;
+    rotationTable = (u8 *)&D_80208272;
+    transformTable = (u8 *)&D_80208204;
+    sp76 = yMax;
+    sp7E = yMin;
     temp_v1 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
     M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = temp_v1 + 8;
     M2C_FIELD(temp_v1, s32 *, 0) = 0xE7000000;
@@ -148,28 +148,28 @@ void func_8005F73C(u16 arg0, u16 arg1) {
     M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = temp_v0_2 + 8;
     M2C_FIELD(temp_v0_2, s32 *, 0) = 0xE7000000;
     M2C_FIELD(temp_v0_2, s32 *, 4) = 0;
-    var_s4 = 0;
+    objIndex = 0;
     if (gRaceObjectCount > 0) {
         
         
         do {
-            temp_s1 = (var_s4 & 0xFF) * 0x2C;
-            if (*(u8 *)((u8 *)&D_800BD146 + temp_s1) == 1) {
-                temp_s0 = (var_s4 & 0xFF) * 0x270;
-                temp_v1_12 = *(s32 *)((u8 *)&racerPosY + temp_s0);
-                if ((temp_v1_12 < ((s32) (s16) sp76)) && (temp_v1_12 >= ((s32) (s16) sp7E))) {
-                    temp_s2 = M2C_FIELD(renderState, M2C_UNK **, 0x11308);
-                    M2C_FIELD(renderState, M2C_UNK **, 0x11308) = (void *) (temp_s2 + 0x40);
-                    buildRotationMatrix((void *)((s32)matrixBase1 + (u8 *)temp_s0), sp30);
-                    multiplyMatrix3x3Fixed(sp30, (void *)((s32)matrixBase2 + (u8 *)temp_s0), &objectData);
+            objOffset = (objIndex & 0xFF) * 0x2C;
+            if (*(u8 *)((u8 *)&D_800BD146 + objOffset) == 1) {
+                racerOffset = (objIndex & 0xFF) * 0x270;
+                racerY = *(s32 *)((u8 *)&racerPosY + racerOffset);
+                if ((racerY < ((s32) (s16) sp76)) && (racerY >= ((s32) (s16) sp7E))) {
+                    objMtx = M2C_FIELD(renderState, M2C_UNK **, 0x11308);
+                    M2C_FIELD(renderState, M2C_UNK **, 0x11308) = (void *) (objMtx + 0x40);
+                    buildRotationMatrix((void *)((s32)rotationTable + (u8 *)racerOffset), sp30);
+                    multiplyMatrix3x3Fixed(sp30, (void *)((s32)transformTable + (u8 *)racerOffset), &objectData);
                     objectData.sp24 = 0;
                     objectData.sp28 = 0;
                     objectData.sp2C = 0;
-                    buildObjectMatrix(&objectData, temp_s2);
-                    temp_a0 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
-                    M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = temp_a0 + 8;
-                    M2C_FIELD(temp_a0, s32 *, 0) = 0xFD500000;
-                    M2C_FIELD(temp_a0, M2C_UNK **, 4) = (void *) ((*(u8 *)((u8 *)&D_800BD14F + temp_s1) << 9) + D_0206E8C0);
+                    buildObjectMatrix(&objectData, objMtx);
+                    dl = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
+                    M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = dl + 8;
+                    M2C_FIELD(dl, s32 *, 0) = 0xFD500000;
+                    M2C_FIELD(dl, M2C_UNK **, 4) = (void *) ((*(u8 *)((u8 *)&D_800BD14F + objOffset) << 9) + D_0206E8C0);
                     temp_v1_13 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
                     M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = temp_v1_13 + 8;
                     M2C_FIELD(temp_v1_13, s32 *, 0) = 0xF5500000;
@@ -197,26 +197,26 @@ void func_8005F73C(u16 arg0, u16 arg1) {
                     rotationData.sp58 = 0;
                     rotationData.sp5A = 0;
                     rotationData.sp5C = 0;
-                    positionData.sp60 = *(s32 *)((u8 *)&racerPosX + temp_s0) << 0x10;
-                    positionData.sp64 = *(s32 *)((u8 *)&racerPosZ + temp_s0) << 0x10;
-                    positionData.sp68 = (*(s32 *)((u8 *)&racerPosY + temp_s0) - 0x19) << 0x10;
-                    temp_v0_3 = (*(s16 *)((u8 *)&D_80208404 + temp_s0) << 8) / 100;
+                    positionData.sp60 = *(s32 *)((u8 *)&racerPosX + racerOffset) << 0x10;
+                    positionData.sp64 = *(s32 *)((u8 *)&racerPosZ + racerOffset) << 0x10;
+                    positionData.sp68 = (*(s32 *)((u8 *)&racerPosY + racerOffset) - 0x19) << 0x10;
+                    temp_v0_3 = (*(s16 *)((u8 *)&D_80208404 + racerOffset) << 8) / 100;
                     scaleData.sp54 = temp_v0_3;
                     scaleData.sp52 = temp_v0_3;
                     scaleData.sp50 = temp_v0_3;
-                    temp_s0_2 = M2C_FIELD(renderState, M2C_UNK **, 0x11308);
-                    M2C_FIELD(renderState, M2C_UNK **, 0x11308) = (void *) (temp_s0_2 + 0x40);
-                    buildTransformMatrix(&positionData, &rotationData, &scaleData, temp_s0_2);
-                    temp_s1_2 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
-                    M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = temp_s1_2 + 8;
-                    M2C_FIELD(temp_s1_2, s32 *, 0) = 0x01040040;
-                    temp_s0_3 = osVirtualToPhysical((s32) temp_s0_2);
-                    M2C_FIELD(temp_s1_2, s32 *, 4) = (s32) ((temp_s0_3 - osVirtualToPhysical(M2C_FIELD(&gfxCursor, s32 *, 0x1C))) + 0x01000000);
-                    temp_s1_3 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
-                    M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = temp_s1_3 + 8;
-                    M2C_FIELD(temp_s1_3, s32 *, 0) = 0x01040040;
-                    temp_s0_4 = osVirtualToPhysical((s32) temp_s2);
-                    M2C_FIELD(temp_s1_3, s32 *, 4) = (s32) ((temp_s0_4 - osVirtualToPhysical(M2C_FIELD(&gfxCursor, s32 *, 0x1C))) + 0x01000000);
+                    transformMtx = M2C_FIELD(renderState, M2C_UNK **, 0x11308);
+                    M2C_FIELD(renderState, M2C_UNK **, 0x11308) = (void *) (transformMtx + 0x40);
+                    buildTransformMatrix(&positionData, &rotationData, &scaleData, transformMtx);
+                    dlMtxCmd = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
+                    M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = dlMtxCmd + 8;
+                    M2C_FIELD(dlMtxCmd, s32 *, 0) = 0x01040040;
+                    temp_s0_3 = osVirtualToPhysical((s32) transformMtx);
+                    M2C_FIELD(dlMtxCmd, s32 *, 4) = (s32) ((temp_s0_3 - osVirtualToPhysical(M2C_FIELD(&gfxCursor, s32 *, 0x1C))) + 0x01000000);
+                    dlMtxCmd2 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
+                    M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = dlMtxCmd2 + 8;
+                    M2C_FIELD(dlMtxCmd2, s32 *, 0) = 0x01040040;
+                    temp_s0_4 = osVirtualToPhysical((s32) objMtx);
+                    M2C_FIELD(dlMtxCmd2, s32 *, 4) = (s32) ((temp_s0_4 - osVirtualToPhysical(M2C_FIELD(&gfxCursor, s32 *, 0x1C))) + 0x01000000);
                     temp_v1_19 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
                     M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = temp_v1_19 + 8;
                     M2C_FIELD(temp_v1_19, s32 *, 0) = 0x06000000;
@@ -235,9 +235,9 @@ void func_8005F73C(u16 arg0, u16 arg1) {
                     M2C_FIELD(temp_v1_22, s32 *, 4) = 0;
                 }
             }
-            var_s4 += 1;
+            objIndex += 1;
             
-        } while ((var_s4 & 0xFF) < gRaceObjectCount);
+        } while ((objIndex & 0xFF) < gRaceObjectCount);
     }
     temp_v1_23 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
     M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = temp_v1_23 + 8;

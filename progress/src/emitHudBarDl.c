@@ -53,7 +53,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 extern Gfx *gfxCursor;
 extern M2C_UNK spritePaletteTable;
 
-void func_80061AD4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, u16 arg5, u8 arg6, s32 arg7, u8 arg8, u8 arg9) {
+/* Appends the display-list commands for one race HUD bar (fill rectangle, texture-rect segments and end caps) at gfxCursor, for the given direction and fill amount. */ void emitHudBarDl(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, u16 arg5, u8 arg6, s32 arg7, u8 arg8, u8 arg9) {
     s16 temp_a2_2;
     s16 temp_v0_14;
     s16 temp_v0_16;

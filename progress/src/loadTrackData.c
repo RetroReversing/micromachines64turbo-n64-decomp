@@ -50,7 +50,7 @@ extern M2C_UNK trackTileMap;
 extern M2C_UNK surfaceCellMap;
 extern M2C_UNK D_80202840;
 
-s16 *func_80042568(u8 *arg0) {
+/* Parses the track data stream: two name strings, camera angles, per-record object and segment tables, racer segment ranges (sorted), surface and track tile maps, and record destination tables. */ s16 *loadTrackData(u8 *arg0) {
     struct {
         s16 a, b;
         u8 c;

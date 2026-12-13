@@ -39,7 +39,7 @@ extern u8 polyRows[];
 extern u8 polySlotStarts[];
 extern u8 polyVertRows[];
 
-void func_8005CED0(s32 arg0) {
+/* Advances one poly emitter slot: frees it when spent, spawns new polys up to its count, then steps each live poly and unlinks dead ones. */ void updatePolyEmitterSlot(s32 arg0) {
     f32 sp18[3];
     s32 one;
     s32 tailone;

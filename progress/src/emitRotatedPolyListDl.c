@@ -27,20 +27,20 @@ extern u16 polySlotStarts;
 extern s32 polyVertRows;
 extern void *renderState;
 
-void func_8005C488(s16 arg0, s16 arg1) {
-    s16 temp_v1_10;
-    s32 entry;
-    s32 sentinel;
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 temp_s1;
-    s32 var_v1_2;
-    u8 *temp_s3;
-    u16 var_s4;
+/* Emits a fixed display-list prologue (render state, texture setup), then for each slot-list entry of type 8 inside the cull window, emits a rotated quad and its triangle command. */ void emitRotatedPolyListDl(s16 cullMax, s16 cullMin) {
+    s16 rowX;
+    s32 slotIdx;
+    s32 headSentinel;
+    s32 physStart;
+    s32 physAddr;
+    s32 dlStart;
+    s32 rowWord;
+    u8 *row;
+    u16 rowIndex;
     void *temp_a0;
-    void *temp_a0_2;
+    void *texCmd;
     void *temp_v0;
-    void *temp_v1;
+    void *cmdPtr;
     void *temp_v1_11;
     void *temp_v1_12;
     void *temp_v1_13;
@@ -60,10 +60,10 @@ void func_8005C488(s16 arg0, s16 arg1) {
     void *temp_v1_8;
     void *temp_v1_9;
 
-    temp_v1 = M2C_FIELD(&gfxCursor, s32 **, 0);
-    M2C_FIELD(&gfxCursor, s32 **, 0) = (void *) (temp_v1 + 8);
-    M2C_FIELD(temp_v1, s32 *, 0) = 0xE7000000;
-    M2C_FIELD(temp_v1, s32 *, 4) = 0;
+    cmdPtr = M2C_FIELD(&gfxCursor, s32 **, 0);
+    M2C_FIELD(&gfxCursor, s32 **, 0) = (void *) (cmdPtr + 8);
+    M2C_FIELD(cmdPtr, s32 *, 0) = 0xE7000000;
+    M2C_FIELD(cmdPtr, s32 *, 4) = 0;
     temp_v1_2 = M2C_FIELD(&gfxCursor, s32 **, 0);
     M2C_FIELD(&gfxCursor, s32 **, 0) = (void *) (temp_v1_2 + 8);
     M2C_FIELD(temp_v1_2, s32 *, 0) = 0xFCFFB3FF;
@@ -100,19 +100,19 @@ void func_8005C488(s16 arg0, s16 arg1) {
     M2C_FIELD(&gfxCursor, s32 **, 0) = (void *) (temp_v1_9 + 8);
     M2C_FIELD(temp_v1_9, s32 *, 0) = 0xBB000001;
     M2C_FIELD(temp_v1_9, s32 *, 4) = 0x80008000;
-    var_s4 = polySlotStarts;
-    sentinel = (s32)((u32)var_s4 << 16);
-    var_v1_2 = sentinel;
-    sentinel >>= 16;
-    entry = -2;
-    if (sentinel != entry) {
+    rowIndex = polySlotStarts;
+    headSentinel = (s32)((u32)rowIndex << 16);
+    rowWord = headSentinel;
+    headSentinel >>= 16;
+    slotIdx = -2;
+    if (headSentinel != slotIdx) {
         do {
-            entry = var_v1_2 >> 16;
-            temp_s3 = (u8 *)&polyVertRows + (entry * 36);
-            if (M2C_FIELD(temp_s3, u8 *, 0x16) == 8) {
-                temp_v1_10 = M2C_FIELD(temp_s3, s16 *, 4);
-                if (temp_v1_10 >= arg0) goto next;
-                    if (temp_v1_10 >= arg1) {
+            slotIdx = rowWord >> 16;
+            row = (u8 *)&polyVertRows + (slotIdx * 36);
+            if (M2C_FIELD(row, u8 *, 0x16) == 8) {
+                rowX = M2C_FIELD(row, s16 *, 4);
+                if (rowX >= cullMax) goto next;
+                    if (rowX >= cullMin) {
                         temp_v1_11 = M2C_FIELD(&gfxCursor, s32 **, 0);
                         M2C_FIELD(&gfxCursor, s32 **, 0) = (void *) (temp_v1_11 + 8);
                         M2C_FIELD(temp_v1_11, s32 *, 0) = 0xE7000000;
@@ -120,19 +120,19 @@ void func_8005C488(s16 arg0, s16 arg1) {
                         temp_a0 = M2C_FIELD(&gfxCursor, s32 **, 0);
                         M2C_FIELD(&gfxCursor, s32 **, 0) = (void *) (temp_a0 + 8);
                         M2C_FIELD(temp_a0, s32 *, 0) = 0xFA000000;
-                        M2C_FIELD(temp_a0, s32 *, 4) = (s32) (M2C_FIELD(temp_s3, u8 *, 0xF) | ~0xFF);
+                        M2C_FIELD(temp_a0, s32 *, 4) = (s32) (M2C_FIELD(row, u8 *, 0xF) | ~0xFF);
                         temp_v1_12 = M2C_FIELD(&gfxCursor, s32 **, 0);
                         M2C_FIELD(&gfxCursor, s32 **, 0) = (void *) (temp_v1_12 + 8);
                         M2C_FIELD(temp_v1_12, s32 *, 0) = 0xE7000000;
                         M2C_FIELD(temp_v1_12, s32 *, 4) = 0;
-                        temp_s1 = M2C_FIELD(renderState, s32 *, 0x1130C);
-                        M2C_FIELD(renderState, s32 *, 0x1130C) = (s32) (temp_s1 + 0x40);
-                        temp_s0 = osVirtualToPhysical(temp_s1);
-                        temp_s0_2 = (temp_s0 - osVirtualToPhysical(M2C_FIELD(&gfxCursor, s32 *, 0x1C))) + 0x01000000;
-                        temp_a0_2 = M2C_FIELD(&gfxCursor, s32 **, 0);
-                        M2C_FIELD(&gfxCursor, s32 **, 0) = (void *) (temp_a0_2 + 8);
-                        M2C_FIELD(temp_a0_2, s32 *, 0) = 0xFD500000;
-                        M2C_FIELD(temp_a0_2, s32 **, 4) = (void *) ((M2C_FIELD(temp_s3, u8 *, 0x18) << 9) + D_020767A0);
+                        dlStart = M2C_FIELD(renderState, s32 *, 0x1130C);
+                        M2C_FIELD(renderState, s32 *, 0x1130C) = (s32) (dlStart + 0x40);
+                        physStart = osVirtualToPhysical(dlStart);
+                        physAddr = (physStart - osVirtualToPhysical(M2C_FIELD(&gfxCursor, s32 *, 0x1C))) + 0x01000000;
+                        texCmd = M2C_FIELD(&gfxCursor, s32 **, 0);
+                        M2C_FIELD(&gfxCursor, s32 **, 0) = (void *) (texCmd + 8);
+                        M2C_FIELD(texCmd, s32 *, 0) = 0xFD500000;
+                        M2C_FIELD(texCmd, s32 **, 4) = (void *) ((M2C_FIELD(row, u8 *, 0x18) << 9) + D_020767A0);
                         temp_v1_13 = M2C_FIELD(&gfxCursor, s32 **, 0);
                         M2C_FIELD(&gfxCursor, s32 **, 0) = (void *) (temp_v1_13 + 8);
                         M2C_FIELD(temp_v1_13, s32 *, 0) = 0xF5500000;
@@ -157,11 +157,11 @@ void func_8005C488(s16 arg0, s16 arg1) {
                         M2C_FIELD(&gfxCursor, s32 **, 0) = (void *) (temp_v1_18 + 8);
                         M2C_FIELD(temp_v1_18, s32 *, 0) = 0xF2000000;
                         M2C_FIELD(temp_v1_18, s32 *, 4) = 0x7C07C;
-                        buildRotatedQuadVerts((u16 *)temp_s3, temp_s3 + 0xC, M2C_FIELD(temp_s3, s16 *, 0x10), (s32) M2C_FIELD(temp_s3, s8 *, 0x1B), 0x20U, 0x20U, (void *) temp_s1);
+                        buildRotatedQuadVerts((u16 *)row, row + 0xC, M2C_FIELD(row, s16 *, 0x10), (s32) M2C_FIELD(row, s8 *, 0x1B), 0x20U, 0x20U, (void *) dlStart);
                         temp_v1_19 = M2C_FIELD(&gfxCursor, s32 **, 0);
                         M2C_FIELD(&gfxCursor, s32 **, 0) = (void *) (temp_v1_19 + 8);
                         M2C_FIELD(temp_v1_19, s32 *, 0) = 0x0400103F;
-                        M2C_FIELD(temp_v1_19, s32 *, 4) = temp_s0_2;
+                        M2C_FIELD(temp_v1_19, s32 *, 4) = physAddr;
                         temp_v1_20 = M2C_FIELD(&gfxCursor, s32 **, 0);
                         M2C_FIELD(&gfxCursor, s32 **, 0) = (void *) (temp_v1_20 + 8);
                         M2C_FIELD(temp_v1_20, s32 *, 0) = 0xB1000206;
@@ -169,10 +169,10 @@ void func_8005C488(s16 arg0, s16 arg1) {
                     }
             }
 next:
-            var_s4 = polyRows[((s32)((u32)var_s4 << 16)) >> 16].next;
-            var_v1_2 = (s32)((u32)var_s4 << 16);
-            entry = var_v1_2 >> 16;
-            sentinel = -2;
-        } while (entry != sentinel);
+            rowIndex = polyRows[((s32)((u32)rowIndex << 16)) >> 16].next;
+            rowWord = (s32)((u32)rowIndex << 16);
+            slotIdx = rowWord >> 16;
+            headSentinel = -2;
+        } while (slotIdx != headSentinel);
     }
 }

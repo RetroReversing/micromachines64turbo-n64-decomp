@@ -78,7 +78,7 @@ done:
     return adjusted >> 2;
 }
 
-void func_8004DD60(void) {
+/* Emits display-list commands for every queued text entry (font glyphs, texture tiles and rects), then clears the text entry count. */ void emitTextEntriesDl(void) {
     s32 *_cur1;
     s32 *_cur2;
     s32 *_cur3;
