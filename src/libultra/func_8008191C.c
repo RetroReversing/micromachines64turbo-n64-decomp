@@ -1,0 +1,3 @@
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
+#line 1 "func.c"
+/* Stub that ignores its arguments and returns -1 as a failure result. */ unsigned int func_8008191C(unsigned int unused1, unsigned int unused2, unsigned int unused3, unsigned int unused4) { return 0 + (-1); }

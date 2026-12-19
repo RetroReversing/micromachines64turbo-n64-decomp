@@ -1,0 +1,28 @@
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
+#line 1 "func.c"
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+M2C_UNK clearMenuPickSlots(void *);                      /* extern */
+extern void *gameState;
+extern s32 selectMode;
+extern s8 menuRefreshFlag;
+
+/* Clears the menu pick slots, sets the gameState field at 0x6E to 1, turns off select mode and raises menuRefreshFlag. */ void func_80059DA0(void) {
+    clearMenuPickSlots(gameState + 0x79);
+    M2C_FIELD(gameState, s8 *, 0x6E) = 1;
+    selectMode = 0;
+    menuRefreshFlag = 1;
+}
+
