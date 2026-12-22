@@ -1,34 +1,34 @@
-#include "common.h"
-
-s32 func_80054128();
-s32 func_800CF1FC(s32 *, s32, s32, s32, s32, s32, s32, s32);
-s32 func_800D3560();
-s32 func_800D3688();
-s32 func_800D38EC();
-s32 func_800D3C70(s32);
-extern s32 D_80093264;
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
+#line 1 "func.c"
+s32 setRaceHudPageCodes();
+s32 spawnRaceStartGate(s32 *, s32, s32, s32, s32, s32, s32, s32);
+s32 spawnRaceHudObject();
+s32 startSwayTask();
+s32 spawnTableFillTask();
+s32 spawnEffectCycle(s32);
+extern s32 gRaceMode;
 extern u16 D_80125026;
 extern s32 D_8012509A;
 extern s32 D_8012509C;
 extern s32 D_8012509E;
-extern s8 D_8012535C;
-extern s32 D_80125360;
+extern s8 cameraSmoothingEnabled;
+extern s32 cameraAngleDelta;
 extern s32 D_801DDED0;
-void func_800D3204(s32 arg0)
+/* Sets the per-event timer and flag words for the given session event id; ids 0, 1 and default leave timers unchanged. */ void func_800D3204(s32 eventId)
 {
   s16 var_v0;
-  D_8012535C = 0;
+  cameraSmoothingEnabled = 0;
   *((s16 *) (((s8 *) (&D_8012509A)) + 0)) = (u16) D_80125026;
-  switch (arg0)
+  switch (eventId)
   {
     case 0x2:
-      func_800D3560();
+      spawnRaceHudObject();
       *((s16 *) (((s8 *) (&D_8012509E)) + 0)) = 0x320;
       *((s16 *) (((s8 *) (&D_8012509E)) + (-4))) = 0x12C;
-      if (D_80093264 == 1)
+      if (gRaceMode == 1)
     {
-      D_8012535C = 1;
-      D_80125360 = 0x12C;
+      cameraSmoothingEnabled = 1;
+      cameraAngleDelta = 0x12C;
       return;
     }
 
@@ -40,7 +40,7 @@ void func_800D3204(s32 arg0)
       return;
 
     case 0x5:
-      func_800D3560();
+      spawnRaceHudObject();
       return;
 
     case 0x7:
@@ -50,7 +50,7 @@ void func_800D3204(s32 arg0)
       return;
 
     case 0xD:
-      func_800CF1FC(&D_801DDED0, 0, 2, 0, 0x226, 0x1E3F, 0x782, 0x108);
+      spawnRaceStartGate(&D_801DDED0, 0, 2, 0, 0x226, 0x1E3F, 0x782, 0x108);
       *((s16 *) (((s8 *) (&D_8012509A)) + 0)) = -0x668U;
       goto common;
 
@@ -67,26 +67,26 @@ void func_800D3204(s32 arg0)
       return;
 
     case 0x20:
-      func_80054128();
+      setRaceHudPageCodes();
       return;
 
     case 0x21:
-      func_800D3688();
-      func_800D38EC();
-      func_800D3C70(0);
+      startSwayTask();
+      spawnTableFillTask();
+      spawnEffectCycle(0);
       *((s16 *) (((s8 *) (&D_8012509A)) + 0)) = 0x12CU;
       return;
 
     case 0x23:
-      if (D_80093264 == 1)
+      if (gRaceMode == 1)
     {
-      D_8012535C = 1;
-      D_80125360 = (s32) ((s16) (*((s16 *) (((s8 *) (&D_8012509A)) + 0))));
+      cameraSmoothingEnabled = 1;
+      cameraAngleDelta = (s32) ((s16) (*((s16 *) (((s8 *) (&D_8012509A)) + 0))));
     }
-      func_80054128();
+      setRaceHudPageCodes();
 
     case 0x1F:
-      func_800D3C70(0);
+      spawnEffectCycle(0);
       return;
 
     case 0x33:
@@ -135,10 +135,10 @@ void func_800D3204(s32 arg0)
 
     case 0x48:
 common:
-      if (D_80093264 == 1)
+      if (gRaceMode == 1)
     {
-      D_8012535C = 1;
-      D_80125360 = (s32) ((s16) (*((s16 *) (((s8 *) (&D_8012509A)) + 0))));
+      cameraSmoothingEnabled = 1;
+      cameraAngleDelta = (s32) ((s16) (*((s16 *) (((s8 *) (&D_8012509A)) + 0))));
       return;
     }
       break;
@@ -164,3 +164,4 @@ common:
   }
 
 }
+

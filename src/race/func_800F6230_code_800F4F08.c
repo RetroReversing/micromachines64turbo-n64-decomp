@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_1cdedb3760d19988827d.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,31 +18,32 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80058FA4();                            /* extern */
-M2C_UNK func_80058FE0();                            /* extern */
-M2C_UNK func_800590D0();                            /* extern */
+M2C_UNK sortRaceEntriesByRank();                            /* extern */
+M2C_UNK sortRaceEntriesByWord418();                            /* extern */
+M2C_UNK sortRaceObjectsAlt();                            /* extern */
 extern u8 D_8009328E;
-extern void *D_80096A0C;
+extern void *gameState;
 
-void func_800F6230_code_800F4F08(void) {
-    u8 temp_v0;
+/* Runs the race object sort that matches the current game state, or the alternate sort when the flag is set */ void func_800F6230_code_800F4F08(void) {
+    u8 stateId;
 
     if (D_8009328E != 0) {
-        func_800590D0();
+        sortRaceObjectsAlt();
         return;
     }
-    temp_v0 = M2C_FIELD(D_80096A0C, u8 *, 0x70);
-    switch (temp_v0) {
+    stateId = M2C_FIELD(gameState, u8 *, 0x70);
+    switch (stateId) {
     case 4:
     case 6:
-        func_80058FA4();
+        sortRaceEntriesByRank();
         return;
     case 3:
     case 5:
     case 9:
-        func_80058FE0();
+        sortRaceEntriesByWord418();
         /* fallthrough */
     default:
         return;
     }
 }
+
